@@ -1,0 +1,195 @@
+{
+  "method": "Review completed trials at original grid nodes using bundled NumPy/Pillow only.\nNo physical evolution, SciPy, JIT shim or production data access is performed.\nThe 255-point grid spans the same 0..127 interval; [::2] is the exact original\nnode set. This is point sampling, not an antialiased area-average product.\n",
+  "runtime": {
+    "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+    "numpy": "2.3.5"
+  },
+  "sources": [
+    {
+      "path": "experiments/terrain_pilot_v1/kt_fjord_native.npz",
+      "sha256": "69e621b3b4331cab71664e22432a5ac3996b51f0f049a38921dfd507eb9791d0"
+    },
+    {
+      "path": "experiments/terrain_pilot_v1/kt_fjord_baseline.npz",
+      "sha256": "fc0758c72177228e1974c0e670c1e8212db02a33032a1ee4f6da896ee7956b85"
+    },
+    {
+      "path": "experiments/terrain_pilot_v1/lp_volcanic_native.npz",
+      "sha256": "71513dfaf7898dcb63cb203ce9e61894639e8d4ab1e646e8f48b9720ca27a30b"
+    },
+    {
+      "path": "experiments/terrain_pilot_v1/lp_volcanic_refined2x.npz",
+      "sha256": "5146c1491fd08068bf11f37f53a899fb5ab136bf2e131ddf050dc4ecb8accbd1"
+    },
+    {
+      "path": "experiments/terrain_pilot_v1/lp_volcanic_baseline.npz",
+      "sha256": "92d0968d91c4b146bb7431f6750272d86279713b2e8ac599811aaab041533749"
+    },
+    {
+      "path": "experiments/terrain_pilot_v1/lp_himalayan_native.npz",
+      "sha256": "7af8ff248ecd93ea08f834d2bdb20dabb325a6e4a7ba2eed21fee27ffe435562"
+    },
+    {
+      "path": "experiments/terrain_pilot_v1/lp_himalayan_refined2x.npz",
+      "sha256": "dbe3becbaf52b1fcf3eb4116940471645d2987c66adc1d7089b383d2eed36029"
+    },
+    {
+      "path": "experiments/terrain_pilot_v1/lp_himalayan_baseline.npz",
+      "sha256": "69e0fa30cf07d69e9383539764da3a375a82301341242674ac119ccb2e5d66c3"
+    },
+    {
+      "path": "experiments/terrain_pilot_v1/et_canyon_native.npz",
+      "sha256": "ab34a8460fb0b601d644dfa08523c0e36b428915bea49c45faab8109b6bf6d5c"
+    },
+    {
+      "path": "experiments/terrain_pilot_v1/et_canyon_refined2x.npz",
+      "sha256": "8cd2c2e57a41d578473388b200815fa6f586f811d011959d37a177a18ff4db20"
+    },
+    {
+      "path": "experiments/terrain_pilot_v1/et_canyon_baseline.npz",
+      "sha256": "80b6bac585b7a9aff51c8937525eeddb08fea7c7417886fd33b49a6d81d8f776"
+    }
+  ],
+  "results": [
+    {
+      "case": "kt_fjord",
+      "variant": "native",
+      "shape": [
+        128,
+        128
+      ],
+      "native_node_delta_p01_p50_p99_m": [
+        -21.73394485473633,
+        -0.55718994140625,
+        26.768391876220694
+      ],
+      "native_node_delta_min_max_m": [
+        -33.437286376953125,
+        44.61940002441406
+      ],
+      "mean_abs_change_m": 4.330443859100342,
+      "held_max_abs_change_m": 0.0,
+      "water_max_abs_change_m": null
+    },
+    {
+      "case": "lp_volcanic",
+      "variant": "native",
+      "shape": [
+        128,
+        128
+      ],
+      "native_node_delta_p01_p50_p99_m": [
+        -279.48578186035155,
+        -13.00927734375,
+        106.36412353515627
+      ],
+      "native_node_delta_min_max_m": [
+        -519.679443359375,
+        304.4462890625
+      ],
+      "mean_abs_change_m": 32.92328643798828,
+      "held_max_abs_change_m": 0.0,
+      "water_max_abs_change_m": 0.0
+    },
+    {
+      "case": "lp_volcanic",
+      "variant": "refined2x",
+      "shape": [
+        128,
+        128
+      ],
+      "native_node_delta_p01_p50_p99_m": [
+        -269.7643310546875,
+        -17.460296630859375,
+        117.10441894531262
+      ],
+      "native_node_delta_min_max_m": [
+        -457.16522216796875,
+        183.8818359375
+      ],
+      "mean_abs_change_m": 40.738033294677734,
+      "held_max_abs_change_m": 0.0,
+      "water_max_abs_change_m": 0.0
+    },
+    {
+      "case": "lp_himalayan",
+      "variant": "native",
+      "shape": [
+        128,
+        128
+      ],
+      "native_node_delta_p01_p50_p99_m": [
+        -238.53525390625,
+        -34.395751953125,
+        168.25576171875002
+      ],
+      "native_node_delta_min_max_m": [
+        -443.30126953125,
+        319.04833984375
+      ],
+      "mean_abs_change_m": 57.41787338256836,
+      "held_max_abs_change_m": 0.0,
+      "water_max_abs_change_m": null
+    },
+    {
+      "case": "lp_himalayan",
+      "variant": "refined2x",
+      "shape": [
+        128,
+        128
+      ],
+      "native_node_delta_p01_p50_p99_m": [
+        -165.8599609375,
+        -37.925048828125,
+        172.7754882812501
+      ],
+      "native_node_delta_min_max_m": [
+        -273.250732421875,
+        287.5205078125
+      ],
+      "mean_abs_change_m": 63.502220153808594,
+      "held_max_abs_change_m": 0.0,
+      "water_max_abs_change_m": null
+    },
+    {
+      "case": "et_canyon",
+      "variant": "native",
+      "shape": [
+        128,
+        128
+      ],
+      "native_node_delta_p01_p50_p99_m": [
+        -102.7902880859375,
+        -3.93017578125,
+        47.91766113281252
+      ],
+      "native_node_delta_min_max_m": [
+        -542.5986328125,
+        325.2740478515625
+      ],
+      "mean_abs_change_m": 16.96648406982422,
+      "held_max_abs_change_m": 0.0,
+      "water_max_abs_change_m": null
+    },
+    {
+      "case": "et_canyon",
+      "variant": "refined2x",
+      "shape": [
+        128,
+        128
+      ],
+      "native_node_delta_p01_p50_p99_m": [
+        -159.21080810546874,
+        -5.4046630859375,
+        104.8127319335938
+      ],
+      "native_node_delta_min_max_m": [
+        -592.68798828125,
+        278.69573974609375
+      ],
+      "mean_abs_change_m": 27.18865394592285,
+      "held_max_abs_change_m": 0.0,
+      "water_max_abs_change_m": null
+    }
+  ]
+}

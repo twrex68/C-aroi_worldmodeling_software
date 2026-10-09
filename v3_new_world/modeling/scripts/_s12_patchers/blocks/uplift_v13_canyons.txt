@@ -1,0 +1,200 @@
+    # ---- v13: R99 CANYON PLATEAUS (upland type 4), carved by the landscape model around an ANTECEDENT trunk river ------
+    # The author: "carve two random canyon systems, one medium, one large in the northern plains of ela tarem". A canyon
+    # needs a plateau to cut into and a river that crosses it (the Grand Canyon: the Colorado crosses the plateau it cut).
+    # v11 built the plateau and its side canyons; the S12 review (2026-09-26) found the systems read as raised tablelands
+    # ("cookies") with no trunk gorge: the trunk was a gently waving line (bends of 110-340 km) one cell wide. v13:
+    #  - the trunk course is an ENTRENCHED-MEANDER course: its direction is band-passed noise around a 35-70 km bend length
+    #    (irregular bends of varying size, no self-crossing) on two slow large bends (sinuosity ~1.3-1.6), run exactly from
+    #    the inflow to the outflow; the driver (v13) cuts the inner gorge along it after the fits;
+    #  - a more organic outline (more lobes, a stronger warp) and an escarpment whose width varies along the rim (sharp
+    #    cliffs in places, broad ramps in others) instead of one even ring;
+    #  - a seeded multi-scale start relief on the plateau (12/6/3 km, 2.5% of its height), so the ramps do not carry
+    #    straight D8 consequents (the F26 / F19 smooth-ramp failure);
+    #  - a caprock with lithologic variation (erodibility x exp(0.35 n), 16/8/4 km), so the side canyons are uneven.
+    canyon_trunk = np.zeros((H, W), bool)
+    canyon_base = np.zeros((H, W), np.float32)
+    canyon_h = np.zeros((H, W), np.float32)
+    canyon_rep = []
+
+    def unit_multi(shape_, scales_km, *keys):
+        acc_ = np.zeros(shape_, np.float64); wt_ = 0.0
+        for i_, sc_ in enumerate(scales_km):
+            f_ = NZ.value_noise(shape_, max(2.0, sc_ / px), slug, "uplift_field_v13", *keys, i_, octaves=2)
+            f_ = (f_ - f_.mean()) / max(float(f_.std()), 1e-9)
+            w_ = 0.5 ** i_
+            acc_ += w_ * f_; wt_ += w_ * w_
+        return np.clip(acc_ / np.sqrt(wt_), -2.5, 2.5)
+
+    def meander_course(p0_km, p1_km, rng_, lam_km=(35.0, 70.0), omega=(0.85, 1.25), n=6000, max_dev_km=1e9):
+        """An entrenched-meander course from p0 to p1 (km, (y, x)): band-passed direction noise + slow bends; it stays within
+        max_dev_km of the chord (it must cross the plateau, not skirt it) and never crosses itself."""
+        p0_ = np.asarray(p0_km, float); p1_ = np.asarray(p1_km, float)
+        L_ = float(np.hypot(*(p1_ - p0_)))
+        s_ = np.linspace(0.0, 1.0, n)
+        om_scale = 1.0; big_scale = 1.0
+        for _try in range(16):
+            f0_ = L_ / rng_.uniform(*lam_km)
+            Fq = np.fft.rfft(rng_.standard_normal(n)); fq = np.fft.rfftfreq(n, d=1.0 / n)
+            gq = np.exp(-0.5 * (np.log(np.maximum(fq, 1e-9) / f0_) / 0.45) ** 2); gq[0] = 0.0
+            thb = np.fft.irfft(Fq * gq, n)
+            thb = thb / max(float(thb.std()), 1e-9) * rng_.uniform(*omega) * 0.70 * om_scale
+            big_ = big_scale * (0.55 * np.sin(2 * np.pi * rng_.uniform(0.5, 1.0) * s_ + rng_.uniform(0, 2 * np.pi))
+                    + 0.30 * np.sin(2 * np.pi * rng_.uniform(1.2, 2.0) * s_ + rng_.uniform(0, 2 * np.pi)))
+            th_ = thb + big_
+            ds_ = s_[1] - s_[0]
+            pts = np.zeros((n, 2)); pts[1:, 0] = np.cumsum(np.sin(th_[1:]) * ds_); pts[1:, 1] = np.cumsum(np.cos(th_[1:]) * ds_)
+            chord = pts[-1] - pts[0]
+            a_gen = np.arctan2(chord[0], chord[1]); a_tgt = np.arctan2(*(p1_ - p0_))
+            sc_ = L_ / max(float(np.hypot(*chord)), 1e-9)
+            best_q = None
+            for sgn in (1.0, -1.0):
+                c_, sn_ = np.cos(a_tgt - a_gen), sgn * np.sin(a_tgt - a_gen)
+                Rm = np.array([[c_, sn_], [-sn_, c_]])
+                q_ = (pts - pts[0]) @ Rm.T * sc_
+                if best_q is None or np.hypot(*(q_[-1] - (p1_ - p0_))) < np.hypot(*(best_q[-1] - (p1_ - p0_))):
+                    best_q = q_
+            crs = p0_[None, :] + best_q
+            # no self-crossing: points more than 20 km apart along the course stay > 3 km apart
+            arc = np.concatenate([[0.0], np.cumsum(np.hypot(*np.diff(crs, axis=0).T))])
+            sub = np.arange(0, n, 8)
+            dd_ = np.hypot(crs[sub, 0][:, None] - crs[sub, 0][None, :], crs[sub, 1][:, None] - crs[sub, 1][None, :])
+            far_arc = np.abs(arc[sub][:, None] - arc[sub][None, :]) > 20.0
+            ch_ = (p1_ - p0_) / max(L_, 1e-9)
+            dev_ = np.abs((crs[:, 0] - p0_[0]) * ch_[1] - (crs[:, 1] - p0_[1]) * ch_[0])
+            ok_cross = not (far_arc & (dd_ < 3.0)).any(); ok_dev = float(dev_.max()) <= max_dev_km
+            if ok_cross and ok_dev:
+                return crs, round(float(arc[-1] / L_), 3)
+            if not ok_cross:
+                om_scale *= 0.9
+            if not ok_dev:
+                big_scale *= 0.8
+        return crs, round(float(arc[-1] / L_), 3)
+
+    if a.canyons:
+        kinds_ = [k_.strip() for k_ in a.canyons.split(",") if k_.strip()]
+        spec_c = {"large": (170.0, 1800.0), "medium": (85.0, 1000.0)}
+        landF = land_
+        rowsF = np.nonzero(landF.any(axis=1))[0]
+        ylim = rowsF.min() + (rowsF.max() - rowsF.min()) / 3.0
+        qs = 8
+        pq = ((cls == 12) & ~protect)[::qs, ::qs].astype(np.float32)
+        rngC = SS.rng(SEED, slug, "uplift_field_v11", "canyons")          # v11's site draw (the same sites)
+        rngM = SS.rng(SEED, slug, "uplift_field_v13", "canyon_course")   # v13: the courses
+        taken = []
+        for kind in kinds_:
+            R_km, H_p = spec_c[kind]
+            rq = R_km / (qs * px)
+            frac = ndimage.uniform_filter(pq, size=max(3, int(2 * 1.3 * rq + 1)))
+            ok = (frac > 0.85) & (pq > 0) & ((np.arange(pq.shape[0]) * qs)[:, None] < ylim)
+            for (ty0, tx0, tR) in taken:
+                yy_q, xx_q = np.mgrid[0:pq.shape[0], 0:pq.shape[1]]
+                ok &= np.hypot((yy_q * qs - ty0) * dy, (xx_q * qs - tx0) * dx) > 1.3 * (tR + R_km)
+            cand = np.argwhere(ok)
+            if not cand.size:
+                canyon_rep.append(dict(kind=kind, placed=False, reason="no open plain site of that size in the northern third"))
+                continue
+            cyF, cxF = (cand[int(rngC.integers(len(cand)))] * qs).tolist()
+            taken.append((cyF, cxF, R_km))
+            rp = int(np.ceil(1.6 * R_km / min(dy, dx)))
+            ya, yb, xa, xb = max(0, cyF - rp), min(H, cyF + rp + 1), max(0, cxF - rp), min(W, cxF + rp + 1)
+            Ys, Xs = np.mgrid[ya:yb, xa:xb]
+            ddy, ddx = (Ys - cyF) * dy, (Xs - cxF) * dx
+            dkm = np.hypot(ddy, ddx); ang = np.arctan2(ddy, ddx)
+            base_ = z_rec[ya:yb, xa:xb].astype(np.float64)
+            # the river's direction: from the higher plain to the lower (sample the record at +-1.4 R along 16 bearings)
+            best = None
+            for th in np.linspace(0, np.pi, 16, endpoint=False):
+                p_in = (int(np.clip(cyF - 1.4 * R_km / dy * np.sin(th), 0, H - 1)), int(np.clip(cxF - 1.4 * R_km / dx * np.cos(th), 0, W - 1)))
+                p_out = (int(np.clip(cyF + 1.4 * R_km / dy * np.sin(th), 0, H - 1)), int(np.clip(cxF + 1.4 * R_km / dx * np.cos(th), 0, W - 1)))
+                if not (land_[p_in] and land_[p_out]):
+                    continue
+                for pi_, po_, thd in ((p_in, p_out, th), (p_out, p_in, th + np.pi)):
+                    drop = float(z_rec[pi_]) - float(z_rec[po_])
+                    if best is None or drop > best[0]:
+                        best = (drop, pi_, po_, thd)
+            if best is None:
+                canyon_rep.append(dict(kind=kind, placed=False, reason="no land crossing through the site"))
+                continue
+            _, p_in, p_out, th_flow = best
+            th_flow += float(rngC.uniform(-0.25, 0.25))
+            # organic outline (v13: more lobes, a stronger warp)
+            ks_ = np.arange(2, 10); ph_ = rngC.uniform(0, 2 * np.pi, ks_.size); am_ = rngC.uniform(0.05, 0.13, ks_.size) / ks_ ** 0.3
+            R_eff = R_km * (1.0 + sum(am_[i_] * np.sin(ks_[i_] * ang + ph_[i_]) for i_ in range(ks_.size)))
+            nwarp = NZ.value_noise(dkm.shape, max(2.0, 0.45 * R_km / px), slug, "uplift_field_v11", "canyon_warp", kind, octaves=3)
+            nwarp = np.clip((nwarp - nwarp.mean()) / max(float(nwarp.std()), 1e-9), -2.5, 2.5)
+            dw_ = dkm * (1.0 + 0.18 * nwarp)
+            # asymmetric rim: a gentle backslope toward the inflow side, escarpments elsewhere; v13: the escarpment width
+            # varies along the rim (0.5-1.5 x) so cliffs and ramps alternate
+            face = np.cos(ang - (th_flow + np.pi))              # +1 toward the inflow side
+            kr_ = np.arange(2, 7); phr_ = rngM.uniform(0, 2 * np.pi, kr_.size); amr_ = rngM.uniform(0.5, 1.0, kr_.size) / kr_ ** 0.5
+            nr_ = sum(amr_[i_] * np.sin(kr_[i_] * ang + phr_[i_]) for i_ in range(kr_.size))
+            nr_ = (nr_ - nr_.min()) / max(float(nr_.max() - nr_.min()), 1e-9)
+            w_rim = R_km * (0.06 + 0.44 * np.clip(face, 0.0, 1.0) ** 2) * (0.5 + 1.0 * nr_)
+            rim = smoothstep((R_eff - dw_) / np.maximum(w_rim, 1.0))
+            tilt = 1.0 - 0.10 * (0.5 + 0.5 * np.cos(ang - th_flow)) * np.clip(dkm / R_km, 0, 1)
+            nm_ = NZ.value_noise(dkm.shape, max(2.0, 30.0 / px), slug, "uplift_field_v11", "canyon_mesa", kind, octaves=2)
+            nm_ = np.clip((nm_ - nm_.mean()) / max(float(nm_.std()), 1e-9), -2.5, 2.5)
+            plat = H_p * rim * tilt * (1.0 + 0.03 * nm_)
+            # v13: seeded multi-scale start relief (12/6/3 km), 2.5% of the plateau height, faded in with the rim
+            plat = plat + 0.025 * H_p * rim * unit_multi(dkm.shape, (12.0, 6.0, 3.0), "canyon_rough", kind)
+            sub_ok = (cls[ya:yb, xa:xb] == 12) & ~protect[ya:yb, xa:xb] & land_[ya:yb, xa:xb] & (upl_type[ya:yb, xa:xb] == 0)
+            cells = sub_ok & (plat > 5.0)
+            # the trunk (v13): an entrenched-meander course from the inflow to the outflow, graded plain to plain
+            P0k = (p_in[0] * dy, p_in[1] * dx); P1k = (p_out[0] * dy, p_out[1] * dx)
+            crs_km, sinu = meander_course(P0k, P1k, rngM, max_dev_km=0.35 * R_km)
+            py_ = np.clip(np.rint(crs_km[:, 0] / dy).astype(int), 0, H - 1); px_ = np.clip(np.rint(crs_km[:, 1] / dx).astype(int), 0, W - 1)
+            keep = np.ones(py_.size, bool); keep[1:] = (py_[1:] != py_[:-1]) | (px_[1:] != px_[:-1])
+            py_, px_ = py_[keep], px_[keep]
+            # 8-connect the course
+            yy_l, xx_l = [py_[0]], [px_[0]]
+            for j_ in range(1, py_.size):
+                y_a, x_a = yy_l[-1], xx_l[-1]
+                while (y_a, x_a) != (py_[j_], px_[j_]):
+                    y_a += int(np.sign(py_[j_] - y_a)); x_a += int(np.sign(px_[j_] - x_a))
+                    yy_l.append(y_a); xx_l.append(x_a)
+            ty_, tx_ = np.array(yy_l), np.array(xx_l)
+            onl = land_[ty_, tx_] & ~protect[ty_, tx_]
+            ty_, tx_ = ty_[onl], tx_[onl]
+            z_in, z_out = float(z_rec[p_in]), float(z_rec[p_out])
+            z_out = min(z_out, z_in - 20.0)
+            prof = z_in + (z_out - z_in) * np.linspace(0, 1, ty_.size)
+            # the plateau dips gently toward its river (the drainage converges on the canyon, as the Kaibab and Coconino
+            # plateaus drain to the Colorado): 12% of the plateau height at the trunk, fading over 0.45 R
+            tr_loc = np.zeros(dkm.shape, bool); d_tr = np.full(dkm.shape, 1e9)
+            iny = (ty_ >= ya) & (ty_ < yb) & (tx_ >= xa) & (tx_ < xb)
+            tr_loc[ty_[iny] - ya, tx_[iny] - xa] = True
+            if tr_loc.any():
+                d_tr = ndimage.distance_transform_edt(~tr_loc, sampling=(dy, dx))
+                plat = plat * (1.0 - 0.12 * np.exp(-d_tr / (0.45 * R_km)))
+                cells = sub_ok & (plat > 5.0)
+            canyon_trunk[ty_, tx_] = True
+            zs[ty_, tx_] = prof.astype(np.float32)
+            protect[ty_, tx_] = True
+            # the plateau as an upland (type 4): its start IS the plateau; the driver carves it (no fit)
+            sub_cells = np.zeros((H, W), bool); sub_cells[ya:yb, xa:xb] = cells
+            sub_cells &= ~canyon_trunk
+            zpl = np.zeros((H, W), np.float32); zpl[ya:yb, xa:xb] = (base_ + plat).astype(np.float32)
+            upl_type[sub_cells] = 4; upl_group[sub_cells] = 30000 + len(canyon_rep)
+            upl_mean[sub_cells] = zpl[sub_cells]; upl_peak[sub_cells] = zpl[sub_cells] + 60.0
+            ceiling[sub_cells] = upl_peak[sub_cells]
+            zs[sub_cells] = zpl[sub_cells]
+            # a resistant caprock (the Kaibab / Coconino role): erodibility 0.5 on the open plateau, rising to 1.5 at the
+            # trunk, and sparse channel heads (24 km2); v13: x exp(0.35 n) lithologic variation (16/8/4 km)
+            d_tr_full = np.full((H, W), 1e9, np.float32)
+            if tr_loc.any():
+                d_tr_full[ya:yb, xa:xb] = d_tr.astype(np.float32)
+            kc_ = 0.5 + 1.0 * np.exp(-d_tr_full / (0.22 * R_km))
+            kvar = np.ones((H, W), np.float32)
+            kvar[ya:yb, xa:xb] = np.exp(0.35 * unit_multi(dkm.shape, (16.0, 8.0, 4.0), "canyon_caprock", kind)).astype(np.float32)
+            kc_ = kc_ * kvar
+            family[sub_cells] = 5; acc[sub_cells] = 24.0; dm[sub_cells] = CARVE[5][1]; k[sub_cells] = kc_[sub_cells]
+            del d_tr_full, kc_, kvar
+            u[sub_cells] = 0.4
+            canyon_base[sub_cells] = z_rec[sub_cells]; canyon_h[sub_cells] = H_p
+            canyon_rep.append(dict(kind=kind, placed=True, centre_yx=[int(cyF), int(cxF)], radius_km=R_km, plateau_m=H_p,
+                                   plateau_px=int(sub_cells.sum()), trunk_px=int(ty_.size), inflow_yx=[int(p_in[0]), int(p_in[1])],
+                                   outflow_yx=[int(p_out[0]), int(p_out[1])], trunk_floor_m=[round(z_in, 1), round(z_out, 1)],
+                                   trunk_length_km=round(float(np.sum(np.hypot(np.diff(ty_) * dy, np.diff(tx_) * dx))), 1),
+                                   course_sinuosity=sinu, backslope_toward_deg=round(float(np.degrees(th_flow + np.pi)) % 360.0, 1)))
+            del Ys, Xs, ddy, ddx, dkm, ang, base_, R_eff, nwarp, dw_, face, w_rim, rim, tilt, nm_, plat, zpl
+        upl_rep["canyons_R99"] = canyon_rep

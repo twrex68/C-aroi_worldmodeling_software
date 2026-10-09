@@ -1,0 +1,21 @@
+Cëaroi GIS conversion pilot — verified sample windows, version 2
+
+99 rasters passed exact source-value and mask read-back. Native terrain arrays are unchanged.
+Open REVIEW_v2.png for the comparison plate and VALIDATION.json for the evidence.
+This package contains small sample windows, not complete continent or world maps.
+
+Unzip the complete folder before opening files. GeoTIFFs contain their own custom CRS;
+crs/ also supplies WKT2, Esri PRJ and PROJJSON. Use the Cearoi sphere, radius 10512070 m.
+The raster CRS is not WGS84. No Earth basemap or geoid conversion is appropriate.
+Preserve vrt/ as a folder so its relative references continue to work.
+The source paths recorded in provenance refer to the original workstation;
+those paths are not needed to view these self-contained rasters.
+
+QGIS and ArcGIS Pro application checks remain pending. Use CONTROL_POINTS.csv and
+DESKTOP_ACCEPTANCE_TEMPLATE.json to record the installed versions and observations.
+Neither application was discovered or launched on the pilot workstation.
+
+The b1 terrain is provisional and carries an upstream water-identity QA failure.
+Native inland-water values are surfaces, not measured lake beds.
+synthetic_only/ contains artificial format-test values, never real bathymetry.
+Do not treat this pilot as production terrain or a completed bathymetric release.

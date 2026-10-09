@@ -1,0 +1,219 @@
+{
+  "producer": "terrain_pilot_v1.py",
+  "status": "AUDIT_ONLY_NOT_CANON",
+  "implementation": "unchanged erosion_v6/v4 Python kernel bodies, no Numba; compiled assertion bypassed; not JIT-equivalence validated",
+  "model": "late-stage no-uplift continuation, not replay of full driver v33",
+  "constants": {
+    "native_size": 128,
+    "rim_cells": 16,
+    "coast_hold_cells": 3,
+    "summit_filter_cells": 9,
+    "dt_years": 100000,
+    "n_steps": 12,
+    "total_Myr": 1.2,
+    "K_base": 0.00125,
+    "D_base_m2_per_year": 0.3,
+    "uplift_m_per_year": 0,
+    "refinement_factor": 2,
+    "initial_refinement": "bilinear, no added noise"
+  },
+  "limitations": [
+    "Crop boundary drainage area is truncated; global routing is unproven.",
+    "2x interpolated initial data creates numerical degrees of freedom, not independent source information.",
+    "No glacial, sediment/delta reconfiguration, seam, or integrity pipeline rerun follows these tests.",
+    "No production fields are overwritten or accepted."
+  ],
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "modules": {
+    "numpy": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\.python-packages\\numpy\\__init__.py",
+    "scipy": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\.python-packages\\scipy\\__init__.py"
+  },
+  "source_hashes": {
+    "cearoi_erosion_v6.py": "95dfa364bd96bc515627f611f47b3bb9ff8e58b03509bfeb7ee62a80b86d5ce1",
+    "cearoi_erosion_v4.py": "88ca67f597a9c5cb4a03d09a1c07fc089fe4dc661dfb9fcd46e4cdf4ddc58343",
+    "cearoi_s12_sheet_geom_v1.py": "428d84a05ed5b90c08404b2cac2ef6a164ef9627dd58220ec14a1e4da9a053d8"
+  },
+  "script_hash": "e11178bcd0dc870a2ac2659dc164b4b009d0c7bca3779dc00baf8c6b9697f4d1",
+  "cases": [
+    {
+      "id": "kt_fjord",
+      "slug": "kal_torith",
+      "cy": 972,
+      "cx": 1157,
+      "field": "20260927_v1",
+      "label": "KT fjord upland x quantile 0.5",
+      "source_height": "v3_new_world\\modeling\\intermediates\\rf1\\drainage_integrity_20260929_r1_kal_torith\\kal_torith_elev_integrity.npy",
+      "source_field": "v3_new_world\\modeling\\intermediates\\rf1\\uplift_field_20260927_v1_kal_torith\\kal_torith_uplift_field.npz",
+      "source_height_bytes": 222494848,
+      "source_height_mtime_ns": 1790855648291867600,
+      "origin_yx": [
+        908,
+        1093
+      ],
+      "window_shape": [
+        128,
+        128
+      ],
+      "native_crop_sha256": "bc773fc7a64fe12e169ef191b41842c326f8a7a89befe769f2fd41085c2d90d2",
+      "movable_cells": 9202,
+      "water_cells": 0,
+      "protected_source_cells": 0,
+      "held_summits": 27,
+      "baseline_metrics": {
+        "cells": 9202,
+        "local_minima_count": 0,
+        "elevation_p01_p50_p99_m": [
+          126.34707763671875,
+          174.1698989868164,
+          232.616806640625
+        ],
+        "highpass_3km_std_m": 13.468419075012207,
+        "slope_p50_p95_m_per_km": [
+          12.362992208100707,
+          116.86907581941571
+        ],
+        "directional_coherence_8km_mean": 0.549214243888855,
+        "metric_note": "Coherence is raster-axis tensor: useful within-grid diagnostic, not exact rotation-invariant on skew grid."
+      },
+      "metric_cell_lengths_km": [
+        0.8845728635787964,
+        0.41933178901672363
+      ]
+    },
+    {
+      "id": "lp_volcanic",
+      "slug": "lp",
+      "cy": 5627,
+      "cx": 7981,
+      "field": "20260927_v2",
+      "label": "LP largest volcanic range / island",
+      "source_height": "v3_new_world\\modeling\\intermediates\\rf1\\drainage_integrity_20260929_r1_lp\\lp_elev_integrity.npy",
+      "source_field": "v3_new_world\\modeling\\intermediates\\rf1\\uplift_field_20260927_v2_lp\\lp_uplift_field.npz",
+      "source_height_bytes": 248119424,
+      "source_height_mtime_ns": 1790749173321724100,
+      "origin_yx": [
+        5563,
+        7917
+      ],
+      "window_shape": [
+        128,
+        128
+      ],
+      "native_crop_sha256": "e7a51333d37fe90a730e2bf60c214d0952eaa525adf94b3857625537bafed738",
+      "movable_cells": 9191,
+      "water_cells": 200,
+      "protected_source_cells": 200,
+      "held_summits": 50,
+      "baseline_metrics": {
+        "cells": 9191,
+        "local_minima_count": 0,
+        "elevation_p01_p50_p99_m": [
+          53.6003002166748,
+          2171.87841796875,
+          5021.95234375
+        ],
+        "highpass_3km_std_m": 212.15780639648438,
+        "slope_p50_p95_m_per_km": [
+          103.05177081778191,
+          251.8370865437185
+        ],
+        "directional_coherence_8km_mean": 0.34698259830474854,
+        "metric_note": "Coherence is raster-axis tensor: useful within-grid diagnostic, not exact rotation-invariant on skew grid."
+      },
+      "metric_cell_lengths_km": [
+        2.246173620223999,
+        2.202404022216797
+      ]
+    },
+    {
+      "id": "lp_himalayan",
+      "slug": "lp",
+      "cy": 4259,
+      "cx": 3460,
+      "field": "20260927_v2",
+      "label": "LP largest Himalayan range",
+      "source_height": "v3_new_world\\modeling\\intermediates\\rf1\\drainage_integrity_20260929_r1_lp\\lp_elev_integrity.npy",
+      "source_field": "v3_new_world\\modeling\\intermediates\\rf1\\uplift_field_20260927_v2_lp\\lp_uplift_field.npz",
+      "source_height_bytes": 248119424,
+      "source_height_mtime_ns": 1790749173321724100,
+      "origin_yx": [
+        4195,
+        3396
+      ],
+      "window_shape": [
+        128,
+        128
+      ],
+      "native_crop_sha256": "1344aa7f3afd49611ee5239b346e9d8f9d899040d2b7a80b6122afa6856f0a44",
+      "movable_cells": 9181,
+      "water_cells": 0,
+      "protected_source_cells": 0,
+      "held_summits": 76,
+      "baseline_metrics": {
+        "cells": 9181,
+        "local_minima_count": 36,
+        "elevation_p01_p50_p99_m": [
+          1838.3221435546875,
+          3787.107666015625,
+          6482.418652343753
+        ],
+        "highpass_3km_std_m": 248.51165771484375,
+        "slope_p50_p95_m_per_km": [
+          168.48245465052395,
+          287.39283271505633
+        ],
+        "directional_coherence_8km_mean": 0.239615797996521,
+        "metric_note": "Coherence is raster-axis tensor: useful within-grid diagnostic, not exact rotation-invariant on skew grid."
+      },
+      "metric_cell_lengths_km": [
+        2.246173620223999,
+        1.9652467966079712
+      ]
+    },
+    {
+      "id": "et_canyon",
+      "slug": "ela_tarem",
+      "cy": 1535,
+      "cx": 2326,
+      "field": "20260927_v2",
+      "label": "ET canyon plateau 30000",
+      "source_height": "v3_new_world\\modeling\\intermediates\\rf1\\drainage_integrity_20260929_r1_ela_tarem\\ela_tarem_elev_integrity.npy",
+      "source_field": "v3_new_world\\modeling\\intermediates\\rf1\\uplift_field_20260927_v2_ela_tarem\\ela_tarem_uplift_field.npz",
+      "source_height_bytes": 161022080,
+      "source_height_mtime_ns": 1790737604664233400,
+      "origin_yx": [
+        1471,
+        2262
+      ],
+      "window_shape": [
+        128,
+        128
+      ],
+      "native_crop_sha256": "3706613bce4fe604a7f190293ccba55d27b264ede98bb9ae24cccb074c368ca4",
+      "movable_cells": 9009,
+      "water_cells": 0,
+      "protected_source_cells": 228,
+      "held_summits": 76,
+      "baseline_metrics": {
+        "cells": 9009,
+        "local_minima_count": 4,
+        "elevation_p01_p50_p99_m": [
+          340.53784545898435,
+          1829.855224609375,
+          2119.919921875
+        ],
+        "highpass_3km_std_m": 230.53982543945312,
+        "slope_p50_p95_m_per_km": [
+          82.82726650326978,
+          323.90345733799353
+        ],
+        "directional_coherence_8km_mean": 0.2446693629026413,
+        "metric_note": "Coherence is raster-axis tensor: useful within-grid diagnostic, not exact rotation-invariant on skew grid."
+      },
+      "metric_cell_lengths_km": [
+        1.9339523315429688,
+        1.9123225212097168
+      ]
+    }
+  ]
+}

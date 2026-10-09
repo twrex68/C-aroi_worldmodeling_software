@@ -1,0 +1,124 @@
+# Local source repository. Existing paths and file bytes are preserved.
+# Ignore files by default; allow directories for explicit source/text rules.
+*
+!*/
+!.gitignore
+!.gitattributes
+!.gitkeep
+!/.githooks/**
+!*.py
+!*.sh
+!*.ps1
+!*.js
+!*.mjs
+!*.cjs
+!*.ts
+!*.tsx
+!*.jsx
+!*.html
+!*.css
+!*.ipynb
+!*.r
+!*.sql
+!*.bat
+!*.cmd
+!*.md
+!*.rst
+!*.txt
+!*.json
+!*.jsonl
+!*.yaml
+!*.yml
+!*.toml
+!*.ini
+!*.cfg
+!*.csv
+!*.tsv
+!*.svg
+
+# Large/generated data, logs and duplicate metadata stay in place.
+**/intermediates/**
+**/outputs/**
+**/results/**
+**/data/**
+**/render/**
+**/renders/**
+**/logs/**
+**/releases/**
+**/source_snapshot/**
+**/sources/**
+**/snapshot_v1/**
+/backups/**
+/_archive-legacy/**
+**/hash_cache.json
+
+# Preserve source and prose even when it lives in a historical output tree.
+!*/
+!*.py
+!*.sh
+!*.ps1
+!*.js
+!*.mjs
+!*.cjs
+!*.ts
+!*.tsx
+!*.jsx
+!*.html
+!*.css
+!*.ipynb
+!*.r
+!*.sql
+!*.bat
+!*.cmd
+!*.md
+!*.rst
+
+# Generated confirmation plates/control history are external assets.
+/Review/**
+!/Review/**/
+!/Review/**/*.md
+!/Review/**/*.py
+!/Review/**/*.sh
+!/Review/**/*.ps1
+!/Review/**/*.js
+!/Review/**/*.mjs
+!/Review/**/*.cjs
+!/Review/**/*.ts
+!/Review/**/*.tsx
+!/Review/**/*.jsx
+!/Review/**/*.html
+!/Review/**/*.css
+!/Review/**/*.ipynb
+!/Review/**/*.r
+!/Review/**/*.sql
+!/Review/**/*.bat
+!/Review/**/*.cmd
+!/Review/overlays and ai output/S13_compositions/control_*-b1_full.json
+!/Review/overlays and ai output/S13_compositions/author_strokes_lines.json
+!/Review/overlays and ai output/S13_compositions/author_strokes_report.json
+!/range rough side descriptions.ods
+
+# Local runtime/editor state and secrets never belong to the repository.
+**/__pycache__/
+**/.venv/
+**/venv/
+**/.python-packages/
+**/node_modules/
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+**/.local/
+**/.env
+**/.env.*
+!**/.env.example
+**/.netrc
+**/.npmrc
+**/.pypirc
+**/settings.local.json
+**/credentials
+**/*private_key*
+**/id_rsa*
+**/id_ed25519*
+/.claude/settings.json
+
+# Repository preflight may append exact paths exceeding ordinary-Git limits.

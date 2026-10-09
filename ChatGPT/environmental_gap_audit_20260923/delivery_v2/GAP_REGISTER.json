@@ -1,0 +1,263 @@
+[
+  {
+    "id": "G01",
+    "priority": "P1",
+    "finding": "Land heating is disabled in both current wind branches",
+    "status": "verified defect",
+    "evidence": "OA-01",
+    "next_step": "Separate land continentality and ocean calibration masks; demonstrate seasonal land pressure response.",
+    "report_section": "3"
+  },
+  {
+    "id": "G02",
+    "priority": "P1",
+    "finding": "Surface wind turning points up the pressure gradient in the north",
+    "status": "verified defect",
+    "evidence": "OA-02",
+    "next_step": "Hemisphere-aware friction; test pressure-driven flow toward low pressure in both hemispheres.",
+    "report_section": "3"
+  },
+  {
+    "id": "G03",
+    "priority": "P1",
+    "finding": "Hydrology uses Earth pressure despite an authored Cëaroi value",
+    "status": "verified input mismatch",
+    "evidence": "TH-01",
+    "next_step": "Use authored surface pressure through one planetary interface; bounded PET/runoff comparison.",
+    "report_section": "3"
+  },
+  {
+    "id": "G04",
+    "priority": "P1",
+    "finding": "Terminal-lake area counts precipitation inconsistently",
+    "status": "verified equation defect; world impact unmeasured",
+    "evidence": "TH-02",
+    "next_step": "Balance wet and dry depression areas consistently; independently check lake water accounting.",
+    "report_section": "3"
+  },
+  {
+    "id": "G05",
+    "priority": "P1",
+    "finding": "The reported river budget closes by assigning its residual to evaporation",
+    "status": "verified validation weakness",
+    "evidence": "TH-03",
+    "next_step": "Independently total physical sources, sinks and storage; calculate residual afterward.",
+    "report_section": "3"
+  },
+  {
+    "id": "G06",
+    "priority": "P1",
+    "finding": "An authorized spring source is annotated but not supplied numerically",
+    "status": "authorized source not numerically implemented",
+    "evidence": "TH-04",
+    "next_step": "Represent ET lake 2 source with explicit amount and phase distribution.",
+    "report_section": "3"
+  },
+  {
+    "id": "G07",
+    "priority": "P1",
+    "finding": "Ten other ruled lakes remain unsupported by the candidate water balance",
+    "status": "known unresolved model conflict",
+    "evidence": "TH-04",
+    "next_step": "Diagnose ten lake deficits after upstream corrections; preserve author geography.",
+    "report_section": "3"
+  },
+  {
+    "id": "G08",
+    "priority": "P1",
+    "finding": "Three large-lake storage cycles are normalized before convergence",
+    "status": "known nonconvergence and normalization",
+    "evidence": "TH-05",
+    "next_step": "Solve periodic storage without concealed rescaling; export lake state and residuals.",
+    "report_section": "3"
+  },
+  {
+    "id": "G09",
+    "priority": "P1",
+    "finding": "Atmospheric moisture is an index, not a conserved water mass. L6 v10 transports a source based on saturation-vapour-pressure and AET/PET, then separately multiplies a rainfall recipe. The diagnosed rain is not the moisture equation's matching sink; actual AET mass is not returned as that source.",
+    "status": "method limitation / incomplete layer / interface; see narrative for distinctions",
+    "evidence": "OA-03/04",
+    "next_step": "Either retain this as an explicitly calibrated rainfall model with uncertainty, or transport water in physical units with matching E/P/advection/storage. Do not interpret solver residual or a recycling fraction as atmospheric water closure. See ocean/atmosphere report and L6 v10 lines 269–333.",
+    "report_section": "4"
+  },
+  {
+    "id": "G10",
+    "priority": "P1",
+    "finding": "The full climate–water–snow–vegetation loop has not converged. Successive pass-2 steps use earlier ET/snow inputs; a seasonal-lag fixed point does not establish convergence of P, ET, runoff, lake area, snow, energy and ecology.",
+    "status": "method limitation / incomplete layer / interface; see narrative for distinctions",
+    "evidence": "OA-05/07; ECO-10",
+    "next_step": "Keep input-generation IDs per feedback edge; iterate a chosen coupled candidate with damping if needed, monitoring spatial fields and independent budgets. Define stopping tolerances and report oscillation/multiple solutions. Snow's annual-neutral treatment is an authored experiment, not accidentally missing physics.",
+    "report_section": "4"
+  },
+  {
+    "id": "G11",
+    "priority": "P1",
+    "finding": "Ocean transport and mixing have limited physical support. Production uses the flat-depth barotropic branch, with parameterized thermal structure/heat exchange; the rejected topographic branch and unadopted upwelling are not solved capabilities. No complete salinity/3D density/overturning/nutrient state follows from the current fields.",
+    "status": "method limitation / incomplete layer / interface; see narrative for distinctions",
+    "evidence": "OA-06/07",
+    "next_step": "Separate solved horizontal transport from assumed mixed-layer, upwelling, overflow, mixing and heat terms. Validate passage transports and heat budgets; add salinity/freshwater/vertical exchange only to the fidelity required. Preserve D-ACC/D-UPW and related known debts.",
+    "report_section": "4"
+  },
+  {
+    "id": "G12",
+    "priority": "P1",
+    "finding": "Shared geography is stale or mixed. Native LP v16, world stitch v15 and pass-1 world-island hydrology are not one release.",
+    "status": "method limitation / incomplete layer / interface; see narrative for distinctions",
+    "evidence": "TH-11",
+    "next_step": "Refresh the shared geometry and dependent products under a selected candidate; prove authored coastline/lake/exception contracts and match the same climate forcing for island routing. Do not silently adopt pass 2. See TH-11.",
+    "report_section": "4"
+  },
+  {
+    "id": "G13",
+    "priority": "P1",
+    "finding": "Validation relies too heavily on aggregate targets and in-model checks. The designed 14.40 °C mean, global Köppen shares, annual runoff fractions or a small linear-solver residual do not independently validate regional climate, monsoons, moisture closure or hydrographs.",
+    "status": "method limitation / incomplete layer / interface; see narrative for distinctions",
+    "evidence": "TH-13; OA-08",
+    "next_step": "Add held-out Earth analogue cases, physical synthetic tests, geographic transects, conservation tests and parameter/structural sensitivity. Record which quantities were fitted. A disagreement with Earth is not automatically a Cëaroi error, and a fitted match is not an independent success. See TH-13 and the climate reviewer.",
+    "report_section": "4"
+  },
+  {
+    "id": "G14",
+    "priority": "P2",
+    "finding": "Spatial conventions differ across consumers. Wind files store longitude centres; several regridders reconstruct longitudes from zero-edge index formulas. Native routing uses one mid-sheet spacing and equal-length diagonals, while true geographic metrics are available.",
+    "status": "method limitation / incomplete layer / interface; see narrative for distinctions",
+    "evidence": "TH-10; OA-11",
+    "next_step": "Standardize cell centres/bounds, planet radius, seam/pole treatment, vector basis and conservative remapping; test labelled features and rotated/polar fixtures. Do not quote an exact world displacement until every source/target convention is traced. Use actual area for the 100 km² depression threshold. See TH-10 and climate review.",
+    "report_section": "4"
+  },
+  {
+    "id": "G15",
+    "priority": "P2",
+    "finding": "Fine pixels inherit coarse climate. Native routing changes temperature with elevation but adds no native precipitation physics. Slope/aspect radiation, sheltered valleys, inversions and small windward/leeward gradients are unresolved.",
+    "status": "method limitation / incomplete layer / interface; see narrative for distinctions",
+    "evidence": "TH-09; ECO-04",
+    "next_step": "Terrain-conditioned downscaling with conserved parent-cell/catchment totals, physically bounded corrections and multiple plausible realizations. Export effective information scale separately from pixel spacing.",
+    "report_section": "4"
+  },
+  {
+    "id": "G16",
+    "priority": "P2",
+    "finding": "Channel/lake geometry and routing are insufficient for local water questions. Instantaneous within-phase downstream accumulation, universal outlet rules and constant lake area cannot yield event floods, reliable depths, velocities, inundation or navigation.",
+    "status": "method limitation / incomplete layer / interface; see narrative for distinctions",
+    "evidence": "TH-05/06/07/12/14",
+    "next_step": "Reach graph, actual geodesic lengths, roughness/cross-section classes, travel time/storage, physical bed and lake hypsometry where needed. Persist basin/lake/reach IDs and state. Keep cosmetic carving separate from hydraulic bed geometry. See TH-05–07/12/14.",
+    "report_section": "4"
+  },
+  {
+    "id": "G17",
+    "priority": "P2",
+    "finding": "Soil, groundwater and ice are simplified and partly unexported. A uniform soil bucket/recession and snow/steady glacier reservoir do not provide aquifers, water tables, permafrost, glacier motion or wetland hydroperiod.",
+    "status": "method limitation / incomplete layer / interface; see narrative for distinctions",
+    "evidence": "TH-08; ECO-02/03/07",
+    "next_step": "Export computed W/G/glacier states and partitioned flow first. Add substrate/soil classes, recharge/baseflow/spring links, sublimation and freeze–thaw/ice diagnostics as required. See TH-08 and ECO-02/03/07.",
+    "report_section": "4"
+  },
+  {
+    "id": "G18",
+    "priority": "P2",
+    "finding": "Physical geology, sediment and coastal processes are incomplete products. Terrain-generation erosion code exists, but current fluvial/coastal sediment budgets, substrate/permeability maps, complete marine detail stages C–G, and Titha's regional tier remain absent/incomplete.",
+    "status": "method limitation / incomplete layer / interface; see narrative for distinctions",
+    "evidence": "TH-12",
+    "next_step": "Map lithology/parent materials/deposit history and connected sediment pathways; link them to soils, groundwater, deltas, estuaries and aquatic substrates. Do not claim every erosion process is absent. Preserve authored hotspot/tectonic rulings.",
+    "report_section": "4"
+  },
+  {
+    "id": "G19",
+    "priority": "P2",
+    "finding": "Tides lack a spatial dynamical layer. Orbital/equilibrium estimates do not predict a harbour's range, phase, tidal stream, mixing or intertidal extent.",
+    "status": "method limitation / incomplete layer / interface; see narrative for distinctions",
+    "evidence": "AUDIT section 6; independent_arithmetic.json",
+    "next_step": "Planet-specific tidal frequencies/epoch, gridded or regional hydrodynamic response, coastal bathymetry and dissipation; export harmonics, tidal currents, datum and uncertainty. Section 6 details a bounded approach.",
+    "report_section": "4"
+  },
+  {
+    "id": "G20",
+    "priority": "P2",
+    "finding": "Weather and storm data are not implemented on the current world. Seasonal means do not determine daily extremes, storm sequences, return periods or interannual oscillations. Vertical humidity/stability/shear/front information is largely missing.",
+    "status": "method limitation / incomplete layer / interface; see narrative for distinctions",
+    "evidence": "OA-09/10",
+    "next_step": "First separate seasonal susceptibility maps from event-frequency claims. For histories, add a calibrated conditional weather generator or atmospheric model branch, spatial coherence and finer-time routing. Never label a warm-SST threshold a cyclone frequency. Section 7.",
+    "report_section": "4"
+  },
+  {
+    "id": "G21",
+    "priority": "P1 for ecology",
+    "finding": "Computed ecology has no clear data contract/owner. One instruction says L9 biomes, another L9 storms, another all L10+ is authored.",
+    "status": "method limitation / incomplete layer / interface; see narrative for distinctions",
+    "evidence": "ECO-01/04",
+    "next_step": "Define derived environmental suitability/productivity and authored organisms/history separately. Add terrestrial, freshwater, marine and transitional ecology sublayers. See ECO-01/04.",
+    "report_section": "4"
+  },
+  {
+    "id": "G22",
+    "priority": "P2",
+    "finding": "No functional substrate/soil/vegetation dataset. Köppen is a climate classifier, not a soil profile or ecosystem.",
+    "status": "method limitation / incomplete layer / interface; see narrative for distinctions",
+    "evidence": "ECO-02/04",
+    "next_step": "Parent material, soil depth/texture/capacity/nutrients, growing-season heat/water/light, vegetation functional traits and fractional cover; retain transition confidence. See ECO-02–04.",
+    "report_section": "4"
+  },
+  {
+    "id": "G23",
+    "priority": "P2",
+    "finding": "Aquatic ecosystems and resource budgets are absent. SST alone cannot establish reefs; runoff alone cannot establish oxygenated streams or permanent wetlands.",
+    "status": "method limitation / incomplete layer / interface; see narrative for distinctions",
+    "evidence": "ECO-06/07/08",
+    "next_step": "Freshwater temperature/residence/oxygen/sediment/connectivity; marine light/nutrients/mixing/substrate/oxygen/salinity; wetland inundation/saturation duration. See ECO-06–08.",
+    "report_section": "4"
+  },
+  {
+    "id": "G24",
+    "priority": "P2",
+    "finding": "Illiriac ecology lacks mapped energy/productivity constraints. Noon UV, photon conversion efficiency and metabolic contribution are different quantities.",
+    "status": "method limitation / incomplete layer / interface; see narrative for distinctions",
+    "evidence": "ECO-05",
+    "next_step": "Surface PAR/UV, cloud/shade/water attenuation and seasonal exposure; ordinary photosynthetic carbon budget plus separately accounted supplemental energy/storage. Keep authored non-Earth efficiencies explicit. See ECO-05.",
+    "report_section": "4"
+  },
+  {
+    "id": "G25",
+    "priority": "P2",
+    "finding": "No realized landscape/disturbance layer. Potential vegetation cannot decide fire/flood/storm succession, grazing or authored land use.",
+    "status": "method limitation / incomplete layer / interface; see narrative for distinctions",
+    "evidence": "ECO-09/10",
+    "next_step": "Disturbance susceptibility and recovery; separate potential natural ecosystems from story-date landscapes. Do not invent return periods without an event model. See ECO-09/10.",
+    "report_section": "4"
+  },
+  {
+    "id": "G26",
+    "priority": "P3",
+    "finding": "Species, ranges, food webs and evolutionary provinces need more authored inputs. Environmental suitability does not uniquely determine organisms or populations.",
+    "status": "method limitation / incomplete layer / interface; see narrative for distinctions",
+    "evidence": "ECO-12",
+    "next_step": "If included, define lineage pools, dispersal/history/traits, then resource-limited habitat and food-web scenarios. See ECO-12.",
+    "report_section": "4"
+  },
+  {
+    "id": "G27",
+    "priority": "P1 for release",
+    "finding": "Planetary configuration and prose pointers still conflict. The constants file retains older gravity, density, greenhouse, day/calendar and relief values; several canon/guideline headings and claims reflect old maps.",
+    "status": "method limitation / incomplete layer / interface; see narrative for distinctions",
+    "evidence": "current canon, constants and handoff comparison",
+    "next_step": "Publish one immutable machine-readable scenario, generate a short current reference from it, and propose an integrator canon reconciliation. Preserve historical text with explicit scope. The accepted bulk-density licence is not a newly discovered flaw.",
+    "report_section": "4"
+  },
+  {
+    "id": "G28",
+    "priority": "P2",
+    "finding": "The data are not yet a self-describing, queryable atlas. Several NPZs omit longitude/time coordinates, native IDs are generation-local, and uncertainty/effective scale are not a consistent contract.",
+    "status": "method limitation / incomplete layer / interface; see narrative for distinctions",
+    "evidence": "TH-14; OA-11/12; array_headers.json",
+    "next_step": "Add validated metadata and feature tables, consistent units/datum/calendar, lineage and coverage, plus point/route queries and exports. Existing NPZs can remain; migration alone does not fix scientific gaps. Section 8.",
+    "report_section": "4"
+  },
+  {
+    "id": "G29",
+    "priority": "P1 for energy claims",
+    "finding": "A complete energy ledger is missing. The coupled model adjusts its radiation intercept to hold a chosen global mean, and the 2D air field is offset to retain zonal means; the candidate's largest removed offset is about 4.99 °C. Surface latent/sensible heat, storage and imposed corrections are not one independently verified ledger.",
+    "status": "method limitation / incomplete layer / interface; see narrative for distinctions",
+    "evidence": "OA-08",
+    "next_step": "Preserve the target-constrained approach if desired, but export every calibration/pinning tendency and radiative/transport/storage term. Validate heat conservation and sensitivity. The thermal core also retains its earlier 1.05 greenhouse reference while later coupling uses 1.065; quantify that fixed-structure approximation. See OA-08.",
+    "report_section": "4"
+  }
+]

@@ -1,0 +1,476 @@
+"""L4 ocean — the v20 solver RE-POINTED at the new map, v4 (ADQ-36).
+
+NOT RUN. The author directed: "re point the chain, do not run yet, but note
+it in your audits." This file is the re-pointing; it refuses to execute
+without an explicit --run flag.
+
+REPAIRS THROUGH v4, each reproduced at source before being adopted:
+
+  * F01-ORIENT (v3, R57) - the island-rule TANGENT expression swapped the two
+    stress components, making the wind term identically zero for a purely
+    zonal wind. Proven in test_island_rule_v1.py and repaired here. The legacy
+    `l4_ocean_v20_islands.py` carries the same expression and is deliberately
+    LEFT UNTOUCHED as a frozen historical artifact (R57-2): its transports
+    (ACC 210 Sv, gyres 102/68/137) are NO LONGER A BENCHMARK.
+
+  * F01 - the island-rule loop iterated over LAND cells and evaluated the
+    drag coefficient there. Land depth clamps to H_MIN = 100 m, so
+    r = R_B/H was ~34x too large on every island boundary (reproduced:
+    29,382 shoreline faces, median land/wet ratio 33.88, max 55.25; the
+    audit measured 32.37 / 55.25). The v20 original walks the WET ring and
+    evaluates r there. v2 restores that, and with it the original's
+    tangential contour wind term using BOTH stress components rather than
+    a north/south taux rule.
+  * F02 (v4, R58) - the Minith face contract was written into the bed report
+    and then never read by the solver; v2 loaded it but still solved on the
+    raster. v4 APPLIES it: `cearoi_passages_v1` locates the passage on the
+    solver grid, measures the raster's own cross-section and rescales the
+    channel depths so the passage carries the CONTRACTED cross-section.
+    This matters more than it sounds. The raster's own answer for Minith is
+    18.5e6 m2 at 481x1024, 21.9e6 at 240x512 and 45.8e6 at 160x256 - a factor
+    of 2.5 across resolutions, and the correction even changes SIGN. Without
+    the contract, Minith's exchange depends on which grid you solve on.
+    Proven resolution-independent in test_passages_v1.py.
+  * F08 - the output key was `psi` on a new grid while `l4_thermocline_v20`
+    expects `psi_full` and defaults to `l4_ocean_v13.npz`. v2 writes BOTH
+    keys plus an explicit schema block (producer, version, grid, units,
+    source hashes) so a downstream default cannot silently pick up an old
+    file.
+
+Still open and NOT fixed here: F05 (the operator has no f/H topographic
+steering, so it cannot test the ridge's isobath mechanism), F08 (the
+versioned input graph is not built - inputs are pinned by path), D03 (the
+physics land mask is not fraction-aware) and D04 (the south cap is flat land
+at 500 m rather than native Polnaria).
+
+WHAT THIS IS. A port of `modeling/cearoi_model/scripts/l4_ocean_v20_islands.py`
+(2026-09-15, chain v20) onto the post-redraw world. The PHYSICS and the
+CONSTANTS are carried over unchanged — barotropic Stommel, Godfrey island
+rule, depth-dependent friction, direct sparse LU. Only the inputs and the
+frame change.
+
+WARNING - THE LEGACY BENCHMARK IS WITHDRAWN (R57-2). The prior chain's
+ACC 210 Sv and gyres 102/68/137 Sv may NOT be used to validate anything
+produced here. Two independent reasons: Polnaria is 4.33 M sq mi against the
+14.81 they were solved with, AND they were computed with the swapped-component
+island forcing this file repairs - so they were not right for the old map
+either. Landing near them confirms nothing.
+
+CARRIED OVER UNCHANGED
+    R_B = 4.3e-3, R_EDDY = 2.0e-7, R_CHAN = 0.0   friction
+    K_FD = 0.13, N_FD = 6.0                       form-drag weight law
+    H_MIN, H_MAX = 100, 12000 m                   depth clamp
+    MIN_ISLAND_CELLS = 40                         island significance floor
+    MR, MC = 656, 1312                            solve grid
+    gauge: pin the south-polar cap (the landmass nothing circulates around)
+
+WHAT CHANGED, AND WHY — the four adaptation decisions, declared
+
+ 1. LAND comes from `world_stitch_20260921_v1` instead of `g9_land_v11b`.
+    The old geography carried 162.23 M sq mi of land and a 14.81 M sq mi
+    Polnaria; the new one carries 155.13 and 4.33 (R44-5). This is the
+    change that invalidates the prior chain's RESULTS while leaving its
+    method sound.
+
+ 2. FRAME. The old solver assumed a full sphere (-90..+90). The new world
+    frame truncates at +/-84.375 (R6-2). Rather than shrink the solver's
+    frame - which would cut off the southern cap the ACC runs around - the
+    481x1024 field is EMBEDDED in a full-sphere grid:
+      * north of +84.375 -> OCEAN (R6-2: "poleward of +84.375 is ocean");
+      * south of -84.375 -> LAND, because Polnaria's off-grid polar third is
+        real land (3.31 M km^2, polnaria_world_20260919_v3).
+    Getting this backwards would either open a fake polar passage or seal
+    the ACC; it is stated here so it can be checked.
+
+ 3. BATHYMETRY comes from bed v7 (R56: F03 trench far field repaired, the
+    third deep moved to the Karas Guran subtropical margin, D13 longitude
+    seam closed, gate 10 signed off). H_m is the depth field, so the
+    depth-dependent friction r = R_B/H_m reads the new bed - shallow seas
+    get more drag, as they should.
+
+ 4. WINDS come from winds v3 (R58): a true 2-D VECTOR field on R51-2's 16
+    phases, with stress integrated as mean(rho*Cd*|U|*U) over the phases.
+    v1-v3 of this port consumed `taux_annual` from a ZONAL winds v1 built at
+    21 deg obliquity, with tauy set to zero. Three separate defects: the
+    obliquity (D01), the stress computed FROM the annual-mean wind rather
+    than averaged over phases (+28.8% high), and the total absence of
+    meridional stress. |tauy| is now 12.1% of |taux| and 12x stronger over
+    land than ocean - the monsoon a zonal field cannot carry.
+
+WHAT IS NOT PORTED YET. The rest of the chain - l4_thermocline_v20,
+l4_advect_relax_v20, sst_overturning_v20, sea_temperature_v20, q_ocean_v20,
+ebm_2d_v20 - is the heat budget proper. Each needs the same treatment. This
+file is the first and the one everything else hangs off.
+"""
+import argparse
+import hashlib
+import json
+import sys
+import time
+from datetime import date
+from pathlib import Path
+
+import numpy as np
+import scipy.sparse as sp
+from PIL import Image
+from scipy import ndimage
+from scipy.sparse.linalg import spsolve
+
+PROJECT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import cearoi_metric_v1 as M
+import cearoi_passages_v1 as PASSAGES
+import cearoi_climate_loader_v1 as CL
+
+RF = PROJECT / "v3_new_world/modeling/intermediates/rf1"
+BED = RF / "bathymetry_20260922_v7/bathymetry_v7.npz"   # F03+F10+D13, gate 10 signed (R56)
+WINDS = RF / "l5_winds_20260922_v3/l5_winds_v3.npz"     # D01 + F09: 2-D, 16-phase
+POLN = RF / "polnaria_world_20260919_v3/report.json"
+GEN = RF / "l4_ocean_repointed_20260922_v4"
+FACE = RF / "bathymetry_20260921_v5/report.json"
+
+# ---- carried over from l4_ocean_v20_islands.py, unchanged ----
+R_M = M.RADIUS_KM * 1000.0
+OMEGA = 2 * np.pi / (28 * 3600)
+RHO_W = 1027.0
+R_B = 4.3e-3
+R_EDDY = 2.0e-7
+R_CHAN = 0.0
+H_MIN, H_MAX = 100.0, 12000.0
+K_FD, N_FD = 0.13, 6.0
+MR, MC = 656, 1312
+MIN_ISLAND_CELLS = 40
+COS_SAFE = 5e-3
+SV = 1.0e6
+
+
+def sha256(p):
+    return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+
+
+def down(a, r=MR, c=MC, how=Image.BOX):
+    return np.asarray(Image.fromarray(np.asarray(a, np.float32),
+                                      mode="F").resize((c, r), how), np.float64)
+
+
+def to_full_sphere(field, fill_north, fill_south):
+    """Embed a +/-WORLD_LAT_MAX field in a -90..+90 frame (adaptation 2)."""
+    h, w = field.shape
+    span = 2 * M.WORLD_LAT_MAX
+    rows_per_deg = h / span
+    n_cap = int(round((90.0 - M.WORLD_LAT_MAX) * rows_per_deg))
+    north = np.full((n_cap, w), fill_north, field.dtype)
+    south = np.full((n_cap, w), fill_south, field.dtype)
+    return np.vstack([north, field, south])
+
+
+def main(run):
+    if not run:
+        print(__doc__.strip().split("\n\n")[0])
+        print("\nRE-POINTED, NOT RUN (ADQ-36). Inputs resolved below; pass "
+              "--run to execute.\n")
+        for nm, p in (("bed", BED), ("L5 winds", WINDS),
+                      ("polar handoff", POLN)):
+            print(f"  {nm:16s} {'OK ' if p.exists() else 'MISSING '}{p.name}")
+        print(f"\n  solve grid      {MR}x{MC}")
+        print(f"  friction        r = R_B/H + R_EDDY + R_CHAN*w_fd  "
+              f"(R_B={R_B}, R_EDDY={R_EDDY}, R_CHAN={R_CHAN})")
+        print(f"  island floor    {MIN_ISLAND_CELLS} cells")
+        print(f"  gauge           south-polar cap")
+        print("\n  REPAIRS THROUGH v4 (each reproduced at source):")
+        print("    F01  island drag on the WET ring (was ~34x too large)")
+        print("    F01-ORIENT (R57) the island-rule TANGENT expression had the "
+              "two stress\n         components SWAPPED, making the wind term "
+              "IDENTICALLY ZERO for a purely\n         zonal wind. Proven in "
+              "test_island_rule_v1.py; repaired here.")
+        print("    F02  (R58) passage contracts APPLIED to H_m, not merely "
+              "loaded.\n         Proven resolution-independent in "
+              "test_passages_v1.py.")
+        print("    F03/F10/D13 (R56) bed v7: trench far field fixed, third deep "
+              "moved to\n         the Karas Guran subtropical margin, longitude "
+              "seam closed.")
+        print("    F09/D01 (R58) winds v3: 2-D vector stress, 16 R51-2 phases, "
+              "integrated\n         as mean(rho*Cd*|U|*U). Was taux_annual from "
+              "a ZONAL winds v1 at 21 deg\n         obliquity, +28.8% high, "
+              "with tauy = 0.")
+        print("    F08  writes psi AND psi_full + an explicit schema")
+        print("\n  STILL OPEN, stated not hidden:")
+        print("    F05  no f/H topographic steering - cannot test the "
+              "ridge's isobath mechanism")
+        print("    F08  the versioned input graph is not built; inputs are "
+              "pinned by path here")
+        print("    D03  physics land mask is not fraction-aware "
+              "(31.5% vs the accepted 28.9%)")
+        print("    D04  the south cap is flat land at 500 m, not native "
+              "Polnaria")
+        print("\n  THE LEGACY BENCHMARK IS WITHDRAWN (R57-2). ACC 210 Sv and "
+              "gyres 102/68/137\n  may NOT be used to validate anything here. "
+              "Two independent reasons: Polnaria\n  is 4.33 M sq mi against the "
+              "14.81 they were solved with, AND they were built\n  with the "
+              "swapped-component island forcing above - so they were not right "
+              "for\n  the old map either. Landing near them confirms nothing.")
+        return
+
+    if GEN.exists():
+        raise SystemExit("REFUSED (S7-06 guard): generation exists")
+    t0 = time.time()
+    GEN.mkdir(parents=True)
+
+    # ---- F08: every input comes through the no-default loader ------------
+    # Paths are NOT read directly any more. The loader verifies each input
+    # against the climate-stage freeze and REFUSES a stale, missing,
+    # schema-mismatched or insufficiently-signed input rather than falling
+    # back - which is the failure F08 found throughout the legacy chain
+    # (`SRC = os.environ.get("L4SRC", "l4_ocean_v13.npz")`).
+    b, bed_meta = CL.load("bed", purpose="solve",
+                          expect_keys=["z_bed", "land"])
+    print(f"  F08 bed    {bed_meta['version']} [{bed_meta['status']}] "
+          f"{bed_meta['sha256'][:12]}")
+    land_w, zbed_w = b["land"], b["z_bed"].astype(np.float64)
+    # adaptation 2: north cap ocean (R6-2), south cap land (Polnaria off-grid)
+    land_f = to_full_sphere(land_w.astype(np.float32), 0.0, 1.0)
+    bath_f = to_full_sphere(zbed_w, -4000.0, 500.0)
+
+    land = down(land_f) > 0.5
+    H_m = np.clip(-down(bath_f), H_MIN, H_MAX)
+    ocean = ~land
+
+    # ---- F02: APPLY the passage contracts (not merely load them) ---------
+    # R42-1's rule is "L4 consumes THIS, not the raster cells at this
+    # location", and until now the port loaded the contract and then solved on
+    # the raster anyway. The raster is not a usable stand-in: measured on bed
+    # v7, its own Minith cross-section reads 18.5e6 m2 at 481x1024, 21.9e6 at
+    # 240x512 and 45.8e6 at 160x256 -- a factor of 2.5 across resolutions, and
+    # the correction even changes SIGN (x1.62 at the finest grid, x0.66 at the
+    # coarsest). Without the contract the answer for Minith depends on which
+    # grid you happen to solve on.
+    LAT_SOLVE = np.linspace(90 - 90 / MR, -90 + 90 / MR, MR)
+    LON_SOLVE = np.arange(MC) * 360.0 / MC
+    ns_km_solve = (180.0 / MR) * M.KM_PER_DEG
+    ew_km_solve = (360.0 / MC) * M.KM_PER_DEG * np.cos(np.radians(LAT_SOLVE))
+    passage_log = []
+    for _c in PASSAGES.load_contracts(FACE):
+        _loc = PASSAGES.locate(_c, LAT_SOLVE, LON_SOLVE, land, H_m,
+                               ns_km_solve, ew_km_solve)
+        H_m, _scale = PASSAGES.apply_to_depth(_c, _loc, H_m)
+        H_m = np.clip(H_m, H_MIN, H_MAX)
+        _eff = PASSAGES.effective_area(_loc, H_m, ns_km_solve, ew_km_solve)
+        passage_log.append(dict(
+            id=_c["id"], orientation=_loc["orientation"],
+            cells=len(_loc["cells"]),
+            raster_width_km=round(_loc["raster_width_km"], 1),
+            contract_width_km=_c["passable_width_km"],
+            raster_area_m2=round(_loc["raster_area_m2"]),
+            contract_area_m2=round(_loc["contract_area_m2"]),
+            scale_applied=round(_scale, 4),
+            effective_area_after_clip_m2=round(_eff),
+        ))
+        print(f"  F02 {_c['id']}: raster {_loc['raster_width_km']:.0f} km / "
+              f"{_loc['raster_area_m2']:,.0f} m2  ->  contract "
+              f"{_loc['contract_area_m2']:,.0f} m2  (x{_scale:.3f})")
+    print(f"passage contracts APPLIED: {[p['id'] for p in passage_log]}")
+    face_contracts = json.loads(FACE.read_text(encoding="utf-8")).get(
+        "face_contracts", [])
+    print(f"face contracts loaded: {[f['id'] for f in face_contracts]} "
+          f"(APPLIED to H_m above - F02 closed)")
+
+    # D01 + F09 (v4): a true 2-D, 16-phase, PHASE-INTEGRATED stress field.
+    # v3 and earlier consumed `taux_annual` from a ZONAL l5 field and set
+    # tauy = 0. Three separate problems, all now closed:
+    #   * it was winds v1, built at 21 deg obliquity (D01);
+    #   * `taux_annual` is the stress computed FROM the annual-mean wind,
+    #     which ran +28.8% high against the mean of per-phase stresses (F09);
+    #   * tauy = 0 removed land-sea contrast and any monsoon entirely, and
+    #     under the pre-R57 island expression it also made the island-rule
+    #     right-hand side identically zero.
+    # winds v3 supplies taux/tauy already integrated as mean(rho*Cd*|U|*U)
+    # over the 16 R51-2 phases, on the world grid, so only a regrid is needed.
+    w, wind_meta = CL.load("winds", purpose="solve",
+                           expect_keys=["taux", "tauy", "curl", "lat"])
+    print(f"  F08 winds  {wind_meta['version']} [{wind_meta['status']}] "
+          f"{wind_meta['sha256'][:12]}  "
+          f"{wind_meta['phase_times']['n_phases']} phases")
+    lat_w = w["lat"]
+    LATm = np.linspace(90 - 90 / MR, -90 + 90 / MR, MR)
+
+    def regrid(field2d):
+        """world (H,W) -> solver (MR,MC): interpolate in latitude, then in
+        longitude. The wind grid is the stitched world frame, truncated at
+        +/-84.375 deg, so poleward rows take the edge value."""
+        Hs, Ws = field2d.shape
+        src_lon = np.arange(Ws) * 360.0 / Ws
+        dst_lon = np.arange(MC) * 360.0 / MC
+        inlon = np.empty((Hs, MC))
+        for r in range(Hs):
+            inlon[r] = np.interp(dst_lon, src_lon, field2d[r], period=360.0)
+        out = np.empty((MR, MC))
+        for c in range(MC):
+            out[:, c] = np.interp(LATm, lat_w[::-1], inlon[::-1, c])
+        return out
+
+    taux = regrid(w["taux"])
+    tauy = regrid(w["tauy"])
+    curl = regrid(w["curl"])
+
+    phi = np.radians(LATm)
+    cosp = np.cos(phi)
+    DLAM = np.radians(360.0 / MC)
+    DPHI = np.radians(180.0 / MR)
+    beta = 2 * OMEGA * cosp / R_M
+    usable = ocean & (np.abs(cosp) > COS_SAFE)[:, None]
+    dy = R_M * DPHI
+
+    lab, n = ndimage.label(land, structure=np.ones((3, 3)))
+    for i in range(MR):
+        a, bb = lab[i, 0], lab[i, -1]
+        if a and bb and a != bb:
+            lab[lab == bb] = a
+    ids, counts = np.unique(lab[lab > 0], return_counts=True)
+    big = ids[counts >= MIN_ISLAND_CELLS]
+    cent = {k: LATm[np.where(lab == k)[0]].mean() for k in big}
+    GAUGE = min(cent, key=lambda k: cent[k])
+    islands = [k for k in big if k != GAUGE]
+    isl_index = {k: i for i, k in enumerate(islands)}
+    print(f"{len(ids)} land components, {len(big)} significant; gauge = "
+          f"component {GAUGE} at lat {cent[GAUGE]:.1f}; {len(islands)} "
+          f"island constants")
+
+    land_frac = land.mean(axis=1)
+    w_fd = 1.0 / (1.0 + (land_frac / K_FD) ** N_FD)
+    r_field = R_B / H_m + R_EDDY + R_CHAN * w_fd[:, None]
+
+    idx = -np.ones((MR, MC), np.int64)
+    n_oc = int(usable.sum())
+    idx[usable] = np.arange(n_oc)
+    N = n_oc + len(islands)
+    print(f"unknowns: {n_oc:,} ocean cells + {len(islands)} island constants")
+
+    rows, cols, vals = [], [], []
+    rhs = np.zeros(N)
+
+    def add(r, c, v):
+        rows.append(r); cols.append(c); vals.append(v)
+
+    for i in range(MR):
+        dx = R_M * cosp[i] * DLAM
+        if abs(cosp[i]) <= COS_SAFE:
+            continue
+        for j in range(MC):
+            if not usable[i, j]:
+                continue
+            k = idx[i, j]
+            r_ij = r_field[i, j]
+            diag = 0.0
+            for (ii, jj, coef) in ((i, (j - 1) % MC, r_ij / dx ** 2),
+                                   (i, (j + 1) % MC, r_ij / dx ** 2),
+                                   (i - 1, j, r_ij / dy ** 2),
+                                   (i + 1, j, r_ij / dy ** 2)):
+                if ii < 0 or ii >= MR:
+                    continue
+                diag -= coef
+                if usable[ii, jj]:
+                    add(k, idx[ii, jj], coef)
+                elif lab[ii, jj] in isl_index:
+                    add(k, n_oc + isl_index[lab[ii, jj]], coef)
+            add(k, k, diag)
+            for (jj, coef) in (((j + 1) % MC, beta[i] / (2 * dx)),
+                               ((j - 1) % MC, -beta[i] / (2 * dx))):
+                if usable[i, jj]:
+                    add(k, idx[i, jj], coef)
+                elif lab[i, jj] in isl_index:
+                    add(k, n_oc + isl_index[lab[i, jj]], coef)
+            rhs[k] = curl[i, j] / RHO_W
+
+    # F01 REPAIR: walk the WET ring around each island and evaluate the drag
+    # coefficient on the wet cell, as l4_ocean_v20_islands.py does. Iterating
+    # land cells put r = R_B/H_MIN on every boundary - ~34x too much drag.
+    bnd = usable & ndimage.binary_dilation(land, np.ones((3, 3)))
+    for kk in islands:
+        req = n_oc + isl_index[kk]
+        ring = bnd & ndimage.binary_dilation(lab == kk, np.ones((3, 3)))
+        wind = 0.0
+        rr, cc = np.where(ring)
+        for (i, j) in zip(rr, cc):
+            if not usable[i, j]:
+                continue
+            dxm = R_M * DLAM * max(cosp[i], COS_SAFE)
+            for (di, dj, dl, dn) in ((0, 1, dy, dxm), (0, -1, dy, dxm),
+                                     (1, 0, dxm, dy), (-1, 0, dxm, dy)):
+                i2, j2 = i + di, (j + dj) % MC
+                if not (0 <= i2 < MR) or lab[i2, j2] != kk:
+                    continue
+                c = r_field[i, j] * dl / dn          # WET-side coefficient
+                add(req, idx[i, j], c)
+                add(req, req, -c)
+                # F01-ORIENT REPAIR (R57). The v20 form used here until now
+                # was  taux*(-dj)*dl + tauy*(-di)*dl  -- which SWAPS the two
+                # components. (di, dj) points from the wet cell INTO the
+                # island, so the outward normal is n = (-dj, +di) in (x, y);
+                # the LHS above assembles d(psi)/dn with that same outward
+                # normal, so the tangent is t = z x n = (-di, -dj) and
+                # tau . t = -(taux*di + tauy*dj).
+                #
+                # The swap made this term IDENTICALLY ZERO for any purely
+                # zonal wind that depends only on latitude -- which is exactly
+                # the L5 field this port is fed. Proven in
+                # test_island_rule_v1.py fixture 2 (analytic 2.680036e+05,
+                # old form 0.000000e+00, corrected form exact) and the sign
+                # pinned in fixture 7.
+                wind += -(taux[i, j] * di + tauy[i, j] * dj) * dl / RHO_W
+        rhs[req] = wind
+
+    A = sp.csr_matrix(sp.coo_matrix((vals, (rows, cols)), shape=(N, N)))
+    print(f"assembled in {time.time()-t0:.0f}s; solving ...", flush=True)
+    v = spsolve(A.tocsc(), rhs)
+    psi = np.zeros((MR, MC))
+    psi[usable] = v[:n_oc]
+    for kk in islands:
+        psi[lab == kk] = v[n_oc + isl_index[kk]]
+
+    south_psi = v[n_oc + isl_index[min(islands, key=lambda k: cent[k])]] \
+        if islands else 0.0
+    out = {"producer": "c1_l4_ocean_repointed_v4.py", "date": str(date.today()),
+           "ported_from": "modeling/cearoi_model/scripts/l4_ocean_v20_islands.py",
+           "grid": [MR, MC], "n_islands": len(islands),
+           "constants": {"R_B": R_B, "R_EDDY": R_EDDY, "R_CHAN": R_CHAN,
+                         "K_FD": K_FD, "N_FD": N_FD},
+           "adaptations": ["land/bed from the new map", "full-sphere embed",
+                           "bed v5 depths", "zonal wind broadcast (DEBT)"],
+           "prior_chain_benchmark_OLD_map": {"ACC": 210, "gyres": [102, 68, 137]},
+           "psi_range_Sv": [round(float(psi[usable].min() / SV), 1),
+                            round(float(psi[usable].max() / SV), 1)],
+           "face_contracts_loaded": [f["id"] for f in face_contracts],
+           "face_contracts_applied": True,          # F02 closed
+           "input_graph": CL.provenance(),          # F08 closed
+           "passages_applied": passage_log,
+           "schema": {"psi": "m3/s, barotropic transport streamfunction",
+                      "psi_full": "alias of psi for l4_thermocline_v20",
+                      "grid": f"{MR}x{MC} full sphere -90..+90",
+                      "units": "SI", "producer_version": 2},
+           "audit_repairs": ["F01 wet-ring island drag + contour stress",
+                             "F02 face contracts loaded (not applied)",
+                             "F08 dual key + schema"],
+           "known_open": ["F05 no f/H topographic steering",
+                          "F09 prescribed zonal wind",
+                          "F10 bed v5 predates the R47 trench candidate"],
+           "provenance": {"bed": sha256(BED), "winds": sha256(WINDS),
+                          "face_report": sha256(FACE)}}
+    # F08: write BOTH key names - l4_thermocline_v20 reads `psi_full` and
+    # defaults to l4_ocean_v13.npz, so a single new-name key would let a
+    # stale file be picked up silently.
+    np.savez_compressed(GEN / "psi_annual.npz",
+                        psi=psi.astype(np.float32),
+                        psi_full=psi.astype(np.float32),
+                        land=land, H_m=H_m.astype(np.float32), lat=LATm)
+    (GEN / "report.json").write_text(json.dumps(out, indent=1,
+                                                ensure_ascii=False),
+                                     encoding="utf-8")
+    print(f"psi {psi[usable].min()/SV:+.0f}..{psi[usable].max()/SV:+.0f} Sv "
+          f"in {time.time()-t0:.0f}s -> {GEN.name}")
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--run", action="store_true",
+                    help="actually solve (ADQ-36 held this back)")
+    main(ap.parse_args().run)

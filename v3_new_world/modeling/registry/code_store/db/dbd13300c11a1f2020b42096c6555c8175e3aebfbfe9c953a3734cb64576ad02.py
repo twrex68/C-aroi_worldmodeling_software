@@ -1,0 +1,465 @@
+#!/usr/bin/env python3
+"""
+l3_mountain_lem_v9.py -- v8 with the isotropic tiles resampled to the FINER axis (maximum native detail, R93-4;
+--iso-mode coarse = v8) and --family-carve CODE:ACC:DMULT[:KMULT] overrides (the fjord calibration, R93-1).
+
+l3_mountain_lem_v8.py -- v7 with lone identity enforced: secondary tops within 1 m of a lone's summit and > 5 km
+from it are lowered to summit - 1 m (a twin-peaked Ela Tarem lone broke the one-summit gate).
+
+l3_mountain_lem_v7.py -- v6 with the domain floor capped at the ceiling (a Riftlands hill at record -176 m was lifted to
++1 m above its -76 m cap on the LP sheet run, the one ceiling-gate failure of mountain_lem_20260925_v1_lp).
+
+l3_mountain_lem_v6.py -- Stage D on the FULL SHEET (ADQ-98 GO; the author 2026-09-25: "build full sheet, include plains
+uplifts, cliffs, carving, and all"). v5's physics (engine v6, per-type carving fields, balance stop, per-range linear
+rescale to the envelope with the [0.2, 5] clip, ceilings, gates), with:
+
+ 1. THE LEM DOMAIN = the uplifted mountain-stage cells: range, lone, hill and the R91 margin classes (4, 5, 6, 11),
+    unprotected, u > 0. Every other cell (plains, valleys, pass corridors, the Riftlands, cliffs, water) is HELD at its
+    record height as the mountains' base level: the plains are Stage F's (ADQ-70/71: re-detailed from v13 with soft
+    conservation), and the v5 sweep windows' free erosion of plains (60 Myr of stream power with no uplift) is not a
+    plains model;
+ 2. GROUP TILING (exact under 1): the domain is split into groups, 8-connected after a GROUP_PX dilation, so distinct
+    groups are > 2 GROUP_PX apart with only held ground between them and drain independently. A group whose bbox
+    exceeds SMALL_PX runs in its own tile (bbox + BUFFER_PX of held ground; the tile border drains); smaller groups are
+    bucketed per BUCKET_PX cell. Other groups' cells inside a tile are held; only the tile's own cells are written back.
+    Each tile stops at ITS OWN balance (crest p99 growth < 0.1% per step over 10 steps; >= 20 steps). Tiles checkpoint
+    to --work and a rerun resumes (the host is unstable: memory note host-tooling-pitfalls);
+ 3. the R91 margins (class 11) take the rescale factor of their nearest range component, about their own start; each
+    HILL component (R19: variance on the local mean) is rescaled so its p99 meets its record p99, then the hill cap;
+ 4. gates and metrics on the full sheet as v5, plus the tile ledger;
+ 5. ISOTROPIC TILES: the native cell is up to ~2.4:1 at high latitude (LP north 0.93 x 2.25 km) and the channel network
+    combs E-W on it; each tile whose aspect is >= ISO_MIN runs on a grid resampled E-W to its N-S cell length (the
+    physical resolution is the coarser axis anyway) and returns by linear interpolation along x.
+
+    python l3_mountain_lem_v6.py --slug lp --field <Stage C v6 dir> --out <new dir> [--work <dir>]
+        --kalp 1.25e-3 --u0 6e-4 --D 0.3 --acc-scale 1.0 --dt 1e5 --max-steps 600 [--window Y0 X0 H W] [--tag name]
+Outputs <slug>_lem.npy (full sheet), <slug>_lem_domain.npy (bool), report.json (+ tiles), plate PNG.
+"""
+import argparse
+import json
+import time
+from datetime import date
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw
+from scipy import ndimage
+
+import c1_dem_anchors_v1 as DA
+import cearoi_erosion_v6 as E5
+import cearoi_f5_metrics_v1 as F5
+import cearoi_metric_v1 as M
+import cearoi_native_geom_v1 as G
+
+PROJECT = Path(__file__).resolve().parents[3]
+RF = PROJECT / "v3_new_world/modeling/intermediates/rf1"
+ANCH = RF / "dem_anchors_20260924_v1/anchors.json"
+FAM_ANCHOR = {1: "alps", 8: "norway_fjords", 10: "himalaya_front", 11: "andes_central", 2: "appalachian_vr",
+              3: "allegheny_plateau", 16: "basin_and_range", 4: "ethiopian_rift", 5: "colorado_plateau", 9: "maine_coast"}
+BANDS = ((2, 6), (6, 15), (15, 40))
+DOMAIN_CLS = (4, 5, 6, 11)
+GROUP_PX = 4
+BUFFER_PX = 24
+SMALL_PX = 192
+BUCKET_PX = 512
+ISO_MIN = 1.25            # tiles whose cell aspect (N-S / E-W) is >= this run on an isotropic E-W-resampled grid
+SUMMIT_BAND_M, SUMMIT_SEP_KM = 1.0, 5.0   # v8: lone identity
+HILL_CLIP = (0.002, 5.0)   # hills: the free relief runs 5-20x the authored hill relief (scratch test); linear, exact for n = 1
+
+
+def hs_fixed(z, step_km, exag=1.0):
+    gy, gx = np.gradient(z.astype(np.float64), step_km * 1000.0 / exag)
+    a, h = np.radians(315.0), np.radians(45.0)
+    s = (np.sin(h) + np.cos(h) * (gx * np.cos(a) - gy * np.sin(a))) / np.sqrt(1 + gx ** 2 + gy ** 2)
+    return (np.clip(s, 0, 1) * 255).astype(np.uint8)
+
+
+def make_tiles(dom, H, W):
+    """Groups -> tiles. Returns (lab, tile_of_group, tiles[list of dict(bbox, groups)])."""
+    near = ndimage.distance_transform_edt(~dom) <= GROUP_PX
+    lab, n = ndimage.label(near, np.ones((3, 3), bool))
+    lab = np.where(dom, lab, 0).astype(np.int32)
+    objs = ndimage.find_objects(lab)
+    tiles, buckets = [], {}
+    tile_of_group = np.full(n + 1, -1, np.int32)
+    for g, sl in enumerate(objs, 1):
+        if sl is None:
+            continue
+        y0, y1, x0, x1 = sl[0].start, sl[0].stop, sl[1].start, sl[1].stop
+        if (y1 - y0) > SMALL_PX or (x1 - x0) > SMALL_PX:
+            tiles.append(dict(bbox=[y0, y1, x0, x1], groups=[g]))
+        else:
+            key = ((y0 + y1) // 2 // BUCKET_PX, (x0 + x1) // 2 // BUCKET_PX)
+            b = buckets.setdefault(key, dict(bbox=[y0, y1, x0, x1], groups=[]))
+            b["groups"].append(g)
+            b["bbox"] = [min(b["bbox"][0], y0), max(b["bbox"][1], y1), min(b["bbox"][2], x0), max(b["bbox"][3], x1)]
+    tiles += [buckets[k] for k in sorted(buckets)]
+    for t, tl in enumerate(tiles):
+        y0, y1, x0, x1 = tl["bbox"]
+        tl["bbox"] = [max(0, y0 - BUFFER_PX), min(H, y1 + BUFFER_PX), max(0, x0 - BUFFER_PX), min(W, x1 + BUFFER_PX)]
+        tile_of_group[tl["groups"]] = t
+    return lab, tile_of_group, tiles
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--slug", default="lp")
+    ap.add_argument("--field", required=True)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--work", default=None)
+    ap.add_argument("--window", nargs=4, type=int, default=None)
+    ap.add_argument("--kalp", type=float, default=1.25e-3)
+    ap.add_argument("--u0", type=float, default=6e-4)
+    ap.add_argument("--acc-scale", type=float, default=1.0)
+    ap.add_argument("--D", type=float, default=0.3)
+    ap.add_argument("--dt", type=float, default=1e5)
+    ap.add_argument("--max-steps", type=int, default=600)
+    ap.add_argument("--tag", default="")
+    ap.add_argument("--iso-mode", choices=("fine", "coarse"), default="fine")
+    ap.add_argument("--family-carve", nargs="*", default=[], help="CODE:ACC:DMULT[:KMULT]")
+    a = ap.parse_args()
+    slug, out = a.slug, Path(a.out)
+    if out.exists():
+        raise SystemExit(f"REFUSED: {out} exists")
+    work = Path(a.work) if a.work else out.parent / f"_work_{out.name}"
+    work.mkdir(parents=True, exist_ok=True)
+    t0 = time.perf_counter()
+    F = np.load(Path(a.field) / f"{slug}_uplift_field.npz")
+    Hf, Wf = F["u_shape"].shape
+    if a.window:
+        y0w, x0w, h, w = a.window
+        y1w, x1w = min(Hf, y0w + h), min(Wf, x0w + w)
+    else:
+        y0w, x0w, y1w, x1w = 0, 0, Hf, Wf
+    sw = (slice(y0w, y1w), slice(x0w, x1w))
+    u = F["u_shape"][sw]; km = F["k_mult"][sw]
+    zs = F["z_start"][sw].astype(np.float32); ceil = F["ceiling"][sw].astype(np.float64)
+    fam = F["family"][sw]; prot = F["protect"][sw].copy(); outl = F["outlets"][sw].copy()
+    accf = F["acc_crit_km2"][sw]; dmf = F["d_mult"][sw]
+    H, W = u.shape
+    if a.window:
+        outl[0, :] = outl[-1, :] = outl[:, 0] = outl[:, -1] = True
+    table = json.loads((Path(a.field) / f"{slug}_uplift_table.json").read_text(encoding="utf-8"))
+    part = table["inputs"]["partition"]
+    P = np.load(RF / part / f"{slug}_partition.npz")
+    cls = P["cls"][sw]
+    z_rec = np.load(RF / part / f"{slug}_elev_feathered.npy")[sw].astype(np.float32)
+    nt = G.NativeTransform.from_json(RF / f"c1/refit_drymatched_20260918/{slug}/candidate_transform.json")
+    c0, cy, cx = nt.lat_affine()
+    WH, WW = nt.world_shape
+    J = nt.jacobian()
+    dlat_km, dlon_km = (2 * M.WORLD_LAT_MAX / WH) * M.KM_PER_DEG, (360.0 / WW) * M.KM_PER_DEG
+    step = float(np.mean(nt.mean_step_km()))
+    extra = F["lem_extra"][sw] if "lem_extra" in F.files else np.zeros_like(prot)   # Stage C v6: enclosed plain holes (R91)
+    dom = ~prot & (u > 0) & (np.isin(cls, DOMAIN_CLS) | extra)
+    fam_over = []
+    if a.family_carve:
+        accf = accf.astype(np.float32).copy(); dmf = dmf.astype(np.float32).copy(); km = km.astype(np.float32).copy()
+        for spec in a.family_carve:
+            parts = [float(v) for v in spec.split(':')]
+            code_, acc_, dm_ = int(parts[0]), parts[1], parts[2]
+            kmul_ = parts[3] if len(parts) > 3 else 1.0
+            sel_ = dom & (fam == code_) & np.isin(cls, (4, 5))
+            accf[sel_] = acc_; dmf[sel_] = dm_; km[sel_] = km[sel_] * kmul_
+            fam_over.append(dict(family=code_, acc_crit_km2=acc_, d_mult=dm_, k_scale=kmul_, px=int(sel_.sum())))
+        print('family-carve overrides:', fam_over, flush=True)
+    lab, tog, tiles = make_tiles(dom, H, W)
+    print(f"domain {int(dom.sum())} px ({dom.mean():.3f} of the sheet) in {int(lab.max())} groups -> {len(tiles)} tiles; "
+          f"tile px total {sum((t['bbox'][1] - t['bbox'][0]) * (t['bbox'][3] - t['bbox'][2]) for t in tiles)}", flush=True)
+    z = zs.copy()
+    ledger = []
+    sig = f"{Path(a.field).resolve()}|{a.kalp}|{a.u0}|{a.D}|{a.acc_scale}|{a.dt}|{a.max_steps}|{ISO_MIN}|{y0w},{x0w}|{a.iso_mode}|{sorted(a.family_carve)}"
+    for ti, tl in enumerate(tiles):
+        y0, y1, x0, x1 = tl["bbox"]
+        sl = (slice(y0, y1), slice(x0, x1))
+        own = tog[lab[sl]] == ti
+        own &= lab[sl] > 0
+        ck = work / f"tile_{ti:04d}.npz"
+        if ck.exists():
+            d_ = np.load(ck)
+            if tuple(d_["bbox"]) == (y0, y1, x0, x1) and json.loads(str(d_["meta"])).get("sig", sig) == sig:
+                z[sl][own] = d_["z"][own]
+                ledger.append(json.loads(str(d_["meta"])))
+                continue
+        ts = time.perf_counter()
+        lat = c0 + np.add.outer(cy * np.arange(y0 + y0w, y1 + y0w, dtype=np.float64), cx * np.arange(x0 + x0w, x1 + x0w, dtype=np.float64))
+        geom = E5.geom_from_affine(J, dlat_km, dlon_km, lat)
+        pt = ~own
+        ot = outl[sl].copy(); ot[0, :] = ot[-1, :] = ot[:, 0] = ot[:, -1] = True
+        ot &= ~own | np.isin(cls[sl], (0, 1, 2))
+        if not ot.any():
+            ot[0, 0] = True
+        hist = []
+
+        def stop(s, zz, rec, hist=hist):
+            hist.append(rec.get("crest_p99_m", 0.0))
+            if s < 20:
+                return False
+            g = (hist[-1] - hist[-11]) / max(abs(hist[-11]), 1.0) / 10.0
+            return g < 1e-3
+        # ISOTROPIC GRID: the native cell is up to ~2.4:1 (E-W finer at high latitude), which combs the channel network
+        # E-W (scratch probes 4/5). The tile runs on a grid resampled E-W to the tile's N-S cell length, then returns
+        # to the native grid by linear interpolation along x (only the tile's own cells are written back).
+        len_y = float(np.median(np.hypot(geom["gyy"], geom["gxy"]))); len_x = float(np.median(np.hypot(geom["gyx"], geom["gxx"])))
+        fiso = len_y / max(len_x, 1e-9)
+        Ht, Wt = own.shape
+        if fiso >= ISO_MIN and Ht >= 16 and a.iso_mode == 'fine':
+            # v9 FINE: upsample N-S to the E-W cell length; run isotropic; Gaussian-prefiltered area average back
+            Hc = max(8, int(round(Ht * fiso))); fy = Hc / Ht
+            yc_n = (np.arange(Hc) + 0.5) / fy - 0.5                       # native row of each fine row
+            r0 = np.clip(np.floor(yc_n).astype(int), 0, Ht - 1); r1 = np.clip(r0 + 1, 0, Ht - 1); wr = np.clip(yc_n - r0, 0, 1)[:, None]
+            rnn = np.clip(np.rint(yc_n).astype(int), 0, Ht - 1)
+
+            def up(arr):
+                b = np.asarray(arr, np.float64)
+                return b[r0] * (1 - wr) + b[r1] * wr
+            own_c = own[rnn]
+            ot_c = ot[rnn].copy(); ot_c[0, :] = ot_c[-1, :] = ot_c[:, 0] = ot_c[:, -1] = True
+            ot_c &= ~own_c | np.isin(cls[sl][rnn], (0, 1, 2))
+            zs_c = np.where(own_c, up(zs[sl]), zs[sl][rnn]).astype(np.float32)
+            lat_c = c0 + np.add.outer(cy * (yc_n + y0 + y0w), cx * np.arange(x0 + x0w, x1 + x0w, dtype=np.float64))
+            g_c = E5.geom_from_affine(J, dlat_km, dlon_km, lat_c)
+            geom_c = dict(gyy=np.ascontiguousarray(g_c['gyy'] / fy), gxy=np.ascontiguousarray(g_c['gxy'] / fy),
+                          gyx=np.ascontiguousarray(g_c['gyx']), gxx=np.ascontiguousarray(g_c['gxx']),
+                          area_km2=np.ascontiguousarray(np.asarray(g_c['area_km2']) / fy))
+            ztc, rep = E5.erode(zs_c, geom=geom_c, protect=(~own_c).astype(np.uint8), outlets=ot_c,
+                                params=dict(K=a.kalp * up(km[sl]), D=a.D * up(dmf[sl]), n_steps=a.max_steps, dt=a.dt),
+                                fill_mode='drain', uplift=a.u0 * np.where(own_c, up(u[sl]), 0.0),
+                                acc_crit_km2=a.acc_scale * up(accf[sl]), stop=stop, track_mask=own_c)
+            yn_c = (np.arange(Ht) + 0.5) * fy - 0.5                        # fine row of each native row
+            q0 = np.clip(np.floor(yn_c).astype(int), 0, Hc - 1); q1 = np.clip(q0 + 1, 0, Hc - 1); vq = np.clip(yn_c - q0, 0, 1)[:, None]
+            zb = ndimage.gaussian_filter1d(ztc.astype(np.float64), 0.5 * fy, axis=0, mode='nearest')
+            zt = (zb[q0] * (1 - vq) + zb[q1] * vq).astype(np.float32)
+        elif fiso >= ISO_MIN and Wt >= 16:
+            Wc = max(8, int(round(Wt / fiso))); fx = Wc / Wt
+            xc_n = (np.arange(Wc) + 0.5) / fx - 0.5                       # native x of each coarse column
+            i0 = np.clip(np.floor(xc_n).astype(int), 0, Wt - 1); i1 = np.clip(i0 + 1, 0, Wt - 1); wgt = np.clip(xc_n - i0, 0, 1)
+            inn = np.clip(np.rint(xc_n).astype(int), 0, Wt - 1)
+
+            def dn(arr):
+                b = ndimage.gaussian_filter1d(np.asarray(arr, np.float64), 0.5 * (1.0 / fx), axis=1, mode="nearest")
+                return b[:, i0] * (1 - wgt) + b[:, i1] * wgt
+            own_c = own[:, inn]
+            ot_c = ot[:, inn].copy(); ot_c[0, :] = ot_c[-1, :] = ot_c[:, 0] = ot_c[:, -1] = True
+            ot_c &= ~own_c | np.isin(cls[sl][:, inn], (0, 1, 2))
+            zs_c = np.where(own_c, dn(zs[sl]), zs[sl][:, inn]).astype(np.float32)
+            geom_c = dict(gyy=np.ascontiguousarray(geom["gyy"][:, inn]), gxy=np.ascontiguousarray(geom["gxy"][:, inn]),
+                          gyx=np.ascontiguousarray(geom["gyx"][:, inn] / fx), gxx=np.ascontiguousarray(geom["gxx"][:, inn] / fx),
+                          area_km2=np.ascontiguousarray(np.asarray(geom["area_km2"])[:, inn] / fx))
+            ztc, rep = E5.erode(zs_c, geom=geom_c, protect=(~own_c).astype(np.uint8), outlets=ot_c,
+                                params=dict(K=a.kalp * dn(km[sl]), D=a.D * dn(dmf[sl]), n_steps=a.max_steps, dt=a.dt),
+                                fill_mode="drain", uplift=a.u0 * np.where(own_c, dn(u[sl]), 0.0),
+                                acc_crit_km2=a.acc_scale * dn(accf[sl]), stop=stop, track_mask=own_c)
+            xn_c = (np.arange(Wt) + 0.5) * fx - 0.5                        # coarse x of each native column
+            j0 = np.clip(np.floor(xn_c).astype(int), 0, Wc - 1); j1 = np.clip(j0 + 1, 0, Wc - 1); v = np.clip(xn_c - j0, 0, 1)
+            ztc = ztc.astype(np.float64)
+            zt = (ztc[:, j0] * (1 - v) + ztc[:, j1] * v).astype(np.float32)
+        else:
+            zt, rep = E5.erode(zs[sl], geom=geom, protect=pt.astype(np.uint8), outlets=ot,
+                               params=dict(K=a.kalp * km[sl].astype(np.float64), D=(a.D * dmf[sl]).astype(np.float64),
+                                           n_steps=a.max_steps, dt=a.dt),
+                               fill_mode="drain", uplift=a.u0 * u[sl].astype(np.float64),
+                               acc_crit_km2=(a.acc_scale * accf[sl]).astype(np.float64), stop=stop, track_mask=own)
+            fiso = 1.0 if fiso < ISO_MIN else fiso
+        z[sl][own] = zt[own]
+        L = rep.get("lem", {})
+        meta = dict(tile=ti, bbox=[int(v) for v in (y0 + y0w, y1 + y0w, x0 + x0w, x1 + x0w)], groups=len(tl["groups"]),
+                    own_px=int(own.sum()), tile_px=int(own.size), steps=L.get("steps_run"), stopped_at=L.get("stopped_at"),
+                    sig=sig, iso_factor=round(fiso, 3), iso_mode=a.iso_mode, resampled=bool(fiso >= ISO_MIN and min(Ht, Wt) >= 16),
+                    seconds=round(time.perf_counter() - ts, 1), warm_step=rep["seconds_warm_step"])
+        np.savez(ck, z=zt, bbox=np.array([y0, y1, x0, x1]), meta=json.dumps(meta))
+        ledger.append(meta)
+        if meta["own_px"] > 20000 or ti % 25 == 0:
+            print(f"  tile {ti + 1}/{len(tiles)}: {meta['own_px']} own px in {meta['tile_px']}, steps {meta['steps']}, "
+                  f"{meta['seconds']} s (elapsed {time.perf_counter() - t0:.0f} s)", flush=True)
+    t_grow = time.perf_counter() - t0
+    zz = z.astype(np.float64)
+    # ---- per-range rescale to the envelope; margins with their nearest range; lones to their record summit
+    scale_rec = []
+    lab_r, n_r = ndimage.label(cls == 4, np.ones((3, 3), bool))
+    r_of = np.ones(n_r + 1)
+    for i, slr in enumerate(ndimage.find_objects(lab_r), 1):
+        if slr is None:
+            continue
+        m = (lab_r[slr] == i) & ~prot[slr] & dom[slr]
+        if m.sum() < 50:
+            continue
+        cap_i = ceil[slr][m]; fin = np.isfinite(cap_i)
+        if not fin.any():
+            continue
+        target = float(np.median(cap_i[fin])); bl = float(zs[slr][m].min())
+        zi = zz[slr]
+        ach = float(np.percentile(zi[m], 99))
+        if (ach - bl) < 0.10 * (target - bl):
+            scale_rec.append(dict(comp=i, px=int(m.sum()), base=round(bl), p99_free=round(ach), envelope=round(target), scale=None,
+                                  flag="free relief < 10% of target: unscaled"))
+            continue
+        r = float(np.clip((target - bl) / max(ach - bl, 1.0), 0.2, 5.0))
+        zi[m] = bl + np.maximum(zi[m] - bl, 0.0) * r + np.minimum(zi[m] - bl, 0.0)
+        r_of[i] = r
+        scale_rec.append(dict(comp=i, px=int(m.sum()), base=round(bl), p99_free=round(ach), envelope=round(target), scale=round(r, 3)))
+    marg = dom & (cls == 11)
+    marg_scale = None
+    if marg.any() and n_r:
+        _, (iy, ix) = ndimage.distance_transform_edt(lab_r == 0, return_indices=True)
+        rn = r_of[lab_r[iy[marg], ix[marg]]]
+        del iy, ix
+        zz[marg] = zs[marg] + np.maximum(zz[marg] - zs[marg], 0.0) * rn + np.minimum(zz[marg] - zs[marg], 0.0)
+        marg_scale = dict(p10=round(float(np.percentile(rn, 10)), 3), p50=round(float(np.median(rn)), 3), p90=round(float(np.percentile(rn, 90)), 3))
+    lab_l, n_l = ndimage.label(cls == 5, np.ones((3, 3), bool))
+    lobj = ndimage.find_objects(lab_l)
+    n_sec = 0
+    for i, sll in enumerate(lobj, 1):
+        if sll is None:
+            continue
+        m = (lab_l[sll] == i) & ~prot[sll]
+        if m.sum() < 5:
+            continue
+        zi = zz[sll]
+        top = float(z_rec[sll][m].max()); bl = float(zs[sll][m].min()); ach = float(zi[m].max())
+        if ach - bl > 1.0:
+            rl = float(np.clip((top - bl) / (ach - bl), HILL_CLIP[0], 5.0))   # lones: the free relief can exceed 5x the record (family acc)
+            zi[m] = bl + np.maximum(zi[m] - bl, 0.0) * rl + np.minimum(zi[m] - bl, 0.0)
+            # v8: one summit per lone (R22): secondary tops within SUMMIT_BAND_M of the top and > SUMMIT_SEP_KM away are lowered
+            t_ = float(zi[m].max())
+            iy_, ix_ = np.unravel_index(np.argmax(np.where(m, zi, -np.inf)), zi.shape)
+            yy_, xx_ = np.nonzero(m & (zi >= t_ - SUMMIT_BAND_M))
+            far_ = np.hypot(yy_ - iy_, xx_ - ix_) * step > SUMMIT_SEP_KM
+            if far_.any():
+                zi[yy_[far_], xx_[far_]] = t_ - SUMMIT_BAND_M
+                n_sec += int(far_.sum())
+    # hills (R19: variance on the local mean): each hill component's grown relief is rescaled so its p99 meets the
+    # component's record p99 (the authored hill height), about the component start; then the hill cap (record + 100)
+    lab_h, n_h = ndimage.label((cls == 6) & dom, np.ones((3, 3), bool))
+    hill_scale = []
+    for i, slh in enumerate(ndimage.find_objects(lab_h), 1):
+        if slh is None:
+            continue
+        m = lab_h[slh] == i
+        if m.sum() < 5:
+            continue
+        zi = zz[slh]
+        bl = float(zs[slh][m].min()); tgt = float(np.percentile(z_rec[slh][m], 99)); ach = float(np.percentile(zi[m], 99))
+        if ach - bl > 1.0 and tgt > bl:
+            r = float(np.clip((tgt - bl) / (ach - bl), HILL_CLIP[0], HILL_CLIP[1]))
+            zi[m] = bl + np.maximum(zi[m] - bl, 0.0) * r + np.minimum(zi[m] - bl, 0.0)
+            hill_scale.append(r)
+    zz = np.minimum(zz, np.where(np.isfinite(ceil), ceil, np.inf))
+    z = zz.astype(np.float32)
+    z[~dom] = zs[~dom]
+    fl_ = np.minimum(zs[dom], 1.0)                     # floor: min(start, 1 m) ...
+    cd_ = ceil[dom]
+    fl_ = np.where(np.isfinite(cd_), np.minimum(fl_, cd_), fl_).astype(np.float32)   # ... never above the ceiling (Riftlands hills sit below sea level)
+    z[dom] = np.maximum(z[dom], fl_)
+    # ---- gates and metrics
+    g = {}
+    g["protection_bit_exact"] = bool(np.array_equal(z[prot], zs[prot]))
+    g["held_bit_exact"] = bool(np.array_equal(z[~dom], zs[~dom]))
+    fin = np.isfinite(ceil)
+    g["ceiling_zero_exceedance"] = bool((z[fin] <= ceil[fin].astype(np.float32) + 1e-3).all())
+    atc = []
+    for i, slr in enumerate(ndimage.find_objects(lab_r), 1):
+        if slr is None:
+            continue
+        m = (lab_r[slr] == i) & ~prot[slr] & fin[slr]
+        if m.sum() < 200:
+            continue
+        sh = float((z[slr][m] >= ceil[slr][m] - 5.0).mean())
+        atc.append(dict(comp=i, px=int(m.sum()), at_ceiling_share=round(sh, 4)))
+    g["at_ceiling_share_lt_5pct"] = all(r_["at_ceiling_share"] < 0.05 for r_ in atc)
+    summit_bad, summit_list = 0, []
+    for i, sll in enumerate(lobj, 1):
+        if sll is None:
+            continue
+        m = (lab_l[sll] == i) & ~prot[sll]
+        if m.sum() < 20:
+            continue
+        zi = z[sll]
+        top = float(zi[m].max())
+        ty_, tx_ = np.nonzero(m & (zi >= top - 0.5))
+        iy_, ix_ = np.unravel_index(np.argmax(np.where(m, zi, -np.inf)), zi.shape)
+        spread_km = float(np.max(np.hypot(ty_ - iy_, tx_ - ix_))) * step if ty_.size else 0.0
+        bad = spread_km > 5.0 or abs(top - float(z_rec[sll][m].max())) > 1.0
+        summit_bad += int(bad)
+        if bad:
+            summit_list.append(dict(lone=i, y=int(sll[0].start + iy_ + y0w), x=int(sll[1].start + ix_ + x0w), top=round(top, 1),
+                                    record=round(float(z_rec[sll][m].max()), 1), spread_km=round(spread_km, 1)))
+    g["one_summit_per_lone"] = summit_bad == 0
+    lat_full = c0 + np.add.outer(cy * np.arange(y0w, y1w, dtype=np.float64), cx * np.arange(x0w, x1w, dtype=np.float64))
+    geom_full = E5.geom_from_affine(J, dlat_km, dlon_km, lat_full)
+    del lat_full
+    net, _ = F5.network_stats(z, geom_full, outl, 40.0)
+    del geom_full
+    g["outlet_connected"] = net["outlet_connected_frac"] >= 0.999
+    anchors = json.loads(ANCH.read_text(encoding="utf-8"))
+    sc = min(DA.SCALES_KM, key=lambda s_: abs(s_ - step))
+    mtm = np.isin(cls, (4, 5)) & dom
+    fam_bands = {}
+    n30 = max(3, int(round(30.0 / step)) | 1)
+    clo_new = ndimage.grey_closing(z, size=(n30, n30)).astype(np.float64) - z
+    clo_rec = ndimage.grey_closing(z_rec, size=(n30, n30)).astype(np.float64) - z_rec
+    for code, win in FAM_ANCHOR.items():
+        m = mtm & (fam == code)
+        if m.sum() < 2000:
+            continue
+        b_new = F5.band_rms(z, step, BANDS, m); b_rec = F5.band_rms(z_rec, step, BANDS, m)
+        b_anc = anchors["windows"][win]["scales"][str(sc)]["relief_core"]["band_rms_m"]
+        fam_bands[win] = {k: dict(record=round(b_rec[k], 1), lem=round(b_new[k], 1), earth=b_anc.get(k),
+                                  lem_over_earth=round(b_new[k] / b_anc[k], 2) if b_anc.get(k) else None) for k in b_new}
+        h_anc = anchors["windows"][win]["scales"][str(sc)]["relief_core"].get("hull_deficit_30km_m")
+        h_new, h_rec = float(clo_new[m].mean()), float(clo_rec[m].mean())
+        fam_bands[win]["hull_deficit_30km"] = dict(record=round(h_rec, 1), lem=round(h_new, 1), earth=h_anc,
+                                                   lem_over_earth=round(h_new / h_anc, 2) if h_anc else None)
+        fam_bands[win]["px"] = int(m.sum())
+    del clo_new, clo_rec
+    mbands = {}
+    hm = dom & (cls == 6) & fin
+    g_hill_atc = round(float((z[hm] >= ceil[hm] - 5.0).mean()), 4) if hm.any() else None
+    for nm, mm in (("margins_R91", marg), ("hills", dom & (cls == 6))):
+        if mm.sum() > 2000:
+            mbands[nm] = dict(px=int(mm.sum()), record=F5.band_rms(z_rec, step, BANDS, mm), lem=F5.band_rms(z, step, BANDS, mm),
+                              mean_rise_m=round(float((z[mm] - z_rec[mm]).mean()), 1))
+    bpx = max(4, int(round(64.0 / step)))
+    dz = np.where(dom, z.astype(np.float64) - z_rec, 0.0)
+    bm = ndimage.uniform_filter(dz, bpx)
+    rngm = (cls == 4) & dom
+    report = dict(producer=Path(__file__).name, slug=slug, generation=out.name, date=str(date.today()), tag=a.tag,
+                  authority="ADQ-98 GO; the author 2026-09-25 ('build full sheet ... and all'); R84-2, R85, R90, R91",
+                  field=Path(a.field).name, partition=part, window=[y0w, x0w, y1w - y0w, x1w - x0w], step_km=round(step, 4),
+                  params=dict(kalp=a.kalp, u0=a.u0, acc_scale=a.acc_scale, D_alpine=a.D, dt=a.dt, max_steps=a.max_steps,
+                              iso_min=ISO_MIN, iso_mode=a.iso_mode, family_carve=fam_over, hill_clip=HILL_CLIP, group_px=GROUP_PX, buffer_px=BUFFER_PX, small_px=SMALL_PX, bucket_px=BUCKET_PX,
+                              domain_classes=DOMAIN_CLS, held="everything outside the domain (plains = Stage F)"),
+                  domain_px=int(dom.sum()), groups=int(lab.max()), tiles=len(tiles),
+                  steps=dict(p50=float(np.median([t_["steps"] for t_ in ledger])), max=int(max(t_["steps"] for t_ in ledger)),
+                             capped=int(sum(1 for t_ in ledger if t_["stopped_at"] is None))),
+                  seconds=dict(grow=round(t_grow, 1), total=round(time.perf_counter() - t0, 1)),
+                  rescale=scale_rec, margin_rescale=marg_scale,
+                  hill_rescale=dict(n=len(hill_scale), p10=round(float(np.percentile(hill_scale, 10)), 3), p50=round(float(np.median(hill_scale)), 3), p90=round(float(np.percentile(hill_scale, 90)), 3)) if hill_scale else None, at_ceiling=atc, lone_summit_violations=summit_bad,
+                  lone_summit_list=summit_list[:50], network=net,
+                  family_bands_vs_earth=fam_bands, anchor_scale_km=sc, margin_hill_bands=mbands,
+                  block64_mean_change_m=dict(p50=round(float(np.percentile(bm[mtm], 50)), 1) if mtm.any() else None,
+                                             min=round(float(bm[mtm].min()), 1) if mtm.any() else None),
+                  range_mean_m=dict(record=round(float(z_rec[rngm].mean()), 1), lem=round(float(z[rngm].mean()), 1)) if rngm.any() else None,
+                  hill_at_cap_share=g_hill_atc, lone_secondary_tops_lowered=n_sec, gates=g, all_green=all(g.values()), tile_ledger=ledger)
+    out.mkdir(parents=True)
+    np.save(out / f"{slug}_lem.npy", z)
+    np.save(out / f"{slug}_lem_domain.npy", dom)
+    (out / "report.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
+    f4 = max(1, int(np.ceil(max(H, W) / 1400)))
+    zr4 = z_rec[::f4, ::f4]; z4 = z[::f4, ::f4]
+    A_, B_ = hs_fixed(zr4, step * f4), hs_fixed(z4, step * f4)
+    wat = np.isin(cls[::f4, ::f4], (0, 1, 2))
+    tiles_im = []
+    for im in (A_, B_):
+        rgb = np.stack([im] * 3, -1); rgb[wat] = (150, 180, 210); tiles_im.append(rgb)
+    cv = Image.new("RGB", (2 * tiles_im[0].shape[1] + 10, tiles_im[0].shape[0] + 40), (240, 240, 240)); d = ImageDraw.Draw(cv)
+    d.text((6, 6), f"Stage D full sheet {slug} {a.tag}: record | LEM (fixed light, 1/{f4}); gates {'GREEN' if report['all_green'] else g}", fill=(10, 10, 10))
+    cv.paste(Image.fromarray(tiles_im[0]), (0, 40)); cv.paste(Image.fromarray(tiles_im[1]), (tiles_im[0].shape[1] + 10, 40))
+    cv.save(out / f"{slug}_lem_sheet_plate.png")
+    print(json.dumps({k: report[k] for k in ("domain_px", "groups", "tiles", "steps", "seconds", "gates", "range_mean_m", "margin_rescale",
+                                               "block64_mean_change_m")}, indent=0))
+    print(json.dumps(fam_bands, indent=0)[:2500])
+
+
+if __name__ == "__main__":
+    main()

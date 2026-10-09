@@ -1,0 +1,96 @@
+{
+ "schema": "cearoi-provenance-v1",
+ "generation": "colorado_reference_v2",
+ "written": "2026-09-23T17:45:53",
+ "why": {
+  "authority": "User request: Colorado examples; R73-1",
+  "reason": "Imagegen geographic reference only, not numeric DEM"
+ },
+ "run": {
+  "command": [
+   "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\map_style_synthesis_20260923\\scripts\\prepare_colorado_reference_v2.py"
+  ],
+  "cwd": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\v3_new_world\\modeling\\scripts",
+  "return_code": 0
+ },
+ "code": {
+  "producer": {
+   "path": "ChatGPT/map_style_synthesis_20260923/scripts/prepare_colorado_reference_v2.py",
+   "sha256": "f2b1424660803841360ebbf29719df314873c655a1c6513afe839985feb5320b",
+   "bytes": 1797,
+   "stored": "v3_new_world/modeling/registry/code_store/f2/f2b1424660803841360ebbf29719df314873c655a1c6513afe839985feb5320b.py"
+  },
+  "closure": [
+   {
+    "module": "cearoi_provenance_v1",
+    "path": "v3_new_world/modeling/scripts/cearoi_provenance_v1.py",
+    "sha256": "b9cc0b1d932b16cc8bc9c6a5ac06d5caf20f68f922d8fa682b9f7d0f2c248b19",
+    "bytes": 8067,
+    "stored": "v3_new_world/modeling/registry/code_store/b9/b9cc0b1d932b16cc8bc9c6a5ac06d5caf20f68f922d8fa682b9f7d0f2c248b19.py"
+   }
+  ],
+  "code_store": "v3_new_world/modeling/registry/code_store"
+ },
+ "inputs": [
+  {
+   "path": "ChatGPT/map_style_synthesis_20260923/colorado_reference_v1/colorado_ned_original.jpg",
+   "sha256": "080706a9a89f663ed63424ef547a9868502befa4a0fe6a70b4f0be2e1aaaedc5"
+  }
+ ],
+ "freeze": null,
+ "seeds": {},
+ "parameters": {
+  "jpeg_draft": true,
+  "max_preview_dimension": 2400
+ },
+ "environment": {
+  "python": "3.12.14",
+  "executable": "C:\\Users\\Zakalwe\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "machine": "AMD64",
+  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "PYTHONHASHSEED": null,
+  "thread_env": {},
+  "numpy": "2.3.5",
+  "PIL": "12.3.0"
+ },
+ "outputs": [
+  {
+   "path": "ChatGPT/map_style_synthesis_20260923/colorado_reference_v2/colorado_geography_reference.jpg",
+   "sha256": "498fd5c161eb0ee711a0b0334e669f7134484d20e770f38966d227cd967f45e9",
+   "bytes": 1872730
+  },
+  {
+   "path": "ChatGPT/map_style_synthesis_20260923/colorado_reference_v2/report.json",
+   "sha256": "4b5825aa34a6334ab10b84eee0a0c4aef7df8adc9f6c1d26e62ff6ca20b18e5a",
+   "bytes": 885
+  }
+ ],
+ "producer_report": {
+  "producer": "prepare_colorado_reference_v2.py",
+  "authority": "User request: Colorado examples; R73-1",
+  "purpose": "Imagegen geographic reference only, not numeric DEM",
+  "source_page": "https://eros.usgs.gov/media-gallery/usa-elevation/colorado",
+  "source_data_label": "National Elevation Dataset (2008)",
+  "download_url": "https://edcintl.cr.usgs.gov/downloads/sciweb1/shared/co/media_gallery/shaded_relief/colorado_ned_jpg.zip",
+  "inputs": [
+   {
+    "path": "ChatGPT/map_style_synthesis_20260923/colorado_reference_v1/colorado_ned_original.jpg",
+    "sha256": "080706a9a89f663ed63424ef547a9868502befa4a0fe6a70b4f0be2e1aaaedc5"
+   }
+  ],
+  "original_dimensions": [
+   18944,
+   15500
+  ],
+  "preview_dimensions": [
+   2400,
+   1964
+  ],
+  "parameters": {
+   "jpeg_draft": true,
+   "max_preview_dimension": 2400
+  },
+  "seeds": null
+ }
+}

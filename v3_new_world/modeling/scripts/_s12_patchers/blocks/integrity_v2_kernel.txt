@@ -1,0 +1,83 @@
+@njit(cache=True)
+def _hpush(hp, hi, n, p, i):
+    hp[n] = p; hi[n] = i
+    c = n
+    while c > 0:
+        q = (c - 1) >> 1
+        if hp[q] <= hp[c]:
+            break
+        hp[q], hp[c] = hp[c], hp[q]; hi[q], hi[c] = hi[c], hi[q]
+        c = q
+    return n + 1
+
+
+@njit(cache=True)
+def _hpop(hp, hi, n):
+    p = hp[0]; i = hi[0]
+    n -= 1
+    hp[0] = hp[n]; hi[0] = hi[n]
+    c = 0
+    while True:
+        l = 2 * c + 1; r = l + 1; m = c
+        if l < n and hp[l] < hp[m]:
+            m = l
+        if r < n and hp[r] < hp[m]:
+            m = r
+        if m == c:
+            break
+        hp[m], hp[c] = hp[c], hp[m]; hi[m], hi[c] = hi[c], hi[m]
+        c = m
+    return p, i, n
+
+
+@njit(cache=True)
+def flood_breach(z, z0, outlets, locked, H, W, gyy, gxx, eps_per_m, max_cut):
+    """Priority-flood on the RAW surface from the outlets (priority = raw height). A cell reached from a higher neighbour
+    lies in a depression: the flood tree (backlinks) from it toward the outlet is carved monotone (>= eps per metre), which
+    breaches the barrier at the flood's entry point (the minimum barrier) and follows the lowest terrain beyond it. Locked
+    cells are never lowered (the trace stops there); cuts are capped at max_cut below the original surface."""
+    N = H * W
+    dy8 = np.array([-1, -1, 0, 1, 1, 1, 0, -1]); dx8 = np.array([0, 1, 1, 1, 0, -1, -1, -1])
+    visited = np.zeros(N, np.bool_)
+    back = np.full(N, -1, np.int64)
+    hp = np.empty(N, np.float64); hi = np.empty(N, np.int64)
+    n = 0
+    for c in range(N):
+        if outlets[c]:
+            visited[c] = True
+            n = _hpush(hp, hi, n, z[c], c)
+    n_trace = 0; n_capped = 0; n_blocked = 0
+    while n > 0:
+        p, c, n = _hpop(hp, hi, n)
+        yc = c // W; xc = c - yc * W
+        for d in range(8):
+            yn = yc + dy8[d]; xn = xc + dx8[d]
+            if yn < 0 or yn >= H or xn < 0 or xn >= W:
+                continue
+            nb = yn * W + xn
+            if visited[nb]:
+                continue
+            visited[nb] = True
+            back[nb] = c
+            if z[nb] < z[c] and not locked[nb]:
+                # nb sits below the cell it was reached from: carve the backlink path down from nb
+                n_trace += 1
+                lvl = z[nb]
+                cur = c; prev = nb
+                while cur >= 0:
+                    yp = prev // W; xp = prev - yp * W; yq = cur // W; xq = cur - yq * W
+                    dm = np.sqrt(((yq - yp) * gyy[yp]) ** 2 + ((xq - xp) * gxx[yp]) ** 2) * 1000.0
+                    lvl = lvl - eps_per_m * dm
+                    if z[cur] <= lvl:
+                        break
+                    if locked[cur] or outlets[cur]:
+                        n_blocked += 1
+                        break
+                    if z0[cur] - lvl > max_cut:
+                        z[cur] = z0[cur] - max_cut
+                        n_capped += 1
+                        break
+                    z[cur] = lvl
+                    prev = cur; cur = back[cur]
+            n = _hpush(hp, hi, n, z[nb], nb)
+    return n_trace, n_capped, n_blocked

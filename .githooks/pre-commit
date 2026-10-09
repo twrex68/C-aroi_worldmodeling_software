@@ -1,0 +1,7 @@
+#!/bin/sh
+python_exe="$(git config --get cearoi.python)"
+if [ -z "$python_exe" ]; then
+    printf '%s\n' 'Set repository-local cearoi.python to the approved Python executable; see VERSION_CONTROL.md.' >&2
+    exit 1
+fi
+exec "$python_exe" ChatGPT/project_repository_20261009/tools/check_repository.py --staged

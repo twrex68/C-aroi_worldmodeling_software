@@ -1,0 +1,130 @@
+#!/usr/bin/env python3
+"""
+plates_lem_sweep_v1.py -- score the Stage D calibration sweep (R87-2) and draw its decision plates.
+
+    python plates_lem_sweep_v1.py --windows <windows json> --prefix lem_sweep_20260924 --tag v1
+
+Criterion (R87-2, pre-flighted): for the window's family, each band RMS (2-6 / 6-15 / 15-40 km) within +-25% of its
+Stage A anchor and the 30-km hull deficit within +-30%; plus every driver gate green. Writes, to
+Review/overlays and ai output/S12_lem_sweep/:
+  SWEEP_<tag>_table.json + .md -- every run, its ratios to Earth, pass/fail, a distance-to-target score
+  SWEEP_<window>_<tag>.png     -- per window: rows D, columns acc_crit, 1:1 fixed-light hillshade crops, pass marked,
+                                  with the record and the Earth window at the same km/px in the header row.
+Read-only on the generations (refuses to overwrite its outputs).
+"""
+import argparse
+import json
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw
+
+import c1_dem_anchors_v1 as DA
+import l3_mountain_lem_v2 as LM
+
+PROJECT = Path(__file__).resolve().parents[3]
+RF = PROJECT / "v3_new_world/modeling/intermediates/rf1"
+PUB = PROJECT / "Review/overlays and ai output/S12_lem_sweep"
+DS = (2e-3, 2e-2, 2e-1)
+ACCS = (0, 10, 40)
+FAM_WIN = {10: "himalaya_front", 1: "alps", 8: "norway_fjords"}
+C, GAP = 380, 8
+
+
+def dname(d):
+    return f"{d:.0e}".replace("e-0", "em").replace("e+0", "ep")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--windows", required=True)
+    ap.add_argument("--prefix", default="lem_sweep_20260924")
+    ap.add_argument("--tag", required=True)
+    a = ap.parse_args()
+    W = json.loads(Path(a.windows).read_text(encoding="utf-8"))
+    PUB.mkdir(parents=True, exist_ok=True)
+    tab_p = PUB / f"SWEEP_{a.tag}_table.json"
+    if tab_p.exists():
+        raise SystemExit(f"REFUSED: {tab_p} exists")
+    rows = []
+    for wname, w in W.items():
+        slug, code = w["slug"], w["family_code"]
+        earth = FAM_WIN[code]
+        tiles = {}
+        for D in DS:
+            for acc in ACCS:
+                g = RF / f"{a.prefix}_{wname}_D{dname(D)}_A{acc}"
+                if not (g / "report.json").exists():
+                    rows.append(dict(window=wname, D=D, acc_crit=acc, missing=True))
+                    continue
+                r = json.loads((g / "report.json").read_text(encoding="utf-8"))
+                fb = r["family_bands_vs_earth"].get(earth, {})
+                ratios = {k: v.get("lem_over_earth") for k, v in fb.items()}
+                band_ok = all(v is not None and abs(v - 1) <= 0.25 for k, v in ratios.items() if k != "hull_deficit_30km")
+                hull = ratios.get("hull_deficit_30km")
+                hull_ok = hull is not None and abs(hull - 1) <= 0.30
+                gates_ok = bool(r["all_green"])
+                score = float(np.sqrt(np.mean([np.log(v) ** 2 for v in ratios.values() if v]))) if ratios else None
+                rows.append(dict(window=wname, slug=slug, earth=earth, D=D, acc_crit=acc, generation=g.name,
+                                 ratios=ratios, band_ok=band_ok, hull_ok=hull_ok, gates_ok=gates_ok,
+                                 passes=band_ok and hull_ok and gates_ok, rms_log_ratio=round(score, 4) if score is not None else None,
+                                 steps=r["steps_run"], seconds=r["seconds"]["total"], gates=r["gates"],
+                                 block64_mtn_p50=r["block64_mean_change_m"]["mtn_p50"]))
+                z = np.load(g / f"{slug}_lem.npy")
+                tiles[(D, acc)] = (z, r, rows[-1])
+        if not tiles:
+            continue
+        any_r = next(iter(tiles.values()))[1]
+        step = any_r["step_km"]
+        y0, x0, h, wd = any_r["window"]
+        part = json.loads((RF / f"uplift_field_20260924_v1_{slug}" / f"{slug}_uplift_table.json").read_text(encoding="utf-8"))["inputs"]["partition"]
+        z_rec = np.load(RF / part / f"{slug}_elev_feathered.npy")[y0:y0 + h, x0:x0 + wd]
+        cls = np.load(RF / part / f"{slug}_partition.npz")["cls"][y0:y0 + h, x0:x0 + wd]
+        rm = np.isin(cls, (4, 5))
+        yy, xx = np.nonzero(rm[40:-40, 40:-40]); cy = int(np.clip(np.median(yy) + 40 - C // 2, 20, h - C - 20)); cx = int(np.clip(np.median(xx) + 40 - C // 2, 20, wd - C - 20))
+        cs = (slice(cy, cy + C), slice(cx, cx + C))
+        e = np.load(RF / "etopo2022_windows_20260924_v1" / f"{earth}.npz")
+        ez = np.maximum(DA.resample(e["z"].astype(np.float64), float(np.mean(e["lat"])), step), 0.0)
+        ey, ex = max(0, (ez.shape[0] - C) // 2), max(0, (ez.shape[1] - C) // 2)
+        ncol = len(ACCS)
+        head_h = 50
+        canvas = Image.new("RGB", ((ncol + 1) * (C + GAP), head_h + (len(DS) + 1) * (C + 30)), (250, 250, 250))
+        d = ImageDraw.Draw(canvas)
+        d.text((6, 6), f"Stage D sweep {a.tag}: {wname} ({slug}, family code {code}) vs Earth {earth} at {step:.2f} km/px; "
+                       f"rows D (m2/yr), columns acc_crit (km2); 1:1 crop {C} px = {C * step:.0f} km; fixed light", fill=(10, 10, 10))
+        d.text((6, 24), "PASS = every band within +-25% of Earth and the 30-km hull deficit within +-30%, all gates green. "
+                        "Ratios shown: 2-6 / 6-15 / 15-40 km bands, hull.", fill=(10, 10, 10))
+        def put(im, col, row, label, color=(10, 10, 10)):
+            pim = Image.fromarray(im).convert("RGB")
+            bg = Image.new("RGB", (C, C), (205, 205, 205)); bg.paste(pim.crop((0, 0, C, min(C, pim.size[1]))), (0, 0))
+            x_, y_ = col * (C + GAP), head_h + row * (C + 30)
+            canvas.paste(bg, (x_, y_ + 26)); d.text((x_ + 3, y_ + 3), label, fill=color)
+        put(LM.hs_fixed(z_rec[cs], step), 0, 0, "heights of record (v17c)")
+        put(LM.hs_fixed(ez[ey:ey + C, ex:ex + C], step), 1, 0, f"Earth {earth}")
+        for i, D in enumerate(DS):
+            for j, acc in enumerate(ACCS):
+                if (D, acc) not in tiles:
+                    continue
+                z, r, row = tiles[(D, acc)]
+                rt = row["ratios"]
+                lab = (f"D {D:g}, acc {acc}: {'PASS' if row['passes'] else 'fail'}  "
+                       f"{rt.get('2-6km')}/{rt.get('6-15km')}/{rt.get('15-40km')} h{rt.get('hull_deficit_30km')}")
+                put(LM.hs_fixed(z[cs], step), j, i + 1, lab, (0, 120, 0) if row["passes"] else (150, 20, 20))
+            d.text((ncol * (C + GAP) + 6, head_h + (i + 1) * (C + 30) + 40), f"D = {D:g} m2/yr", fill=(10, 10, 10))
+        canvas.save(PUB / f"SWEEP_{wname}_{a.tag}.png")
+    tab_p.write_text(json.dumps(rows, indent=1), encoding="utf-8")
+    md = ["| window | D | acc_crit | 2-6 | 6-15 | 15-40 | hull | gates | PASS | rms log ratio | block-mean p50 (m) |", "|---|---|---|---|---|---|---|---|---|---|---|"]
+    for r in rows:
+        if r.get("missing"):
+            md.append(f"| {r['window']} | {r['D']:g} | {r['acc_crit']} | missing |||||||| ")
+            continue
+        t = r["ratios"]
+        md.append(f"| {r['window']} | {r['D']:g} | {r['acc_crit']} | {t.get('2-6km')} | {t.get('6-15km')} | {t.get('15-40km')} | "
+                  f"{t.get('hull_deficit_30km')} | {'ok' if r['gates_ok'] else 'RED'} | {'**PASS**' if r['passes'] else ''} | "
+                  f"{r['rms_log_ratio']} | {r['block64_mtn_p50']} |")
+    (PUB / f"SWEEP_{a.tag}_table.md").write_text("\n".join(md), encoding="utf-8")
+    print("\n".join(md))
+
+
+if __name__ == "__main__":
+    main()

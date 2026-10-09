@@ -1,0 +1,27 @@
+{
+ "schema": "cearoi_field_schema_v1",
+ "master_and_map32k": {
+  "f_dry": "float32 [0,1]: dry-land share of the pixel's spherical area",
+  "f_lake": "float32 [0,1]: freshwater share (lakes + authored channels; R44 counts it as land)",
+  "f_ocean": "float32 [0,1]: marine share (ocean + fjords + water outside every frame); stored as 1 - f_dry - f_lake",
+  "z_dry": "float32 m: land surface height aggregated over the DRY fraction only; NaN where f_dry = 0 (never averaged with sea or lake surfaces)",
+  "zmax": "float32 m: summit layer -- max native dry height in the footprint (nearest cell under enlargement); NaN no dry",
+  "zmin": "float32 m: floor layer -- min native dry height in the footprint; NaN where no dry land",
+  "water_level": "float32 m: level of the dominant water body (0.0 ocean / fjord; the lake's level; a channel's surface); NaN where no water",
+  "owner": "uint8: source owner code (source_ownership.json); 254 sea inside >= 1 frame; 255 no frame",
+  "water_class": "uint8: dominant water identity 0 none, 1 ocean, 2 fjord, 3 lake, 4 channel",
+  "lake_uid": "int32: (owner+1)*10000 + lake_id of the dominant lake (0 none)",
+  "valid": "uint8 bits: 1 covered by a source frame, 2 z_dry valid, 4 water fields valid, 8 >= 2 frames, 16 boundary row",
+  "coast": "uint8 bits: 1 mixed land/marine pixel, 2 land-dominant pixel beside a marine-dominant one (4-nbr), 4 the marine side of that join -- the coastline the marine step joins to (the f_ocean = 0.5 contour)"
+ },
+ "physics65": {
+  "elev_mean": "area-weighted mean of native land (dry + lake surfaces, R44 convention)",
+  "elev_dry_mean": "over dry land",
+  "zmax / zmin": "summit / floor layers",
+  "f_dry / f_lake / f_sea": "area-preserving fractions (ADQ-29 c, R114-8)",
+  "land_any": "the geometry mask (R45-6 a, R114-8)",
+  "land_major": "comparison only",
+  "owner": "uint8"
+ },
+ "consumer_note": "A consumer wanting 'the surface' in a mixed coastal pixel takes z_dry over f_dry, water_level over f_lake, and the marine bed (the bathymetry stage) over f_ocean -- never a blended coastal elevation."
+}

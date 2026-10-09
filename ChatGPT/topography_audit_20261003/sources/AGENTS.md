@@ -1,0 +1,569 @@
+# Cëaroi project instructions
+
+**START HERE, in order:**
+S12-13. **`AUTHOR_RULINGS_2026-10-02_R120.md` — THE CURRENT ORDER OF WORK (supersedes R114-10):** medium update (combs, grading, audit items, R117-7/9/10) → fjords carved (R117-1 at the R120-1 scale) → bathymetry → GIS-standard conversion → final layers / tuning loop. Model rules R118 (ask before Opus; Sonnet ≤ 5 via `.claude/agents/`), installs R119-2. The medium update's rulings since: R121 (scope, interiors, fjord districts), R122 (districts confirmed; comb oddities), R123 (crest band; lakes; Farhold; Opus for builds B/C), R124 (interior extent), R125 (the whole district is the R94 upland; Kal Torith's profile follows its coast); builds and checks are audit F104–F106 and the handoff's dated lines.
+S12-12. **`AUTHOR_RULINGS_2026-10-02_R117.md` — R117 CHANGES THE BATHYMETRY/MEDIUM PLAN (read with S12-11):** the 40% fjord rule now runs before the bathymetry on every fjord coast; the old sea floor is discarded except the habitability controls; passes become raised high plains (medium update); author plates must carry context; the author's process warning (careful, cheap: fresh scoped agents, Sonnet for non-design work).
+S12-11. **`CEAROI_S12_HANDOFF_BATHYMETRY_MEDIUM_2026-10-01.md` — THE HANDOFF FOR THE BATHYMETRY PHASE AND THE MEDIUM UPDATE (the
+   author, 1 Oct: "before running the real recipes write a handoff for the bathymetry and fine land tuning feedback run to be done by
+   other agents").** The hand-over point is the first REAL marine recipe. It binds the two governing packages
+   (`ChatGPT/bathymetry_creation_instructions_20260925/`, `ChatGPT/s12v2 audit/medium_handoff_v1/`) to the actual state: the
+   final land candidates (F80/F81), the base stitch `20261001_b1` (F86), the bathymetry front v2 (F85), the pre-flight findings
+   that must be fixed first (F87: non-local tiling, exact lock masking, the QA v4 proof), R115–R116, the work packages B-0…B-7 and
+   M-0…M-7, the in-flight items with their resume steps, and preservation. Read it after S12-10.
+S12-10. **`CEAROI_S12_HANDOFF_2026-09-26b.md` — THE CURRENT HANDOFF (the 2026-09-26 day session, after the author's
+   direction package).** It supersedes S12-9 as the current state; S12-9 still holds the candidates' numbers and the
+   rerun instructions.
+   - **`AUTHOR_RULINGS_2026-09-26_R100.md`:** the author answered **ADQ-106 and ADQ-110…113** (canyon edges blend;
+     continuous lone-cluster uplands with 1–3 feature systems per rough area and the **28-region regional schedule**
+     ALT-1…SI-3; the island plateau contract — 3,000 m maximum, the majority of large islands 2,000 m, 30–60% plateau
+     cover, 10/40/50 busy/medium/low, the 150,000 km² exclusion retired; passes as detailed broad saddles with a proven
+     route; every lone above its surroundings). The source is `ChatGPT/terrain_direction_20260926/INSTRUCTIONS.md`
+     (with EVIDENCE.md and REFERENCE_INDEX.md), pasted by the author. **ADQ-102…105 and 107…109 stay open; the
+     candidates ET v4 / LP v5 are review baselines, not signed off.**
+   - **Bindings for the author's confirmation:** `rf1/rough_country_locator_20260926_v1` (`c1_rough_country_locator_v1`:
+     every drawn hill/lone province on the eleven partitions, candidates per region; plates
+     `Review/overlays and ai output/S12_rough_country/`, `LEDGER.md`) and `rf1/island_inventory_20260926_v1`
+     (`c1_island_inventory_v1`: 992 land bodies, 386 eligible, 11 authored exceptions, the proposed size bins, plateau
+     classes and the 10/40/50 allocation; plates `S12_island_inventory/`, `INVENTORY.md`).
+   - **D27:** driver **`l3_mountain_lem_v18`** (patchers `_s12_patchers/make_mountain_lem_v16.py` and `_v18.py`):
+     `--plateau-hill-ceiling` (v16: the plateau hills' ceiling lifted with their start, following the plateau fit, the
+     class-6 knee) and `--plateau-hill-base-fit` (v18: their grown relief rescaled about a per-cell plateau base to
+     the authored relief); both off = v14 bit-for-bit. v17 (one base per component) was tested and rejected. Window
+     evidence: handoff §2.4/§4, plates `Review/overlays and ai output/S12_d27_window/`. The full-sheet refit is wide
+     compute and awaits the author's go (ADQ-116; the pre-flight is handoff §5).
+   - The order of work is R100-7 (the direction §10); the manifest's `next` row carries it. **Batch 15 (ADQ-114…116)
+     is ANSWERED: `AUTHOR_RULINGS_2026-09-26_R101.md`** (the bindings spreadsheet `range rough side descriptions.ods`
+     transcribed verbatim; new regions LP-7, LP-8, PO-1, ET-3; the island conventions confirmed; the mid-mountain
+     islands; the D27 refit GO → chains `c1_s12_chain_p3_v1.sh` (ET v5) and `_q4_` (LP v6); Opus/Sonnet fan-out
+     permitted under the master prompt §1). **The refit RAN: the candidates are now ET v5
+     (`rf1/drainage_integrity_20260926_v5_ela_tarem`) and LP v6 (`rf1/drainage_integrity_20260926_v6_lp`); D27 closed
+     on both (`hill_cap_check_v3_20260926_v5_ela_tarem`, `_v6_lp`); plates `S12_sheet_build_v4/`.** The bindings:
+     `rf1/rough_country_bindings_20260926_v1` (producer `c1_rough_country_bindings_v1`); the inventory with the
+     mid-mountain-island overrides: `rf1/island_inventory_20260926_v2` (`c1_island_inventory_v2`).
+   - **The fan-out delivered two candidate producers, untracked until the author answers batches 16 and 17
+     (`AUTHOR_DECISION_QUEUE.md`):** Stage C **`l3_uplift_field_v16`** (+ `c1_rough_provinces_v1`,
+     `c1_rough_regions_v1`; region-aware rough-country provinces from the bindings; null path = v15 bit-exact; the
+     ET-1 join proven; **ADQ-117 asks the height rule**: under v15's local-summit envelope hill-only ground rises
+     only 14–30 m) and driver **`l3_mountain_lem_v19`** (`--pass-saddles`, `--lone-prominence`; null path = v18
+     bit-exact; ET corridors 2 and 4 proven, LP lone 148 and four submerged ET lones raised; **ADQ-120…123**: the pass
+     shape, the proof thresholds, the LP wind gaps for a v20, the lone rule). Audit F41, F42; handoff §10.2; plates
+     `S12_rough_regions_v16/`, `S12_passes_lones_v19/`. **Batches 16–17 ANSWERED: `AUTHOR_RULINGS_2026-09-26_R102.md`
+     (all option (a): the regional envelope 60 km; the readings confirmed; the pass shape as built; the proof
+     thresholds frozen; driver v20 for the LP wind gaps; the lone rule as built).** Then: **Stage C `l3_uplift_field_v17`**
+     (v16 + the memory/pinhole-safe `c1_rough_regions_v2`; == v16 bit-exact) is the Stage C from here; the all-sheet
+     regions file `rf1/rough_region_bindings_20260926_v1` (producer `c1_rough_region_bindings_v1`, KE-1 excluded per
+     R100-2); the tracked fields `rf1/uplift_field_20260926_v5_ela_tarem` and `_v5_lp` (regions + the 60 km envelope)
+     are the rebuild's inputs. **Driver `l3_mountain_lem_v20`** (the held rim closes the LP wind gaps; the masked flatness
+     test; centred lone cones; == v18 bit-exact with the flags off) is the rebuild's driver. **R103
+     (`AUTHOR_RULINGS_2026-09-26_R103.md`): batches 18–19 all (a) — LP-3 as fjordland (fjord regions v2), the four
+     further tilts (regions file v2), the kinds, the rim, the readings — and "rebuild go": chain `c1_s12_chain_p4_v1.sh`
+     (ET → `*_20260926_v6_ela_tarem`) launched 17:0x; chain `c1_s12_chain_q5_v1.sh` (LP → `*_20260926_v7_lp`) follows
+     on `uplift_field_20260926_v6_lp`.** Plates will land in `S12_sheet_build_v5/`. Registry refreshed to
+     `GENERATION_REGISTRY_20260926_v3` (958 generations); the day scratchpad is archived in
+     `intermediates/archive_s12_20260925/` (catalogue `scratch_2026-09-26/archive_catalogue_20260926_day.json`).
+   - **Evening (18:34–): the rebuild's FIRST RUN is the record, not the candidate.** Chain P4 finished: **ET v6
+     (`*_20260926_v6_ela_tarem`, plates `S12_sheet_build_v5/`) has three lone gates red** (the v20 cones: a spike cone
+     centred on the stamp core ties the held summit; a lone's base rises after its cone; a 1-px speck on a dissected
+     rim cannot pass the frozen spike test — ADQ-129) **and the new defect D28:** half of the region hills sit within
+     5 m of the peak envelope (`hill_at_cap_share` 0.249 against 0.029 on v5) — the transient run grows +400 m where the
+     schedule asks +100 m, the mean fit crushes the texture and the v10 knee pins it on a smooth cap (audit **F43**,
+     **D28**). **Chain Q5 is HELD** (`logs/HOLD_CHAIN_Q5`; delete the file to release) after its field pointer was
+     corrected to `uplift_field_20260926_v6_lp` (tracked 18:45, bit-exact with the agent's proof). The fix: driver
+     **v21** (`--upland-u-headroom`, `--upland-peak-fit`; "peak" = the region's top-1% level, ADQ-130) and **v22** (the
+     cone repairs, specks reported not gated), both by subagents on windows, plus **v23** (the integrator: a plateau
+     lone lowered to its target fitted multiplicatively — the composition check found a mesa; audit F44–F46; plates
+     `S12_regions_v21/`, `S12_lones_v22/`); the rerun runs on **`l3_mountain_lem_v23`: `c1_s12_chain_p5_v1.sh` (ET
+     v7) DONE 22:16 — ALL NINE GATES GREEN, D28 closed (audit F47): THE ET CANDIDATE IS ET v7 =
+     `rf1/drainage_integrity_20260926_v7_ela_tarem`; Q5 (LP v7) DONE 2026-09-27 00:12 — EIGHT OF NINE GATES GREEN
+     (audit F48): THE LP CANDIDATE IS LP v7 = `rf1/drainage_integrity_20260926_v7_lp`, with one recorded exception
+     (pass complex 14 of 22 has no provable route under the frozen proof — ADQ-132)**, plates `S12_sheet_build_v6/`.
+     D24 and D28 closed on both sheets. **The complex-14 fix: driver `l3_mountain_lem_v24` `--pass-ramp` (audit F49,
+     plates `S12_passes_lones_v24/`); chain `c1_s12_chain_q6_v1.sh` → LP v8 = `*_20260927_v1_lp` (2026-09-27; the
+     Q5 tiles resumed): ALL NINE GATES GREEN, 13 of 13 complexes proven, 101 cells changed against LP v7 (F50;
+     plates `S12_sheet_build_v7/`) — the ADQ-132 (a) candidate; LP v7 the (b) candidate.** New defect **D29** (the
+     integrity pass's fill-or-breach choice inside a drawn stamp flips on unrelated changes; with ADQ-109).
+     Registry `GENERATION_REGISTRY_20260927_v3`; archive 5,273 files, 15.91 GB (catalogues day4–day6; a
+     `partials/` area for run folders that died before their provenance).
+     **R104 (`AUTHOR_RULINGS_2026-09-27_R104.md`, 2026-09-27 morning): ADQ-129…131 all (a) — the speck exemption
+     and the "peak" reading as built; dissection per region kind to be calibrated on windows before the rollout
+     (a subagent task, running; the driver flag reads the kinds from the regions file; then an ET/LP Stage D rerun);
+     the ET v7 worst-basin crops are intermountain valleys, accepted (R104-4, with ADQ-109). ADQ-132 (complex 14)
+     stays open: LP v8 (the ramp) and LP v7 (the exception) both stand — (a) taken for the rollout.** **R104-5
+     ("after this round roll to all plates, no more tuning or corrections"): THE ROLLOUT IS ORDERED.** This round =
+     the per-kind dissection calibration (driver v25, subagent E) + the island plateau contract (Stage C v18,
+     subagent F) + the other sheets' fjord regions as the LP producer gives them; then the ET/LP Stage D rerun on the
+     final driver and the nine-sheet rollout, one sheet at a time (Stage C → fjord regions → D → E → F → integrity →
+     QA → plates → review → hill-cap check), with no further tuning; defects found on the rolled sheets are recorded,
+     not fixed, unless the author asks. **R104-6 ("…give the fjords character similar to the norway reference …
+     proceed"): the per-kind pick accepted (F51; driver v26); the new fjord sheets (Kethara by its R90-3 zone, Kal
+     Torith and AU-south by their D15 districts; Sironia/Maris have none) carry LP's Norway-calibrated fjord
+     producers and each gets the R94 fjord review plate beside Norway; the rollout chain is
+     `scripts/c1_s12_rollout_v1.sh <slug> <tag> <work>`.** The round's producers: **driver v25 → v26 → v27** (per-kind
+     dissection; lones keep the type clock; the island peak fit) and **Stage C v18 → v19** (the island plateau
+     contract, audit F52, plates `S12_island_contract_v18/`; bound regions keep precedence on island cells) **→ v20**
+     (R104-7: "leave 20-25% as lower detail lower relief similar to v17" — a seeded 22.5% of the eligible islands per
+     sheet keep v17's treatment; + `--island-contract-region-taper`), each from a patcher in `_s12_patchers/` with a
+     bit-exact null path (audit F51–F54). **THE ROLLOUT STARTED 2026-09-27 12:0x: `c1_s12_rollout_v1.sh` per sheet,
+     Ela Tarëm (`20260927_v2`) → LP (`20260927_v2`) → the nine sheets (`20260927_v1`), plates `S12_rollout_v1/`;
+     logs `logs/rollout_<slug>_<tag>.log`; tiles `<scratchpad>/_work_rollout_<slug>`; defects recorded, not fixed.**
+     **ET (13:43) and LP (16:42) rolled, all gates green — the candidates are `drainage_integrity_20260927_v2_ela_tarem`
+     and `_v2_lp`; Kethara running from 16:43; THE ROLLOUT PAUSES AFTER KETHARA (the author, 21:05: capture progress,
+     overnight reboots/crashes are common) — the handoff §10.3 has the resume steps; the next sheets go one at a time
+     on the author's word. R104-8 (21:15): Kethara's fjords are carved with MORE detail than LP, judged against the
+     Norway reference (driver v28 `--fjord-detail`, window-tested by a subagent; then a Kethara-only fjord refit →
+     `20260927_v2_kethara` with its fjord review beside Norway) — the author's one deliberate exception to "no more
+     tuning". Delivered 23:00 (audit F56, plates `S12_fjord_detail_v28/`, ADQ-133): D25 = the D28 mechanism on the
+     fjord upland; drivers v28/v29 installed. **Kethara's baseline landed 2026-09-28 01:46, all nine gates green,
+     but D28 RECURS on its region KE-2** (a 75 m-headroom "hill and valley" region at 0.35 / 50: the mean-fit scale
+     clipped at 20, 42% pinned) — the automatic refit was stopped; **driver v30** (the low-headroom fallback of the
+     group fit, audit F57; installed 02:06) went into the refit with G5: **THE KETHARA REFIT LAUNCHED 2026-09-28
+     02:07 → `20260927_v2_kethara`** (log `logs/rollout_kethara_20260927_v2.log`; ~9 h; archive top-up 9 and the
+     registry follow); the handoff §10.3 has the command; the registry `GENERATION_REGISTRY_20260928_v1`. **R104-9
+     (28 Sep morning): the Kethara fjord result accepted; the rollout RESUMES after the refit — the eight remaining
+     sheets in order on driver v30 (the G5 fjord detail on Kal Torith and Arisca-Ulthwain), archived and registered
+     per sheet; per-sheet 8k renders wait for the stitch.** **Kal Torith `20260927_v1` rolled 21:03 (28 Sep): seven of nine gates green — the at-ceiling share 5.1% on
+     the biggest ranges (the growth rescale floored at 0.2 on the sheet's 0.56 km cells; D30) and 5 of 40 passes unproven
+     under the frozen proof; KT-1 flattened by its 33 m ruled peak margin (D31); the fjord strip taper-bound, a combed dome
+     (D32): RECORDED, NOT FIXED (audit F58; ADQ-134…136); Arisca-Ulthwain running from 21:05.** **R105 (`AUTHOR_RULINGS_2026-09-28_R105.md`, 21:2x): the small-cell sheets get a
+     CORRECTION before they roll — "a case in the driver that can add details to those smaller cells without overcarving
+     the bigger ones like Karas Guran": driver v31 `--small-cell-case` (active only where the cell step < 1.0 km: Kal Torith
+     0.71, Sironia 0.55, Maris 0.40; the large-cell sheets bit-exact) = the texture-preserving envelope fit (D30) + the
+     hill-kind headroom (D31) + optional finer detail; window-proven on Kal Torith by Agent G (patcher
+     `_s12_patchers/make_mountain_lem_v31.py`; plates `S12_small_cell_v31/`). The v30 sequence waiter was STOPPED
+     (Arisca-Ulthwain finishes on v30; its bookkeeping by a watcher; nothing launches after it); then Sironia and Maris
+     on v31, then Alturasia, Karas Guran, Kal Ushar, Polnaria. Kal Torith's own refit on v31 awaits the author's word
+     (ADQ-134/135).** **Arisca-Ulthwain `20260927_v1` DONE 22:50: seven of nine green (2 passes unproven, lone 17's spike; UA-4
+     flattened by a 24 m ruled margin = D31 on a large-cell sheet, ADQ-135 amended; its fjord regions met their band);
+     registry `GENERATION_REGISTRY_20260928_v4`; nothing launched after it — Sironia waits for v31.** **v31 delivered and checked 23:55 (audit F59;
+     `l3_mountain_lem_v31.py` sha256 fc9ff4e8…f339; null proofs bit-exact): the ROLLOUT RESUMED 2026-09-29 00:0x — Sironia →
+     Maris with `--small-cell-case split=pos;lo=4;rtex=1.0;acc=6` (ranges dissected at Ela Tarëm's texture level, the ceiling
+     gate green; the hill-region part hummocky, ADQ-135), then Alturasia, Karas Guran, Kal Ushar, Polnaria (inactive = v30
+     bit-exact); a waiter archives and registers each and stops at the first failure.** **Sironia DONE 06:22 (29 Sep): eight of nine green; the case
+     worked on the ranges (no caps, D30 closed there), the hill regions low and SI-2a pinned on the widened cap (D33, with
+     ADQ-135); Maris running from 06:25 (a ~37 M-cell group tile, about a day).** **R106 (`AUTHOR_RULINGS_2026-09-29_R106.md`, 29 Sep
+     morning): ADQ-135 RESOLVED (a), point 1 accepted → driver v32 `--hill-headroom` on every sheet (Agent H); THE SEAM RULE
+     (R106-2): plateaus and cliffs grade into the land, at most 10–15% of an interior join extreme, Pantal the example → the new
+     producer `l3_seam_grade_v1` between Stages D and E (Agent I); R106-3: the four remaining sheets WAIT for both (the v31
+     waiter stopped 09:1x; Maris finishes on v31, its bookkeeping by a watcher), then chain v3 (C → [fjord] → D v32 → seam grade
+     → E → F → integrity → QA → plates → review → hill cap); the finished sheets are REFIT by a refit chain from their ARCHIVED
+     tiles (only the changed tiles re-run) — the compute is kept.** **R106-5 (15:0x): Maris's v31 run stopped (8.5 h, no checkpoint on a ~90 M-cell tile) and rerun ONCE on chain
+     v3m at `--iso-mode coarse` (0.63 km isotropic; driver v32 + the case + seam v3) by the author's word. Seam v3 checked
+     and ROLLING (audit F63; ADQ-138 asks about small plateaus losing their top); the four remaining sheets' Stage C+D
+     (v32) run in order from 13:54, a continuation waiter takes each through the seam grade to the plates, a refit
+     waiter then re-runs the six finished sheets from their archived tiles (`20260929_r1`).** **R106-6 (17:45): Kal Ushar joins the coarse
+     isotropic list ("a border case on feature scale"); the waiters were replaced by one orchestrator (Karas Guran continues →
+     Kal Ushar coarse → Polnaria → the six refits). Alturasia `20260929_v1` DONE 17:14 (the first R106 sheet: v32 + seam v3).** **Karas Guran (18:52) and Kal Ushar (20:32, coarse axis) DONE, ALL NINE GREEN. Polnaria FAILED at Stage C: the S12
+     producers have no azeq geometry (audit F64) → Agent J builds `cearoi_sheet_geom_v1` + new producer versions + chain v4. Maris's
+     coarse run STOPPED: the driver never resamples a tile whose E-W cell is the coarser axis (F64) → Agent H2 builds driver v33; Maris
+     then rolls on v33 coarse. The six refits (`20260929_r1`) run meanwhile.** **23:0x: v33 checked (F65) — Maris on v33 coarse from 22:53; the ET and AU refits DONE (their `20260929_r1`
+     integrity arrays are the candidates now); LP, Sironia, Kethara, Kal Torith follow (the last three on v33).** **23:3x: the POLNARIA SET (F66: the geometry adapter `cearoi_s12_sheet_geom_v1` + ten producer versions, all
+     bit-exact elsewhere; chain v4 `c1_s12_rollout_v4.sh`) — Polnaria rolling on it; D34 (its range circles as margin class) with
+     ADQ-137. New runs use chain v4 from here.** **01:1x, 30 Sep: Polnaria `20260929_v1` DONE (eight of nine); LP `20260929_r1` DONE (all nine green); Sironia /
+     Kethara / Kal Torith refits and Maris running; then the stitch with Polnaria's 20% polar reduction (R6 / R8) and the world map.** **12:5x: Maris `20260929_v1` (seven of nine) and Sironia `20260929_r1` (eight of nine) DONE; Kethara and Kal Torith
+     refits remain, then the stitch.** **Kethara `20260929_r1` DONE 17:51 (all nine green); Kal Torith's refit (~07:30, 1 Oct) is the last.** **06:1x, 1 Oct: ALL ELEVEN SHEETS ROLLED — the candidate table is audit F67; next the stitch (Stage H / I, Polnaria's 20%
+     polar reduction) and the world-map render.** **07:1x: the STAGE H PROPOSAL (the six Farhold world islands; audit F68, dossier
+     `CEAROI_S12_STAGE_H_PROPOSAL_2026-10-01.md`, plates `S12_world_islands_H/`) — batch 23, ADQ-139…150, awaits the author; no
+     heights before the answers (R85-1).** **R107 (`AUTHOR_RULINGS_2026-10-01_R107.md`): batch 23 answered except ADQ-148 (frames); WORLD CONSTANT: no sea cliff
+     above 1,100 m (illiriac rock); reefs on the Eversummer / Solis / Kyvan / Isles of Fain / Farhold chains; islands remeasured
+     (`c1_island_areas_v2` → `rf1/island_areas_20261001_v2`, audit F70, D35).** **ADQ-148 answered: ONE GROUP FRAME. Batch 24
+     (ADQ-151…154: the 1,100 m limit on the rolled sheets, the remeasured land 28.3%, the "Eversummser" spelling, three islands in
+     the wrong contract size class) awaits the author.** **R108 (`AUTHOR_RULINGS_2026-10-01_R108.md`): collapse at 1,100 m on nine sheets; canon land 155.29 M sq mi = 28.96%
+     (lakes counted); Eversummer Islands (gazetteer v4); the three islands rebuilt. Stage H v2 (F71) → batch 25 (ADQ-155…158).** **The collapse
+     (F72; `l3_sea_cliff_collapse_v1`, chain v5 `c1_s12_rollout_v5.sh`) runs on six sheets (`20261001_c1`); KG / KE / KT follow with
+     the island rebuild. New runs use chain v5.** **R109 (`AUTHOR_RULINGS_2026-10-01_R109.md`): batch 25 answered — Titha's V a bay with a narrow inlet; reef
+     rule A; the reef types with some Solis barrier reef; a few bays on the completed coasts.** **R110: isolated spikes graded (`l3_spike_grade_v1`,
+     chain v6 `c1_s12_rollout_v6.sh`); new runs use chain v6.** **Stage H v3 (F75): driver v36 (Agent M's v35 tile plan + Agent K's world-island
+     geometry); the Stage H chain `c1_stageH_chain_v1.sh` runs tracked through Stage D; ADQ-160 (Titha's shield).** **R111
+     (`AUTHOR_RULINGS_2026-10-01_R111.md`): Titha gains 2–3 rift zones and a second, smaller shield with a ridgeline between
+     (layout spec v2; Agent K).** **R112 (`AUTHOR_RULINGS_2026-10-01_R112.md`): the rift raise; the young shield's glaciation
+     redone (no ice below ~2,500–3,000 m); the radial canyon islands made more natural (Agent K; then the tracked Stage H run).**
+     **R113: the canyon rework accepted; the tracked Stage H run (`c1_stageH_chain_v3.sh 20261001_v2`) follows the three-island rebuild.** **15:02:
+     the rebuild landed — the eleven sheets' FINAL CANDIDATES are audit F80's table.** **15:14: STAGE H DONE (F81; `drainage_integrity_20261001_v2_farhold_group`). NEXT: Stage I, the stitch v2.** **Stage I
+     PROPOSAL (F82, `CEAROI_S12_STAGE_I_PROPOSAL_2026-10-01.md`): batch 27, ADQ-164…174; the polar rules are already in the
+     sheets (not "at the stitch").** **R114 (`AUTHOR_RULINGS_2026-10-01_R114.md`): batch 27 answered; THE ORDER (R114-10): base stitch
+     → detailed bathymetry (`ChatGPT/bathymetry_creation_instructions_20260925/`) → marine acceptance → the medium update
+     (`ChatGPT/s12v2 audit/medium_handoff_v1/`, also the process model) → final assembly / 32k / images.** **R115 (`AUTHOR_RULINGS_2026-10-01_R115.md`):
+     batch 28 answered (trenches on their ruled segments; B3's deep west; R30-2 deferred). R115-4: THE INTEGRATOR DESIGNS;
+     SONNET AGENTS RUN THE COMPUTE AND THE CHECKS from written runbooks **F85: the bathymetry front v2; batch 29 (ADQ-178…180: the B3 band, B10's
+     exact deepest point, the reef bounds); the pre-flight runbook with a Sonnet runner.** **F86: THE BASE STITCH RUNNING (`20261001_b1`, Sonnet runner; then a Sonnet
+     checker); ADQ-181 (LP's R13 fjords still closed by the R12 sill) and ADQ-182 (LP-ISL-141 −36%) join batch 29.** **R116 (`AUTHOR_RULINGS_2026-10-01_R116.md`): batch 29
+     answered — B3 12–35°N; B10 exact; reef widths 4 / 10 / 18 km varying with warmth, depth, island size, type; LP's fjords opened
+     (mouth cut + a delta stitch); LP-ISL-141 accepted.** (they may run tracked runs, one at a time); the integrator
+     checks every result and alone edits the root files.** **R106-4 (09:3x): water-facing cliffs are not all sharp — a water-facing cliff over 50 km long gets seeded graded patches (gentle grades or canyons down to the water): ~5% of its length at 50–250 km, ~10% at 250 km+; passed to Agent I.**
+S12-9. **`CEAROI_S12_HANDOFF_2026-09-26.md` — THE HANDOFF of the 2026-09-26 night session (superseded by S12-10 as the
+   current state; still the record of the candidates' numbers, the rerun instructions and the preservation inventory).**
+   - It holds the reading order, the exact state (the candidates ET v4 and LP v5, the producers, chains and superseded
+     sets), the candidates' numbers, the findings and the open defects, with a proposed fix and cost for each.
+   - It gives the order of work: the author's review and batch 14, then **D27**, then the ADQ-dependent fixes, then the
+     nine-sheet rollout, then H and I.
+   - It covers how to rerun, including resuming Stage D from the ARCHIVED tiles (never point `--work` at the archive),
+     and the preservation inventory with its known gaps.
+   - The handoff checks:
+     - **New defect D27:** plateau hills held on the R19 cap as smooth, uncarved ground (ET 8.3%, LP 6.7% of hill
+       cells). The ceiling lift misses them. The fix is driver v16; the tiles resume.
+     - **Audit F30 corrected:** R07 tests C and D were measured (0.515, 0.407).
+     - **ADQ-104:** the LP v5 fjord band against Norway.
+     - **Archive catalogue v2:** all 162 folders described.
+     - **Erratum E004:** four chain-log sidecars were misattributed.
+     - **Registry refreshed to `GENERATION_REGISTRY_20260926_v2`.**
+S12-8. **The candidates after the critical review (2026-09-26): ET v4 (chain P2), LP v5 (chain Q3) — THE CURRENT CANDIDATES.**
+   The author asked for a critical comparison with the references before showing the build; the review of chain N4
+   (ET v2) found six problems, all fixed at source, and the review of ET v3 one more: audit §4 **F30–F39**, §6 **D18–D26**; dossier
+   (`CEAROI_S12_STAGES_G_A_B_DOSSIER_2026-09-24.md`) **§13**. Producers:
+   - Stage C `l3_uplift_field_v13` (canyon courses/outline/caprock, islands with highland centres, `--lc-sigma-km`,
+     `--lc-k`), **v14** (the 2,000 m cap on islands without drawn mountains; bit-identical to v13 on ET) and **v15**
+     (`--canyon-apron`: the canyon plateaus rise from a regional apron; `--hole-max-margin-km2`, left at its default);
+   - driver `l3_mountain_lem_v13` (soft ceiling, the canyons' inner gorge, `--family-rough-v 2`) and **v14** (the one-summit
+     rule for plateau lones; LP only, re-fitted from chain Q2's tiles; a v15 was generated and window-tested but is NOT used);
+   - Stage F `l3_plains_stage_v6` (the antecedent spread bounded; the land floor after the super rivers).
+   Chains `c1_s12_chain_p2_v1.sh` (ET → `*_20260926_v4_ela_tarem`) and `c1_s12_chain_q3_v1.sh` (LP →
+   `*_20260926_v5_lp`, on chain Q2's field `uplift_field_20260926_v4_lp` and tiles); plates
+   `Review/overlays and ai output/S12_sheet_build_v3/`. **The heights v17 candidates are
+   `drainage_integrity_20260926_v4_ela_tarem/…_elev_integrity.npy` and `drainage_integrity_20260926_v5_lp/…`.**
+   Superseded: every `*_20260926_v1_*` and `*_v2_*` generation, ET `*_20260926_v3_ela_tarem` (chain P, the set the
+   second review measured), LP `*_20260926_v4_lp` beyond its field (chain Q2: two twin-topped plateau lones, F39) and
+   `uplift_field_20260926_v3_lp` (chain Q, stopped).
+   New measure: the texture-coherence probe (`_s12_patchers/scratch_2026-09-26/texture_coherence_probe.py`).
+   Registry `GENERATION_REGISTRY_20260926_v1`; the session scratchpad (tests + all tile checkpoints) is archived in
+   `intermediates/archive_s12_20260925/` (MANIFEST.json, CATALOGUE.json).
+   Batch 14 now runs ADQ-102…113 (ADQ-106 updated; ADQ-110 lone-cluster uplands, ADQ-111 island heights, ADQ-112
+   passes as saddles, ADQ-113 a lone lower than its upland — LP lone 148, the one red Stage D gate — added).
+S12-7. **The R93–R99 candidates (chain N, 2026-09-26) and the author's decision batch 14 (ADQ-102…109).**
+   *(Superseded by S12-8: the chain N generations are the record of the first build.)*
+   Read `CEAROI_S12_TOPOGRAPHY_BUILD_AUDIT_2026-09-25.md` first: §4 fix log F15–F25, §6 named defects D1–D15.
+
+   Pipeline (all tracked, `c1_s12_chain_n_v1.sh`; the review set is `c1_s12_chain_n2_v1.sh`):
+   1. `c1_fjord_regions_v1` (LP).
+   2. Stage C `l3_uplift_field_v11`: uplands, pass cols, authored islands kept, R99 canyon plateaus.
+   3. Driver `l3_mountain_lem_v12`: the TRANSIENT "raise, then carve" uplands; fjord T 35 Myr calibrated against
+      Norway ETOPO; plateau stamps; parallel fine tiles.
+   4. Stage E `l3_glacial_v2`, with the fjord trough set on LP.
+   5. Stage F `l3_plains_stage_v4`: warped variety, the antecedent carve, the super river traced on the surface,
+      cliffs by physical length.
+   6. `l3_drainage_integrity_v2`: the hybrid breach-fill; Riftlands and endorheic basins sanctioned.
+   7. `c1_terrain_routing_qa_v2`.
+   8. `plates_sheet_build_v3` (final surface).
+
+   Generations `*_20260926_v1_{lp,ela_tarem}`:
+   - **The heights v17 candidate is `drainage_integrity_20260926_v1_<slug>/<slug>_elev_integrity.npy`.** The Stage F
+     output in `heights_v17_20260926_v1_<slug>` comes before the integrity pass. *(Correction 2026-09-26: only the ET v1
+     was made. Chain N's LP Stage D was killed in the double launch, so LP v1 has its field and fjord regions only.)*
+   - The Earth baselines are frozen in `c1_alignment_baseline_v1` (grid alignment, drainage density) and in the
+     audit's D1 (the fjord band).
+   - The scratch prototypes are archived to `intermediates/archive_s12_20260925/` (MANIFEST.json, CATALOGUE.json).
+   - Batch 14 (`AUTHOR_DECISION_QUEUE.md`): pass cols (ADQ-102); R94 before or after the carve (103); fjord dissection
+     time (104); Riftlands sub-basins (105); canyon sites (106); super rivers (107); authored islands (108); integrity
+     limits (109).
+S12-6. **R93–R99 and the author's 14-point FIDELITY SPECIFICATION (2026-09-25).** The spec is recorded verbatim in
+   `CEAROI_S12_TOPOGRAPHY_BUILD_AUDIT_2026-09-25.md` §0; it sets what "complete" means.
+
+   Rulings:
+   - `AUTHOR_RULINGS_2026-09-25_R93.md`:
+     - ADQ-99: fix round (channel spacing ≥ 10 km², fjord calibration, pre-relief floor in mountain districts, rounded
+       gap fill);
+     - ADQ-100: trough basins stay infilled until climate pass 3 and glaciation;
+     - ADQ-101: confirmed;
+     - maximum detail, keeping the heights and the illiriac sharp relief (no diffusion increase);
+     - preserve everything, with an audit trail.
+   - `AUTHOR_RULINGS_2026-09-25_R94.md`: fjord coasts become a raised upland (mean 2,000 / heights 2,500 m at the
+     centre, 1,500 / 2,000 m a third of the way out, 700 / 1,000 m at the ends), carved to the Scandinavia references.
+   - `AUTHOR_RULINGS_2026-09-25_R95_R97.md` (it carries **R95–R99**):
+     - R94 extended to every fjord coast: Kethara, parts of Sironia, Kal Torith, Maris, the south of Arisca-Ulthwain.
+       Sironia's and any extra Maris extents await confirmation on a regions plate.
+     - R95: lone-cluster uplands.
+     - R96: cliff shares — islands 20%, Karas Guran and Kethara 10%, Kal Ushar 15%, others R23-3.
+     - R97: super rivers — Ela Tarëm ≥ 1, Karas Guran ≥ 2, LP ≥ 1.
+     - R98: variety on islands and plains.
+     - R99: two seeded canyon systems in Ela Tarëm's northern plains.
+
+   Build state:
+   - **The code in development:** Stage C v9 (uplands), driver v10 (upland fit, chunked checkpoints), Stage E v2
+     (fjord trough set), Stage F v3 (variety, canyons, super rivers, cliffs), `c1_fjord_regions_v1`,
+     `plates_review_v1`.
+   - **The candidates in S12-5 (`heights_v17_20260925_v2_lp`, `_v3_ela_tarem`) are SUPERSEDED BY THE FIX ROUND.**
+     No R93+ candidate exists yet; the current state is in the audit document.
+S12-5. **R88–R92** (`AUTHOR_RULINGS_2026-09-24_R88.md`, `_R89.md`, `AUTHOR_RULINGS_2026-09-25_R90.md`, `_R91.md`, `_R92.md`):
+   - the mountain types re-ruled per range (`range_types_ruled_20260925_v4`; atlas `CEAROI_S12_RANGE_ATLAS_2026-09-24.md`);
+   - ranges promoted on ET, PO and KU (partition v17e, ranges v4);
+   - carving varies by type (Stage C v5; the ADQ-96 calibration passes all three windows);
+   - R91: the circle margins are foothills/hinterland (Stage C v6);
+   - **R92: the FULL-SHEET build.** The pipeline: Stage C v7 → driver v8 (group tiles, plains held, isotropic tiles) →
+     E v1 glacial → F v1 (plains, fans, floors, meanders, deltas, lake beds; cliffs held).
+   - **Candidates:** `heights_v17_20260925_v2_lp` and `heights_v17_20260925_v3_ela_tarem`. All gates are green; the
+     three calibrated windows pass. Plates `plates_v17_*`, `Review/overlays and ai output/S12_sheet_build/`.
+   - **Chains:** `c1_s12_chain_l2_v1.sh` and `_l3_`. Chain L's LP v1 set is superseded.
+   - **ADQ-99/100/101 (batch 13) await the author;** the dossier §12 lists the known artifacts.
+   - Registry `GENERATION_REGISTRY_20260925_v1`.
+S12-4. **R87** (`AUTHOR_RULINGS_2026-09-24_R87.md`): ADQ-86 = 8% lake lobe pass on every lake sheet -> **partition v17c**
+   (`partition_20260924_v17c_<slug>`; Polnaria/Sironia = v17b); ADQ-87 = GO, the Stage D sweep (D x acc_crit, 36 window runs).
+   ADQ-88 (himalayan front side) still open.
+S12-3. **R86** (`AUTHOR_RULINGS_2026-09-24_R86.md`: ADQ-84 2× feather; ADQ-85 lakes-only lobe pass with plates).
+   **Partition v17 = `partition_20260924_v17b_<slug>` on ALL ELEVEN SHEETS, all green** (producer v4 with the
+   perched-lake hold; the v3 set is the superseded record). Lobe candidates `lake_lobe_20260924_lp_f{04,08,12}` +
+   plate `S12_lake_lobe/DECISION_lp_lake_lobe_v1.png`. Stage C (`l3_uplift_field_v1`, derivation 46) and the Stage D
+   driver (`l3_mountain_lem_v1`) are built and scratch-validated. **ADQ-86/87/88 await the author** (dossier §6–7).
+   Registry `GENERATION_REGISTRY_20260924_v5`.
+S12-2. **`CEAROI_S12_STAGES_G_A_B_DOSSIER_2026-09-24.md`** — S12 work: Stage G LP pilot (feather v3 candidates
+   `shore_feather_20260924_lp_v3_a{050,100,200,400}`, all green; decision plate
+   `Review/overlays and ai output/S12_shore_feather/DECISION_lp_shore_feather_amplitude_v3.png`), Stage A anchors
+   (`rf1/dem_anchors_20260924_v1`, ETOPO windows `etopo2022_windows_20260924_v1`; LP ranges measured 3.5-9x short
+   of Earth dissection), Stage B engine v5 (fixtures + full-LP null bit-exact). **ADQ-84/85 await the author**
+   (batch 6). Derivation 47. Registry `GENERATION_REGISTRY_20260924_v4`.
+S12-1. **`AUTHOR_RULINGS_2026-09-24_R85.md`** — S12 start: batch 5 (ADQ-75/77/78/80/81/82/83) and batch 4's plains
+   items (ADQ-55 plains B = 3, ADQ-70…73) ALL resolved as recommended; proceed with Stage G pilot (LP) then the
+   architecture's order. ETOPO via OPeNDAP window subsets (no install). Chain: … R84 → R85.
+S12-0. **`CEAROI_S12_HANDOFF_OPUS_2026-09-24.md`** — THE CURRENT HANDOFF (end of S11, for continuation at the Opus
+   level): the reading order (master prompt → AGENTS → R84/R83/R82 → the architecture → the plan → the ADQ queue →
+   the dossiers → the S11 handoff → the S10 records → the manifest → the audit → the style guide → the source list →
+   memory), the exact state carried, the S12 order of work (Stage G shoreline pilot → A → B → C → D pilot → E → F →
+   rollout → H → I → then pass 3, preserve, L9, maps, globe), the gates, the reflexes, the debt.
+S11-0e. **`AUTHOR_RULINGS_2026-09-24_R84.md`** + **`CEAROI_S11_TERRAIN_DETAIL_ARCHITECTURE_2026-09-24.md`** — the fix
+   ARCHITECTED at the Opus level (stages A–I: DEM anchors, engine v5 with uplift, the uplift-field builder by family,
+   the mountain LEM driver, the glacial pass, the plains stage, **shoreline feathering of lakes AND coasts** with the
+   drawn lake islands kept, the world-island sheets, assembly); gates; order of work; the balance-regime K finding.
+S11-0d. **`CEAROI_S11_MOUNTAIN_FIDELITY_PLAN_2026-09-24.md`** — the author's 2026-09-24 direction: mountains are
+   "blobs"; bring reference-grade fine detail at continent scale to EVERY sheet and world island before the topo is
+   locked. Diagnosis measured (dome mechanism, 5–10× texture gap, lakes = soft-brush lobes, world islands undrawn),
+   the method fork (uplift-to-envelope landscape evolution, hybrid recommended) with a proof plate, the per-sheet
+   plan and cost, references requested, **ADQ-75…83 awaiting the author** (batch 5; supersedes batch 4's mountain items).
+S11-0c. **`CEAROI_S11_CARVE_PILOT_DOSSIER_2026-09-24.md`** — the carve PILOT (six windows, three amplitude candidates,
+   the plains lever, the Riftlands floor), gates, the per-district target table (`district_targets_20260924_v2`), and
+   **ADQ-55 + ADQ-70…74 awaiting the author** (`AUTHOR_DECISION_QUEUE.md`, batch 4). Sheet rollout follows the pick.
+S11-0b. **`AUTHOR_RULINGS_2026-09-24_R83.md`** — order amended: the wind repair is DONE (winds v10 candidate,
+   `CEAROI_S11_WIND_REPAIR_DOSSIER_2026-09-24.md`); **the detailed topography update (the carve) comes NEXT**, on the
+   pass-2 state; ADQ-67…69 and the pass-3 chain (with the L8 repairs) are deferred until the carve is signed off.
+S11-0a. **`AUTHOR_RULINGS_2026-09-24_R82.md`** — the S11 carve batch RULED (ADQ-60…66): the carve is PHYSICAL for
+   L3 + L8 (climate not re-run for it); per-district detail targets; plains pre-relief; lake beds a separate render
+   field; deltas + fans; **REPAIR THE WIND MODEL FIRST (audit G01–G04 + the author's interaction list), then carve**;
+   style contract confirmed, globe base map switchable. Analysis: `CEAROI_S11_CARVE_DOSSIER_2026-09-24.md`
+   (the 1:1 gap finding, §2; the four named surfaces, §3; the thematic style table, §6). The S11 order is now
+   §0′ wind audit/repairs/pass 3 → §1 carve → §2 preserve → §3 L9 → §4 maps → §5 globe.
+S11-0. **`CEAROI_S11_HANDOFF_2026-09-23.md`** — THE CURRENT HANDOFF (end of S10). The S11 order is:
+   - §0: settle the carried state (**ADQ-53**; pass 2 of L4–L8 is complete, experiment status);
+   - §1: the high-detail COSMETIC carve (ADQ-54/55);
+   - §2: preserve everything (freeze v17 / release dossier / replay / cold archive);
+   - §3: L9 storms, hazards and comfort (ADQ-56);
+   - §4: the 32,768×15,360 world map + continent images (ADQ-57);
+   - §5: the 3-D multilayer globe artifact with overlays and surface route measuring (ADQ-58/59).
+
+   Standing reflexes are at its head: tracked runs one at a time; archive the scratchpad; backfill; audit; registry.
+S11-00. **`CEAROI_S10_COMPLETE_RECORD_2026-09-23.md`** — S10 part 2:
+   - M1, R73-1 provenance, L8 hydrology, the Riftlands and pass 2 (levers A–D);
+   - how to run every layer, the mistakes (M-1…M-24), findings, lessons, data and code.
+
+   Derivations 40–44; rulings R72–R81. Registry `v3_new_world/modeling/registry/GENERATION_REGISTRY_20260923_v8`,
+   plus `SET_ASIDE_REGISTER.json`.
+   (The S10-start entries below are historical.)
+0. **`CEAROI_S10_HANDOFF_2026-09-22.md`** — the S10 start handoff (end of S9).
+   **§1 is the project map** (prompts, canon, audits, code, data, artifacts,
+   references — read it before building anything); **§2 is the repair queue and
+   debt register** (F## audit findings, D## integrator debt, tiered); §3 the
+   recommended S10 order; §4 the standing reflexes. Rulings R43–R51.
+   **Nothing runs before the author releases the R47 hold on the ocean solve.**
+00. **`CEAROI_S10_COMPLETE_RECORD_2026-09-22.md`** — READ FIRST for S10. §2 is the guide to the
+   CURRENT production model: every layer's script, the command to run it, inputs and outputs, the
+   pitfalls. Also: versions and supersessions, the data inventory, the notes index, the conversation
+   narrative, mistakes (21), lessons, successes and why. Hash manifest:
+   `v3_new_world/modeling/logs/S10_PRESERVATION_MANIFEST_2026-09-22.json`.
+   **Current baseline: R71-2** (lag + subtropical highs, no upwelling; star 2.2194 L☉, greenhouse
+   1.065, mean 14.40 °C; production freeze **v15**). Köppen A 8.8 / B 26.5 (BW 4.7, accepted) /
+   C 21.9 / D 39.9 / E 3.0. **Step 9 (L6/L7) is DONE; next is step 10 (L8 hydrology).**
+   **R73-1 (standing): run every producer through `c1_tracked_run_v1.py`** (writes PROVENANCE.json)
+   and refresh `c1_generation_registry_v4.py` each session; the registry
+   (`v3_new_world/modeling/registry/`) indexes every file, code version and generation (derivation 41).
+   Master prompt §3d.
+0a. **`CEAROI_S10_SESSION_RECORD_2026-09-22.md`** — the live S10 log: the author's decisions verbatim
+   (entries 1–28), rulings R52–R71, the running log, preservation.
+1. `CEAROI_S9_HANDOFF_2026-09-21.md` — current handoff (end of S8): the DT audit
+   adopted and repaired (districts v7, engine v4, contracts 576/576, freeze/loader
+   gates); recipe A carried (R36); **heights v14 approved on ALL ELEVEN SHEETS**
+   (R40) + ET river corrected (R39) + Sil craters (v15) + **THE WORLD STITCHED**
+   (`world_stitch_20260921_v1`); marine proofs P1–P3 green with the **authored
+   Minith throat** (R42-1) and the **stage-A L2 registry anchored** (R42-2:
+   Farhold hotspot, arcs Fain/Deep Channel/Anasura, CB-01 subduction).
+   **S9 starts at stage-A completion → bathymetry production → L4+ climate.**
+   (Historical: `CEAROI_S8_HANDOFF_2026-09-20.md`, `CEAROI_S8_PLAN_2026-09-20.md`.)
+1a. `CEAROI_STAGE_A_RECONCILIATION_2026-09-21.md` — **the S9 stage-A dossier, DELIVERED
+   2026-09-21, awaiting the author.** The "old tectonic docs disagree" blocker worked at
+   source: CB-01 suture-vs-subduction, the arc set (the two old docs disagree with each
+   other before either meets R42-2), the hotspot count, **land fraction measured at 31.53%
+   vs canon's 28.5% (+10.7%, ocean −4.25%)**, two conflicting "v3" ocean-depth sets, the
+   PASS-NORTH dimensions canon already carries, and the Farhold track direction the
+   author's own R41 grouping implies (041.9°). Questions batched as **ADQ-20…ADQ-26**;
+   evidence in `rf1/stage_a_measurements_20260921_v3.json` +
+   `rf1/farhold_track_20260921_v3.json`. **Bathymetry stage B waits on these answers;
+   L4+ climate does not.**
+2. `CEAROI_CURRENT_STATE_MANIFEST.md` — the only current-build pointer (integrator-
+   maintained, R14-5).
+3. `CEAROI_TERRAIN_DETAIL_PROPOSAL_2026-09-20.md` rev 2 — the active plan (R29/R30),
+   with the feature/district catalogue and marine annex in `ChatGPT/`.
+   (`CEAROI_S7_HANDOFF_2026-09-19.md` and `CEAROI_S6_PLAN_2026-09-19.md` are
+   historical.)
+
+Live coordination files: `AUTHOR_DECISION_QUEUE.md` (batched author questions),
+`AUTHOR_GAZETTEER_TABLES.md` (feature naming). Root ruling files, this file, and the manifest
+are integrator-only (R14-5); the ChatGPT/Codex side audits and proposes in `ChatGPT/`.
+
+Before working on the physical planetary model (L0–L9), read and follow
+`prompts/CEAROI_MASTER_PROMPT_physical.md`. It is the standing master prompt for
+that track. Read the current reference documents it names when their values or
+procedures are needed; do not substitute remembered values.
+
+Session state and resume point: `CEAROI_S5_STATE_2026-09-18.md`. Read it after this file.
+
+Latest author rulings: **`AUTHOR_RULINGS_2026-09-21_R45.md`** (trench siting
+delegated + assigned — deeps on B3/B5/B10, B7 Boreal deliberately spared because the
+northern sill is a DESIGNED habitability feature; **Farhold track = Titha young, ageing
+NE along 041.9°**; the world islands are real and Farhold's — **Mon Alar = W-ISL-05**;
+round-2 CSV ingested, 71 newly named, **ARC-02 renamed Anasura → Sana Ger**; **Titha
+AUTHORED** (500 m plateau, single broad shield, cliffed south tip, jungle plains N/W,
+black sand, NW fringing reef) — needs a REGIONAL tier; stitch stands as-is, area quoted
+from the area-preserving measure; **§2c negative-drift flag raised: the land mix moved
+toward arid, decide at the L6/L7 gate**). Before it: **R44** (arc sets coexist — R42-2
+named the arcs WITH ISLANDS, B3/B5/B7/B10 survive as island-less cordilleras; one
+hotspot; Farhold→Fain transposition fixed, ARC-03 now 4 members / 022.1° / 0.956;
+per-continent canon areas REPLACED; Polnaria = 4.33 M sq mi). Before it: **R43**
+(CB-01 = an old ocean closing, suture + underthrusting, relict trench scar only; ocean
+mean **3,834 m** and deepest trench **−12,000 m** confirmed and written into canon; the
++10.7% land gap diagnosed **89.3% coastline-dilation artifact**; PASS-NORTH deferred to
+the sea/climate runs). Chain: R43 → R44 → R45. Historical: `AUTHOR_RULINGS_2026-09-20_R35.md` (rift HARD CANYON =
+1/3 rule between core and full basin, product + plate out; ADQ-15 closed;
+island gazetteer ordered AND delivered — 458 islands/399 chains + 4 world-only,
+author's hotspot/volcanic IDs pending in `AUTHOR_GAZETTEER_TABLES.md`;
+**LP-E008 = D02: "interior mountain range created by the Lishan continent
+subducting west under Palantine" — districts v8, an L2 datum**; OP-STRUCT and
+all Phase 4 plates approved; undrawn-lake drainage method confirmed). State:
+**boundary contracts v4 = 576/576 RESOLVED**; freeze v4 (176 files); loader
+7 fixtures green; exception ledger live. Derivations 22–23. Phase 5 round 1
+DONE (derivation 24; plates `*_abc_plate_v1.png`); **R36: A CARRIES** with
+per-case corrections; **round 2 DONE** (`detail_round2_20260920_v1`, plates
+`*_round2_plate_v1.png`); **R37: round 2 accepted, LP RE-PILOT RUN — heights
+v14 candidate**; **R38: ten-sheet rollout run — HEIGHTS v14 = ALL ELEVEN
+SHEETS, ALL HARD GATES GREEN** (districts v9+v10 resolution; freeze v6;
+tinted R38-2 plates `{slug}_v14_plate.png`; course gate finalized as
+protected-bed carryover, derivation 25) — awaiting the author's sheet
+sign-offs; then Sil craters (R8-3), post-erosion rechecks, the stitch.
+**R39 (2026-09-21): the ET-61 river CORRECTED to the author's red line**
+(authored_drainage_v2; ET rebuilt all-green; freeze v7). **R40: v14 APPROVED
+on all eleven sheets → Sil craters CUT (heights v15, canon floors exact,
+confirm plate out) → final rechecks ALL GREEN → THE WORLD IS STITCHED**
+(`world_stitch_20260921_v1`: 159,547 land cells, 0 conflicts/holes, Titha
+peak datum, connectivity ledger; plates `world_stitch_v1_*.png`). **R41: the
+island gazetteer round 1 AUTHORED** (73 names, 52 groups; volcanic register
+Deep Channel/Anasura/Fain/Titha; **Farhold = the hotspot group**; ingest
+`island_gazetteer_authored_v1.json`; unnamed items open at the author's
+pace). **MARINE PROOFS P1–P3 ALL GREEN** (derivation 27; plates
+`marine_p*_plate.png`): synthetic margin + slow-spreading ridge proven;
+Minith proven on the authored controls. **R42: ADQ-19 RESOLVED (the
+authored throat: 100-km section, 2–10 m shoulders + rocks, 60 km passable,
+−500 m floor — realized+gated in `p1_minith_v2`) and the volcanic
+classification AUTHORED (hotspot = Titha + 3 = Farhold HS-01; arcs = Fain /
+Deep Channel / Anasura)** → `l2_marine_registry_v1.json` holds the stage-A
+anchors (with CB-01 Lishan-under-Palantine). Remaining stage-A: trench
+sites, spreading axes/transforms, arc-trench pairing, northern sill dims,
+Titha layout. Then bathymetry production; L4+ climate can start on the
+stitched world. Derivations 24–27. Before: R34.
+Before it: `AUTHOR_RULINGS_2026-09-20_R33.md` (ADQ-17 option c: LP
+glacial as seeded sub-district chunks, realized share 0.5067 in
+`glacial_overlay_20260920_v1`; ADQ-18: Polnaria graticule furniture clipped —
+partition v4 + Polnaria heights rebuild, all invariants green, diff plate out).
+Before it: `AUTHOR_RULINGS_2026-09-20_R32.md` (district-transition
+readiness audit ADOPTED with source-level verification; S8 step order amended —
+mapping repairs precede kernel repairs precede OP-STRUCT/six cases, rollout held
+until the cases pass; exceptional-geography exception ledger + rejection gate;
+districts v6 = author-reviewed candidate classes but NOT yet terrain masks).
+Before it: `AUTHOR_RULINGS_2026-09-20_R31.md` + addenda 1–3 (district
+correction rounds 1–4: mountain variety per L2, subdivision, transitionals,
+basin-and-range locations, the AU Y-system with high-plain hinterland, KG rift
+district, ~50% cold-latitude glacial default, LP's full northern-coast fjordland).
+Before it: R30 (marine annex adopted; northern current-steering intent), R29
+(terrain-detail rev 2 approved: districts derive-and-correct, full A/B/C on six
+cases, latitude/altitude climate proxies, marine proofs in-phase), R28 (erosion
+pilot DECLINED — dendritic creation not smoothing; 1:1 plate rule; bathymetry
+reuse), R27 (pilot GO), R26 (v13 LP diff plates confirmed), R25 (S7 readiness
+audit ADOPTED —
+repair phase S7-01…S7-07 + all declared terrain debt + ADQ-9 rift re-extraction resolved
+BEFORE the erosion pilot; regenerated heights take diff plates at the R21 anchor sites +
+author check; **R25-4 channel naturalness:** drawn channel paths are general direction
+only — actual paths meander in natural S-curves following geography, on ALL sheets;
+integrator executes sequentially). Before it: `AUTHOR_RULINGS_2026-09-19_R24.md`
+(erosion authorized: MODERATE magnitude; numba 0.67.0 approved + installed; illiriac
+constants K×0.75 / S_c 45° as implementation, judged at the pilot sign-off). Before it: `AUTHOR_RULINGS_2026-09-19_R23.md` (rounded authored numbers carry
+±3% variance — standing rule, propagated to the master prompt §5; elevated interior plains
+800–1,500 m; coastal cliffs on 3–5% of coastline with 100–300 m drops; v12.2 accepted as a
+good read of the drawn terrain, ADQ-14 envelopes standing). Before it:
+`AUTHOR_RULINGS_2026-09-19_R22.md` (four lone-mountain tiers
+60/25/10/5 with caps 3,185/3,800/4,300/5,000 — supersedes R20's lone values; the 65
+multi-stamp components classified: ten uncircled RANGES incl. ET-61's canon lake-to-sea
+pass, lone groups, tiered singles, PO-1 misdetection purged; micro-range band dissolved).
+Before it: `AUTHOR_RULINGS_2026-09-19_R21.md` (LP v12 pilot visually signed off —
+the first height sign-off on the project; full ten-sheet v12 authorized with per-sheet
+tapers) and `AUTHOR_RULINGS_2026-09-19_R20.md` (calibration rev 2 approved). Before them:
+`AUTHOR_RULINGS_2026-09-19_R19.md` (hills/rough/badlands are VARIANCE
+on the local mean — ±100/±150/±200 m, random; the ≤1,680 m absolute band and the plain+800
+apron clip are superseded; base means near major ranges may reach ~1,500 m per the author's
+example). Before it: `AUTHOR_RULINGS_2026-09-19_R18.md` (anchor ladder FINAL — the Phase
+B.3 calibration input; uncircled multi-stamp clusters take micro-range height treatment, R7
+classification untouched). Before it: `AUTHOR_RULINGS_2026-09-19_R17.md` (anchor calibration set confirmed
+with D corrected to the author-circled Ela Tarëm lone; LP cluster 252 is a MODEST RANGE —
+ADQ-10 asks whether clustered uncircled stamps take micro-range height treatment; Titha,
+Angrathan Peninsula, Fera Peninsula named). Before it: `AUTHOR_RULINGS_2026-09-19_R16.md` (FLAT sheets are the working source
+art; world waters named from the author's annotated map; Minith narrowest point and the two
+connecting peninsulas registered; Riftlands corruption = full basin + ~1 mile seep; LP lake
+names; Review/ folder conventions incl. `overlays and ai output/` for AI imagery). Before it:
+`AUTHOR_RULINGS_2026-09-19_R15.md` (map-authority tiers and the
+great-lakes rule; LP's five bodies are lakes, the largest being three connected lakes incl. the
+Carrand Sea; Minith Strait fixed open with dimensions; southern flattening 15% at 75S -> 0 at
+60S; the 5S 13E island peak is a hotspot volcano; Riftlands physical anomalies and baseline;
+mixed drainage annotation; illiriac terrain character and airship pass limits; export
+provenance; compute/install policy) and `AUTHOR_RULINGS_2026-09-19_R14.md` (climate numbers are
+design goals; regional requirements table; the width-calibration formula has no authority;
+intent-guide conventions ratified; single-integrator arrangement; S6 plan approved). Before
+them: `AUTHOR_RULINGS_2026-09-18_R13.md` (two LP fjords opened; lake rules unchanged). Before
+it: `AUTHOR_RULINGS_2026-09-18_R12.md` (all reviewed bodies interior freshwater, sealed; lake
+level = surrounding-land mean − 35 m; channels make the staircase). Before it:
+`AUTHOR_RULINGS_2026-09-18_R11.md` (L3 carries lake SURFACES only, one
+level per body; beds are L8's). Before it: `AUTHOR_RULINGS_2026-09-18_R10.md` (ambiguous 40-60% ink becomes lone
+mountains connected to the nearest range; the 2,625 elevation-less polar cells take the
+plains formula; Polnaria's detail map wins on its own coastline and collides with nothing;
+the stale 25-degree polar rim is corrected; erosion is to be ported to scipy, NOT run on
+OpenCV). Before it: `AUTHOR_RULINGS_2026-09-18_R8.md` (progressive polar flattening,
+15% at 84.9N decaying to zero at 55N, replacing the R-B1-7 hard cap; Polnaria takes a
+uniform 20% instead; Sil craters come AFTER erosion; the R7 height fields are deliberately
+pre-erosion and are NOT comparable to v6). Before it:
+`AUTHOR_RULINGS_2026-09-18_R7.md` (a mountain stamp is mountain in
+full, lower-slope colour is artistic; ranges come from the author's red circles with a
+60%-in / 40%-out rule; complete separations are passes, enclosed gaps are valleys; hills
+inside ranges stay hills; roughness is one continuum, not climate classes). This corrects
+an in-session error that split stamps by ink colour. Before it:
+`AUTHOR_RULINGS_2026-09-18_R6.md` (Polnaria is the eleventh sheet:
+real mountains then a 20% ice-cap reduction; the world map wins where Polnaria shows water
+and the world shows land; poleward of +84.375 is ocean; Polnaria's off-grid polar third is
+preserved natively). Before it: `AUTHOR_RULINGS_2026-09-18_R5.md` (project root; governs both
+agent workspaces). It signs off the R3 hill-art extraction as the production source set,
+rules the registration scale bias a derivation bug to be fixed at source, and sets
+coastline precedence: detail sheets win on the shape of contested coast, world-only
+islands on blank ocean survive. It does not supersede R4.
+
+Prior ruling: `ChatGPT/AUTHOR_RULINGS_2026-09-18_R3.md`. All ten continents use hill-art
+sheets; brown hill stamps govern rough-country extent and approach character. This
+supersedes conflicting older source or automatic-foothill assumptions. Claude v6 terrain
+is not approved.
+`ChatGPT/AUTHOR_RULINGS_2026-09-18_R4.md` additionally resolves all marked
+brown contacts as hills at the inner foothill/mountain transition.
+
+Ruling chain, newest last: R2 -> R3 -> R4 (inner foothills, in `ChatGPT/`) -> R5 -> R6 -> R7 ->
+R8 -> R9 -> R10 -> R11 -> R12 -> R13 -> R14 -> R15 -> R16 -> R17 -> R18 -> R19 -> R20 ->
+R21 -> R22 -> R23 -> R24 -> R25 -> R26 -> R27 -> R28 -> R29 -> R30 -> R31 -> R32 -> R33 -> R34 -> R35
+(root; R9 written retroactively 2026-09-19).
+R4 and R5 were written concurrently by two agents and do not overlap: R4 governs
+mountain/hill classification, R5 governs extraction sign-off, registration and coastline
+precedence.
+
+For setting and culture, TTRPG mechanics, or novel work, read the corresponding
+sibling master prompt in `prompts/` instead, respecting the track boundaries.
+
+The physical-model prompt includes Claude-specific model and tool names. In
+Codex, use available equivalent capabilities; do not claim unavailable models,
+tools, or method skills were used. Preserve its review, approval, provenance,
+data-preservation, and visual-sign-off requirements.

@@ -1,0 +1,112 @@
+{
+  "status": "not_run",
+  "instructions": "Save completed results separately with application version, test outcomes and evidence. This template is not acceptance evidence.",
+  "applications": {
+    "QGIS": {
+      "version": null,
+      "tests": [
+        {
+          "id": "source_values",
+          "expected": "Identify the source pixel centres and values in CONTROL_POINTS.csv; display rounding may differ, stored values must not.",
+          "status": "not_run",
+          "notes": ""
+        },
+        {
+          "id": "custom_sphere",
+          "expected": "Radius 10512070 m; an equatorial degree is 183470.23270012033 m, within 1 m. Use the Cearoi ellipsoid.",
+          "status": "not_run",
+          "notes": ""
+        },
+        {
+          "id": "polar_frame",
+          "expected": "Polnaria uses south-polar azimuthal equidistant, origin -90 latitude / 0 longitude. Verify control points and unmirrored placement.",
+          "status": "not_run",
+          "notes": ""
+        },
+        {
+          "id": "rotation_and_caps",
+          "expected": "Maris retains rotation; Kal Torith north-tip land is above 84.375 N. Neither is clipped to the master frame.",
+          "status": "not_run",
+          "notes": ""
+        },
+        {
+          "id": "longitude_seam",
+          "expected": "Sironia seam coordinates are continuous across 360 E; its marine placeholders are all masked. Test equivalent longitudes at 0 E.",
+          "status": "not_run",
+          "notes": ""
+        },
+        {
+          "id": "masks_and_signs",
+          "expected": "Native marine zeros are masked by class; real negative land and synthetic valid zero remain visible. Owner codes 254/255 remain valid. Lakes are surfaces, not beds.",
+          "status": "not_run",
+          "notes": ""
+        },
+        {
+          "id": "formats",
+          "expected": "Open ordinary GeoTIFF, cog/maris_terrain_surface_cog.tif, and synthetic_only/SYNTHETIC_bed.tif (BigTIFF). Record unsupported readers.",
+          "status": "not_run",
+          "notes": ""
+        },
+        {
+          "id": "vrt",
+          "expected": "Open vrt/join.vrt and compare master/tile_join_z_dry.tif. Copy the entire vrt folder and repeat. Record unsupported VRT readers separately.",
+          "status": "not_run",
+          "notes": ""
+        }
+      ]
+    },
+    "ArcGIS Pro": {
+      "version": null,
+      "tests": [
+        {
+          "id": "source_values",
+          "expected": "Identify the source pixel centres and values in CONTROL_POINTS.csv; display rounding may differ, stored values must not.",
+          "status": "not_run",
+          "notes": ""
+        },
+        {
+          "id": "custom_sphere",
+          "expected": "Radius 10512070 m; an equatorial degree is 183470.23270012033 m, within 1 m. Use the Cearoi ellipsoid.",
+          "status": "not_run",
+          "notes": ""
+        },
+        {
+          "id": "polar_frame",
+          "expected": "Polnaria uses south-polar azimuthal equidistant, origin -90 latitude / 0 longitude. Verify control points and unmirrored placement.",
+          "status": "not_run",
+          "notes": ""
+        },
+        {
+          "id": "rotation_and_caps",
+          "expected": "Maris retains rotation; Kal Torith north-tip land is above 84.375 N. Neither is clipped to the master frame.",
+          "status": "not_run",
+          "notes": ""
+        },
+        {
+          "id": "longitude_seam",
+          "expected": "Sironia seam coordinates are continuous across 360 E; its marine placeholders are all masked. Test equivalent longitudes at 0 E.",
+          "status": "not_run",
+          "notes": ""
+        },
+        {
+          "id": "masks_and_signs",
+          "expected": "Native marine zeros are masked by class; real negative land and synthetic valid zero remain visible. Owner codes 254/255 remain valid. Lakes are surfaces, not beds.",
+          "status": "not_run",
+          "notes": ""
+        },
+        {
+          "id": "formats",
+          "expected": "Open ordinary GeoTIFF, cog/maris_terrain_surface_cog.tif, and synthetic_only/SYNTHETIC_bed.tif (BigTIFF). Record unsupported readers.",
+          "status": "not_run",
+          "notes": ""
+        },
+        {
+          "id": "vrt",
+          "expected": "Open vrt/join.vrt and compare master/tile_join_z_dry.tif. Copy the entire vrt folder and repeat. Record unsupported VRT readers separately.",
+          "status": "not_run",
+          "notes": ""
+        }
+      ]
+    }
+  }
+}

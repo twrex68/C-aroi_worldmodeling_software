@@ -1,0 +1,43 @@
+{
+ "schema": "cearoi-provenance-errata-v1",
+ "authority": "R73-1 (integrator-maintained; every entry needs evidence at source)",
+ "rule": "An erratum corrects the REGISTRY's reading of a generation whose own metadata is provably wrong. The generation's files are never edited. Add entries; never delete one (mark it withdrawn with a reason instead).",
+ "errata": [
+  {
+   "id": "E001",
+   "added": "2026-09-23",
+   "generation": "l7_koppen_20260922_v3_.*",
+   "field": "producer",
+   "declared": "c1_l7_koppen_v2.py",
+   "correct": "c1_l7_koppen_v3.py",
+   "evidence": "c1_l7_koppen_v3.py:272 writes the stale string producer=\"c1_l7_koppen_v2.py\" copied from v2; only v3 writes GEN = l7_koppen_20260922_v3_{tag} (line 150). The tracked run l7_koppen_20260922_v3_trk1 records the true producer (v3) and reproduced the adopted L7 byte-identically."
+  },
+  {
+   "id": "E002",
+   "added": "2026-09-23",
+   "generation": "l6_precip_20260922_v7_.*",
+   "field": "producer",
+   "declared": "c1_l6_precip_v6.py",
+   "correct": "c1_l6_precip_v7.py",
+   "evidence": "c1_l6_precip_v7.py:350 writes the stale string producer=\"c1_l6_precip_v6.py\" (and change_from_v3 text) copied from v6; only v7 writes GEN = l6_precip_20260922_v7_{tag} (line 143); v6 writes l6_precip_20260922_v6_{tag} (line 140)."
+  },
+  {
+   "id": "E003",
+   "added": "2026-09-23",
+   "generation": "climate_stage_freeze_20260922_v16.json (entry code_cearoi_climate_loader_v1)",
+   "field": "sha256 of cearoi_climate_loader_v1.py",
+   "declared": "41a6682dc07b7b598fa1cc6c4ac1854bcff7939c042449f83aa77a73cd8bc313 (the file as hashed when v16 was cut)",
+   "correct": "both hashes are genuine; the working file has been bcfb290e3588741d... since 2026-09-23T05:11:32Z",
+   "evidence": "Freeze v16 was cut while the loader's FREEZE pointer still named v15; the pointer line was then edited v15 -> v16 (session transcript 2026-09-23T05:11:32Z, the standing re-point that follows every production freeze). That single line is the whole difference: _s10_patchers/recover_loader_v16_state.py reverts it and reproduces 41a6682d... EXACTLY; the recovered text is stored at registry/code_store/41/41a6682d...py and the current text at registry/code_store/bc/bcfb290e...py. No numerics differ. Every tracked run (first: l7_koppen_20260922_v3_trk1, 2026-09-22T23:57:38) ran the bcfb version. Consequence: every experiment freeze cut after v16 lists code_cearoi_climate_loader_v1 as differing from v16 -- expected, not an override."
+  },
+  {
+   "id": "E004",
+   "added": "2026-09-26",
+   "generation": "chain_(n5|n5b|q|q2)_20260926\\.log",
+   "field": "provenance sidecar (logs/<log>.provenance.json)",
+   "declared": "chain_n5 / chain_n5b -> run 20260926T001209_l3_mountain_lem_v12_b1ffd7; chain_q / chain_q2 -> run 20260926T015325_l3_mountain_lem_v13_a49fef (both ET Stage D runs)",
+   "correct": "no tracked run produced these files: they are the bash logs of the S12 chains c1_s12_chain_{n5,n5b,q,q2}_v1.sh (scripts/ and _s12_patchers/)",
+   "evidence": "The tracked runner claims every new top-level entry in its data roots (logs/ included) that appears during its run window. Each of these four chain logs was created while another chain's ET Stage D tracked run was active (chains N/N4 and P/Q overlapped, audit S12 process notes), so that run wrote a sidecar naming itself. The sidecars' run commands are l3_mountain_lem_v12/v13 --slug ela_tarem; the logs' contents are the LP chains' step output. The registry does not index logs/, so no registry reading changes; recorded so the sidecars are not mistaken for the logs' provenance. Files left untouched (preservation)."
+  }
+ ]
+}

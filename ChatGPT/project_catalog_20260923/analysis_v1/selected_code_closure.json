@@ -1,0 +1,922 @@
+{
+  "method": "AST import names only; not a full dynamic, data, subprocess or history dependency graph",
+  "seeds": [
+    "v3_new_world/modeling/scripts/c1_bathymetry_gates_v4.py",
+    "v3_new_world/modeling/scripts/c1_bathymetry_stageb_v7.py",
+    "v3_new_world/modeling/scripts/c1_climate_stage_freeze_v5.py",
+    "v3_new_world/modeling/scripts/c1_l4_air2d_v4.py",
+    "v3_new_world/modeling/scripts/c1_l4_ocean_ebm_couple_v3.py",
+    "v3_new_world/modeling/scripts/c1_l4_ocean_repointed_v7.py",
+    "v3_new_world/modeling/scripts/c1_l4_thermal_core_v3.py",
+    "v3_new_world/modeling/scripts/c1_l5_winds_v6.py",
+    "v3_new_world/modeling/scripts/c1_l6_precip_v8.py",
+    "v3_new_world/modeling/scripts/c1_l7_koppen_v3.py",
+    "v3_new_world/modeling/scripts/c1_physics_mask_v1.py",
+    "v3_new_world/modeling/scripts/c1_rift_canyon_v1.py",
+    "v3_new_world/modeling/scripts/c1_world_stitch_v1.py",
+    "v3_new_world/modeling/scripts/cearoi_districts_loader_v1.py",
+    "v3_new_world/modeling/scripts/cearoi_erosion_v3.py",
+    "v3_new_world/modeling/scripts/cearoi_erosion_v4.py",
+    "v3_new_world/modeling/scripts/cearoi_metric_v1.py",
+    "v3_new_world/modeling/scripts/cearoi_native_geom_v1.py",
+    "v3_new_world/modeling/scripts/cearoi_noise_v1.py",
+    "v3_new_world/modeling/scripts/cearoi_seeds_v1.py",
+    "v3_new_world/modeling/scripts/l3_boundary_contracts_v1.py",
+    "v3_new_world/modeling/scripts/l3_boundary_contracts_v2.py",
+    "v3_new_world/modeling/scripts/l3_boundary_contracts_v3.py",
+    "v3_new_world/modeling/scripts/l3_boundary_contracts_v4.py",
+    "v3_new_world/modeling/scripts/l3_districts_v7_v1.py",
+    "v3_new_world/modeling/scripts/l3_districts_v8_v1.py",
+    "v3_new_world/modeling/scripts/l3_drainage_graph_v1.py",
+    "v3_new_world/modeling/scripts/l3_glacial_overlay_v1.py",
+    "v3_new_world/modeling/scripts/l3_island_gazetteer_v1.py",
+    "v3_new_world/modeling/scripts/l3_opstruct_v1.py",
+    "v3_new_world/modeling/scripts/l3_sil_craters_v1.py"
+  ],
+  "paths": [
+    "v3_new_world/modeling/scripts/c1_bathymetry_gates_v4.py",
+    "v3_new_world/modeling/scripts/c1_bathymetry_stageb_v7.py",
+    "v3_new_world/modeling/scripts/c1_climate_stage_freeze_v5.py",
+    "v3_new_world/modeling/scripts/c1_greenhouse_tunes_v1.py",
+    "v3_new_world/modeling/scripts/c1_l4_air2d_v4.py",
+    "v3_new_world/modeling/scripts/c1_l4_ocean_ebm_couple_v3.py",
+    "v3_new_world/modeling/scripts/c1_l4_ocean_repointed_v7.py",
+    "v3_new_world/modeling/scripts/c1_l4_overflow_v2.py",
+    "v3_new_world/modeling/scripts/c1_l4_thermal_core_v3.py",
+    "v3_new_world/modeling/scripts/c1_l5_winds_v6.py",
+    "v3_new_world/modeling/scripts/c1_l6_precip_v8.py",
+    "v3_new_world/modeling/scripts/c1_l7_koppen_v3.py",
+    "v3_new_world/modeling/scripts/c1_ocean_north_read_v1.py",
+    "v3_new_world/modeling/scripts/c1_physics_mask_v1.py",
+    "v3_new_world/modeling/scripts/c1_rift_canyon_v1.py",
+    "v3_new_world/modeling/scripts/c1_world_stitch_v1.py",
+    "v3_new_world/modeling/scripts/cearoi_climate_loader_v1.py",
+    "v3_new_world/modeling/scripts/cearoi_districts_loader_v1.py",
+    "v3_new_world/modeling/scripts/cearoi_erosion_v3.py",
+    "v3_new_world/modeling/scripts/cearoi_erosion_v4.py",
+    "v3_new_world/modeling/scripts/cearoi_metric_v1.py",
+    "v3_new_world/modeling/scripts/cearoi_native_geom_v1.py",
+    "v3_new_world/modeling/scripts/cearoi_noise_v1.py",
+    "v3_new_world/modeling/scripts/cearoi_passages_v1.py",
+    "v3_new_world/modeling/scripts/cearoi_render_v1.py",
+    "v3_new_world/modeling/scripts/cearoi_seeds_v1.py",
+    "v3_new_world/modeling/scripts/l3_boundary_contracts_v1.py",
+    "v3_new_world/modeling/scripts/l3_boundary_contracts_v2.py",
+    "v3_new_world/modeling/scripts/l3_boundary_contracts_v3.py",
+    "v3_new_world/modeling/scripts/l3_boundary_contracts_v4.py",
+    "v3_new_world/modeling/scripts/l3_districts_v7_v1.py",
+    "v3_new_world/modeling/scripts/l3_districts_v8_v1.py",
+    "v3_new_world/modeling/scripts/l3_drainage_graph_v1.py",
+    "v3_new_world/modeling/scripts/l3_glacial_overlay_v1.py",
+    "v3_new_world/modeling/scripts/l3_island_gazetteer_v1.py",
+    "v3_new_world/modeling/scripts/l3_opstruct_v1.py",
+    "v3_new_world/modeling/scripts/l3_sil_craters_v1.py"
+  ],
+  "details": [
+    {
+      "path": "v3_new_world/modeling/scripts/c1_bathymetry_gates_v4.py",
+      "lines": 376,
+      "docstring": "Bathymetry acceptance gates 1-10 (R30 annex section 8) + the review plate, v2.\n\nRuns the annex's ten gates against `bathymetry_20260921_v2` and publishes the\ndepth-ramp plate the annex requires (same lighting and depth scale, overview\nplus labelled crops, exaggeration stated). A numerical pass does NOT\nsubstitute for the appearance sign-off (gate 10) - this script produces the\nevidence for that sign-off, it does not grant it.\n\nv2 REPAIRS F04 of the Codex S9 audit, reproduced at source: gates 3, 5, 6, 7\nand 9 carried a hardcoded `pass: True`. They were DECLARATIONS, not\nmeasurements, and \"nine numerical gates green\" overstated what had been\ntested. v2 replaces the boolean with an explicit STATE - pass / fail /\ndeferred / not_applicable - each tied to what was actually measured, and the\nsummary counts them separately. Nothing about the bed changed; only the\nhonesty of the report about it.",
+      "imports": [
+        "PIL",
+        "cearoi_metric_v1",
+        "cearoi_render_v1",
+        "datetime",
+        "hashlib",
+        "json",
+        "numpy",
+        "pathlib",
+        "scipy",
+        "sys",
+        "textwrap"
+      ],
+      "path_literals": [
+        "bathymetry_20260922_v7",
+        "bathymetry_v7.npz",
+        "v3_new_world/modeling/intermediates/rf1",
+        "world_stitch_20260921_v1",
+        "world_stitch_v1.npz"
+      ]
+    },
+    {
+      "path": "v3_new_world/modeling/scripts/c1_bathymetry_stageb_v7.py",
+      "lines": 634,
+      "docstring": "BATHYMETRY — R30 annex stage B, bed v5 (S9).\n\nBuilds the structural marine bed on the stitched world (481x1024), the layer\nL4 ocean currents will run on.\n\nSCOPE, stated up front. The annex's stage B is \"broad basins, variable\nshelves, shelf breaks, ridge/transform systems, trenches, plateaus and\nisland roots\". This build delivers all of those EXCEPT the ridge/transform\nsystem, because that geometry does not exist and is still an open author\nitem: canon_final/02 NAMES B4 Median Ridge, B8 Ceyaran Transform and B9\nSundering Transform but places none of them, and l2_type.npy carries only\nland belt classes from the superseded 5-arc L2. Rather than invent a global\nspreading geometry and build every abyssal depth on it, this bed derives\ndepth from DISTANCE TO THE CONTINENTAL MARGIN (shelf -> break -> slope ->\nrise -> abyssal plain), which needs no crust-age field. The ridge system is\na later superposition that will not disturb what is here.\n\nThat matters for L4 and is honest about it: a mid-ocean ridge does steer\nbarotropic flow, but basin geometry and passage sills dominate, so currents\ncan run on bed v1 and be revisited when the ridge lands.\n\nANCHORED INPUTS (nothing here is invented):\n  * trench siting and depths - R45-1 / R43-3: -12,000 m B3 Ostral (Kethara\n    east), -11,800 m B5 Austral (southern continent south coast), -11,500 m\n    B10 Kethara (west margin); B7 Boreal ORDINARY only, deliberately spared\n    because the northern sill is a designed habitability feature (R30-2);\n    ordinary trenches at the three island-bearing arcs;\n  * ocean mean depth 3,834 m, band 3,760-3,870 - R43-2, the only free\n    parameter is tuned to land inside it (annex: never global-rescale);\n  * Minith throat - R42-1 face contract, realized in p1_minith_v2;\n  * Libera Sea 90-650 m with deeper pockets - R42-1 / R15-3;\n  * named waters - R16-4; Farhold hotspot track 041.9 deg - R45-2;\n  * Northern Sea Walls - canon_final/03 dimensions, carried PROVISIONALLY\n    (R43-4 deferred the crest datum to the sea/climate runs); the depth\n    reading is used because canon says nothing breaks the surface.\n\nv2 supersedes v1 (preserved), whose own run exposed four defects:\n  * the Farhold swell was subtracted everywhere, lifting shallow shelf cells\n    ABOVE sea level (shallowest wet cell read -1,294 m, i.e. dry land in a\n    wet cell). v2 applies the swell only in deep water and clamps every wet\n    cell below eta;\n  * the Minith throat was carved into the 64-km raster, which flattens the\n    2-10 m shoulders the R42-1 contract exists to preserve. The annex is\n    explicit that coarse grids consume the FACE CONTRACT, never a resampled\n    mask, so v2 carves nothing there and emits the contract instead;\n  * the B3 Ostral trench followed Kethara's coast to 79N, pushing a 12,000 m\n    deep into the northern sill province that R45-1 deliberately spared. v2\n    caps it at 55N;\n  * 64% of the ocean sat in one 1,000 m band - an abyssal plain far flatter\n    than any real basin, because there is no crust-age field to grade it.\n    v2 adds a declared BASIN-SCALE depth variation as an explicit stand-in\n    for that missing structure, and says so rather than implying the flat\n    plain is a result.\n\nv3 supersedes v2 (preserved). v2's own plate showed three features\nrendered as DECORATION rather than geology - precisely what the master\nprompt's bathymetry hygiene rule and the annex forbid:\n  * the shallow seas were lat/lon BOXES, showing as hard-edged pale\n    rectangles (\"natural shaped shallow seas (no painted ellipses)\"). v3\n    derives them from an ENCLOSURE field - distance from open ocean - so a\n    semi-enclosed sea shallows because it is enclosed, with its own shape;\n  * the Northern Sea Walls ran as perfect straight lines at 56N and 75N\n    right around the globe, across basins they have no business in. Canon\n    calls them RING ridges partitioning the POLAR ocean into three named\n    seas, so v3 confines them to the northern basin and adds the meridional\n    ridges canon also names - then MEASURES the three seas against canon's\n    5.5-6 M sq mi each, which is a real test rather than a drawn line;\n  * the arc trenches were full rings around every arc island, reading as\n    black donuts. v3 puts a trench only on the ocean-facing side.\n\nv4 supersedes v3 (preserved). v3's run exposed two of its own numbers:\n  * the enclosure shallowing was too broad - much of the ocean sits within\n    1,200 km of land, so \"enclosed\" caught open basins too and the marine\n    mean fell to 3,734 m, BELOW the R43-2 band. v4 tightens the open-ocean\n    threshold, and iterates the plain correction to convergence instead of\n    applying one shot that undershoots;\n  * the Sea Walls cut the polar basin into 14 pieces, not canon's 3. The\n    56-75N annulus holds 19.42 M sq mi of ocean, so three seas of 6.47 each\n    ARE achievable (canon says 5.5-6.0, so ~8-18% over) - the fragmentation\n    came from guessing the meridional-ridge longitudes. v4 PLACES them to\n    balance the three sectors by measured ocean area, then reports how close\n    the result lands to canon rather than asserting it.\n\nv5 supersedes v4 (preserved). v4's gate 2 read the defect plainly: the\nshelf fell to 0.55% of the ocean against Earth's ~8%, because the enclosure\nterm was applied as a BLEND toward the enclosed-sea floor - which shallows\ndeep water (right) but also DEEPENS shallow shelf water toward 900 m\n(wrong). v5 applies enclosure as a CAP: it can only make water shallower,\nnever deeper, so shelves survive inside enclosed seas.\n\nv7 supersedes v6 (preserved). v6 made two changes (F03 + F10) and its own\ngate 8 then failed on the longitude seam; v7 adds the D13 fix that closes it.\nThe v6 lineage below is retained because it is what isolated the seam.\n\nv6 superseded v5 (preserved). It made TWO changes in one generation, both\ndirected by the S10 handoff (F03 + F10):\n\n  * F03 - THE TRENCH FAR FIELD, a reproduced correctness defect. v5 applied\n    every trench as `maximum(depth, abyssal_m + add)` with an UNTRUNCATED\n    Gaussian. Far from an axis `add` underflows toward zero, so the\n    expression collapses to `maximum(depth, 4250)` and REPLACES any shallower\n    pre-existing bed with abyssal depth. Reproduced exactly: a 100 m shelf\n    600 km from the B3 axis read 4250.000625 m. The arc trenches carried a\n    SECOND defect of their own - their band mask cut at |d_arc-330| < 120 km\n    where the Gaussian is still 0.726, so the bed fell off a ~1,600 m cliff\n    at the band edge.\n    v6 replaces both with an explicit influence radius and a DEEPEN-ONLY\n    blend that returns exactly to the pre-existing bed outside it:\n        deepen = max(target - depth, 0) * w(d),  w compact, w(0)=1\n    At the axis this reaches `target` exactly as before; beyond r_inf the bed\n    is bit-for-bit unchanged; and it can never shallow a bed that is already\n    deeper. Gate 11 asserts the far-field identity BEFORE the mean is\n    re-tuned, so a recalibration cannot hide the defect.\n\n  * F10 - THE THIRD DEEP MOVES. R47-4/R50-2: the -11,500 m deep leaves\n    Kethara's west margin for the KARAS GURAN WEST MARGIN, restricted to the\n    SUBTROPICAL section -12 to -35 deg. That section is upwelling-favourable\n    and already dry, so the drying a deep inshore causes costs least there;\n    -40 to -60 has onshore westerlies and must stay wet. B7 Boreal remains\n    deliberately spared (R45-1) - the northern sill is a designed\n    habitability feature.\n\n  * D13 - THE LONGITUDE SEAM, fixed at source rather than carried. Every\n    noise field here now uses `periodic_x=True`. `cearoi_noise_v1.value_noise`\n    zoomed a lattice with mode=\"nearest\" and cropped, so column 0 and column\n    W-1 came from uncorrelated nodes: the seam jumped ~43x a typical interior\n    step. v5 masked it (its abyssal flattening clamped both sides of the seam\n    to 4,250 m); with F03 fixed the seam became visible and failed gate 8.\n    The periodic path is OPT-IN so the shared library's default is unchanged\n    and the approved terrain still reproduces bit-for-bit.\n\nOutputs bed + report + gate results + a depth-ramp plate.",
+      "imports": [
+        "cearoi_metric_v1",
+        "cearoi_noise_v1",
+        "datetime",
+        "hashlib",
+        "json",
+        "numpy",
+        "pathlib",
+        "scipy",
+        "sys"
+      ],
+      "path_literals": [
+        "/bathymetry_v7.npz",
+        "bathymetry_20260922_v7",
+        "bathymetry_v7.npz",
+        "r44_arcs_and_areas_20260921_v1.json",
+        "v3_new_world/modeling/intermediates/rf1",
+        "world_stitch_20260921_v1",
+        "world_stitch_v1.npz"
+      ]
+    },
+    {
+      "path": "v3_new_world/modeling/scripts/c1_climate_stage_freeze_v5.py",
+      "lines": 335,
+      "docstring": "c1_climate_stage_freeze_v1.py  --  F08: ONE versioned input graph for the\nclimate chain, with schemas, units, coordinates, phase times, water-body IDs,\nproducer/version, status and source hashes.\n\nWHY, AND WHY THIS SHAPE\n-----------------------\nAudit F08: *\"Use one versioned input graph with explicit schemas, units,\ncoordinates, phase times, water-body IDs, source hashes, producer/version and\nstatus. Reject stale or missing inputs instead of falling back.\"*\n\nThe defects it names are all the same failure — a silent fallback:\n\n  * `l4_thermocline_v13/v14.py` do `SRC = os.environ.get(\"L4SRC\",\n    \"l4_ocean_v13.npz\")`. A consumer that forgets the variable silently reads\n    a v13 file and reports a v20 result.\n  * `q_ocean` still carries v17/v19 defaults.\n  * B_SEA is 15 in the legacy runner, 3.1 standalone in `sea_temperature_v20`,\n    and 15 again in `q_ocean` — the same symbol with two values depending on\n    how it is invoked.\n\nTHIS IS NOT A NEW PATTERN. The project already solved this for the TERRAIN\nstage under R32/R34-2 (DT-01, DT-02): `c1_detail_stage_freeze_v1.py` hashes\nevery input into one frozen manifest, and `cearoi_districts_loader_v1.py` is a\nno-default loader for which a hash mismatch is a REFUSAL for every purpose.\nThis file is that same discipline applied to the climate chain, deliberately\nrather than a second invented mechanism.\n\nWHAT A FREEZE IS\n----------------\nImmutable. Changes mean a NEW freeze, never an edit. Any climate-stage\nproducer records this freeze's own sha256 in its report, so a result can\nalways be traced to the exact inputs that produced it.\n\nRun:  python c1_climate_stage_freeze_v1.py",
+      "imports": [
+        "argparse",
+        "datetime",
+        "hashlib",
+        "json",
+        "numpy",
+        "os",
+        "pathlib"
+      ],
+      "path_literals": [
+        ".npz",
+        "20260919_v3",
+        "20260921_v1",
+        "20260921_v2",
+        "20260922_v1",
+        "20260922_v3_sth",
+        "20260922_v6",
+        "20260922_v7",
+        "20260922_v7_exp_sth",
+        "20260922_v8_sth",
+        "FREEZE_AIR2D",
+        "FREEZE_COUPLED",
+        "air2d_v1.npz",
+        "bathymetry_20260921_v2/report.json",
+        "bathymetry_20260922_v7/bathymetry_v7.npz",
+        "climate_stage_freeze_20260922_v15.json",
+        "coupled_v1.npz",
+        "l4_air2d_20260922_v4_r69_sth",
+        "l4_ocean_20260922_v7_exp_sth/psi_annual.npz",
+        "l4_ocean_ebm_couple_20260922_v3_r69_sth",
+        "l4_ocean_v13.npz",
+        "l5_winds_20260922_v6/l5_winds_v6.npz",
+        "l6_precip_20260922_v8_sth/l6_precip_v1.npz",
+        "l7_koppen_20260922_v3_sth/l7_koppen_v1.npz",
+        "physics_mask_20260922_v1/physics_mask_v1.npz",
+        "polnaria_world_20260919_v3/report.json",
+        "v3_new_world/modeling/intermediates/rf1",
+        "world_stitch_20260921_v1/world_stitch_v1.npz"
+      ]
+    },
+    {
+      "path": "v3_new_world/modeling/scripts/c1_greenhouse_tunes_v1.py",
+      "lines": 354,
+      "docstring": "c1_greenhouse_tunes_v1.py  --  settle the greenhouse tune: 1.05 vs 1.10 vs 1.15.\n\nAUTHORITY\n---------\nAuthor, 2026-09-22: *\"1.05 and 1.15 were tunes. run those and 1.1 so we settle\nat the right temperature and gradient to satisfy habitability goals.\"*\n\nScored against the R53-6 tuning target (T1-T6), which is a PATTERN, not a\nnumber: \"a slightly cooler earth ... gradient flattened slightly but not wildly\n... tropics and deserts with less extreme average and peak temperatures ...\nbroad subtropics, continental, temperate, and oceanic climate, and a large\nscandinavia type climate at the north of LP.\"\n\nMETHOD -- the DESIGN RECIPE, not a fresh model\n----------------------------------------------\nImplements `Claude outputs/CEAROI_V3_MAP_BUILD_INSTRUCTIONS.md` section 4.5/6/7\nas written, rather than the simplified constant-D model used in the S10 reef\ntest. That document was found late (a master-prompt 3a failure recorded in\nderivation 28); using it now is the correction.\n\n    S(phi)(1-alpha) = A + B*T - D d/dx[(1-x^2) dT/dx]      B = 2.09\n\n  * S0 = 1303.9 W/m2 (0.958x Earth) -- the adopted F5.6V star at a = 1.5205 AU;\n    the spec states 1304, which this reproduces\n  * obliquity 24 deg, e = 0.0167, perihelion 337.5 deg\n  * LATITUDE-DEPENDENT transport D ~ 0.42 deep tropics -> 0.88 midlatitude,\n    which the spec says exists to \"warm the equator for rainforest while\n    preserving the comfortable band\"\n  * smooth-ramp ice-albedo 0.29 -> 0.50 centred at -2 C (nonlinear: iterated)\n  * the greenhouse multiple SETS THE TARGET MEAN, and A is bisected to it:\n        target = T_airless + g * 33.4 K,  T_airless = -21.3 C\n    This is the spec's own construction: \"A bisected to the canon global mean\n    13.9 C (= airless -21.3 C + 1.05x Earth's 33.4 K greenhouse)\".\n\nDECLARED IMPLEMENTATION CHOICES (the spec does not pin these)\n-------------------------------------------------------------\n  * the D(lat) transition shape -- smoothstep between 10 and 45 degrees\n  * the ice-albedo ramp WIDTH -- 5 C half-width (the legacy chain's DT_C)\nBoth are held IDENTICAL across the three tunes, so the comparison is matched\neven though the absolute values carry this uncertainty.\n\nRun:  python c1_greenhouse_tunes_v1.py",
+      "imports": [
+        "cearoi_metric_v1",
+        "datetime",
+        "json",
+        "math",
+        "numpy",
+        "pathlib"
+      ],
+      "path_literals": [
+        "greenhouse_tunes_20260922_v1",
+        "rf1",
+        "world_stitch_20260921_v1",
+        "world_stitch_v1.npz"
+      ]
+    },
+    {
+      "path": "v3_new_world/modeling/scripts/c1_l4_air2d_v4.py",
+      "lines": 398,
+      "docstring": "c1_l4_air2d_v4.py  --  (v4 = v3 + --freeze/--purpose, logic unchanged)  R66-6 physics item 3: the 2-D, 16-phase AIR temperature\nfield (maritime advection + elevation lapse), ported from ebm_2d_v20.\n\nAUTHORITY\n---------\nAuthor (R66-6): \"Finish the physics first\" -- the ridge + f/H (done, R67) and\nthen the 2-D maritime air correction. R55's T5 metric was explicitly ZONAL air\n\"before the elevation lapse and maritime warming\"; this is those two.\n\nWHAT IS PORTED (S3a) -- ebm_2d_v20, with its three documented lessons kept\n--------------------------------------------------------------------------\n  u_air . grad(theta) + lambda_air theta = lambda_air T_local      (upwind)\n  * lambda_air = U_REF / L_MAR = 10 m/s / 900 km, EARTH-CALIBRATED (maritime\n    influence e-folds ~900 km inland at ~10 m/s); Cearoi's own winds then set\n    the reach.\n  * \"THE AIR NEVER SAW THE OCEAN\": over water T_local is THIS chain's SST\n    field (coupled, with the overflow) plus the zonal ocean seasonal cycle.\n  * \"PINNED TO THE RIGHT TARGET\": each phase's rows are offset onto the\n    AREA-WEIGHTED land/ocean blend of the zonal seasonal profiles, never the\n    ocean profile alone (the legacy's first run destroyed continentality that\n    way). The zonal mean is the EBM's; the solve only REDISTRIBUTES.\n\nWHAT IS NEW, AND DECLARED\n-------------------------\n* THE SEASONAL EBM. The R55 EBM is annual. The seasonal cycles are solved on\n  the SAME operator (B = 2.09 + the latitude-dependent D, D_mid 0.80 per R66-5),\n  the SAME A and Q_zonal as the coupled baseline (l4_ocean_ebm_couple v1\n  bsea15), with implicit steps, C_ocean = rho cp 75 m and C_land = 2.0e7 J/m2/K\n  (legacy ebm_v20). ALBEDO IS HELD at the coupled annual solution's per-latitude\n  value, so the system is linear and the seasonal time-mean reproduces the\n  annual solve EXACTLY -- a regression, and a guarantee nothing re-tunes. (The\n  legacy's seasonal ice fraction is a feedback not carried here; declared.)\n* PHASES are R51-2's: 16 equal-TIME windows from perihelion, matching winds v3.\n* ELEVATION LAPSE -6.5 K/km (the build spec), applied over land AFTER the pin,\n  because the EBM is a sea-level reference. Sea-level and surface fields are\n  both written. South polar cap at D04's 500 m.\n\nv2 CORRECTS TWO PORT ERRORS in v1, both a S3a miss -- the legacy had already\nfixed them AFTER ebm_2d_v20, in its L7 v24 VERSION_LOG entry, and v1 ported the\npre-fix values:\n  1. C_land = 2.0e7 FAILS THE EARTH BENCHMARK (legacy check_land_amplitude:\n     71.6 C polar range on Earth vs an observed 30-35). The legacy adopted\n     6.0e7. v1 gave Cearoi coasts a 43-54 C annual range (Bergen: 15). v2 uses\n     6.0e7 AND reproduces the Earth benchmark in-script on THIS operator, so the\n     constant is checked here rather than copied.\n  2. The lapse belongs on the LAND LOCAL EQUILIBRIUM, before advection (legacy\n     L7 v24: \"applies to the land side of the local equilibrium in ebm_2d\"),\n     so air descending from a plateau carries its cold with it.\n\nv3 (R69) = v2 + --coupled / --s0-scale / --tag, so the R69 star+greenhouse\ncandidate runs on its own coupled baseline. Defaults reproduce v2.\n\nRun:  python c1_l4_air2d_v3.py --tag base",
+      "imports": [
+        "PIL",
+        "argparse",
+        "c1_greenhouse_tunes_v1",
+        "c1_ocean_north_read_v1",
+        "cearoi_climate_loader_v1",
+        "cearoi_metric_v1",
+        "datetime",
+        "json",
+        "math",
+        "numpy",
+        "pathlib",
+        "scipy",
+        "subprocess",
+        "sys"
+      ],
+      "path_literals": [
+        ".npy",
+        ".npz",
+        "A = sp.load_npz(f'{d}/A_{k}.npz').tocsc()",
+        "_ckpt_l4_air2d_20260922_v4_",
+        "air2d_v1.npz",
+        "b = np.load(f'{d}/b_{k}.npy')",
+        "coupled_v1.npz",
+        "l4_air2d_20260922_v4_",
+        "l4_ocean_ebm_couple_20260922_v1_bsea15",
+        "np.save(f'{d}/phase_{k}.npy', splu(A).solve(b))",
+        "v3_new_world/modeling/intermediates/rf1"
+      ]
+    },
+    {
+      "path": "v3_new_world/modeling/scripts/c1_l4_ocean_ebm_couple_v3.py",
+      "lines": 470,
+      "docstring": "c1_l4_ocean_ebm_couple_v1.py  --  ADQ-40 lever 1 (physics): couple the overflow's\nheat into the EBM, so the ice line and the ice-albedo feedback respond.\n\nAUTHORITY\n---------\nAuthor, 2026-09-22, ADQ-40: *\"Physics, then your levers.\"* Physics first; this\nis the first physics lever, and the ONLY thing that changes against derivation\n33. D_mid stays 0.80 (step 8 is the next lever), greenhouse stays 1.05.\n\nMETHOD -- ported from the legacy v17/v20 chain (S3a)\n---------------------------------------------------\nq_ocean_v20: a ZERO-SUM ocean heat-convergence field.\n    SINK   (+) in each walled sea: C = B_SEA (theta - T_local)+, the heat the\n           solved sea circulation actually delivers (sea_temperature_v20).\n    SOURCE (-) over 0-56 N ocean, weighted 40% uniform + 60% by the poleward\n           layer velocity smoothed over 800 km (the legacy's correction for a\n           handful of western-boundary cells taking 539 W/m2).\n    Whole field smoothed 350 km on a latitude-scaled kernel (the sea-wall\n    cliff), then re-zeroed. Nothing is created; heat is only moved.\nebm_v17/v20: its ZONAL MEAN enters the EBM right-hand side,\n        S(1-alpha) - (A + B T) + D d/dx[(1-x^2) dT/dx] + Q_zonal = 0,\n    with albedo a function of T, so the ice line moves. A is re-bisected so the\n    global mean stays at the locked 1.05 target (T1 is held, not re-tuned).\nsst_overturning_v17: the zonal ANOMALY of the overflow is applied to SST; its\n    zonal mean is no longer added separately -- it now passes through the EBM.\n    This retires derivation 33's (i)/(ii) ambiguity: there is one answer.\n\nTHE OUTER LOOP is the one VERSION_LOG v21/v22 found non-convergent. Its root\ncause (basin-mean brine) is fixed in c1_l4_overflow_v2; convergence is\nmeasured here, not assumed, and the per-pass history is reported.\n\nHELD FROM THE CORE, declared: the layer velocities u, v and thickness h of\nthermal core v2. g'(phi) depends on T_env, so a changed T_env would move h\nslightly; that is second order and is left for the step-8 matched run.\n\nv3 (R70-9, D-UPW, author: \"Build it now\") = v2 + COASTAL EKMAN UPWELLING (--upwelling):\n  offshore Ekman transport M = (tau x z)/(rho f) from the ANNUAL stress (winds v4),\n  projected on the offshore coast normal; where it is offshore it lifts water from\n  Z_UP = 100 m (a typical Earth source depth) over a coastal band of width L_R = 50 km:\n      w = M_off * exp(-d/L_R) / L_R,   mu = w / H_mix\n      u.grad(theta) + lambda theta + mu (theta - T_sub) = lambda T_env\n      T_sub = T_abyss + (T_env - T_abyss) exp(-Z_UP / h)     (h: core v2 thermocline)\n  An extra positive diagonal and a bounded source: the operator stays an M-matrix, so the\n  SST stays between T_sub and T_env. |lat| < 5 deg excluded (f -> 0; equatorial\n  upwelling is a different mechanism). Earth benchmark reported, not fitted: eastern-\n  boundary coastal SST anomalies of -4 to -6 K (California, Benguela, Humboldt).\n  With --upwelling off, v3 is v2 exactly.\n\nv2 (R66-6, D08) = v1 + --core / --freeze / --purpose, so each experiment\narm couples its OWN core and psi. Defaults reproduce v1.\n\nRun:  python c1_l4_ocean_ebm_couple_v2.py --b-sea 15 --tag X --core <npz> --freeze <json>",
+      "imports": [
+        "argparse",
+        "c1_greenhouse_tunes_v1",
+        "c1_l4_overflow_v2",
+        "c1_ocean_north_read_v1",
+        "cearoi_climate_loader_v1",
+        "cearoi_metric_v1",
+        "datetime",
+        "json",
+        "math",
+        "numpy",
+        "pathlib",
+        "scipy",
+        "scipy.sparse.linalg"
+      ],
+      "path_literals": [
+        "coupled_v1.npz",
+        "l4_ocean_ebm_couple_20260922_v3_",
+        "l4_thermal_core_20260922_v2/thermal_core_v1.npz",
+        "v3_new_world/modeling/intermediates/rf1"
+      ]
+    },
+    {
+      "path": "v3_new_world/modeling/scripts/c1_l4_ocean_repointed_v7.py",
+      "lines": 777,
+      "docstring": "L4 ocean — the v20 solver RE-POINTED at the new map, v7 (= v6 + F05 f/H, R66-6).\n\n=== v7 (R66-6, D08): F05 -- depth-aware f/H steering, and experiment freezes ===\nv7 = v6 + four things, with v6's behaviour reproduced EXACTLY in --topo flat\n(regression-tested against l4_ocean_20260922_v6_base):\n\n1. --freeze / --purpose: every input through the loader from a named freeze;\n   purpose 'experiment' admits the D08 ridge bed from an _exp_ freeze only.\n2. --topo fh: the homogeneous barotropic vorticity equation WITH topography,\n   derived by curling the depth-integrated momentum equation divided by H:\n       J(psi, f/H) + div( (r/H) grad psi ) = curl( tau / (rho H) )\n   multiplied through by the local H so that for uniform H it reduces\n   term-by-term to v6's  beta psi_x + r lap psi = curl(tau)/rho :\n       H J(psi, q) + r lap psi = curl(tau)/rho - (grad H x tau)_z/(rho H)\n   with q = f/H_e. The friction term keeps v6's non-conservative form r lap psi\n   (the grad(r/H).grad(psi) term is omitted, as in v6): ONE LEVER, the J term. The island rule is the circulation integral of the same\n   momentum/H, so its drag and wind terms are both divided by the local H.\n3. H_e, the depth the flow FEELS: min(H, H_c), smoothed 100 km over ocean\n   (normalized convolution, so coasts do not see land as a cliff).\n   WHY A CAP EXISTS AT ALL: a homogeneous model OVER-STEERS. Stratification\n   shields the wind-driven upper ocean from most bottom relief (baroclinic\n   compensation / JEBAR; Holland 1967), which is why flat-bottom Sverdrup gyres\n   match observation better than homogeneous topographic ones. H_c is not\n   knowable from this model; it is BRACKETED (full depth vs capped), never tuned.\n4. HYBRID differencing of the J term: centred where the cell Peclet number\n   |a| d / (2 H r_e) <= 1, upwind where it exceeds 1. Topographic beta over a\n   slope is 10-100x planetary beta, and a centred first-order term then rings;\n   upwinding keeps the sign structure of an M-matrix. For flat bottom P ~ 0.2,\n   so it is centred -- which is why a uniform-depth fh run must reproduce flat.\n\nv6 (R63) REMOVES AN ARTIFICIAL ZERO-CIRCUMPOLAR CONSTRAINT. The first v5\nsolve returned psi = 0.000 Sv, spread 0.000, along the entire north-pole\nrow: the net eastward transport across every meridian was EXACTLY zero.\nCause: the pole row (89.86 N) is ocean but |cos lat| <= COS_SAFE excludes it\nfrom the unknowns, so it sat at psi = 0 -- the SAME value as the south\ngauge. Two boundaries at one psi carry no net flow between them, so the\npole-to-pole transport, i.e. the ACC, was forced to zero by construction.\nThe 258 sub-floor landmasses (< MIN_ISLAND_CELLS) were likewise pinned to\npsi = 0 WITH the gauge. The legacy l4_ocean_v20_islands.py has both.\nv6 gives the polar hole and EVERY landmass its own free constant and\nisland-rule row; only the body containing the south pole is the gauge.\n\nv5 (R62) adds, before the first run: the F01 DIAGNOSTICS the audit found missing\n(solve residual, per-island residuals, a physically defined ACC section, gyre\ntransports as delta-psi along zonal ocean segments); consumption of the D03\nfraction-aware physics mask for the wet/dry test; passage contracts routed\nthrough the F08 loader; a --rb-scale lever for the R51-4 (a) friction\nsensitivity; and report metadata rewritten to match what the file does.\n\nNOT RUN. The author directed: \"re point the chain, do not run yet, but note\nit in your audits.\" This file is the re-pointing; it refuses to execute\nwithout an explicit --run flag.\n\nREPAIRS THROUGH v4, each reproduced at source before being adopted:\n\n  * F01-ORIENT (v3, R57) - the island-rule TANGENT expression swapped the two\n    stress components, making the wind term identically zero for a purely\n    zonal wind. Proven in test_island_rule_v1.py and repaired here. The legacy\n    `l4_ocean_v20_islands.py` carries the same expression and is deliberately\n    LEFT UNTOUCHED as a frozen historical artifact (R57-2): its transports\n    (ACC 210 Sv, gyres 102/68/137) are NO LONGER A BENCHMARK.\n\n  * F01 - the island-rule loop iterated over LAND cells and evaluated the\n    drag coefficient there. Land depth clamps to H_MIN = 100 m, so\n    r = R_B/H was ~34x too large on every island boundary (reproduced:\n    29,382 shoreline faces, median land/wet ratio 33.88, max 55.25; the\n    audit measured 32.37 / 55.25). The v20 original walks the WET ring and\n    evaluates r there. v2 restores that, and with it the original's\n    tangential contour wind term using BOTH stress components rather than\n    a north/south taux rule.\n  * F02 (v4, R58) - the Minith face contract was written into the bed report\n    and then never read by the solver; v2 loaded it but still solved on the\n    raster. v4 APPLIES it: `cearoi_passages_v1` locates the passage on the\n    solver grid, measures the raster's own cross-section and rescales the\n    channel depths so the passage carries the CONTRACTED cross-section.\n    This matters more than it sounds. The raster's own answer for Minith is\n    18.5e6 m2 at 481x1024, 21.9e6 at 240x512 and 45.8e6 at 160x256 - a factor\n    of 2.5 across resolutions, and the correction even changes SIGN. Without\n    the contract, Minith's exchange depends on which grid you solve on.\n    Proven resolution-independent in test_passages_v1.py.\n  * F08 - the output key was `psi` on a new grid while `l4_thermocline_v20`\n    expects `psi_full` and defaults to `l4_ocean_v13.npz`. v2 writes BOTH\n    keys plus an explicit schema block (producer, version, grid, units,\n    source hashes) so a downstream default cannot silently pick up an old\n    file.\n\nStill open and NOT fixed here: F05 (the operator has no f/H topographic\nsteering, so it cannot test the ridge's isobath mechanism), F08 (the\nversioned input graph is not built - inputs are pinned by path), D03 (the\nphysics land mask is not fraction-aware) and D04 (the south cap is flat land\nat 500 m rather than native Polnaria).\n\nWHAT THIS IS. A port of `modeling/cearoi_model/scripts/l4_ocean_v20_islands.py`\n(2026-09-15, chain v20) onto the post-redraw world. The PHYSICS and the\nCONSTANTS are carried over unchanged — barotropic Stommel, Godfrey island\nrule, depth-dependent friction, direct sparse LU. Only the inputs and the\nframe change.\n\nWARNING - THE LEGACY BENCHMARK IS WITHDRAWN (R57-2). The prior chain's\nACC 210 Sv and gyres 102/68/137 Sv may NOT be used to validate anything\nproduced here. Two independent reasons: Polnaria is 4.33 M sq mi against the\n14.81 they were solved with, AND they were computed with the swapped-component\nisland forcing this file repairs - so they were not right for the old map\neither. Landing near them confirms nothing.\n\nCARRIED OVER UNCHANGED\n    R_B = 4.3e-3, R_EDDY = 2.0e-7, R_CHAN = 0.0   friction\n    K_FD = 0.13, N_FD = 6.0                       form-drag weight law\n    H_MIN, H_MAX = 100, 12000 m                   depth clamp\n    MIN_ISLAND_CELLS = 40                         island significance floor\n    MR, MC = 656, 1312                            solve grid\n    gauge: pin the south-polar cap (the landmass nothing circulates around)\n\nWHAT CHANGED, AND WHY — the four adaptation decisions, declared\n\n 1. LAND comes from `world_stitch_20260921_v1` instead of `g9_land_v11b`.\n    The old geography carried 162.23 M sq mi of land and a 14.81 M sq mi\n    Polnaria; the new one carries 155.13 and 4.33 (R44-5). This is the\n    change that invalidates the prior chain's RESULTS while leaving its\n    method sound.\n\n 2. FRAME. The old solver assumed a full sphere (-90..+90). The new world\n    frame truncates at +/-84.375 (R6-2). Rather than shrink the solver's\n    frame - which would cut off the southern cap the ACC runs around - the\n    481x1024 field is EMBEDDED in a full-sphere grid:\n      * north of +84.375 -> OCEAN (R6-2: \"poleward of +84.375 is ocean\");\n      * south of -84.375 -> LAND, because Polnaria's off-grid polar third is\n        real land (3.31 M km^2, polnaria_world_20260919_v3).\n    Getting this backwards would either open a fake polar passage or seal\n    the ACC; it is stated here so it can be checked.\n\n 3. BATHYMETRY comes from bed v7 (R56: F03 trench far field repaired, the\n    third deep moved to the Karas Guran subtropical margin, D13 longitude\n    seam closed, gate 10 signed off). H_m is the depth field, so the\n    depth-dependent friction r = R_B/H_m reads the new bed - shallow seas\n    get more drag, as they should.\n\n 4. WINDS come from winds v3 (R58): a true 2-D VECTOR field on R51-2's 16\n    phases, with stress integrated as mean(rho*Cd*|U|*U) over the phases.\n    v1-v3 of this port consumed `taux_annual` from a ZONAL winds v1 built at\n    21 deg obliquity, with tauy set to zero. Three separate defects: the\n    obliquity (D01), the stress computed FROM the annual-mean wind rather\n    than averaged over phases (+28.8% high), and the total absence of\n    meridional stress. |tauy| is now 12.1% of |taux| and 12x stronger over\n    land than ocean - the monsoon a zonal field cannot carry.\n\nWHAT IS NOT PORTED YET. The rest of the chain - l4_thermocline_v20,\nl4_advect_relax_v20, sst_overturning_v20, sea_temperature_v20, q_ocean_v20,\nebm_2d_v20 - is the heat budget proper. Each needs the same treatment. This\nfile is the first and the one everything else hangs off.",
+      "imports": [
+        "PIL",
+        "argparse",
+        "cearoi_climate_loader_v1",
+        "cearoi_metric_v1",
+        "cearoi_passages_v1",
+        "datetime",
+        "hashlib",
+        "json",
+        "numpy",
+        "pathlib",
+        "scipy",
+        "scipy.sparse",
+        "scipy.sparse.linalg",
+        "sys",
+        "time"
+      ],
+      "path_literals": [
+        "bathymetry_20260921_v5/report.json",
+        "bathymetry_20260922_v7/bathymetry_v7.npz",
+        "l4_ocean_20260922_v7_",
+        "l5_winds_20260922_v3/l5_winds_v3.npz",
+        "modeling/cearoi_model/scripts/l4_ocean_v20_islands.py",
+        "polnaria_world_20260919_v3/report.json",
+        "psi_annual.npz",
+        "v3_new_world/modeling/intermediates/rf1"
+      ]
+    },
+    {
+      "path": "v3_new_world/modeling/scripts/c1_l4_overflow_v2.py",
+      "lines": 452,
+      "docstring": "c1_l4_overflow_v2.py  --  step 7b: the Northern Sea Walls overflow, rebuilt on\nthe three sectors the new map already forms.\n\nAUTHORITY\n---------\nAuthor, 2026-09-22: *\"Three sectors as the three seas.\"* R64-2 established\nthat bed v7's walls form canon's three seas at canon scale: sectors of\n5.64 / 5.92 / 5.21 M sq mi, annulus 16.77 against canon's 16.5-18.0.\n\nWHAT IS PORTED, AND FROM WHERE (S3a)\n------------------------------------\nsst_overturning_v20 -- the overflow budget, WITH the root-cause fix its v22\n  comment carries but the chain never re-ran: DENSITY CONTRAST from the\n  ice-forming region only (full brine strength), VOLUME from that region's\n  area, one mixed layer per winter:\n      Q = min( Q_chan, Q_form )\n      Q_chan = g' h_pool^2 / (2 f_sill) * ENTRAIN     (Whitehead hydraulics)\n      Q_form = A_form * H_mix / year                  (formation-limited)\n  A warmer sea has less ice-forming area -> less overflow -> less heat: a\n  NEGATIVE feedback. The loop is iterated and its convergence REPORTED.\nsea_temperature_v20 -- the delivery, with BOTH of its documented lessons:\n  * the inflow is the SURFACE LIMB OF AN OVERTURNING, divergent, so it is\n    added as a finite-volume potential flow (enters at the mouth, sinks\n    uniformly), over EVERY mouth-touching basin (v2; the legacy and v1 used\n    only the one holding most of the mouth -- 52% of sector A), each pinned\n    on its own mouth cell;\n  * THE MOUTH IS A FLUX, NOT A TEMPERATURE. Its own log shows a Dirichlet\n    mouth ratcheting (ice 0.669 -> 0.383 over 7 passes, Maris -0.9 -> -5.2 C).\n    The mouth relaxes toward T_in at mu = Q / (A_mouth h), so the forcing falls\n    as Q falls. Upwind -> M-matrix -> theta <= T_in is a theorem, not a clamp.\n\nWHAT IS NEW, AND DECLARED\n-------------------------\n* WINTER CONDITIONS. The legacy read T_winter / sigma_winter from a seasonal\n  EBM; the R55 core is annual. The winter SST is derived as the annual SST\n  minus the damped seasonal half-amplitude of a mixed-layer slab driven by the\n  first harmonic of absorbed insolation on the real orbit:\n      A(phi) = F_s(phi) / sqrt( B_SEASONAL^2 + (omega C)^2 )\n  The 620-Ed year lowers omega, so omega*C is ~36 W/m2/K against Earth's ~61:\n  a larger seasonal swing than Earth's at the same latitude.\n  B_SEASONAL = 15 W/m2/K, fixed in every run (not the lever).\n* THE MOUTH. Bed v7's 56 N wall is a continuous submerged ridge (crest 610 m),\n  not a gap, so the mouth is the sector's whole 56 N edge less 5 deg at each\n  meridional ridge -- the legacy's inset.\n* B_SEA IS RUN AT BOTH VALUES, as the legacy did (\"both are run and\n  reported\"): 3.1 (far-field effective damping) and 15 (the low end of the\n  Nordic-Seas winter range 15-30). It is F08's contested constant; it is the\n  ONE lever in this file, and it is a bracket, not a tune.\n\nTHE DOUBLE-COUNT, stated rather than hidden\n-------------------------------------------\nR55's D_mid = 0.80 was set so the ATMOSPHERE ALONE just passes T2/T5, so it\nalready carries some of the transport the overflow represents. Reported both:\n  (i)  ABSOLUTE -- the sea's own solved temperature (double-counts vs D 0.80).\n  (ii) ZONAL ANOMALY -- the overflow's addition with its zonal mean removed\n       (no double count; a lower bound).\nR55-4 names the resolution: explicit ocean transport lets D_mid come down --\nthe step-8 matched experiment. This file does not change D.\n\nRun:  python c1_l4_overflow_v2.py --b-sea 3.1 --tag bsea03\n      python c1_l4_overflow_v2.py --b-sea 15  --tag bsea15",
+      "imports": [
+        "argparse",
+        "c1_ocean_north_read_v1",
+        "cearoi_climate_loader_v1",
+        "cearoi_metric_v1",
+        "datetime",
+        "json",
+        "math",
+        "numpy",
+        "pathlib",
+        "scipy",
+        "scipy.sparse.linalg"
+      ],
+      "path_literals": [
+        "l4_overflow_20260922_v2_",
+        "l4_thermal_core_20260922_v2/thermal_core_v1.npz",
+        "overflow_v1.npz",
+        "v3_new_world/modeling/intermediates/rf1"
+      ]
+    },
+    {
+      "path": "v3_new_world/modeling/scripts/c1_l4_thermal_core_v3.py",
+      "lines": 426,
+      "docstring": "c1_l4_thermal_core_v2.py  --  step 7, the PORTABLE thermal core, run WITHOUT\nany northern overflow (author: \"Core first, then rebuild overflow\").\n\nWHAT THIS IS\n------------\nThe three generic pieces of the legacy chain, ported onto the new map:\n\n  1. thermo_constants_v20  -- h0 and g'(phi), RE-DERIVED here (F08: \"methods\n                              travel; 318 m and the old g' profile do not\").\n  2. l4_thermocline_v20    -- the 1.5-layer Luyten-Pedlosky-Stommel thermocline\n                              h^2 = h0^2 + 2 f psi' / g', giving the layer-mean\n                              velocity that actually advects heat.\n  3. l4_advect_relax_v20   -- the bounded upwind advection-relaxation SST solve\n                              u.grad(theta) + lambda theta = lambda T_env.\n\nWHAT IS DELIBERATELY NOT HERE\n-----------------------------\nsst_overturning / sea_temperature / q_ocean: the Northern Sea Walls overflow.\nIts own VERSION_LOG entry (v21/v22) records that loop as NON-CONVERGENT, and\nit assumes three walled seas the new map does not have (bed v7: 14 fragments).\n\n**PRE-DECLARED EXPECTATION, so a cold north is not mistaken for a finding.**\nThe v3 build method states: \"a barotropic + 1.5-layer model structurally\ncannot make the Norway-style northern warming ... the northern coastal warmth\nis delivered by the Sea-Walls overflow parameterization.\" This baseline\ntherefore SHOULD come out too cold for T5 in absolute terms. What it can\nmeasure is the east-west ASYMMETRY the gyres impose -- which coast of L/P is\nthe warm one -- and, later, what the overflow adds when it is rebuilt.\n\nTWO TRAPS IN A NAIVE PORT, both handled explicitly\n--------------------------------------------------\n(A) THE psi GAUGE. h^2 = h0^2 + 2 f psi / g' depends on the ABSOLUTE value of\n    psi, but psi's zero is an arbitrary gauge (v6 puts it on Polnaria, so the\n    whole ocean reads 0..234 Sv). Used directly, every southern cell (f < 0,\n    psi > 0) drives h^2 negative and falsely outcrops. LPS needs psi referenced\n    to each basin's EASTERN BOUNDARY, where h = h0 (Parsons/LPS). So psi' is\n    formed per row, per zonal ocean segment, as psi minus psi at that segment's\n    eastern end. A full-ring row (no eastern boundary -- the circumpolar band)\n    is referenced to its own zonal mean, and is where LPS is weakest; that is\n    reported.\n\n(B) DOUBLE-COUNTING. The EBM's diffusion D already carries the ZONAL-MEAN\n    poleward heat transport. Adding ocean advection on top counts it twice --\n    the legacy v19 log names exactly this error. So the ocean anomaly enters as\n    a ZONAL ANOMALY ONLY: it can make one coast warmer than another at the same\n    latitude, but it cannot change the zonal mean the EBM set.\n\nv2 FIXES a defect in v1: the zonal-anomaly step subtracts a row mean AFTER\nthe bounded upwind solve, which breaks the maximum principle that solve\nguarantees -- v1 reported L/P coastal SSTs of -2.5 C, below seawater's\nfreezing point. SST below T_FREEZE is sea ice; v2 floors it there and reports\nthe ice-covered fraction instead of hiding it. v2 also reports coasts in\nlatitude BANDS, since averaging a coast from 55 to 81 N blurs the latitudes\nthat matter for a Scandinavian analogue (roughly 55-71 N).\n\nv3 (R66-6, D08) = v2 + --freeze / --purpose / --tag, so the experiment\nchain reads its own psi through an _exp_ freeze. Defaults reproduce v2.\n\nRun:  python c1_l4_thermal_core_v3.py --tag base",
+      "imports": [
+        "argparse",
+        "c1_greenhouse_tunes_v1",
+        "c1_ocean_north_read_v1",
+        "cearoi_climate_loader_v1",
+        "cearoi_metric_v1",
+        "datetime",
+        "json",
+        "math",
+        "numpy",
+        "pathlib",
+        "scipy",
+        "scipy.sparse.linalg"
+      ],
+      "path_literals": [
+        "l4_thermal_core_20260922_v3_",
+        "thermal_core_v1.npz",
+        "v3_new_world/modeling/intermediates/rf1"
+      ]
+    },
+    {
+      "path": "v3_new_world/modeling/scripts/c1_l5_winds_v6.py",
+      "lines": 415,
+      "docstring": "c1_l5_winds_v6.py  --  v5 with the subtropical-high AMPLITUDE ANCHORED TO EARTH (v5 realized only\n~150-210 Pa of interior-to-coast contrast): the unit-amplitude annual pattern is measured and\nscaled so that the mean pressure contrast between subtropical (15-35 deg) basin interiors and\neastern-boundary coasts is CONTRAST_PA = 800 Pa -- the annual-mean Earth analog (Pacific High\n~1020-1025 hPa vs the California coast ~1013-1015). An Earth pressure observation, not a\nclimate target.\n\nc1_l5_winds_v5.py  --  v4 + OCEANIC SUBTROPICAL ANTICYCLONES (R70-12, author: \"build in\nsubtropical highs ... then re run\"). ONE CHANGE from v4:\n  p_H = A_H(t, hemisphere) * exp(-((|lat| - phi_H(t)) / SIG_H)^2) * (O - <O>_row)\n  * O = the ocean mask smoothed at basin scale (L_BASIN = 1000 km), so the high sits over\n    ocean basins and falls away toward coasts; the ROW MEAN IS REMOVED, so the zonal belts\n    (R51-3, carried unchanged) are not double counted -- the term only moves pressure\n    from land to ocean at the subtropical latitude.\n  * phi_H = 25.3 deg (build spec: \"subtropical high 25.3 deg\") + 0.4 x the lagged\n    circulation shift (+/-6 deg); SIG_H = 10 deg.\n  * A_H = 1000 Pa x (1 + 0.4 x the hemisphere's lagged season), i.e. ~6-14 hPa, Earth-\n    analog (Pacific/Azores highs run 1020-1030 hPa against ~1012), strongest in summer.\n  It enters the same geostrophic + Ekman-turning + friction construction as the thermal\n  pressure field. Geostrophy then gives EQUATORWARD flow on each high's eastern flank\n  (continent WEST coasts: upwelling, dry summers) and POLEWARD flow on its western flank\n  (continent EAST coasts: warm, moist) -- the asymmetry v4 lacks.\n\nc1_l5_winds_v4.py  --  F09/D02: the 2-D, 16-phase wind and stress field, WITH THE\nCIRCULATION'S SEASONAL LAG (R70-9, author: \"Consistent lag, full chain\").\n\nv4 = v3 + ONE CHANGE. v3 tied the belt shift (15 sin Ls) and the land-sea thermal\ncontrast (via the subsolar latitude) to INSTANTANEOUS insolation. The surface climate lags\ninsolation by 107 Ed (land) to 140 Ed (ocean) on this planet, and on Earth the ITCZ and\nstorm tracks follow the THERMAL equator, not the sun. v4 evaluates:\n  * the belt shift at the time t - LAG_CIRC, LAG_CIRC = the phase lag of the land/ocean-\n    blended zonal surface temperature at 15 deg (the thermal equator);\n  * the land-sea thermal contrast at t - LAG_LAND, LAG_LAND = the lag of the land column at 35.\nBoth lags are DERIVED from the R69 seasonal EBM columns (air2d rec_*_phases, which do not\ndepend on winds), not tuned. The true solar longitudes are still written; the lagged\n\"circulation longitudes\" are written alongside, for L6.\n\n\nAUTHORITY\n---------\nAuthor 2026-09-22, choosing to promote ALL of F09 rather than only its cheap\nhalf. Audit F09: *\"Port l5_winds_v20's spatial construction; integrate stress\nover phases (mean of |u|u, not stress at mean wind).\"*\n\nWHAT v2 GOT WRONG, MEASURED\n---------------------------\nv2 is purely ZONAL (taux only, no tauy) with 4 seasonal snapshots + an annual\nfield, and the L4 port consumes `taux_annual`. Measured on v2's own data:\n\n  * `taux_annual` is exactly rho*Cd*|u_annual|*u_annual -- the stress computed\n    FROM the annual-mean wind, which is the error the audit names. Against the\n    correct mean of per-phase stresses it runs **+28.8% HIGH** in\n    area-weighted magnitude, so every transport downstream inflates with it.\n  * `u_annual` is NOT the mean of the seasonal snapshots (they differ by up to\n    5 m/s), which is why the two wrong answers sit on opposite sides of the\n    right one: stress-at-mean-of-snapshots runs 43% LOW.\n  * In the seasonal-reversal zones the nonlinearity is severe: at 25 deg the\n    correct mean stress is 17.5x the stress at the mean wind, and at 60 deg\n    5.2x, because the mean wind nearly cancels there while |u|u does not.\n\nWHAT v3 DOES\n------------\n  1. **16 phases** on R51-2's axis (38.75 Ed each), with each phase's solar\n     longitude taken from the REAL Kepler orbit (e = 0.0167, perihelion\n     337.5 deg) rather than assumed evenly spaced in angle.\n  2. **A true 2-D VECTOR field.** The approved R51-3 zonal belt structure is\n     carried unchanged as the base state, and the land-sea contrast is added\n     as a thermally-driven perturbation -- the legacy `l5_winds_v20` chain\n     (2-D temperature -> surface pressure -> geostrophic + friction wind),\n     re-pointed at the new map. Carrying the belts rather than re-deriving\n     them keeps R51-3's approved structure intact.\n  3. **Stress integrated over phases**: the field of record is\n     mean_over_phases( rho*Cd*|U|*U ) as a VECTOR, not the stress at the mean\n     wind, and not a stress built from an annual-mean profile.\n\nCONSTANTS CORRECTED AGAINST THE LEGACY SOURCE\n---------------------------------------------\n`l5_winds_v20.py` is stale on several: it carries the old radius\n(6530 mi = 10,509 km), the old gravity (1.215 g), an ITCZ amplitude of 17 deg\nand the old `g9_land_v11b.npy` map. v3 uses R53-3's radius 10,512.07 km,\nR53-1's gravity 1.198 g, R51-3's ITCZ +/-15 deg and the stitched world.\n\nDECLARED CHOICES the sources do not pin\n---------------------------------------\n  * the continentality amplitude and its latitude shape;\n  * the thermal-pressure coefficient (legacy used 55 Pa/K);\n  * the Ekman turning angle and the friction reduction factor;\n  * the equatorial regularisation of f in the geostrophic step.\nAll are held IDENTICAL across phases, so phase-to-phase comparisons are\nmatched even though absolute magnitudes carry this uncertainty.\n\nRun:  python c1_l5_winds_v3.py",
+      "imports": [
+        "cearoi_climate_loader_v1",
+        "cearoi_metric_v1",
+        "datetime",
+        "hashlib",
+        "json",
+        "math",
+        "numpy",
+        "pathlib",
+        "scipy",
+        "sys"
+      ],
+      "path_literals": [
+        "/l5_winds_v6.npz",
+        "l5_winds_20260922_v2 (zonal only, stress from the annual-mean wind, +28.8% high)",
+        "l5_winds_20260922_v6",
+        "l5_winds_v6.npz",
+        "v3_new_world/modeling/intermediates/rf1",
+        "world_stitch_20260921_v1",
+        "world_stitch_v1.npz"
+      ]
+    },
+    {
+      "path": "v3_new_world/modeling/scripts/c1_l6_precip_v8.py",
+      "lines": 386,
+      "docstring": "c1_l6_precip_v8.py  --  (v8 = v7 + ONE DEFECT FIX: the monsoon's ocean reference is the SURROUNDING\nocean (T_loc over ocean smoothed 500 km by normalized convolution, extrapolated inland), not the\nsingle NEAREST ocean cell. The nearest-cell reference jumps across Voronoi boundaries between\ncoastal cells and printed straight radial 'spokes' in the rain field -- faint in L6 v6, strong once\nupwelling made coastal SST patchy. Inherited from legacy NEAR_OC.)  --  S10 step 9: L6 precipitation on the new map, R69 baseline.\n\nv6 = v3 (storm track at a fraction of the ITCZ) + the CIRCULATION LAG (R70-9, author:\n\"Consistent lag, full chain\"): the ITCZ, storm-track and Hadley-descent shift is evaluated\nat winds v4's lagged circulation longitudes (the thermal equator, 124 Ed behind the sun),\nnot at the instantaneous solar longitude. The winds (v4, via freeze) and the air field\n(air2d on winds v4) already carry the lag, so L5 and L6 are now consistent.\n(v4 = the convection post-process and v5 = the lag screen, both kept.)\n\nv3 = v2 + ONE LEVER (R70-5, author: \"Both, one at a time\" -- storm track first): the\nmid-latitude storm-track and subpolar peaks of P_base migrate at a FRACTION of the ITCZ\nshift (--storm-frac), instead of rigidly with it. v2 moved the whole profile by the full\n+/-15 deg, so the 50-deg storm track sat at 65 N in northern summer and 35-45 N lost its\nstorms (summer-dry climates on 31% of land against Earth ~3%). On Earth the storm track\nmigrates only a few degrees. The ITCZ term, f_itcz and the Hadley descent are unchanged.\nBracketed at 1/2 and 1/3; neither is tuned to a target.\n\nv2 = v1 + ONE CHANGE (a defect found on the v1 review plate): the orographic terms used\nCELL-SCALE (~30 km) terrain slopes, so noisy gradients alternated upslope/downslope cell by\ncell and printed a speckle of <100 mm \"desert\" cells across every mountain belt. A rain\nshadow acts over ~100 km, not one grid cell. Slopes are now taken from elevation smoothed\nwith a 100 km Gaussian (latitude-scaled). Nothing else changes; v1 is kept.\n\nAUTHORITY: S10 plan step 9 (F11/D06, F07); author 2026-09-22: \"begin\".\n\nPORTED (S3a) -- legacy l6_precip.py (v23 -> v26 monsoon), with its logged lessons\n----------------------------------------------------------------------------------\n    P = P_base(phi - phi_ITCZ) * f_moist * f_oro * f_ITCZ * f_sub * f_mon * (1 + f_lake)\n  * f_moist from a SOLVED directional moisture field\n        u.grad(M) + lambda M = E,    lambda = (1 - r)/tau + max(w_up, 0)/H_q\n    tau 9.1 d (Earth: 25 kg/m2 / ~1000 mm/yr), land recycling r = 0.40, orographic\n    rainout with H_q = 2.5 km; E = e_sat(T_surface) over water (v23 lessons: without\n    recycling the planet was a desert; without rainout the rain shadow was 1.2x).\n  * the ASYMMETRIC monsoon (v26): dT from the LOCAL-EQUILIBRIUM land-sea contrast, not\n    the solved air field (its p90 is < 3 K and the gate never opens); wet 2.0 / dry 0.6,\n    floor 0.4, reach 1500 km, dT0 5 K, dT_scale 15 K.\n  * the subtropical trough counted ONCE (f_sub only; v23 found it counted twice).\n  * spherical distances (KD-tree on unit vectors), air density x1.42/1.225 on uplift.\n  * habitability bias kept and LOGGED: P_base mid-latitude peak 1500 mm/yr (Earth ~1000).\n\nCHANGED, each named\n-------------------\n1. F07 REMOVED. The legacy multiplied the whole field by 980.6/land_mean (alpha 0.8784 in\n   v24), restoring the old map's land-mean rainfall every run. There is NO rescale here.\n   The value alpha would have taken is reported, pre and post.\n2. THE UNITS OF P_base, stated. P_base is an Earth-analog zonal rainfall profile, so it is\n   read as a RATE: mm per 360 Earth days, the Koppen basis. The legacy read it as mm per\n   CEAROI year and then scaled by 360/620 for Koppen -- which, with alpha, made the Koppen\n   rate 0.51 x P_base. Physically the rate is set by evaporation, i.e. by the surface\n   energy balance; Cearoi's insolation is 0.96 x Earth and its temperatures are Earth-like,\n   so an Earth-like RATE is the consistent reading. It is TESTED, not asserted: the global\n   area-mean rate is reported against Earth's ~986 mm per 360 d.\n3. 16 PHASES (R51-2) with the per-phase winds v3 (the legacy had one annual wind field,\n   so its monsoon could not reverse the flow). The moisture operator is per phase.\n4. ITCZ migration +/-15 deg as sin(solar longitude) -- the SAME placement L5 v3 uses.\n5. FRESHWATER from the physics mask (f_lake, fraction-aware), as an evaporation source\n   and for the lake-proximity term; the class fractions in L7 exclude it.\n6. Surface temperature from l4_air2d (R69): lapse already on land.\n7. One SuperLU factorisation per SUBPROCESS (in-process splu segfaults on this host after\n   several 861k-cell factorisations; see derivation 36).\n\nRun:  python c1_l6_precip_v1.py",
+      "imports": [
+        "PIL",
+        "argparse",
+        "c1_ocean_north_read_v1",
+        "cearoi_climate_loader_v1",
+        "cearoi_metric_v1",
+        "datetime",
+        "json",
+        "math",
+        "numpy",
+        "pathlib",
+        "scipy",
+        "scipy.spatial",
+        "subprocess",
+        "sys"
+      ],
+      "path_literals": [
+        ".npy",
+        ".npz",
+        "A = sp.load_npz(f'{d}/A_{k}.npz').tocsc()",
+        "M_*.npy",
+        "_ckpt_l6_precip_20260922_v8_",
+        "b = np.load(f'{d}/b_{k}.npy')",
+        "l6_precip_20260922_v8_",
+        "l6_precip_v1.npz",
+        "np.save(f'{d}/M_{k}.npy', splu(A).solve(b))",
+        "v3_new_world/modeling/intermediates/rf1"
+      ]
+    },
+    {
+      "path": "v3_new_world/modeling/scripts/c1_l7_koppen_v3.py",
+      "lines": 284,
+      "docstring": "c1_l7_koppen_v3.py  --  (v3 = v2 + --freeze/--purpose, logic unchanged)  --  S10 step 9: L7 Koppen on the R51-2 calendar basis.\n\nv2 = v1 + --l6 / --tag arguments (so each L6 variant is classified without editing v1).\nClassification logic unchanged.\n\nPORTED (S3a) -- legacy l7_koppen.py (v23/v24/v26): Earth-standard thresholds, unchanged\n(they are calibrated on VEGETATION); the piecewise summer-fraction aridity rule (+280/+140/+0\nat 70%/30%); the two basis corrections of v24 (aridity is a RATE; month counts are DURATIONS);\nT from the lapse-applied surface air field.\n\nTHE CALENDAR, FIXED (audit F11, R51-2)\n--------------------------------------\nThe legacy resampled 12 phases onto round(620/30) = 21 \"30-day\" months, which sum to 630 days\n(+1.61%) and split the year 10/11. Here:\n  * the model state is the 16 phases of 38.75 Ed from perihelion (air2d, L6);\n  * the classification windows are TWENTY 30-Ed windows plus ONE 20-Ed remainder = 620.0 Ed;\n  * each window value is the exact time-mean of the piecewise-linear (cyclic) interpolation\n    of the 16 phase values over that window -- a 21 x 16 weight matrix, rows summing to 1;\n  * monthly tests (the 60/40 mm dry-month tests, the 3x/10x ratios) use 30-DAY-EQUIVALENT\n    totals, so the 20-Ed remainder is compared on the same footing (x 30/20 of its total);\n  * duration tests count DAYS: the remainder weighs 20/30 of a month. \"4 months >= 10 C\" is\n    120 days;\n  * the summer half-year is exactly 8 of the 16 phases (310 Ed), the contiguous 8 with the\n    highest mean T, per cell; a window is 'summer' if its centre falls inside it;\n  * the annual aridity test uses P per 365.25 Ed against 20 T + (280/140/0): Koppen's annual\n    threshold is an Earth-year PET proxy.\nThe windows begin at perihelion; the classification is re-run with a 15-Ed offset and the\nchange reported, so the window alignment is shown not to matter (or shown to matter).\n\nFRESHWATER is excluded (audit F11): class fractions weight each land cell by its DRY area,\nAR x (1 - f_lake), and cells more than half lake are not classified.\n\nRun:  python c1_l7_koppen_v1.py",
+      "imports": [
+        "argparse",
+        "c1_ocean_north_read_v1",
+        "cearoi_climate_loader_v1",
+        "cearoi_metric_v1",
+        "datetime",
+        "json",
+        "numpy",
+        "pathlib",
+        "sys"
+      ],
+      "path_literals": [
+        "l6_precip_v1.npz",
+        "l7_koppen_20260922_v3_",
+        "l7_koppen_v1.npz",
+        "v3_new_world/modeling/intermediates/rf1"
+      ]
+    },
+    {
+      "path": "v3_new_world/modeling/scripts/c1_ocean_north_read_v1.py",
+      "lines": 118,
+      "docstring": "c1_ocean_north_read_v1.py  --  R52-5: the early plain-language habitability\nread on the ocean result alone -- what it does to the northern coasts.\n\nWHAT A BAROTROPIC SOLVE CAN AND CANNOT SAY\n------------------------------------------\npsi is a depth-integrated TRANSPORT streamfunction. It says which way water\nmoves and how much -- it says nothing about temperature. So the honest\nquestion here is not \"are the northern coasts warm\" (that is the thermal\nchain, step 7) but:\n\n    along Sironia, Maris and the north of L/P, does the ocean carry water\n    POLEWARD (arriving from warmer latitudes) or EQUATORWARD (arriving from\n    colder ones), and how strongly?\n\nConvention (from the solver's interior equation r*lap(psi) + beta*dpsi/dx =\ncurl(tau)/rho, whose Sverdrup limit is beta*V = curl/rho):\n\n    V = dpsi/dx   meridional transport per unit width, northward positive\n    U = -dpsi/dy  zonal transport per unit width, eastward positive\n\nRun:  python c1_ocean_north_read_v1.py <variant-tag> [<variant-tag> ...]",
+      "imports": [
+        "PIL",
+        "cearoi_metric_v1",
+        "json",
+        "numpy",
+        "pathlib",
+        "scipy",
+        "sys"
+      ],
+      "path_literals": [
+        "l4_ocean_20260922_v6_",
+        "psi_annual.npz",
+        "v3_new_world/modeling/intermediates/rf1",
+        "world_stitch_20260921_v1/world_stitch_v1.npz"
+      ]
+    },
+    {
+      "path": "v3_new_world/modeling/scripts/c1_physics_mask_v1.py",
+      "lines": 267,
+      "docstring": "c1_physics_mask_v1.py  --  D03 + D04: the fraction-aware physics mask, with\nfreshwater identity and a real polar cap.\n\nWHY\n---\nAudit F10: *\"The port's resampled full-sphere mask has 31.52% land, versus the\naccepted reporting figure 28.9%. Thermal capacity, evaporation and coastal\nexchange still see the former. Preserve approved visual geometry; propose a\nseparate fraction-aware physics adapter using native dry-land, lake and ocean\nareas... **Do not silently erode coastlines to hit a percentage.**\"*\n\nand *\"Current world NPZs contain elevation/bed, land and owner, but no separate\nfreshwater fraction or lake IDs. Treating lake surfaces as land is intentional\nfor L3 and ocean exclusion; L6/L8 still require their freshwater identity.\"*\n\nand *\"The polar adapter inserts an all-land south cap at 500 m... A full south\ncap is about 32,674 km^2 larger than even that report's off-grid land estimate,\nand it discards the actual polar elevation/coast pattern.\"*\n\nWHERE THE 31.5% COMES FROM\n--------------------------\n`c1_world_stitch_v1.py` samples a window of native pixels around each world\ncell centre and sets the cell fully LAND if ANY native pixel in that window is\nland (`if not lm.any(): continue`). That is correct for the visual product --\nit preserves narrow features that a majority rule would delete -- but it\ndilates the coastline, and the physics then sees a whole 64-km cell of land\nwhere the native sheet has a sliver.\n\nTHE FIX IS NOT EROSION. This adapter does not remove any coastline cell. It\ncomputes, for every world cell, the FRACTION of its area that is dry land,\nfreshwater and ocean, by area-weighted aggregation of the NATIVE masks at\n7572x8192 per sheet. A coastal cell that is one-fifth land stays in the mask\nat f_dry = 0.2 -- present, at its true weight. The approved visual geometry is\nuntouched; this is a separate consumer-side field.\n\nFRESHWATER. The native masks satisfy `lakes` subset of `land` exactly (checked:\nzero lake pixels outside land), and `land + ocean` covers every pixel. So\n\n    dry land  = land & ~lakes          freshwater = land & lakes\n\nwhich gives L6/L8 the identity they need without disturbing L3's convention\nthat a lake surface is part of the landmass.\n\nTHE POLAR CAP (D04). The port fills the south cap with flat land at 500 m. The\npolar report's own numbers say the cap is 3,341,363 km^2 and Polnaria's land\nwithin it is 3,308,689 km^2 -- an excess of 32,674 km^2, which is exactly the\nfigure the audit quotes. This adapter assigns the cap its measured land\nfraction (0.99022) instead of 1.0.\n\nRun:  python c1_physics_mask_v1.py",
+      "imports": [
+        "cearoi_metric_v1",
+        "cearoi_native_geom_v1",
+        "datetime",
+        "json",
+        "numpy",
+        "pathlib"
+      ],
+      "path_literals": [
+        "/physics_mask_v1.npz",
+        "_rf1_masks.npz",
+        "c1/refit_drymatched_20260918",
+        "physics_mask_20260922_v1",
+        "physics_mask_v1.npz",
+        "polnaria_on_world_v3.npz",
+        "polnaria_world_20260919_v3",
+        "polnaria_world_20260919_v3 report; R6-2",
+        "v3_new_world/modeling/intermediates/rf1",
+        "world_stitch_20260921_v1/world_stitch_v1.npz"
+      ]
+    },
+    {
+      "path": "v3_new_world/modeling/scripts/c1_rift_canyon_v1.py",
+      "lines": 115,
+      "docstring": "LP Riftlands hard-canyon boundary (R35-1 / ADQ-9 close-out).\n\nThe author: \"the hard canyon boundary lies 1/3rd of the way between the red\nand orange circle\" — red = the drawn rift core (162,636 px,\nresolved_fields), orange = the ADQ-9 full basin (540,404 px). Morphological\ninterpolation between the nested masks: for pixels between core A and\nbasin B, t = d_A / (d_A + d_Bc); the HARD CANYON = A ∪ {t <= 1/3}. Outside\nthe canyon, basin character grades to the orange contour (detail-stage\nrule; the partition's rift class remains the full basin).\n\nOutputs: rf1/lp_rift_canyon_20260920_v1.npz (canyon mask + t field packed),\n.json (counts, provenance), confirm plate (red core / YELLOW canyon\nboundary / orange basin) published.",
+      "imports": [
+        "PIL",
+        "datetime",
+        "hashlib",
+        "json",
+        "numpy",
+        "pathlib",
+        "scipy"
+      ],
+      "path_literals": [
+        "ChatGPT/physical_model/outputs/inner_foothills_v4_20260918_01/lp/resolved_fields.npz",
+        "lp_rift_canyon_20260920_v1.json",
+        "lp_rift_canyon_20260920_v1.npz",
+        "lp_rift_fullbasin_20260920_v1.npz",
+        "v3_new_world/modeling/intermediates/rf1"
+      ]
+    },
+    {
+      "path": "v3_new_world/modeling/scripts/c1_world_stitch_v1.py",
+      "lines": 288,
+      "docstring": "The STITCH (handoff §4.6; R40-2): the eleven final sheets + the R5-4\nworld-only islands + the polar handoff onto the canonical world grid\n(481x1024, the refit world frame).\n\nSources (the approved/current build): LP v15 (craters), ET v14-20260921\n(corrected route), nine v14 sheets; partitions v3 (+v4 Polnaria); the\nworld land raster (_world_land_red8) for world-only islands; the R10-4\nfitted azeq for Polnaria (world->native inverse sampling, exactly the\nc1_polnaria_to_world pattern).\n\nMethod: per world cell, inverse-map the cell center into each sheet's\nnative frame (exact affine inverse; azeq for Polnaria) and take the mean\nof native LAND elevations in the metrically matched window (an honest\narea average, no point-sampling shimmer). World-only standalone islands\n(R5-4) get the plains formula on great-circle nearest-ocean distance\n(the established pattern from the polar handoff); Titha carries its\ncanon 6,500 m peak datum at its highest cell (R15-5; hotspot LAYOUT\nstays author-dictated, ADQ-7). Ocean cells stay 0 - bathymetry comes\nafter, under the R30 annex.\n\nAlso emitted: the lake/marine CONNECTIVITY LEDGER (per-sheet lake bodies\nwith final levels, seal status, legal ports from the drainage graphs;\nthe Minith Strait passage contract, R15-3) - topology carried as data,\nnever rasterized away at 65-km cells.\n\nGates: every placed land cell owned and elevated (no coverage holes);\nland ownership conflicts counted (expect ~0); world-only islands all\nelevated. Plates: tinted world sheet + front/back hemispheres.",
+      "imports": [
+        "PIL",
+        "cearoi_metric_v1",
+        "cearoi_native_geom_v1",
+        "cearoi_render_v1",
+        "datetime",
+        "hashlib",
+        "json",
+        "numpy",
+        "pathlib",
+        "scipy",
+        "sys"
+      ],
+      "path_literals": [
+        "R40-2 (handoff §4.6): eleven FINAL sheets + R5-4 islands + polar handoff onto the 481x1024 world frame; rechecks all-green precondition (final_rechecks_20260921_v1)",
+        "_elev_v14.npy",
+        "_partition.npz",
+        "c1/_world_land_red8.npy",
+        "c1/refit_drymatched_20260918",
+        "drainage_graph_20260920_v1",
+        "drainage_graph_20260921_v2",
+        "final_rechecks_20260921_v1.json",
+        "heights_v14_20260920_v1/",
+        "heights_v14_20260921_v2/ela_tarem_elev_v14.npy",
+        "heights_v15_20260921_v1/lp_elev_v15.npy",
+        "partition_20260920_v3",
+        "partition_20260920_v4",
+        "polnaria_20260918_v4/fit2/polnaria_fit.json",
+        "v3_new_world/modeling/intermediates/rf1",
+        "world_stitch_20260921_v1",
+        "world_stitch_v1.npz"
+      ]
+    },
+    {
+      "path": "v3_new_world/modeling/scripts/cearoi_climate_loader_v1.py",
+      "lines": 181,
+      "docstring": "cearoi_climate_loader_v1.py  --  F08: the no-default loader for the climate\nchain. Refuses at ingest.\n\nTHE RULE, which is the whole point\n----------------------------------\nEvery climate-stage consumer loads through `load(name, purpose=...)`. There\nare NO defaults. A missing input, a stale input, an input whose hash has moved\nsince the freeze, or an input whose array schema does not match what the\nfreeze recorded, is a **REFUSAL** — never a warning and never a fallback.\n\nThis exists because audit F08 found the opposite everywhere:\n\n    SRC = os.environ.get(\"L4SRC\", \"l4_ocean_v13.npz\")\n\nA consumer that forgets the environment variable reads a v13 field and reports\na v20 result, and nothing anywhere says so. The same shape of bug gave B_SEA\ntwo values (15 in the runner, 3.1 standalone) depending on how a script was\ninvoked.\n\nDELIBERATELY THE SAME PATTERN AS THE TERRAIN STAGE. `cearoi_districts_loader_v1`\nalready does this for terrain under R32/R34-2 (DT-01, DT-02): freeze\nverification, no silent defaults, refusal for every purpose on mismatch. This\nis that discipline applied to the climate chain rather than a second invented\nmechanism.\n\nPURPOSES\n--------\n  purpose=\"solve\"   -- the strict path. Status must be approved or validated;\n                       candidate and provisional inputs are REFUSED, because a\n                       number that reaches a result must be one somebody signed\n                       or measured.\n  purpose=\"review\"  -- returns anything in the freeze, with its status, for\n                       plates, audits and diagnostics. Never for a solve.\n  purpose=\"experiment\" (R66-6, added for the D08 ridge experiment) -- as\n                       \"solve\", but ALSO admits status \"experiment\", and ONLY\n                       from a freeze whose id contains \"_exp_\". A production\n                       freeze can therefore never carry an experimental input\n                       into a solve, and an experiment can never read a\n                       production freeze's candidates.\n\nCONTESTED CONSTANTS are refused outright by `constant()`. B_SEA has no agreed\nvalue, so the loader will not hand one out; a producer that needs it must set\nit explicitly and say so in its report.",
+      "imports": [
+        "hashlib",
+        "json",
+        "numpy",
+        "pathlib"
+      ],
+      "path_literals": [
+        ".npz",
+        "climate_stage_freeze_20260922_v15.json",
+        "v3_new_world/modeling/intermediates/rf1"
+      ]
+    },
+    {
+      "path": "v3_new_world/modeling/scripts/cearoi_districts_loader_v1.py",
+      "lines": 148,
+      "docstring": "No-default district loader (R32 / DT-01, DT-02: refuse at ingest).\n\nThe DT audit's core consumer rule: null or pending contract fields must never\nbe silently defaulted, and incomplete coverage must be refused, not papered\nover. Every terrain-stage consumer of the district system goes through\n`load_districts(slug, purpose=...)`:\n\n- purpose=\"terrain\"  -> REFUSES (DistrictContractError) unless EVERY instance\n  has contract_status == \"resolved\" with non-null structure, physical\n  parameters and boundary contract, EVERY boundary pair of the sheet is\n  resolved in the current contracts generation (Phase 3, R34-2), coverage\n  reconciles, and the generation's invariants are all green. Nothing\n  downstream can consume a label as a mask.\n- purpose=\"review\"   -> returns everything, with pending/missing summarized in\n  result[\"pending\"], for plates, audits and contract-resolution tooling.\n\nInstance ID zero is NOT ocean, NOT no-op terrain, NOT a default: v7 guarantees\nevery classified block an instance; a zero in `instance` where `district` > 0\nis corruption and is refused for every purpose.\n\nFreeze verification (R34-2): when the detail-stage freeze manifest exists,\nevery file this loader reads must match its frozen sha256 — a mismatch is a\nREFUSAL for every purpose (an input changed after the freeze).",
+      "imports": [
+        "hashlib",
+        "json",
+        "numpy",
+        "pathlib"
+      ],
+      "path_literals": [
+        "_districts.npz",
+        "boundary_contracts_20260920_v4.json",
+        "detail_stage_freeze_20260921_v7.json",
+        "districts_20260920_v10",
+        "districts_20260920_v7",
+        "districts_20260920_v8",
+        "districts_20260920_v9",
+        "v3_new_world/modeling/intermediates/rf1"
+      ]
+    },
+    {
+      "path": "v3_new_world/modeling/scripts/cearoi_erosion_v3.py",
+      "lines": 486,
+      "docstring": "Erosion/transport engine v3 — the R29 step-2 contract repairs (F1–F4) plus the\nR30 marine requirements. Supersedes v2 (preserved as the declined pilot's\nengine evidence, derivation 20).\n\nRepairs, by detail-review finding (F1/F2 were integrator-verified on v2):\n  F1  Receivers are now TRUE STEEPEST DESCENT on the epsilon-conditioned\n      surface with physical per-direction lengths (v2 assigned each cell to its\n      priority-flood parent — a spill tree, not steepest D8; the 3×3\n      counterexample is fixture t09). Topological order is ascending fill\n      surface, valid because a steepest receiver is strictly lower.\n  F2  Deposition can no longer lift a cell above ANY of its already-processed\n      donors: a running min-donor elevation caps every deposit (v2 produced\n      [30, 40.6, 0] from [30, 29, 0] with a perfectly balanced budget; fixture\n      t10). Bed connectivity along flow edges is a gate, not an assumption.\n  F3  Geometry is local: per-row step lengths and per-row (or per-cell) areas\n      everywhere; receiver distances are physical; hillslope diffusion\n      exchanges VOLUME across faces (face width × flux, divided by each side's\n      own area) — v2's equal-and-opposite height update conserved height sum,\n      not volume, on unequal areas (fixture t11).\n  F4  Diffusion derives its own substep count from spacing and the nonlinear\n      flux derivative at the slope clamp (S clamped at 0.9·S_c; effective\n      diffusivity there is ~50×D). No caller-tuned substeps; the review's\n      250 m-grid explosion case is fixture t12.\nR30 marine requirements:\n  fill_mode=\"preserve\"  Marine basins are REAL: interior local minima become\n      sinks (flux entering them is TRAPPED, reported separately from exported);\n      no depression is spilled over its rim. \"drain\" keeps terrestrial\n      priority-flood semantics (fixture t13).\n  wrap_x  Longitude wrap for world-grid use (fixture t14).\n\nUnits: elevation m; step lengths km (converted internally); areas km²;\nsediment budgets m·km² (volume ×1e6 m³); D m²/yr; slopes dimensionless.\n`require_compiled()` asserts real JIT signatures (S7-01 lesson).\nFixtures: test_cearoi_erosion_v3.py (all v2 groups carried + t09–t15).",
+      "imports": [
+        "__future__",
+        "numba",
+        "numpy",
+        "scipy",
+        "time"
+      ],
+      "path_literals": []
+    },
+    {
+      "path": "v3_new_world/modeling/scripts/cearoi_erosion_v4.py",
+      "lines": 669,
+      "docstring": "Erosion/transport engine v4 — the DT-audit kernel repairs (R32-1, S8 plan\nPhase 2). Supersedes v3 (preserved; its 15 fixture groups still document the\nF1-F4 repairs).\n\nRepairs, by adopted audit finding (all three counterexamples reproduced at\nsource level before adoption, R32-1):\n\n  DT-03  FULL LOCAL METRIC. v3 took per-row dy/dx and gave every diagonal the\n      same hypot(dy,dx) length — on a rotated native sheet the axes are\n      nonorthogonal in physical space, the two diagonal FAMILIES differ, and\n      lengths vary along a row (audit: Sironia (10,65) diagonal represented\n      236% too long; a 3x3 probe routed east while the physically steepest\n      neighbour was northwest). v4 represents the geometry as a per-cell\n      local frame G: col_y = (gyy, gxy) and col_x = (gyx, gxx) are the km\n      world-vectors of a +1 native y / x step; the length of any D8 step\n      (dy, dx) is |dy*col_y + dx*col_x| — both diagonal families, exact — and\n      the cell area is |det G| (never dx*dy on a skew grid). Diffusion uses\n      the same frame for face widths, center distances and areas. Helpers:\n      geom_from_rows (orthogonal, reproduces v3 geometry exactly) and\n      geom_from_affine (rotated equirectangular sheets; the polar azeq frame\n      is built by the caller from PolnariaAzeq the same way).\n  DT-04  END-OF-STEP BED CONNECTIVITY. v3's min-donor cap ran BEFORE\n      diffusion; diffusion could re-lift a receiver above a protected donor\n      (audit toy: receiver 29.9999 m -> 31.51 m under default parameters,\n      fed by high lateral banks). v4 re-assesses the ACTUAL BED after the\n      last height-changing operation: per-step new-interior-pit counts\n      (relative to the initial bed) in the step records, and caller-declared\n      `required_connections` [(src, dst), ...] walked by strict steepest\n      descent on the final bed — a failed required connection RAISES by\n      default (`on_broken=\"report\"` records it instead). No silent clipping\n      back to a desired profile.\n  DT-05  SPATIAL COEFFICIENTS. K, Kc and D each accept a scalar or an (H, W)\n      field (v3's scalar-only k_eff raised ValueError on arrays). Incision\n      and transport read the local coefficient inside the SHARED routing\n      solve — never per-district closed catchments; diffusion uses the\n      harmonic mean of the two cells' D as the face coefficient. Substep\n      derivation uses max(D).\n\nEverything else carries v3's repaired semantics: true steepest receivers on\nthe conditioned surface, min-donor deposition cap, volume-conserving\ndiffusion, derived substeps, fill_mode=\"preserve\" marine sinks, wrap_x.\n\nUnits: elevation m; G fields km; areas km²; budgets m·km²; D m²/yr.\nFixtures: test_cearoi_erosion_v4.py (DT-03/04/05 counterexamples + v3\nregression). `require_compiled()` asserts real JIT signatures (S7-01).",
+      "imports": [
+        "__future__",
+        "numba",
+        "numpy",
+        "scipy",
+        "time"
+      ],
+      "path_literals": []
+    },
+    {
+      "path": "v3_new_world/modeling/scripts/cearoi_metric_v1.py",
+      "lines": 146,
+      "docstring": "Cëaroi shared geometry/metric library, v1 (S6 plan Phase A.3; heals audit F08 / handoff 4.8).\n\nOne versioned implementation of planet-true distances, scales and areas, replacing the\nscattered `km_px = 183.42 / native_px_per_deg` isotropic-raster convention whose errors the\nS5 audit measured (a rotated/equirectangular sheet has latitude-dependent east-west scale:\nat 80° one degree east-west is ~17% of one north-south; the polar fill's sqrt(km_lat*km_lon)\ncannot correct directional distances).\n\nConstants: radius 10,512.07 km, circumference 66,049.3 km, world frame +/-84.375\nover 360 degrees.\n\nRADIUS CORRECTED 2026-09-22 (R53-3, debt D3). This module carried\nRADIUS_KM = 10509.0, taken from `CEAROI_V3_CONSTANTS.md`'s \"6,530 mi\". But the\nradius of record is 1.650 R_earth = 10,512.07 km, which is 6,531.9 mi -- the\nconstants document rounded 6,531.9 DOWN to 6,530 and this module inherited it.\nEvery distance derived here was therefore 0.029% short.\n\nThe corrected value is confirmed twice, independently:\n  * canon's own derived geometry -- circumference 41,041 mi, surface area\n    536.2 M sq mi, 1 deg latitude 114.003 mi, all reproducing at 10,512.07;\n  * the planet calculator's horizon distance -- sqrt(2*R*h) at h = 1.83 m gives\n    6.2028 km against its printed 6.203, from a completely different formula.\n\nDownstream effect is 0.029% on every length: below every tolerance in the\nproject, but it was a known-wrong constant in the one library everything else\nimports, so it is fixed at source rather than carried.\n\nConventions:\n  * lat, lon in DEGREES; lat positive north; lon in [0, 360) increasing eastward,\n    x=0 at 0°E (confirmed against the author's Titha mark, R16-4).\n  * The world raster is equirectangular, row 0 at +84.375°, (H, W) e.g. (481, 1024)\n    or the native 8192-wide frame; cell centers at half-pixel offsets.\n  * Anisotropic raster distances (`edt_km`) are exact only where the scale is constant;\n    over a wide latitude span use `nearest_gc_km` (exact great-circle via 3-D chord).\n\nRun `python test_cearoi_metric_v1.py` for the fixture suite; it includes byte-level\nreproduction of the S5 audit's polar-fill measurement (polar_fill_metric.json).",
+      "imports": [
+        "numpy",
+        "scipy",
+        "scipy.spatial"
+      ],
+      "path_literals": []
+    },
+    {
+      "path": "v3_new_world/modeling/scripts/cearoi_native_geom_v1.py",
+      "lines": 220,
+      "docstring": "Native-sheet geographic geometry — S7-03 repair (R25-1).\n\nv12's `native_lat_rows()` mapped source rows straight onto the placed bounding-box rows,\nignoring rotation/reflection/crop (one latitude per native row; Kal Torith's middle row\nreally spans 69.68N..58.89N), and coast/range distances used one mean latitude per\nsheet. Polnaria was pushed through the equirectangular scale helper at -75 deg.\n\nThis library finishes the repair the shared metric library started:\n\n* `NativeTransform` — the CONTINUOUS pixel-center counterpart of the registration\n  `Transform.apply` chain (reduce -> optional x-reflect -> rotate -> crop -> scale ->\n  place; see `ChatGPT/physical_model/scripts/c1_registration_review_v1.py`). Every step\n  is affine, so world coords, latitude and longitude-rate are EXACT affine functions of\n  native (y, x): per-pixel latitude costs three coefficient evaluations, not a frame.\n  The audit's diagnostic reconstruction (`audit_s7_readiness_20260920_v1.native_transform`)\n  is reproduced to 1e-9 by fixture t01 — same convention, now a production library.\n* True local step lengths: the constant world-px Jacobian combined with the\n  latitude-dependent EW scale gives the km length of a native +y / +x pixel step and the\n  per-pixel cell area. A rotated sheet's native x-step mixes NS and EW; this captures it.\n* `PolnariaAzeq` — the polar sheet's own metric (fitted azimuthal-equidistant): radial\n  km/px is constant, tangential = radial * sin(c)/c, cell area = radial^2 * sin(c)/c.\n  No cos(lat) equirectangular shortcut (S7-03), consistent with the S7-07 area fix.\n* `edt_km_coarse_safe` — occupancy-preserving replacement for the point-sampled\n  `edt_km_coarse` (which could drop a 1-px target entirely; audit counterexample: 15.6 px\n  error at the target). Coarsening pools blocks with ALL (targets = False survive), so a\n  target can never vanish; the distance error is bounded by the block diagonal\n  (~q * hypot(ns_km, ew_km)) plus the upsample offset, and fixture t04 measures it.\n\nResidual approximation, stated: scipy's EDT takes one (ns, ew) sampling pair per call,\nso a caller feeding it mean step lengths still linearizes the latitude dependence over\nthe sheet. That error is measured (not assumed) in the v13 height build against\ngreat-circle samples; per-pixel latitude tapers do NOT go through the EDT and are exact.",
+      "imports": [
+        "__future__",
+        "cearoi_metric_v1",
+        "json",
+        "numpy",
+        "pathlib",
+        "scipy"
+      ],
+      "path_literals": []
+    },
+    {
+      "path": "v3_new_world/modeling/scripts/cearoi_noise_v1.py",
+      "lines": 95,
+      "docstring": "OP-NOISE v1 (S8 plan Phase 4; handoff §4.1): seeded, smoothly interpolated\nnoise and block-field upsampling. Kills the kron checkerboard everywhere it\nis consumed — `np.kron(block_field, ones((B, B)))` produces C0-discontinuous\nplateaus whose edges survive every downstream operator; both helpers here are\nC1-smooth.\n\n- value_noise(shape, scale_px, *seed_keys, octaves, persistence): fractal\n  value noise. Each octave is a Gaussian lattice at spacing scale_px/2^k,\n  cubic-spline interpolated to full resolution (scipy zoom, order 3),\n  weighted by persistence^k. Deterministic via cearoi_seeds_v1 (the octave\n  index is part of the seed key). Output normalized to zero mean, unit std.\n- smooth_upsample(block_field, block_px, out_shape): the kron REPLACEMENT\n  for block-level fields (districts, structure, recipes): cubic\n  interpolation through block centers, clamped to the input range so no\n  overshoot invents values outside the blocks' span.\n\nBoth are pure functions of their arguments — safe to call anywhere without\ngeneration bookkeeping. Fixtures: test_cearoi_noise_v1.py.",
+      "imports": [
+        "cearoi_seeds_v1",
+        "numpy",
+        "pathlib",
+        "scipy",
+        "sys"
+      ],
+      "path_literals": []
+    },
+    {
+      "path": "v3_new_world/modeling/scripts/cearoi_passages_v1.py",
+      "lines": 170,
+      "docstring": "cearoi_passages_v1.py  --  F02: passage contracts as FIRST-CLASS solver inputs.\n\nTHE PROBLEM\n-----------\nAudit F02: *\"Minith's authored passage exists in a report, not in the ocean\noperator. v2 LOADS Minith but the operator does not APPLY it. Make passage\ncontracts first-class solver inputs -- edge widths, sill depths, water-body\nIDs, exchange. Test at every consuming resolution.\"*\n\nR42-1 authored the Minith throat and the annex rule is explicit:\n\n    \"L4 consumes THIS, not the raster cells at this location\"\n\nbecause a 64-km raster cannot resolve a 60-km throat. Measured on bed v7 at\nthe contract location, the raster disagrees with the contract in BOTH\ndirections at once:\n\n  * it is far too WIDE  -- the channel is open across 4 rows, about 258 km,\n    against the contract's 60 km passable width;\n  * it is far too SHALLOW -- channel cells read 16-150 m against the\n    contract's 500 m sill.\n\nThose do not cancel. Because depth wins by an order of magnitude, the\nCONTRACT cross-section is roughly twice the raster's, so applying it INCREASES\nexchange through Minith. That is the opposite of what \"a narrow throat\"\nsuggests, which is exactly why the contract has to be applied rather than\neyeballed.\n\nWHAT A CONTRACT MEANS, OPERATIONALLY\n------------------------------------\nA contract fixes the passage's effective CROSS-SECTION:\n\n    A_contract = passable_width_km * 1000 * sill_depth_m        [m^2]\n\nThe operator must make the passage's total cross-section equal that. This\nmodule finds the passage on whatever grid is consuming it, measures the\nraster's own cross-section, and returns a depth field scaled so the two agree.\n\nDECLARED CHOICE. The contract fixes the TOTAL cross-section; how it is\ndistributed across the cells of the channel is a modelling choice not pinned\nby any source. This module scales every channel cell by the same factor,\nwhich preserves the raster's relative shape while fixing the total. The\nalternative -- concentrating the whole cross-section into the single row\nnearest the contract latitude -- is not used, because at coarse resolutions it\nmakes the result depend sharply on where the row boundary happens to fall.\n\nRESOLUTION INDEPENDENCE is the property the audit asked to be tested, and it\nis what `test_passages_v1.py` checks: the same contract applied at several\ngrid resolutions must yield the same effective cross-section.",
+      "imports": [
+        "json",
+        "numpy",
+        "pathlib"
+      ],
+      "path_literals": []
+    },
+    {
+      "path": "v3_new_world/modeling/scripts/cearoi_render_v1.py",
+      "lines": 77,
+      "docstring": "Terrain review renderer v1 (R38-2): hypsometric tint x hillshade — the\nhouse render discipline (master prompt §7). Replaces flat grayscale on\nreview plates. Water (sea/fjord/lake) tinted separately so provinces and\nwater identity read at any zoom.",
+      "imports": [
+        "numpy"
+      ],
+      "path_literals": []
+    },
+    {
+      "path": "v3_new_world/modeling/scripts/cearoi_seeds_v1.py",
+      "lines": 69,
+      "docstring": "Stable per-feature seeds — S7-04 repair (R25-1).\n\nPython's ``hash()`` on strings is process-salted (PYTHONHASHSEED), so the v12 pattern\n``default_rng(abs(hash((SEED,) + keys)) % 2**32)`` produces different terrain in every\nordinary launch, defeating the explicit project seed. This library derives seeds from a\nSHA-256 digest of a canonical JSON serialization instead: identical inputs give the\nidentical seed in every process, on every host, under any PYTHONHASHSEED.\n\nContract (audit S7-04 proposed fix):\n- inputs: project seed, schema version, immutable feature keys (str/int/bool only;\n  floats are REFUSED — decimal/binary representation drift would silently re-roll\n  seeds; convert to a string or scaled int at the call site, deliberately);\n- the serialization is versioned: changing SEED_SCHEMA intentionally re-rolls every\n  seed and must be recorded as a new generation;\n- ``feature_seed`` returns the digest's first 8 bytes as an int (stable, printable,\n  persistable in run reports); ``rng`` seeds numpy from the full 256-bit digest.\n\nThe consumer records each generation's (project seed, SEED_SCHEMA, realized seeds) in\nits report so a run is reconstructible from the JSON alone.",
+      "imports": [
+        "__future__",
+        "hashlib",
+        "json",
+        "numpy"
+      ],
+      "path_literals": []
+    },
+    {
+      "path": "v3_new_world/modeling/scripts/l3_boundary_contracts_v1.py",
+      "lines": 148,
+      "docstring": "Boundary-contract skeleton v1 (S8 plan Phase 3 starter; DT-01, R32).\n\nBuilds ONE PAIR-OWNED record for every v7 district adjacency across all\neleven sheets — the data structure that makes it impossible for a consumer\nto default a join silently. Nothing here decides geology: each record\ncarries the audit worklist's suggested relation as a REVIEW CATEGORY only\n(the audit's own caveat), an explicit `status: \"unresolved\"`, and explicit\nnull contract fields. Resolution (physical relationship, support mask,\nmetric width or justified sharp structure, shared ridge/drainage crossings,\ntests) happens per record in later Phase 3 work, with OP-STRUCT evidence.\n\nJoin logic: v7 pairs are keyed by stable feature IDs; a worklist row\n(v6 display IDs) matches every v7 pair whose two sides descend from that v6\npair (a split v6 instance maps to several v7 instances). v7 pairs with no\nworklist row (recovered DT-02 components, split seams) get the worklist's\nclass-pair convention relation, marked derived. Worklist rows with no v7\npair are flagged for review (should be none, classes are byte-identical).",
+      "imports": [
+        "csv",
+        "datetime",
+        "hashlib",
+        "json",
+        "pathlib",
+        "sys"
+      ],
+      "path_literals": [
+        "ChatGPT/physical_model/outputs/district_transition_audit_20260920_01/boundary_worklist.csv",
+        "boundary_contracts_20260920_v1.json",
+        "districts_20260920_v7",
+        "v3_new_world/modeling/intermediates/rf1"
+      ]
+    },
+    {
+      "path": "v3_new_world/modeling/scripts/l3_boundary_contracts_v2.py",
+      "lines": 419,
+      "docstring": "Boundary contracts v2 — the Phase 3 RESOLUTION pass (R34-2; R32-2 step 3;\nDT-01). Supersedes the v1 skeleton (preserved).\n\nEach of the pair-owned records gains, from MEASURED evidence plus a\nrelationship policy grounded in the six audit review categories:\n\n  physical_relationship  the join's physical explanation (explanation FIRST,\n                         width second — audit rule). Same-class subdivisions\n                         share one continuous field, no seam.\n  support_mask           a NAMED policy: which partition classes the\n                         transition may modify on each side. Range/lone\n                         stamps, channels, lakes, fjords, authored passes,\n                         corridors, margins and ocean are untouchable in\n                         every policy; a quiet label never erases a lone\n                         peak and a mountain label never fills a pass\n                         (DT-06 rule carried into the contract).\n  metric_width_km        [lo, hi] band from the relationship type, bounded\n                         by measured available space (each side's mean depth\n                         = instance area / shared boundary length; the band\n                         never exceeds half the shallower side). Same-class\n                         pairs get width 0. All inputs recorded.\n  shared_crossings       measured at block-face granularity from partition\n                         classes: channel, ridge (range/lone), authored\n                         pass/corridor, and lake-contact faces, with shared\n                         lake body IDs where lakes touch the boundary. These\n                         seed Phase 4's required_connections (engine v4) and\n                         the drainage-graph ports.\n  tests                  the named gate list for the category (F5-corrected\n                         metrics, engine v4 new-pit + connection gates,\n                         no-seam artificial split for same-class, port\n                         legality for water pairs).\n  status                 \"resolved\", or \"pending_opstruct\" where the physical\n                         model needs Phase 4 structural evidence (plateau\n                         scarp sharpness, fault/block trend models, all D04?\n                         pairs). OP-CARVE stays blocked until none are\n                         pending. Audit-named first-review pairs carry\n                         priority_review + the audit's note.\n\nConsumers read contracts ONLY through cearoi_districts_loader_v1\n(no-default rule); the terrain gate needs every pair of a sheet resolved.",
+      "imports": [
+        "datetime",
+        "hashlib",
+        "json",
+        "numpy",
+        "pathlib",
+        "sys"
+      ],
+      "path_literals": [
+        "_districts.npz",
+        "_partition.npz",
+        "boundary_contracts_20260920_v1.json",
+        "boundary_contracts_20260920_v2.json",
+        "districts_20260920_v7",
+        "partition_20260920_v3",
+        "partition_20260920_v4",
+        "v3_new_world/modeling/intermediates/rf1"
+      ]
+    },
+    {
+      "path": "v3_new_world/modeling/scripts/l3_boundary_contracts_v3.py",
+      "lines": 122,
+      "docstring": "Boundary contracts v3 — evidence resolution of the pending pairs\n(Phase 4 close-out; R34-2). Consumes OP-STRUCT v1's measured pair evidence:\n\n- SCARP pairs (plateau edges): resolved. Sharp where the frozen v13 built a\n  real uplift step (>= 300 m = 2x R19 hill variance; the OP-STRUCT basis),\n  with the 1-6 km scarp band; otherwise a 10-25 km ramp. The evidence\n  values ride on the record as sharp_structure_justification.\n- FAULT pairs (D06 margins): resolved. The shared tensor trend field\n  exists (opstruct npz); the record carries both boundary-band strikes and\n  their continuity. Basin-outlet accounting stays a listed TEST (engine v4\n  no-automatic-closed-basin gate), not a default.\n- D04? pairs: NOT resolved here - status \"pending_author_d04\". The class\n  itself is a candidate; the author confirms at the OP-STRUCT plates (R31).\n  Nothing mechanical may close an author decision.\n\nEverything else carries v2 unchanged. v2 preserved.",
+      "imports": [
+        "datetime",
+        "hashlib",
+        "json",
+        "pathlib"
+      ],
+      "path_literals": [
+        "boundary_contracts_20260920_v2.json",
+        "boundary_contracts_20260920_v3.json",
+        "opstruct_20260920_v1",
+        "v3_new_world/modeling/intermediates/rf1"
+      ]
+    },
+    {
+      "path": "v3_new_world/modeling/scripts/l3_boundary_contracts_v4.py",
+      "lines": 117,
+      "docstring": "Boundary contracts v4 — closes the last 8 pairs under R35-4 (LP-E008\nD04? -> D02 collision front, subduction mechanism authored). With the D04\nquestion answered by the author, each pair resolves under its real class\nsemantics using the OP-STRUCT evidence already on the record:\n\n  E008-D08 pairs   plateau-side rule: sharp scarp iff the measured uplift\n                   step >= 300 m (2x R19 hill variance), else ramp.\n  E008-D09 pairs   ordinary mountain-front transition (8-25 km taper).\n  E008-E052 (D02)  range-to-range join inside the ONE long interior system\n                   (author round 5) - mountain-mountain band, continuity\n                   priority note kept; NOT an administrative no-seam split.\n  E008-D06 pairs   fault-block range front with the measured boundary\n                   strikes/continuity.\n\n576/576 resolved. v3 preserved.",
+      "imports": [
+        "datetime",
+        "hashlib",
+        "json",
+        "pathlib"
+      ],
+      "path_literals": [
+        "boundary_contracts_20260920_v3.json",
+        "boundary_contracts_20260920_v4.json",
+        "districts_20260920_v8/lp_districts.json",
+        "v3_new_world/modeling/intermediates/rf1"
+      ]
+    },
+    {
+      "path": "v3_new_world/modeling/scripts/l3_districts_v7_v1.py",
+      "lines": 635,
+      "docstring": "Districts v7 — the DT-audit mapping-repair generation (R32-1/R32-2, S8 plan\nPhase 1). SURGICAL on v6: the class raster is preserved BYTE-IDENTICAL to\ndistricts_20260920_v6 (author-reviewed candidate, R31-5); this generation\nrepairs the mapping defects around it:\n\n  DT-02  every classified block gets an instance (sub-4-block components become\n         records); complete native-domain coverage: every land_final pixel is\n         either in a covered block, or in an explicit uncovered component\n         assigned along land adjacency (never across water), or an island /\n         artifact-suspect record. Partial edge blocks (beyond the floor-crop\n         coarse extent) are covered by the same component accounting.\n  DT-06  instances are 8-connected: every v6 instance is relabeled by connected\n         component; former multipart instances become explicit records sharing\n         a multipart_group.\n  DT-07  true per-block latitude (full affine via NativeTransform / PolnariaAzeq\n         — no center-column proxy, no flat −75° Polnaria); the ~50% glacial\n         default recomputed as an AREA-weighted overlay (author designations\n         always first; closest-feasible share; seeded on stable IDs). Cold-proxy\n         CLASS disagreements (the v2 fjord rule) are FLAGGED for author review,\n         not silently changed.\n  DT-08  the blanket Kethara \"volcanic arc\" note is replaced by an explicit\n         arc_evidence: \"pending L2 footprint\" — D03 authorizes a cordillera\n         recipe only, no volcanic construction authority.\n  DT-09  sha256 provenance for every input, mandatory-input refusal, stable\n         feature IDs (geometry-hash) distinct from display numbering, full\n         v1/v3/v4/v5/v6 parent chain per instance.\n\nToward DT-01: contract fields become explicit contract_status=\"pending\" and the\nper-sheet adjacency pair table is persisted (joinable to the audit's 552-pair\nboundary worklist via v6 display IDs). Consumers must use\ncearoi_districts_loader_v1.py, which refuses pending contracts for terrain use.\n\nArtifact-suspect test for uncovered components (Polnaria circular traces):\nhalf-thickness <= 3 px, the ADQ-12 measurement (disc-rim ring <= 3 px vs real\nstamps' 5-14). Suspects are flagged, never labeled as land districts.",
+      "imports": [
+        "PIL",
+        "argparse",
+        "cearoi_native_geom_v1",
+        "cearoi_seeds_v1",
+        "datetime",
+        "hashlib",
+        "json",
+        "numpy",
+        "pathlib",
+        "scipy",
+        "sys"
+      ],
+      "path_literals": [
+        "ChatGPT/physical_model/outputs/district_transition_audit_20260920_01/audit_results.json",
+        "_coverage.npz",
+        "_districts.npz",
+        "_elev_v13_aux.npz",
+        "_partition.npz",
+        "byte-identical to districts_20260920_v6",
+        "c1/refit_drymatched_20260918",
+        "districts_20260920_v1",
+        "districts_20260920_v3",
+        "districts_20260920_v4",
+        "districts_20260920_v5",
+        "districts_20260920_v6",
+        "districts_20260920_v7",
+        "heights_v13_20260920_v3",
+        "lp_districts.npz",
+        "partition_20260920_v3",
+        "polnaria_20260918_v4/fit2/polnaria_fit.json",
+        "v3_new_world/modeling/intermediates/rf1"
+      ]
+    },
+    {
+      "path": "v3_new_world/modeling/scripts/l3_districts_v8_v1.py",
+      "lines": 139,
+      "docstring": "Districts v8 — the R35-4 D04 resolution (LP sheet ONLY; the other ten\nsheets remain districts v7, whose plates the author confirmed sound).\n\nThe author: LP's D04? candidate (LP-E008, the southern segment of the long\ninterior system) \"is a interior mountain range created by the lishan\ncontinent subducting west under palantine\" — NOT a trellis fold belt.\nClass becomes D02 collision front (continental subduction, Himalaya\nanalog); the mechanism rides on the record verbatim and joins the L2\nregistry as the Lishan-Palantine convergent boundary (west-dipping,\nLishan descending).\n\nSurgical on v7: the class raster changes ONLY on the E008 footprint\n(code 2 -> 10); instance raster, geometry, latitude/area fields, glacial\noverlay and every other record are byte-carried. The record gets the new\nclass, a recomputed stable ID (geometry hash includes the class) with the\nold one kept as previous_stable_id, and the R35-4 note. Diff plate\npublished.",
+      "imports": [
+        "PIL",
+        "datetime",
+        "hashlib",
+        "json",
+        "numpy",
+        "pathlib",
+        "scipy",
+        "sys"
+      ],
+      "path_literals": [
+        "_districts.npz",
+        "districts v8 = LP only (R35-4). Other ten sheets AND the LP coverage npz/components remain in districts_20260920_v7 (unchanged; loader falls through).",
+        "districts_20260920_v7",
+        "districts_20260920_v8",
+        "v3_new_world/modeling/intermediates/rf1",
+        "v3_new_world/modeling/intermediates/rf1/districts_20260920_v7/"
+      ]
+    },
+    {
+      "path": "v3_new_world/modeling/scripts/l3_drainage_graph_v1.py",
+      "lines": 247,
+      "docstring": "Drainage graph + water ports v1 (S8 plan Phase 4; handoff §4.2; catalogue\nF8 / annex port contract). The inspectable graph intermediate OP-CARVE will\nconsume.\n\nEverything here is EXTRACTED from the frozen v13 build — the heights JSON\nreach tables (course polylines, endpoints, levels, monotone profiles, all\nV8-V11-verified), the partition lake bodies, and the authored-drainage\ndeclaration. Nothing is re-derived and no new hydrology is invented; a pit\nstays a recorded pit.\n\nPer sheet (`rf1/drainage_graph_20260920_v1/`):\n  {slug}_graph.json\n    nodes    sea, lakes (id, level, ring stats, shore-constrained flag),\n             recorded inland pits, course heads\n    edges    one per reach: kind, src/dst node, course polyline (native px),\n             length, sinuosity, monotone, profile endpoints; ET-61 carries\n             its authored-route provenance (R22-2)\n    ports    every lake endpoint of a channel: the legal crossing of that\n             lake's sealed ring (LAKE_SILL_PX = 3 in the partition; R12 one\n             level per body). A lake ring may be crossed ONLY at its listed\n             ports — the annex contract OP-CARVE must enforce.\n    contract_crossings  which boundary-contract pairs (contracts v2 ids)\n             each edge crosses, from the course walked over the v7 instance\n             raster — native-precision confirmation of the block-face\n             channel evidence\n    required_connections  per edge: [src_flat_idx, dst_flat_idx] on the\n             native grid — engine v4's DT-04 walk gate inputs\n  {slug}_graph_plate.png  land/lakes/courses/ports/pits, published",
+      "imports": [
+        "PIL",
+        "argparse",
+        "datetime",
+        "hashlib",
+        "json",
+        "numpy",
+        "pathlib",
+        "sys"
+      ],
+      "path_literals": [
+        "_districts.npz",
+        "_partition.npz",
+        "boundary_contracts_20260920_v2.json",
+        "districts_20260920_v7",
+        "drainage_graph_20260920_v1",
+        "heights_v13_20260920_v3",
+        "heights_v13_20260920_v4",
+        "partition_20260920_v3",
+        "partition_20260920_v4",
+        "v3_new_world/modeling/intermediates/rf1"
+      ]
+    },
+    {
+      "path": "v3_new_world/modeling/scripts/l3_glacial_overlay_v1.py",
+      "lines": 240,
+      "docstring": "Glacial overlay v1 — the consumer-facing glacial product (R33-1 / ADQ-17c).\n\nThe DT audit's DT-07 architecture: glaciation is an OVERLAY, not a district\nattribute. This generation supersedes the v7-embedded `glacial` field as the\nthing consumers read (the v7 field remains as that generation's record).\n\nPer sheet: the overlay carries v7's corrected record-level selection\nunchanged (area-weighted, author designations first, closest-feasible share —\nKethara 50.7%; KG-E031's erroneous 43°S default stays dropped). On LP, where\none district (LP-E037, v6 LP-E036) holds 93% of the cold lake-district area\nand record granularity can only realize 7.3% or 100%, the author accepted\noption (c): SEEDED CONNECTED CHUNKS of that record's cold-latitude blocks\nare added, in stable-seeded order, while they bring the share closer to 50%.\nThe chunk boundary is latitude + seed — deterministic, area-weighted, not\ninvented geography. Chunks are ~8-block connected pieces (seeded k-means on\nblock coordinates, then connected-component relabel), so the realized share\ncan approach 0.5 finely without block-level speckle.\n\nOutputs (`rf1/glacial_overlay_20260920_v1/`): per-sheet `{slug}_glacial.npz`\n(block-grid bool `glacial`, plus `chunk_id` int16 on LP), one\n`glacial_overlay_v1.json` (per-record status, LP chunk table, shares,\nprovenance hashes), and the LP selection plate published for the author.",
+      "imports": [
+        "PIL",
+        "cearoi_seeds_v1",
+        "datetime",
+        "hashlib",
+        "json",
+        "numpy",
+        "pathlib",
+        "scipy",
+        "sys"
+      ],
+      "path_literals": [
+        "_districts.npz",
+        "_glacial.npz",
+        "districts_20260920_v7",
+        "glacial_overlay_20260920_v1",
+        "lp_districts.npz",
+        "lp_glacial.npz",
+        "v3_new_world/modeling/intermediates/rf1"
+      ]
+    },
+    {
+      "path": "v3_new_world/modeling/scripts/l3_island_gazetteer_v1.py",
+      "lines": 327,
+      "docstring": "Island gazetteer + ledger v1 (R35-3 / ADQ-6/7; closes S7-08 as data).\n\nThe author: \"give me gazetteers with all the island chains and there\nnearest continent in the label, apply IDs to islands and I will identify\nhotspot/volcanic.\"\n\nPer sheet (frozen partitions; Polnaria = v4): every non-mainland land\ncomponent becomes an ISLAND record (stable geometry-hash ID, display ID\n{SHEET}-ISL-###, size-ordered); islands cluster into CHAINS by a 30 km gap\nrule (implementation value, judged at the plates); every chain is labeled\nwith its NEAREST CONTINENT (great-circle to sampled coasts of all eleven\ncontinents, Polnaria via its world placement) — the host continent is\nflagged when a chain sits closer to a different one. World-only standalone\nislands (the R5-4 inventory) get W-ISL-## IDs; Titha (5.3°S 13.2°E) is\nalready canon as the R15-5 hotspot volcano and is pre-labeled.\n\nOutputs: rf1/island_ledger_20260920_v1.json (S7-08 ledger), eleven\n{slug}_island_gazetteer_plate.png + one world plate (published), and a\nfill-in section appended to AUTHOR_GAZETTEER_TABLES.md (hotspot/volcanic?\n+ name columns for the author, by ID).",
+      "imports": [
+        "PIL",
+        "cearoi_metric_v1",
+        "cearoi_native_geom_v1",
+        "datetime",
+        "hashlib",
+        "json",
+        "numpy",
+        "pathlib",
+        "scipy",
+        "sys"
+      ],
+      "path_literals": [
+        " chains) is in `rf1/island_ledger_20260920_v1.json`. Plates: `Review/overlays and ai output/*_island_gazetteer_plate.png` (major chains colored+labeled, minor islets gray-blue).",
+        "_partition.npz",
+        "c1/refit_drymatched_20260918",
+        "island_gazetteer_20260920_v1",
+        "island_ledger_20260920_v1.json",
+        "partition_20260920_v3",
+        "partition_20260920_v4",
+        "polnaria_20260918_v4/fit2/polnaria_fit.json",
+        "polnaria_world_20260919_v3/polnaria_on_world_v3.npz",
+        "v3_new_world/modeling/intermediates/rf1"
+      ]
+    },
+    {
+      "path": "v3_new_world/modeling/scripts/l3_opstruct_v1.py",
+      "lines": 350,
+      "docstring": "OP-STRUCT v1 — structural direction fields (S8 plan Phase 4; handoff\n§4.1; audit \"shared structure first\" rule). Measured from the FROZEN v13\nterrain: ridge/fabric orientation as a block-level STRUCTURE TENSOR (audit:\nline/tensor representation, never raw angle averaging).\n\nMethod, per sheet:\n  native elevation gradients -> per-block gradient tensor restricted to\n  structure evidence (mountain/hill treatment), metric-corrected by the\n  per-block step lengths -> 3x3 evidence-weighted tensor smoothing ->\n  ridge orientation (minor eigenvector, mod 180 deg), coherence\n  ((l1-l2)/(l1+l2)) and evidence fraction per block. Blocks without\n  evidence inherit the nearest measured block on the same landmass\n  (source=transferred) - the fabric-transfer rule for quiet hinterlands and\n  basin floors (fault trends parallel the adjacent front). Ocean: none.\n\nKnown approximation (recorded): orientations live in the scale-corrected\nNATIVE frame; on rotated sheets the residual skew is a few degrees.\nOP-CARVE consumes fabric LOCALLY (relative orientation), and\n`north_offset_deg` per block gives the compass rotation; exact world\nbearing is not load-bearing at this stage.\n\nPer-instance aggregates (structure classes D01-D08): tensor-mean\norientation + coherence. Pending-pair evidence (contracts v2, R34-2):\norientation continuity across each pair's boundary band, and the plateau\nuplift STEP measured from the v13 `plateau_uplift` field - the built\nstructural evidence for scarp-vs-ramp (sharp is supported where the step\nexceeds 300 m = 2x the R19 hill-variance amplitude, a step ambient\nvariance cannot explain; basis recorded). D04? pairs stay author-facing:\ntheir plates carry the fabric for the R31 confirmations.\n\nAU: the author-marked triangle (`triangle_rc`) and the Y-system canon note\nride along as DATA (S8 handoff lesson 4 - never re-derive marks).\n\nOutputs (`rf1/opstruct_20260920_v1/`): {slug}_struct.npz (tensor Jxx/Jxy/\nJyy, theta_deg, north_offset_deg, coherence, evidence_frac, source),\n{slug}_struct.json (aggregates, pair evidence, provenance),\n{slug}_struct_plate.png (orientation whiskers over classes; D04?\nhighlighted) - published for the author's D04 confirmations.",
+      "imports": [
+        "PIL",
+        "cearoi_native_geom_v1",
+        "datetime",
+        "hashlib",
+        "json",
+        "numpy",
+        "pathlib",
+        "scipy",
+        "sys"
+      ],
+      "path_literals": [
+        "_districts.npz",
+        "_elev_v13.npy",
+        "_elev_v13_aux.npz",
+        "_struct.npz",
+        "boundary_contracts_20260920_v2.json",
+        "c1/refit_drymatched_20260918",
+        "districts_20260920_v7",
+        "heights_v13_20260920_v3",
+        "heights_v13_20260920_v4",
+        "opstruct_20260920_v1",
+        "polnaria_20260918_v4/fit2/polnaria_fit.json",
+        "v3_new_world/modeling/intermediates/rf1"
+      ]
+    },
+    {
+      "path": "v3_new_world/modeling/scripts/l3_sil_craters_v1.py",
+      "lines": 166,
+      "docstring": "Sil craters (R8-3: AFTER erosion; R40-2) -> heights v15 (LP sheet).\n\nThe four canon craters of the Riftlands, cut into the approved v14 bed at\nthe drawn glyph CENTROIDS (resolved_fields `sil` mask) with canon depths\nand widths (derivation 11; R-B1-3/R-B1-3b: the glyphs are drawn oversized,\nwidths come from canon). Formula = the previously-applied canonical form\n(l3_continent_rf1 §7), metric-true at native resolution:\n\n    z <- z + (floor - z) * exp(-d_km^2 / (2 sigma^2)),  sigma = width/2\n\nassigned by DESCENDING drawn glyph area:\n    Sil Eterna   floor -3630 m, width 8 km   (largest glyph)\n    Sil Noxa     floor -2500 m, width 6 km\n    Sil Inferma  floor -2260 m, width 5 km\n    Sil Arctinis floor -2180 m, width 4 km\n\nThe pits override every mask inside their canon windows (a canon feature\nstage, not erosion: R8-3 authorizes the cut; the Riftlands anomaly is the\ncraters' home, R16-2). Gates: each crater bottom hits its canon floor\nexactly; ALL change is confined to the four windows; everything else\nbyte-identical to v14. Output: sparse heights_v15_20260921_v1/lp_* +\ntinted confirm plate (crater crop + Eterna cross-section).",
+      "imports": [
+        "PIL",
+        "cearoi_native_geom_v1",
+        "cearoi_render_v1",
+        "datetime",
+        "json",
+        "numpy",
+        "pathlib",
+        "scipy",
+        "sys"
+      ],
+      "path_literals": [
+        "ChatGPT/physical_model/outputs/inner_foothills_v4_20260918_01/lp/resolved_fields.npz",
+        "_elev_v14.npy",
+        "_elev_v15.npy",
+        "c1/refit_drymatched_20260918/",
+        "heights_v14_20260920_v1",
+        "heights_v14_20260920_v1/lp_elev_v14.npy",
+        "heights_v15_20260921_v1",
+        "partition_20260920_v3/lp_partition.npz",
+        "v3_new_world/modeling/intermediates/rf1"
+      ]
+    }
+  ]
+}

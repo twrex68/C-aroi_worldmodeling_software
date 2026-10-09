@@ -1,0 +1,37 @@
+{
+ "grid": "uniform sin(lat), n=181",
+ "model": "1D annual-mean EBM, smooth (tanh) ice-albedo feedback iterated to convergence",
+ "params": {
+  "D": 0.72,
+  "A": 200.61,
+  "B": 2.09,
+  "albedo_icefree": 0.29,
+  "albedo_ice": 0.5,
+  "albedo_ramp_center_C": -2.0,
+  "albedo_ramp_width_C": 5.0,
+  "insol_x": 0.958,
+  "S0_Wm2": 1304.0,
+  "obliquity_deg": 24.0
+ },
+ "ceroi": {
+  "global_mean_C": 13.9,
+  "tropical_mean_C": 21.53,
+  "equator_C": 22.8,
+  "pole_C": -4.3,
+  "isotherm0_lat_N": 65.5,
+  "iceedge_lat_deg": 72.9,
+  "planetary_albedo": 0.305
+ },
+ "earth_ref": {
+  "D": 0.65,
+  "A": 207.9,
+  "stats": [
+   14.9,
+   23.7,
+   25.1,
+   -6.4,
+   63.1
+  ]
+ },
+ "note": "D=0.72 balanced (Tyler). Smooth ice-albedo gives a stable unique solution (avoids the hard-step marginal-branch instability). Annual-mean ice zone poleward of ~73deg; the full Polnaria sheet is a land+elevation+seasonal (polar-night) phenomenon resolved at L9. Mean held at canon 13.9C; planetary albedo ~0.30."
+}

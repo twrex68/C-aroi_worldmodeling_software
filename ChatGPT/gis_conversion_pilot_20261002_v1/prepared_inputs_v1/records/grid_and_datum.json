@@ -1,0 +1,78 @@
+{
+ "schema": "cearoi_grid_and_datum_v1",
+ "crs": "custom planetary geographic (the C\u00ebaroi sphere), not EPSG:4326",
+ "radius_km": 10512.07,
+ "km_per_deg": 183.47023270012033,
+ "vertical_datum": "metres positive upward relative to mean sea level (0.0); lake surfaces carry their own level",
+ "convention": "north-up, pixel-as-area, centres at half-pixel offsets; row 0 at +84.375; column 0 at 0 E; longitude wraps with NO duplicate column; the +-84.375 rows are boundaries, not poles",
+ "grids": {
+  "physics65": {
+   "H": 481,
+   "W": 1024,
+   "dlat_deg": 0.3508316008316008,
+   "dlon_deg": 0.3515625,
+   "corner_geotransform": [
+    0.0,
+    0.3515625,
+    0.0,
+    84.375,
+    0.0,
+    -0.3508316008316008
+   ],
+   "ns_km_per_px": 64.36715544312953,
+   "ew_km_per_px_equator": 64.50125368363605,
+   "tiles": null
+  },
+  "map32k": {
+   "H": 15360,
+   "W": 32768,
+   "dlat_deg": 0.010986328125,
+   "dlon_deg": 0.010986328125,
+   "corner_geotransform": [
+    0.0,
+    0.010986328125,
+    0.0,
+    84.375,
+    0.0,
+    -0.010986328125
+   ],
+   "ns_km_per_px": 2.0156641776136266,
+   "ew_km_per_px_equator": 2.0156641776136266,
+   "tiles": 128
+  },
+  "master": {
+   "H": 43766,
+   "W": 93368,
+   "dlat_deg": 0.0038557327605904124,
+   "dlon_deg": 0.0038557107360123384,
+   "corner_geotransform": [
+    0.0,
+    0.0038557107360123384,
+    0.0,
+    84.375,
+    0.0,
+    -0.0038557327605904124
+   ],
+   "ns_km_per_px": 0.7074121868150003,
+   "ew_km_per_px_equator": 0.7074081459605359,
+   "tiles": 1012
+  }
+ },
+ "schedules": {
+  "master": {
+   "ok": true,
+   "tiles": 1012,
+   "csv_sha256": "bb03f7c41798292165e39422090b9050bf7731eaebbb201eb799c82dfc9f740d"
+  },
+  "map32k": {
+   "ok": true,
+   "tiles": 128,
+   "csv_sha256": "c7580b5fb8f914b015fc194596041b84b15918b6808f63f0f309cb25d54cfeae"
+  }
+ },
+ "caps": {
+  "north": "poleward of +84.375: no grid rows; drawn land there (Kal Torith's tip, R114-5) is an off-grid record",
+  "south": "poleward of -84.375: Polnaria's native data kept whole (R6-2); an off-grid cap record (area, mean, max) is written by c1_world_stitch_v2"
+ },
+ "indices": "int64 global pixel indices; float64 geometry"
+}

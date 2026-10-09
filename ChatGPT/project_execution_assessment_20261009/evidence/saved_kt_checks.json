@@ -1,0 +1,81 @@
+{
+  "scope": "Saved-array and source inspection only; no solver rerun or final whole-world acceptance.",
+  "producer": "l3_glacial_v10.py",
+  "inputs": {
+    "field": "uplift_field_20260927_v1_kal_torith",
+    "lem": "kt_cropped",
+    "partition": "partition_20260924_v17d_kal_torith",
+    "glacial_overlay": "glacial_overlay_20260920_v1",
+    "l8": "l8_routing_20260924_v16_p2d_kal_torith"
+  },
+  "window": [
+    34,
+    269,
+    2859,
+    2932
+  ],
+  "array_shape": [
+    2859,
+    2932
+  ],
+  "feature_count": 9406,
+  "engine_gates": {
+    "protection_bit_exact": true,
+    "outside_domain_bit_exact": true,
+    "only_lowering": true,
+    "lone_summits_kept": true,
+    "land_above_sea": true
+  },
+  "engine_all_green": true,
+  "reported_engine_seconds": 16.2,
+  "negative_dense_floor_at_baseline_land_station_count": 320,
+  "candidate_stations_with_final_below_sea": 0,
+  "samples": [
+    {
+      "station": "KT_branch_KT_trunk_18_r2:junction (confluence)",
+      "dense_floor_before_pixel_clamp_m": -112.5,
+      "imposed_pixel_floor_m": 1.0,
+      "final_saved_elevation_m": 1.0,
+      "pre_carve_elevation_m": 240.5
+    },
+    {
+      "station": "KT_branch_KT_trunk_19_r5:junction (confluence)",
+      "dense_floor_before_pixel_clamp_m": -7.8,
+      "imposed_pixel_floor_m": 1.0,
+      "final_saved_elevation_m": 1.0,
+      "pre_carve_elevation_m": 61.6
+    },
+    {
+      "station": "KT_branch_KT_trunk_32_r1:junction (confluence)",
+      "dense_floor_before_pixel_clamp_m": -116.4,
+      "imposed_pixel_floor_m": 1.0,
+      "final_saved_elevation_m": 1.0,
+      "pre_carve_elevation_m": 276.7
+    },
+    {
+      "station": "KT_branch_KT_trunk_37_r13:junction (confluence)",
+      "dense_floor_before_pixel_clamp_m": -83.7,
+      "imposed_pixel_floor_m": 1.0,
+      "final_saved_elevation_m": 1.0,
+      "pre_carve_elevation_m": 108.6
+    },
+    {
+      "station": "KT_branch_KT_trunk_44_r2:head",
+      "dense_floor_before_pixel_clamp_m": -114.2,
+      "imposed_pixel_floor_m": 1.0,
+      "final_saved_elevation_m": 1.0,
+      "pre_carve_elevation_m": 399.7
+    }
+  ],
+  "interpretation": "The saved glacial elevation does not realize these negative dense floors. The later fjord-opening stage has a separate bed field; end-to-end acceptance requires proving the authored controls survive into that field and final water mask.",
+  "input_sha256": {
+    "v3_new_world/modeling/intermediates/_work_s13_kt_recarve/v10_full_run/report.json": "e72999f0e979911844fa9213b8f773e4c7f3c02ddb1bd473a613101a7a266cdb",
+    "v3_new_world/modeling/intermediates/_work_s13_kt_recarve/v10_full_run/kal_torith_glacial.npy": "a5dff59798b23c1470fc51b022f2bb8738b286d58743e2a5cc3938e222a9dd0f",
+    "v3_new_world/modeling/scripts/l3_glacial_v10.py": "9f14efd598b49d7a49da3134c06a1467afe9c0b41bcdb025d14d10cf816cfed3",
+    "v3_new_world/modeling/scripts/c1_s12_medium_chain_v3.py": "6e620e0f44871dab2dd788d77183e915db4693180e50619f9a708b31fed25198",
+    "v3_new_world/modeling/scripts/l3_fjord_extension_v1.py": "4512ca9b43799e0fef46771c7eea10b44c163a20fbc9784433867ed9efdb6582",
+    "v3_new_world/modeling/scripts/_s13_carve/VALIDATION_FULL_RUN_RESULT.json": "fd43f8b02d84e38c02b07b50b595855c1ead5b6708b5325cfd847ef734578d84",
+    "v3_new_world/modeling/scripts/_s13_carve/validate_full_run.py": "26c2d95e3413dc7b33297adec8cbd6b0468ec5ee37754c55ba52fb4ed41b5886",
+    "v3_new_world/modeling/scripts/_s13_carve/kt_exhaustive_carve_harness.py": "d3d9cbe3602ec025f38488665399f5a2de4242aa073c86fae4b9cffa12b94bde"
+  }
+}

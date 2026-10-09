@@ -1,0 +1,3406 @@
+[
+  {
+    "path": "v3_new_world/modeling/intermediates/rf1/world_stitch_20260921_v1/world_stitch_v1.npz",
+    "uses": [
+      "climate_stage_freeze_20260922_v16.json:world_stitch",
+      "climate_stage_freeze_20260924_exp_p2c_f7.json:world_stitch"
+    ],
+    "bytes": 612225,
+    "fields": {
+      "elev": {
+        "shape": [
+          481,
+          1024
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "land": {
+        "shape": [
+          481,
+          1024
+        ],
+        "dtype": "bool",
+        "fortran_order": false
+      },
+      "owner": {
+        "shape": [
+          481,
+          1024
+        ],
+        "dtype": "uint8",
+        "fortran_order": false
+      }
+    },
+    "axes": {}
+  },
+  {
+    "path": "v3_new_world/modeling/intermediates/rf1/bathymetry_20260922_v7/bathymetry_v7.npz",
+    "uses": [
+      "climate_stage_freeze_20260922_v16.json:bed",
+      "climate_stage_freeze_20260924_exp_p2c_f7.json:bed"
+    ],
+    "bytes": 2073095,
+    "fields": {
+      "z_bed": {
+        "shape": [
+          481,
+          1024
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "land": {
+        "shape": [
+          481,
+          1024
+        ],
+        "dtype": "bool",
+        "fortran_order": false
+      },
+      "owner": {
+        "shape": [
+          481,
+          1024
+        ],
+        "dtype": "uint8",
+        "fortran_order": false
+      },
+      "d_coast": {
+        "shape": [
+          481,
+          1024
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "sea_tag": {
+        "shape": [
+          481,
+          1024
+        ],
+        "dtype": "uint8",
+        "fortran_order": false
+      }
+    },
+    "axes": {}
+  },
+  {
+    "path": "v3_new_world/modeling/intermediates/rf1/l5_winds_20260922_v6/l5_winds_v6.npz",
+    "uses": [
+      "climate_stage_freeze_20260922_v16.json:winds"
+    ],
+    "bytes": 136036778,
+    "fields": {
+      "lat": {
+        "shape": [
+          481
+        ],
+        "dtype": "float64",
+        "fortran_order": false
+      },
+      "lon": {
+        "shape": [
+          1024
+        ],
+        "dtype": "float64",
+        "fortran_order": false
+      },
+      "taux": {
+        "shape": [
+          481,
+          1024
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "tauy": {
+        "shape": [
+          481,
+          1024
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "curl": {
+        "shape": [
+          481,
+          1024
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "taux_phases": {
+        "shape": [
+          16,
+          481,
+          1024
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "tauy_phases": {
+        "shape": [
+          16,
+          481,
+          1024
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "u_phases": {
+        "shape": [
+          16,
+          481,
+          1024
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "v_phases": {
+        "shape": [
+          16,
+          481,
+          1024
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "solar_longitudes_rad": {
+        "shape": [
+          16
+        ],
+        "dtype": "float64",
+        "fortran_order": false
+      },
+      "circulation_longitudes_rad": {
+        "shape": [
+          16
+        ],
+        "dtype": "float64",
+        "fortran_order": false
+      },
+      "land_season_longitudes_rad": {
+        "shape": [
+          16
+        ],
+        "dtype": "float64",
+        "fortran_order": false
+      },
+      "lag_circ_frac": {
+        "shape": [],
+        "dtype": "float64",
+        "fortran_order": false
+      },
+      "lag_land_frac": {
+        "shape": [],
+        "dtype": "float64",
+        "fortran_order": false
+      },
+      "p_subtropical_high_phases": {
+        "shape": [
+          16,
+          481,
+          1024
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      }
+    },
+    "axes": {
+      "lat": {
+        "size": 481,
+        "first": 84.1995841995842,
+        "last": -84.1995841995842,
+        "median_step": -0.35083160083159726
+      },
+      "lon": {
+        "size": 1024,
+        "first": 0.17578125,
+        "last": 359.82421875,
+        "median_step": 0.3515625
+      }
+    }
+  },
+  {
+    "path": "v3_new_world/modeling/intermediates/rf1/physics_mask_20260922_v1/physics_mask_v1.npz",
+    "uses": [
+      "climate_stage_freeze_20260922_v16.json:physics_mask",
+      "climate_stage_freeze_20260924_exp_p2c_f7.json:physics_mask"
+    ],
+    "bytes": 517874,
+    "fields": {
+      "f_dry": {
+        "shape": [
+          481,
+          1024
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "f_lake": {
+        "shape": [
+          481,
+          1024
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "f_ocean": {
+        "shape": [
+          481,
+          1024
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "a_dry_km2": {
+        "shape": [
+          481,
+          1024
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "a_lake_km2": {
+        "shape": [
+          481,
+          1024
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "a_ocean_km2": {
+        "shape": [
+          481,
+          1024
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "lat": {
+        "shape": [
+          481
+        ],
+        "dtype": "float64",
+        "fortran_order": false
+      },
+      "lon": {
+        "shape": [
+          1024
+        ],
+        "dtype": "float64",
+        "fortran_order": false
+      }
+    },
+    "axes": {
+      "lat": {
+        "size": 481,
+        "first": 84.1995841995842,
+        "last": -84.1995841995842,
+        "median_step": -0.35083160083159726
+      },
+      "lon": {
+        "size": 1024,
+        "first": 0.17578125,
+        "last": 359.82421875,
+        "median_step": 0.3515625
+      }
+    }
+  },
+  {
+    "path": "v3_new_world/modeling/intermediates/rf1/l4_ocean_20260922_v7_exp_sth/psi_annual.npz",
+    "uses": [
+      "climate_stage_freeze_20260922_v16.json:ocean_psi"
+    ],
+    "bytes": 5003089,
+    "fields": {
+      "psi": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "psi_full": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "land": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "bool",
+        "fortran_order": false
+      },
+      "H_m": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "lat": {
+        "shape": [
+          656
+        ],
+        "dtype": "float64",
+        "fortran_order": false
+      }
+    },
+    "axes": {
+      "lat": {
+        "size": 656,
+        "first": 89.86280487804878,
+        "last": -89.86280487804878,
+        "median_step": -0.27439024390244526
+      }
+    }
+  },
+  {
+    "path": "v3_new_world/modeling/intermediates/rf1/l4_ocean_ebm_couple_20260922_v3_r69_sth/coupled_v1.npz",
+    "uses": [
+      "climate_stage_freeze_20260922_v16.json:climate_coupled"
+    ],
+    "bytes": 4215595,
+    "fields": {
+      "SST": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "T_winter": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "T_env": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "Q_ocean": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "T_ebm": {
+        "shape": [
+          400
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "lat_ebm": {
+        "shape": [
+          400
+        ],
+        "dtype": "float64",
+        "fortran_order": false
+      },
+      "Q_zonal_ebm": {
+        "shape": [
+          400
+        ],
+        "dtype": "float64",
+        "fortran_order": false
+      },
+      "lat": {
+        "shape": [
+          656
+        ],
+        "dtype": "float64",
+        "fortran_order": false
+      }
+    },
+    "axes": {
+      "lat": {
+        "size": 656,
+        "first": 89.86280487804878,
+        "last": -89.86280487804878,
+        "median_step": -0.27439024390244526
+      }
+    }
+  },
+  {
+    "path": "v3_new_world/modeling/intermediates/rf1/l4_air2d_20260922_v4_r69_sth/air2d_v1.npz",
+    "uses": [
+      "climate_stage_freeze_20260922_v16.json:air2d"
+    ],
+    "bytes": 53523372,
+    "fields": {
+      "T_surface_phases": {
+        "shape": [
+          16,
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "lapse_land": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "T_annual": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "T_coldest": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "T_warmest": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "elev": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "land": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "bool",
+        "fortran_order": false
+      },
+      "lat": {
+        "shape": [
+          656
+        ],
+        "dtype": "float64",
+        "fortran_order": false
+      },
+      "rec_ocean_phases": {
+        "shape": [
+          400,
+          16
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "rec_land_phases": {
+        "shape": [
+          400,
+          16
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "lat_ebm": {
+        "shape": [
+          400
+        ],
+        "dtype": "float64",
+        "fortran_order": false
+      },
+      "solar_longitudes_rad": {
+        "shape": [
+          16
+        ],
+        "dtype": "float64",
+        "fortran_order": false
+      }
+    },
+    "axes": {
+      "lat": {
+        "size": 656,
+        "first": 89.86280487804878,
+        "last": -89.86280487804878,
+        "median_step": -0.27439024390244526
+      }
+    }
+  },
+  {
+    "path": "v3_new_world/modeling/intermediates/rf1/l6_precip_20260922_v8_sth/l6_precip_v1.npz",
+    "uses": [
+      "climate_stage_freeze_20260922_v16.json:precip"
+    ],
+    "bytes": 94810079,
+    "fields": {
+      "P_rate_phases": {
+        "shape": [
+          16,
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "P_rate_annual": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "P_cearoi_year": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "moisture_phases": {
+        "shape": [
+          16,
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "monsoon_phases": {
+        "shape": [
+          16,
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "f_lake": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "land": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "bool",
+        "fortran_order": false
+      },
+      "lat": {
+        "shape": [
+          656
+        ],
+        "dtype": "float64",
+        "fortran_order": false
+      },
+      "solar_longitudes_rad": {
+        "shape": [
+          16
+        ],
+        "dtype": "float64",
+        "fortran_order": false
+      },
+      "basis": {
+        "shape": [],
+        "dtype": "<U152",
+        "fortran_order": false
+      }
+    },
+    "axes": {
+      "lat": {
+        "size": 656,
+        "first": 89.86280487804878,
+        "last": -89.86280487804878,
+        "median_step": -0.27439024390244526
+      }
+    }
+  },
+  {
+    "path": "v3_new_world/modeling/intermediates/rf1/l7_koppen_20260922_v3_sth/l7_koppen_v1.npz",
+    "uses": [
+      "climate_stage_freeze_20260922_v16.json:koppen"
+    ],
+    "bytes": 112006298,
+    "fields": {
+      "code": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "int16",
+        "fortran_order": false
+      },
+      "legend": {
+        "shape": [],
+        "dtype": "<U316",
+        "fortran_order": false
+      },
+      "code_offset15": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "int16",
+        "fortran_order": false
+      },
+      "legend_offset15": {
+        "shape": [],
+        "dtype": "<U316",
+        "fortran_order": false
+      },
+      "T_windows": {
+        "shape": [
+          21,
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "P30_windows": {
+        "shape": [
+          21,
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "window_days": {
+        "shape": [
+          21
+        ],
+        "dtype": "float64",
+        "fortran_order": false
+      },
+      "T_cold": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "T_warm": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "grow_days": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "summer_fraction": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "P_threshold": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "land_classified": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "bool",
+        "fortran_order": false
+      },
+      "dry_area_weight": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "lat": {
+        "shape": [
+          656
+        ],
+        "dtype": "float64",
+        "fortran_order": false
+      }
+    },
+    "axes": {
+      "lat": {
+        "size": 656,
+        "first": 89.86280487804878,
+        "last": -89.86280487804878,
+        "median_step": -0.27439024390244526
+      }
+    }
+  },
+  {
+    "path": "v3_new_world/modeling/intermediates/rf1/l4_thermal_core_20260922_v3_sth/thermal_core_v1.npz",
+    "uses": [
+      "climate_stage_freeze_20260922_v16.json:thermal_core"
+    ],
+    "bytes": 11532080,
+    "fields": {
+      "SST": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "T_anom": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "T_env": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "h": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "outcrop": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "bool",
+        "fortran_order": false
+      },
+      "ice": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "bool",
+        "fortran_order": false
+      },
+      "u": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "v": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "lat": {
+        "shape": [
+          656
+        ],
+        "dtype": "float64",
+        "fortran_order": false
+      }
+    },
+    "axes": {
+      "lat": {
+        "size": 656,
+        "first": 89.86280487804878,
+        "last": -89.86280487804878,
+        "median_step": -0.27439024390244526
+      }
+    }
+  },
+  {
+    "path": "v3_new_world/modeling/intermediates/rf1/l4_air2d_20260922_v3_r69_w4/air2d_v1.npz",
+    "uses": [
+      "climate_stage_freeze_20260922_v16.json:lag_seed_air2d",
+      "climate_stage_freeze_20260924_exp_p2c_f7.json:lag_seed_air2d"
+    ],
+    "bytes": 53384598,
+    "fields": {
+      "T_surface_phases": {
+        "shape": [
+          16,
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "lapse_land": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "T_annual": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "T_coldest": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "T_warmest": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "elev": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "land": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "bool",
+        "fortran_order": false
+      },
+      "lat": {
+        "shape": [
+          656
+        ],
+        "dtype": "float64",
+        "fortran_order": false
+      },
+      "rec_ocean_phases": {
+        "shape": [
+          400,
+          16
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "rec_land_phases": {
+        "shape": [
+          400,
+          16
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "lat_ebm": {
+        "shape": [
+          400
+        ],
+        "dtype": "float64",
+        "fortran_order": false
+      },
+      "solar_longitudes_rad": {
+        "shape": [
+          16
+        ],
+        "dtype": "float64",
+        "fortran_order": false
+      }
+    },
+    "axes": {
+      "lat": {
+        "size": 656,
+        "first": 89.86280487804878,
+        "last": -89.86280487804878,
+        "median_step": -0.27439024390244526
+      }
+    }
+  },
+  {
+    "path": "v3_new_world/modeling/intermediates/rf1/l5_winds_20260922_v7_p2c/l5_winds_v7.npz",
+    "uses": [
+      "climate_stage_freeze_20260924_exp_p2c_f7.json:winds"
+    ],
+    "bytes": 136033252,
+    "fields": {
+      "lat": {
+        "shape": [
+          481
+        ],
+        "dtype": "float64",
+        "fortran_order": false
+      },
+      "lon": {
+        "shape": [
+          1024
+        ],
+        "dtype": "float64",
+        "fortran_order": false
+      },
+      "taux": {
+        "shape": [
+          481,
+          1024
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "tauy": {
+        "shape": [
+          481,
+          1024
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "curl": {
+        "shape": [
+          481,
+          1024
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "taux_phases": {
+        "shape": [
+          16,
+          481,
+          1024
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "tauy_phases": {
+        "shape": [
+          16,
+          481,
+          1024
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "u_phases": {
+        "shape": [
+          16,
+          481,
+          1024
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "v_phases": {
+        "shape": [
+          16,
+          481,
+          1024
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "solar_longitudes_rad": {
+        "shape": [
+          16
+        ],
+        "dtype": "float64",
+        "fortran_order": false
+      },
+      "circulation_longitudes_rad": {
+        "shape": [
+          16
+        ],
+        "dtype": "float64",
+        "fortran_order": false
+      },
+      "land_season_longitudes_rad": {
+        "shape": [
+          16
+        ],
+        "dtype": "float64",
+        "fortran_order": false
+      },
+      "lag_circ_frac": {
+        "shape": [],
+        "dtype": "float64",
+        "fortran_order": false
+      },
+      "lag_land_frac": {
+        "shape": [],
+        "dtype": "float64",
+        "fortran_order": false
+      },
+      "p_subtropical_high_phases": {
+        "shape": [
+          16,
+          481,
+          1024
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      }
+    },
+    "axes": {
+      "lat": {
+        "size": 481,
+        "first": 84.1995841995842,
+        "last": -84.1995841995842,
+        "median_step": -0.35083160083159726
+      },
+      "lon": {
+        "size": 1024,
+        "first": 0.17578125,
+        "last": 359.82421875,
+        "median_step": 0.3515625
+      }
+    }
+  },
+  {
+    "path": "v3_new_world/modeling/intermediates/rf1/l4_ocean_20260922_v7_p2c_ocean/psi_annual.npz",
+    "uses": [
+      "climate_stage_freeze_20260924_exp_p2c_f7.json:ocean_psi"
+    ],
+    "bytes": 5002623,
+    "fields": {
+      "psi": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "psi_full": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "land": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "bool",
+        "fortran_order": false
+      },
+      "H_m": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "lat": {
+        "shape": [
+          656
+        ],
+        "dtype": "float64",
+        "fortran_order": false
+      }
+    },
+    "axes": {
+      "lat": {
+        "size": 656,
+        "first": 89.86280487804878,
+        "last": -89.86280487804878,
+        "median_step": -0.27439024390244526
+      }
+    }
+  },
+  {
+    "path": "v3_new_world/modeling/intermediates/rf1/l4_ocean_ebm_couple_20260922_v3_p2c/coupled_v1.npz",
+    "uses": [
+      "climate_stage_freeze_20260924_exp_p2c_f7.json:climate_coupled"
+    ],
+    "bytes": 4215584,
+    "fields": {
+      "SST": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "T_winter": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "T_env": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "Q_ocean": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "T_ebm": {
+        "shape": [
+          400
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "lat_ebm": {
+        "shape": [
+          400
+        ],
+        "dtype": "float64",
+        "fortran_order": false
+      },
+      "Q_zonal_ebm": {
+        "shape": [
+          400
+        ],
+        "dtype": "float64",
+        "fortran_order": false
+      },
+      "lat": {
+        "shape": [
+          656
+        ],
+        "dtype": "float64",
+        "fortran_order": false
+      }
+    },
+    "axes": {
+      "lat": {
+        "size": 656,
+        "first": 89.86280487804878,
+        "last": -89.86280487804878,
+        "median_step": -0.27439024390244526
+      }
+    }
+  },
+  {
+    "path": "v3_new_world/modeling/intermediates/rf1/l4_air2d_20260924_v5_p2c_loop/air2d_v1.npz",
+    "uses": [
+      "climate_stage_freeze_20260924_exp_p2c_f7.json:air2d"
+    ],
+    "bytes": 53508320,
+    "fields": {
+      "T_surface_phases": {
+        "shape": [
+          16,
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "lapse_land": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "T_annual": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "T_coldest": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "T_warmest": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "elev": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "land": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "bool",
+        "fortran_order": false
+      },
+      "lat": {
+        "shape": [
+          656
+        ],
+        "dtype": "float64",
+        "fortran_order": false
+      },
+      "rec_ocean_phases": {
+        "shape": [
+          400,
+          16
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "rec_land_phases": {
+        "shape": [
+          400,
+          16
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "lat_ebm": {
+        "shape": [
+          400
+        ],
+        "dtype": "float64",
+        "fortran_order": false
+      },
+      "solar_longitudes_rad": {
+        "shape": [
+          16
+        ],
+        "dtype": "float64",
+        "fortran_order": false
+      }
+    },
+    "axes": {
+      "lat": {
+        "size": 656,
+        "first": 89.86280487804878,
+        "last": -89.86280487804878,
+        "median_step": -0.27439024390244526
+      }
+    }
+  },
+  {
+    "path": "v3_new_world/modeling/intermediates/rf1/l6_precip_20260924_v10_p2c/l6_precip_v1.npz",
+    "uses": [
+      "climate_stage_freeze_20260924_exp_p2c_f7.json:precip"
+    ],
+    "bytes": 96871448,
+    "fields": {
+      "P_rate_phases": {
+        "shape": [
+          16,
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "P_rate_annual": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "P_cearoi_year": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "moisture_phases": {
+        "shape": [
+          16,
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "monsoon_phases": {
+        "shape": [
+          16,
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "f_lake": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "land": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "bool",
+        "fortran_order": false
+      },
+      "lat": {
+        "shape": [
+          656
+        ],
+        "dtype": "float64",
+        "fortran_order": false
+      },
+      "solar_longitudes_rad": {
+        "shape": [
+          16
+        ],
+        "dtype": "float64",
+        "fortran_order": false
+      },
+      "basis": {
+        "shape": [],
+        "dtype": "<U152",
+        "fortran_order": false
+      }
+    },
+    "axes": {
+      "lat": {
+        "size": 656,
+        "first": 89.86280487804878,
+        "last": -89.86280487804878,
+        "median_step": -0.27439024390244526
+      }
+    }
+  },
+  {
+    "path": "v3_new_world/modeling/intermediates/rf1/l7_koppen_20260922_v3_p2c/l7_koppen_v1.npz",
+    "uses": [
+      "climate_stage_freeze_20260924_exp_p2c_f7.json:koppen"
+    ],
+    "bytes": 113536855,
+    "fields": {
+      "code": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "int16",
+        "fortran_order": false
+      },
+      "legend": {
+        "shape": [],
+        "dtype": "<U316",
+        "fortran_order": false
+      },
+      "code_offset15": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "int16",
+        "fortran_order": false
+      },
+      "legend_offset15": {
+        "shape": [],
+        "dtype": "<U316",
+        "fortran_order": false
+      },
+      "T_windows": {
+        "shape": [
+          21,
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "P30_windows": {
+        "shape": [
+          21,
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "window_days": {
+        "shape": [
+          21
+        ],
+        "dtype": "float64",
+        "fortran_order": false
+      },
+      "T_cold": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "T_warm": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "grow_days": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "summer_fraction": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "P_threshold": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "land_classified": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "bool",
+        "fortran_order": false
+      },
+      "dry_area_weight": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "lat": {
+        "shape": [
+          656
+        ],
+        "dtype": "float64",
+        "fortran_order": false
+      }
+    },
+    "axes": {
+      "lat": {
+        "size": 656,
+        "first": 89.86280487804878,
+        "last": -89.86280487804878,
+        "median_step": -0.27439024390244526
+      }
+    }
+  },
+  {
+    "path": "v3_new_world/modeling/intermediates/rf1/l4_thermal_core_20260922_v3_p2c/thermal_core_v1.npz",
+    "uses": [
+      "climate_stage_freeze_20260924_exp_p2c_f7.json:thermal_core"
+    ],
+    "bytes": 11532973,
+    "fields": {
+      "SST": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "T_anom": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "T_env": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "h": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "outcrop": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "bool",
+        "fortran_order": false
+      },
+      "ice": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "bool",
+        "fortran_order": false
+      },
+      "u": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "v": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "lat": {
+        "shape": [
+          656
+        ],
+        "dtype": "float64",
+        "fortran_order": false
+      }
+    },
+    "axes": {
+      "lat": {
+        "size": 656,
+        "first": 89.86280487804878,
+        "last": -89.86280487804878,
+        "median_step": -0.27439024390244526
+      }
+    }
+  },
+  {
+    "path": "v3_new_world/modeling/intermediates/rf1/l8_routing_20260924_v16_p2d_alturasia/alturasia_l8.npz",
+    "uses": [
+      "current candidate L8 / islands pass1"
+    ],
+    "bytes": 636442492,
+    "fields": {
+      "Q_ann_m3s": {
+        "shape": [
+          8192,
+          8088
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "runoff_mm_yr": {
+        "shape": [
+          8192,
+          8088
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "P_mm_yr": {
+        "shape": [
+          8192,
+          8088
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "aet_mm_yr": {
+        "shape": [
+          8192,
+          8088
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "pet_mm_yr": {
+        "shape": [
+          8192,
+          8088
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "swe_peak_mm": {
+        "shape": [
+          8192,
+          8088
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "rcv": {
+        "shape": [
+          66256896
+        ],
+        "dtype": "int64",
+        "fortran_order": false
+      },
+      "dest_kind": {
+        "shape": [
+          8192,
+          8088
+        ],
+        "dtype": "uint8",
+        "fortran_order": false
+      },
+      "reservoir": {
+        "shape": [
+          8192,
+          8088
+        ],
+        "dtype": "int32",
+        "fortran_order": false
+      },
+      "strahler": {
+        "shape": [
+          8192,
+          8088
+        ],
+        "dtype": "uint8",
+        "fortran_order": false
+      },
+      "river_class": {
+        "shape": [
+          8192,
+          8088
+        ],
+        "dtype": "uint8",
+        "fortran_order": false
+      },
+      "terminal_lake": {
+        "shape": [
+          8192,
+          8088
+        ],
+        "dtype": "bool",
+        "fortran_order": false
+      },
+      "river_idx": {
+        "shape": [
+          1369585
+        ],
+        "dtype": "int64",
+        "fortran_order": false
+      },
+      "river_Q_phase_m3s": {
+        "shape": [
+          1369585,
+          16
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "F_filled": {
+        "shape": [
+          8192,
+          8088
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "valley_lake": {
+        "shape": [
+          8192,
+          8088
+        ],
+        "dtype": "bool",
+        "fortran_order": false
+      },
+      "breached": {
+        "shape": [
+          8192,
+          8088
+        ],
+        "dtype": "bool",
+        "fortran_order": false
+      }
+    },
+    "axes": {}
+  },
+  {
+    "path": "v3_new_world/modeling/intermediates/rf1/l8_routing_20260924_v16_p2d_arisca_ulthwain/arisca_ulthwain_l8.npz",
+    "uses": [
+      "current candidate L8 / islands pass1"
+    ],
+    "bytes": 388440056,
+    "fields": {
+      "Q_ann_m3s": {
+        "shape": [
+          4722,
+          8192
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "runoff_mm_yr": {
+        "shape": [
+          4722,
+          8192
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "P_mm_yr": {
+        "shape": [
+          4722,
+          8192
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "aet_mm_yr": {
+        "shape": [
+          4722,
+          8192
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "pet_mm_yr": {
+        "shape": [
+          4722,
+          8192
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "swe_peak_mm": {
+        "shape": [
+          4722,
+          8192
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "rcv": {
+        "shape": [
+          38682624
+        ],
+        "dtype": "int64",
+        "fortran_order": false
+      },
+      "dest_kind": {
+        "shape": [
+          4722,
+          8192
+        ],
+        "dtype": "uint8",
+        "fortran_order": false
+      },
+      "reservoir": {
+        "shape": [
+          4722,
+          8192
+        ],
+        "dtype": "int32",
+        "fortran_order": false
+      },
+      "strahler": {
+        "shape": [
+          4722,
+          8192
+        ],
+        "dtype": "uint8",
+        "fortran_order": false
+      },
+      "river_class": {
+        "shape": [
+          4722,
+          8192
+        ],
+        "dtype": "uint8",
+        "fortran_order": false
+      },
+      "terminal_lake": {
+        "shape": [
+          4722,
+          8192
+        ],
+        "dtype": "bool",
+        "fortran_order": false
+      },
+      "river_idx": {
+        "shape": [
+          858899
+        ],
+        "dtype": "int64",
+        "fortran_order": false
+      },
+      "river_Q_phase_m3s": {
+        "shape": [
+          858899,
+          16
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "F_filled": {
+        "shape": [
+          4722,
+          8192
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "valley_lake": {
+        "shape": [
+          4722,
+          8192
+        ],
+        "dtype": "bool",
+        "fortran_order": false
+      },
+      "breached": {
+        "shape": [
+          4722,
+          8192
+        ],
+        "dtype": "bool",
+        "fortran_order": false
+      }
+    },
+    "axes": {}
+  },
+  {
+    "path": "v3_new_world/modeling/intermediates/rf1/l8_routing_20260924_v16_p2d_ela_tarem/ela_tarem_l8.npz",
+    "uses": [
+      "current candidate L8 / islands pass1"
+    ],
+    "bytes": 463414544,
+    "fields": {
+      "Q_ann_m3s": {
+        "shape": [
+          8192,
+          4914
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "runoff_mm_yr": {
+        "shape": [
+          8192,
+          4914
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "P_mm_yr": {
+        "shape": [
+          8192,
+          4914
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "aet_mm_yr": {
+        "shape": [
+          8192,
+          4914
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "pet_mm_yr": {
+        "shape": [
+          8192,
+          4914
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "swe_peak_mm": {
+        "shape": [
+          8192,
+          4914
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "rcv": {
+        "shape": [
+          40255488
+        ],
+        "dtype": "int64",
+        "fortran_order": false
+      },
+      "dest_kind": {
+        "shape": [
+          8192,
+          4914
+        ],
+        "dtype": "uint8",
+        "fortran_order": false
+      },
+      "reservoir": {
+        "shape": [
+          8192,
+          4914
+        ],
+        "dtype": "int32",
+        "fortran_order": false
+      },
+      "strahler": {
+        "shape": [
+          8192,
+          4914
+        ],
+        "dtype": "uint8",
+        "fortran_order": false
+      },
+      "river_class": {
+        "shape": [
+          8192,
+          4914
+        ],
+        "dtype": "uint8",
+        "fortran_order": false
+      },
+      "terminal_lake": {
+        "shape": [
+          8192,
+          4914
+        ],
+        "dtype": "bool",
+        "fortran_order": false
+      },
+      "river_idx": {
+        "shape": [
+          1595558
+        ],
+        "dtype": "int64",
+        "fortran_order": false
+      },
+      "river_Q_phase_m3s": {
+        "shape": [
+          1595558,
+          16
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "F_filled": {
+        "shape": [
+          8192,
+          4914
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "valley_lake": {
+        "shape": [
+          8192,
+          4914
+        ],
+        "dtype": "bool",
+        "fortran_order": false
+      },
+      "breached": {
+        "shape": [
+          8192,
+          4914
+        ],
+        "dtype": "bool",
+        "fortran_order": false
+      }
+    },
+    "axes": {}
+  },
+  {
+    "path": "v3_new_world/modeling/intermediates/rf1/l8_routing_20260924_v16_p2d_kal_torith/kal_torith_l8.npz",
+    "uses": [
+      "current candidate L8 / islands pass1"
+    ],
+    "bytes": 648592109,
+    "fields": {
+      "Q_ann_m3s": {
+        "shape": [
+          6790,
+          8192
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "runoff_mm_yr": {
+        "shape": [
+          6790,
+          8192
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "P_mm_yr": {
+        "shape": [
+          6790,
+          8192
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "aet_mm_yr": {
+        "shape": [
+          6790,
+          8192
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "pet_mm_yr": {
+        "shape": [
+          6790,
+          8192
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "swe_peak_mm": {
+        "shape": [
+          6790,
+          8192
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "rcv": {
+        "shape": [
+          55623680
+        ],
+        "dtype": "int64",
+        "fortran_order": false
+      },
+      "dest_kind": {
+        "shape": [
+          6790,
+          8192
+        ],
+        "dtype": "uint8",
+        "fortran_order": false
+      },
+      "reservoir": {
+        "shape": [
+          6790,
+          8192
+        ],
+        "dtype": "int32",
+        "fortran_order": false
+      },
+      "strahler": {
+        "shape": [
+          6790,
+          8192
+        ],
+        "dtype": "uint8",
+        "fortran_order": false
+      },
+      "river_class": {
+        "shape": [
+          6790,
+          8192
+        ],
+        "dtype": "uint8",
+        "fortran_order": false
+      },
+      "terminal_lake": {
+        "shape": [
+          6790,
+          8192
+        ],
+        "dtype": "bool",
+        "fortran_order": false
+      },
+      "river_idx": {
+        "shape": [
+          1240131
+        ],
+        "dtype": "int64",
+        "fortran_order": false
+      },
+      "river_Q_phase_m3s": {
+        "shape": [
+          1240131,
+          16
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "F_filled": {
+        "shape": [
+          6790,
+          8192
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "valley_lake": {
+        "shape": [
+          6790,
+          8192
+        ],
+        "dtype": "bool",
+        "fortran_order": false
+      },
+      "breached": {
+        "shape": [
+          6790,
+          8192
+        ],
+        "dtype": "bool",
+        "fortran_order": false
+      }
+    },
+    "axes": {}
+  },
+  {
+    "path": "v3_new_world/modeling/intermediates/rf1/l8_routing_20260924_v16_p2d_kal_ushar/kal_ushar_l8.npz",
+    "uses": [
+      "current candidate L8 / islands pass1"
+    ],
+    "bytes": 343498156,
+    "fields": {
+      "Q_ann_m3s": {
+        "shape": [
+          5462,
+          8192
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "runoff_mm_yr": {
+        "shape": [
+          5462,
+          8192
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "P_mm_yr": {
+        "shape": [
+          5462,
+          8192
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "aet_mm_yr": {
+        "shape": [
+          5462,
+          8192
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "pet_mm_yr": {
+        "shape": [
+          5462,
+          8192
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "swe_peak_mm": {
+        "shape": [
+          5462,
+          8192
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "rcv": {
+        "shape": [
+          44744704
+        ],
+        "dtype": "int64",
+        "fortran_order": false
+      },
+      "dest_kind": {
+        "shape": [
+          5462,
+          8192
+        ],
+        "dtype": "uint8",
+        "fortran_order": false
+      },
+      "reservoir": {
+        "shape": [
+          5462,
+          8192
+        ],
+        "dtype": "int32",
+        "fortran_order": false
+      },
+      "strahler": {
+        "shape": [
+          5462,
+          8192
+        ],
+        "dtype": "uint8",
+        "fortran_order": false
+      },
+      "river_class": {
+        "shape": [
+          5462,
+          8192
+        ],
+        "dtype": "uint8",
+        "fortran_order": false
+      },
+      "terminal_lake": {
+        "shape": [
+          5462,
+          8192
+        ],
+        "dtype": "bool",
+        "fortran_order": false
+      },
+      "river_idx": {
+        "shape": [
+          691469
+        ],
+        "dtype": "int64",
+        "fortran_order": false
+      },
+      "river_Q_phase_m3s": {
+        "shape": [
+          691469,
+          16
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "F_filled": {
+        "shape": [
+          5462,
+          8192
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "valley_lake": {
+        "shape": [
+          5462,
+          8192
+        ],
+        "dtype": "bool",
+        "fortran_order": false
+      },
+      "breached": {
+        "shape": [
+          5462,
+          8192
+        ],
+        "dtype": "bool",
+        "fortran_order": false
+      }
+    },
+    "axes": {}
+  },
+  {
+    "path": "v3_new_world/modeling/intermediates/rf1/l8_routing_20260924_v16_p2d_karas_guran/karas_guran_l8.npz",
+    "uses": [
+      "current candidate L8 / islands pass1"
+    ],
+    "bytes": 528592570,
+    "fields": {
+      "Q_ann_m3s": {
+        "shape": [
+          8192,
+          6768
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "runoff_mm_yr": {
+        "shape": [
+          8192,
+          6768
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "P_mm_yr": {
+        "shape": [
+          8192,
+          6768
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "aet_mm_yr": {
+        "shape": [
+          8192,
+          6768
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "pet_mm_yr": {
+        "shape": [
+          8192,
+          6768
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "swe_peak_mm": {
+        "shape": [
+          8192,
+          6768
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "rcv": {
+        "shape": [
+          55443456
+        ],
+        "dtype": "int64",
+        "fortran_order": false
+      },
+      "dest_kind": {
+        "shape": [
+          8192,
+          6768
+        ],
+        "dtype": "uint8",
+        "fortran_order": false
+      },
+      "reservoir": {
+        "shape": [
+          8192,
+          6768
+        ],
+        "dtype": "int32",
+        "fortran_order": false
+      },
+      "strahler": {
+        "shape": [
+          8192,
+          6768
+        ],
+        "dtype": "uint8",
+        "fortran_order": false
+      },
+      "river_class": {
+        "shape": [
+          8192,
+          6768
+        ],
+        "dtype": "uint8",
+        "fortran_order": false
+      },
+      "terminal_lake": {
+        "shape": [
+          8192,
+          6768
+        ],
+        "dtype": "bool",
+        "fortran_order": false
+      },
+      "river_idx": {
+        "shape": [
+          1235251
+        ],
+        "dtype": "int64",
+        "fortran_order": false
+      },
+      "river_Q_phase_m3s": {
+        "shape": [
+          1235251,
+          16
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "F_filled": {
+        "shape": [
+          8192,
+          6768
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "valley_lake": {
+        "shape": [
+          8192,
+          6768
+        ],
+        "dtype": "bool",
+        "fortran_order": false
+      },
+      "breached": {
+        "shape": [
+          8192,
+          6768
+        ],
+        "dtype": "bool",
+        "fortran_order": false
+      }
+    },
+    "axes": {}
+  },
+  {
+    "path": "v3_new_world/modeling/intermediates/rf1/l8_routing_20260924_v16_p2d_kethara/kethara_l8.npz",
+    "uses": [
+      "current candidate L8 / islands pass1"
+    ],
+    "bytes": 453146235,
+    "fields": {
+      "Q_ann_m3s": {
+        "shape": [
+          8192,
+          8156
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "runoff_mm_yr": {
+        "shape": [
+          8192,
+          8156
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "P_mm_yr": {
+        "shape": [
+          8192,
+          8156
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "aet_mm_yr": {
+        "shape": [
+          8192,
+          8156
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "pet_mm_yr": {
+        "shape": [
+          8192,
+          8156
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "swe_peak_mm": {
+        "shape": [
+          8192,
+          8156
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "rcv": {
+        "shape": [
+          66813952
+        ],
+        "dtype": "int64",
+        "fortran_order": false
+      },
+      "dest_kind": {
+        "shape": [
+          8192,
+          8156
+        ],
+        "dtype": "uint8",
+        "fortran_order": false
+      },
+      "reservoir": {
+        "shape": [
+          8192,
+          8156
+        ],
+        "dtype": "int32",
+        "fortran_order": false
+      },
+      "strahler": {
+        "shape": [
+          8192,
+          8156
+        ],
+        "dtype": "uint8",
+        "fortran_order": false
+      },
+      "river_class": {
+        "shape": [
+          8192,
+          8156
+        ],
+        "dtype": "uint8",
+        "fortran_order": false
+      },
+      "terminal_lake": {
+        "shape": [
+          8192,
+          8156
+        ],
+        "dtype": "bool",
+        "fortran_order": false
+      },
+      "river_idx": {
+        "shape": [
+          1206161
+        ],
+        "dtype": "int64",
+        "fortran_order": false
+      },
+      "river_Q_phase_m3s": {
+        "shape": [
+          1206161,
+          16
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "F_filled": {
+        "shape": [
+          8192,
+          8156
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "valley_lake": {
+        "shape": [
+          8192,
+          8156
+        ],
+        "dtype": "bool",
+        "fortran_order": false
+      },
+      "breached": {
+        "shape": [
+          8192,
+          8156
+        ],
+        "dtype": "bool",
+        "fortran_order": false
+      }
+    },
+    "axes": {}
+  },
+  {
+    "path": "v3_new_world/modeling/intermediates/rf1/l8_routing_20260924_v16_p2d_lp/lp_l8.npz",
+    "uses": [
+      "current candidate L8 / islands pass1"
+    ],
+    "bytes": 771152085,
+    "fields": {
+      "Q_ann_m3s": {
+        "shape": [
+          7572,
+          8192
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "runoff_mm_yr": {
+        "shape": [
+          7572,
+          8192
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "P_mm_yr": {
+        "shape": [
+          7572,
+          8192
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "aet_mm_yr": {
+        "shape": [
+          7572,
+          8192
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "pet_mm_yr": {
+        "shape": [
+          7572,
+          8192
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "swe_peak_mm": {
+        "shape": [
+          7572,
+          8192
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "rcv": {
+        "shape": [
+          62029824
+        ],
+        "dtype": "int64",
+        "fortran_order": false
+      },
+      "dest_kind": {
+        "shape": [
+          7572,
+          8192
+        ],
+        "dtype": "uint8",
+        "fortran_order": false
+      },
+      "reservoir": {
+        "shape": [
+          7572,
+          8192
+        ],
+        "dtype": "int32",
+        "fortran_order": false
+      },
+      "strahler": {
+        "shape": [
+          7572,
+          8192
+        ],
+        "dtype": "uint8",
+        "fortran_order": false
+      },
+      "river_class": {
+        "shape": [
+          7572,
+          8192
+        ],
+        "dtype": "uint8",
+        "fortran_order": false
+      },
+      "terminal_lake": {
+        "shape": [
+          7572,
+          8192
+        ],
+        "dtype": "bool",
+        "fortran_order": false
+      },
+      "river_idx": {
+        "shape": [
+          1978755
+        ],
+        "dtype": "int64",
+        "fortran_order": false
+      },
+      "river_Q_phase_m3s": {
+        "shape": [
+          1978755,
+          16
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "F_filled": {
+        "shape": [
+          7572,
+          8192
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "valley_lake": {
+        "shape": [
+          7572,
+          8192
+        ],
+        "dtype": "bool",
+        "fortran_order": false
+      },
+      "breached": {
+        "shape": [
+          7572,
+          8192
+        ],
+        "dtype": "bool",
+        "fortran_order": false
+      }
+    },
+    "axes": {}
+  },
+  {
+    "path": "v3_new_world/modeling/intermediates/rf1/l8_routing_20260924_v16_p2d_maris/maris_l8.npz",
+    "uses": [
+      "current candidate L8 / islands pass1"
+    ],
+    "bytes": 769756107,
+    "fields": {
+      "Q_ann_m3s": {
+        "shape": [
+          8192,
+          8192
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "runoff_mm_yr": {
+        "shape": [
+          8192,
+          8192
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "P_mm_yr": {
+        "shape": [
+          8192,
+          8192
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "aet_mm_yr": {
+        "shape": [
+          8192,
+          8192
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "pet_mm_yr": {
+        "shape": [
+          8192,
+          8192
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "swe_peak_mm": {
+        "shape": [
+          8192,
+          8192
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "rcv": {
+        "shape": [
+          67108864
+        ],
+        "dtype": "int64",
+        "fortran_order": false
+      },
+      "dest_kind": {
+        "shape": [
+          8192,
+          8192
+        ],
+        "dtype": "uint8",
+        "fortran_order": false
+      },
+      "reservoir": {
+        "shape": [
+          8192,
+          8192
+        ],
+        "dtype": "int32",
+        "fortran_order": false
+      },
+      "strahler": {
+        "shape": [
+          8192,
+          8192
+        ],
+        "dtype": "uint8",
+        "fortran_order": false
+      },
+      "river_class": {
+        "shape": [
+          8192,
+          8192
+        ],
+        "dtype": "uint8",
+        "fortran_order": false
+      },
+      "terminal_lake": {
+        "shape": [
+          8192,
+          8192
+        ],
+        "dtype": "bool",
+        "fortran_order": false
+      },
+      "river_idx": {
+        "shape": [
+          808061
+        ],
+        "dtype": "int64",
+        "fortran_order": false
+      },
+      "river_Q_phase_m3s": {
+        "shape": [
+          808061,
+          16
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "F_filled": {
+        "shape": [
+          8192,
+          8192
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "valley_lake": {
+        "shape": [
+          8192,
+          8192
+        ],
+        "dtype": "bool",
+        "fortran_order": false
+      },
+      "breached": {
+        "shape": [
+          8192,
+          8192
+        ],
+        "dtype": "bool",
+        "fortran_order": false
+      }
+    },
+    "axes": {}
+  },
+  {
+    "path": "v3_new_world/modeling/intermediates/rf1/l8_routing_20260924_v16_p2d_polnaria/polnaria_l8.npz",
+    "uses": [
+      "current candidate L8 / islands pass1"
+    ],
+    "bytes": 170579323,
+    "fields": {
+      "Q_ann_m3s": {
+        "shape": [
+          8192,
+          8192
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "runoff_mm_yr": {
+        "shape": [
+          8192,
+          8192
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "P_mm_yr": {
+        "shape": [
+          8192,
+          8192
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "aet_mm_yr": {
+        "shape": [
+          8192,
+          8192
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "pet_mm_yr": {
+        "shape": [
+          8192,
+          8192
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "swe_peak_mm": {
+        "shape": [
+          8192,
+          8192
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "rcv": {
+        "shape": [
+          67108864
+        ],
+        "dtype": "int64",
+        "fortran_order": false
+      },
+      "dest_kind": {
+        "shape": [
+          8192,
+          8192
+        ],
+        "dtype": "uint8",
+        "fortran_order": false
+      },
+      "reservoir": {
+        "shape": [
+          8192,
+          8192
+        ],
+        "dtype": "int32",
+        "fortran_order": false
+      },
+      "strahler": {
+        "shape": [
+          8192,
+          8192
+        ],
+        "dtype": "uint8",
+        "fortran_order": false
+      },
+      "river_class": {
+        "shape": [
+          8192,
+          8192
+        ],
+        "dtype": "uint8",
+        "fortran_order": false
+      },
+      "terminal_lake": {
+        "shape": [
+          8192,
+          8192
+        ],
+        "dtype": "bool",
+        "fortran_order": false
+      },
+      "river_idx": {
+        "shape": [
+          72116
+        ],
+        "dtype": "int64",
+        "fortran_order": false
+      },
+      "river_Q_phase_m3s": {
+        "shape": [
+          72116,
+          16
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "F_filled": {
+        "shape": [
+          8192,
+          8192
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "valley_lake": {
+        "shape": [
+          8192,
+          8192
+        ],
+        "dtype": "bool",
+        "fortran_order": false
+      },
+      "breached": {
+        "shape": [
+          8192,
+          8192
+        ],
+        "dtype": "bool",
+        "fortran_order": false
+      }
+    },
+    "axes": {}
+  },
+  {
+    "path": "v3_new_world/modeling/intermediates/rf1/l8_routing_20260924_v16_p2d_sironia/sironia_l8.npz",
+    "uses": [
+      "current candidate L8 / islands pass1"
+    ],
+    "bytes": 751250695,
+    "fields": {
+      "Q_ann_m3s": {
+        "shape": [
+          8192,
+          8192
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "runoff_mm_yr": {
+        "shape": [
+          8192,
+          8192
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "P_mm_yr": {
+        "shape": [
+          8192,
+          8192
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "aet_mm_yr": {
+        "shape": [
+          8192,
+          8192
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "pet_mm_yr": {
+        "shape": [
+          8192,
+          8192
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "swe_peak_mm": {
+        "shape": [
+          8192,
+          8192
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "rcv": {
+        "shape": [
+          67108864
+        ],
+        "dtype": "int64",
+        "fortran_order": false
+      },
+      "dest_kind": {
+        "shape": [
+          8192,
+          8192
+        ],
+        "dtype": "uint8",
+        "fortran_order": false
+      },
+      "reservoir": {
+        "shape": [
+          8192,
+          8192
+        ],
+        "dtype": "int32",
+        "fortran_order": false
+      },
+      "strahler": {
+        "shape": [
+          8192,
+          8192
+        ],
+        "dtype": "uint8",
+        "fortran_order": false
+      },
+      "river_class": {
+        "shape": [
+          8192,
+          8192
+        ],
+        "dtype": "uint8",
+        "fortran_order": false
+      },
+      "terminal_lake": {
+        "shape": [
+          8192,
+          8192
+        ],
+        "dtype": "bool",
+        "fortran_order": false
+      },
+      "river_idx": {
+        "shape": [
+          1313656
+        ],
+        "dtype": "int64",
+        "fortran_order": false
+      },
+      "river_Q_phase_m3s": {
+        "shape": [
+          1313656,
+          16
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "F_filled": {
+        "shape": [
+          8192,
+          8192
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "valley_lake": {
+        "shape": [
+          8192,
+          8192
+        ],
+        "dtype": "bool",
+        "fortran_order": false
+      },
+      "breached": {
+        "shape": [
+          8192,
+          8192
+        ],
+        "dtype": "bool",
+        "fortran_order": false
+      }
+    },
+    "axes": {}
+  },
+  {
+    "path": "v3_new_world/modeling/intermediates/rf1/l8_water_balance_20260923_v2_p2c/water_balance_v1.npz",
+    "uses": [
+      "current candidate L8 / islands pass1"
+    ],
+    "bytes": 74478810,
+    "fields": {
+      "runoff_phases": {
+        "shape": [
+          16,
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "aet_phases": {
+        "shape": [
+          16,
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "pet_phases": {
+        "shape": [
+          16,
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "swe_phases": {
+        "shape": [
+          16,
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "P_mm_phases": {
+        "shape": [
+          16,
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "Q_year": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "AET_year": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "PET_year": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "P_year": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "glacier_release_year": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "open_water": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "bool",
+        "fortran_order": false
+      },
+      "soil": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "bool",
+        "fortran_order": false
+      },
+      "land": {
+        "shape": [
+          656,
+          1312
+        ],
+        "dtype": "bool",
+        "fortran_order": false
+      },
+      "lat": {
+        "shape": [
+          656
+        ],
+        "dtype": "float64",
+        "fortran_order": false
+      },
+      "Ra_phases_lat": {
+        "shape": [
+          16,
+          656
+        ],
+        "dtype": "float32",
+        "fortran_order": false
+      },
+      "basis": {
+        "shape": [],
+        "dtype": "<U126",
+        "fortran_order": false
+      }
+    },
+    "axes": {
+      "lat": {
+        "size": 656,
+        "first": 89.86280487804878,
+        "last": -89.86280487804878,
+        "median_step": -0.27439024390244526
+      }
+    }
+  }
+]

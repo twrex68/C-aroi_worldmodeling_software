@@ -1,0 +1,22 @@
+{
+  "schema": "cearoi_gis_pilot_contract_v1",
+  "purpose": "Exact, provisional raster conversion; does not promote or repair terrain",
+  "input_selection": "Explicit source-master argument, bound to its own stitch_input_manifest; never newest filename alone",
+  "status": "pilot_only_not_production",
+  "coordinate_tolerance_m": 1.0,
+  "inverse_tolerance_px": 0.000001,
+  "samples_per_source": 72,
+  "native_window_size": 256,
+  "world_window_size": 256,
+  "valid_values": "Bit-exact at full resolution; NaN masks exact; no resampling",
+  "water_rule": "Native surface values preserved with partition cls; ocean placeholders masked using cls, never z==0. Lake surface is not lake bed.",
+  "master_rule": "Each numeric field exported separately at its own dtype; finite float mask; categorical zeros and owner 255 remain valid",
+  "overviews": "Nearest sample for the exact pilot; display only, not conservative analysis products",
+  "crs": "Cearoi custom sphere from frozen grid_and_datum, named datum; no Earth EPSG code",
+  "longitude": "Existing 0..360 world grid; continuous unwrapped affine sheet coordinates; explicit wrap checks",
+  "polar": "Native full-sheet transforms and window exports; no new polar reduction or cap filling",
+  "terrain_generation_changes": false,
+  "cartographic_smoothing": false,
+  "synthetic_fixtures": "Separately labelled, never substitutes for missing real bathymetry",
+  "desktop_acceptance": "QGIS and ArcGIS Pro checks remain pending until actually run"
+}

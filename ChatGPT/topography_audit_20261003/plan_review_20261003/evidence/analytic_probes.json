@@ -1,0 +1,59 @@
+{
+  "scope": "Analytic and synthetic checks only; not production terrain reruns.",
+  "pre_raise": [
+    {
+      "q": 0.25,
+      "z_start_m": 1200,
+      "authored_valley_cut_m": 300,
+      "surviving_cut_m": 225.0,
+      "surviving_fraction": 0.75
+    },
+    {
+      "q": 0.5,
+      "z_start_m": 1200,
+      "authored_valley_cut_m": 300,
+      "surviving_cut_m": 150.0,
+      "surviving_fraction": 0.5
+    },
+    {
+      "q": 0.9,
+      "z_start_m": 1200,
+      "authored_valley_cut_m": 300,
+      "surviving_cut_m": 30.0,
+      "surviving_fraction": 0.09999999999999998
+    },
+    {
+      "q": 0.95,
+      "z_start_m": 1200,
+      "authored_valley_cut_m": 300,
+      "surviving_cut_m": 15.0,
+      "surviving_fraction": 0.050000000000000044
+    },
+    {
+      "q": 1.0,
+      "z_start_m": 1200,
+      "authored_valley_cut_m": 300,
+      "surviving_cut_m": 0.0,
+      "surviving_fraction": 0.0
+    }
+  ],
+  "mountain_enclosed_plain_floor": {
+    "cell_area_km2": 100,
+    "closed_floor_area_km2": 2500,
+    "spill_depth_m": 900,
+    "mountain_share_of_depression_floor": 0.0,
+    "H3_floor_share_test_selects": false,
+    "depressed_cells_ocean_boundary_only": 25,
+    "depressed_cells_with_unverified_lake_seed_at_centre": 0,
+    "interpretation": "A 2500 km2 plain-floor basin enclosed by mountains is missed by mountain floor share. Treating its centre lake as a terminal hides the closed system, without proving any lake outflow or balance."
+  },
+  "outlet_dimensions": {
+    "500_km_reach_drop_at_2_to_6_m_per_km_m": [
+      1000,
+      3000
+    ],
+    "1000_m_cut_wall_run_at_30_deg_km": 1.7320508075688774,
+    "plan_blend_width_for_0_5_km_half_width_km": 1,
+    "illustrative_500_km_x_2_km_x_0_2_km_mean_cut_volume_km3": 200.0
+  }
+}

@@ -1,0 +1,21 @@
+{
+ "schema": "cearoi_resampling_contract_v1",
+ "physics65": "forward area binning: every native cell centre -> its world cell, true spherical cell area (exact areas; the Agent N prototype s01/s04)",
+ "master": "inverse map of every master pixel centre into each source (geometry v3); the source's class indicators, dry heights and channel surfaces low-passed in the SOURCE frame by a Gaussian of variance equal to the footprint box (sigma = s / sqrt(12), truncate 4) where the native cell is finer; bilinear sampling (bounded, no overshoot) -- an enlargement where the native cell is coarser (effective resolution = the source's native step, recorded per source); fractions normalised by the in-frame weight; heights within the dry domain; summit / floor by max / min filters over the footprint box; categorical lake id by the maximum over the footprint box (>= 3 x 3)",
+ "map32k": "EXACT separable area overlap aggregation of the master: weights = R^2 x lon overlap (rad) x (sin lat_n - sin lat_s) over each overlap; fractions and dry heights (weighted by f_dry x area) aggregated, summit / floor by max / min over overlapping master pixels, categorical fields by the area-dominant master value (land owner by land area, water identity by water area)",
+ "tile_independence": "the footprint is constant per affine source and fixed per global 256 x 256 target block on the azimuthal sheet; source-side padding >= the kernel radius; coast flags from a 1-pixel computed halo -> a pixel's value never depends on the execution tile",
+ "any_land_full_land": false,
+ "mixed_coastal_elevation_average": false,
+ "no_data_zero": false,
+ "tolerances": {
+  "fraction_closure_abs": 2e-06,
+  "land_area_rel_vs_native": 0.0001,
+  "master_vs_physics65_f_land_p99_abs": 0.03,
+  "map32k_vs_master_area_rel": 1e-06,
+  "titha_summit_exact_m": 0.0,
+  "sil_floors_abs_m": 0.0,
+  "tile_independence": "bit-exact (same geographic samples)",
+  "replay": "bit-exact decoded arrays (independent process)",
+  "note": "frozen from the Agent N pilot (scratch, 2026-10-01): windows vs 65 km |f| p99 <= 0.016, full 2-km raster area -1.8e-7 relative; exact invariants (ownership, IDs, coverage, datums, tile independence) stay exact"
+ }
+}

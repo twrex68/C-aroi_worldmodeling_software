@@ -1,0 +1,7 @@
+# Preserve existing bytes: old provenance hashes must survive checkout.
+# This intentionally overrides the installed global core.autocrlf=true.
+* -text
+
+# Seven current author-directed controls: local LFS object storage.
+"Review/overlays and ai output/S13_compositions/control_*-b1_full.json" filter=lfs diff=lfs merge=lfs -text
+"range rough side descriptions.ods" filter=lfs diff=lfs merge=lfs -text

@@ -1,0 +1,160 @@
+==============================================================================
+CEAROI L4 OCEAN CIRCULATION MODEL -- INDEPENDENT NUMERICAL AUDIT
+==============================================================================
+Grid: 875 x 1750, dlat=dlon=0.205714 deg
+Omega=5.81776e-05 rad/s, a=10,512,150 m, rho_air=1.42, rho_sea=1027.0
+
+Computing distance-to-coast field (periodic EDT)...
+  done. max finite distance = 320.7 cells = 66.0 deg
+
+------------------------------------------------------------------------------
+CHECK 1: Sverdrup interior transport consistency
+------------------------------------------------------------------------------
+  N interior points = 152125
+  RMS(V_Sverdrup)   = 5.7513e+00 m^2/s
+  RMS(V_from_psi)   = 4.5856e+00 m^2/s
+  RMS ratio (Sv/psi) = 1.254
+  Correlation coefficient = 0.5898
+[MARGINAL] Check 1 (Sverdrup consistency): corr=0.590, RMS ratio=1.254
+
+------------------------------------------------------------------------------
+CHECK 2: Mass conservation (zonally integrated V on all-ocean rows)
+------------------------------------------------------------------------------
+  Number of fully-ocean rows: 287
+  Largest |net V| across an all-ocean row = 0.0000 Sv (at lat -49.99 deg, row 680)
+  Typical gyre transport (half peak-to-peak of psi) = 493.07 Sv
+  Residual as fraction of typical gyre transport = 0.0000 %
+[PASS] Check 2 (mass conservation): max |net V| = 0.0000 Sv vs typical gyre 493.1 Sv
+
+------------------------------------------------------------------------------
+CHECK 3: Western boundary current intensification
+------------------------------------------------------------------------------
+  WBC-1 (lon 69-75, lat +30..+41, NH)
+    Core row: lat=40.32 deg
+    Peak |V| (core)            = 1.012e+03 m^2/s  (1.01 x1e3 m2/s)
+    Current width at core      = 86.3 km
+    Basin-interior median |V| at core lat = 6.160e+00 m^2/s
+    Intensification ratio (core)          = 164.21
+    Mean-over-rows peak |V|    = 4.442e+02 m^2/s, mean basin median = 2.924e+00 m^2/s, mean ratio = 151.89
+
+  WBC-2 (lon 150-155, lat -28..-39, SH)
+    Core row: lat=-38.26 deg
+    Peak |V| (core)            = -4.808e+02 m^2/s  (-0.48 x1e3 m2/s)
+    Current width at core      = 88.9 km
+    Basin-interior median |V| at core lat = 4.881e+00 m^2/s
+    Intensification ratio (core)          = 98.49
+    Mean-over-rows peak |V|    = 1.942e+02 m^2/s, mean basin median = 2.522e+00 m^2/s, mean ratio = 77.00
+
+  WBC-3 (lon 311-318, lat -32..-41, SH)
+    Core row: lat=-39.70 deg
+    Peak |V| (core)            = -3.046e+02 m^2/s  (-0.30 x1e3 m2/s)
+    Current width at core      = 174.2 km
+    Basin-interior median |V| at core lat = 6.144e+00 m^2/s
+    Intensification ratio (core)          = 49.58
+    Mean-over-rows peak |V|    = 1.090e+02 m^2/s, mean basin median = 3.581e+00 m^2/s, mean ratio = 30.45
+
+  beta(35 deg) = 9.0669e-12 s^-1 m^-1
+  Theoretical Stommel width  r/beta      = 92.1 km
+  Theoretical Munk width (A_H/beta)^1/3  = 103.3 km
+[PASS] Check 3 (western intensification): min ratio across 3 currents = 49.58
+
+------------------------------------------------------------------------------
+CHECK 4: Zonal-mean zonal wind stress vs Earth analogue
+------------------------------------------------------------------------------
+     lat   tau_x mean (mPa)   assessment
+      +0             -23.58   near-zero expected (~+/-30 mPa)
+    +10N            -102.58   trade winds: expect -60 to -110 mPa (easterly)
+    +20N             -88.08   trade winds: expect -60 to -110 mPa (easterly)
+    +30N              -0.81   near-zero / sign reversal expected
+    +40N              37.97   westerlies: expect +100 to +200 mPa
+    +50N             142.54   westerlies: expect +100 to +200 mPa
+    +60N               4.18   near-zero / weak expected
+    +70N             -14.93   polar easterlies: weak negative expected
+    -10S            -102.19   trade winds: expect -60 to -110 mPa (easterly)
+    -20S             -88.08   trade winds: expect -60 to -110 mPa (easterly)
+    -30S              -0.81   near-zero / sign reversal expected
+    -40S              37.98   westerlies: expect +100 to +200 mPa
+    -50S             142.71   westerlies: expect +100 to +200 mPa
+    -60S               4.22   near-zero / weak expected
+    -70S             -14.86   polar easterlies: weak negative expected
+[PASS] Check 4 (wind-stress realism): trade tau_x sample=[np.float64(-102.58028316201481), np.float64(-88.08309710548066), np.float64(-102.19202009207018), np.float64(-88.0815834946065)], westerly tau_x sample=[np.float64(37.97330548012168), np.float64(142.54367252495427), np.float64(37.984898778969665), np.float64(142.7111735014388)] (mPa)
+
+------------------------------------------------------------------------------
+CHECK 5: Ekman transport direction relative to wind stress
+------------------------------------------------------------------------------
+  Convention: angle = atan2(tau x M, tau . M), i.e. signed rotation
+  from the wind-stress vector to the Ekman-transport vector,
+  positive = counterclockwise (mathematical convention).
+  N points (NH) = 579953, N points (SH) = 480291
+  NH: mean angle = -90.00 deg, std = 0.00 deg  (expect -90 deg = 90 deg clockwise/right of stress)
+  SH: mean angle = +90.00 deg, std = 0.00 deg  (expect +90 deg = 90 deg counterclockwise/left of stress)
+[PASS] Check 5 (Ekman transport direction): NH mean=-90.0 deg (want -90), SH mean=+90.0 deg (want +90)
+
+------------------------------------------------------------------------------
+CHECK 6: Coastal upwelling asymmetry (west vs east coasts)
+------------------------------------------------------------------------------
+  Band 8-32N: N west-coast pts=5524, N east-coast pts=6236
+    West coast: mean upw index = +0.4004 m2/s, mean SST anomaly = -1.701 C
+    East coast: mean upw index = -0.1231 m2/s, mean SST anomaly = -0.809 C
+
+  Band 8-32S: N west-coast pts=8197, N east-coast pts=9123
+    West coast: mean upw index = +0.4501 m2/s, mean SST anomaly = -1.018 C
+    East coast: mean upw index = -0.1961 m2/s, mean SST anomaly = -0.111 C
+
+[PASS] Check 6 (coastal upwelling asymmetry): 8-32N: west-more-offshore=True, west-colder=True; 8-32S: west-more-offshore=True, west-colder=True
+
+------------------------------------------------------------------------------
+CHECK 7: Total wind power input to the ocean
+------------------------------------------------------------------------------
+  Total wind power input = 17.995 TW
+  Earth reference: ~1 TW into the large-scale geostrophic circulation,
+  up to ~60 TW including all Ekman/inertial motions.
+  Assessment: within the plausible Earth-like range (geostrophic-to-total-Ekman envelope)
+[PASS] Check 7 (wind power input): 17.995 TW
+
+------------------------------------------------------------------------------
+CHECK 8: Surface current speed distribution (area-weighted)
+------------------------------------------------------------------------------
+     pct       cm/s      knots
+    50.0      16.43      0.319
+    90.0      45.00      0.875
+    99.0      94.71      1.841
+    99.9     172.56      3.354
+  Earth reference: median ~10-15 cm/s, p99 ~60-80 cm/s, WBC cores ~100-200 cm/s
+  Circumpolar band 45-60N (N=127302): p50=36.4 cm/s, p90=57.3 cm/s, p99=100.1 cm/s, p99.9=208.7 cm/s  (Earth ACC surface speed ~20-40 cm/s)
+  Circumpolar band 45-60S (N=125988): p50=36.0 cm/s, p90=78.6 cm/s, p99=129.6 cm/s, p99.9=218.6 cm/s  (Earth ACC surface speed ~20-40 cm/s)
+[PASS] Check 8 (speed distribution): median=16.4 cm/s, p99=94.7 cm/s
+
+------------------------------------------------------------------------------
+CHECK 9: Poleward ocean heat transport (wind-driven gyre component)
+------------------------------------------------------------------------------
+  NOTE: OHT here is built from surface currents (us,vs) and SST anomaly
+  only -- it captures the WIND-DRIVEN GYRE contribution to heat transport.
+  It excludes the overturning circulation, which this barotropic/Ekman
+  layer does not model. Earth's TOTAL ocean heat transport (gyre +
+  overturning combined) peaks near 1.8 PW; this check's numbers should
+  be read as a sub-component, not the full budget.
+
+     lat     OHT (PW)
+  +40N       0.4213
+  -40S      -0.5662
+  +25N       0.1612
+  -25S      -0.1524
+  +10N       0.0601
+  -10S       0.0835
+  Peak |OHT| over all latitudes = 0.7800 PW at lat -41.35 deg
+[PASS] Check 9 (poleward heat transport): sign correct at 25/40 deg=True, peak |OHT|=0.780 PW (want 0.2-1.2)
+
+==============================================================================
+SUMMARY OF VERDICTS
+==============================================================================
+  1. Sverdrup consistency        : MARGINAL
+  2. Mass conservation           : PASS
+  3. Western intensification     : PASS
+  4. Wind-stress realism         : PASS
+  5. Ekman transport direction   : PASS
+  6. Coastal upwelling asymmetry : PASS
+  7. Wind power input            : PASS
+  8. Speed distribution          : PASS
+  9. Poleward heat transport     : PASS
+==============================================================================

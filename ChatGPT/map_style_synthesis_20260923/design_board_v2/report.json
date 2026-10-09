@@ -1,0 +1,38 @@
+{
+  "producer": "package_style_study_v2.py",
+  "authority": "User request 2026-09-23: synthesize three illustration styles from the supplied references",
+  "purpose": "Three style proposals and reusable array-rendering specifications",
+  "status": "proposal; palette board only, no terrain rendered",
+  "inputs": [
+    {
+      "path": "ChatGPT/map_style_synthesis_20260923/styles_v1.json",
+      "sha256": "f204edf096e1ef2edebbe08cd4b29bfb0306a6804f62525e6853527c472d74e9",
+      "via": "authored specification or reference inventory"
+    },
+    {
+      "path": "ChatGPT/map_style_synthesis_20260923/STYLE_GUIDE.md",
+      "sha256": "51da3a52a4d3766b2b1caab4dcca4c151f03b26487c6432dbf5ef945030a7bc8",
+      "via": "authored specification or reference inventory"
+    },
+    {
+      "path": "ChatGPT/map_style_synthesis_20260923/reference_review_v3/report.json",
+      "sha256": "3195303ef2cd4e4ba018e8f5c65796eceb299d5a61e20d64ae598fcf258977bb",
+      "via": "authored specification or reference inventory"
+    }
+  ],
+  "parameters": {
+    "board_px": [
+      1800,
+      1220
+    ],
+    "palette_interpolation": "linear RGB; equal spacing of anchors for display board only"
+  },
+  "seeds": "none; deterministic",
+  "validation": {
+    "style_count": 3,
+    "references": 41,
+    "palette_lengths": "pass",
+    "light_and_scale_weights": "sum to one",
+    "reference_ids": "all valid"
+  }
+}

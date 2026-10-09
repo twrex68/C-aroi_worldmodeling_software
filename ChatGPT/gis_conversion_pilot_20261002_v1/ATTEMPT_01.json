@@ -1,0 +1,7 @@
+{
+  "stage": "pre-export input guard",
+  "producer": "run_pilot.py",
+  "result": "stopped before creating output",
+  "reason": "Live current-state manifest and terrain handoff advanced while the independent terrain build continued. No elevation, partition, transform, master metadata, or reference geometry changed.",
+  "repair": "run_pilot_v2.py and verify_pilot_v2.py verify frozen authority snapshots, record live authority drift, and retain strict unchanged-hash gates on numeric inputs, geometry and master metadata. No numerical tolerance changed."
+}

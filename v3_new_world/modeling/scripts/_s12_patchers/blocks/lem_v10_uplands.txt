@@ -1,0 +1,68 @@
+    # ---- v10: UPLAND REGIONS (R94 fjord coasts, R95 lone clusters, R98 islands): fit each group to its target ----------
+    # fjord / lone-cluster groups: the group MEAN meets the mean of upl_mean; islands: the group p99 meets upl_peak. The
+    # per-group scale factors are smoothed across groups (15 km) so the fjord bands leave no seams; then a SOFT KNEE brings
+    # every cell under upl_peak (from 80% of the span upward: rounded summits, never a flat cap); two corrective passes
+    # re-meet the means the knee lowered. Linear about the start (exact for n = 1).
+    upl_report = None
+    if upl is not None:
+        U = dom & (upl > 0)
+        if U.any():
+            gid = ugrp[U]; tyu = upl[U]
+            zu = zz[U].astype(np.float64); zsu = zs[U].astype(np.float64)
+            tm = umean[U].astype(np.float64); tp = upeak[U].astype(np.float64)
+            order_ = np.argsort(gid, kind="stable")
+            gs_, st_, ct_ = np.unique(gid[order_], return_index=True, return_counts=True)
+            sig_u = max(1.0, 15.0 / step)
+            den_u = ndimage.gaussian_filter(U.astype(np.float32), sig_u)
+
+            def spread(vals):
+                rc_ = np.zeros((H, W), np.float32); rc_[U] = vals[np.searchsorted(gs_, gid)]
+                num_ = ndimage.gaussian_filter(rc_, sig_u)
+                return np.where(den_u > 1e-6, num_ / np.maximum(den_u, 1e-6), 1.0)[U]
+
+            def knee(v, zsv, cap):
+                k0 = zsv + 0.8 * (cap - zsv)
+                span = np.maximum(cap - k0, 1e-3)
+                return np.where(v > k0, k0 + span * np.tanh((v - k0) / span), v)
+            r_g = np.ones(gs_.size)
+            for j, (s0, c0_) in enumerate(zip(st_, ct_)):
+                idx = order_[s0:s0 + c0_]
+                if tyu[idx[0]] == 3:
+                    base = float(np.percentile(zsu[idx], 5)); ach = float(np.percentile(zu[idx], 99)); tgt = float(tp[idx].max())
+                    r_g[j] = (tgt - base) / max(ach - base, 1.0)
+                else:
+                    r_g[j] = (tm[idx].mean() - zsu[idx].mean()) / max(zu[idx].mean() - zsu[idx].mean(), 1.0)
+            r_g = np.clip(r_g, 0.02, 20.0)
+            rs = spread(r_g)
+            zu2 = knee(zsu + np.maximum(zu - zsu, 0.0) * rs + np.minimum(zu - zsu, 0.0), zsu, tp)
+            for _ in range(2):
+                adj = np.ones(gs_.size)
+                for j, (s0, c0_) in enumerate(zip(st_, ct_)):
+                    idx = order_[s0:s0 + c0_]
+                    if tyu[idx[0]] == 3:
+                        continue
+                    b_ = zsu[idx].mean()
+                    adj[j] = np.clip((tm[idx].mean() - b_) / max(zu2[idx].mean() - b_, 1.0), 0.5, 2.0)
+                ra = spread(adj)
+                zu2 = knee(zsu + np.maximum(zu2 - zsu, 0.0) * ra + np.minimum(zu2 - zsu, 0.0), zsu, tp)
+            zz[U] = zu2
+            upl_report = {}
+            for tcode, tname in ((1, "fjord"), (2, "lone_cluster"), (3, "island")):
+                mm = tyu == tcode
+                if not mm.any():
+                    continue
+                errs, over = [], 0
+                for j, (s0, c0_) in enumerate(zip(st_, ct_)):
+                    idx = order_[s0:s0 + c0_]
+                    if tyu[idx[0]] != tcode:
+                        continue
+                    if tcode == 3:
+                        errs.append(abs(float(np.percentile(zu2[idx], 99)) - float(tp[idx].max())) / max(float(tp[idx].max()), 1.0))
+                    else:
+                        errs.append(abs(zu2[idx].mean() - tm[idx].mean()) / max(tm[idx].mean(), 1.0))
+                over = int((zu2[mm] > tp[mm] + 0.01).sum())
+                upl_report[tname] = dict(px=int(mm.sum()), groups=int(len(errs)), rel_err_p50=round(float(np.median(errs)), 4) if errs else None,
+                                         rel_err_p95=round(float(np.percentile(errs, 95)), 4) if errs else None, cells_over_peak=over,
+                                         scale_p10_p50_p90=[round(float(np.percentile(rs[mm], q)), 3) for q in (10, 50, 90)])
+            print("v10 uplands:", upl_report, flush=True)
+            del zu, zsu, tm, tp, zu2, rs, den_u

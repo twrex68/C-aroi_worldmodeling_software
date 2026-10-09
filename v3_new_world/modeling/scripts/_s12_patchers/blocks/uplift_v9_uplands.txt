@@ -1,0 +1,163 @@
+    # ---- v9 UPLAND REGIONS (R94 fjord coasts, R95 lone clusters, R98 islands) ------------------------------------
+    # Upland cells join the Stage D domain (lem_extra) with their own uplift/carving; the driver (v10) fits each group to
+    # its target (fjord / lone-cluster: the MEAN; islands: the PEAK) and brings the high points under upl_peak with a
+    # soft knee. Lones keep one summit at lone_target (the record summit, raised to the local fjord height in fjord
+    # regions, R94).
+    upl_type = np.zeros((H, W), np.uint8); upl_group = np.zeros((H, W), np.int32)
+    upl_mean = np.zeros((H, W), np.float32); upl_peak = np.zeros((H, W), np.float32)
+    lone_target = np.where(lone_c, ceiling, 0.0).astype(np.float32)
+    water_ = np.isin(cls, (0, 1, 2)) | (lake_id > 0)
+    land_ = ~water_
+    free_ = land_ & ~protect & ~rng_c & ~lone_c
+    upl_rep = dict()
+    nt9 = G9.NativeTransform.from_json(RF / f"c1/refit_drymatched_20260918/{slug}/candidate_transform.json")
+    c9, cy9, cx9 = nt9.lat_affine(); WH9, WW9 = nt9.world_shape
+    lat_r9 = c9 + cy9 * np.arange(H, dtype=np.float64) + cx9 * (W / 2.0)
+    g_r9 = E9.geom_from_affine(nt9.jacobian(), (2 * M9.WORLD_LAT_MAX / WH9) * M9.KM_PER_DEG, (360.0 / WW9) * M9.KM_PER_DEG, lat_r9[:, None])
+    gyy9 = np.hypot(np.asarray(g_r9["gyy"], np.float64), np.asarray(g_r9["gxy"], np.float64))[:, 0]
+    gxx9 = np.hypot(np.asarray(g_r9["gyx"], np.float64), np.asarray(g_r9["gxx"], np.float64))[:, 0]
+    _, (wy9, wx9) = ndimage.distance_transform_edt(~water_, return_indices=True)
+    Yg9 = np.arange(H)[:, None]
+    dwat = np.hypot((Yg9 - wy9) * gyy9[:, None], (np.arange(W)[None, :] - wx9) * gxx9[:, None]).astype(np.float32)
+    del wy9, wx9
+    lone_top9 = ndimage.maximum(z_rec, lab_l, np.arange(n_l + 1)).astype(np.float32) if n_l else np.zeros(1, np.float32)
+
+    def unit_noise(scale_km, *keys, octaves=3):
+        f_ = NZ.value_noise((H, W), max(2.0, scale_km / px), slug, "uplift_field_v9", *keys, octaves=octaves).astype(np.float32)
+        return np.clip((f_ - f_.mean()) / max(float(f_.std()), 1e-9), -2.5, 2.5)
+
+    # (1) R94 fjord uplands: the ruled profile along each region's long axis, the Norway coastal ramp, the inland taper
+    if a.fjord_regions:
+        FR = np.load(Path(a.fjord_regions) / f"{slug}_fjord_regions.npz")
+        reg9, tt9, ww9 = FR["region"], FR["t"].astype(np.float32), FR["w"].astype(np.float32)
+        fj = (reg9 > 0) & free_ & np.isin(cls, (6, 8, 9, 11, 12))
+        from scipy.interpolate import PchipInterpolator
+        pm_ = PchipInterpolator([0.0, 1.0 / 3.0, 1.0], [FJ_MEAN[0], FJ_MEAN[1], FJ_MEAN[2]])
+        pp_ = PchipInterpolator([0.0, 1.0 / 3.0, 1.0], [FJ_PEAK[0], FJ_PEAK[1], FJ_PEAK[2]])
+        at9 = np.abs(tt9)
+        Mv = pm_(at9).astype(np.float32); Pv = pp_(at9).astype(np.float32)
+        cr = (np.interp(dwat, [0, 1, 3.5, 7.5, 15, 30], [30, 110, 427, 653, 914, 1165]) / 1165.0).astype(np.float32)
+        n1 = unit_noise(25.0, "fjord")
+        st_ = ndimage.gaussian_filter((lone_c | hill_c).astype(np.float32), 15.0 / px)
+        st_ = st_ / max(float(st_.max()), 1e-6)
+        u_f = ww9 * cr * (0.8 + 0.2 * n1) + 0.25 * ww9 * st_
+        kn = unit_noise(20.0, "fjord_k")
+        u[fj] = u_f[fj]; k[fj] = (CARVE[8][5] * (1.0 + 0.15 * kn))[fj]; acc[fj] = CARVE[8][0]; dm[fj] = CARVE[8][1]
+        family[fj] = 8
+        zs[fj] = (z_rec + noise5)[fj]
+        band9 = np.clip(((tt9 + 1.0) / 2.0 * 32).astype(np.int32), 0, 31)
+        upl_type[fj] = 1; upl_group[fj] = (reg9.astype(np.int32) * 64 + band9)[fj]
+        upl_mean[fj] = (ww9 * Mv + (1.0 - ww9) * z_rec)[fj]
+        upl_peak[fj] = np.maximum(ww9 * Pv + (1.0 - ww9) * (z_rec + 100.0), z_rec + 50.0)[fj]
+        ceiling[fj] = upl_peak[fj]
+        # lones inside fjord regions: one summit at max(record summit, the local fjord height) (R94: the drawn stamps are the heights)
+        raised = 0
+        if n_l:
+            lf_ids = np.unique(lab_l[lone_c & (reg9 > 0)])
+            pl_ = ndimage.maximum(ww9 * Pv, lab_l, lf_ids) if lf_ids.size else []
+            for li, pv in zip(lf_ids, np.atleast_1d(pl_)):
+                if li == 0:
+                    continue
+                tgt = max(float(lone_top9[li]), float(pv))
+                if tgt > float(lone_top9[li]) + 1.0:
+                    raised += 1
+                mm = lab_l == li
+                lone_target[mm] = tgt; ceiling[mm] = tgt
+        upl_rep["fjord"] = dict(px=int(fj.sum()), regions=int(reg9.max()), lones_raised_to_fjord_height=raised,
+                                profile=dict(mean_m=list(FJ_MEAN), peak_m=list(FJ_PEAK), at_abs_t=[0, 1 / 3, 1]))
+        del Mv, Pv, cr, n1, st_, u_f, kn, at9
+    # (2) R95 lone-cluster uplands: organic membership around lone groups (and lone-to-range bridges)
+    if a.lone_uplands and n_l:
+        d_lone = ndimage.distance_transform_edt(~lone_c) * px
+        seed_m = lone_c | (rng_c & (d_lone <= LC_RANGE_KM))
+        mem = ndimage.gaussian_filter(seed_m.astype(np.float32), LC_SIGMA_KM / px)
+        cand = (mem > LC_THR) & land_
+        labc, nc = ndimage.label(cand, np.ones((3, 3), bool))
+        if nc:
+            pr = np.unique(np.stack([labc[lone_c], lab_l[lone_c]]), axis=1)
+            pr = pr[:, pr[0] > 0]
+            nl_c = np.bincount(pr[0], minlength=nc + 1)
+            d_rng = ndimage.distance_transform_edt(~rng_c) * px if rng_c.any() else np.full((H, W), 1e9, np.float32)
+            near_r = np.asarray(ndimage.minimum(d_rng, labc, np.arange(nc + 1))) <= LC_RANGE_KM
+            ok_ids = np.nonzero((nl_c >= 2) | ((nl_c >= 1) & near_r))[0]
+            ok_ids = ok_ids[ok_ids > 0]
+            lc = np.isin(labc, ok_ids) & free_ & np.isin(cls, (6, 8, 9, 12)) & (upl_type == 0)
+            # the local lone summit envelope (60 km reach, smoothed 20 km)
+            topmap = np.where(lone_c, lone_top9[lab_l], 0.0).astype(np.float32)
+            rpx = max(3, int(round(LC_REACH_KM / px)) | 1)
+            env = ndimage.maximum_filter(topmap, size=rpx)
+            envs = ndimage.gaussian_filter(env, 20.0 / px)
+            wq = smoothstep((mem - LC_THR) / (LC_THR_HI - LC_THR))
+            B_ = z_rec
+            rel_ = np.maximum(envs - B_, 0.0)
+            n2 = unit_noise(18.0, "lonecluster")
+            memn = mem / max(float(mem[lc].max()) if lc.any() else 1.0, 1e-6)
+            u_l = wq * (0.7 + 0.3 * n2) + 0.3 * memn
+            _, (ly, lx) = ndimage.distance_transform_edt(~lone_c, return_indices=True)
+            u[lc] = u_l[lc]; k[lc] = 1.5 * (1.0 + 0.15 * n2[lc]); acc[lc] = LC_ACC; dm[lc] = 1.0
+            family[lc] = family[ly[lc], lx[lc]]
+            del ly, lx
+            zs[lc] = (z_rec + noise5)[lc]
+            upl_type[lc] = 2; upl_group[lc] = 10000 + labc[lc]
+            upl_mean[lc] = (B_ + wq * LC_MEAN_FRAC * rel_)[lc]
+            upl_peak[lc] = np.maximum(B_ + wq * LC_PEAK_FRAC * rel_, B_ + 30.0)[lc]
+            ceiling[lc] = upl_peak[lc]
+            upl_rep["lone_cluster"] = dict(px=int(lc.sum()), clusters=int(ok_ids.size), sigma_km=LC_SIGMA_KM, thr=LC_THR,
+                                           mean_frac=LC_MEAN_FRAC, peak_frac=LC_PEAK_FRAC, range_reach_km=LC_RANGE_KM)
+            del mem, cand, labc, topmap, env, envs, wq, rel_, n2, memn, u_l, d_rng
+        del d_lone, seed_m
+    # (3) R98 island uplands: a seeded character per island (only a few flat), the peak capped by size
+    if a.island_uplands:
+        lab_land, n_land = ndimage.label(land_, np.ones((3, 3), bool))
+        cell_km2 = float(dy * dx)
+        sizes = np.bincount(lab_land.ravel(), minlength=n_land + 1).astype(np.float64) * cell_km2
+        main_id = int(np.argmax(sizes[1:]) + 1) if n_land else 0
+        isl = []
+        chars = (("flat", 0.10, 20.0, 60.0), ("rolling", 0.45, 100.0, 400.0), ("hilly", 0.80, 300.0, 900.0), ("rugged", 1.01, 700.0, 2000.0))
+        for i, sl in enumerate(ndimage.find_objects(lab_land), 1):
+            if sl is None or i == main_id or sizes[i] >= ISL_MAX_KM2 or sizes[i] < ISL_MIN_PX * cell_km2:
+                continue
+            m = lab_land[sl] == i
+            rng_i = SS.rng(SEED, slug, "uplift_field_v9", "island", int(sl[0].start), int(sl[1].start))
+            rv = float(rng_i.random())
+            name, _, lo_, hi_ = next(c_ for c_ in chars if rv < c_[1])
+            peak = float(rng_i.uniform(lo_, hi_))
+            peak = max(20.0, min(peak, 55.0 * float(np.sqrt(sizes[i]))))
+            stamp_top = float(z_rec[sl][m & (lone_c[sl] | rng_c[sl])].max()) if (m & (lone_c[sl] | rng_c[sl])).any() else None
+            if stamp_top is not None:
+                peak = max(20.0, min(peak, 0.6 * stamp_top))
+            cells = m & free_[sl] & np.isin(cls[sl], (6, 8, 9, 11, 12))
+            if cells.sum() < 3:
+                continue
+            dco = ndimage.distance_transform_edt(np.pad(m, 1))[1:-1, 1:-1]
+            dn_ = (dco / max(float(dco.max()), 1.0)) ** 0.6
+            ys_, xs_ = np.nonzero(m)
+            Yc = ys_ - ys_.mean(); Xc = xs_ - xs_.mean()
+            cov = np.cov(np.vstack([Yc, Xc])) if ys_.size > 2 else np.eye(2)
+            ev, evec = np.linalg.eigh(cov)
+            e2 = evec[:, np.argmin(ev)]
+            across = np.zeros(m.shape, np.float32)
+            across[ys_, xs_] = np.abs(Yc * e2[0] + Xc * e2[1])
+            half = max(float(across[m].max()), 1.0)
+            ridge = np.clip(1.0 - across / half, 0.0, 1.0)
+            n3 = NZ.value_noise(m.shape, max(2.0, 8.0 / px), slug, "uplift_field_v9", "island_n", int(sl[0].start), int(sl[1].start), octaves=3)
+            n3 = np.clip((n3 - n3.mean()) / max(float(n3.std()), 1e-9), -2.5, 2.5)
+            u_i = (0.7 * dn_ + 0.3 * ridge) * (0.75 + 0.25 * n3)
+            sub_u = u[sl]; sub_u[cells] = u_i[cells]
+            sub_k = k[sl]; sub_k[cells] = 1.0; sub_a = acc[sl]; sub_a[cells] = 10.0; sub_d = dm[sl]; sub_d[cells] = 1.0
+            sub_f = family[sl]; sub_f[cells] = 1
+            sub_z = zs[sl]; sub_z[cells] = (z_rec[sl] + noise5[sl])[cells]
+            sub_t = upl_type[sl]; sub_t[cells] = 3
+            sub_g = upl_group[sl]; sub_g[cells] = 20000 + i
+            sub_p = upl_peak[sl]; sub_p[cells] = np.maximum(peak, z_rec[sl][cells] + 5.0)
+            sub_c = ceiling[sl]; sub_c[cells] = sub_p[cells]
+            isl.append(dict(island=i, area_km2=round(float(sizes[i]), 1), character=name, peak_m=round(peak, 1),
+                            stamp_top_m=round(stamp_top, 1) if stamp_top is not None else None, cells=int(cells.sum())))
+        upl_rep["islands"] = dict(n=len(isl), by_character={c_[0]: sum(1 for r_ in isl if r_["character"] == c_[0]) for c_ in chars},
+                                  max_km2=ISL_MAX_KM2, min_px=ISL_MIN_PX, list=isl[:400])
+    upl_all = (upl_type > 0)
+    lem_extra = lem_extra | upl_all
+    u[upl_all] = np.clip(u[upl_all], 1e-4, None)
+    upl_rep["upland_px"] = int(upl_all.sum())
+    print("v9 uplands:", {k_: (v_ if not isinstance(v_, dict) else {kk: vv for kk, vv in v_.items() if kk != "list"}) for k_, v_ in upl_rep.items()})
+    del dwat

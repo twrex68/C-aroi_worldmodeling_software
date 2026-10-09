@@ -1,0 +1,780 @@
+#!/usr/bin/env python3
+r"""l3_mountain_interiors_v2.py (Builder C2, 2026-10-02) -- THE MOUNTAIN-INTERIORS TREATMENT, production rebuild.
+
+v2 rebuilds Worker MI's v1 against the integrator's review (R123-4 / audit F103):
+
+  1. THE INTERIOR DEFINITION is MI's mountain-share rule ("mountain share >= thresh within --mf-radius-km (30 km)"),
+     which the author reviewed on the extent plates and ACCEPTED, with PER-SHEET thresholds (coordinator, R123):
+     Ela Tarem 0.35, LP 0.35, Alturasia 0.45, every other sheet 0.45. The threshold is --mf-thresh and is recorded in
+     the run config. At 0.35 (ET, LP) the extent includes broad rings around mountain clusters: those rings are raised
+     as foothill plains that BLEND into the mountains (item 2), not as terraces.
+  2. THE LIFT BLENDS THE MASSIF UP (not a hard pedestal). v1 added a flat pedestal inside the basin and tapered it to 0
+     only in non-mountain land, so the surrounding mountain FOOT did not rise -> crisp blocks. v2 raises the basin with
+     a relief-preserving pedestal AND then lifts the surrounding mountain lower slopes up to a decaying floor-level
+     envelope -- Z <- max(Z, floor_target x decay(distance out)) over --blend-km. A max of the terrain with a monotone
+     decaying cone RAISES only the low cells and NEVER makes a reverse-grade pit. The exit valley (the basin's lowest
+     drainage saddle) is excluded from the raise so it keeps descending (R121-2).
+  3. THE OUTLET IS A GRADED VALLEY (not a one-cell gorge). v1's outlet was a thin corridor weak for deep basins. v2
+     carves a U/parabolic valley of --outlet-w-km half-width with a monotone-descending thalweg from the raised basin
+     floor to the exterior, banks graded; it may cut as deep as the authored valley needs (clamped at the original
+     surface, never raising). At most --keep-endorheic (default 1) large basins per sheet stay endorheic, chosen from
+     L8's own water balance (inflow runoff vs PET evaporation over the basin), the rest get outlets (R117-9).
+
+Author answers realised:
+  - R123-1: the floor band is the crest p90 within --ridge-dilate-km (40 km); 1,250 m (crest <= 3,000) -> 3,000 m
+    (crest >= 4,500), smooth between.
+  - R123-2: an authored lake inside a raised interior whose surface falls below the new floor RISES with its basin and
+    is re-set by R12 (surface = surrounding-land mean - 35 m). Lake identity is unchanged.
+  - R123-3 / exemptions: the Farhold group is exempt entirely; so are the fjord districts (--fjord-mask), the rift
+    class, every lake (unless it is a raised interior lake, R123-2), authored water, and any --exempt-mask (repeatable;
+    for LP: the L8 Riftlands catchment dest_kind 3 UNION the Sil crater windows; for Alturasia: the one large western
+    low basin the author left low -- if it is closed it is Alturasia's single allowed endorheic basin, its water
+    balance reported from L8 runoff / AET with --l8).
+
+Runs AFTER Stage F (plains / spike / collapse / clip) and BEFORE drainage integrity; it REUSES the saved surface (the
+Stage D texture is never re-grown). Every option OFF => the output is bit-for-bit the input (--dry proves it).
+
+Two-pass chain per sheet:
+   ... plains F -> [spike/collapse/clip]
+   -> THIS (--interior-floor --pass-plains)      [PASS A: shape the interiors and passes]
+   -> drainage integrity                          [detect the raised closed basins]
+   -> THIS (--basin-outlets --basin-report <A>)   [PASS B: carve outlets from the raised report]
+   -> drainage integrity                          [finalise]
+The order is required: the raise changes which basins are closed, so outlets are read from the RAISED-surface report.
+
+PROJECT honours the CEAROI_PROJECT env override (QA v4 convention) so the file runs from a workspace path and, once
+installed under scripts/, from there unchanged. READ-ONLY on rf1 except the --out dir. numpy only; no heredocs. One
+process, < 6 GB. Geometry via cearoi_s12_sheet_geom_v3 (rotated / azeq sheets and the Stage H group).
+"""
+from __future__ import annotations
+import argparse, hashlib, heapq, json, os, sys, time
+from pathlib import Path
+import numpy as np
+from scipy import ndimage
+
+PROJECT = Path(os.environ.get("CEAROI_PROJECT", str(Path(__file__).resolve().parents[3])))
+SCRIPTS = PROJECT / "v3_new_world/modeling/scripts"
+RF = PROJECT / "v3_new_world/modeling/intermediates/rf1"
+if str(SCRIPTS) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS))
+import cearoi_s12_sheet_geom_v3 as G3  # noqa: E402
+
+VERSION = "l3_mountain_interiors_v2"
+
+# partition cls codes (l3_range_promote_v1 convention)
+OCEAN, FJORDC, LAKEC, CHAN, RANGE, LONE, HILL, PASS_A, VALLEY, PASS_C, RIFT, MARGIN, PLAIN = range(13)
+WATER_CLS = (OCEAN, FJORDC, LAKEC, CHAN)
+MTN_CLS = (RANGE, LONE)
+PASS_CLS = (PASS_A, PASS_C)
+INTERIOR_CLS = (VALLEY, PASS_C)                       # classes that are interior by definition (R7 "enclosed gaps")
+MTN_FAMILY = (1, 2, 3, 4, 5, 10, 11, 16, 17, 18)      # Stage C mountain families (not fjord=8 / rocky_coast=9)
+HARD_EXEMPT_SLUGS = ("farhold_group",)                # R123-3: the Farhold shields are authored low (R45)
+
+# ---- [PROPOSED] defaults (all overridable on the CLI) --------------------------------------------
+D_MF_RADIUS_KM = 30.0                                 # the "embedded in mountains" neighbourhood radius (MI, accepted)
+D_MF_THRESH = 0.45                                    # per-sheet: ET 0.35, LP 0.35, else 0.45 (set via --mf-thresh)
+D_FLOOR_LO, D_FLOOR_HI = 1250.0, 3000.0               # R123-1 band centres (1,000-1,500 and 2,500-3,500)
+D_RIDGE_LO, D_RIDGE_HI = 3000.0, 4500.0               # R123-1: crest p90 over which the floor scales LO->HI
+D_RIDGE_PCT = 90.0                                    # R123-1: the flanking-ridge CREST = this percentile of rim mtns
+D_RIDGE_DILATE_KM = 40.0                              # R123-1: sample the crest within this radius of the basin
+D_BLEND_KM = 20.0                                     # the deficit-fill fades to 0 over this band outside the interior
+D_COAST_TAPER_KM = 20.0                               # the lift fades to 0 within this of the ocean (R117-7: no sea wall)
+D_MIN_INTERIOR_KM2 = 200.0                            # a reporting floor (the fill itself is a smooth field, not per-comp)
+D_PASS_BASE_FRAC, D_PASS_SADDLE_FRAC = 0.70, 0.80     # R117-7 example proportions
+D_PASS_VAR_M = 90.0                                   # +- seeded variance on a high plain (R19 character)
+D_PASS_EDGE_TAPER_KM = 10.0                           # a pass grades to its neighbours over this band
+D_BASIN_MIN_KM2 = 1000.0                              # R117-9: a closed mountain basin over this gets an outlet
+D_OUTLET_W_KM = 4.0                                   # the carved outlet valley's half-width (a cross-section, not a gorge)
+D_OUTLET_DROP_MIN = 150.0                             # the outlet must reach exterior land at least this far below the floor
+D_OUTLET_BANK_SLOPE = 0.04                            # the outlet bank rise away from the thalweg (m per m ~ 4%)
+D_OUTLET_MARGIN_KM = 160.0                            # crop margin around a basin for the Dijkstra reach
+D_OUTLET_MAX_CUT = 2500.0                             # the deepest the authored outlet valley may cut (safety)
+D_LAKE_R12_DROP = 35.0                                # R12 / R123-2: lake surface = surrounding-land mean - this
+SEED = 20260918
+
+
+def sha_file(p, chunk=1 << 20):
+    h = hashlib.sha256()
+    with open(p, "rb") as f:
+        while True:
+            b = f.read(chunk)
+            if not b:
+                break
+            h.update(b)
+    return h.hexdigest()
+
+
+def sha_arr(a):
+    return hashlib.sha256(np.ascontiguousarray(a).tobytes()).hexdigest()
+
+
+def load_npz(path, keys):
+    out = {}
+    with np.load(path, allow_pickle=True) as z:
+        for k in keys:
+            if k in z.files:
+                out[k] = z[k]
+    return out
+
+
+def floor_target(ridge_m, lo, hi, rlo, rhi):
+    t = np.clip((np.asarray(ridge_m, np.float64) - rlo) / (rhi - rlo), 0.0, 1.0)
+    return lo + t * (hi - lo)
+
+
+def cell_km_grid(slug, H, W, step=64):
+    """km-per-cell (sqrt of the per-cell area) on the native grid, sampled coarse and block-upsampled."""
+    geo = G3.sheet_geom(slug, H=H, W=W)
+    ys = np.arange(0, H, step); xs = np.arange(0, W, step)
+    YY, XX = np.meshgrid(ys, xs, indexing="ij")
+    _, _, a = geo.forward_cells(YY.ravel().astype(float), XX.ravel().astype(float))
+    a = np.asarray(a, np.float64).reshape(YY.shape)
+    fy = np.clip((np.arange(H) / step).astype(int), 0, a.shape[0] - 1)
+    fx = np.clip((np.arange(W) / step).astype(int), 0, a.shape[1] - 1)
+    return np.sqrt(np.clip(a[np.ix_(fy, fx)], 1e-6, None)).astype(np.float32)
+
+
+def build_masks(cls, lake_id, land_final, family, ceiling, Z):
+    water = np.isin(cls, WATER_CLS) | (lake_id > 0)
+    land = land_final.astype(bool) if land_final is not None else ~water
+    land &= (Z > 0.5)
+    mtn_drawn = np.isin(cls, MTN_CLS) & land
+    if mtn_drawn.sum() < 0.002 * max(1, land.sum()):
+        mtn = np.isin(family, MTN_FAMILY) & (ceiling >= 2000.0) & land
+        mode = "family&ceiling>=2000"
+    else:
+        mtn = mtn_drawn
+        mode = "partition cls range|lone"
+    return water, land, mtn, mode
+
+
+# ===================================================================================================================
+def share_interior(mtn, land, water, exempt, cls, med_km, args, report):
+    """THE INTERIOR (MI's rule, author-accepted): non-mountain land whose --mf-radius-km (30 km) neighbourhood is at
+    least --mf-thresh mountain (per-sheet: ET/LP 0.35, else 0.45). Plus the R7 enclosed valley / pass_c classes, minus
+    the pass cells (--pass-plains' job). Returns (interior, mtn_frac) so the basin stage can reuse mtn_frac."""
+    r_mf = max(1, int(round(args.mf_radius_km / med_km)))
+    mtn_frac = ndimage.uniform_filter(mtn.astype(np.float32), size=2 * r_mf + 1, mode="nearest")
+    interior = land & ~mtn & ~water & (mtn_frac >= args.mf_thresh) & ~exempt
+    interior |= (np.isin(cls, INTERIOR_CLS) & land & ~water & ~exempt)
+    interior &= ~np.isin(cls, PASS_CLS)
+    report["interior_def"] = dict(rule="mountain_share >= thresh within radius (MI, accepted)",
+                                  mf_thresh=args.mf_thresh, mf_radius_km=args.mf_radius_km)
+    return interior, mtn_frac
+
+
+# ===================================================================================================================
+def _coarse_stat(Z, mask, pct, scale_km, med_km, samples=4.0):
+    """A regional percentile of Z over `mask`, on a COARSE grid (fast), block-upsampled to full res. Non-mask coarse
+    cells take their nearest mask cell's value so the statistic is defined everywhere. Used for the flanking CREST
+    (p90 of mountain Z) and the regional VALLEY FLOOR (a low percentile of land Z)."""
+    H, W = Z.shape
+    step = max(1, int(round(scale_km / max(samples, 1e-6) / max(med_km, 1e-6))))
+    Zc = Z[::step, ::step]
+    Mc = mask[::step, ::step]
+    if Mc.any() and not Mc.all():
+        _, (iy, ix) = ndimage.distance_transform_edt(~Mc, return_indices=True)
+        Zf = Zc[iy, ix]
+    else:
+        Zf = Zc
+    rad = max(1, int(round(scale_km / (max(med_km, 1e-6) * step))))
+    out = ndimage.percentile_filter(Zf.astype(np.float32), percentile=pct, size=2 * rad + 1, mode="nearest")
+    fy = np.clip((np.arange(H) / step).astype(int), 0, out.shape[0] - 1)
+    fx = np.clip((np.arange(W) / step).astype(int), 0, out.shape[1] - 1)
+    up = out[np.ix_(fy, fx)].astype(np.float64)
+    if step > 1:   # smooth away the nearest-block upsample edges (a blocky coarse field would step the lift)
+        up = ndimage.gaussian_filter(up, (0.75 * step, 0.75 * step), mode="nearest")
+    return up
+
+
+def interior_floor(Z_in, cls, land, mtn, water, exempt, interior, no_wall, a_cell, med_km, dy, dx, args, report):
+    """R121-2 / R123-1: lift the interior to the crest-scaled floor MINIMUM as a smooth DEFICIT-FILL, not a pedestal.
+
+    The lift of a cell = w_interior x coast_taper x max(0, floor_target(crest) - valley_floor), where valley_floor is
+    the REGIONAL low percentile of Z. So: a low basin floor rises to the target; the basin's own hills ride up with it
+    (R19 variance preserved: the texture is added back on top of the lifted base); the surrounding massif foot rises a
+    little (its regional base is higher -> a smaller deficit) and the mountains above are untouched (deficit -> 0); the
+    lift fades over --blend-km (no pedestal edge) and to 0 within --coast-taper-km of the ocean (R117-7: the interior
+    change never touches the coasts the bathymetry joins). A through-valley descends out of the range naturally -- its
+    lift fades as it leaves the mountain neighbourhood -- so exit valleys keep descending (R121-2); truly closed basins
+    are detected by the next integrity pass and get outlet valleys in PASS B (R117-9)."""
+    Z = Z_in.astype(np.float64)
+    H, W = Z.shape
+    if not interior.any():
+        report["interior"] = dict(n=0, raised_km2=0.0, max_lift_m=0.0, largest=[])
+        return Z_in.copy()
+    blend_px = max(1, int(round(args.blend_km / med_km)))
+    coast_px = max(1, int(round(args.coast_taper_km / med_km)))
+    band_thresh = (args.ridge_lo + args.ridge_hi) / 2.0
+    # ---- the flanking CREST field (R123-1: p90 of mountain Z within ridge_dilate_km) and the floor target ----------
+    crest = _coarse_stat(Z, mtn, args.ridge_pct, args.ridge_dilate_km, med_km)
+    ft_field = floor_target(crest, args.floor_lo, args.floor_hi, args.ridge_lo, args.ridge_hi)
+    # ---- the regional VALLEY FLOOR (a low percentile of land Z) ----------------------------------------------------
+    vfloor = _coarse_stat(Z, land, 25.0, args.blend_km, med_km)
+    # ---- w_interior: 1 on the interior, smoothstep -> 0 over blend_km outward (into the mountains AND the plain) ----
+    d_from_int = ndimage.distance_transform_edt(~interior, sampling=(dy, dx))
+    w = 1.0 - _smoothstep(np.clip(d_from_int / max(args.blend_km, 1e-6), 0.0, 1.0))
+    # ---- NO-WALL taper: the lift fades to 0 within coast_taper_km of the ocean AND of any "stay-low" exempt feature
+    # (the Alturasia low basin, the Riftlands, the Sil craters, the fjord districts). This grades a raised interior
+    # DOWN into those features with no wall at their edge (R117-7; coordinator), and keeps the low basin's rim low.
+    if no_wall.any():
+        d_nw = ndimage.distance_transform_edt(~no_wall, sampling=(dy, dx))
+        ctaper = _smoothstep(np.clip(d_nw / max(args.coast_taper_km, 1e-6), 0.0, 1.0))
+    else:
+        ctaper = np.ones((H, W))
+    deficit = np.maximum(0.0, ft_field - vfloor)
+    lift = (w * ctaper * deficit).astype(np.float64)              # the smooth blended lift (relief preserved)
+    Z1 = Z + lift
+    # R121-2 "no lower than": clamp the residual low cells up to the tapered floor minimum. max() with a smooth,
+    # monotone-decaying field never makes a pit; it only raises the deepest sub-floor cells (the basin floor) to the
+    # target, leaving all relief above untouched -- a minimum, not a flattening.
+    floor_min = ft_field * w * ctaper
+    Zout_f = np.maximum(Z1, floor_min)
+    applied = land & ~exempt
+    Zout = np.where(applied, Zout_f, Z).astype(np.float32)
+    lift = np.where(applied, Zout - Z, 0.0)
+    # ---- report (per large interior component) --------------------------------------------------------------------
+    lab, n = ndimage.label(interior)
+    areas = ndimage.sum(a_cell, lab, np.arange(1, n + 1)) if n else np.zeros(0)
+    recs = []
+    raised_km2 = float(a_cell[(lift > 1.0) & interior].sum())
+    for i in range(1, n + 1):
+        if areas[i - 1] < 1000:
+            continue
+        m = lab == i
+        cr = float(np.mean(crest[m]))
+        recs.append(dict(area_km2=round(float(areas[i - 1]), 0), ridge_crest_m=round(cr, 1),
+                         floor_p05_before_m=round(float(np.percentile(Z[m], 5)), 1),
+                         floor_p05_after_m=round(float(np.percentile(Zout[m], 5)), 1),
+                         floor_target_m=round(float(np.mean(ft_field[m])), 1),
+                         mean_lift_m=round(float(np.mean(lift[m])), 1),
+                         band="high" if cr >= band_thresh else "normal"))
+    recs.sort(key=lambda d: -d["mean_lift_m"])
+    report["interior"] = dict(n=int(n), n_ge_min=int((areas >= args.min_interior_km2).sum()),
+                              raised_km2=round(raised_km2, 0), max_lift_m=round(float(lift.max()), 1),
+                              blend_km=args.blend_km, coast_taper_km=args.coast_taper_km, largest=recs[:25])
+    return Zout
+
+
+def raise_interior_lakes(Z, Z_pre, mtn_frac, cls, land, lake_id, interior, a_cell, med_km, args, report):
+    """R123-2: an authored lake that is INSIDE a raised mountain interior and whose surface fell below the surrounding
+    raised land rises with its basin, re-set by R12 (surface = mean of the surrounding RAISED land - 35 m); lake
+    identity is unchanged. A lake counts as 'interior' only when it is embedded in mountains (its own mean mountain-
+    fraction >= --mf-thresh) AND most of its shore ring sits in the raised interior -- so a large inland sea is NOT
+    raised (it is reported as a conflict for the author, R121-2). Returns the set of lake cells changed."""
+    changed = np.zeros(Z.shape, bool)
+    raised = []; conflicts = []
+    if lake_id is None or int(lake_id.max()) == 0:
+        report["interior_lakes"] = dict(n_raised=0, raised=raised, conflicts=conflicts)
+        return changed
+    rim_px = max(1, int(round(args.ridge_dilate_km / med_km)))
+    for li in range(1, int(lake_id.max()) + 1):
+        lm = (lake_id == li)
+        if not lm.any():
+            continue
+        ys, xs = np.where(lm)
+        ya = max(0, ys.min() - rim_px); yb = min(Z.shape[0], ys.max() + rim_px + 1)
+        xa = max(0, xs.min() - rim_px); xb = min(Z.shape[1], xs.max() + rim_px + 1)
+        lml = (lake_id[ya:yb, xa:xb] == li)
+        embedded = float(np.mean(mtn_frac[ya:yb, xa:xb][lml]))        # how much of the lake is inside mountains
+        ring = ndimage.binary_dilation(lml, iterations=rim_px) & ~lml
+        landl = land[ya:yb, xa:xb] & ~lml
+        ring_land = ring & landl
+        if not ring_land.any():
+            continue
+        surf = float(np.median(Z_pre[ya:yb, xa:xb][lml]))
+        new_mean = float(np.mean(Z[ya:yb, xa:xb][ring_land]))        # the RAISED surrounding-land mean
+        new_surf = new_mean - args.lake_r12_drop
+        ring_int_share = float((ring_land & interior[ya:yb, xa:xb]).sum()) / max(1, int(ring_land.sum()))
+        # a lake is an INTERIOR lake when MOST of it sits in a high-mountain neighbourhood (its mean mountain-fraction
+        # >= the sheet's interior threshold). A mountain-ringed lake's shore is itself mostly MOUNTAIN, so the ring's
+        # "interior" (non-mountain) share is low -- it is reported for info, NOT used as a gate (that wrongly excluded
+        # the author's Maris lakes 1/4/6, R123-2). A large open inland sea has a low mean mountain-fraction -> excluded.
+        is_interior_lake = (embedded >= args.mf_thresh)
+        if new_surf <= surf + 1.0:
+            continue                                                  # the surrounding land did not rise above it
+        rec = dict(lake_id=int(li), old_surface_m=round(surf, 1), new_surface_m=round(new_surf, 1),
+                   surrounding_mean_m=round(new_mean, 1), embedded_mtn_frac=round(embedded, 2),
+                   ring_interior_share=round(ring_int_share, 2), area_km2=round(float(a_cell[lm].sum()), 0),
+                   yx=[int(ys.mean()), int(xs.mean())])
+        if is_interior_lake:
+            Z[ya:yb, xa:xb][lml] = new_surf
+            changed[ya:yb, xa:xb] |= lml
+            raised.append(rec)
+        else:
+            rec["note"] = "surrounding rose but NOT an interior lake (large/open body): reported, not raised (R121-2)"
+            conflicts.append(rec)
+    report["interior_lakes"] = dict(n_raised=len(raised), rule="R12: surf = raised surrounding-land mean - 35 m",
+                                    raised=raised, conflicts=conflicts)
+    return changed
+
+
+# ===================================================================================================================
+def pass_plains(Z, cls, land, mtn, a_cell, med_km, args, report, rng):
+    """R117-7: each drawn pass area becomes a smooth raised high plain (base ~0.70 x / saddle ~0.80 x the flanking
+    ridge mean), clearly above the plains it joins and below the mountains, grading to its neighbours (no step)."""
+    pmask = np.isin(cls, PASS_CLS) & land
+    if not pmask.any():
+        report["passes"] = dict(n=0, listed=[])
+        return Z.copy(), np.zeros(Z.shape, bool)
+    out = Z.astype(np.float64).copy()
+    lab, n = ndimage.label(pmask)
+    slices = ndimage.find_objects(lab)
+    rim_px = max(1, int(round(args.ridge_dilate_km / med_km)))
+    edge_px = max(1, int(round(args.pass_edge_taper_km / med_km)))
+    touched = np.zeros(Z.shape, bool)
+    recs = []
+    pad = rim_px + edge_px + 2
+    for i in range(1, n + 1):
+        sl = slices[i - 1]
+        if sl is None:
+            continue
+        ya = max(0, sl[0].start - pad); yb = min(Z.shape[0], sl[0].stop + pad)
+        xa = max(0, sl[1].start - pad); xb = min(Z.shape[1], sl[1].stop + pad)
+        mloc = (lab[ya:yb, xa:xb] == i)
+        Zl = out[ya:yb, xa:xb]; mtnl = mtn[ya:yb, xa:xb]; al = a_cell[ya:yb, xa:xb]
+        if al[mloc].sum() < 50:
+            continue
+        rim = ndimage.binary_dilation(mloc, iterations=rim_px) & mtnl
+        ridge = float(np.mean(Zl[rim])) if rim.any() else float(np.mean(Zl[mloc]))
+        base, saddle = args.pass_base_frac * ridge, args.pass_saddle_frac * ridge
+        d_in = ndimage.distance_transform_edt(mloc)          # deep inside -> the saddle; the pass edge -> the base
+        sp = np.clip(d_in / max(1.0, 1.5 * edge_px), 0.0, 1.0)
+        target = base + (saddle - base) * sp
+        noise = rng.standard_normal(Zl.shape).astype(np.float32)
+        noise = ndimage.gaussian_filter(noise, sigma=max(1.0, edge_px / 2))
+        sd = noise[mloc].std()
+        noise = noise / max(1e-6, sd) * args.pass_var_m
+        newz = target + noise
+        wedge = np.clip(d_in / max(1.0, edge_px), 0.0, 1.0)
+        wedge = wedge * wedge * (3 - 2 * wedge)              # grade to neighbours over edge_px (no step)
+        nz = wedge * newz + (1 - wedge) * np.maximum(Zl, np.minimum(Zl, base))
+        nz = np.maximum(nz, Zl * (1 - wedge) + base * wedge - args.pass_var_m)   # base is a MINIMUM above the plains
+        Zl[mloc] = nz[mloc]
+        out[ya:yb, xa:xb] = Zl
+        touched[ya:yb, xa:xb] |= mloc
+        recs.append(dict(id=int(i), area_km2=round(float(al[mloc].sum()), 0), ridge_mean_m=round(ridge, 1),
+                         base_m=round(base, 1), saddle_m=round(saddle, 1),
+                         now_p10=round(float(np.percentile(Zl[mloc], 10)), 1),
+                         now_max=round(float(Zl[mloc].max()), 1)))
+    recs.sort(key=lambda d: -d["area_km2"])
+    report["passes"] = dict(n=len(recs), listed=recs[:40])
+    return out.astype(np.float32), touched
+
+
+# ===================================================================================================================
+def _smoothstep(t):
+    t = np.clip(t, 0.0, 1.0)
+    return t * t * (3.0 - 2.0 * t)
+
+
+def _descend_to_sink(Zc, landc, y, x, max_steps=100000):
+    """Gradient-descend from (y,x) over 8-neighbours to the basin's local minimum (its true floor). The integrity
+    report point is representative, not the deepest cell; this walks downhill to the sink."""
+    H, W = Zc.shape
+    cy, cx = int(y), int(x)
+    for _ in range(max_steps):
+        best = Zc[cy, cx]; by, bx = cy, cx
+        for dy_ in (-1, 0, 1):
+            for dx_ in (-1, 0, 1):
+                ny, nx = cy + dy_, cx + dx_
+                if 0 <= ny < H and 0 <= nx < W and landc[ny, nx] and Zc[ny, nx] < best:
+                    best = Zc[ny, nx]; by, bx = ny, nx
+        if by == cy and bx == cx:
+            break
+        cy, cx = by, bx
+    return cy, cx
+
+
+def _dijkstra_saddle(Zc, start_mask, target_mask, cap_px=None):
+    """Least-'barrier' path from any start cell to any target cell: minimise the maximum elevation seen along the path
+    (a lowest-saddle route). Returns the path cell list (y,x) in the crop, or None. cap_px bounds the search radius
+    from the start bounding box (keeps the heap small on large crops)."""
+    H, W = Zc.shape
+    cost = np.full((H, W), np.inf, np.float64)
+    prev = np.full(H * W, -1, np.int64)
+    pq = []
+    ys, xs = np.where(start_mask)
+    if ys.size == 0:
+        return None
+    if cap_px is not None:
+        ylo = max(0, int(ys.min()) - cap_px); yhi = min(H, int(ys.max()) + cap_px + 1)
+        xlo = max(0, int(xs.min()) - cap_px); xhi = min(W, int(xs.max()) + cap_px + 1)
+    else:
+        ylo, yhi, xlo, xhi = 0, H, 0, W
+    for y, x in zip(ys, xs):
+        c = float(Zc[y, x])
+        if c < cost[y, x]:
+            cost[y, x] = c
+            heapq.heappush(pq, (c, y * W + x))
+    hit = None
+    while pq:
+        c, idx = heapq.heappop(pq)
+        y, x = idx // W, idx % W
+        if c > cost[y, x]:
+            continue
+        if target_mask[y, x]:
+            hit = idx
+            break
+        for dy_, dx_ in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            ny, nx = y + dy_, x + dx_
+            if ylo <= ny < yhi and xlo <= nx < xhi:
+                nc = c if Zc[ny, nx] <= c else float(Zc[ny, nx])
+                if nc < cost[ny, nx]:
+                    cost[ny, nx] = nc
+                    prev[ny * W + nx] = idx
+                    heapq.heappush(pq, (nc, ny * W + nx))
+    if hit is None:
+        return None
+    path = []
+    idx = hit
+    while idx >= 0:
+        path.append((idx // W, idx % W))
+        idx = prev[idx]
+    return path[::-1]
+
+
+def basin_outlets(Z_in, land, mtn, a_cell, med_km, dy, dx, args, report, basins, keep_sinks):
+    """R117-9: carve a GRADED VALLEY outlet (a U/parabolic cross-section of outlet_w_km half-width, a monotone
+    descending thalweg) for each in-mountain closed basin >= basin_min_km2, EXCEPT the <=keep_endorheic sinks in
+    keep_sinks. The valley may cut as deep as it needs (clamped at the original surface: never raises), capped at
+    outlet_max_cut for safety."""
+    Z = Z_in.astype(np.float64).copy()
+    H, W = Z.shape
+    cand = [b for b in basins if b.get("area_km2", 0) >= args.basin_min_km2 and b.get("in_mountain", True)]
+    cand.sort(key=lambda b: -b["area_km2"])
+    mg = max(2, int(round(args.outlet_margin_km / med_km)))
+    half = max(1, int(round(args.outlet_w_km / med_km)))
+    carved = []; skipped = []
+    for b in cand:
+        y0, x0 = int(b["y"]), int(b["x"])
+        if (y0, x0) in keep_sinks:
+            continue
+        ya = max(0, y0 - mg); yb = min(H, y0 + mg); xa = max(0, x0 - mg); xb = min(W, x0 + mg)
+        Zc = Z[ya:yb, xa:xb]
+        landc = land[ya:yb, xa:xb]
+        yl, xl = y0 - ya, x0 - xa
+        # the report (y,x) is representative, not the sink: gradient-descend to the basin's true local minimum (floor)
+        sy, sx = _descend_to_sink(Zc, landc, yl, xl)
+        floor = float(Zc[sy, sx])
+        start = np.zeros(Zc.shape, bool); start[sy, sx] = True   # a single-cell start: the sink
+        # target = any land LOWER than the floor by drop_min; the lowest-barrier path to the nearest one crosses the
+        # basin's true SPILL saddle (so carving the path to a descending profile opens the basin toward lower ground)
+        target = landc & (Zc < floor - args.outlet_drop_min)
+        gsy, gsx = int(sy + ya), int(sx + xa)
+        if not target.any():
+            # fully enclosed deep intermontane basin, no lower ground in reach: sanctioned (R117-8 underground drainage)
+            skipped.append(dict(yx=[gsy, gsx], area_km2=round(b["area_km2"], 0), floor_m=round(floor, 1),
+                                reason="no lower exterior in reach -> sanctioned intermontane (R117-8)"))
+            continue
+        path = _dijkstra_saddle(Zc, start, target, cap_px=mg)
+        if not path:
+            skipped.append(dict(yx=[gsy, gsx], area_km2=round(b["area_km2"], 0), reason="no path"))
+            continue
+        tgt_z = float(Zc[path[-1]])
+        npath = len(path)
+        # cumulative along-path distance (km) for a smoother descent on anisotropic grids
+        dists = [0.0]
+        for kk in range(1, npath):
+            py, px = path[kk]; qy, qx = path[kk - 1]
+            dists.append(dists[-1] + float(np.hypot((py - qy) * dy, (px - qx) * dx)))
+        total = max(dists[-1], 1e-6)
+        # build a thalweg level per path cell: a monotone descent from the basin floor to the exterior target
+        for kk, (py, px) in enumerate(path):
+            thal = floor + (tgt_z - floor) * (dists[kk] / total)
+            y1 = max(0, py - half); y2 = min(Zc.shape[0], py + half + 1)
+            x1 = max(0, px - half); x2 = min(Zc.shape[1], px + half + 1)
+            yy, xx = np.meshgrid(np.arange(y1, y2), np.arange(x1, x2), indexing="ij")
+            r_km = np.hypot((yy - py) * dy, (xx - px) * dx)
+            lvl = thal + args.outlet_bank_slope * r_km * 1000.0   # banks rise away from the thalweg (a cross-section)
+            sub = Zc[y1:y2, x1:x2]
+            within = (r_km <= args.outlet_w_km) & landc[y1:y2, x1:x2]
+            # lower to the valley profile where the ground is higher; never cut below the thalweg - outlet_max_cut,
+            # never RAISE ground
+            newsub = np.where(within & (sub > lvl), np.maximum(lvl, sub - args.outlet_max_cut), sub)
+            Zc[y1:y2, x1:x2] = np.minimum(sub, newsub)
+        rim_cut = float((Z_in[ya:yb, xa:xb] - Zc).max())
+        Z[ya:yb, xa:xb] = Zc
+        carved.append(dict(yx=[gsy, gsx], report_yx=[y0, x0], area_km2=round(b["area_km2"], 0),
+                           floor_m=round(floor, 1), outlet_to_m=round(tgt_z, 1), rim_cut_m=round(rim_cut, 1),
+                           path_cells=int(npath), path_km=round(total, 1), half_width_km=round(args.outlet_w_km, 1)))
+    report["basin_outlets"] = dict(n_candidates=len(cand), n_carved=len(carved), n_kept_endorheic=len(keep_sinks),
+                                   carved=carved[:30], skipped=skipped[:20])
+    return Z.astype(np.float32)
+
+
+# ===================================================================================================================
+def read_basins(basin_report_dir, mtn_frac, mf_thresh, exempt, H, W, oy=0, ox=0, min_km2=500.0):
+    d = json.loads((Path(basin_report_dir) / "integrity.json").read_text(encoding="utf-8"))
+    out = []
+    for w in d.get("after", {}).get("worst", []) or []:
+        if float(w.get("area_km2", 0)) < min_km2:
+            continue
+        y, x = int(w["y"]) - oy, int(w["x"]) - ox
+        if not (0 <= y < H and 0 <= x < W):
+            continue
+        if exempt[y, x]:
+            continue
+        inmtn = float(mtn_frac[y, x]) >= mf_thresh or w.get("cls") in (RANGE, LONE, VALLEY, PASS_C, MARGIN)
+        out.append(dict(y=y, x=x, area_km2=float(w.get("area_km2", 0)), dest_kind=w.get("dest_kind"),
+                        in_mountain=bool(inmtn)))
+    return out
+
+
+def endorheic_balance(basins, l8_dir, slug, land, a_cell, dy, dx, keep_n, report):
+    """Choose <= keep_n large basins to stay endorheic, using L8's own water balance: a basin may stay endorheic when
+    its annual inflow can be evaporated over a lake no larger than the basin floor (inflow_mm <= PET over the basin);
+    otherwise it would overflow and needs an outlet. Prefer the basins L8 already marks endorheic / terminal and that
+    have the best (lowest) inflow/PET ratio. Returns a set of (y,x) sinks to keep; reports the balance."""
+    keep = set(); rows = []
+    cand = [b for b in basins if b.get("in_mountain", True)]
+    l8 = None
+    if l8_dir:
+        p = Path(l8_dir)
+        fs = list(p.glob("*_l8.npz"))
+        if fs:
+            l8 = np.load(fs[0], allow_pickle=True)
+    if l8 is not None and "runoff_mm_yr" in l8.files:
+        runoff = np.asarray(l8["runoff_mm_yr"], np.float64)
+        pet = np.asarray(l8["pet_mm_yr"], np.float64) if "pet_mm_yr" in l8.files else None
+        dest = np.asarray(l8["dest_kind"]).ravel() if "dest_kind" in l8.files else None
+        if runoff.shape == land.shape:
+            for b in cand:
+                y, x = int(b["y"]), int(b["x"])
+                # a coarse basin window ~ sqrt(area) half-width around the sink
+                r = max(3, int(round(np.sqrt(max(b["area_km2"], 1.0)) / max(np.sqrt(dy * dx), 1e-6) / 2)))
+                ya = max(0, y - r); yb = min(land.shape[0], y + r); xa = max(0, x - r); xb = min(land.shape[1], x + r)
+                lm = land[ya:yb, xa:xb]
+                inflow_mm = float(np.mean(runoff[ya:yb, xa:xb][lm])) if lm.any() else 0.0
+                pet_mm = float(np.mean(pet[ya:yb, xa:xb][lm])) if (pet is not None and lm.any()) else np.nan
+                ratio = (inflow_mm / pet_mm) if (pet_mm and pet_mm > 0) else np.inf
+                l8_endo = None
+                if dest is not None:
+                    idx = y * land.shape[1] + x
+                    l8_endo = int(dest[idx]) if 0 <= idx < dest.size else None
+                rows.append(dict(yx=[y, x], area_km2=round(b["area_km2"], 0), inflow_mm_yr=round(inflow_mm, 1),
+                                 pet_mm_yr=(round(pet_mm, 1) if pet_mm == pet_mm else None),
+                                 inflow_over_pet=(round(ratio, 3) if np.isfinite(ratio) else None),
+                                 l8_dest_kind=l8_endo, can_be_endorheic=bool(ratio <= 1.0)))
+            # prefer balanced (ratio<=1) basins that L8 marks endorheic, largest first
+            ok = [r for r in rows if r["can_be_endorheic"]]
+            ok.sort(key=lambda r: (0 if r.get("l8_dest_kind") == 2 else 1, r.get("inflow_over_pet") or 9e9, -r["area_km2"]))
+            for r in ok[:keep_n]:
+                keep.add((r["yx"][0], r["yx"][1]))
+        else:
+            report["endorheic_note"] = f"L8 shape {runoff.shape} != sheet {land.shape}; fell back to largest endorheic"
+    if not keep:
+        # fallback: keep the largest L8-endorheic (dest_kind 2) basin, else the largest candidate
+        endo = [b for b in cand if b.get("dest_kind") in (2, "endorheic")]
+        endo.sort(key=lambda b: -b["area_km2"])
+        for b in (endo[:keep_n] if endo else sorted(cand, key=lambda b: -b["area_km2"])[:keep_n]):
+            keep.add((int(b["y"]), int(b["x"])))
+    report["endorheic"] = dict(keep_n=keep_n, kept=[list(k) for k in keep], balance=rows[:30],
+                               method="L8 runoff vs PET over basin (inflow/PET<=1 => may stay endorheic)")
+    return keep
+
+
+def exempt_mask_balance(mask, l8_dir, land, a_cell):
+    """R117-9: report the water balance of an exempt low basin (Alturasia's one allowed endorheic basin): its annual
+    inflow (runoff over the basin) against the evaporation capacity (PET over the basin), from L8. A terminal lake is
+    stable (no excessive salt lake) when the inflow can be evaporated over a lake no larger than the basin."""
+    p = Path(l8_dir)
+    fs = list(p.glob("*_l8.npz"))
+    if not fs:
+        return dict(note="no L8 npz in --l8 dir")
+    with np.load(fs[0], allow_pickle=True) as z:
+        if "runoff_mm_yr" not in z.files or z["runoff_mm_yr"].shape != land.shape:
+            return dict(note="L8 runoff missing or shape mismatch")
+        runoff = np.asarray(z["runoff_mm_yr"], np.float64)
+        pet = np.asarray(z["pet_mm_yr"], np.float64) if "pet_mm_yr" in z.files else None
+        aet = np.asarray(z["aet_mm_yr"], np.float64) if "aet_mm_yr" in z.files else None
+    m = mask & land
+    if not m.any():
+        return dict(note="exempt mask has no land")
+    area_km2 = float(a_cell[m].sum())
+    inflow_m3 = float((runoff[m] / 1000.0 * (a_cell[m] * 1e6)).sum())        # mm/yr -> m/yr x m2
+    mean_runoff = float(np.mean(runoff[m]))
+    mean_pet = float(np.mean(pet[m])) if pet is not None else None
+    mean_aet = float(np.mean(aet[m])) if aet is not None else None
+    ratio = (mean_runoff / mean_pet) if (mean_pet and mean_pet > 0) else None
+    return dict(area_km2=round(area_km2, 0), inflow_m3_per_yr=round(inflow_m3, 0),
+                mean_runoff_mm_yr=round(mean_runoff, 1),
+                mean_pet_mm_yr=(round(mean_pet, 1) if mean_pet is not None else None),
+                mean_aet_mm_yr=(round(mean_aet, 1) if mean_aet is not None else None),
+                inflow_over_pet=(round(ratio, 3) if ratio is not None else None),
+                stable_terminal_lake=bool(ratio is not None and ratio <= 1.0),
+                note="inflow/PET <= 1 => inflow can be evaporated within the basin: no excessive salt lake (R117-9)")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--slug", required=True)
+    ap.add_argument("--heights", required=True)
+    ap.add_argument("--partition", required=True)
+    ap.add_argument("--field", required=True)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--fjord-mask", help="npz of fjord-district masks keyed by slug (EXEMPT): fjord_districts_*")
+    ap.add_argument("--exempt-mask", action="append", default=[],
+                    help="extra .npy/.npz bool exemption (repeatable). LP: Riftlands dest_kind 3 UNION Sil windows; "
+                         "Alturasia: the one western low basin. An .npz is read by slug key or its first array.")
+    ap.add_argument("--origin", type=int, nargs=2, default=None, help="window (y0 x0) if --heights is a crop")
+    ap.add_argument("--l8", help="an L8 routing dir (runoff/PET/dest_kind) for the endorheic balance (--basin-outlets)")
+    # rule switches (all OFF => bit-exact)
+    ap.add_argument("--interior-floor", action="store_true")
+    ap.add_argument("--pass-plains", action="store_true")
+    ap.add_argument("--basin-outlets", action="store_true")
+    ap.add_argument("--basin-report", help="a drainage-integrity dir to read raised closed basins from")
+    ap.add_argument("--keep-endorheic", type=int, default=1)
+    # [PROPOSED] calibration
+    ap.add_argument("--floor-lo", type=float, default=D_FLOOR_LO)
+    ap.add_argument("--floor-hi", type=float, default=D_FLOOR_HI)
+    ap.add_argument("--ridge-lo", type=float, default=D_RIDGE_LO)
+    ap.add_argument("--ridge-hi", type=float, default=D_RIDGE_HI)
+    ap.add_argument("--ridge-pct", type=float, default=D_RIDGE_PCT)
+    ap.add_argument("--ridge-dilate-km", type=float, default=D_RIDGE_DILATE_KM)
+    ap.add_argument("--blend-km", type=float, default=D_BLEND_KM)
+    ap.add_argument("--coast-taper-km", type=float, default=D_COAST_TAPER_KM)
+    ap.add_argument("--min-interior-km2", type=float, default=D_MIN_INTERIOR_KM2)
+    ap.add_argument("--pass-base-frac", type=float, default=D_PASS_BASE_FRAC)
+    ap.add_argument("--pass-saddle-frac", type=float, default=D_PASS_SADDLE_FRAC)
+    ap.add_argument("--pass-var-m", type=float, default=D_PASS_VAR_M)
+    ap.add_argument("--pass-edge-taper-km", type=float, default=D_PASS_EDGE_TAPER_KM)
+    ap.add_argument("--basin-min-km2", type=float, default=D_BASIN_MIN_KM2)
+    ap.add_argument("--outlet-w-km", type=float, default=D_OUTLET_W_KM)
+    ap.add_argument("--outlet-drop-min", type=float, default=D_OUTLET_DROP_MIN,
+                    help="the outlet must reach exterior land at least this far below the basin floor (else sanctioned)")
+    ap.add_argument("--outlet-bank-slope", type=float, default=D_OUTLET_BANK_SLOPE)
+    ap.add_argument("--outlet-margin-km", type=float, default=D_OUTLET_MARGIN_KM)
+    ap.add_argument("--outlet-max-cut", type=float, default=D_OUTLET_MAX_CUT)
+    ap.add_argument("--lake-r12-drop", type=float, default=D_LAKE_R12_DROP)
+    ap.add_argument("--mf-radius-km", type=float, default=D_MF_RADIUS_KM, help="interior / in-mountain neighbourhood radius")
+    ap.add_argument("--mf-thresh", type=float, default=D_MF_THRESH, help="per-sheet interior share: ET/LP 0.35, else 0.45")
+    ap.add_argument("--seed", type=int, default=SEED)
+    ap.add_argument("--dry", action="store_true", help="prove the null path: write nothing but the proof")
+    a = ap.parse_args()
+
+    t0 = time.time()
+    outdir = Path(a.out); outdir.mkdir(parents=True, exist_ok=True)
+    Zpath = Path(a.heights)
+    Z_in = np.load(Zpath).astype(np.float32)
+    in_sha = sha_arr(Z_in)
+    H, W = Z_in.shape
+    y0, x0 = (a.origin if a.origin else (0, 0))
+
+    partd = Path(a.partition); pnpz = next(partd.glob("*_partition.npz"))
+    pk = load_npz(pnpz, ["cls", "lake_id", "land_final"])
+    fieldd = Path(a.field); cnpz = next(fieldd.glob("*_uplift_field.npz"))
+    ck = load_npz(cnpz, ["family", "ceiling", "fjord_intensity"])
+
+    def crop(arr):
+        return arr[y0:y0 + H, x0:x0 + W] if arr is not None and arr.shape != (H, W) else arr
+    cls = crop(pk["cls"]).astype(np.uint8)
+    lake_id = crop(pk.get("lake_id", np.zeros((H, W), np.int32)))
+    land_final = crop(pk.get("land_final"))
+    family = crop(ck.get("family", np.zeros((H, W), np.uint8)))
+    ceiling = crop(ck.get("ceiling", np.zeros((H, W), np.float32)))
+    fjord_int = crop(ck.get("fjord_intensity", np.zeros((H, W), np.float32)))
+
+    full_shape = pk["cls"].shape
+    cell_km = cell_km_grid(a.slug, full_shape[0], full_shape[1])[y0:y0 + H, x0:x0 + W]
+    med_km = float(np.median(cell_km[land_final.astype(bool)])) if land_final is not None and land_final.any() else float(np.median(cell_km))
+    area = cell_km.astype(np.float64) ** 2
+    # physical cell steps (km) for the EDT sampling (approx: the median per-axis step)
+    dy = med_km; dx = med_km
+
+    water, land, mtn, mtn_mode = build_masks(cls, lake_id, land_final, family, ceiling, Z_in)
+
+    # exemptions (R123-3 / R121-2)
+    hard_exempt = a.slug in HARD_EXEMPT_SLUGS
+    exempt = (fjord_int > 0) | np.isin(cls, [RIFT]) | (lake_id > 0)
+    if a.fjord_mask and Path(a.fjord_mask).exists():
+        with np.load(a.fjord_mask, allow_pickle=True) as fz:
+            if a.slug in fz.files and fz[a.slug].shape == full_shape:
+                exempt |= (crop(fz[a.slug]) > 0)
+    extra_exempt = np.zeros((H, W), bool)      # the --exempt-mask union (reported for the water balance)
+    for emp in (a.exempt_mask or []):
+        if not Path(emp).exists():
+            raise SystemExit(f"REFUSED: --exempt-mask not found: {emp}")
+        p = Path(emp)
+        if p.suffix == ".npz":
+            with np.load(p, allow_pickle=True) as ez:
+                # prefer the author's full outline: 'raw' (whole circled basin) over 'snapped' (foot ring only); then slug
+                key = "raw" if "raw" in ez.files else (a.slug if a.slug in ez.files else ez.files[0])
+                em = ez[key]
+        else:
+            em = np.load(p)
+        em = em.astype(bool)
+        if em.shape == full_shape:
+            em = crop(em)
+        if em.shape != (H, W):
+            raise SystemExit(f"REFUSED: --exempt-mask {emp} shape {em.shape} != sheet {(H, W)}")
+        extra_exempt |= em
+    exempt |= extra_exempt
+
+    rng = np.random.default_rng(a.seed + (abs(hash(a.slug)) % 100000))
+    report = dict(version=VERSION, slug=a.slug, heights_in=str(Zpath), in_sha256=in_sha, mtn_mask_mode=mtn_mode,
+                  median_land_cell_km=round(med_km, 3), hard_exempt=hard_exempt,
+                  options=dict(interior_floor=a.interior_floor, pass_plains=a.pass_plains,
+                               basin_outlets=a.basin_outlets),
+                  params={k: getattr(a, k) for k in ("mf_thresh", "mf_radius_km", "floor_lo", "floor_hi", "ridge_lo",
+                          "ridge_hi", "ridge_pct", "ridge_dilate_km", "blend_km", "basin_min_km2", "outlet_w_km",
+                          "keep_endorheic", "lake_r12_drop")})
+
+    Z = Z_in.copy()
+    interior = np.zeros((H, W), bool)
+    lake_changed = np.zeros((H, W), bool)
+    if (a.interior_floor or a.pass_plains or a.basin_outlets) and hard_exempt:
+        report["note"] = "hard-exempt sheet (Farhold): no interior change applied"
+
+    # the "no-wall" features: a raised interior must grade DOWN into these (no wall at their edge): the ocean, the
+    # Riftlands, the Sil craters, the fjord districts, and the Alturasia low basin (the stay-low exempt masks); NOT
+    # the ordinary lakes (R123-2 raises a qualifying interior lake with its basin instead).
+    no_wall = np.isin(cls, [OCEAN]) | ((exempt & ~(lake_id > 0)))
+    if a.interior_floor and not hard_exempt:
+        interior, mtn_frac_i = share_interior(mtn, land, water, exempt, cls, med_km, a, report)
+        Z = interior_floor(Z, cls, land, mtn, water, exempt, interior, no_wall, area, med_km, dy, dx, a, report)
+        lake_changed = raise_interior_lakes(Z, Z_in, mtn_frac_i, cls, land, lake_id, interior, area, med_km, a, report)
+    if a.pass_plains and not hard_exempt:
+        Z, _pt = pass_plains(Z, cls, land, mtn, area, med_km, a, report, rng)
+    if a.basin_outlets and not hard_exempt:
+        if not a.basin_report:
+            raise SystemExit("REFUSED: --basin-outlets needs --basin-report DIR")
+        r_mf = max(1, int(round(a.mf_radius_km / med_km)))
+        mtn_frac = ndimage.uniform_filter(mtn.astype(np.float32), size=2 * r_mf + 1, mode="nearest")
+        basins = read_basins(a.basin_report, mtn_frac, a.mf_thresh, exempt, H, W, oy=y0, ox=x0)
+        keep = endorheic_balance(basins, a.l8, a.slug, land, area, dy, dx, a.keep_endorheic, report)
+        Z = basin_outlets(Z, land, mtn, area, med_km, dy, dx, a, report, basins, keep)
+    # report the water balance of the exempt low basin(s) (e.g. Alturasia's one endorheic basin, R117-9)
+    if a.l8 and extra_exempt.any():
+        report["exempt_basin_balance"] = exempt_mask_balance(extra_exempt, a.l8, land, area)
+
+    # protections: never change water / exempt cells' heights EXCEPT the R123-2 raised interior lakes
+    protect = (water | exempt) & ~lake_changed
+    Z[protect] = Z_in[protect]
+
+    out_sha = sha_arr(Z)
+    null = not (a.interior_floor or a.pass_plains or a.basin_outlets)
+    report["out_sha256"] = out_sha
+    report["null_bit_exact"] = bool(out_sha == in_sha)
+    report["changed_cells"] = int((Z != Z_in).sum())
+    report["seconds"] = round(time.time() - t0, 1)
+
+    if null and out_sha != in_sha:
+        raise SystemExit(f"FAIL null path not bit-exact: {in_sha} != {out_sha}")
+
+    if not a.dry:
+        np.save(outdir / f"{a.slug}_elev_interiors.npy", Z)
+        np.savez_compressed(outdir / f"{a.slug}_interiors_aux.npz",
+                            liftfield=(Z - Z_in).astype(np.float32),
+                            interior=interior.astype(np.uint8))
+    (outdir / "interiors_report.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
+    print(f"[{a.slug}] null={null} bit_exact={report['null_bit_exact']} changed={report['changed_cells']:,} "
+          f"interior_raised={report.get('interior', {}).get('raised_km2', 0):,}km2 "
+          f"lakes_raised={report.get('interior_lakes', {}).get('n_raised', 0)} "
+          f"passes={report.get('passes', {}).get('n', 0)} "
+          f"outlets={report.get('basin_outlets', {}).get('n_carved', 0)} "
+          f"endorheic={report.get('basin_outlets', {}).get('n_kept_endorheic', 0)} {report['seconds']}s")
+
+
+if __name__ == "__main__":
+    main()

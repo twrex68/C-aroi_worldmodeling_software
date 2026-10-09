@@ -1,0 +1,429 @@
+#!/usr/bin/env python3
+"""
+c1_l8_route_sheet_v2.py -- v1 + two fixes found in pilot p1 (ela_tarem):
+  (1) ONE-WAY lake gates (cearoi_route_v2): rings keep their true heights and may be entered only
+      from the lake side; v1's two-way 1e7 wall cut every ported lake off from its own catchment.
+  (2) SIGNIFICANCE FLOOR: depressions smaller than A_SIG_KM2 = 100 km2 at spill level (and not
+      holding a ruled lake) are DEM roughness (R19 variance), treated as filled pass-through land
+      -- p1 had 699,579 depressions, median 1 px, and read 64% of land as endorheic.
+      A_SIG is a declared parameter for the author's review.
+
+c1_l8_route_sheet_v1.py -- L8 stage B: water balance + routing on ONE native sheet (R74-1..4).
+
+    python c1_l8_route_sheet_v1.py --slug ela_tarem --tag p1
+
+Steps
+ 1. Terrain: approved final heights (v14 / ET v14b / LP v15), partition land_final + lake_id,
+    lake levels (final_rechecks), drainage graph (ports, edges with courses).
+ 2. CONDITIONED COPY zc (approved heights are never modified):
+      * lakes flat at their one ruled level (R12);
+      * for lakes with graph ports: the 3-px seal ring (plus 1 px) is impassable except within
+        2 px of a port or on an edge course -- a lake is crossed ONLY at its ports (R35-5);
+      * every graph edge course (authored ET-61, LP channels/watercourses) is burned as a
+        monotone profile from src level to dst level (-5 m), so the router follows it.
+ 3. Priority flood from the sea outlets -> filled level F, visit order, parent; receivers by
+    steepest descent on F (acyclic by construction).
+ 4. RESERVOIRS = connected depressions (F > zc) and ruled lakes. Exit pixel = first visited.
+    R74-3: a depression SPILLS if inflow + P*A >= PET_openwater*A (annual), else ENDORHEIC;
+    ruled lakes always spill (R12 freshwater) and any deficit is FLAGGED. Endorheic interiors
+    are re-routed by raw steepest descent to their low points (terminals); a terminal-lake
+    extent is estimated by hypsometry (A = inflow / net evaporation rate).
+ 5. Forcing on native pixels: the cearoi_hydro_v2 kernel runs once per (climate cell, 50-m
+    elevation band) combination with T lapsed 6.5 K/km from the climate cell's elevation (as
+    air2d) and P unchanged (L6 orography is at 100 km); each pixel blends its four surrounding
+    climate cells bilinearly at its own band. Open-water combos for reservoir pixels.
+ 6. Accumulation: 16 phases (m3 per phase; periodic buffering at spilling reservoirs), annual
+    = sum. Discharge m3/s. Mass balance: runoff in = sea outflow + terminal loss + reservoir
+    evaporation + flagged deficits.
+Outputs: rf1/l8_routing_20260923_v1_{tag}/{slug}_l8.npz, {slug}_l8_report.json, run.log.
+"""
+import argparse
+import json
+import sys
+import time
+from datetime import date
+from pathlib import Path
+
+import numpy as np
+from scipy import ndimage
+
+import cearoi_climate_loader_v1 as CL
+import cearoi_hydro_v2 as H
+import cearoi_native_geom_v1 as G
+import cearoi_route_v2 as RT
+import c1_greenhouse_tunes_v1 as EBM
+
+PROJECT = Path(__file__).resolve().parents[3]
+RF = PROJECT / "v3_new_world/modeling/intermediates/rf1"
+REFIT = RF / "c1/refit_drymatched_20260918"
+S0 = EBM.S0_CEAROI * 1.002
+LAPSE = 6.5e-3
+BAND_M = 50.0
+N_YEARS = 15
+RIVER_Q = 5.0                                     # m3/s (legacy class floor)
+CLASSES = (5.0, 50.0, 500.0, 5000.0, 50000.0)
+A_SIG_KM2 = 100.0
+
+
+def elev_path(slug):
+    if slug == "lp":
+        return RF / "heights_v15_20260921_v1/lp_elev_v15.npy"
+    if slug == "ela_tarem":
+        return RF / "heights_v14_20260921_v2/ela_tarem_elev_v14.npy"
+    return RF / f"heights_v14_20260920_v1/{slug}_elev_v14.npy"
+
+
+def graph_path(slug):
+    if slug == "ela_tarem":
+        return RF / "drainage_graph_20260921_v2/ela_tarem_graph.json"
+    return RF / f"drainage_graph_20260920_v1/{slug}_graph.json"
+
+
+class Tee:
+    def __init__(self, p):
+        self.f = open(p, "a", encoding="utf-8"); self.o = sys.stdout
+
+    def write(self, s):
+        self.o.write(s); self.f.write(s)
+
+    def flush(self):
+        self.o.flush(); self.f.flush()
+
+
+def raster_course(pts, H_, W_):
+    out = []
+    for (y0, x0), (y1, x1) in zip(pts[:-1], pts[1:]):
+        n = int(max(abs(y1 - y0), abs(x1 - x0))) + 1
+        ys = np.rint(np.linspace(y0, y1, n)).astype(int)
+        xs = np.rint(np.linspace(x0, x1, n)).astype(int)
+        out += list(zip(ys, xs))
+    seen, res = set(), []
+    for p in out:
+        if p not in seen and 0 <= p[0] < H_ and 0 <= p[1] < W_:
+            seen.add(p); res.append(p)
+    return res
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--slug", required=True)
+    ap.add_argument("--tag", required=True)
+    ap.add_argument("--freeze", default=None)
+    ap.add_argument("--purpose", default="solve", choices=["solve", "experiment"])
+    a = ap.parse_args()
+    FZ = Path(a.freeze) if a.freeze else None
+    GEN = RF / f"l8_routing_20260923_v2_{a.tag}"
+    GEN.mkdir(parents=True, exist_ok=True)
+    out_npz = GEN / f"{a.slug}_l8.npz"
+    if out_npz.exists():
+        raise SystemExit(f"REFUSED (S7-06 guard): {out_npz.name} exists")
+    sys.stdout = Tee(GEN / f"{a.slug}_run.log")
+    T0 = time.time()
+    print("=" * 78)
+    print(f"L8 STAGE B -- native routing + water balance: {a.slug}  (R74-1..4)")
+    print("=" * 78)
+
+    # ---- 1. terrain ------------------------------------------------------------------
+    z = np.load(elev_path(a.slug)).astype(np.float64)
+    Pz = np.load(RF / "partition_20260920_v3" / f"{a.slug}_partition.npz")
+    land = Pz["land_final"].astype(bool)
+    lake = Pz["lake_id"].astype(np.int32)
+    Hh, Ww = z.shape
+    rc = json.loads((RF / "final_rechecks_20260921_v1.json").read_text(encoding="utf-8"))
+    levels = {int(k): float(v) for k, v in rc["sheets"][a.slug]["lake_levels_m"].items()}
+    gr = json.loads(graph_path(a.slug).read_text(encoding="utf-8"))
+    nt = G.NativeTransform.from_json(REFIT / a.slug / "candidate_transform.json")
+    dyk, dxk = nt.mean_step_km()
+    print(f"  heights {elev_path(a.slug).relative_to(RF)}  {Hh}x{Ww}  land {land.sum():,} px  step {dyk:.3f}x{dxk:.3f} km")
+    print(f"  lakes {levels}  graph {graph_path(a.slug).relative_to(RF)}: {len(gr['edges'])} edges, {len(gr['ports'])} ports")
+
+    # ---- 2. conditioned copy -------------------------------------------------------------
+    zc = z.copy()
+    for lid, lev in levels.items():
+        zc[lake == lid] = lev
+    course_px = np.zeros((Hh, Ww), bool)
+    burned = []
+    for e in gr["edges"]:
+        pts = e["course_yx"]
+        px = raster_course(pts, Hh, Ww)
+        L = len(px)
+        s_lev, d_lev = float(e["src_level_m"]), float(e["dst_level_m"])
+        for k, (y, x) in enumerate(px):
+            prof = s_lev + (d_lev - s_lev) * k / max(L - 1, 1) - 5.0
+            if land[y, x]:
+                zc[y, x] = min(zc[y, x], prof)
+            course_px[y, x] = True
+        burned.append(dict(edge=e["edge"], kind=e["kind"], src=e["src"], dst=e["dst"], px=L))
+    ported = {p["lake_id"] for p in gr["ports"]}
+    port_zone = np.zeros((Hh, Ww), bool)
+    for p in gr["ports"]:
+        y, x = p["yx"]
+        port_zone[max(0, y - 2):y + 3, max(0, x - 2):x + 3] = True
+    ring_block = np.zeros((Hh, Ww), bool)
+    for lid in ported:
+        m = lake == lid
+        ring = ndimage.binary_dilation(m, iterations=4) & ~m & land
+        ring_block |= ring & ~port_zone & ~ndimage.binary_dilation(course_px, iterations=1)
+    print(f"  conditioned: {len(burned)} courses burned; {int(ring_block.sum()):,} ring px gated one-way "
+          f"(ported lakes {sorted(ported)}); approved heights untouched")
+
+    # ---- 3. flood + receivers -----------------------------------------------------------
+    t = time.time()
+    outl = RT.outlets(land)
+    F, parent, order, seen = RT.priority_flood(zc, land, outl, ring_block, lake > 0)
+    rank = np.full(Hh * Ww, -1, np.int64)
+    rank[order] = np.arange(order.size)
+    rcv = RT.receivers(F, parent, land, outl, dyk, dxk)
+    unreached = int((land.ravel() & ~seen).sum())
+    print(f"  flood: {order.size:,} px from {int(outl.sum()):,} outlets in {time.time()-t:.0f} s; unreached (sealed) {unreached:,}")
+
+    # ---- 4. reservoirs ------------------------------------------------------------------
+    Ff = F.reshape(Hh, Ww)
+    dep = land & np.isfinite(Ff) & (Ff > zc + 0.01)
+    lab, ndep = ndimage.label(dep | (lake > 0), np.ones((3, 3), bool))
+    # significance floor: small depressions without a ruled lake are roughness, not basins
+    cnt0 = np.bincount(lab.ravel(), minlength=ndep + 1)
+    has_lake = np.zeros(ndep + 1, bool)
+    has_lake[np.unique(lab[lake > 0])] = True
+    keep = (cnt0 * dyk * dxk >= A_SIG_KM2) | has_lake
+    keep[0] = False
+    newid = np.zeros(ndep + 1, np.int64)
+    newid[keep] = np.arange(1, int(keep.sum()) + 1)
+    n_noise = int(ndep - keep[1:].sum())
+    lab = newid[lab].astype(np.int64)
+    ndep = int(keep.sum())
+    print(f"  significance floor {A_SIG_KM2:.0f} km2: {n_noise:,} roughness depressions filled (pass-through); {ndep:,} kept")
+    labf = lab.ravel()
+    nres = ndep
+    res_exit = np.full(nres, -1, np.int64)
+    res_rule = np.zeros(nres, np.int64)
+    res_lakes = [[] for _ in range(nres)]
+    # exit = min rank per reservoir (vectorised)
+    idx = np.nonzero(labf)[0]
+    rk = rank[idx]
+    okr = rk >= 0
+    idx, rk = idx[okr], rk[okr]
+    lr = labf[idx] - 1
+    o = np.lexsort((rk, lr))
+    first = np.r_[True, lr[o][1:] != lr[o][:-1]]
+    res_exit[lr[o][first]] = idx[o][first]
+    for lid in levels:
+        ls = np.unique(lab[lake == lid])
+        for r in ls[ls > 0]:
+            res_rule[r - 1] = 1
+            res_lakes[r - 1].append(lid)
+    res_area_px = np.bincount(labf, minlength=nres + 1)[1:]
+    print(f"  reservoirs: {nres:,} ({int(res_rule.sum())} holding ruled lakes); "
+          f"median {int(np.median(res_area_px)) if nres else 0} px, max {int(res_area_px.max()) if nres else 0} px")
+
+    # ---- 5. forcing on native pixels --------------------------------------------------------
+    t = time.time()
+    A2, a2m = CL.load("air2d", purpose=a.purpose, freeze_path=FZ,
+                      expect_keys=["T_surface_phases", "elev", "land", "lat"])
+    PR, prm = CL.load("precip", purpose=a.purpose, freeze_path=FZ,
+                      expect_keys=["P_rate_phases", "P_rate_annual", "lat"])
+    Tc = A2["T_surface_phases"].astype(np.float32)
+    Ec = A2["elev"].astype(np.float64)
+    latc = A2["lat"].astype(np.float64)
+    Pr = PR["P_rate_phases"].astype(np.float32)
+    Pa = PR["P_rate_annual"].astype(np.float64)
+    Rc, Cc = Ec.shape
+    assert np.all(np.diff(latc) > 0) or np.all(np.diff(latc) < 0)
+    Ra_lat = H.toa_phase_mean(latc, S0)
+    ly, lx = np.nonzero(land)
+    npx = ly.size
+    plat, plon = nt.latlon(ly.astype(np.float64), lx.astype(np.float64))
+    area = nt.cell_area_km2(plat).astype(np.float64)                      # km2 per pixel
+    if latc[0] < latc[-1]:
+        fr = np.interp(plat, latc, np.arange(Rc))
+    else:
+        fr = np.interp(-plat, -latc, np.arange(Rc))
+    fcol = (plon % 360.0) / (360.0 / Cc)
+    i0 = np.clip(np.floor(fr).astype(np.int64), 0, Rc - 2); wr = np.clip(fr - i0, 0, 1)
+    j0 = np.floor(fcol).astype(np.int64) % Cc; wc = fcol - np.floor(fcol); j1 = (j0 + 1) % Cc
+    zp = zc[ly, lx].copy()
+    zp[zp > 9e6] = z[ly, lx][zp > 9e6]
+    zp = np.where(lake[ly, lx] > 0, zp, z[ly, lx])
+    band = np.floor(zp / BAND_M).astype(np.int64)
+    bmin = int(band.min()); NB = int(band.max()) - bmin + 1
+    in_res = labf[ly * Ww + lx] > 0
+    is_lake = lake[ly, lx] > 0
+    corners = [(i0, j0, (1 - wr) * (1 - wc)), (i0, j1, (1 - wr) * wc),
+               (i0 + 1, j0, wr * (1 - wc)), (i0 + 1, j1, wr * wc)]
+
+    def run_combos(water_mask_px):
+        keys = np.concatenate([((ci * Cc + cj) * NB + (band - bmin)) * 2 + water_mask_px.astype(np.int64)
+                               for ci, cj, _ in corners])
+        uk, inv = np.unique(keys, return_inverse=True)
+        wat = (uk % 2).astype(bool)
+        b = (uk // 2) % NB + bmin
+        cell = (uk // 2) // NB
+        ci, cj = cell // Cc, cell % Cc
+        zb = (b + 0.5) * BAND_M
+        Pmm = (Pr[:, ci, cj].T * H.PHASE_D / 360.0).astype(np.float32).copy()
+        Tb = (Tc[:, ci, cj].T - LAPSE * (zb - np.maximum(Ec[ci, cj], 0.0))[:, None]).astype(np.float32).copy()
+        Ra = Ra_lat[:, ci].T.astype(np.float32).copy()
+        run, aet, pet, swe, gl = H.bucket(Pmm, Tb, Ra, Pa[ci, cj], zb, wat, N_YEARS)
+        inv = inv.reshape(4, npx)
+        return run, aet, pet, swe, Pmm, inv, uk.size
+
+    runL, aetL, petL, sweL, PmmL, invL, nL = run_combos(np.zeros(npx, bool) | is_lake)
+    W4 = np.stack([c[2] for c in corners])                                   # (4, npx)
+
+    def blend(arr, inv):
+        outv = np.zeros((npx,) + arr.shape[1:], np.float32)
+        for c in range(4):
+            outv += (W4[c][:, None] if arr.ndim == 2 else W4[c]) * arr[inv[c]]
+        return outv
+    run_px = blend(runL, invL)                                               # mm per phase (land or lake)
+    P_px = blend(PmmL, invL)
+    aet_px = blend(aetL, invL).sum(1); pet_px = blend(petL, invL).sum(1); swe_px = blend(sweL, invL).max(1)
+    # open-water evaporation for reservoir pixels (depressions may hold water)
+    rp = np.nonzero(in_res)[0]
+    runW, aetW, petW, sweW, PmmW, invW, nW = run_combos(np.ones(npx, bool))
+    E_w = blend(aetW, invW)                                                  # mm per phase, open water
+    print(f"  forcing: {nL:,} land/lake combos + {nW:,} open-water combos for {npx:,} px in {time.time()-t:.0f} s")
+
+    # ---- volumes ---------------------------------------------------------------------------
+    m3 = area * 1e3                                                         # mm -> m3 per pixel
+    Nf = Hh * Ww
+    flat = ly * Ww + lx
+    local_ph = np.zeros((Nf, 16), np.float32)
+    lp_ph = run_px.copy()
+    # reservoir pixels: when holding water they receive full P; loss is open-water E
+    lp_ph[in_res] = P_px[in_res]
+    local_ph[flat] = lp_ph * m3[:, None]
+    local_ann = local_ph.sum(1).astype(np.float64)
+    res_loss_ph = np.zeros((nres, 16))
+    resid_px = labf[flat] - 1
+    for k in range(16):
+        res_loss_ph[:, k] = np.bincount(resid_px[in_res], weights=(E_w[in_res, k] * m3[in_res]), minlength=nres)[:nres]
+    res_loss = res_loss_ph.sum(1)
+    res_of_exit = np.full(Nf, -1, np.int64)
+    ok = res_exit >= 0
+    res_of_exit[res_exit[ok]] = np.nonzero(ok)[0]
+
+    # ---- annual decisions (R74-3) ---------------------------------------------------------
+    t = time.time()
+    order1, acyc1 = RT.kahn_order(rcv, land.ravel())
+    acc1, inflow, spills, deficit = RT.accumulate_annual(order1, rcv, local_ann, res_of_exit, res_rule, res_loss)
+    endo = np.nonzero(~spills & (res_exit >= 0))[0]
+    print(f"  decisions: {int(spills.sum()):,} spill, {endo.size:,} endorheic; ruled-lake deficits {int((deficit > 0).sum())}; acyclic {acyc1}")
+    # re-route endorheic interiors; their (land) pixels revert to land runoff
+    endo_mask = np.isin(lab, endo + 1)
+    nterm = RT.steepest_raw(zc, endo_mask, rcv, dyk, dxk)
+    e_in = np.isin(resid_px, endo) & in_res
+    lp2 = run_px.copy()
+    lp2[in_res & ~e_in] = P_px[in_res & ~e_in]
+    local_ph[flat] = lp2 * m3[:, None]
+    res_spill = spills.copy()
+    res_of_exit2 = res_of_exit.copy()
+    res_of_exit2[res_exit[endo]] = -1
+    order2, acyc2 = RT.kahn_order(rcv, land.ravel())
+    acc = RT.accumulate_phases(order2, rcv, local_ph, res_of_exit2, res_loss_ph, res_spill)
+    print(f"  endorheic re-route: {nterm:,} terminal px; phase accumulation in {time.time()-t:.0f} s; acyclic {acyc2}")
+
+    # ---- mass balance ----------------------------------------------------------------------
+    tot_in = float(local_ph.sum(dtype=np.float64))
+    sea = rcv == -1
+    term = rcv == -2
+    land_f = land.ravel()
+    out_sea = float(acc[sea & land_f].sum(dtype=np.float64))
+    out_term = float(acc[term & land_f].sum(dtype=np.float64))
+    # evaporation at spilling reservoirs (and flagged deficits) = the exact residual
+    lost = tot_in - out_sea - out_term
+    print(f"  mass: runoff in {tot_in/1e9:,.1f} km3/yr  -> sea {out_sea/1e9:,.1f} + terminal {out_term/1e9:,.1f} "
+          f"+ reservoir evaporation {lost/1e9:,.1f} km3/yr")
+
+    # ---- products ---------------------------------------------------------------------------
+    sec_year = H.YEAR_ED * 86400.0
+    sec_phase = H.PHASE_D * 86400.0
+    Qann = (acc.sum(1, dtype=np.float64) / sec_year).astype(np.float32)
+    dest = RT.destinations(order2, rcv, sea)
+    dest_kind = np.zeros(Nf, np.uint8)
+    dk = np.where(rcv[dest[flat]] == -1, 1, 2)
+    dest_kind[flat] = dk
+    endo_area = float(area[dk == 2].sum())
+    land_area = float(area[~is_lake].sum())
+    river = (Qann >= RIVER_Q) & land_f
+    so = RT.strahler(order2, rcv, river)
+    rclass = np.zeros(Nf, np.uint8)
+    for c, th in enumerate(CLASSES, 1):
+        rclass[Qann >= th] = c
+    rclass[~land_f] = 0
+    # terminal lakes by hypsometry per endorheic reservoir
+    tlake = np.zeros(Nf, bool)
+    lab_sorted = np.argsort(labf, kind="stable")
+    lab_start = np.searchsorted(labf[lab_sorted], np.arange(nres + 2))
+    for r_ in endo:
+        pix = lab_sorted[lab_start[r_ + 1]:lab_start[r_ + 2]]
+        loc = np.searchsorted(flat, pix)
+        e_rate = (E_w[loc].sum(1) - P_px[loc].sum(1))                      # mm/yr net loss
+        e_rate = np.maximum(e_rate, 1e-3)
+        o_ = np.argsort(zc.ravel()[pix])
+        vol = inflow[r_]
+        cum = np.cumsum((e_rate[o_] * m3[loc][o_]))
+        nlk = int(np.searchsorted(cum, vol))
+        tlake[pix[o_[:nlk]]] = True
+    mouths = np.nonzero(sea & land_f & (Qann >= RIVER_Q))[0]
+    top = mouths[np.argsort(-Qann[mouths])][:25]
+    my, mx = top // Ww, top % Ww
+    mlat, mlon = nt.latlon(my.astype(float), mx.astype(float))
+    rivers = [dict(q_m3s=round(float(Qann[i]), 1), lat=round(float(la_), 2), lon=round(float(lo_), 2), yx=[int(y_), int(x_)],
+                   q_min_phase=round(float(acc[i].min() / sec_phase), 1), q_max_phase=round(float(acc[i].max() / sec_phase), 1))
+              for i, la_, lo_, y_, x_ in zip(top, mlat, mlon, my, mx)]
+    lakes_tab = []
+    for r_ in range(nres):
+        if res_rule[r_]:
+            lakes_tab.append(dict(lakes=res_lakes[r_], exit_yx=[int(res_exit[r_] // Ww), int(res_exit[r_] % Ww)],
+                                  inflow_km3=round(float(inflow[r_]) / 1e9, 2), evap_km3=round(float(res_loss[r_]) / 1e9, 2),
+                                  outflow_m3s=round(max(float(inflow[r_] - res_loss[r_]), 0) / sec_year, 1),
+                                  deficit_km3=round(float(deficit[r_]) / 1e9, 3), FLAG=bool(deficit[r_] > 0)))
+    dep_sizes = res_area_px[res_rule == 0]
+    print(f"\n  rivers (>= {RIVER_Q} m3/s) px {int(river.sum()):,}; max Strahler {int(so.max())}; "
+          f"largest mouth {rivers[0]['q_m3s'] if rivers else 0:,.0f} m3/s")
+    for r in rivers[:10]:
+        print(f"    mouth {r['lat']:>7.2f} {r['lon']:>7.2f}: Q {r['q_m3s']:>10,.1f} m3/s  (phase min {r['q_min_phase']:,.1f} / max {r['q_max_phase']:,.1f})")
+    print(f"  ENDORHEIC (water-balance, R74-3): {100*endo_area/land_area:.1f}% of land area; "
+          f"{int(tlake.sum()):,} terminal-lake px; depressions {int((res_rule==0).sum()):,} "
+          f"(p50 {int(np.median(dep_sizes)) if dep_sizes.size else 0} px)")
+    for lt in lakes_tab:
+        print(f"    ruled lake {lt['lakes']}: inflow {lt['inflow_km3']} km3/yr, evap {lt['evap_km3']}, "
+              f"outflow {lt['outflow_m3s']} m3/s{'  ** DEFICIT FLAG **' if lt['FLAG'] else ''}")
+    runoff_mm_yr = run_px.sum(1)
+    Pyr = P_px.sum(1)
+    lm = ~is_lake
+    rr = float((runoff_mm_yr[lm] * area[lm]).sum() / (Pyr[lm] * area[lm]).sum())
+    print(f"  sheet land: P {float((Pyr[lm]*area[lm]).sum()/area[lm].sum()):.0f} mm/yr, runoff ratio {rr:.3f}")
+
+    def full(v, dt=np.float32):
+        g = np.zeros(Nf, dt); g[flat] = v
+        return g.reshape(Hh, Ww)
+    rv = np.nonzero(river)[0]
+    np.savez_compressed(out_npz, Q_ann_m3s=Qann.reshape(Hh, Ww), runoff_mm_yr=full(runoff_mm_yr), P_mm_yr=full(Pyr),
+                        aet_mm_yr=full(aet_px), pet_mm_yr=full(pet_px), swe_peak_mm=full(swe_px),
+                        rcv=rcv.astype(np.int64), dest_kind=dest_kind.reshape(Hh, Ww), reservoir=lab.astype(np.int32),
+                        strahler=so.reshape(Hh, Ww), river_class=rclass.reshape(Hh, Ww), terminal_lake=tlake.reshape(Hh, Ww),
+                        river_idx=rv.astype(np.int64), river_Q_phase_m3s=(acc[rv] / sec_phase).astype(np.float32),
+                        F_filled=Ff.astype(np.float32))
+    rep = dict(producer=Path(__file__).name, date=str(date.today()), slug=a.slug, tag=a.tag,
+               authority="R74-1 (native routing), R74-2 (kernel), R74-3 (closed basins by balance), R12/R35-5 (lakes/ports)",
+               inputs=dict(heights=str(elev_path(a.slug).relative_to(PROJECT)), graph=str(graph_path(a.slug).relative_to(PROJECT)),
+                           partition=f"partition_20260920_v3/{a.slug}_partition.npz", air2d=a2m, precip=prm,
+                           hydro_kernel="cearoi_hydro_v2", router="cearoi_route_v1"),
+               params=dict(H.PARAMS, lapse=LAPSE, band_m=BAND_M, n_years=N_YEARS, river_q=RIVER_Q, classes=CLASSES),
+               conditioning=dict(burned=burned, ring_px_gated_one_way=int(ring_block.sum()), ported_lakes=sorted(ported),
+                                 significance_floor_km2=A_SIG_KM2, roughness_depressions_filled=n_noise),
+               checks=dict(acyclic=bool(acyc1 and acyc2), unreached_px=unreached,
+                           mass_km3=dict(runoff_in=tot_in / 1e9, sea=out_sea / 1e9, terminal=out_term / 1e9,
+                                         reservoir_evap=lost / 1e9)),
+               land=dict(area_km2=land_area, runoff_ratio=rr, endorheic_pct=100 * endo_area / land_area),
+               reservoirs=dict(n=nres, ruled=int(res_rule.sum()), spill=int(spills.sum()), endorheic=int(endo.size),
+                               terminal_px=int(nterm), terminal_lake_px=int(tlake.sum())),
+               ruled_lakes=lakes_tab, rivers_top=rivers, runtime_s=round(time.time() - T0))
+    (GEN / f"{a.slug}_l8_report.json").write_text(json.dumps(rep, indent=1, default=str), encoding="utf-8")
+    print(f"\nwrote {GEN.name}/{out_npz.name} in {time.time()-T0:.0f} s")
+
+
+if __name__ == "__main__":
+    main()

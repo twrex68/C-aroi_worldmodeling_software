@@ -1,0 +1,79 @@
+    # ---- v3: R96 CLIFF PASS (after the held-cell restore; its own gate) -------------------------------------------------
+    # Island coasts (land bodies < ISL_MAX_KM2 apart from the main continent) reach --cliff-island of their coastline in
+    # cliff arcs, the mainland --cliff-mainland (0 = keep the record's R23-3 arcs). New arcs are seeded coastal segments;
+    # behind each the land is raised to the drop (100-300 m, R23-3) with the step at the coast, fading inland over
+    # CLIFF_BENCH_KM. Only raising; record protections (channels, passes, the Riftlands, the R23-3 arcs) never touched.
+    g_prot_pre = bool(np.array_equal(z[protF], zE[protF]))
+    cliff_rep = None
+    if a.cliff_island > 0 or a.cliff_mainland > 0:
+        seaC = np.isin(cls, (0, 1)); landC = ~water
+        coastC = landC & ndimage.binary_dilation(seaC, np.ones((3, 3), bool), 2)
+        near_dw = ndimage.binary_dilation((lake_id > 0) | (cls == 3), np.ones((3, 3), bool), 40)
+        rec_prot = (protC & ~released) & ~cliff
+        riv_near = ndimage.binary_dilation(rclass >= 3, np.ones((3, 3), bool), 6)   # never dam a river mouth
+        elig = coastC & ~near_dw & ~rec_prot & ~riv_near
+        lab_c, n_c = ndimage.label(landC, np.ones((3, 3), bool))
+        size_c = np.bincount(lab_c.ravel(), minlength=n_c + 1).astype(np.float64) * dy * dx
+        main_c = int(np.argmax(size_c[1:]) + 1) if n_c else 0
+        island_cell = (lab_c > 0) & (lab_c != main_c) & (size_c[lab_c] < ISL_MAX_KM2)
+        rngK = SS.rng(SEED, slug, "stageF_v3", "cliffs")
+        new_arcs = np.zeros((H, W), bool)
+        raise_ = np.zeros((H, W), np.float32)
+        cliff_rep = {}
+        for grp, share in (("island", a.cliff_island), ("mainland", a.cliff_mainland)):
+            gmask = island_cell if grp == "island" else (landC & ~island_cell)
+            gcoast = coastC & gmask
+            n_gc = int(gcoast.sum())
+            have = int((gcoast & cliff).sum())
+            if share <= 0 or n_gc == 0:
+                cliff_rep[grp] = dict(coast_px=n_gc, existing_share=round(have / max(n_gc, 1), 4), target_share=share, added_px=0)
+                continue
+            target = share * n_gc
+            ge = elig & gmask & ~cliff
+            eys, exs = np.nonzero(ge)
+            covered = have; drops = []
+            box = 24 if grp == "island" else 90
+            tries = 0
+            while covered < target and eys.size and tries < 20000:
+                tries += 1
+                k_ = int(rngK.integers(len(eys)))
+                ay, ax = int(eys[k_]), int(exs[k_])
+                sl_ = (slice(max(0, ay - box), min(H, ay + box + 1)), slice(max(0, ax - box), min(W, ax + box + 1)))
+                seg = ge[sl_] & ~new_arcs[sl_]
+                if grp == "island":
+                    seg &= lab_c[sl_] == lab_c[ay, ax]
+                new_px = int(seg.sum())
+                if not new_px:
+                    continue
+                room = int(target - covered)
+                sy, sx = np.nonzero(seg)
+                if new_px > room:
+                    d2 = (sy - (ay - sl_[0].start)) ** 2 + (sx - (ax - sl_[1].start)) ** 2
+                    keep = np.argsort(d2)[:max(room, 1)]
+                    sy, sx = sy[keep], sx[keep]
+                segm = np.zeros(seg.shape, bool); segm[sy, sx] = True
+                new_arcs[sl_] |= segm
+                covered += int(segm.sum())
+                drop = float(rngK.uniform(100.0, 300.0))
+                drops.append(drop)
+                rb = int(np.ceil(CLIFF_BENCH_KM / min(dy, dx))) + 2
+                sl2 = (slice(max(0, ay - box - rb), min(H, ay + box + rb + 1)), slice(max(0, ax - box - rb), min(W, ax + box + rb + 1)))
+                arc2 = new_arcs[sl2] & np.zeros_like(new_arcs[sl2])
+                oy, ox = sl_[0].start - sl2[0].start, sl_[1].start - sl2[1].start
+                arc2[oy:oy + segm.shape[0], ox:ox + segm.shape[1]] = segm
+                dkm_ = ndimage.distance_transform_edt(~arc2, sampling=(dy, dx))
+                bench = (drop * smoothstep(1.0 - dkm_ / CLIFF_BENCH_KM)).astype(np.float32)
+                okb = landC[sl2] & ~rec_prot[sl2]
+                if grp == "island":
+                    okb &= lab_c[sl2] == lab_c[ay, ax]
+                sub_r = raise_[sl2]
+                np.maximum(sub_r, np.where(okb, bench, 0.0), out=sub_r)
+            cliff_rep[grp] = dict(coast_px=n_gc, existing_share=round(have / max(n_gc, 1), 4), target_share=share,
+                                  added_px=int((new_arcs & gmask).sum()), achieved_share=round(covered / max(n_gc, 1), 4),
+                                  drop_m_p10_p50_p90=[round(float(np.percentile(drops, q_)), 1) for q_ in (10, 50, 90)] if drops else None,
+                                  arcs=len(drops))
+        z = np.maximum(z, np.where(raise_ > 0, raise_, -1e9)).astype(np.float32)
+        cliff_rep["only_raising"] = True
+        cliff_rep["record_protection_untouched"] = bool(not (raise_[rec_prot] > 0).any())
+        rep["cliffs_R96"] = cliff_rep
+        say(f"cliff pass: {cliff_rep}")

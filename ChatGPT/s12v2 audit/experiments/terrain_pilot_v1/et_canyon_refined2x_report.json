@@ -1,0 +1,315 @@
+{
+  "_meta": {
+    "producer": "terrain_pilot_v1.py",
+    "status": "AUDIT_ONLY_NOT_CANON",
+    "implementation": "unchanged erosion_v6/v4 Python kernel bodies, no Numba; compiled assertion bypassed; not JIT-equivalence validated",
+    "model": "late-stage no-uplift continuation, not replay of full driver v33",
+    "constants": {
+      "native_size": 128,
+      "rim_cells": 16,
+      "coast_hold_cells": 3,
+      "summit_filter_cells": 9,
+      "dt_years": 100000,
+      "n_steps": 12,
+      "total_Myr": 1.2,
+      "K_base": 0.00125,
+      "D_base_m2_per_year": 0.3,
+      "uplift_m_per_year": 0,
+      "refinement_factor": 2,
+      "initial_refinement": "bilinear, no added noise"
+    },
+    "limitations": [
+      "Crop boundary drainage area is truncated; global routing is unproven.",
+      "2x interpolated initial data creates numerical degrees of freedom, not independent source information.",
+      "No glacial, sediment/delta reconfiguration, seam, or integrity pipeline rerun follows these tests.",
+      "No production fields are overwritten or accepted."
+    ]
+  },
+  "variant": "refined2x",
+  "seconds_wall": 221.11105369997676,
+  "delta_p01_p50_p99_m": [
+    -194.0018684387207,
+    -2.5766143798828125,
+    67.77589607238787
+  ],
+  "delta_min_max_m": [
+    -592.68798828125,
+    278.69573974609375
+  ],
+  "held_max_abs_change_m": 0.0001220703125,
+  "water_max_abs_change_m": 0,
+  "local_minima_count_change": -340,
+  "baseline": {
+    "cells": 36036,
+    "local_minima_count": 545,
+    "elevation_p01_p50_p99_m": [
+      389.50134925842286,
+      1815.5559692382812,
+      2119.8289306640627
+    ],
+    "highpass_3km_std_m": 201.38798068648762,
+    "slope_p50_p95_m_per_km": [
+      81.02689425378517,
+      360.4863169212645
+    ],
+    "directional_coherence_8km_mean": 0.22585728236615185,
+    "metric_note": "Coherence is raster-axis tensor: useful within-grid diagnostic, not exact rotation-invariant on skew grid."
+  },
+  "after": {
+    "cells": 36036,
+    "local_minima_count": 205,
+    "elevation_p01_p50_p99_m": [
+      404.7986892700195,
+      1798.7562866210938,
+      2119.671032714844
+    ],
+    "highpass_3km_std_m": 201.17169189453125,
+    "slope_p50_p95_m_per_km": [
+      87.4990880375266,
+      350.89345166596513
+    ],
+    "directional_coherence_8km_mean": 0.2503731846809387,
+    "metric_note": "Coherence is raster-axis tensor: useful within-grid diagnostic, not exact rotation-invariant on skew grid."
+  },
+  "new_height_detail_claim": "none: any difference comes from numerical evolution of interpolated baseline",
+  "engine_report": {
+    "params": {
+      "K": "field",
+      "illiriac_K_mult": 0.75,
+      "m_exp": 0.5,
+      "dt": 100000,
+      "n_steps": 12,
+      "Kc": 0.0005,
+      "dep_frac": 0.6,
+      "S_dep": 0.15,
+      "D": "field",
+      "Sc": 1.0,
+      "eps": 0.0001,
+      "denude_sigma_px": 0.0
+    },
+    "spatial": {
+      "K": true,
+      "Kc": false,
+      "D": true
+    },
+    "fill_mode": "drain",
+    "wrap_x": false,
+    "diff_substeps": 34,
+    "jitter": 1.0,
+    "denudation": null,
+    "n_sinks": 0,
+    "steps": [
+      {
+        "eroded_m_km2": 104065.241,
+        "deposited": 24380.609,
+        "exported": 79684.632,
+        "trapped": 0.0,
+        "blocked_on_protected": 7345227.608,
+        "balance_err": 0.0,
+        "new_interior_pits": 98,
+        "seconds": 16.806
+      },
+      {
+        "eroded_m_km2": 79027.778,
+        "deposited": 31204.593,
+        "exported": 47823.184,
+        "trapped": 0.0,
+        "blocked_on_protected": 4304519.56,
+        "balance_err": 0.0,
+        "new_interior_pits": 108,
+        "seconds": 18.734
+      },
+      {
+        "eroded_m_km2": 70188.593,
+        "deposited": 33241.687,
+        "exported": 36946.906,
+        "trapped": 0.0,
+        "blocked_on_protected": 3313075.886,
+        "balance_err": 0.0,
+        "new_interior_pits": 107,
+        "seconds": 19.002
+      },
+      {
+        "eroded_m_km2": 67385.078,
+        "deposited": 33922.17,
+        "exported": 33462.908,
+        "trapped": 0.0,
+        "blocked_on_protected": 3000475.802,
+        "balance_err": -0.0,
+        "new_interior_pits": 103,
+        "seconds": 16.827
+      },
+      {
+        "eroded_m_km2": 66239.434,
+        "deposited": 34107.776,
+        "exported": 32131.658,
+        "trapped": 0.0,
+        "blocked_on_protected": 2867695.724,
+        "balance_err": 0.0,
+        "new_interior_pits": 97,
+        "seconds": 14.602
+      },
+      {
+        "eroded_m_km2": 65105.774,
+        "deposited": 34415.855,
+        "exported": 30689.919,
+        "trapped": 0.0,
+        "blocked_on_protected": 2754442.808,
+        "balance_err": 0.0,
+        "new_interior_pits": 97,
+        "seconds": 16.432
+      },
+      {
+        "eroded_m_km2": 64267.659,
+        "deposited": 34451.18,
+        "exported": 29816.479,
+        "trapped": 0.0,
+        "blocked_on_protected": 2687428.349,
+        "balance_err": -0.0,
+        "new_interior_pits": 92,
+        "seconds": 21.889
+      },
+      {
+        "eroded_m_km2": 63791.731,
+        "deposited": 34555.778,
+        "exported": 29235.953,
+        "trapped": 0.0,
+        "blocked_on_protected": 2653025.821,
+        "balance_err": 0.0,
+        "new_interior_pits": 93,
+        "seconds": 21.058
+      },
+      {
+        "eroded_m_km2": 62923.608,
+        "deposited": 34451.33,
+        "exported": 28472.279,
+        "trapped": 0.0,
+        "blocked_on_protected": 2590408.427,
+        "balance_err": 0.0,
+        "new_interior_pits": 91,
+        "seconds": 22.106
+      },
+      {
+        "eroded_m_km2": 62528.613,
+        "deposited": 34463.507,
+        "exported": 28065.106,
+        "trapped": 0.0,
+        "blocked_on_protected": 2552171.014,
+        "balance_err": -0.0,
+        "new_interior_pits": 92,
+        "seconds": 19.004
+      },
+      {
+        "eroded_m_km2": 62229.23,
+        "deposited": 34406.685,
+        "exported": 27822.545,
+        "trapped": 0.0,
+        "blocked_on_protected": 2528943.329,
+        "balance_err": -0.0,
+        "new_interior_pits": 90,
+        "seconds": 17.072
+      },
+      {
+        "eroded_m_km2": 61951.459,
+        "deposited": 34553.103,
+        "exported": 27398.355,
+        "trapped": 0.0,
+        "blocked_on_protected": 2501034.732,
+        "balance_err": -0.0,
+        "new_interior_pits": 86,
+        "seconds": 17.38
+      }
+    ],
+    "bed_connectivity": {
+      "new_interior_pits_final": 86,
+      "required_connections": [],
+      "broken": 0
+    },
+    "protected_cells": 28989,
+    "min_cell_len_km": 0.9546560645103455,
+    "seconds_total": 220.993,
+    "seconds_first_step_incl_compile": 16.806,
+    "seconds_warm_step": 18.734,
+    "lem": {
+      "uplift": true,
+      "ceiling": false,
+      "acc_crit_km2": "field",
+      "stop": false,
+      "stopped_at": null,
+      "steps_run": 12,
+      "tracked_cells": 36036,
+      "records": [
+        {
+          "step": 1,
+          "crest_p99_m": 2119.79,
+          "mean_m": 1594.896
+        },
+        {
+          "step": 2,
+          "crest_p99_m": 2119.771,
+          "mean_m": 1593.461
+        },
+        {
+          "step": 3,
+          "crest_p99_m": 2119.756,
+          "mean_m": 1592.352
+        },
+        {
+          "step": 4,
+          "crest_p99_m": 2119.746,
+          "mean_m": 1591.347
+        },
+        {
+          "step": 5,
+          "crest_p99_m": 2119.736,
+          "mean_m": 1590.383
+        },
+        {
+          "step": 6,
+          "crest_p99_m": 2119.724,
+          "mean_m": 1589.462
+        },
+        {
+          "step": 7,
+          "crest_p99_m": 2119.715,
+          "mean_m": 1588.567
+        },
+        {
+          "step": 8,
+          "crest_p99_m": 2119.705,
+          "mean_m": 1587.689
+        },
+        {
+          "step": 9,
+          "crest_p99_m": 2119.7,
+          "mean_m": 1586.835
+        },
+        {
+          "step": 10,
+          "crest_p99_m": 2119.694,
+          "mean_m": 1585.993
+        },
+        {
+          "step": 11,
+          "crest_p99_m": 2119.683,
+          "mean_m": 1585.157
+        },
+        {
+          "step": 12,
+          "crest_p99_m": 2119.671,
+          "mean_m": 1584.335
+        }
+      ]
+    },
+    "interpreted_kernels": [
+      "fill_epsilon",
+      "steepest_receivers",
+      "accumulate_area",
+      "incise_implicit_critf",
+      "route_sediment",
+      "diffuse_volume",
+      "local_minima"
+    ],
+    "compilation_status": "NOT_COMPILED"
+  }
+}

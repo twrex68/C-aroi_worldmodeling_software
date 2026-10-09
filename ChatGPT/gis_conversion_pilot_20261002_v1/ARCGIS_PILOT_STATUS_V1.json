@@ -1,0 +1,30 @@
+{
+  "recorded_utc": "2026-10-03T17:25:44.176280+00:00",
+  "status": "arcgis_reader_and_render_checks_pass_with_documented_usage_constraints",
+  "reader_rasters": 99,
+  "reader_control_points": 1002,
+  "render_cases": 14,
+  "reader_evidence": {
+    "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\gis_conversion_pilot_20261002_v1\\ARCGIS_READER_ACCEPTANCE_V1.json",
+    "sha256": "e1f71e02f4111537c840907e3bf7bfdfae657acb2ac5078ad058a4e111f3dd81"
+  },
+  "render_evidence": {
+    "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\gis_conversion_pilot_20261002_v1\\arcgis_visual_review_20261003_v1\\VISUAL_REVIEW_V1.json",
+    "sha256": "66fbfbb2ad2d3071a72ac55b3d14969ada6334e263a8988d8eb693b0ca03aeb2"
+  },
+  "project": {
+    "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\gis_conversion_pilot_20261002_v1\\arcgis_visual_review_20261003_v1\\Cearoi_Pilot_Review.aprx",
+    "sha256": "21b17a6293e0ce28e62403c1a161092bf82f3975f3986e92388b606196aae947"
+  },
+  "constraints": [
+    "Rendered map exports were reviewed; interactive project reopening, zooming, panning and layer toggling were not observed.",
+    "Longitude-seam test uses a constant marine class and an all-masked surface. It proves footprint continuity and masking, not detailed land crossing the seam.",
+    "GetCellValue does not automatically wrap equivalent longitudes into these native raster domains. Use the stored unwrapped longitude range for queries; normalized -180..180 aliases require explicit adjustment.",
+    "Rotated native raster queries and arrays follow the ArcGIS sampling behaviour documented by the reader acceptance report.",
+    "The source is provisional b1. This accepts tested conversion behaviour, not terrain quality, finished bathymetry, or production readiness."
+  ],
+  "standalone_arcpy": "licence_initialization_unresolved; executed inside licensed ArcGIS Pro instead",
+  "interactive_ui_smoke_test": "not_observed",
+  "qgis": "pending",
+  "production_conversion": "not_started; requires accepted source after medium, fjord and bathymetry sequence"
+}

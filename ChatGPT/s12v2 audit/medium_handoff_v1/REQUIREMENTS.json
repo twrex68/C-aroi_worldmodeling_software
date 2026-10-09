@@ -1,0 +1,72 @@
+{
+  "status": "HANDOFF_PLAN_ONLY_NOT_EXECUTED",
+  "date": "2026-10-01",
+  "authority": "AUTHOR_REQUEST.txt plus current project ruling chain; refresh live authority before execution",
+  "execution_after": ["completed stitch", "completed selected bathymetry", "completed R108 and Stage H inputs relevant to the baseline"],
+  "fjord_author_requirements": {
+    "eligible_selected_fraction": 0.4,
+    "size_bias": "larger matching computed dissections preferred",
+    "preserve_authored_major_channel_planform": true,
+    "mouth_bed_relative_to_sea_level_m": -100,
+    "apply_to_all_branches_of_selected_complex": true,
+    "bed_rise_m": 5,
+    "distance_per_bed_rise_km": [8, 15],
+    "termination": ["actual valley end", "natural fade to sea level or above", "prescribed cumulative rise reaches sea level"]
+  },
+  "fjord_operational_interpretations": {
+    "selection_unit": "distinct valley complex entering an authored ocean-connected fjord channel, not each pixel or each upstream branch",
+    "selection_scope": "global frozen eligible population, with per-province counts reported",
+    "integer_quota": "floor(0.4 * N + 0.5); report rounding",
+    "branch_start_depth": "inherits local fork depth; never resets to -100 m",
+    "grade": "continuous, using physical thalweg distance; no 5 m staircase",
+    "derived_grade_m_per_km": [0.3333333333333333, 0.625],
+    "derived_uninterrupted_100m_rise_distance_km": [160, 300],
+    "force_short_valleys_to_derived_full_length": false,
+    "selection_repeated_for_branches": false
+  },
+  "proposed_pilot_settings_not_author_rulings": {
+    "main_system_incision_thresholds_m": [50, 100, 200],
+    "initial_main_system_incision_threshold_m": 100,
+    "selection_weight": "sqrt(incised_volume_proxy / median_positive_incised_volume_proxy)",
+    "selection_method": "recorded geographic feature seed; smallest -log(u)/weight without replacement",
+    "sampling_starting_checks": {"along_treated_reach_samples": 8, "across_trough_samples": 5},
+    "comb_oddity_location_cap": 2,
+    "comb_oddity_extent": "compact mapped patches; physical area cap to be set and shown at pilot scale",
+    "target_comb_metric_reduction_fraction": 0.3,
+    "target_excess_grid_alignment_reduction_fraction": 0.25,
+    "pilot_surface_routing_correction_cycle_limit": 3,
+    "production_numeric_tolerances": "freeze from compiled-runtime baseline and pilot precision before scale-up"
+  },
+  "river_requirements": {
+    "derive_from_updated_terrain_and_current_runoff": true,
+    "old_mouths_as_candidate_seeds": false,
+    "snap_to_old_mouths": false,
+    "old_accumulated_discharge_as_current": false,
+    "minimum_independent_completed_super_rivers": {"ela_tarem": 1, "karas_guran": 2, "lp": 1},
+    "standing_qualifying_definition": "R97 and latest current author-approved definition; do not weaken to obtain count",
+    "required_records": ["basin/trunk/branch IDs", "historical mouth if present", "newly derived mouth", "final post-processing mouth", "centreline and branch paths", "discharge and forcing provenance", "bed/water profiles", "split flow balance", "delta footprint and type", "marine recipient", "final water reach", "failure reason"],
+    "final_reroute_after_surface_changes": true
+  },
+  "preservation_and_integration": {
+    "evolution_scope": "selective affected complete catchments/tiles; reuse valid raw fields and checkpoints",
+    "first_full_evolution_scale_up_tile_limit": 1,
+    "global_rebuild_without_scope_change": false,
+    "bed_water_and_wet_mask_separate": true,
+    "fjord_new_inundation_exception": "only ledgered selected corridors; update area/topology/dependencies",
+    "retain_R108_collapse_contract": true,
+    "author_questions_still_separate": ["ADQ-136", "ADQ-137/D34", "ADQ-138", "other unresolved current pass/lone/integrity questions"],
+    "global_read_only_and_routing_QA_allowed_in_plan": true,
+    "fixed_equal_scale_diagnostics": true,
+    "shared_diagnostic_palette_and_unexaggerated_grayscale": true,
+    "raw_gate_status_by_stage_and_generation": true,
+    "preserve_all_trials_and_failures": true
+  },
+  "logical_worker_packages": [
+    {"owner": "Integrator", "task": "authority/input freeze, shared files, compute preflight and promotion"},
+    {"owner": "A", "task": "diagnostics and baseline artifact atlas", "depends_on": ["input identities"]},
+    {"owner": "B", "task": "terrain naturalness and source-stage repairs", "depends_on": ["A", "frozen controls"]},
+    {"owner": "C", "task": "fjord selection, all-branch beds and marine/wet-mask connection", "depends_on": ["B settled geometry"]},
+    {"owner": "D", "task": "terrain-derived hydrology, deltas and marine coupling", "depends_on": ["B", "C"]},
+    {"owner": "E", "task": "independent physical/visual and downstream verification", "depends_on": ["each candidate", "integrated candidate"]}
+  ]
+}

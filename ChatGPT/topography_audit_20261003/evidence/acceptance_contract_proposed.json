@@ -1,0 +1,120 @@
+{
+  "schema_version": "audit-proposal-1",
+  "status": "PROPOSED_NOT_AN_EXECUTABLE_VALIDATOR",
+  "authority": "Latest explicit author instructions/rulings supersede this proposal",
+  "evidence_baseline": "F80/F81; exact paths in baseline_candidates.json",
+  "measured_medium": [
+    "20261003_m1_ela_tarem",
+    "20261003_m2_ela_tarem"
+  ],
+  "late_status": "F124 withdrew erodibility bands and launched m3; reconcile its current state before compute",
+  "required_identities": [
+    "final_dem_sha256",
+    "bed_surface_id",
+    "water_surface_id",
+    "routing_potential_id",
+    "vector_subgrid_id",
+    "code_hashes",
+    "input_hashes",
+    "geometry_id",
+    "mask_ids",
+    "reference_ids",
+    "ruling_ids",
+    "continent_ids"
+  ],
+  "acceptance_parts": [
+    "hard_author_constraints",
+    "morphology_reference_diagnostics",
+    "author_artistic_acceptance"
+  ],
+  "promotion_requires": [
+    "complete_atomic_manifest",
+    "final_surface_checks_pass",
+    "full_basin_inventory",
+    "exceptions_explicit",
+    "independent_check",
+    "required_author_acceptance"
+  ],
+  "states": [
+    "RUNNING",
+    "INCOMPLETE",
+    "COMPUTED_FAILED_QA",
+    "REVIEW_PENDING",
+    "ACCEPTED"
+  ],
+  "rules": [
+    {
+      "id": "sea_cliff",
+      "authority": "R107/R108",
+      "value_m": 1100,
+      "scope": "qualifying final sea cliffs",
+      "test": "after last terrain-changing stage"
+    },
+    {
+      "id": "mountain_basin",
+      "authority": "R117-9",
+      "threshold_km2": 1000,
+      "comparison": "greater_than",
+      "scope": "complete closed mountain basin inventory",
+      "test": "physical outlet or explicitly authorized exception"
+    },
+    {
+      "id": "large_endorheic_quota",
+      "authority": "R117-9",
+      "maximum": 1,
+      "scope": "per continent",
+      "test": "explicit identity plus water balance, not old L8 overlap"
+    },
+    {
+      "id": "fjord_selection",
+      "authority": "R117-1/R120",
+      "fraction": 0.4,
+      "scope": "eligible shore-reaching systems by count",
+      "test": "freeze denominator, rounding and larger-system preference from authoritative selection contract"
+    },
+    {
+      "id": "fjord_floor",
+      "authority": "R117-1",
+      "mouth_m": -100,
+      "upstream_rise_m": 5,
+      "distance_km_range": [
+        8,
+        15
+      ],
+      "shore_transition_m": 100,
+      "scope": "selected actual valley systems",
+      "test": "variable widths, fork continuity, actual termination, resolved or explicit subgrid geometry"
+    },
+    {
+      "id": "super_rivers",
+      "authority": "R97",
+      "minimum_by_sheet": {
+        "ela_tarem": 1,
+        "karas_guran": 2,
+        "lp": 1
+      },
+      "test": "successful connected systems after terrain-derived rerouting"
+    },
+    {
+      "id": "fixed_author_geography",
+      "authority": "R124/R125 plus existing feature rulings",
+      "test": "preserve extent/profile choices and exact masks; exceptions by ID"
+    }
+  ],
+  "proposed_tolerances": {
+    "cumulative_cut_budget_m": null,
+    "cumulative_fill_budget_m": null,
+    "repair_volume_budget_km3": null,
+    "height_distribution_tolerance": null,
+    "halo_core_delta_tolerance_m": null,
+    "orientation_excess_tolerance": null,
+    "reference_morphology_ranges": null,
+    "runtime_memory_budget": null
+  },
+  "unset_tolerance_policy": "Calibrate on matched references/pilot, declare PROPOSED, freeze before tests; never fill with invented universal standards.",
+  "non_goals": [
+    "ArcGIS translation audit",
+    "global research-grade tectonic or ice-flow reimplementation",
+    "new all-sheet rollout without prerequisites"
+  ]
+}

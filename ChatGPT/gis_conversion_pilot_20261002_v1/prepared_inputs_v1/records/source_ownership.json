@@ -1,0 +1,30 @@
+{
+ "schema": "cearoi_source_ownership_v1",
+ "owner_codes": {
+  "alturasia": 0,
+  "arisca_ulthwain": 1,
+  "ela_tarem": 2,
+  "kal_torith": 3,
+  "kal_ushar": 4,
+  "karas_guran": 5,
+  "kethara": 6,
+  "lp": 7,
+  "maris": 8,
+  "sironia": 9,
+  "polnaria": 10,
+  "farhold_group": 11
+ },
+ "special_codes": {
+  "254": "sea drawn by >= 1 source frame, no land",
+  "255": "no source frame: ocean by the world default"
+ },
+ "rules": [
+  "1. A source's land is never removed by another source's sea or frame (R5-4 'the zoom-ins' silence is not a deletion'; R10-3; R107-2). Where several sources draw land in one target pixel their land fractions add (the gate counts such pixels: measured 0 at native resolution, Agent N s02).",
+  "2. The Farhold group's 'foreign' cells (other sheets' land inside its frame) cast no vote.",
+  "3. World-art land with no source land: standalone components would survive (R5-4: none remain); fringe components stay ocean (registration fringe, as stitch v1).",
+  "4. R114-4: Polnaria's own drawing wins on its coast; the 603 R6-3 cells stay SEA.",
+  "5. R114-5: land north of +84.375 (Kal Torith's tip, 3,795 km2) is an off-grid record counted in the land total; the south cap below -84.375 is Polnaria's off-grid native data (R6-2).",
+  "6. owner = the source with the largest land fraction in the pixel; water identity owned by the source whose class dominates; file order is never a tie-breaker (ties impossible: land overlap 0)."
+ ],
+ "lake_uid": "(owner code + 1) * 10000 + the source's lake_id"
+}

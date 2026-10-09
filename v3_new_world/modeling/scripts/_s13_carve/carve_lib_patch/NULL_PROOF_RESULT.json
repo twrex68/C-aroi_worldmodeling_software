@@ -1,0 +1,82 @@
+{
+ "check_A_inputs_only": {
+  "feature": "KE_trunk_1 (real, no r136_2c)",
+  "npz_sha_original": "ba1e40d31d98e5665097928694249cb9dba51e894ea3a03dbdc9cfb8020bfd2c",
+  "npz_sha_candidate": "ba1e40d31d98e5665097928694249cb9dba51e894ea3a03dbdc9cfb8020bfd2c",
+  "npz_identical": true,
+  "json_original": {
+   "features": [
+    {
+     "id": "KE_trunk_1",
+     "kind": "trunk_valley",
+     "stations": [
+      {
+       "frac": 0.0,
+       "label": "mouth",
+       "width_km": 4.25
+      },
+      {
+       "frac": 0.5,
+       "label": "mid",
+       "width_km": 2.73
+      },
+      {
+       "frac": 1.0,
+       "label": "head",
+       "width_km": 1.52
+      }
+     ],
+     "floor_depth_m_below_local_upland": 97.8
+    }
+   ]
+  },
+  "json_candidate": {
+   "features": [
+    {
+     "id": "KE_trunk_1",
+     "kind": "trunk_valley",
+     "stations": [
+      {
+       "frac": 0.0,
+       "label": "mouth",
+       "width_km": 4.25
+      },
+      {
+       "frac": 0.5,
+       "label": "mid",
+       "width_km": 2.73
+      },
+      {
+       "frac": 1.0,
+       "label": "head",
+       "width_km": 1.52
+      }
+     ],
+     "floor_depth_m_below_local_upland": 97.8
+    }
+   ]
+  },
+  "json_identical": true
+ },
+ "check_B_full_engine_comparison": {
+  "feature": "KT_trunk_3 (r136_2c stripped to simulate no-new-fields)",
+  "inputs_identical": true,
+  "original_run": {
+   "elapsed_s": 14.71,
+   "return_code": 0,
+   "stdout_tail": "{\n\"sources_px\": {\n\"overlay\": 0,\n\"family_fjord_oldglac\": 1913630,\n\"snowline_swe\": 1385,\n\"total\": 1913630\n},\n\"trunk_km\": 46550.8,\n\"heads\": 2926,\n\"deepening_m\": {\n\"p50\": 45.2,\n\"max\": 350.0\n},\n\"touched_px\": 618421,\n\"lowered_m\": {\n\"p50\": 54.6,\n\"p99\": 378.9\n},\n\"infilled_px\": 89211,\n\"trough_lake_candidates\": 128,\n\"gates\": {\n\"protection_bit_exact\": true,\n\"outside_domain_bit_exact\": true,\n\"only_lowering\": true,\n\"lone_summits_kept\": true,\n\"land_above_sea\": true\n},\n\"seconds\": 13.3\n}\n",
+   "stderr_tail": "",
+   "out_dir": "C:\\Users\\Zakalwe\\AppData\\Local\\Temp\\claude\\C--Users-Zakalwe-Documents-Claude-Projects-C-aroi-Worldbuilding\\7a3d7531-f397-4655-8683-474bf2a60517\\scratchpad\\s13_ke_kt_work\\null_proof_run\\out_B_original"
+  },
+  "candidate_run": {
+   "elapsed_s": 16.02,
+   "return_code": 0,
+   "stdout_tail": "{\n\"sources_px\": {\n\"overlay\": 0,\n\"family_fjord_oldglac\": 1913630,\n\"snowline_swe\": 1385,\n\"total\": 1913630\n},\n\"trunk_km\": 46550.8,\n\"heads\": 2926,\n\"deepening_m\": {\n\"p50\": 45.2,\n\"max\": 350.0\n},\n\"touched_px\": 618421,\n\"lowered_m\": {\n\"p50\": 54.6,\n\"p99\": 378.9\n},\n\"infilled_px\": 89211,\n\"trough_lake_candidates\": 128,\n\"gates\": {\n\"protection_bit_exact\": true,\n\"outside_domain_bit_exact\": true,\n\"only_lowering\": true,\n\"lone_summits_kept\": true,\n\"land_above_sea\": true\n},\n\"seconds\": 14.5\n}\n",
+   "stderr_tail": "",
+   "out_dir": "C:\\Users\\Zakalwe\\AppData\\Local\\Temp\\claude\\C--Users-Zakalwe-Documents-Claude-Projects-C-aroi-Worldbuilding\\7a3d7531-f397-4655-8683-474bf2a60517\\scratchpad\\s13_ke_kt_work\\null_proof_run\\out_B_candidate"
+  },
+  "glacial_npy_array_equal": true,
+  "control_carve_report_equal_excl_paths": true
+ },
+ "overall_null_proof": "PASS"
+}

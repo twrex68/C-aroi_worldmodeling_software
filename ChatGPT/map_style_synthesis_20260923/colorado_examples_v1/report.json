@@ -1,0 +1,68 @@
+{
+  "producer": "preserve_colorado_previews_v1.py",
+  "image_producer": "built-in image_gen tool",
+  "authority": "User request: show a synthesized example of each for Colorado; R73-1",
+  "purpose": "Illustrative style comparison",
+  "status": "generated preview; not DEM-rendered or geographically validated",
+  "inputs": [
+    {
+      "style": "atlas",
+      "path": "C:\\Users\\Zakalwe\\.codex\\generated_images\\01a0d095-fc69-7a61-a300-2e737d5be7f2\\exec-6506b59f-e71e-4819-ad66-f1d094a792eb.png",
+      "sha256": "d1c3726f1c7f180ac117bf761211f219a13179fd44f555ac83f9097d58a7eece",
+      "output": "colorado_living_atlas.png",
+      "dimensions": [
+        1456,
+        1080
+      ]
+    },
+    {
+      "style": "copper",
+      "path": "C:\\Users\\Zakalwe\\.codex\\generated_images\\01a0d095-fc69-7a61-a300-2e737d5be7f2\\exec-9712d3e3-3f88-4331-8076-c33782ae9655.png",
+      "sha256": "286368ca1d8dea66fe5a19f7ab750746b7d9b10d6faa21d71760bb1343eb4187",
+      "output": "colorado_sculpted_copper_teal.png",
+      "dimensions": [
+        1456,
+        1080
+      ]
+    },
+    {
+      "style": "prismatic",
+      "path": "C:\\Users\\Zakalwe\\.codex\\generated_images\\01a0d095-fc69-7a61-a300-2e737d5be7f2\\exec-076d9337-7a32-49a7-b1f7-291dff7596f7.png",
+      "sha256": "1797464d2097f81cf77cd74f7b6037d09e137b4896548aa1c39833034aad11fe",
+      "output": "colorado_prismatic_survey.png",
+      "dimensions": [
+        1457,
+        1080
+      ]
+    },
+    {
+      "path": "ChatGPT/map_style_synthesis_20260923/COLORADO_PREVIEW_PROMPTS_v1.json",
+      "sha256": "6f004b33df1953058b0735f423351a16f48ce339572d6c5426dcc7f66520bfb5"
+    },
+    {
+      "path": "ChatGPT/map_style_synthesis_20260923/colorado_reference_v2/colorado_geography_reference.jpg",
+      "sha256": "498fd5c161eb0ee711a0b0334e669f7134484d20e770f38966d227cd967f45e9"
+    },
+    {
+      "path": "ChatGPT/map_style_synthesis_20260923/design_board_v2/STYLE_COMPARISON.png",
+      "sha256": "4f41392836388a6299bed343da5865316ac51c747b7c13c2246762cd2a45b269"
+    }
+  ],
+  "seeds": "Not exposed by image_gen",
+  "parameters": {
+    "prompt_file": "COLORADO_PREVIEW_PROMPTS_v1.json",
+    "geographic_reference": "ChatGPT/map_style_synthesis_20260923/colorado_reference_v2/colorado_geography_reference.jpg",
+    "style_reference": "ChatGPT/map_style_synthesis_20260923/design_board_v2/STYLE_COMPARISON.png",
+    "palette_variant": "Colorado relative-elevation illustration"
+  },
+  "checks": {
+    "byte_exact_copies": true,
+    "image_count": 3,
+    "visual_review": "completed"
+  },
+  "limitations": [
+    "No numeric DEM consumed",
+    "Pixel-identical regeneration not guaranteed",
+    "Contours illustrative"
+  ]
+}

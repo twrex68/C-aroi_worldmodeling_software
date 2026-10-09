@@ -1,0 +1,1676 @@
+{
+ "note": "Cearoi physical model, unified tree, 2026-09-15",
+ "baseline": "chain v24 pass 2; L6/L7 v26",
+ "files": [
+  {
+   "path": "HANDOFF_2026-09-15.md",
+   "bytes": 8004,
+   "sha256": "3454f076f7599d664a4f5f364277e698b0405dd070caeaf7f2d7c5885e4dc61b"
+  },
+  {
+   "path": "README.md",
+   "bytes": 14613,
+   "sha256": "2ee275fb066dbb5a935c308d5aa79987ae53ae650c5300234431950d60ae001e"
+  },
+  {
+   "path": "README.md.pre-v17.bak",
+   "bytes": 9949,
+   "sha256": "de361dbc8ec1f185404b495cfb768911fbe72a7568ea0737dadc8239d1ee6f2b"
+  },
+  {
+   "path": "README.md.pre-v18.bak",
+   "bytes": 12399,
+   "sha256": "4d2218375b5184199e831fcfe277b252dbb19546e125f48a5738ed74f0635827"
+  },
+  {
+   "path": "README.md.pre-v19.bak",
+   "bytes": 13766,
+   "sha256": "e676dfc5a997bc63e1f46aaaa65f2edfdf4e396b210107996cd1545a133059b1"
+  },
+  {
+   "path": "REBUILD_RISKS_v19.md",
+   "bytes": 9598,
+   "sha256": "3df4b80aad71db9e4ffa8bcdc0bc79e4a4a402878b861e9469517b95ab2dc553"
+  },
+  {
+   "path": "SCOPE_AND_STOPPING.md",
+   "bytes": 4887,
+   "sha256": "008fdc5df36425ef69344fe3583977e09899fd99db78aed98181036b56a2fb17"
+  },
+  {
+   "path": "VERSION_LOG.md",
+   "bytes": 33423,
+   "sha256": "6d749be5ba7806439acafecaf48ab5ca2429fddd2be19a76f3a86c7d36c5ace2"
+  },
+  {
+   "path": "VERSION_LOG.md.pre-v18.bak",
+   "bytes": 10835,
+   "sha256": "07a174dc8934c72b1cdfc01a465ebd14b51420047ffc0459249f85ebbcea6f3b"
+  },
+  {
+   "path": "VERSION_LOG.md.pre-v19.bak",
+   "bytes": 16994,
+   "sha256": "b920f4c2dc4bcfe58cf4e2c94cda82236ba98e453da83ced41dcf38f37fd0613"
+  },
+  {
+   "path": "data/BIG_SHA256_l6.txt",
+   "bytes": 84,
+   "sha256": "6568b9f57133f97da78f243f3bea0bc06a3524a4cc0395c98e174e2822b3a996"
+  },
+  {
+   "path": "data/BIG_SHA256_l7.txt",
+   "bytes": 168,
+   "sha256": "40c2867a0264c45094a9d97a5e61d9a254d632799cb6a8ce8f8065b863089a89"
+  },
+  {
+   "path": "data/BIG_SHA256_mon.txt",
+   "bytes": 168,
+   "sha256": "9edbdb3e4ad2efd8e0bda544f9270e0f3aa35a2b367d9d96813c80deece2ee5b"
+  },
+  {
+   "path": "data/BIG_SHA256_v17.txt",
+   "bytes": 345,
+   "sha256": "6fcd6fc1519bc06bdbcd6c4c504fd9ec8e337c17c36bbfed55a2f674917178f3"
+  },
+  {
+   "path": "data/BIG_SHA256_v18.txt",
+   "bytes": 180,
+   "sha256": "4cff945c8a65171023c27841381eeb839b4ef925cb931c7d452b486a5610ce57"
+  },
+  {
+   "path": "data/BIG_SHA256_v19.txt",
+   "bytes": 678,
+   "sha256": "18ce28105033b04e22b14f9f08fe24ec388de6198266ba59d9a906352f6bd229"
+  },
+  {
+   "path": "data/BIG_SHA256_v24.txt",
+   "bytes": 595,
+   "sha256": "1eba7477c65ce656d8e2a379a2cc3b58d382022fc7547e1b7da7f8d813ec093c"
+  },
+  {
+   "path": "data/ebm_seasonal_v13.npz",
+   "bytes": 1203196,
+   "sha256": "b7a18ae9b7630ccefa1d5285c3f88555d2f3d4f4ad8b8f2ef02191f23eb79e74"
+  },
+  {
+   "path": "data/ebm_v19.npz",
+   "bytes": 96325003,
+   "sha256": "2eb4f12193e035c66e7fcea99d243c925debe15e9cf8d626cac8504c4cdf4529"
+  },
+  {
+   "path": "data/ebm_v24.npz",
+   "bytes": 155515830,
+   "sha256": "45a73f5d1fd91adf102e651fb7f0194643437d8e56e19771d5917db0dc928918"
+  },
+  {
+   "path": "data/ebm_zonal_v19.npz",
+   "bytes": 899442,
+   "sha256": "3738694cdec921fcf43dcac54afba3e595943a2374e0249feaeb1d14a90a567a"
+  },
+  {
+   "path": "data/ebm_zonal_v24.npz",
+   "bytes": 888777,
+   "sha256": "9cbbe9405c04d133f0c570af74687e7ec6b1ab5274e895bffa41b444c5b70880"
+  },
+  {
+   "path": "data/g9_bathy_v15.npy",
+   "bytes": 55125128,
+   "sha256": "ee06d57369fb230cfcf07c4391186ff035ef093f0364d9a5a01179ea40c9e92a"
+  },
+  {
+   "path": "data/g9_bathy_v15.npz",
+   "bytes": 13282142,
+   "sha256": "53c1f6c54824180e9c6bfee8fc52c498fa81dedb346b98838307fba2d3198538"
+  },
+  {
+   "path": "data/g9_d2land_v13.npz",
+   "bytes": 29792833,
+   "sha256": "6424f277ff3059de1d9ea9898598ea16d97c28a3bbd97d3d05958edf58123043"
+  },
+  {
+   "path": "data/g9_d2land_v13_f16.npz",
+   "bytes": 9907930,
+   "sha256": "eae76591b1f83842f18ebef61fc56982ac6e3b86b7b35d980e704d6bcdff6987"
+  },
+  {
+   "path": "data/g9_elev_v13.npz",
+   "bytes": 27788882,
+   "sha256": "238f2478aa0b6f2419802db91e9139a542d86f76280b9443129fd7a625d1a41c"
+  },
+  {
+   "path": "data/g9_elev_v13_i16.npz",
+   "bytes": 8957487,
+   "sha256": "43b655cccbedb0a4e66c7b190794e3ec39eacc2e896f36bbde5108d760a9eef7"
+  },
+  {
+   "path": "data/g9_land_v11b.npy",
+   "bytes": 13781378,
+   "sha256": "608c5028cbb921d67cdc2cf8a5692ec214e75202e4d8c16551765e3964346271"
+  },
+  {
+   "path": "data/g9_water_class_v11b.npz",
+   "bytes": 125378,
+   "sha256": "781d1be5ba7b2883e39df1b875d9339ec4eec5033c78171bb75cca1f67ffd726"
+  },
+  {
+   "path": "data/l3_glyphs_v13.npz",
+   "bytes": 16273977,
+   "sha256": "664a0c7eacb90441e342a8a7f2479c89700e46d492928248e8dc75df125f40f6"
+  },
+  {
+   "path": "data/l4_advect_relax_v19.npz",
+   "bytes": 101212271,
+   "sha256": "2f0d88643f23f0a540702273dc2d9ed5dc68273a4c87c3952ff6a2592f5cb071"
+  },
+  {
+   "path": "data/l4_advect_relax_v24.npz",
+   "bytes": 101525697,
+   "sha256": "261cf05d258b293933dd21b2af397208d696854d263e69351c274a890cf07693"
+  },
+  {
+   "path": "data/l4_ocean_v19.npz",
+   "bytes": 37295697,
+   "sha256": "3c87d26914ffc07af02779ecee30ffc5185addeff9c8f73a3c145206c7f3a864"
+  },
+  {
+   "path": "data/l4_ocean_v24.npz",
+   "bytes": 37295697,
+   "sha256": "3c87d26914ffc07af02779ecee30ffc5185addeff9c8f73a3c145206c7f3a864"
+  },
+  {
+   "path": "data/l4_thermocline_v19.npz",
+   "bytes": 238234668,
+   "sha256": "631d0ddd0252e9719dfa9a94fdb2ef6b841b6b7ba845fae3ffb83823c0097cd0"
+  },
+  {
+   "path": "data/l4_thermocline_v24.npz",
+   "bytes": 233294769,
+   "sha256": "efe3e7a49e3acae4bd510d8e88d44987f7f17f62956efe2bbb7cd7dd004c3672"
+  },
+  {
+   "path": "data/l5_winds_v19.npz",
+   "bytes": 176180010,
+   "sha256": "f9199d357cf148cde6e9de9f53a39beea42635877ccb129ccd76df1eb437340a"
+  },
+  {
+   "path": "data/l5_winds_v24.npz",
+   "bytes": 176180164,
+   "sha256": "c1d91e3b8efd630edb7db992d402f4e2fb90ca984a8c394bb744b7a58f28b1a8"
+  },
+  {
+   "path": "data/l6_precip_v24.npz",
+   "bytes": 108078323,
+   "sha256": "be020ae6cf10c923ec309ff0618996f1d17ef347c196946df90295836d7af01b"
+  },
+  {
+   "path": "data/l6_precip_v26.npz",
+   "bytes": 116846499,
+   "sha256": "25d2c77d059bfc056186afc8a6fd138d7cf3a9941a9504e3ccb28136bc468edb"
+  },
+  {
+   "path": "data/l7_koppen_v24.npz",
+   "bytes": 74758483,
+   "sha256": "3d272958a75d0c42eec86d461034dd1c6a8eaad0caa9e60bee3f60b340b91720"
+  },
+  {
+   "path": "data/l7_koppen_v26.npz",
+   "bytes": 75065582,
+   "sha256": "f6aee58ea282d3a34faae31d09694b9f30e53c250fcd5749e532c18b64d0d6a9"
+  },
+  {
+   "path": "data/labels_v11b.npz",
+   "bytes": 146613,
+   "sha256": "e4ac331c82f9f80530be3502ff41bb19db63275558dc4f0a4ae88f865ca83144"
+  },
+  {
+   "path": "data/north_basins_v13.npz",
+   "bytes": 216734,
+   "sha256": "93b6c9c5faccd4016b785424a5519c71591988f8ea86b3341b1870e1197909c8"
+  },
+  {
+   "path": "data/q_ocean_v19.npz",
+   "bytes": 16808154,
+   "sha256": "64beca788e97c17b5254f1e7a65b2f0308defc720c7223eb71cfeaf9f208cc61"
+  },
+  {
+   "path": "data/q_ocean_v24.npz",
+   "bytes": 17038642,
+   "sha256": "3c5465f2de8c602522ab05a2ff71282fffa8793b73898591a35ec96fb23e7e2a"
+  },
+  {
+   "path": "data/sea_temperature_v24.npz",
+   "bytes": 2029015,
+   "sha256": "e62e06ee2d6afa20f27896efa85c197ac4db2a94ab34260fed59d35eb754d498"
+  },
+  {
+   "path": "data/sst_overturning_v19.npz",
+   "bytes": 82090447,
+   "sha256": "63d6c2272f442cae1a589b2fddfe4725519cbe6ecab877a0e46a769d107761d1"
+  },
+  {
+   "path": "data/sst_overturning_v24.npz",
+   "bytes": 83578485,
+   "sha256": "02120b26d34277470b828a0ddcca0b176e68bd7d76c674be046e31ba40b37e5c"
+  },
+  {
+   "path": "data/thermo_constants_v19.npz",
+   "bytes": 26332,
+   "sha256": "142dbdccf4a3c0af380b8784525465346b7c2c6245369ec64ebb78bd1fe37fd7"
+  },
+  {
+   "path": "data/thermo_constants_v24.npz",
+   "bytes": 26226,
+   "sha256": "225d005b6cab49e37ea1cd7208a2d9e49faa3f6f4ce8494210a3aebfe43f5390"
+  },
+  {
+   "path": "data/v11_registration.json",
+   "bytes": 3084,
+   "sha256": "6020e05abf5bdf8703dcf3f9a18d6490e8384d91deeaba74c5be451fd42493ed"
+  },
+  {
+   "path": "data/v11b_component_registry.json",
+   "bytes": 74451,
+   "sha256": "673492ccf8400163f7530b0a251e0a1578caa00b49bc3f37d9b63a9820d0c7a9"
+  },
+  {
+   "path": "data/_superseded/D2C_cache.npy",
+   "bytes": 55125128,
+   "sha256": "69ed6b3615370b0107e381cbbb4d7ee8d5c3b900ed8d4dbf696a845dd0910ba5"
+  },
+  {
+   "path": "data/_superseded/ebm_v16.npz",
+   "bytes": 5235898,
+   "sha256": "ea9fd895bec07fb7db12b354b093d05217dedcd99242117ab380169fac0a8abf"
+  },
+  {
+   "path": "data/_superseded/ebm_v17.npz",
+   "bytes": 15413733,
+   "sha256": "940624147afce372a5d96021eb38a4df2f2850236023f3b9711532aa5b76633d"
+  },
+  {
+   "path": "data/_superseded/g9_bathy_v13.npz",
+   "bytes": 12361532,
+   "sha256": "219d96dfc2efe3e26b0336ac1664c82e4bcb6de06bbcd4b41109b9ae97716a97"
+  },
+  {
+   "path": "data/_superseded/g9_bathy_v14.npz",
+   "bytes": 13244840,
+   "sha256": "41ceb83d72b8e895b98d07189d27973af01644514d970e2fd9269841aee9997c"
+  },
+  {
+   "path": "data/_superseded/g9_land_v11.npy",
+   "bytes": 13781378,
+   "sha256": "f7dbf3bb4f644e164ac6b735d833022ac29387f295c03fc61b70080368ec882d"
+  },
+  {
+   "path": "data/_superseded/g9_land_v11a.npy",
+   "bytes": 13781378,
+   "sha256": "bcb2f72ec1da416014750e9400c9f7b6a7212fdd53e528ab62317ef64e1f793d"
+  },
+  {
+   "path": "data/_superseded/g9_water_class_v11a.npz",
+   "bytes": 125560,
+   "sha256": "95c76255f21672b375caa86740da1b293a94aa13792bf4195d5bfbba115b429b"
+  },
+  {
+   "path": "data/_superseded/l3_glyphs_v13_small.npz",
+   "bytes": 8056541,
+   "sha256": "318f461f805406e0074d2786ded8f589d20a32d53661e40819fb289a5b2ba08e"
+  },
+  {
+   "path": "data/_superseded/l4_advect_relax_v18.npz",
+   "bytes": 101081040,
+   "sha256": "8da063f747e72af91c8475defa2dc3d0304dd4a9b5e38e4605bfd91741efc19e"
+  },
+  {
+   "path": "data/_superseded/l4_ocean_v13.npz",
+   "bytes": 37760482,
+   "sha256": "7088cf5182e977ed12d03365b9935dc67fc3036ecbef84b96ffde84f3ddcd05a"
+  },
+  {
+   "path": "data/_superseded/l4_ocean_v13_small.npz",
+   "bytes": 2932345,
+   "sha256": "036796ffe44b9108933cb4f804432cee04897870c58fd9cba1e9475637442aa6"
+  },
+  {
+   "path": "data/_superseded/l4_ocean_v13b.npz",
+   "bytes": 2148265,
+   "sha256": "3988a12f9dc4a0bd9231491296f9e57bc58ba4306b4ab3a7295b8db9e5d63746"
+  },
+  {
+   "path": "data/_superseded/l4_ocean_v14.npz",
+   "bytes": 2154285,
+   "sha256": "2792fccd504000e7d725c1d250c65329f3fed0580c804c59d0f7f64ebe1fee9e"
+  },
+  {
+   "path": "data/_superseded/l4_ocean_v15.npz",
+   "bytes": 2154439,
+   "sha256": "19a9e353921fb71fb6af806da9410ecb30e70685d146db48cef6ceb852e967ad"
+  },
+  {
+   "path": "data/_superseded/l4_ocean_v16.npz",
+   "bytes": 2149890,
+   "sha256": "adf3b8235080d8924afc44292280f942c1304389aee8021d9d1603b7fcfcbc92"
+  },
+  {
+   "path": "data/_superseded/l4_ocean_v17.npz",
+   "bytes": 37295697,
+   "sha256": "3c87d26914ffc07af02779ecee30ffc5185addeff9c8f73a3c145206c7f3a864"
+  },
+  {
+   "path": "data/_superseded/l4_thermocline_v13.npz",
+   "bytes": 69777446,
+   "sha256": "2654be37f6407e5fd4c49a9b69a4498dfb12a70c25c05dc1934d5ca967a66a9c"
+  },
+  {
+   "path": "data/_superseded/l4_thermocline_v13b.npz",
+   "bytes": 68785379,
+   "sha256": "ace58cbf6ddcd2c545a492a6086a366bb6c3e2ba592721ec1ef21c7ba8d8a87e"
+  },
+  {
+   "path": "data/_superseded/l4_thermocline_v15.npz",
+   "bytes": 69507744,
+   "sha256": "3649c114fd2f888758d55579cf5862abb51aab16d935e78a1e650a188b9bdd29"
+  },
+  {
+   "path": "data/_superseded/l4_thermocline_v17.npz",
+   "bytes": 233311740,
+   "sha256": "ae72d43c9fe7a9274ca286ea2f420364714bdadf0fa024b951f666074debe3f8"
+  },
+  {
+   "path": "data/_superseded/l5_winds_v13.npz",
+   "bytes": 176327401,
+   "sha256": "fa854212624c4191206599d46d10b2fdbb11e355eb2720371672e357576d26ce"
+  },
+  {
+   "path": "data/_superseded/l5_winds_v13_f16.npz",
+   "bytes": 64056487,
+   "sha256": "7acda19c1e7b65a10708eb96607ad1622787c67c3f200ee1d2c4a263d160794b"
+  },
+  {
+   "path": "data/_superseded/l5_winds_v17.npz",
+   "bytes": 176179257,
+   "sha256": "525ec33a10e309c1cc903b9262755628f5584fc311a887ebf91dbe9d96a49d83"
+  },
+  {
+   "path": "data/_superseded/l6_precip_v23.npz",
+   "bytes": 106659092,
+   "sha256": "ef4696cde5179c13e2cc79804d167f7403a65cedf69c45b74c120844567d1ab2"
+  },
+  {
+   "path": "data/_superseded/labels_v11.npz",
+   "bytes": 146666,
+   "sha256": "2ec85cd51f102709009af4be8239fcc5b466fcba010c0c6746904ba765cd407e"
+  },
+  {
+   "path": "data/_superseded/labels_v11a.npz",
+   "bytes": 147224,
+   "sha256": "914133f04e5ffa07b3fbda21d6a7fcb152e1d6c24963586984ce06d413e77233"
+  },
+  {
+   "path": "data/_superseded/north_geometry_proposals_v13.npz",
+   "bytes": 4029622,
+   "sha256": "0c041c8d629e48de0ae0685d78e57aedad0ab6b076d5e5e7b3cbfc1ebf2f4e74"
+  },
+  {
+   "path": "data/_superseded/q_ocean_v17.npz",
+   "bytes": 16770923,
+   "sha256": "724f39cf5dbd307d810d8c58f77eeb71fdbdec47bbf19b9fbae971c6dcff46f0"
+  },
+  {
+   "path": "data/_superseded/sironia_moved_v11a.npy",
+   "bytes": 13781378,
+   "sha256": "a7de6f9c64cd873b2f9f8a4cdfb7a90a9648747da67a5310c122b2348a9b2625"
+  },
+  {
+   "path": "data/_superseded/sironia_orig_v11.npy",
+   "bytes": 13781378,
+   "sha256": "61d2fef01b6b137ec708599313d0c9bebefcd1eb2dcc04b6a75c105fb4f08a72"
+  },
+  {
+   "path": "data/_superseded/sst_feedback_v13b.npz",
+   "bytes": 56230332,
+   "sha256": "e6bd3c8c65e8196059757415e5d6285c1b6f9fd633edfe20d405ee87083aabb9"
+  },
+  {
+   "path": "data/_superseded/sst_overturning_v14.npz",
+   "bytes": 15909098,
+   "sha256": "256b61d3ff98b3dff68a0dbf922aea0911fc6a701890d16a5343153927979a86"
+  },
+  {
+   "path": "data/_superseded/sst_overturning_v15.npz",
+   "bytes": 16431371,
+   "sha256": "d760567986a12320d75452831431b5cd4842cc9289b72508e39b5cbad8ef64ae"
+  },
+  {
+   "path": "data/_superseded/sst_overturning_v16.npz",
+   "bytes": 16536225,
+   "sha256": "bc63642f61aec696b83c6a88aaf336ebaa6bdca44a9060cf888fe6a0a0412554"
+  },
+  {
+   "path": "data/_superseded/sst_overturning_v17.npz",
+   "bytes": 76745457,
+   "sha256": "ebd9efe1c3d885e02d51a1cdd4e3418dee47299e3293c9793ae7174dc456ba28"
+  },
+  {
+   "path": "data/_superseded/sst_overturning_v18.npz",
+   "bytes": 81583668,
+   "sha256": "cc1f1110c9df8148f1a5eba8a221709ce216506f271e73bb02210fb0bc912880"
+  },
+  {
+   "path": "data/_superseded/thermo_constants_v13.npz",
+   "bytes": 23470,
+   "sha256": "168e5fb33a66e7c5030fb09d8a128b9150507cd14c9940e9484c6ad584433a4e"
+  },
+  {
+   "path": "data/_superseded/thermo_constants_v16.npz",
+   "bytes": 26035,
+   "sha256": "cb98d8832a9be531ddbdd1b9f98cedc0c3a64906c43e6f3e29ef87b4013db8a9"
+  },
+  {
+   "path": "data/_superseded/thermo_constants_v17.npz",
+   "bytes": 26410,
+   "sha256": "06021296215120309b8fe8433f08d31471765f393269d4bc5ee1be3eeae1a5f8"
+  },
+  {
+   "path": "derivations/01_l6_precipitation_v23.md",
+   "bytes": 9937,
+   "sha256": "9cd7a6c80961d74d36416e349b0a2f50088a6db6989b042ea22d53c82b3b3443"
+  },
+  {
+   "path": "derivations/07_koppen_v24.md",
+   "bytes": 8177,
+   "sha256": "a8035c94249ff7a17cd6e1f7ba934f68201d368699deebc3c6ef96ce15f24645"
+  },
+  {
+   "path": "derivations/08_v11_registration_and_warp.md",
+   "bytes": 15576,
+   "sha256": "47dd70e353020305a4492a3280a7ddb1582a9a4bd75f62cef77c0100d06fab79"
+  },
+  {
+   "path": "derivations/09_thermocline_and_sst_v13.md",
+   "bytes": 10804,
+   "sha256": "bae922ae2ec3a8d2de0d15b228b18473c77fde4c78c02cb073384a69d6c86e28"
+  },
+  {
+   "path": "derivations/10_north_geometry_proposals_v13.md",
+   "bytes": 8004,
+   "sha256": "a34194217eb68c380606247745d5c8a748c5a6bcb1276d537c6eb6d0f7460b20"
+  },
+  {
+   "path": "derivations/11_v14_northern_seas_result.md",
+   "bytes": 5793,
+   "sha256": "31966da779239a251cce67345c6d08ee6a06e01d7e9f9418671317ab35c912f9"
+  },
+  {
+   "path": "derivations/CEAROI_L_P_HYDROLOGY_canon.md",
+   "bytes": 5620,
+   "sha256": "0bd2436c7658a24fe06ba457f1a3f55d8ed42a38eebd6f152b21c47659e53c55"
+  },
+  {
+   "path": "derivations/CEAROI_STAR_AND_CLIMATE_v13.md",
+   "bytes": 8335,
+   "sha256": "f433202453c246a991950961a5466c901694538f2511c22bbb2ddf2a9535a30e"
+  },
+  {
+   "path": "derivations/COAST_AUDIT.md",
+   "bytes": 59789,
+   "sha256": "e64809ec1d90b8f8195ac85fc32b4225e1f46c1ea27c684f3304836febbb646c"
+  },
+  {
+   "path": "derivations/L3_BRIEF_2026-09-14.md",
+   "bytes": 15318,
+   "sha256": "5ba570e42e3ca4f85c4f1678bbb68496e3d121114f200daff9c542319d2672c2"
+  },
+  {
+   "path": "derivations/REBUILD_RISKS_v15.md",
+   "bytes": 7561,
+   "sha256": "25400c653c3958871d859be4f3f9308fd9a6ee96ef66dd2a2f2c5621be1e0bfb"
+  },
+  {
+   "path": "derivations/REBUILD_RISKS_v17.md",
+   "bytes": 6791,
+   "sha256": "c4725adc9d8d2253114eec280b3d2f0ee3d7540c5f8db21a79f80a4e9d182874"
+  },
+  {
+   "path": "derivations/REBUILD_RISKS_v18.md",
+   "bytes": 7428,
+   "sha256": "1b09cf5825db7c8ca517ce4eca6c2346efb3280ef9410b6d4f5e90496969a36b"
+  },
+  {
+   "path": "figures/CEAROI_v11_world_review.png",
+   "bytes": 318257,
+   "sha256": "bf7e6dc8d271b882713531c226eba7e18c9fd74285ac298407f6bdf315a3b113"
+  },
+  {
+   "path": "figures/CEAROI_v11a_review.png",
+   "bytes": 188758,
+   "sha256": "c11b39f0c7dcacd714abdf96f60fddb391a7b38d943856310e6efb2482ff0e81"
+  },
+  {
+   "path": "figures/CEAROI_v13_bathymetry.png",
+   "bytes": 997250,
+   "sha256": "75d9b3fc2f44d0c06d552fbdbea2381a5cbdad75364b7e1ae57cc7d71c4db67a"
+  },
+  {
+   "path": "figures/CEAROI_v13_north_gateways.png",
+   "bytes": 583376,
+   "sha256": "5b8466a1ff6a87dd44e87ffce3e336df18c8f01cea2e1bd0b11e546d033ed52b"
+  },
+  {
+   "path": "figures/CEAROI_v13_north_proposals.png",
+   "bytes": 1118162,
+   "sha256": "08b6db6f076db4dd44d193e56eb828cb81b3b1e128ca92e6c65262b54085c9ea"
+  },
+  {
+   "path": "figures/CEAROI_v13_ocean_winds.png",
+   "bytes": 1311883,
+   "sha256": "78521855fe8d58cf5580c74b0c6c02d2d55e2ca14d023d8f01a965e68de27f6b"
+  },
+  {
+   "path": "figures/CEAROI_v13_thermocline.png",
+   "bytes": 915333,
+   "sha256": "a88c8ac9778dd3b4738c51877b9ba542ca7256637f25056150a2adbb03dbbcbc"
+  },
+  {
+   "path": "figures/CEAROI_v13_topography.png",
+   "bytes": 928980,
+   "sha256": "4f201006b3f7fd8bae434158e1a5f853a860ff4ed06317bb9df75c01ed317dc4"
+  },
+  {
+   "path": "figures/CEAROI_v14_north_sst.png",
+   "bytes": 648287,
+   "sha256": "70b6ab0c4baec7286be893ee43785b1402d5f6b1b8ead22c2321bec98dfd6c21"
+  },
+  {
+   "path": "figures/CEAROI_v15_north_sst.png",
+   "bytes": 641139,
+   "sha256": "fa9a7c475da8e3a6ce2dddfde8224d75adc6c3703d813529cd5a81b94d4d4e88"
+  },
+  {
+   "path": "figures/check_maris_bay.png",
+   "bytes": 343200,
+   "sha256": "8131e63ee94b5a0a7a6cc67f1d4442e1a832cece1da7720e8ddab09aa3b54f07"
+  },
+  {
+   "path": "figures/crop_left_grid.png",
+   "bytes": 1335976,
+   "sha256": "155d7760b74c8ad259a4a72d3f61d7cdbac57effac13c1d13a4027687596a387"
+  },
+  {
+   "path": "figures/crop_left_nogrid.png",
+   "bytes": 1125522,
+   "sha256": "fcabede6f4014796b699fd447b75ef16114c6a1cd3ec3baf42af8734f52da9df"
+  },
+  {
+   "path": "figures/crop_mid_grid.png",
+   "bytes": 1855231,
+   "sha256": "0560f6adfc6cc5f0c8cf66ef4614164cce03b83f40f9f97a9c20198c9eaf0fe0"
+  },
+  {
+   "path": "figures/crop_mid_nogrid.png",
+   "bytes": 1501311,
+   "sha256": "919529ed95e9a044580dac0257eb748428880c2e07dad77db881605f40428014"
+  },
+  {
+   "path": "figures/crop_right_grid.png",
+   "bytes": 797483,
+   "sha256": "db264ef1de44a4fa70f9eff2fbb76eb7db05f6fe0ab53d8f238c1ed9903cf27a"
+  },
+  {
+   "path": "figures/crop_right_nogrid.png",
+   "bytes": 659562,
+   "sha256": "4bf21a7a4ef98fec10e57189478c67a580a3492772fff41dcc408d1b4afc6425"
+  },
+  {
+   "path": "figures/fig_l6_v23.png",
+   "bytes": 519147,
+   "sha256": "35505e0c690c96a8df2f4e0b0db8f1cdf54614c7772a1d6a5c3f94fd3f00a2a4"
+  },
+  {
+   "path": "figures/fig_l6_v26.png",
+   "bytes": 552378,
+   "sha256": "360f7b163e8659754cfb50640b1458b8cf300cc5e5c73c20c58c9b1d5a322008"
+  },
+  {
+   "path": "figures/fig_l7_v24.png",
+   "bytes": 315033,
+   "sha256": "1ad67678f5127d8a3dcfeeb29a7d44b329e37a666d86ca83306a9e613af66ce8"
+  },
+  {
+   "path": "figures/fig_l7_v26.png",
+   "bytes": 324383,
+   "sha256": "51f2b807157e3031d3ee615474d26787a1d1a3b30f86be60e038794ecde0aedc"
+  },
+  {
+   "path": "figures/fig_v19_fields.png",
+   "bytes": 705017,
+   "sha256": "5d5f40d8225f198784d04b6717c5c5daf8e352ee2a2599b80e15020cbd9770a8"
+  },
+  {
+   "path": "figures/fig_v19_north.png",
+   "bytes": 185327,
+   "sha256": "2db2c802a1ec3e119dacd81db82e716ff69173f4050f86cd0d2d15490a28bb9e"
+  },
+  {
+   "path": "figures/fig_v19_structure.png",
+   "bytes": 376864,
+   "sha256": "af080c92aae3aa78d383d497b72a102f800765bba3b0d7f880f88679ab31a594"
+  },
+  {
+   "path": "figures/lake_keth_ne.png",
+   "bytes": 349401,
+   "sha256": "6a70e392250388c19915ab2fc101df7e101d30a303b3732ff443eebb86ea7c3b"
+  },
+  {
+   "path": "figures/lake_kg1.png",
+   "bytes": 576126,
+   "sha256": "95ad270c182629ba82dff1c38574d2b95240d7508c0b706b405e97e4fcc481c4"
+  },
+  {
+   "path": "figures/lake_kg2.png",
+   "bytes": 174363,
+   "sha256": "556f97b99bbcd4ccd7a2dd1e4bacf199d9132189472f61cdc59ab6d6a5e8cfc3"
+  },
+  {
+   "path": "reports/austral_profile_v11.json",
+   "bytes": 42761,
+   "sha256": "59904b6f7075118251708cf673a9ea983d66eb85eb8c80aec27f63a2bc917cec"
+  },
+  {
+   "path": "reports/build_v11_report.json",
+   "bytes": 5254,
+   "sha256": "2904c8e61be4bade95e0783a111404ab0ad4703ec7e229bf6e1264a1d964d09d"
+  },
+  {
+   "path": "reports/build_v11a_report.json",
+   "bytes": 375,
+   "sha256": "4abd81f6d729109273e79dc975caee2099ebaa5117cf24de32be5d8ffc3e9403"
+  },
+  {
+   "path": "reports/chain_v22_PROVENANCE.json",
+   "bytes": 1644,
+   "sha256": "e50069bb100fd63367c38c353a4fa3eb65b67fccb90fc4c2da1602550c94b3dc"
+  },
+  {
+   "path": "reports/chain_v24_PROVENANCE.json",
+   "bytes": 1644,
+   "sha256": "5e4e85edf7815d59b82c3d40dcd45ceafe8ffca539dcbbc638476f4ef7773cbb"
+  },
+  {
+   "path": "reports/check_l6_shadows.json",
+   "bytes": 86,
+   "sha256": "29527ba92efb69c296a89826ebe3079d68b778760f6099b77bd2ef0251761780"
+  },
+  {
+   "path": "reports/coast_climate_v20.json",
+   "bytes": 1006,
+   "sha256": "813ac064550b8f548c80aa3705e1b3aff455f34618f643f50ac5ff9f13358cfb"
+  },
+  {
+   "path": "reports/diag_advection_v17.json",
+   "bytes": 1187,
+   "sha256": "dd162ad432c3767d3707953b6711a789e20fa37bda3e707bec690532afd2f2ce"
+  },
+  {
+   "path": "reports/diag_outcrop_v17.json",
+   "bytes": 442,
+   "sha256": "c2baec57b6b47dd6af1d866606e6c191c3cebcafda942387651252787e167722"
+  },
+  {
+   "path": "reports/ebm_2d_v19_report.json",
+   "bytes": 237,
+   "sha256": "77625744bb5f1d3f07fcae6b11ff549b127aa4b89f8ae82fd4046c343f014d86"
+  },
+  {
+   "path": "reports/ebm_2d_v20_report.json",
+   "bytes": 237,
+   "sha256": "c1aac51ee4276ed9c28677e3f34907be95caca42e2befff423b6af843f9be373"
+  },
+  {
+   "path": "reports/ebm_2d_v24_report.json",
+   "bytes": 237,
+   "sha256": "d9caa18d2d57edcfbf31c79ecd07a51c469cba1a6a1a78f270e8859e51bd598e"
+  },
+  {
+   "path": "reports/ebm_seasonal_v13.json",
+   "bytes": 239,
+   "sha256": "ce9121bdba6d4826473ff2b49fe4535f1c91e8b6ff723c5b17db9a37b14cfa8d"
+  },
+  {
+   "path": "reports/ebm_v16.json",
+   "bytes": 439,
+   "sha256": "9190929f67556d146e3e9f321b048e41c9482e18e1377c1b372bdc07627570d8"
+  },
+  {
+   "path": "reports/ebm_v17.json",
+   "bytes": 440,
+   "sha256": "65e0e725f0fa7d3cdc2e76b1f1c72e39826b2279b8b1e68d86d47ef37a93c6e8"
+  },
+  {
+   "path": "reports/ebm_zonal_v19.json",
+   "bytes": 411,
+   "sha256": "7e89e5815685db7c1ca7ec2e081db10cea5997498ad0a37bee033da0645e6634"
+  },
+  {
+   "path": "reports/ebm_zonal_v20.json",
+   "bytes": 411,
+   "sha256": "e6923036ce506ca08ba1f08e741ff731a43f97af5d9cc10026ac16c1653ea47f"
+  },
+  {
+   "path": "reports/ebm_zonal_v24.json",
+   "bytes": 411,
+   "sha256": "437e6be2057554a0257c9ed7b3d4454292a877692e859947eed53e6b4d8a2793"
+  },
+  {
+   "path": "reports/find_oceanic_coasts_v20.json",
+   "bytes": 1297,
+   "sha256": "1223721764bc046ccfe4626c605b4f46eabfa6d717c9dec732a96286eccdadf3"
+  },
+  {
+   "path": "reports/g9_bathy_v14_report.json",
+   "bytes": 334,
+   "sha256": "8eda70865437e5bcf82617a7c1dd922032864d6ea90d73e5a77f14babf018c25"
+  },
+  {
+   "path": "reports/g9_bathy_v15_report.json",
+   "bytes": 169,
+   "sha256": "d291c70b402f508b5cc42e3ec862010ec37ac734786e7c67c693c19109193de5"
+  },
+  {
+   "path": "reports/kal_ushar_move_v11b.json",
+   "bytes": 280,
+   "sha256": "00851dfa3dfa3778f904704f4afcd097b82a4d28c686cd436866b0c024453a52"
+  },
+  {
+   "path": "reports/l3_bathy_v13_report.json",
+   "bytes": 348,
+   "sha256": "279d13c8c55a9a1974648253b479ad796d8c2749e64397324f958dd57a4acb43"
+  },
+  {
+   "path": "reports/l3_elev_v13_report.json",
+   "bytes": 226,
+   "sha256": "031f96f5acbd3140b01fd10871ecc399b379addbc8c8df55750ef15606fa5e89"
+  },
+  {
+   "path": "reports/l4_advect_relax_v18_report.json",
+   "bytes": 821,
+   "sha256": "b5d7c4b9534e03ba5b376a0dbfa4bc750ae837c9823bb102f48f407b8dca8254"
+  },
+  {
+   "path": "reports/l4_advect_relax_v19_report.json",
+   "bytes": 824,
+   "sha256": "4dc01c4277f8dec6241917888e0a1028ec2709e1be3c0ed683d80edf5720af4e"
+  },
+  {
+   "path": "reports/l4_advect_relax_v20_report.json",
+   "bytes": 822,
+   "sha256": "3adbe04d7a3040572a7f62287fe406e42eda191e3cbec62a5309411ada655c13"
+  },
+  {
+   "path": "reports/l4_advect_relax_v24_report.json",
+   "bytes": 830,
+   "sha256": "1873b410b12f1ea2c9ff249e31997df287710afd3ea7aa1065c40ff7e6be6eb3"
+  },
+  {
+   "path": "reports/l4_ocean_v13_report.json",
+   "bytes": 294,
+   "sha256": "6a40a7b5b3f3248123d754c682446c797cb4f60fc3cd08b14428074cc49aacf9"
+  },
+  {
+   "path": "reports/l4_ocean_v13b_report.json",
+   "bytes": 440,
+   "sha256": "608af16f675843d9d8dc41d175aa8363170f619dd058778d538ba71f0b2faedb"
+  },
+  {
+   "path": "reports/l4_ocean_v14_report.json",
+   "bytes": 440,
+   "sha256": "2d0a49720ccef274eb05b50b50d80da8253574bfd1243bd601cff15ac20dd20f"
+  },
+  {
+   "path": "reports/l4_ocean_v15_report.json",
+   "bytes": 440,
+   "sha256": "c899b5832d5fd2f8ddabfcefda881fbd83b17e33bafebb54b10a1ed103a494bf"
+  },
+  {
+   "path": "reports/l4_ocean_v16_report.json",
+   "bytes": 441,
+   "sha256": "d0f0c89722869462e3d5e06d9e80afc7cead190bda39fb774d1f899b7f4ac2d5"
+  },
+  {
+   "path": "reports/l4_ocean_v17_report.json",
+   "bytes": 441,
+   "sha256": "d0f0c89722869462e3d5e06d9e80afc7cead190bda39fb774d1f899b7f4ac2d5"
+  },
+  {
+   "path": "reports/l4_ocean_v19_report.json",
+   "bytes": 441,
+   "sha256": "10d949ba84f3ed1a85995a9af520502ed521a63f335c3095fe921e9ad51d2d5c"
+  },
+  {
+   "path": "reports/l4_ocean_v20_report.json",
+   "bytes": 441,
+   "sha256": "10d949ba84f3ed1a85995a9af520502ed521a63f335c3095fe921e9ad51d2d5c"
+  },
+  {
+   "path": "reports/l4_ocean_v24_report.json",
+   "bytes": 441,
+   "sha256": "10d949ba84f3ed1a85995a9af520502ed521a63f335c3095fe921e9ad51d2d5c"
+  },
+  {
+   "path": "reports/l4_thermocline_v13_report.json",
+   "bytes": 271,
+   "sha256": "a68a1f2cf8086b0d5a60f31e0bb24df2ed03b24e66135151729e87a8c9304e88"
+  },
+  {
+   "path": "reports/l4_thermocline_v13b_report.json",
+   "bytes": 272,
+   "sha256": "0d0705bcab2645c62f42ae601c2a771382aea1cf9bd60296f5ceaa7eb33ee227"
+  },
+  {
+   "path": "reports/l4_thermocline_v17_report.json",
+   "bytes": 271,
+   "sha256": "fc998d0a392e32532d9ef04ca495644a64f20c3fadb29a483d5886493bf0b5f4"
+  },
+  {
+   "path": "reports/l4_thermocline_v19_report.json",
+   "bytes": 271,
+   "sha256": "edcb2eebe350dc21c266eb57470d9aa5359cc77ab20d3a4db05faa14a06d82ac"
+  },
+  {
+   "path": "reports/l4_thermocline_v24_report.json",
+   "bytes": 271,
+   "sha256": "3d27144ed1941e010f5eacbac0f4eb3ec2443d020d527c5e732ef7fb8d0fe27e"
+  },
+  {
+   "path": "reports/l6_precip_v23_report.json",
+   "bytes": 557,
+   "sha256": "3b8b729dccccf172fb7fbe43ea520778617f28468c3cd5ac75f04ed13a32994a"
+  },
+  {
+   "path": "reports/l6_precip_v24_report.json",
+   "bytes": 556,
+   "sha256": "b63ab47221f2d80e8aa0a29a247d0d820c5f955f3b49015ef6a7f5c0f7f1a398"
+  },
+  {
+   "path": "reports/l6_precip_v26_report.json",
+   "bytes": 557,
+   "sha256": "39cec912319b3a650fe52fcfcf0c3ecc0fd79d9f503d23aefb6e29cd4a3ebbdc"
+  },
+  {
+   "path": "reports/l7_koppen_v24_report.json",
+   "bytes": 1190,
+   "sha256": "ad310e7a94d1280689138888830a5d9936a9b7f17a328609af05274ba4cbaa4c"
+  },
+  {
+   "path": "reports/l7_koppen_v26_report.json",
+   "bytes": 1194,
+   "sha256": "c74755299f7ee1e1eac8abbc3de9c01c73c6dde92cdc3b8ed0ea2d41d38bc2b3"
+  },
+  {
+   "path": "reports/monsoon_variant_comparison.json",
+   "bytes": 3079,
+   "sha256": "916ae50129bea0999d26e3ce5f57703656b6f41abc60e2cd4630d1f0bb060066"
+  },
+  {
+   "path": "reports/north_basins_v13.json",
+   "bytes": 613,
+   "sha256": "f87cd682ff579dcb57f3b5c6f0308362124b250e141cea60aeda6e16eadf10fc"
+  },
+  {
+   "path": "reports/north_geometry_proposals_v13.json",
+   "bytes": 2538,
+   "sha256": "2f5fcaff37f7a7e1c17187ef7f991b3c51a5a4bd9950f1e2e69a7b9841898268"
+  },
+  {
+   "path": "reports/north_v14_variants.json",
+   "bytes": 4691,
+   "sha256": "f951cf63dc9659d640311fe63c06c4986f290f22fb256a8f92adf7310351e0dc"
+  },
+  {
+   "path": "reports/north_v14b_multi.json",
+   "bytes": 4229,
+   "sha256": "b038e1b060f46a9db142f33ed0739f67a1c881307648dd00ff9f1a4e880ebf03"
+  },
+  {
+   "path": "reports/pw_ceiling_output.txt",
+   "bytes": 2658,
+   "sha256": "a0bb5c4758bf54c5a3780d33064839824d3bb578a24f53fc9b855cba947f283b"
+  },
+  {
+   "path": "reports/pw_ceiling_report.json",
+   "bytes": 343,
+   "sha256": "32d99dd87cf6f06e9e016b2f89e27cbb2d59a7c5b710ade5ef778592d0b63e3d"
+  },
+  {
+   "path": "reports/q_ocean_v17_report.json",
+   "bytes": 184,
+   "sha256": "5cbbb4f0237b5d2684b35705cbe421daee05ae5681d097b04aed7157c40afb36"
+  },
+  {
+   "path": "reports/q_ocean_v19_report.json",
+   "bytes": 185,
+   "sha256": "664b01e14fb845a53d1b3a7b5f1f4719b2745b424e468faa6da7eec3506c9c12"
+  },
+  {
+   "path": "reports/q_ocean_v20_report.json",
+   "bytes": 182,
+   "sha256": "2a1bce07899129cb9f7f26731cc5e1ca61fdc2af420e5564865db2cb5fa5ce15"
+  },
+  {
+   "path": "reports/q_ocean_v24_report.json",
+   "bytes": 185,
+   "sha256": "98381e06eb4beabf3efe3fda7c711d7ddc83a1e9978732fcd155120fa51da8e6"
+  },
+  {
+   "path": "reports/sea_temperature_v20_report.json",
+   "bytes": 849,
+   "sha256": "5dbc12a753b60de22ebe07d288649c060cf29728257a1c498b3fd869ccc45f94"
+  },
+  {
+   "path": "reports/sea_temperature_v24_report.json",
+   "bytes": 857,
+   "sha256": "3083d743810d6b49ea14c67ca32260ab7708aa178420635066cb000e37333b98"
+  },
+  {
+   "path": "reports/sironia_move_v11a.json",
+   "bytes": 150,
+   "sha256": "8b8d861952c3eecd805c9b532be59620945fd6c9f081d84b131c0ef382b79be3"
+  },
+  {
+   "path": "reports/sst_feedback_v13_report.json",
+   "bytes": 845,
+   "sha256": "bcf7f3a64a3f56a66d201b5dd696f41d12d448caddd1a15f64c6d6bcb0f8edac"
+  },
+  {
+   "path": "reports/sst_overturning_v14_report.json",
+   "bytes": 1772,
+   "sha256": "09a581cd72ada3086db0abd8ab85341b5147e322c1ead0f4728ac1211a31a030"
+  },
+  {
+   "path": "reports/sst_overturning_v15_report.json",
+   "bytes": 1670,
+   "sha256": "a1961727fa4837bcbeac74fb65fbac0abc0174b9c3cfe6ee6fd4c1d84f381230"
+  },
+  {
+   "path": "reports/sst_overturning_v16_report.json",
+   "bytes": 1423,
+   "sha256": "319c10d11a21f60787211e4c4e5c13c5d2241607eac52d996d077b88ae015ba7"
+  },
+  {
+   "path": "reports/sst_overturning_v17_report.json",
+   "bytes": 1470,
+   "sha256": "6f5b939fd955c06760aa65852162d9a65fda2635836837d7e472b149aeb7c8f0"
+  },
+  {
+   "path": "reports/sst_overturning_v18_report.json",
+   "bytes": 1464,
+   "sha256": "d94dda73f6774f6ebe9e8a4eaeb51d8c87003a764160f986d326a515bc10214d"
+  },
+  {
+   "path": "reports/sst_overturning_v19_report.json",
+   "bytes": 1468,
+   "sha256": "736f7de22185ed43961639c51724d7abef935b0fa1819e7ab904251730364840"
+  },
+  {
+   "path": "reports/sst_overturning_v19_report_pass1.json",
+   "bytes": 1461,
+   "sha256": "19a923aac256dd5ff01b1c8d63d2613df517f7b365abb30c7686cf02e832a4d9"
+  },
+  {
+   "path": "reports/sst_overturning_v19_report_pass2.json",
+   "bytes": 1465,
+   "sha256": "58ac8f6daca2a4f2058fd8dcdf9e990eae7e9fbbd30524efc517ba6e9e6d9876"
+  },
+  {
+   "path": "reports/sst_overturning_v20_report.json",
+   "bytes": 1463,
+   "sha256": "0eb12019641ccd0d08f8b55a19dbfd9ca91b969720a925925b3d702941ebc558"
+  },
+  {
+   "path": "reports/sst_overturning_v24_report.json",
+   "bytes": 1742,
+   "sha256": "fae2849b9d6a71dc7f42526947ac0779bfdb6be9587773b9720f40a07c75427c"
+  },
+  {
+   "path": "reports/thermo_constants_v13.json",
+   "bytes": 361,
+   "sha256": "a8e298af596b6c9a8f0864934722510f90b9e1dbc6a3cb7dfe7f869d37550637"
+  },
+  {
+   "path": "reports/thermo_constants_v16.json",
+   "bytes": 361,
+   "sha256": "4c8de033c60f87f990afc38018436d3f2fb34687182de85ddbb5d8e7b9c4b26c"
+  },
+  {
+   "path": "reports/thermo_constants_v17.json",
+   "bytes": 361,
+   "sha256": "da3aa535c86957b81a405def869c9989bd5e0b90a71096404b4fd5b92bb5bd1d"
+  },
+  {
+   "path": "reports/thermo_constants_v19.json",
+   "bytes": 361,
+   "sha256": "4e812a0345abffc9bcb18c9760012f76dbc9e620985a2c7f461f536b66001bf0"
+  },
+  {
+   "path": "reports/thermo_constants_v20.json",
+   "bytes": 361,
+   "sha256": "47980189dd67427c504682ab596547b157593bbddfa8a7dfd47bd6aeab668d56"
+  },
+  {
+   "path": "reports/thermo_constants_v24.json",
+   "bytes": 361,
+   "sha256": "7166dc542b007e5189010e45fb28a7def273a19ec95cf3c10c8620a5ffffc040"
+  },
+  {
+   "path": "reports/v22_convergence_trajectory.json",
+   "bytes": 1543,
+   "sha256": "947a0df7f9b02134432ca2c70879fab2e5a8d4ceae9201a5e5c3626a83bf5184"
+  },
+  {
+   "path": "reports/v23_trajectory.json",
+   "bytes": 1631,
+   "sha256": "99268346baa73234c7bcd9274c3117cefca91ccebc222478971f6dbd0d21bc7c"
+  },
+  {
+   "path": "reports/v24_pass1_sst_report.json",
+   "bytes": 1736,
+   "sha256": "a18011bdf54a124218392fc711eba0fb134d70f7cd54f044f41601e2136fb952"
+  },
+  {
+   "path": "reports/v24_pass2_sst_report.json",
+   "bytes": 1742,
+   "sha256": "fae2849b9d6a71dc7f42526947ac0779bfdb6be9587773b9720f40a07c75427c"
+  },
+  {
+   "path": "scripts/analyze.py",
+   "bytes": 999,
+   "sha256": "0d3d6dc37016c2cd5ca80c59c087e885544b3527e0da416c9a11796af4ce5c9a"
+  },
+  {
+   "path": "scripts/analyze2.py",
+   "bytes": 987,
+   "sha256": "dbe20e3b9973479a6e89629bb49cfba2cfb253947b08f129b572ac88e44fc7c5"
+  },
+  {
+   "path": "scripts/analyze3.py",
+   "bytes": 1030,
+   "sha256": "a63bdb95dcba6958b191a428b66af89684109fdd8eb3ccee0840da612da9d00e"
+  },
+  {
+   "path": "scripts/analyze4.py",
+   "bytes": 1113,
+   "sha256": "cdd8061df6959d15623e1cd4d29af35a436a2f5912c005c974f3b814ccdea884"
+  },
+  {
+   "path": "scripts/analyze5.py",
+   "bytes": 1220,
+   "sha256": "a08f24280896cfd5c34ff464ab56dc0efaa755668529847a641df0dd35f5a750"
+  },
+  {
+   "path": "scripts/analyze6.py",
+   "bytes": 849,
+   "sha256": "35da828a5837810e29a55b9be075ce3699692e3176ff21bb5bb50a87e2bd8404"
+  },
+  {
+   "path": "scripts/analyze7.py",
+   "bytes": 1424,
+   "sha256": "e814c4c6e61f29b62334aa3dfdeadc4934c893dfd7b586840592db5c237e3661"
+  },
+  {
+   "path": "scripts/austral_scan2.py",
+   "bytes": 1509,
+   "sha256": "3a1e3b69635a932724a71140ecd33a04ece29dc8883793c548d54fe5af146a14"
+  },
+  {
+   "path": "scripts/austral_scan_v11.py",
+   "bytes": 2043,
+   "sha256": "8e32c6b8bc3670f4905e68798f5a65baa9d4cb5ccf32e2638be437cada868dfa"
+  },
+  {
+   "path": "scripts/build_bathy_v14_full.py",
+   "bytes": 3635,
+   "sha256": "7c01ff3ce93002fdcf7e7dff202e2e3bc053e4a09c097dcb913d558b58a47316"
+  },
+  {
+   "path": "scripts/build_bathy_v15.py",
+   "bytes": 3258,
+   "sha256": "762485d8cd877adf16fd7a994b69349442f9eeef6dde714138eaa575c050897c"
+  },
+  {
+   "path": "scripts/build_north_v14.py",
+   "bytes": 9563,
+   "sha256": "f62345fb426e6303f47e582d5148383d2b08707d6af7f2752aa5001df26552a9"
+  },
+  {
+   "path": "scripts/build_north_v14b.py",
+   "bytes": 3980,
+   "sha256": "a316a631c489f3e922bb49ed161d3c373a8cf27630d178206c748800d8f8c2c5"
+  },
+  {
+   "path": "scripts/build_v11.py",
+   "bytes": 10109,
+   "sha256": "837d83a1c4659c362c9413a2371ce206ec26df2d243eacc654727191fddaa085"
+  },
+  {
+   "path": "scripts/build_v11a_lakes.py",
+   "bytes": 8174,
+   "sha256": "0353e91d79d87e770311d5fc71a89b2deba2fc3bb7def9c88c3153417da6ebfb"
+  },
+  {
+   "path": "scripts/canon_v14_edits.py",
+   "bytes": 9477,
+   "sha256": "f9d2bbc848a9b069e151110cc6d9fa12fb12aa89b6fb6049c50bbc49e188c962"
+  },
+  {
+   "path": "scripts/canon_v15_edits.py",
+   "bytes": 7540,
+   "sha256": "785cc556ffb499fb40e8e09bebedb91b97407042226a07852c0e6b2f5e7032c1"
+  },
+  {
+   "path": "scripts/check_l6_shadows.py",
+   "bytes": 5241,
+   "sha256": "4bd318cf29d8a8126895575b0d89aa4174456c3858f84593f41c045bce9e868d"
+  },
+  {
+   "path": "scripts/check_land_amplitude.py",
+   "bytes": 3700,
+   "sha256": "f0847ee4a545518cd89f20c1c42e194d0e4e4607d6c14d8d87a09a948df8dc28"
+  },
+  {
+   "path": "scripts/check_maris_bay.py",
+   "bytes": 1398,
+   "sha256": "689b3ce4aab2507fed66e3e2fe9915de9c90c553c6936bdad592fe47fe809826"
+  },
+  {
+   "path": "scripts/coast_climate_v20.py",
+   "bytes": 8555,
+   "sha256": "3b7d829cd6a58834f1882568095d076eb35ad1d91b84e4c7be00bbf6e0e65f4a"
+  },
+  {
+   "path": "scripts/diag_advection_v17.py",
+   "bytes": 6664,
+   "sha256": "e452a5db14a21b30cfe0b4fa43a609477b2189edc924c7d20a46caa023b29dca"
+  },
+  {
+   "path": "scripts/diag_maris_v19.py",
+   "bytes": 4953,
+   "sha256": "4629046f05e554b943d618135d36de17affc42a381ce82bba0cd423f49855b2a"
+  },
+  {
+   "path": "scripts/diag_outcrop_v17.py",
+   "bytes": 5353,
+   "sha256": "e02ff5eaeedcac73e66d12f9d6102163dc280b1b513759741777f094ebc5c4cf"
+  },
+  {
+   "path": "scripts/diag_velocity_v17.py",
+   "bytes": 4607,
+   "sha256": "74ac7bb4085d2387f3195e0076e69f7add41a68df0be1500b9960eed93031e7a"
+  },
+  {
+   "path": "scripts/ebm_2d_v19.py",
+   "bytes": 14260,
+   "sha256": "72e7b7a532f29ed7584b7fc8bc03f1fb5dc3d5b2caa47f3774e0fdb14c5ca56a"
+  },
+  {
+   "path": "scripts/ebm_2d_v20.py",
+   "bytes": 16388,
+   "sha256": "ce1b27fe4edf30798021ade830b910d5a542a2888176cfc4c28c909791dd30b3"
+  },
+  {
+   "path": "scripts/ebm_compare.py",
+   "bytes": 1792,
+   "sha256": "7f2982049aead9a16a02fa1e6e93fe5349d1a3259ab3ec6b7657025ad785f341"
+  },
+  {
+   "path": "scripts/ebm_seasonal_v13.py",
+   "bytes": 12152,
+   "sha256": "461efb807986fca578b37f8c1e38a3a28b9afaeb31500d6bd3cd2c428a6323e2"
+  },
+  {
+   "path": "scripts/ebm_v13.py",
+   "bytes": 4131,
+   "sha256": "313741f948852910d40d923ec49d422f95e292d32fa97ace35398a01034bf484"
+  },
+  {
+   "path": "scripts/ebm_v16.py",
+   "bytes": 12636,
+   "sha256": "6bd65eff4f29d304a1b7c17a7cbf77fdc3d574b638cb698e3714f8b0c5572cb3"
+  },
+  {
+   "path": "scripts/ebm_v17.py",
+   "bytes": 14538,
+   "sha256": "1c00b3c0a7021c45008a68955ac3c8f56b22446d4a1b7b8eaa3ad989b4b5e24f"
+  },
+  {
+   "path": "scripts/ebm_v19.py",
+   "bytes": 14157,
+   "sha256": "a70a7b55ba845e1e8a069d13a6381c63a65142034d516aed94edbad53dde6651"
+  },
+  {
+   "path": "scripts/ebm_v20.py",
+   "bytes": 14479,
+   "sha256": "2ada093110d822c28df8c458cc9764d528b1d9bbbdf5f6846c650f9740a8867b"
+  },
+  {
+   "path": "scripts/find_north_basins_v13.py",
+   "bytes": 6832,
+   "sha256": "5e0083a2fc2c85fb2e578f7d718f2bd6374ac740a4645303bf4eeb405d0fdf84"
+  },
+  {
+   "path": "scripts/find_oceanic_coasts_v20.py",
+   "bytes": 4731,
+   "sha256": "84b7723004e44999fe2c4a8837a73a72f0d6e197afb4e11c79e9db6d7349da81"
+  },
+  {
+   "path": "scripts/fit2.py",
+   "bytes": 1853,
+   "sha256": "9a0181ec2182a7c50c84e5dcc5b6c070b86821bc1059f57b1840ed7e2696f8d6"
+  },
+  {
+   "path": "scripts/fitS.py",
+   "bytes": 2027,
+   "sha256": "4cd70149bce26beea4c8ecad996a7236be4e8409253794cd9271f65ad0942c88"
+  },
+  {
+   "path": "scripts/fitS2.py",
+   "bytes": 2308,
+   "sha256": "383f9eef0b4be742d8c6f777ca0a054e753672a7580c68c613bfcef13687a782"
+  },
+  {
+   "path": "scripts/fit_refine_v11.py",
+   "bytes": 5795,
+   "sha256": "9fd7e3caa23957dae60fa0fe9389145db2a12def26379c90bda7f43569ad7f1b"
+  },
+  {
+   "path": "scripts/fit_sheets_v11.py",
+   "bytes": 4302,
+   "sha256": "e21c222f44fdd551b6bf21abada773571bcfeac3fe9350c3698bb004277cbdb6"
+  },
+  {
+   "path": "scripts/fitpolar.py",
+   "bytes": 1512,
+   "sha256": "20dc17adaf88a11cf16309511b8407a9b44d48663ce27731800341d0db500712"
+  },
+  {
+   "path": "scripts/helpers_v11.py",
+   "bytes": 10752,
+   "sha256": "9446f5f41515ed4c3e8474c907d17edc486ef7577c6d6c31a509096a99c99a09"
+  },
+  {
+   "path": "scripts/interrogate_pw_ceiling.py",
+   "bytes": 9906,
+   "sha256": "284884930b81c1bba6f9b0296867dfa5450d6c921ee8d5c8b715d486e1a48954"
+  },
+  {
+   "path": "scripts/investigate_subpolar_gyre.py",
+   "bytes": 4487,
+   "sha256": "952fd02fd5e1d5198dcaa93ddde367f09b55fe2fed2f7471d0b0ca8fe4d7bb6e"
+  },
+  {
+   "path": "scripts/l3_bathymetry_v13.py",
+   "bytes": 17641,
+   "sha256": "10885398a93645a75e7d436c9e329597a49937a43447c15a870f8f64042e5c07"
+  },
+  {
+   "path": "scripts/l3_elevation_v13.py",
+   "bytes": 12447,
+   "sha256": "72fb175f3ae7828a599daa431439869bb16e66cbc4483763880c48be57e1bf6b"
+  },
+  {
+   "path": "scripts/l3_glyphs_v13.py",
+   "bytes": 8191,
+   "sha256": "07f74b595cad68ebacd63c855ee92e55019cf375c7edbea7c62ba8c4df8b262c"
+  },
+  {
+   "path": "scripts/l4_advect_relax_v18.py",
+   "bytes": 15302,
+   "sha256": "e71bf42876f8cde6e5a1744416366a9936ba4ab8ef814f7849bfd89fc1000b2f"
+  },
+  {
+   "path": "scripts/l4_advect_relax_v19.py",
+   "bytes": 15302,
+   "sha256": "dbb5980e77510f31bde337d8fa411ac0d424dd65ff791f66447cf62bdd3f43be"
+  },
+  {
+   "path": "scripts/l4_advect_relax_v20.py",
+   "bytes": 15624,
+   "sha256": "45afc412613efd066c60069bc54229b0939378d498f450d54502709ff60bd873"
+  },
+  {
+   "path": "scripts/l4_ocean_v13.py",
+   "bytes": 9934,
+   "sha256": "f064bac7a0cd72e969dc5a3b6e09933db814a51e5371d1781ba724913be92d75"
+  },
+  {
+   "path": "scripts/l4_ocean_v13b_islands.py",
+   "bytes": 11146,
+   "sha256": "6c5ade9d6fc85eba18fb9707bab4061be79d4357900746edb0e853247fcef0a2"
+  },
+  {
+   "path": "scripts/l4_ocean_v14_islands.py",
+   "bytes": 11143,
+   "sha256": "849025be9150ec68e0ee94b2ff6c72d595e46a4c2fe60df5306af4ee44d88af9"
+  },
+  {
+   "path": "scripts/l4_ocean_v15_islands.py",
+   "bytes": 11143,
+   "sha256": "ebbba79ad863c567b91a5fd731ec8a099c91c6bdb38e2a600ee75cebbc3c902e"
+  },
+  {
+   "path": "scripts/l4_ocean_v16_islands.py",
+   "bytes": 11143,
+   "sha256": "15f39ed2c0bcf68f86c7b86b4a224cea1fb569a4050d67da8345f6baae27a77d"
+  },
+  {
+   "path": "scripts/l4_ocean_v17_islands.py",
+   "bytes": 11143,
+   "sha256": "00161e5fa287157af1c7a47456b0e61a1d31a7e31ac13dd468cd2eaf119f9ee4"
+  },
+  {
+   "path": "scripts/l4_ocean_v19_islands.py",
+   "bytes": 11494,
+   "sha256": "bb3d210d9f0b2bafb1e58d54cb9cbfb5d19f534316be5a6503044f03312d55c1"
+  },
+  {
+   "path": "scripts/l4_ocean_v20_islands.py",
+   "bytes": 11816,
+   "sha256": "43971697c52b5b5c12a789609286e3589082c3709d8d00e5162a3a33eb1111e7"
+  },
+  {
+   "path": "scripts/l4_thermocline_v13.py",
+   "bytes": 11707,
+   "sha256": "339eb98c354a192439f2a3abf8ddef34165bf2bd280a37e6a50559844190396f"
+  },
+  {
+   "path": "scripts/l4_thermocline_v14.py",
+   "bytes": 11707,
+   "sha256": "de96c2af0995e0d9de4f4e2b55e1e2e29d745822e6fa26a8c83bf1c7eb9c0f13"
+  },
+  {
+   "path": "scripts/l4_thermocline_v15_run.py",
+   "bytes": 11707,
+   "sha256": "d4fb680787d0b5d8a5b622f4cb243db5e370a66dd6829a0e30bfdcbfca6ea252"
+  },
+  {
+   "path": "scripts/l4_thermocline_v16.py",
+   "bytes": 11707,
+   "sha256": "e3478064aa7a89e5d944dfa976744dea80819dee07ea1b035fd7bba06fed6b62"
+  },
+  {
+   "path": "scripts/l4_thermocline_v17.py",
+   "bytes": 11707,
+   "sha256": "98fd75cd55e4e4c0ce4547785053634903da1175517a7efdd535a1f48b5601fb"
+  },
+  {
+   "path": "scripts/l4_thermocline_v19.py",
+   "bytes": 12058,
+   "sha256": "f178b5c1f43ba6b0abb00337bf3c318d1d653cba7b12d9ccd115dc9b8fa60c24"
+  },
+  {
+   "path": "scripts/l4_thermocline_v20.py",
+   "bytes": 12380,
+   "sha256": "7918b8599872ae80e8a1480e2084939ac776eca78753f38b4ed3bb542c0314b0"
+  },
+  {
+   "path": "scripts/l5_winds_v13.py",
+   "bytes": 10217,
+   "sha256": "32d8fc8f4317c9cac0d28b463df177b50030016d734f31db0a3bbadeb55f9ff3"
+  },
+  {
+   "path": "scripts/l5_winds_v16.py",
+   "bytes": 10864,
+   "sha256": "4526e096714c348c804b704b821d3d2a02eb0c753c76e1db1e971484f7468046"
+  },
+  {
+   "path": "scripts/l5_winds_v17.py",
+   "bytes": 10864,
+   "sha256": "9c504dd7869f3673967a3f894923d3b5298a81f94f9f099a44db85c861eaf733"
+  },
+  {
+   "path": "scripts/l5_winds_v19.py",
+   "bytes": 11215,
+   "sha256": "ae71f7721b1fcaa97fbf709491c38c8e91acd05011325c3756cc696530cd1985"
+  },
+  {
+   "path": "scripts/l5_winds_v20.py",
+   "bytes": 11537,
+   "sha256": "37209aa80c1b82d47769f61263e5326f5a2822b3f2074ba240d39b72562c07e8"
+  },
+  {
+   "path": "scripts/l6_precip.py",
+   "bytes": 26711,
+   "sha256": "43e4bd6977eefb8f084084b590d9d986430f6a048302b61aa2ad7b94c1cc7066"
+  },
+  {
+   "path": "scripts/l6_precip_v23.py",
+   "bytes": 21026,
+   "sha256": "87c3e3fc39ddf5f52755537d8922a9cebdfd6fc5024f89289dc77f088cf9df48"
+  },
+  {
+   "path": "scripts/l7_koppen.py",
+   "bytes": 13025,
+   "sha256": "9e31a56d5154aef0005d8b298d75d2842cbe6048aed12784bb6898ceb490aa83"
+  },
+  {
+   "path": "scripts/make_chain.py",
+   "bytes": 6307,
+   "sha256": "ad7e93766d4c34ea78b004b9a0cb975d2528d53fee65bca56d8b90ec37f8fb6a"
+  },
+  {
+   "path": "scripts/make_figures_l6.py",
+   "bytes": 2005,
+   "sha256": "9b7ae9d4d08cb13638b108492669085aa27a370fb2e10292e4883f87da17ea65"
+  },
+  {
+   "path": "scripts/make_figures_l7.py",
+   "bytes": 2516,
+   "sha256": "7ba3eec55ed192aebfcfb1b0b0e25d6e882f04fba7495b7b67c27247dcbe010a"
+  },
+  {
+   "path": "scripts/make_figures_v19.py",
+   "bytes": 5156,
+   "sha256": "b9f454c273d39e9f38d08326040d56e6a74b9b81f20ea952e6aab446d4f28ac7"
+  },
+  {
+   "path": "scripts/move_kal_ushar_v11b.py",
+   "bytes": 6740,
+   "sha256": "bb2ed1b7063f55219dc9ac744996c9569e997315597af76d4915f4cd0bab3a23"
+  },
+  {
+   "path": "scripts/move_sironia_v11.py",
+   "bytes": 6087,
+   "sha256": "adf453a480d3f6eb0a00224484165496baccac50a8b4a66ed8814da22e2d1366"
+  },
+  {
+   "path": "scripts/mtn.py",
+   "bytes": 1801,
+   "sha256": "67f97feb36171d91f0b7ef86009e6423bf4185df6e46105e66f032acddb33b8a"
+  },
+  {
+   "path": "scripts/patch_docs_v18.py",
+   "bytes": 10719,
+   "sha256": "9cc10ec810739ba9a594f4dd484449b2e0a91ce5ebafb6de4a48c64a444a8ec7"
+  },
+  {
+   "path": "scripts/patch_docs_v19.py",
+   "bytes": 10364,
+   "sha256": "4e04cc591ae9371a3c6dbd785e46b59ac98959237e455ed7724ce0505a5562c8"
+  },
+  {
+   "path": "scripts/patch_master_prompt.py",
+   "bytes": 3332,
+   "sha256": "e0a65f92084abd60386a4845aefee83cce19852e5db080cbc9d188f13a3b555d"
+  },
+  {
+   "path": "scripts/patch_readme_v17.py",
+   "bytes": 9543,
+   "sha256": "bcfbd9ed4267ea119b04ee3029079940c65fdfc26834c1d38f0779f7ab6cbab7"
+  },
+  {
+   "path": "scripts/pinch.py",
+   "bytes": 1952,
+   "sha256": "48f62535013c4841bb4beb0ef1a9bd53a82a2efd49e82fc77501a651715f894e"
+  },
+  {
+   "path": "scripts/propose_north_geometry_v13.py",
+   "bytes": 14437,
+   "sha256": "1b5a06170252a903bd54e8a00be76e08d3c11624de30478d83897f9cc0545baf"
+  },
+  {
+   "path": "scripts/q_ocean_v17.py",
+   "bytes": 11217,
+   "sha256": "94be418ae22269287168948e9f4db7ca11dd865d069eae05ea9f8b2a8f096984"
+  },
+  {
+   "path": "scripts/q_ocean_v19.py",
+   "bytes": 12207,
+   "sha256": "27d8e0f9e0ae74944692c8af626708526d9fd4baf2e979f189a88819ea163a48"
+  },
+  {
+   "path": "scripts/q_ocean_v20.py",
+   "bytes": 13746,
+   "sha256": "531d31e15468d17d68fcc4f893414c4b0c55f0f235f8490485bda07b0393f1b9"
+  },
+  {
+   "path": "scripts/reassemble.py",
+   "bytes": 1870,
+   "sha256": "4a79ff38547ff817804714d209ac10faef483cc06fb313bbdf6f00de478cccce"
+  },
+  {
+   "path": "scripts/render_bathy.py",
+   "bytes": 2857,
+   "sha256": "491b21e03895657612db05a5398eef9231b8d36e85db2220ac639d3e5535a49c"
+  },
+  {
+   "path": "scripts/render_l4.py",
+   "bytes": 2598,
+   "sha256": "7612647f1cf5438f7c06b50a91bca1bdc5848c76d77edcbf5d09affc34b15046"
+  },
+  {
+   "path": "scripts/render_north.py",
+   "bytes": 2012,
+   "sha256": "25cc2f66395b1a077258f582e926b68277bb59afc85bd7d47887eaf0b068b47b"
+  },
+  {
+   "path": "scripts/render_proposals.py",
+   "bytes": 1645,
+   "sha256": "f5631cb0e8c9b3430cf7496dfd67c37b38ddc4af3a623235742d5159e3c3badd"
+  },
+  {
+   "path": "scripts/render_thermo.py",
+   "bytes": 1610,
+   "sha256": "485f67c4f6477956cc18f0d965e1306586db6c7ae02b8fad975f993eead02c20"
+  },
+  {
+   "path": "scripts/render_topo.py",
+   "bytes": 2555,
+   "sha256": "342fb25fba30ccd98ed09f6ab15a1d072bd5f799ea1af898a9f558a94a7ed650"
+  },
+  {
+   "path": "scripts/render_v11_map.py",
+   "bytes": 3707,
+   "sha256": "5835721ec1e69459146971f78708ee4a5310177a85164b6b9be4494876d6864b"
+  },
+  {
+   "path": "scripts/render_v11a.py",
+   "bytes": 4941,
+   "sha256": "8eeb206b0d12b09b1b1423992a6f163a57c44c4758c774005ea6d749b5459c40"
+  },
+  {
+   "path": "scripts/render_v14.py",
+   "bytes": 1540,
+   "sha256": "cc92b639b4dc9cedb4688ea0df0f45ca6b00d7a9de928f34925e9e9908661b07"
+  },
+  {
+   "path": "scripts/run_chain.sh",
+   "bytes": 3177,
+   "sha256": "126320bfb8441da7e70b9c0e9c6ab18cd233dfdd941bc8cdb9eeae55c33bdf08"
+  },
+  {
+   "path": "scripts/sample.py",
+   "bytes": 2083,
+   "sha256": "5588d1c1d438f0961478b8c137f53e5b09f40df7e70f9c6d84c20312c04f8c81"
+  },
+  {
+   "path": "scripts/sea_temperature_v20.py",
+   "bytes": 19805,
+   "sha256": "d41425d0f3bc1ee874128ea29319121a18b075bd17c484f02ee8c90354bfd922"
+  },
+  {
+   "path": "scripts/small.py",
+   "bytes": 1978,
+   "sha256": "460e214c81021934eb84dbba8294ac383dd068a19460770ff45845573dfee4d0"
+  },
+  {
+   "path": "scripts/sst_feedback_v13.py",
+   "bytes": 9657,
+   "sha256": "68d4739628517c23704222a415e5fd6540547e8db4890a93f9ca40c234bdfe41"
+  },
+  {
+   "path": "scripts/sst_overturning_v14.py",
+   "bytes": 8108,
+   "sha256": "28d6b84298d9669f428d40004592cd0b601f0a3310ce172b3ad7f0b37b7d13d3"
+  },
+  {
+   "path": "scripts/sst_overturning_v15.py",
+   "bytes": 12519,
+   "sha256": "95a5774d9c7cd3471ba20b5708f635fdfaad099b90df4be9ad33757de38ca347"
+  },
+  {
+   "path": "scripts/sst_overturning_v16.py",
+   "bytes": 10927,
+   "sha256": "0f04ef5abff47c503b8570adcf88ab9a97aa53f87ed8ed08fa785148c5658721"
+  },
+  {
+   "path": "scripts/sst_overturning_v17.py",
+   "bytes": 9542,
+   "sha256": "8a0d0d36ec8eb1dcb1a8b38ec7d207d0cb081cc5a9aa745be831f8dd840a87c7"
+  },
+  {
+   "path": "scripts/sst_overturning_v18.py",
+   "bytes": 10710,
+   "sha256": "f3636c5800a3817a99e60ca631f28923028107942a2d52de6ddbfb1ebc427b7b"
+  },
+  {
+   "path": "scripts/sst_overturning_v19.py",
+   "bytes": 12116,
+   "sha256": "7357405f17a5b0d7aec9924de251fecd50bafbb1e75bb516553e756cef1dfd6a"
+  },
+  {
+   "path": "scripts/sst_overturning_v20.py",
+   "bytes": 14072,
+   "sha256": "62bca70ac40faf7b618cc0face97f7b43ecb5534400b7c0446419265c758b5a6"
+  },
+  {
+   "path": "scripts/thermo_constants_v13.py",
+   "bytes": 12350,
+   "sha256": "8f4c003481c7c3a00d8b38d843ff4e9e768ca210424beeb6374e166dfed14924"
+  },
+  {
+   "path": "scripts/thermo_constants_v16.py",
+   "bytes": 12350,
+   "sha256": "7bd8df41a6fb1577b4a78f1832e57c04bd965118639264c06d1144b7d5e899eb"
+  },
+  {
+   "path": "scripts/thermo_constants_v17.py",
+   "bytes": 12350,
+   "sha256": "c7d4143e987269e797d9dc1153d122bbf97d86cc7a05663e4f2b074fee418eb6"
+  },
+  {
+   "path": "scripts/thermo_constants_v19.py",
+   "bytes": 12701,
+   "sha256": "b48639a9a5ddba4de3ac60927d0498a4f886ae3556fd06e8429a534b6f501944"
+  },
+  {
+   "path": "scripts/thermo_constants_v20.py",
+   "bytes": 13023,
+   "sha256": "ace65d74988dc523a125614e07ba32e2e6097e2880e5b5e70b7ca0333af10e11"
+  },
+  {
+   "path": "scripts/warming_levers_v14.py",
+   "bytes": 3726,
+   "sha256": "89dd87907f561e40a572ef527b4d454c3f4ac68130276b77d72ea3761ce6042d"
+  }
+ ]
+}

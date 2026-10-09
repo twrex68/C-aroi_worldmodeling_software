@@ -1,0 +1,493 @@
+{
+  "recorded_utc": "2026-10-03T17:25:44.176280+00:00",
+  "status": "passed_for_14_exported_map_cases",
+  "application": {
+    "LicenseLevel": "Basic",
+    "InstallDir": "c:\\program files\\arcgis\\pro\\",
+    "Installer": "Zakalwe",
+    "ProductName": "ArcGISPro",
+    "Version": "3.7",
+    "SourceDir": "C:\\Users\\Zakalwe\\Documents\\ArcGIS Pro 3.7\\ArcGISPro\\",
+    "InstallType": "N/A",
+    "BuildNumber": "1901",
+    "InstallDate": "10/3/2026",
+    "InstallTime": "8:39:08",
+    "SPNumber": "N/A",
+    "SPBuild": "N/A",
+    "LicenseType": "Named User"
+  },
+  "license": "ArcView",
+  "method": "Assistant inspected 11 unique PNG renders with the image viewer; 3 additional cases are byte-identical duplicates. Source-affine pixel-centre positions and grayscale measurements independently corroborate placement and masking.",
+  "project": {
+    "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\gis_conversion_pilot_20261002_v1\\arcgis_visual_review_20261003_v1\\Cearoi_Pilot_Review.aprx",
+    "sha256": "21b17a6293e0ce28e62403c1a161092bf82f3975f3986e92388b606196aae947"
+  },
+  "evidence": [
+    {
+      "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\gis_conversion_pilot_20261002_v1\\arcgis_visual_review_20261003_v1\\BUILD_REPORT.json",
+      "sha256": "cd7a0dc2f6427cec984c2a8e4d0a7e89c27a2438ad2526d8f817ae305079d7d2"
+    },
+    {
+      "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\gis_conversion_pilot_20261002_v1\\arcgis_visual_review_20261003_v1\\RENDER_MEASUREMENTS_V1.json",
+      "sha256": "344acd73ddfc110683e07a344dcc78e5cf723388ff328b45cfd24c23ca7eb283"
+    },
+    {
+      "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\gis_conversion_pilot_20261002_v1\\ARCGIS_READER_ACCEPTANCE_V1.json",
+      "sha256": "e1f71e02f4111537c840907e3bf7bfdfae657acb2ac5078ad058a4e111f3dd81"
+    }
+  ],
+  "cases": [
+    {
+      "name": "01_Maris_rotation",
+      "file": "native/maris_terrain_surface.tif",
+      "status": "passed",
+      "observation": "Rotated footprint and relief rendered without clipping; source-position intensity correlation corroborates orientation. Combed texture belongs to the frozen provisional source.",
+      "render": {
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\gis_conversion_pilot_20261002_v1\\arcgis_visual_review_20261003_v1\\renders\\01_Maris_rotation.png",
+        "sha256": "5a9bb8c7ab6f04a83cf5e59ec8800ad27c9ad81977c53f521d23ee9619cb5be4"
+      },
+      "measurement": {
+        "name": "01_Maris_rotation",
+        "file": "native/maris_terrain_surface.tif",
+        "png_sha256": "5a9bb8c7ab6f04a83cf5e59ec8800ad27c9ad81977c53f521d23ee9619cb5be4",
+        "render_hash_matches_build": true,
+        "image_dimensions": [
+          1024,
+          768
+        ],
+        "valid_source_cells": 65536,
+        "source_centres_inside_export": true,
+        "is_grayscale": true,
+        "source_min_max": [
+          91.75820922851562,
+          4327.8046875
+        ],
+        "render_intensity_min_max_at_valid_centres": [
+          0.0,
+          255.0
+        ],
+        "source_value_render_correlation": 0.9999887996248704
+      }
+    },
+    {
+      "name": "02_Maris_COG",
+      "file": "native/maris_terrain_surface_cog.tif",
+      "status": "passed",
+      "observation": "PNG byte-identical to inspected ordinary TIFF render 01.",
+      "render": {
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\gis_conversion_pilot_20261002_v1\\arcgis_visual_review_20261003_v1\\renders\\02_Maris_COG.png",
+        "sha256": "5a9bb8c7ab6f04a83cf5e59ec8800ad27c9ad81977c53f521d23ee9619cb5be4"
+      },
+      "measurement": {
+        "name": "02_Maris_COG",
+        "file": "native/maris_terrain_surface_cog.tif",
+        "png_sha256": "5a9bb8c7ab6f04a83cf5e59ec8800ad27c9ad81977c53f521d23ee9619cb5be4",
+        "render_hash_matches_build": true,
+        "image_dimensions": [
+          1024,
+          768
+        ],
+        "valid_source_cells": 65536,
+        "source_centres_inside_export": true,
+        "is_grayscale": true,
+        "source_min_max": [
+          91.75820922851562,
+          4327.8046875
+        ],
+        "render_intensity_min_max_at_valid_centres": [
+          0.0,
+          255.0
+        ],
+        "source_value_render_correlation": 0.9999887996248704
+      }
+    },
+    {
+      "name": "03_Polnaria_terrain",
+      "file": "native/polnaria_terrain_surface.tif",
+      "status": "passed",
+      "observation": "Polar projected terrain and rotated footprint visible; source-position comparison confirms orientation.",
+      "render": {
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\gis_conversion_pilot_20261002_v1\\arcgis_visual_review_20261003_v1\\renders\\03_Polnaria_terrain.png",
+        "sha256": "7d8e83641d7180abc99424b01931b92f35472a9983880cf20c7f92b3e2c5e4f9"
+      },
+      "measurement": {
+        "name": "03_Polnaria_terrain",
+        "file": "native/polnaria_terrain_surface.tif",
+        "png_sha256": "7d8e83641d7180abc99424b01931b92f35472a9983880cf20c7f92b3e2c5e4f9",
+        "render_hash_matches_build": true,
+        "image_dimensions": [
+          1024,
+          768
+        ],
+        "valid_source_cells": 65536,
+        "source_centres_inside_export": true,
+        "is_grayscale": true,
+        "source_min_max": [
+          44.89035415649414,
+          3336.878173828125
+        ],
+        "render_intensity_min_max_at_valid_centres": [
+          0.0,
+          255.0
+        ],
+        "source_value_render_correlation": 0.9999868251350023
+      }
+    },
+    {
+      "name": "04_Polnaria_pole",
+      "file": "native/polnaria_south_pole_surface.tif",
+      "status": "passed",
+      "observation": "South-pole window rendered with its native geometry; relief is neither flipped nor clipped in this view.",
+      "render": {
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\gis_conversion_pilot_20261002_v1\\arcgis_visual_review_20261003_v1\\renders\\04_Polnaria_pole.png",
+        "sha256": "80c0a14cbc9cea52601f3fbe7b217bc6686a6d33290fe9349a82aced241f5d3d"
+      },
+      "measurement": {
+        "name": "04_Polnaria_pole",
+        "file": "native/polnaria_south_pole_surface.tif",
+        "png_sha256": "80c0a14cbc9cea52601f3fbe7b217bc6686a6d33290fe9349a82aced241f5d3d",
+        "render_hash_matches_build": true,
+        "image_dimensions": [
+          1024,
+          768
+        ],
+        "valid_source_cells": 65536,
+        "source_centres_inside_export": true,
+        "is_grayscale": true,
+        "source_min_max": [
+          5.852517604827881,
+          395.2132263183594
+        ],
+        "render_intensity_min_max_at_valid_centres": [
+          0.0,
+          255.0
+        ],
+        "source_value_render_correlation": 0.9999720915923841
+      }
+    },
+    {
+      "name": "05_Kal_Torith_north",
+      "file": "native/kal_torith_north_tip_surface.tif",
+      "status": "passed",
+      "observation": "Northern land above the master's 84.375-degree limit is present. All masked source centres render white, with valid land retained.",
+      "render": {
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\gis_conversion_pilot_20261002_v1\\arcgis_visual_review_20261003_v1\\renders\\05_Kal_Torith_north.png",
+        "sha256": "05b98c7a7e9a696e95b01966888fcbc3b0f9d3739c7fe830640988a19fead182"
+      },
+      "measurement": {
+        "name": "05_Kal_Torith_north",
+        "file": "native/kal_torith_north_tip_surface.tif",
+        "png_sha256": "05b98c7a7e9a696e95b01966888fcbc3b0f9d3739c7fe830640988a19fead182",
+        "render_hash_matches_build": true,
+        "image_dimensions": [
+          1024,
+          768
+        ],
+        "valid_source_cells": 23000,
+        "source_centres_inside_export": true,
+        "is_grayscale": true,
+        "source_min_max": [
+          1.0,
+          780.2969360351562
+        ],
+        "render_intensity_min_max_at_valid_centres": [
+          0.0,
+          255.0
+        ],
+        "source_value_render_correlation": 0.9999872981902734,
+        "masked_centres_white_share": 1.0
+      }
+    },
+    {
+      "name": "06_Sil_Eterna",
+      "file": "native/lp_sil_eterna_negative_land_surface.tif",
+      "status": "passed",
+      "observation": "Negative-elevation dry land is displayed. Bright patches correspond to higher valid source values, not discarded negative land.",
+      "render": {
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\gis_conversion_pilot_20261002_v1\\arcgis_visual_review_20261003_v1\\renders\\06_Sil_Eterna.png",
+        "sha256": "3a099e4a5d2535ec87d7359a613d8e4e5dc3b892af5e87fd9335246922f14cbc"
+      },
+      "measurement": {
+        "name": "06_Sil_Eterna",
+        "file": "native/lp_sil_eterna_negative_land_surface.tif",
+        "png_sha256": "3a099e4a5d2535ec87d7359a613d8e4e5dc3b892af5e87fd9335246922f14cbc",
+        "render_hash_matches_build": true,
+        "image_dimensions": [
+          1024,
+          768
+        ],
+        "valid_source_cells": 65536,
+        "source_centres_inside_export": true,
+        "is_grayscale": true,
+        "source_min_max": [
+          -3630.0,
+          628.284912109375
+        ],
+        "render_intensity_min_max_at_valid_centres": [
+          0.0,
+          255.0
+        ],
+        "source_value_render_correlation": 0.9993728479325318
+      }
+    },
+    {
+      "name": "07_Sironia",
+      "file": "native/sironia_terrain_surface.tif",
+      "status": "passed",
+      "observation": "Rotated diamond footprint and relief render in the native unwrapped longitude range.",
+      "render": {
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\gis_conversion_pilot_20261002_v1\\arcgis_visual_review_20261003_v1\\renders\\07_Sironia.png",
+        "sha256": "2d03aefe5b800696253f2ed69b605e7da62a9d72273d4f66f62b7226617f8ea3"
+      },
+      "measurement": {
+        "name": "07_Sironia",
+        "file": "native/sironia_terrain_surface.tif",
+        "png_sha256": "2d03aefe5b800696253f2ed69b605e7da62a9d72273d4f66f62b7226617f8ea3",
+        "render_hash_matches_build": true,
+        "image_dimensions": [
+          1024,
+          768
+        ],
+        "valid_source_cells": 65536,
+        "source_centres_inside_export": true,
+        "is_grayscale": true,
+        "source_min_max": [
+          152.66885375976562,
+          4723.46435546875
+        ],
+        "render_intensity_min_max_at_valid_centres": [
+          0.0,
+          255.0
+        ],
+        "source_value_render_correlation": 0.9999854037912851
+      }
+    },
+    {
+      "name": "08_Seam_classes",
+      "file": "native/sironia_longitude_wrap_class.tif",
+      "status": "passed",
+      "observation": "Valid zero-valued marine class is black across the full rotated footprint spanning 360 degrees; all 65,536 source centres render black.",
+      "render": {
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\gis_conversion_pilot_20261002_v1\\arcgis_visual_review_20261003_v1\\renders\\08_Seam_classes.png",
+        "sha256": "a7a0dd3896b0a46e2c9310db59600ed101ff041fd9dd4b83782e5d4aac5d9e0f"
+      },
+      "measurement": {
+        "name": "08_Seam_classes",
+        "file": "native/sironia_longitude_wrap_class.tif",
+        "png_sha256": "a7a0dd3896b0a46e2c9310db59600ed101ff041fd9dd4b83782e5d4aac5d9e0f",
+        "render_hash_matches_build": true,
+        "image_dimensions": [
+          1024,
+          768
+        ],
+        "valid_source_cells": 65536,
+        "source_centres_inside_export": true,
+        "is_grayscale": true,
+        "source_min_max": [
+          0.0,
+          0.0
+        ],
+        "render_intensity_min_max_at_valid_centres": [
+          0.0,
+          0.0
+        ],
+        "source_value_render_correlation": null
+      }
+    },
+    {
+      "name": "09_Seam_mask",
+      "file": "native/sironia_longitude_wrap_surface.tif",
+      "status": "passed",
+      "observation": "Expected all-masked marine surface is entirely blank inside the map frame; no false zero-elevation land appears.",
+      "render": {
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\gis_conversion_pilot_20261002_v1\\arcgis_visual_review_20261003_v1\\renders\\09_Seam_mask.png",
+        "sha256": "2adc5ebb05b1049c23779796d6f350a927f37e0af2f2441e4d86249d4ac04156"
+      },
+      "measurement": {
+        "name": "09_Seam_mask",
+        "file": "native/sironia_longitude_wrap_surface.tif",
+        "png_sha256": "2adc5ebb05b1049c23779796d6f350a927f37e0af2f2441e4d86249d4ac04156",
+        "render_hash_matches_build": true,
+        "image_dimensions": [
+          1024,
+          768
+        ],
+        "valid_source_cells": 0,
+        "source_centres_inside_export": true,
+        "is_grayscale": true,
+        "masked_centres_white_share": 1.0,
+        "expected_blank_frame_all_white": true
+      }
+    },
+    {
+      "name": "10_Synthetic_BigTIFF",
+      "file": "synthetic_only/SYNTHETIC_bed.tif",
+      "status": "passed",
+      "observation": "Synthetic signed gradient and masked corner cell display. All masked source centres render white.",
+      "render": {
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\gis_conversion_pilot_20261002_v1\\arcgis_visual_review_20261003_v1\\renders\\10_Synthetic_BigTIFF.png",
+        "sha256": "7a0de382f22680040617ccb63f740faae00d4832993909fb1b9a670637706aa3"
+      },
+      "measurement": {
+        "name": "10_Synthetic_BigTIFF",
+        "file": "synthetic_only/SYNTHETIC_bed.tif",
+        "png_sha256": "7a0de382f22680040617ccb63f740faae00d4832993909fb1b9a670637706aa3",
+        "render_hash_matches_build": true,
+        "image_dimensions": [
+          1024,
+          768
+        ],
+        "valid_source_cells": 4095,
+        "source_centres_inside_export": true,
+        "is_grayscale": true,
+        "source_min_max": [
+          -8988.2783203125,
+          3000.0
+        ],
+        "render_intensity_min_max_at_valid_centres": [
+          0.0,
+          255.0
+        ],
+        "source_value_render_correlation": 0.9999923685257551,
+        "masked_centres_white_share": 1.0
+      }
+    },
+    {
+      "name": "11_Synthetic_IDs",
+      "file": "synthetic_only/SYNTHETIC_ids.tif",
+      "status": "passed",
+      "observation": "Synthetic categorical stripe pattern retained. Render intensities match the 0-255 values exactly in correlation; white 255 is a valid class, confirmed by reader evidence.",
+      "render": {
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\gis_conversion_pilot_20261002_v1\\arcgis_visual_review_20261003_v1\\renders\\11_Synthetic_IDs.png",
+        "sha256": "bf74dfffda598446290132a37debc76ce5b81f3155c967ecd7259583d50a5b0d"
+      },
+      "measurement": {
+        "name": "11_Synthetic_IDs",
+        "file": "synthetic_only/SYNTHETIC_ids.tif",
+        "png_sha256": "bf74dfffda598446290132a37debc76ce5b81f3155c967ecd7259583d50a5b0d",
+        "render_hash_matches_build": true,
+        "image_dimensions": [
+          1024,
+          768
+        ],
+        "valid_source_cells": 4096,
+        "source_centres_inside_export": true,
+        "is_grayscale": true,
+        "source_min_max": [
+          0.0,
+          255.0
+        ],
+        "render_intensity_min_max_at_valid_centres": [
+          0.0,
+          255.0
+        ],
+        "source_value_render_correlation": 1.0
+      }
+    },
+    {
+      "name": "12_Master_join",
+      "file": "master/tile_join_z_dry.tif",
+      "status": "passed",
+      "observation": "Terrain is continuous across the tested tile boundary, with no additional seam introduced by rendering.",
+      "render": {
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\gis_conversion_pilot_20261002_v1\\arcgis_visual_review_20261003_v1\\renders\\12_Master_join.png",
+        "sha256": "d5b74ce98163e639935f6bec9eaab4757b7662b13a2539d5ac0913d43277cf45"
+      },
+      "measurement": {
+        "name": "12_Master_join",
+        "file": "master/tile_join_z_dry.tif",
+        "png_sha256": "d5b74ce98163e639935f6bec9eaab4757b7662b13a2539d5ac0913d43277cf45",
+        "render_hash_matches_build": true,
+        "image_dimensions": [
+          1024,
+          768
+        ],
+        "valid_source_cells": 65536,
+        "source_centres_inside_export": true,
+        "is_grayscale": true,
+        "source_min_max": [
+          312.0725402832031,
+          3758.794921875
+        ],
+        "render_intensity_min_max_at_valid_centres": [
+          0.0,
+          255.0
+        ],
+        "source_value_render_correlation": 0.9999874038365258
+      }
+    },
+    {
+      "name": "13_VRT_join",
+      "file": "vrt/join.vrt",
+      "status": "passed",
+      "observation": "PNG byte-identical to inspected master-join render 12.",
+      "render": {
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\gis_conversion_pilot_20261002_v1\\arcgis_visual_review_20261003_v1\\renders\\13_VRT_join.png",
+        "sha256": "d5b74ce98163e639935f6bec9eaab4757b7662b13a2539d5ac0913d43277cf45"
+      },
+      "measurement": {
+        "name": "13_VRT_join",
+        "file": "vrt/join.vrt",
+        "png_sha256": "d5b74ce98163e639935f6bec9eaab4757b7662b13a2539d5ac0913d43277cf45",
+        "render_hash_matches_build": true,
+        "image_dimensions": [
+          1024,
+          768
+        ],
+        "valid_source_cells": 65536,
+        "source_centres_inside_export": true,
+        "is_grayscale": true,
+        "source_min_max": [
+          312.0725402832031,
+          3758.794921875
+        ],
+        "render_intensity_min_max_at_valid_centres": [
+          0.0,
+          255.0
+        ],
+        "source_value_render_correlation": 0.9999874038365258
+      }
+    },
+    {
+      "name": "14_Relocated_VRT",
+      "file": "relocation_check/join.vrt",
+      "status": "passed",
+      "observation": "PNG byte-identical to inspected original VRT and master-join renders.",
+      "render": {
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\gis_conversion_pilot_20261002_v1\\arcgis_visual_review_20261003_v1\\renders\\14_Relocated_VRT.png",
+        "sha256": "d5b74ce98163e639935f6bec9eaab4757b7662b13a2539d5ac0913d43277cf45"
+      },
+      "measurement": {
+        "name": "14_Relocated_VRT",
+        "file": "relocation_check/join.vrt",
+        "png_sha256": "d5b74ce98163e639935f6bec9eaab4757b7662b13a2539d5ac0913d43277cf45",
+        "render_hash_matches_build": true,
+        "image_dimensions": [
+          1024,
+          768
+        ],
+        "valid_source_cells": 65536,
+        "source_centres_inside_export": true,
+        "is_grayscale": true,
+        "source_min_max": [
+          312.0725402832031,
+          3758.794921875
+        ],
+        "render_intensity_min_max_at_valid_centres": [
+          0.0,
+          255.0
+        ],
+        "source_value_render_correlation": 0.9999874038365258
+      }
+    }
+  ],
+  "all_99_tiff_copies_still_unchanged": true,
+  "scope_limits": [
+    "Rendered map exports were reviewed; interactive project reopening, zooming, panning and layer toggling were not observed.",
+    "Longitude-seam test uses a constant marine class and an all-masked surface. It proves footprint continuity and masking, not detailed land crossing the seam.",
+    "GetCellValue does not automatically wrap equivalent longitudes into these native raster domains. Use the stored unwrapped longitude range for queries; normalized -180..180 aliases require explicit adjustment.",
+    "Rotated native raster queries and arrays follow the ArcGIS sampling behaviour documented by the reader acceptance report.",
+    "The source is provisional b1. This accepts tested conversion behaviour, not terrain quality, finished bathymetry, or production readiness."
+  ],
+  "qgis": "not_yet_verified"
+}

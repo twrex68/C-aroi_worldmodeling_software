@@ -1,0 +1,1181 @@
+{
+ "schema": "cearoi_stitch_input_manifest_v1",
+ "tag": "20261001_b1",
+ "date": "2026-10-01",
+ "status": "BASE STITCH inputs (R114-7 / R114-10): land + water identities; NOT the final detailed assembly",
+ "authority": "R114 (batch 27): R114-1 verify-only polar rules, R114-2 32k map, R114-4 Polnaria's drawing wins, R114-5 Kal Torith's tip an off-grid record, R114-6 the four clip coasts completed, R114-7 land-only stitch, R114-8 ANY + fractions + pocket passages, R114-10 the base stitch first; WORLD_STITCH_INSTRUCTIONS",
+ "sources": [
+  {
+   "slug": "alturasia",
+   "owner_code": 0,
+   "heights": {
+    "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\drainage_integrity_20261001_c2_alturasia\\alturasia_elev_integrity.npy",
+    "sha256": "677f4bc87a7c050e4833828793be54abfe3a9e61f9fd7be02797c0b9b6e3b775",
+    "dtype": "float32",
+    "shape": [
+     8192,
+     8088
+    ],
+    "units": "m above the sea-level datum (positive up)",
+    "nodata": "none: every cell holds a value; sea cells 0.0; the partition gives the water identity"
+   },
+   "partition": {
+    "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\partition_20260924_v17d_alturasia\\alturasia_partition.npz",
+    "sha256": "4ab388bf5aa2269773079ee65719dc9d1b7f0888cbae30f975d52156ead104d4",
+    "generation": "partition_20260924_v17d_alturasia",
+    "fields": [
+     "cls",
+     "valley_id",
+     "corridor_id",
+     "lake_id",
+     "land_final"
+    ],
+    "classes": {
+     "0": "ocean",
+     "1": "fjord",
+     "2": "lake",
+     "3": "channel",
+     ">=4": "dry land classes"
+    },
+    "land_final_includes": "lakes and channels (R44 convention)"
+   },
+   "transform": {
+    "kind": "NativeTransform (affine registration refit)",
+    "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\c1\\refit_drymatched_20260918\\alturasia\\candidate_transform.json",
+    "sha256": "b30840a5f049a744bb5543636abec5945e9bde20d020a200cc799339ae8f6873"
+   },
+   "geometry": {
+    "kind": "affine",
+    "slug": "alturasia",
+    "source": "candidate_transform.json",
+    "shape": [
+     null,
+     null
+    ],
+    "mean_step_km": [
+     1.59067,
+     1.38869
+    ]
+   },
+   "native_step_km": {
+    "min": 0.578,
+    "max": 1.607
+   },
+   "land_cells": 23010883,
+   "lake_levels_m": {
+    "1": 165.29783630371094,
+    "2": 258.48309326171875,
+    "3": 269.69586181640625,
+    "4": 247.71969604492188,
+    "5": 221.75186157226562
+   },
+   "lake_level_spread_m": {
+    "1": 0.0,
+    "2": 0.0,
+    "3": 0.0,
+    "4": 0.0,
+    "5": 0.0
+   },
+   "has_foreign_mask": false,
+   "status": {
+    "generation": "drainage_integrity_20261001_c2_alturasia",
+    "tag": "20261001_c2",
+    "integrity": {
+     "locked_bitexact": true,
+     "floors_respected": true,
+     "cut_cap_respected": true,
+     "unresolved_share_of_land": 0.017247
+    },
+    "provenance": {
+     "producer": "v3_new_world/modeling/scripts/l3_drainage_integrity_v4.py",
+     "sha256": "b7e10de1fb1b59040afea200a9b17f616dad41abca151c1418cfea764d8ea969",
+     "run_id": "20261001T112342_l3_drainage_integrity_v4_675512",
+     "authority": "the fidelity specification point 8; R80-2; R12; R15-8; ADQ-109 (a) / R104-4"
+    },
+    "sea_cliff_check_v2": {
+     "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\sea_cliff_check_v2_20261001_c2_alturasia\\sea_cliff_check.json",
+     "green": null,
+     "sha256": "5116667ea38379ea42910455120b52db90e77f00ca67630246949b2efaae7611"
+    },
+    "hill_cap_check_v4": {
+     "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\hill_cap_check_v4_20261001_c2_alturasia\\hill_cap_check.json",
+     "green": null,
+     "sha256": "2a99e3169fdca465165e9faad5337bf67d72ae9aeb924e9c8efd726ac59f95f9"
+    }
+   }
+  },
+  {
+   "slug": "arisca_ulthwain",
+   "owner_code": 1,
+   "heights": {
+    "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\drainage_integrity_20261001_b1_cc_arisca_ulthwain\\arisca_ulthwain_elev_integrity.npy",
+    "sha256": "87089f8cf479ab4b6e33a6abffd03e256d5693adab1f29eb80c0cda210df80fb",
+    "dtype": "float32",
+    "shape": [
+     4722,
+     8192
+    ],
+    "units": "m above the sea-level datum (positive up)",
+    "nodata": "none: every cell holds a value; sea cells 0.0; the partition gives the water identity"
+   },
+   "partition": {
+    "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\partition_20261001_b1_cc_arisca_ulthwain\\arisca_ulthwain_partition.npz",
+    "sha256": "9fb4839184851de11361e19365f0f6aea10050073de4f88ed7f85f0f380916e5",
+    "generation": "partition_20261001_b1_cc_arisca_ulthwain",
+    "fields": [
+     "cls",
+     "valley_id",
+     "corridor_id",
+     "lake_id",
+     "land_final"
+    ],
+    "classes": {
+     "0": "ocean",
+     "1": "fjord",
+     "2": "lake",
+     "3": "channel",
+     ">=4": "dry land classes"
+    },
+    "land_final_includes": "lakes and channels (R44 convention)"
+   },
+   "transform": {
+    "kind": "NativeTransform (affine registration refit)",
+    "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\c1\\refit_drymatched_20260918\\arisca_ulthwain\\candidate_transform.json",
+    "sha256": "4e4e3e940fecfc180e7c608c544e0629c4e9769caf656c8128f8c751323ef4bd"
+   },
+   "geometry": {
+    "kind": "affine",
+    "slug": "arisca_ulthwain",
+    "source": "candidate_transform.json",
+    "shape": [
+     null,
+     null
+    ],
+    "mean_step_km": [
+     2.40445,
+     1.80453
+    ]
+   },
+   "native_step_km": {
+    "min": 0.723,
+    "max": 2.4045
+   },
+   "land_cells": 14019907,
+   "lake_levels_m": {
+    "1": 273.34576416015625,
+    "2": 280.777587890625,
+    "3": 284.7705078125,
+    "4": 164.26263427734375,
+    "5": 269.4757385253906
+   },
+   "lake_level_spread_m": {
+    "1": 0.0,
+    "2": 0.0,
+    "3": 0.0,
+    "4": 0.0,
+    "5": 0.0
+   },
+   "has_foreign_mask": false,
+   "status": {
+    "generation": "drainage_integrity_20261001_b1_cc_arisca_ulthwain",
+    "tag": "20261001_b1_cc",
+    "integrity": {
+     "locked_bitexact": true,
+     "floors_respected": true,
+     "cut_cap_respected": true,
+     "unresolved_share_of_land": 0.005149
+    },
+    "provenance": {
+     "producer": "v3_new_world/modeling/scripts/l3_clip_coast_splice_v1.py",
+     "sha256": "470ecbd573dda29631f85223fce33dc20def10ab0499b343bfb0a3edb9d7222b",
+     "run_id": "20261001T192009_l3_clip_coast_splice_v1_26aece",
+     "authority": "R114-6; D29"
+    },
+    "sea_cliff_check_v2": {
+     "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\sea_cliff_check_v2_20261001_b1_cc_arisca_ulthwain\\sea_cliff_check.json",
+     "green": null,
+     "sha256": "961725121a8c960cf170768bc20d8d13a99439963fc48f7ee54d2888193b0ee8"
+    },
+    "hill_cap_check_v4": {
+     "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\hill_cap_check_v4_20261001_b1_cc_arisca_ulthwain\\hill_cap_check.json",
+     "green": null,
+     "sha256": "8fc8bcc9a34652803faaf7e42b55546d3ec81172743cd34e981898210ce4ab98"
+    }
+   }
+  },
+  {
+   "slug": "ela_tarem",
+   "owner_code": 2,
+   "heights": {
+    "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\drainage_integrity_20261001_c2_ela_tarem\\ela_tarem_elev_integrity.npy",
+    "sha256": "62ed9e8d9ed6714606fb8886466c87e2b43c8122e87eeb788c547ef35ecd32f1",
+    "dtype": "float32",
+    "shape": [
+     8192,
+     4914
+    ],
+    "units": "m above the sea-level datum (positive up)",
+    "nodata": "none: every cell holds a value; sea cells 0.0; the partition gives the water identity"
+   },
+   "partition": {
+    "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\partition_20260925_v17e_ela_tarem\\ela_tarem_partition.npz",
+    "sha256": "53d2ec5e5b232b0ece95cf03bd8042dd5de68247fb5a0270d181bc08bed9cbbc",
+    "generation": "partition_20260925_v17e_ela_tarem",
+    "fields": [
+     "cls",
+     "valley_id",
+     "corridor_id",
+     "lake_id",
+     "land_final"
+    ],
+    "classes": {
+     "0": "ocean",
+     "1": "fjord",
+     "2": "lake",
+     "3": "channel",
+     ">=4": "dry land classes"
+    },
+    "land_final_includes": "lakes and channels (R44 convention)"
+   },
+   "transform": {
+    "kind": "NativeTransform (affine registration refit)",
+    "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\c1\\refit_drymatched_20260918\\ela_tarem\\candidate_transform.json",
+    "sha256": "ea68d30c64b3fd669a704764a0df78d425069db012a747c4ebc2519b5fa4843a"
+   },
+   "geometry": {
+    "kind": "affine",
+    "slug": "ela_tarem",
+    "source": "candidate_transform.json",
+    "shape": [
+     null,
+     null
+    ],
+    "mean_step_km": [
+     1.93395,
+     1.59206
+    ]
+   },
+   "native_step_km": {
+    "min": 0.417,
+    "max": 1.934
+   },
+   "land_cells": 16559602,
+   "lake_levels_m": {
+    "1": 282.57940673828125,
+    "2": 284.1857604980469
+   },
+   "lake_level_spread_m": {
+    "1": 0.0,
+    "2": 0.0
+   },
+   "has_foreign_mask": false,
+   "status": {
+    "generation": "drainage_integrity_20261001_c2_ela_tarem",
+    "tag": "20261001_c2",
+    "integrity": {
+     "locked_bitexact": true,
+     "floors_respected": true,
+     "cut_cap_respected": true,
+     "unresolved_share_of_land": 0.003535
+    },
+    "provenance": {
+     "producer": "v3_new_world/modeling/scripts/l3_drainage_integrity_v4.py",
+     "sha256": "b7e10de1fb1b59040afea200a9b17f616dad41abca151c1418cfea764d8ea969",
+     "run_id": "20261001T105524_l3_drainage_integrity_v4_923f45",
+     "authority": "the fidelity specification point 8; R80-2; R12; R15-8; ADQ-109 (a) / R104-4"
+    },
+    "sea_cliff_check_v2": {
+     "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\sea_cliff_check_v2_20261001_c2_ela_tarem\\sea_cliff_check.json",
+     "green": null,
+     "sha256": "14be7533e912528c479f87a52b96fb65d0aac208401f361b47c2703ae2665a4d"
+    },
+    "hill_cap_check_v4": {
+     "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\hill_cap_check_v4_20261001_c2_ela_tarem\\hill_cap_check.json",
+     "green": null,
+     "sha256": "bde2e2d8c65e9d75bcaf938b743d29a80b42da9f482b4e63a24908d76847bfb5"
+    }
+   }
+  },
+  {
+   "slug": "kal_torith",
+   "owner_code": 3,
+   "heights": {
+    "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\drainage_integrity_20261001_c2_kal_torith\\kal_torith_elev_integrity.npy",
+    "sha256": "5537e2852a6df96770bbcfe9c97758bcfee5b5c80b59523a0c6a1de363fe75c8",
+    "dtype": "float32",
+    "shape": [
+     6790,
+     8192
+    ],
+    "units": "m above the sea-level datum (positive up)",
+    "nodata": "none: every cell holds a value; sea cells 0.0; the partition gives the water identity"
+   },
+   "partition": {
+    "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\partition_20260924_v17d_kal_torith\\kal_torith_partition.npz",
+    "sha256": "4e95af6ba2baded82d65aef48b7f4c525ff6dfc3df14682c976b57c76b5b362e",
+    "generation": "partition_20260924_v17d_kal_torith",
+    "fields": [
+     "cls",
+     "valley_id",
+     "corridor_id",
+     "lake_id",
+     "land_final"
+    ],
+    "classes": {
+     "0": "ocean",
+     "1": "fjord",
+     "2": "lake",
+     "3": "channel",
+     ">=4": "dry land classes"
+    },
+    "land_final_includes": "lakes and channels (R44 convention)"
+   },
+   "transform": {
+    "kind": "NativeTransform (affine registration refit)",
+    "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\c1\\refit_drymatched_20260918\\kal_torith\\candidate_transform.json",
+    "sha256": "0e4bc8230495467ada60f1a061f0371b248398cf919e66b3a4d33db39930bd0c"
+   },
+   "geometry": {
+    "kind": "affine",
+    "slug": "kal_torith",
+    "source": "candidate_transform.json",
+    "shape": [
+     null,
+     null
+    ],
+    "mean_step_km": [
+     0.90002,
+     0.5557
+    ]
+   },
+   "native_step_km": {
+    "min": 0.4028,
+    "max": 0.9366
+   },
+   "land_cells": 22374792,
+   "lake_levels_m": {
+    "1": 595.49560546875,
+    "2": 533.9783935546875,
+    "3": 623.8593139648438,
+    "4": 594.8428955078125,
+    "5": 357.02978515625
+   },
+   "lake_level_spread_m": {
+    "1": 0.0,
+    "2": 0.0,
+    "3": 0.0,
+    "4": 0.0,
+    "5": 0.0
+   },
+   "has_foreign_mask": false,
+   "status": {
+    "generation": "drainage_integrity_20261001_c2_kal_torith",
+    "tag": "20261001_c2",
+    "integrity": {
+     "locked_bitexact": true,
+     "floors_respected": true,
+     "cut_cap_respected": true,
+     "unresolved_share_of_land": 0.01051
+    },
+    "provenance": {
+     "producer": "v3_new_world/modeling/scripts/l3_drainage_integrity_v4.py",
+     "sha256": "b7e10de1fb1b59040afea200a9b17f616dad41abca151c1418cfea764d8ea969",
+     "run_id": "20261001T143832_l3_drainage_integrity_v4_0e7a04",
+     "authority": "the fidelity specification point 8; R80-2; R12; R15-8; ADQ-109 (a) / R104-4"
+    },
+    "sea_cliff_check_v2": {
+     "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\sea_cliff_check_v2_20261001_c2_kal_torith\\sea_cliff_check.json",
+     "green": null,
+     "sha256": "3435bead96ffed0c8249fd748bba8651305a61721c0627c6f2a5c6620337aeee"
+    },
+    "hill_cap_check_v4": {
+     "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\hill_cap_check_v4_20261001_c2_kal_torith\\hill_cap_check.json",
+     "green": null,
+     "sha256": "9008a3bc83cbb1cb3c5828dc7901bf018b157a9f89e5b03f271be6ff051a9667"
+    }
+   }
+  },
+  {
+   "slug": "kal_ushar",
+   "owner_code": 4,
+   "heights": {
+    "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\drainage_integrity_20261001_c1_kal_ushar\\kal_ushar_elev_integrity.npy",
+    "sha256": "ffa1ae7c1533b47c54323fceef3f9c9931594cd54b0c80d8a8a81fa5a2217d2f",
+    "dtype": "float32",
+    "shape": [
+     5462,
+     8192
+    ],
+    "units": "m above the sea-level datum (positive up)",
+    "nodata": "none: every cell holds a value; sea cells 0.0; the partition gives the water identity"
+   },
+   "partition": {
+    "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\partition_20260925_v17e_kal_ushar\\kal_ushar_partition.npz",
+    "sha256": "75a1ae7b69af7c2672b94169964d4b176b0d7bc684d4803d086aeaea735b250a",
+    "generation": "partition_20260925_v17e_kal_ushar",
+    "fields": [
+     "cls",
+     "valley_id",
+     "corridor_id",
+     "lake_id",
+     "land_final"
+    ],
+    "classes": {
+     "0": "ocean",
+     "1": "fjord",
+     "2": "lake",
+     "3": "channel",
+     ">=4": "dry land classes"
+    },
+    "land_final_includes": "lakes and channels (R44 convention)"
+   },
+   "transform": {
+    "kind": "NativeTransform (affine registration refit)",
+    "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\c1\\refit_drymatched_20260918\\kal_ushar\\candidate_transform.json",
+    "sha256": "ebb1718fbe5c2f4f7aa11835d006b4d3aad711c287d10d35b51784dbefc3e8c3"
+   },
+   "geometry": {
+    "kind": "affine",
+    "slug": "kal_ushar",
+    "source": "candidate_transform.json",
+    "shape": [
+     null,
+     null
+    ],
+    "mean_step_km": [
+     1.43263,
+     1.04528
+    ]
+   },
+   "native_step_km": {
+    "min": 0.6209,
+    "max": 1.4326
+   },
+   "land_cells": 12597492,
+   "lake_levels_m": {
+    "1": 271.42803955078125,
+    "2": 99.87866973876953
+   },
+   "lake_level_spread_m": {
+    "1": 0.0,
+    "2": 0.0
+   },
+   "has_foreign_mask": false,
+   "status": {
+    "generation": "drainage_integrity_20261001_c1_kal_ushar",
+    "tag": "20261001_c1",
+    "integrity": {
+     "locked_bitexact": true,
+     "floors_respected": true,
+     "cut_cap_respected": true,
+     "unresolved_share_of_land": 0.0117
+    },
+    "provenance": {
+     "producer": "v3_new_world/modeling/scripts/l3_drainage_integrity_v4.py",
+     "sha256": "b7e10de1fb1b59040afea200a9b17f616dad41abca151c1418cfea764d8ea969",
+     "run_id": "20261001T104109_l3_drainage_integrity_v4_4b7379",
+     "authority": "the fidelity specification point 8; R80-2; R12; R15-8; ADQ-109 (a) / R104-4"
+    },
+    "sea_cliff_check_v2": {
+     "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\sea_cliff_check_v2_20261001_c1_kal_ushar\\sea_cliff_check.json",
+     "green": null,
+     "sha256": "fea7a66f6537dbec5a8e7bfc05af55276aa39fa15e236b82011dc0149144b4e2"
+    },
+    "hill_cap_check_v4": {
+     "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\hill_cap_check_v4_20261001_c1_kal_ushar\\hill_cap_check.json",
+     "green": null,
+     "sha256": "aaa7ca886701ce1fb521c4bbe255c7082bdd99d704f46a1bdce875c1636013c1"
+    }
+   }
+  },
+  {
+   "slug": "karas_guran",
+   "owner_code": 5,
+   "heights": {
+    "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\drainage_integrity_20261001_b1_cc_karas_guran\\karas_guran_elev_integrity.npy",
+    "sha256": "9f5752700dddb43019e1b2c2cb41fc26f0876e38a8552dc184f1718abb7c6667",
+    "dtype": "float32",
+    "shape": [
+     8192,
+     6768
+    ],
+    "units": "m above the sea-level datum (positive up)",
+    "nodata": "none: every cell holds a value; sea cells 0.0; the partition gives the water identity"
+   },
+   "partition": {
+    "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\partition_20261001_b1_cc_karas_guran\\karas_guran_partition.npz",
+    "sha256": "e7296b2a7066a546e2d52a5d1ba04c94e0d3e88de1b3a4020a61d7b0d3fb08e6",
+    "generation": "partition_20261001_b1_cc_karas_guran",
+    "fields": [
+     "cls",
+     "valley_id",
+     "corridor_id",
+     "lake_id",
+     "land_final"
+    ],
+    "classes": {
+     "0": "ocean",
+     "1": "fjord",
+     "2": "lake",
+     "3": "channel",
+     ">=4": "dry land classes"
+    },
+    "land_final_includes": "lakes and channels (R44 convention)"
+   },
+   "transform": {
+    "kind": "NativeTransform (affine registration refit)",
+    "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\c1\\refit_drymatched_20260918\\karas_guran\\candidate_transform.json",
+    "sha256": "9a9693e3e14551ed754dbb9a00701c37d217473ebd9e79d74b654d204884b019"
+   },
+   "geometry": {
+    "kind": "affine",
+    "slug": "karas_guran",
+    "source": "candidate_transform.json",
+    "shape": [
+     null,
+     null
+    ],
+    "mean_step_km": [
+     1.85998,
+     1.69516
+    ]
+   },
+   "native_step_km": {
+    "min": 0.9687,
+    "max": 1.923
+   },
+   "land_cells": 19603733,
+   "lake_levels_m": {
+    "1": 144.41184997558594,
+    "2": 310.83123779296875,
+    "3": 311.3473205566406,
+    "4": 271.1153564453125,
+    "5": 106.13456726074219
+   },
+   "lake_level_spread_m": {
+    "1": 0.0,
+    "2": 0.0,
+    "3": 0.0,
+    "4": 0.0,
+    "5": 0.0
+   },
+   "has_foreign_mask": false,
+   "status": {
+    "generation": "drainage_integrity_20261001_b1_cc_karas_guran",
+    "tag": "20261001_b1_cc",
+    "integrity": {
+     "locked_bitexact": true,
+     "floors_respected": true,
+     "cut_cap_respected": true,
+     "unresolved_share_of_land": 0.002173
+    },
+    "provenance": {
+     "producer": "v3_new_world/modeling/scripts/l3_clip_coast_splice_v1.py",
+     "sha256": "470ecbd573dda29631f85223fce33dc20def10ab0499b343bfb0a3edb9d7222b",
+     "run_id": "20261001T193454_l3_clip_coast_splice_v1_6c12b5",
+     "authority": "R114-6; D29"
+    },
+    "sea_cliff_check_v2": {
+     "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\sea_cliff_check_v2_20261001_b1_cc_karas_guran\\sea_cliff_check.json",
+     "green": null,
+     "sha256": "55299a4c03deefa643a5bcc1a604bdc991027460fd80140f115e6c477ae7df98"
+    },
+    "hill_cap_check_v4": {
+     "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\hill_cap_check_v4_20261001_b1_cc_karas_guran\\hill_cap_check.json",
+     "green": null,
+     "sha256": "c087da5f014c048b102d35e312b1a8be90ce44d25e90c94d9e2f43479728a74c"
+    }
+   }
+  },
+  {
+   "slug": "kethara",
+   "owner_code": 6,
+   "heights": {
+    "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\drainage_integrity_20261001_r2_kethara\\kethara_elev_integrity.npy",
+    "sha256": "7fda730c50e2f7dd92e11c0d2056419b19a8e743b65cfd44d7faa27fc5ec7f8e",
+    "dtype": "float32",
+    "shape": [
+     8192,
+     8156
+    ],
+    "units": "m above the sea-level datum (positive up)",
+    "nodata": "none: every cell holds a value; sea cells 0.0; the partition gives the water identity"
+   },
+   "partition": {
+    "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\partition_20260924_v17d_kethara\\kethara_partition.npz",
+    "sha256": "c6ab574b968d2644806fb5fb0bd6bdcb3757616e4eb1ba284a364098d3c0df86",
+    "generation": "partition_20260924_v17d_kethara",
+    "fields": [
+     "cls",
+     "valley_id",
+     "corridor_id",
+     "lake_id",
+     "land_final"
+    ],
+    "classes": {
+     "0": "ocean",
+     "1": "fjord",
+     "2": "lake",
+     "3": "channel",
+     ">=4": "dry land classes"
+    },
+    "land_final_includes": "lakes and channels (R44 convention)"
+   },
+   "transform": {
+    "kind": "NativeTransform (affine registration refit)",
+    "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\c1\\refit_drymatched_20260918\\kethara\\candidate_transform.json",
+    "sha256": "097f947ed8b28e3d6a6860eb54d8bb7f63b789a562f1ca36b67a00a86b07cc57"
+   },
+   "geometry": {
+    "kind": "affine",
+    "slug": "kethara",
+    "source": "candidate_transform.json",
+    "shape": [
+     null,
+     null
+    ],
+    "mean_step_km": [
+     1.93265,
+     1.60998
+    ]
+   },
+   "native_step_km": {
+    "min": 0.6122,
+    "max": 1.9648
+   },
+   "land_cells": 15392324,
+   "lake_levels_m": {
+    "1": 87.90286254882812,
+    "2": 278.84014892578125,
+    "3": 120.64752197265625,
+    "4": 184.29315185546875,
+    "5": 276.4080505371094,
+    "6": 79.30855560302734
+   },
+   "lake_level_spread_m": {
+    "1": 0.0,
+    "2": 0.0,
+    "3": 0.0,
+    "4": 0.0,
+    "5": 0.0,
+    "6": 0.0
+   },
+   "has_foreign_mask": false,
+   "status": {
+    "generation": "drainage_integrity_20261001_r2_kethara",
+    "tag": "20261001_r2",
+    "integrity": {
+     "locked_bitexact": true,
+     "floors_respected": true,
+     "cut_cap_respected": true,
+     "unresolved_share_of_land": 0.003914
+    },
+    "provenance": {
+     "producer": "v3_new_world/modeling/scripts/l3_drainage_integrity_v4.py",
+     "sha256": "b7e10de1fb1b59040afea200a9b17f616dad41abca151c1418cfea764d8ea969",
+     "run_id": "20261001T143000_l3_drainage_integrity_v4_20c269",
+     "authority": "the fidelity specification point 8; R80-2; R12; R15-8; ADQ-109 (a) / R104-4"
+    },
+    "sea_cliff_check_v2": {
+     "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\sea_cliff_check_v2_20261001_r2_kethara\\sea_cliff_check.json",
+     "green": null,
+     "sha256": "6d5da4da3bd56d30fbf7de58b207fa5f39ac9665ea27e6bf94eef1e2c12da5ae"
+    },
+    "hill_cap_check_v4": {
+     "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\hill_cap_check_v4_20261001_r2_kethara\\hill_cap_check.json",
+     "green": null,
+     "sha256": "4f1531db1622b5278f823d7a51fa165a19c675e2cc5170cec440f5baa33df4fa"
+    }
+   }
+  },
+  {
+   "slug": "lp",
+   "owner_code": 7,
+   "heights": {
+    "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\drainage_integrity_20261001_b1_cc_lp\\lp_elev_integrity.npy",
+    "sha256": "1602fb810b9eb3fb26fe94285e5cdcdd0d3656a533a79fe0ddb800bfc1a2e999",
+    "dtype": "float32",
+    "shape": [
+     7572,
+     8192
+    ],
+    "units": "m above the sea-level datum (positive up)",
+    "nodata": "none: every cell holds a value; sea cells 0.0; the partition gives the water identity"
+   },
+   "partition": {
+    "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\partition_20261001_b1_cc_lp\\lp_partition.npz",
+    "sha256": "333c7e4fd318cc0dddc24309c1618d19ab6ebfd9d8b874901fc2afa2933d261c",
+    "generation": "partition_20261001_b1_cc_lp",
+    "fields": [
+     "cls",
+     "valley_id",
+     "corridor_id",
+     "lake_id",
+     "land_final"
+    ],
+    "classes": {
+     "0": "ocean",
+     "1": "fjord",
+     "2": "lake",
+     "3": "channel",
+     ">=4": "dry land classes"
+    },
+    "land_final_includes": "lakes and channels (R44 convention)"
+   },
+   "transform": {
+    "kind": "NativeTransform (affine registration refit)",
+    "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\c1\\refit_drymatched_20260918\\lp\\candidate_transform.json",
+    "sha256": "c1a587a302b455bed745782a77c9c60e351343d1ccc171893a08de6f600ecf7d"
+   },
+   "geometry": {
+    "kind": "affine",
+    "slug": "lp",
+    "source": "candidate_transform.json",
+    "shape": [
+     null,
+     null
+    ],
+    "mean_step_km": [
+     2.24617,
+     1.84299
+    ]
+   },
+   "native_step_km": {
+    "min": 0.3281,
+    "max": 2.2462
+   },
+   "land_cells": 28020170,
+   "lake_levels_m": {
+    "1": 84.50455474853516,
+    "2": 266.2838134765625,
+    "3": 287.39892578125,
+    "4": 272.3370361328125,
+    "5": 123.30039978027344
+   },
+   "lake_level_spread_m": {
+    "1": 0.0,
+    "2": 0.0,
+    "3": 0.0,
+    "4": 0.0,
+    "5": 0.0
+   },
+   "has_foreign_mask": false,
+   "status": {
+    "generation": "drainage_integrity_20261001_b1_cc_lp",
+    "tag": "20261001_b1_cc",
+    "integrity": {
+     "locked_bitexact": true,
+     "floors_respected": true,
+     "cut_cap_respected": true,
+     "unresolved_share_of_land": 0.003288
+    },
+    "provenance": {
+     "producer": "v3_new_world/modeling/scripts/l3_clip_coast_splice_v1.py",
+     "sha256": "470ecbd573dda29631f85223fce33dc20def10ab0499b343bfb0a3edb9d7222b",
+     "run_id": "20261001T192639_l3_clip_coast_splice_v1_e03992",
+     "authority": "R114-6; D29"
+    },
+    "sea_cliff_check_v2": {
+     "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\sea_cliff_check_v2_20261001_b1_cc_lp\\sea_cliff_check.json",
+     "green": null,
+     "sha256": "788d97abc68bad604242e9a8b55f79e200ebd75652efebf1af2c1d324355d531"
+    },
+    "hill_cap_check_v4": {
+     "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\hill_cap_check_v4_20261001_b1_cc_lp\\hill_cap_check.json",
+     "green": null,
+     "sha256": "dae825ce4dabf29fe7d65233a527c423b18d9b1c4a7122f09a2518d2c3cebeee"
+    }
+   }
+  },
+  {
+   "slug": "maris",
+   "owner_code": 8,
+   "heights": {
+    "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\drainage_integrity_20261001_c1_maris\\maris_elev_integrity.npy",
+    "sha256": "5cec44a96550b01f399f407091e49a68d9dba572066a86c3d5676f0534c2adf0",
+    "dtype": "float32",
+    "shape": [
+     8192,
+     8192
+    ],
+    "units": "m above the sea-level datum (positive up)",
+    "nodata": "none: every cell holds a value; sea cells 0.0; the partition gives the water identity"
+   },
+   "partition": {
+    "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\partition_20260924_v17d_maris\\maris_partition.npz",
+    "sha256": "9cf9406df8beeb1fc417c0e95b6fe8f9fc2e82455bbdf219300a9f711f961073",
+    "generation": "partition_20260924_v17d_maris",
+    "fields": [
+     "cls",
+     "valley_id",
+     "corridor_id",
+     "lake_id",
+     "land_final"
+    ],
+    "classes": {
+     "0": "ocean",
+     "1": "fjord",
+     "2": "lake",
+     "3": "channel",
+     ">=4": "dry land classes"
+    },
+    "land_final_includes": "lakes and channels (R44 convention)"
+   },
+   "transform": {
+    "kind": "NativeTransform (affine registration refit)",
+    "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\c1\\refit_drymatched_20260918\\maris\\candidate_transform.json",
+    "sha256": "24c97e0baecb4b59db7afc1ad9d9ac2d9964aafef53b19685fb4029d86a6092d"
+   },
+   "geometry": {
+    "kind": "affine",
+    "slug": "maris",
+    "source": "candidate_transform.json",
+    "shape": [
+     null,
+     null
+    ],
+    "mean_step_km": [
+     0.25513,
+     0.63388
+    ]
+   },
+   "native_step_km": {
+    "min": 0.1079,
+    "max": 0.635
+   },
+   "land_cells": 28107822,
+   "lake_levels_m": {
+    "1": 755.4201049804688,
+    "2": 682.3961181640625,
+    "3": 649.3555908203125,
+    "4": 738.056884765625,
+    "5": 82.8747787475586,
+    "6": 693.5701293945312
+   },
+   "lake_level_spread_m": {
+    "1": 0.0,
+    "2": 0.0,
+    "3": 0.0,
+    "4": 0.0,
+    "5": 0.0,
+    "6": 0.0
+   },
+   "has_foreign_mask": false,
+   "status": {
+    "generation": "drainage_integrity_20261001_c1_maris",
+    "tag": "20261001_c1",
+    "integrity": {
+     "locked_bitexact": true,
+     "floors_respected": true,
+     "cut_cap_respected": true,
+     "unresolved_share_of_land": 0.009888
+    },
+    "provenance": {
+     "producer": "v3_new_world/modeling/scripts/l3_drainage_integrity_v4.py",
+     "sha256": "b7e10de1fb1b59040afea200a9b17f616dad41abca151c1418cfea764d8ea969",
+     "run_id": "20261001T104605_l3_drainage_integrity_v4_294bf3",
+     "authority": "the fidelity specification point 8; R80-2; R12; R15-8; ADQ-109 (a) / R104-4"
+    },
+    "sea_cliff_check_v2": {
+     "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\sea_cliff_check_v2_20261001_c1_maris\\sea_cliff_check.json",
+     "green": null,
+     "sha256": "74c31ad5990c87595777001bb14bf1bb0400616d9381a22ceeba1da94d5e4144"
+    },
+    "hill_cap_check_v4": {
+     "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\hill_cap_check_v4_20261001_c1_maris\\hill_cap_check.json",
+     "green": null,
+     "sha256": "13a3fc11ed9c5bf3dc1910319dfe25e5b7c2e7cb0aeb59be33fb2b831a66b0c2"
+    }
+   }
+  },
+  {
+   "slug": "sironia",
+   "owner_code": 9,
+   "heights": {
+    "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\drainage_integrity_20260929_r1_sironia\\sironia_elev_integrity.npy",
+    "sha256": "9d4031285642eba08af8d3eafb25d6b993119acf294f043b8964657fd82e7912",
+    "dtype": "float32",
+    "shape": [
+     8192,
+     8192
+    ],
+    "units": "m above the sea-level datum (positive up)",
+    "nodata": "none: every cell holds a value; sea cells 0.0; the partition gives the water identity"
+   },
+   "partition": {
+    "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\partition_20260924_v17b_sironia\\sironia_partition.npz",
+    "sha256": "6f45aed4d40b29cd121205cb91e785dafec694f2cf2f48521c1ae93450183d1d",
+    "generation": "partition_20260924_v17b_sironia",
+    "fields": [
+     "cls",
+     "valley_id",
+     "corridor_id",
+     "lake_id",
+     "land_final"
+    ],
+    "classes": {
+     "0": "ocean",
+     "1": "fjord",
+     "2": "lake",
+     "3": "channel",
+     ">=4": "dry land classes"
+    },
+    "land_final_includes": "lakes and channels (R44 convention)"
+   },
+   "transform": {
+    "kind": "NativeTransform (affine registration refit)",
+    "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\c1\\refit_drymatched_20260918\\sironia\\candidate_transform.json",
+    "sha256": "2ae65f65183da7c9cf01d22f6c04cbd12a31795ceca0c4924a9c68fedb27a985"
+   },
+   "geometry": {
+    "kind": "affine",
+    "slug": "sironia",
+    "source": "candidate_transform.json",
+    "shape": [
+     null,
+     null
+    ],
+    "mean_step_km": [
+     0.52831,
+     0.58036
+    ]
+   },
+   "native_step_km": {
+    "min": 0.4721,
+    "max": 0.6481
+   },
+   "land_cells": 26058921,
+   "lake_levels_m": {},
+   "lake_level_spread_m": {},
+   "has_foreign_mask": false,
+   "status": {
+    "generation": "drainage_integrity_20260929_r1_sironia",
+    "tag": "20260929_r1",
+    "integrity": {
+     "locked_bitexact": true,
+     "floors_respected": true,
+     "cut_cap_respected": true,
+     "unresolved_share_of_land": 0.001962
+    },
+    "provenance": {
+     "producer": "v3_new_world/modeling/scripts/l3_drainage_integrity_v3.py",
+     "sha256": "8639381fd8d5d32daff85225a8530db213b0817a14011596bfd89d3738c3eb40",
+     "run_id": "20260930T093005_l3_drainage_integrity_v3_70d239",
+     "authority": "the fidelity specification point 8; R80-2; R12; R15-8; ADQ-109 (a) / R104-4"
+    }
+   }
+  },
+  {
+   "slug": "polnaria",
+   "owner_code": 10,
+   "heights": {
+    "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\drainage_integrity_20260929_v1_polnaria\\polnaria_elev_integrity.npy",
+    "sha256": "b18b95973f3f397bcb93b55e8748e6abe0ddc05221e3528ef9fc6e6eedbe2e08",
+    "dtype": "float32",
+    "shape": [
+     8192,
+     8192
+    ],
+    "units": "m above the sea-level datum (positive up)",
+    "nodata": "none: every cell holds a value; sea cells 0.0; the partition gives the water identity"
+   },
+   "partition": {
+    "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\partition_20260925_v17e_polnaria\\polnaria_partition.npz",
+    "sha256": "1d8fb141e093a389cf077e0204b9a185de37119ff883bf504978234308d21b73",
+    "generation": "partition_20260925_v17e_polnaria",
+    "fields": [
+     "cls",
+     "valley_id",
+     "corridor_id",
+     "lake_id",
+     "land_final"
+    ],
+    "classes": {
+     "0": "ocean",
+     "1": "fjord",
+     "2": "lake",
+     "3": "channel",
+     ">=4": "dry land classes"
+    },
+    "land_final_includes": "lakes and channels (R44 convention)"
+   },
+   "transform": {
+    "kind": "azimuthal_equidistant_south (R10-4 fit)",
+    "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\polnaria_20260918_v4\\fit2\\polnaria_fit.json",
+    "sha256": "fc5c795843ca98989a9a41488c6933052b621b785e8c4ac4c77e110ddfc3d034"
+   },
+   "geometry": {
+    "kind": "azeq",
+    "slug": "polnaria",
+    "source": "polnaria_fit.json",
+    "shape": [
+     null,
+     null
+    ],
+    "centre_xy": [
+     4032.0,
+     4097.5
+    ],
+    "px_per_deg_colat": 149.0,
+    "radial_km": 1.231344,
+    "mean_step_km": [
+     1.23134,
+     1.23134
+    ]
+   },
+   "native_step_km": {
+    "min": 1.1847,
+    "max": 1.2313
+   },
+   "land_cells": 7402005,
+   "lake_levels_m": {},
+   "lake_level_spread_m": {},
+   "has_foreign_mask": false,
+   "status": {
+    "generation": "drainage_integrity_20260929_v1_polnaria",
+    "tag": "20260929_v1",
+    "integrity": {
+     "locked_bitexact": true,
+     "floors_respected": true,
+     "cut_cap_respected": true,
+     "unresolved_share_of_land": 0.000944
+    },
+    "provenance": {
+     "producer": "v3_new_world/modeling/scripts/l3_drainage_integrity_v4.py",
+     "sha256": "b7e10de1fb1b59040afea200a9b17f616dad41abca151c1418cfea764d8ea969",
+     "run_id": "20260930T005415_l3_drainage_integrity_v4_9f39e2",
+     "authority": "the fidelity specification point 8; R80-2; R12; R15-8; ADQ-109 (a) / R104-4"
+    },
+    "hill_cap_check_v4": {
+     "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\hill_cap_check_v4_20260929_v1_polnaria\\hill_cap_check.json",
+     "green": null,
+     "sha256": "98f646db478efc44d6d9f6fef54e67041edb2ca7d0439c4a1bc3326cfc6445e7"
+    }
+   }
+  },
+  {
+   "slug": "farhold_group",
+   "owner_code": 11,
+   "heights": {
+    "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\drainage_integrity_20261001_v2_farhold_group\\farhold_group_elev_integrity.npy",
+    "sha256": "2ab213a912ab9256c79f16110ab0323378ea9a86fd3939e4818367e11b68f5ec",
+    "dtype": "float32",
+    "shape": [
+     3296,
+     2304
+    ],
+    "units": "m above the sea-level datum (positive up)",
+    "nodata": "none: every cell holds a value; sea cells 0.0; the partition gives the water identity"
+   },
+   "partition": {
+    "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\partition_20261001_v2_farhold_group\\farhold_group_partition.npz",
+    "sha256": "5dbbf68aadfaa88604412afa9b47bb8db3b6d90af4a0443e4421dd3eeecbd577",
+    "generation": "partition_20261001_v2_farhold_group",
+    "fields": [
+     "cls",
+     "valley_id",
+     "corridor_id",
+     "lake_id",
+     "land_final",
+     "island_id",
+     "sub_id",
+     "zone",
+     "foreign",
+     "cliff",
+     "cliff_h",
+     "cliff_w",
+     "dcoast_km",
+     "lines",
+     "trunk",
+     "trunk_z",
+     "held",
+     "cone",
+     "cirque"
+    ],
+    "classes": {
+     "0": "ocean",
+     "1": "fjord",
+     "2": "lake",
+     "3": "channel",
+     ">=4": "dry land classes"
+    },
+    "land_final_includes": "lakes and channels (R44 convention)"
+   },
+   "transform": {
+    "kind": "LatLon group frame (R107-10) as a NativeTransform record",
+    "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\c1\\refit_drymatched_20260918\\farhold_group\\candidate_transform.json",
+    "sha256": "990ed73bd7ae3c7b6351879094f40333e7eec4e0b9aa93880cc543158cc6636e"
+   },
+   "geometry": {
+    "kind": "affine",
+    "slug": "farhold_group",
+    "source": "candidate_transform.json",
+    "shape": [
+     null,
+     null
+    ],
+    "mean_step_km": [
+     1.0,
+     0.99998
+    ]
+   },
+   "native_step_km": {
+    "min": 0.9798,
+    "max": 1.0
+   },
+   "land_cells": 2438158,
+   "lake_levels_m": {},
+   "lake_level_spread_m": {},
+   "has_foreign_mask": true,
+   "status": {
+    "generation": "drainage_integrity_20261001_v2_farhold_group",
+    "tag": "20261001_v2",
+    "integrity": {
+     "locked_bitexact": true,
+     "floors_respected": true,
+     "cut_cap_respected": true,
+     "unresolved_share_of_land": 2.6e-05
+    },
+    "provenance": {
+     "producer": "v3_new_world/modeling/scripts/l3_drainage_integrity_v5.py",
+     "sha256": "2b620618a67e84cd9ac5258a1d694f91f252c6446a079a1c737e39e188f57916",
+     "run_id": "20261001T151321_l3_drainage_integrity_v5_6a3143",
+     "authority": "the fidelity specification point 8; R80-2; R12; R15-8; ADQ-109 (a)"
+    },
+    "sea_cliff_check_v2": {
+     "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\sea_cliff_check_v2_20261001_v2_farhold_group\\sea_cliff_check.json",
+     "green": null,
+     "sha256": "6aa3eb7fe81833946541d8929e1b9515a61cd6c9028e3c38e1dc7ff87dda5e6c"
+    }
+   }
+  }
+ ],
+ "world_art": {
+  "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\c1\\_world_land_red8.npy",
+  "sha256": "07d1f2eedcd3f358713c66bd8f6fe65aa28513ffb4e91911da48a59efe10ee06",
+  "role": "R5-4 world-only check and the R6-3 report only (R114-4: Polnaria's drawing wins)"
+ },
+ "structural_bed_reference": {
+  "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\bathymetry_20260922_v7",
+  "files": {
+   "bathymetry_v7.npz": "1bd47102a29cfd85fbf81b8d345bcf9120c09a3f26012fcde51047d7f4b9386c",
+   "gates_v4.json": "95a53507474db9fce78fed8a4540c019b78764344cf52c7a529c61a0679e533e",
+   "passage_contracts_applied.json": "87729e2dd1fafa92f8b80fdbe8fbbe566aa8aa4c77423e84054660c9edbb7a0b",
+   "report.json": "0a808f3a80af522046192fde5eda18d86feb7ba07d9ce3cefa607cfbd49386a9"
+  },
+  "status": "coarse structural parent (481 x 1024), built on stitch_v1's dilated mask; selected by the manifest (R56-1); NOT resampled into the base stitch and NOT realised on the new coast -- the bathymetry stage does that (R114-7)"
+ },
+ "code": {
+  "cearoi_world_stitch_lib_v1.py": "5a6be94cc28277a72d92143fddb642d035623974668254aba41c1fb40d5b1ddf",
+  "cearoi_s12_sheet_geom_v3.py": "7c83f99f3fa407919934a91bafad93a11b19c2428bd950f765f306793308bc32",
+  "c1_world_master_v1.py": "f0683532ed64b9309a29b6cb4403eec16077050e9537da9095763ac4a1d9a64a",
+  "c1_world_raster_2km_v1.py": "fbe703b0191eef0d3f46a08ff6966910dba835da9fe97343b7c0d59c028aed9d",
+  "c1_world_stitch_v2.py": "fa05c48cb0ee6cabd1e38499f3716a1ca7e69d07141c947f83111ed1e4461784"
+ },
+ "metric": {
+  "radius_km": 10512.07,
+  "km_per_deg": 183.47023270012033,
+  "lat_max": 84.375,
+  "module_sha256": "ecab189e46f2d92b77585d6bc0f0dadc86689edfd3f30b577282882cc975e404"
+ }
+}

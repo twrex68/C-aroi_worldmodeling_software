@@ -1,0 +1,92 @@
+{
+  "schema": "cearoi_hydrology_terrain_polish_contract_proposal_v1",
+  "status": "proposed_not_piloted_not_a_production_configuration",
+  "authority": "Author request 2026-09-25 to construct a bounded L8-L3 polishing plan",
+  "mode": "strict_other_layer_interface_equivalence",
+  "review_checkpoints": [
+    "before_conditioning",
+    "after_routing",
+    "after_lake_and_storage_balance",
+    "after_finishing_loop"
+  ],
+  "apply_repairs_only_between_complete_solver_passes": true,
+  "baseline": {
+    "terrain_generation": null,
+    "partition_generation": null,
+    "lake_table_generation": null,
+    "drainage_graph_generation": null,
+    "climate_freeze": null,
+    "protection_and_exception_ledger": null,
+    "consumer_interface_inventory": null,
+    "note": "Required runtime values. Resolve explicit paths/hashes and reject missing entries; never silently use legacy helper defaults."
+  },
+  "proposed_pilot_limits": {
+    "basis": "Engineering starting values for author/pilot review; not physical laws or previously adopted rulings",
+    "cumulative_reference": "immutable_pre_polish_baseline",
+    "routine_max_cut_m": 25,
+    "routine_max_fill_m": 10,
+    "diagnosed_transition_max_cut_m": 100,
+    "max_new_connected_excavation_length_km": 10,
+    "max_changed_fraction_per_upstream_terrain_cell": 0.01,
+    "max_internal_transfer_fraction_of_major_basin": 0.01,
+    "max_unprotected_derived_lake_level_change_m": 2,
+    "max_accepted_batches_before_stall_review": 5,
+    "shoreline_displacement_and_area_caps": "latest approved Stage G allowances AND stricter consumer-interface tests",
+    "channel_width_rule": "physical valley corridor and demonstrated grid resolution; no fixed pixel width",
+    "splitting_repairs_to_evade_limits": false,
+    "opposite_signed_edits_cancel_budget": false
+  },
+  "automatic_scope_after_policy_adoption": [
+    "local_derived_course_relocation_within_valley",
+    "diagnosed_false_barrier_breach",
+    "shallow_artificial_pit_fill",
+    "graded_tributary_confluence",
+    "existing_authorized_lake_port_approach_repair",
+    "bounded_unprotected_derived_lake_geometry_adjustment",
+    "small_internal_capture_reconverging_before_protected_controls"
+  ],
+  "excluded_without_specific_authority": [
+    "change_major_basin_destination",
+    "change_authored_or_major_divide",
+    "create_remove_merge_split_authored_lake",
+    "change_ruled_lake_level_sill_or_protected_fall",
+    "new_lake_sea_connection",
+    "release_R93_infilled_trough_lakes",
+    "change_Riftlands_exception_system",
+    "large_uplift_or_canyon_construction",
+    "change_ocean_climate_or_material_parameters",
+    "conceal_water_balance_or_storage_residual"
+  ],
+  "must_recompute": [
+    "physical_terrain_conditioning_difference",
+    "affected_and_potentially_captured_routing",
+    "affected_native_runoff_combinations",
+    "lake_balance_and_storage",
+    "discharge_and_order",
+    "annual_and_phase_mass_balance",
+    "all_declared_other_layer_input_transformations"
+  ],
+  "must_remain_equivalent": [
+    "authored_protections_except_explicitly_licensed_local_changes",
+    "ocean_geometry_and_connectivity",
+    "all_actual_L5_L6_terrain_inputs",
+    "actual_upstream_lake_fraction_and_evaporation_recycling_inputs",
+    "protected_lake_control_and_consumed_boundary_flow_signatures",
+    "upstream_physical_layer_output_array_hashes"
+  ],
+  "numerical_tolerances": {
+    "value": null,
+    "source": "existing deterministic replay and precision contracts, specified per interface before pilot acceptance",
+    "invent_physical_tolerance_to_pass": false
+  },
+  "acceptance": {
+    "atomic_L3_L8_pair": true,
+    "full_sheet_check_after_batch": true,
+    "visual_gate": true,
+    "repair_ledger_replay": true,
+    "idempotence_on_final_output": true,
+    "budget_exhaustion_counts_as_convergence": false,
+    "unknown_consumer_impact_counts_as_pass": false,
+    "later_forcing_or_structural_terrain_change_invalidates_certificate": true
+  }
+}

@@ -1,0 +1,13 @@
+    # ---- v6 (window tests 6-7): ENCLOSED HOLES found first -- the range dome must not treat brush gaps as range edges
+    HOLE_MAX_KM2 = 1000.0
+    mstage = np.isin(cls, (4, 5, 6))
+    hc = np.isin(cls, (11, 12)) & ~protect & (lake_id == 0)
+    labh, nh = ndimage.label(hc, np.ones((3, 3), bool))
+    bad = ~(mstage | hc | (protect & ~np.isin(cls, (0, 1, 2)))) | np.isin(cls, (0, 1, 2)) | (lake_id > 0)
+    touch_ids = np.unique(labh[ndimage.binary_dilation(bad, np.ones((3, 3), bool)) & hc])
+    cell_km2 = float(dy * dx)
+    sizes_h = np.bincount(labh.ravel(), minlength=nh + 1)[1:] * cell_km2
+    enc_ids = np.setdiff1d(np.arange(1, nh + 1)[sizes_h <= HOLE_MAX_KM2], touch_ids)
+    hole_enc = np.isin(labh, enc_ids) & (labh > 0)
+    del labh, bad
+    z13c = ndimage.grey_closing(z13, size=(9, 9))     # brush-gap dips of the v13 range heights filled for the dome prior

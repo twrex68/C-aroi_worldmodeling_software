@@ -1,0 +1,178 @@
+r"""c1_s12_medium_chain_v1.py (the integrator, 2026-10-03) -- THE MEDIUM-UPDATE CHAIN for one sheet (R120, R121-R125; audit F104-F120).
+
+Each sheet is rebuilt from its own recorded arguments (`s12_medium_stage_args_v1.json`, frozen from the provenance of the
+F80 final candidates by `_s12_patchers/make_medium_stage_args_v1.py`) on the CURRENT producers, every one of which is
+bit-exact to its predecessor with its new flags off, plus only the medium update's flags:
+
+  0  fjord regions v5 --districts (the author's districts, R122-1; Kal Torith --axis spine, R125-2; Kethara --centre terrain)
+  1  Stage C v23   + --fjord-regions (the seven fjord sheets) --family-warp 25,120 --family-blend-km 12 --support-taper 8  (D40, F110)
+  2  Stage D v39   + --erod-bands strike=local --fit-texture-preserve (F104, F108) [+ the G5 fjord-detail set on the fjord
+                     sheets except LP, whose own calibration is the LP level of R117-10]; every tile re-grows
+  3  seam v6       + --plateau-core-guard 0.40 --range-apron 0.30 (R121-3, ADQ-137 a; F105)
+  4  Stage E v5    (recorded arguments)          5  Stage F plains v9 (recorded arguments; v9's flags off, F115/F118)
+  6  spike grade v1, 7  sea-cliff collapse v1 (R110, R107-7/R108-1)
+  8  interiors v11 pass A -> integrity v5 -> pass B -> integrity v5 -> pass B2 -> integrity v5 = THE CANDIDATE (F120)
+  9  routing QA v4, sheet plates v4, review sites + review plates, fjord review (fjord sheets), hill-cap check v4,
+     sea-cliff check v2
+Every step is a tracked run (c1_tracked_run_v2, PROVENANCE.json) and is skipped when its output folder exists, so a killed
+chain resumes. Stage D's tiles live in <work>/<slug> (never the archive).
+
+Usage (from scripts/): python c1_s12_medium_chain_v1.py <slug> <tag> <fresh work root> [--stop-after D|integrity] [--dry]
+"""
+import argparse, json, subprocess, sys, time
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+RF = "../intermediates/rf1"
+ARGS = json.loads((HERE / "s12_medium_stage_args_v1.json").read_text(encoding="utf-8"))["sheets"]
+FJORD_SHEETS = {"lp", "kethara", "kal_torith", "arisca_ulthwain", "ela_tarem", "maris", "sironia"}
+G5_SET = "rel=24:0;kvar=0;peakfit=1;t=50"
+DISTRICTS = f"{RF}/fjord_districts_20261002_v1/fjord_districts.npz"
+MF = {"ela_tarem": "0.35", "lp": "0.35"}                                   # R124-1; others 0.45
+ALTB_MASK = f"{RF}/alturasia_low_basin_20261003_v1/alturasia_low_basin_mask.npz"   # R124-2 (to be tracked before Alturasia)
+INTERIORS_COMMON = ["--floor-soft-band", "0.03", "--vfloor-pct", "5", "--lake-r12-all", "--lake-r12-delta", "--lake-r12-orig",
+                    "--floor-crest-cap", "0.70", "--stable-seed", "--outlet-to-sea", "--outlet-side-deg", "25",
+                    "--outlet-fill-spill", "--outlet-slope-limit", "30", "--outlet-path-smooth", "8",
+                    "--interior-hill-texture", "100", "--lift-remap", "--pass-open-grade", "0.05", "--pass-flank-min", "0.4",
+                    "--outlet-sanctioned-mtn", "--outlet-mode", "valley", "--outlet-max-notch-m", "1000",
+                    "--outlet-pace-m-per-km", "4", "--outlet-fill-basin-mask", "--fill-texture", "100"]
+AUTH = "R120, R121-R125 (the medium update); audit F104-F120"
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("slug"); ap.add_argument("tag"); ap.add_argument("work")
+    ap.add_argument("--stop-after", choices=["D", "integrity"], default=None)
+    ap.add_argument("--dry", action="store_true", help="print the commands, run nothing")
+    a = ap.parse_args()
+    s, G = a.slug, a.tag
+    if s not in ARGS:
+        raise SystemExit(f"unknown slug {s} (the medium update covers {sorted(ARGS)})")
+    A = ARGS[s]; part = A["partition"]; fj = s in FJORD_SHEETS
+    gen = lambda name: f"{RF}/{name}_{G}_{s}"
+    FR, FLD, LEM, SG, GLA, V17 = (gen("fjord_regions"), gen("uplift_field"), gen("mountain_lem"), gen("seam_grade"),
+                                  gen("glacial"), gen("heights_v17"))
+    SPK, CC = gen("spike_grade"), gen("sea_cliff_collapse")
+    IA, INA, IB, INB, IB2, INT = (gen("interiors_a"), gen("integrity_a"), gen("interiors_b"), gen("integrity_b"),
+                                  gen("interiors_b2"), gen("drainage_integrity"))
+    QA, PL, SITES, PLR, FRV, HCC, SCC = (gen("routing_qa"), gen("plates_v17"), gen("review_sites"), gen("plates_review"),
+                                         gen("plates_fjord_review"), gen("hill_cap_check_v4"), gen("sea_cliff_check_v2"))
+    L8 = f"{RF}/l8_routing_20260924_v16_p2d_{s}"
+    log = []
+
+    def step(name, out, why, cmd, needs=()):
+        if Path(HERE / out).exists():
+            print(f"== SKIP {name} (exists)"); return True
+        for n in needs:
+            if not a.dry and not Path(HERE / n).exists():
+                raise SystemExit(f"STOPPED before {name}: input missing {n}")
+        full = [sys.executable, "c1_tracked_run_v2.py", "--retries", "3", "--authority", AUTH, "--why", f"{why} ({s}, {G})",
+                "--"] + [str(c) for c in cmd]
+        print(f"== START {name} {time.strftime('%H:%M:%S')}\n   " + " ".join(str(c) for c in cmd)[:1200], flush=True)
+        if a.dry:
+            return True
+        r = subprocess.run(full, cwd=str(HERE))
+        print(f"== END {name} exit {r.returncode} {time.strftime('%H:%M:%S')}", flush=True)
+        log.append((name, r.returncode))
+        if r.returncode != 0:
+            raise SystemExit(f"STOPPED at {name} (exit {r.returncode})")
+        return True
+
+    # 0 fjord regions (the author's districts)
+    if fj:
+        ext = ["--axis", "spine"] if s == "kal_torith" else ["--axis", "snap"]
+        if s == "kethara":
+            ext += ["--centre", "terrain"]
+        step("fjord_regions", FR, "fjord regions v5 from the author's districts (R122-1, R125)",
+             ["c1_fjord_regions_v5.py", "--slug", s, "--districts", DISTRICTS, "--taper-km", "150"] + ext + ["--out", FR])
+    # 1 Stage C v23
+    c_args = A["stageC"]["args"] + (["--fjord-regions", FR] if fj else []) + \
+        ["--family-warp", "25,120", "--family-blend-km", "12", "--support-taper", "8"]
+    step("stageC", FLD, "Stage C v23: the sheet's recorded arguments + the family warp/blend and support taper (D40)",
+         ["l3_uplift_field_v23.py", "--slug", s] + c_args + ["--out", FLD], needs=([FR] if fj else []))
+    # 2 Stage D v39
+    d_args = list(A["driver"]["args"])
+    if fj and s != "lp" and "--fjord-detail" not in d_args:
+        d_args += ["--fjord-detail", "--fjord-detail-set", G5_SET]
+    d_args += ["--erod-bands", "strike=local", "--fit-texture-preserve"]
+    step("stageD", LEM, "Stage D v39: recorded arguments + local erodibility bands + texture-preserving fit (+ G5 fjord detail)",
+         ["l3_mountain_lem_v39.py", "--slug", s, "--field", FLD, "--out", LEM, "--work", f"{a.work}/{s}"] + d_args +
+         ["--tag", f"medium_{s}_{G}"], needs=[FLD])
+    if a.stop_after == "D":
+        print("== STOP after Stage D (as asked)"); return
+    # 3-7
+    step("seam", SG, "seam grade v6 + the plateau-core guard and range apron (R121-3, ADQ-137 a)",
+         ["l3_seam_grade_v6.py", "--slug", s, "--lem", LEM, "--field", FLD] + A["seam"]["args"] +
+         ["--plateau-core-guard", "0.40", "--range-apron", "0.30", "--out", SG], needs=[LEM])
+    step("stageE", GLA, "Stage E v5 (recorded arguments)",
+         ["l3_glacial_v5.py", "--slug", s, "--field", FLD, "--lem", SG] + A["glacial"]["args"] + ["--out", GLA], needs=[SG])
+    step("stageF", V17, "Stage F plains v9 (recorded arguments; v9's flags off)",
+         ["l3_plains_stage_v9.py", "--slug", s, "--field", FLD, "--lem", SG, "--glacial", GLA] + A["plains"]["args"] +
+         ["--out", V17], needs=[GLA])
+    step("spike", SPK, "isolated spikes graded (R110-1)",
+         ["l3_spike_grade_v1.py", "--slug", s, "--heights", f"{V17}/{s}_elev_v17.npy", "--partition", part, "--out", SPK,
+          "--min-excess-m", "1100", "--max-cells", "3"], needs=[V17])
+    step("collapse", CC, "the 1,100 m sea-cliff limit (R107-7, R108-1)",
+         ["l3_sea_cliff_collapse_v1.py", "--slug", s, "--heights", f"{SPK}/{s}_elev_despiked.npy", "--partition", part,
+          "--field", FLD, "--out", CC, "--limit-m", "1100", "--talus-deg", "35"], needs=[SPK])
+    # 8 interiors v11, three passes with the integrity pass after each
+    i_sheet = ["--partition", f"{RF}/{part}", "--field", FLD, "--mf-thresh", MF.get(s, "0.45")]
+    if fj:
+        i_sheet += ["--fjord-mask", DISTRICTS]
+    if s == "lp":
+        i_sheet += ["--riftlands-l8", L8]
+    if s == "alturasia":
+        i_sheet += ["--exempt-mask", ALTB_MASK]
+    keep = "0" if s == "alturasia" else "1"
+    integ = lambda h, out, why: step(Path(out).name.split("_" + G)[0], out, why,
+                                     ["l3_drainage_integrity_v5.py", "--slug", s, "--heights", h, "--partition", part,
+                                      "--field", FLD, "--out", out], needs=[Path(h).parent.as_posix()])
+    step("interiors_a", IA, "interiors v11 pass A: raised interiors, pass plains, lakes by R12 (R121-2, R123, R124, R117-7)",
+         ["l3_mountain_interiors_v11.py", "--slug", s, "--heights", f"{CC}/{s}_elev_collapsed.npy"] + i_sheet +
+         INTERIORS_COMMON + ["--interior-floor", "--pass-plains", "--out", IA], needs=[CC])
+    integ(f"{IA}/{s}_elev_interiors.npy", INA, "drainage integrity v5 after interiors pass A")
+    for P_, BR, OUTP, INTO, why in ((IB, INA, IB, INB, "interiors v11 pass B: outlet valleys (R117-9)"),
+                                    (IB2, INB, IB2, INT, "interiors v11 pass B2: the outlet re-pass")):
+        src = f"{IA}/{s}_elev_interiors.npy" if P_ == IB else f"{IB}/{s}_elev_interiors.npy"
+        step(Path(P_).name.split("_" + G)[0], P_, why,
+             ["l3_mountain_interiors_v11.py", "--slug", s, "--heights", src] + i_sheet + INTERIORS_COMMON +
+             ["--basin-outlets", "--basin-report", BR, "--l8", L8, "--keep-endorheic", keep, "--out", P_], needs=[BR])
+        integ(f"{P_}/{s}_elev_interiors.npy", INTO, "drainage integrity v5 after " + Path(P_).name.split("_" + G)[0]
+              + (" = THE CANDIDATE" if INTO == INT else ""))
+    if a.stop_after == "integrity":
+        print("== STOP after the final integrity pass (as asked)"); return
+    # 9 QA, plates, checks
+    H = f"{INT}/{s}_elev_integrity.npy"
+    step("routingQA", QA, "routing QA v4",
+         ["c1_terrain_routing_qa_v4.py", "--slug", s, "--heights", H, "--partition", part, "--lem", SG, "--field", FLD,
+          "--sinks", f"{INT}/{s}_integrity_sinks.npy", "--basins", f"{INT}/{s}_integrity_basins.npy", "--out", QA], needs=[INT])
+    step("plates", PL, "sheet plates of the medium update's final surface",
+         ["plates_sheet_build_v4.py", "--slug", s, "--v17", V17, "--lem", SG, "--glacial", GLA, "--field", FLD, "--heights", H,
+          "--pub-dir", f"S12_medium_{G}", "--out", PL], needs=[INT])
+    step("review_sites", SITES, "review sites chosen from the medium build",
+         ["c1_review_sites_v1.py", "--slug", s, "--field", FLD, "--v17", V17, "--integrity", INT, "--partition", part,
+          "--out", SITES], needs=[INT])
+    if Path(HERE / SITES).exists() and not Path(HERE / PLR).exists():
+        crops = []
+        for line in (HERE / SITES / "crops.txt").read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                crops += ["--crop", line.strip()]
+        step("plates_review", PLR, "review crops of the medium build beside their references",
+             ["plates_review_v2.py", "--slug", s, "--heights", H, "--partition", part, "--out", PLR,
+              "--title", f"{s} MEDIUM UPDATE {G} (final surface): review sites chosen from the build"] + crops)
+    if fj:
+        step("plates_fjord_review", FRV, "R94 fjord review of the medium build",
+             ["plates_fjord_review_v1.py", "--slug", s, "--origin", "0", "0", "--field", FLD, "--regions", FR,
+              "--start", f"{SG}/{s}_lem_start.npy", "--lem", f"{SG}/{s}_lem.npy", "--glacial", f"{GLA}/{s}_glacial.npy",
+              "--final", H, "--partition", part, "--out", FRV,
+              "--title", f"{s} MEDIUM UPDATE {G}: the district fjord upland, seam v6, Stage E, F v9, interiors v11"], needs=[INT])
+    step("hill_cap_check", HCC, "the D27/D28 measure (v4)",
+         ["_s12_patchers/scratch_2026-09-26/hill_cap_check_v4.py", "--slug", s, "--field", FLD, "--partition", part,
+          "--lem", SG, "--integrity", INT, "--out", HCC], needs=[INT])
+    step("sea_cliff_check", SCC, "the 1,100 m sea-cliff gate on the final surface",
+         ["c1_sea_cliff_check_v2.py", "--slug", s, "--heights", H, "--partition", part, "--out", SCC], needs=[INT])
+    print(f"== MEDIUM {s} {G} DONE {time.strftime('%H:%M:%S')}")
+
+
+if __name__ == "__main__":
+    main()

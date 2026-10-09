@@ -1,0 +1,153 @@
+    # ---- v3: R97 SUPER RIVERS -------------------------------------------------------------------------------------------
+    # The sheet's dominant L8 rivers (mouth discharge, a main stem of at least SUPER_MIN_KM, mouths at least 300 km apart)
+    # take super-river geomorphology: a floodplain of half-width 2 sqrt(Q / 1,000) km (1.5..30) set 15..90 m below the ground
+    # with steep bluffs and a smooth monotone floor to the sea; a large meandering channel with oxbows; anabranches on the
+    # lower half; a large delta. Carved only on unheld land (mountain and upland cells keep the landscape model's valleys).
+    super_rep = dict(chosen=[], candidates=[])
+    if a.super_rivers > 0:
+        QF = np.nan_to_num(np.asarray(l8["Q_ann_m3s"]), nan=0.0).ravel().astype(np.float64)
+        rcvF = np.asarray(l8["rcv"]).ravel()
+        clsF = P["cls"]
+        seaF = np.isin(clsF, (0, 1))
+        near_seaF = ndimage.binary_dilation(seaF, np.ones((3, 3), bool), 3).ravel()
+        riv = np.nonzero(QF >= 20.0)[0]
+        tgt_ = rcvF[riv]; okm = tgt_ >= 0
+        src_ = riv[okm]; tgt_ = tgt_[okm]
+        o_ = np.argsort(tgt_, kind="stable"); tg_s = tgt_[o_]; src_s = src_[o_]
+        endm_ = (rcvF[riv] < 0) | seaF.ravel()[np.clip(rcvF[riv], 0, None)]
+        mouthsF = riv[endm_ & near_seaF[riv]]
+        mouthsF = mouthsF[np.argsort(-QF[mouthsF])][:60]
+        cands = []
+        for mo in mouthsF:
+            path = [int(mo)]; cur = int(mo)
+            while len(path) < 400000:
+                lo_ = np.searchsorted(tg_s, cur); hi_ = np.searchsorted(tg_s, cur, side="right")
+                if hi_ <= lo_:
+                    break
+                dons = src_s[lo_:hi_]
+                best = int(dons[np.argmax(QF[dons])])
+                if QF[best] < SUPER_STEM_FRAC * QF[mo]:
+                    break
+                path.append(best); cur = best
+            pyF, pxF = np.divmod(np.array(path[::-1]), Wf)
+            L_km = float(np.sum(np.hypot(np.diff(pyF) * dy, np.diff(pxF) * dx)))
+            cands.append(dict(mouth_yx=[int(pyF[-1]), int(pxF[-1])], q_m3s=round(float(QF[mo])), length_km=round(L_km), path=(pyF, pxF)))
+        chosen = []
+        for c_ in sorted(cands, key=lambda c: -c["q_m3s"]):
+            if c_["length_km"] < SUPER_MIN_KM:
+                continue
+            if any(np.hypot((c_["mouth_yx"][0] - o["mouth_yx"][0]) * dy, (c_["mouth_yx"][1] - o["mouth_yx"][1]) * dx) < 300.0 for o in chosen):
+                continue
+            chosen.append(c_)
+            if len(chosen) >= a.super_rivers:
+                break
+        super_rep["candidates"] = [{k_: v_ for k_, v_ in c_.items() if k_ != "path"} for c_ in sorted(cands, key=lambda c: -c["q_m3s"])[:12]]
+        valid_s = ~protF & ~water
+        for ci, c_ in enumerate(chosen):
+            pyF, pxF = c_["path"]
+            QsF = QF[np.ravel_multi_index((pyF, pxF), (Hf, Wf))]
+            yw = pyF - y0w; xw = pxF - x0w
+            inw = (yw >= 0) & (yw < H) & (xw >= 0) & (xw < W)
+            rec_s = {k_: v_ for k_, v_ in c_.items() if k_ != "path"}
+            if inw.sum() < 10:
+                rec_s["in_window"] = False; super_rep["chosen"].append(rec_s); continue
+            iw = np.nonzero(inw)[0]
+            yy_p, xx_p, Qp = yw[iw], xw[iw], QsF[iw]
+            zpath = z[yy_p, xx_p].astype(np.float64)
+            wat_p = water[yy_p, xx_p]
+            Dp = np.clip(15.0 * (Qp / 1000.0) ** 0.3, 15.0, 90.0)
+            fl = np.where(wat_p, zpath, zpath - Dp)
+            fl = ndimage.uniform_filter1d(fl, size=31, mode="nearest")
+            fl = np.minimum.accumulate(fl)
+            fl = np.where(wat_p, zpath, np.maximum(fl, 1.0))
+            hw_km = np.clip(2.0 * np.sqrt(Qp / 1000.0), 1.5, 30.0)
+            line = np.zeros((H, W), bool); line[yy_p, xx_p] = True
+            fl_map = np.zeros((H, W), np.float32); fl_map[yy_p, xx_p] = fl
+            hw_map = np.zeros((H, W), np.float32); hw_map[yy_p, xx_p] = hw_km
+            dl, (iy_, ix_) = ndimage.distance_transform_edt(~line, sampling=(dy, dx), return_indices=True)
+            fln = fl_map[iy_, ix_]; hwn = hw_map[iy_, ix_]
+            del iy_, ix_
+            t_s = dl / np.maximum(hwn, 1e-3)
+            tex = 1.5 * NZ.value_noise((H, W), max(2.0, 3.0 / step), *keys, "super_fp", ci, octaves=2).astype(np.float32)
+            zf_ = np.where(t_s < 0.85, fln + tex, fln + (z - fln) * smoothstep((t_s - 0.85) / 0.15))
+            carve = valid_s & (t_s < 1.0) & (zf_ < z)
+            z = np.where(carve, zf_, z).astype(np.float32)
+            del dl, fln, t_s, tex, zf_
+            # the channel: a large meandering course, oxbows, anabranches on the lower half
+            path_px = np.stack([yy_p, xx_p], 1).astype(np.float64)
+            hw_px = float(np.median(hw_km)) / step
+            width_px = float(np.clip(1.0 + float(np.median(Qp)) / 40000.0, 1.5, 4.0))
+            ch_depth = float(6.0 + 4.0 * np.sqrt(float(np.max(Qp)) / 50000.0))
+            courses = []
+            try:
+                crs = CH.meander_course(path_px, SEED, (*keys, "super", ci), max(4.0, 0.35 * hw_px), width_px,
+                                        terrain=z, valid=valid_s, h=4.0, n_waves=9)
+                courses.append((crs, ch_depth, "main"))
+                half = len(path_px) // 2
+                for an in range(2):
+                    if len(path_px) - half > 24:
+                        cra = CH.meander_course(path_px[half:], SEED, (*keys, "super_anab", ci, an), max(3.0, 0.3 * hw_px), max(1.0, 0.6 * width_px),
+                                                terrain=z, valid=valid_s, h=3.0, n_waves=7)
+                        courses.append((cra, 0.6 * ch_depth, "anabranch"))
+            except Exception as ex_:
+                rec_s["course_error"] = str(ex_)[:200]
+            n_ox = 0
+            rngS = SS.rng(SEED, slug, "stageF_v3", "super_oxbow", ci)
+            for crs, dep_, kind_c in courses:
+                cy_c = np.clip(np.rint(crs[:, 0]).astype(int), 0, H - 1); cx_c = np.clip(np.rint(crs[:, 1]).astype(int), 0, W - 1)
+                okc = valid_s[cy_c, cx_c]
+                bed = ndimage.minimum_filter1d(z[cy_c, cx_c].astype(np.float64), size=5) - dep_
+                bed = np.minimum.accumulate(bed)
+                bed = np.maximum(bed, 0.2)
+                np.minimum.at(z, (cy_c[okc], cx_c[okc]), bed[okc].astype(np.float32))
+                wid = int(round(width_px - 1)) if kind_c == "main" else 0
+                if wid >= 1:
+                    cm_ = np.zeros((H, W), bool); cm_[cy_c[okc], cx_c[okc]] = True
+                    bank = ndimage.binary_dilation(cm_, iterations=wid) & ~cm_ & valid_s
+                    _, (by_, bx_) = ndimage.distance_transform_edt(~cm_, return_indices=True)
+                    z[bank] = np.minimum(z[bank], z[by_, bx_][bank] + 1.0)
+                    del cm_, bank, by_, bx_
+                if kind_c == "main":
+                    Lc = float(np.sum(np.hypot(np.diff(crs[:, 0]) * dy, np.diff(crs[:, 1]) * dx)))
+                    for _ in range(int(rngS.poisson(Lc / 80.0))):
+                        k_ = int(rngS.integers(3, max(4, len(crs) - 3)))
+                        tv = crs[min(k_ + 2, len(crs) - 1)] - crs[max(k_ - 2, 0)]; tv = tv / max(np.hypot(*tv), 1e-9)
+                        nv = np.array([-tv[1], tv[0]]) * (1 if rngS.random() < 0.5 else -1)
+                        r_ = max(2.0, 0.25 * hw_px)
+                        cc = crs[k_] + nv * r_ * 1.4
+                        a0 = np.arctan2(-nv[0], -nv[1])
+                        for an_ in np.linspace(a0 - 1.3, a0 + 1.3, int(8 * r_) + 4):
+                            oy, ox = int(round(cc[0] + r_ * np.sin(an_))), int(round(cc[1] + r_ * np.cos(an_)))
+                            if 0 <= oy < H and 0 <= ox < W and valid_s[oy, ox]:
+                                z[oy, ox] = z[oy, ox] - 3.0
+                        n_ox += 1
+            # the super delta at the mouth
+            my_, mx_ = int(yy_p[-1]), int(xx_p[-1])
+            Rd = float(np.clip(30.0 * (float(Qp[-1]) / 10000.0) ** 0.4, 40.0, 150.0))
+            rpd = int(np.ceil(Rd / min(dy, dx))) + 2
+            ya, yb, xa, xb = max(0, my_ - rpd), min(H, my_ + rpd + 1), max(0, mx_ - rpd), min(W, mx_ + rpd + 1)
+            Yd, Xd = np.mgrid[ya:yb, xa:xb]
+            dkm_d = np.hypot((Yd - my_) * dy, (Xd - mx_) * dx)
+            subz = z[ya:yb, xa:xb]; spd = ~valid_s[ya:yb, xa:xb]
+            plane = 0.5 + 0.08 * dkm_d
+            wd = smoothstep((Rd - dkm_d) / (0.35 * Rd)) * np.clip(1.0 - (subz - plane - 30.0) / 40.0, 0.0, 1.0)
+            wd[spd] = 0.0
+            subz -= (wd * np.maximum(subz - plane, 0.0)).astype(np.float32)
+            n_dist = int(8 + rngS.integers(0, 7))
+            for _ in range(n_dist):
+                ang = float(rngS.uniform(0, 2 * np.pi)); p_ = np.array([my_, mx_], np.float64)
+                for _s in range(int(1.2 * Rd / min(dy, dx))):
+                    ang += np.radians(rngS.normal(0, 14)); p_ += np.array([np.sin(ang), np.cos(ang)])
+                    iy2, ix2 = int(round(p_[0])), int(round(p_[1]))
+                    if not (ya <= iy2 < yb and xa <= ix2 < xb) or water[iy2, ix2]:
+                        break
+                    if not spd[iy2 - ya, ix2 - xa]:
+                        subz[iy2 - ya, ix2 - xa] = min(subz[iy2 - ya, ix2 - xa], 0.3)
+            rec_s.update(in_window=True, in_window_km=round(float(np.sum(np.hypot(np.diff(yy_p) * dy, np.diff(xx_p) * dx)))),
+                         floodplain_halfwidth_km=[round(float(hw_km.min()), 1), round(float(hw_km.max()), 1)],
+                         depth_below_ground_m=[round(float(Dp.min()), 1), round(float(Dp.max()), 1)],
+                         channel_width_px=round(width_px, 2), oxbows=n_ox, anabranches=max(0, len(courses) - 1),
+                         delta_radius_km=round(Rd, 1), distributaries=n_dist)
+            super_rep["chosen"].append(rec_s)
+            say(f"super river {ci + 1}: Q {c_['q_m3s']} m3/s, {c_['length_km']} km, mouth {c_['mouth_yx']}")
+    rep["super_rivers_R97"] = super_rep

@@ -1,0 +1,51 @@
+==============================================================================
+INTERROGATING THE 1.6 PW CEILING
+==============================================================================
+
+[1] METHOD CHECK ON EARTH
+    Earth EBM total poleward transport: peak 3.63 PW at -38 deg
+    OBSERVED Earth total (atmos+ocean): peak ~5.5 PW at 35-40 deg
+    The EBM under-reads by a factor of 1.52. This is expected and not a bug: D is
+    fitted to reproduce the TEMPERATURE PROFILE, and a linear diffusion lumped over a
+    nonlinear transport process recovers the profile while understating the flux.
+    Absolute PW values below are therefore LOW by ~52%; ratios are unaffected,
+    and a bias-corrected column is shown where it matters.
+
+[2] CEAROI TOTAL POLEWARD TRANSPORT (the hard cap)
+    peak 11.18 PW at 40 deg
+    latitude      Cearoi PW     Earth PW  Cearoi corr
+    30              10.31         3.44        15.64
+    40              11.18         3.61        16.94
+    50              10.44         3.18        15.83
+    56               9.28         2.64        14.06
+    60               8.36         2.27        12.67
+    70               4.35         1.12         6.59
+
+    -> at 56N (the sea walls) Cearoi's TOTAL transport is 14.06 PW (bias-corrected)
+
+[3] THE OCEAN'S SHARE
+    Earth at 50N: ocean ~0.5 PW of a ~4.8 PW total = ~10%
+    Cearoi has 1.9x Earth's ocean fraction at that latitude
+    Earth-like share                             10% -> 1.46 PW
+    scaled by ocean fraction                     20% -> 2.77 PW
+    aggressive (2x Earth share)                  39% -> 5.54 PW
+    Bjerknes limit (ocean takes half the total)  50% -> 7.03 PW
+
+[4] IS THE DRIFT HEAT ADDITIONAL, OR A REDISTRIBUTION?
+    v16 drift heat into the three seas: 1.19 PW
+    as a fraction of Cearoi's total transport at 56N: 8%
+
+    READING A -- additional. Total transport at 56N would become 15.26 PW, i.e. +8%
+      The EBM's D would have to be that much larger at these latitudes, and the
+      temperature profile the whole chain rests on would change.
+
+    READING B -- redistribution (the correct one). The EBM already carries the total;
+      the overturning concentrates part of it into three sectors, so the REST of the
+      polar ocean must cool by the same amount:
+      rest-of-polar-ocean area 22.21 M sq mi, taking 1.19 PW back
+      = 20.7 W/m2 = 9.92 C of cooling, which the model never applies.
+      This is not a flaw in the idea -- it is how Earth works. The Nordic Seas are
+      warm BECAUSE the Labrador side is cold. But it means the unwalled northern
+      ocean in v16 is too warm by roughly that much.
+
+wrote pw_ceiling_report.json

@@ -1,0 +1,15 @@
+# Rendering experiment design and derivation
+
+This tests whether the existing geometry is obscured by the presentation. The fixed candidates are the current review palette (top colour at 3000 m), current site palette (6500 m), and a neutral 6500 m palette with stronger multidirectional lighting. A separate neutral 1x-light pair compares the geometry without changing height or map scale. No score is interpreted as a percentage of realism.
+
+The proposed display is explicitly exaggerated lighting: slopes used in the lighting normal are multiplied by 3, while stored elevations, coordinates and colours retain their original height values. Light altitude is 40 degrees; 65% of the shading uses azimuth 315 degrees and 35% the average of 225, 270, 315 and 360 degrees. These are fixed cartographic test choices, not geological constants or a calibrated optimum. The colour multiplier is 0.38 + 0.88 times the illumination. There is no synthetic texture or sharpening of elevation arrays.
+
+Physical coordinates use the existing NativeTransform, the local latitude and full two-dimensional Jacobian, including sheet rotation/shear. Each pilot is projected into a local south/east tangent frame. The sample spacing is the coarser singular value of that physical Jacobian. The square is fitted within the native window. This is a local linearization, not a replacement whole-continent projection. Earth arrays use their own latitude/longitude coordinates with the Earth-only 111.195 km per degree approximation. They are sampled at precisely the same km spacing and displayed with precisely the same footprint. Missing reference extent is gray, never enlarged to fill the comparison.
+
+The seven windows are chosen before tests from the current review records: two fjord regions, an LP volcanic range/island, an LP Himalayan range, an ET canyon plateau, the ET reported super-river mouth and the Maris mixed plateau. The reported mouth may predate the Stage F mouth snap; this experiment measures that review window, not a proven delta outlet. A separate delta pilot must use the generated channel path.
+
+Descriptor measurements are p01/p50/p99 height, p50/p95 slope, and RMS of z minus Gaussian-smoothed z at sigma 2, 6, 15 and 40 km. These are scale-sensitive, not geology or realism tests. Ocean and lake pixels are excluded, with a 10 km coastal mask (insufficient to eliminate all 40 km boundary influence; reported as a limit). No global conclusion is based on a single RMS ratio.
+
+An additional reduction trial compares the renderer's current approach (decimate height first, then shade) against shading before area averaging at factor 6. Both use the same existing geometry. The latter has greater native rendering cost but needs no terrain simulation.
+
+Source heights stay read-only. Saved NPZ windows carry JSON metadata, native crop coordinates and a SHA256 of extracted heights. Full source paths, byte lengths and modification times identify the potentially large source arrays without duplicating them. Existing production provenance remains the full-generation provenance. Runtime and numerical-library versions are saved by the experiment.

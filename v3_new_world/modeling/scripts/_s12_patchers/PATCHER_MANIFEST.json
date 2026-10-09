@@ -1,0 +1,1252 @@
+{
+ "files": {
+  "archive_scratchpad_v1.py": {
+   "sha256": "440b02a98884de8d897c6a982899cffa93a91f3c71b2207c269e1d5a92faa1f6",
+   "bytes": 3058,
+   "mtime": "2026-09-24T14:17:09",
+   "summary": "archive_scratchpad_v1.py -- copy every session-scratchpad patcher / probe / record writer into this folder",
+   "role": "diagnostic / probe (read-only analysis)"
+  },
+  "make_shore_feather_v2.py": {
+   "sha256": "a785700b58353f6aabf755f6344e4dc1a31dc7febb45e5f7ec059a9aab0e4303",
+   "bytes": 3279,
+   "mtime": "2026-09-24T13:44:07",
+   "summary": "Patcher (S12): cearoi_shore_feather_v1 -> v2, l3_shoreline_feather_v1 -> v2, test v1 -> v2.",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "make_shore_feather_v3.py": {
+   "sha256": "4fe6c0d9478fdad5369e3b9898d20929b4cbd7bddc69ba10cf9e0987c0032001",
+   "bytes": 2608,
+   "mtime": "2026-09-24T13:57:19",
+   "summary": "Patcher (S12): shore feather v2 -> v3 (core, producer, test).",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "patch_shore_feather_v1_gate_c4c8.py": {
+   "sha256": "242ad1d63b7125a1bc162d3f49600ed2c4eaaf46beef1740db1252759360e00e",
+   "bytes": 5520,
+   "mtime": "2026-09-24T13:26:09",
+   "summary": "p = Path(\"cearoi_shore_feather_v1.py\")",
+   "role": "diagnostic / probe (read-only analysis)"
+  },
+  "c1_s12_chain_a_v1.sh": {
+   "sha256": "525ae205fa85c312b948e8e259a518c1ee65a12a430aaf370e1970b13303552f",
+   "bytes": 1911,
+   "mtime": "2026-09-24T14:17:10",
+   "summary": "S12 chain A (R85-3; R85-1 ADQ-81): sequential tracked runs, one at a time (R73-1).",
+   "role": "diagnostic / probe (read-only analysis)"
+  },
+  "c1_s12_chain_b_v1.sh": {
+   "sha256": "509fe06f4ee692d980089415d1ee9ecd6e83c239464fabde419a8bd97fb05a84",
+   "bytes": 726,
+   "mtime": "2026-09-24T14:17:10",
+   "summary": "S12 chain B (R85-3): Stage G v3 candidates on LP (taper T = max(A_peak, 3 px)), sequential tracked runs.",
+   "role": "diagnostic / probe (read-only analysis)"
+  },
+  "c1_s12_chain_c_v1.sh": {
+   "sha256": "f62da4aed592f2d0b3192aaa83508c3a2d0df7d25e37ac2326872212cedc6706",
+   "bytes": 718,
+   "mtime": "2026-09-24T16:35:39",
+   "summary": "S12 chain C (R86-1): Stage G rollout at 2x -> partition v17 on all eleven sheets, sequential tracked runs.",
+   "role": "diagnostic / probe (read-only analysis)"
+  },
+  "c1_s12_chain_d_v1.sh": {
+   "sha256": "96129bccb561daf60159d3d7878b314a5504a0100e292ce439c41b20858bddbd",
+   "bytes": 955,
+   "mtime": "2026-09-24T16:42:36",
+   "summary": "S12 chain D (R86-2): lake lobe pass candidates on LP (on partition v17), sequential tracked runs; then the plate.",
+   "role": "diagnostic / probe (read-only analysis)"
+  },
+  "c1_s12_chain_e_v1.sh": {
+   "sha256": "5ef0f9af1faaaf0ad1f971bb9b514aec396a6c53783583f11a82d0bda010a8aa",
+   "bytes": 1561,
+   "mtime": "2026-09-24T17:00:26",
+   "summary": "S12 chain E (R86-1): partition v17 with producer v4 (perched-lake hold) -> partition_20260924_v17b_<slug>, all eleven",
+   "role": "diagnostic / probe (read-only analysis)"
+  },
+  "check_perched_mask_v1.py": {
+   "sha256": "d2a9e46f6164ef79a582fc111f2b77db0396fb977b30daa0d3a18cc0857ceb47",
+   "bytes": 1199,
+   "mtime": "2026-09-24T16:59:25",
+   "summary": "Check (S12): the v4 perched-lake hold mask on each sheet's approved inputs, at 2x. Empty => v4 == v3 on that sheet.",
+   "role": "diagnostic / probe (read-only analysis)"
+  },
+  "lobe_f08b_small.png": {
+   "sha256": "4e5f597ab242ccb1bb0e79b993305b669fdaabeac462e83ad2499d7d4ebb921f",
+   "bytes": 620797,
+   "mtime": "2026-09-24T16:41:51",
+   "summary": "\ufffdPNG",
+   "role": "diagnostic / probe (read-only analysis)"
+  },
+  "make_shore_feather_v4.py": {
+   "sha256": "f6aae8b50ce1338f6feb2120b05324d895995ce5e3a22238c33c17f95ab42313",
+   "bytes": 3076,
+   "mtime": "2026-09-24T16:40:52",
+   "summary": "Patcher (S12): shore feather core v3 -> v4 (+ test v4).",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "make_shoreline_feather_producer_v4.py": {
+   "sha256": "aedc7c6dfcce829b2d00fbf365dfe21e99d894ec0bba31104d5bd6320890fe17",
+   "bytes": 2560,
+   "mtime": "2026-09-24T17:00:26",
+   "summary": "Patcher (S12): l3_shoreline_feather_v3 -> v4. Finding (partition v17 rollout, Karas Guran, gate 'rings_sealed' red):",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "blocks/integrity_v2_kernel.txt": {
+   "sha256": "d4c2c4eb84c43f447c465ae5cda0908b9f8cf51bbe2ef8c5fee7ca5dc3bc7a1f",
+   "bytes": 3086,
+   "mtime": "2026-09-25T21:30:25",
+   "summary": "code block inserted by a patcher",
+   "role": "code block"
+  },
+  "blocks/lem_v10_uplands.txt": {
+   "sha256": "9a8b99187cebf1a1d07b862ab8ec207e8d14805af43b645ad347f7ce45e092db",
+   "bytes": 4122,
+   "mtime": "2026-09-25T20:49:14",
+   "summary": "code block inserted by a patcher",
+   "role": "code block"
+  },
+  "blocks/lem_v13_gorge.txt": {
+   "sha256": "14b03f0fa8dfff2c28ffe655a1d9b2cac96c496ad5376779e4a4d4370787d82b",
+   "bytes": 3774,
+   "mtime": "2026-09-26T01:10:19",
+   "summary": "code block inserted by a patcher",
+   "role": "code block"
+  },
+  "blocks/plains_v3_cliffs.txt": {
+   "sha256": "35e69a4583ad500cf3e58b9986876a5d28083d6fdf2f462e8e7c867d0a208e9e",
+   "bytes": 5112,
+   "mtime": "2026-09-25T20:58:39",
+   "summary": "code block inserted by a patcher",
+   "role": "code block"
+  },
+  "blocks/plains_v3_super_rivers.txt": {
+   "sha256": "67ce8652a41a9df3ac0f1b998bdbeee5ffbbfe08e8a48560fe00898a773062c1",
+   "bytes": 9991,
+   "mtime": "2026-09-25T20:57:54",
+   "summary": "code block inserted by a patcher",
+   "role": "code block"
+  },
+  "blocks/plains_v3_variety_canyons.txt": {
+   "sha256": "a67396ce5efdb9e9b38dfac7c93aa8256655db05f3828aa9fc4b0c00faa634d0",
+   "bytes": 10001,
+   "mtime": "2026-09-25T20:56:44",
+   "summary": "code block inserted by a patcher",
+   "role": "code block"
+  },
+  "blocks/plains_v4_super_rivers.txt": {
+   "sha256": "cda04f3f3af616d5772f98d2482aa0d729f340a4ad321b37d3c3e3bb6fd407a1",
+   "bytes": 16003,
+   "mtime": "2026-09-25T23:10:06",
+   "summary": "code block inserted by a patcher",
+   "role": "code block"
+  },
+  "blocks/uplift_v11_canyons.txt": {
+   "sha256": "502422cb97f2f5c737bd7bbcec220d45c921b1cadb227b27688c4362fba42fe1",
+   "bytes": 10339,
+   "mtime": "2026-09-25T23:08:53",
+   "summary": "code block inserted by a patcher",
+   "role": "code block"
+  },
+  "blocks/uplift_v13_canyons.txt": {
+   "sha256": "a81bfcbc502a70bb879eae37962226d3c0e362a9183093dfede7912a38f11bb0",
+   "bytes": 14481,
+   "mtime": "2026-09-26T01:24:35",
+   "summary": "code block inserted by a patcher",
+   "role": "code block"
+  },
+  "blocks/uplift_v9_uplands.txt": {
+   "sha256": "2aa36144ec82397e4fd86e17ea059ed52ae4a0dff0b1c3c6150a304d1aa7fd87",
+   "bytes": 10965,
+   "mtime": "2026-09-25T20:44:38",
+   "summary": "code block inserted by a patcher",
+   "role": "code block"
+  },
+  "c1_s12_chain_f2_v1.sh": {
+   "sha256": "4589cdb0c1d75c52a61de68a6413a4088d71095bb8e3431757a9da8ed84807dc",
+   "bytes": 1313,
+   "mtime": "2026-09-24T20:10:11",
+   "summary": "S12 chain F2 (R87-1, R87-3): lake lobe pass v2 (perched-lake hold) at 8% -> partition v17d on the nine lake sheets; Stage C on LP + Ela Tarem.",
+   "role": "chain script copy (the tracked run order)"
+  },
+  "c1_s12_chain_f_v1.sh": {
+   "sha256": "2ec4f94d7d1ecbc9c352eb28b61d1de720d09f5510a71f4932c7d4f1617220af",
+   "bytes": 1232,
+   "mtime": "2026-09-24T20:06:52",
+   "summary": "S12 chain F (R87-1, R87-3): lake lobe pass at 8% -> partition v17c on the nine lake sheets; Stage C on LP + Ela Tarem.",
+   "role": "chain script copy (the tracked run order)"
+  },
+  "c1_s12_chain_g2_v1.sh": {
+   "sha256": "06c4ec21b2fd93f9af332ef130b9186463574d0ba6071c67cce2896c32d6a4fc",
+   "bytes": 1570,
+   "mtime": "2026-09-24T20:10:11",
+   "summary": "S12 chain G2 (R87-2; after F2): the Stage D calibration sweep -- 4 windows x D {2e-3,2e-2,2e-1} x acc_crit {0,10,40}, tracked, one at a time.",
+   "role": "chain script copy (the tracked run order)"
+  },
+  "c1_s12_chain_g3_v1.sh": {
+   "sha256": "393bee3281cb77ef23b454ae78300fdcfc3ef126a86697a726730ed76cac7b7c",
+   "bytes": 1539,
+   "mtime": "2026-09-24T20:20:07",
+   "summary": "S12 chain G3 (R87-2; driver v2 + windows v2): the Stage D calibration sweep -- 4 windows x D {2e-3,2e-2,2e-1} x acc_crit {0,10,40}, tracked, one at a time.",
+   "role": "chain script copy (the tracked run order)"
+  },
+  "c1_s12_chain_g4_v1.sh": {
+   "sha256": "b679992e2a0c2da91532454872cb8a817bf1cd0d85954d766ce0452dd7864bf4",
+   "bytes": 1401,
+   "mtime": "2026-09-24T21:02:21",
+   "summary": "S12 chain G4 (R88 / ADQ-89 go): the corrected Stage D sweep -- D {0.2, 2} x acc_crit {0,10,40} on lp_alpine, lp_fjord,",
+   "role": "chain script copy (the tracked run order)"
+  },
+  "c1_s12_chain_g5_v1.sh": {
+   "sha256": "bd749ec9339ba986af0acf6987ddfe31d62183877c19ddf7f0b4aa7ff8d4b604",
+   "bytes": 1817,
+   "mtime": "2026-09-25T09:22:06",
+   "summary": "S12 chain G5 (R88): resume the corrected Stage D sweep after the session break (chain G4 died during lp_fjord D2 A40,",
+   "role": "chain script copy (the tracked run order)"
+  },
+  "c1_s12_chain_g_v1.sh": {
+   "sha256": "9645bb0472c169fab8e10bc6e771e658fd78e8f9eaea9a32dcd3ccffef93dfb4",
+   "bytes": 1556,
+   "mtime": "2026-09-24T20:08:07",
+   "summary": "S12 chain G (R87-2): the Stage D calibration sweep -- 4 windows x D {2e-3,2e-2,2e-1} x acc_crit {0,10,40}, tracked, one at a time.",
+   "role": "chain script copy (the tracked run order)"
+  },
+  "c1_s12_chain_h_v1.sh": {
+   "sha256": "4b53f3196cd226a7eed57f4bd8d84e40e8041d3cab9d7e6e4237501497cb8746",
+   "bytes": 775,
+   "mtime": "2026-09-24T21:15:19",
+   "summary": "S12 chain H (R88-2): the range atlas + the type proposal as tracked generations (after the sweep, chain G4).",
+   "role": "chain script copy (the tracked run order)"
+  },
+  "c1_s12_chain_i_v1.sh": {
+   "sha256": "612cf3f06549201412a56a7f57e7bcb19e93db91f2c33bc7a0dabc99f2f5fcc7",
+   "bytes": 1630,
+   "mtime": "2026-09-25T14:12:38",
+   "summary": "S12 chain I (R90-1/2): Stage C v2 on LP (ruled types v4), then the ADQ-96 sweep on the two LP windows:",
+   "role": "chain script copy (the tracked run order)"
+  },
+  "c1_s12_chain_j_v1.sh": {
+   "sha256": "ff771855bd40566ba87bfc79ae5965ae254f7ee6978f144916a0621ae1a55edb",
+   "bytes": 3765,
+   "mtime": "2026-09-25T14:15:49",
+   "summary": "S12 chain J (R90-3/5): after chain I -- delineations as tracked generations, the promotions (partition v17e + ranges v4",
+   "role": "chain script copy (the tracked run order)"
+  },
+  "c1_s12_chain_k_v1.sh": {
+   "sha256": "4e1c9c52b052aac3b4a8395486ebc9d323d523835329399358f81cec106d21bb",
+   "bytes": 1886,
+   "mtime": "2026-09-25T16:05:24",
+   "summary": "S12 chain K (R90-2 follow-through): Stage C v5 (calibrated diffusion) on LP + ET, then one confirmation run per",
+   "role": "chain script copy (the tracked run order)"
+  },
+  "c1_s12_chain_l2_v1.sh": {
+   "sha256": "9c47e2e38a407a1b23c86a91f82d1dc9f7c89d44cb36b14f52e65c0edbddd919",
+   "bytes": 3740,
+   "mtime": "2026-09-25T19:03:07",
+   "summary": "S12 chain L2 (supersedes chain L after its LP sheet review: Stage C v7 foothill ramps de-combed, driver v7 floor capped",
+   "role": "chain script copy (the tracked run order)"
+  },
+  "c1_s12_chain_l3_v1.sh": {
+   "sha256": "e0f14af0f9f4aeede68993b45fcdcb568a4a706b7c65ae32e9bf0a7ac401343a",
+   "bytes": 2718,
+   "mtime": "2026-09-25T20:08:01",
+   "summary": "S12 chain L3: Ela Tarem only, driver v8 (lone identity: one summit per lone, R22) after chain L2's ET Stage D showed one",
+   "role": "chain script copy (the tracked run order)"
+  },
+  "c1_s12_chain_l_v1.sh": {
+   "sha256": "612c252e693ff540aa6e43316c54f1567ccca73b45232870c11e77b13af61176",
+   "bytes": 3513,
+   "mtime": "2026-09-25T18:12:06",
+   "summary": "S12 chain L (ADQ-98 GO; the author 2026-09-25: \"build full sheet, include plains uplifts, cliffs, carving, and all\"):",
+   "role": "chain script copy (the tracked run order)"
+  },
+  "c1_s12_chain_m_v1.sh": {
+   "sha256": "504e8e6eaac0b230333589f1d5dc132680e1d28f809b9facb46097cbdadbb9ff",
+   "bytes": 2965,
+   "mtime": "2026-09-25T20:32:11",
+   "summary": "S12 chain M (R93: ADQ-99 fix round; R93-4 maximum detail): Ela Tarem first (no fjord-coast districts, so the fjord",
+   "role": "chain script copy (the tracked run order)"
+  },
+  "c1_s12_chain_n2_v1.sh": {
+   "sha256": "8e752449f68092c7ee9af25824a694ce157abdd2e28b7f816f96af856cef0f21",
+   "bytes": 3386,
+   "mtime": "2026-09-26T00:11:52",
+   "summary": "S12 chain N2: the REVIEW SET of the chain N candidates (the fidelity specification, point 13), tracked, one at a time.",
+   "role": "chain script copy (the tracked run order)"
+  },
+  "c1_s12_chain_n3_v1.sh": {
+   "sha256": "bf311c73348079906952a6765b1519c84b8664641a14fd1820cf1c8412f5a6a7",
+   "bytes": 4922,
+   "mtime": "2026-09-26T00:11:52",
+   "summary": "S12 chain N3 (2026-09-26): the corrected tail of chain N for LP, tracked, one run at a time.",
+   "role": "chain script copy (the tracked run order)"
+  },
+  "c1_s12_chain_n4_v1.sh": {
+   "sha256": "6c0ca01d818169a263da2aa980def80ea5686922a760d0ba1bacc2c9080faecc",
+   "bytes": 5627,
+   "mtime": "2026-09-26T00:12:09",
+   "summary": "S12 chain N4 (2026-09-26): ET rebuilt from Stage D with the family roughness (dissected ranges combed, ET-R07 plate), tracked, one run at a time.",
+   "role": "chain script copy (the tracked run order)"
+  },
+  "c1_s12_chain_n5_v1.sh": {
+   "sha256": "f9f758add4858299d02d6e5247925fc067b75658ef8598fb03abc3dda4a51545",
+   "bytes": 5862,
+   "mtime": "2026-09-26T00:22:08",
+   "summary": "S12 chain N5 (2026-09-26): LP -- chain N's Stage D resumed with 14 workers (chain N stopped at 00:17), then the corrected tail of N3, tracked, one run at a time.",
+   "role": "chain script copy (the tracked run order)"
+  },
+  "c1_s12_chain_n_v1.sh": {
+   "sha256": "540ab80a10c4290f1accf1c9dd816f57247b57018f4c2df9730bdc4cf73e6ac6",
+   "bytes": 5342,
+   "mtime": "2026-09-25T23:26:16",
+   "summary": "S12 chain N (R93-R99 and the 14-point fidelity specification of 2026-09-25): the full-sheet candidates for LP and",
+   "role": "chain script copy (the tracked run order)"
+  },
+  "c1_s12_chain_p2_v1.sh": {
+   "sha256": "37a788c266c8631e8b3df9d7fb33ba5c416652c12876cc7952d7ea5fd6b44361",
+   "bytes": 5914,
+   "mtime": "2026-09-26T03:12:06",
+   "summary": "S12 chain P2 (2026-09-26): Ela Tarem v4 -- chain P with Stage C v15 and --canyon-apron 0.3 (the R99 canyon plateaus rise",
+   "role": "chain script copy (the tracked run order)"
+  },
+  "c1_s12_chain_p_v1.sh": {
+   "sha256": "e97b29b58d5dd535239fbb33694eaf7a1080a6a9b23af6a593b7d42d86a2fae6",
+   "bytes": 5578,
+   "mtime": "2026-09-26T01:50:54",
+   "summary": "S12 chain P (2026-09-26): Ela Tarem v3 -- the fixes of the critical review of chain N4 (v2), tracked, one step at a time.",
+   "role": "chain script copy (the tracked run order)"
+  },
+  "c1_s12_chain_q2_v1.sh": {
+   "sha256": "193e7e5a8fa161e44cc5996a6b6c68fbfb310a826a9c9718168019e52bcfda88",
+   "bytes": 6328,
+   "mtime": "2026-09-26T02:03:39",
+   "summary": "S12 chain Q2 (2026-09-26): LP v4 -- chain Q with Stage C v14 (the 2,000 m cap on islands without drawn mountains;",
+   "role": "chain script copy (the tracked run order)"
+  },
+  "c1_s12_chain_q3_v1.sh": {
+   "sha256": "7cb5dcaaf9283b3af83af0b46bf166ba45df75fbb448be4fb191c47e183c77cc",
+   "bytes": 6069,
+   "mtime": "2026-09-26T04:12:25",
+   "summary": "S12 chain Q3 (2026-09-26): LP v5 -- chain Q2's field (uplift_field_20260926_v4_lp, Stage C v14) and its Stage D tiles",
+   "role": "chain script copy (the tracked run order)"
+  },
+  "c1_s12_chain_q_v1.sh": {
+   "sha256": "bb70af96b3ec479c4d2a8bcf8535205bacf998f4a54cd52500de7abb2aad9945",
+   "bytes": 6104,
+   "mtime": "2026-09-26T01:53:32",
+   "summary": "S12 chain Q (2026-09-26): LP v3 -- the fixes of the critical review, tracked, one step at a time.",
+   "role": "chain script copy (the tracked run order)"
+  },
+  "edit_stageDF_fixes_v2.py": {
+   "sha256": "105adb7db7c259276ee887ff770bfe9d75a95fd3854cb87c06ae88b4f1c9d1a4",
+   "bytes": 4159,
+   "mtime": "2026-09-25T17:17:17",
+   "summary": "S12 in-development edit (second scratch window test, before any tracked run):",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "edit_stageE_localmetric_v1.py": {
+   "sha256": "6a879b27418d95532c1ff5f28c8da785b2ef0eb47addf96a853622a9bcf26d7b",
+   "bytes": 1696,
+   "mtime": "2026-09-25T17:40:23",
+   "summary": "S12 in-development edit of l3_glacial_v1 (before any tracked run): trough and cirque distances in the LOCAL cell metric",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "edit_stageEF_fixes_v1.py": {
+   "sha256": "efef3f77e8fed2f9b2719c43760407f894a689c9a9cacce3234513972219c326",
+   "bytes": 4023,
+   "mtime": "2026-09-25T17:14:32",
+   "summary": "S12 in-development edit (after the scratch window test, before any tracked run) of l3_glacial_v1 and l3_plains_stage_v1:",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "edit_stageEF_window_v1.py": {
+   "sha256": "92aeba58feb2f21ba94389d0042d5c18630788d785b925131b5fad7758da90c2",
+   "bytes": 8791,
+   "mtime": "2026-09-25T17:04:53",
+   "summary": "S12 in-development edit (before any run): window support for Stage E (l3_glacial_v1) and Stage F",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "make_drainage_integrity_v3.py": {
+   "sha256": "77dd4136d41690bd1f085d21eac6f089081c075c17b33af41a56fc049b503025",
+   "bytes": 3729,
+   "mtime": "2026-09-26T00:04:24",
+   "summary": "Patcher (S12, chain N on Ela Tarem, 2026-09-26): l3_drainage_integrity_v2 -> v3, CAPS BY TERRAIN.",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "make_erosion_v6.py": {
+   "sha256": "b3ba2ad84ab0392194921a0a56d8eaf703fe97ace99cd01ddeb0259a1207ce5e",
+   "bytes": 4783,
+   "mtime": "2026-09-25T13:57:10",
+   "summary": "Patcher (S12): cearoi_erosion_v5 -> v6. acc_crit_km2 may be a per-cell (H, W) FIELD (the R88 sweep finding: a",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "make_glacial_v2.py": {
+   "sha256": "6c05928c4e439b42065eba9256290d64b6e19528f9672dc82d70a61b2f7ed853",
+   "bytes": 3301,
+   "mtime": "2026-09-25T20:27:47",
+   "summary": "Patcher (S12, R93-1 fix ii): l3_glacial_v1 -> v2.",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "make_lake_lobe_v2.py": {
+   "sha256": "605e436370e7ebb6074b6b467621cdbe021cf2ce20c80cbf53fb4e835fedace9",
+   "bytes": 1644,
+   "mtime": "2026-09-24T20:09:59",
+   "summary": "Patcher (S12): l3_lake_lobe_v1 -> v2. Finding (v17c rollout): Kal Ushar lake 1 and Karas Guran lakes 2/3 failed",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "make_lem_v2_and_windows_v2.py": {
+   "sha256": "a5415835d4d1c1fad429ea7bc3048c97a526b73d99e91e2e749e72088b5266db",
+   "bytes": 3336,
+   "mtime": "2026-09-24T20:19:37",
+   "summary": "Patcher (S12): l3_mountain_lem_v1 -> v2 and c1_lem_sweep_windows_v1 -> v2.",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "make_lem_v3.py": {
+   "sha256": "8b6ea4038075677618b0c9c5704b59429debc0becea4d2495f0ff817723345ae",
+   "bytes": 2395,
+   "mtime": "2026-09-25T13:57:28",
+   "summary": "Patcher (S12): l3_mountain_lem_v2 -> v3: engine v6; --acc-crit-lone (the channel-initiation area on LONE pixels;",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "make_lem_v4.py": {
+   "sha256": "975b901dfe0fc57ca6df4879549deb8bd5f69f226c1b6299fe153cb780960baf",
+   "bytes": 1849,
+   "mtime": "2026-09-25T14:11:24",
+   "summary": "Patcher (S12): l3_mountain_lem_v3 -> v4: reads Stage C v2's per-pixel acc_crit_km2 and d_mult (carving varies by",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "make_lem_v5.py": {
+   "sha256": "9674563c66b9b5d5b231f1f6657ae659efaff2690c21df902e7b16760c3b186d",
+   "bytes": 1479,
+   "mtime": "2026-09-25T15:34:02",
+   "summary": "Patcher (S12): l3_mountain_lem_v4 -> v5. Finding (ADQ-96 sweep, LP windows): the per-range rescale hit its LOWER clip",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "make_mountain_lem_v10.py": {
+   "sha256": "b7416c5bfd3657a53692ad7a037d08989e78aafb58ca4960f09f71dfe1439e7d",
+   "bytes": 9116,
+   "mtime": "2026-09-25T20:49:14",
+   "summary": "Patcher (S12, R94 / R95 / R98): l3_mountain_lem_v9 -> v10.",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "make_mountain_lem_v11.py": {
+   "sha256": "3d3837bffdbf6221971d845b526e053c79870f0ecc21ee92cc5259f7131ca025",
+   "bytes": 15438,
+   "mtime": "2026-09-25T21:55:47",
+   "summary": "Patcher (S12, defect D8 -- Stage D cost at the fine axis): l3_mountain_lem_v10 -> v11.",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "make_mountain_lem_v12.py": {
+   "sha256": "ae2af719ee70519fb00d488df45c604a4f09e6b537f7c7cf18f9306d9d865615",
+   "bytes": 31542,
+   "mtime": "2026-09-26T00:07:49",
+   "summary": "Patcher (S12, R94 / R95 / R98 -- \"raise heights ... then carve the fjords and rough geography into that uplift\";",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "make_mountain_lem_v13.py": {
+   "sha256": "7f60094a93c9bc1f15c86310e9e5fc9f43467548ebd1bbafa9aa85e06258b5e8",
+   "bytes": 8568,
+   "mtime": "2026-09-26T01:10:59",
+   "summary": "Patcher (S12, the critical review of the v2 candidates, 2026-09-26): l3_mountain_lem_v12 -> v13.",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "make_mountain_lem_v14.py": {
+   "sha256": "7be79d8c76338b641184e2d372bd77f50b90fbf0b91fdd5d23f4dbc0c57df713",
+   "bytes": 3262,
+   "mtime": "2026-09-26T04:11:27",
+   "summary": "Patcher (S12, LP v4, 2026-09-26): l3_mountain_lem_v13 -> v14.",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "make_mountain_lem_v15.py": {
+   "sha256": "ef8f7592fa319231902a0288b8e221a142809d59dde238d82c50b5548a605712",
+   "bytes": 2183,
+   "mtime": "2026-09-26T04:22:25",
+   "summary": "Patcher (S12, LP v5, 2026-09-26): l3_mountain_lem_v14 -> v15.",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "make_mountain_lem_v8.py": {
+   "sha256": "380b0bb6ab3b550916a1fdcd8b2bccac55cd80a18ea5e24f76a511002c57b064",
+   "bytes": 2328,
+   "mtime": "2026-09-25T20:07:41",
+   "summary": "Patcher (S12): l3_mountain_lem_v7 -> v8. Lone identity (R22, architecture D step 4: ONE summit per lone at its tier",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "make_mountain_lem_v9.py": {
+   "sha256": "b1757ea0a9f7c2fdcba2cd4e5aa056267108a05e68668bdfc0268efdda97d542",
+   "bytes": 6600,
+   "mtime": "2026-09-25T20:27:16",
+   "summary": "Patcher (S12, R93-1 / R93-4): l3_mountain_lem_v8 -> v9.",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "make_plains_stage_v2.py": {
+   "sha256": "e8ccbb00ecaf9c078be91abf4565d67a8e63eabe845a24418046eab5763affd2",
+   "bytes": 3102,
+   "mtime": "2026-09-25T20:31:46",
+   "summary": "Patcher (S12, R93-1 fix iii): l3_plains_stage_v1 -> v2. Plains and the unreached margins inside MOUNTAIN districts",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "make_plains_stage_v3.py": {
+   "sha256": "437e78d4ca8b5cdc664a7905dd730e0144642aba48e3ba97c742d41c2c012d5a",
+   "bytes": 4125,
+   "mtime": "2026-09-25T20:59:01",
+   "summary": "Patcher (S12, R96 / R97 / R98 / R99): l3_plains_stage_v2 -> v3.",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "make_plains_stage_v4.py": {
+   "sha256": "e7404e4a97aa84727eddaed367516f3a270828e65f8fe3dbc63a6b80c56d7ee9",
+   "bytes": 14011,
+   "mtime": "2026-09-25T23:10:06",
+   "summary": "Patcher (S12; the ET prototype review of 2026-09-25): l3_plains_stage_v3 -> v4.",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "make_plains_stage_v5.py": {
+   "sha256": "d88f62c451ac78137cf095b2a1cc7b8c157e9da7e1fe36929ccf69c663ee7c1e",
+   "bytes": 3926,
+   "mtime": "2026-09-26T00:04:04",
+   "summary": "Patcher (S12, chain N on Ela Tarem, 2026-09-26): l3_plains_stage_v4 -> v5.",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "make_plains_stage_v6.py": {
+   "sha256": "7f050e8491a26266b4a974164c1d11aa1b6dec093be7a3e8d4a509255365a1bd",
+   "bytes": 4332,
+   "mtime": "2026-09-26T01:24:10",
+   "summary": "Patcher (S12, the critical review of chain N4, 2026-09-26): l3_plains_stage_v5 -> v6.",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "make_plates_lem_sweep_v2.py": {
+   "sha256": "6a28b33563a85f60c7abe5a26e281b326796e20e2ef7ddae2f73701b3f1a64ab",
+   "bytes": 3832,
+   "mtime": "2026-09-24T20:49:44",
+   "summary": "Patcher (S12): plates_lem_sweep_v1 -> v2. Finding: the driver's family metric (all unprotected range+lone pixels)",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "make_plates_lem_sweep_v3.py": {
+   "sha256": "8e6c87ef97c65dec2cbd1bacaa38824e765e3605937dfdb4586067a089e6dc11",
+   "bytes": 2871,
+   "mtime": "2026-09-24T21:02:21",
+   "summary": "Patcher (S12): plates_lem_sweep_v2 -> v3 (R88/ADQ-89 criterion). The pass test is RELIEF-RELATIVE: each band RMS",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "make_plates_lem_sweep_v4.py": {
+   "sha256": "c42af3668c4018607b8c238510fcbb6c547847955517de6e6e55bd24905b8c6b",
+   "bytes": 1594,
+   "mtime": "2026-09-25T13:55:14",
+   "summary": "Patcher (S12): plates_lem_sweep_v3 -> v4. The lone-identity test, third form (architecture \u00a7D: 'one summit per lone,",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "make_plates_lem_sweep_v5.py": {
+   "sha256": "99603a0b82fcdcdac206d98996109162420692bf0846de2ecc20933c1d2bdc08",
+   "bytes": 1208,
+   "mtime": "2026-09-25T14:43:04",
+   "summary": "Patcher (S12): plates_lem_sweep_v4 -> v5 for the ADQ-96 follow-up sweep (R90-2): runs named",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "make_plates_sheet_build_v3.py": {
+   "sha256": "6ba4b1259992ff947d5494dd2f5f513704fe92cec8a414e218342089a6cd0ef8",
+   "bytes": 1783,
+   "mtime": "2026-09-25T23:05:42",
+   "summary": "Patcher (S12): plates_sheet_build_v2 -> v3: --heights <npy> plates a given final surface (the drainage-integrity",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "make_terrain_routing_qa_v2.py": {
+   "sha256": "1e3ffda53032808b72f604ab9ed085e45d80d178200faf1c6cec40f7d7cc1db4",
+   "bytes": 9829,
+   "mtime": "2026-09-25T22:33:31",
+   "summary": "Patcher (S12, the fidelity specification points 8 and 13): c1_terrain_routing_qa_v1 -> v2.",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "make_uplift_field_v10.py": {
+   "sha256": "371478d19a619368160b2f5fb94fd73e8873003520e3e1150fb9f7f2bbe339bd",
+   "bytes": 7286,
+   "mtime": "2026-09-25T22:24:18",
+   "summary": "Patcher (S12): l3_uplift_field_v9 -> v10.",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "make_uplift_field_v11.py": {
+   "sha256": "7a4de9eaa2adc771abc8a16df0265d291ebb7c20d6e244a4470743bf6c096698",
+   "bytes": 3036,
+   "mtime": "2026-09-25T22:46:13",
+   "summary": "Patcher (S12, R99; the fidelity specification point 11: \"Show each plateau's organic perimeter, trunk outlet,",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "make_uplift_field_v12.py": {
+   "sha256": "59a8e2e0696bec2b9e32dc213fa8c9ada2da58ed9238a668fb82eda36b1ec247",
+   "bytes": 3754,
+   "mtime": "2026-09-25T23:34:07",
+   "summary": "Patcher (S12, R99 review beside the Colorado Plateau ETOPO window, 2026-09-25): l3_uplift_field_v11 -> v12.",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "make_uplift_field_v13.py": {
+   "sha256": "91035a25b83750359863e74e3c12777e484ff8b0b108d3c989023e365eca3035",
+   "bytes": 6889,
+   "mtime": "2026-09-26T01:44:58",
+   "summary": "Patcher (S12, the critical review of chain N4, 2026-09-26; R99 and the fidelity specification point 11): l3_uplift_field_v11",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "make_uplift_field_v14.py": {
+   "sha256": "e65a7d3d0043948ca56887780b5d8bda24b8715a68d65771474627ddec3ea8fd",
+   "bytes": 2178,
+   "mtime": "2026-09-26T02:02:57",
+   "summary": "Patcher (S12, 2026-09-26): l3_uplift_field_v13 -> v14.",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "make_uplift_field_v15.py": {
+   "sha256": "36db8b3b1565079593abb0cebfb385d0d6900d59fd58721d02657c29e91496bb",
+   "bytes": 5126,
+   "mtime": "2026-09-26T03:03:14",
+   "summary": "Patcher (S12, the critical review of ET v3, 2026-09-26): l3_uplift_field_v14 -> v15.",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "make_uplift_field_v3.py": {
+   "sha256": "99c702e32fd3253a48be005f2f9339137157e1a041e8b875418a9e1c24552ffd",
+   "bytes": 3696,
+   "mtime": "2026-09-25T14:15:12",
+   "summary": "Patcher (S12): l3_uplift_field_v2 -> v3 (R90-3/5): --ranges (a promoted ranges dir; default ranges_20260918_v3),",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "make_uplift_field_v4.py": {
+   "sha256": "b4023aadbf0986ffc76900c630f1e6014a699e6d9288a84ff0779119b24ada13",
+   "bytes": 2316,
+   "mtime": "2026-09-25T15:43:38",
+   "summary": "Patcher (S12): l3_uplift_field_v3 -> v4. (1) The polar flattening rules on the range CEILINGS: v13 multiplied every",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "make_uplift_field_v5.py": {
+   "sha256": "e9244252731b4603016b86ad21cd83b1c4b472951ec9e06c1f640327170b0e78",
+   "bytes": 1173,
+   "mtime": "2026-09-25T16:05:24",
+   "summary": "Patcher (S12): l3_uplift_field_v4 -> v5: the ADQ-96 sweep CALIBRATION of the per-type diffusion (alpine base D 0.3",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "make_uplift_field_v6.py": {
+   "sha256": "8d8ede8215603c884d9e0f5d5e032b5733578d8ff00485ffa6d8e39d702b2d16",
+   "bytes": 9759,
+   "mtime": "2026-09-25T18:08:06",
+   "summary": "Patcher (S12): l3_uplift_field_v5 -> v6 (R91, ADQ-97): the circle margins (class 11) are FOOTHILLS or HINTERLAND,",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "make_uplift_field_v7.py": {
+   "sha256": "2a666eadaeb72361949be7e4849f0ad1392f35b3f98be2cbb444b3ea83e9ed58",
+   "bytes": 2703,
+   "mtime": "2026-09-25T18:58:55",
+   "summary": "Patcher (S12): l3_uplift_field_v6 -> v7. The LP sheet run (uplift_field_20260925_v6_lp -> heights_v17_20260925_v1_lp)",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "make_uplift_field_v8.py": {
+   "sha256": "2709eecfd0e1984970f9b82847119cf32f6997ce5dc11b216e7f084adf3380a0",
+   "bytes": 3637,
+   "mtime": "2026-09-25T20:26:30",
+   "summary": "Patcher (S12, R93-1): l3_uplift_field_v7 -> v8.",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "make_uplift_field_v9.py": {
+   "sha256": "c37b0862e3c4524f63faede96c4014c89fde5edf12e7128bccccddded78e2d30",
+   "bytes": 3763,
+   "mtime": "2026-09-25T20:45:23",
+   "summary": "Patcher (S12, R94 / R95 / R98): l3_uplift_field_v8 -> v9, the UPLAND REGIONS.",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "scratch_2026-09-25/archive_catalogue_20260925.json": {
+   "sha256": "d24d138a1004e0c51f4f8c73ec001027687401590b39734ffda0981d38812040",
+   "bytes": 4057,
+   "mtime": "2026-09-25T23:28:27",
+   "summary": "data/catalogue",
+   "role": "scratch test / probe (evidence; not a producer)"
+  },
+  "scratch_2026-09-25/fjord_metrics.py": {
+   "sha256": "4eb9c5fa96d38c89e911d8314c72c94cf44e98692838f287401177cd17d3d0ee",
+   "bytes": 2317,
+   "mtime": "2026-09-25T22:56:41",
+   "summary": "Scratch (2026-09-25): fjord-upland dissection metrics at equal km/px -- Norway ETOPO vs build crops.",
+   "role": "scratch test / probe (evidence; not a producer)"
+  },
+  "scratch_2026-09-25/hole_block.txt": {
+   "sha256": "7f1633248ea2c5945bac01219dae86ebb7fc107b4ac2005f48f223318f0198b3",
+   "bytes": 887,
+   "mtime": "2026-09-25T20:15:04",
+   "summary": "code block inserted by a patcher",
+   "role": "code block"
+  },
+  "scratch_2026-09-25/l3_mountain_lem_v12_as_run_chainN_et.py": {
+   "sha256": "14e2bd3132c013c9f34ea3cf0a83dea2d5eac19e196f4aa181bdfd7978437420",
+   "bytes": 57684,
+   "mtime": "2026-09-25T23:30:21",
+   "summary": "l3_mountain_lem_v12.py -- v11 with the TRANSIENT UPLAND MODE (R94/R95/R98 \"raise, then carve\"): upland cells start on",
+   "role": "scratch test / probe (evidence; not a producer)"
+  },
+  "scratch_2026-09-25/l3_mountain_lem_v12_as_run_chainN_lp.py": {
+   "sha256": "91d846e5d740cc88fbfe414e5709cfe52ed4f70b710cf233b593a865944979b9",
+   "bytes": 58085,
+   "mtime": "2026-09-26T00:07:36",
+   "summary": "l3_mountain_lem_v12.py -- v11 with the TRANSIENT UPLAND MODE (R94/R95/R98 \"raise, then carve\"): upland cells start on",
+   "role": "scratch test / probe (evidence; not a producer)"
+  },
+  "scratch_2026-09-25/l3_mountain_lem_v12_as_run_pf2_pet.py": {
+   "sha256": "ad81004a1c46ca14081bb398e0498d8ade7019942606ed84d579c052b4d275cd",
+   "bytes": 51516,
+   "mtime": "2026-09-25T22:38:14",
+   "summary": "l3_mountain_lem_v12.py -- v11 with the TRANSIENT UPLAND MODE (R94/R95/R98 \"raise, then carve\"): upland cells start on",
+   "role": "scratch test / probe (evidence; not a producer)"
+  },
+  "scratch_2026-09-25/l3_mountain_lem_v12_as_run_pf3_pet3.py": {
+   "sha256": "a3d76172c1fa3639b05a308b570122431ff330ff6d06dd5c4da31afd2e2884d8",
+   "bytes": 56776,
+   "mtime": "2026-09-25T23:24:47",
+   "summary": "l3_mountain_lem_v12.py -- v11 with the TRANSIENT UPLAND MODE (R94/R95/R98 \"raise, then carve\"): upland cells start on",
+   "role": "scratch test / probe (evidence; not a producer)"
+  },
+  "scratch_2026-09-25/l3_mountain_lem_v12_draft1.py": {
+   "sha256": "a4fdb3cdbd02311a83cb5721f40da9615dbfa8767a5b4fe8d1ff60d47e9b45f3",
+   "bytes": 44065,
+   "mtime": "2026-09-25T22:06:56",
+   "summary": "l3_mountain_lem_v12.py -- v11 with the TRANSIENT UPLAND MODE (R94/R95/R98 \"raise, then carve\"): upland cells start on",
+   "role": "scratch test / probe (evidence; not a producer)"
+  },
+  "scratch_2026-09-25/l3_uplift_field_v11_as_run_current.py": {
+   "sha256": "60cc1804a97d8c68222cdad75f8d7e9040236c28252be7658691045f4a9abf3c",
+   "bytes": 53284,
+   "mtime": "2026-09-25T23:24:47",
+   "summary": "l3_uplift_field_v11.py -- v10 + the R99 CANYON PLATEAUS (upland type 4, --canyons large,medium): organic asymmetric",
+   "role": "scratch test / probe (evidence; not a producer)"
+  },
+  "scratch_2026-09-25/lc_0.2.py": {
+   "sha256": "3f2b7b36c5bee9460ccb720bbaf7b97f3e49726524fd79ce74f48d4d428733d1",
+   "bytes": 5396,
+   "mtime": "2026-09-25T20:15:04",
+   "summary": "c1_lone_cluster_candidates_v1.py -- R89-5/6: find the drawn ranges the circled-range extraction missed. The author",
+   "role": "scratch test / probe (evidence; not a producer)"
+  },
+  "scratch_2026-09-25/lc_0.35.py": {
+   "sha256": "46d66881ed10573702435b79d5d2452761488863e4365f15cc6147e786f53786",
+   "bytes": 5397,
+   "mtime": "2026-09-25T20:15:04",
+   "summary": "c1_lone_cluster_candidates_v1.py -- R89-5/6: find the drawn ranges the circled-range extraction missed. The author",
+   "role": "scratch test / probe (evidence; not a producer)"
+  },
+  "scratch_2026-09-25/margin_block.txt": {
+   "sha256": "d5e85d15869cbf43f64484b06b56a553b10eae431a98aff897f796e0a0f611e3",
+   "bytes": 3600,
+   "mtime": "2026-09-25T20:15:04",
+   "summary": "code block inserted by a patcher",
+   "role": "code block"
+  },
+  "scratch_2026-09-25/probe_big_basin.py": {
+   "sha256": "3c7cea2d9272ab06032ac8729ec272183c3fdf5efe324984f7c2accf16ea93cc",
+   "bytes": 3040,
+   "mtime": "2026-09-25T21:49:40",
+   "summary": "Scratch probe (2026-09-25): the 54,717 km2 unresolved basin of the integrity v2 window test at (2093, 5187).",
+   "role": "scratch test / probe (evidence; not a producer)"
+  },
+  "scratch_2026-09-25/probe_residual_depressions.py": {
+   "sha256": "53f1f69894782295315aea19f40015b5a658f96f6cc72b8a46939242714b7b4c",
+   "bytes": 2820,
+   "mtime": "2026-09-25T21:38:25",
+   "summary": "Scratch probe (2026-09-25): classify the residual depressions of an integrity test and draw their neighbourhoods",
+   "role": "scratch test / probe (evidence; not a producer)"
+  },
+  "scratch_2026-09-25/render_phys.py": {
+   "sha256": "c03ada80046c65e9923867fada75d0fb0b72b4d955155c6706207c4558d3105c",
+   "bytes": 3845,
+   "mtime": "2026-09-25T22:08:10",
+   "summary": "Scratch renderer (2026-09-25): a window of native heights resampled to PHYSICAL proportions (square km pixels; each",
+   "role": "scratch test / probe (evidence; not a producer)"
+  },
+  "scratch_2026-09-25/stripe_probe.py": {
+   "sha256": "65ba95f2b260bfc7f2d79cf05d470b9387a62da86f4428ea2cde6cce30339b12",
+   "bytes": 2174,
+   "mtime": "2026-09-25T20:15:04",
+   "summary": "Scratch probe: does engine v6 stripe a lone dome, and why? Synthetic cone, LP metric vs isotropic metric, acc 0 vs 10.",
+   "role": "scratch test / probe (evidence; not a producer)"
+  },
+  "scratch_2026-09-25/stripe_probe2.py": {
+   "sha256": "f1575fff19dc9ab58906affa015265fe264a5fddba697b4d8795432ceca80a1d",
+   "bytes": 2685,
+   "mtime": "2026-09-25T20:15:04",
+   "summary": "Scratch probe 2: lone settings on the LP metric -- combing (pixel-space hp x/y energy vs the isotropic expectation",
+   "role": "scratch test / probe (evidence; not a producer)"
+  },
+  "scratch_2026-09-25/stripe_probe4.py": {
+   "sha256": "c860ae1c68cc8e0bf095c8350a77822dc6c40faf823b9723e6e4bbd1dd775e59",
+   "bytes": 3519,
+   "mtime": "2026-09-25T20:15:04",
+   "summary": "Scratch probe 4: reproduce the lone striping on REAL Stage C inputs (one LP lone), then try fixes.",
+   "role": "scratch test / probe (evidence; not a producer)"
+  },
+  "scratch_2026-09-25/test_DEF_window.sh": {
+   "sha256": "cf8cef8cf0c4f057769f28cd6750ce05275dc0ac12a1ad3efd7afcd8503fbefb",
+   "bytes": 1638,
+   "mtime": "2026-09-25T20:15:04",
+   "summary": "scratch test of Stage D v6 -> E v1 -> F v1 on one LP window (not tracked; scratch outputs only)",
+   "role": "scratch test / probe (evidence; not a producer)"
+  },
+  "scratch_2026-09-25/test_focus.sh": {
+   "sha256": "b13c21cb0005d3abfda956c7866b9003045c2b121fa8288389fe3269ca518528",
+   "bytes": 1010,
+   "mtime": "2026-09-25T20:15:04",
+   "summary": "cd \"/c/Users/Zakalwe/Documents/Claude/Projects/C\u00ebaroi Worldbuilding/v3_new_world/modeling/scripts",
+   "role": "scratch test / probe (evidence; not a producer)"
+  },
+  "scratch_2026-09-25/test_front.sh": {
+   "sha256": "4d357f6988376bdbcb5156bc01b9a549eb1b1a9b40445d7e5d6847d499c0798e",
+   "bytes": 981,
+   "mtime": "2026-09-25T20:15:04",
+   "summary": "cd \"/c/Users/Zakalwe/Documents/Claude/Projects/C\u00ebaroi Worldbuilding/v3_new_world/modeling/scripts",
+   "role": "scratch test / probe (evidence; not a producer)"
+  },
+  "scratch_2026-09-26/archive_catalogue_20260926.json": {
+   "sha256": "ba1715e8e5a176cf41661b3868a2b5d260b0528f48e7912fdcb79940dcb214f9",
+   "bytes": 8045,
+   "mtime": "2026-09-26T03:30:01",
+   "summary": "data/catalogue",
+   "role": "scratch test / probe (evidence; not a producer)"
+  },
+  "scratch_2026-09-26/isl_tests.sh": {
+   "sha256": "a157e888762802e564bf25731dcffdb546278a8d1dd67e79202fdb4496315421",
+   "bytes": 973,
+   "mtime": "2026-09-26T01:45:38",
+   "summary": "Scratch (2026-09-26): R98 islands on Stage C v13 (size-scaled peaks, highland centres): island 6 window, carving T 4 (as built) vs 10 Myr",
+   "role": "scratch test / probe (evidence; not a producer)"
+  },
+  "scratch_2026-09-26/l3_mountain_lem_v12_scratch_fr3_nouvar.py": {
+   "sha256": "b7f64f756ef379d96fc30bee8a405449a6382b0b8df2796774cb35ec5dc86e10",
+   "bytes": 59899,
+   "mtime": "2026-09-26T01:04:52",
+   "summary": "l3_mountain_lem_v12.py -- v11 with the TRANSIENT UPLAND MODE (R94/R95/R98 \"raise, then carve\"): upland cells start on",
+   "role": "scratch test / probe (evidence; not a producer)"
+  },
+  "scratch_2026-09-26/lc_tests.sh": {
+   "sha256": "84c4140e829aaa9ba6b2f02a7f6e85501f9418081992c4ab40517cbdcdf877f3",
+   "bytes": 969,
+   "mtime": "2026-09-26T01:32:40",
+   "summary": "Scratch (2026-09-26): R95 lone-cluster upland carving time on the group-10002 window (driver v13, fr:2): T 8 (as built) vs 20 vs 30 Myr",
+   "role": "scratch test / probe (evidence; not a producer)"
+  },
+  "scratch_2026-09-26/lc_tests2.sh": {
+   "sha256": "27e40c94f0f6177fd0b881cef3e2d3a7e721179be0e9fba97422b3f74f50979f",
+   "bytes": 1491,
+   "mtime": "2026-09-26T01:39:19",
+   "summary": "Scratch (2026-09-26): R95 lone-cluster uplands, second set: erodibility x3 on the plateau (T 30 / 60), and x3 with a rough start",
+   "role": "scratch test / probe (evidence; not a producer)"
+  },
+  "scratch_2026-09-26/lc_tests3.sh": {
+   "sha256": "e2f0837583b8da3dde6fb75b9daea693573e92bf8612738020f0b6b00e031da2",
+   "bytes": 1391,
+   "mtime": "2026-09-26T01:45:11",
+   "summary": "Scratch (2026-09-26): R95 lone-cluster uplands on Stage C v13 with --lc-sigma-km 45 --lc-k 3.0; driver v13 T 25 on the group-10002 window",
+   "role": "scratch test / probe (evidence; not a producer)"
+  },
+  "scratch_2026-09-26/make_chain_q3.py": {
+   "sha256": "c64642d0ab6301c1e2172cc45a51d52d8745930ea308acc5efe998a3b2097f80",
+   "bytes": 2368,
+   "mtime": "2026-09-26T04:12:24",
+   "summary": "NL = chr(10); BS = chr(92)",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "scratch_2026-09-26/make_field_variant.py": {
+   "sha256": "342e0af2cb5c92ab042f44b9a0a55108b6bdaf5f501e5bdbc428576676f72c64",
+   "bytes": 4938,
+   "mtime": "2026-09-26T01:39:19",
+   "summary": "Scratch (2026-09-26): a copy of a Stage C field with test variants on ONE family's range cells (the ET-R07 combing tests).",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "scratch_2026-09-26/make_flat_start_field.py": {
+   "sha256": "16e1662beddad9e97cc709a6e4153998719b04f4bc55900d0cdf15971dc14ab1",
+   "bytes": 1753,
+   "mtime": "2026-09-26T00:46:15",
+   "summary": "Scratch (2026-09-26): a copy of a Stage C field whose DISSECTED-family range start is flattened toward its local base,",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "scratch_2026-09-26/meander_path_test.py": {
+   "sha256": "80c36c9c03d369223692dc2b0938a63d5205bc4f8d63036903b9b26ddc023912",
+   "bytes": 3214,
+   "mtime": "2026-09-26T01:18:06",
+   "summary": "Scratch (2026-09-26): a sine-generated entrenched-meander course between two points (Langbein & Leopold 1966:",
+   "role": "scratch test / probe (evidence; not a producer)"
+  },
+  "scratch_2026-09-26/r07_measure.py": {
+   "sha256": "905555f78ab9c56e64aa0308e4889732047fd0cf5179940e2cbc1c4346a1e640",
+   "bytes": 2138,
+   "mtime": "2026-09-26T01:02:21",
+   "summary": "Scratch (2026-09-26): measure and plate the ET-R07 combing tests (texture coherence vs the ETOPO ranges; physical-",
+   "role": "scratch test / probe (evidence; not a producer)"
+  },
+  "scratch_2026-09-26/r07_tests.sh": {
+   "sha256": "addf13017ad2087dca1bf12336a54d343191c9b47e69d4cec50a0753fcc4983a",
+   "bytes": 1568,
+   "mtime": "2026-09-26T00:46:30",
+   "summary": "Scratch (2026-09-26): the ET-R07 dissected-range COMBING tests on a window (untracked; evidence for the fix).",
+   "role": "scratch test / probe (evidence; not a producer)"
+  },
+  "scratch_2026-09-26/r07_tests2.sh": {
+   "sha256": "b33df44d3c89789ad21554f711337d8ff3c8118547848faf724cf9d76d8e7be5",
+   "bytes": 1796,
+   "mtime": "2026-09-26T00:51:48",
+   "summary": "Scratch (2026-09-26): ET-R07 combing tests, second set (untracked; evidence for the fix).",
+   "role": "scratch test / probe (evidence; not a producer)"
+  },
+  "scratch_2026-09-26/r07_tests3.sh": {
+   "sha256": "5ee469e598d10c00114c38d5c1416c16bc49abcfb7d721afd377143cea529434",
+   "bytes": 2044,
+   "mtime": "2026-09-26T00:53:45",
+   "summary": "Scratch (2026-09-26): ET-R07 combing tests, third set -- WITHOUT the v12 family roughness (no uplift variation):",
+   "role": "scratch test / probe (evidence; not a producer)"
+  },
+  "scratch_2026-09-26/r07_tests4.sh": {
+   "sha256": "abb9f41b52229edf0bb7bbe2e78698969b5660370c00489a4a379dc6ba003783",
+   "bytes": 939,
+   "mtime": "2026-09-26T01:04:52",
+   "summary": "Scratch (2026-09-26): ET-R07 test K = the v12 family roughness with NO uplift variation for family 3 (start relief only)",
+   "role": "scratch test / probe (evidence; not a producer)"
+  },
+  "scratch_2026-09-26/star_tests.sh": {
+   "sha256": "a42bc6f5ff9e0f12af6516c889b79fce388599b3b81c931bea6d5b20a2813991",
+   "bytes": 3222,
+   "mtime": "2026-09-26T03:26:17",
+   "summary": "Scratch (2026-09-26): D22 starburst tests on window 5090/3770/340x360 (driver v13, the ET v3 field = Stage C v13):",
+   "role": "scratch test / probe (evidence; not a producer)"
+  },
+  "scratch_2026-09-26/texture_coherence_probe.py": {
+   "sha256": "8122a35287990561f4b48c53146aff94540dd82a44127abdb5968f0259637915",
+   "bytes": 5323,
+   "mtime": "2026-09-26T00:45:51",
+   "summary": "Scratch probe (2026-09-26): the PARALLEL-SCRATCH index of built mountain terrain against the ETOPO anchors.",
+   "role": "scratch test / probe (evidence; not a producer)"
+  },
+  "scratch_2026-09-26/v13_window_tests.sh": {
+   "sha256": "a3e9da5885ab7ae9b3cbd9251c3c0bb290151b3be3180e7fd5e41f556f28b429",
+   "bytes": 1277,
+   "mtime": "2026-09-26T01:29:35",
+   "summary": "Scratch (2026-09-26): driver v13 window validation -- the R07 window with family roughness v2 (expect ~ test I), and the",
+   "role": "scratch test / probe (evidence; not a producer)"
+  },
+  "scratch_2026-09-26/v15_tests.sh": {
+   "sha256": "94376a92379277c1a585253ed7365483ffef2904dc35a9b40849f1d8150c05ed",
+   "bytes": 1586,
+   "mtime": "2026-09-26T03:03:33",
+   "summary": "Scratch (2026-09-26): Stage C v15 on ET (canyon apron 0.3, enclosed margin valleys up to 5,000 km2), then driver v13 on",
+   "role": "scratch test / probe (evidence; not a producer)"
+  },
+  "scratch_2026-09-26/v3_summary.py": {
+   "sha256": "5b10d91c46c85967856654b4a422cfb9a7da20ddd31c1c0c39be0d289d58f25b",
+   "bytes": 3789,
+   "mtime": "2026-09-26T01:58:01",
+   "summary": "Scratch (2026-09-26): one-page numbers for a candidate set (dossier 13.3): the stage reports, the gates, and the texture",
+   "role": "scratch test / probe (evidence; not a producer)"
+  },
+  "write_range_atlas_doc_v1.py": {
+   "sha256": "80c5383b75562561425f2778b518764d9e3e2ac83c4985586c08ae63359ce1a3",
+   "bytes": 8912,
+   "mtime": "2026-09-24T21:14:57",
+   "summary": "Record writer (S12): CEAROI_S12_RANGE_ATLAS_2026-09-24.md + ADQ-91..93, from the range-type proposal json.",
+   "role": "diagnostic / probe (read-only analysis)"
+  },
+  "archive_scratchpad_v2.py": {
+   "sha256": "e91b0a7b77cf19b686c451552ecd7a7d9f1de7f7a7c55638f5ec2f481fa784d2",
+   "bytes": 2869,
+   "mtime": "2026-09-26T09:29:19",
+   "summary": "archive_scratchpad_v2.py -- v1 + the manifest covers the SUBFOLDERS (blocks/, scratch_*/) and the copy is optional.",
+   "role": "diagnostic / probe (read-only analysis)"
+  },
+  "scratch_2026-09-26/archive_catalogue_20260926_v2.json": {
+   "sha256": "aa37a6b729d1f6c4f3b06e3c149e1260f2edf388d7af7fb98a97ebb0bc06d445",
+   "bytes": 15031,
+   "mtime": "2026-09-26T09:21:01",
+   "summary": "{",
+   "role": "diagnostic / probe (read-only analysis)"
+  },
+  "scratch_2026-09-26/hill_cap_check.py": {
+   "sha256": "92d41e080e8050a85175b1c37c90ae1d013313c8800759a55bfdd744b4a88953",
+   "bytes": 4921,
+   "mtime": "2026-09-26T09:24:34",
+   "summary": "Scratch (2026-09-26, handoff check): hill cells HELD FLAT on their R19 cap in the candidates.",
+   "role": "diagnostic / probe (read-only analysis)"
+  },
+  "scratch_2026-09-26/make_archive_catalogue_v2.py": {
+   "sha256": "042afa8038abf7ced0645d4c86f2e6a6a54f71d6c8d98ec5f219b1629fa7f5e6",
+   "bytes": 8523,
+   "mtime": "2026-09-26T09:21:01",
+   "summary": "Scratch (2026-09-26, handoff): archive_catalogue_20260926.json -> _v2.json.",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "make_mountain_lem_v16.py": {
+   "sha256": "fd8b44c7a3659ca530516143b170c5d78ba72d7899fbe9647cec55e13effbe31",
+   "bytes": 8984,
+   "mtime": "2026-09-26T12:14:32",
+   "summary": "Patcher (S12, D27, 2026-09-26): l3_mountain_lem_v14 -> v16 (v15, the unused \"start above target\" rule, is skipped).",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "make_mountain_lem_v17.py": {
+   "sha256": "f1a2dba97b5b392019a6abef91b5d97c55920f1950c1e46a4a587cf5a7a33cec",
+   "bytes": 5328,
+   "mtime": "2026-09-26T12:30:25",
+   "summary": "Patcher (S12, D27 second step, 2026-09-26): l3_mountain_lem_v16 -> v17.",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "make_mountain_lem_v18.py": {
+   "sha256": "c04414afef18fbbf7431848c0f409ea5a02eb289a785a7a362313a36b48eb35e",
+   "bytes": 7678,
+   "mtime": "2026-09-26T12:33:19",
+   "summary": "Patcher (S12, D27 third step, 2026-09-26): l3_mountain_lem_v16 -> v18 (v17 is NOT carried: tested and rejected).",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "scratch_2026-09-26/archive_catalogue_20260926_day.json": {
+   "sha256": "b0ee61c9d45ef66bbcc52aef7ed332450ad882f1131bc5048e98b18f46765733",
+   "bytes": 2398,
+   "mtime": "2026-09-26T12:37:50",
+   "summary": "{",
+   "role": "diagnostic / probe (read-only analysis)"
+  },
+  "scratch_2026-09-26/d27_window_measure.py": {
+   "sha256": "b7e820eefacf3b8a7475183ce7b67bbabdffabffd346be00b604dea295a65b68",
+   "bytes": 5893,
+   "mtime": "2026-09-26T12:29:44",
+   "summary": "Scratch (2026-09-26, D27): measure the three window runs of d27_window_tests.sh and render the v14 / v16-on pair.",
+   "role": "diagnostic / probe (read-only analysis)"
+  },
+  "scratch_2026-09-26/d27_window_tests.sh": {
+   "sha256": "2bad7803b1eb58eaee09d06c996ebce188c994534a2270a2422077077790c713",
+   "bytes": 1708,
+   "mtime": "2026-09-26T12:18:11",
+   "summary": "D27 window tests (2026-09-26, scratch EVIDENCE, untracked): the largest ET v4 plateau-hill patch held on the R19 cap",
+   "role": "diagnostic / probe (read-only analysis)"
+  },
+  "scratch_2026-09-26/d27_window_zoom.py": {
+   "sha256": "efecba2773f6494d4825aa8ae7ab8512e4686a53316bfd055e723f16366e93fd",
+   "bytes": 4968,
+   "mtime": "2026-09-26T12:29:44",
+   "summary": "Scratch (2026-09-26, D27): a 0.25 km/px zoom of the two plateau-hill patches in the D27 window, v14 beside v16 on,",
+   "role": "diagnostic / probe (read-only analysis)"
+  },
+  "make_mountain_lem_v19.py": {
+   "sha256": "68fdbdb93cc0eb03dcd20361b691a54d3369fd173534f5f79be35ead493f7111",
+   "bytes": 67432,
+   "mtime": "2026-09-26T15:00:59",
+   "summary": "Patcher (S12, ADQ-112 / ADQ-113, 2026-09-26): l3_mountain_lem_v18 -> v19. Written by a parallel Opus agent (agent_A);",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "make_uplift_field_v16.py": {
+   "sha256": "2d1ccc4271815dba3360fdaca4f1759618c4da097c4990f8fa35df66e1f1dcb6",
+   "bytes": 15776,
+   "mtime": "2026-09-26T14:01:41",
+   "summary": "Patcher (S12, R100-2 / R101-1, 2026-09-26): l3_uplift_field_v15 -> v16.",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "scratch_2026-09-26/hill_cap_check_v2.py": {
+   "sha256": "2c7b84a4b201215920c331b366bdf5d8806e7194fce14f7dd1d346e0499f9cd1",
+   "bytes": 6664,
+   "mtime": "2026-09-26T13:25:19",
+   "summary": "hill_cap_check_v2.py (2026-09-26, day session): the D27 measure as a small tracked producer with arguments.",
+   "role": "diagnostic / probe (read-only analysis)"
+  },
+  "scratch_2026-09-26/hill_cap_check_v3.py": {
+   "sha256": "e0a4bf8fb830b720f9e60983c7949a993fab014749f81e3c47800efbe49b65d6",
+   "bytes": 6921,
+   "mtime": "2026-09-26T13:43:50",
+   "summary": "hill_cap_check_v3.py (2026-09-26): the D27 measure corrected for the v18 driver.",
+   "role": "diagnostic / probe (read-only analysis)"
+  },
+  "scratch_2026-09-26/island_notes_20260926_v1.json": {
+   "sha256": "d0ab9b57c9e83bd3a1f9c023e2a9d14302c13ec281842a2d4fda426438829604",
+   "bytes": 358,
+   "mtime": "2026-09-26T13:45:15",
+   "summary": "{",
+   "role": "diagnostic / probe (read-only analysis)"
+  },
+  "scratch_2026-09-26/island_overrides_20260926_v1.json": {
+   "sha256": "e34e5a70ef45611045256290c50ab01e79684091ff9e877567d1cf900cf16ba2",
+   "bytes": 555,
+   "mtime": "2026-09-26T13:45:15",
+   "summary": "{",
+   "role": "diagnostic / probe (read-only analysis)"
+  },
+  "scratch_2026-09-26/archive_catalogue_20260926_day2.json": {
+   "sha256": "71ba667361e7aff173436bbbc842d4fc0b67806999269330898296a87da52222",
+   "bytes": 3799,
+   "mtime": "2026-09-26T15:20:49",
+   "summary": "{",
+   "role": "diagnostic / probe (read-only analysis)"
+  },
+  "make_mountain_lem_v20.py": {
+   "sha256": "040d97e46c89961acd15bc43d32a7494c0a0cc14f5a392a19034f950687a2b74",
+   "bytes": 19077,
+   "mtime": "2026-09-26T16:19:12",
+   "summary": "Patcher (S12, R102-6, 2026-09-26): l3_mountain_lem_v19 -> v20. Written by a parallel Opus agent (agent_A); the",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "make_uplift_field_v17.py": {
+   "sha256": "19fe158626e38dd9a2fa608bb6ec6283e8df0b46b80f532d76380f2027094d8a",
+   "bytes": 2015,
+   "mtime": "2026-09-26T16:21:40",
+   "summary": "Patcher (S12, R102 follow-up, 2026-09-26): l3_uplift_field_v16 -> v17.",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "scratch_2026-09-26/make_rough_region_bindings_producer_v1.py": {
+   "sha256": "0b03933b7482694cea3966cadbd92f3d23981e297569937ac356580e66524349",
+   "bytes": 3596,
+   "mtime": "2026-09-26T16:38:40",
+   "summary": "Patcher (2026-09-26): agent C's scratch build_bindings_all.py -> scripts/c1_rough_region_bindings_v1.py, the tracked",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "make_fjord_regions_v2.py": {
+   "sha256": "49323eacc286c7a8d9d72b4e1ac7efd29e468ae59fa5e846347b6909dacbd8d9",
+   "bytes": 8825,
+   "mtime": "2026-09-26T17:03:04",
+   "summary": "Patcher (S12, R103-1, 2026-09-26): c1_fjord_regions_v1 -> v2.",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "make_fjord_regions_v3.py": {
+   "sha256": "2addb1b68e9f0a83917940957fd0b8ed0e39d97ea6f4ab3a2a96d8858f9bd72c",
+   "bytes": 6668,
+   "mtime": "2026-09-26T17:28:54",
+   "summary": "Patcher (S12, R103-1 implementation, 2026-09-26): c1_fjord_regions_v2 -> v3.",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "make_mountain_lem_v21.py": {
+   "sha256": "546cb8232a76c20f67c6300e942afe3082e58e33dda0f29f6b2fd417722d3e59",
+   "bytes": 18952,
+   "mtime": "2026-09-26T19:22:07",
+   "summary": "Patcher (S12, D28, 2026-09-26): l3_mountain_lem_v20 -> v21. Written by a parallel Opus agent (agent_B2); the integrator",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "make_mountain_lem_v22.py": {
+   "sha256": "1801a09fb3caa65b9c4a06473ddb08cd42510d94f4df92f35ddc0e83f779928e",
+   "bytes": 31901,
+   "mtime": "2026-09-26T19:26:23",
+   "summary": "Patcher (S12, the v6 ET full-sheet lone defects, 2026-09-26): l3_mountain_lem_v21 (or v20) -> v22. Written by a",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "make_mountain_lem_v23.py": {
+   "sha256": "9c287983b51b9acb987d14ed793349310719595bd60492f70d454d878d004cef",
+   "bytes": 5188,
+   "mtime": "2026-09-26T19:58:40",
+   "summary": "make_mountain_lem_v23.py -- driver v23 = v22 + F46: a PLATEAU lone that is LOWERED to its target takes a multiplicative",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "make_rough_region_bindings_v2.py": {
+   "sha256": "ff104bb1363508a07fa6d32e1d78e27c9e30a6b1ac130e695d4f84687e7ccc97",
+   "bytes": 5798,
+   "mtime": "2026-09-26T17:01:55",
+   "summary": "Patcher (S12, R103-2, 2026-09-26): c1_rough_region_bindings_v1 -> v2.",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "scratch_2026-09-26/archive_catalogue_20260926_day3.json": {
+   "sha256": "7d0e5bf814d74af7075080daa248a3d48dcb386c47718e51bc5a9a56b1f7dfb2",
+   "bytes": 2132,
+   "mtime": "2026-09-26T16:44:16",
+   "summary": "{",
+   "role": "diagnostic / probe (read-only analysis)"
+  },
+  "scratch_2026-09-26/archive_catalogue_20260926_day4.json": {
+   "sha256": "80b27f94026e3e3f087500d1cc9d5d01680812843bd5b0dba81682c7af2e6f3b",
+   "bytes": 3643,
+   "mtime": "2026-09-26T20:00:34",
+   "summary": "{",
+   "role": "diagnostic / probe (read-only analysis)"
+  },
+  "scratch_2026-09-26/archive_catalogue_20260926_day5.json": {
+   "sha256": "a99796cf12969049ea59fd42c861a6e904bf9407ba247039f37036606151fdf4",
+   "bytes": 661,
+   "mtime": "2026-09-26T20:03:25",
+   "summary": "{",
+   "role": "diagnostic / probe (read-only analysis)"
+  },
+  "make_mountain_lem_v24.py": {
+   "sha256": "48e29e533514f08c3dc69add7fe56f5694db5b258574544f3cbe42413aa16ed2",
+   "bytes": 10959,
+   "mtime": "2026-09-27T00:29:45",
+   "summary": "make_mountain_lem_v24.py -- driver v24 = v23 + --pass-ramp: THE GRADED APPROACH of a shaped pass whose route proof fails",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "scratch_2026-09-26/archive_catalogue_20260927_day6.json": {
+   "sha256": "a5f183fd8b8102b50a9204a550f524ef3cbafeba65e23b5e020ab7faa20cd5bc",
+   "bytes": 1596,
+   "mtime": "2026-09-27T00:54:23",
+   "summary": "{",
+   "role": "diagnostic / probe (read-only analysis)"
+  },
+  "make_mountain_lem_v25.py": {
+   "sha256": "2a24d2bd168aa61577bc8bf512708ee9ac2a2a954bdc2c07125882431db58449",
+   "bytes": 21971,
+   "mtime": "2026-09-27T08:49:01",
+   "summary": "make_mountain_lem_v25.py -- driver v25 = v24 + --region-kinds <bindings json>: THE TRANSIENT UPLANDS' DISSECTION PER",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "make_mountain_lem_v26.py": {
+   "sha256": "3a5c2194beb7c5f10c576b0a7350e3172564c43034fdef6c83b834b3c75270ae",
+   "bytes": 11504,
+   "mtime": "2026-09-27T10:03:25",
+   "summary": "make_mountain_lem_v26.py -- driver v26 = v25 + (--region-kinds) THE LONES ON A REGION KEEP v24's TYPE CLOCK AND START",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "make_uplift_field_v18.py": {
+   "sha256": "2a9c912fecce17faa9a16c9ae92010d5660c56631e2bc6ddeb4a357b15933752",
+   "bytes": 35841,
+   "mtime": "2026-09-27T10:20:25",
+   "summary": "Patcher (S12, R100-3 / R101-3, ADQ-111 a, 2026-09-27): l3_uplift_field_v17 -> v18. Written by a parallel Opus agent",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "make_mountain_lem_v27.py": {
+   "sha256": "7f20c6d02573ebdad56cd3ecff175b898a876fdebfb4f3a0721bf8e64b2cfeb2",
+   "bytes": 9955,
+   "mtime": "2026-09-27T10:37:05",
+   "summary": "make_mountain_lem_v27.py -- driver v27 = v26 + (--upland-peak-fit) THE ISLAND PEAK FIT: the type-3 groups' knee cap lifted",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "make_uplift_field_v19.py": {
+   "sha256": "66b52ee7aa8941faae7e247f90317775d9da2b5ff2ff4aaa040d5244ab2e6023",
+   "bytes": 8834,
+   "mtime": "2026-09-27T11:00:54",
+   "summary": "Patcher (S12, R100-2 / R100-3, 2026-09-27): l3_uplift_field_v18 -> v19. Written by a parallel Opus agent (agent_F); the",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "make_uplift_field_v20.py": {
+   "sha256": "c99d2f8578d7932b5a56123bc18c60681a0d9bc71114163c26b33f7eb5df2373",
+   "bytes": 15726,
+   "mtime": "2026-09-27T11:58:55",
+   "summary": "Patcher (S12, the author 2026-09-27, 2026-09-27): l3_uplift_field_v19 -> v20. Written by a parallel Opus agent (agent_F);",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "make_mountain_lem_v28.py": {
+   "sha256": "3b595f89c85dbe5d1d4e30ae7a4911f1fa534bc73175db19cfee6b78a1354204",
+   "bytes": 28519,
+   "mtime": "2026-09-27T22:01:50",
+   "summary": "make_mountain_lem_v28.py -- driver v28 = v27 + --fjord-detail (R104-8): MULTIPLE LEVELS OF DETAIL in the R94 fjord upland",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "scratch_2026-09-26/archive_catalogue_20260927_day7.json": {
+   "sha256": "51fd42d1b0d747bd9bf41620bd6dc034ee5ccd49aa5223851142a3510ae6f54b",
+   "bytes": 2489,
+   "mtime": "2026-09-27T12:05:46",
+   "summary": "{",
+   "role": "diagnostic / probe (read-only analysis)"
+  },
+  "scratch_2026-09-26/archive_catalogue_20260927_day8.json": {
+   "sha256": "88b84d878b63637391ff6e59ac2e72c756a2bd1e269949a7690427f55f2d2273",
+   "bytes": 1099,
+   "mtime": "2026-09-27T21:05:23",
+   "summary": "{",
+   "role": "diagnostic / probe (read-only analysis)"
+  },
+  "make_mountain_lem_v29.py": {
+   "sha256": "0f11313d99ba8867ccf9f865781486279dcb159edc2fdd9e1bdc3faf897e8881",
+   "bytes": 9700,
+   "mtime": "2026-09-27T22:34:19",
+   "summary": "make_mountain_lem_v29.py -- driver v29 = v28 + the fjord DISSECTION TIME carried inside the fjord-detail set (t=NN in",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  },
+  "scratch_2026-09-26/archive_catalogue_20260927_day9.json": {
+   "sha256": "1e5f1361f8fa5a1464aebe18d052f2b3db7234b429e50e02500754b1f100a8c2",
+   "bytes": 1108,
+   "mtime": "2026-09-27T22:40:56",
+   "summary": "{",
+   "role": "diagnostic / probe (read-only analysis)"
+  },
+  "make_mountain_lem_v30.py": {
+   "sha256": "a5e3e438918620847d0e514b7f97abb298f2c40822ef4feb66b7ca56983ea518",
+   "bytes": 14062,
+   "mtime": "2026-09-28T01:56:43",
+   "summary": "make_mountain_lem_v30.py -- driver v30 = v29 + THE LOW-HEADROOM FALLBACK of the type-2 group fit (no flag: a type-2 group",
+   "role": "patcher (builds or edits a producer script by exact-match replacement)"
+  }
+ },
+ "updated": "2026-09-28T02:06:49",
+ "authority": "R73-1; author 2026-09-23 'Preserve every generation, its exact source and its reasoning'"
+}

@@ -1,0 +1,239 @@
+{
+ "schema": "cearoi_s13_window_manifest_v1",
+ "written": "2026-10-03 17:43",
+ "note": "Every experiment window is bound to a sheet, a generation + sha256, native cell coordinates (y0, x0, h, w), a scored CORE and the CONTEXT that contains its catchments to the sea or to a declared boundary. Coordinates are native sheet cells (row, col). The ET step is ~1.17 km in the district and ~1.8-1.9 km in the interior. v41 forces a window's perimeter to outlets, so the context must close the core's drainage physically.",
+ "generations": {
+  "et_baseline_final": {
+   "path": "rf1/drainage_integrity_20261001_c2_ela_tarem/ela_tarem_elev_integrity.npy",
+   "sha256": "62ed9e8d9ed6714606fb8886466c87e2b43c8122e87eeb788c547ef35ecd32f1"
+  },
+  "et_baseline_lem_raw": {
+   "path": "rf1/mountain_lem_20260929_r1_ela_tarem/ela_tarem_lem_raw.npy",
+   "sha256": "68af1759234fb5285a0ef4b27d628179e80b43bb00cf89b5b3bba71218c9ecfd"
+  },
+  "et_baseline_lem_fit": {
+   "path": "rf1/mountain_lem_20260929_r1_ela_tarem/ela_tarem_lem.npy",
+   "sha256": "ac3ed716b5b711e4cce2c3bb85bf9a183641f198bf6d6a6cd62ba09b3a0148cb"
+  },
+  "et_baseline_field": {
+   "path": "rf1/uplift_field_20260927_v2_ela_tarem/ela_tarem_uplift_field.npz",
+   "sha256": "8f7d22cc5a2e7069b283a5f5d7eff24f0f6ac62e7fbbede71b4f253b7d55dcd5"
+  },
+  "et_m1_field": {
+   "path": "rf1/uplift_field_20261003_m1_ela_tarem/ela_tarem_uplift_field.npz",
+   "sha256": "dbc4ebc59b9de543d991180b4a72f23b870253b311486bc13820d9b33f9f9dfb"
+  },
+  "et_m1_fjord_regions": {
+   "path": "rf1/fjord_regions_20261003_m1_ela_tarem/ela_tarem_fjord_regions.npz",
+   "sha256": "e22a58a698513c047464d669ca1bd21e42f5a122ad24ce61884061c8ed59f0ff"
+  },
+  "et_m2_final": {
+   "path": "rf1/drainage_integrity_20261003_m2_ela_tarem/ela_tarem_elev_integrity.npy",
+   "sha256": "541485f003084098a4f0da0707ec36ccde0e6d8926971d19e9805deaab73ad3d"
+  },
+  "et_partition": {
+   "path": "rf1/partition_20260925_v17e_ela_tarem/ela_tarem_partition.npz",
+   "sha256": "53d2ec5e5b232b0ece95cf03bd8042dd5de68247fb5a0270d181bc08bed9cbbc"
+  },
+  "fjord_districts": {
+   "path": "rf1/fjord_districts_20261002_v1/fjord_districts.npz",
+   "sha256": "8e5e2e3a5721a8027445e8001c1f74bd37f4af9b7bf14a46a55d5e0e7da91736"
+  },
+  "lp_baseline_final": {
+   "path": "rf1/drainage_integrity_20261001_c2_lp/lp_elev_integrity.npy",
+   "sha256": "c2fb88466761896e7c521686e598a067d47c51e1b28c5f2b313685e60b6eb8e3"
+  },
+  "kethara_baseline_final": {
+   "path": "rf1/drainage_integrity_20261001_r2_kethara/kethara_elev_integrity.npy",
+   "sha256": "7fda730c50e2f7dd92e11c0d2056419b19a8e743b65cfd44d7faa27fc5ec7f8e"
+  },
+  "kal_torith_baseline_final": {
+   "path": "rf1/drainage_integrity_20261001_c2_kal_torith/kal_torith_elev_integrity.npy",
+   "sha256": "5537e2852a6df96770bbcfe9c97758bcfee5b5c80b59523a0c6a1de363fe75c8"
+  },
+  "norway_window": {
+   "path": "rf1/etopo2022_windows_20260924_v1/norway_fjords.npz",
+   "sha256": "65f16461dd830804e59f6c8677749c40fd51ad4be729022daaad20522a9fb3d2"
+  }
+ },
+ "windows": {
+  "ET_district_comb": {
+   "sheet": "ela_tarem",
+   "purpose": "E0 scaffold survival (proof 1); E2a; the audit's fjord figure",
+   "centre_yx": [
+    7386,
+    3891
+   ],
+   "core": {
+    "y0": 7186,
+    "x0": 3691,
+    "h": 400,
+    "w": 400
+   },
+   "context": {
+    "y0": 6556,
+    "x0": 2365,
+    "h": 1297,
+    "w": 1968,
+    "note": "the whole ELA_TAREM-FD-1 district bbox; the sea is inside"
+   },
+   "surfaces": [
+    "et_m1_field",
+    "et_m1_fjord_regions",
+    "et_baseline_final",
+    "et_m2_final"
+   ]
+  },
+  "ET_eastern_belt_F124": {
+   "sheet": "ela_tarem",
+   "purpose": "F124's band-test site: the ET pilot field m1, eastern belt (NOT LP); E3 allowance",
+   "centre_yx": [
+    4142,
+    4059
+   ],
+   "core": {
+    "y0": 3982,
+    "x0": 3899,
+    "h": 320,
+    "w": 320
+   },
+   "context": {
+    "y0": 3700,
+    "x0": 3600,
+    "h": 900,
+    "w": 900,
+    "note": "PROPOSED starting extent; the builder enlarges it until the core's catchments close (plan r2 \u00a75.1, review P9)"
+   },
+   "surfaces": [
+    "et_m1_field",
+    "et_baseline_field",
+    "et_baseline_lem_raw",
+    "et_baseline_lem_fit"
+   ]
+  },
+  "ET_basin_2201_4241": {
+   "sheet": "ela_tarem",
+   "purpose": "E4 outlet design; the m2 1,598 m closed mountain basin (component 205); the audit's outlet figure",
+   "centre_yx": [
+    2201,
+    4241
+   ],
+   "core": {
+    "y0": 2001,
+    "x0": 4041,
+    "h": 400,
+    "w": 400
+   },
+   "context": {
+    "y0": 1700,
+    "x0": 3700,
+    "h": 1000,
+    "w": 1100,
+    "note": "PROPOSED starting extent; the builder enlarges it until the core's catchments close (plan r2 \u00a75.1, review P9); must contain the receiving lowland and its route to the sea"
+   },
+   "surfaces": [
+    "et_baseline_final",
+    "et_m2_final"
+   ]
+  },
+  "ET_D41_basin_3567_3988": {
+   "sheet": "ela_tarem",
+   "purpose": "E4: the largest baseline closed mountain basin (component 1985; 32,373 km2, 801 m)",
+   "centre_yx": [
+    3567,
+    3988
+   ],
+   "core": {
+    "y0": 3317,
+    "x0": 3738,
+    "h": 500,
+    "w": 500
+   },
+   "context": {
+    "y0": 3000,
+    "x0": 3400,
+    "h": 1200,
+    "w": 1300,
+    "note": "PROPOSED starting extent; the builder enlarges it until the core's catchments close (plan r2 \u00a75.1, review P9)"
+   },
+   "surfaces": [
+    "et_baseline_final"
+   ]
+  },
+  "ET_canyon_1535_2326": {
+   "sheet": "ela_tarem",
+   "purpose": "family check: the canyon plateau must be unchanged by the medium update",
+   "centre_yx": [
+    1535,
+    2326
+   ],
+   "core": {
+    "y0": 1335,
+    "x0": 2126,
+    "h": 400,
+    "w": 400
+   },
+   "context": null,
+   "surfaces": [
+    "et_baseline_final",
+    "et_m2_final"
+   ]
+  },
+  "KETHARA_fjord_holdout": {
+   "sheet": "kethara",
+   "purpose": "E5 same-family unseen holdout (the S12_medium_diagnostics plate window)",
+   "core": {
+    "y0": 882,
+    "x0": 4206,
+    "h": 206,
+    "w": 341
+   },
+   "context": {
+    "note": "PROPOSED: the KETHARA-FD-1 district bbox around it; bind after reading the district mask"
+   },
+   "surfaces": [
+    "kethara_baseline_final",
+    "fjord_districts"
+   ]
+  },
+  "KT_fjord_comb": {
+   "sheet": "kal_torith",
+   "purpose": "E5 small-cell case (0.71 km); Worker B's cause-ladder site",
+   "core": {
+    "y0": 1873,
+    "x0": 561,
+    "h": 171,
+    "w": 286
+   },
+   "context": {
+    "note": "PROPOSED: enlarge to the strip's catchments"
+   },
+   "surfaces": [
+    "kal_torith_baseline_final"
+   ]
+  },
+  "LP_high_range": {
+   "sheet": "lp",
+   "purpose": "family check (himalayan); the S12_medium_diagnostics plate window; NOT the F124 site",
+   "core": {
+    "y0": 4201,
+    "x0": 3393,
+    "h": 116,
+    "w": 134
+   },
+   "context": {
+    "note": "PROPOSED"
+   },
+   "surfaces": [
+    "lp_baseline_final"
+   ]
+  },
+  "EARTH_norway_fjords": {
+   "sheet": "earth",
+   "purpose": "reference: ETOPO 2022 30 arc-second surface, 59.5-64.0N 4.5-10.5E",
+   "surfaces": [
+    "norway_window"
+   ]
+  }
+ }
+}

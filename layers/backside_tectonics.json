@@ -1,0 +1,478 @@
+{
+  "_note": "Cearoi BACK-SHEET tectonics, Layer 2b. Coordinates [longitude, latitude] degrees. Back sheet spans 154.29-360.0 lon, +/-51.43 lat. 1 cell = 206.8 mi.",
+  "_status": "rev2 - all trench/ridge vertices validated in water; placeholder names",
+  "_known_issues": [
+    "Names are placeholders (West/Central/East) pending the lore archive.",
+    "Sunder Arc islands are NEW - they must be added to the Inkarnate base map to match."
+  ],
+  "coastline_tests": {
+    "west_vs_central": {
+      "r": -0.2,
+      "gap_sd_deg": 10.75,
+      "verdict": "not conjugate"
+    },
+    "central_vs_east": {
+      "r": 0.38,
+      "gap_sd_deg": 14.27,
+      "verdict": "not conjugate"
+    },
+    "wrap_join_back_east_vs_front_west": {
+      "r": -0.4,
+      "gap_sd_deg": 8.66,
+      "verdict": "not conjugate",
+      "sea_gap_deg": {
+        "min": 4.4,
+        "mean": 15.9,
+        "max": 40.0
+      },
+      "note": "narrows to 809 mi at 19.5S (crossable) and widens to 4284 mi at 24.7N (impassable pre-modern)"
+    }
+  },
+  "ocean_basins": {
+    "Ostral": [
+      152,
+      172
+    ],
+    "Sunder": [
+      228,
+      256
+    ],
+    "narrow_sea": [
+      314,
+      328
+    ],
+    "wrap_sea": [
+      358,
+      8
+    ]
+  },
+  "continents": {
+    "West_back": [
+      172,
+      228
+    ],
+    "Central_back": [
+      252,
+      316
+    ],
+    "East_back": [
+      328,
+      360
+    ]
+  },
+  "boundaries": [
+    {
+      "name": "Ostral Ridge",
+      "type": "spreading",
+      "pts": [
+        [
+          163,
+          40
+        ],
+        [
+          165,
+          22
+        ],
+        [
+          162,
+          4
+        ],
+        [
+          166,
+          -14
+        ],
+        [
+          163,
+          -32
+        ]
+      ]
+    },
+    {
+      "name": "West Trench",
+      "type": "subduction_east",
+      "pts": [
+        [
+          168,
+          34
+        ],
+        [
+          169,
+          24
+        ],
+        [
+          170,
+          14
+        ],
+        [
+          171,
+          4
+        ],
+        [
+          170,
+          -6
+        ],
+        [
+          168,
+          -13
+        ]
+      ]
+    },
+    {
+      "name": "Sunder Ridge",
+      "type": "spreading",
+      "pts": [
+        [
+          237,
+          32
+        ],
+        [
+          239,
+          18
+        ],
+        [
+          236,
+          2
+        ],
+        [
+          239,
+          -14
+        ],
+        [
+          234,
+          -22
+        ]
+      ],
+      "note": "southern end surfaces as the SW island cluster"
+    },
+    {
+      "name": "Central Trench",
+      "type": "subduction_east",
+      "validated": "14/14 vertices in water",
+      "pts": [
+        [
+          260.6,
+          32
+        ],
+        [
+          254.5,
+          28
+        ],
+        [
+          256.3,
+          24
+        ],
+        [
+          253.2,
+          20
+        ],
+        [
+          249.0,
+          16
+        ],
+        [
+          245.3,
+          12
+        ],
+        [
+          244.0,
+          8
+        ],
+        [
+          247.1,
+          4
+        ],
+        [
+          244.0,
+          0
+        ],
+        [
+          246.4,
+          -4
+        ],
+        [
+          256.7,
+          -8
+        ],
+        [
+          265.4,
+          -12
+        ],
+        [
+          266.0,
+          -16
+        ],
+        [
+          271.4,
+          -20
+        ]
+      ]
+    },
+    {
+      "name": "Narrow Transform",
+      "type": "transform",
+      "pts": [
+        [
+          320,
+          26
+        ],
+        [
+          321,
+          12
+        ],
+        [
+          319,
+          -2
+        ],
+        [
+          322,
+          -16
+        ]
+      ]
+    },
+    {
+      "name": "East Trench",
+      "type": "subduction_west",
+      "pts": [
+        [
+          359,
+          30
+        ],
+        [
+          1,
+          21
+        ],
+        [
+          2,
+          12
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          2,
+          -8
+        ],
+        [
+          0,
+          -17
+        ],
+        [
+          358,
+          -24
+        ]
+      ]
+    }
+  ],
+  "derived_orogens": [
+    {
+      "name": "Vharkan Cordillera",
+      "halfwidth_deg": 3.0,
+      "pts": [
+        [
+          176,
+          32
+        ],
+        [
+          177,
+          24
+        ],
+        [
+          179,
+          15
+        ],
+        [
+          180,
+          6
+        ],
+        [
+          179,
+          -2
+        ],
+        [
+          177,
+          -9
+        ]
+      ]
+    },
+    {
+      "name": "Thenraki Cordillera",
+      "halfwidth_deg": 3.2,
+      "pts": [
+        [
+          258,
+          30
+        ],
+        [
+          260,
+          22
+        ],
+        [
+          264,
+          14
+        ],
+        [
+          269,
+          6
+        ],
+        [
+          274,
+          -2
+        ],
+        [
+          279,
+          -9
+        ],
+        [
+          284,
+          -17
+        ]
+      ]
+    },
+    {
+      "name": "Northern Suture",
+      "halfwidth_deg": 2.6,
+      "pts": [
+        [
+          266,
+          29
+        ],
+        [
+          272,
+          25
+        ],
+        [
+          278,
+          20
+        ],
+        [
+          283,
+          14
+        ],
+        [
+          287,
+          7
+        ]
+      ]
+    },
+    {
+      "name": "Anari Cordillera",
+      "halfwidth_deg": 2.8,
+      "pts": [
+        [
+          352,
+          28
+        ],
+        [
+          354,
+          20
+        ],
+        [
+          356,
+          12
+        ],
+        [
+          357,
+          3
+        ],
+        [
+          356,
+          -6
+        ],
+        [
+          354,
+          -14
+        ],
+        [
+          351,
+          -22
+        ]
+      ]
+    },
+    {
+      "name": "Sunder Arc",
+      "halfwidth_deg": 1.4,
+      "pts": [
+        [
+          240,
+          18
+        ],
+        [
+          242,
+          10
+        ],
+        [
+          241,
+          2
+        ],
+        [
+          243,
+          -6
+        ]
+      ],
+      "_note": "no land present"
+    }
+  ],
+  "orogen_coverage": "13.4% of back-side land",
+  "sunder_arc_islands": {
+    "_model": "hotspot sitting on the spreading ridge (Iceland model) - active centre, older islands carried away on both flanks",
+    "_action_required": "ADD THESE TO THE INKARNATE BASE MAP",
+    "islands": [
+      {
+        "lon": 237.0,
+        "lat": -6.0,
+        "radius_deg": 2.3,
+        "age": "active"
+      },
+      {
+        "lon": 233.6,
+        "lat": -4.2,
+        "radius_deg": 1.55,
+        "age": "old"
+      },
+      {
+        "lon": 230.6,
+        "lat": -2.6,
+        "radius_deg": 1.05,
+        "age": "old"
+      },
+      {
+        "lon": 228.2,
+        "lat": -1.2,
+        "radius_deg": 0.62,
+        "age": "atoll"
+      },
+      {
+        "lon": 240.4,
+        "lat": -7.6,
+        "radius_deg": 1.45,
+        "age": "old"
+      },
+      {
+        "lon": 243.0,
+        "lat": -9.0,
+        "radius_deg": 0.92,
+        "age": "atoll"
+      },
+      {
+        "lon": 237.8,
+        "lat": 4.5,
+        "radius_deg": 1.15,
+        "age": "ridge-axis"
+      },
+      {
+        "lon": 236.6,
+        "lat": -17.5,
+        "radius_deg": 0.95,
+        "age": "ridge-axis"
+      }
+    ]
+  },
+  "plates": [
+    "West (cont.)",
+    "Central (cont.)",
+    "East (cont.)",
+    "Ostral (ocean)",
+    "Sunder (small ocean plate, being consumed)"
+  ]
+}

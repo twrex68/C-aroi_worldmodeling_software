@@ -1,0 +1,903 @@
+{
+ "producer": "c1_stitch_rechecks_v2.py",
+ "date": "2026-10-02",
+ "manifest": "world_stitch_manifest_20261001_b1",
+ "stitch65": "world_stitch_20261001_b1_v2",
+ "master": "world_master_20261001_b1_v1",
+ "map32k": "world_raster_2km_20261001_b1_v1",
+ "ledger": "connectivity_ledger_20261001_b1_v2",
+ "partial_index": false,
+ "gate_semantics": "True pass / False fail / None not evaluable on a partial index",
+ "gates": {
+  "inputs_and_authority": true,
+  "grid_coverage_validity": false,
+  "area_and_identities": true,
+  "numerical_fidelity": true,
+  "polar_rules": true,
+  "seams_wrap_polar": true,
+  "hydrology_passages": true,
+  "tile_independence": null
+ },
+ "groups": {
+  "inputs_and_authority": {
+   "pass_": true,
+   "sources_reverified": 12,
+   "master_tiles": 1012,
+   "map_tiles": 128,
+   "bad": []
+  },
+  "grid_coverage_validity": {
+   "pass_": false,
+   "closure": [
+    5.960464477539063e-08,
+    5.960464477539063e-08
+   ],
+   "z_dry_nan_mismatch": [
+    0,
+    0
+   ],
+   "inf": [
+    0,
+    0
+   ],
+   "water_level_nan": [
+    78,
+    4
+   ]
+  },
+  "area_and_identities": {
+   "pass_": true,
+   "land_native_ongrid_km2": 398876679.3210143,
+   "land_master_km2": 398876676.14468247,
+   "land_map32k_km2": 398876676.144727,
+   "master_rel_vs_native": -7.96319254980915e-09,
+   "map_rel_vs_master": 1.1168843627729075e-13,
+   "total_land_Msqmi_master_plus_caps": 155.28686715068406,
+   "R108_2": 155.292,
+   "per_owner": {
+    "lp": {
+     "native_ongrid_km2": 96224451.01885563,
+     "master_km2": 96224450.79845132,
+     "map32k_km2": 96224450.7983329,
+     "master_rel": -2.290522882475443e-09
+    },
+    "maris": {
+     "native_ongrid_km2": 4352132.034159757,
+     "master_km2": 4352136.084713451,
+     "map32k_km2": 4352136.084714116,
+     "master_rel": 9.307056085816612e-07
+    },
+    "kal_torith": {
+     "native_ongrid_km2": 9172219.66214395,
+     "master_km2": 9172220.536405466,
+     "map32k_km2": 9172220.536395418,
+     "master_rel": 9.531624289849105e-08
+    },
+    "kethara": {
+     "native_ongrid_km2": 40019621.61468561,
+     "master_km2": 40019621.51923808,
+     "map32k_km2": 40019621.51922384,
+     "master_rel": -2.3850184049933887e-09
+    },
+    "sironia": {
+     "native_ongrid_km2": 5563044.610977994,
+     "master_km2": 5563042.66837626,
+     "map32k_km2": 5563042.66838069,
+     "master_rel": -3.491975832936589e-07
+    },
+    "kal_ushar": {
+     "native_ongrid_km2": 19321924.730816174,
+     "master_km2": 19321925.619345028,
+     "map32k_km2": 19321925.619331412,
+     "master_rel": 4.598552494350372e-08
+    },
+    "farhold_group": {
+     "native_ongrid_km2": 2429995.601560841,
+     "master_km2": 2430000.3765210346,
+     "map32k_km2": 2430000.3765169606,
+     "master_rel": 1.9650077518473807e-06
+    },
+    "karas_guran": {
+     "native_ongrid_km2": 57935354.49390435,
+     "master_km2": 57935354.79925817,
+     "map32k_km2": 57935354.79923078,
+     "master_rel": 5.270595515582954e-09
+    },
+    "ela_tarem": {
+     "native_ongrid_km2": 51141185.39492068,
+     "master_km2": 51141183.890449256,
+     "map32k_km2": 51141183.89044412,
+     "master_rel": -2.9418000591086013e-08
+    },
+    "alturasia": {
+     "native_ongrid_km2": 44685686.91884617,
+     "master_km2": 44685687.21982626,
+     "map32k_km2": 44685687.21980464,
+     "master_rel": 6.735492164011703e-09
+    },
+    "arisca_ulthwain": {
+     "native_ongrid_km2": 60157732.28229399,
+     "master_km2": 60157715.30347499,
+     "map32k_km2": 60157715.30350699,
+     "master_rel": -2.8223834835916506e-07
+    },
+    "polnaria": {
+     "native_ongrid_km2": 7873330.957849126,
+     "master_km2": 7873337.328605846,
+     "map32k_km2": 7873337.328608396,
+     "master_rel": 8.091564742684909e-07
+    }
+   },
+   "lakes_master_km2": {
+    "40002": 139.33876429788458,
+    "70006": 17806.258222620698,
+    "70003": 51345.43746993897,
+    "70004": 33354.19737822948,
+    "80001": 3983412.9552734746,
+    "90001": 126.60494378006562,
+    "90003": 62.901220174410675,
+    "90004": 58.121515835337576,
+    "90005": 35.84126410555656,
+    "90006": 27.33257996983013,
+    "40001": 177.2431350542636,
+    "80003": 165548.10884348996,
+    "80002": 162162.2797430001,
+    "90002": 79.84060879157329,
+    "40005": 82.08260826365103,
+    "40003": 208.5702860762686,
+    "40004": 192.49161872666204,
+    "70001": 82221.79894035825,
+    "50001": 350551.93427590246,
+    "50002": 2010.3809722378833,
+    "70005": 65088.06453446096,
+    "70002": 97986.6100835547,
+    "80004": 221683.1447624936,
+    "80005": 41833.68190418218,
+    "10005": 799.9174365864217,
+    "10004": 77611.02777090465,
+    "20004": 95685.97863084373,
+    "60001": 968478.6443595024,
+    "60002": 300656.8750078484,
+    "60003": 228140.25078805583,
+    "60005": 1444.059991776738,
+    "30002": 243.47796649718845,
+    "20005": 53882.020631027124,
+    "10001": 254438.50785672147,
+    "20001": 120766.92889461965,
+    "20002": 95960.27984004712,
+    "20003": 81448.77726529236,
+    "10003": 162739.48889586172,
+    "10002": 190042.2179865123,
+    "60004": 70760.82484064894,
+    "30001": 887974.9751488707
+   },
+   "native_land_overlap_km2": 0.0,
+   "native_overlap_pairs": [
+    {
+     "a": "alturasia",
+     "b": "polnaria",
+     "a_land_in_b_frame_km2": 2398800.4927268466,
+     "on_b_land_km2": 0.0
+    },
+    {
+     "a": "arisca_ulthwain",
+     "b": "lp",
+     "a_land_in_b_frame_km2": 11527.327904715108,
+     "on_b_land_km2": 0.0
+    },
+    {
+     "a": "arisca_ulthwain",
+     "b": "polnaria",
+     "a_land_in_b_frame_km2": 2723701.683526833,
+     "on_b_land_km2": 0.0
+    },
+    {
+     "a": "arisca_ulthwain",
+     "b": "farhold_group",
+     "a_land_in_b_frame_km2": 62221.40375635089,
+     "on_b_land_km2": 0.0
+    },
+    {
+     "a": "ela_tarem",
+     "b": "polnaria",
+     "a_land_in_b_frame_km2": 2607476.5694238055,
+     "on_b_land_km2": 0.0
+    },
+    {
+     "a": "kal_torith",
+     "b": "kal_ushar",
+     "a_land_in_b_frame_km2": 2375769.571165805,
+     "on_b_land_km2": 0.0
+    },
+    {
+     "a": "kal_torith",
+     "b": "kethara",
+     "a_land_in_b_frame_km2": 1162100.3878288013,
+     "on_b_land_km2": 0.0
+    },
+    {
+     "a": "kal_ushar",
+     "b": "kal_torith",
+     "a_land_in_b_frame_km2": 72902.14443583392,
+     "on_b_land_km2": 0.0
+    },
+    {
+     "a": "karas_guran",
+     "b": "kethara",
+     "a_land_in_b_frame_km2": 1919619.2101029712,
+     "on_b_land_km2": 0.0
+    },
+    {
+     "a": "karas_guran",
+     "b": "polnaria",
+     "a_land_in_b_frame_km2": 182878.95980339334,
+     "on_b_land_km2": 0.0
+    },
+    {
+     "a": "kethara",
+     "b": "karas_guran",
+     "a_land_in_b_frame_km2": 69940.89146626514,
+     "on_b_land_km2": 0.0
+    },
+    {
+     "a": "lp",
+     "b": "alturasia",
+     "a_land_in_b_frame_km2": 13909.593683250298,
+     "on_b_land_km2": 0.0
+    },
+    {
+     "a": "lp",
+     "b": "arisca_ulthwain",
+     "a_land_in_b_frame_km2": 6845.103215191797,
+     "on_b_land_km2": 0.0
+    },
+    {
+     "a": "lp",
+     "b": "farhold_group",
+     "a_land_in_b_frame_km2": 93937.68029905389,
+     "on_b_land_km2": 0.0
+    },
+    {
+     "a": "maris",
+     "b": "kal_ushar",
+     "a_land_in_b_frame_km2": 883506.3379252062,
+     "on_b_land_km2": 0.0
+    },
+    {
+     "a": "polnaria",
+     "b": "karas_guran",
+     "a_land_in_b_frame_km2": 88757.55262719294,
+     "on_b_land_km2": 0.0
+    },
+    {
+     "a": "farhold_group",
+     "b": "arisca_ulthwain",
+     "a_land_in_b_frame_km2": 9825.481554945183,
+     "on_b_land_km2": 0.0
+    },
+    {
+     "a": "farhold_group",
+     "b": "lp",
+     "a_land_in_b_frame_km2": 21415.165209505638,
+     "on_b_land_km2": 0.0
+    }
+   ],
+   "clip_seams_left": {}
+  },
+  "numerical_fidelity": {
+   "pass_": true,
+   "cells_65km_compared": 492544,
+   "master_vs_65km_f_land": {
+    "p50": 0.0,
+    "p99": 0.004628321126488236,
+    "max": 0.028720540917269166
+   },
+   "master_vs_65km_dry_mean_m": {
+    "p50": 0.2812600182033975,
+    "p95": 7.166486104494596
+   },
+   "titha": {
+    "master": {
+     "zmax": 6500.0,
+     "zmin": 6330.0
+    },
+    "map32k": {
+     "zmax": 6500.0,
+     "zmin": 6157.37353515625
+    }
+   },
+   "sil": {
+    "native": [
+     {
+      "floor_m": -3630.0,
+      "lat": 45.74887422147014,
+      "lon": 81.50052584134615,
+      "km2_below_1500": 109.72291032844002
+     },
+     {
+      "floor_m": -2498.486083984375,
+      "lat": 44.61030185866533,
+      "lon": 79.74045973557692,
+      "km2_below_1500": 32.498492835319375
+     },
+     {
+      "floor_m": -2260.0,
+      "lat": 47.291456132366974,
+      "lon": 81.59899107803254,
+      "km2_below_1500": 17.201803598249953
+     },
+     {
+      "floor_m": -2180.0,
+      "lat": 44.74497170802934,
+      "lon": 83.45752242048816,
+      "km2_below_1500": 10.807683397660988
+     }
+    ],
+    "master": {
+     "sil_0": {
+      "zmax": -2914.2333984375,
+      "zmin": -3630.0
+     },
+     "sil_1": {
+      "zmax": -1518.7109375,
+      "zmin": -2498.486083984375
+     },
+     "sil_2": {
+      "zmax": -1451.0126953125,
+      "zmin": -2260.0
+     },
+     "sil_3": {
+      "zmax": -1079.5242919921875,
+      "zmin": -2180.0
+     }
+    },
+    "map32k": {
+     "sil_0": {
+      "zmax": -804.685791015625,
+      "zmin": -3630.0
+     },
+     "sil_1": {
+      "zmax": 80.25796508789062,
+      "zmin": -2498.486083984375
+     },
+     "sil_2": {
+      "zmax": -617.4841918945312,
+      "zmin": -2260.0
+     },
+     "sil_3": {
+      "zmax": -414.50927734375,
+      "zmin": -2180.0
+     }
+    }
+   },
+   "highest": {
+    "native": {
+     "m": 8423.9921875,
+     "ft": 27637.76964402887,
+     "sheet": "kethara",
+     "at": [
+      36.20412212396814,
+      245.19578607700075
+     ]
+    },
+    "master": [
+     8423.9921875,
+     [
+      12492,
+      63591
+     ]
+    ],
+    "map32k": [
+     8423.9921875,
+     [
+      4384,
+      22317
+     ]
+    ]
+   },
+   "lowest": {
+    "master": [
+     -3630.0,
+     [
+      10016,
+      21136
+     ]
+    ],
+    "map32k": [
+     -3630.0,
+     [
+      3515,
+      7417
+     ]
+    ]
+   }
+  },
+  "polar_rules": {
+   "pass_": true,
+   "per_sheet": {
+    "alturasia": {
+     "checked": true,
+     "field": "uplift_field_20260929_v1_alturasia",
+     "range_cells": 2551141,
+     "envelopes_v13_recovered": [
+      4045.9,
+      4216.8,
+      4599.0,
+      4787.3,
+      4988.7,
+      5051.1,
+      5227.2
+     ],
+     "ceiling_over_taper_distinct": [
+      4045.9,
+      4216.8,
+      4599.0,
+      4787.3,
+      4988.7,
+      5051.1,
+      5227.2
+     ],
+     "range_cells_above_ceiling_plus_1m": 0,
+     "taper_min": 0.9994268326376422
+    },
+    "arisca_ulthwain": {
+     "checked": true,
+     "field": "uplift_field_20260927_v1_arisca_ulthwain",
+     "range_cells": 1493996,
+     "envelopes_v13_recovered": [
+      4923.2,
+      5847.7,
+      5954.3,
+      6767.4
+     ],
+     "ceiling_over_taper_distinct": [
+      4923.2,
+      5847.7,
+      5954.3,
+      6767.4
+     ],
+     "range_cells_above_ceiling_plus_1m": 0,
+     "taper_min": 0.9176028251432043
+    },
+    "ela_tarem": {
+     "checked": true,
+     "field": "uplift_field_20260927_v2_ela_tarem",
+     "range_cells": 1415335,
+     "envelopes_v13_recovered": [
+      5163.0,
+      5568.3,
+      5662.0
+     ],
+     "ceiling_over_taper_distinct": [
+      5163.0,
+      5392.9,
+      5562.6,
+      5568.3,
+      5662.0
+     ],
+     "range_cells_above_ceiling_plus_1m": 0,
+     "taper_min": 0.9921706861892904
+    },
+    "kal_torith": {
+     "checked": true,
+     "field": "uplift_field_20260927_v1_kal_torith",
+     "range_cells": 1601957,
+     "envelopes_v13_recovered": [
+      4325.2,
+      4572.6,
+      4731.4
+     ],
+     "ceiling_over_taper_distinct": [
+      4325.2,
+      4572.6,
+      4731.4
+     ],
+     "range_cells_above_ceiling_plus_1m": 0,
+     "taper_min": 0.9186528156744802
+    },
+    "kal_ushar": {
+     "checked": true,
+     "field": "uplift_field_20260929_v1_kal_ushar",
+     "range_cells": 1225405,
+     "envelopes_v13_recovered": [
+      4931.4,
+      5182.2
+     ],
+     "ceiling_over_taper_distinct": [
+      4864.5,
+      4931.4,
+      4968.0,
+      5137.3,
+      5182.2,
+      5240.3
+     ],
+     "range_cells_above_ceiling_plus_1m": 0,
+     "taper_min": 1.0
+    },
+    "karas_guran": {
+     "checked": true,
+     "field": "uplift_field_20261001_r2_karas_guran",
+     "range_cells": 2427668,
+     "envelopes_v13_recovered": [
+      4562.9,
+      4772.2,
+      5627.7,
+      5684.7,
+      5877.2,
+      5911.4,
+      6029.8,
+      6313.8
+     ],
+     "ceiling_over_taper_distinct": [
+      4562.9,
+      4772.2,
+      5627.7,
+      5684.7,
+      5877.2,
+      5911.4,
+      6029.8,
+      6313.8
+     ],
+     "range_cells_above_ceiling_plus_1m": 0,
+     "taper_min": 1.0
+    },
+    "kethara": {
+     "checked": true,
+     "field": "uplift_field_20261001_r2_kethara",
+     "range_cells": 1011336,
+     "envelopes_v13_recovered": [
+      5284.7,
+      5397.1,
+      5758.5,
+      8424.0
+     ],
+     "ceiling_over_taper_distinct": [
+      5284.7,
+      5397.1,
+      5758.5,
+      8424.0
+     ],
+     "range_cells_above_ceiling_plus_1m": 0,
+     "taper_min": 0.9959251844660243
+    },
+    "lp": {
+     "checked": true,
+     "field": "uplift_field_20260927_v2_lp",
+     "range_cells": 2075984,
+     "envelopes_v13_recovered": [
+      4718.3,
+      4996.7,
+      4998.9,
+      5173.5,
+      5313.3,
+      6309.4,
+      6550.7,
+      6728.1,
+      6943.2,
+      6959.9,
+      7126.3
+     ],
+     "ceiling_over_taper_distinct": [
+      4718.3,
+      4996.7,
+      4998.9,
+      5173.5,
+      5313.3,
+      6309.4,
+      6550.7,
+      6728.1,
+      6943.2,
+      6959.9,
+      7126.3
+     ],
+     "range_cells_above_ceiling_plus_1m": 0,
+     "taper_min": 0.9821053745574844
+    },
+    "maris": {
+     "checked": true,
+     "field": "uplift_field_20260927_v1_maris",
+     "range_cells": 3188001,
+     "envelopes_v13_recovered": [
+      4227.9,
+      4578.2
+     ],
+     "ceiling_over_taper_distinct": [
+      4227.9,
+      4578.2
+     ],
+     "range_cells_above_ceiling_plus_1m": 0,
+     "taper_min": 0.8894220964500472
+    },
+    "sironia": {
+     "checked": true,
+     "field": "uplift_field_20260927_v1_sironia",
+     "range_cells": 1531281,
+     "envelopes_v13_recovered": [
+      4128.2,
+      4867.9
+     ],
+     "ceiling_over_taper_distinct": [
+      4128.2,
+      4867.9
+     ],
+     "range_cells_above_ceiling_plus_1m": 0,
+     "taper_min": 0.9288796271465977
+    },
+    "polnaria": {
+     "checked": true,
+     "field": "uplift_field_20260929_v1_polnaria",
+     "range_cells": 750439,
+     "envelopes_v13_recovered": [
+      3862.0,
+      4171.1
+     ],
+     "ceiling_over_taper_distinct": [
+      3862.0,
+      3897.3,
+      4171.1
+     ],
+     "range_cells_above_ceiling_plus_1m": 0,
+     "taper_min": 0.8
+    }
+   },
+   "ruling": "R114-1: verified, never applied"
+  },
+  "seams_wrap_polar": {
+   "pass_": true,
+   "seam_0_360": [
+    {
+     "rows": [
+      43008,
+      43766
+     ],
+     "across_p99": 17.23327392578125,
+     "neighbours_p99": 17.29239501953123
+    }
+   ],
+   "south_cap": 3310668.1229665615,
+   "north_cap": 3795.388163176586
+  },
+  "hydrology_passages": {
+   "pass_": true,
+   "ledger_gates": {
+    "lakes_one_level": true,
+    "lakes_no_sea_contact": true,
+    "titha_6500": true,
+    "titha_bay_open": true,
+    "fjords_connected": false
+   },
+   "minith_drawn_gap_master_km": 396.1508246164002,
+   "minith_open_on_master": true,
+   "minith_contract": {
+    "id": "PASS-MINITH",
+    "lat": -11.09,
+    "lon": 60.2,
+    "sill_depth_m": 500.0,
+    "passable_width_km": 60.0,
+    "water_bodies": null,
+    "authority": "R42-1; realized+gated in p1_minith_v2",
+    "rule": "L4 consumes THIS, not the raster cells at this location"
+   },
+   "titha_bay_open_on_master": true
+  },
+  "tile_independence": {
+   "pass_": null,
+   "proofs": [
+    "../intermediates/rf1/world_master_replay_20261001_b1_v1/replay_report.json",
+    "../intermediates/rf1/world_raster_2km_replay_20261001_b1_v1/replay_report.json",
+    "../intermediates/rf1/stitch_stability_20261001_b1_v1.json",
+    "../intermediates/rf1/stitch_independence_20261001_b1_v1.json"
+   ],
+   "note": "the stability / replay proofs are separate runs; cited, not recomputed here"
+  }
+ },
+ "seconds": 872.6,
+ "relief_set": {
+  "convention": "native cells, area-weighted (each cell's spherical area); lakes counted as land at their surface (R44 / R108-2); the off-grid caps included; Farhold 'foreign' cells excluded",
+  "land_Msqmi": 155.28686837707207,
+  "land_share_pct": 28.963173762585253,
+  "incl_lakes": {
+   "km2": 402191142.83214664,
+   "Msqmi": 155.2868683770736,
+   "mean_m": 627.368333385379,
+   "mean_ft": 2058.2950570386447,
+   "median_m": 264.5,
+   "median_ft": 867.7821522309711,
+   "p90_m": 1824.5,
+   "p99_m": 4657.5,
+   "below_0_pct": 0.47824937781263244,
+   "below_500ft_pct": 26.317391680778286,
+   "above_10000ft_pct": 4.087382707954652,
+   "bands_pct": {
+    "<0": 0.47824937781263244,
+    "0-500 m": 73.06907042503185,
+    "500-1500 m": 13.548885909005282,
+    "1500-3000 m": 8.674580310187395,
+    ">3000 m": 4.22921397796227
+   }
+  },
+  "dry_only": {
+   "km2": 393242799.4661758,
+   "Msqmi": 151.83189368847314,
+   "mean_m": 637.7864940747928,
+   "mean_ft": 2092.475374261131,
+   "median_m": 265.5,
+   "median_ft": 871.0629921259842,
+   "p90_m": 1848.5,
+   "p99_m": 4678.5,
+   "below_0_pct": 0.48913206823452915,
+   "below_500ft_pct": 25.602491092564,
+   "above_10000ft_pct": 4.180392176884686,
+   "bands_pct": {
+    "<0": 0.48913206823452915,
+    "0-500 m": 72.45657913695247,
+    "500-1500 m": 13.856865272583818,
+    "1500-3000 m": 8.871972667470528,
+    ">3000 m": 4.325450854757832
+   }
+  },
+  "highest_ground": {
+   "m": 8423.9921875,
+   "ft": 27637.76964402887,
+   "sheet": "kethara",
+   "at": [
+    36.20412212396814,
+    245.19578607700075
+   ]
+  },
+  "lowest_land_m": -3630.0,
+  "land_below_sea_level_km2": 1923476.638212257,
+  "partition_classes_km2": {
+   "lake": 8867118.201114722,
+   "channel": 81225.16485710887,
+   "range": 39135916.779822655,
+   "lone": 9611816.71542263,
+   "hill": 6212788.570116518,
+   "pass_authored": 50956.62277145214,
+   "valley": 646663.1634337151,
+   "pass_corridor": 336659.4900588217,
+   "rift": 1889914.6912534297,
+   "margin": 21916348.379798923,
+   "plain": 313441735.0534926
+  },
+  "proposed_canon_lines": {
+   "mountain_belts": {
+    "Msqmi": 18.821605124496955,
+    "pct_of_land": 12.120538794557817,
+    "classes": "range + lone stamps (the montane crest the author's circles and stamps draw)"
+   },
+   "dissected_upland_foothill": {
+    "Msqmi": 10.860720493104457,
+    "pct_of_land": 6.993972257030866,
+    "classes": "hill stamps + circle margins (R91: foothills / hinterland)"
+   },
+   "high_saddle_passes": {
+    "Msqmi": 0.14965941783314826,
+    "pct_of_land": 0.09637609374009716
+   },
+   "enclosed_mountain_valleys": {
+    "Msqmi": 0.24967804322419568,
+    "pct_of_land": 0.1607850334246681
+   },
+   "lakes": {
+    "Msqmi": 3.454974688600879,
+    "note": "lakes + authored channels"
+   },
+   "riftlands_class": {
+    "Msqmi": 0.7297001416738104
+   }
+  },
+  "mapping_note": "the class-to-canon-line mapping is a PROPOSAL for the integrator / author (canon's v3 lines were glyph readings of the old build); the height-band figures need no mapping",
+  "canon_v3": {
+   "mean_ft": 1849,
+   "median_ft": 1054,
+   "below_500ft_pct": 33.2,
+   "above_10000ft_pct": 1.21,
+   "highest_ft": 27641,
+   "mountain_belts_Msqmi": 13.66,
+   "dissected_upland_Msqmi": 24.88,
+   "passes_Msqmi": 0.31,
+   "enclosed_valleys_Msqmi": 0.25,
+   "lakes_Msqmi": 2.62,
+   "source": "canon_final/02_geology_and_tectonics_REFRESHER.md (v3 build)"
+  },
+  "per_source": {
+   "alturasia": {
+    "land_km2": 44685686.91884616,
+    "land_Msqmi": 17.25324017342172,
+    "lake_km2": 685630.8684946448,
+    "mean_m": 653.593815334903,
+    "ongrid_km2": 44685686.91884617,
+    "offgrid_km2": 0.0
+   },
+   "arisca_ulthwain": {
+    "land_km2": 60157732.28229454,
+    "land_Msqmi": 23.227030284659055,
+    "lake_km2": 447743.6507637799,
+    "mean_m": 686.0636147632825,
+    "ongrid_km2": 60157732.28229399,
+    "offgrid_km2": 0.0
+   },
+   "ela_tarem": {
+    "land_km2": 51141185.394921064,
+    "land_Msqmi": 19.7457220692277,
+    "lake_km2": 888219.4085098356,
+    "mean_m": 477.55005949695413,
+    "ongrid_km2": 51141185.39492068,
+    "offgrid_km2": 0.0
+   },
+   "kal_torith": {
+    "land_km2": 9176015.050307129,
+    "land_Msqmi": 3.5428792173520685,
+    "lake_km2": 799.6327846776694,
+    "mean_m": 454.6621273679565,
+    "ongrid_km2": 9172219.66214395,
+    "offgrid_km2": 3795.388163176586
+   },
+   "kal_ushar": {
+    "land_km2": 19321924.73081626,
+    "land_Msqmi": 7.46023684494269,
+    "lake_km2": 352563.06019372866,
+    "mean_m": 514.0327430651064,
+    "ongrid_km2": 19321924.730816174,
+    "offgrid_km2": 0.0
+   },
+   "karas_guran": {
+    "land_km2": 57935354.49390433,
+    "land_Msqmi": 22.368965423559136,
+    "lake_km2": 1569480.7815136835,
+    "mean_m": 725.4837468340154,
+    "ongrid_km2": 57935354.49390435,
+    "offgrid_km2": 0.0
+   },
+   "kethara": {
+    "land_km2": 40019621.61468561,
+    "land_Msqmi": 15.45166228778337,
+    "lake_km2": 347802.28849417716,
+    "mean_m": 752.9525892492497,
+    "ongrid_km2": 40019621.61468561,
+    "offgrid_km2": 0.0
+   },
+   "lp": {
+    "land_km2": 96224451.01885465,
+    "land_Msqmi": 37.15246823885731,
+    "lake_km2": 4655712.872943729,
+    "mean_m": 624.3709280433859,
+    "ongrid_km2": 96224451.01885563,
+    "offgrid_km2": 0.0
+   },
+   "maris": {
+    "land_km2": 4352132.034159762,
+    "land_Msqmi": 1.6803675724660798,
+    "lake_km2": 390.8022736366838,
+    "mean_m": 621.3415000875692,
+    "ongrid_km2": 4352132.034159757,
+    "offgrid_km2": 0.0
+   },
+   "sironia": {
+    "land_km2": 5563044.610977992,
+    "land_Msqmi": 2.1479035321303956,
+    "lake_km2": 0.0,
+    "mean_m": 509.37190591378624,
+    "ongrid_km2": 5563044.610977994,
+    "offgrid_km2": 0.0
+   },
+   "polnaria": {
+    "land_km2": 11183999.080816088,
+    "land_Msqmi": 4.318166185765108,
+    "lake_km2": 0.0,
+    "mean_m": 383.74333560883025,
+    "ongrid_km2": 7873330.957849126,
+    "offgrid_km2": 3310668.1229665615
+   },
+   "farhold_group": {
+    "land_km2": 2429995.601560831,
+    "land_Msqmi": 0.9382265469081429,
+    "lake_km2": 0.0,
+    "mean_m": 511.81695206665574,
+    "ongrid_km2": 2429995.601560841,
+    "offgrid_km2": 0.0
+   }
+  }
+ }
+}

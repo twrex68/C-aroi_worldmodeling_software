@@ -1,0 +1,38 @@
+AUTHOR REQUEST — recorded from this chat, 1 October 2026
+
+lets go with medium, I want you to build the update plan to hand off to the Claude workers. In that plan we should include the following;
+
+Fjord land, the major cuts I authored are correct but not all, where the dissection of the fjord land creates a deep cut that joins an author drawn channel we should drop the computed dissection at the point it meets the authored channel to 100m below sea level then grade it back to sea level as we move away from the authored channel. this way we create fine fjord features to complement the drawn one. The rule should give this treatment to 40% of the computed dissections that match, with a bias towards the bigger ones.
+
+Comb cuts and valleys, minimize these. they should only exist a couple places in small amounts as a geological oddity. Same with other features that look 'too artificial' such as overly lobed plains/intersections between terrain types.
+
+Fix repetitive orientation on valleys and mountain ridges. add more natural randomness.
+
+Verify river flows and super rivers, let them be created from the terrain instead of snapping to old deltas/river mouths.
+
+Unify land and bathymetric detail where appropriate (this update will run after the stich and bathymetry creation).
+
+Add these findings/suggestions to plan;
+*1. Make diagnostic comparisons genuinely equal-scale.** The fjord renderer resamples DEMs at a common spacing, then independently fits them to the same panel width. Except for LP's regional crop, this can show a near-continent beside regional Norway while retaining a “same km/px” label. The ordinary review renderer can similarly enlarge a smaller Earth extent. Use equal physical extents, common final display sampling, scale bars and padding for missing reference coverage. This remains relevant at 8K. Source: plates_fjord_review_v1.py, approximately lines 214–218; plates_review_v1.py, fit and physical/reference layout.
+
+**2. Keep a common diagnostic colour range.** Review crops saturate their elevation tint at 3000 m; site/overview products use 6500 m. This is not evidence that the DEM itself has a cap. Keep one declared diagnostic palette, plus a separate optional presentation style and an unexaggerated grayscale view. Native shading before reduction may improve the preview, but that is optional cartography, not a terrain correction.
+
+**3. Correct the Karas Guran super-river count.** R97 requires at least two; the rollout supplies --super-rivers 1 and its final report contains one completed super-river record. Correct the per-sheet count in a new Stage F candidate and assert the number actually built. Other candidates may fail the current main-stem trace, so supplying 2 alone is not sufficient proof. This needs Stage F and downstream checks, not new mountain evolution.
+
+**4. Record and inspect the actual final mouth and branch paths.** Stage F starts from old L8 mouths, snaps a super-river mouth on the modified surface, and constructs a separate delta. The saved super-river record retains the old mouth and does not retain the complete final branch paths or water-reach results. Generic delta counts also omit these separate super deltas. Save original and final endpoints, centerline/branch coordinates, source discharge, delta mask, and checks after integrity/rerouting. Do not infer “no delta” from the generic list or an incorrectly centred crop.
+
+**5. Keep gate status tied to its stage.** Five sheets have nine green Stage D gates; four have eight; Alturasia and Maris have seven. These are not whole-pipeline acceptance scores. Downstream reports contain false protection/land gates, some potentially explained by authorized upstream changes. Locate the differences before calling them loss. Integrity retains unresolved basins, including accepted intermountain cases, and can cut one-cell gorges up to 800 m. Review the conspicuous cuts; do not automatically erase sanctioned basins.
+
+**6. Separate unresolved author choices from algorithm repair.** Range-front grading and Polnaria's circle/margin reading remain ADQ-137/D34; small plateau survival is ADQ-138; KT's narrow fjord band is ADQ-136. R107's 1100 m cliff cap is newer than the continent candidates. The existing sea-cliff checker measures adjacent-cell coastal steps, not a resolved vertical face. Use profiles and cliff masks before lowering coastal mountains. These decisions must remain visible in any candidate.
+
+FOLLOW-UP 1
+
+for the fjord rule if a selected valley branches, give the branches the same treatment.
+
+FOLLOW-UP 2
+
+with the valley mouth being adjusted to 100m below sea level, and then the slope back up the valley being to reduce the depth 5m every 8-15km
+
+FOLLOW-UP 3
+
+until you hit the valley end, or the slope naturally fades up to sea level/above sea level in the selected valley complex

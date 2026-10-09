@@ -1,0 +1,467 @@
+#!/usr/bin/env python3
+"""
+l3_drainage_integrity_v4.py (2026-09-29, agent_J) -- v3 with the sheet geometry through cearoi_s12_sheet_geom_v1 (the window's
+frame and the flood kernel's step vector from the adapter; the kernel gains an azeq branch), so Polnaria (the azeq sheet)
+runs; the ten sheets == v3 bit-exact.
+
+l3_drainage_integrity_v3.py -- v2 with caps by terrain: mountain barriers may be cut to --mountain-max-cut (800 m;
+water gaps through ranges drain the deep intermontane basins), the trench limit 80 km, gorges > 150 m listed.
+
+l3_drainage_integrity_v2.py -- the DRAINAGE-INTEGRITY stage after Stage F (the author's fidelity specification of
+2026-09-25, point 8: "a network connected only after depression filling does not establish that the displayed terrain
+contains its river valley ... correct artificial barriers or explicitly account for the sanctioned basin").
+
+v1 (window test only, 2026-09-25) carved along the steepest-descent paths of the epsilon-filled surface with a 150 m cap
+and a V widening. It left 1.76% of the land in closed depressions: the Riftlands floor, lake-margin basins dammed by the
+locked R12 seal ring, and deep mountain basins; its widening touched no cell (the half-width never exceeded one cell).
+v2 replaces the method.
+
+    python l3_drainage_integrity_v2.py --slug lp --heights <npy> [--origin Y0 X0] --partition <dir> --out <new dir>
+
+1. OUTLETS (base level, as in Stages C-F): the sea, fjords and lakes, the LP crater windows (the Riftlands aquifer
+   windows, R80-2), and the window edge in a window run.
+2. TINY PITS (depth <= PIT_FILL_M) are filled: noise, not landform.
+3. SANCTIONED BASINS. Every remaining closed depression is labelled on the epsilon-filled surface.
+   - A depression lying mostly (>= 50% of its cells) in the L8 Riftlands catchment (dest_kind 3) is a Riftlands floor
+     sub-basin that drains underground to the aquifer (R80-2: "underground river/lake systems").
+   - One lying mostly in an L8 endorheic catchment (dest_kind 2), or holding an L8 endorheic terminal cell, is an
+     endorheic terminal basin.
+   Each gets a sink at its lowest cell and is reported. Nothing is forced to the sea.
+4. HYBRID BREACH-FILL FLOOD (a compiled priority flood on the raw surface, after Lindsay 2016's hybrid breaching). When
+   the flood enters a cell lower than the cell it came from, the depression is resolved along the flood tree, the lowest
+   route across the barrier, with the SMALLEST raise of the entry cell that keeps every cut within MAX_CUT_M of the
+   original surface, above the land floor, and off locked cells. So the terrain is cut wherever the caps allow and filled
+   only where they require it; the resolved path falls >= EPS_PER_KM toward its outlet. A trace needing a raise above
+   MAX_FILL_M is abandoned: that depression stays a closed basin and is listed for review (it is never partly notched).
+   LOCKED (never changed): water; authored channels (class 3); the record protections: passes, the Riftlands
+   floor/rim/walls, the R23-3 cliff arcs and craters (the margin bit released, R91). The R12 lake SEAL RING (bit 1 on
+   land) may be lowered, but only to 1 m above its lake's surface, so a river can enter its lake while the seal holds.
+5. NO WIDENING. At 0.9-2.3 km cells, a breach of <= 150 m is already as wide as a natural gorge or wider: walls of
+   25-35 deg give half-widths <= 0.3 km. The notch therefore stays one flood-path cell wide, and v1's V widening is
+   dropped.
+6. RESIDUALS. The result is re-filled. Every remaining depression is reported as sanctioned (inside a sanctioned
+   basin) or unresolved (a trace was abandoned), with location, area, depth and volume.
+
+Outputs:
+- <slug>_elev_integrity.npy;
+- <slug>_integrity_cut.npy (lowering, m) and <slug>_integrity_fill.npy (raising, m);
+- <slug>_integrity_basins.npy (uint8: 1 Riftlands sub-basin, 2 endorheic basin, 3 unresolved);
+- <slug>_integrity_sinks.npy (bool: the sanctioned sinks, for the routing QA);
+- integrity.json and a plate.
+"""
+import argparse
+import json
+import time
+from datetime import date
+from pathlib import Path
+
+import numpy as np
+from numba import njit
+from PIL import Image, ImageDraw
+from scipy import ndimage
+
+import cearoi_erosion_v6 as E5
+import cearoi_metric_v1 as M
+import cearoi_native_geom_v1 as G
+import cearoi_s12_sheet_geom_v1 as SGEO     # v4: the sheet geometry adapter (the ten sheets' NativeTransform; Polnaria's azeq frame)
+import cearoi_sheet_geom_v2 as SG
+from cearoi_erosion_v4 import D8_DX, D8_DY, _heap_pop, _heap_push
+
+PROJECT = Path(__file__).resolve().parents[3]
+RF = PROJECT / "v3_new_world/modeling/intermediates/rf1"
+PIT_FILL_M, EPS_PER_KM, MAX_CUT_M, MAX_FILL_M, LAND_MIN_M, RING_MARGIN_M = 3.0, 0.001, 150.0, 150.0, 1.0, 1.0
+MAX_BREACH_KM, CUT_LEN_MIN_M = 80.0, 2.0
+MOUNTAIN_MAX_CUT_M, MOUNTAIN_CLS = 800.0, (4, 5, 6, 11)   # v3
+SANCTION_FRAC = 0.5
+P_LAKE, P_MARGIN = 1, 64
+PATH_MAX = 4_000_000
+
+
+@njit(cache=True)
+def _step_m(y, x, dyi, dxi, geo):
+    """Physical length (m) of the step (dyi, dxi) at native cell (y, x) of the window: the E4 frame
+    col_y = (ns J00, ew J10), col_x = (ns J01, ew J11), ew = ew_eq cos(lat), lat affine in the SHEET indices.
+    v4: geo[11] = the frame mode -- 0 the affine frame above (v3's arithmetic, unchanged); 1 the azeq sheet (Polnaria):
+    geo = (cx, cy, px per deg colat, radial km, 0 x 5, y0w, x0w, 1); the step's radial / tangential components at the cell
+    (the frame of l3_detail_sheets_v1.geom_from_azeq), tangential x sin(c)/c."""
+    if geo.shape[0] > 11 and geo[11] == 1.0:
+        py = (y + geo[9]) - geo[1]
+        px = (x + geo[10]) - geo[0]
+        r = max(np.sqrt(py * py + px * px), 1e-9)
+        uy = py / r
+        ux = px / r
+        c = np.radians(r / geo[2])
+        s = np.sin(c) / c if c > 1e-12 else 1.0
+        rc = dyi * uy + dxi * ux
+        tc = s * (dxi * uy - dyi * ux)
+        return geo[3] * np.sqrt(rc * rc + tc * tc) * 1000.0
+    J00, J01, J10, J11, ns, ew_eq, c0, cyl, cxl, y0w, x0w = geo[0], geo[1], geo[2], geo[3], geo[4], geo[5], geo[6], geo[7], geo[8], geo[9], geo[10]
+    lat = c0 + cyl * (y + y0w) + cxl * (x + x0w)
+    ew = ew_eq * np.cos(np.radians(lat))
+    a = ns * (J00 * dyi + J01 * dxi)
+    b = ew * (J10 * dyi + J11 * dxi)
+    return np.sqrt(a * a + b * b) * 1000.0
+
+
+@njit(cache=True)
+def hybrid_flood(z, z0, outlet, locked, floorabs, H, W, geo, eps_per_m, max_cut, max_fill, max_breach_m, path, spath):
+    """z (flat float64) is modified in place. Returns (traces, raised entry cells, cut cells, abandoned, overlong)."""
+    N = H * W
+    visited = np.zeros(N, np.uint8)
+    back = np.full(N, -1, np.int32)
+    hz = np.empty(N, np.float64)
+    hi = np.empty(N, np.int32)
+    n = 0
+    for c in range(N):
+        if outlet[c]:
+            visited[c] = 1
+            y = c // W
+            x = c - y * W
+            for d in range(8):
+                yn = y + D8_DY[d]
+                xn = x + D8_DX[d]
+                if yn >= 0 and yn < H and xn >= 0 and xn < W and outlet[yn * W + xn] == 0:
+                    n = _heap_push(hz, hi, n, z[c], c)
+                    break
+    n_trace = 0
+    n_fill = 0
+    n_cut = 0
+    n_abandon = 0
+    n_long = 0
+    PM = path.size
+    while n > 0:
+        zc_, c, n = _heap_pop(hz, hi, n)
+        yc = c // W
+        xc = c - yc * W
+        for d in range(8):
+            yn = yc + D8_DY[d]
+            xn = xc + D8_DX[d]
+            if yn < 0 or yn >= H or xn < 0 or xn >= W:
+                continue
+            nb = yn * W + xn
+            if visited[nb]:
+                continue
+            visited[nb] = 1
+            back[nb] = c
+            if locked[nb] == 0 and z[nb] < z[c]:
+                n_trace += 1
+                # the smallest feasible entry level L: walk the flood tree (non-increasing toward its outlet)
+                lneed = z[nb]
+                best = 1e300
+                kbest = 0
+                k = 0
+                s = 0.0
+                cut_len = 0.0
+                prev = nb
+                cur = c
+                overlong = False
+                while cur >= 0:
+                    yp = prev // W
+                    xp = prev - yp * W
+                    yq = cur // W
+                    xq = cur - yq * W
+                    st = _step_m(yp, xp, yq - yp, xq - xp, geo)
+                    s += st
+                    lstop = z[cur] + eps_per_m * s
+                    if lneed >= lstop:              # the path drops away naturally here
+                        if lneed < best:
+                            best = lneed
+                            kbest = k
+                        break
+                    if locked[cur] != 0 or outlet[cur] != 0:   # cannot be cut: the entry must rise to pass it
+                        if lstop < best:
+                            best = lstop
+                            kbest = k
+                        break
+                    if lstop < best:                # candidate: raise the entry until the walk stops here
+                        best = lstop
+                        kbest = k
+                    if z[cur] - (lneed - eps_per_m * s) > 2.0:
+                        cut_len += st
+                        if cut_len > max_breach_m:  # a trench this long is not a breach: the entry must rise instead
+                            break
+                    lim = z0[cur] - max_cut
+                    if floorabs[cur] > lim:
+                        lim = floorabs[cur]
+                    lcap = lim + eps_per_m * s
+                    if lcap > lneed:
+                        lneed = lcap
+                    if lneed >= best:
+                        break
+                    if k >= PM:
+                        overlong = True
+                        break
+                    path[k] = cur
+                    spath[k] = s
+                    k += 1
+                    prev = cur
+                    cur = back[cur]
+                if overlong:
+                    n_long += 1
+                elif best - z[nb] > max_fill:
+                    n_abandon += 1
+                else:
+                    if best > z[nb]:
+                        z[nb] = best
+                        n_fill += 1
+                    for j in range(kbest):
+                        cc = path[j]
+                        t = best - eps_per_m * spath[j]
+                        if z[cc] > t:
+                            z[cc] = t
+                            n_cut += 1
+            n = _heap_push(hz, hi, n, z[nb], nb)
+    return n_trace, n_fill, n_cut, n_abandon, n_long
+
+
+def fill_eps(z, seeds):
+    H, W = z.shape
+    return np.asarray(E5.fill_epsilon(z, np.ascontiguousarray(seeds), 1e-4, np.ones(8, np.float64), False)).reshape(H, W)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--slug", required=True)
+    ap.add_argument("--heights", required=True)
+    ap.add_argument("--origin", nargs=2, type=int, default=[0, 0])
+    ap.add_argument("--partition", required=True)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--max-cut", type=float, default=MAX_CUT_M)
+    ap.add_argument("--max-fill", type=float, default=MAX_FILL_M)
+    ap.add_argument("--max-breach-km", type=float, default=MAX_BREACH_KM)
+    ap.add_argument("--mountain-max-cut", type=float, default=MOUNTAIN_MAX_CUT_M, help="v3: cut cap on mountain-class cells (water gaps)")
+    ap.add_argument("--field", default=None, help="Stage C dir: lock with its protect field (released features such as upland pass cols unlock)")
+    a = ap.parse_args()
+    out = Path(a.out)
+    if out.exists():
+        raise SystemExit(f"REFUSED: {out} exists")
+    t0 = time.perf_counter()
+    log = []
+
+    def say(s_):
+        print(s_, flush=True); log.append(f"{time.perf_counter() - t0:7.0f}s {s_}")
+    z_in = np.load(a.heights)
+    z0 = z_in.astype(np.float64)
+    H, W = z0.shape
+    y0w, x0w = a.origin
+    sw = (slice(y0w, y0w + H), slice(x0w, x0w + W))
+    P = np.load(RF / a.partition / f"{a.slug}_partition.npz")
+    Hf, Wf = P["cls"].shape
+    windowed = (H, W) != (Hf, Wf)
+    cls, lake_id = P["cls"][sw], P["lake_id"][sw]
+    water = np.isin(cls, (0, 1, 2)) | (lake_id > 0)
+    land = ~water & (cls != 3)
+    h13 = RF / {"polnaria": "heights_v13_20260920_v4", "ela_tarem": "heights_v13_20260921_v5"}.get(a.slug, "heights_v13_20260920_v3")
+    bits = np.load(h13 / f"{a.slug}_elev_v13_aux.npz")["protect"][sw] & np.uint8(0xFF ^ P_MARGIN)   # R91: margin released
+    ring = ((bits & P_LAKE) > 0) & ~water & (cls != 3)
+    locked = water | (cls == 3) | (((bits & np.uint8(0xFF ^ P_LAKE)) > 0) & ~water)
+    field_lock = None
+    if a.field:
+        # the stages' own protection (Stage C): its releases (the R91 margins, upland pass cols) are honoured; the lake
+        # seal ring stays lowerable to its lake surface + RING_MARGIN_M
+        fp = np.load(Path(a.field) / f"{a.slug}_uplift_field.npz")["protect"][sw]
+        locked = water | (cls == 3) | (fp & ~ring & ~water)
+        field_lock = Path(a.field).name
+        del fp
+    # ---- 1 outlets
+    outlets = water.copy()
+    if windowed:
+        outlets[0, :] = outlets[-1, :] = outlets[:, 0] = outlets[:, -1] = True
+    crater_px = 0
+    if a.slug == "lp":
+        for c in json.loads(SG.elev_path("lp").with_suffix(".json").read_text(encoding="utf-8"))["craters"]:
+            a_, b_, c2, d_ = c["window"]
+            a_, c2, b_, d_ = a_ - y0w, c2 - y0w, b_ - x0w, d_ - x0w
+            if c2 >= 0 and d_ >= 0 and a_ < H and b_ < W:
+                box = (slice(max(a_, 0), c2 + 1), slice(max(b_, 0), d_ + 1))
+                crater_px += int((~outlets[box]).sum())
+                outlets[box] = True
+    # ---- geometry
+    nt = SGEO.sheet_geom(a.slug, Hf, Wf)     # v4: the adapter (the ten sheets: v3's NativeTransform arithmetic; Polnaria: azeq)
+    geo = nt.kernel_params(y0w, x0w)         # v4: the ten sheets: v3's 11 values + the mode 0; azeq: its parameters + the mode 1
+    geom = nt.geom_grid(np.arange(y0w, y0w + H, dtype=np.float64), np.arange(x0w, x0w + W, dtype=np.float64))
+    area = np.asarray(geom["area_km2"], np.float64)
+    step_y = np.hypot(geom["gyy"], geom["gxy"]); step_x = np.hypot(geom["gyx"], geom["gxx"])
+    del geom
+    land_km2 = float(area[land].sum())
+    # ---- floors: the land floor, the seal ring's lake-level floor; the Riftlands catchment may lie below sea level
+    l8 = np.load(RF / f"l8_routing_20260924_v16_p2d_{a.slug}/{a.slug}_l8.npz", mmap_mode="r")
+    dk = np.asarray(l8["dest_kind"][sw])
+    rcvF = np.asarray(l8["rcv"])
+    ys_, xs_ = np.mgrid[y0w:y0w + H, x0w:x0w + W]
+    term = (rcvF[(ys_ * Wf + xs_).ravel()].reshape(H, W) == -2) & land
+    del ys_, xs_, rcvF
+    floorabs = np.minimum(z0, LAND_MIN_M)
+    floorabs[(dk == 3) | (cls == 10)] = -1e9
+    lake_lvl = ndimage.maximum_filter(np.where(water & (cls == 2) | (lake_id > 0), z0, -1e9), size=7)
+    ring_floor = np.minimum(z0, np.maximum(LAND_MIN_M, lake_lvl + RING_MARGIN_M))
+    floorabs = np.where(ring, np.maximum(floorabs, ring_floor), floorabs)
+    # v3: the cut caps by terrain, carried in the floor (the kernel's own cap is lifted)
+    mtn_c = np.isin(cls, MOUNTAIN_CLS) & land
+    floorabs = np.maximum(floorabs, np.where(mtn_c, z0 - a.mountain_max_cut, z0 - a.max_cut))
+    del lake_lvl, ring_floor
+    say(f"window {H}x{W} at {y0w},{x0w}; land {land_km2:,.0f} km2; locked {int((locked & ~water).sum())} land/channel px; seal ring {int(ring.sum())} px")
+    # ---- 2 tiny pits
+    zc = fill_eps(z0, outlets)
+    dep = zc - z0
+    lab_d, n_d = ndimage.label((dep > 0.01) & ~water, np.ones((3, 3), bool))
+    z = z0.copy()
+    pits = 0
+    before = dict(depressions=int(n_d), area_km2=round(float(area[(dep > 0.5) & land].sum())),
+                  share_of_land=round(float(area[(dep > 0.5) & land].sum()) / max(land_km2, 1e-9), 5))
+    if n_d:
+        mxd = np.asarray(ndimage.maximum(dep, lab_d, np.arange(n_d + 1)))
+        small = mxd <= PIT_FILL_M
+        small[0] = False
+        sm = small[lab_d] & ~locked
+        z[sm] = zc[sm]
+        pits = int(small[1:].sum())
+    del lab_d, dep, zc
+    say(f"before: {before}; tiny pits filled {pits}")
+    # ---- 3 sanctioned basins
+    zc = fill_eps(z, outlets)
+    dep = zc - z
+    dmask = (dep > 0.05) & ~water
+    lab, n_l = ndimage.label(dmask, np.ones((3, 3), bool))
+    basins = np.zeros((H, W), np.uint8)
+    sinks = np.zeros((H, W), bool)
+    sanc = []
+    if n_l:
+        idx = np.arange(1, n_l + 1)
+        lr = lab.ravel()
+        cnt = np.bincount(lr, minlength=n_l + 1)[1:].astype(np.float64)
+        f3 = np.bincount(lr, weights=(dk == 3).ravel(), minlength=n_l + 1)[1:] / cnt
+        f2 = np.bincount(lr, weights=(dk == 2).ravel(), minlength=n_l + 1)[1:] / cnt
+        t2 = np.bincount(lr, weights=(term & (dk == 2)).ravel(), minlength=n_l + 1)[1:]
+        del lr
+        kind = np.where(f3 >= SANCTION_FRAC, 1, np.where((f2 >= SANCTION_FRAC) | (t2 > 0), 2, 0)).astype(np.uint8)
+        kk = np.concatenate([[0], kind])
+        basins = kk[lab]
+        mins = ndimage.minimum_position(np.where(dmask, z, np.inf), lab, idx)
+        ar = np.bincount(lab.ravel(), weights=area.ravel(), minlength=n_l + 1)[1:]
+        mx = np.asarray(ndimage.maximum(dep, lab, idx))
+        for i in np.flatnonzero(kind > 0):
+            yy, xx = mins[i]
+            sinks[yy, xx] = True
+            sanc.append((int(kind[i]), float(ar[i]), float(mx[i]), int(yy) + y0w, int(xx) + x0w))
+        n_rift = int((kind == 1).sum()); n_endo = int((kind == 2).sum())
+    else:
+        n_rift = n_endo = 0
+    sanc.sort(key=lambda q: -q[1])
+    term_outside = int((term & (dk == 2) & (basins == 0)).sum())
+    say(f"depressions after the pit fill {n_l}; sanctioned Riftlands sub-basins {n_rift}, endorheic basins {n_endo}; "
+        f"L8 endorheic terminal px outside any sanctioned basin {term_outside}")
+    del dep, zc, dmask
+    # ---- 4 the hybrid flood
+    outl = outlets | sinks
+    zf = z.ravel().copy()
+    pm = min(H * W, PATH_MAX)
+    res = hybrid_flood(zf, z0.ravel(), outl.ravel().astype(np.uint8), locked.ravel().astype(np.uint8), floorabs.ravel(), H, W, geo,
+                       EPS_PER_KM / 1000.0, 1e9, float(a.max_fill), float(a.max_breach_km) * 1000.0,
+                       np.empty(pm, np.int32), np.empty(pm, np.float64))
+    n_trace, n_raise, n_cutc, n_abandon, n_long = (int(v) for v in res)
+    z = zf.reshape(H, W)
+    say(f"flood: traces {n_trace}, entry raises {n_raise}, cut cell-updates {n_cutc}, abandoned {n_abandon}, overlong {n_long}")
+    # ---- 6 residuals
+    zc2 = fill_eps(z, outl)
+    dep2 = zc2 - z
+    resid = (dep2 > 0.5) & ~water
+    lab_r, n_r = ndimage.label(resid, np.ones((3, 3), bool))
+    worst = []
+    unresolved_km2 = sanctioned_km2 = 0.0
+    if n_r:
+        idx = np.arange(1, n_r + 1)
+        vol = np.asarray(ndimage.sum(dep2 * area * 1e6, lab_r, idx))
+        mxr = np.asarray(ndimage.maximum(dep2, lab_r, idx))
+        ar = np.asarray(ndimage.sum(area, lab_r, idx))
+        insanc = np.asarray(ndimage.maximum(basins > 0, lab_r, idx)) > 0
+        com = ndimage.center_of_mass(resid, lab_r, idx)
+        unresolved_km2 = float(ar[~insanc].sum()); sanctioned_km2 = float(ar[insanc].sum())
+        un = np.concatenate([[False], ~insanc])
+        basins = np.where(un[lab_r] & (basins == 0), np.uint8(3), basins)
+        for j in np.argsort(-vol)[:40]:
+            worst.append(dict(y=int(com[j][0]) + y0w, x=int(com[j][1]) + x0w, area_km2=round(float(ar[j]), 1), max_depth_m=round(float(mxr[j]), 1),
+                              volume_km3=round(float(vol[j]) / 1e9, 3), kind="inside a sanctioned basin" if insanc[j] else "UNRESOLVED",
+                              cls=int(cls[int(com[j][0]), int(com[j][1])]), dest_kind=int(dk[int(com[j][0]), int(com[j][1])])))
+    del zc2, dep2
+    cut = np.clip(z0 - z, 0.0, None).astype(np.float32)
+    fill = np.clip(z - z0, 0.0, None).astype(np.float32)
+
+    def sites(field, thr, top=30):
+        lb, nn = ndimage.label(field > thr, np.ones((3, 3), bool))
+        if not nn:
+            return []
+        ii = np.arange(1, nn + 1)
+        v = np.asarray(ndimage.sum(field * area * 1e6, lb, ii)); mxs = np.asarray(ndimage.maximum(field, lb, ii))
+        npx = np.asarray(ndimage.sum(np.ones((H, W)), lb, ii)); cm = ndimage.center_of_mass(field > thr, lb, ii)
+        return [dict(y=int(cm[j][0]) + y0w, x=int(cm[j][1]) + x0w, px=int(npx[j]), max_m=round(float(mxs[j]), 1), volume_km3=round(float(v[j]) / 1e9, 3))
+                for j in np.argsort(-v)[:top]]
+    cm_ = cut > 0.01
+    fm_ = fill > 0.01
+    ring_cut = ring & cm_
+    by_cls = {int(k_): int(v_) for k_, v_ in zip(*np.unique(cls[cm_ & (cut > 1.0)], return_counts=True))}
+    sy = step_y[cm_ & (cut > 1.0)]; sx = step_x[cm_ & (cut > 1.0)]
+    rep = dict(producer=Path(__file__).name, slug=a.slug, date=str(date.today()), heights=a.heights, origin=[y0w, x0w], shape=[H, W],
+               authority="the author's fidelity specification (2026-09-25), point 8; R80-2 (Riftlands aquifer); R12 (lake seal)",
+               partition=a.partition, hydrology="l8_routing_20260924_v16_p2d (pass 2, experiment status: provisional)", lock_source=field_lock or "record bits (v13 aux)",
+               params=dict(pit_fill_m=PIT_FILL_M, eps_per_km=EPS_PER_KM, max_cut_m=a.max_cut, max_fill_m=a.max_fill, max_breach_km=a.max_breach_km,
+                           land_min_m=LAND_MIN_M,
+                           ring_margin_m=RING_MARGIN_M, sanction_frac=SANCTION_FRAC, widening="none (v2)"),
+               outlets=dict(water_px=int(water.sum()), crater_window_px=crater_px, window_edge=windowed, sanctioned_sinks=int(sinks.sum())),
+               before=before, tiny_pits_filled=pits,
+               sanctioned=dict(riftlands_subbasins=n_rift, endorheic_basins=n_endo, l8_endorheic_terminal_px_outside=term_outside,
+                               largest=[dict(kind={1: "Riftlands sub-basin (aquifer)", 2: "endorheic basin"}[k_], area_km2=round(ar_, 1),
+                                             max_depth_m=round(md_, 1), sink=[yy_, xx_]) for k_, ar_, md_, yy_, xx_ in sanc[:25]]),
+               flood=dict(traces=n_trace, entry_raises=n_raise, cut_cell_updates=n_cutc, abandoned=n_abandon, overlong=n_long),
+               cut=dict(px=int(cm_.sum()), px_over_1m=int((cut > 1.0).sum()), p50=round(float(np.median(cut[cm_])), 2) if cm_.any() else 0.0,
+                        p99=round(float(np.percentile(cut[cm_], 99)), 1) if cm_.any() else 0.0, max=round(float(cut.max()), 1),
+                        volume_km3=round(float((cut * area * 1e6).sum()) / 1e9, 3), by_class_over_1m=by_cls,
+                        notch_width="one flood-path cell", cell_km_at_cuts=dict(ns_p50=round(float(np.median(sy)), 3) if sy.size else None,
+                                                                             ew_p50=round(float(np.median(sx)), 3) if sx.size else None),
+                        top_sites=sites(cut, 5.0)),
+               fill=dict(px=int(fm_.sum()), px_over_1m=int((fill > 1.0).sum()), p50=round(float(np.median(fill[fm_])), 2) if fm_.any() else 0.0,
+                         p99=round(float(np.percentile(fill[fm_], 99)), 1) if fm_.any() else 0.0, max=round(float(fill.max()), 1),
+                         volume_km3=round(float((fill * area * 1e6).sum()) / 1e9, 3), top_sites=sites(fill, 1.0)),
+               seal_ring=dict(px=int(ring.sum()), lowered_px=int(ring_cut.sum()), lowered_max_m=round(float(cut[ring_cut].max()), 1) if ring_cut.any() else 0.0),
+               after=dict(residual_depressions=int(n_r), sanctioned_km2=round(sanctioned_km2), unresolved_km2=round(unresolved_km2),
+                          unresolved_share_of_land=round(unresolved_km2 / max(land_km2, 1e-9), 6), worst=worst),
+               locked_bitexact=bool(np.array_equal(z[locked], z0[locked])),
+               floors_respected=bool(not ((z < floorabs - 1e-6) & ~locked).any()),
+               cut_cap_respected=bool(float(cut[~mtn_c].max() if (~mtn_c).any() else 0.0) <= float(a.max_cut) + 1e-6 and float(cut[mtn_c].max() if mtn_c.any() else 0.0) <= float(a.mountain_max_cut) + 1e-6),
+               gorges_gt_150m=sites(np.where(cut > 150.0, cut, 0.0), 150.0, top=40), mountain_max_cut_m=a.mountain_max_cut,
+               seconds=round(time.perf_counter() - t0, 1), log=log)
+    out.mkdir(parents=True)
+    np.save(out / f"{a.slug}_elev_integrity.npy", z.astype(z_in.dtype if z_in.dtype == np.float64 else np.float32))
+    np.save(out / f"{a.slug}_integrity_cut.npy", cut)
+    np.save(out / f"{a.slug}_integrity_fill.npy", fill)
+    np.save(out / f"{a.slug}_integrity_basins.npy", basins)
+    np.save(out / f"{a.slug}_integrity_sinks.npy", sinks)
+    (out / "integrity.json").write_text(json.dumps(rep, indent=1), encoding="utf-8")
+    # ---- plate
+    f = max(1, int(np.ceil(max(H, W) / 1400)))
+    zz = z[::f, ::f]
+    dyk = float(np.median(step_y)) * f * 1000; dxk = float(np.median(step_x)) * f * 1000
+    gy_, gx_ = np.gradient(zz, dyk, dxk)
+    s_ = np.clip((0.7071 + 0.7071 * (gx_ * 0.7071 + gy_ * 0.7071)) / np.sqrt(1 + gx_ ** 2 + gy_ ** 2), 0, 1)
+    rgb = (np.stack([s_] * 3, -1) * 225).astype(np.float32)
+    bs = basins[::f, ::f]
+    rgb[bs == 1] = rgb[bs == 1] * 0.55 + np.array([0, 110, 0]) * 0.45
+    rgb[bs == 2] = rgb[bs == 2] * 0.55 + np.array([160, 140, 0]) * 0.45
+    rgb = rgb.astype(np.uint8)
+    rgb[water[::f, ::f]] = (150, 180, 215)
+    rgb[ndimage.maximum_filter(fill[::f, ::f], size=2) > 1.0] = (40, 200, 230)
+    rgb[ndimage.maximum_filter(cut[::f, ::f], size=2) > 1.0] = (235, 100, 30)
+    rgb[ndimage.maximum_filter((bs == 3).astype(np.uint8), size=2) > 0] = (210, 0, 210)
+    im = Image.fromarray(rgb)
+    d = ImageDraw.Draw(im)
+    d.text((6, 6), f"drainage integrity v2 {a.slug}: orange cut, cyan fill, green Riftlands sub-basins (aquifer), olive endorheic basins, "
+                   f"magenta UNRESOLVED; residual unresolved {unresolved_km2:,.0f} km2", fill=(255, 255, 0))
+    im.save(out / f"{a.slug}_integrity_plate.png")
+    print(json.dumps({k_: rep[k_] for k_ in ("before", "tiny_pits_filled", "flood", "seal_ring", "locked_bitexact", "floors_respected", "cut_cap_respected", "seconds")}))
+    print(json.dumps({k_: {kk_: vv_ for kk_, vv_ in rep[k_].items() if kk_ not in ("top_sites", "worst", "largest")} for k_ in ("sanctioned", "cut", "fill", "after")}))
+    for w_ in worst[:15]:
+        print(w_)
+
+
+if __name__ == "__main__":
+    main()

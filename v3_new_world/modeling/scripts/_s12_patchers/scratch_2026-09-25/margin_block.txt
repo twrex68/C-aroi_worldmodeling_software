@@ -1,0 +1,52 @@
+    # ---- R91: circle margins (class 11) = foothills / hinterland from the nearest range + the district.
+    # ENCLOSED HOLES (window test 6): small land holes (margin or plain classes, <= HOLE_MAX_KM2) whose ring touches only
+    # mountain-stage ground (range/lone/hill) or protected land are brush spacing inside a range ("open ground inside the
+    # circles", R91): they continue the range -- 0.85 x its smoothed uplift and erodibility, its carving and ceiling -- and
+    # join the Stage D domain (field lem_extra). Held at plain height they became square pits that drainage converged on.
+    marg = ((cls == 11) & ~protect) | hole_enc
+    lem_extra = hole_enc & (cls == 12)
+    n_hint = 0; n_enc = int(hole_enc.sum())
+    if marg.any() and rng_c.any():
+        d_m, (jy, jx) = ndimage.distance_transform_edt(~rng_c, sampling=(dy, dx), return_indices=True)
+        my, mx = np.nonzero(marg)
+        ny, nx = jy[my, mx], jx[my, mx]; dd = d_m[my, mx].astype(np.float64)
+        del jy, jx, d_m
+        n_own = owner[ny, nx]; n_fam = family[ny, nx]; n_ceil = ceiling[ny, nx].astype(np.float64)
+        enc = hole_enc[my, mx]
+        back = np.zeros(my.shape, bool)
+        own_r = np.where(rng_c, owner, 0)
+        for rid in np.unique(n_own):
+            rr = ruled.get(int(rid), {})
+            if rr.get("family_code") != 10 or rr.get("front_bearing_deg") is None:
+                continue
+            cy_, cx_ = ndimage.center_of_mass(own_r == rid)
+            b_ = np.radians(rr["front_bearing_deg"]); fy_, fx_ = -np.cos(b_), np.sin(b_)
+            sel = n_own == rid
+            back[sel] = ((my[sel] - cy_) * fy_ + (mx[sel] - cx_) * fx_) < 0
+        dmf = dfam[my, mx]
+        hint = (back | (dmf == 5)) & ~enc
+        base_m = z_rec[my, mx].astype(np.float64)
+        uu = np.where(hint, 0.5 * (1.0 - smoothstep(dd / 150.0)), 0.3 * np.exp(-dd / 25.0))
+        uu = np.where(dmf == 13, 0.5 * uu, uu)
+        u[my, mx] = uu.astype(np.float32)
+        k[my, mx] = np.where(hint, 0.5, 2.0); acc[my, mx] = np.where(hint, 16.0, 6.0); dm[my, mx] = np.where(hint, 1.0, 1.3)
+        frac = np.where(hint, 0.6, 0.35)
+        cap = np.where(np.isfinite(n_ceil), base_m + frac * (n_ceil - base_m), base_m + 300.0)
+        ceiling[my, mx] = np.maximum(cap, base_m + 50.0).astype(np.float32)
+        zs[my, mx] = (base_m + noise5[my, mx]).astype(np.float32)
+        family[my, mx] = n_fam
+        n_hint = int(hint.sum())
+        if enc.any():
+            rw = rng_c.astype(np.float32)
+            den = ndimage.gaussian_filter(rw, 4.0)
+            u_s = ndimage.gaussian_filter(np.where(rng_c, u, 0.0).astype(np.float32), 4.0) / np.maximum(den, 1e-6)
+            k_s = ndimage.gaussian_filter(np.where(rng_c, k, 0.0).astype(np.float32), 4.0) / np.maximum(den, 1e-6)
+            ey, ex = my[enc], mx[enc]; ry, rx = ny[enc], nx[enc]
+            u[ey, ex] = (0.85 * np.where(den[ey, ex] > 1e-3, u_s[ey, ex], u[ry, rx])).astype(np.float32)
+            k[ey, ex] = np.where(den[ey, ex] > 1e-3, k_s[ey, ex], k[ry, rx]).astype(np.float32)
+            acc[ey, ex] = acc[ry, rx]; dm[ey, ex] = dm[ry, rx]
+            ceiling[ey, ex] = np.where(np.isfinite(n_ceil[enc]), n_ceil[enc], ceiling[ey, ex]).astype(np.float32)
+            del u_s, k_s, den, rw
+    margin_rep = dict(margin_px=int(((cls == 11) & ~protect).sum()), enclosed_hole_px=n_enc, enclosed_plain_px=int(lem_extra.sum()),
+                      enclosed_holes=int(len(enc_ids)), hole_max_km2=HOLE_MAX_KM2, hinterland_px=n_hint,
+                      foothill_px=int(marg.sum()) - n_hint - n_enc)

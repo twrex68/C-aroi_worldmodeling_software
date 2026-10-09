@@ -1,0 +1,41 @@
+                # v13: THE INNER GORGE (R99; defect D18). The landscape model carves the side canyons down to the trunk, but
+                # the trunk is a held course one cell wide: at 1.9 km the systems read as raised tablelands with no trench
+                # (the S12 review against the Colorado Plateau ETOPO at the same km/px, where the Grand Canyon is a sinuous
+                # band 2-6 px wide). After the fit and the benches each trunk is cut into a GORGE: the floor on the trunk's
+                # graded profile; a half-width of GORGE_KW km per km of depth (the Grand Canyon: ~16 km rim to rim at 1.8 km),
+                # clipped to GORGE_W; a stepped wall (an inner gorge, a sloped platform, two cliff bands, the rim slope;
+                # GORGE_KNOTS, monotone) whose bench positions wander +-8% (x2.5 sd) along the course; up to the local rim, the
+                # uncarved plateau start smoothed over the plateau cells. It only lowers, and only plateau cells.
+                gorge_rep = None
+                if ctrunk is not None and ctrunk.any() and not a.no_gorge:
+                    from scipy.interpolate import PchipInterpolator
+                    dyk_, dxk_ = nt.mean_step_km()
+                    near_ = ndimage.binary_dilation(C4, iterations=int(np.ceil(GORGE_W[1] / min(dyk_, dxk_))) + 2)
+                    trk_ = ctrunk & near_
+                    if trk_.any():
+                        dtr_, (iyt_, ixt_) = ndimage.distance_transform_edt(~trk_, sampling=(dyk_, dxk_), return_indices=True)
+                        zfl_ = zz[iyt_, ixt_]
+                        del iyt_, ixt_
+                        sgr_ = max(1.0, 6.0 / step)
+                        wr_ = ndimage.gaussian_filter(C4.astype(np.float32), sgr_)
+                        rim_ = ndimage.gaussian_filter(np.where(C4, zs, 0.0).astype(np.float32), sgr_) / np.maximum(wr_, 1e-6)
+                        dep_ = np.maximum(rim_ - zfl_, 0.0)
+                        wg_ = np.clip(GORGE_KW * dep_ / 1000.0, GORGE_W[0], GORGE_W[1])
+                        nb_ = NZ.value_noise((Hf, Wf), max(2.0, 25.0 / step), slug, 'lem_v13', 'gorge_bench', octaves=2)[sw].astype(np.float64)
+                        nb_ = np.clip((nb_ - nb_.mean()) / max(float(nb_.std()), 1e-9), -2.5, 2.5)
+                        fpr_ = PchipInterpolator(np.array([k_[0] for k_ in GORGE_KNOTS]), np.array([k_[1] for k_ in GORGE_KNOTS]))
+                        t_g = np.clip(dtr_ / np.maximum(wg_, 1e-3) * (1.0 + 0.08 * nb_), 0.0, 1.0)
+                        gz_ = zfl_ + dep_ * fpr_(t_g)
+                        G_ = C4 & (dtr_ < wg_ * 1.25)
+                        low_ = G_ & (gz_ < zz)
+                        lw_ = (zz - gz_)[low_]
+                        zz[low_] = gz_[low_]
+                        gorge_rep = dict(trunk_px=int(trk_.sum()), corridor_px=int(G_.sum()), lowered_px=int(low_.sum()),
+                                         depth_m_p50_max=[round(float(np.median(dep_[trk_ | G_])), 1), round(float(dep_[G_].max()), 1)] if G_.any() else None,
+                                         halfwidth_km_p10_p50_p90=[round(float(np.percentile(wg_[G_], q)), 2) for q in (10, 50, 90)] if G_.any() else None,
+                                         lowered_m_p50_p90_max=[round(float(np.median(lw_)), 1), round(float(np.percentile(lw_, 90)), 1), round(float(lw_.max()), 1)] if lw_.size else None,
+                                         kw_km_per_km=GORGE_KW, w_clip_km=GORGE_W, knots=GORGE_KNOTS)
+                        print('v13 inner gorge:', gorge_rep, flush=True)
+                        del dtr_, zfl_, wr_, rim_, dep_, wg_, nb_, t_g, gz_, G_, low_
+                if canyon_rep is not None:
+                    canyon_rep['gorge_v13'] = gorge_rep
