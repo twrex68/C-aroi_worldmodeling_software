@@ -6,6 +6,8 @@ Packages P0–P8 are defined in the [update plan](<C:/Users/Zakalwe/Documents/Cl
 
 ## Completion cache and recovery
 
+The initial [foundation implementation](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/HANDOFF.md>) has 35 passing bounded test methods covering metadata, strict completion refusals and source preservation. Actual runner adoption, complete dependency discovery, process-tree limits and job/reboot recovery remain pending; this evidence does not mark every test in the table below complete.
+
 | Test | Fixture and independent evidence | Acceptance | Package |
 |---|---|---|---|
 | Required record schema | Status only, unknown schema, missing generation/output list, empty dependency bundle, wrong field types, string/numeric/null gates, duplicate JSON keys | Invalid records rejected with structured reasons; validator does not crash; exact required stage gates checked | P1 |

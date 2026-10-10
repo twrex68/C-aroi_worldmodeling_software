@@ -8,8 +8,9 @@ import unittest
 import zipfile
 
 from world_model.catalog import Catalog, verify_catalog
-from world_model.contracts import ContractError, FieldSpec, GridSpec, WorldSpec
+from world_model.contracts import ArrayHeader, ContractError, FieldSpec, GridSpec, WorldSpec
 from world_model.safe_io import array_headers, file_identity, load_json, resolve_asset, write_new_json
+from world_model.legacy_identity import resolve_code_identity
 
 EXAMPLES = Path(__file__).resolve().parents[1] / "profiles"
 
@@ -80,7 +81,7 @@ class ContractTests(unittest.TestCase):
 
     def test_json_duplicate_keys_nonfinite_and_size_refused(self):
         p = self.root / "bad.json"
-        for raw in ('{"x":1,"x":2}', '{"x":NaN}', '{"x":Infinity}', '{"x":'):
+        for raw in ('{"x":1,"x":2}', '{"x":NaN}', '{"x":Infinity}', '{"x":1e999}', '{"x":'):
             p.write_text(raw, encoding="utf-8")
             with self.assertRaises(ContractError):
                 load_json(p)
@@ -137,6 +138,37 @@ class ContractTests(unittest.TestCase):
         with zipfile.ZipFile(p, "w") as archive:
             archive.writestr("height.npy", npy_bytes())
         self.assertEqual(array_headers(p, max_payload_bytes=100)[0]["member"], "height")
+
+    def test_corrupt_npz_is_structured_refusal(self):
+        p = self.root / "corrupt.npz"
+        p.write_bytes(b"not a zip archive")
+        with self.assertRaises(ContractError):
+            array_headers(p, max_payload_bytes=100)
+
+    def test_legacy_resolution_requires_exact_preserved_and_current_code(self):
+        (self.root / "current.py").write_bytes(b"pointer = 'new'\n")
+        (self.root / "preserved.py").write_bytes(b"pointer = 'old'\n")
+        write_new_json(self.root / "errata.json", {"errata": [{"id": "E-test"}]})
+        original_hash = file_identity(self.root / "preserved.py")["sha256"]
+        entry = {"name": "loader", "path": "current.py", "sha256": original_hash}
+        resolution = {"original_path": "current.py", "frozen_sha256": original_hash,
+                      "preserved_path": "preserved.py", "current_sha256": file_identity(self.root / "current.py")["sha256"],
+                      "authority_path": "errata.json", "authority_id": "E-test"}
+        result = resolve_code_identity(entry, resolution, self.root)
+        self.assertEqual(result["entry_name"], "loader")
+        for key, value in (("frozen_sha256", "0" * 64), ("current_sha256", "0" * 64),
+                           ("authority_id", "missing"), ("original_path", "other.py")):
+            with self.subTest(key=key), self.assertRaises(ContractError):
+                resolve_code_identity(entry, {**resolution, key: value}, self.root)
+        (self.root / "preserved.py").write_bytes(b"changed original")
+        with self.assertRaises(ContractError):
+            resolve_code_identity(entry, resolution, self.root)
+
+    def test_catalog_verification_requires_positive_payload_budget(self):
+        catalog = Catalog.from_dict(self._catalog_doc())
+        for limit in (None, True, 0, -1):
+            with self.assertRaises(ContractError):
+                verify_catalog(catalog, self.root, max_payload_bytes=limit)
 
     def _catalog_doc(self):
         write_new_json(self.root / "world.json", self.profile)
@@ -196,6 +228,18 @@ class ContractTests(unittest.TestCase):
         with self.assertRaises(FileExistsError):
             write_new_json(p, {"second": 2})
         self.assertEqual(load_json(p), {"first": 1})
+
+    def test_nonexistent_or_unsupported_numeric_dtypes_refused_consistently(self):
+        for dtype in ("<f1", "|b4", "<c8", "|O8", "<i16"):
+            with self.subTest(dtype=dtype):
+                with self.assertRaises(ContractError):
+                    FieldSpec("height", "tile", "bed", "m", "datum", "mask", dtype)
+                with self.assertRaises(ContractError):
+                    ArrayHeader(None, (2, 3), dtype, False, 24)
+                p = self.root / "unsupported.npy"
+                p.write_bytes(npy_bytes(dtype=dtype))
+                with self.assertRaises(ContractError):
+                    array_headers(p, max_payload_bytes=1000)
 
 
 if __name__ == "__main__":

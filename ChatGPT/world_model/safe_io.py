@@ -16,7 +16,7 @@ import re
 import struct
 import zipfile
 
-from .contracts import ContractError, exact_keys, positive_int
+from .contracts import ContractError, PRIMITIVE_DTYPE_PATTERN, exact_keys, positive_int
 
 MAX_JSON_BYTES = 8 * 1024 * 1024
 MAX_HEADER_BYTES = 64 * 1024
@@ -40,7 +40,7 @@ def load_json(path: Path, *, max_bytes: int = MAX_JSON_BYTES):
         raise ContractError(f"JSON exceeds {max_bytes} bytes: {path}")
     try:
         return json.loads(raw.decode("utf-8-sig"), object_pairs_hook=_unique_object,
-                          parse_constant=lambda value: _reject_constant(value))
+                          parse_constant=lambda value: _reject_constant(value), parse_float=_finite_float)
     except (ValueError, UnicodeError, RecursionError) as exc:
         raise ContractError(f"Invalid JSON at {path}: {exc}") from exc
 
@@ -49,7 +49,15 @@ def _reject_constant(value):
     raise ContractError(f"JSON: nonfinite constant {value}")
 
 
-def resolve_asset(root: Path, relative: str) -> Path:
+def _finite_float(value):
+    parsed = float(value)
+    if not math.isfinite(parsed):
+        raise ContractError("JSON: overflowing/nonfinite numeric literal")
+    return parsed
+
+
+def relative_asset_path(relative: str) -> PurePosixPath:
+    """Validate the path syntax before any file or output directory exists."""
     if not isinstance(relative, str) or not relative or "\\" in relative or ":" in relative:
         raise ContractError("asset.path: forward-slash relative path required")
     pp, wp = PurePosixPath(relative), PureWindowsPath(relative)
@@ -58,6 +66,13 @@ def resolve_asset(root: Path, relative: str) -> Path:
     if any(p.endswith((".", " ")) or re.fullmatch(r"(?i)(con|prn|aux|nul|com[1-9]|lpt[1-9])(\..*)?", p)
            for p in pp.parts):
         raise ContractError("asset.path: ambiguous Windows device/path name")
+    if any(char in relative for char in '<>"|?*') or any(ord(char) < 32 for char in relative):
+        raise ContractError("asset.path: invalid/control characters refused")
+    return pp
+
+
+def resolve_asset(root: Path, relative: str) -> Path:
+    relative_asset_path(relative)
     base = Path(root).resolve(strict=True)
     candidate = (base / relative).resolve(strict=True)
     if not base.is_dir() or not candidate.is_relative_to(base) or not candidate.is_file():
@@ -103,7 +118,7 @@ def _npy_header(stream, file_bytes: int, max_payload_bytes: int) -> dict:
     exact_keys(spec, {"descr", "fortran_order", "shape"}, "NPY.header")
     dtype = spec["descr"]
     # Metadata strings are common in legacy NPZs; inspect them without loading.
-    if not isinstance(dtype, str) or not re.fullmatch(r"[<>=|](?:[fiub](?:1|2|4|8)|[US][0-9]+)", dtype):
+    if not isinstance(dtype, str) or not re.fullmatch(PRIMITIVE_DTYPE_PATTERN, dtype):
         raise ContractError(f"Object/structured/unsupported NPY dtype refused: {dtype!r}")
     itemsize = int(dtype[2:]) * (4 if dtype[1] == "U" else 1)
     shape = spec["shape"]
@@ -121,6 +136,14 @@ def _npy_header(stream, file_bytes: int, max_payload_bytes: int) -> dict:
 
 
 def array_headers(path: Path, *, max_payload_bytes: int) -> list[dict]:
+    """Convert corrupt ZIP metadata into a normal contract refusal."""
+    try:
+        return _array_headers(path, max_payload_bytes=max_payload_bytes)
+    except zipfile.BadZipFile as exc:
+        raise ContractError(f"Invalid NPZ archive: {path}") from exc
+
+
+def _array_headers(path: Path, *, max_payload_bytes: int) -> list[dict]:
     """Inspect NPY/NPZ header schemas within an explicit decompressed-size limit."""
     positive_int(max_payload_bytes, "max_payload_bytes")
     path = Path(path)

@@ -9,7 +9,7 @@ from dataclasses import dataclass
 from pathlib import Path
 import re
 
-from .contracts import ContractError, WorldSpec, exact_keys, identifier, nonempty
+from .contracts import ArrayHeader, ContractError, WorldSpec, exact_keys, identifier, nonempty, positive_int
 from .safe_io import array_headers, file_identity, load_json, resolve_asset
 
 STATUSES = {"approved", "validated", "candidate", "installed", "experiment",
@@ -26,7 +26,7 @@ class AssetSpec:
     sha256: str
     bytes: int
     authority: tuple[str, ...]
-    array_headers: tuple[dict, ...]
+    array_headers: tuple[ArrayHeader, ...]
 
     @classmethod
     def from_dict(cls, doc: dict) -> AssetSpec:
@@ -49,17 +49,8 @@ class AssetSpec:
             raise ContractError("asset.array_headers: bounded header list required")
         if Path(doc["path"]).suffix in {".npy", ".npz"} and not headers:
             raise ContractError("asset.array_headers: array assets require inspected headers")
-        for header in headers:
-            exact_keys(header, {"member", "shape", "dtype", "fortran_order", "payload_bytes"}, "array_header")
-            if header["member"] is not None:
-                nonempty(header["member"], "array_header.member")
-            if not isinstance(header["shape"], list) or len(header["shape"]) > 8 or any(
-                    type(n) is not int or n < 0 for n in header["shape"]):
-                raise ContractError("array_header.shape: invalid dimensions")
-            nonempty(header["dtype"], "array_header.dtype")
-            if type(header["fortran_order"]) is not bool or type(header["payload_bytes"]) is not int or header["payload_bytes"] < 0:
-                raise ContractError("array_header: invalid order/size")
-        return cls(**{**doc, "authority": tuple(doc["authority"]), "array_headers": tuple(headers)})
+        parsed_headers = tuple(ArrayHeader.from_dict(header) for header in headers)
+        return cls(**{**doc, "authority": tuple(doc["authority"]), "array_headers": parsed_headers})
 
 
 @dataclass(frozen=True)
@@ -154,6 +145,7 @@ class Catalog:
 
 def verify_catalog(catalog: Catalog, root: Path, *, max_payload_bytes: int) -> dict:
     """Verify all selected references; preserve each failure without promotion."""
+    positive_int(max_payload_bytes, "max_payload_bytes")
     observations, errors = [], []
     for asset in catalog.assets:
         try:
@@ -162,7 +154,8 @@ def verify_catalog(catalog: Catalog, root: Path, *, max_payload_bytes: int) -> d
             if actual != {"sha256": asset.sha256, "bytes": asset.bytes}:
                 raise ContractError("file identity mismatch")
             if asset.array_headers:
-                if tuple(array_headers(path, max_payload_bytes=max_payload_bytes)) != asset.array_headers:
+                actual_headers = tuple(ArrayHeader.from_dict(h) for h in array_headers(path, max_payload_bytes=max_payload_bytes))
+                if actual_headers != asset.array_headers:
                     raise ContractError("array header mismatch")
             observations.append({"asset_id": asset.asset_id, **actual, "verified": True})
         except (OSError, ValueError, RuntimeError) as exc:

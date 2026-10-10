@@ -13,6 +13,7 @@ The root README is the entry point. This guide organizes the existing corpus wit
 | `v3_new_world/modeling/intermediates/`, `climate/`, `render/`, `releases/` | Model grids, checkpoints, run outputs and release assets | Ordinary arrays stay external to Git; source/prose remain tracked |
 | `modeling/` and `Claude outputs/` | Earlier physical cascade and inherited source | Retain and catalogue; reuse only with the correct inputs and authority |
 | `ChatGPT/physical_model/` and other `ChatGPT/` packages | Independent reviews, comparison tools, proposals, proofs and GIS work | Track source/prose/configuration under storage policy; generated data remain local |
+| `ChatGPT/world_model/` | Maintained portable contracts, selected baseline catalogue, strict completion helper and bounded evidence | Reusable modules have no project paths; Cëaroi selection stays in profiles/legacy adapters. Numerical producers and runner migration remain pending; read its handoff. |
 | `Review/` | Author plates, drawings, composed controls and preview evidence | Track selected current controls in LFS and authored line extraction; catalogue other assets |
 | `_archive-legacy/`, `backups/`, source snapshots | Historical/reference copies | Preserve; track source/prose; no deletion or bulk relocation |
 | `novel/`, `ttrpg/`, `wiki-notes/` | Separate authored tracks | Track text; physical code does not generate culture |

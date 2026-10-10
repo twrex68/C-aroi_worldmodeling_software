@@ -10,12 +10,17 @@ import math
 import re
 from typing import Any
 
+NUMERIC_DTYPE_PATTERN = r"[<>=|](?:f(?:2|4|8)|[iu](?:1|2|4|8)|b1)"
+PRIMITIVE_DTYPE_PATTERN = r"[<>=|](?:f(?:2|4|8)|[iu](?:1|2|4|8)|b1|[US][0-9]+)"
+
 
 class ContractError(ValueError):
     """A caller-actionable refusal, with the offending field and reason."""
 
 
 def exact_keys(value: Any, keys: set[str], where: str) -> dict:
+    if isinstance(value, dict) and any(not isinstance(key, str) for key in value):
+        raise ContractError(f"{where}: object keys must be strings")
     if not isinstance(value, dict) or set(value) != keys:
         actual = set(value) if isinstance(value, dict) else set()
         raise ContractError(f"{where}: expected object keys {sorted(keys)}; "
@@ -69,6 +74,36 @@ class PlanetSpec:
     def from_dict(cls, doc: dict) -> PlanetSpec:
         exact_keys(doc, set(cls.__dataclass_fields__), "planet")
         return cls(**doc)
+
+
+@dataclass(frozen=True)
+class ArrayHeader:
+    """Immutable primitive NPY schema, including safe legacy string metadata."""
+    member: str | None
+    shape: tuple[int, ...]
+    dtype: str
+    fortran_order: bool
+    payload_bytes: int
+
+    def __post_init__(self):
+        if self.member is not None:
+            nonempty(self.member, "array_header.member")
+        if not isinstance(self.shape, tuple) or len(self.shape) > 8 or any(type(n) is not int or n < 0 for n in self.shape):
+            raise ContractError("array_header.shape: invalid dimensions")
+        if not isinstance(self.dtype, str) or not re.fullmatch(PRIMITIVE_DTYPE_PATTERN, self.dtype):
+            raise ContractError("array_header.dtype: primitive supported dtype required")
+        if type(self.fortran_order) is not bool or type(self.payload_bytes) is not int or self.payload_bytes < 0:
+            raise ContractError("array_header: invalid order/size")
+        itemsize = int(self.dtype[2:]) * (4 if self.dtype[1] == "U" else 1)
+        if self.payload_bytes != math.prod(self.shape) * itemsize:
+            raise ContractError("array_header: payload size disagrees with dimensions/type")
+
+    @classmethod
+    def from_dict(cls, doc: dict) -> ArrayHeader:
+        exact_keys(doc, set(cls.__dataclass_fields__), "array_header")
+        if not isinstance(doc["shape"], list):
+            raise ContractError("array_header.shape: JSON array required")
+        return cls(**{**doc, "shape": tuple(doc["shape"])})
 
 
 @dataclass(frozen=True)
@@ -155,7 +190,7 @@ class FieldSpec:
         nonempty(self.units, "field.units")
         if self.vertical_datum is not None:
             nonempty(self.vertical_datum, "field.vertical_datum")
-        if not isinstance(self.dtype, str) or not re.fullmatch(r"[<>=|][fiub](1|2|4|8)", self.dtype):
+        if not isinstance(self.dtype, str) or not re.fullmatch(NUMERIC_DTYPE_PATTERN, self.dtype):
             raise ContractError("field.dtype: supported primitive numeric NPY dtype required")
 
     def validate_header(self, header: dict, grid: GridSpec) -> None:

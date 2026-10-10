@@ -118,6 +118,8 @@ Landlab is the first terrain reference to evaluate for modular routing/evolution
 
 ## Implementation sequence and acceptance
 
+Implementation has started: the [foundation handoff](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/HANDOFF.md>) records the byte-verified baseline catalogue, portable metadata contracts and tested completion replacement. P0/P1 remain open for complete legacy bindings and actual runner/recovery integration. These foundation checks do not close terrain, climate or stage 3 portability acceptance.
+
 ### Stage 3 code repair documentation and portability
 
 Stage 3 is **P2 Terrain and water integration**, the third step after P0 and P1. It must deliver repaired, documented code with demonstrated portability; an integrated Cëaroi run alone cannot close this step. This is an explicit author requirement from 9 October 2026. The same interfaces govern later packages as their implementations are migrated.
