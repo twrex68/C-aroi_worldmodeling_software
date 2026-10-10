@@ -1,0 +1,54 @@
+{
+  "schema": "carrand-selected-level-land-fit-v1",
+  "inputs": {
+    "mask": {
+      "path": "ChatGPT/world_model/evidence/carrand_individual_masks_v1.work/individual_lakes_candidate_v1.npz",
+      "sha256": "156a0f89ba589b1b1a0e4369ed6af425e9f0abfb7eb3a94e8a6e0c8cedad45cb"
+    },
+    "crop": {
+      "path": "ChatGPT/world_model/evidence/carrand_detail_v1.work/native_crop.npz",
+      "sha256": "4dcd1af4ec9025750f85e438caf6f682fd71647e3461935ceab7fe2610350afc"
+    },
+    "terrain": {
+      "path": "v3_new_world/modeling/intermediates/rf1/drainage_integrity_20261001_c2_lp/lp_elev_integrity.npy",
+      "sha256": "c2fb88466761896e7c521686e598a067d47c51e1b28c5f2b313685e60b6eb8e3"
+    },
+    "raise_mask": {
+      "path": "Review/overlays and ai output/S13_compositions/r138_raise_mask_native.npy",
+      "sha256": "fd1f21f6af88eb24bd720e439d829762db15daf998058f4066a3a5446392c9b3"
+    },
+    "selection": {
+      "path": "ChatGPT/world_model/profiles/carrand_middle_elevation_approval_v1.json",
+      "sha256": "1500cbd1efc3607706f681a1f688440ce0e6d995f96d3d9b8cb93aa14b5b67a7"
+    },
+    "geometry": {
+      "path": "ChatGPT/world_model/profiles/carrand_inventory_v3.json",
+      "sha256": "3178d9d9fa46e4ac7b6f8ebd9dbbdaab0c98cb575f0ea01055da0755613288ff"
+    },
+    "outlet_patch": {
+      "path": "ChatGPT/world_model/evidence/carrand_outlet_corrected_v3.work/CARRAND_OUTLET_TOPOLOGY_PATCH_v1.npz",
+      "sha256": "91fb04f6e9141d12ee44780de6ad4849493ce2fec50bf62a0c37551ba1b17275"
+    },
+    "study": {
+      "path": "ChatGPT/world_model/evidence/carrand_pool_profile_study_v1.work/CARRAND_POOL_PROFILE_STUDY_v1.json",
+      "sha256": "dfc4ddcb18491a38bf3c6c3a46bdf7b202bff756106c74e4c05196b00d46b27a"
+    }
+  },
+  "bbox_y0_y1_x0_x1": [
+    1120,
+    3424,
+    2100,
+    4860
+  ],
+  "ring_cells": 12,
+  "land_floor_m": 500,
+  "shore_margin_m": 2,
+  "scope": "Source-stage land-support candidate for selected middle lake elevations; no inherited terrain overwrite or physical adoption.",
+  "coarse_step_native_cells": 8,
+  "coarse_smoothing_sigma_cells": 6,
+  "minimum_shore_margin_m": 2,
+  "ring_texture_fraction": 0.25,
+  "surface_control_precision_m": 0.01,
+  "design_method": "Reconstruct plain datum support with a shore-normal rise and bounded inherited alongshore variation; mean plain-ring datum equals selected lake+35. Interpolate regional plain datum between lake-associated plateaus. This is a source-stage scaffold, not a post-process terrain patch.",
+  "consumer_rule": "Apply only as an explicit input to repaired source producers, with separate mountain/rough-country relief, shoreline and seam treatment. Do not replace an existing elevation array or directly feed this scaffold to hydrology."
+}

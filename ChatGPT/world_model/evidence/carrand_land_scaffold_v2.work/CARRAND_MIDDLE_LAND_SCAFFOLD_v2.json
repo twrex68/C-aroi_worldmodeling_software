@@ -1,0 +1,598 @@
+{
+  "schema": "carrand-selected-middle-land-scaffold-v1",
+  "inputs": {
+    "mask": {
+      "path": "ChatGPT/world_model/evidence/carrand_individual_masks_v1.work/individual_lakes_candidate_v1.npz",
+      "sha256": "156a0f89ba589b1b1a0e4369ed6af425e9f0abfb7eb3a94e8a6e0c8cedad45cb"
+    },
+    "crop": {
+      "path": "ChatGPT/world_model/evidence/carrand_detail_v1.work/native_crop.npz",
+      "sha256": "4dcd1af4ec9025750f85e438caf6f682fd71647e3461935ceab7fe2610350afc"
+    },
+    "terrain": {
+      "path": "v3_new_world/modeling/intermediates/rf1/drainage_integrity_20261001_c2_lp/lp_elev_integrity.npy",
+      "sha256": "c2fb88466761896e7c521686e598a067d47c51e1b28c5f2b313685e60b6eb8e3"
+    },
+    "raise_mask": {
+      "path": "Review/overlays and ai output/S13_compositions/r138_raise_mask_native.npy",
+      "sha256": "fd1f21f6af88eb24bd720e439d829762db15daf998058f4066a3a5446392c9b3"
+    },
+    "selection": {
+      "path": "ChatGPT/world_model/profiles/carrand_middle_elevation_approval_v1.json",
+      "sha256": "1500cbd1efc3607706f681a1f688440ce0e6d995f96d3d9b8cb93aa14b5b67a7"
+    },
+    "geometry": {
+      "path": "ChatGPT/world_model/profiles/carrand_inventory_v3.json",
+      "sha256": "3178d9d9fa46e4ac7b6f8ebd9dbbdaab0c98cb575f0ea01055da0755613288ff"
+    },
+    "outlet_patch": {
+      "path": "ChatGPT/world_model/evidence/carrand_outlet_corrected_v3.work/CARRAND_OUTLET_TOPOLOGY_PATCH_v1.npz",
+      "sha256": "91fb04f6e9141d12ee44780de6ad4849493ce2fec50bf62a0c37551ba1b17275"
+    },
+    "study": {
+      "path": "ChatGPT/world_model/evidence/carrand_pool_profile_study_v1.work/CARRAND_POOL_PROFILE_STUDY_v1.json",
+      "sha256": "dfc4ddcb18491a38bf3c6c3a46bdf7b202bff756106c74e4c05196b00d46b27a"
+    },
+    "saral_approval": {
+      "path": "ChatGPT/world_model/profiles/saral_connection_approval_v1.json",
+      "sha256": "be88925d9e97f547bc1f89f2a24bb11105ccb48cb2d25aad3ad6816c02779be8"
+    }
+  },
+  "scope": "Source-stage plain-datum scaffold for selected middle levels, with approved Saral vector context and correct individual map labels; no inherited terrain overwrite or physical adoption.",
+  "consumer_rule": "Apply only as an explicit input to repaired source producers, with separate mountain/rough-country relief, shoreline and seam treatment. Do not replace an existing elevation array or directly feed this scaffold to hydrology.",
+  "native_application_predicate": "Within the pinned R138 mask AND native land_final==1 AND cls==12 AND water_feature_id==0 AND outside the removed barrier. Coarse validity marks interpolation support only, never a terrain-write mask.",
+  "physical_scope": "Plain-base controls only. The 92 nonplain shore cells receive minimum-height constraints, not substituted terrain heights. All rough-country and mountain relief must be regenerated and carried by the source producers.",
+  "selected_family": "middle",
+  "datum": "planet_mean_sea_level",
+  "method": "Reconstruct plain datum support with a shore-normal rise and bounded inherited alongshore variation; mean plain-ring datum equals selected lake+35. Interpolate regional plain datum between lake-associated plateaus. This is a source-stage scaffold, not a post-process terrain patch.",
+  "parameters": {
+    "ring_cells": 12,
+    "coarse_step_native_cells": 8,
+    "coarse_smoothing_sigma_cells": 6,
+    "minimum_shore_margin_m": 2,
+    "ring_texture_fraction": 0.25,
+    "surface_control_precision_m": 0.01
+  },
+  "native_origin_yx": [
+    1120,
+    2100
+  ],
+  "native_shape": [
+    2304,
+    2760
+  ],
+  "plain_control_cells": 245799,
+  "all_dry_shore_constraint_cells": 23525,
+  "lakes": [
+    {
+      "id": "cearoi.lake.carrand",
+      "code": 1,
+      "lake_surface_m": 644.5996153878111,
+      "plain_ring_cells": 157889,
+      "target_plain_mean_m": 679.5996153878111,
+      "fitted_plain_datum_mean_m": 679.5996154016268,
+      "minimum_plain_datum_m": 646.627685546875,
+      "maximum_plain_datum_m": 732.1732788085938,
+      "minimum_plain_shore_clearance_m": 2.028070159063873,
+      "shore_cells": 15264,
+      "nonplain_shore_cells": 92,
+      "minimum_shore_constraint_m": 646.5996153878111,
+      "outer_regional_plain_datum_m": 715.7648204529697,
+      "shape_amplitude_m": 67.65892581630996,
+      "texture_p10_p50_p90_m": [
+        283.9093017578125,
+        328.9359436035156,
+        421.8511840820313
+      ],
+      "texture_scale_m": 137.9418823242188,
+      "F80_plain_mean_m": 381.27790087222166,
+      "plain_target_below_F80_cells": 9990,
+      "largest_plain_rebase_down_m": 1128.15625,
+      "largest_plain_rebase_up_m": 613.8163299560547,
+      "layers": [
+        {
+          "native_shell": 1,
+          "plain_cells": 15172,
+          "datum_mean_m": 647.0874882161759,
+          "datum_min_m": 646.627685546875,
+          "datum_max_m": 647.599609375,
+          "F80_mean_m": 325.06759168955256
+        },
+        {
+          "native_shell": 2,
+          "plain_cells": 14680,
+          "datum_mean_m": 653.223217864907,
+          "datum_min_m": 651.3272094726562,
+          "datum_max_m": 655.2881469726562,
+          "F80_mean_m": 330.8341103187374
+        },
+        {
+          "native_shell": 3,
+          "plain_cells": 14283,
+          "datum_mean_m": 659.3960469115109,
+          "datum_min_m": 656.0266723632812,
+          "datum_max_m": 662.9766235351562,
+          "F80_mean_m": 344.6643040109597
+        },
+        {
+          "native_shell": 4,
+          "plain_cells": 13901,
+          "datum_mean_m": 665.6666591000226,
+          "datum_min_m": 660.7261352539062,
+          "datum_max_m": 670.6651611328125,
+          "F80_mean_m": 364.0041930512399
+        },
+        {
+          "native_shell": 5,
+          "plain_cells": 13535,
+          "datum_mean_m": 671.9791814245331,
+          "datum_min_m": 665.4256591796875,
+          "datum_max_m": 678.3536987304688,
+          "F80_mean_m": 380.6841236172279
+        },
+        {
+          "native_shell": 6,
+          "plain_cells": 13230,
+          "datum_mean_m": 678.3011120531654,
+          "datum_min_m": 670.1251220703125,
+          "datum_max_m": 686.0421752929688,
+          "F80_mean_m": 393.36394111304594
+        },
+        {
+          "native_shell": 7,
+          "plain_cells": 12932,
+          "datum_mean_m": 684.6614269158658,
+          "datum_min_m": 674.8246459960938,
+          "datum_max_m": 693.730712890625,
+          "F80_mean_m": 402.51061974256135
+        },
+        {
+          "native_shell": 8,
+          "plain_cells": 12652,
+          "datum_mean_m": 691.0305428422029,
+          "datum_min_m": 679.5241088867188,
+          "datum_max_m": 701.419189453125,
+          "F80_mean_m": 410.48017407699814
+        },
+        {
+          "native_shell": 9,
+          "plain_cells": 12349,
+          "datum_mean_m": 697.3597474335678,
+          "datum_min_m": 684.2235717773438,
+          "datum_max_m": 709.1077270507812,
+          "F80_mean_m": 415.4634840997166
+        },
+        {
+          "native_shell": 10,
+          "plain_cells": 12042,
+          "datum_mean_m": 703.569072440185,
+          "datum_min_m": 688.923095703125,
+          "datum_max_m": 716.7962646484375,
+          "F80_mean_m": 415.4544611070624
+        },
+        {
+          "native_shell": 11,
+          "plain_cells": 11715,
+          "datum_mean_m": 709.714541325099,
+          "datum_min_m": 693.62255859375,
+          "datum_max_m": 724.4847412109375,
+          "F80_mean_m": 414.88849902606853
+        },
+        {
+          "native_shell": 12,
+          "plain_cells": 11398,
+          "datum_mean_m": 715.7648204529697,
+          "datum_min_m": 698.3220825195312,
+          "datum_max_m": 732.1732788085938,
+          "F80_mean_m": 410.49716665385415
+        }
+      ],
+      "meaning": "Rebuilt plain-base targets; lower values than F80 are not permission to shave mountains or apply a post-process raster patch.",
+      "plain_control_area_km2": 513140.8736284883
+    },
+    {
+      "id": "cearoi.lake.wuran",
+      "code": 2,
+      "lake_surface_m": 605.9407663302295,
+      "plain_ring_cells": 39010,
+      "target_plain_mean_m": 640.9407663302295,
+      "fitted_plain_datum_mean_m": 640.9407663446547,
+      "minimum_plain_datum_m": 608.0702514648438,
+      "maximum_plain_datum_m": 692.477783203125,
+      "minimum_plain_shore_clearance_m": 2.1294851346142423,
+      "shore_cells": 3654,
+      "nonplain_shore_cells": 0,
+      "minimum_shore_constraint_m": 607.9407663302295,
+      "outer_regional_plain_datum_m": 676.9547137855237,
+      "shape_amplitude_m": 66.82963510314903,
+      "texture_p10_p50_p90_m": [
+        246.4984619140625,
+        293.53883361816406,
+        464.85257568359344
+      ],
+      "texture_scale_m": 218.35411376953095,
+      "F80_plain_mean_m": 345.4583988096799,
+      "plain_target_below_F80_cells": 3109,
+      "largest_plain_rebase_down_m": 1091.5116577148438,
+      "largest_plain_rebase_up_m": 552.4951705932617,
+      "layers": [
+        {
+          "native_shell": 1,
+          "plain_cells": 3654,
+          "datum_mean_m": 608.4347135630474,
+          "datum_min_m": 608.0702514648438,
+          "datum_max_m": 608.9404907226562,
+          "F80_mean_m": 292.37731015519097
+        },
+        {
+          "native_shell": 2,
+          "plain_cells": 3561,
+          "datum_mean_m": 614.529185705659,
+          "datum_min_m": 613.0225830078125,
+          "datum_max_m": 616.5350341796875,
+          "F80_mean_m": 302.23382081586436
+        },
+        {
+          "native_shell": 3,
+          "plain_cells": 3494,
+          "datum_mean_m": 620.6664088073975,
+          "datum_min_m": 617.9822998046875,
+          "datum_max_m": 624.1292724609375,
+          "F80_mean_m": 313.8725541851216
+        },
+        {
+          "native_shell": 4,
+          "plain_cells": 3426,
+          "datum_mean_m": 626.9237162450288,
+          "datum_min_m": 622.9375,
+          "datum_max_m": 631.7235107421875,
+          "F80_mean_m": 333.09099572399384
+        },
+        {
+          "native_shell": 5,
+          "plain_cells": 3374,
+          "datum_mean_m": 633.1788632902226,
+          "datum_min_m": 627.8926391601562,
+          "datum_max_m": 639.3177490234375,
+          "F80_mean_m": 348.75808396308327
+        },
+        {
+          "native_shell": 6,
+          "plain_cells": 3304,
+          "datum_mean_m": 639.406296755442,
+          "datum_min_m": 632.85986328125,
+          "datum_max_m": 646.9117431640625,
+          "F80_mean_m": 354.46721097978497
+        },
+        {
+          "native_shell": 7,
+          "plain_cells": 3222,
+          "datum_mean_m": 645.6732217136338,
+          "datum_min_m": 637.8173217773438,
+          "datum_max_m": 654.50634765625,
+          "F80_mean_m": 361.7931086553838
+        },
+        {
+          "native_shell": 8,
+          "plain_cells": 3132,
+          "datum_mean_m": 651.9298213408216,
+          "datum_min_m": 642.8326416015625,
+          "datum_max_m": 662.1006469726562,
+          "F80_mean_m": 368.4576620440526
+        },
+        {
+          "native_shell": 9,
+          "plain_cells": 3059,
+          "datum_mean_m": 658.1838271960046,
+          "datum_min_m": 647.9891357421875,
+          "datum_max_m": 669.6948852539062,
+          "F80_mean_m": 372.2126751288981
+        },
+        {
+          "native_shell": 10,
+          "plain_cells": 2989,
+          "datum_mean_m": 664.4293349091525,
+          "datum_min_m": 653.486328125,
+          "datum_max_m": 677.2892456054688,
+          "F80_mean_m": 374.19921892612183
+        },
+        {
+          "native_shell": 11,
+          "plain_cells": 2925,
+          "datum_mean_m": 670.6736715202658,
+          "datum_min_m": 658.5292358398438,
+          "datum_max_m": 684.8834838867188,
+          "F80_mean_m": 373.1544011251336
+        },
+        {
+          "native_shell": 12,
+          "plain_cells": 2870,
+          "datum_mean_m": 676.9547137855237,
+          "datum_min_m": 663.5722045898438,
+          "datum_max_m": 692.477783203125,
+          "F80_mean_m": 375.52524696908347
+        }
+      ],
+      "meaning": "Rebuilt plain-base targets; lower values than F80 are not permission to shave mountains or apply a post-process raster patch.",
+      "plain_control_area_km2": 92472.41638856863
+    },
+    {
+      "id": "cearoi.lake.osul",
+      "code": 3,
+      "lake_surface_m": 550.0,
+      "plain_ring_cells": 31436,
+      "target_plain_mean_m": 585.0,
+      "fitted_plain_datum_mean_m": 585.0000001067863,
+      "minimum_plain_datum_m": 552.36767578125,
+      "maximum_plain_datum_m": 636.332275390625,
+      "minimum_plain_shore_clearance_m": 2.36767578125,
+      "shore_cells": 3055,
+      "nonplain_shore_cells": 0,
+      "minimum_shore_constraint_m": 552.0,
+      "outer_regional_plain_datum_m": 621.7545567041818,
+      "shape_amplitude_m": 66.76090444909353,
+      "texture_p10_p50_p90_m": [
+        169.36392211914062,
+        239.4485626220703,
+        741.0051879882812
+      ],
+      "texture_scale_m": 571.6412658691406,
+      "F80_plain_mean_m": 323.37771506842836,
+      "plain_target_below_F80_cells": 3795,
+      "largest_plain_rebase_down_m": 1222.0191650390625,
+      "largest_plain_rebase_up_m": 530.2065887451172,
+      "layers": [
+        {
+          "native_shell": 1,
+          "plain_cells": 3055,
+          "datum_mean_m": 552.4983322318369,
+          "datum_min_m": 552.36767578125,
+          "datum_max_m": 552.9482421875,
+          "F80_mean_m": 239.04676014452247
+        },
+        {
+          "native_shell": 2,
+          "plain_cells": 2939,
+          "datum_mean_m": 558.5862939918313,
+          "datum_min_m": 558.035400390625,
+          "datum_max_m": 560.4932250976562,
+          "F80_mean_m": 249.3616268187812
+        },
+        {
+          "native_shell": 3,
+          "plain_cells": 2858,
+          "datum_mean_m": 564.7603872311207,
+          "datum_min_m": 563.7030639648438,
+          "datum_max_m": 568.1101684570312,
+          "F80_mean_m": 272.6669583917915
+        },
+        {
+          "native_shell": 4,
+          "plain_cells": 2762,
+          "datum_mean_m": 571.028815068515,
+          "datum_min_m": 569.3707885742188,
+          "datum_max_m": 575.671630859375,
+          "F80_mean_m": 296.8239777970366
+        },
+        {
+          "native_shell": 5,
+          "plain_cells": 2674,
+          "datum_mean_m": 577.3754311264141,
+          "datum_min_m": 575.0384521484375,
+          "datum_max_m": 583.2390747070312,
+          "F80_mean_m": 322.0002960028181
+        },
+        {
+          "native_shell": 6,
+          "plain_cells": 2620,
+          "datum_mean_m": 583.7297793089889,
+          "datum_min_m": 580.7061767578125,
+          "datum_max_m": 590.7982788085938,
+          "F80_mean_m": 340.3332650017192
+        },
+        {
+          "native_shell": 7,
+          "plain_cells": 2570,
+          "datum_mean_m": 590.1054202543622,
+          "datum_min_m": 586.3738403320312,
+          "datum_max_m": 598.3716430664062,
+          "F80_mean_m": 354.6572189509173
+        },
+        {
+          "native_shell": 8,
+          "plain_cells": 2513,
+          "datum_mean_m": 596.4262521169217,
+          "datum_min_m": 592.0415649414062,
+          "datum_max_m": 605.9462280273438,
+          "F80_mean_m": 361.0862596073902
+        },
+        {
+          "native_shell": 9,
+          "plain_cells": 2453,
+          "datum_mean_m": 602.7453649857556,
+          "datum_min_m": 597.7092895507812,
+          "datum_max_m": 613.5609130859375,
+          "F80_mean_m": 367.56472906461795
+        },
+        {
+          "native_shell": 10,
+          "plain_cells": 2402,
+          "datum_mean_m": 609.0688860509715,
+          "datum_min_m": 603.376953125,
+          "datum_max_m": 621.1678466796875,
+          "F80_mean_m": 371.282370736458
+        },
+        {
+          "native_shell": 11,
+          "plain_cells": 2339,
+          "datum_mean_m": 615.4229706841281,
+          "datum_min_m": 609.044677734375,
+          "datum_max_m": 628.749267578125,
+          "F80_mean_m": 376.13828722173815
+        },
+        {
+          "native_shell": 12,
+          "plain_cells": 2251,
+          "datum_mean_m": 621.7545567041818,
+          "datum_min_m": 614.7123413085938,
+          "datum_max_m": 636.332275390625,
+          "F80_mean_m": 381.43288584657904
+        }
+      ],
+      "meaning": "Rebuilt plain-base targets; lower values than F80 are not permission to shave mountains or apply a post-process raster patch.",
+      "plain_control_area_km2": 67405.90437683299
+    },
+    {
+      "id": "cearoi.lake.saral",
+      "code": 4,
+      "lake_surface_m": 1044.1856313242267,
+      "plain_ring_cells": 17464,
+      "target_plain_mean_m": 1079.1856313242267,
+      "fitted_plain_datum_mean_m": 1079.185632234749,
+      "minimum_plain_datum_m": 1046.1968994140625,
+      "maximum_plain_datum_m": 1129.185546875,
+      "minimum_plain_shore_clearance_m": 2.0112680898357667,
+      "shore_cells": 1552,
+      "nonplain_shore_cells": 0,
+      "minimum_shore_constraint_m": 1046.1856313242267,
+      "outer_regional_plain_datum_m": 1112.4832384625033,
+      "shape_amplitude_m": 67.28059142641412,
+      "texture_p10_p50_p90_m": [
+        287.40162048339846,
+        321.00341796875,
+        342.66571655273435
+      ],
+      "texture_scale_m": 55.26409606933589,
+      "F80_plain_mean_m": 315.75206978431385,
+      "plain_target_below_F80_cells": 0,
+      "largest_plain_rebase_down_m": 0.0,
+      "largest_plain_rebase_up_m": 960.3772430419922,
+      "layers": [
+        {
+          "native_shell": 1,
+          "plain_cells": 1552,
+          "datum_mean_m": 1046.6801333869855,
+          "datum_min_m": 1046.1968994140625,
+          "datum_max_m": 1046.7847900390625,
+          "F80_mean_m": 320.20254711269104
+        },
+        {
+          "native_shell": 2,
+          "plain_cells": 1510,
+          "datum_mean_m": 1052.7594024860307,
+          "datum_min_m": 1050.778076171875,
+          "datum_max_m": 1053.3756103515625,
+          "F80_mean_m": 318.87161930917904
+        },
+        {
+          "native_shell": 3,
+          "plain_cells": 1469,
+          "datum_mean_m": 1058.7961322740277,
+          "datum_min_m": 1055.369140625,
+          "datum_max_m": 1060.4849853515625,
+          "F80_mean_m": 317.6255055136061
+        },
+        {
+          "native_shell": 4,
+          "plain_cells": 1456,
+          "datum_mean_m": 1064.7583407726916,
+          "datum_min_m": 1059.9603271484375,
+          "datum_max_m": 1068.09228515625,
+          "F80_mean_m": 316.48294126070465
+        },
+        {
+          "native_shell": 5,
+          "plain_cells": 1447,
+          "datum_mean_m": 1070.6567376063624,
+          "datum_min_m": 1064.5513916015625,
+          "datum_max_m": 1076.0682373046875,
+          "F80_mean_m": 315.3829961959955
+        },
+        {
+          "native_shell": 6,
+          "plain_cells": 1449,
+          "datum_mean_m": 1076.5750588363742,
+          "datum_min_m": 1069.142578125,
+          "datum_max_m": 1083.971923828125,
+          "F80_mean_m": 314.9887586952984
+        },
+        {
+          "native_shell": 7,
+          "plain_cells": 1445,
+          "datum_mean_m": 1082.6060062817637,
+          "datum_min_m": 1073.733642578125,
+          "datum_max_m": 1091.3546142578125,
+          "F80_mean_m": 315.1559272000534
+        },
+        {
+          "native_shell": 8,
+          "plain_cells": 1439,
+          "datum_mean_m": 1088.660054369218,
+          "datum_min_m": 1078.3248291015625,
+          "datum_max_m": 1098.72265625,
+          "F80_mean_m": 315.3224223695587
+        },
+        {
+          "native_shell": 9,
+          "plain_cells": 1431,
+          "datum_mean_m": 1094.6673502945384,
+          "datum_min_m": 1082.916015625,
+          "datum_max_m": 1106.242431640625,
+          "F80_mean_m": 314.8001540082056
+        },
+        {
+          "native_shell": 10,
+          "plain_cells": 1427,
+          "datum_mean_m": 1100.6383065194957,
+          "datum_min_m": 1087.507080078125,
+          "datum_max_m": 1113.758056640625,
+          "F80_mean_m": 314.4162166945652
+        },
+        {
+          "native_shell": 11,
+          "plain_cells": 1422,
+          "datum_mean_m": 1106.5473323773733,
+          "datum_min_m": 1092.0982666015625,
+          "datum_max_m": 1121.3033447265625,
+          "F80_mean_m": 313.2023138376228
+        },
+        {
+          "native_shell": 12,
+          "plain_cells": 1417,
+          "datum_mean_m": 1112.4832384625033,
+          "datum_min_m": 1096.6893310546875,
+          "datum_max_m": 1129.185546875,
+          "F80_mean_m": 311.9271552840336
+        }
+      ],
+      "meaning": "Rebuilt plain-base targets; lower values than F80 are not permission to shave mountains or apply a post-process raster patch.",
+      "plain_control_area_km2": 54737.41637207514
+    }
+  ],
+  "coarse_plain_datum_range_m": [
+    621.7545776367188,
+    1112.4832763671875
+  ],
+  "near_shore_metric": "12 native eight-neighbour shells, matching the inherited R12 diagnostic; not a constant-km band or a prescribed physical slope.",
+  "native_formula": "H + 2 + 0.5*(1+tanh((F80-p50)/(p90-p10))) + amplitude*((shell-1)/11)*(1+0.25*tanh((F80-p50)/(p90-p10))); amplitude fits the arithmetic plain-ring mean to H+35.",
+  "regional_lattice_role": "Smoothed nearest-lake outer plain datum, sampled every 8 native cells. Exact native ring targets take precedence in a consumer. Final source-stage interpolation must enforce those targets and seamless joins; this payload is not a seamless final terrain field.",
+  "payload": {
+    "path": "ChatGPT/world_model/evidence/carrand_land_scaffold_v2.work/CARRAND_MIDDLE_LAND_SCAFFOLD_v2.npz",
+    "sha256": "f77994d56a2dea7f9c4426f9c6ffa8aaf5862e3d671e43752be39b6dff2fd5f1",
+    "bytes": 1172112
+  },
+  "prior_terrain_arrays_modified": false,
+  "approved_water_footprint_modified": false,
+  "water_cells_with_plain_controls": 0,
+  "nonplain_terrain_replaced": false,
+  "source_stage_integration_complete": false,
+  "physical_shore_relief_complete": false,
+  "solve_ready": false,
+  "unresolved": [
+    "Integrate source plain datum and exact mean/shore constraints with feature relief and carry through real stages; do not substitute this coarse scaffold for terrain.",
+    "Blend native shoreline constraints into regional lattice, nonplain features and authored raise-boundary transitions; prove seams and relief.",
+    "Preserve separate water masks and apply open-channel patch; carve connecting channels, Saral and falls with their separate approved geometry.",
+    "Resolve all local receiving-bay datums and beds; these are not assigned from the regional plain lattice.",
+    "R138 extends beyond this lake-support crop; the producer must cover the full registered extent and surrounding transition support."
+  ]
+}

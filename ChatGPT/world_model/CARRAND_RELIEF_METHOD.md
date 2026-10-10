@@ -71,7 +71,7 @@ The [bounded correction](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Wor
 
 The first two attempts are retained with their failed receipts. The source crop stores `land_final` as binary `uint8`; bitwise inversion therefore produced 254/255, not logical dry/wet values. The guard rejected the empty strip extraction before creating a patch. Version 2 added diagnostics; version 3 validates the 0/1 domain and converts it to Boolean before inversion. No threshold or author mark was relaxed. The verifier uses an independent explicit `land == 0` expression and imports no correction producer.
 
-Current machine pointer: [system contract v10](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/profiles/carrand_system_contract_v10.json>). The outlet interpretation is resolved by the author's direction; no repeat approval is required for this correction. Next resolve physical grades, channel/bed dimensions, individual internal pools/reaches and coherent four-lake/land profiles; propagate receiving levels parent first; supply current catchments, compatible forcing and independent ledgers. Apply the patch through repaired terrain/partition producers, without recreating the retaining strip. Original F80 terrain, partition and controls remain unchanged. The stale medium runner remains prohibited until its integration and completion/recovery contract is repaired.
+Current machine pointer: [system contract v11](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/profiles/carrand_system_contract_v11.json>). The outlet interpretation is resolved by the author's direction; no repeat approval is required for this correction. Next resolve physical grades, channel/bed dimensions, individual internal pools/reaches and coherent four-lake/land profiles; propagate receiving levels parent first; supply current catchments, compatible forcing and independent ledgers. Apply the patch through repaired terrain/partition producers, without recreating the retaining strip. Original F80 terrain, partition and controls remain unchanged. The stale medium runner remains prohibited until its integration and completion/recovery contract is repaired.
 
 ## Approved geography and northern reach inventory
 
@@ -117,7 +117,7 @@ All six corridor-root mouths and all 867 family features are preserved. Their cu
 
 The [bounded application](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/evidence/carrand_flow_guidance_v3.json>) took 0.53 s. The [independent check](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/evidence/carrand_flow_guidance_verified_v1.json>) passes **16 checks** in 0.43 s, including original plate registration, separately measured symbol colours, exact author clarification, directed acyclic combination order, unchanged source/approval hashes, preserved mouths/families and absence of precise-current or physical-adoption claims. Both jobs ended with zero active children. Two prior symbol-classifier attempts are retained: they assumed brighter red than the first marker actually uses. A bounded diagnostic measured the two marker colours as RGB `(181,0,9)` and `(255,4,0)`; the third profile explicitly covers them. This fixes image-symbol identification only and does not relax a physical geometry condition.
 
-Continue from [contract v10](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/profiles/carrand_system_contract_v10.json>): shape natural reaches, broad internal pools and side-water connections following the approximate confluence areas; jointly fit each lake and its surrounding plains above the ruled floor; then grade and bind local receivers toward the accepted falls. Preserve mouth depths and propagate parent beds only after those local datums exist. Compatible forcing, incremental catchments, bed uncertainty, recovery and per-feature/system ledgers remain required before a physical solve or terrain rollout.
+Continue from [contract v11](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/profiles/carrand_system_contract_v11.json>): shape natural reaches, broad internal pools and side-water connections following the approximate confluence areas; jointly fit each lake and its surrounding plains above the ruled floor; then grade and bind local receivers toward the accepted falls. Preserve mouth depths and propagate parent beds only after those local datums exist. Compatible forcing, incremental catchments, bed uncertainty, recovery and per-feature/system ledgers remain required before a physical solve or terrain rollout.
 
 ## Accepted broad flow; internal expansions and elevation study
 
@@ -154,4 +154,48 @@ The six exact corridor receiving mouths now have separate provisional local-bay 
 
 The bounded morphology survey took 0.78 s; the study build took 1.29 s; the [independent saved-output check](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/evidence/carrand_pool_profiles_verified_v1.json>) took 0.99 s and passed **23 checks**, including original hashes/approval scope, exact connected domain, wet paths/no dry-corner crossings, spherical lengths, accepted combination order, monotone profiles, individual lake floors/Saral descent, plain-mean support deficits and exact mouth/depth/family preservation. All jobs ended with zero active children under the existing one-CPU/256 MiB/120 s limits. This is not a hydraulic solve, physical bank-fitting proof or production recovery test.
 
-Continue from contract v10. Fit joint lake/shore/plain alternatives and independently supported Saral grade; resolve each side bay’s local datum; then carry relative mouth depths/parent beds, illustrative bed uncertainty, incremental catchments, compatible forcing and ledgers through the repaired runner. Existing approvals remain authoritative; study geometry and numbers remain unselected until the applicable physical review. The old shared lake ID and removed retaining strip must not return.
+Continue from contract v11. Fit joint lake/shore/plain alternatives and independently supported Saral grade; resolve each side bay’s local datum; then carry relative mouth depths/parent beds, illustrative bed uncertainty, incremental catchments, compatible forcing and ledgers through the repaired runner. Existing approvals remain authoritative; study geometry and numbers remain unselected until the applicable physical review. The old shared lake ID and removed retaining strip must not return.
+
+## Middle family selected; source-stage plain support
+
+The author selected **“the middle family on elevation”** and directed **“now proceed”**. The exact plate/control binding is `profiles/carrand_middle_elevation_approval_v1.json`. Keep its underlying lake values for reproducibility and its approximately 645/605/550/1,045 m display values for review. No additional elevation selection is pending.
+
+### Why a new plain base is required
+
+A bounded feasibility survey found class-12 ring heights up to 1,826 m near Carrand and 1,858 m near Osul. Even putting the entire plain ring just 2 m above its selected lake, while only raising existing values, gives minimum means of about 681.15 m and 604.55 m respectively, above their required 679.60 m and 585.00 m. This comparison adds an **all-ring-above-water condition**, stronger than the historical one-cell shore rule; it does not prove that every conceivable shoreline-only fit is impossible. It does prove that blindly lifting the whole inherited ring while retaining all of its absolute high values cannot produce the chosen near-water plain design. The scaffold therefore specifies a **new source-stage plain datum**, leaving separate feature relief to the rebuilt producers. It is not an instruction to lower existing mountain summits or post-process the candidate terrain arrays.
+
+### Saved control contract
+
+[Scaffold v2](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/evidence/carrand_land_scaffold_v2.work/CARRAND_MIDDLE_LAND_SCAFFOLD_v2.json>) and its NPZ contain:
+
+- **245,799 native class-12 plain-ring targets** over about **727,757 km²**, exclusive to one of the four lakes, inside the registered raise extent, outside all water and the removed retaining strip.
+- **23,525 one-cell dry-shore minimum-height constraints**, of which **92 are nonplain Carrand shore cells**. Those 92 receive only a minimum requirement; the scaffold never substitutes heights for their terrain features.
+- A small regional plain-datum lattice sampled every eight native cells, with interpolation-support validity. That validity is **not** a write mask; the native predicate still requires R138 coverage, dry land, class 12, water code 0 and exclusion of the removed barrier.
+- Exact native indices, per-lake membership, native shoreline shells, full source identities, selected-level authority and a plain-only consumer rule.
+
+The near-shore construction follows the inherited twelve-cell, eight-neighbour R12 ring. It combines a 2–3 m immediate plain-shore margin, a progressive inland rise and bounded variation derived from the inherited alongshore plain pattern. The rise amplitude is solved separately for each lake so its arithmetic plain-ring mean equals its selected surface +35 m. The texture fraction 0.25, minimum shore margin 2 m, coarse spacing and smoothing are explicit **implementation hypotheses**, not new author-selected physical values. Native shell distance is not a constant-kilometre buffer or a prescribed physical slope.
+
+| Lake | Selected water surface, rounded | Fitted plain-datum mean, rounded | Immediate plain-shore clearance, minimum |
+|---|---:|---:|---:|
+| Carrand | 645 m | 680 m | 2.03 m |
+| Wuran | 605 m | 640 m | 2.13 m |
+| Osul | 550 m | 585 m | 2.37 m |
+| Saral | 1,045 m | 1,080 m | 2.01 m |
+
+The saved float32 target means differ from the selected full-precision requirements by less than 0.000001 m; this establishes deterministic control fitting, not physical accuracy at that precision. All supplied plain controls exceed 500 m. The rebuilt plain-base targets are lower than F80 at 9,990 Carrand, 3,109 Wuran and 3,795 Osul ring cells; the largest base replacement is about 1,222 m. **Those are source-datum changes, not authorized final terrain lowering.** A consumer must preserve authored relief and produce a new reviewed terrain candidate. Saral’s targets are all above the inherited plain values.
+
+The broad regional lattice is smoothly interpolated between the lake-associated outer plain datums. The exact native ring targets are supplied separately. Their joins to that lattice, nonplain features and the full R138 boundary are **not yet constructed or proven seamless**. The lake-support crop does not cover every cell of the full registered raise extent. These limitations prevent the scaffold from being mistaken for a production-ready terrain field or a completed hydrologic surface.
+
+### Checks and continuation
+
+The [independent verification](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/evidence/carrand_land_scaffold_verified_v1.json>) passes **20 checks**: exact author selection and source hashes, native registration, exclusive plain and shore membership, 500 m control floor, each lake’s separate +35 m plain mean, shore minima, an independent reconstruction of the saved formula, reported rebase differences and unchanged source arrays. All jobs were bounded by the existing one-CPU/256 MiB/120 s policy and finished with zero active children. Build v2 took 4.34 s; independent verification took 4.45 s.
+
+V1 is retained as an earlier generation. Visual review caught misplaced map labels and display of the old code-6 locator; v2 corrects the labels, draws the approved Saral v3 vectors, and makes the native application predicate explicit. **Its numerical payload is byte-identical to v1**, SHA256 `f77994d56a2dea7f9c4426f9c6ffa8aaf5862e3d671e43752be39b6dff2fd5f1`. Current plate SHA256: `1f77e3b3cd67cc9f8f09db883a1f52d3b67ba6202c462d05aac90e5dc2815ab7`. No original terrain, semantic mask, approved geography or glacial receiving control changed.
+
+Reproduce in a fresh evidence path using the pinned interpreter:
+
+```powershell
+& 'C:/Users/Zakalwe/AppData/Local/Programs/Python/Python313/python.exe' -B ChatGPT/model_update_review_20261009/tools/build_carrand_land_scaffold_v2.py --report ChatGPT/world_model/evidence/carrand_land_scaffold_next.json
+```
+
+Continue from contract v11. Add a compatible source-stage consumer with explicit dependencies, carry the new plain bases through feature generation rather than pasting over F80, and prove exact final lake levels, dry shores, plain means, terrain seams and relief on bounded windows before wider execution. Then resolve channel/local-bay datums and relative bed propagation. The stale full chain remains unsuitable; bed/forcing/catchment/ledger and recovery requirements remain. The selected elevation family and accepted broad routing do not need another approval round.
