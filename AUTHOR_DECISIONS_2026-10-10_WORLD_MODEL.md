@@ -74,3 +74,18 @@ The author subsequently replied **“accepted, proceed”** to the displayed bro
 ## Middle elevation family selected
 
 The author replied **“lets take the middle family on elevation”**, then **“now proceed”**. [Selection v1](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/profiles/carrand_middle_elevation_approval_v1.json>) binds the exact reviewed study plate (`4a2e9cad…950c`) and control (`dfc4ddcb…6b27a`), scenario index 1 / gradient multiplier 1.5. The selected design lake surfaces are approximately **Carrand 645 m, Wuran 605 m, Osul 550 m and Saral 1,045 m** above planetary mean sea level. Saved values retain the underlying selected family precision; the plate rounds to 5 m. Continue fitting the surrounding land to these targets. This selection supersedes “all families unselected” for elevations; the original study remains immutable historical evidence. It does not newly approve exact currents, fixed junctions, physical pool partitions, beds, built terrain or a hydraulic solution.
+
+
+## Middle shore grades: inland and varied with terrain
+
+The author corrected the equal-looking grade treatment:
+
+> “not all lakes should have the same grade, some gentler some steeper, call that the middle.”
+
+The author then clarified:
+
+> “to be clear I meant the grade from the lake shore inwards, the average grade will be gentle on some then others. Additionally not ALL areas of the shore of a lake will have the same grade it will vary with terrain.”
+
+The author directed **“then proceed”**. [grade direction v1](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/profiles/carrand_shore_grade_direction_v1.json>) preserves these exact replies. “Middle” now combines the previously selected individual water elevations with differing average **land grades inland from the shore**, plus terrain-dependent variation within every lake’s shoreline. This does not slope water surfaces or prescribe channel gradients.
+
+Implementation: [varied inland-grade preview](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/evidence/carrand_land_scaffold_v3.work/CARRAND_MIDDLE_LAND_SCAFFOLD_v3.png>) uses broader approaches for Carrand and Wuran, shorter approaches for Osul, and an intermediate Saral treatment, all locally varied using surrounding land relief. Their exact widths, slope values and assignments are design choices made to implement the instruction, not separate author-selected numbers. The +35 m own-plain-mean rule applies to each variable physical apron; the former uniform twelve-cell ring remains a historical diagnostic. Contract v12 records 26 passing independent control checks. Existing water masks, elevations, approved Saral course, broad flow directions and Carrand Falls geography remain in force. Source-stage terrain integration is still required.

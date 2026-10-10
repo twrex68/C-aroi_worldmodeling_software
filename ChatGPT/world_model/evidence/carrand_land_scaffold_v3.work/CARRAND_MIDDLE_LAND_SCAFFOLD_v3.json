@@ -1,0 +1,396 @@
+{
+  "schema": "carrand-terrain-conditioned-inland-grades-v1",
+  "selected_family": "middle",
+  "inputs": {
+    "mask": {
+      "path": "ChatGPT/world_model/evidence/carrand_individual_masks_v1.work/individual_lakes_candidate_v1.npz",
+      "sha256": "156a0f89ba589b1b1a0e4369ed6af425e9f0abfb7eb3a94e8a6e0c8cedad45cb"
+    },
+    "crop": {
+      "path": "ChatGPT/world_model/evidence/carrand_detail_v1.work/native_crop.npz",
+      "sha256": "4dcd1af4ec9025750f85e438caf6f682fd71647e3461935ceab7fe2610350afc"
+    },
+    "terrain": {
+      "path": "v3_new_world/modeling/intermediates/rf1/drainage_integrity_20261001_c2_lp/lp_elev_integrity.npy",
+      "sha256": "c2fb88466761896e7c521686e598a067d47c51e1b28c5f2b313685e60b6eb8e3"
+    },
+    "raise_mask": {
+      "path": "Review/overlays and ai output/S13_compositions/r138_raise_mask_native.npy",
+      "sha256": "fd1f21f6af88eb24bd720e439d829762db15daf998058f4066a3a5446392c9b3"
+    },
+    "selection": {
+      "path": "ChatGPT/world_model/profiles/carrand_middle_elevation_approval_v1.json",
+      "sha256": "1500cbd1efc3607706f681a1f688440ce0e6d995f96d3d9b8cb93aa14b5b67a7"
+    },
+    "geometry": {
+      "path": "ChatGPT/world_model/profiles/carrand_inventory_v3.json",
+      "sha256": "3178d9d9fa46e4ac7b6f8ebd9dbbdaab0c98cb575f0ea01055da0755613288ff"
+    },
+    "outlet_patch": {
+      "path": "ChatGPT/world_model/evidence/carrand_outlet_corrected_v3.work/CARRAND_OUTLET_TOPOLOGY_PATCH_v1.npz",
+      "sha256": "91fb04f6e9141d12ee44780de6ad4849493ce2fec50bf62a0c37551ba1b17275"
+    },
+    "study": {
+      "path": "ChatGPT/world_model/evidence/carrand_pool_profile_study_v1.work/CARRAND_POOL_PROFILE_STUDY_v1.json",
+      "sha256": "dfc4ddcb18491a38bf3c6c3a46bdf7b202bff756106c74e4c05196b00d46b27a"
+    },
+    "saral_approval": {
+      "path": "ChatGPT/world_model/profiles/saral_connection_approval_v1.json",
+      "sha256": "be88925d9e97f547bc1f89f2a24bb11105ccb48cb2d25aad3ad6816c02779be8"
+    },
+    "grade_direction": {
+      "path": "ChatGPT/world_model/profiles/carrand_shore_grade_direction_v1.json",
+      "sha256": "26d8ce48db28b36a5ddf444105faf4f7a7a2773678541caab73ad27007610e8c"
+    }
+  },
+  "lakes": [
+    {
+      "id": "cearoi.lake.carrand",
+      "code": 1,
+      "lake_surface_m": 644.5996153878111,
+      "grade_character": "broad, gentler approaches",
+      "base_inland_width_km": 48,
+      "plain_control_cells": 259888,
+      "shore_cells": 15264,
+      "nonplain_shore_cells": 92,
+      "target_plain_mean_m": 679.5996153878111,
+      "fitted_plain_datum_mean_m": 679.5996154142132,
+      "minimum_plain_datum_m": 646.7090454101562,
+      "maximum_plain_datum_m": 720.8624877929688,
+      "minimum_plain_shore_clearance_m": 2.109430022345123,
+      "outer_regional_plain_datum_m": 720.5801824038334,
+      "shape_amplitude_m": 73.4267066916926,
+      "terrain_context_quantiles": [
+        2.5690949324218404,
+        3.314260517381135,
+        5.7302773229783
+      ],
+      "terrain_context_scale": 3.1611823905564598,
+      "inland_width_p10_p50_p90_km": [
+        33.69087807455938,
+        48.000000001413056,
+        54.51630951767617
+      ],
+      "inland_grade_mean_m_per_km": 1.6495861900075621,
+      "inland_grade_p10_p50_p90_m_per_km": [
+        1.3468759597491935,
+        1.5297230561219621,
+        2.179423953546695
+      ],
+      "grade_statistic": "Equal-weight shoreline-anchor mean of full-apron rise / local apron width; m/km, not hydraulic water-surface grade.",
+      "plain_control_area_km2": 841423.884830066,
+      "plain_target_below_F80_cells": 13497,
+      "largest_plain_rebase_down_m": 1143.0355834960938,
+      "historical_12_cell_diagnostic": {
+        "cells": 157889,
+        "cells_in_new_apron": 157889,
+        "new_datum_mean_m_on_intersection": 665.314914398148,
+        "role": "Historical diagnostic only; +35 m mean now applies to this lake's variable physical apron."
+      },
+      "crop_edge_plain_controls": 0,
+      "example_sectors": [
+        {
+          "native_index": 4704345,
+          "width_km": 54.51676407982565,
+          "curvature": -0.06944031341332951,
+          "margin_m": 2.3842661443111175,
+          "grade_m_per_km": 1.346864729245086
+        },
+        {
+          "native_index": 2944022,
+          "width_km": 47.999631690361376,
+          "curvature": 4.18535285992269e-06,
+          "margin_m": 2.5000069755881,
+          "grade_m_per_km": 1.529734793911703
+        },
+        {
+          "native_index": 5036235,
+          "width_km": 33.69086566313921,
+          "curvature": 0.19307686846986252,
+          "margin_m": 2.821794780783104,
+          "grade_m_per_km": 2.179424756426722
+        }
+      ]
+    },
+    {
+      "id": "cearoi.lake.wuran",
+      "code": 2,
+      "lake_surface_m": 605.9407663302295,
+      "grade_character": "moderately gentle approaches",
+      "base_inland_width_km": 34,
+      "plain_control_cells": 55260,
+      "shore_cells": 3654,
+      "nonplain_shore_cells": 0,
+      "target_plain_mean_m": 640.9407663302295,
+      "fitted_plain_datum_mean_m": 640.9407663362595,
+      "minimum_plain_datum_m": 608.2180786132812,
+      "maximum_plain_datum_m": 682.822021484375,
+      "minimum_plain_shore_clearance_m": 2.2773122830517423,
+      "outer_regional_plain_datum_m": 682.5354185984893,
+      "shape_amplitude_m": 74.02694693657448,
+      "terrain_context_quantiles": [
+        2.7258576827138983,
+        3.5245133250041034,
+        5.784354815143819
+      ],
+      "terrain_context_scale": 3.0584971324299204,
+      "inland_width_p10_p50_p90_km": [
+        24.06372191269133,
+        34.00000000063166,
+        39.12660135977761
+      ],
+      "inland_grade_mean_m_per_km": 2.3914805520753935,
+      "inland_grade_p10_p50_p90_m_per_km": [
+        1.89198510486079,
+        2.177263145233817,
+        3.0762883316704692
+      ],
+      "grade_statistic": "Equal-weight shoreline-anchor mean of full-apron rise / local apron width; m/km, not hydraulic water-surface grade.",
+      "plain_control_area_km2": 130833.27730928254,
+      "plain_target_below_F80_cells": 4164,
+      "largest_plain_rebase_down_m": 1111.0204467773438,
+      "historical_12_cell_diagnostic": {
+        "cells": 39010,
+        "cells_in_new_apron": 38870,
+        "new_datum_mean_m_on_intersection": 630.7276643251066,
+        "role": "Historical diagnostic only; +35 m mean now applies to this lake's variable physical apron."
+      },
+      "crop_edge_plain_controls": 0,
+      "example_sectors": [
+        {
+          "native_index": 763185,
+          "width_km": 39.12719640035681,
+          "curvature": -0.07661305128914446,
+          "margin_m": 2.3723115811847593,
+          "grade_m_per_km": 1.89195633081187
+        },
+        {
+          "native_index": 1541661,
+          "width_km": 34.00020725170435,
+          "curvature": -3.324883519184094e-06,
+          "margin_m": 2.499994458527468,
+          "grade_m_per_km": 2.1772498734655117
+        },
+        {
+          "native_index": 1541821,
+          "width_km": 24.063720223213416,
+          "curvature": 0.18853920178843256,
+          "margin_m": 2.814232002980721,
+          "grade_m_per_km": 3.0762885476520507
+        }
+      ]
+    },
+    {
+      "id": "cearoi.lake.osul",
+      "code": 3,
+      "lake_surface_m": 550.0,
+      "grade_character": "shorter, steeper approaches",
+      "base_inland_width_km": 18,
+      "plain_control_cells": 29409,
+      "shore_cells": 3055,
+      "nonplain_shore_cells": 0,
+      "target_plain_mean_m": 585.0,
+      "fitted_plain_datum_mean_m": 585.0000000456586,
+      "minimum_plain_datum_m": 552.090087890625,
+      "maximum_plain_datum_m": 626.0018310546875,
+      "minimum_plain_shore_clearance_m": 2.090087890625,
+      "outer_regional_plain_datum_m": 625.755287701603,
+      "shape_amplitude_m": 73.19296268749684,
+      "terrain_context_quantiles": [
+        2.7316653608927366,
+        3.7704247758499747,
+        5.992605530502155
+      ],
+      "terrain_context_scale": 3.2609401696094187,
+      "inland_width_p10_p50_p90_km": [
+        12.994376001677203,
+        18.0,
+        21.324937046934174
+      ],
+      "inland_grade_mean_m_per_km": 4.445431624035542,
+      "inland_grade_p10_p50_p90_m_per_km": [
+        3.4322709903835893,
+        4.066275704860936,
+        5.632664684625117
+      ],
+      "grade_statistic": "Equal-weight shoreline-anchor mean of full-apron rise / local apron width; m/km, not hydraulic water-surface grade.",
+      "plain_control_area_km2": 62975.373747366575,
+      "plain_target_below_F80_cells": 2469,
+      "largest_plain_rebase_down_m": 1016.1211547851562,
+      "historical_12_cell_diagnostic": {
+        "cells": 31436,
+        "cells_in_new_apron": 26347,
+        "new_datum_mean_m_on_intersection": 581.602799296465,
+        "role": "Historical diagnostic only; +35 m mean now applies to this lake's variable physical apron."
+      },
+      "crop_edge_plain_controls": 0,
+      "example_sectors": [
+        {
+          "native_index": 371867,
+          "width_km": 21.325613425801492,
+          "curvature": -0.09247478216664708,
+          "margin_m": 2.345875363055588,
+          "grade_m_per_km": 3.4321621247687975
+        },
+        {
+          "native_index": 272210,
+          "width_km": 18.0,
+          "curvature": 0.0,
+          "margin_m": 2.5,
+          "grade_m_per_km": 4.066275704860936
+        },
+        {
+          "native_index": 959669,
+          "width_km": 12.993953816969512,
+          "curvature": 0.17775687252291253,
+          "margin_m": 2.7962614542048545,
+          "grade_m_per_km": 5.632847685814473
+        }
+      ]
+    },
+    {
+      "id": "cearoi.lake.saral",
+      "code": 4,
+      "lake_surface_m": 1044.1856313242267,
+      "grade_character": "intermediate, locally varied",
+      "base_inland_width_km": 25,
+      "plain_control_cells": 17464,
+      "shore_cells": 1552,
+      "nonplain_shore_cells": 0,
+      "target_plain_mean_m": 1079.1856313242267,
+      "fitted_plain_datum_mean_m": 1079.1856312631633,
+      "minimum_plain_datum_m": 1046.3670654296875,
+      "maximum_plain_datum_m": 1117.990966796875,
+      "minimum_plain_shore_clearance_m": 2.1814341054607667,
+      "outer_regional_plain_datum_m": 1117.6857151819108,
+      "shape_amplitude_m": 70.98195801512203,
+      "terrain_context_quantiles": [
+        2.5718489250685943,
+        3.013116553574801,
+        3.699776733687975
+      ],
+      "terrain_context_scale": 1.127927808619381,
+      "inland_width_p10_p50_p90_km": [
+        18.542743547065154,
+        25.00000001001468,
+        30.682793643589022
+      ],
+      "inland_grade_mean_m_per_km": 2.9507066942077427,
+      "inland_grade_p10_p50_p90_m_per_km": [
+        2.313412491366343,
+        2.8392783217422606,
+        3.828018226275174
+      ],
+      "grade_statistic": "Equal-weight shoreline-anchor mean of full-apron rise / local apron width; m/km, not hydraulic water-surface grade.",
+      "plain_control_area_km2": 54663.48003515897,
+      "plain_target_below_F80_cells": 0,
+      "largest_plain_rebase_down_m": 0.0,
+      "historical_12_cell_diagnostic": {
+        "cells": 17464,
+        "cells_in_new_apron": 16119,
+        "new_datum_mean_m_on_intersection": 1076.7409320970692,
+        "role": "Historical diagnostic only; +35 m mean now applies to this lake's variable physical apron."
+      },
+      "crop_edge_plain_controls": 0,
+      "example_sectors": [
+        {
+          "native_index": 3927811,
+          "width_km": 30.68311474751165,
+          "curvature": -0.11172909283121853,
+          "margin_m": 2.3137848452813023,
+          "grade_m_per_km": 2.313388278837583
+        },
+        {
+          "native_index": 3417228,
+          "width_km": 24.999292384252108,
+          "curvature": 1.5439107545024168e-05,
+          "margin_m": 2.5000257318459083,
+          "grade_m_per_km": 2.839358687601732
+        },
+        {
+          "native_index": 3541163,
+          "width_km": 18.54164327958534,
+          "curvature": 0.16301270965987424,
+          "margin_m": 2.771687849433124,
+          "grade_m_per_km": 3.82824526094051
+        }
+      ]
+    }
+  ],
+  "parameters": {
+    "schema": "carrand-terrain-conditioned-inland-grades-v1",
+    "bbox_y0_y1_x0_x1": [
+      1120,
+      3424,
+      2100,
+      4860
+    ],
+    "land_floor_m": 500,
+    "scope": "Source-stage variable shore-to-inland grades for the middle family; distinct average approaches by lake and terrain-conditioned sectors around each shore.",
+    "coarse_step_native_cells": 8,
+    "coarse_smoothing_sigma_cells": 6,
+    "minimum_shore_margin_m": 2,
+    "surface_control_precision_m": 0.01,
+    "design_method": "Separate physical aprons with terrain-conditioned widths and monotone inland curves, each mean independently fitted to lake +35 m.",
+    "consumer_rule": "Apply only as an explicit input to repaired source producers, with separate mountain/rough-country relief, shoreline and seam treatment. Do not replace an existing elevation array or directly feed this scaffold to hydrology.",
+    "terrain_sample_native_cells": 4,
+    "terrain_smoothing_coarse_cells": 3,
+    "terrain_width_strength": 0.55,
+    "terrain_curvature_strength": 0.3,
+    "query_chunk_cells": 32768,
+    "lakes": {
+      "carrand": {
+        "base_inland_width_km": 48,
+        "character": "broad, gentler approaches"
+      },
+      "wuran": {
+        "base_inland_width_km": 34,
+        "character": "moderately gentle approaches"
+      },
+      "osul": {
+        "base_inland_width_km": 18,
+        "character": "shorter, steeper approaches"
+      },
+      "saral": {
+        "base_inland_width_km": 25,
+        "character": "intermediate, locally varied"
+      }
+    }
+  },
+  "scope": "Source-stage variable shore-to-inland grades for the middle family; distinct average approaches by lake and terrain-conditioned sectors around each shore.",
+  "consumer_rule": "Apply only as an explicit input to repaired source producers, with separate mountain/rough-country relief, shoreline and seam treatment. Do not replace an existing elevation array or directly feed this scaffold to hydrology.",
+  "native_application_predicate": "R138 AND land_final==1 AND cls==12 AND water_feature_id==0 AND outside removed barrier; coarse_valid is interpolation support only.",
+  "native_formula": "H + margin(anchor) + amplitude * [u + curvature(anchor)*u*(u-1)], u=great-circle distance from nearest dry-shore anchor / terrain-conditioned width(anchor); amplitude independently fits own variable-apron mean to H+35.",
+  "mean_support": "Separate variable physical shore-to-inland apron for each lake, excluding all water and nonplain classes. The old uniform 12-cell ring is retained only as a historical diagnostic.",
+  "distance_method": "Nearest dry-shore cell centre by spherical 3D chord; great-circle distance converted in km. Zero at first dry cell, native raster shoreline precision.",
+  "terrain_context": "Land-only local F80 height standard deviation at 4-cell sampling / 3-coarse-cell Gaussian sigma, bilinearly sampled at each shore anchor, log1p and robust per-lake scaling. High relief narrows and steepens the approach; low relief broadens it. No random shoreline sectors.",
+  "regional_lattice_role": "Smoothed outer apron support only, not a seamless final terrain field. Exact controls and differing neighbouring shoreline sectors need source-stage blending.",
+  "native_origin_yx": [
+    1120,
+    2100
+  ],
+  "native_shape": [
+    2304,
+    2760
+  ],
+  "plain_control_cells": 362021,
+  "all_dry_shore_constraint_cells": 23525,
+  "payload": {
+    "path": "ChatGPT/world_model/evidence/carrand_land_scaffold_v3.work/CARRAND_MIDDLE_LAND_SCAFFOLD_v3.npz",
+    "sha256": "e9fd8148d646b1b1dedbf3382cbd1377811ad5052600755fb8c4a5fd1a4710d3",
+    "bytes": 3177024
+  },
+  "numerical_assignments_author_selected": false,
+  "prior_terrain_arrays_modified": false,
+  "approved_water_footprint_modified": false,
+  "nonplain_terrain_replaced": false,
+  "source_stage_integration_complete": false,
+  "physical_shore_relief_complete": false,
+  "solve_ready": false,
+  "unresolved": [
+    "Carry controls through repaired source producers, preserving authored feature relief and summit/base relationships.",
+    "Prove final slopes and seams across nearest-shore sector boundaries, nonplain features and the full R138 extent.",
+    "Geodesic proximity is control support, not a catchment or a flow path; terrain features and valley routes govern production blending.",
+    "Resolve connecting-channel/receiver levels, beds, forcing and catchments separately."
+  ]
+}

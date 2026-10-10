@@ -1,5 +1,7 @@
 # Individual lake relief and outlet support
 
+**Current method:** the final section below supersedes the equal-band scaffold with the author-directed varied inland grades. [Contract v12](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/profiles/carrand_system_contract_v12.json>) binds the current generation; earlier sections retain their historical evidence.
+
 **Current elevation selection:** the author selected the middle family and directed “now proceed”. [Selection v1](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/profiles/carrand_middle_elevation_approval_v1.json>) binds Carrand ≈645 m, Wuran ≈605 m, Osul 550 m and Saral ≈1,045 m. These are individual design targets; joint surrounding-land fitting is in progress. Older unselected/null-level statements below describe their historical stage, not the current selection. Exact currents, physical pool boundaries, local receiving levels and terrain adoption remain separate.
 
 The author approved the exact Saral–Carrand v3 planform on 10 October 2026. `profiles/saral_connection_approval_v1.json` binds the original plate and vector control without rewriting either proposal artifact. This method continues the accepted four-lake inventory.
@@ -156,7 +158,7 @@ The bounded morphology survey took 0.78 s; the study build took 1.29 s; the [ind
 
 Continue from contract v11. Fit joint lake/shore/plain alternatives and independently supported Saral grade; resolve each side bay’s local datum; then carry relative mouth depths/parent beds, illustrative bed uncertainty, incremental catchments, compatible forcing and ledgers through the repaired runner. Existing approvals remain authoritative; study geometry and numbers remain unselected until the applicable physical review. The old shared lake ID and removed retaining strip must not return.
 
-## Middle family selected; source-stage plain support
+## Historical middle support with equal twelve-cell bands (superseded below)
 
 The author selected **“the middle family on elevation”** and directed **“now proceed”**. The exact plate/control binding is `profiles/carrand_middle_elevation_approval_v1.json`. Keep its underlying lake values for reproducibility and its approximately 645/605/550/1,045 m display values for review. No additional elevation selection is pending.
 
@@ -199,3 +201,36 @@ Reproduce in a fresh evidence path using the pinned interpreter:
 ```
 
 Continue from contract v11. Add a compatible source-stage consumer with explicit dependencies, carry the new plain bases through feature generation rather than pasting over F80, and prove exact final lake levels, dry shores, plain means, terrain seams and relief on bounded windows before wider execution. Then resolve channel/local-bay datums and relative bed propagation. The stale full chain remains unsuitable; bed/forcing/catchment/ledger and recovery requirements remain. The selected elevation family and accepted broad routing do not need another approval round.
+
+
+## Current middle treatment: variable physical inland grades
+
+[grade direction v1](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/profiles/carrand_shore_grade_direction_v1.json>) binds the author’s correction and clarification. “Grade” means the land rise inward from the shoreline. Both the average by lake and local sectors within a lake must differ, following terrain. The selected water elevations remain unchanged.
+
+The v3 producer replaces the equal-width twelve-cell construction with separate physical inland aprons. Each first dry shoreline cell is a control anchor. A spherical nearest-anchor lookup gives inland distance in kilometres, at native raster shoreline precision. The nominal widths are 48 km Carrand, 34 km Wuran, 18 km Osul and 25 km Saral. These assignments are implementation choices. Width varies smoothly in the sampled terrain-context field: `width = nominal_width * exp(-0.55 * terrain_score)`.
+
+Terrain score comes from local **land-only** F80 height variation, using a four-native-cell sample and a three-coarse-cell Gaussian standard deviation. Water values are excluded from both moments so obsolete water levels cannot manufacture a bank. Logarithmic relief is bilinearly sampled at each shoreline anchor and robustly scaled within each lake. More local relief produces a narrower, steeper approach; less relief produces a wider, gentler one. This supplies geography-dependent variation without arbitrary angular sectors or random noise. Historical terrain supplies a relative context cue, not approved final heights.
+
+For normalized inland distance `u = distance / local_width`, the curve is `lake + margin + amplitude * [u + curvature*u*(u-1)]`, where margin is 2–3 m and curvature is 0.3 times terrain score. Its inward derivative remains positive for every local context. Amplitude is fitted separately so each lake’s **own variable-apron plain mean** is its selected water elevation +35 m. R12 prescribes the own surrounding-plain relationship; the twelve-native-cell width was inherited implementation support, not a fixed physical distance. Its count/intersection diagnostic is retained in each v3 lake record and is no longer the mean-fitting support.
+
+| Lake | Mean inland approach | Local 10th–90th percentile | Median apron width |
+|---|---:|---:|---:|
+| Carrand | 1.6 m/km | 1.3–2.2 m/km | 48 km |
+| Wuran | 2.4 m/km | 1.9–3.1 m/km | 34 km |
+| Osul | 4.4 m/km | 3.4–5.6 m/km | 18 km |
+| Saral | 3.0 m/km | 2.3–3.8 m/km | 25 km |
+
+These statistics equally weight native shore anchors and measure full-apron inland rise divided by local width. They are neither shoreline-length-weighted statistics nor hydraulic gradients. The preview uses the same kilometre/metre axes for every lake and plots actual gentler, median and steeper anchor profiles. Map colours show local approach grade, not finished terrain elevation.
+
+The payload contains **362,021 exclusive native plain controls**, over **1,089,896 km²**, plus the same **23,525 dry-shore minimum constraints** as v2. No apron control touches the crop boundary. Every supplied plain target exceeds 500 m, and each own plain mean matches its selected lake +35 m to within 0.01 m control tolerance. Nonplain shore cells retain lower-bound constraints only; existing terrain features are not replaced. Sources, separate water masks, the removed barrier and approved river/falls geometry are preserved. Earlier v1/v2 artifacts remain intact.
+
+[independent verification v2](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/evidence/carrand_land_scaffold_verified_v2.json>) passes **26 checks**, including exact author scope, selected elevations, unchanged shore membership/minima, full new apron membership, spherical distances, local terrain dependence, substantial within-lake slope variation, distinct lake-average grades, monotone individual profiles and saved metrics. Build v3 took 12.58 s; verification v2 took 9.80 s. Both ran under the unchanged one-CPU/256 MiB/120 s limits and ended with zero active children.
+
+Reproduce with fresh evidence paths, serially:
+
+```powershell
+& 'C:/Users/Zakalwe/AppData/Local/Programs/Python/Python313/python.exe' -B 'ChatGPT/model_update_review_20261009/tools/build_carrand_land_scaffold_v3.py' --report '<fresh build receipt path>'
+& 'C:/Users/Zakalwe/AppData/Local/Programs/Python/Python313/python.exe' -B 'ChatGPT/model_update_review_20261009/tools/verify_carrand_land_scaffold_v2.py' --report '<fresh verification receipt path>'
+```
+
+The verifier binds the saved v3 generation, so rebuilding into another directory requires an explicitly versioned verification binding. Nearest-shore context remains discrete: positive sector profiles do not prove smooth cross-sector joins, an actual drainage path or a completed terrain gradient. The production consumer must blend those joins, preserve authored mountain/rough-country relief, carry the full R138 region and verify resulting shore profiles. Current machine entry is contract v12; the old unmodified production chain must not be launched. Terrain adoption, local receiving datums, beds, forcing, catchments and physical ledgers remain separate.
