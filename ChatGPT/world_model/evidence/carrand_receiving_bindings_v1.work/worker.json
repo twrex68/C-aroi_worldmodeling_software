@@ -1,0 +1,62 @@
+{
+  "passed": true,
+  "solve_ready": false,
+  "identities": {
+    "control": {
+      "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\Review\\overlays and ai output\\S13_compositions\\control_LPF-b1_full.json",
+      "sha256": "6bcdb052972b936a12403a0f3b3a2dacb491945c5eab5b37a11b45eba255794c",
+      "bytes": 266625647
+    },
+    "mask": {
+      "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\carrand_individual_masks_v1.work\\individual_lakes_candidate_v1.npz",
+      "sha256": "156a0f89ba589b1b1a0e4369ed6af425e9f0abfb7eb3a94e8a6e0c8cedad45cb",
+      "bytes": 36328
+    },
+    "geometry_profile": {
+      "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\profiles\\carrand_inventory_v3.json",
+      "sha256": "3178d9d9fa46e4ac7b6f8ebd9dbbdaab0c98cb575f0ea01055da0755613288ff",
+      "bytes": 2503
+    }
+  },
+  "control_features": 118580,
+  "primaries": 34,
+  "bound_features": 3941,
+  "root_counts": {
+    "cearoi.lake.osul": 28,
+    "cearoi.connector.northern_canyon_lakes": 6
+  },
+  "family_counts": {
+    "cearoi.lake.osul": 3074,
+    "cearoi.connector.northern_canyon_lakes": 867
+  },
+  "unresolved_mouths": [],
+  "acyclic_all_control_parents": true,
+  "maximum_off_mask_gap_km": 0.0,
+  "example_LP_trunk_771": {
+    "mouth_native_yx": [
+      1594.0028569492613,
+      4397.882442039235
+    ],
+    "depth_below_receiving_m": 117.3,
+    "status": "identity bound; level unresolved",
+    "receiving_feature": "cearoi.connector.northern_canyon_lakes",
+    "receiving_code": 5,
+    "native_support_cell_yx": [
+      1594,
+      4398
+    ],
+    "off_mask_gap_km": 0.0,
+    "method": "native half-open pixel ownership",
+    "receiving_surface_m": null,
+    "surface_lookup": "local reach level at this mouth; internal reach division pending",
+    "resolved_mouth_abs_m": null,
+    "minimum_500m_applies_to_this_receiver": false
+  },
+  "artifacts": {
+    "CARRAND_RECEIVING_BINDINGS_v1.json": {
+      "sha256": "4e2f649899b68a4ee63330624966f5aefb37d0bd213ce74afcb83aa007e55548",
+      "bytes": 1862739
+    }
+  },
+  "next": "Bind northern mouths to individual internal reaches, solve levels, then propagate parent beds; do not copy the >=500 lake marker onto the lower outlet."
+}

@@ -1,0 +1,22 @@
+{
+  "schema": "carrand-relief-survey-profile-v1",
+  "purpose": "Read-only individual lake surroundings and actual falls-location support; not adopted surfaces or bathymetry",
+  "mask": "ChatGPT/world_model/evidence/carrand_individual_masks_v1.work/individual_lakes_candidate_v1.npz",
+  "mask_sha256": "156a0f89ba589b1b1a0e4369ed6af425e9f0abfb7eb3a94e8a6e0c8cedad45cb",
+  "crop": "ChatGPT/world_model/evidence/carrand_detail_v1.work/native_crop.npz",
+  "crop_sha256": "4dcd1af4ec9025750f85e438caf6f682fd71647e3461935ceab7fe2610350afc",
+  "terrain": "v3_new_world/modeling/intermediates/rf1/drainage_integrity_20261001_c2_lp/lp_elev_integrity.npy",
+  "terrain_sha256": "c2fb88466761896e7c521686e598a067d47c51e1b28c5f2b313685e60b6eb8e3",
+  "raise_mask": "Review/overlays and ai output/S13_compositions/r138_raise_mask_native.npy",
+  "raise_mask_sha256": "fd1f21f6af88eb24bd720e439d829762db15daf998058f4066a3a5446392c9b3",
+  "approval": "ChatGPT/world_model/profiles/saral_connection_approval_v1.json",
+  "control_receipt": "ChatGPT/world_model/evidence/carrand_control_v2.work/worker.json",
+  "geometry_profile": "ChatGPT/world_model/profiles/carrand_inventory_v3.json",
+  "crop_bbox_y0_y1_x0_x1": [1120,3424,2100,4860],
+  "ring_native_cells": 12,
+  "ring_authority": "l3_heights_v13_v1.py RING_PX=12, eight-neighbour dilation; reuse as diagnostic only",
+  "lake_below_ring_mean_m": 35,
+  "minimum_lake_m": 500,
+  "proposed_plain_floor_m": 500,
+  "note": "The max(z,500) diagnostic is a lower-bound floor illustration, not a terrain lift recipe; no new height field is written."
+}

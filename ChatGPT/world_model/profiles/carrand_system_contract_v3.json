@@ -1,0 +1,145 @@
+{
+  "schema": "carrand-system-input-contract-v1",
+  "world_id": "cearoi",
+  "system_id": "cearoi.water_system.carrand",
+  "status": "Individual lake masks and Saral v3 planform accepted; outlet correction proposed; physical dependencies unresolved",
+  "author_decision": "AUTHOR_DECISIONS_2026-10-10_WORLD_MODEL.md",
+  "mask_authority": {
+    "path": "ChatGPT/world_model/evidence/carrand_individual_masks_v1.work/individual_lakes_candidate_v1.npz",
+    "sha256": "156a0f89ba589b1b1a0e4369ed6af425e9f0abfb7eb3a94e8a6e0c8cedad45cb",
+    "member": "water_feature_id",
+    "shape": [
+      2304,
+      2760
+    ],
+    "native_origin_yx": [
+      1120,
+      2100
+    ],
+    "accepted_lake_codes": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "plate_path": "ChatGPT/world_model/evidence/carrand_individual_masks_v1.work/CARRAND_INDIVIDUAL_LAKES_v1.png",
+    "plate_sha256": "a598b35dfcaf9267ae5b42f75de4091509f9e64c1779fbc70adfb030f800a21f",
+    "scope": "Author accepted P1–P3 lake mouths and four distinct lake identities. Approval excludes common levels, invented bed/flow, code-6 exact route and terrain adoption."
+  },
+  "lakes": [
+    {
+      "id": "cearoi.lake.carrand",
+      "code": 1,
+      "surface_m": null,
+      "bed_model": null,
+      "storage_state": null,
+      "incremental_catchment": null
+    },
+    {
+      "id": "cearoi.lake.wuran",
+      "code": 2,
+      "surface_m": null,
+      "bed_model": null,
+      "storage_state": null,
+      "incremental_catchment": null
+    },
+    {
+      "id": "cearoi.lake.osul",
+      "code": 3,
+      "surface_m": null,
+      "bed_model": null,
+      "storage_state": null,
+      "incremental_catchment": null
+    },
+    {
+      "id": "cearoi.lake.saral",
+      "code": 4,
+      "surface_m": null,
+      "bed_model": null,
+      "storage_state": null,
+      "incremental_catchment": null
+    }
+  ],
+  "lake_surface_rule": {
+    "minimum_m": 500,
+    "datum": "planet_mean_sea_level",
+    "individual_level_pool_per_lake": true,
+    "shared_level_constraint": false
+  },
+  "connectors": [
+    {
+      "id": "cearoi.connector.northern_canyon_lakes",
+      "locator_code": 5,
+      "kind": "long wide canyon/lake system",
+      "connected_lakes": [
+        "cearoi.lake.carrand",
+        "cearoi.lake.wuran",
+        "cearoi.lake.osul"
+      ],
+      "single_level_pool": false,
+      "internal_lakes": null,
+      "individual_reaches": null,
+      "flow_directions": null
+    },
+    {
+      "id": "cearoi.connector.saral_carrand",
+      "locator_code": 6,
+      "kind": "natural curving multiscale canyon/river system",
+      "source": "cearoi.lake.saral",
+      "destination": "cearoi.lake.carrand",
+      "locator_is_final_geometry": false,
+      "proposed_planform": "ChatGPT/world_model/evidence/saral_connection_design_v3.work/SARAL_CONNECTION_PLANFORM_v3.json",
+      "revision_authority": "Author approved exact v3 plate and directed proceed, 2026-10-10",
+      "planform_visual_approval": true,
+      "grade": null,
+      "river_width": null,
+      "canyon_width": null,
+      "discharge": null,
+      "approval_record": "ChatGPT/world_model/profiles/saral_connection_approval_v1.json"
+    }
+  ],
+  "falls": {
+    "authority": "R138/R139",
+    "steps": 5,
+    "layout": "two isolated falls, then a clustered triad",
+    "measured_registered_course_km": 117.7938311661542,
+    "resolved_stations": null,
+    "resolved_drop_m": null,
+    "receiving_datum_m": 0,
+    "current_proposal": "ChatGPT/world_model/evidence/carrand_outlet_design_v2.work/CARRAND_OUTLET_PROPOSAL_v2.json",
+    "proposal_visual_approval": false,
+    "inherited_course_diagnosis": "117.794 km north-south placeholder crosses land-sea-land and does not join freshwater to sea"
+  },
+  "forcing": {
+    "reference": "R71 pass-1, older geography; pass-2 separately experimental",
+    "current_generation": null,
+    "phase_count": 16,
+    "period_s": 53568000,
+    "phase_duration_s": 3348000,
+    "origin": "perihelion",
+    "rate_precipitation_basis_earth_days": 360
+  },
+  "external_water_sources": {
+    "status": "No explicit Carrand source identified; not permission to invent compensating input",
+    "resolved_sources": null
+  },
+  "required_ledgers": [
+    "each named lake",
+    "each internal lake/reach with storage",
+    "whole connected system with internal transfers cancelled"
+  ],
+  "solve_ready": false,
+  "blockers": [
+    "coherent individual surfaces and surrounding land; floor-only Saral is below Carrand",
+    "northern canyon/internal-lake topology and grades",
+    "Saral longitudinal grade and physical cross sections",
+    "outlet freshwater-sea boundary review and channel/bank reconstruction",
+    "individual illustrative beds with uncertainty",
+    "current incremental catchments and receiver proofs",
+    "compatible forcing and hydrologic state/source ledger",
+    "local reach level and parent-bed rebinding; receiver identities now explicit",
+    "strict production dependency, completion and recovery integration"
+  ],
+  "receiving_feature_bindings": "ChatGPT/world_model/evidence/carrand_receiving_bindings_v1.work/CARRAND_RECEIVING_BINDINGS_v1.json",
+  "continuation_evidence": "ChatGPT/world_model/evidence/carrand_continuation_verified_v2.json"
+}

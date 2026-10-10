@@ -1,0 +1,17 @@
+{
+  "schema": "carrand-receiving-binding-profile-v1",
+  "purpose": "Resolve receiving feature identities and parent dependencies without assigning levels or modifying inherited controls",
+  "control": "Review/overlays and ai output/S13_compositions/control_LPF-b1_full.json",
+  "control_sha256": "6bcdb052972b936a12403a0f3b3a2dacb491945c5eab5b37a11b45eba255794c",
+  "mask": "ChatGPT/world_model/evidence/carrand_individual_masks_v1.work/individual_lakes_candidate_v1.npz",
+  "mask_sha256": "156a0f89ba589b1b1a0e4369ed6af425e9f0abfb7eb3a94e8a6e0c8cedad45cb",
+  "geometry_profile": "ChatGPT/world_model/profiles/carrand_inventory_v3.json",
+  "mask_origin_yx": [1120,2100],
+  "expected_features": 118580,
+  "expected_lake_roots": 34,
+  "expected_descendants_including_roots": 3941,
+  "off_mask_search_radius_cells": 6,
+  "maximum_off_mask_centre_gap_km": 3,
+  "code_to_feature": {"1":"cearoi.lake.carrand","2":"cearoi.lake.wuran","3":"cearoi.lake.osul","4":"cearoi.lake.saral","5":"cearoi.connector.northern_canyon_lakes","6":"cearoi.connector.saral_carrand"},
+  "scope": "Every primary retains its exact mouth point; children retain their parent/junction dependencies. Code 5 needs local reach identity and level, not a common >=500 m pool."
+}
