@@ -16,6 +16,7 @@ The author selected Codex as the primary maintainer on 9 October. Preserve the e
 | Work with commits, branches and Git LFS | [Version-control guide](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/project_repository_20261009/VERSION_CONTROL.md>) |
 | Locate large data and understand backup boundaries | [Data guide](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/project_repository_20261009/DATA.md>) |
 | Identify the observed interpreter and dependencies | [Environment guide](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/project_repository_20261009/ENVIRONMENT.md>) |
+| Review model weaknesses, reuse options and the update/testing plan | [Model review and plan](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/model_update_review_20261009/REVIEW_AND_PLAN.md>) |
 
 Existing paths are preserved because model code, provenance and documents refer to them. New documentation organizes the corpus by purpose and state. Source under historical output and archive trees is included in Git; large arrays, image libraries and scratch data remain managed assets. Seven current authored fjord controls and the author's regional spreadsheet use local Git LFS.
 

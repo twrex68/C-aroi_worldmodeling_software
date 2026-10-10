@@ -17,7 +17,7 @@ This is a navigation/status guide as of 9 October 2026, not a new author ruling 
 | L6 precipitation | Moisture transport, precipitation and monsoon-related operators | Prescribed combined update follows accepted terrain/bathymetry |
 | L7 Köppen | Climate classification from its matched temperature/precipitation inputs | Historical classifications stand as historical results |
 | L8 hydrology | Water balance, lake balance, drainage graphs, accumulation/discharge and continent routing | All indexed S13 basins have design dispositions; rebuilt physical outlets remain |
-| L9/final delivery | Biomes, GIS layers, map styles and globe/overlays | Finish line remains downstream of accepted physical layers |
+| L9/final physical delivery | Storm/seasonal susceptibility and comfort diagnostics, GIS layers, map styles and globe/overlays | Finish line remains downstream of accepted physical layers; biomes and biological/cultural authorship belong to L10+ |
 
 The actual climate loader `cearoi_climate_loader_v1.py` points to `climate_stage_freeze_20260922_v16.json`; experiments can explicitly choose another freeze. Preserve that distinction. The September 15 goals document's old L8 status is historical. Use the [S10 completion record](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/CEAROI_S10_COMPLETE_RECORD_2026-09-23.md>) and later rulings for subsequent work.
 
