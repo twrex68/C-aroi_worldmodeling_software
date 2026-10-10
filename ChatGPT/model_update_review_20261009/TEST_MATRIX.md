@@ -21,6 +21,23 @@ Packages P0–P8 are defined in the [update plan](<C:/Users/Zakalwe/Documents/Cl
 
 An actual reboot test must be scheduled with the author because it interrupts the machine. Simulated worker death is useful preparation but must not be called verified reboot recovery. Do not deliberately hard-power-off the machine or modify firmware for this project test.
 
+## Portable workflow and code contracts
+
+These are stage 3 requirements agreed by the author on 9 October 2026. They are planned acceptance tests, not tests already run. P2 is the third implementation step; later models extend the same interfaces and fixtures as they are implemented.
+
+| Test | Fixture and independent evidence | Acceptance | Package |
+|---|---|---|---|
+| Reusable engine boundary | Inspect each migrated module's imports and configuration; run two world profiles with different asset/region IDs and file/member adapters | No Cëaroi-specific file, region, generation, array-shape or authored-parameter dependency in numerical modules; world policies supplied explicitly; legacy dependencies confined to documented migration adapters | P0, P2 |
+| Import and semantic extraction | Two small maps with different dimensions, layout, orientation and explicit legends; include ambiguous and missing legend entries | Known features extracted and registered against independent coordinates; ambiguity reported before approval; no inferred control promoted as an author decision | P2 |
+| Supported planet configuration | Different radius, gravity and calendar values in the second-world profile; missing units and out-of-range/unsupported capabilities | Derived metrics agree with independent analytic values; applicable parameters reach their consumers; invalid or unsupported inputs fail clearly rather than reverting to Earth/Cëaroi defaults | P0, P2; expanded P6 |
+| Grid and field compatibility | Unequal rectangular shapes, different supported resolutions/projections, changed origin, missing member, incompatible units/datum/mask and excessive size | Correct coordinate/metric behavior on supported inputs; mismatches rejected before allocation/computation; no implicit reshape or resampling | P2 |
+| Approval binding | Preview with explicitly marked synthetic approval; then independently change map, control, configuration, code or preview bytes | Build requires the applicable exact approval bundle; changed dependency invalidates approval and identifies why; synthetic approval cannot authorize production | P1, P2 |
+| Second-world complete workflow | Small synthetic map with analytically known ridge, pass, protected area and water outlet; import → extract → preview → test approval → topographic build → terrain/water reader | Expected features survive the complete chain and independent topology/metric checks; no Cëaroi asset needed; no engine source edit; bounded run records retained | P2 |
+| Relocation and world isolation | Move example to a permitted directory with spaces/non-ASCII names; run two profiles with independent catalogs and output roots, including deliberately colliding logical IDs | Manifest-relative assets resolve; no dependence on original cwd/user directory; caches/output identities remain world-scoped; no cross-world reuse or overwrite | P1, P2 |
+| Repeatability and recovery | Regenerate second-world output in different request order and after bounded interruption, using the same release and supported runtime | Declared deterministic equality holds; signature changes deny reuse; existing P1 recovery contract remains satisfied | P1, P2 |
+| Compatibility and intentional changes | Replay preserved Cëaroi null/golden cases through compatibility entry points; compare repaired non-null behavior independently | Promised equal paths match; intentional differences have rationale and correctness evidence; historical versions and accepted assets remain recoverable | P2, P3 |
+| Documentation and extension example | Follow supplied configuration/API/import/approval/build/resume guide from a fresh checkout of the supported environment | Small-world example works without editing engine source; required inputs, assumptions, errors and migration mappings documented; evidence states exactly which later stages are implemented | P2; expanded P5–P7 |
+
 ## Geometry and terrain
 
 | Test | Fixture and evidence | Acceptance | Package |
