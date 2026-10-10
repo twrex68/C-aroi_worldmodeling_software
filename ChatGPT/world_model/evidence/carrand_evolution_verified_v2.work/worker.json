@@ -1,0 +1,101 @@
+{
+  "passed": true,
+  "checks": {
+    "reference_completed": true,
+    "resumed_completed": true,
+    "planned_abrupt_exit": true,
+    "all_jobs_stopped": true,
+    "same_runtime": true,
+    "all_bound_inputs_unchanged": true,
+    "candidate_monolithic_engine_equal": true,
+    "floor_free_paths_equal_installed_engine": true,
+    "all_nontiming_step_diagnostics_equal": true,
+    "original_pit_baselines_saved": true,
+    "held_plain_and_boundary_cells_exact": true,
+    "selected_water_levels_exact": true,
+    "sampled_dry_shore_constraints_hold": true,
+    "active_features_actually_evolve_and_Saral_is_passive": true,
+    "five_native_windows": true,
+    "float64_state_preserved": true,
+    "resumed_float64_terrain_bit_exact": true,
+    "resumed_diagnostics_exact": true,
+    "resumed_pit_baseline_exact": true,
+    "interrupted_at_step_three": true,
+    "same_dependency_signature": true,
+    "rounding_gap_measured": true,
+    "four_face_donor_bound_holds": true,
+    "diffusion_conserves_unequal_cell_volume": true,
+    "diffusion_never_adds_boundary_material": true,
+    "incision_respects_each_floor": true,
+    "floor_is_active_in_actual_Carrand_run": true,
+    "native_diffusion_volume_closes": true,
+    "native_sediment_ledger_closes_to_report_precision": true,
+    "conflicting_initial_bed_refused": true,
+    "wrong_checkpoint_dependency_refused": true,
+    "scope_flags_honest": true
+  },
+  "windows": [
+    {
+      "id": "carrand_shore",
+      "steps": 6,
+      "evolving_cells": 2321,
+      "retained_plain_cells": 5258,
+      "min_dry_shore_constraint_margin_m": 0.4100341796875,
+      "rms_evolving_change_m": 39.42731760817513,
+      "max_step_sediment_residual_m_km2": 0.0,
+      "final_pits": 10
+    },
+    {
+      "id": "wuran_shore",
+      "steps": 6,
+      "evolving_cells": 3226,
+      "retained_plain_cells": 3000,
+      "min_dry_shore_constraint_margin_m": 0.39990234375,
+      "rms_evolving_change_m": 186.47542016049263,
+      "max_step_sediment_residual_m_km2": 0.0,
+      "final_pits": 12
+    },
+    {
+      "id": "osul_shore",
+      "steps": 6,
+      "evolving_cells": 2906,
+      "retained_plain_cells": 5088,
+      "min_dry_shore_constraint_margin_m": 0.356201171875,
+      "rms_evolving_change_m": 215.22620478493695,
+      "max_step_sediment_residual_m_km2": 0.0,
+      "final_pits": 23
+    },
+    {
+      "id": "saral_shore",
+      "steps": 6,
+      "evolving_cells": 0,
+      "retained_plain_cells": 6593,
+      "min_dry_shore_constraint_margin_m": 0.181396484375,
+      "rms_evolving_change_m": 0.0,
+      "max_step_sediment_residual_m_km2": 0.0,
+      "final_pits": 0
+    },
+    {
+      "id": "carrand_feature_shore",
+      "steps": 6,
+      "evolving_cells": 3364,
+      "retained_plain_cells": 1436,
+      "min_dry_shore_constraint_margin_m": 0.0,
+      "rms_evolving_change_m": 320.2509044958606,
+      "max_step_sediment_residual_m_km2": 0.0,
+      "final_pits": 13
+    }
+  ],
+  "rounded_restart_counterexample": {
+    "changed_delivered_cells": 496,
+    "max_delivered_difference_m": 0.0001220703125,
+    "interpretation": "Restart rounding difference on a six-step window; not a claim of visually significant terrain damage."
+  },
+  "plate": {
+    "path": "ChatGPT/world_model/evidence/carrand_evolution_verified_v2.work/CARRAND_EVOLUTION_v2.png",
+    "sha256": "021dc55b9436ec8317a4ab04a95a274c7dc7ac60e0fb61abd78b0f317e3b3933",
+    "bytes": 115446
+  },
+  "recovery_scope": "Fresh-process resume after deliberate process exit at a committed step. Fixed-step D8/drain kernel only; no OS reboot or publication-midwrite interruption proof.",
+  "scope": "Historical v20 field with source carry, 128-square native finite windows, fixed held edges. Not fresh C26, full D driver/post-fit, seam/glacial/plain stages, equilibrium or terrain adoption."
+}

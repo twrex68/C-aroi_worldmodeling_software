@@ -1,6 +1,6 @@
 # Individual lake relief and outlet support
 
-**Current method:** the final sections below define the varied inland grades and their tested source-input interfaces. [Contract v13](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/profiles/carrand_system_contract_v13.json>) binds the current generation; earlier sections retain their historical evidence.
+**Current method:** the final sections below define the varied inland grades and their tested source-input interfaces. [Contract v14](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/profiles/carrand_system_contract_v13.json>) binds the current generation; earlier sections retain their historical evidence.
 
 **Current elevation selection:** the author selected the middle family and directed “now proceed”. [Selection v1](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/profiles/carrand_middle_elevation_approval_v1.json>) binds Carrand ≈645 m, Wuran ≈605 m, Osul 550 m and Saral ≈1,045 m. These are individual design targets; joint surrounding-land fitting is in progress. Older unselected/null-level statements below describe their historical stage, not the current selection. Exact currents, physical pool boundaries, local receiving levels and terrain adoption remain separate.
 
@@ -266,3 +266,32 @@ Every window has an immutable signed checkpoint. A separate process reopens all 
 4. Prove strict dependency completion and interruption/recovery on the actual evolving terrain state before a wider build. No full-stage or whole-chain acceptance has been granted by this source proof.
 
 Reproduction uses the pinned Python interpreter, serial jobs and fresh report paths with `tools/inspect_carrand_source_support_v1.py`, `tools/prove_carrand_source_carry_v3.py` and `tools/verify_carrand_source_carry_v1.py`. The verifier explicitly binds the saved v3 generation. Source candidate preparation is deterministic, refuses existing destinations, and never runs the candidates or replaces originals.
+
+
+## Actual erosion and dry-shore integration, 10 October
+
+Contract v14 adds evolving terrain to the previous source-boundary proof. Five native 128-by-128 windows use the saved v20 source ownership with the v3 datum carry, native LP geometry and held outer edges. Six steps use inherited driver parameters: dt=100,000 years, K=0.00125 times the source field, D=0.3 times the source field and uplift=0.0006 m/year times the source shape. This is an integration test, not a calibrated chronology or convergence claim. Active feature cells number 2,321 Carrand, 3,226 Wuran, 2,906 Osul, zero Saral and 3,364 at the Carrand feature shore. Saral is a passive control; its plain erosion was not simulated.
+
+The first run preserves water and held plains but fails an independent dry-shore check: the Carrand feature shore falls 1.7877 m below its minimum. That minimum includes a dry-shore margin; this is not 1.7877 m below lake water. The failed v1 verification and all original states remain retained.
+
+The opt-in `terrain_candidates_v3/cearoi_erosion_v8_carrand.py` is generated from the complete v6 D8 loop behind v7. With no floor, or an all-negative-infinity floor, it delegates to v7 unchanged and matches the installed engine on all five windows. With a floor, `tools/carrand_erosion_floor_v1.py` restricts incision before eroded volume and sediment routing are calculated. Upstream donors see the constrained downstream height. Diffusion gives all outgoing faces a shared donor factor based on available material above the minimum, with equal and opposite transferred volumes at each face. It does not add final-raster fill, pin an entire bank or modify water. An independent four-face test with unequal cell areas proves both the donor bound and volume conservation.
+
+These floor kernels are explicit Python/NumPy pilot code; the existing flood, receiver, accumulation and sediment kernels stay compiled and checked. Active floors currently support only D8, drain mode, no longitude wrap and zero terminal denudation. Unsupported routing and conflicting initial beds/ceilings are refused. D-infinity, isotropic resampling and later fits need their own floor contract before full-driver use.
+
+### Exact evolving-state recovery
+
+The old driver checkpoints float32 delivery heights although the engine evolves float64 internally. Rounding at step three changes 498 delivered cells in the old engine and 496 in the constrained candidate by at most 0.0001221 m in this exact fixture. This is a reproducibility defect, not visually significant terrain damage.
+
+`tools/carrand_evolution_v2.py` captures float64 end-of-step terrain through the existing engine callback before delivery rounding. Its immutable checkpoint retains the original pit baseline, completed step count and deterministic step records. Fixed-step drain mode has no random state or cross-step sediment reservoir; routing is recomputed each step. The worker deliberately exits with code 86 after committing step three. That attempt remains interrupted, not passed. After validating its exit, unchanged inputs and zero active children, a separately launched worker resumes. Final float64 terrain and every non-timing step record match the uninterrupted reference exactly.
+
+This proves one committed-step process-exit boundary. OS reboot, interrupted publication, whole-driver stopping history, tile resampling and post-fit recovery remain unproven. Runtime versions are recorded and compared in verification; production must bind runtime before admitting resume after an environment change. Existing producers and the stale medium chain remain unchanged.
+
+### Results and limits
+
+The corrected reference takes 1.96 seconds, the interrupted segment 1.34 seconds, resume 1.29 seconds and verification 2.15 seconds. The unchanged one-CPU/256 MiB/120-second policy applies, with zero active children after every job. All 32 independent checks pass. Selected water and held plains stay identical; every sampled dry-shore minimum holds. Native sediment residuals are zero at the inherited 0.001 m km2 reporting precision, not proof of a complete landscape/water budget. Diffusion volume residuals pass 0.00001 m km2; the unequal-area fixture closes within 1e-12 m km2.
+
+The six-step windows still have 10, 12, 23, 0 and 13 newly detected final pits respectively. These remain diagnostic findings, not drainage acceptance. Held-boundary effects are visible on the plate. No erosion equilibrium, complete Stage D fit, seam pass, glacial carving, plain stage or final terrain is certified. The original verification plate had overlapping footer text and an encoding defect; clean v3 reads the same verified states without numerical changes.
+
+Fresh C26 was inspected, not executed. Whole-component normalization, region memberships, global seeded-field normalization and support halos cannot be replaced by a pretend cropped sheet. Fresh ownership and genuine-plain recalibration remain required. The pilot currently reads minimum heights explicitly from registered support packs; production must carry them in source fields, resampling and all later fits. Continue with bounded global-context source generation, full stages, lake identities, R138 joins and physical channel/receiver beds. All existing geography and middle-grade approvals remain authoritative.
+
+Reproduce with separate fresh receipts using `prove_carrand_evolution_v2.py`, `interrupt_carrand_evolution_v2.py`, `resume_carrand_evolution_v2.py` and `verify_carrand_evolution_v2.py`. Resume/verification profiles bind existing receipts explicitly; a new generation needs newly bound profiles. Code 86 is a planned interruption, never an automatic retry of an unexpected fault. NPZ/checkpoint blobs and PNGs remain managed local assets; source, metadata and failed evidence are in Git.
