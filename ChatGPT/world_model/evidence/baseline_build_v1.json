@@ -1,0 +1,116 @@
+{
+  "schema": "p0-baseline-build-report-v1",
+  "_meta": "Cëaroi legacy baseline adapter; metadata only; no model run",
+  "written_utc": "2026-10-10T01:15:01.621011+00:00",
+  "passed": false,
+  "errors": [
+    {
+      "asset_id": "r71.code_cearoi_climate_loader_v1",
+      "path": "v3_new_world/modeling/scripts/cearoi_climate_loader_v1.py",
+      "reason": "Original sha256 mismatch: observed=bcfb290e3588741dbd09f1279a24afb8f53f7187cae0d8f4ae97ec6cfa66d57d, recorded=41a6682dc07b7b598fa1cc6c4ac1854bcff7939c042449f83aa77a73cd8bc313"
+    }
+  ],
+  "assets_recorded": 99,
+  "bytes_hashed": 3030946521,
+  "original_hash_checks": [
+    "terrain.ela_tarem",
+    "terrain.lp",
+    "terrain.arisca_ulthwain",
+    "terrain.alturasia",
+    "terrain.kal_torith",
+    "terrain.karas_guran",
+    "terrain.kethara",
+    "terrain.kal_ushar",
+    "terrain.maris",
+    "terrain.sironia",
+    "terrain.polnaria",
+    "terrain.farhold_group",
+    "r71.world_stitch",
+    "r71.bed",
+    "r71.winds",
+    "r71.passage_contracts",
+    "r71.polar_handoff",
+    "r71.physics_mask",
+    "r71.ocean_psi",
+    "r71.climate_coupled",
+    "r71.air2d",
+    "r71.precip",
+    "r71.koppen",
+    "r71.thermal_core",
+    "r71.lag_seed_air2d",
+    "r71.lib_metric",
+    "r71.lib_passages",
+    "r71.lib_noise",
+    "r71.solver_l4",
+    "r71.code_c1_bathymetry_stageb_v7",
+    "r71.code_c1_climate_stage_freeze_v5",
+    "r71.code_c1_greenhouse_tunes_v1",
+    "r71.code_c1_l4_air2d_v3",
+    "r71.code_c1_l4_air2d_v4",
+    "r71.code_c1_l4_ocean_ebm_couple_v2",
+    "r71.code_c1_l4_ocean_ebm_couple_v3",
+    "r71.code_c1_l4_ocean_repointed_v6",
+    "r71.code_c1_l4_overflow_v2",
+    "r71.code_c1_l4_thermal_core_v2",
+    "r71.code_c1_l4_thermal_core_v3",
+    "r71.code_c1_l5_winds_v4",
+    "r71.code_c1_l5_winds_v6",
+    "r71.code_c1_l6_precip_v8",
+    "r71.code_c1_l7_koppen_v3",
+    "r71.code_c1_ocean_north_read_v1",
+    "r71.code_c1_physics_mask_v1",
+    "r71.code_c1_world_stitch_v1",
+    "r71.code_cearoi_native_geom_v1",
+    "r71.code_cearoi_render_v1",
+    "r71.code_cearoi_seeds_v1"
+  ],
+  "seconds": 2.1828370000002906,
+  "catalog_identity": null,
+  "code_identity": [
+    {
+      "path": "ChatGPT/world_model/__init__.py",
+      "sha256": "8d0d2a036b9fa465ca8d86127c058ff2a1c760fef5b1d505053263b6f9387b50",
+      "bytes": 108
+    },
+    {
+      "path": "ChatGPT/world_model/__main__.py",
+      "sha256": "27f08a0d1603a4243436859a7bc54367fbc4f63c7f272e0fe096ac1f2ee944d8",
+      "bytes": 1617
+    },
+    {
+      "path": "ChatGPT/world_model/catalog.py",
+      "sha256": "7681073a20c9f3a120465d1297f80988218fc948541e9b213693f8b25f0652b2",
+      "bytes": 9941
+    },
+    {
+      "path": "ChatGPT/world_model/contracts.py",
+      "sha256": "44aad253af296e2dea85bd905b1105e122f372de73d1d8bbaca02a909719e737",
+      "bytes": 6722
+    },
+    {
+      "path": "ChatGPT/world_model/safe_io.py",
+      "sha256": "8ddf237d0ece87b3fdb2e8f13bb59c2cc13bc3373ffe380041932fce78598014",
+      "bytes": 7504
+    },
+    {
+      "path": "ChatGPT/world_model/tools/build_cearoi_baseline_v1.py",
+      "sha256": "d2717d59bb645f63e5744e53fc0300ba5fa276e692be52c6a8fee4c9624fe11d",
+      "bytes": 11031
+    }
+  ],
+  "command": [
+    "ChatGPT/world_model/tools/build_cearoi_baseline_v1.py",
+    "--asset-root",
+    ".",
+    "--catalog-out",
+    "ChatGPT/world_model/baselines/cearoi_p0_v1.json",
+    "--report-out",
+    "ChatGPT/world_model/evidence/baseline_build_v1.json",
+    "--max-payload-bytes",
+    "1073741824"
+  ],
+  "python": "3.13.9 (tags/v3.13.9:8183fa5, Oct 14 2025, 14:09:13) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "source_git_commit": "0cc8ea6197d7abde81bead0125176baec2bf5d4a",
+  "scope": "12 candidate surfaces, R71 freeze entries and installed repair sources; no production acceptance"
+}

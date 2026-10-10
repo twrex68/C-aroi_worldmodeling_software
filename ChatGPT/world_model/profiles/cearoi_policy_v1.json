@@ -1,0 +1,25 @@
+{
+  "schema": "world-policy-record-v1",
+  "_meta": "P0 authority record, 2026-10-09; effective existing rules; no numerical operator has yet been migrated to consume this file",
+  "world_id": "cearoi",
+  "constraints": [
+    {"id": "sustainable_peak", "value": 8424.0, "unit": "m", "authority": "R135-1, AUTHOR_RULINGS_2026-10-05_R135.md", "standing": "ruling", "meaning": "Absolute planetary limit; base-rise lifts summits with the base; lower general range targets are not caps for this fix"},
+    {"id": "sea_cliff", "value": 1100.0, "unit": "m", "authority": "R107/R108; AUTHOR_RULINGS_2026-10-01_R108.md", "standing": "ruling", "meaning": "Maximum sea-facing cliff; validate on final terrain after all edits"},
+    {"id": "rounded_authored_variance", "value": 0.03, "unit": "fraction", "authority": "R23-1; AUTHOR_RULINGS_2026-09-19_R23.md", "standing": "ruling", "meaning": "General variance for rounded authored values unless a tighter effective rule applies; does not authorize jitter of every numerical field"},
+    {"id": "carrand_four_lake_raise", "value": 500.0, "unit": "m", "authority": "R138/R139; AUTHOR_RULINGS_2026-10-06_R139.md", "standing": "ruling", "meaning": "Minimum design level; resolve actual receiving levels on the rebuilt land; proportional falls stations still need registered positions"}
+  ],
+  "precedence": [
+    "Explicit current author statements govern; later effective rulings supersede earlier conflicting readings.",
+    "R53-1 gravity supersedes the old 1.215 g constants row; R53-11 fixes pressure at 1.15 atm.",
+    "R69/R71 define adopted climate parameters; scenario_r71_replay_v1.json preserves exact implementation values.",
+    "R139 closes the schematic approval requested by the older S13 handoff; do not request it again.",
+    "R145c withdraws relative depth scatter; retain width/depth rules separately.",
+    "R147 permits applicable narrow/steep fjord cross-sections, without authorizing far-field edits.",
+    "A selected baseline, installed script or passing metadata check does not grant numerical or visual terrain acceptance."
+  ],
+  "declared_pending": [
+    "Final acceptance contract H1-H13 needs a per-rule effective-authority ledger in P2/P3; proposed thresholds remain proposed.",
+    "Fine-detail surrounding-water polygons and pilot feature-resolution thresholds are not yet fixed.",
+    "The full authored-control-to-bed/water carry and physical basin outlets still require complete-chain proof."
+  ]
+}
