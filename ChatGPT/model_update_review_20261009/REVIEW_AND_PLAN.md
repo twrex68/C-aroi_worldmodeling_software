@@ -118,7 +118,7 @@ Landlab is the first terrain reference to evaluate for modular routing/evolution
 
 ## Implementation sequence and acceptance
 
-Implementation has advanced through two foundation milestones: the [current handoff](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/HANDOFF_RUN_CONTROL.md>) records portable contracts, completion, checkpoint/Windows supervision fixtures and a bounded actual audit of 184 terrain/mask/historical-hydrology references. P0/P1 remain open for full recursive bindings, native hydrology schemas, runtime diagnosis and numerical runner/app/reboot recovery. The inherited medium runner is unchanged. These checks do not close terrain, climate or stage 3 portability acceptance.
+Implementation has advanced through two foundation milestones plus the [host/schema handoff](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/HANDOFF_HOST_SCHEMA.md>): portable contracts, completion, checkpoint/Windows supervision fixtures, a bounded audit of 184 references, semantic review of 203 hydrology members, and local analysis of five blue-screen dumps. The author's source index is incorporated through the application crosswalk. P0/P1 remain open for recursive bindings, generic phase/indexed fields and geometry, host remediation and numerical runner/app/reboot recovery. Historical hydrology has empty recorded input lists despite real reads. Heavy model work remains on hold; the inherited medium runner is unchanged. These checks do not close terrain, climate or stage 3 portability acceptance.
 
 ### Stage 3 code repair documentation and portability
 

@@ -1,0 +1,4838 @@
+{
+  "schema": "historical-hydrology-schema-review-v1",
+  "written_utc": "2026-10-10T03:36:49.316226+00:00",
+  "binding_identity": {
+    "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\jobs\\legacy_bindings_v2\\artifacts\\bindings.json",
+    "sha256": "c8ebd59045e440c217839a20bfde378367538e1d68d0907ca9958b09efa3292f",
+    "bytes": 389484
+  },
+  "tool_identity": {
+    "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\model_update_review_20261009\\tools\\derive_hydrology_schema_v1.py",
+    "sha256": "e95746e5b7b0a704552c8bfbda86e39264b20e84f108abc41fac37d5c4c28bfc",
+    "bytes": 11874
+  },
+  "sources": [
+    {
+      "asset_id": "asset.1a7e2bb30c7055cabbf0",
+      "identity": {
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\v3_new_world\\modeling\\registry\\code_store\\4a\\4a3c53c649ba54c17329fc864c45b7a336f667839b5f51ce88c50079792cd1c1.py",
+        "sha256": "4a3c53c649ba54c17329fc864c45b7a336f667839b5f51ce88c50079792cd1c1",
+        "bytes": 34260
+      },
+      "inventory": {
+        "imports": [
+          {
+            "line": 92,
+            "expression": "import argparse"
+          },
+          {
+            "line": 93,
+            "expression": "import json"
+          },
+          {
+            "line": 94,
+            "expression": "import sys"
+          },
+          {
+            "line": 95,
+            "expression": "import time"
+          },
+          {
+            "line": 96,
+            "expression": "from datetime import date"
+          },
+          {
+            "line": 97,
+            "expression": "from pathlib import Path"
+          },
+          {
+            "line": 99,
+            "expression": "import numpy as np"
+          },
+          {
+            "line": 100,
+            "expression": "from scipy import ndimage"
+          },
+          {
+            "line": 102,
+            "expression": "import cearoi_climate_loader_v1 as CL"
+          },
+          {
+            "line": 103,
+            "expression": "import cearoi_hydro_v2 as H"
+          },
+          {
+            "line": 104,
+            "expression": "import cearoi_native_geom_v1 as G"
+          },
+          {
+            "line": 105,
+            "expression": "import cearoi_route_v2 as RT"
+          },
+          {
+            "line": 106,
+            "expression": "import cearoi_seeds_v1 as SS"
+          },
+          {
+            "line": 107,
+            "expression": "import c1_greenhouse_tunes_v1 as EBM"
+          }
+        ],
+        "candidate_reads_and_paths": [
+          {
+            "line": 109,
+            "expression": "Path(__file__)",
+            "classification": "candidate static read/path; unresolved until consumer trace"
+          },
+          {
+            "line": 145,
+            "expression": "open(p, 'a', encoding='utf-8')",
+            "classification": "candidate static read/path; unresolved until consumer trace"
+          },
+          {
+            "line": 179,
+            "expression": "Path(a.freeze)",
+            "classification": "candidate static read/path; unresolved until consumer trace"
+          },
+          {
+            "line": 192,
+            "expression": "np.load(elev_path(a.slug))",
+            "classification": "candidate static read/path; unresolved until consumer trace"
+          },
+          {
+            "line": 193,
+            "expression": "np.load(RF / 'partition_20260920_v3' / f'{a.slug}_partition.npz')",
+            "classification": "candidate static read/path; unresolved until consumer trace"
+          },
+          {
+            "line": 197,
+            "expression": "(RF / 'final_rechecks_20260921_v1.json').read_text(encoding='utf-8')",
+            "classification": "candidate static read/path; unresolved until consumer trace"
+          },
+          {
+            "line": 199,
+            "expression": "graph_path(a.slug).read_text(encoding='utf-8')",
+            "classification": "candidate static read/path; unresolved until consumer trace"
+          },
+          {
+            "line": 343,
+            "expression": "CL.load('air2d', purpose=a.purpose, freeze_path=FZ, expect_keys=['T_surface_phases', 'elev', 'land', 'lat'])",
+            "classification": "candidate static read/path; unresolved until consumer trace"
+          },
+          {
+            "line": 345,
+            "expression": "CL.load('precip', purpose=a.purpose, freeze_path=FZ, expect_keys=['P_rate_phases', 'P_rate_annual', 'lat'])",
+            "classification": "candidate static read/path; unresolved until consumer trace"
+          },
+          {
+            "line": 572,
+            "expression": "Path(__file__)",
+            "classification": "candidate static read/path; unresolved until consumer trace"
+          }
+        ],
+        "phase_constants": {},
+        "default_freeze": []
+      }
+    },
+    {
+      "asset_id": "asset.26187a5869d04bb5b1b5",
+      "identity": {
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\v3_new_world\\modeling\\registry\\code_store\\65\\657f19fe54774030833d85092aae48abc6c014b76c71e291e37b77a0124e9e32.py",
+        "sha256": "657f19fe54774030833d85092aae48abc6c014b76c71e291e37b77a0124e9e32",
+        "bytes": 10343
+      },
+      "inventory": {
+        "imports": [
+          {
+            "line": 35,
+            "expression": "from __future__ import annotations"
+          },
+          {
+            "line": 37,
+            "expression": "import json"
+          },
+          {
+            "line": 38,
+            "expression": "from pathlib import Path"
+          },
+          {
+            "line": 40,
+            "expression": "import numpy as np"
+          },
+          {
+            "line": 41,
+            "expression": "from scipy import ndimage"
+          },
+          {
+            "line": 43,
+            "expression": "import cearoi_metric_v1 as M"
+          }
+        ],
+        "candidate_reads_and_paths": [
+          {
+            "line": 70,
+            "expression": "Path(path).read_text(encoding='utf-8')",
+            "classification": "candidate static read/path; unresolved until consumer trace"
+          },
+          {
+            "line": 70,
+            "expression": "Path(path)",
+            "classification": "candidate static read/path; unresolved until consumer trace"
+          },
+          {
+            "line": 167,
+            "expression": "Path(path).read_text(encoding='utf-8')",
+            "classification": "candidate static read/path; unresolved until consumer trace"
+          },
+          {
+            "line": 167,
+            "expression": "Path(path)",
+            "classification": "candidate static read/path; unresolved until consumer trace"
+          }
+        ],
+        "phase_constants": {},
+        "default_freeze": []
+      }
+    },
+    {
+      "asset_id": "asset.290b0956a134a9e1c31e",
+      "identity": {
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\v3_new_world\\modeling\\registry\\code_store\\bc\\bcfb290e3588741dbd09f1279a24afb8f53f7187cae0d8f4ae97ec6cfa66d57d.py",
+        "sha256": "bcfb290e3588741dbd09f1279a24afb8f53f7187cae0d8f4ae97ec6cfa66d57d",
+        "bytes": 8144
+      },
+      "inventory": {
+        "imports": [
+          {
+            "line": 48,
+            "expression": "import hashlib"
+          },
+          {
+            "line": 49,
+            "expression": "import json"
+          },
+          {
+            "line": 50,
+            "expression": "from pathlib import Path"
+          },
+          {
+            "line": 52,
+            "expression": "import numpy as np"
+          }
+        ],
+        "candidate_reads_and_paths": [
+          {
+            "line": 54,
+            "expression": "Path(__file__)",
+            "classification": "candidate static read/path; unresolved until consumer trace"
+          },
+          {
+            "line": 74,
+            "expression": "Path(p).read_bytes()",
+            "classification": "candidate static read/path; unresolved until consumer trace"
+          },
+          {
+            "line": 74,
+            "expression": "Path(p)",
+            "classification": "candidate static read/path; unresolved until consumer trace"
+          },
+          {
+            "line": 78,
+            "expression": "Path(freeze_path or FREEZE)",
+            "classification": "candidate static read/path; unresolved until consumer trace"
+          },
+          {
+            "line": 84,
+            "expression": "p.read_text(encoding='utf-8')",
+            "classification": "candidate static read/path; unresolved until consumer trace"
+          },
+          {
+            "line": 130,
+            "expression": "np.load(p, allow_pickle=False)",
+            "classification": "candidate static read/path; unresolved until consumer trace"
+          },
+          {
+            "line": 147,
+            "expression": "p.read_text(encoding='utf-8')",
+            "classification": "candidate static read/path; unresolved until consumer trace"
+          },
+          {
+            "line": 153,
+            "expression": "p.read_text(encoding='utf-8')",
+            "classification": "candidate static read/path; unresolved until consumer trace"
+          }
+        ],
+        "phase_constants": {},
+        "default_freeze": [
+          {
+            "line": 61,
+            "expression": "RF / 'climate_stage_freeze_20260922_v16.json'"
+          }
+        ]
+      }
+    },
+    {
+      "asset_id": "asset.2f302caab5781a62c309",
+      "identity": {
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\v3_new_world\\modeling\\registry\\code_store\\3e\\3e1268992a9e09f9298d6dc361deee0663215c14ffc8becc5c7836ed588d7faa.py",
+        "sha256": "3e1268992a9e09f9298d6dc361deee0663215c14ffc8becc5c7836ed588d7faa",
+        "bytes": 36809
+      },
+      "inventory": {
+        "imports": [
+          {
+            "line": 107,
+            "expression": "import argparse"
+          },
+          {
+            "line": 108,
+            "expression": "import json"
+          },
+          {
+            "line": 109,
+            "expression": "import sys"
+          },
+          {
+            "line": 110,
+            "expression": "import time"
+          },
+          {
+            "line": 111,
+            "expression": "from datetime import date"
+          },
+          {
+            "line": 112,
+            "expression": "from pathlib import Path"
+          },
+          {
+            "line": 114,
+            "expression": "import numpy as np"
+          },
+          {
+            "line": 115,
+            "expression": "from scipy import ndimage"
+          },
+          {
+            "line": 117,
+            "expression": "import cearoi_climate_loader_v1 as CL"
+          },
+          {
+            "line": 118,
+            "expression": "import cearoi_hydro_v2 as H"
+          },
+          {
+            "line": 119,
+            "expression": "import cearoi_native_geom_v1 as G"
+          },
+          {
+            "line": 120,
+            "expression": "import cearoi_route_v2 as RT"
+          },
+          {
+            "line": 121,
+            "expression": "import cearoi_seeds_v1 as SS"
+          },
+          {
+            "line": 122,
+            "expression": "import cearoi_sheet_geom_v2 as SG"
+          },
+          {
+            "line": 123,
+            "expression": "import c1_greenhouse_tunes_v1 as EBM"
+          }
+        ],
+        "candidate_reads_and_paths": [
+          {
+            "line": 125,
+            "expression": "Path(__file__)",
+            "classification": "candidate static read/path; unresolved until consumer trace"
+          },
+          {
+            "line": 161,
+            "expression": "open(p, 'a', encoding='utf-8')",
+            "classification": "candidate static read/path; unresolved until consumer trace"
+          },
+          {
+            "line": 195,
+            "expression": "Path(a.freeze)",
+            "classification": "candidate static read/path; unresolved until consumer trace"
+          },
+          {
+            "line": 208,
+            "expression": "np.load(SG.elev_path(a.slug))",
+            "classification": "candidate static read/path; unresolved until consumer trace"
+          },
+          {
+            "line": 209,
+            "expression": "np.load(SG.partition_path(a.slug))",
+            "classification": "candidate static read/path; unresolved until consumer trace"
+          },
+          {
+            "line": 213,
+            "expression": "(RF / 'final_rechecks_20260921_v1.json').read_text(encoding='utf-8')",
+            "classification": "candidate static read/path; unresolved until consumer trace"
+          },
+          {
+            "line": 215,
+            "expression": "SG.graph_path(a.slug).read_text(encoding='utf-8')",
+            "classification": "candidate static read/path; unresolved until consumer trace"
+          },
+          {
+            "line": 359,
+            "expression": "CL.load('air2d', purpose=a.purpose, freeze_path=FZ, expect_keys=['T_surface_phases', 'elev', 'land', 'lat'])",
+            "classification": "candidate static read/path; unresolved until consumer trace"
+          },
+          {
+            "line": 361,
+            "expression": "CL.load('precip', purpose=a.purpose, freeze_path=FZ, expect_keys=['P_rate_phases', 'P_rate_annual', 'lat'])",
+            "classification": "candidate static read/path; unresolved until consumer trace"
+          },
+          {
+            "line": 517,
+            "expression": "hj.read_text(encoding='utf-8')",
+            "classification": "candidate static read/path; unresolved until consumer trace"
+          },
+          {
+            "line": 607,
+            "expression": "Path(__file__)",
+            "classification": "candidate static read/path; unresolved until consumer trace"
+          }
+        ],
+        "phase_constants": {},
+        "default_freeze": []
+      }
+    },
+    {
+      "asset_id": "asset.57a898042df2e41ba1fa",
+      "identity": {
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\v3_new_world\\modeling\\registry\\code_store\\9a\\9a02b7aafced3978c46ef1c0236e3a234e35a9b21a48594a7c19024f08312c82.py",
+        "sha256": "9a02b7aafced3978c46ef1c0236e3a234e35a9b21a48594a7c19024f08312c82",
+        "bytes": 16377
+      },
+      "inventory": {
+        "imports": [
+          {
+            "line": 47,
+            "expression": "import json"
+          },
+          {
+            "line": 48,
+            "expression": "import math"
+          },
+          {
+            "line": 49,
+            "expression": "from datetime import datetime, timezone"
+          },
+          {
+            "line": 50,
+            "expression": "from pathlib import Path"
+          },
+          {
+            "line": 52,
+            "expression": "import numpy as np"
+          },
+          {
+            "line": 54,
+            "expression": "import cearoi_metric_v1 as M"
+          }
+        ],
+        "candidate_reads_and_paths": [
+          {
+            "line": 75,
+            "expression": "Path(__file__)",
+            "classification": "candidate static read/path; unresolved until consumer trace"
+          },
+          {
+            "line": 77,
+            "expression": "Path(__file__)",
+            "classification": "candidate static read/path; unresolved until consumer trace"
+          },
+          {
+            "line": 221,
+            "expression": "np.load(STITCH, allow_pickle=False)",
+            "classification": "candidate static read/path; unresolved until consumer trace"
+          }
+        ],
+        "phase_constants": {},
+        "default_freeze": []
+      }
+    },
+    {
+      "asset_id": "asset.5f65c5b74916d6d35807",
+      "identity": {
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\v3_new_world\\modeling\\registry\\code_store\\35\\35e28822baa1d68a2bc73c9ac78bf54fc0dac61ded6c170c16bc7c8e8308b7a3.py",
+        "sha256": "35e28822baa1d68a2bc73c9ac78bf54fc0dac61ded6c170c16bc7c8e8308b7a3",
+        "bytes": 4044
+      },
+      "inventory": {
+        "imports": [
+          {
+            "line": 17,
+            "expression": "import json"
+          },
+          {
+            "line": 18,
+            "expression": "from pathlib import Path"
+          },
+          {
+            "line": 20,
+            "expression": "import numpy as np"
+          },
+          {
+            "line": 22,
+            "expression": "import cearoi_native_geom_v1 as G"
+          }
+        ],
+        "candidate_reads_and_paths": [
+          {
+            "line": 24,
+            "expression": "Path(__file__)",
+            "classification": "candidate static read/path; unresolved until consumer trace"
+          },
+          {
+            "line": 77,
+            "expression": "POLN_FIT.read_text(encoding='utf-8')",
+            "classification": "candidate static read/path; unresolved until consumer trace"
+          }
+        ],
+        "phase_constants": {},
+        "default_freeze": []
+      }
+    },
+    {
+      "asset_id": "asset.65027404d6d05052bf8e",
+      "identity": {
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\v3_new_world\\modeling\\registry\\code_store\\6a\\6a8b00124b199ecba9ade5e78a48520965e1bc31e566b346b8a271e67653a704.py",
+        "sha256": "6a8b00124b199ecba9ade5e78a48520965e1bc31e566b346b8a271e67653a704",
+        "bytes": 3072
+      },
+      "inventory": {
+        "imports": [
+          {
+            "line": 22,
+            "expression": "from __future__ import annotations"
+          },
+          {
+            "line": 24,
+            "expression": "import hashlib"
+          },
+          {
+            "line": 25,
+            "expression": "import json"
+          },
+          {
+            "line": 27,
+            "expression": "import numpy as np"
+          }
+        ],
+        "candidate_reads_and_paths": [],
+        "phase_constants": {},
+        "default_freeze": []
+      }
+    },
+    {
+      "asset_id": "asset.9e597d78a41658e0da69",
+      "identity": {
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\v3_new_world\\modeling\\registry\\code_store\\45\\453d214849ba53793a57f22c8eecaae3c6bb79afd9bf4869f4fcb620a1869433.py",
+        "sha256": "453d214849ba53793a57f22c8eecaae3c6bb79afd9bf4869f4fcb620a1869433",
+        "bytes": 10579
+      },
+      "inventory": {
+        "imports": [
+          {
+            "line": 37,
+            "expression": "from __future__ import annotations"
+          },
+          {
+            "line": 39,
+            "expression": "import math"
+          },
+          {
+            "line": 41,
+            "expression": "import numpy as np"
+          },
+          {
+            "line": 42,
+            "expression": "from numba import njit"
+          }
+        ],
+        "candidate_reads_and_paths": [],
+        "phase_constants": {
+          "N_PHASE": {
+            "line": 44,
+            "expression": "16"
+          },
+          "YEAR_ED": {
+            "line": 45,
+            "expression": "620.0"
+          },
+          "PHASE_D": {
+            "line": 46,
+            "expression": "YEAR_ED / N_PHASE"
+          }
+        },
+        "default_freeze": []
+      }
+    },
+    {
+      "asset_id": "asset.ad59322776ef0bb9b8e5",
+      "identity": {
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\v3_new_world\\modeling\\registry\\code_store\\48\\48549f309f35faf7b1f17cb63a9ec5ec8bc867074d7c0f3f8495df66baaaed84.py",
+        "sha256": "48549f309f35faf7b1f17cb63a9ec5ec8bc867074d7c0f3f8495df66baaaed84",
+        "bytes": 4819
+      },
+      "inventory": {
+        "imports": [
+          {
+            "line": 13,
+            "expression": "import json"
+          },
+          {
+            "line": 14,
+            "expression": "from datetime import date"
+          },
+          {
+            "line": 15,
+            "expression": "from pathlib import Path"
+          },
+          {
+            "line": 17,
+            "expression": "import numpy as np"
+          },
+          {
+            "line": 18,
+            "expression": "from scipy import ndimage"
+          },
+          {
+            "line": 20,
+            "expression": "import cearoi_metric_v1 as M"
+          },
+          {
+            "line": 21,
+            "expression": "import cearoi_route_v2 as RT"
+          }
+        ],
+        "candidate_reads_and_paths": [
+          {
+            "line": 23,
+            "expression": "Path(__file__)",
+            "classification": "candidate static read/path; unresolved until consumer trace"
+          },
+          {
+            "line": 34,
+            "expression": "np.load(ST / 'world_stitch_v1.npz')",
+            "classification": "candidate static read/path; unresolved until consumer trace"
+          },
+          {
+            "line": 40,
+            "expression": "np.load(WB)",
+            "classification": "candidate static read/path; unresolved until consumer trace"
+          },
+          {
+            "line": 64,
+            "expression": "(ST / 'report.json').read_text(encoding='utf-8')",
+            "classification": "candidate static read/path; unresolved until consumer trace"
+          },
+          {
+            "line": 81,
+            "expression": "Path(__file__)",
+            "classification": "candidate static read/path; unresolved until consumer trace"
+          }
+        ],
+        "phase_constants": {},
+        "default_freeze": []
+      }
+    },
+    {
+      "asset_id": "asset.b2296b8e3ee6326bf697",
+      "identity": {
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\v3_new_world\\modeling\\registry\\code_store\\66\\665b9b668d3a747d8381bfa0d61214a57cc3cf81ed8ec7a03c3798758a6095bc.py",
+        "sha256": "665b9b668d3a747d8381bfa0d61214a57cc3cf81ed8ec7a03c3798758a6095bc",
+        "bytes": 52328
+      },
+      "inventory": {
+        "imports": [
+          {
+            "line": 147,
+            "expression": "import argparse"
+          },
+          {
+            "line": 148,
+            "expression": "import json"
+          },
+          {
+            "line": 149,
+            "expression": "import sys"
+          },
+          {
+            "line": 150,
+            "expression": "import time"
+          },
+          {
+            "line": 151,
+            "expression": "from datetime import date"
+          },
+          {
+            "line": 152,
+            "expression": "from pathlib import Path"
+          },
+          {
+            "line": 154,
+            "expression": "import numpy as np"
+          },
+          {
+            "line": 155,
+            "expression": "from scipy import ndimage"
+          },
+          {
+            "line": 157,
+            "expression": "import cearoi_climate_loader_v1 as CL"
+          },
+          {
+            "line": 158,
+            "expression": "import cearoi_hydro_v2 as H"
+          },
+          {
+            "line": 159,
+            "expression": "import cearoi_native_geom_v1 as G"
+          },
+          {
+            "line": 160,
+            "expression": "import cearoi_route_v2 as RT"
+          },
+          {
+            "line": 161,
+            "expression": "import cearoi_seeds_v1 as SS"
+          },
+          {
+            "line": 162,
+            "expression": "import cearoi_sheet_geom_v2 as SG"
+          },
+          {
+            "line": 163,
+            "expression": "import c1_greenhouse_tunes_v1 as EBM"
+          },
+          {
+            "line": 270,
+            "expression": "from scipy.sparse import coo_matrix"
+          },
+          {
+            "line": 271,
+            "expression": "from scipy.sparse.csgraph import dijkstra"
+          }
+        ],
+        "candidate_reads_and_paths": [
+          {
+            "line": 165,
+            "expression": "Path(__file__)",
+            "classification": "candidate static read/path; unresolved until consumer trace"
+          },
+          {
+            "line": 207,
+            "expression": "open(p, 'a', encoding='utf-8')",
+            "classification": "candidate static read/path; unresolved until consumer trace"
+          },
+          {
+            "line": 241,
+            "expression": "Path(a.freeze)",
+            "classification": "candidate static read/path; unresolved until consumer trace"
+          },
+          {
+            "line": 254,
+            "expression": "np.load(SG.elev_path(a.slug))",
+            "classification": "candidate static read/path; unresolved until consumer trace"
+          },
+          {
+            "line": 255,
+            "expression": "np.load(SG.partition_path(a.slug))",
+            "classification": "candidate static read/path; unresolved until consumer trace"
+          },
+          {
+            "line": 259,
+            "expression": "(RF / 'final_rechecks_20260921_v1.json').read_text(encoding='utf-8')",
+            "classification": "candidate static read/path; unresolved until consumer trace"
+          },
+          {
+            "line": 261,
+            "expression": "SG.graph_path(a.slug).read_text(encoding='utf-8')",
+            "classification": "candidate static read/path; unresolved until consumer trace"
+          },
+          {
+            "line": 272,
+            "expression": "FALLS_CAND.read_text(encoding='utf-8')",
+            "classification": "candidate static read/path; unresolved until consumer trace"
+          },
+          {
+            "line": 273,
+            "expression": "np.load(FALLS_Q_BASIS)",
+            "classification": "candidate static read/path; unresolved until consumer trace"
+          },
+          {
+            "line": 385,
+            "expression": "SG.elev_path(a.slug).with_suffix('.json').read_text(encoding='utf-8')",
+            "classification": "candidate static read/path; unresolved until consumer trace"
+          },
+          {
+            "line": 537,
+            "expression": "CL.load('air2d', purpose=a.purpose, freeze_path=FZ, expect_keys=['T_surface_phases', 'elev', 'land', 'lat'])",
+            "classification": "candidate static read/path; unresolved until consumer trace"
+          },
+          {
+            "line": 539,
+            "expression": "CL.load('precip', purpose=a.purpose, freeze_path=FZ, expect_keys=['P_rate_phases', 'P_rate_annual', 'lat'])",
+            "classification": "candidate static read/path; unresolved until consumer trace"
+          },
+          {
+            "line": 735,
+            "expression": "hj.read_text(encoding='utf-8')",
+            "classification": "candidate static read/path; unresolved until consumer trace"
+          },
+          {
+            "line": 825,
+            "expression": "Path(__file__)",
+            "classification": "candidate static read/path; unresolved until consumer trace"
+          }
+        ],
+        "phase_constants": {},
+        "default_freeze": []
+      }
+    },
+    {
+      "asset_id": "asset.ea1d5deb2f5e5a01cd65",
+      "identity": {
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\v3_new_world\\modeling\\registry\\code_store\\ec\\ecab189e46f2d92b77585d6bc0f0dadc86689edfd3f30b577282882cc975e404.py",
+        "sha256": "ecab189e46f2d92b77585d6bc0f0dadc86689edfd3f30b577282882cc975e404",
+        "bytes": 7231
+      },
+      "inventory": {
+        "imports": [
+          {
+            "line": 39,
+            "expression": "import numpy as np"
+          },
+          {
+            "line": 40,
+            "expression": "from scipy import ndimage"
+          },
+          {
+            "line": 41,
+            "expression": "from scipy.spatial import cKDTree"
+          }
+        ],
+        "candidate_reads_and_paths": [],
+        "phase_constants": {},
+        "default_freeze": []
+      }
+    },
+    {
+      "asset_id": "asset.ebad303ccd758e836787",
+      "identity": {
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\v3_new_world\\modeling\\registry\\code_store\\2f\\2f6a99aa2e978c973a4afa815d1ffd4ae7c53e6f6c31353bfc984a3c0455ce57.py",
+        "sha256": "2f6a99aa2e978c973a4afa815d1ffd4ae7c53e6f6c31353bfc984a3c0455ce57",
+        "bytes": 13467
+      },
+      "inventory": {
+        "imports": [
+          {
+            "line": 30,
+            "expression": "import argparse"
+          },
+          {
+            "line": 31,
+            "expression": "import json"
+          },
+          {
+            "line": 32,
+            "expression": "import math"
+          },
+          {
+            "line": 33,
+            "expression": "import sys"
+          },
+          {
+            "line": 34,
+            "expression": "import time"
+          },
+          {
+            "line": 35,
+            "expression": "from datetime import date"
+          },
+          {
+            "line": 36,
+            "expression": "from pathlib import Path"
+          },
+          {
+            "line": 38,
+            "expression": "import numpy as np"
+          },
+          {
+            "line": 40,
+            "expression": "import cearoi_climate_loader_v1 as CL"
+          },
+          {
+            "line": 41,
+            "expression": "import cearoi_hydro_v2 as H"
+          },
+          {
+            "line": 42,
+            "expression": "import cearoi_metric_v1 as M"
+          },
+          {
+            "line": 43,
+            "expression": "import c1_greenhouse_tunes_v1 as EBM"
+          }
+        ],
+        "candidate_reads_and_paths": [
+          {
+            "line": 45,
+            "expression": "Path(__file__)",
+            "classification": "candidate static read/path; unresolved until consumer trace"
+          },
+          {
+            "line": 59,
+            "expression": "open(p, 'w', encoding='utf-8')",
+            "classification": "candidate static read/path; unresolved until consumer trace"
+          },
+          {
+            "line": 119,
+            "expression": "Path(a.freeze)",
+            "classification": "candidate static read/path; unresolved until consumer trace"
+          },
+          {
+            "line": 128,
+            "expression": "CL.load('air2d', purpose=a.purpose, freeze_path=FZ, expect_keys=['T_surface_phases', 'elev', 'land', 'lat'])",
+            "classification": "candidate static read/path; unresolved until consumer trace"
+          },
+          {
+            "line": 130,
+            "expression": "CL.load('precip', purpose=a.purpose, freeze_path=FZ, expect_keys=['P_rate_phases', 'P_rate_annual', 'f_lake', 'land', 'lat'])",
+            "classification": "candidate static read/path; unresolved until consumer trace"
+          },
+          {
+            "line": 225,
+            "expression": "Path(__file__)",
+            "classification": "candidate static read/path; unresolved until consumer trace"
+          }
+        ],
+        "phase_constants": {},
+        "default_freeze": []
+      }
+    },
+    {
+      "asset_id": "asset.f9eabb1661e68ec06c1e",
+      "identity": {
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\v3_new_world\\modeling\\registry\\code_store\\e2\\e297ea1cebad695e215c22bb191e48a703fec3d5f82bb959bb9409fa3123797e.py",
+        "sha256": "e297ea1cebad695e215c22bb191e48a703fec3d5f82bb959bb9409fa3123797e",
+        "bytes": 12036
+      },
+      "inventory": {
+        "imports": [
+          {
+            "line": 27,
+            "expression": "from __future__ import annotations"
+          },
+          {
+            "line": 29,
+            "expression": "import math"
+          },
+          {
+            "line": 31,
+            "expression": "import numpy as np"
+          },
+          {
+            "line": 32,
+            "expression": "from numba import njit"
+          }
+        ],
+        "candidate_reads_and_paths": [],
+        "phase_constants": {},
+        "default_freeze": []
+      }
+    }
+  ],
+  "provenance": [
+    {
+      "generation": "l8_routing_20260923_v8_r1_kal_ushar",
+      "asset_id": "asset.80c12b03d7d6e3982139",
+      "identity": {
+        "path": "F:\\Cearoi_archive\\rf1_cold\\l8_routing_20260923_v8_r1_kal_ushar\\PROVENANCE.json",
+        "sha256": "9b2af6c8d1a9730ccd9ca9ac768796bcf3e877d0a11a5921dc20d37fa1668458",
+        "bytes": 9516
+      },
+      "recorded_inputs": [],
+      "command": [
+        "v3_new_world/modeling/scripts/c1_l8_route_sheet_v8.py",
+        "--slug",
+        "kal_ushar",
+        "--tag",
+        "r1_kal_ushar"
+      ],
+      "scope": "Empty recorded inputs do not prove absence of data reads"
+    },
+    {
+      "generation": "l8_routing_20260923_v8_r1_arisca_ulthwain",
+      "asset_id": "asset.ce273384d6625371911e",
+      "identity": {
+        "path": "F:\\Cearoi_archive\\rf1_cold\\l8_routing_20260923_v8_r1_arisca_ulthwain\\PROVENANCE.json",
+        "sha256": "894d558dfb7bdf109c5d94363ace8958e2b6dce2f9562d9163d1d95d45816d27",
+        "bytes": 9637
+      },
+      "recorded_inputs": [],
+      "command": [
+        "v3_new_world/modeling/scripts/c1_l8_route_sheet_v8.py",
+        "--slug",
+        "arisca_ulthwain",
+        "--tag",
+        "r1_arisca_ulthwain"
+      ],
+      "scope": "Empty recorded inputs do not prove absence of data reads"
+    },
+    {
+      "generation": "l8_routing_20260923_v8_r1_kethara",
+      "asset_id": "asset.a7f6c1a89dc893823105",
+      "identity": {
+        "path": "F:\\Cearoi_archive\\rf1_cold\\l8_routing_20260923_v8_r1_kethara\\PROVENANCE.json",
+        "sha256": "df065a7de2254c4221fb47e0684bc676636787158b51324f8319b17263993de3",
+        "bytes": 9477
+      },
+      "recorded_inputs": [],
+      "command": [
+        "v3_new_world/modeling/scripts/c1_l8_route_sheet_v8.py",
+        "--slug",
+        "kethara",
+        "--tag",
+        "r1_kethara"
+      ],
+      "scope": "Empty recorded inputs do not prove absence of data reads"
+    },
+    {
+      "generation": "l8_routing_20260923_v8_r1_karas_guran",
+      "asset_id": "asset.4ac00039d7400ceb8254",
+      "identity": {
+        "path": "F:\\Cearoi_archive\\rf1_cold\\l8_routing_20260923_v8_r1_karas_guran\\PROVENANCE.json",
+        "sha256": "55a3c0ffa8460477e586713354a31c6f09f7e86a683c5812ccb0fa3f2a2cf0cb",
+        "bytes": 9557
+      },
+      "recorded_inputs": [],
+      "command": [
+        "v3_new_world/modeling/scripts/c1_l8_route_sheet_v8.py",
+        "--slug",
+        "karas_guran",
+        "--tag",
+        "r1_karas_guran"
+      ],
+      "scope": "Empty recorded inputs do not prove absence of data reads"
+    },
+    {
+      "generation": "l8_routing_20260923_v8_r1_alturasia",
+      "asset_id": "asset.88986b1e7dd97743d274",
+      "identity": {
+        "path": "F:\\Cearoi_archive\\rf1_cold\\l8_routing_20260923_v8_r1_alturasia\\PROVENANCE.json",
+        "sha256": "60519d78c858ba3984cd9181af67e48b5bdd28b6fc512ceb4a01184fde2bd192",
+        "bytes": 9517
+      },
+      "recorded_inputs": [],
+      "command": [
+        "v3_new_world/modeling/scripts/c1_l8_route_sheet_v8.py",
+        "--slug",
+        "alturasia",
+        "--tag",
+        "r1_alturasia"
+      ],
+      "scope": "Empty recorded inputs do not prove absence of data reads"
+    },
+    {
+      "generation": "l8_routing_20260923_v8_r1_kal_torith",
+      "asset_id": "asset.f511eb5e323db999e2d4",
+      "identity": {
+        "path": "F:\\Cearoi_archive\\rf1_cold\\l8_routing_20260923_v8_r1_kal_torith\\PROVENANCE.json",
+        "sha256": "3cb71be6fa19320fdb60788d28da20d5ad5087ba788f0f73714eda4555cb1a45",
+        "bytes": 9537
+      },
+      "recorded_inputs": [],
+      "command": [
+        "v3_new_world/modeling/scripts/c1_l8_route_sheet_v8.py",
+        "--slug",
+        "kal_torith",
+        "--tag",
+        "r1_kal_torith"
+      ],
+      "scope": "Empty recorded inputs do not prove absence of data reads"
+    },
+    {
+      "generation": "l8_routing_20260923_v8_r1_sironia",
+      "asset_id": "asset.c5750a1ce172b9041546",
+      "identity": {
+        "path": "F:\\Cearoi_archive\\rf1_cold\\l8_routing_20260923_v8_r1_sironia\\PROVENANCE.json",
+        "sha256": "344c48d4768beb74eb5ed6867ff87571db87f3231f2f87f86ba3485881380c6f",
+        "bytes": 9476
+      },
+      "recorded_inputs": [],
+      "command": [
+        "v3_new_world/modeling/scripts/c1_l8_route_sheet_v8.py",
+        "--slug",
+        "sironia",
+        "--tag",
+        "r1_sironia"
+      ],
+      "scope": "Empty recorded inputs do not prove absence of data reads"
+    },
+    {
+      "generation": "l8_routing_20260923_v8_r1_maris",
+      "asset_id": "asset.e8b8259132b01bdd141f",
+      "identity": {
+        "path": "F:\\Cearoi_archive\\rf1_cold\\l8_routing_20260923_v8_r1_maris\\PROVENANCE.json",
+        "sha256": "c6f91b1773f506c263d06789b8ecab487dad03f0409a08850a0492a51ddd7c83",
+        "bytes": 9437
+      },
+      "recorded_inputs": [],
+      "command": [
+        "v3_new_world/modeling/scripts/c1_l8_route_sheet_v8.py",
+        "--slug",
+        "maris",
+        "--tag",
+        "r1_maris"
+      ],
+      "scope": "Empty recorded inputs do not prove absence of data reads"
+    },
+    {
+      "generation": "l8_routing_20260923_v8_p8",
+      "asset_id": "asset.b76749d90bea2e505969",
+      "identity": {
+        "path": "F:\\Cearoi_archive\\rf1_cold\\l8_routing_20260923_v8_p8\\PROVENANCE.json",
+        "sha256": "1e5eeb10f9b78bd3e8e5a5973877997725af090684170cc8ede061206a512fc1",
+        "bytes": 9501
+      },
+      "recorded_inputs": [],
+      "command": [
+        "v3_new_world/modeling/scripts/c1_l8_route_sheet_v8.py",
+        "--slug",
+        "ela_tarem",
+        "--tag",
+        "p8"
+      ],
+      "scope": "Empty recorded inputs do not prove absence of data reads"
+    },
+    {
+      "generation": "l8_routing_20260923_v15_r7_lp",
+      "asset_id": "asset.94dfd49bd1978312635a",
+      "identity": {
+        "path": "F:\\Cearoi_archive\\rf1_cold\\l8_routing_20260923_v15_r7_lp\\PROVENANCE.json",
+        "sha256": "5d02752f9794bdb8f34f8d2b000c9072007990e91f4df58c04434e5d0ef17c81",
+        "bytes": 9812
+      },
+      "recorded_inputs": [],
+      "command": [
+        "v3_new_world/modeling/scripts/c1_l8_route_sheet_v15.py",
+        "--slug",
+        "lp",
+        "--tag",
+        "r7_lp"
+      ],
+      "scope": "Empty recorded inputs do not prove absence of data reads"
+    },
+    {
+      "generation": "l8_routing_20260923_v11_r3_polnaria",
+      "asset_id": "asset.1460a8e637ee2f923f78",
+      "identity": {
+        "path": "F:\\Cearoi_archive\\rf1_cold\\l8_routing_20260923_v11_r3_polnaria\\PROVENANCE.json",
+        "sha256": "3ae6d64bf76f285b5af6e7bd0a0e37467e475ea5e0bba6fc0e225028abc48d41",
+        "bytes": 9883
+      },
+      "recorded_inputs": [],
+      "command": [
+        "v3_new_world/modeling/scripts/c1_l8_route_sheet_v11.py",
+        "--slug",
+        "polnaria",
+        "--tag",
+        "r3_polnaria"
+      ],
+      "scope": "Empty recorded inputs do not prove absence of data reads"
+    },
+    {
+      "generation": "l8_world_islands_20260923_v1",
+      "asset_id": "asset.b1a9c5bcbf6f6f2049ca",
+      "identity": {
+        "path": "F:\\Cearoi_archive\\rf1_cold\\l8_world_islands_20260923_v1\\PROVENANCE.json",
+        "sha256": "1946e1da3c6a138a98c947693cf567b3100d3bd95d6dfd85b4848643f401e78f",
+        "bytes": 3060
+      },
+      "recorded_inputs": [],
+      "command": [
+        "v3_new_world/modeling/scripts/c1_l8_world_islands_v1.py"
+      ],
+      "scope": "Empty recorded inputs do not prove absence of data reads"
+    },
+    {
+      "generation": "l8_water_balance_20260923_v2_a2",
+      "asset_id": "asset.b4a3225373442b665340",
+      "identity": {
+        "path": "F:\\Cearoi_archive\\rf1_cold\\l8_water_balance_20260923_v2_a2\\PROVENANCE.json",
+        "sha256": "5938d10ac1b77af601ed629174d186f9c0b669f00ee0b7e83ad87465a75b08ae",
+        "bytes": 7441
+      },
+      "recorded_inputs": [],
+      "command": [
+        "v3_new_world/modeling/scripts/c1_l8_water_balance_v2.py",
+        "--tag",
+        "a2"
+      ],
+      "scope": "Empty recorded inputs do not prove absence of data reads"
+    }
+  ],
+  "native": [
+    {
+      "generation": "l8_routing_20260923_v8_r1_kal_ushar",
+      "asset_id": "asset.494d86a49023f73fcbc8",
+      "array_identity": {
+        "root": "rf1_cold",
+        "path": "l8_routing_20260923_v8_r1_kal_ushar/kal_ushar_l8.npz",
+        "sha256": "7b2c8824c27ad056f30312114ac60a261d70f52fac990891981c0fdaac4ebd03",
+        "bytes": 333945391
+      },
+      "grid_shape": [
+        5462,
+        8192
+      ],
+      "fields": [
+        {
+          "member": "Q_ann_m3s",
+          "units": "m3 s-1",
+          "temporal_meaning": "annual_mean",
+          "axes": "row_col",
+          "header": {
+            "member": "Q_ann_m3s",
+            "shape": [
+              5462,
+              8192
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 178978816
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "runoff_mm_yr",
+          "units": "mm",
+          "temporal_meaning": "annual_total",
+          "axes": "row_col",
+          "header": {
+            "member": "runoff_mm_yr",
+            "shape": [
+              5462,
+              8192
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 178978816
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "P_mm_yr",
+          "units": "mm",
+          "temporal_meaning": "annual_total",
+          "axes": "row_col",
+          "header": {
+            "member": "P_mm_yr",
+            "shape": [
+              5462,
+              8192
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 178978816
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "aet_mm_yr",
+          "units": "mm",
+          "temporal_meaning": "annual_total",
+          "axes": "row_col",
+          "header": {
+            "member": "aet_mm_yr",
+            "shape": [
+              5462,
+              8192
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 178978816
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "pet_mm_yr",
+          "units": "mm",
+          "temporal_meaning": "annual_total",
+          "axes": "row_col",
+          "header": {
+            "member": "pet_mm_yr",
+            "shape": [
+              5462,
+              8192
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 178978816
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "swe_peak_mm",
+          "units": "mm",
+          "temporal_meaning": "maximum_phase_end_state",
+          "axes": "row_col",
+          "header": {
+            "member": "swe_peak_mm",
+            "shape": [
+              5462,
+              8192
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 178978816
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "rcv",
+          "units": "flat cell index / sentinel",
+          "temporal_meaning": "static",
+          "axes": "flat_cell",
+          "header": {
+            "member": "rcv",
+            "shape": [
+              44744704
+            ],
+            "dtype": "<i8",
+            "fortran_order": false,
+            "payload_bytes": 357957632
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "dest_kind",
+          "units": "categorical",
+          "temporal_meaning": "static",
+          "axes": "row_col",
+          "header": {
+            "member": "dest_kind",
+            "shape": [
+              5462,
+              8192
+            ],
+            "dtype": "|u1",
+            "fortran_order": false,
+            "payload_bytes": 44744704
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "reservoir",
+          "units": "component label",
+          "temporal_meaning": "static",
+          "axes": "row_col",
+          "header": {
+            "member": "reservoir",
+            "shape": [
+              5462,
+              8192
+            ],
+            "dtype": "<i4",
+            "fortran_order": false,
+            "payload_bytes": 178978816
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "strahler",
+          "units": "stream order",
+          "temporal_meaning": "annual_selected_network",
+          "axes": "row_col",
+          "header": {
+            "member": "strahler",
+            "shape": [
+              5462,
+              8192
+            ],
+            "dtype": "|u1",
+            "fortran_order": false,
+            "payload_bytes": 44744704
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "river_class",
+          "units": "discharge category",
+          "temporal_meaning": "annual_selected_network",
+          "axes": "row_col",
+          "header": {
+            "member": "river_class",
+            "shape": [
+              5462,
+              8192
+            ],
+            "dtype": "|u1",
+            "fortran_order": false,
+            "payload_bytes": 44744704
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "terminal_lake",
+          "units": "boolean",
+          "temporal_meaning": "modeled_lake_extent",
+          "axes": "row_col",
+          "header": {
+            "member": "terminal_lake",
+            "shape": [
+              5462,
+              8192
+            ],
+            "dtype": "|b1",
+            "fortran_order": false,
+            "payload_bytes": 44744704
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "river_idx",
+          "units": "flat cell index",
+          "temporal_meaning": "annual_selected_network",
+          "axes": "river",
+          "header": {
+            "member": "river_idx",
+            "shape": [
+              579697
+            ],
+            "dtype": "<i8",
+            "fortran_order": false,
+            "payload_bytes": 4637576
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "river_Q_phase_m3s",
+          "units": "m3 s-1",
+          "temporal_meaning": "phase_mean",
+          "axes": "river_phase",
+          "header": {
+            "member": "river_Q_phase_m3s",
+            "shape": [
+              579697,
+              16
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 37100608
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "F_filled",
+          "units": "m",
+          "temporal_meaning": "routing_conditioned_height",
+          "axes": "row_col",
+          "header": {
+            "member": "F_filled",
+            "shape": [
+              5462,
+              8192
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 178978816
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "valley_lake",
+          "units": "boolean",
+          "temporal_meaning": "modeled_tarn_extent",
+          "axes": "row_col",
+          "header": {
+            "member": "valley_lake",
+            "shape": [
+              5462,
+              8192
+            ],
+            "dtype": "|b1",
+            "fortran_order": false,
+            "payload_bytes": 44744704
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "breached",
+          "units": "boolean",
+          "temporal_meaning": "routing_conditioning_mask",
+          "axes": "row_col",
+          "header": {
+            "member": "breached",
+            "shape": [
+              5462,
+              8192
+            ],
+            "dtype": "|b1",
+            "fortran_order": false,
+            "payload_bytes": 44744704
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        }
+      ]
+    },
+    {
+      "generation": "l8_routing_20260923_v8_r1_arisca_ulthwain",
+      "asset_id": "asset.ae579db568253f5e59bc",
+      "array_identity": {
+        "root": "rf1_cold",
+        "path": "l8_routing_20260923_v8_r1_arisca_ulthwain/arisca_ulthwain_l8.npz",
+        "sha256": "6518d21786ec55d12cd54ab311ec8298eecd4476a6b7494ee5940e9c39e1841d",
+        "bytes": 371858942
+      },
+      "grid_shape": [
+        4722,
+        8192
+      ],
+      "fields": [
+        {
+          "member": "Q_ann_m3s",
+          "units": "m3 s-1",
+          "temporal_meaning": "annual_mean",
+          "axes": "row_col",
+          "header": {
+            "member": "Q_ann_m3s",
+            "shape": [
+              4722,
+              8192
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 154730496
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "runoff_mm_yr",
+          "units": "mm",
+          "temporal_meaning": "annual_total",
+          "axes": "row_col",
+          "header": {
+            "member": "runoff_mm_yr",
+            "shape": [
+              4722,
+              8192
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 154730496
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "P_mm_yr",
+          "units": "mm",
+          "temporal_meaning": "annual_total",
+          "axes": "row_col",
+          "header": {
+            "member": "P_mm_yr",
+            "shape": [
+              4722,
+              8192
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 154730496
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "aet_mm_yr",
+          "units": "mm",
+          "temporal_meaning": "annual_total",
+          "axes": "row_col",
+          "header": {
+            "member": "aet_mm_yr",
+            "shape": [
+              4722,
+              8192
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 154730496
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "pet_mm_yr",
+          "units": "mm",
+          "temporal_meaning": "annual_total",
+          "axes": "row_col",
+          "header": {
+            "member": "pet_mm_yr",
+            "shape": [
+              4722,
+              8192
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 154730496
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "swe_peak_mm",
+          "units": "mm",
+          "temporal_meaning": "maximum_phase_end_state",
+          "axes": "row_col",
+          "header": {
+            "member": "swe_peak_mm",
+            "shape": [
+              4722,
+              8192
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 154730496
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "rcv",
+          "units": "flat cell index / sentinel",
+          "temporal_meaning": "static",
+          "axes": "flat_cell",
+          "header": {
+            "member": "rcv",
+            "shape": [
+              38682624
+            ],
+            "dtype": "<i8",
+            "fortran_order": false,
+            "payload_bytes": 309460992
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "dest_kind",
+          "units": "categorical",
+          "temporal_meaning": "static",
+          "axes": "row_col",
+          "header": {
+            "member": "dest_kind",
+            "shape": [
+              4722,
+              8192
+            ],
+            "dtype": "|u1",
+            "fortran_order": false,
+            "payload_bytes": 38682624
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "reservoir",
+          "units": "component label",
+          "temporal_meaning": "static",
+          "axes": "row_col",
+          "header": {
+            "member": "reservoir",
+            "shape": [
+              4722,
+              8192
+            ],
+            "dtype": "<i4",
+            "fortran_order": false,
+            "payload_bytes": 154730496
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "strahler",
+          "units": "stream order",
+          "temporal_meaning": "annual_selected_network",
+          "axes": "row_col",
+          "header": {
+            "member": "strahler",
+            "shape": [
+              4722,
+              8192
+            ],
+            "dtype": "|u1",
+            "fortran_order": false,
+            "payload_bytes": 38682624
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "river_class",
+          "units": "discharge category",
+          "temporal_meaning": "annual_selected_network",
+          "axes": "row_col",
+          "header": {
+            "member": "river_class",
+            "shape": [
+              4722,
+              8192
+            ],
+            "dtype": "|u1",
+            "fortran_order": false,
+            "payload_bytes": 38682624
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "terminal_lake",
+          "units": "boolean",
+          "temporal_meaning": "modeled_lake_extent",
+          "axes": "row_col",
+          "header": {
+            "member": "terminal_lake",
+            "shape": [
+              4722,
+              8192
+            ],
+            "dtype": "|b1",
+            "fortran_order": false,
+            "payload_bytes": 38682624
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "river_idx",
+          "units": "flat cell index",
+          "temporal_meaning": "annual_selected_network",
+          "axes": "river",
+          "header": {
+            "member": "river_idx",
+            "shape": [
+              648545
+            ],
+            "dtype": "<i8",
+            "fortran_order": false,
+            "payload_bytes": 5188360
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "river_Q_phase_m3s",
+          "units": "m3 s-1",
+          "temporal_meaning": "phase_mean",
+          "axes": "river_phase",
+          "header": {
+            "member": "river_Q_phase_m3s",
+            "shape": [
+              648545,
+              16
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 41506880
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "F_filled",
+          "units": "m",
+          "temporal_meaning": "routing_conditioned_height",
+          "axes": "row_col",
+          "header": {
+            "member": "F_filled",
+            "shape": [
+              4722,
+              8192
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 154730496
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "valley_lake",
+          "units": "boolean",
+          "temporal_meaning": "modeled_tarn_extent",
+          "axes": "row_col",
+          "header": {
+            "member": "valley_lake",
+            "shape": [
+              4722,
+              8192
+            ],
+            "dtype": "|b1",
+            "fortran_order": false,
+            "payload_bytes": 38682624
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "breached",
+          "units": "boolean",
+          "temporal_meaning": "routing_conditioning_mask",
+          "axes": "row_col",
+          "header": {
+            "member": "breached",
+            "shape": [
+              4722,
+              8192
+            ],
+            "dtype": "|b1",
+            "fortran_order": false,
+            "payload_bytes": 38682624
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        }
+      ]
+    },
+    {
+      "generation": "l8_routing_20260923_v8_r1_kethara",
+      "asset_id": "asset.65f3555a43a460fa7d6c",
+      "array_identity": {
+        "root": "rf1_cold",
+        "path": "l8_routing_20260923_v8_r1_kethara/kethara_l8.npz",
+        "sha256": "4fd09df1e9440b0b316c8a63b62a3c6c67687842194b6dad1b91884327476ff8",
+        "bytes": 430291597
+      },
+      "grid_shape": [
+        8192,
+        8156
+      ],
+      "fields": [
+        {
+          "member": "Q_ann_m3s",
+          "units": "m3 s-1",
+          "temporal_meaning": "annual_mean",
+          "axes": "row_col",
+          "header": {
+            "member": "Q_ann_m3s",
+            "shape": [
+              8192,
+              8156
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 267255808
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "runoff_mm_yr",
+          "units": "mm",
+          "temporal_meaning": "annual_total",
+          "axes": "row_col",
+          "header": {
+            "member": "runoff_mm_yr",
+            "shape": [
+              8192,
+              8156
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 267255808
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "P_mm_yr",
+          "units": "mm",
+          "temporal_meaning": "annual_total",
+          "axes": "row_col",
+          "header": {
+            "member": "P_mm_yr",
+            "shape": [
+              8192,
+              8156
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 267255808
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "aet_mm_yr",
+          "units": "mm",
+          "temporal_meaning": "annual_total",
+          "axes": "row_col",
+          "header": {
+            "member": "aet_mm_yr",
+            "shape": [
+              8192,
+              8156
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 267255808
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "pet_mm_yr",
+          "units": "mm",
+          "temporal_meaning": "annual_total",
+          "axes": "row_col",
+          "header": {
+            "member": "pet_mm_yr",
+            "shape": [
+              8192,
+              8156
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 267255808
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "swe_peak_mm",
+          "units": "mm",
+          "temporal_meaning": "maximum_phase_end_state",
+          "axes": "row_col",
+          "header": {
+            "member": "swe_peak_mm",
+            "shape": [
+              8192,
+              8156
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 267255808
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "rcv",
+          "units": "flat cell index / sentinel",
+          "temporal_meaning": "static",
+          "axes": "flat_cell",
+          "header": {
+            "member": "rcv",
+            "shape": [
+              66813952
+            ],
+            "dtype": "<i8",
+            "fortran_order": false,
+            "payload_bytes": 534511616
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "dest_kind",
+          "units": "categorical",
+          "temporal_meaning": "static",
+          "axes": "row_col",
+          "header": {
+            "member": "dest_kind",
+            "shape": [
+              8192,
+              8156
+            ],
+            "dtype": "|u1",
+            "fortran_order": false,
+            "payload_bytes": 66813952
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "reservoir",
+          "units": "component label",
+          "temporal_meaning": "static",
+          "axes": "row_col",
+          "header": {
+            "member": "reservoir",
+            "shape": [
+              8192,
+              8156
+            ],
+            "dtype": "<i4",
+            "fortran_order": false,
+            "payload_bytes": 267255808
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "strahler",
+          "units": "stream order",
+          "temporal_meaning": "annual_selected_network",
+          "axes": "row_col",
+          "header": {
+            "member": "strahler",
+            "shape": [
+              8192,
+              8156
+            ],
+            "dtype": "|u1",
+            "fortran_order": false,
+            "payload_bytes": 66813952
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "river_class",
+          "units": "discharge category",
+          "temporal_meaning": "annual_selected_network",
+          "axes": "row_col",
+          "header": {
+            "member": "river_class",
+            "shape": [
+              8192,
+              8156
+            ],
+            "dtype": "|u1",
+            "fortran_order": false,
+            "payload_bytes": 66813952
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "terminal_lake",
+          "units": "boolean",
+          "temporal_meaning": "modeled_lake_extent",
+          "axes": "row_col",
+          "header": {
+            "member": "terminal_lake",
+            "shape": [
+              8192,
+              8156
+            ],
+            "dtype": "|b1",
+            "fortran_order": false,
+            "payload_bytes": 66813952
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "river_idx",
+          "units": "flat cell index",
+          "temporal_meaning": "annual_selected_network",
+          "axes": "river",
+          "header": {
+            "member": "river_idx",
+            "shape": [
+              913143
+            ],
+            "dtype": "<i8",
+            "fortran_order": false,
+            "payload_bytes": 7305144
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "river_Q_phase_m3s",
+          "units": "m3 s-1",
+          "temporal_meaning": "phase_mean",
+          "axes": "river_phase",
+          "header": {
+            "member": "river_Q_phase_m3s",
+            "shape": [
+              913143,
+              16
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 58441152
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "F_filled",
+          "units": "m",
+          "temporal_meaning": "routing_conditioned_height",
+          "axes": "row_col",
+          "header": {
+            "member": "F_filled",
+            "shape": [
+              8192,
+              8156
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 267255808
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "valley_lake",
+          "units": "boolean",
+          "temporal_meaning": "modeled_tarn_extent",
+          "axes": "row_col",
+          "header": {
+            "member": "valley_lake",
+            "shape": [
+              8192,
+              8156
+            ],
+            "dtype": "|b1",
+            "fortran_order": false,
+            "payload_bytes": 66813952
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "breached",
+          "units": "boolean",
+          "temporal_meaning": "routing_conditioning_mask",
+          "axes": "row_col",
+          "header": {
+            "member": "breached",
+            "shape": [
+              8192,
+              8156
+            ],
+            "dtype": "|b1",
+            "fortran_order": false,
+            "payload_bytes": 66813952
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        }
+      ]
+    },
+    {
+      "generation": "l8_routing_20260923_v8_r1_karas_guran",
+      "asset_id": "asset.30dfdec3b125b3028fcf",
+      "array_identity": {
+        "root": "rf1_cold",
+        "path": "l8_routing_20260923_v8_r1_karas_guran/karas_guran_l8.npz",
+        "sha256": "aacfb16740b5c34a1d0a9495349e744515a7ca7b7ecfbb8f1bd7e2e7cf2e2acc",
+        "bytes": 508913523
+      },
+      "grid_shape": [
+        8192,
+        6768
+      ],
+      "fields": [
+        {
+          "member": "Q_ann_m3s",
+          "units": "m3 s-1",
+          "temporal_meaning": "annual_mean",
+          "axes": "row_col",
+          "header": {
+            "member": "Q_ann_m3s",
+            "shape": [
+              8192,
+              6768
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 221773824
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "runoff_mm_yr",
+          "units": "mm",
+          "temporal_meaning": "annual_total",
+          "axes": "row_col",
+          "header": {
+            "member": "runoff_mm_yr",
+            "shape": [
+              8192,
+              6768
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 221773824
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "P_mm_yr",
+          "units": "mm",
+          "temporal_meaning": "annual_total",
+          "axes": "row_col",
+          "header": {
+            "member": "P_mm_yr",
+            "shape": [
+              8192,
+              6768
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 221773824
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "aet_mm_yr",
+          "units": "mm",
+          "temporal_meaning": "annual_total",
+          "axes": "row_col",
+          "header": {
+            "member": "aet_mm_yr",
+            "shape": [
+              8192,
+              6768
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 221773824
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "pet_mm_yr",
+          "units": "mm",
+          "temporal_meaning": "annual_total",
+          "axes": "row_col",
+          "header": {
+            "member": "pet_mm_yr",
+            "shape": [
+              8192,
+              6768
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 221773824
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "swe_peak_mm",
+          "units": "mm",
+          "temporal_meaning": "maximum_phase_end_state",
+          "axes": "row_col",
+          "header": {
+            "member": "swe_peak_mm",
+            "shape": [
+              8192,
+              6768
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 221773824
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "rcv",
+          "units": "flat cell index / sentinel",
+          "temporal_meaning": "static",
+          "axes": "flat_cell",
+          "header": {
+            "member": "rcv",
+            "shape": [
+              55443456
+            ],
+            "dtype": "<i8",
+            "fortran_order": false,
+            "payload_bytes": 443547648
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "dest_kind",
+          "units": "categorical",
+          "temporal_meaning": "static",
+          "axes": "row_col",
+          "header": {
+            "member": "dest_kind",
+            "shape": [
+              8192,
+              6768
+            ],
+            "dtype": "|u1",
+            "fortran_order": false,
+            "payload_bytes": 55443456
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "reservoir",
+          "units": "component label",
+          "temporal_meaning": "static",
+          "axes": "row_col",
+          "header": {
+            "member": "reservoir",
+            "shape": [
+              8192,
+              6768
+            ],
+            "dtype": "<i4",
+            "fortran_order": false,
+            "payload_bytes": 221773824
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "strahler",
+          "units": "stream order",
+          "temporal_meaning": "annual_selected_network",
+          "axes": "row_col",
+          "header": {
+            "member": "strahler",
+            "shape": [
+              8192,
+              6768
+            ],
+            "dtype": "|u1",
+            "fortran_order": false,
+            "payload_bytes": 55443456
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "river_class",
+          "units": "discharge category",
+          "temporal_meaning": "annual_selected_network",
+          "axes": "row_col",
+          "header": {
+            "member": "river_class",
+            "shape": [
+              8192,
+              6768
+            ],
+            "dtype": "|u1",
+            "fortran_order": false,
+            "payload_bytes": 55443456
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "terminal_lake",
+          "units": "boolean",
+          "temporal_meaning": "modeled_lake_extent",
+          "axes": "row_col",
+          "header": {
+            "member": "terminal_lake",
+            "shape": [
+              8192,
+              6768
+            ],
+            "dtype": "|b1",
+            "fortran_order": false,
+            "payload_bytes": 55443456
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "river_idx",
+          "units": "flat cell index",
+          "temporal_meaning": "annual_selected_network",
+          "axes": "river",
+          "header": {
+            "member": "river_idx",
+            "shape": [
+              980135
+            ],
+            "dtype": "<i8",
+            "fortran_order": false,
+            "payload_bytes": 7841080
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "river_Q_phase_m3s",
+          "units": "m3 s-1",
+          "temporal_meaning": "phase_mean",
+          "axes": "river_phase",
+          "header": {
+            "member": "river_Q_phase_m3s",
+            "shape": [
+              980135,
+              16
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 62728640
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "F_filled",
+          "units": "m",
+          "temporal_meaning": "routing_conditioned_height",
+          "axes": "row_col",
+          "header": {
+            "member": "F_filled",
+            "shape": [
+              8192,
+              6768
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 221773824
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "valley_lake",
+          "units": "boolean",
+          "temporal_meaning": "modeled_tarn_extent",
+          "axes": "row_col",
+          "header": {
+            "member": "valley_lake",
+            "shape": [
+              8192,
+              6768
+            ],
+            "dtype": "|b1",
+            "fortran_order": false,
+            "payload_bytes": 55443456
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "breached",
+          "units": "boolean",
+          "temporal_meaning": "routing_conditioning_mask",
+          "axes": "row_col",
+          "header": {
+            "member": "breached",
+            "shape": [
+              8192,
+              6768
+            ],
+            "dtype": "|b1",
+            "fortran_order": false,
+            "payload_bytes": 55443456
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        }
+      ]
+    },
+    {
+      "generation": "l8_routing_20260923_v8_r1_alturasia",
+      "asset_id": "asset.d3328890e4a3155f718a",
+      "array_identity": {
+        "root": "rf1_cold",
+        "path": "l8_routing_20260923_v8_r1_alturasia/alturasia_l8.npz",
+        "sha256": "9e590c65eac02ed66a2437b9eec39d2adc7e5912f5bc6b6b6521fb92d70889d1",
+        "bytes": 605111301
+      },
+      "grid_shape": [
+        8192,
+        8088
+      ],
+      "fields": [
+        {
+          "member": "Q_ann_m3s",
+          "units": "m3 s-1",
+          "temporal_meaning": "annual_mean",
+          "axes": "row_col",
+          "header": {
+            "member": "Q_ann_m3s",
+            "shape": [
+              8192,
+              8088
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 265027584
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "runoff_mm_yr",
+          "units": "mm",
+          "temporal_meaning": "annual_total",
+          "axes": "row_col",
+          "header": {
+            "member": "runoff_mm_yr",
+            "shape": [
+              8192,
+              8088
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 265027584
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "P_mm_yr",
+          "units": "mm",
+          "temporal_meaning": "annual_total",
+          "axes": "row_col",
+          "header": {
+            "member": "P_mm_yr",
+            "shape": [
+              8192,
+              8088
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 265027584
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "aet_mm_yr",
+          "units": "mm",
+          "temporal_meaning": "annual_total",
+          "axes": "row_col",
+          "header": {
+            "member": "aet_mm_yr",
+            "shape": [
+              8192,
+              8088
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 265027584
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "pet_mm_yr",
+          "units": "mm",
+          "temporal_meaning": "annual_total",
+          "axes": "row_col",
+          "header": {
+            "member": "pet_mm_yr",
+            "shape": [
+              8192,
+              8088
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 265027584
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "swe_peak_mm",
+          "units": "mm",
+          "temporal_meaning": "maximum_phase_end_state",
+          "axes": "row_col",
+          "header": {
+            "member": "swe_peak_mm",
+            "shape": [
+              8192,
+              8088
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 265027584
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "rcv",
+          "units": "flat cell index / sentinel",
+          "temporal_meaning": "static",
+          "axes": "flat_cell",
+          "header": {
+            "member": "rcv",
+            "shape": [
+              66256896
+            ],
+            "dtype": "<i8",
+            "fortran_order": false,
+            "payload_bytes": 530055168
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "dest_kind",
+          "units": "categorical",
+          "temporal_meaning": "static",
+          "axes": "row_col",
+          "header": {
+            "member": "dest_kind",
+            "shape": [
+              8192,
+              8088
+            ],
+            "dtype": "|u1",
+            "fortran_order": false,
+            "payload_bytes": 66256896
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "reservoir",
+          "units": "component label",
+          "temporal_meaning": "static",
+          "axes": "row_col",
+          "header": {
+            "member": "reservoir",
+            "shape": [
+              8192,
+              8088
+            ],
+            "dtype": "<i4",
+            "fortran_order": false,
+            "payload_bytes": 265027584
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "strahler",
+          "units": "stream order",
+          "temporal_meaning": "annual_selected_network",
+          "axes": "row_col",
+          "header": {
+            "member": "strahler",
+            "shape": [
+              8192,
+              8088
+            ],
+            "dtype": "|u1",
+            "fortran_order": false,
+            "payload_bytes": 66256896
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "river_class",
+          "units": "discharge category",
+          "temporal_meaning": "annual_selected_network",
+          "axes": "row_col",
+          "header": {
+            "member": "river_class",
+            "shape": [
+              8192,
+              8088
+            ],
+            "dtype": "|u1",
+            "fortran_order": false,
+            "payload_bytes": 66256896
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "terminal_lake",
+          "units": "boolean",
+          "temporal_meaning": "modeled_lake_extent",
+          "axes": "row_col",
+          "header": {
+            "member": "terminal_lake",
+            "shape": [
+              8192,
+              8088
+            ],
+            "dtype": "|b1",
+            "fortran_order": false,
+            "payload_bytes": 66256896
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "river_idx",
+          "units": "flat cell index",
+          "temporal_meaning": "annual_selected_network",
+          "axes": "river",
+          "header": {
+            "member": "river_idx",
+            "shape": [
+              960259
+            ],
+            "dtype": "<i8",
+            "fortran_order": false,
+            "payload_bytes": 7682072
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "river_Q_phase_m3s",
+          "units": "m3 s-1",
+          "temporal_meaning": "phase_mean",
+          "axes": "river_phase",
+          "header": {
+            "member": "river_Q_phase_m3s",
+            "shape": [
+              960259,
+              16
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 61456576
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "F_filled",
+          "units": "m",
+          "temporal_meaning": "routing_conditioned_height",
+          "axes": "row_col",
+          "header": {
+            "member": "F_filled",
+            "shape": [
+              8192,
+              8088
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 265027584
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "valley_lake",
+          "units": "boolean",
+          "temporal_meaning": "modeled_tarn_extent",
+          "axes": "row_col",
+          "header": {
+            "member": "valley_lake",
+            "shape": [
+              8192,
+              8088
+            ],
+            "dtype": "|b1",
+            "fortran_order": false,
+            "payload_bytes": 66256896
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "breached",
+          "units": "boolean",
+          "temporal_meaning": "routing_conditioning_mask",
+          "axes": "row_col",
+          "header": {
+            "member": "breached",
+            "shape": [
+              8192,
+              8088
+            ],
+            "dtype": "|b1",
+            "fortran_order": false,
+            "payload_bytes": 66256896
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        }
+      ]
+    },
+    {
+      "generation": "l8_routing_20260923_v8_r1_kal_torith",
+      "asset_id": "asset.a80865eff819de718625",
+      "array_identity": {
+        "root": "rf1_cold",
+        "path": "l8_routing_20260923_v8_r1_kal_torith/kal_torith_l8.npz",
+        "sha256": "193a175f38e78a61db83c6b217979d992dc457469c321a6f81491a4b779243ce",
+        "bytes": 631980863
+      },
+      "grid_shape": [
+        6790,
+        8192
+      ],
+      "fields": [
+        {
+          "member": "Q_ann_m3s",
+          "units": "m3 s-1",
+          "temporal_meaning": "annual_mean",
+          "axes": "row_col",
+          "header": {
+            "member": "Q_ann_m3s",
+            "shape": [
+              6790,
+              8192
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 222494720
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "runoff_mm_yr",
+          "units": "mm",
+          "temporal_meaning": "annual_total",
+          "axes": "row_col",
+          "header": {
+            "member": "runoff_mm_yr",
+            "shape": [
+              6790,
+              8192
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 222494720
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "P_mm_yr",
+          "units": "mm",
+          "temporal_meaning": "annual_total",
+          "axes": "row_col",
+          "header": {
+            "member": "P_mm_yr",
+            "shape": [
+              6790,
+              8192
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 222494720
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "aet_mm_yr",
+          "units": "mm",
+          "temporal_meaning": "annual_total",
+          "axes": "row_col",
+          "header": {
+            "member": "aet_mm_yr",
+            "shape": [
+              6790,
+              8192
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 222494720
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "pet_mm_yr",
+          "units": "mm",
+          "temporal_meaning": "annual_total",
+          "axes": "row_col",
+          "header": {
+            "member": "pet_mm_yr",
+            "shape": [
+              6790,
+              8192
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 222494720
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "swe_peak_mm",
+          "units": "mm",
+          "temporal_meaning": "maximum_phase_end_state",
+          "axes": "row_col",
+          "header": {
+            "member": "swe_peak_mm",
+            "shape": [
+              6790,
+              8192
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 222494720
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "rcv",
+          "units": "flat cell index / sentinel",
+          "temporal_meaning": "static",
+          "axes": "flat_cell",
+          "header": {
+            "member": "rcv",
+            "shape": [
+              55623680
+            ],
+            "dtype": "<i8",
+            "fortran_order": false,
+            "payload_bytes": 444989440
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "dest_kind",
+          "units": "categorical",
+          "temporal_meaning": "static",
+          "axes": "row_col",
+          "header": {
+            "member": "dest_kind",
+            "shape": [
+              6790,
+              8192
+            ],
+            "dtype": "|u1",
+            "fortran_order": false,
+            "payload_bytes": 55623680
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "reservoir",
+          "units": "component label",
+          "temporal_meaning": "static",
+          "axes": "row_col",
+          "header": {
+            "member": "reservoir",
+            "shape": [
+              6790,
+              8192
+            ],
+            "dtype": "<i4",
+            "fortran_order": false,
+            "payload_bytes": 222494720
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "strahler",
+          "units": "stream order",
+          "temporal_meaning": "annual_selected_network",
+          "axes": "row_col",
+          "header": {
+            "member": "strahler",
+            "shape": [
+              6790,
+              8192
+            ],
+            "dtype": "|u1",
+            "fortran_order": false,
+            "payload_bytes": 55623680
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "river_class",
+          "units": "discharge category",
+          "temporal_meaning": "annual_selected_network",
+          "axes": "row_col",
+          "header": {
+            "member": "river_class",
+            "shape": [
+              6790,
+              8192
+            ],
+            "dtype": "|u1",
+            "fortran_order": false,
+            "payload_bytes": 55623680
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "terminal_lake",
+          "units": "boolean",
+          "temporal_meaning": "modeled_lake_extent",
+          "axes": "row_col",
+          "header": {
+            "member": "terminal_lake",
+            "shape": [
+              6790,
+              8192
+            ],
+            "dtype": "|b1",
+            "fortran_order": false,
+            "payload_bytes": 55623680
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "river_idx",
+          "units": "flat cell index",
+          "temporal_meaning": "annual_selected_network",
+          "axes": "river",
+          "header": {
+            "member": "river_idx",
+            "shape": [
+              980473
+            ],
+            "dtype": "<i8",
+            "fortran_order": false,
+            "payload_bytes": 7843784
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "river_Q_phase_m3s",
+          "units": "m3 s-1",
+          "temporal_meaning": "phase_mean",
+          "axes": "river_phase",
+          "header": {
+            "member": "river_Q_phase_m3s",
+            "shape": [
+              980473,
+              16
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 62750272
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "F_filled",
+          "units": "m",
+          "temporal_meaning": "routing_conditioned_height",
+          "axes": "row_col",
+          "header": {
+            "member": "F_filled",
+            "shape": [
+              6790,
+              8192
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 222494720
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "valley_lake",
+          "units": "boolean",
+          "temporal_meaning": "modeled_tarn_extent",
+          "axes": "row_col",
+          "header": {
+            "member": "valley_lake",
+            "shape": [
+              6790,
+              8192
+            ],
+            "dtype": "|b1",
+            "fortran_order": false,
+            "payload_bytes": 55623680
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "breached",
+          "units": "boolean",
+          "temporal_meaning": "routing_conditioning_mask",
+          "axes": "row_col",
+          "header": {
+            "member": "breached",
+            "shape": [
+              6790,
+              8192
+            ],
+            "dtype": "|b1",
+            "fortran_order": false,
+            "payload_bytes": 55623680
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        }
+      ]
+    },
+    {
+      "generation": "l8_routing_20260923_v8_r1_sironia",
+      "asset_id": "asset.e5b7222e6ff25be1bada",
+      "array_identity": {
+        "root": "rf1_cold",
+        "path": "l8_routing_20260923_v8_r1_sironia/sironia_l8.npz",
+        "sha256": "d64ddc00d71bb6edc1940eb125ce9dc57361b2c008cc9322d605c0237fe64bbc",
+        "bytes": 734169458
+      },
+      "grid_shape": [
+        8192,
+        8192
+      ],
+      "fields": [
+        {
+          "member": "Q_ann_m3s",
+          "units": "m3 s-1",
+          "temporal_meaning": "annual_mean",
+          "axes": "row_col",
+          "header": {
+            "member": "Q_ann_m3s",
+            "shape": [
+              8192,
+              8192
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 268435456
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "runoff_mm_yr",
+          "units": "mm",
+          "temporal_meaning": "annual_total",
+          "axes": "row_col",
+          "header": {
+            "member": "runoff_mm_yr",
+            "shape": [
+              8192,
+              8192
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 268435456
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "P_mm_yr",
+          "units": "mm",
+          "temporal_meaning": "annual_total",
+          "axes": "row_col",
+          "header": {
+            "member": "P_mm_yr",
+            "shape": [
+              8192,
+              8192
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 268435456
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "aet_mm_yr",
+          "units": "mm",
+          "temporal_meaning": "annual_total",
+          "axes": "row_col",
+          "header": {
+            "member": "aet_mm_yr",
+            "shape": [
+              8192,
+              8192
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 268435456
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "pet_mm_yr",
+          "units": "mm",
+          "temporal_meaning": "annual_total",
+          "axes": "row_col",
+          "header": {
+            "member": "pet_mm_yr",
+            "shape": [
+              8192,
+              8192
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 268435456
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "swe_peak_mm",
+          "units": "mm",
+          "temporal_meaning": "maximum_phase_end_state",
+          "axes": "row_col",
+          "header": {
+            "member": "swe_peak_mm",
+            "shape": [
+              8192,
+              8192
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 268435456
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "rcv",
+          "units": "flat cell index / sentinel",
+          "temporal_meaning": "static",
+          "axes": "flat_cell",
+          "header": {
+            "member": "rcv",
+            "shape": [
+              67108864
+            ],
+            "dtype": "<i8",
+            "fortran_order": false,
+            "payload_bytes": 536870912
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "dest_kind",
+          "units": "categorical",
+          "temporal_meaning": "static",
+          "axes": "row_col",
+          "header": {
+            "member": "dest_kind",
+            "shape": [
+              8192,
+              8192
+            ],
+            "dtype": "|u1",
+            "fortran_order": false,
+            "payload_bytes": 67108864
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "reservoir",
+          "units": "component label",
+          "temporal_meaning": "static",
+          "axes": "row_col",
+          "header": {
+            "member": "reservoir",
+            "shape": [
+              8192,
+              8192
+            ],
+            "dtype": "<i4",
+            "fortran_order": false,
+            "payload_bytes": 268435456
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "strahler",
+          "units": "stream order",
+          "temporal_meaning": "annual_selected_network",
+          "axes": "row_col",
+          "header": {
+            "member": "strahler",
+            "shape": [
+              8192,
+              8192
+            ],
+            "dtype": "|u1",
+            "fortran_order": false,
+            "payload_bytes": 67108864
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "river_class",
+          "units": "discharge category",
+          "temporal_meaning": "annual_selected_network",
+          "axes": "row_col",
+          "header": {
+            "member": "river_class",
+            "shape": [
+              8192,
+              8192
+            ],
+            "dtype": "|u1",
+            "fortran_order": false,
+            "payload_bytes": 67108864
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "terminal_lake",
+          "units": "boolean",
+          "temporal_meaning": "modeled_lake_extent",
+          "axes": "row_col",
+          "header": {
+            "member": "terminal_lake",
+            "shape": [
+              8192,
+              8192
+            ],
+            "dtype": "|b1",
+            "fortran_order": false,
+            "payload_bytes": 67108864
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "river_idx",
+          "units": "flat cell index",
+          "temporal_meaning": "annual_selected_network",
+          "axes": "river",
+          "header": {
+            "member": "river_idx",
+            "shape": [
+              1071680
+            ],
+            "dtype": "<i8",
+            "fortran_order": false,
+            "payload_bytes": 8573440
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "river_Q_phase_m3s",
+          "units": "m3 s-1",
+          "temporal_meaning": "phase_mean",
+          "axes": "river_phase",
+          "header": {
+            "member": "river_Q_phase_m3s",
+            "shape": [
+              1071680,
+              16
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 68587520
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "F_filled",
+          "units": "m",
+          "temporal_meaning": "routing_conditioned_height",
+          "axes": "row_col",
+          "header": {
+            "member": "F_filled",
+            "shape": [
+              8192,
+              8192
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 268435456
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "valley_lake",
+          "units": "boolean",
+          "temporal_meaning": "modeled_tarn_extent",
+          "axes": "row_col",
+          "header": {
+            "member": "valley_lake",
+            "shape": [
+              8192,
+              8192
+            ],
+            "dtype": "|b1",
+            "fortran_order": false,
+            "payload_bytes": 67108864
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "breached",
+          "units": "boolean",
+          "temporal_meaning": "routing_conditioning_mask",
+          "axes": "row_col",
+          "header": {
+            "member": "breached",
+            "shape": [
+              8192,
+              8192
+            ],
+            "dtype": "|b1",
+            "fortran_order": false,
+            "payload_bytes": 67108864
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        }
+      ]
+    },
+    {
+      "generation": "l8_routing_20260923_v8_r1_maris",
+      "asset_id": "asset.c7dd94d5d49836d83ace",
+      "array_identity": {
+        "root": "rf1_cold",
+        "path": "l8_routing_20260923_v8_r1_maris/maris_l8.npz",
+        "sha256": "ebff4c6646dff76fb454dd55f2d12d38e48c5b3fb613baf072a008f0acbfa5bf",
+        "bytes": 744352353
+      },
+      "grid_shape": [
+        8192,
+        8192
+      ],
+      "fields": [
+        {
+          "member": "Q_ann_m3s",
+          "units": "m3 s-1",
+          "temporal_meaning": "annual_mean",
+          "axes": "row_col",
+          "header": {
+            "member": "Q_ann_m3s",
+            "shape": [
+              8192,
+              8192
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 268435456
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "runoff_mm_yr",
+          "units": "mm",
+          "temporal_meaning": "annual_total",
+          "axes": "row_col",
+          "header": {
+            "member": "runoff_mm_yr",
+            "shape": [
+              8192,
+              8192
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 268435456
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "P_mm_yr",
+          "units": "mm",
+          "temporal_meaning": "annual_total",
+          "axes": "row_col",
+          "header": {
+            "member": "P_mm_yr",
+            "shape": [
+              8192,
+              8192
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 268435456
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "aet_mm_yr",
+          "units": "mm",
+          "temporal_meaning": "annual_total",
+          "axes": "row_col",
+          "header": {
+            "member": "aet_mm_yr",
+            "shape": [
+              8192,
+              8192
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 268435456
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "pet_mm_yr",
+          "units": "mm",
+          "temporal_meaning": "annual_total",
+          "axes": "row_col",
+          "header": {
+            "member": "pet_mm_yr",
+            "shape": [
+              8192,
+              8192
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 268435456
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "swe_peak_mm",
+          "units": "mm",
+          "temporal_meaning": "maximum_phase_end_state",
+          "axes": "row_col",
+          "header": {
+            "member": "swe_peak_mm",
+            "shape": [
+              8192,
+              8192
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 268435456
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "rcv",
+          "units": "flat cell index / sentinel",
+          "temporal_meaning": "static",
+          "axes": "flat_cell",
+          "header": {
+            "member": "rcv",
+            "shape": [
+              67108864
+            ],
+            "dtype": "<i8",
+            "fortran_order": false,
+            "payload_bytes": 536870912
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "dest_kind",
+          "units": "categorical",
+          "temporal_meaning": "static",
+          "axes": "row_col",
+          "header": {
+            "member": "dest_kind",
+            "shape": [
+              8192,
+              8192
+            ],
+            "dtype": "|u1",
+            "fortran_order": false,
+            "payload_bytes": 67108864
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "reservoir",
+          "units": "component label",
+          "temporal_meaning": "static",
+          "axes": "row_col",
+          "header": {
+            "member": "reservoir",
+            "shape": [
+              8192,
+              8192
+            ],
+            "dtype": "<i4",
+            "fortran_order": false,
+            "payload_bytes": 268435456
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "strahler",
+          "units": "stream order",
+          "temporal_meaning": "annual_selected_network",
+          "axes": "row_col",
+          "header": {
+            "member": "strahler",
+            "shape": [
+              8192,
+              8192
+            ],
+            "dtype": "|u1",
+            "fortran_order": false,
+            "payload_bytes": 67108864
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "river_class",
+          "units": "discharge category",
+          "temporal_meaning": "annual_selected_network",
+          "axes": "row_col",
+          "header": {
+            "member": "river_class",
+            "shape": [
+              8192,
+              8192
+            ],
+            "dtype": "|u1",
+            "fortran_order": false,
+            "payload_bytes": 67108864
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "terminal_lake",
+          "units": "boolean",
+          "temporal_meaning": "modeled_lake_extent",
+          "axes": "row_col",
+          "header": {
+            "member": "terminal_lake",
+            "shape": [
+              8192,
+              8192
+            ],
+            "dtype": "|b1",
+            "fortran_order": false,
+            "payload_bytes": 67108864
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "river_idx",
+          "units": "flat cell index",
+          "temporal_meaning": "annual_selected_network",
+          "axes": "river",
+          "header": {
+            "member": "river_idx",
+            "shape": [
+              470011
+            ],
+            "dtype": "<i8",
+            "fortran_order": false,
+            "payload_bytes": 3760088
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "river_Q_phase_m3s",
+          "units": "m3 s-1",
+          "temporal_meaning": "phase_mean",
+          "axes": "river_phase",
+          "header": {
+            "member": "river_Q_phase_m3s",
+            "shape": [
+              470011,
+              16
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 30080704
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "F_filled",
+          "units": "m",
+          "temporal_meaning": "routing_conditioned_height",
+          "axes": "row_col",
+          "header": {
+            "member": "F_filled",
+            "shape": [
+              8192,
+              8192
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 268435456
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "valley_lake",
+          "units": "boolean",
+          "temporal_meaning": "modeled_tarn_extent",
+          "axes": "row_col",
+          "header": {
+            "member": "valley_lake",
+            "shape": [
+              8192,
+              8192
+            ],
+            "dtype": "|b1",
+            "fortran_order": false,
+            "payload_bytes": 67108864
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "breached",
+          "units": "boolean",
+          "temporal_meaning": "routing_conditioning_mask",
+          "axes": "row_col",
+          "header": {
+            "member": "breached",
+            "shape": [
+              8192,
+              8192
+            ],
+            "dtype": "|b1",
+            "fortran_order": false,
+            "payload_bytes": 67108864
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        }
+      ]
+    },
+    {
+      "generation": "l8_routing_20260923_v8_p8",
+      "asset_id": "asset.1292e9a84a6904646644",
+      "array_identity": {
+        "root": "rf1_cold",
+        "path": "l8_routing_20260923_v8_p8/ela_tarem_l8.npz",
+        "sha256": "45c1ae02ab7d0228996b623e7652cbd30d76f040745f9e5ac662a3d6f853fe2b",
+        "bytes": 411686385
+      },
+      "grid_shape": [
+        8192,
+        4914
+      ],
+      "fields": [
+        {
+          "member": "Q_ann_m3s",
+          "units": "m3 s-1",
+          "temporal_meaning": "annual_mean",
+          "axes": "row_col",
+          "header": {
+            "member": "Q_ann_m3s",
+            "shape": [
+              8192,
+              4914
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 161021952
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "runoff_mm_yr",
+          "units": "mm",
+          "temporal_meaning": "annual_total",
+          "axes": "row_col",
+          "header": {
+            "member": "runoff_mm_yr",
+            "shape": [
+              8192,
+              4914
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 161021952
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "P_mm_yr",
+          "units": "mm",
+          "temporal_meaning": "annual_total",
+          "axes": "row_col",
+          "header": {
+            "member": "P_mm_yr",
+            "shape": [
+              8192,
+              4914
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 161021952
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "aet_mm_yr",
+          "units": "mm",
+          "temporal_meaning": "annual_total",
+          "axes": "row_col",
+          "header": {
+            "member": "aet_mm_yr",
+            "shape": [
+              8192,
+              4914
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 161021952
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "pet_mm_yr",
+          "units": "mm",
+          "temporal_meaning": "annual_total",
+          "axes": "row_col",
+          "header": {
+            "member": "pet_mm_yr",
+            "shape": [
+              8192,
+              4914
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 161021952
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "swe_peak_mm",
+          "units": "mm",
+          "temporal_meaning": "maximum_phase_end_state",
+          "axes": "row_col",
+          "header": {
+            "member": "swe_peak_mm",
+            "shape": [
+              8192,
+              4914
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 161021952
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "rcv",
+          "units": "flat cell index / sentinel",
+          "temporal_meaning": "static",
+          "axes": "flat_cell",
+          "header": {
+            "member": "rcv",
+            "shape": [
+              40255488
+            ],
+            "dtype": "<i8",
+            "fortran_order": false,
+            "payload_bytes": 322043904
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "dest_kind",
+          "units": "categorical",
+          "temporal_meaning": "static",
+          "axes": "row_col",
+          "header": {
+            "member": "dest_kind",
+            "shape": [
+              8192,
+              4914
+            ],
+            "dtype": "|u1",
+            "fortran_order": false,
+            "payload_bytes": 40255488
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "reservoir",
+          "units": "component label",
+          "temporal_meaning": "static",
+          "axes": "row_col",
+          "header": {
+            "member": "reservoir",
+            "shape": [
+              8192,
+              4914
+            ],
+            "dtype": "<i4",
+            "fortran_order": false,
+            "payload_bytes": 161021952
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "strahler",
+          "units": "stream order",
+          "temporal_meaning": "annual_selected_network",
+          "axes": "row_col",
+          "header": {
+            "member": "strahler",
+            "shape": [
+              8192,
+              4914
+            ],
+            "dtype": "|u1",
+            "fortran_order": false,
+            "payload_bytes": 40255488
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "river_class",
+          "units": "discharge category",
+          "temporal_meaning": "annual_selected_network",
+          "axes": "row_col",
+          "header": {
+            "member": "river_class",
+            "shape": [
+              8192,
+              4914
+            ],
+            "dtype": "|u1",
+            "fortran_order": false,
+            "payload_bytes": 40255488
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "terminal_lake",
+          "units": "boolean",
+          "temporal_meaning": "modeled_lake_extent",
+          "axes": "row_col",
+          "header": {
+            "member": "terminal_lake",
+            "shape": [
+              8192,
+              4914
+            ],
+            "dtype": "|b1",
+            "fortran_order": false,
+            "payload_bytes": 40255488
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "river_idx",
+          "units": "flat cell index",
+          "temporal_meaning": "annual_selected_network",
+          "axes": "river",
+          "header": {
+            "member": "river_idx",
+            "shape": [
+              963008
+            ],
+            "dtype": "<i8",
+            "fortran_order": false,
+            "payload_bytes": 7704064
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "river_Q_phase_m3s",
+          "units": "m3 s-1",
+          "temporal_meaning": "phase_mean",
+          "axes": "river_phase",
+          "header": {
+            "member": "river_Q_phase_m3s",
+            "shape": [
+              963008,
+              16
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 61632512
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "F_filled",
+          "units": "m",
+          "temporal_meaning": "routing_conditioned_height",
+          "axes": "row_col",
+          "header": {
+            "member": "F_filled",
+            "shape": [
+              8192,
+              4914
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 161021952
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "valley_lake",
+          "units": "boolean",
+          "temporal_meaning": "modeled_tarn_extent",
+          "axes": "row_col",
+          "header": {
+            "member": "valley_lake",
+            "shape": [
+              8192,
+              4914
+            ],
+            "dtype": "|b1",
+            "fortran_order": false,
+            "payload_bytes": 40255488
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "breached",
+          "units": "boolean",
+          "temporal_meaning": "routing_conditioning_mask",
+          "axes": "row_col",
+          "header": {
+            "member": "breached",
+            "shape": [
+              8192,
+              4914
+            ],
+            "dtype": "|b1",
+            "fortran_order": false,
+            "payload_bytes": 40255488
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        }
+      ]
+    },
+    {
+      "generation": "l8_routing_20260923_v15_r7_lp",
+      "asset_id": "asset.1b714e9b10a69b6f2b0e",
+      "array_identity": {
+        "root": "rf1_cold",
+        "path": "l8_routing_20260923_v15_r7_lp/lp_l8.npz",
+        "sha256": "37a9f63d6fbc8819efab01173d4fe7509397486c876ebe1b1df503869f26c075",
+        "bytes": 739071963
+      },
+      "grid_shape": [
+        7572,
+        8192
+      ],
+      "fields": [
+        {
+          "member": "Q_ann_m3s",
+          "units": "m3 s-1",
+          "temporal_meaning": "annual_mean",
+          "axes": "row_col",
+          "header": {
+            "member": "Q_ann_m3s",
+            "shape": [
+              7572,
+              8192
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 248119296
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "runoff_mm_yr",
+          "units": "mm",
+          "temporal_meaning": "annual_total",
+          "axes": "row_col",
+          "header": {
+            "member": "runoff_mm_yr",
+            "shape": [
+              7572,
+              8192
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 248119296
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "P_mm_yr",
+          "units": "mm",
+          "temporal_meaning": "annual_total",
+          "axes": "row_col",
+          "header": {
+            "member": "P_mm_yr",
+            "shape": [
+              7572,
+              8192
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 248119296
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "aet_mm_yr",
+          "units": "mm",
+          "temporal_meaning": "annual_total",
+          "axes": "row_col",
+          "header": {
+            "member": "aet_mm_yr",
+            "shape": [
+              7572,
+              8192
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 248119296
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "pet_mm_yr",
+          "units": "mm",
+          "temporal_meaning": "annual_total",
+          "axes": "row_col",
+          "header": {
+            "member": "pet_mm_yr",
+            "shape": [
+              7572,
+              8192
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 248119296
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "swe_peak_mm",
+          "units": "mm",
+          "temporal_meaning": "maximum_phase_end_state",
+          "axes": "row_col",
+          "header": {
+            "member": "swe_peak_mm",
+            "shape": [
+              7572,
+              8192
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 248119296
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "rcv",
+          "units": "flat cell index / sentinel",
+          "temporal_meaning": "static",
+          "axes": "flat_cell",
+          "header": {
+            "member": "rcv",
+            "shape": [
+              62029824
+            ],
+            "dtype": "<i8",
+            "fortran_order": false,
+            "payload_bytes": 496238592
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "dest_kind",
+          "units": "categorical",
+          "temporal_meaning": "static",
+          "axes": "row_col",
+          "header": {
+            "member": "dest_kind",
+            "shape": [
+              7572,
+              8192
+            ],
+            "dtype": "|u1",
+            "fortran_order": false,
+            "payload_bytes": 62029824
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "reservoir",
+          "units": "component label",
+          "temporal_meaning": "static",
+          "axes": "row_col",
+          "header": {
+            "member": "reservoir",
+            "shape": [
+              7572,
+              8192
+            ],
+            "dtype": "<i4",
+            "fortran_order": false,
+            "payload_bytes": 248119296
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "strahler",
+          "units": "stream order",
+          "temporal_meaning": "annual_selected_network",
+          "axes": "row_col",
+          "header": {
+            "member": "strahler",
+            "shape": [
+              7572,
+              8192
+            ],
+            "dtype": "|u1",
+            "fortran_order": false,
+            "payload_bytes": 62029824
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "river_class",
+          "units": "discharge category",
+          "temporal_meaning": "annual_selected_network",
+          "axes": "row_col",
+          "header": {
+            "member": "river_class",
+            "shape": [
+              7572,
+              8192
+            ],
+            "dtype": "|u1",
+            "fortran_order": false,
+            "payload_bytes": 62029824
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "terminal_lake",
+          "units": "boolean",
+          "temporal_meaning": "modeled_lake_extent",
+          "axes": "row_col",
+          "header": {
+            "member": "terminal_lake",
+            "shape": [
+              7572,
+              8192
+            ],
+            "dtype": "|b1",
+            "fortran_order": false,
+            "payload_bytes": 62029824
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "river_idx",
+          "units": "flat cell index",
+          "temporal_meaning": "annual_selected_network",
+          "axes": "river",
+          "header": {
+            "member": "river_idx",
+            "shape": [
+              1529309
+            ],
+            "dtype": "<i8",
+            "fortran_order": false,
+            "payload_bytes": 12234472
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "river_Q_phase_m3s",
+          "units": "m3 s-1",
+          "temporal_meaning": "phase_mean",
+          "axes": "river_phase",
+          "header": {
+            "member": "river_Q_phase_m3s",
+            "shape": [
+              1529309,
+              16
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 97875776
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "F_filled",
+          "units": "m",
+          "temporal_meaning": "routing_conditioned_height",
+          "axes": "row_col",
+          "header": {
+            "member": "F_filled",
+            "shape": [
+              7572,
+              8192
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 248119296
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "valley_lake",
+          "units": "boolean",
+          "temporal_meaning": "modeled_tarn_extent",
+          "axes": "row_col",
+          "header": {
+            "member": "valley_lake",
+            "shape": [
+              7572,
+              8192
+            ],
+            "dtype": "|b1",
+            "fortran_order": false,
+            "payload_bytes": 62029824
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "breached",
+          "units": "boolean",
+          "temporal_meaning": "routing_conditioning_mask",
+          "axes": "row_col",
+          "header": {
+            "member": "breached",
+            "shape": [
+              7572,
+              8192
+            ],
+            "dtype": "|b1",
+            "fortran_order": false,
+            "payload_bytes": 62029824
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        }
+      ]
+    },
+    {
+      "generation": "l8_routing_20260923_v11_r3_polnaria",
+      "asset_id": "asset.59eb4f961edca1f521b8",
+      "array_identity": {
+        "root": "rf1_cold",
+        "path": "l8_routing_20260923_v11_r3_polnaria/polnaria_l8.npz",
+        "sha256": "2faec4571c86f347bb28d153b6a8f01ef26771c8082267901d701f09dab88f2e",
+        "bytes": 151530212
+      },
+      "grid_shape": [
+        8192,
+        8192
+      ],
+      "fields": [
+        {
+          "member": "Q_ann_m3s",
+          "units": "m3 s-1",
+          "temporal_meaning": "annual_mean",
+          "axes": "row_col",
+          "header": {
+            "member": "Q_ann_m3s",
+            "shape": [
+              8192,
+              8192
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 268435456
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "runoff_mm_yr",
+          "units": "mm",
+          "temporal_meaning": "annual_total",
+          "axes": "row_col",
+          "header": {
+            "member": "runoff_mm_yr",
+            "shape": [
+              8192,
+              8192
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 268435456
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "P_mm_yr",
+          "units": "mm",
+          "temporal_meaning": "annual_total",
+          "axes": "row_col",
+          "header": {
+            "member": "P_mm_yr",
+            "shape": [
+              8192,
+              8192
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 268435456
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "aet_mm_yr",
+          "units": "mm",
+          "temporal_meaning": "annual_total",
+          "axes": "row_col",
+          "header": {
+            "member": "aet_mm_yr",
+            "shape": [
+              8192,
+              8192
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 268435456
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "pet_mm_yr",
+          "units": "mm",
+          "temporal_meaning": "annual_total",
+          "axes": "row_col",
+          "header": {
+            "member": "pet_mm_yr",
+            "shape": [
+              8192,
+              8192
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 268435456
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "swe_peak_mm",
+          "units": "mm",
+          "temporal_meaning": "maximum_phase_end_state",
+          "axes": "row_col",
+          "header": {
+            "member": "swe_peak_mm",
+            "shape": [
+              8192,
+              8192
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 268435456
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "rcv",
+          "units": "flat cell index / sentinel",
+          "temporal_meaning": "static",
+          "axes": "flat_cell",
+          "header": {
+            "member": "rcv",
+            "shape": [
+              67108864
+            ],
+            "dtype": "<i8",
+            "fortran_order": false,
+            "payload_bytes": 536870912
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "dest_kind",
+          "units": "categorical",
+          "temporal_meaning": "static",
+          "axes": "row_col",
+          "header": {
+            "member": "dest_kind",
+            "shape": [
+              8192,
+              8192
+            ],
+            "dtype": "|u1",
+            "fortran_order": false,
+            "payload_bytes": 67108864
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "reservoir",
+          "units": "component label",
+          "temporal_meaning": "static",
+          "axes": "row_col",
+          "header": {
+            "member": "reservoir",
+            "shape": [
+              8192,
+              8192
+            ],
+            "dtype": "<i4",
+            "fortran_order": false,
+            "payload_bytes": 268435456
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "strahler",
+          "units": "stream order",
+          "temporal_meaning": "annual_selected_network",
+          "axes": "row_col",
+          "header": {
+            "member": "strahler",
+            "shape": [
+              8192,
+              8192
+            ],
+            "dtype": "|u1",
+            "fortran_order": false,
+            "payload_bytes": 67108864
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "river_class",
+          "units": "discharge category",
+          "temporal_meaning": "annual_selected_network",
+          "axes": "row_col",
+          "header": {
+            "member": "river_class",
+            "shape": [
+              8192,
+              8192
+            ],
+            "dtype": "|u1",
+            "fortran_order": false,
+            "payload_bytes": 67108864
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "terminal_lake",
+          "units": "boolean",
+          "temporal_meaning": "modeled_lake_extent",
+          "axes": "row_col",
+          "header": {
+            "member": "terminal_lake",
+            "shape": [
+              8192,
+              8192
+            ],
+            "dtype": "|b1",
+            "fortran_order": false,
+            "payload_bytes": 67108864
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "river_idx",
+          "units": "flat cell index",
+          "temporal_meaning": "annual_selected_network",
+          "axes": "river",
+          "header": {
+            "member": "river_idx",
+            "shape": [
+              30089
+            ],
+            "dtype": "<i8",
+            "fortran_order": false,
+            "payload_bytes": 240712
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "river_Q_phase_m3s",
+          "units": "m3 s-1",
+          "temporal_meaning": "phase_mean",
+          "axes": "river_phase",
+          "header": {
+            "member": "river_Q_phase_m3s",
+            "shape": [
+              30089,
+              16
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 1925696
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "F_filled",
+          "units": "m",
+          "temporal_meaning": "routing_conditioned_height",
+          "axes": "row_col",
+          "header": {
+            "member": "F_filled",
+            "shape": [
+              8192,
+              8192
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 268435456
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "valley_lake",
+          "units": "boolean",
+          "temporal_meaning": "modeled_tarn_extent",
+          "axes": "row_col",
+          "header": {
+            "member": "valley_lake",
+            "shape": [
+              8192,
+              8192
+            ],
+            "dtype": "|b1",
+            "fortran_order": false,
+            "payload_bytes": 67108864
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "breached",
+          "units": "boolean",
+          "temporal_meaning": "routing_conditioning_mask",
+          "axes": "row_col",
+          "header": {
+            "member": "breached",
+            "shape": [
+              8192,
+              8192
+            ],
+            "dtype": "|b1",
+            "fortran_order": false,
+            "payload_bytes": 67108864
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        }
+      ]
+    }
+  ],
+  "forcing": [
+    {
+      "generation": "l8_water_balance_20260923_v2_a2",
+      "asset_id": "asset.5c4afd308e50439594d1",
+      "array_identity": {
+        "root": "rf1_cold",
+        "path": "l8_water_balance_20260923_v2_a2/water_balance_v1.npz",
+        "sha256": "893815a1b25840343a9ecc99c983a5f864d3978ee60e37a558f80fc0b75f2c14",
+        "bytes": 71750853
+      },
+      "grid_shape": [
+        656,
+        1312
+      ],
+      "fields": [
+        {
+          "member": "runoff_phases",
+          "units": "mm",
+          "temporal_meaning": "phase_total",
+          "axes": "phase_row_col",
+          "header": {
+            "member": "runoff_phases",
+            "shape": [
+              16,
+              656,
+              1312
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 55083008
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "aet_phases",
+          "units": "mm",
+          "temporal_meaning": "phase_total",
+          "axes": "phase_row_col",
+          "header": {
+            "member": "aet_phases",
+            "shape": [
+              16,
+              656,
+              1312
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 55083008
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "pet_phases",
+          "units": "mm",
+          "temporal_meaning": "phase_total",
+          "axes": "phase_row_col",
+          "header": {
+            "member": "pet_phases",
+            "shape": [
+              16,
+              656,
+              1312
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 55083008
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "P_mm_phases",
+          "units": "mm",
+          "temporal_meaning": "phase_total",
+          "axes": "phase_row_col",
+          "header": {
+            "member": "P_mm_phases",
+            "shape": [
+              16,
+              656,
+              1312
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 55083008
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "swe_phases",
+          "units": "mm",
+          "temporal_meaning": "phase_end_state",
+          "axes": "phase_row_col",
+          "header": {
+            "member": "swe_phases",
+            "shape": [
+              16,
+              656,
+              1312
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 55083008
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "Q_year",
+          "units": "mm",
+          "temporal_meaning": "annual_total",
+          "axes": "row_col",
+          "header": {
+            "member": "Q_year",
+            "shape": [
+              656,
+              1312
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 3442688
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "AET_year",
+          "units": "mm",
+          "temporal_meaning": "annual_total",
+          "axes": "row_col",
+          "header": {
+            "member": "AET_year",
+            "shape": [
+              656,
+              1312
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 3442688
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "PET_year",
+          "units": "mm",
+          "temporal_meaning": "annual_total",
+          "axes": "row_col",
+          "header": {
+            "member": "PET_year",
+            "shape": [
+              656,
+              1312
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 3442688
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "P_year",
+          "units": "mm",
+          "temporal_meaning": "annual_total",
+          "axes": "row_col",
+          "header": {
+            "member": "P_year",
+            "shape": [
+              656,
+              1312
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 3442688
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "glacier_release_year",
+          "units": "mm",
+          "temporal_meaning": "annual_total",
+          "axes": "row_col",
+          "header": {
+            "member": "glacier_release_year",
+            "shape": [
+              656,
+              1312
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 3442688
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "open_water",
+          "units": "boolean",
+          "temporal_meaning": "static",
+          "axes": "row_col",
+          "header": {
+            "member": "open_water",
+            "shape": [
+              656,
+              1312
+            ],
+            "dtype": "|b1",
+            "fortran_order": false,
+            "payload_bytes": 860672
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "soil",
+          "units": "boolean",
+          "temporal_meaning": "static",
+          "axes": "row_col",
+          "header": {
+            "member": "soil",
+            "shape": [
+              656,
+              1312
+            ],
+            "dtype": "|b1",
+            "fortran_order": false,
+            "payload_bytes": 860672
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "land",
+          "units": "boolean",
+          "temporal_meaning": "static",
+          "axes": "row_col",
+          "header": {
+            "member": "land",
+            "shape": [
+              656,
+              1312
+            ],
+            "dtype": "|b1",
+            "fortran_order": false,
+            "payload_bytes": 860672
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "lat",
+          "units": "degree_north",
+          "temporal_meaning": "static",
+          "axes": "row",
+          "header": {
+            "member": "lat",
+            "shape": [
+              656
+            ],
+            "dtype": "<f8",
+            "fortran_order": false,
+            "payload_bytes": 5248
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "Ra_phases_lat",
+          "units": "W m-2",
+          "temporal_meaning": "phase_mean",
+          "axes": "phase_row",
+          "header": {
+            "member": "Ra_phases_lat",
+            "shape": [
+              16,
+              656
+            ],
+            "dtype": "<f4",
+            "fortran_order": false,
+            "payload_bytes": 41984
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        },
+        {
+          "member": "basis",
+          "units": "text",
+          "temporal_meaning": "metadata",
+          "axes": "scalar",
+          "header": {
+            "member": "basis",
+            "shape": [],
+            "dtype": "<U126",
+            "fortran_order": false,
+            "payload_bytes": 504
+          },
+          "source": "frozen producer/kernel inspection; not payload acceptance"
+        }
+      ]
+    }
+  ],
+  "phase_axis": {
+    "count": 16,
+    "year_earth_days": 620,
+    "phase_seconds": 3348000,
+    "year_seconds": 53568000,
+    "origin": "perihelion",
+    "intervals": "equal orbital time fractions [k,k+1)/16"
+  },
+  "receiver_encoding": {
+    "index": "row*columns+column, C order",
+    "outside": -3,
+    "sea_or_domain_outlet": -1,
+    "terminal": -2
+  },
+  "destination_encoding": {
+    "outside": 0,
+    "sea": 1,
+    "terminal": 2
+  },
+  "members_reviewed": 203,
+  "payloads_reopened": false,
+  "full_dependency_closure": false,
+  "limits": [
+    "Definitions derived from previously verified headers and inspected frozen code.",
+    "No payload mask/value/index/cycle/conservation validation performed.",
+    "World-island summary is not a native raster; excluded from 203 members.",
+    "Static read/import listing is a tracing aid, not complete recursive closure.",
+    "This review does not implement generic tensor validators or geometry."
+  ]
+}

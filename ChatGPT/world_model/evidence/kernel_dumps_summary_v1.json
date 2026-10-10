@@ -1,0 +1,568 @@
+{
+  "schema": "five-kernel-dumps-summary-v1",
+  "written_utc": "2026-10-10T03:48:21.960529+00:00",
+  "batch_identity": {
+    "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\host_debugger\\private_logs\\batch_v1\\batch_result.json",
+    "bytes": 1824,
+    "sha256": "795a84745d8a431b1a7fd80841e6cf0689dfdb2062b157d2b9177d42a1042c04"
+  },
+  "summary_tool_identity": {
+    "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\host_stability_20261010\\summarize_dump_analysis_v1.py",
+    "bytes": 6602,
+    "sha256": "1b1b9aa7a43131c44c4ee2d203a52cd36587632c50a9fdfa939b87bf643f0af1"
+  },
+  "commands_completed": 5,
+  "rows": [
+    {
+      "dump_identity": {
+        "path": "C:\\Windows\\Minidump\\100826-12312-01.dmp",
+        "bytes": 14854917,
+        "sha256": "ab14ac77ec94c4c1bd1e57cec4b31083b0b8b6fe01442f7125396305623fba54"
+      },
+      "result_identity": {
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\host_debugger\\private_logs\\batch_v1\\100826-12312-01_v1\\result.json",
+        "bytes": 4414,
+        "sha256": "69f55ce8f878a40cc4d31e4f61f46e777b4cc43cb3ed3af3d63a2ed3cff996ec"
+      },
+      "log_identity": {
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\host_debugger\\private_logs\\batch_v1\\100826-12312-01_v1\\analysis.log",
+        "bytes": 148012,
+        "sha256": "ed68a087a7c18da889940bbf2e76d1c26f1db33618aa5ba892a3bd5cc0f4b315"
+      },
+      "started_utc": "2026-10-10T03:39:53.802086+00:00",
+      "dump_session_time": "Thu Oct  8 20:01:15.354 2026 (UTC - 6:00)",
+      "bugcheck_code": "0x1E",
+      "bugcheck_arguments_raw": "ffffffff`c0000005 fffff805`35217991 00000000`00000000 00000000`00000000",
+      "process_name": "python.exe",
+      "symbol_name": "Ntfs!NtfsLookupInFileRecord+b1",
+      "image_name": "Ntfs.sys",
+      "image_version": "10.0.26100.8875",
+      "failure_bucket": "AV_Ntfs!NtfsLookupInFileRecord",
+      "bugcheck_p1": "ffffffffc0000005",
+      "bugcheck_p2": "fffff80535217991",
+      "bugcheck_p3": "0",
+      "bugcheck_p4": "0",
+      "stack_functions": [
+        "nt!KeBugCheckEx",
+        "nt!KiFatalExceptionHandler+0x22",
+        "nt!RtlpExecuteHandlerForException+0xf",
+        "nt!RtlDispatchException+0x2d2",
+        "nt!KiDispatchException+0x35f",
+        "nt!KiExceptionDispatch+0x145",
+        "nt!KiPageFault+0x442",
+        "Ntfs!NtfsLookupInFileRecord+0xb1",
+        "Ntfs!NtfsWalkUpTree+0x1f8",
+        "Ntfs!NtfsBuildNormalizedNameWithTxfIsolation+0x9a",
+        "Ntfs!NtfsBuildNormalizedNameWithSystemSpecialCases+0x11e",
+        "Ntfs!NtfsQueryNameInfo+0x507",
+        "Ntfs!NtfsCommonQueryInformation+0x485",
+        "Ntfs!NtfsFsdDispatchSwitch+0x153",
+        "Ntfs!NtfsFsdDispatchWait+0x40",
+        "nt!IopfCallDriver+0x5b",
+        "nt!IofCallDriver+0x13",
+        "FLTMGR!FltpQueryInformationFile+0x153",
+        "FLTMGR!FltpGetFileName+0xca",
+        "FLTMGR!FltpGetNormalizedFileName+0x1d5",
+        "FLTMGR!FltpCreateFileNameInformation+0x248",
+        "FLTMGR!FltpGetFileNameInformation+0x575",
+        "FLTMGR!FltGetFileNameInformation+0x1ee",
+        "luafv!LuafvGenerateFileName+0x4d",
+        "FLTMGR!FltpGetNormalizedFileName+0xaa",
+        "FLTMGR!FltpCreateFileNameInformation+0x248",
+        "FLTMGR!FltpGetFileNameInformation+0x575",
+        "FLTMGR!FltGetFileNameInformation+0x1ee",
+        "bfs!BfsGenerateFileName+0x34",
+        "FLTMGR!FltpGetNormalizedFileName+0xaa",
+        "FLTMGR!FltpCreateFileNameInformation+0x248",
+        "FLTMGR!FltpGetFileNameInformation+0x575",
+        "FLTMGR!FltGetFileNameInformation+0x1ee",
+        "gameflt+0x21fa",
+        "0xffffb28c`f50b7150",
+        "0xffffed0f`be32f3d0",
+        "0x5",
+        "0xffffed0f`b81c0000",
+        "0xffffed0f`b81bffb0",
+        "nt!KxSwitchKernelStackCallout+0x2e",
+        "nt!KiSwitchKernelStackContinue"
+      ],
+      "kernel_pdb_record": "fffff805`a1200000 fffff805`a2650000   nt         (pdb symbols)          c:\\users\\zakalwe\\documents\\claude\\projects\\cëaroi worldbuilding\\chatgpt\\world_model\\evidence\\host_debugger\\symbol_cache\\ntkrnlmp.pdb\\2A6E73CB5CCE9CCDA64E151FAC38D45C1\\ntkrnlmp.pdb",
+      "cpuinfo_raw": "CP  F/M/S Manufacturer  MHz PRCB Signature    MSR 8B Signature Features ArchitectureClass\n 8  6,183,1 GenuineIntel 1997 0000013300000000                   311b3dff 1",
+      "warnings": [
+        "*** WARNING: Unable to verify timestamp for gameflt.sys",
+        "PEB is paged out (Peb.Ldr = 000000fd`34702018).  Type \".hh dbgerr001\" for details",
+        "READ_ADDRESS: fffff805a21c54d8: Unable to get MiVisibleState",
+        "ReadVirtual() failed in GetXStateConfiguration() first read attempt (error == 0.)",
+        "WARNING: Failed to read dump data exension data"
+      ],
+      "wall_seconds": 85.1421,
+      "budgets": {
+        "memory_bytes": 1073741824,
+        "processes": 4,
+        "cpus": 2,
+        "wall_seconds": 600,
+        "cache_bytes": 2147483648,
+        "log_bytes": 8388608,
+        "poll_seconds": 0.25
+      },
+      "accounting": {
+        "active_processes": 0,
+        "total_processes": 1,
+        "reported_peak_job_memory_bytes": 183586816,
+        "sampled_peak_private_bytes": 183283712,
+        "applied_memory_limit_bytes": 1073741824,
+        "applied_limit_flags": 9784,
+        "applied_affinity_mask": 3,
+        "cpu_seconds": 5.09375,
+        "io_read_bytes": 1699473,
+        "io_write_bytes": 110156044
+      },
+      "cache_after_bytes": 110008032,
+      "execution_source_identities": [
+        {
+          "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\host_stability_20261010\\run_dump_analysis_v1.py",
+          "bytes": 7843,
+          "sha256": "3b8c1b62e0494506d8ca28d8259ce07b22a10a3e3dacfe4d51b58fdb1cdcc478"
+        },
+        {
+          "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\windows_job.py",
+          "bytes": 13035,
+          "sha256": "d948f30a257351a5a3b8e8655a134c7539a92f3b10464b43da5bd238bc380292"
+        },
+        {
+          "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\contracts.py",
+          "bytes": 8509,
+          "sha256": "29b46decb3b8da10acd65ea21cd31de152d79f2d6955fad20f17e1557e5bc39e"
+        }
+      ]
+    },
+    {
+      "dump_identity": {
+        "path": "C:\\Windows\\Minidump\\100826-18187-01.dmp",
+        "bytes": 8193069,
+        "sha256": "0cd528a5894b951deaeab2b395843e3d3673b7bf0bc61de6d4a75c8c1f7180b5"
+      },
+      "result_identity": {
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\host_debugger\\private_logs\\batch_v1\\100826-18187-01_v1\\result.json",
+        "bytes": 4417,
+        "sha256": "ce9c137a837ebdc22b4e54ad7416e8083ff5fad197ce150a56d178d5dbfd8464"
+      },
+      "log_identity": {
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\host_debugger\\private_logs\\batch_v1\\100826-18187-01_v1\\analysis.log",
+        "bytes": 139818,
+        "sha256": "388c85c7c71c0b14bc961954e5504548516129defc36832b29b66bef6f0653c8"
+      },
+      "started_utc": "2026-10-10T03:41:40.696521+00:00",
+      "dump_session_time": "Thu Oct  8 21:14:03.757 2026 (UTC - 6:00)",
+      "bugcheck_code": "0x1E",
+      "bugcheck_arguments_raw": "ffffffff`c0000005 fffff806`80687991 00000000`00000000 00000000`00000000",
+      "process_name": "python.exe",
+      "symbol_name": "Ntfs!NtfsLookupInFileRecord+b1",
+      "image_name": "Ntfs.sys",
+      "image_version": "10.0.26100.8875",
+      "failure_bucket": "AV_Ntfs!NtfsLookupInFileRecord",
+      "bugcheck_p1": "ffffffffc0000005",
+      "bugcheck_p2": "fffff80680687991",
+      "bugcheck_p3": "0",
+      "bugcheck_p4": "0",
+      "stack_functions": [
+        "nt!KeBugCheckEx",
+        "nt!KiFatalExceptionHandler+0x22",
+        "nt!RtlpExecuteHandlerForException+0xf",
+        "nt!RtlDispatchException+0x2d2",
+        "nt!KiDispatchException+0x35f",
+        "nt!KiExceptionDispatch+0x145",
+        "nt!KiPageFault+0x442",
+        "Ntfs!NtfsLookupInFileRecord+0xb1",
+        "Ntfs!NtfsWalkUpTree+0x1f8",
+        "Ntfs!NtfsBuildNormalizedNameWithTxfIsolation+0x9a",
+        "Ntfs!NtfsBuildNormalizedNameWithSystemSpecialCases+0x11e",
+        "Ntfs!NtfsQueryNameInfo+0x507",
+        "Ntfs!NtfsCommonQueryInformation+0x485",
+        "Ntfs!NtfsFsdDispatchSwitch+0x153",
+        "Ntfs!NtfsFsdDispatchWait+0x40",
+        "nt!IopfCallDriver+0x5b",
+        "nt!IofCallDriver+0x13",
+        "FLTMGR!FltpQueryInformationFile+0x153",
+        "FLTMGR!FltpGetFileName+0xca",
+        "FLTMGR!FltpGetNormalizedFileName+0x1d5",
+        "FLTMGR!FltpCreateFileNameInformation+0x248",
+        "FLTMGR!FltpGetFileNameInformation+0x575",
+        "FLTMGR!FltGetFileNameInformation+0x1ee",
+        "luafv!LuafvGenerateFileName+0x4d",
+        "FLTMGR!FltpGetNormalizedFileName+0xaa",
+        "FLTMGR!FltpCreateFileNameInformation+0x248",
+        "FLTMGR!FltpGetFileNameInformation+0x575",
+        "FLTMGR!FltGetFileNameInformation+0x1ee",
+        "bfs!BfsGenerateFileName+0x34",
+        "FLTMGR!FltpGetNormalizedFileName+0xaa",
+        "FLTMGR!FltpCreateFileNameInformation+0x248",
+        "FLTMGR!FltpGetFileNameInformation+0x575",
+        "FLTMGR!FltGetFileNameInformation+0x1ee",
+        "gameflt+0x21fa",
+        "0xffffcb8e`966940a0",
+        "0xffff8484`ce9473d0",
+        "0x5",
+        "0xffff8484`cf28b000",
+        "0xffff8484`cf28afb0",
+        "nt!KxSwitchKernelStackCallout+0x2e",
+        "nt!KiSwitchKernelStackContinue"
+      ],
+      "kernel_pdb_record": "fffff806`ec800000 fffff806`edc50000   nt         (pdb symbols)          c:\\users\\zakalwe\\documents\\claude\\projects\\cëaroi worldbuilding\\chatgpt\\world_model\\evidence\\host_debugger\\symbol_cache\\ntkrnlmp.pdb\\2A6E73CB5CCE9CCDA64E151FAC38D45C1\\ntkrnlmp.pdb",
+      "cpuinfo_raw": "CP  F/M/S Manufacturer  MHz PRCB Signature    MSR 8B Signature Features ArchitectureClass\n 8  6,183,1 GenuineIntel 1997 0000013300000000                   311b3dff 1",
+      "warnings": [
+        "*** WARNING: Unable to verify timestamp for gameflt.sys",
+        "PEB is paged out (Peb.Ldr = 000000d6`ddb5e018).  Type \".hh dbgerr001\" for details",
+        "READ_ADDRESS: fffff806ed7c54d8: Unable to get MiVisibleState",
+        "ReadVirtual() failed in GetXStateConfiguration() first read attempt (error == 0.)",
+        "WARNING: Failed to read dump data exension data",
+        "WARNING: TriageDumpDataExtArray.HeaderSize is 0"
+      ],
+      "wall_seconds": 7.1507,
+      "budgets": {
+        "memory_bytes": 1073741824,
+        "processes": 4,
+        "cpus": 2,
+        "wall_seconds": 600,
+        "cache_bytes": 2147483648,
+        "log_bytes": 8388608,
+        "poll_seconds": 0.25
+      },
+      "accounting": {
+        "active_processes": 0,
+        "total_processes": 1,
+        "reported_peak_job_memory_bytes": 176857088,
+        "sampled_peak_private_bytes": 175296512,
+        "applied_memory_limit_bytes": 1073741824,
+        "applied_limit_flags": 9784,
+        "applied_affinity_mask": 3,
+        "cpu_seconds": 2.546875,
+        "io_read_bytes": 1685305,
+        "io_write_bytes": 393770
+      },
+      "cache_after_bytes": 110261984,
+      "execution_source_identities": [
+        {
+          "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\host_stability_20261010\\run_dump_analysis_v1.py",
+          "bytes": 7843,
+          "sha256": "3b8c1b62e0494506d8ca28d8259ce07b22a10a3e3dacfe4d51b58fdb1cdcc478"
+        },
+        {
+          "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\windows_job.py",
+          "bytes": 13035,
+          "sha256": "d948f30a257351a5a3b8e8655a134c7539a92f3b10464b43da5bd238bc380292"
+        },
+        {
+          "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\contracts.py",
+          "bytes": 8509,
+          "sha256": "29b46decb3b8da10acd65ea21cd31de152d79f2d6955fad20f17e1557e5bc39e"
+        }
+      ]
+    },
+    {
+      "dump_identity": {
+        "path": "C:\\Windows\\Minidump\\100826-18515-01.dmp",
+        "bytes": 5089959,
+        "sha256": "c20084e61c5cbfaabd7a94dd3df5df40e17cb62a4728f3b90acd9f4f2d1c0d29"
+      },
+      "result_identity": {
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\host_debugger\\private_logs\\batch_v1\\100826-18515-01_v1\\result.json",
+        "bytes": 4412,
+        "sha256": "6a09b9e4bee9af3f75b632b7ce7a9684ce9e44312f157704bf4bdb7d6c8d6e02"
+      },
+      "log_identity": {
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\host_debugger\\private_logs\\batch_v1\\100826-18515-01_v1\\analysis.log",
+        "bytes": 103384,
+        "sha256": "17a233494856107c1243c6df97aa118a0cc6b76d89d4e2ac4f6c33c8d3dac3ce"
+      },
+      "started_utc": "2026-10-10T03:41:48.048219+00:00",
+      "dump_session_time": "Thu Oct  8 21:24:13.577 2026 (UTC - 6:00)",
+      "bugcheck_code": "0xD1",
+      "bugcheck_arguments_raw": "00000000`00000f00 00000000`00000002 00000000`00000008 00000000`00000f00",
+      "process_name": "python.exe",
+      "symbol_name": "nt!KiPageFault+468",
+      "image_name": "ntkrnlmp.exe",
+      "image_version": "10.0.26100.8894",
+      "failure_bucket": "AV_nt!KiPageFault",
+      "bugcheck_p1": "f00",
+      "bugcheck_p2": "2",
+      "bugcheck_p3": "8",
+      "bugcheck_p4": "f00",
+      "stack_functions": [
+        "nt!KeBugCheckEx",
+        "nt!KiBugCheckDispatch+0x69",
+        "nt!KiPageFault+0x468",
+        "0xf00",
+        "0xffff",
+        "0xffffffff",
+        "0xffffe500`817c0180"
+      ],
+      "kernel_pdb_record": "fffff804`76200000 fffff804`77650000   nt         (pdb symbols)          c:\\users\\zakalwe\\documents\\claude\\projects\\cëaroi worldbuilding\\chatgpt\\world_model\\evidence\\host_debugger\\symbol_cache\\ntkrnlmp.pdb\\2A6E73CB5CCE9CCDA64E151FAC38D45C1\\ntkrnlmp.pdb",
+      "cpuinfo_raw": "CP  F/M/S Manufacturer  MHz PRCB Signature    MSR 8B Signature Features ArchitectureClass\n 8  6,183,1 GenuineIntel 1997 0000013300000000                   311b3dff 1",
+      "warnings": [
+        "PEB is paged out (Peb.Ldr = 000000ac`82eaa018).  Type \".hh dbgerr001\" for details",
+        "READ_ADDRESS: fffff804771c54d8: Unable to get MiVisibleState",
+        "ReadVirtual() failed in GetXStateConfiguration() first read attempt (error == 0.)",
+        "WARNING: Failed to read dump data exension data",
+        "WARNING: TriageDumpDataExtArray.HeaderSize is 0"
+      ],
+      "wall_seconds": 6.5609,
+      "budgets": {
+        "memory_bytes": 1073741824,
+        "processes": 4,
+        "cpus": 2,
+        "wall_seconds": 600,
+        "cache_bytes": 2147483648,
+        "log_bytes": 8388608,
+        "poll_seconds": 0.25
+      },
+      "accounting": {
+        "active_processes": 0,
+        "total_processes": 1,
+        "reported_peak_job_memory_bytes": 162902016,
+        "sampled_peak_private_bytes": 157425664,
+        "applied_memory_limit_bytes": 1073741824,
+        "applied_limit_flags": 9784,
+        "applied_affinity_mask": 3,
+        "cpu_seconds": 2.0,
+        "io_read_bytes": 1648729,
+        "io_write_bytes": 103384
+      },
+      "cache_after_bytes": 110261984,
+      "execution_source_identities": [
+        {
+          "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\host_stability_20261010\\run_dump_analysis_v1.py",
+          "bytes": 7843,
+          "sha256": "3b8c1b62e0494506d8ca28d8259ce07b22a10a3e3dacfe4d51b58fdb1cdcc478"
+        },
+        {
+          "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\windows_job.py",
+          "bytes": 13035,
+          "sha256": "d948f30a257351a5a3b8e8655a134c7539a92f3b10464b43da5bd238bc380292"
+        },
+        {
+          "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\contracts.py",
+          "bytes": 8509,
+          "sha256": "29b46decb3b8da10acd65ea21cd31de152d79f2d6955fad20f17e1557e5bc39e"
+        }
+      ]
+    },
+    {
+      "dump_identity": {
+        "path": "C:\\Windows\\Minidump\\100826-16671-01.dmp",
+        "bytes": 9466037,
+        "sha256": "4f403aed8ef2f319311e851face76fdd1d1a87415d630435fa03b26bde858196"
+      },
+      "result_identity": {
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\host_debugger\\private_logs\\batch_v1\\100826-16671-01_v1\\result.json",
+        "bytes": 4415,
+        "sha256": "3112422a5d09100aaef8f996ba7b0c58d05aa4d1999f7de85d28fd0ed6c1e867"
+      },
+      "log_identity": {
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\host_debugger\\private_logs\\batch_v1\\100826-16671-01_v1\\analysis.log",
+        "bytes": 140068,
+        "sha256": "871bb77efb704259ce634157de3ae6a92c31c8e1f733ca456c55e5046f615fcf"
+      },
+      "started_utc": "2026-10-10T03:41:54.817808+00:00",
+      "dump_session_time": "Thu Oct  8 23:26:22.887 2026 (UTC - 6:00)",
+      "bugcheck_code": "0x1E",
+      "bugcheck_arguments_raw": "ffffffff`c0000005 fffff803`6456771c 00000000`00000000 00000000`00000014",
+      "process_name": "python.exe",
+      "symbol_name": "Ntfs!NtfsWalkUpTree+20c",
+      "image_name": "Ntfs.sys",
+      "image_version": "10.0.26100.8875",
+      "failure_bucket": "AV_Ntfs!NtfsWalkUpTree",
+      "bugcheck_p1": "ffffffffc0000005",
+      "bugcheck_p2": "fffff8036456771c",
+      "bugcheck_p3": "0",
+      "bugcheck_p4": "14",
+      "stack_functions": [
+        "nt!KeBugCheckEx",
+        "nt!KiFatalExceptionHandler+0x22",
+        "nt!RtlpExecuteHandlerForException+0xf",
+        "nt!RtlDispatchException+0x2d2",
+        "nt!KiDispatchException+0x35f",
+        "nt!KiExceptionDispatch+0x145",
+        "nt!KiPageFault+0x442",
+        "Ntfs!NtfsWalkUpTree+0x20c",
+        "Ntfs!NtfsBuildNormalizedNameWithTxfIsolation+0x9a",
+        "Ntfs!NtfsBuildNormalizedNameWithSystemSpecialCases+0x11e",
+        "Ntfs!NtfsQueryNameInfo+0x507",
+        "Ntfs!NtfsCommonQueryInformation+0x485",
+        "Ntfs!NtfsFsdDispatchSwitch+0x153",
+        "Ntfs!NtfsFsdDispatchWait+0x40",
+        "nt!IopfCallDriver+0x5b",
+        "nt!IofCallDriver+0x13",
+        "FLTMGR!FltpQueryInformationFile+0x153",
+        "FLTMGR!FltpGetFileName+0xca",
+        "FLTMGR!FltpGetNormalizedFileName+0x1d5",
+        "FLTMGR!FltpCreateFileNameInformation+0x248",
+        "FLTMGR!FltpGetFileNameInformation+0x575",
+        "FLTMGR!FltGetFileNameInformation+0x1ee",
+        "luafv!LuafvGenerateFileName+0x4d",
+        "FLTMGR!FltpGetNormalizedFileName+0xaa",
+        "FLTMGR!FltpCreateFileNameInformation+0x248",
+        "FLTMGR!FltpGetFileNameInformation+0x575",
+        "FLTMGR!FltGetFileNameInformation+0x1ee",
+        "bfs!BfsGenerateFileName+0x34",
+        "FLTMGR!FltpGetNormalizedFileName+0xaa",
+        "FLTMGR!FltpCreateFileNameInformation+0x248",
+        "FLTMGR!FltpGetFileNameInformation+0x575",
+        "FLTMGR!FltGetFileNameInformation+0x1ee",
+        "gameflt+0x21fa",
+        "0xffffa888`1cb8a970",
+        "0xffffde88`3321f3d0",
+        "0x5",
+        "0xffffde88`32f40000",
+        "0xffffde88`32f3ffb0",
+        "nt!KxSwitchKernelStackCallout+0x2e",
+        "nt!KiSwitchKernelStackContinue"
+      ],
+      "kernel_pdb_record": "fffff803`d0600000 fffff803`d1a50000   nt         (pdb symbols)          c:\\users\\zakalwe\\documents\\claude\\projects\\cëaroi worldbuilding\\chatgpt\\world_model\\evidence\\host_debugger\\symbol_cache\\ntkrnlmp.pdb\\2A6E73CB5CCE9CCDA64E151FAC38D45C1\\ntkrnlmp.pdb",
+      "cpuinfo_raw": "CP  F/M/S Manufacturer  MHz PRCB Signature    MSR 8B Signature Features ArchitectureClass\n 8  6,183,1 GenuineIntel 1997 0000013300000000                   311b3dff 1",
+      "warnings": [
+        "*** WARNING: Unable to verify timestamp for gameflt.sys",
+        "PEB is paged out (Peb.Ldr = 0000009e`5bc3c018).  Type \".hh dbgerr001\" for details",
+        "READ_ADDRESS: fffff803d15c54d8: Unable to get MiVisibleState",
+        "ReadVirtual() failed in GetXStateConfiguration() first read attempt (error == 0.)",
+        "Unable to read trap frame at ffffce0f`393b6400",
+        "WARNING: Failed to read dump data exension data",
+        "WARNING: TriageDumpDataExtArray.HeaderSize is 0"
+      ],
+      "wall_seconds": 6.5996,
+      "budgets": {
+        "memory_bytes": 1073741824,
+        "processes": 4,
+        "cpus": 2,
+        "wall_seconds": 600,
+        "cache_bytes": 2147483648,
+        "log_bytes": 8388608,
+        "poll_seconds": 0.25
+      },
+      "accounting": {
+        "active_processes": 0,
+        "total_processes": 1,
+        "reported_peak_job_memory_bytes": 176783360,
+        "sampled_peak_private_bytes": 171212800,
+        "applied_memory_limit_bytes": 1073741824,
+        "applied_limit_flags": 9784,
+        "applied_affinity_mask": 3,
+        "cpu_seconds": 2.4375,
+        "io_read_bytes": 1680933,
+        "io_write_bytes": 140068
+      },
+      "cache_after_bytes": 110261984,
+      "execution_source_identities": [
+        {
+          "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\host_stability_20261010\\run_dump_analysis_v1.py",
+          "bytes": 7843,
+          "sha256": "3b8c1b62e0494506d8ca28d8259ce07b22a10a3e3dacfe4d51b58fdb1cdcc478"
+        },
+        {
+          "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\windows_job.py",
+          "bytes": 13035,
+          "sha256": "d948f30a257351a5a3b8e8655a134c7539a92f3b10464b43da5bd238bc380292"
+        },
+        {
+          "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\contracts.py",
+          "bytes": 8509,
+          "sha256": "29b46decb3b8da10acd65ea21cd31de152d79f2d6955fad20f17e1557e5bc39e"
+        }
+      ]
+    },
+    {
+      "dump_identity": {
+        "path": "C:\\Windows\\Minidump\\100926-16937-01.dmp",
+        "bytes": 13368541,
+        "sha256": "14e578e3eaeec0bdfcd61b780beb587d3c62409be5aadfbd9a5583cc40aa3425"
+      },
+      "result_identity": {
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\host_debugger\\private_logs\\batch_v1\\100926-16937-01_v1\\result.json",
+        "bytes": 4420,
+        "sha256": "3df0d93981da9bae28b7e07d2567741df49376823cde58102bdb42bd92f6cfd1"
+      },
+      "log_identity": {
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\host_debugger\\private_logs\\batch_v1\\100926-16937-01_v1\\analysis.log",
+        "bytes": 105694,
+        "sha256": "ebd2c5a878ab5b6bf7f202b67a9b8afe9c34323a9befc9ea762183029a16d59e"
+      },
+      "started_utc": "2026-10-10T03:42:01.633105+00:00",
+      "dump_session_time": "Fri Oct  9 08:44:18.930 2026 (UTC - 6:00)",
+      "bugcheck_code": "0xA",
+      "bugcheck_arguments_raw": "00000000`20063a39 00000000`00000002 00000000`00000000 fffff800`a32a332f",
+      "process_name": "python.exe",
+      "symbol_name": "nt!KiDispatchInterrupt+7f",
+      "image_name": "ntkrnlmp.exe",
+      "image_version": "10.0.26100.8894",
+      "failure_bucket": "AV_nt!KiDispatchInterrupt",
+      "bugcheck_p1": "20063a39",
+      "bugcheck_p2": "2",
+      "bugcheck_p3": "0",
+      "bugcheck_p4": "fffff800a32a332f",
+      "stack_functions": [
+        "nt!KeBugCheckEx",
+        "nt!KiBugCheckDispatch+0x69",
+        "nt!KiPageFault+0x468",
+        "nt!KiDispatchInterrupt+0x7f",
+        "nt!KiDpcInterruptBypass+0x1b",
+        "nt!KiInterruptDispatchNoLockNoEtw+0x64",
+        "0x00007ffd`7bdc6033"
+      ],
+      "kernel_pdb_record": "fffff800`a3000000 fffff800`a4450000   nt         (pdb symbols)          c:\\users\\zakalwe\\documents\\claude\\projects\\cëaroi worldbuilding\\chatgpt\\world_model\\evidence\\host_debugger\\symbol_cache\\ntkrnlmp.pdb\\2A6E73CB5CCE9CCDA64E151FAC38D45C1\\ntkrnlmp.pdb",
+      "cpuinfo_raw": "CP  F/M/S Manufacturer  MHz PRCB Signature    MSR 8B Signature Features ArchitectureClass\n 8  6,183,1 GenuineIntel 1997 0000013300000000                   311b3dff 1",
+      "warnings": [
+        "PEB is paged out (Peb.Ldr = 000000fd`b3238018).  Type \".hh dbgerr001\" for details",
+        "READ_ADDRESS: fffff800a3fc54d8: Unable to get MiVisibleState",
+        "ReadVirtual() failed in GetXStateConfiguration() first read attempt (error == 0.)",
+        "WARNING: Failed to read dump data exension data",
+        "WARNING: TriageDumpDataExtArray.HeaderSize is 0"
+      ],
+      "wall_seconds": 11.7264,
+      "budgets": {
+        "memory_bytes": 1073741824,
+        "processes": 4,
+        "cpus": 2,
+        "wall_seconds": 600,
+        "cache_bytes": 2147483648,
+        "log_bytes": 8388608,
+        "poll_seconds": 0.25
+      },
+      "accounting": {
+        "active_processes": 0,
+        "total_processes": 1,
+        "reported_peak_job_memory_bytes": 162439168,
+        "sampled_peak_private_bytes": 161652736,
+        "applied_memory_limit_bytes": 1073741824,
+        "applied_limit_flags": 9784,
+        "applied_affinity_mask": 3,
+        "cpu_seconds": 1.953125,
+        "io_read_bytes": 1643868,
+        "io_write_bytes": 195806
+      },
+      "cache_after_bytes": 110352096,
+      "execution_source_identities": [
+        {
+          "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\host_stability_20261010\\run_dump_analysis_v1.py",
+          "bytes": 7843,
+          "sha256": "3b8c1b62e0494506d8ca28d8259ce07b22a10a3e3dacfe4d51b58fdb1cdcc478"
+        },
+        {
+          "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\windows_job.py",
+          "bytes": 13035,
+          "sha256": "d948f30a257351a5a3b8e8655a134c7539a92f3b10464b43da5bd238bc380292"
+        },
+        {
+          "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\contracts.py",
+          "bytes": 8509,
+          "sha256": "29b46decb3b8da10acd65ea21cd31de152d79f2d6955fad20f17e1557e5bc39e"
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "analysis_wall_seconds": 117.1797,
+    "cache_bytes": 110352096,
+    "max_sampled_private_bytes": 183283712,
+    "max_reported_peak_job_memory_bytes": 183586816
+  },
+  "scope": "Verified saved job/log evidence and extracted stacks; not root-cause or host-health certification. Original dumps remain local and unchanged per elevated before/after hashes."
+}

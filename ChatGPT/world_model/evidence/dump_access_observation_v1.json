@@ -1,0 +1,25 @@
+{
+  "schema": "dump-access-observation-v1",
+  "timestamp_utc": "2026-10-10T03:39:21.1150683Z",
+  "authorized_scope": "Install and analyze locally: five existing dumps, no dump uploads/reboot, 2 GiB Microsoft-symbol cache",
+  "installation_status": "INSTALLED_VERIFIED",
+  "analysis_status": "NOT_STARTED",
+  "observations": [
+    {
+      "action": "Read first dump as current user",
+      "outcome": "PermissionError: [WinError 5] Access is denied",
+      "path": "C:/Windows/Minidump/100826-12312-01.dmp"
+    },
+    {
+      "action": "Windows elevation via Start-Process -Verb RunAs -WindowStyle Hidden",
+      "outcome": "The operation was canceled by the user",
+      "launcher_pid": null
+    }
+  ],
+  "permission_changes_performed": false,
+  "settings_changes_performed": false,
+  "dump_bytes_copied": false,
+  "uploads_performed": false,
+  "debugger_executed_on_dumps": false,
+  "limits": "Directory filenames/sizes readable, protected file data not readable unelevated; await Windows prompt response before retry"
+}
