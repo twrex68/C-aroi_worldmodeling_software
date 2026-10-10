@@ -1,5 +1,7 @@
 # Implementation handoff: finite cell areas
 
+Later author-directed continuation: the [Carrand pilot handoff](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/HANDOFF_CARRAND_PILOT.md>) supersedes this historical milestone's next-work queue. The [consulting assessment](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/model_update_review_20261009/CONSULTING_REVIEW_2026-10-10.md>) closes the Kethara land-specific caveat for ten exact v17b masks and redirects the production area path to the fast formula. Measurements and failures below remain the original record.
+
 Recorded 10 October 2026. This is the current continuation handoff, superseding the next-work queue in [HANDOFF_LAKE_ACCOUNTING.md](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/HANDOFF_LAKE_ACCOUNTING.md>). That record retains the lake milestone's measurements and limitations. The author authorized bounded continuation around unresolved host instability. Existing terrain, controls, arrays, registrations and rulings remain unchanged; no terrain/climate/lake product was adopted.
 
 ## Delivered

@@ -1,6 +1,6 @@
 # Registration and small numerical operators
 
-The [current implementation handoff](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/HANDOFF_FINITE_CELL_AREAS.md>) records current measured evidence and remaining integration work. This guide retains the earlier registration/discharge milestone's interfaces. Reusable modules contain no Cëaroi paths, planet constants, phase counts or shape constants. Cëaroi-only selection is confined to its profile builder and regression adapter.
+The [current implementation handoff](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/HANDOFF_CARRAND_PILOT.md>) records current measured evidence and remaining integration work. This guide retains the earlier registration/discharge milestone's interfaces. Reusable modules contain no Cëaroi paths, planet constants, phase counts or shape constants. Cëaroi-only selection is confined to its profile builder and regression adapter.
 
 ## Continuous native registration
 

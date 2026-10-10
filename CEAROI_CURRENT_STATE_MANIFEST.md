@@ -1,5 +1,7 @@
 # Cëaroi current-state manifest — v0
 
+**2026-10-10 maintainer continuation:** [October 10 author decisions](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/AUTHOR_DECISIONS_2026-10-10_WORLD_MODEL.md>) records the accepted consultation and Carrand pilot selection; [Carrand pilot handoff](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/HANDOFF_CARRAND_PILOT.md>) is the current implementation queue. Existing historical rows/older “current” wording below retain their dated meaning. F80/F81 remain terrain candidates; this review adopts no new terrain/climate output. The Kethara land caveat is closed only for the scanned masks, and bounded no-automatic-retry operation remains in force.
+
 **Created 2026-09-19 (S6, Phase 0.5).** This file is the **only current-build pointer**
 (R14-5: integrator-maintained). Statuses: `approved` (author), `validated` (measured, no author
 sign-off), `candidate` (produced, unvalidated), `candidate-defective` (produced, known P1

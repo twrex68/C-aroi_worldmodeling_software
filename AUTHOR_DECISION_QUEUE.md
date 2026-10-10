@@ -1,5 +1,7 @@
 # Author decision queue
 
+**2026-10-10 continuation decisions recorded:** [October 10 author decisions](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/AUTHOR_DECISIONS_2026-10-10_WORLD_MODEL.md>): A1–A5/A7 accepted, A6 closed, A8 understood; Carrand selected as first pilot; clearly labelled illustrative bed with uncertainty permitted. These resolve the consulting pilot/label questions without assigning a historical ADQ/R number. The [consulting assessment](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/model_update_review_20261009/CONSULTING_REVIEW_2026-10-10.md>) distinguishes technical qualifications from accepted direction. Existing historical items below retain their own ruling status; no terrain sign-off or fall-station/depth numbers were approved here.
+
 **Live file, integrator-maintained (R14-5).** Workers append items in the master-prompt §2
 ask-format; answered items move to the Resolved log with the ruling that recorded them.
 Delivery is batched at phase boundaries with review plates.
