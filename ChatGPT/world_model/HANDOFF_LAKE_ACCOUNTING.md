@@ -1,6 +1,6 @@
 # Implementation handoff: lake accounting
 
-Recorded 10 October 2026. This is the current continuation handoff, superseding the next-work queue in [HANDOFF_HYDROLOGY_PAYLOAD.md](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/HANDOFF_HYDROLOGY_PAYLOAD.md>). That handoff retains the exact historical Kal Ushar checks and their limitations. The author authorized bounded continuation around unresolved host instability. All original models, controls, arrays and rulings remain unchanged; no terrain/climate/lake generation was adopted.
+Recorded 10 October 2026. This is the historical lake milestone handoff. The later [current implementation handoff](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/HANDOFF_FINITE_CELL_AREAS.md>) supersedes its next-work queue. At recording, this handoff superseded the next-work queue in [HANDOFF_HYDROLOGY_PAYLOAD.md](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/HANDOFF_HYDROLOGY_PAYLOAD.md>). That handoff retains the exact historical Kal Ushar checks and their limitations. The author authorized bounded continuation around unresolved host instability. All original models, controls, arrays and rulings remain unchanged; no terrain/climate/lake generation was adopted.
 
 ## Delivered
 

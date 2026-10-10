@@ -1,6 +1,6 @@
 # Registration and small numerical operators
 
-The [current handoff](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/HANDOFF_NUMERICAL_RECOVERY.md>) records measured evidence and remaining integration work. Reusable modules contain no Cëaroi paths, planet constants, phase counts or shape constants. Cëaroi-only selection is confined to its profile builder and regression adapter.
+The [current implementation handoff](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/HANDOFF_FINITE_CELL_AREAS.md>) records current measured evidence and remaining integration work. This guide retains the earlier registration/discharge milestone's interfaces. Reusable modules contain no Cëaroi paths, planet constants, phase counts or shape constants. Cëaroi-only selection is confined to its profile builder and regression adapter.
 
 ## Continuous native registration
 
@@ -18,7 +18,7 @@ The Cëaroi profile builder resolves the exact registration IDs in the corrected
 
 The support radius is an implementation limit below the antipodal singularity, not an authored land/rim boundary. This is spherical fitted AEQD geometry, distinct from the generic east/north `SphericalAEQD` convention in [the earlier guide](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/GEOMETRY_AND_FIELDS.md>). Projection scope is documented by [PROJ](https://proj.org/en/stable/operations/projections/aeqd.html).
 
-`local_metric` returns infinitesimal row/column step lengths and local area. Radial scale is `R*pi/(180*ppd)`; tangential/radial ratio is `sin(c)/c`. Both step lengths tend to the radial scale at the pole. The inherited implementation's radial-vector normalization gave both as zero there; the maintained adapter corrects that limiting case. Local area is **not an integrated finite-cell area**. Do not use it as exact area in water-budget or basin-size gates. This module performs no ellipsoidal, datum or polar terrain reduction operation.
+`local_metric` returns infinitesimal row/column step lengths and local area. Radial scale is `R*pi/(180*ppd)`; tangential/radial ratio is `sin(c)/c`. Both step lengths tend to the radial scale at the pole. The inherited implementation's radial-vector normalization gave both as zero there; the maintained adapter corrects that limiting case. Local area is **not an integrated finite-cell area**. The later [finite-area guide](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/FINITE_CELL_AREAS.md>) documents a separate operator for complete footprints and an explicit degree-frame adapter for individually supported cells on padded native canvases. Do not use it as exact area in water-budget or basin-size gates. This module performs no ellipsoidal, datum or polar terrain reduction operation.
 
 ## Bounded primitive payload access
 

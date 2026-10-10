@@ -2,7 +2,7 @@
 
 These implementations are reusable, standard-library code. Cëaroi names, paths, 16 phases and a 620-Earth-day year belong to the separate legacy trace adapter. No inherited terrain/climate kernel has yet been switched to these interfaces.
 
-Continuation: [registration and numerical operators](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/REGISTRATION_AND_NUMERICS.md>) now adds the explicit native chain, fitted polar adapter, small primitive payload reader and discharge-volume integral. Statements below about those adapters being future work describe this guide's earlier milestone; the current handoff controls implementation status.
+Continuation: [registration and numerical operators](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/REGISTRATION_AND_NUMERICS.md>) adds the explicit native chain, fitted polar adapter, small primitive payload reader and discharge-volume integral. The [finite-area guide](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/FINITE_CELL_AREAS.md>) now adds rotated/fitted-polar footprint integration with numerical bounds. Statements below about those adapters being future work describe this guide's earlier milestone; the [current implementation handoff](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/HANDOFF_FINITE_CELL_AREAS.md>) controls implementation status. The original geometry methods retain their documented narrower scope.
 
 ## Seasonal and field interfaces
 

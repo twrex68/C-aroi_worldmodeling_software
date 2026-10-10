@@ -25,7 +25,7 @@ from world_model.windows_job import ExclusiveRunLock, WindowsJob
 MODULES = ("test_contracts", "test_provenance", "test_completion", "test_checkpoint", "test_fields", "test_geometry",
            "test_registration", "test_payload", "test_discharge", "test_legacy_registration",
            "test_stream_payload", "test_routing_validation", "test_water_budget", "test_hydrology_audit", "test_receiver_cycles",
-           "test_lake_area", "test_lake_storage")
+           "test_lake_area", "test_lake_storage", "test_cell_area")
 
 
 def identities():
