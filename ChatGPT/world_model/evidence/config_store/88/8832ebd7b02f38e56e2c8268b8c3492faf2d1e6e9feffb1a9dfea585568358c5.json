@@ -1,0 +1,48 @@
+{
+  "schema": "historical-hydrology-audit-v1",
+  "_meta": "Read-only R74 historical pass-1 evidence; native v8 hydrology on older geography. Three fixed 64x64 windows centered on the first three saved sea mouths. No physical/visual adoption.",
+  "world_id": "cearoi",
+  "shape": [5462, 8192],
+  "river_count": 579697,
+  "archive": {"root":"data","path":"l8_routing_20260923_v8_r1_kal_ushar/kal_ushar_l8.npz","bytes":333945391,"sha256":"7b2c8824c27ad056f30312114ac60a261d70f52fac990891981c0fdaac4ebd03"},
+  "partition": {"root":"project","path":"v3_new_world/modeling/intermediates/rf1/partition_20260920_v3/kal_ushar_partition.npz","bytes":595471,"sha256":"169ce57c487dbb76414f840fe1a30a78172d72873db20c8d6d74ac6ffbd91358"},
+  "legacy_report": {"root":"data","path":"l8_routing_20260923_v8_r1_kal_ushar/kal_ushar_l8_report.json","bytes":9610,"sha256":"68e466f88cd79f37f6f74fbdf2e11d4995be215746f21c1b79a12818110492d8"},
+  "world": {"root":"project","path":"ChatGPT/world_model/profiles/cearoi_v1.json","bytes":1300,"sha256":"e1c2d97eab83dc6381d937c1d769e9d7ed4547d4ec0c2183629c718ee1a843a4"},
+  "phase": {
+    "schema":"seasonal-axis-v1", "_meta":"R51-2/R53 historical 16 equal orbital-time phases; R74 native routing conversion",
+    "axis_id":"historical-cearoi-16","world_id":"cearoi","period_s":53568000.0,
+    "edges_s":[0.0,3348000.0,6696000.0,10044000.0,13392000.0,16740000.0,20088000.0,23436000.0,26784000.0,30132000.0,33480000.0,36828000.0,40176000.0,43524000.0,46872000.0,50220000.0,53568000.0],
+    "origin":"perihelion","authority":"R51-2; preserved v8 producer and hydro-v2 kernel"
+  },
+  "members": {
+    "river_idx":{"member":"river_idx","shape":[579697],"dtype":"<i8","fortran_order":false,"payload_bytes":4637576},
+    "river_Q_phase_m3s":{"member":"river_Q_phase_m3s","shape":[579697,16],"dtype":"<f4","fortran_order":false,"payload_bytes":37100608},
+    "Q_ann_m3s":{"member":"Q_ann_m3s","shape":[5462,8192],"dtype":"<f4","fortran_order":false,"payload_bytes":178978816},
+    "rcv":{"member":"rcv","shape":[44744704],"dtype":"<i8","fortran_order":false,"payload_bytes":357957632},
+    "terminal_lake":{"member":"terminal_lake","shape":[5462,8192],"dtype":"|b1","fortran_order":false,"payload_bytes":44744704},
+    "valley_lake":{"member":"valley_lake","shape":[5462,8192],"dtype":"|b1","fortran_order":false,"payload_bytes":44744704}
+  },
+  "partition_members": {
+    "land_final":{"member":"land_final","shape":[5462,8192],"dtype":"|b1","fortran_order":false,"payload_bytes":44744704},
+    "lake_id":{"member":"lake_id","shape":[5462,8192],"dtype":"<i2","fortran_order":false,"payload_bytes":89489408}
+  },
+  "windows": [
+    {"id":"reported-mouth-1","center_yx":[1589,3079],"shape":[64,64]},
+    {"id":"reported-mouth-2","center_yx":[2093,4654],"shape":[64,64]},
+    {"id":"reported-mouth-3","center_yx":[2538,4831],"shape":[64,64]}
+  ],
+  "budgets": {
+    "max_archive_payload_bytes":3221225472,
+    "max_member_scan_bytes":402653184,
+    "max_total_scan_bytes":1073741824,
+    "chunk_values":8192,
+    "max_chunk_bytes":65536,
+    "max_domain_bytes":67108864,
+    "max_bitmap_bytes":6291456,
+    "max_index_bytes":5242880,
+    "max_selected_cells":12288
+  },
+  "river_threshold_m3s":5.0,
+  "mean_relative_tolerance":0.0000002384185791015625,
+  "sentinels":{"outside_sentinel":-3,"sea_sentinel":-1,"terminal_sentinel":-2}
+}

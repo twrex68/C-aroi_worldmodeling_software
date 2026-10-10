@@ -1,6 +1,6 @@
 # Implementation handoff: registration and numerical recovery
 
-Recorded 10 October 2026. This is the current continuation handoff, superseding the work queue in `HANDOFF_PORTABLE_FIELDS.md`. The author authorized bounded continuation despite host instability. No inherited producer, model array, control, terrain adoption or climate freeze was changed.
+Recorded 10 October 2026. The later [hydrology payload handoff](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/HANDOFF_HYDROLOGY_PAYLOAD.md>) supersedes this continuation queue; the registration/recovery evidence below remains historical. This milestone superseded the work queue in `HANDOFF_PORTABLE_FIELDS.md`. The author authorized bounded continuation despite host instability. No inherited producer, model array, control, terrain adoption or climate freeze was changed.
 
 ## Delivered and checked
 
