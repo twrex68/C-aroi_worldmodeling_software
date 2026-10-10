@@ -1,6 +1,6 @@
 # Implementation handoff: historical hydrology payloads
 
-Recorded 10 October 2026. This is the current continuation handoff, superseding the queue in `HANDOFF_NUMERICAL_RECOVERY.md`. The author authorized bounded continuation despite host instability. The original models, controls, arrays and authority records remain unchanged. No new terrain or climate release was adopted.
+Recorded 10 October 2026. This historical milestone superseded the queue in `HANDOFF_NUMERICAL_RECOVERY.md`; its next-work queue is now superseded by [HANDOFF_LAKE_ACCOUNTING.md](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/HANDOFF_LAKE_ACCOUNTING.md>). The author authorized bounded continuation despite host instability. The original models, controls, arrays and authority records remain unchanged. No new terrain or climate release was adopted.
 
 ## Delivered
 

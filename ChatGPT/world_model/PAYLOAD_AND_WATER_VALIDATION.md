@@ -1,6 +1,6 @@
 # Streaming hydrology validation
 
-Recorded 10 October 2026. The [current handoff](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/HANDOFF_HYDROLOGY_PAYLOAD.md>) records measured evidence and the remaining integration work. These interfaces inspect preserved outputs. They generate no terrain, rainfall or river network and grant no author acceptance.
+Recorded 10 October 2026. The [historical payload handoff](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/HANDOFF_HYDROLOGY_PAYLOAD.md>) records measured archive evidence; the [current lake-accounting handoff](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/HANDOFF_LAKE_ACCOUNTING.md>) holds the continuation queue and independently tested small operators. These reader interfaces inspect preserved outputs. They generate no terrain, rainfall or river network and grant no author acceptance.
 
 ## Reader and resource boundaries
 
