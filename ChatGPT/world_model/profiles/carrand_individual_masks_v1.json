@@ -1,0 +1,39 @@
+{
+  "schema": "carrand-individual-mask-proposal-v1",
+  "authority": "Author in this chat, 2026-10-10: Carrand, Wuran and Osul must have separate masks and individual elevations/features within a connected system with Saral. R15-2/R16-3/R17-3 identify the three lakes.",
+  "status": "Candidate semantic boundaries for visual review, not terrain adoption or hydraulic classification",
+  "policy": "ChatGPT/world_model/profiles/bounded_host_policy_v1.json",
+  "geometry_profile": "ChatGPT/world_model/profiles/carrand_inventory_v3.json",
+  "crop_bbox_y0_y1_x0_x1": [1120, 3424, 2100, 4860],
+  "inputs": {
+    "crop": "ChatGPT/world_model/evidence/carrand_detail_v1.work/native_crop.npz",
+    "crop_receipt": "ChatGPT/world_model/evidence/carrand_detail_v1.json",
+    "spatial": "ChatGPT/world_model/evidence/carrand_spatial_v1.json",
+    "control": "ChatGPT/world_model/evidence/carrand_control_v2.json",
+    "bindings": "ChatGPT/world_model/evidence/jobs/legacy_bindings_v2/artifacts/bindings.json",
+    "pass1": "F:/Cearoi_archive/rf1_cold/l8_routing_20260923_v15_r7_lp/lp_l8_report.json",
+    "pass2": "v3_new_world/modeling/intermediates/rf1/l8_routing_20260924_v16_p2d_lp/lp_l8_report.json",
+    "raise_mask": "Review/overlays and ai output/S13_compositions/r138_raise_mask_native.npy",
+    "r15": "AUTHOR_RULINGS_2026-09-19_R15.md",
+    "r17": "AUTHOR_RULINGS_2026-09-19_R17.md",
+    "r12": "AUTHOR_RULINGS_2026-09-18_R12.md",
+    "r139": "AUTHOR_RULINGS_2026-10-06_R139.md",
+    "hydro_source": "v3_new_world/modeling/scripts/c1_l8_route_sheet_v16.py"
+  },
+  "lakes": [
+    {"code": 1, "id": "cearoi.lake.carrand", "name": "Carrand Sea", "seed_yx": [2636,3896], "gazetteer_id": "LP-CARRAND-A"},
+    {"code": 2, "id": "cearoi.lake.wuran", "name": "Wuran Lake", "seed_yx": [1596,3724], "gazetteer_id": "LP-CARRAND-B"},
+    {"code": 3, "id": "cearoi.lake.osul", "name": "Osul Lake", "seed_yx": [1404,4060], "gazetteer_id": "LP-CARRAND-C"},
+    {"code": 4, "id": "cearoi.lake.saral", "name": "Lake Saral", "seed_yx": [2428,2372], "gazetteer_id": "LP-LAKE-03"}
+  ],
+  "proposed_mouth_cuts": [
+    {"lake": "cearoi.lake.carrand", "axis": "row", "at": 2090, "span": [4280,4490]},
+    {"lake": "cearoi.lake.wuran", "axis": "column", "at": 4030, "span": [1670,1860]},
+    {"lake": "cearoi.lake.osul", "axis": "row", "at": 1610, "span": [4100,4290]}
+  ],
+  "cut_semantics": "One-cell bookkeeping cross-sections at visually identified mouths; cut cells remain WATER owned by the connector network. No land barriers, sills, elevations or physical structures are created.",
+  "connector_seed_yx": [1680,4320],
+  "saral_reach_seed_yx": [2245,2800],
+  "boundary_sensitivity_shift_cells": 10,
+  "classes": {"0":"outside pilot water", "1":"Carrand", "2":"Wuran", "3":"Osul", "4":"Saral", "5":"inter-lake/outlet connecting-water network; feature types unresolved", "6":"Saral-Carrand mapped reach", "7":"unresolved water fragment"}
+}

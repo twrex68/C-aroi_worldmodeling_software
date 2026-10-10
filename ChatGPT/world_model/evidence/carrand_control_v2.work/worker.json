@@ -1,0 +1,1343 @@
+{
+  "schema": "carrand-inventory-worker-v1",
+  "mode": "control",
+  "passed": true,
+  "solve_ready": false,
+  "identities": {
+    "registration": {
+      "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\c1\\refit_drymatched_20260918\\lp\\candidate_transform.json",
+      "identity": {
+        "sha256": "c1a587a302b455bed745782a77c9c60e351343d1ccc171893a08de6f600ecf7d",
+        "bytes": 378
+      }
+    },
+    "control": {
+      "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\Review\\overlays and ai output\\S13_compositions\\control_LPF-b1_full.json",
+      "identity": {
+        "sha256": "6bcdb052972b936a12403a0f3b3a2dacb491945c5eab5b37a11b45eba255794c",
+        "bytes": 266625647
+      }
+    }
+  },
+  "result": {
+    "selfcheck": {
+      "chunk_boundary_cases": 4,
+      "malformed_refusals": 6
+    },
+    "control": {
+      "feature_count": 118580,
+      "tiers": {
+        "authored_stroke": 23183,
+        "generated_secondary": 21019,
+        "generated_tertiary": 74378
+      },
+      "metadata": {
+        "schema": "cearoi_s13_fjord_control_v2_RET_R135",
+        "layout_id": "LP-b1",
+        "window": {
+          "y0": 83,
+          "x0": 72,
+          "h": 3186,
+          "w": 8007
+        },
+        "baseline_generation_for_control_attrs": "drainage_integrity_20261001_c2_lp",
+        "mean_step_km": {
+          "dy": 2.246173509136839,
+          "dx": 1.8429919900679752
+        },
+        "r138_falls_create": {
+          "status": "PROPOSED, record-only -- NOT applied to any terrain/mask; supersedes r137_channel_create",
+          "supersedes": "r137_channel_create (the 8.18km crossing-at-the-pinch course) -- that site is WRONG per R138: the author's yellow box gives a different, authoritative location further along the coast; the ~8km retaining strip r137 found is an ARTIFACT of earlier freshwater-retention modeling, not canon geography, and its removal is part of this falls construction.",
+          "registration": {
+            "source_image": "session images\\2.webp",
+            "staged_plate_sha256_candidates": [
+              "34e3d098...",
+              "3a8adb97..."
+            ],
+            "matched_plate_sha256": "3a8adb97a59007f23a292fa1c34f507332da4adacba420ac06252efd18f0c9f8",
+            "matched_plate": "PLATE_LP_east_confirmation.png (mouth-extension round)",
+            "panel": "AFTER",
+            "preview_to_fullres_scale": 4.034,
+            "native_bbox": {
+              "y0": 1543.648,
+              "y1": 1596.09,
+              "x0": 4585.3859999999995,
+              "x1": 4625.726
+            },
+            "method": "panel-transform inversion: preview px -> full-res canvas px -> east sub-window local px -> native sheet coords, via the exact offsets make_confirmation_plate.py's _render()/make_plate() use"
+          },
+          "course_native": [
+            {
+              "y": 1543.648,
+              "x": 4605.556,
+              "label": "channel above falls (head)"
+            },
+            {
+              "y": 1569.869,
+              "x": 4605.556,
+              "label": "mid-falls"
+            },
+            {
+              "y": 1596.09,
+              "x": 4605.556,
+              "label": "falls foot / sea level"
+            }
+          ],
+          "width_km": 4.0,
+          "width_note": "[PROPOSED] unchanged from r137 (4km); the yellow box's own native extent is ~40 x 52 native cells, consistent with a falls zone this width or a bit narrower -- 4km kept as the prior standing proposal, not re-derived from the box's exact shape (the box is a rough location mark, not a precise outline, per its freehand look).",
+          "total_drop_m": 400.0,
+          "n_steps": 5,
+          "step_drops_m": [
+            150.0,
+            120.0,
+            60.0,
+            40.0,
+            30.0
+          ],
+          "steps_note": "[PROPOSED, amended by R139] FIVE steps (was 4 under R138's initial plate: 150/120/80/50m). The author's 2026-10-06 reply ('step 1 and 2 can be separated by stretches from each other and the later falls. step 3, 4, and 5 should be close together') numbers a step 5, so the split is re-derived to five drops, steepest first, each with a plunge pool: 150/120/60/40/30m (R138's original 80/50m pair re-split into 60/40/30m to reach five while keeping the steepest-first ordering and the full 400m nominal total). R139-1 point 2 flags this as an impl reading, an easy veto: if the author instead counted the falls head itself as step 1, the spatial structure is unchanged and only the drop count reverts to four -- one word corrects it. The step DROP proportions (37.5/30/15/10/7.5% of the nominal 400m total) are the fixed ruling; the absolute total scales to the actual post-raise head level at chain time.",
+          "semantics": "the falls proper: channel-above-falls level -> 0m (sea) in stepped drops with plunge pools. Retaining-strip artifact flagged for removal by the chain (the ~6-8km plain strip r137 found).",
+          "retaining_strip_artifact": {
+            "native_bbox": {
+              "y0": 1542,
+              "y1": 1590,
+              "x0": 4549,
+              "x1": 4562
+            },
+            "note": "r137's originally-identified ~8km lake-to-sea plain strip (cls=12) -- R138 confirms this is a freshwater-retention modeling ARTIFACT, not canon geography. Recorded here so the chain removes/ignores it rather than treating it as a real landform."
+          },
+          "step_drops_m_SUPERSEDED_R138_4STEP": [
+            150.0,
+            120.0,
+            80.0,
+            50.0
+          ],
+          "n_steps_SUPERSEDED_R138_4STEP": 4,
+          "step_drop_proportions": [
+            0.375,
+            0.3,
+            0.15,
+            0.1,
+            0.075
+          ],
+          "step_spacing_R139": {
+            "note": "[PROPOSED] R139-1 point 3: steps 1 and 2 are each separated by stretches of flowing channel -- step 1 from step 2, and both from the later falls (run-out reaches); steps 3, 4 and 5 sit close together (a tight cascade cluster at the lower end). Two representations are recorded per the ruling: proposed km bands (independent of course length) and proportional stations along the registered course (resolve against the course's ACTUAL length at chain time -- the fractions below are derived from the PROPOSED km bands' midpoints as placeholder weights, NOT a measurement of the real course; chain time must recompute them against r138_falls_create's course_native actual length). The spacing PROPORTIONS (isolated / isolated / clustered) are the ruling; the km numbers and the derived station fractions are [PROPOSED] only.",
+            "isolated_reaches": [
+              {
+                "from_station": "falls_head",
+                "to_station": "step_1",
+                "km_band_proposed": [
+                  8.0,
+                  15.0
+                ]
+              },
+              {
+                "from_station": "step_1",
+                "to_station": "step_2",
+                "km_band_proposed": [
+                  8.0,
+                  15.0
+                ]
+              },
+              {
+                "from_station": "step_2",
+                "to_station": "cluster_start_step_3",
+                "km_band_proposed": [
+                  8.0,
+                  15.0
+                ]
+              }
+            ],
+            "clustered_triad": {
+              "steps": [
+                3,
+                4,
+                5
+              ],
+              "gap_km_band_proposed": [
+                0.5,
+                2.0
+              ],
+              "note": "steps 3-4 and 4-5 each separated by the 0.5-2km band (tight cascade), not the 8-15km isolation band."
+            },
+            "proportional_stations_placeholder_frac": {
+              "falls_head": 0.0,
+              "step_1": 0.3108,
+              "step_2": 0.6216,
+              "step_3_cluster_start": 0.9324,
+              "step_4": 0.9662,
+              "step_5_foot": 1.0,
+              "method": "cumulative distance using the PROPOSED band midpoints (isolated reach=11.5km, cluster gap=1.25km) as placeholder weights, normalized by their sum (37.0km) -- a derived placeholder, not a measurement; chain time resolves the real fractions against r138_falls_create's course_native actual length per the ruling."
+            }
+          },
+          "r139_provenance": "R139 2026-10-06 (amends R138; [PROPOSED] split and spacing, acceptance stands)"
+        },
+        "lake_basin_raise": {
+          "status": "PROPOSED, record-only, CHAIN-INPUT DIRECTIVE -- nothing carved/raised in any preview by hand",
+          "registration": {
+            "source_image": "session images\\3.webp",
+            "staged_plate": "Review/overlays and ai output/S13_routing/4 lake system.png",
+            "method": "pixel->lat/lon via the ledger plate's own gridlines (20E@x164, 100E@x1354; 80N@y177, 0N@y1373), then lat/lon->LP native via the sheet's own refit affine transform (rf1/c1/refit_drymatched_20260918/lp/candidate_transform.json, axis-aligned, lat(y)=81.6445-0.012243*y, lon(x)=17.2889+0.012311*x)",
+            "circle_lonlat": {
+              "lon0": 43.05882352941177,
+              "lon1": 77.41176470588235,
+              "lat0": 67.49163879598662,
+              "lat1": 39.73244147157191
+            },
+            "native_bbox": {
+              "y0": 1156.024074808426,
+              "y1": 3423.429674581943,
+              "x0": 2093.7290109918636,
+              "x1": 4884.800626853106
+            }
+          },
+          "four_lake_system": {
+            "lake_1": "Carrand Sea system (Carrand/Wuran/Osul, lake_id=1, one connected body, current level 84.5m)",
+            "lake_3": "Lake Saral (lake_id=3, current level unmeasured this round, native bbox y2284-2562/x2183-2532)",
+            "note": "Cross-checked: of the partition's 5 named lake bodies, ONLY lake_id 1 and 3 fall inside the registered circle (lake_id 2/4/5 are outside) -- 'Carrand+Wuran+Osul' (3 names, 1 connected body) + 'Saral' = the author's FOUR lakes. Saral is the 'western lake joined by the mapped lake-to-lake channel' the ruling names -- that channel is the real cls=3 component found earlier (10,835px, native y2127-2345/x2431-3243), previously mis-investigated as a candidate for the NE sea outlet; R138 clarifies its true role as the INTER-LAKE channel within this 4-lake system."
+          },
+          "raise_rule": "lake surfaces AND their surrounding plains raised to >=500m above sea level, wherever the current baseline sits lower (current main lake = 84.5m, so a ~+415m raise is implied there; Saral's own current level MEASURED this round: 287.4m (flat, same method as Carrand) -- implied raise +212.6m, vs Carrand's implied +415.5m).",
+          "staircase_rule": "the R12 staircase between the lakes (and the inter-lake channel) is RE-DERIVED entirely above the new 500m floor -- not simply shifted by a constant offset, since the lakes' relative levels/the staircase steps are not re-measured this round (chain-time task).",
+          "downstream_connection": "the channel from the lakes (now >=500m) descends to the falls head (r138_falls_create's course start), then the ~400m stepped falls to sea level.",
+          "raise_extent_TRUE_INTERIOR": {
+            "note": "[REFINEMENT] replaces the bbox-only extent below with the rasterized true interior of the author's hand-drawn red circle: extracted the red stroke (loose anti-alias-tolerant hue threshold), morphological close (9x9, 2 iters) to join the hand-drawn gaps, binary_fill_holes for the interior, inverted through the calibrated ledger-pixel -> LP-native affine (composed from the same two-corner correspondence used for the bbox -- both transforms are axis-aligned so the composition is itself affine, no new error introduced by this step).",
+            "area_km2": 14176685.0,
+            "old_bbox_area_km2": 26329928.0,
+            "area_fraction_of_bbox": 0.538,
+            "native_mask_bbox": {
+              "y0": 1150,
+              "y1": 3424,
+              "x0": 2088,
+              "x1": 4885
+            },
+            "native_mask_shape": [
+              2274,
+              2797
+            ],
+            "native_mask_file": "builder_RET/code/r138_raise_mask_native.npy (boolean array, shape native_mask_shape, origin at native_mask_bbox y0/x0 -- True = inside the author's circled interior)",
+            "polygon_native_simplified_200pt": [
+              [
+                2288.0,
+                2295.0
+              ],
+              [
+                2262.0,
+                2322.0
+              ],
+              [
+                2252.0,
+                2363.0
+              ],
+              [
+                2248.0,
+                2410.0
+              ],
+              [
+                2241.0,
+                2453.0
+              ],
+              [
+                2230.0,
+                2494.0
+              ],
+              [
+                2230.0,
+                2543.0
+              ],
+              [
+                2218.0,
+                2584.0
+              ],
+              [
+                2212.0,
+                2628.0
+              ],
+              [
+                2197.0,
+                2664.0
+              ],
+              [
+                2186.0,
+                2705.0
+              ],
+              [
+                2170.0,
+                2741.0
+              ],
+              [
+                2156.0,
+                2780.0
+              ],
+              [
+                2132.0,
+                2808.0
+              ],
+              [
+                2109.0,
+                2840.0
+              ],
+              [
+                2083.0,
+                2867.0
+              ],
+              [
+                2051.0,
+                2889.0
+              ],
+              [
+                2019.0,
+                2911.0
+              ],
+              [
+                1988.0,
+                2933.0
+              ],
+              [
+                1952.0,
+                2950.0
+              ],
+              [
+                1916.0,
+                2966.0
+              ],
+              [
+                1884.0,
+                2988.0
+              ],
+              [
+                1844.0,
+                2999.0
+              ],
+              [
+                1802.0,
+                3009.0
+              ],
+              [
+                1766.0,
+                3024.0
+              ],
+              [
+                1731.0,
+                3042.0
+              ],
+              [
+                1690.0,
+                3053.0
+              ],
+              [
+                1654.0,
+                3069.0
+              ],
+              [
+                1618.0,
+                3086.0
+              ],
+              [
+                1586.0,
+                3106.0
+              ],
+              [
+                1554.0,
+                3128.0
+              ],
+              [
+                1519.0,
+                3146.0
+              ],
+              [
+                1493.0,
+                3173.0
+              ],
+              [
+                1461.0,
+                3193.0
+              ],
+              [
+                1436.0,
+                3222.0
+              ],
+              [
+                1415.0,
+                3255.0
+              ],
+              [
+                1395.0,
+                3287.0
+              ],
+              [
+                1374.0,
+                3320.0
+              ],
+              [
+                1357.0,
+                3355.0
+              ],
+              [
+                1341.0,
+                3392.0
+              ],
+              [
+                1325.0,
+                3428.0
+              ],
+              [
+                1308.0,
+                3463.0
+              ],
+              [
+                1291.0,
+                3500.0
+              ],
+              [
+                1270.0,
+                3531.0
+              ],
+              [
+                1257.0,
+                3571.0
+              ],
+              [
+                1237.0,
+                3603.0
+              ],
+              [
+                1219.0,
+                3636.0
+              ],
+              [
+                1199.0,
+                3671.0
+              ],
+              [
+                1188.0,
+                3711.0
+              ],
+              [
+                1183.0,
+                3757.0
+              ],
+              [
+                1183.0,
+                3806.0
+              ],
+              [
+                1174.0,
+                3849.0
+              ],
+              [
+                1161.0,
+                3887.0
+              ],
+              [
+                1160.0,
+                3931.0
+              ],
+              [
+                1155.0,
+                3981.0
+              ],
+              [
+                1155.0,
+                4023.0
+              ],
+              [
+                1166.0,
+                4063.0
+              ],
+              [
+                1177.0,
+                4103.0
+              ],
+              [
+                1199.0,
+                4135.0
+              ],
+              [
+                1221.0,
+                4166.0
+              ],
+              [
+                1237.0,
+                4203.0
+              ],
+              [
+                1259.0,
+                4233.0
+              ],
+              [
+                1281.0,
+                4265.0
+              ],
+              [
+                1297.0,
+                4301.0
+              ],
+              [
+                1319.0,
+                4332.0
+              ],
+              [
+                1335.0,
+                4369.0
+              ],
+              [
+                1357.0,
+                4400.0
+              ],
+              [
+                1379.0,
+                4432.0
+              ],
+              [
+                1392.0,
+                4470.0
+              ],
+              [
+                1417.0,
+                4500.0
+              ],
+              [
+                1450.0,
+                4519.0
+              ],
+              [
+                1491.0,
+                4530.0
+              ],
+              [
+                1531.0,
+                4541.0
+              ],
+              [
+                1564.0,
+                4561.0
+              ],
+              [
+                1592.0,
+                4587.0
+              ],
+              [
+                1620.0,
+                4611.0
+              ],
+              [
+                1665.0,
+                4617.0
+              ],
+              [
+                1701.0,
+                4633.0
+              ],
+              [
+                1746.0,
+                4639.0
+              ],
+              [
+                1788.0,
+                4648.0
+              ],
+              [
+                1835.0,
+                4650.0
+              ],
+              [
+                1848.0,
+                4688.0
+              ],
+              [
+                1864.0,
+                4724.0
+              ],
+              [
+                1876.0,
+                4764.0
+              ],
+              [
+                1897.0,
+                4796.0
+              ],
+              [
+                1919.0,
+                4828.0
+              ],
+              [
+                1949.0,
+                4851.0
+              ],
+              [
+                1990.0,
+                4863.0
+              ],
+              [
+                2025.0,
+                4879.0
+              ],
+              [
+                2070.0,
+                4884.0
+              ],
+              [
+                2120.0,
+                4884.0
+              ],
+              [
+                2169.0,
+                4884.0
+              ],
+              [
+                2215.0,
+                4879.0
+              ],
+              [
+                2261.0,
+                4877.0
+              ],
+              [
+                2305.0,
+                4868.0
+              ],
+              [
+                2340.0,
+                4851.0
+              ],
+              [
+                2385.0,
+                4846.0
+              ],
+              [
+                2425.0,
+                4834.0
+              ],
+              [
+                2462.0,
+                4819.0
+              ],
+              [
+                2498.0,
+                4802.0
+              ],
+              [
+                2529.0,
+                4781.0
+              ],
+              [
+                2556.0,
+                4754.0
+              ],
+              [
+                2587.0,
+                4731.0
+              ],
+              [
+                2609.0,
+                4699.0
+              ],
+              [
+                2639.0,
+                4677.0
+              ],
+              [
+                2665.0,
+                4651.0
+              ],
+              [
+                2692.0,
+                4624.0
+              ],
+              [
+                2720.0,
+                4598.0
+              ],
+              [
+                2744.0,
+                4568.0
+              ],
+              [
+                2764.0,
+                4535.0
+              ],
+              [
+                2791.0,
+                4508.0
+              ],
+              [
+                2818.0,
+                4483.0
+              ],
+              [
+                2850.0,
+                4462.0
+              ],
+              [
+                2872.0,
+                4430.0
+              ],
+              [
+                2899.0,
+                4404.0
+              ],
+              [
+                2927.0,
+                4377.0
+              ],
+              [
+                2958.0,
+                4355.0
+              ],
+              [
+                2990.0,
+                4333.0
+              ],
+              [
+                3019.0,
+                4309.0
+              ],
+              [
+                3047.0,
+                4284.0
+              ],
+              [
+                3074.0,
+                4257.0
+              ],
+              [
+                3096.0,
+                4226.0
+              ],
+              [
+                3118.0,
+                4194.0
+              ],
+              [
+                3142.0,
+                4164.0
+              ],
+              [
+                3183.0,
+                4153.0
+              ],
+              [
+                3199.0,
+                4117.0
+              ],
+              [
+                3225.0,
+                4088.0
+              ],
+              [
+                3245.0,
+                4055.0
+              ],
+              [
+                3270.0,
+                4027.0
+              ],
+              [
+                3287.0,
+                3991.0
+              ],
+              [
+                3300.0,
+                3952.0
+              ],
+              [
+                3315.0,
+                3914.0
+              ],
+              [
+                3330.0,
+                3878.0
+              ],
+              [
+                3347.0,
+                3842.0
+              ],
+              [
+                3363.0,
+                3806.0
+              ],
+              [
+                3368.0,
+                3760.0
+              ],
+              [
+                3379.0,
+                3720.0
+              ],
+              [
+                3385.0,
+                3676.0
+              ],
+              [
+                3401.0,
+                3639.0
+              ],
+              [
+                3412.0,
+                3599.0
+              ],
+              [
+                3423.0,
+                3558.0
+              ],
+              [
+                3423.0,
+                3509.0
+              ],
+              [
+                3414.0,
+                3467.0
+              ],
+              [
+                3400.0,
+                3429.0
+              ],
+              [
+                3374.0,
+                3402.0
+              ],
+              [
+                3343.0,
+                3380.0
+              ],
+              [
+                3307.0,
+                3364.0
+              ],
+              [
+                3275.0,
+                3342.0
+              ],
+              [
+                3244.0,
+                3320.0
+              ],
+              [
+                3205.0,
+                3306.0
+              ],
+              [
+                3172.0,
+                3287.0
+              ],
+              [
+                3135.0,
+                3271.0
+              ],
+              [
+                3095.0,
+                3260.0
+              ],
+              [
+                3058.0,
+                3245.0
+              ],
+              [
+                3014.0,
+                3238.0
+              ],
+              [
+                2978.0,
+                3222.0
+              ],
+              [
+                2941.0,
+                3206.0
+              ],
+              [
+                2901.0,
+                3195.0
+              ],
+              [
+                2856.0,
+                3189.0
+              ],
+              [
+                2811.0,
+                3184.0
+              ],
+              [
+                2767.0,
+                3178.0
+              ],
+              [
+                2717.0,
+                3178.0
+              ],
+              [
+                2672.0,
+                3173.0
+              ],
+              [
+                2627.0,
+                3166.0
+              ],
+              [
+                2610.0,
+                3131.0
+              ],
+              [
+                2594.0,
+                3094.0
+              ],
+              [
+                2579.0,
+                3058.0
+              ],
+              [
+                2567.0,
+                3017.0
+              ],
+              [
+                2550.0,
+                2982.0
+              ],
+              [
+                2540.0,
+                2941.0
+              ],
+              [
+                2523.0,
+                2905.0
+              ],
+              [
+                2572.0,
+                2735.0
+              ],
+              [
+                2597.0,
+                2654.0
+              ],
+              [
+                2589.0,
+                2674.0
+              ],
+              [
+                2616.0,
+                2587.0
+              ],
+              [
+                2621.0,
+                2567.0
+              ],
+              [
+                2556.0,
+                2762.0
+              ],
+              [
+                2523.0,
+                2856.0
+              ],
+              [
+                2523.0,
+                2848.0
+              ],
+              [
+                2627.0,
+                2511.0
+              ],
+              [
+                2523.0,
+                2836.0
+              ],
+              [
+                2523.0,
+                2826.0
+              ],
+              [
+                2643.0,
+                2410.0
+              ],
+              [
+                2643.0,
+                2360.0
+              ],
+              [
+                2638.0,
+                2315.0
+              ],
+              [
+                2627.0,
+                2275.0
+              ],
+              [
+                2621.0,
+                2230.0
+              ],
+              [
+                2616.0,
+                2185.0
+              ],
+              [
+                2600.0,
+                2148.0
+              ],
+              [
+                2578.0,
+                2117.0
+              ],
+              [
+                2548.0,
+                2093.0
+              ],
+              [
+                2507.0,
+                2093.0
+              ],
+              [
+                2458.0,
+                2093.0
+              ],
+              [
+                2417.0,
+                2104.0
+              ],
+              [
+                2386.0,
+                2126.0
+              ],
+              [
+                2365.0,
+                2159.0
+              ],
+              [
+                2350.0,
+                2182.0
+              ],
+              [
+                2331.0,
+                2230.0
+              ],
+              [
+                2306.0,
+                2266.0
+              ],
+              [
+                2289.0,
+                2295.0
+              ]
+            ],
+            "lake_membership_fraction_inside": {
+              "1": 1.0,
+              "2": 0.0,
+              "3": 1.0,
+              "4": 0.0,
+              "5": 0.0
+            },
+            "membership_confirmed": "Lake 1 (Carrand) 100% inside, Lake 3 (Saral) 100% inside, lakes 2/4/5 0% inside -- the 'four lakes' membership holds with the TRUE interior (even cleaner than the bbox check: 100.0%/100.0%/0.0%/0.0%/0.0%, no partial/ambiguous lakes)."
+          },
+          "raise_extent_native_bbox_SUPERSEDED": {
+            "y0": 1156.024074808426,
+            "y1": 3423.429674581943,
+            "x0": 2093.7290109918636,
+            "x1": 4884.800626853106
+          }
+        },
+        "r138_receiving_level_update": {
+          "n_updated": 37,
+          "note": "Every feature whose r136_2c receiving_kind referenced a LAKE got receiving_level_m replaced with the string 'design >=500m, resolve actual at chain time (R138)'; the prior numeric value (e.g. 84.5 for Lake 1) is preserved under receiving_level_m_baseline_current for reference. mouth_abs_elevation_m and mouth_depth_below_receiving_m are UNCHANGED (still computed against the baseline-current level) -- the chain must recompute these once actual post-raise levels are resolved; flagged, not silently redone here."
+        },
+        "r138_saral_level_measurement": {
+          "level_m": 287.39892578125,
+          "method": "median of baseline (lp_lem.npy) sampled over lake_id==3's full pixel mask, same method as Carrand's 84.5m -- flat (p10==p90==287.4m, confirming it's a lake surface).",
+          "n_saral_draining_features_found": 0
+        },
+        "r139_stale_numeric_sweep": {
+          "status": "DONE -- record-only control update, no terrain/mask changes",
+          "rule": "R139-1 impl: sweep the ENTIRE control for any feature still carrying a numeric receiving_level_m within 0.1m of the pre-raise lake levels 84.5 (lake 1: Carrand/Wuran/Osul) or 287.4 (lake 3: Saral); convert ONLY features whose receiving water is confirmed (via an exhaustive joins-chain walk to a verified lake-1/lake-3-draining trunk primary) to be one of the four raised lakes; a numeric level tied to any other water body stays untouched.",
+          "n_already_marker_before_this_sweep": 37,
+          "n_converted_this_sweep": 4422,
+          "n_total_marker_after_this_sweep": 4459,
+          "which_lake_breakdown": {
+            "lake_1_carrand": 4422,
+            "lake_3_saral": 0
+          },
+          "method": "every feature's r136_2c.receiving_level_m within 0.1m of 84.5/287.4 was collected as a candidate (4422 found, all lake 1, 0 lake 3); EVERY candidate's joins-chain was then walked exhaustively to its root (depth 1-2 in all cases) and confirmed to terminate at one of the 34 Lake-1-draining trunk primaries (role=primary, r136_2c.receiving_kind containing 'LAKE 1') -- 4422/4422 verified, 0 exceptions, 0 ambiguous cases, 0 lake-3/Saral candidates (Saral has no draining features in this control at all). 142,424 other features carry numeric receiving_level_m values NOT near 84.5/287.4 (sea/fjord mouths and other water bodies) and were correctly left untouched.",
+          "known_straggler_from_R136_bookkeeping": "LP_branch_LP_trunk_771_r1 -- confirmed among the 4422 and converted; but R136/R138's bookkeeping had sampled only this one instance and did not realize the gap was systemic: ALL generated (non-authored) branch/gensec descendants of the 34 lake-1-draining trunks (everything that inherits its receiving level via 'inherited from parent X at its junction station' rather than carrying 'LAKE' in its own receiving_kind text) were missed by R138's original conversion pass, which only matched features with 'LAKE' literally in receiving_kind OR an explicit lake_draining=true flag (34 trunks + 3 directly-flagged branches = 37)."
+        },
+        "r144_density_regeneration": {
+          "status": "DONE -- chain-input control regeneration, no terrain/mask changes; retires the literal-rate generation per R144-1",
+          "ruling": "R144 (amending via R141): LP's generated_secondary/generated_tertiary features regenerated under the R141 density curve along LP's fjord band (region 1's coast axis, the F1-F5 stretch): middle 25% at 0.75-1.0x measured Norway density, flanking 25% each side at 0.6-0.8x, outer 12.5% each side at 0.25-0.5x, modulated within each zone by local authored-stroke density (denser drawn ink -> the zone's high end); deterministic seeds; smooth (not stepped) zone transitions. The 1,239 authored trunks and 21,944 authored tributaries are untouched; LP-F6/region 2 generates nothing (confirmed: 0 features reference LP-F6 anywhere in the control).",
+          "coast_axis_method": "[PROPOSED] band position = each trunk's mouth-station native x (already seaward-first per r136_2a_orientation_fix), normalized over the control's full window x-extent (window.x0..window.x0+window.w) -- grounded in the archive's own merge_lp.py plate layout, which tiles LP-F1..F5 as contiguous, strictly-increasing native-x column bands (overlap seams at x~1468-1898/3063-3493/4658-5088/6253-6683); not a true along-coast spine (none was available as a precomputed artifact), flagged as a linear proxy.",
+          "zone_definition": {
+            "outer_west": "[0, 12.5%) of band -> Norway-density fraction 0.25-0.5",
+            "flank_west": "[12.5%, 37.5%) -> 0.6-0.8",
+            "middle": "[37.5%, 62.5%) -> 0.75-1.0",
+            "flank_east": "[62.5%, 87.5%) -> 0.6-0.8",
+            "outer_east": "[87.5%, 100%] -> 0.25-0.5",
+            "smoothing": "lo(frac)/hi(frac) piecewise-linear through each zone's CENTRE (exact band values hit at zone centres); smooth, not stepped, across boundaries, per R141's impl note."
+          },
+          "local_density_modulation": "[PROPOSED] per trunk: (count of its own direct authored-stroke children) / (trunk length_km) = branches-per-km, percentile-ranked across all 1,239 LP trunks -> modulation_percentile in [0,1]; density_fraction = lo(frac) + modulation_percentile * (hi(frac) - lo(frac)).",
+          "spacing_formula": "spacing_km = BASE_SPACING_KM / density_fraction (density_fraction=1.0 reproduces the original Norway-rate spacing exactly); BASE_SPACING_KM unchanged from R135-2's measured values (secondary 4.5km, tertiary 5.5km).",
+          "norway_reference": {
+            "source": "rf1/etopo2022_windows_20260924_v1/norway_fjords.npz",
+            "secondary_length_km_stats": {
+              "n": 312,
+              "mean": 6.85,
+              "median": 4.78,
+              "p25": 4.1,
+              "p75": 7.51,
+              "min": 3.41,
+              "max": 42.32
+            },
+            "tertiary_length_km_stats": {
+              "n": 494,
+              "mean": 7.38,
+              "median": 6.14,
+              "p25": 4.1,
+              "p75": 8.87,
+              "min": 3.41,
+              "max": 23.21
+            },
+            "sec_spacing_base_km": 4.5,
+            "tert_spacing_base_km": 5.5,
+            "density_multipliers": {
+              "LP-F1": 2.5,
+              "LP-F2": 1.0,
+              "LP-F3": 1.0,
+              "LP-F4": 1.0,
+              "LP-F5": 2.5,
+              "KT-F1": 3.3
+            }
+          },
+          "before_after_totals": {
+            "secondaries_before": 24689,
+            "secondaries_after": 21019,
+            "tertiaries_before": 99011,
+            "tertiaries_after": 74378,
+            "total_generated_before": 123700,
+            "total_generated_after": 95397,
+            "total_features_before": 146883,
+            "total_features_after": 118580
+          },
+          "per_zone_trunk_counts": {
+            "flank": 716,
+            "outer": 109,
+            "middle": 414
+          },
+          "per_zone_generated_feature_counts": {
+            "before": {
+              "outer": 4309,
+              "flank": 71336,
+              "middle": 47812,
+              "unknown": 243
+            },
+            "after": {
+              "outer": 4638,
+              "flank": 52146,
+              "middle": 38370,
+              "unknown": 243
+            }
+          },
+          "marker_propagation": "lake-receiving features (draining the four R138/R139-raised lakes) take the identical marker schema from task 2 ('design >=500m, resolve actual at chain time (R138)') -- propagated automatically by inheritance during the parent-first depth wiring BFS (every lake-1-draining trunk's r136_2c.receiving_level_m was ALREADY the marker string as of r139, so every new child inherits the string directly at creation; no separate sweep/conversion was needed this round). Verified exhaustively, not assumed: 3319 new features carry the string marker, all 3319 of them traced by joins-chain to one of the 34 verified lake-draining trunk primaries, 0 exceptions, 0 stale numerics found near 84.5/287.4.",
+          "old_generated_feature_disposition": "all 123,700 of r139's generated_secondary/generated_tertiary features are REMOVED and replaced (this is the point of the regeneration); note that 3,837 of them were among the 4,422 features my task-2 sweep converted to the lake marker in r139 -- those marker conversions are now moot (the features themselves no longer exist), superseded by this round's fresh marker verification on the NEW feature set."
+        }
+      },
+      "feature_schema_examples": [
+        {
+          "id": "LP_trunk_1",
+          "kind": "trunk_valley",
+          "process": "fjord_glacial",
+          "tier": "authored_stroke",
+          "order": "trunk",
+          "provenance": "author stroke (red component 1, plate LP-F1; 576 px); [PROPOSED] smoothed+resampled, oriented seaward-first; organic bend seed 2315031938.",
+          "floor_depth_m_below_local_upland": 110.3,
+          "floor_depth_note": "[PROPOSED] 0.6x p20 local-10km relief (13.3 m) along the feature, floored at 60 m.",
+          "r136_2b_shoreline_snap": {
+            "note": "[PROPOSED, R136-1(1)] snapped mouth to the nearest shore (sea/fjord/lake/channel), gap was <=25km.",
+            "gap_km": 4.57,
+            "n_new_points": 2
+          },
+          "r136_2c": {
+            "role": "primary",
+            "drainage_rank": 0.4111,
+            "mouth_width_km": 5.21,
+            "mouth_depth_below_receiving_m": 110.3,
+            "receiving_level_m": 0.0,
+            "receiving_kind": "primary at SEA/fjord (level 0m)",
+            "mouth_abs_elevation_m": -110.3,
+            "backgrade_rate_m_per_km": 0.4348,
+            "total_length_km": 93.7,
+            "note": "[PROPOSED, R145c -- final integrator-approved reading] rank = this trunk's OWN LENGTH percentile within LP (trunk length=93.70km, rank=0.4111); width = 1+14*rank^1.5 km with independent deterministic +/-20% seeded scatter (R136-1(2)'s own text); depth = 100+25*rank m, LINEAR, NO SCATTER (R136-2's text specifies only 'correlating with drainage size' for depth, no scatter -- the earlier R145/R145b readings over-applied width's scatter clause to depth's narrow 25m band, which swamped the signal regardless of gamma; see r145_scatter_diagnostic.py); both clipped to the R136 bands (width 1-15km, depth 100-125m, though the depth clip binds almost nowhere now); backgrades toward the head at 0.435 m/km as before."
+          },
+          "floor_depth_m_below_local_upland_PRE2D": 60.0,
+          "floor_depth_m_below_local_upland_PRE_R136": 108.9,
+          "stations_PRE_R136": [
+            {
+              "frac": 0.0,
+              "label": "mouth",
+              "width_km": 6.35
+            },
+            {
+              "frac": 0.5,
+              "label": "mid",
+              "width_km": 4.08
+            },
+            {
+              "frac": 1.0,
+              "label": "head",
+              "width_km": 2.27
+            }
+          ]
+        },
+        {
+          "id": "LP_branch_LP_trunk_1_r1",
+          "kind": "tributary_valley",
+          "process": "fjord_glacial",
+          "tier": "authored_stroke",
+          "order": "branch",
+          "joins": "LP_trunk_1",
+          "provenance": "author stroke (red component 1's own branch 1, plate LP-F1); organic bend seed 3449251315.",
+          "floor_depth_m_below_local_upland": 112.1,
+          "floor_depth_note": "[PROPOSED] 0.6x p20 local-10km relief (123.8 m) along the feature, floored at 60 m.",
+          "r136_2c": {
+            "role": "branch",
+            "parent_id": "LP_trunk_1",
+            "junction_arc_km": 4.18,
+            "mouth_depth_below_receiving_m": 112.1,
+            "receiving_level_m": 0.0,
+            "receiving_kind": "inherited from parent LP_trunk_1 at its junction station",
+            "mouth_abs_elevation_m": -112.1,
+            "backgrade_rate_m_per_km": 0.4348,
+            "total_length_km": 16.51,
+            "note": "[PROPOSED] R136-2 junction-continuity rule: no branch gets its own mouth snap; its depth at the junction equals the parent's own depth there, then backgrades further along its own length at the same rate."
+          },
+          "floor_depth_m_below_local_upland_PRE2D": 74.3,
+          "floor_depth_m_below_local_upland_PRE_R136": 110.7
+        },
+        {
+          "id": "LP_trunk_771",
+          "kind": "trunk_valley",
+          "process": "fjord_glacial",
+          "tier": "authored_stroke",
+          "order": "trunk",
+          "provenance": "author stroke (red component 330, plate LP-F3; 885 px); [PROPOSED] smoothed+resampled, oriented seaward-first; organic bend seed 3228883211.",
+          "floor_depth_m_below_local_upland": 117.3,
+          "floor_depth_note": "[PROPOSED] 0.6x p20 local-10km relief (8.1 m) along the feature, floored at 60 m.",
+          "lp_lake_trim": {
+            "penetration_km": 0.0,
+            "category": "terminates_at_lake"
+          },
+          "channel_or_other_water_note": "Touches cls2/3 water but not at a recognised lake endpoint; the 'waterfall channel' (cls==3) could not be matched to any feature within 1,700+ km of the marked strokes -- see report. Left as a plain flag, not reclassified.",
+          "lake_draining": true,
+          "lake_id": 1,
+          "lake_name": "Carrand Sea system (Carrand/Wuran/Osul)",
+          "draining_note": "[PROPOSED reclassification, R135/R136 follow-up] lake-draining valley: runs from upland to the Carrand Sea system's shore (lake_id=1). Its original lp_lake_flags entry is kept for audit, not treated as a defect.",
+          "channel_side": "fresh",
+          "r136_2b_shoreline_snap": {
+            "note": "[PROPOSED, R136-1(1)] snapped mouth to the nearest shore (sea/fjord/lake/channel), gap was <=25km.",
+            "gap_km": 2.04,
+            "n_new_points": 1
+          },
+          "r136_2c": {
+            "role": "primary",
+            "drainage_rank": 0.6914,
+            "mouth_width_km": 10.68,
+            "mouth_depth_below_receiving_m": 117.3,
+            "receiving_level_m": "design >=500m, resolve actual at chain time (R138)",
+            "receiving_kind": "primary at LAKE 1 (level 84.5m)",
+            "mouth_abs_elevation_m": -32.8,
+            "backgrade_rate_m_per_km": 0.4348,
+            "total_length_km": 130.68,
+            "note": "[PROPOSED, R145c -- final integrator-approved reading] rank = this trunk's OWN LENGTH percentile within LP (trunk length=130.68km, rank=0.6914); width = 1+14*rank^1.5 km with independent deterministic +/-20% seeded scatter (R136-1(2)'s own text); depth = 100+25*rank m, LINEAR, NO SCATTER (R136-2's text specifies only 'correlating with drainage size' for depth, no scatter -- the earlier R145/R145b readings over-applied width's scatter clause to depth's narrow 25m band, which swamped the signal regardless of gamma; see r145_scatter_diagnostic.py); both clipped to the R136 bands (width 1-15km, depth 100-125m, though the depth clip binds almost nowhere now); backgrades toward the head at 0.435 m/km as before.",
+            "receiving_level_m_baseline_current": 84.5
+          },
+          "floor_depth_m_below_local_upland_PRE_R136": 60.0,
+          "stations_PRE_R136": [
+            {
+              "frac": 0.0,
+              "label": "mouth",
+              "width_km": 9.76
+            },
+            {
+              "frac": 0.5,
+              "label": "mid",
+              "width_km": 6.27
+            },
+            {
+              "frac": 1.0,
+              "label": "head",
+              "width_km": 3.48
+            }
+          ]
+        },
+        {
+          "id": "LP_branch_LP_trunk_771_r1",
+          "kind": "tributary_valley",
+          "process": "fjord_glacial",
+          "tier": "authored_stroke",
+          "order": "branch",
+          "joins": "LP_trunk_771",
+          "provenance": "author stroke (red component 330's own branch 1, plate LP-F3); organic bend seed 879895414.",
+          "floor_depth_m_below_local_upland": 174.1,
+          "floor_depth_note": "[PROPOSED] 0.6x p20 local-10km relief (104.8 m) along the feature, floored at 60 m.",
+          "r136_2c": {
+            "role": "branch",
+            "parent_id": "LP_trunk_771",
+            "junction_arc_km": 130.68,
+            "mouth_depth_below_receiving_m": 174.1,
+            "receiving_level_m": "design >=500m, resolve actual at chain time (R138)",
+            "receiving_kind": "inherited from parent LP_trunk_771 at its junction station",
+            "mouth_abs_elevation_m": null,
+            "backgrade_rate_m_per_km": 0.4348,
+            "total_length_km": 14.69,
+            "note": "[PROPOSED] R136-2 junction-continuity rule: no branch gets its own mouth snap; its depth at the junction equals the parent's own depth there, then backgrades further along its own length at the same rate.",
+            "receiving_level_m_baseline_current": 84.5
+          },
+          "floor_depth_m_below_local_upland_PRE_R136": 62.9
+        }
+      ],
+      "root_count": 1269,
+      "lake_roots": [
+        "LP_trunk_700",
+        "LP_trunk_703",
+        "LP_trunk_706",
+        "LP_trunk_707",
+        "LP_trunk_708",
+        "LP_trunk_711",
+        "LP_trunk_713",
+        "LP_trunk_719",
+        "LP_trunk_722",
+        "LP_trunk_730",
+        "LP_trunk_735",
+        "LP_trunk_739",
+        "LP_trunk_743",
+        "LP_trunk_747",
+        "LP_trunk_748",
+        "LP_trunk_750",
+        "LP_trunk_752",
+        "LP_trunk_753",
+        "LP_trunk_757",
+        "LP_trunk_758",
+        "LP_trunk_760",
+        "LP_trunk_761",
+        "LP_trunk_762",
+        "LP_trunk_765",
+        "LP_trunk_766",
+        "LP_trunk_767",
+        "LP_trunk_769",
+        "LP_trunk_770",
+        "LP_trunk_771",
+        "LP_trunk_773",
+        "LP_trunk_774",
+        "LP_trunk_775",
+        "LP_trunk_777",
+        "LP_trunk_778"
+      ],
+      "lake_rooted_features": 3941,
+      "receiving_values": {
+        "\"design >=500m, resolve actual at chain time (R138)\"": 3941
+      },
+      "marker_mismatches": [],
+      "marker_mismatch_count": 0,
+      "parent_graph_acyclic": true,
+      "all_parents_resolved": true,
+      "falls_registered_course_km": 117.7938311661542,
+      "falls_segment_lengths_km": [
+        58.8969155830771,
+        58.8969155830771
+      ],
+      "note": "Control topology only; not a catchment flow graph or proof of realized beds"
+    }
+  },
+  "scope": "Read-only current masks/control and historical graph; no new terrain or forcing"
+}

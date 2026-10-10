@@ -1,0 +1,37 @@
+{
+  "schema": "carrand-inventory-profile-v1",
+  "authority": "October 10 Carrand selection; user directed proceed with four-lake inventory and input contract",
+  "policy": "ChatGPT/world_model/profiles/bounded_host_policy_v1.json",
+  "ledger": "v3_new_world/modeling/registry/COLD_MOVE_LEDGER_20261003.json",
+  "max_hash_bytes": 1073741824,
+  "sample_rows": [1344, 1408],
+  "detail_crop_y0_y1_x0_x1": [1120, 3424, 2100, 4860],
+  "raise_mask_bbox_y0_y1_x0_x1": [1150, 3424, 2088, 4885],
+  "raise_mask_registration_authority": "Pinned control lake_basin_raise.raise_extent_TRUE_INTERIOR.native_mask_bbox; half-open crop bounds",
+  "receiving_marker": "design >=500m, resolve actual at chain time (R138)",
+  "named_features": ["LP_trunk_771", "LP_branch_LP_trunk_771_r1"],
+  "control_metadata": ["schema", "layout_id", "window", "baseline_generation_for_control_attrs", "mean_step_km", "r138_falls_create", "lake_basin_raise", "r138_receiving_level_update", "r138_saral_level_measurement", "r139_stale_numeric_sweep", "r144_density_regeneration"],
+  "inputs": {
+    "world": "ChatGPT/world_model/profiles/cearoi_v1.json",
+    "registration_profile": "ChatGPT/world_model/profiles/cearoi_registration_reference_v1.json",
+    "registration": "v3_new_world/modeling/intermediates/rf1/c1/refit_drymatched_20260918/lp/candidate_transform.json",
+    "partition": "v3_new_world/modeling/intermediates/rf1/partition_20260924_v17d_lp/lp_partition.npz",
+    "terrain": "v3_new_world/modeling/intermediates/rf1/drainage_integrity_20261001_c2_lp/lp_elev_integrity.npy",
+    "raise_mask": "Review/overlays and ai output/S13_compositions/r138_raise_mask_native.npy",
+    "control": "Review/overlays and ai output/S13_compositions/control_LPF-b1_full.json",
+    "graph": "v3_new_world/modeling/intermediates/rf1/drainage_graph_20260923_v3/lp_graph.json",
+    "gazetteer": "v3_new_world/modeling/intermediates/rf1/plates_20260919_v2/plates_report.json"
+  },
+  "expected_sha256": {
+    "terrain": "c2fb88466761896e7c521686e598a067d47c51e1b28c5f2b313685e60b6eb8e3",
+    "partition": "6c1a2c01bce5cd41e06374ed5f52843feb4af416e8b450ce0fa4fa474ad10ab1",
+    "registration": "c1a587a302b455bed745782a77c9c60e351343d1ccc171893a08de6f600ecf7d",
+    "control": "6bcdb052972b936a12403a0f3b3a2dacb491945c5eab5b37a11b45eba255794c"
+  },
+  "mode_inputs": {
+    "detail": ["registration", "partition", "terrain", "raise_mask", "graph", "gazetteer"],
+    "sample": ["registration", "partition", "terrain", "raise_mask", "graph", "gazetteer"],
+    "control": ["registration", "control"],
+    "spatial": ["registration", "partition", "terrain", "raise_mask", "graph", "gazetteer"]
+  }
+}
