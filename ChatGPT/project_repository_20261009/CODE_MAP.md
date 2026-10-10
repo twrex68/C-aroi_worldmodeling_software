@@ -13,7 +13,7 @@ The root README is the entry point. This guide organizes the existing corpus wit
 | `v3_new_world/modeling/intermediates/`, `climate/`, `render/`, `releases/` | Model grids, checkpoints, run outputs and release assets | Ordinary arrays stay external to Git; source/prose remain tracked |
 | `modeling/` and `Claude outputs/` | Earlier physical cascade and inherited source | Retain and catalogue; reuse only with the correct inputs and authority |
 | `ChatGPT/physical_model/` and other `ChatGPT/` packages | Independent reviews, comparison tools, proposals, proofs and GIS work | Track source/prose/configuration under storage policy; generated data remain local |
-| `ChatGPT/world_model/` | Maintained portable contracts, selected baseline catalogue, strict completion helper and bounded evidence | Reusable modules have no project paths; Cëaroi selection stays in profiles/legacy adapters. Numerical producers and runner migration remain pending; read its handoff. |
+| `ChatGPT/world_model/` | Maintained portable contracts, reference catalogues, completion, checkpoint/Windows supervisor and bounded evidence | Reusable modules accept explicit roots/contracts; Cëaroi selection stays in profiles/legacy adapters. Numerical producer/runner migration remains pending; read the current handoff. |
 | `Review/` | Author plates, drawings, composed controls and preview evidence | Track selected current controls in LFS and authored line extraction; catalogue other assets |
 | `_archive-legacy/`, `backups/`, source snapshots | Historical/reference copies | Preserve; track source/prose; no deletion or bulk relocation |
 | `novel/`, `ttrpg/`, `wiki-notes/` | Separate authored tracks | Track text; physical code does not generate culture |
@@ -26,3 +26,5 @@ The first scan found about 6,190 source files, including roughly 3,000 provenanc
 Two inherited files failed Python AST parsing in the initial scan: the reference contact-sheet script and one code-store snapshot, listed precisely in the summary. They are preserved as historical source. This is a repository inventory finding, not a claim that every remaining script has been tested.
 
 New model fixes should use a focused branch, preserve the historical producer where required, record the effective authority and parameters, and include saved-output verification. Prefer changes to the established producer/runner interface over creating another competing directory structure. Consolidation of source versions follows a proven integrated pilot.
+
+The [current implementation handoff](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/HANDOFF_RUN_CONTROL.md>) and [run-control guide](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/RUN_CONTROL.md>) document new module interfaces and exact failures. Original inventory counts describe their recorded scan; they do not automatically include subsequently added maintained code.

@@ -1,5 +1,7 @@
 # Implementation handoff — foundation milestone 1
 
+Historical milestone. Continue with the [current run-control handoff](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/HANDOFF_RUN_CONTROL.md>); the checks and next-work list below describe the earlier delivery.
+
 Recorded 9 October 2026, local time; evidence records use their actual UTC timestamps. Branch: `foundation/world-contracts-2026-10-09`, continuing the author's agreed model-update procedure and portable-code requirement. Read this alongside the S13 handoff and later effective rulings. It is implementation status, not a replacement canon or production release pointer.
 
 ## Delivered and checked

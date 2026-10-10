@@ -1,0 +1,81 @@
+# Bounded Windows execution and legacy bindings
+
+This milestone adds a reusable supervisor and checkpoint journal to the foundation. A real, read-only Cëaroi reference audit has run through them. Numerical terrain and climate workers have not been migrated. The [current handoff](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/HANDOFF_RUN_CONTROL.md>) records package status and remaining work.
+
+## Ownership and limits
+
+`windows_job.WindowsJob` creates a named Windows Job Object with aggregate private-commit memory, active-process, CPU-affinity and below-normal priority limits. It creates the requested executable suspended, assigns it to the job, then resumes it. Descendants remain owned by that job; closing the last job handle terminates its processes. No shell, PATH executable selection, inherited process handles or breakaway flag is used. These choices follow the [Windows Job Object documentation](https://learn.microsoft.com/en-us/windows/win32/procthread/job-objects) and [CreateProcessW contract](https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-createprocessw).
+
+This is a trusted-worker execution boundary, not a filesystem/network sandbox. Affinity limits which processors can run a job, not its total CPU seconds. The memory cap covers the Windows job's private commitment, not all machine RAM or the filesystem cache. Wall time, work-root logical bytes, free disk and directory-entry counts are polled. A writer can exceed those budgets between polls. Physical model workers must additionally bound each allocation and write; arbitrary uploaded code must not be executed through this pilot.
+
+`JobLimits` requires finite positive budgets, a polling interval of 0.01–1 second, at most 16 attempts and at most 64 active processes. One invocation performs one attempt. Cancellation/time-limit interruptions may resume with unchanged dependencies and verified checkpoints. Worker, validation, disk and native failures stop further launches at that generation root. Diagnose the cause and prepare an explicit new generation; there is no automatic retry loop.
+
+`ExclusiveRunLock` holds a Windows file handle with no sharing. The leftover lock pathname is harmless after process death; ownership is the kernel-held handle. Each immutable attempt start records a unique job name. Restart checks that a previous named job has no active processes before launching another tree. This avoids using stale PIDs as permission to kill unrelated processes.
+
+## Dependency and completion interfaces
+
+Call `supervisor.run_stage(argv, root, expected, bindings=..., dependency_roots=..., limits=..., gate_reader=...)` with a validated `StageContract`, explicit executable, root-relative bindings and a caller-supplied independent gate reader. Bindings cover exactly the declared `inputs`, `code`, `configuration`, `geometry` and `controls` identities. The executable itself must be in the signed code set. Declared files are hashed before launch and again after successful execution. Seeds, output-affecting arguments, physical parameters and relevant environment belong in the contract's dependency material.
+
+The caller still has to discover that complete material. The supervisor does not infer dynamic imports, command semantics, undeclared reads or a full runtime lock from Python.exe and its DLL. Each production adapter must explicitly include them. The current pilot caps common numerical thread environment variables at one; that is only an additional resource precaution.
+
+`dependency_snapshot.json` is immutable. Each attempt produces `attempts/NNN-start.json` and, when the supervisor can finish, `NNN-end.json`. A killed supervisor leaves its start record intact. Worker artifacts live in `artifacts/`; the supervisor publishes `completion.json` only after verifying outputs, dependency identity and the independent gates. Existing valid computation is reused. Failed QA remains `COMPUTED_FAILED_QA`, is reusable computation and cannot advance dependents. An audit gate grants only audit completion, never physical or author acceptance.
+
+Diagnostics are currently written by the trusted pilot workers, not general stdout/stderr capture. The supervisor records exit code, cause, elapsed time, logical output bytes, process accounting and applied limits. Every later production adapter must provide bounded logs and propagate child failures.
+
+## Checkpoint interface and durability limits
+
+`CheckpointStore(root, signature, max_blob_bytes=..., max_entries=...)` manages immutable content-addressed blobs and contiguous `commit-000001.json` records. `commit(raw, state, on_phase=...)` flushes the bounded blob, publishes it exclusively using a same-volume hard link, flushes/publishes the commit and reads the result back. `recover()` verifies the complete committed chain, signature, blob identity and sequence. Unknown, gapped or corrupt commits cause refusal. Uncommitted blobs and temporary files cannot advertise progress.
+
+The numerical caller owns the state schema and independently validates recovered state. The fixture does this for its counters and every expected partial sum. A production array checkpoint also needs array/grid/phase/state schemas, algorithm version and independent semantic checks. Do not fall back silently to earlier scientific state after a corrupt committed checkpoint.
+
+This NTFS publication path has process-interruption evidence. It has no directory-flush guarantee or completed whole-machine reboot/power-loss proof. It refuses unsupported publication rather than silently replacing the exclusive operation. No reboot was requested or performed.
+
+## Evidence and failures retained
+
+The final [test report](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/evidence/contract_tests_v12.json>) records 57 passing methods, including parameterized failure boundaries. The 12-chunk fixture computes an independently known sum. It proves exact recovery after owned-worker kills at blob-flushed, blob-published, commit-flushed and commit-published boundaries. Tests also cover supervisor-process death with worker/child handles signalled, cancellation, whole-tree timeout, corrupt checkpoint refusal, persistent attempt caps, competing launch locks, root/child memory denial, process-count refusal, soft disk limits, changed dependencies, unsigned executables and zero-exit red QA. Unicode/space paths and a real symlink escape fixture are included; none skipped. These are tiny mechanics fixtures, not a terrain run or measured atlas performance.
+
+Historical failures remain alongside successful records:
+
+| Record | Finding and repair |
+|---|---|
+| Tests v8 | A constructor loop variable overwrote the job-name argument. Fixed the variable; retained the failed source and report. |
+| Tests v9 | An assertion treated raw Windows peak accounting as measured successful allocation. Also, active-process count reached zero before one process handle signalled, producing a cleanup sharing error. Keep raw and sampled counters separately; wait on owned handles before returning. |
+| Tests v10/v11 | 55, then 57 passing methods. Later v12 covers the final packet source set. |
+| Binding planner stop v1 | Refused Sironia's selected integrity v3 because only v4/v5 had been inspected. Reviewed its actual reads before extending the adapter. |
+| Native planner fault | Windows recorded Python/`python313.dll` fast-fail `0xc0000409`; no inventory was issued. The cause remains undetermined. A single explicit diagnostic attempt passed. See the [observed event](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/evidence/native_fault_observation_v1.json>). |
+| Supervised bindings v1 | All 183 declared byte/header checks passed, but a separate profile comparison caught my hardcoded elevation datum label. Preserve v1 as byte evidence; its typed elevation binding is unsuitable for use. |
+| Supervised bindings v2 | Read the datum from the signed world profile and gate the comparison. All 184 declared references and profile comparisons pass. |
+
+The raw `reported_peak_job_memory_bytes` counter exceeded the configured cap during refused large allocations. Its interpretation remains unresolved; it does not establish the successfully allocated peak. We retain it alongside `sampled_peak_private_bytes`, applied limits and the worker's success/failure diagnostics. Sampling can miss peaks. The positive fixture successfully allocated 64 MiB under its 128 MiB job cap; root and child 256 MiB requests were refused. [Windows memory-limit fields](https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-jobobject_extended_limit_information) and [private-memory counter semantics](https://learn.microsoft.com/en-us/windows/win32/api/psapi/ns-psapi-process_memory_counters_ex) inform this distinction.
+
+`0xc0000409` is a [fast-fail exception code](https://learn.microsoft.com/en-us/cpp/intrinsics/fastfail?view=msvc-170). The observed event alone does not identify hardware, a package, compromised code or the original cause. Read-only host/runtime diagnosis remains required before heavy jobs. Actual Codex app interruption, host reboot and numerical model recovery remain untested.
+
+## Actual Cëaroi audit and migration map
+
+The original R71 adopted pass-1 records are present under the authorized cold-storage root `F:/Cearoi_archive/rf1_cold`. The supplied `COLD_MOVE_LEDGER_20261003.json` binds exact original paths to relocated files and member hashes. `tools/build_legacy_bindings_v1.py` accepts explicit project/cold roots, baseline, ledger, archive limit and fresh output. It resolves only the original path or that exact ledger relocation; it does not search for a latest version or adopt a substitute. Large arrays stay in place. Their hashes are streamed and headers inspected without loading payload arrays.
+
+The [corrected bounded audit](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/evidence/jobs/legacy_bindings_v2/artifacts/bindings.json>) has 184 distinct assets: 143 on the project root and 41 on the cold root. It streamed 19,164,232,146 bytes, checked 325 authority comparisons over 137 assets, and bound 12 candidate terrain surfaces to partition/lake masks and three scalar field contracts each. Its 13 historical pass-1 generations include eleven continental grids, a world-island summary and forcing. The saved supervisor end records 17.19 seconds, zero active processes, a 256 MiB applied memory cap and two-CPU affinity. This audit time is influenced by caching and does not predict model time.
+
+| Inherited read | Explicit binding and interpretation |
+|---|---|
+| F80/F81 integrity surface and recorded source/input list | Exact candidate surface, original R73 provenance and preserved code identities; numerical acceptance remains open. |
+| Integrity v3/v4/v5 partition and protection reads | Named native partition, actual protection source and registration record. Water is `cls in {0,1,2} OR lake_id > 0`; land excludes water and class 3; class 3 is authored channel. These inherited meanings need a common operation-mask adapter. |
+| Integrity routing floor | Exact experimental `l8_routing_20260924_v16_p2d_<slug>` input. Reproducing the candidate requires acknowledging that experimental dependency. It does not turn pass 2 into adopted hydrology. |
+| R71 pass 1 | Exact old-geography records from the summary and relocation ledger. Never silently combine their grids with rebuilt terrain. World-island output is summary JSON, not a native flow grid. |
+| LP crater outlet lookup | Explicit legacy `heights_v16_20260923_v12/lp_elev_v16.json` identity; coordinate functions still require migration. |
+| Elevation datum | `planet_mean_sea_level`, read from the signed central profile; categorical mask fields have no vertical datum. |
+
+The report explicitly sets `full_dependency_closure: false`. Immediate provenance and named implicit reads are verified; recursive source/data closure, native phase/vector hydrology schemas/units and implemented coordinate adapters remain open. Both adopted and candidate geography retain their distinct authority states. No authored control or numerical source was changed.
+
+## Reproduce
+
+Use the interpreter pinned in the repository environment guide. From the repository root:
+
+```powershell
+python ChatGPT/world_model/tools/run_contract_tests_v3.py --report ChatGPT/world_model/evidence/contract_tests_next.json
+python ChatGPT/world_model/tools/run_legacy_binding_audit_v1.py --project-root . --cold-root F:/Cearoi_archive/rf1_cold --baseline ChatGPT/world_model/baselines/cearoi_p0_v2.json --ledger v3_new_world/modeling/registry/COLD_MOVE_LEDGER_20261003.json --work-root ChatGPT/world_model/evidence/jobs/legacy_bindings_next --generation-id legacy-bindings-next
+```
+
+The audit uses a 600-second wall budget, 256 MiB private-commit cap, two CPUs, four-process limit, 16 MiB polled output budget and one attempt. These limits were selected for streaming metadata inspection, not for terrain generation. Choose fresh report/generation paths when sources or dependencies change; completion and evidence cannot be overwritten. The active test runner v3 snapshots all packet Python sources and four profiles before execution and checks for mutation afterward. Snapshot sources are archival evidence, not modules to import from their hash-named directories.
+
+Run the separate delivery verifier with explicit saved test and audit paths as described in the current handoff. It checks evidence, preserved sources, typed metadata, completion and documentation links; it does not repeat a 19 GB read or provide scientific acceptance.

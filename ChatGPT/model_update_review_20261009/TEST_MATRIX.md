@@ -6,7 +6,7 @@ Packages P0–P8 are defined in the [update plan](<C:/Users/Zakalwe/Documents/Cl
 
 ## Completion cache and recovery
 
-The initial [foundation implementation](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/HANDOFF.md>) has 35 passing bounded test methods covering metadata, strict completion refusals and source preservation. Actual runner adoption, complete dependency discovery, process-tree limits and job/reboot recovery remain pending; this evidence does not mark every test in the table below complete.
+The [current foundation implementation](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/HANDOFF_RUN_CONTROL.md>) has 57 passing bounded methods, including owned-worker/supervisor death, exact synthetic checkpoint recovery, whole-tree limits, declared dependency changes and red-QA refusals. A read-only Cëaroi audit uses that supervisor. Actual numerical runner adoption, complete dependency discovery, app interruption, reboot recovery and native-runtime diagnosis remain pending; this evidence does not mark every test below complete. Corrupt committed checkpoints currently cause explicit refusal while retaining their bytes; scientific quarantine/predecessor policy still needs a numerical-stage design.
 
 | Test | Fixture and independent evidence | Acceptance | Package |
 |---|---|---|---|

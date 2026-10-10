@@ -2,10 +2,12 @@
 
 P1 denotes a blocker to promoting a reliable terrain or quantitative seasonal release. P2 denotes implementation needed for the agreed atlas or maintainability. These priorities are proposed work order, not amendments to the author's rulings. Evidence classes separate direct checks, source-confirmed defects, dated audit results and design choices.
 
+Implementation status: the [current handoff](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/HANDOFF_RUN_CONTROL.md>) records tested portable completion, checkpoint and Windows supervision, plus 184 verified immediate/implicit references. The legacy medium chain and scientific gates remain unchanged. Full closure, actual numerical/app/reboot recovery and diagnosis of an observed Python native fault remain blockers before heavy work.
+
 | ID | Priority | Finding | Evidence class and current status | Work package |
 |---|---|---|---|---|
 | R01 | P1 | Medium chain selects stale producer bundle and skips existing directories without valid completion | Current source confirmed; full S13 integration absent | P0, P1, P2 |
-| R02 | P1 | Completion helper accepts missing schema/artifacts and string failure gates; wrong type crashes | Reproduced with four malformed-record probes; strict portable replacement now has refusal-test evidence; old runner/helper integration still pending | P1 |
+| R02 | P1 | Completion helper accepts missing schema/artifacts and string failure gates; wrong type crashes | Reproduced with four malformed-record probes; strict replacement and bounded supervision have fixture/read-only-audit evidence; numerical runner/helper integration still pending | P1 |
 | R03 | P1 | Candidate air/precip phase caches lack full identity and mandatory residual rejection | Current source confirmed; world-scale effect not rerun | P1, P6 |
 | T01 | P1 | Authored negative floors are not represented in saved glacial elevation; final bed handoff unproven | Saved KT array/source checked; separate later bed exists; not a full rebuilt candidate | P2, P5 |
 | T02 | P1 | Extra admitted carve domain can be erased by original-domain support/restoration | Source confirmed, saved KT attribution in prior assessment | P2 |

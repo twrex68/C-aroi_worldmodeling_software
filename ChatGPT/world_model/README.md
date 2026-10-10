@@ -1,8 +1,8 @@
 # Maintained world-model foundation
 
-The first implementation milestone supplies reusable world/grid/field contracts, a verified Cëaroi baseline catalogue and a strict completion helper. These are executable foundation components. Terrain generation, extraction, seasonal models and the production runner have not yet been migrated.
+The maintained foundation supplies reusable world/grid/field contracts, verified Cëaroi reference catalogues, strict completion, an immutable checkpoint journal and a bounded Windows supervisor. A read-only legacy audit has run through the supervisor. Terrain generation, extraction, seasonal models and the inherited production runner have not yet been migrated.
 
-Read the [implementation handoff](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/HANDOFF.md>) for current status and the [interface guide](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/INTERFACES.md>) for schemas, assumptions and migration requirements. The agreed procedure remains the [model update plan](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/model_update_review_20261009/REVIEW_AND_PLAN.md>).
+Read the [current implementation handoff](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/HANDOFF_RUN_CONTROL.md>) for status, the [interface guide](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/INTERFACES.md>) for metadata schemas, and the [run-control guide](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/RUN_CONTROL.md>) for execution, recovery, migration bindings and primary sources. The agreed procedure remains the [model update plan](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/model_update_review_20261009/REVIEW_AND_PLAN.md>).
 
 ## What works now
 
@@ -11,8 +11,10 @@ Read the [implementation handoff](<C:/Users/Zakalwe/Documents/Claude/Projects/C�
 - `safe_io` bounds JSON/header reads, streams file hashes, refuses object/structured arrays and rejects paths outside a supplied asset root. Array payloads are not loaded into memory.
 - `StageContract` and `validate_completion` bind completion to the exact declared dependency material, expected artifacts, array schemas and typed gates. A valid failed-QA result remains reusable computation while dependent advancement is blocked.
 - `publish_completion` validates, flushes and exclusively publishes a new marker, then reads it back. Existing records cannot be replaced. This publication path was tested on this Windows filesystem; whole-machine reboot/power-loss recovery is still unverified.
+- `CheckpointStore` verifies immutable signed commit chains and bounded blobs; interrupted writes cannot advertise completion. The caller independently validates numerical state.
+- `run_stage` rehashes declared dependencies, supervises an owned Windows process tree, records bounded attempts and publishes strict completion after independent gates. Resource limits have the scope and polling qualifications documented in the run-control guide.
 
-The current test suite has **35 passing test methods**, with additional parameterized refusal cases inside those methods. The saved [test evidence](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/evidence/contract_tests_v7.json>) records cases, runtime and exact source/configuration snapshots. Its 0.237-second test time is a fixture measurement, not a model-run forecast.
+The current test suite has **57 passing test methods**, with additional parameterized refusal and interruption cases. The saved [test evidence](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/evidence/contract_tests_v12.json>) records raw observations and exact source/configuration snapshots. The earlier 35-test report remains historical. Fixture and streaming-audit times do not predict model-run performance.
 
 ## Baselines and authority
 
@@ -28,6 +30,8 @@ The catalogue builder checked **52 original hashes**, including every selected t
 
 The first adapter pass stopped at the known E003 loader mismatch. Freeze v16 records the loader before its default pointer moved from v15 to v16. The preserved code-store source exactly matches the frozen hash; the working source matches E003's separate hash. The resolution profile records both identities and the erratum. No original freeze, producer, generation or registry entry was changed. Archived source is evidence; do not execute it in the code-store directory, where historical relative-path assumptions would differ.
 
+The [relocation-aware binding audit](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/evidence/jobs/legacy_bindings_v2/artifacts/bindings.json>) additionally verifies **184 references** including native masks, named implicit terrain reads and exact adopted pass-1 records on `F:/Cearoi_archive/rf1_cold`. Its 325 original/relocation authority comparisons cover 137 assets. Candidate integrity surfaces consumed experimental pass-2 routing; the audit exposes that dependency without adopting it. Full recursive closure, native phase/vector schemas and coordinate implementation remain pending. The audit's first version had a datum-label mismatch; preserve its byte evidence but use the corrected v2 mapping.
+
 The [Cëaroi profile](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/profiles/cearoi_v1.json>) uses the effective author values with explicit SI units and citations. The [policy record](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/profiles/cearoi_policy_v1.json>) separates standing rulings from pending decisions. These profiles do not change the inputs of an inherited kernel until its consumer is migrated and tested.
 
 ## Run and reproduce
@@ -37,7 +41,7 @@ Use the verified interpreter described in the [environment guide](<C:/Users/Zaka
 From the repository root, save a fresh test record:
 
 ```powershell
-python ChatGPT/world_model/tools/run_contract_tests_v2.py --report ChatGPT/world_model/evidence/contract_tests_next.json
+python ChatGPT/world_model/tools/run_contract_tests_v3.py --report ChatGPT/world_model/evidence/contract_tests_next.json
 ```
 
 For module commands, use the `ChatGPT` directory as the package parent. The asset root is still supplied explicitly, so no numerical module infers the project location:
@@ -51,9 +55,9 @@ python -m world_model verify-catalog world_model/baselines/cearoi_p0_v2.json --a
 
 Choose fresh evidence filenames for each run. Existing evidence is refused, never overwritten. To reconstruct the Cëaroi catalogue, use the active `tools/build_cearoi_baseline_v2.py` adapter with explicit `--asset-root`, `--catalog-out`, `--report-out`, `--max-payload-bytes` and `--legacy-resolutions` arguments. The resolution file is `profiles/cearoi_legacy_resolutions_v1.json`. Version 1 is retained solely to reproduce the first stopped check.
 
-The active test runner is v2. It snapshots all 17 packet source files and four small profiles before testing, then refuses a passing claim if their bytes change during the run. Early reports' 28 distinct source versions were recovered against their exact hashes and retained in `evidence/source_store/`; [recovery evidence](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/evidence/source_recovery_v1.json>) records their basis. Those snapshots are source evidence, not importable modules in their hash-named locations. Replay by reconstructing the listed original paths in a fresh test directory, with the matching profile snapshots; never overwrite the active package to replay a failed historical check.
+The active test runner is v3. It snapshots every packet Python source and four small profiles before testing, records raw Windows observations, then refuses a passing claim if bytes change during the run. Early reports' 28 distinct source versions were recovered against their exact hashes and retained in `evidence/source_store/`; [recovery evidence](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/evidence/source_recovery_v1.json>) records their basis. Those snapshots are source evidence, not importable modules in their hash-named locations. Replay by reconstructing the listed original paths in a fresh test directory, with matching profile snapshots; never overwrite the active package to replay a failed historical check.
 
-The separate `ChatGPT/model_update_review_20261009/tools/verify_foundation_v1.py --report <fresh-report-path>` command, run from the repository root, checks saved evidence, snapshots, current tested source and documentation links. It writes a fresh delivery record and preserves its own verification source. This does not rerun array payload checks or replace the test/reader commands above.
+The separate `ChatGPT/model_update_review_20261009/tools/verify_run_control_v1.py` checks saved evidence, historical snapshots, current tested source, corrected audit completion/metadata and documentation links with explicit test/audit/report arguments. See the current handoff for its command. It does not repeat payload hashing or grant physical acceptance. The earlier `verify_foundation_v1.py` is retained for the historical milestone and intentionally does not certify this larger current source set.
 
 `check-completion` accepts a record, `--contract`, `--artifact-root` and `--max-payload-bytes`. Exit zero means the record and its outputs satisfy that contract's gates. It does not grant author acceptance. A valid `COMPUTED_FAILED_QA` result exits nonzero for advancement; its structured result still reports reusable computation.
 
@@ -62,3 +66,5 @@ The separate `ChatGPT/model_update_review_20261009/tools/verify_foundation_v1.py
 Keep reusable modules in this package and world-specific values/assets in versioned profiles/catalogues. The Cëaroi adapter is deliberately confined to `tools/`; another world does not import it. Logical IDs are independent of display names, paths are root-relative, and grid sizes come from supplied metadata. The [example profile](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/profiles/example_world_v1.json>) demonstrates metadata reuse only. It does not yet demonstrate map extraction or terrain building; that complete second-world test remains the stage 3 exit requirement.
 
 Keep imported data, numerical arrays and authored controls in their existing managed locations. This package contains code, configuration and small evidence records, not a second copy of large datasets. Later operators will sit behind these interfaces and existing entry points through tested adapters.
+
+A Python native fault occurred during a metadata planner and remains unexplained despite successful diagnostic/audit runs afterward. Heavy jobs remain pending read-only host/runtime diagnosis. Actual app interruption, reboot and numerical model recovery also remain unverified; the current evidence proves owned-process mechanics only.

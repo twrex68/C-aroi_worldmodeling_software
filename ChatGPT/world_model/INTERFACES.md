@@ -14,7 +14,12 @@ These interfaces version metadata and completion, not governing physical equatio
 | `__main__.py` | World/catalogue/completion CLI | Read-only validation, except exclusive creation of a requested evidence report. |
 | `tools/build_cearoi_baseline_v2.py` | Cëaroi F80/F81/R71 legacy adapter | World-specific selection is intentional here. Version 1 is the preserved first check, not an active alternative. |
 | `provenance.py` | Content-addressed source/small-config snapshots and readback | Exact byte preservation, not scientific adoption; numerical generations still use R73. |
-| `tools/run_contract_tests_v2.py` | Bounded fixtures, pre-run source/config snapshots and saved evidence | Small disposable synthetic inputs; v1 is historical. Does not certify a model or host hardware. |
+| `tools/run_contract_tests_v3.py` | Bounded fixtures, pre-run source/config snapshots, raw observations and saved evidence | Small disposable synthetic inputs; v1/v2 are historical. Does not certify a model or host hardware. |
+| `checkpoint.py` | `publish_bytes`, `CheckpointStore.commit/recover` | Immutable, bounded, contiguous commit chain; caller validates numerical state; process recovery only, no reboot proof. |
+| `windows_job.py` | `WindowsJob`, `ExclusiveRunLock`, `assert_previous_job_stopped` | Windows kernel-owned tree; hard private-commit/process/affinity limits; trusted code, no file/network sandbox. |
+| `supervisor.py` | `JobLimits`, `verify_dependencies`, `directory_usage`, `run_stage` | Explicit file bindings and attempts; time/disk are polled; complete dependency discovery remains caller responsibility. |
+| `tools/build_legacy_bindings_v1.py` | Explicit Cëaroi immediate/implicit read bindings and authorized cold relocations | No latest-version selection or model execution; full recursive closure and phase/vector schemas remain pending. |
+| `tools/run_legacy_binding_audit_v1.py` | Bounded supervisor integration for the read-only binding audit | Byte/header and profile gates only; no scientific or author acceptance. |
 
 ## World profile v1
 
@@ -63,7 +68,7 @@ Dependency material has exactly eight groups:
 - `seeds`: integer seeds, with the seed algorithm/schema recorded among configuration/code dependencies.
 - `environment`: explicit runtime/version strings. A frozen environment inventory and relevant numerical runtime are the producer's responsibility.
 
-The caller must build these groups from the full declared import/input closure and reverify immutable inputs before reuse. A hand-picked incomplete dependency list cannot be made complete by hashing it. Wiring closure discovery and actual runtime preflight into the supervisor is still P1 work.
+The caller must build these groups from the full declared import/input closure and reverify immutable inputs before reuse. A hand-picked incomplete dependency list cannot be made complete by hashing it. The supervisor now hashes explicit bindings before launch and after successful execution; complete closure discovery and production runtime preflight remain P0/P1 work.
 
 The contract requires 1–512 unique output paths and 1–128 unique gates. Every array output has an expected header schema. Output paths are checked before computation; publication remains inside the supplied artifact root. A `stage-completion-v1` record contains those same stage identities, the expected signature, explicit status, a complete artifact hash/size list and exactly the required gates. Each gate has an actual boolean `passed` and a declared evidence artifact. Strings such as `PASS`/`FAIL`, numbers, nulls, missing outputs/gates and contradictory statuses are refused.
 
@@ -78,6 +83,8 @@ File hashes and expected headers are checked against actual artifacts. JSON evid
 Publication first validates, writes/fsyncs private temporary metadata, then creates an exclusive hard link as the final marker and reads it back. It refuses existing markers and unsupported filesystems. Temporary metadata is the utility's own cheap fixture/record; model arrays and recovery inputs are never removed. A crash may leave temporary metadata or uncommitted filesystem state: restart must revalidate records and outputs. No reboot or forced-power-off certification is claimed.
 
 ## Migration and documentation requirements
+
+The [run-control guide](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/RUN_CONTROL.md>) specifies journal schemas, module calls, resource scope, attempt semantics and evidence. `supervisor-dependencies-v1` saves the contract plus root-relative file identities; immutable `stage-attempt-start-v1` records actual argv/limits and unique job ownership; `stage-supervision-v1` records outcomes and accounting. Checkpoint blobs are bounded raw bytes; `checkpoint-commit-v1` records sequence, signature, previous commit, blob identity and caller state. The `cearoi-legacy-bindings-v1` report labels verified immediate reads while explicitly refusing a full-closure claim.
 
 Retain historical numerical producers. Introduce compatibility adapters that accept world/catalogue/stage contracts, extract one responsibility at a time, and compare promised null paths and intended repairs against independent fixtures. Numerical code must not import the Cëaroi catalogue builder, infer an input from the newest filename, or obtain a planetary value from an embedded constant. Keep existing R73 numerical-generation provenance and source closure until its equivalent is independently verified.
 
