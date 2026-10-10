@@ -1,0 +1,424 @@
+{
+  "schema": "carrand-source-boundary-proof-v2",
+  "inputs": {
+    "mask": {
+      "path": "ChatGPT/world_model/evidence/carrand_individual_masks_v1.work/individual_lakes_candidate_v1.npz",
+      "sha256": "156a0f89ba589b1b1a0e4369ed6af425e9f0abfb7eb3a94e8a6e0c8cedad45cb"
+    },
+    "crop": {
+      "path": "ChatGPT/world_model/evidence/carrand_detail_v1.work/native_crop.npz",
+      "sha256": "4dcd1af4ec9025750f85e438caf6f682fd71647e3461935ceab7fe2610350afc"
+    },
+    "field": {
+      "path": "v3_new_world/modeling/intermediates/rf1/uplift_field_20260927_v2_lp/lp_uplift_field.npz",
+      "sha256": "e056cb2f39581ef7ebf73806836558e829b36164dddd58f8bb2baaa47196cffb"
+    },
+    "reference": {
+      "path": "v3_new_world/modeling/intermediates/rf1/partition_20260924_v17d_lp/lp_elev_feathered.npy",
+      "sha256": "3d55d4631f68a0e23b978ec4d480bcf9932f5513f23bac02e96d30570070b9c3"
+    },
+    "scaffold": {
+      "path": "ChatGPT/world_model/evidence/carrand_land_scaffold_v3.work/CARRAND_MIDDLE_LAND_SCAFFOLD_v3.npz",
+      "sha256": "e9fd8148d646b1b1dedbf3382cbd1377811ad5052600755fb8c4a5fd1a4710d3"
+    },
+    "control": {
+      "path": "ChatGPT/world_model/evidence/carrand_land_scaffold_v3.work/CARRAND_MIDDLE_LAND_SCAFFOLD_v3.json",
+      "sha256": "f928879b584ab1a4386c2f7297f39cc081325f72763022121c9a5395f3d81f81"
+    },
+    "raise_mask": {
+      "path": "Review/overlays and ai output/S13_compositions/r138_raise_mask_native.npy",
+      "sha256": "fd1f21f6af88eb24bd720e439d829762db15daf998058f4066a3a5446392c9b3"
+    },
+    "outlet_patch": {
+      "path": "ChatGPT/world_model/evidence/carrand_outlet_corrected_v3.work/CARRAND_OUTLET_TOPOLOGY_PATCH_v1.npz",
+      "sha256": "91fb04f6e9141d12ee44780de6ad4849493ce2fec50bf62a0c37551ba1b17275"
+    },
+    "inspection": {
+      "path": "ChatGPT/world_model/evidence/carrand_source_support_inspected_v1.work/CARRAND_SOURCE_SUPPORT_INSPECTION_v1.json",
+      "sha256": "e006aabaddc54db20fe2849aa7770b314a11e16a85d1466b689c80e3016c262b"
+    },
+    "candidates": {
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/CARRAND_SOURCE_CANDIDATES_v2.json",
+      "sha256": "336aff69ee47096cb65ad6480e24bca3531af9784903181d923027fbdb3e31fa"
+    },
+    "carry_implementation": {
+      "path": "ChatGPT/model_update_review_20261009/tools/carrand_source_support_v2.py",
+      "sha256": "fd8f3636ede76ca9f4669cc311efec8bda07fb052fbb257e7771974939edfc88"
+    },
+    "pilot_implementation": {
+      "path": "ChatGPT/model_update_review_20261009/tools/prove_carrand_source_carry_v3.py",
+      "sha256": "6ed8355cc130728709a85505b3bd2959975d87f93be54e2089e98e52a2fa3f21"
+    }
+  },
+  "checks": {
+    "null_support_exact": true,
+    "ineligible_cells_and_relative_process_fields_unchanged": true,
+    "feature_relief_headroom_carried": true,
+    "plain_source_survives_D_and_F_boundaries": true,
+    "selected_water_survives_reference_and_protection_restore": true,
+    "type1_and_type3_pre_raise_carries_full_datum": true,
+    "genuine_plain_mean_calibration": true,
+    "five_native_windows_committed": true,
+    "dry_shore_constraints_preserved": true,
+    "graded_raise_boundary_support": true,
+    "removed_barrier_excluded_from_all_land_support": true
+  },
+  "windows": [
+    {
+      "id": "carrand_shore",
+      "bbox": [
+        2122,
+        2250,
+        3898,
+        4026
+      ],
+      "summary": {
+        "schema": "carrand-source-carry-v2",
+        "binding": {
+          "source_field": {
+            "path": "v3_new_world/modeling/intermediates/rf1/uplift_field_20260927_v2_lp/lp_uplift_field.npz",
+            "sha256": "e056cb2f39581ef7ebf73806836558e829b36164dddd58f8bb2baaa47196cffb"
+          },
+          "scaffold": {
+            "path": "ChatGPT/world_model/evidence/carrand_land_scaffold_v3.work/CARRAND_MIDDLE_LAND_SCAFFOLD_v3.npz",
+            "sha256": "e9fd8148d646b1b1dedbf3382cbd1377811ad5052600755fb8c4a5fd1a4710d3"
+          },
+          "window": [
+            2122,
+            2250,
+            3898,
+            4026
+          ],
+          "scope": "source-boundary pilot only"
+        },
+        "plain_cells": 5258,
+        "feature_cells": 2508,
+        "selected_water_cells": 8618,
+        "transition_cells": 0,
+        "feature_rise_range_m": [
+          385.41156005859375,
+          398.2427978515625
+        ],
+        "global_plain_mean_revalidated": false,
+        "terrain_complete": false
+      },
+      "checkpoint": 1,
+      "source_payload": {
+        "path": "ChatGPT/world_model/evidence/carrand_source_support_inspected_v1.work/carrand_shore.npz",
+        "sha256": "8069872b14540bc26798bbe0f87df9fc12af685f5268d08cd6e14f8e8a179f4b",
+        "bytes": 95752
+      },
+      "support_manifest": {
+        "path": "ChatGPT/world_model/evidence/carrand_source_carry_v3.work/carrand_shore_support.json",
+        "sha256": "3f0d794cc88ab59abe21e993cd6ec0837033981c686a595083a4a234f6990b32",
+        "bytes": 855
+      }
+    },
+    {
+      "id": "wuran_shore",
+      "bbox": [
+        1614,
+        1742,
+        3617,
+        3745
+      ],
+      "summary": {
+        "schema": "carrand-source-carry-v2",
+        "binding": {
+          "source_field": {
+            "path": "v3_new_world/modeling/intermediates/rf1/uplift_field_20260927_v2_lp/lp_uplift_field.npz",
+            "sha256": "e056cb2f39581ef7ebf73806836558e829b36164dddd58f8bb2baaa47196cffb"
+          },
+          "scaffold": {
+            "path": "ChatGPT/world_model/evidence/carrand_land_scaffold_v3.work/CARRAND_MIDDLE_LAND_SCAFFOLD_v3.npz",
+            "sha256": "e9fd8148d646b1b1dedbf3382cbd1377811ad5052600755fb8c4a5fd1a4710d3"
+          },
+          "window": [
+            1614,
+            1742,
+            3617,
+            3745
+          ],
+          "scope": "source-boundary pilot only"
+        },
+        "plain_cells": 3000,
+        "feature_cells": 3357,
+        "selected_water_cells": 10027,
+        "transition_cells": 0,
+        "feature_rise_range_m": [
+          300.3333435058594,
+          379.5903625488281
+        ],
+        "global_plain_mean_revalidated": false,
+        "terrain_complete": false
+      },
+      "checkpoint": 2,
+      "source_payload": {
+        "path": "ChatGPT/world_model/evidence/carrand_source_support_inspected_v1.work/wuran_shore.npz",
+        "sha256": "c089063c4edef603406ccbd5a8ab7c4ba6ffa910a94d3ee6b8ebd872ac1c60ef",
+        "bytes": 94461
+      },
+      "support_manifest": {
+        "path": "ChatGPT/world_model/evidence/carrand_source_carry_v3.work/wuran_shore_support.json",
+        "sha256": "033d2a54e36bc5caba30921403e9a51cb374a862d579dee098c2fe45694f365e",
+        "bytes": 853
+      }
+    },
+    {
+      "id": "osul_shore",
+      "bbox": [
+        1154,
+        1282,
+        3766,
+        3894
+      ],
+      "summary": {
+        "schema": "carrand-source-carry-v2",
+        "binding": {
+          "source_field": {
+            "path": "v3_new_world/modeling/intermediates/rf1/uplift_field_20260927_v2_lp/lp_uplift_field.npz",
+            "sha256": "e056cb2f39581ef7ebf73806836558e829b36164dddd58f8bb2baaa47196cffb"
+          },
+          "scaffold": {
+            "path": "ChatGPT/world_model/evidence/carrand_land_scaffold_v3.work/CARRAND_MIDDLE_LAND_SCAFFOLD_v3.npz",
+            "sha256": "e9fd8148d646b1b1dedbf3382cbd1377811ad5052600755fb8c4a5fd1a4710d3"
+          },
+          "window": [
+            1154,
+            1282,
+            3766,
+            3894
+          ],
+          "scope": "source-boundary pilot only"
+        },
+        "plain_cells": 5088,
+        "feature_cells": 3024,
+        "selected_water_cells": 8272,
+        "transition_cells": 2791,
+        "feature_rise_range_m": [
+          80.2322769165039,
+          449.45672607421875
+        ],
+        "global_plain_mean_revalidated": false,
+        "terrain_complete": false
+      },
+      "checkpoint": 3,
+      "source_payload": {
+        "path": "ChatGPT/world_model/evidence/carrand_source_support_inspected_v1.work/osul_shore.npz",
+        "sha256": "48db0c3c46ff9fa588a149d99b8ea1ffabbb4d7e564dcf2fb5f467829a309c1c",
+        "bytes": 99694
+      },
+      "support_manifest": {
+        "path": "ChatGPT/world_model/evidence/carrand_source_carry_v3.work/osul_shore_support.json",
+        "sha256": "8f357fcdd1bb5798c51c92b2fb0c4a4b1ed2554d43100c0912e5064e67820040",
+        "bytes": 852
+      }
+    },
+    {
+      "id": "saral_shore",
+      "bbox": [
+        2294,
+        2422,
+        2384,
+        2512
+      ],
+      "summary": {
+        "schema": "carrand-source-carry-v2",
+        "binding": {
+          "source_field": {
+            "path": "v3_new_world/modeling/intermediates/rf1/uplift_field_20260927_v2_lp/lp_uplift_field.npz",
+            "sha256": "e056cb2f39581ef7ebf73806836558e829b36164dddd58f8bb2baaa47196cffb"
+          },
+          "scaffold": {
+            "path": "ChatGPT/world_model/evidence/carrand_land_scaffold_v3.work/CARRAND_MIDDLE_LAND_SCAFFOLD_v3.npz",
+            "sha256": "e9fd8148d646b1b1dedbf3382cbd1377811ad5052600755fb8c4a5fd1a4710d3"
+          },
+          "window": [
+            2294,
+            2422,
+            2384,
+            2512
+          ],
+          "scope": "source-boundary pilot only"
+        },
+        "plain_cells": 6593,
+        "feature_cells": 0,
+        "selected_water_cells": 8779,
+        "transition_cells": 0,
+        "feature_rise_range_m": null,
+        "global_plain_mean_revalidated": false,
+        "terrain_complete": false
+      },
+      "checkpoint": 4,
+      "source_payload": {
+        "path": "ChatGPT/world_model/evidence/carrand_source_support_inspected_v1.work/saral_shore.npz",
+        "sha256": "71c99fb4268b242749d7c03c63c9a333fcca57e06d7b4b82a93b24097948bcb9",
+        "bytes": 41207
+      },
+      "support_manifest": {
+        "path": "ChatGPT/world_model/evidence/carrand_source_carry_v3.work/saral_shore_support.json",
+        "sha256": "601f5b62aa5dc465096009391f1ff0020af60efa20545740ecc018a7916ce6e7",
+        "bytes": 853
+      }
+    },
+    {
+      "id": "carrand_feature_shore",
+      "bbox": [
+        3181,
+        3309,
+        3374,
+        3502
+      ],
+      "summary": {
+        "schema": "carrand-source-carry-v2",
+        "binding": {
+          "source_field": {
+            "path": "v3_new_world/modeling/intermediates/rf1/uplift_field_20260927_v2_lp/lp_uplift_field.npz",
+            "sha256": "e056cb2f39581ef7ebf73806836558e829b36164dddd58f8bb2baaa47196cffb"
+          },
+          "scaffold": {
+            "path": "ChatGPT/world_model/evidence/carrand_land_scaffold_v3.work/CARRAND_MIDDLE_LAND_SCAFFOLD_v3.npz",
+            "sha256": "e9fd8148d646b1b1dedbf3382cbd1377811ad5052600755fb8c4a5fd1a4710d3"
+          },
+          "window": [
+            3181,
+            3309,
+            3374,
+            3502
+          ],
+          "scope": "source-boundary pilot only"
+        },
+        "plain_cells": 1436,
+        "feature_cells": 3721,
+        "selected_water_cells": 11227,
+        "transition_cells": 0,
+        "feature_rise_range_m": [
+          317.5751037597656,
+          454.10650634765625
+        ],
+        "global_plain_mean_revalidated": false,
+        "terrain_complete": false
+      },
+      "checkpoint": 5,
+      "source_payload": {
+        "path": "ChatGPT/world_model/evidence/carrand_source_support_inspected_v1.work/carrand_feature_shore.npz",
+        "sha256": "93faafea35deceb58871c8d6d63bc4fff6ccf6695b558de89e58d9cfcbd42bdc",
+        "bytes": 99871
+      },
+      "support_manifest": {
+        "path": "ChatGPT/world_model/evidence/carrand_source_carry_v3.work/carrand_feature_shore_support.json",
+        "sha256": "cd7634aecd14434a32e7be6914958924084b64610b3c5422f96d4f9d2414ae61",
+        "bytes": 863
+      }
+    }
+  ],
+  "calibrations": [
+    {
+      "lake": "cearoi.lake.carrand",
+      "plain_cells": 216178,
+      "feature_or_protected_controls": 43710,
+      "original_class12_mean_m": 678.7960226501895,
+      "calibrated_genuine_plain_mean_m": 679.599615387811,
+      "required_plain_mean_m": 679.5996153878111,
+      "rise_scale": 1.0253460485054677,
+      "source_domain": "Historical v20 ownership for this source-boundary pilot; recalibrate against fresh C26 output before production."
+    },
+    {
+      "lake": "cearoi.lake.wuran",
+      "plain_cells": 44333,
+      "feature_or_protected_controls": 10927,
+      "original_class12_mean_m": 638.9637972048897,
+      "calibrated_genuine_plain_mean_m": 640.9407663302295,
+      "required_plain_mean_m": 640.9407663302295,
+      "rise_scale": 1.0647633033354122,
+      "source_domain": "Historical v20 ownership for this source-boundary pilot; recalibrate against fresh C26 output before production."
+    },
+    {
+      "lake": "cearoi.lake.osul",
+      "plain_cells": 23126,
+      "feature_or_protected_controls": 6283,
+      "original_class12_mean_m": 583.4400991221917,
+      "calibrated_genuine_plain_mean_m": 585.0,
+      "required_plain_mean_m": 585.0,
+      "rise_scale": 1.0503815340048506,
+      "source_domain": "Historical v20 ownership for this source-boundary pilot; recalibrate against fresh C26 output before production."
+    },
+    {
+      "lake": "cearoi.lake.saral",
+      "plain_cells": 17464,
+      "feature_or_protected_controls": 0,
+      "original_class12_mean_m": 1079.1856312631633,
+      "calibrated_genuine_plain_mean_m": 1079.1856313242267,
+      "required_plain_mean_m": 1079.1856313242267,
+      "rise_scale": 1.0000000018800614,
+      "source_domain": "Historical v20 ownership for this source-boundary pilot; recalibrate against fresh C26 output before production."
+    }
+  ],
+  "transition_support": {
+    "outside_raise_native_cells": 32,
+    "shape": "smoothstep",
+    "inside_raise_weight": 1,
+    "outer_weight": 0
+  },
+  "checkpoint_signature": "708faaf686fb9df92d8880c0b2744eacd2513b366ed3eb7979cac059302e9589",
+  "candidates": {
+    "schema": "carrand-source-candidates-v2",
+    "producers": [
+      {
+        "original": {
+          "path": "v3_new_world/modeling/scripts/l3_uplift_field_v25.py",
+          "sha256": "e0c08577da30e95e57413ba1492b071474a071b9702fa64015a47b4c277a947a"
+        },
+        "candidate": {
+          "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_uplift_field_v26_carrand.py",
+          "sha256": "e624a629748e19b0405eed1015714cfe85cc9ca85d3ba2eac7e6c9dad3125855"
+        },
+        "scope": "Source input/carry candidate only; no whole-stage or whole-chain numerical acceptance."
+      },
+      {
+        "original": {
+          "path": "v3_new_world/modeling/scripts/l3_mountain_lem_v43.py",
+          "sha256": "64c9f18ec72835e97e5384530a39a157eeec67cc0b4cd1054d341cbe4fc8b847"
+        },
+        "candidate": {
+          "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_mountain_lem_v44_carrand.py",
+          "sha256": "55edfa5e918ce75bad01af2d3b5353d787d5fe5ab81284929ee4ec993fd976c2"
+        },
+        "scope": "Source input/carry candidate only; no whole-stage or whole-chain numerical acceptance."
+      },
+      {
+        "original": {
+          "path": "v3_new_world/modeling/scripts/l3_seam_grade_v7.py",
+          "sha256": "23065ff8a39a3796814711fa5f857c7b9c9d59a95ccc4f4d20e6fc2303a6af38"
+        },
+        "candidate": {
+          "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_seam_grade_v8_carrand.py",
+          "sha256": "215a0d722ca0faec67d593dd51d5504c122f1cb90f6b82dc2289d43b02d7a4ec"
+        },
+        "scope": "Source input/carry candidate only; no whole-stage or whole-chain numerical acceptance."
+      },
+      {
+        "original": {
+          "path": "v3_new_world/modeling/scripts/l3_plains_stage_v9.py",
+          "sha256": "561d15acda2ed3876df38dbd6908e1140cecc12f90d45d55486af91ae003ec98"
+        },
+        "candidate": {
+          "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_plains_stage_v10_carrand.py",
+          "sha256": "1c2d0f0da038535c3ccbac77b0bb747044487c614ec20b3ff2e51a2797d401af"
+        },
+        "scope": "Source input/carry candidate only; no whole-stage or whole-chain numerical acceptance."
+      }
+    ],
+    "installed_in_production_chain": false
+  },
+  "source_boundary_proof_passed": true,
+  "full_stages_run": false,
+  "terrain_ready": false,
+  "scope": "Actual candidate C/D/F assignments on real native source windows, plus feature headroom and source means. This does not execute erosion, seam evolution, glacial carving, later interiors/integrity or a hydraulic solve.",
+  "unresolved": [
+    "Fresh C26 field and genuine-plain recalibration; the native fixtures use historical v20 field ownership.",
+    "Full registered R138 extent, shoreline-sector joins and base/feature transitions; no seamless regional terrain claim.",
+    "Production lake identity migration, actual channel/barrier bed realization, local receivers and final shore/mean gates.",
+    "Full-stage completion, interruption/recovery and compatible forcing before whole-chain execution."
+  ]
+}
