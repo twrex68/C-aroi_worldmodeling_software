@@ -7,6 +7,8 @@ These interfaces version metadata and completion, not governing physical equatio
 | Module | Public responsibility | Limits |
 |---|---|---|
 | `contracts.py` | `WorldSpec`, `PlanetSpec`, `GridSpec`, `FieldSpec`, `ArrayHeader`; exact keys, types and dimensions | No coordinate transforms or physical parameter-range calibration. `FieldSpec` currently covers scalar 2-D fields. |
+| `fields.py` | `PhaseAxis`, `AxisSpec`, `TemporalSpec`, `CellIndexSpec`, `TensorFieldSpec` | Explicit duration/axis/index/validity declarations; bounded small index-value checks; no full payload reader or receiver/vector implementation. |
+| `geometry.py` | `AffineRegistration`, `GeographicGrid`, `SphericalAEQD`, `great_circle_m` | Scalar spherical/affine support; no ellipsoid/datum conversion, legacy-chain migration or rotated degree-cell area integrator. |
 | `safe_io.py` | `load_json`, `relative_asset_path`, `resolve_asset`, `file_identity`, `array_headers`, `write_new_json` | Trusted local metadata inspection. It is not an arbitrary upload sandbox, a model-array loader or a multi-file checkpoint manager. |
 | `catalog.py` | `Catalog.from_dict`, `selected_asset`, `verify_catalog` | Explicit reference selection and hash/header checks; no source execution or approval inference. |
 | `legacy_identity.py` | `resolve_code_identity` | Exact, explicit preserved/working-code identities plus one named erratum; no hash waiver or automatic fallback. |
@@ -41,7 +43,7 @@ Positive/finite metadata validation does not establish support for arbitrary pla
 
 `GridSpec` requires a world ID, grid ID, `(rows, columns)` tuple, coordinate-adapter ID, registration-asset ID and an explicit `center` or `corner` convention. No map shape or Earth metric is built into the class. The registration adapter must prove centers, bounds, vector orientation and metrics; the metadata class cannot do that proof.
 
-`FieldSpec` requires a field/grid identity, physical quantity, units, datum when applicable, mask-asset identity and primitive numeric dtype. `validate_header` refuses wrong grid ID, shape or dtype; it never reshapes, casts or resamples implicitly. Phase/vector/hierarchical fields need a subsequent explicit schema, rather than an unlabelled extra axis.
+`FieldSpec` requires a field/grid identity, physical quantity, units, datum when applicable, mask-asset identity and primitive numeric dtype. `validate_header` refuses wrong grid ID, shape or dtype; it never reshapes, casts or resamples implicitly. The separate seasonal/indexed extension and implemented scalar coordinate subset are documented with equations, limits and tests in the [field/geometry guide](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/GEOMETRY_AND_FIELDS.md>). Vector/hierarchical fields still need subsequent schemas.
 
 `ArrayHeader` records immutable member identity, shape, primitive dtype, storage order and calculated payload bytes. Numeric fields refuse Python objects. The local archive inspector also permits fixed-width string arrays used as legacy metadata; it reads their headers only. Structured/object/complex and other unsupported dtypes are refused. NPY versions 1.0/2.0/3.0 are recognized, with a 64 KiB header limit and at most eight dimensions. NPZ inspection allows at most 512 unique flat NPY members, checks declared lengths and aggregate decompressed payload against the caller's explicit cap, and never extracts files.
 

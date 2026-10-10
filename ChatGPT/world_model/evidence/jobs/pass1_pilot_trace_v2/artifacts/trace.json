@@ -1,0 +1,838 @@
+{
+  "schema": "pass1-pilot-trace-v1",
+  "written_utc": "2026-10-10T04:18:20.613530+00:00",
+  "passed": true,
+  "pilot": "l8_routing_20260923_v8_r1_kal_ushar",
+  "inputs": [
+    {
+      "role": "terrain",
+      "original_path": "v3_new_world/modeling/intermediates/rf1/heights_v14_20260920_v1/kal_ushar_elev_v14.npy",
+      "root": "project",
+      "path": "v3_new_world/modeling/intermediates/rf1/heights_v14_20260920_v1/kal_ushar_elev_v14.npy",
+      "sha256": "bca8f74840a39b2634d08f69672e4f8fbafd8cbf9da00cf5f769d0e2be4673f5",
+      "bytes": 178978944,
+      "original_input_hash_recorded": false,
+      "ledger_hash_checked": false
+    },
+    {
+      "role": "drainage_graph",
+      "original_path": "v3_new_world/modeling/intermediates/rf1/drainage_graph_20260920_v1/kal_ushar_graph.json",
+      "root": "project",
+      "path": "v3_new_world/modeling/intermediates/rf1/drainage_graph_20260920_v1/kal_ushar_graph.json",
+      "sha256": "6f0441d7aa2c875bbd1cd79a5d52aa90ba363273ded1f6f61a74c0dc9e42ca36",
+      "bytes": 1210,
+      "original_input_hash_recorded": false,
+      "ledger_hash_checked": false
+    },
+    {
+      "role": "partition",
+      "original_path": "v3_new_world/modeling/intermediates/rf1/partition_20260920_v3/kal_ushar_partition.npz",
+      "root": "project",
+      "path": "v3_new_world/modeling/intermediates/rf1/partition_20260920_v3/kal_ushar_partition.npz",
+      "sha256": "169ce57c487dbb76414f840fe1a30a78172d72873db20c8d6d74ac6ffbd91358",
+      "bytes": 595471,
+      "original_input_hash_recorded": false,
+      "ledger_hash_checked": false
+    },
+    {
+      "role": "lake_levels",
+      "original_path": "v3_new_world/modeling/intermediates/rf1/final_rechecks_20260921_v1.json",
+      "root": "rf1_cold",
+      "path": "final_rechecks_20260921_v1.json",
+      "sha256": "7dd7bc6a10404863e270bea1adaed905c1de6b4da88de95b4024fcf2d1f912ea",
+      "bytes": 4503,
+      "original_input_hash_recorded": false,
+      "ledger_hash_checked": true
+    },
+    {
+      "role": "registration",
+      "original_path": "v3_new_world/modeling/intermediates/rf1/c1/refit_drymatched_20260918/kal_ushar/candidate_transform.json",
+      "root": "project",
+      "path": "v3_new_world/modeling/intermediates/rf1/c1/refit_drymatched_20260918/kal_ushar/candidate_transform.json",
+      "sha256": "ebb1718fbe5c2f4f7aa11835d006b4d3aad711c287d10d35b51784dbefc3e8c3",
+      "bytes": 380,
+      "original_input_hash_recorded": false,
+      "ledger_hash_checked": false
+    },
+    {
+      "role": "climate_freeze",
+      "original_path": "v3_new_world/modeling/intermediates/rf1/climate_stage_freeze_20260922_v16.json",
+      "root": "project",
+      "path": "v3_new_world/modeling/intermediates/rf1/climate_stage_freeze_20260922_v16.json",
+      "sha256": "ecab3e8bee8f00e8b2e6d27d32062be7b29bcbb46a0feb022e75bea7ca91e279",
+      "bytes": 33013,
+      "original_input_hash_recorded": true,
+      "ledger_hash_checked": false
+    },
+    {
+      "role": "air2d",
+      "original_path": "v3_new_world/modeling/intermediates/rf1/l4_air2d_20260922_v4_r69_sth/air2d_v1.npz",
+      "root": "project",
+      "path": "v3_new_world/modeling/intermediates/rf1/l4_air2d_20260922_v4_r69_sth/air2d_v1.npz",
+      "sha256": "32e80e090ce07fb51764e6250867b4f22ecf9c777343b5de1d361ce1fb26dcd8",
+      "bytes": 53523372,
+      "original_input_hash_recorded": true,
+      "ledger_hash_checked": false
+    },
+    {
+      "role": "precip",
+      "original_path": "v3_new_world/modeling/intermediates/rf1/l6_precip_20260922_v8_sth/l6_precip_v1.npz",
+      "root": "project",
+      "path": "v3_new_world/modeling/intermediates/rf1/l6_precip_20260922_v8_sth/l6_precip_v1.npz",
+      "sha256": "73c925506f853d2b673fbf046637cc31d72aaabffaad04a94051b5b09d3cd926",
+      "bytes": 94810079,
+      "original_input_hash_recorded": true,
+      "ledger_hash_checked": false
+    }
+  ],
+  "sources": [
+    {
+      "asset_id": "asset.1a7e2bb30c7055cabbf0",
+      "original_path": "v3_new_world/modeling/registry/code_store/4a/4a3c53c649ba54c17329fc864c45b7a336f667839b5f51ce88c50079792cd1c1.py",
+      "sha256": "4a3c53c649ba54c17329fc864c45b7a336f667839b5f51ce88c50079792cd1c1",
+      "bytes": 34260,
+      "imports": [
+        "import argparse",
+        "import json",
+        "import sys",
+        "import time",
+        "from datetime import date",
+        "from pathlib import Path",
+        "import numpy as np",
+        "from scipy import ndimage",
+        "import cearoi_climate_loader_v1 as CL",
+        "import cearoi_hydro_v2 as H",
+        "import cearoi_native_geom_v1 as G",
+        "import cearoi_route_v2 as RT",
+        "import cearoi_seeds_v1 as SS",
+        "import c1_greenhouse_tunes_v1 as EBM"
+      ]
+    },
+    {
+      "asset_id": "asset.57a898042df2e41ba1fa",
+      "original_path": "v3_new_world/modeling/registry/code_store/9a/9a02b7aafced3978c46ef1c0236e3a234e35a9b21a48594a7c19024f08312c82.py",
+      "sha256": "9a02b7aafced3978c46ef1c0236e3a234e35a9b21a48594a7c19024f08312c82",
+      "bytes": 16377,
+      "imports": [
+        "import json",
+        "import math",
+        "from datetime import datetime, timezone",
+        "from pathlib import Path",
+        "import numpy as np",
+        "import cearoi_metric_v1 as M"
+      ]
+    },
+    {
+      "asset_id": "asset.290b0956a134a9e1c31e",
+      "original_path": "v3_new_world/modeling/registry/code_store/bc/bcfb290e3588741dbd09f1279a24afb8f53f7187cae0d8f4ae97ec6cfa66d57d.py",
+      "sha256": "bcfb290e3588741dbd09f1279a24afb8f53f7187cae0d8f4ae97ec6cfa66d57d",
+      "bytes": 8144,
+      "imports": [
+        "import hashlib",
+        "import json",
+        "from pathlib import Path",
+        "import numpy as np"
+      ]
+    },
+    {
+      "asset_id": "asset.9e597d78a41658e0da69",
+      "original_path": "v3_new_world/modeling/registry/code_store/45/453d214849ba53793a57f22c8eecaae3c6bb79afd9bf4869f4fcb620a1869433.py",
+      "sha256": "453d214849ba53793a57f22c8eecaae3c6bb79afd9bf4869f4fcb620a1869433",
+      "bytes": 10579,
+      "imports": [
+        "from __future__ import annotations",
+        "import math",
+        "import numpy as np",
+        "from numba import njit"
+      ]
+    },
+    {
+      "asset_id": "asset.ea1d5deb2f5e5a01cd65",
+      "original_path": "v3_new_world/modeling/registry/code_store/ec/ecab189e46f2d92b77585d6bc0f0dadc86689edfd3f30b577282882cc975e404.py",
+      "sha256": "ecab189e46f2d92b77585d6bc0f0dadc86689edfd3f30b577282882cc975e404",
+      "bytes": 7231,
+      "imports": [
+        "import numpy as np",
+        "from scipy import ndimage",
+        "from scipy.spatial import cKDTree"
+      ]
+    },
+    {
+      "asset_id": "asset.26187a5869d04bb5b1b5",
+      "original_path": "v3_new_world/modeling/registry/code_store/65/657f19fe54774030833d85092aae48abc6c014b76c71e291e37b77a0124e9e32.py",
+      "sha256": "657f19fe54774030833d85092aae48abc6c014b76c71e291e37b77a0124e9e32",
+      "bytes": 10343,
+      "imports": [
+        "from __future__ import annotations",
+        "import json",
+        "from pathlib import Path",
+        "import numpy as np",
+        "from scipy import ndimage",
+        "import cearoi_metric_v1 as M"
+      ]
+    },
+    {
+      "asset_id": "asset.f9eabb1661e68ec06c1e",
+      "original_path": "v3_new_world/modeling/registry/code_store/e2/e297ea1cebad695e215c22bb191e48a703fec3d5f82bb959bb9409fa3123797e.py",
+      "sha256": "e297ea1cebad695e215c22bb191e48a703fec3d5f82bb959bb9409fa3123797e",
+      "bytes": 12036,
+      "imports": [
+        "from __future__ import annotations",
+        "import math",
+        "import numpy as np",
+        "from numba import njit"
+      ]
+    },
+    {
+      "asset_id": "asset.65027404d6d05052bf8e",
+      "original_path": "v3_new_world/modeling/registry/code_store/6a/6a8b00124b199ecba9ade5e78a48520965e1bc31e566b346b8a271e67653a704.py",
+      "sha256": "6a8b00124b199ecba9ade5e78a48520965e1bc31e566b346b8a271e67653a704",
+      "bytes": 3072,
+      "imports": [
+        "from __future__ import annotations",
+        "import hashlib",
+        "import json",
+        "import numpy as np"
+      ]
+    }
+  ],
+  "streamed_bytes": 327946972,
+  "phase_axis": {
+    "axis_id": "pass1-season",
+    "world_id": "cearoi",
+    "period_s": 53568000,
+    "edges_s": [
+      0.0,
+      3348000.0,
+      6696000.0,
+      10044000.0,
+      13392000.0,
+      16740000.0,
+      20088000.0,
+      23436000.0,
+      26784000.0,
+      30132000.0,
+      33480000.0,
+      36828000.0,
+      40176000.0,
+      43524000.0,
+      46872000.0,
+      50220000.0,
+      53568000.0
+    ],
+    "origin": "perihelion",
+    "authority": "Frozen hydro_v2 and historical schema review v2"
+  },
+  "indexed_fields": [
+    {
+      "generation": "l8_routing_20260923_v8_r1_kal_ushar",
+      "array_asset_id": "asset.494d86a49023f73fcbc8",
+      "grid": {
+        "grid_id": "pass1.l8_routing_20260923_v8_r1_kal_ushar",
+        "world_id": "cearoi",
+        "shape": [
+          5462,
+          8192
+        ],
+        "coordinate_system": "legacy_native_pending_adapter",
+        "registration_asset_id": "historical-registration-pending",
+        "cell_reference": "center"
+      },
+      "index": {
+        "index_asset_id": "asset.494d86a49023f73fcbc8.river_idx",
+        "grid_id": "pass1.l8_routing_20260923_v8_r1_kal_ushar",
+        "count": 579697,
+        "dtype": "<i8",
+        "flattening": "C"
+      },
+      "field": {
+        "field_id": "asset.494d86a49023f73fcbc8.river_q",
+        "world_id": "cearoi",
+        "grid_id": "pass1.l8_routing_20260923_v8_r1_kal_ushar",
+        "quantity": "discharge",
+        "units": "m3/s",
+        "vertical_datum": null,
+        "validity_asset_id": null,
+        "dtype": "<f4",
+        "fortran_order": false,
+        "layout": "indexed_grid",
+        "axes": [
+          {
+            "name": "river",
+            "role": "entity",
+            "size": 579697
+          },
+          {
+            "name": "phase",
+            "role": "phase",
+            "size": 16
+          }
+        ],
+        "temporal": {
+          "meaning": "interval_mean",
+          "axis_id": "pass1-season"
+        },
+        "index_asset_id": "asset.494d86a49023f73fcbc8.river_idx"
+      },
+      "payload_validity_verified": false,
+      "registration_verified": false
+    },
+    {
+      "generation": "l8_routing_20260923_v8_r1_arisca_ulthwain",
+      "array_asset_id": "asset.ae579db568253f5e59bc",
+      "grid": {
+        "grid_id": "pass1.l8_routing_20260923_v8_r1_arisca_ulthwain",
+        "world_id": "cearoi",
+        "shape": [
+          4722,
+          8192
+        ],
+        "coordinate_system": "legacy_native_pending_adapter",
+        "registration_asset_id": "historical-registration-pending",
+        "cell_reference": "center"
+      },
+      "index": {
+        "index_asset_id": "asset.ae579db568253f5e59bc.river_idx",
+        "grid_id": "pass1.l8_routing_20260923_v8_r1_arisca_ulthwain",
+        "count": 648545,
+        "dtype": "<i8",
+        "flattening": "C"
+      },
+      "field": {
+        "field_id": "asset.ae579db568253f5e59bc.river_q",
+        "world_id": "cearoi",
+        "grid_id": "pass1.l8_routing_20260923_v8_r1_arisca_ulthwain",
+        "quantity": "discharge",
+        "units": "m3/s",
+        "vertical_datum": null,
+        "validity_asset_id": null,
+        "dtype": "<f4",
+        "fortran_order": false,
+        "layout": "indexed_grid",
+        "axes": [
+          {
+            "name": "river",
+            "role": "entity",
+            "size": 648545
+          },
+          {
+            "name": "phase",
+            "role": "phase",
+            "size": 16
+          }
+        ],
+        "temporal": {
+          "meaning": "interval_mean",
+          "axis_id": "pass1-season"
+        },
+        "index_asset_id": "asset.ae579db568253f5e59bc.river_idx"
+      },
+      "payload_validity_verified": false,
+      "registration_verified": false
+    },
+    {
+      "generation": "l8_routing_20260923_v8_r1_kethara",
+      "array_asset_id": "asset.65f3555a43a460fa7d6c",
+      "grid": {
+        "grid_id": "pass1.l8_routing_20260923_v8_r1_kethara",
+        "world_id": "cearoi",
+        "shape": [
+          8192,
+          8156
+        ],
+        "coordinate_system": "legacy_native_pending_adapter",
+        "registration_asset_id": "historical-registration-pending",
+        "cell_reference": "center"
+      },
+      "index": {
+        "index_asset_id": "asset.65f3555a43a460fa7d6c.river_idx",
+        "grid_id": "pass1.l8_routing_20260923_v8_r1_kethara",
+        "count": 913143,
+        "dtype": "<i8",
+        "flattening": "C"
+      },
+      "field": {
+        "field_id": "asset.65f3555a43a460fa7d6c.river_q",
+        "world_id": "cearoi",
+        "grid_id": "pass1.l8_routing_20260923_v8_r1_kethara",
+        "quantity": "discharge",
+        "units": "m3/s",
+        "vertical_datum": null,
+        "validity_asset_id": null,
+        "dtype": "<f4",
+        "fortran_order": false,
+        "layout": "indexed_grid",
+        "axes": [
+          {
+            "name": "river",
+            "role": "entity",
+            "size": 913143
+          },
+          {
+            "name": "phase",
+            "role": "phase",
+            "size": 16
+          }
+        ],
+        "temporal": {
+          "meaning": "interval_mean",
+          "axis_id": "pass1-season"
+        },
+        "index_asset_id": "asset.65f3555a43a460fa7d6c.river_idx"
+      },
+      "payload_validity_verified": false,
+      "registration_verified": false
+    },
+    {
+      "generation": "l8_routing_20260923_v8_r1_karas_guran",
+      "array_asset_id": "asset.30dfdec3b125b3028fcf",
+      "grid": {
+        "grid_id": "pass1.l8_routing_20260923_v8_r1_karas_guran",
+        "world_id": "cearoi",
+        "shape": [
+          8192,
+          6768
+        ],
+        "coordinate_system": "legacy_native_pending_adapter",
+        "registration_asset_id": "historical-registration-pending",
+        "cell_reference": "center"
+      },
+      "index": {
+        "index_asset_id": "asset.30dfdec3b125b3028fcf.river_idx",
+        "grid_id": "pass1.l8_routing_20260923_v8_r1_karas_guran",
+        "count": 980135,
+        "dtype": "<i8",
+        "flattening": "C"
+      },
+      "field": {
+        "field_id": "asset.30dfdec3b125b3028fcf.river_q",
+        "world_id": "cearoi",
+        "grid_id": "pass1.l8_routing_20260923_v8_r1_karas_guran",
+        "quantity": "discharge",
+        "units": "m3/s",
+        "vertical_datum": null,
+        "validity_asset_id": null,
+        "dtype": "<f4",
+        "fortran_order": false,
+        "layout": "indexed_grid",
+        "axes": [
+          {
+            "name": "river",
+            "role": "entity",
+            "size": 980135
+          },
+          {
+            "name": "phase",
+            "role": "phase",
+            "size": 16
+          }
+        ],
+        "temporal": {
+          "meaning": "interval_mean",
+          "axis_id": "pass1-season"
+        },
+        "index_asset_id": "asset.30dfdec3b125b3028fcf.river_idx"
+      },
+      "payload_validity_verified": false,
+      "registration_verified": false
+    },
+    {
+      "generation": "l8_routing_20260923_v8_r1_alturasia",
+      "array_asset_id": "asset.d3328890e4a3155f718a",
+      "grid": {
+        "grid_id": "pass1.l8_routing_20260923_v8_r1_alturasia",
+        "world_id": "cearoi",
+        "shape": [
+          8192,
+          8088
+        ],
+        "coordinate_system": "legacy_native_pending_adapter",
+        "registration_asset_id": "historical-registration-pending",
+        "cell_reference": "center"
+      },
+      "index": {
+        "index_asset_id": "asset.d3328890e4a3155f718a.river_idx",
+        "grid_id": "pass1.l8_routing_20260923_v8_r1_alturasia",
+        "count": 960259,
+        "dtype": "<i8",
+        "flattening": "C"
+      },
+      "field": {
+        "field_id": "asset.d3328890e4a3155f718a.river_q",
+        "world_id": "cearoi",
+        "grid_id": "pass1.l8_routing_20260923_v8_r1_alturasia",
+        "quantity": "discharge",
+        "units": "m3/s",
+        "vertical_datum": null,
+        "validity_asset_id": null,
+        "dtype": "<f4",
+        "fortran_order": false,
+        "layout": "indexed_grid",
+        "axes": [
+          {
+            "name": "river",
+            "role": "entity",
+            "size": 960259
+          },
+          {
+            "name": "phase",
+            "role": "phase",
+            "size": 16
+          }
+        ],
+        "temporal": {
+          "meaning": "interval_mean",
+          "axis_id": "pass1-season"
+        },
+        "index_asset_id": "asset.d3328890e4a3155f718a.river_idx"
+      },
+      "payload_validity_verified": false,
+      "registration_verified": false
+    },
+    {
+      "generation": "l8_routing_20260923_v8_r1_kal_torith",
+      "array_asset_id": "asset.a80865eff819de718625",
+      "grid": {
+        "grid_id": "pass1.l8_routing_20260923_v8_r1_kal_torith",
+        "world_id": "cearoi",
+        "shape": [
+          6790,
+          8192
+        ],
+        "coordinate_system": "legacy_native_pending_adapter",
+        "registration_asset_id": "historical-registration-pending",
+        "cell_reference": "center"
+      },
+      "index": {
+        "index_asset_id": "asset.a80865eff819de718625.river_idx",
+        "grid_id": "pass1.l8_routing_20260923_v8_r1_kal_torith",
+        "count": 980473,
+        "dtype": "<i8",
+        "flattening": "C"
+      },
+      "field": {
+        "field_id": "asset.a80865eff819de718625.river_q",
+        "world_id": "cearoi",
+        "grid_id": "pass1.l8_routing_20260923_v8_r1_kal_torith",
+        "quantity": "discharge",
+        "units": "m3/s",
+        "vertical_datum": null,
+        "validity_asset_id": null,
+        "dtype": "<f4",
+        "fortran_order": false,
+        "layout": "indexed_grid",
+        "axes": [
+          {
+            "name": "river",
+            "role": "entity",
+            "size": 980473
+          },
+          {
+            "name": "phase",
+            "role": "phase",
+            "size": 16
+          }
+        ],
+        "temporal": {
+          "meaning": "interval_mean",
+          "axis_id": "pass1-season"
+        },
+        "index_asset_id": "asset.a80865eff819de718625.river_idx"
+      },
+      "payload_validity_verified": false,
+      "registration_verified": false
+    },
+    {
+      "generation": "l8_routing_20260923_v8_r1_sironia",
+      "array_asset_id": "asset.e5b7222e6ff25be1bada",
+      "grid": {
+        "grid_id": "pass1.l8_routing_20260923_v8_r1_sironia",
+        "world_id": "cearoi",
+        "shape": [
+          8192,
+          8192
+        ],
+        "coordinate_system": "legacy_native_pending_adapter",
+        "registration_asset_id": "historical-registration-pending",
+        "cell_reference": "center"
+      },
+      "index": {
+        "index_asset_id": "asset.e5b7222e6ff25be1bada.river_idx",
+        "grid_id": "pass1.l8_routing_20260923_v8_r1_sironia",
+        "count": 1071680,
+        "dtype": "<i8",
+        "flattening": "C"
+      },
+      "field": {
+        "field_id": "asset.e5b7222e6ff25be1bada.river_q",
+        "world_id": "cearoi",
+        "grid_id": "pass1.l8_routing_20260923_v8_r1_sironia",
+        "quantity": "discharge",
+        "units": "m3/s",
+        "vertical_datum": null,
+        "validity_asset_id": null,
+        "dtype": "<f4",
+        "fortran_order": false,
+        "layout": "indexed_grid",
+        "axes": [
+          {
+            "name": "river",
+            "role": "entity",
+            "size": 1071680
+          },
+          {
+            "name": "phase",
+            "role": "phase",
+            "size": 16
+          }
+        ],
+        "temporal": {
+          "meaning": "interval_mean",
+          "axis_id": "pass1-season"
+        },
+        "index_asset_id": "asset.e5b7222e6ff25be1bada.river_idx"
+      },
+      "payload_validity_verified": false,
+      "registration_verified": false
+    },
+    {
+      "generation": "l8_routing_20260923_v8_r1_maris",
+      "array_asset_id": "asset.c7dd94d5d49836d83ace",
+      "grid": {
+        "grid_id": "pass1.l8_routing_20260923_v8_r1_maris",
+        "world_id": "cearoi",
+        "shape": [
+          8192,
+          8192
+        ],
+        "coordinate_system": "legacy_native_pending_adapter",
+        "registration_asset_id": "historical-registration-pending",
+        "cell_reference": "center"
+      },
+      "index": {
+        "index_asset_id": "asset.c7dd94d5d49836d83ace.river_idx",
+        "grid_id": "pass1.l8_routing_20260923_v8_r1_maris",
+        "count": 470011,
+        "dtype": "<i8",
+        "flattening": "C"
+      },
+      "field": {
+        "field_id": "asset.c7dd94d5d49836d83ace.river_q",
+        "world_id": "cearoi",
+        "grid_id": "pass1.l8_routing_20260923_v8_r1_maris",
+        "quantity": "discharge",
+        "units": "m3/s",
+        "vertical_datum": null,
+        "validity_asset_id": null,
+        "dtype": "<f4",
+        "fortran_order": false,
+        "layout": "indexed_grid",
+        "axes": [
+          {
+            "name": "river",
+            "role": "entity",
+            "size": 470011
+          },
+          {
+            "name": "phase",
+            "role": "phase",
+            "size": 16
+          }
+        ],
+        "temporal": {
+          "meaning": "interval_mean",
+          "axis_id": "pass1-season"
+        },
+        "index_asset_id": "asset.c7dd94d5d49836d83ace.river_idx"
+      },
+      "payload_validity_verified": false,
+      "registration_verified": false
+    },
+    {
+      "generation": "l8_routing_20260923_v8_p8",
+      "array_asset_id": "asset.1292e9a84a6904646644",
+      "grid": {
+        "grid_id": "pass1.l8_routing_20260923_v8_p8",
+        "world_id": "cearoi",
+        "shape": [
+          8192,
+          4914
+        ],
+        "coordinate_system": "legacy_native_pending_adapter",
+        "registration_asset_id": "historical-registration-pending",
+        "cell_reference": "center"
+      },
+      "index": {
+        "index_asset_id": "asset.1292e9a84a6904646644.river_idx",
+        "grid_id": "pass1.l8_routing_20260923_v8_p8",
+        "count": 963008,
+        "dtype": "<i8",
+        "flattening": "C"
+      },
+      "field": {
+        "field_id": "asset.1292e9a84a6904646644.river_q",
+        "world_id": "cearoi",
+        "grid_id": "pass1.l8_routing_20260923_v8_p8",
+        "quantity": "discharge",
+        "units": "m3/s",
+        "vertical_datum": null,
+        "validity_asset_id": null,
+        "dtype": "<f4",
+        "fortran_order": false,
+        "layout": "indexed_grid",
+        "axes": [
+          {
+            "name": "river",
+            "role": "entity",
+            "size": 963008
+          },
+          {
+            "name": "phase",
+            "role": "phase",
+            "size": 16
+          }
+        ],
+        "temporal": {
+          "meaning": "interval_mean",
+          "axis_id": "pass1-season"
+        },
+        "index_asset_id": "asset.1292e9a84a6904646644.river_idx"
+      },
+      "payload_validity_verified": false,
+      "registration_verified": false
+    },
+    {
+      "generation": "l8_routing_20260923_v15_r7_lp",
+      "array_asset_id": "asset.1b714e9b10a69b6f2b0e",
+      "grid": {
+        "grid_id": "pass1.l8_routing_20260923_v15_r7_lp",
+        "world_id": "cearoi",
+        "shape": [
+          7572,
+          8192
+        ],
+        "coordinate_system": "legacy_native_pending_adapter",
+        "registration_asset_id": "historical-registration-pending",
+        "cell_reference": "center"
+      },
+      "index": {
+        "index_asset_id": "asset.1b714e9b10a69b6f2b0e.river_idx",
+        "grid_id": "pass1.l8_routing_20260923_v15_r7_lp",
+        "count": 1529309,
+        "dtype": "<i8",
+        "flattening": "C"
+      },
+      "field": {
+        "field_id": "asset.1b714e9b10a69b6f2b0e.river_q",
+        "world_id": "cearoi",
+        "grid_id": "pass1.l8_routing_20260923_v15_r7_lp",
+        "quantity": "discharge",
+        "units": "m3/s",
+        "vertical_datum": null,
+        "validity_asset_id": null,
+        "dtype": "<f4",
+        "fortran_order": false,
+        "layout": "indexed_grid",
+        "axes": [
+          {
+            "name": "river",
+            "role": "entity",
+            "size": 1529309
+          },
+          {
+            "name": "phase",
+            "role": "phase",
+            "size": 16
+          }
+        ],
+        "temporal": {
+          "meaning": "interval_mean",
+          "axis_id": "pass1-season"
+        },
+        "index_asset_id": "asset.1b714e9b10a69b6f2b0e.river_idx"
+      },
+      "payload_validity_verified": false,
+      "registration_verified": false
+    },
+    {
+      "generation": "l8_routing_20260923_v11_r3_polnaria",
+      "array_asset_id": "asset.59eb4f961edca1f521b8",
+      "grid": {
+        "grid_id": "pass1.l8_routing_20260923_v11_r3_polnaria",
+        "world_id": "cearoi",
+        "shape": [
+          8192,
+          8192
+        ],
+        "coordinate_system": "legacy_native_pending_adapter",
+        "registration_asset_id": "historical-registration-pending",
+        "cell_reference": "center"
+      },
+      "index": {
+        "index_asset_id": "asset.59eb4f961edca1f521b8.river_idx",
+        "grid_id": "pass1.l8_routing_20260923_v11_r3_polnaria",
+        "count": 30089,
+        "dtype": "<i8",
+        "flattening": "C"
+      },
+      "field": {
+        "field_id": "asset.59eb4f961edca1f521b8.river_q",
+        "world_id": "cearoi",
+        "grid_id": "pass1.l8_routing_20260923_v11_r3_polnaria",
+        "quantity": "discharge",
+        "units": "m3/s",
+        "vertical_datum": null,
+        "validity_asset_id": null,
+        "dtype": "<f4",
+        "fortran_order": false,
+        "layout": "indexed_grid",
+        "axes": [
+          {
+            "name": "river",
+            "role": "entity",
+            "size": 30089
+          },
+          {
+            "name": "phase",
+            "role": "phase",
+            "size": 16
+          }
+        ],
+        "temporal": {
+          "meaning": "interval_mean",
+          "axis_id": "pass1-season"
+        },
+        "index_asset_id": "asset.59eb4f961edca1f521b8.river_idx"
+      },
+      "payload_validity_verified": false,
+      "registration_verified": false
+    }
+  ],
+  "binding_identity": {
+    "sha256": "c8ebd59045e440c217839a20bfde378367538e1d68d0907ca9958b09efa3292f",
+    "bytes": 389484
+  },
+  "review_identity": {
+    "sha256": "93d42bfb06c0f492caa4a30a97bddc6eca3b4cb615c64b77e4f78a644599eed8",
+    "bytes": 151165
+  },
+  "provenance_identity": {
+    "sha256": "9b2af6c8d1a9730ccd9ca9ac768796bcf3e877d0a11a5921dc20d37fa1668458",
+    "bytes": 9516
+  },
+  "tool_identity": {
+    "sha256": "c381b827316298f7ea53af8881ed068cd1e8f3f62200f6039d9947094712070e",
+    "bytes": 13265
+  },
+  "warnings": [
+    "Producer report says cearoi_route_v1; exact frozen producer imports cearoi_route_v2. Preserve both; use source identity.",
+    "Five immediate inputs lack original input hashes in this provenance; current bytes/relocation are not proof of run-time bytes."
+  ],
+  "full_dependency_closure": false,
+  "payloads_loaded": false,
+  "remaining": [
+    "Other native producers, world-island and forcing input reads",
+    "Upstream terrain/climate producer data/source/environment closure",
+    "Exact numerical kernels, masks, indices, conservation, coordinates and restart equality"
+  ]
+}

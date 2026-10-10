@@ -1,5 +1,7 @@
 # Host stability investigation — 10 October 2026 UTC
 
+**Later author direction:** “Instability noted, we will have to work around it until new hardware can be procured. Proceed.” The dated assessment/recommendations below remain diagnostic evidence; their general operational hold is superseded by the [bounded continuation procedure](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/OPERATING_WITH_INSTABILITY.md>). This changes execution policy, not the diagnosis or hardware condition.
+
 The machine is unsuitable for costly numerical runs until its recurring application and system crashes are diagnosed. This is a separate execution risk from the source-confirmed model defects. It does not explain away wrong masks, lost author geometry, stale producers or false acceptance gates. The inspected host records begin on 7 October; they cannot establish the cause of every earlier Claude-session failure.
 
 The author confirms that other applications also crash. The read-only [corrected diagnostic collection](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/evidence/host_diagnostics_v3.json>) records the following, without changing settings, installing software or running a stress test:

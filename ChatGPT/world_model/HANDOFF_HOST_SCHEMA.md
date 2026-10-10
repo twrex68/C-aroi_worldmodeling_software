@@ -1,5 +1,7 @@
 # Implementation handoff: host evidence and hydrology schema review
 
+**Continuation update:** the author directed work around the instability until new hardware is available. The operational hold below is historical; use the [portable-field handoff](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/HANDOFF_PORTABLE_FIELDS.md>) and its bounded operating profile for current work. Diagnostic evidence and unresolved limitations are preserved.
+
 Recorded 10 October 2026 UTC (9 October local). This supplements [foundation milestone 2](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/HANDOFF_RUN_CONTROL.md>), the current S13 handoff and effective rulings. It changes no terrain/climate candidate, author control or production pointer.
 
 The author approved Microsoft WinDbg installation and local analysis of the five existing blue-screen dumps, with a 2 GiB Microsoft-symbol cache, no dump uploads and no reboot. WinDbg 1.2610.1001.0 installed through the explicit official package identity; inspected debugger binaries have valid Microsoft signatures. An initial protected-file access/elevation failure is retained. After the author's prompt response the elevated bounded batch succeeded.

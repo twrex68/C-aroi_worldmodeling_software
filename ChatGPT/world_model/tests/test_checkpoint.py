@@ -88,3 +88,17 @@ class CheckpointTests(unittest.TestCase):
         with self.assertRaises(ContractError):
             store.commit(b"one", {})
         self.assertEqual(list(outside.iterdir()), [])
+
+    def test_host_serial_lock_refuses_overlap_and_releases_without_deletion(self):
+        import os
+        from world_model.windows_job import ExclusiveRunLock
+        if os.name != "nt":
+            self.skipTest("Host serial-lock proof requires Windows")
+        path = self.root / "host_serial.lock"
+        with ExclusiveRunLock(path):
+            with self.assertRaises(OSError):
+                with ExclusiveRunLock(path):
+                    self.fail("Concurrent owner acquired the serial lock")
+        self.assertTrue(path.exists())
+        with ExclusiveRunLock(path):
+            pass  # pathname survives, but the kernel-held owner has released
