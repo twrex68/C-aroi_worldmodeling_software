@@ -1,0 +1,226 @@
+{
+  "inputs": {
+    "context": {
+      "path": "ChatGPT/world_model/evidence/carrand_source_context_v1.work/CARRAND_SOURCE_CONTEXT_v1.json",
+      "sha256": "566e7f6076b02e4e21a8101946489ed77e49308a351f6acf59738ef3c19635a7"
+    },
+    "initial": {
+      "path": "ChatGPT/world_model/evidence/carrand_initial_stamps_v2.work/CARRAND_INITIAL_STAMPS_v2.json",
+      "sha256": "5f17cf77432c04fcb5cca7ac97401250d286456295566df63cc5a19dc68502cf"
+    },
+    "initial_receipt": {
+      "path": "ChatGPT/world_model/evidence/carrand_initial_stamps_v2.json",
+      "sha256": "50ee895f9a4e12cedcbb043f3c12ba131caa011ff7cbe3c1dfe90aa6f2bcf9d6"
+    },
+    "legacy_noise": {
+      "path": "v3_new_world/modeling/scripts/cearoi_noise_v1.py",
+      "sha256": "c68a536c9b8107dde29d5061c5021b717eb93e53432d7e245347ea61379e1161"
+    },
+    "seed_source": {
+      "path": "v3_new_world/modeling/scripts/cearoi_seeds_v1.py",
+      "sha256": "6a8b00124b199ecba9ade5e78a48520965e1bc31e566b346b8a271e67653a704"
+    }
+  },
+  "windows": [
+    {
+      "id": "carrand_shore",
+      "bbox": [
+        2122,
+        2250,
+        3898,
+        4026
+      ],
+      "payload": {
+        "path": "ChatGPT/world_model/evidence/carrand_seeded_starts_v1.work/carrand_shore_seeded_start.npz",
+        "sha256": "3df6cf69883c54b7f420fa9be77f3215a59d52395c36fc03cc3ea398e1fa6619",
+        "bytes": 106158
+      }
+    },
+    {
+      "id": "wuran_shore",
+      "bbox": [
+        1614,
+        1742,
+        3617,
+        3745
+      ],
+      "payload": {
+        "path": "ChatGPT/world_model/evidence/carrand_seeded_starts_v1.work/wuran_shore_seeded_start.npz",
+        "sha256": "4d79499dbafac4615425356f88d5dc8c118dc21d13191a89b6877e7b0b7a265f",
+        "bytes": 107811
+      }
+    },
+    {
+      "id": "osul_shore",
+      "bbox": [
+        1154,
+        1282,
+        3766,
+        3894
+      ],
+      "payload": {
+        "path": "ChatGPT/world_model/evidence/carrand_seeded_starts_v1.work/osul_shore_seeded_start.npz",
+        "sha256": "205376946c69443f95f69ae864ec2237bec040ac97d0ab6491c59f28fd8e54fa",
+        "bytes": 117183
+      }
+    },
+    {
+      "id": "saral_shore",
+      "bbox": [
+        2294,
+        2422,
+        2384,
+        2512
+      ],
+      "payload": {
+        "path": "ChatGPT/world_model/evidence/carrand_seeded_starts_v1.work/saral_shore_seeded_start.npz",
+        "sha256": "42a91e2d14aa0fdad09a52c4886b820c2363bf747ac13035a4c9ac7f19643848",
+        "bytes": 98201
+      }
+    },
+    {
+      "id": "carrand_feature_shore",
+      "bbox": [
+        3181,
+        3309,
+        3374,
+        3502
+      ],
+      "payload": {
+        "path": "ChatGPT/world_model/evidence/carrand_seeded_starts_v1.work/carrand_feature_shore_seeded_start.npz",
+        "sha256": "966b955edde82f7640c468fe7065d7afb445fce1974913cfea264d7aa5623c90",
+        "bytes": 101069
+      }
+    }
+  ],
+  "noise": {
+    "shape": [
+      7572,
+      8192
+    ],
+    "scale_px": 3.0,
+    "seed_keys": [
+      "lp",
+      "uplift_field_v2",
+      "seed"
+    ],
+    "octaves": 2,
+    "persistence": 0.5,
+    "block_rows": 8,
+    "coefficient_bytes": 182053256,
+    "global_cells": 62029824,
+    "raw_mean": 0.00011720460632380277,
+    "raw_std": 0.6513920959867666,
+    "arithmetic": "Global float64 sum/squared-sum; window interpolation via affine_transform. Numerical agreement, not byte identity, with legacy zoom.",
+    "seconds": 9.153556599994772
+  },
+  "checks": [
+    {
+      "check": "whole_legacy_noise_2.0",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "check": "whole_legacy_noise_3.0",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "check": "whole_legacy_noise_6.4",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "check": "whole_legacy_noise_27.2",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "check": "carrand_shore_protected_unchanged",
+      "passed": true
+    },
+    {
+      "check": "carrand_shore_nonstamps_unchanged",
+      "passed": true
+    },
+    {
+      "check": "carrand_shore_finite_start",
+      "passed": true
+    },
+    {
+      "check": "wuran_shore_protected_unchanged",
+      "passed": true
+    },
+    {
+      "check": "wuran_shore_nonstamps_unchanged",
+      "passed": true
+    },
+    {
+      "check": "wuran_shore_finite_start",
+      "passed": true
+    },
+    {
+      "check": "osul_shore_protected_unchanged",
+      "passed": true
+    },
+    {
+      "check": "osul_shore_nonstamps_unchanged",
+      "passed": true
+    },
+    {
+      "check": "osul_shore_finite_start",
+      "passed": true
+    },
+    {
+      "check": "saral_shore_protected_unchanged",
+      "passed": true
+    },
+    {
+      "check": "saral_shore_nonstamps_unchanged",
+      "passed": true
+    },
+    {
+      "check": "saral_shore_finite_start",
+      "passed": true
+    },
+    {
+      "check": "carrand_feature_shore_protected_unchanged",
+      "passed": true
+    },
+    {
+      "check": "carrand_feature_shore_nonstamps_unchanged",
+      "passed": true
+    },
+    {
+      "check": "carrand_feature_shore_finite_start",
+      "passed": true
+    },
+    {
+      "check": "full_native_normalization",
+      "passed": true
+    },
+    {
+      "check": "unchanged_context",
+      "passed": true
+    },
+    {
+      "check": "unchanged_initial",
+      "passed": true
+    },
+    {
+      "check": "unchanged_initial_receipt",
+      "passed": true
+    },
+    {
+      "check": "unchanged_legacy_noise",
+      "passed": true
+    },
+    {
+      "check": "unchanged_seed_source",
+      "passed": true
+    }
+  ],
+  "runnable_uplift_field": false,
+  "fresh_stage_c_complete": false,
+  "scope": "Fresh stamp start through the legacy low-start/seed-noise equation. Complete Stage C regional/family/fabric/upland and source-support passes are still required. Noise uses full native seed lattice and normalization; arithmetic differs within verified numerical tolerance."
+}
