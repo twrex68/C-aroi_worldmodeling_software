@@ -2,6 +2,8 @@
 
 These interfaces version metadata and completion, not governing physical equations. They make missing inputs and invalid reuse explicit before numerical stages are migrated. Validation failures raise `ContractError` at construction/read boundaries; completion validation returns structured refusal reasons.
 
+The [current registration/numerical guide](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/REGISTRATION_AND_NUMERICS.md>) additionally specifies `NativeRegistrationChain`, `FittedSouthPolarGrid`, budgeted primitive payload slices and the small `DischargeVolume` worker. Its complete numerical recovery proof applies to that operator only; inherited terrain/climate consumers remain unmigrated.
+
 ## Module responsibilities
 
 | Module | Public responsibility | Limits |

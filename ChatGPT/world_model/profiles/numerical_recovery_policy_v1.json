@@ -1,0 +1,20 @@
+{
+  "schema": "bounded-host-policy-v1",
+  "_meta": "Controlled small numerical interruption proof only; an explicit second invocation follows CANCELLED, never automatic failure retry. Production policy remains one attempt.",
+  "limits": {
+    "memory_bytes": 268435456,
+    "output_bytes": 8388608,
+    "wall_seconds": 120,
+    "process_limit": 2,
+    "cpu_count": 1,
+    "max_attempts": 2,
+    "poll_seconds": 0.05,
+    "min_free_bytes": 1073741824,
+    "max_files": 4096
+  },
+  "serial_jobs": true,
+  "automatic_retry": false,
+  "stop_on_native_fault": true,
+  "numerical_rollout_requires_measured_pilot": true,
+  "controlled_interruption_only": true
+}

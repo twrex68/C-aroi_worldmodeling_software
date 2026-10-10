@@ -22,7 +22,8 @@ from world_model.safe_io import file_identity, load_json, write_new_json
 from world_model.supervisor import JobLimits, directory_usage
 from world_model.windows_job import ExclusiveRunLock, WindowsJob
 
-MODULES = ("test_contracts", "test_provenance", "test_completion", "test_checkpoint", "test_fields", "test_geometry")
+MODULES = ("test_contracts", "test_provenance", "test_completion", "test_checkpoint", "test_fields", "test_geometry",
+           "test_registration", "test_payload", "test_discharge", "test_legacy_registration")
 
 
 def identities():

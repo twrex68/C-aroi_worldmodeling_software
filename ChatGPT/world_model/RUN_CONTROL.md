@@ -1,6 +1,6 @@
 # Bounded Windows execution and legacy bindings
 
-This milestone adds a reusable supervisor and checkpoint journal to the foundation. A real, read-only Cëaroi reference audit has run through them. Numerical terrain and climate workers have not been migrated. The [current handoff](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/HANDOFF_RUN_CONTROL.md>) records package status and remaining work.
+The foundation supplies a reusable supervisor and checkpoint journal. Read-only Cëaroi reference audits and a small configurable discharge-integral recovery pilot have run through them. Numerical terrain and climate solves have not been migrated. The [current handoff](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/HANDOFF_NUMERICAL_RECOVERY.md>) records package status and remaining work; [operator interfaces](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/REGISTRATION_AND_NUMERICS.md>) specify exactly what the numerical pilot proves.
 
 ## Ownership and limits
 

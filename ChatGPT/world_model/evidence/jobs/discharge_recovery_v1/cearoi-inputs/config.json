@@ -1,0 +1,110 @@
+{
+  "schema": "discharge-worker-config-v1",
+  "grid": {
+    "grid_id": "pilot-cearoi",
+    "world_id": "cearoi",
+    "shape": [
+      3,
+      5
+    ],
+    "coordinate_system": "geographic_degrees",
+    "registration_asset_id": "synthetic-frame",
+    "cell_reference": "center"
+  },
+  "phase": {
+    "schema": "seasonal-axis-v1",
+    "_meta": "Synthetic interval edges",
+    "axis_id": "season-cearoi",
+    "world_id": "cearoi",
+    "period_s": 53568000.0,
+    "edges_s": [
+      0.0,
+      3348000.0,
+      10044000.0,
+      26784000.0,
+      53568000.0
+    ],
+    "origin": "synthetic epoch",
+    "authority": "Explicit recovery fixture; no climate canon"
+  },
+  "index": {
+    "index_asset_id": "pilot-indices",
+    "grid_id": "pilot-cearoi",
+    "count": 4,
+    "dtype": "<i8",
+    "flattening": "C"
+  },
+  "field": {
+    "schema": "tensor-field-v1",
+    "_meta": "Synthetic indexed discharge",
+    "field_id": "pilot-discharge",
+    "world_id": "cearoi",
+    "grid_id": "pilot-cearoi",
+    "quantity": "discharge",
+    "units": "m3/s",
+    "vertical_datum": null,
+    "validity_asset_id": "pilot-validity",
+    "dtype": "<f4",
+    "fortran_order": false,
+    "layout": "indexed_grid",
+    "axes": [
+      {
+        "name": "entity",
+        "role": "entity",
+        "size": 4
+      },
+      {
+        "name": "phase",
+        "role": "phase",
+        "size": 4
+      }
+    ],
+    "temporal": {
+      "meaning": "interval_mean",
+      "axis_id": "season-cearoi"
+    },
+    "index_asset_id": "pilot-indices"
+  },
+  "arrays": {
+    "rates": {
+      "path": "rates.npy",
+      "header": {
+        "member": null,
+        "shape": [
+          4,
+          4
+        ],
+        "dtype": "<f4",
+        "fortran_order": false,
+        "payload_bytes": 64
+      }
+    },
+    "indices": {
+      "path": "indices.npz",
+      "header": {
+        "member": "indices",
+        "shape": [
+          4
+        ],
+        "dtype": "<i8",
+        "fortran_order": false,
+        "payload_bytes": 32
+      }
+    },
+    "validity": {
+      "path": "validity.npy",
+      "header": {
+        "member": null,
+        "shape": [
+          4
+        ],
+        "dtype": "|b1",
+        "fortran_order": false,
+        "payload_bytes": 4
+      }
+    }
+  },
+  "max_values": 64,
+  "max_payload_bytes": 1024,
+  "max_scan_bytes": 1024
+}

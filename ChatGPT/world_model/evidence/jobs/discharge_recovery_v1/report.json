@@ -1,0 +1,934 @@
+{
+  "schema": "discharge-recovery-pilot-v1",
+  "_meta": "Synthetic rates on two world profiles; a numerical operator proof, not a full model or basin balance",
+  "written_utc": "2026-10-10T14:14:20.052437+00:00",
+  "passed": true,
+  "limits": {
+    "memory_bytes": 268435456,
+    "output_bytes": 8388608,
+    "wall_seconds": 120,
+    "process_limit": 2,
+    "cpu_count": 1,
+    "max_attempts": 2,
+    "poll_seconds": 0.05,
+    "min_free_bytes": 1073741824,
+    "max_files": 4096
+  },
+  "source_snapshots": [
+    {
+      "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\__init__.py",
+      "sha256": "8d0d2a036b9fa465ca8d86127c058ff2a1c760fef5b1d505053263b6f9387b50",
+      "bytes": 108,
+      "stored": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\source_store\\8d\\8d0d2a036b9fa465ca8d86127c058ff2a1c760fef5b1d505053263b6f9387b50.py"
+    },
+    {
+      "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\__main__.py",
+      "sha256": "9cd193baf69054313d17d27fbc060b694522e9e078eb8adde0fa04111735c4ac",
+      "bytes": 2684,
+      "stored": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\source_store\\9c\\9cd193baf69054313d17d27fbc060b694522e9e078eb8adde0fa04111735c4ac.py"
+    },
+    {
+      "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\catalog.py",
+      "sha256": "c66dfeeaf9401a55c59342896886232156b14266571a23f0f9ad917a7d0530a4",
+      "bytes": 9438,
+      "stored": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\source_store\\c6\\c66dfeeaf9401a55c59342896886232156b14266571a23f0f9ad917a7d0530a4.py"
+    },
+    {
+      "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\checkpoint.py",
+      "sha256": "dcc3c1ba1b421eee5a2b959a368b54d007032b40fd500632e9f9cb3ca6ce5fc5",
+      "bytes": 5929,
+      "stored": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\source_store\\dc\\dcc3c1ba1b421eee5a2b959a368b54d007032b40fd500632e9f9cb3ca6ce5fc5.py"
+    },
+    {
+      "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\completion.py",
+      "sha256": "aede0cfba7df987b7be69b70f7a0f4b9162cfe539cc26cbb7abd7876baae785b",
+      "bytes": 10882,
+      "stored": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\source_store\\ae\\aede0cfba7df987b7be69b70f7a0f4b9162cfe539cc26cbb7abd7876baae785b.py"
+    },
+    {
+      "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\contracts.py",
+      "sha256": "29b46decb3b8da10acd65ea21cd31de152d79f2d6955fad20f17e1557e5bc39e",
+      "bytes": 8509,
+      "stored": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\source_store\\29\\29b46decb3b8da10acd65ea21cd31de152d79f2d6955fad20f17e1557e5bc39e.py"
+    },
+    {
+      "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\discharge.py",
+      "sha256": "ca5e792d925a7fed3739ea19190f8bb69acc66438ca35dff7ecccf180ae82af5",
+      "bytes": 5470,
+      "stored": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\source_store\\ca\\ca5e792d925a7fed3739ea19190f8bb69acc66438ca35dff7ecccf180ae82af5.py"
+    },
+    {
+      "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\fields.py",
+      "sha256": "f5a97aae1a54415c8528fa63ebe78018242458f62b46fc107d4d4bc770f153c2",
+      "bytes": 12305,
+      "stored": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\source_store\\f5\\f5a97aae1a54415c8528fa63ebe78018242458f62b46fc107d4d4bc770f153c2.py"
+    },
+    {
+      "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\geometry.py",
+      "sha256": "0241b855853ab3d3a4e2a010c281de6b4bb5673912519d5238f3859d5fca9928",
+      "bytes": 11854,
+      "stored": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\source_store\\02\\0241b855853ab3d3a4e2a010c281de6b4bb5673912519d5238f3859d5fca9928.py"
+    },
+    {
+      "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\legacy_identity.py",
+      "sha256": "6f7a6040d69bde38b84da6306cd87ef567e4d3ac00619e95e7ed64c54339a693",
+      "bytes": 2051,
+      "stored": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\source_store\\6f\\6f7a6040d69bde38b84da6306cd87ef567e4d3ac00619e95e7ed64c54339a693.py"
+    },
+    {
+      "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\payload.py",
+      "sha256": "b8cb2ec3ab6026dfb9f8d7bcb4f0c532b45df99566c75c5ab7275cda8bd6de06",
+      "bytes": 4671,
+      "stored": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\source_store\\b8\\b8cb2ec3ab6026dfb9f8d7bcb4f0c532b45df99566c75c5ab7275cda8bd6de06.py"
+    },
+    {
+      "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\provenance.py",
+      "sha256": "0aafabe9c47a40d5ec84f8de28e7a9ae16ad182a4145fef0d648873c2861c9ab",
+      "bytes": 1847,
+      "stored": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\source_store\\0a\\0aafabe9c47a40d5ec84f8de28e7a9ae16ad182a4145fef0d648873c2861c9ab.py"
+    },
+    {
+      "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\registration.py",
+      "sha256": "e93b51dbc4d13f1b2a320e5b691b94f30961167e02248c146b5af11d307ab592",
+      "bytes": 9609,
+      "stored": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\source_store\\e9\\e93b51dbc4d13f1b2a320e5b691b94f30961167e02248c146b5af11d307ab592.py"
+    },
+    {
+      "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\safe_io.py",
+      "sha256": "ad71ddb4cd08c469d52d7fad9f298ce1cb49d26facae0d8e01ae3bc6de6a67e0",
+      "bytes": 8413,
+      "stored": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\source_store\\ad\\ad71ddb4cd08c469d52d7fad9f298ce1cb49d26facae0d8e01ae3bc6de6a67e0.py"
+    },
+    {
+      "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\supervisor.py",
+      "sha256": "1280f4c85b45c70d73c06d55bde2083cdca4515a9f21a52720d90b2ce671ad79",
+      "bytes": 13647,
+      "stored": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\source_store\\12\\1280f4c85b45c70d73c06d55bde2083cdca4515a9f21a52720d90b2ce671ad79.py"
+    },
+    {
+      "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\windows_job.py",
+      "sha256": "d948f30a257351a5a3b8e8655a134c7539a92f3b10464b43da5bd238bc380292",
+      "bytes": 13035,
+      "stored": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\source_store\\d9\\d948f30a257351a5a3b8e8655a134c7539a92f3b10464b43da5bd238bc380292.py"
+    },
+    {
+      "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\tools\\discharge_worker_v1.py",
+      "sha256": "6f4cedb9543982b180685897a20392e75e98bfef9fddc7dea83b06264617ba84",
+      "bytes": 5578,
+      "stored": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\source_store\\6f\\6f4cedb9543982b180685897a20392e75e98bfef9fddc7dea83b06264617ba84.py"
+    },
+    {
+      "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\model_update_review_20261009\\tools\\run_discharge_recovery_v1.py",
+      "sha256": "bffba12bdadff384463082be0301fa31fba5685338418efd66e145efdf6367c0",
+      "bytes": 13342,
+      "stored": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\source_store\\bf\\bffba12bdadff384463082be0301fa31fba5685338418efd66e145efdf6367c0.py"
+    }
+  ],
+  "policy_snapshot": {
+    "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\profiles\\numerical_recovery_policy_v1.json",
+    "sha256": "dc6aa6b94e919c4eb5b8d22bd9cd75dd6ad658f359625bc6d9459f2b81faaf1f",
+    "bytes": 655,
+    "stored": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\config_store\\dc\\dc6aa6b94e919c4eb5b8d22bd9cd75dd6ad658f359625bc6d9459f2b81faaf1f.json"
+  },
+  "cases": [
+    {
+      "world": "cearoi",
+      "fault": null,
+      "root": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\jobs\\discharge_recovery_v1\\cearoi-reference",
+      "result": {
+        "schema": "stage-supervision-v1",
+        "_meta": "Windows pilot mechanics; no machine-reboot acceptance",
+        "attempt": 1,
+        "state": "COMPUTED",
+        "reason": "",
+        "pid": 14116,
+        "exit_code": 0,
+        "dependency_signature": "a20fcdfb3af7aedda909222343c5d1483d3188ba99f5c1f365d7bb95107515a1",
+        "elapsed_seconds": 0.3041804999957094,
+        "logical_work_bytes": 12549,
+        "accounting": {
+          "active_processes": 0,
+          "total_processes": 2,
+          "reported_peak_job_memory_bytes": 33759232,
+          "sampled_peak_private_bytes": 26390528,
+          "applied_memory_limit_bytes": 268435456,
+          "applied_limit_flags": 9784,
+          "applied_affinity_mask": 1,
+          "cpu_seconds": 0.1875,
+          "io_read_bytes": 2013384,
+          "io_write_bytes": 2512
+        },
+        "completion": {
+          "record_valid": true,
+          "computation_reusable": true,
+          "may_advance": true,
+          "author_accepted": false,
+          "reasons": []
+        },
+        "reboot_verified": false
+      }
+    },
+    {
+      "world": "cearoi",
+      "fault": "blob_flushed",
+      "root": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\jobs\\discharge_recovery_v1\\cearoi-blob_flushed",
+      "result": {
+        "schema": "stage-supervision-v1",
+        "_meta": "Windows pilot mechanics; no machine-reboot acceptance",
+        "attempt": 1,
+        "state": "CANCELLED",
+        "reason": "Explicit caller cancellation",
+        "pid": 48296,
+        "exit_code": 124,
+        "dependency_signature": "a20fcdfb3af7aedda909222343c5d1483d3188ba99f5c1f365d7bb95107515a1",
+        "elapsed_seconds": 0.21396169999206904,
+        "logical_work_bytes": 9559,
+        "accounting": {
+          "active_processes": 0,
+          "total_processes": 2,
+          "reported_peak_job_memory_bytes": 33652736,
+          "sampled_peak_private_bytes": 26259456,
+          "applied_memory_limit_bytes": 268435456,
+          "applied_limit_flags": 9784,
+          "applied_affinity_mask": 1,
+          "cpu_seconds": 0.125,
+          "io_read_bytes": 1996948,
+          "io_write_bytes": 613
+        },
+        "completion": null,
+        "reboot_verified": false
+      }
+    },
+    {
+      "world": "cearoi",
+      "fault": null,
+      "root": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\jobs\\discharge_recovery_v1\\cearoi-blob_flushed",
+      "result": {
+        "schema": "stage-supervision-v1",
+        "_meta": "Windows pilot mechanics; no machine-reboot acceptance",
+        "attempt": 2,
+        "state": "COMPUTED",
+        "reason": "",
+        "pid": 30256,
+        "exit_code": 0,
+        "dependency_signature": "a20fcdfb3af7aedda909222343c5d1483d3188ba99f5c1f365d7bb95107515a1",
+        "elapsed_seconds": 0.3055221000104211,
+        "logical_work_bytes": 14591,
+        "accounting": {
+          "active_processes": 0,
+          "total_processes": 2,
+          "reported_peak_job_memory_bytes": 33910784,
+          "sampled_peak_private_bytes": 25436160,
+          "applied_memory_limit_bytes": 268435456,
+          "applied_limit_flags": 9784,
+          "applied_affinity_mask": 1,
+          "cpu_seconds": 0.1875,
+          "io_read_bytes": 2012958,
+          "io_write_bytes": 2054
+        },
+        "completion": {
+          "record_valid": true,
+          "computation_reusable": true,
+          "may_advance": true,
+          "author_accepted": false,
+          "reasons": []
+        },
+        "reboot_verified": false
+      },
+      "bit_exact": true,
+      "verified_predecessor_phases": 1,
+      "reference_outputs": {
+        "result.json": {
+          "sha256": "b5c2f8b8d23241e05aa321412dfa1a89f21db679b58ab048d3b29526f4b0d7b7",
+          "bytes": 376
+        },
+        "volume.bin": {
+          "sha256": "0adc26893dbf6bb101b87d19c253595ec41bfbf1dcde1163b181d95e75edb1b9",
+          "bytes": 32
+        }
+      }
+    },
+    {
+      "world": "cearoi",
+      "fault": "blob_published",
+      "root": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\jobs\\discharge_recovery_v1\\cearoi-blob_published",
+      "result": {
+        "schema": "stage-supervision-v1",
+        "_meta": "Windows pilot mechanics; no machine-reboot acceptance",
+        "attempt": 1,
+        "state": "CANCELLED",
+        "reason": "Explicit caller cancellation",
+        "pid": 43512,
+        "exit_code": 124,
+        "dependency_signature": "a20fcdfb3af7aedda909222343c5d1483d3188ba99f5c1f365d7bb95107515a1",
+        "elapsed_seconds": 0.21550779999233782,
+        "logical_work_bytes": 9597,
+        "accounting": {
+          "active_processes": 0,
+          "total_processes": 2,
+          "reported_peak_job_memory_bytes": 33480704,
+          "sampled_peak_private_bytes": 25022464,
+          "applied_memory_limit_bytes": 268435456,
+          "applied_limit_flags": 9784,
+          "applied_affinity_mask": 1,
+          "cpu_seconds": 0.15625,
+          "io_read_bytes": 1996948,
+          "io_write_bytes": 615
+        },
+        "completion": null,
+        "reboot_verified": false
+      }
+    },
+    {
+      "world": "cearoi",
+      "fault": null,
+      "root": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\jobs\\discharge_recovery_v1\\cearoi-blob_published",
+      "result": {
+        "schema": "stage-supervision-v1",
+        "_meta": "Windows pilot mechanics; no machine-reboot acceptance",
+        "attempt": 2,
+        "state": "COMPUTED",
+        "reason": "",
+        "pid": 34892,
+        "exit_code": 0,
+        "dependency_signature": "a20fcdfb3af7aedda909222343c5d1483d3188ba99f5c1f365d7bb95107515a1",
+        "elapsed_seconds": 0.3076349000039045,
+        "logical_work_bytes": 14601,
+        "accounting": {
+          "active_processes": 0,
+          "total_processes": 2,
+          "reported_peak_job_memory_bytes": 33927168,
+          "sampled_peak_private_bytes": 25485312,
+          "applied_memory_limit_bytes": 268435456,
+          "applied_limit_flags": 9784,
+          "applied_affinity_mask": 1,
+          "cpu_seconds": 0.203125,
+          "io_read_bytes": 2012958,
+          "io_write_bytes": 2022
+        },
+        "completion": {
+          "record_valid": true,
+          "computation_reusable": true,
+          "may_advance": true,
+          "author_accepted": false,
+          "reasons": []
+        },
+        "reboot_verified": false
+      },
+      "bit_exact": true,
+      "verified_predecessor_phases": 1,
+      "reference_outputs": {
+        "result.json": {
+          "sha256": "b5c2f8b8d23241e05aa321412dfa1a89f21db679b58ab048d3b29526f4b0d7b7",
+          "bytes": 376
+        },
+        "volume.bin": {
+          "sha256": "0adc26893dbf6bb101b87d19c253595ec41bfbf1dcde1163b181d95e75edb1b9",
+          "bytes": 32
+        }
+      }
+    },
+    {
+      "world": "cearoi",
+      "fault": "commit_flushed",
+      "root": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\jobs\\discharge_recovery_v1\\cearoi-commit_flushed",
+      "result": {
+        "schema": "stage-supervision-v1",
+        "_meta": "Windows pilot mechanics; no machine-reboot acceptance",
+        "attempt": 1,
+        "state": "CANCELLED",
+        "reason": "Explicit caller cancellation",
+        "pid": 46696,
+        "exit_code": 124,
+        "dependency_signature": "a20fcdfb3af7aedda909222343c5d1483d3188ba99f5c1f365d7bb95107515a1",
+        "elapsed_seconds": 0.22007319999102037,
+        "logical_work_bytes": 10053,
+        "accounting": {
+          "active_processes": 0,
+          "total_processes": 2,
+          "reported_peak_job_memory_bytes": 33882112,
+          "sampled_peak_private_bytes": 25440256,
+          "applied_memory_limit_bytes": 268435456,
+          "applied_limit_flags": 9784,
+          "applied_affinity_mask": 1,
+          "cpu_seconds": 0.140625,
+          "io_read_bytes": 1996980,
+          "io_write_bytes": 1103
+        },
+        "completion": null,
+        "reboot_verified": false
+      }
+    },
+    {
+      "world": "cearoi",
+      "fault": null,
+      "root": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\jobs\\discharge_recovery_v1\\cearoi-commit_flushed",
+      "result": {
+        "schema": "stage-supervision-v1",
+        "_meta": "Windows pilot mechanics; no machine-reboot acceptance",
+        "attempt": 2,
+        "state": "COMPUTED",
+        "reason": "",
+        "pid": 36924,
+        "exit_code": 0,
+        "dependency_signature": "a20fcdfb3af7aedda909222343c5d1483d3188ba99f5c1f365d7bb95107515a1",
+        "elapsed_seconds": 0.30664330000581685,
+        "logical_work_bytes": 15060,
+        "accounting": {
+          "active_processes": 0,
+          "total_processes": 2,
+          "reported_peak_job_memory_bytes": 33894400,
+          "sampled_peak_private_bytes": 25460736,
+          "applied_memory_limit_bytes": 268435456,
+          "applied_limit_flags": 9784,
+          "applied_affinity_mask": 1,
+          "cpu_seconds": 0.171875,
+          "io_read_bytes": 2012958,
+          "io_write_bytes": 2022
+        },
+        "completion": {
+          "record_valid": true,
+          "computation_reusable": true,
+          "may_advance": true,
+          "author_accepted": false,
+          "reasons": []
+        },
+        "reboot_verified": false
+      },
+      "bit_exact": true,
+      "verified_predecessor_phases": 1,
+      "reference_outputs": {
+        "result.json": {
+          "sha256": "b5c2f8b8d23241e05aa321412dfa1a89f21db679b58ab048d3b29526f4b0d7b7",
+          "bytes": 376
+        },
+        "volume.bin": {
+          "sha256": "0adc26893dbf6bb101b87d19c253595ec41bfbf1dcde1163b181d95e75edb1b9",
+          "bytes": 32
+        }
+      }
+    },
+    {
+      "world": "cearoi",
+      "fault": "commit_published",
+      "root": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\jobs\\discharge_recovery_v1\\cearoi-commit_published",
+      "result": {
+        "schema": "stage-supervision-v1",
+        "_meta": "Windows pilot mechanics; no machine-reboot acceptance",
+        "attempt": 1,
+        "state": "CANCELLED",
+        "reason": "Explicit caller cancellation",
+        "pid": 37084,
+        "exit_code": 124,
+        "dependency_signature": "a20fcdfb3af7aedda909222343c5d1483d3188ba99f5c1f365d7bb95107515a1",
+        "elapsed_seconds": 0.2150536999979522,
+        "logical_work_bytes": 10547,
+        "accounting": {
+          "active_processes": 0,
+          "total_processes": 2,
+          "reported_peak_job_memory_bytes": 33239040,
+          "sampled_peak_private_bytes": 24801280,
+          "applied_memory_limit_bytes": 268435456,
+          "applied_limit_flags": 9784,
+          "applied_affinity_mask": 1,
+          "cpu_seconds": 0.171875,
+          "io_read_bytes": 1996980,
+          "io_write_bytes": 1105
+        },
+        "completion": null,
+        "reboot_verified": false
+      }
+    },
+    {
+      "world": "cearoi",
+      "fault": null,
+      "root": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\jobs\\discharge_recovery_v1\\cearoi-commit_published",
+      "result": {
+        "schema": "stage-supervision-v1",
+        "_meta": "Windows pilot mechanics; no machine-reboot acceptance",
+        "attempt": 2,
+        "state": "COMPUTED",
+        "reason": "",
+        "pid": 15308,
+        "exit_code": 0,
+        "dependency_signature": "a20fcdfb3af7aedda909222343c5d1483d3188ba99f5c1f365d7bb95107515a1",
+        "elapsed_seconds": 0.30715979999513365,
+        "logical_work_bytes": 15067,
+        "accounting": {
+          "active_processes": 0,
+          "total_processes": 2,
+          "reported_peak_job_memory_bytes": 34074624,
+          "sampled_peak_private_bytes": 25600000,
+          "applied_memory_limit_bytes": 268435456,
+          "applied_limit_flags": 9784,
+          "applied_affinity_mask": 1,
+          "cpu_seconds": 0.1875,
+          "io_read_bytes": 2010276,
+          "io_write_bytes": 1534
+        },
+        "completion": {
+          "record_valid": true,
+          "computation_reusable": true,
+          "may_advance": true,
+          "author_accepted": false,
+          "reasons": []
+        },
+        "reboot_verified": false
+      },
+      "bit_exact": true,
+      "verified_predecessor_phases": 2,
+      "reference_outputs": {
+        "result.json": {
+          "sha256": "b5c2f8b8d23241e05aa321412dfa1a89f21db679b58ab048d3b29526f4b0d7b7",
+          "bytes": 376
+        },
+        "volume.bin": {
+          "sha256": "0adc26893dbf6bb101b87d19c253595ec41bfbf1dcde1163b181d95e75edb1b9",
+          "bytes": 32
+        }
+      }
+    },
+    {
+      "world": "example-moon",
+      "fault": null,
+      "root": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\jobs\\discharge_recovery_v1\\example-moon-reference",
+      "result": {
+        "schema": "stage-supervision-v1",
+        "_meta": "Windows pilot mechanics; no machine-reboot acceptance",
+        "attempt": 1,
+        "state": "COMPUTED",
+        "reason": "",
+        "pid": 33492,
+        "exit_code": 0,
+        "dependency_signature": "0a61839e4791db7dac6f1a05e161b24332b1f253c4c37a053e4c52d5870fe81e",
+        "elapsed_seconds": 0.30724449999979697,
+        "logical_work_bytes": 12128,
+        "accounting": {
+          "active_processes": 0,
+          "total_processes": 2,
+          "reported_peak_job_memory_bytes": 33615872,
+          "sampled_peak_private_bytes": 25157632,
+          "applied_memory_limit_bytes": 268435456,
+          "applied_limit_flags": 9784,
+          "applied_affinity_mask": 1,
+          "cpu_seconds": 0.203125,
+          "io_read_bytes": 2005251,
+          "io_write_bytes": 1987
+        },
+        "completion": {
+          "record_valid": true,
+          "computation_reusable": true,
+          "may_advance": true,
+          "author_accepted": false,
+          "reasons": []
+        },
+        "reboot_verified": false
+      }
+    }
+  ],
+  "errors": [],
+  "reboot_verified": false,
+  "host_health_verified": false,
+  "worlds": [
+    {
+      "world": "cearoi",
+      "year_s": 53568000.0,
+      "phases": 4,
+      "dtype": "<f4",
+      "contract": {
+        "_meta": "Exact synthetic operator bindings; no geography or controls read",
+        "dependencies": {
+          "code": {
+            "runtime-python-exe": "08a64dc73ac3e3776b49f0097c6306bdb9c8f7990a037065213324d328467bf5",
+            "runtime-python313-dll": "c9f98606d0d06f4e8ae75ae385021e58b57c90d4fd325c0313c8c42abe1ebf63",
+            "source-0": "8d0d2a036b9fa465ca8d86127c058ff2a1c760fef5b1d505053263b6f9387b50",
+            "source-1": "9cd193baf69054313d17d27fbc060b694522e9e078eb8adde0fa04111735c4ac",
+            "source-10": "b8cb2ec3ab6026dfb9f8d7bcb4f0c532b45df99566c75c5ab7275cda8bd6de06",
+            "source-11": "0aafabe9c47a40d5ec84f8de28e7a9ae16ad182a4145fef0d648873c2861c9ab",
+            "source-12": "e93b51dbc4d13f1b2a320e5b691b94f30961167e02248c146b5af11d307ab592",
+            "source-13": "ad71ddb4cd08c469d52d7fad9f298ce1cb49d26facae0d8e01ae3bc6de6a67e0",
+            "source-14": "1280f4c85b45c70d73c06d55bde2083cdca4515a9f21a52720d90b2ce671ad79",
+            "source-15": "d948f30a257351a5a3b8e8655a134c7539a92f3b10464b43da5bd238bc380292",
+            "source-16": "6f4cedb9543982b180685897a20392e75e98bfef9fddc7dea83b06264617ba84",
+            "source-17": "bffba12bdadff384463082be0301fa31fba5685338418efd66e145efdf6367c0",
+            "source-2": "c66dfeeaf9401a55c59342896886232156b14266571a23f0f9ad917a7d0530a4",
+            "source-3": "dcc3c1ba1b421eee5a2b959a368b54d007032b40fd500632e9f9cb3ca6ce5fc5",
+            "source-4": "aede0cfba7df987b7be69b70f7a0f4b9162cfe539cc26cbb7abd7876baae785b",
+            "source-5": "29b46decb3b8da10acd65ea21cd31de152d79f2d6955fad20f17e1557e5bc39e",
+            "source-6": "ca5e792d925a7fed3739ea19190f8bb69acc66438ca35dff7ecccf180ae82af5",
+            "source-7": "f5a97aae1a54415c8528fa63ebe78018242458f62b46fc107d4d4bc770f153c2",
+            "source-8": "0241b855853ab3d3a4e2a010c281de6b4bb5673912519d5238f3859d5fca9928",
+            "source-9": "6f7a6040d69bde38b84da6306cd87ef567e4d3ac00619e95e7ed64c54339a693"
+          },
+          "configuration": {
+            "operating-policy": "dc6aa6b94e919c4eb5b8d22bd9cd75dd6ad658f359625bc6d9459f2b81faaf1f",
+            "world": "e1c2d97eab83dc6381d937c1d769e9d7ed4547d4ec0c2183629c718ee1a843a4"
+          },
+          "controls": {},
+          "environment": {
+            "implementation": "cpython",
+            "os": "nt",
+            "python": "3.13.9 (tags/v3.13.9:8183fa5, Oct 14 2025, 14:09:13) [MSC v.1944 64 bit (AMD64)]",
+            "pythonpath": "removed; explicit worker package root",
+            "threads": "1"
+          },
+          "geometry": {},
+          "inputs": {
+            "input-config-json": "56d21f25bd327985da6ff5216e6d12fbba358c55ff82f79bb1d537a9d6704330",
+            "input-indices-npz": "8c6f73bb6446747159fac171f889ed910ff2f27db8578494f79e13a8ce66b786",
+            "input-rates-npy": "ca5652b38010c5fa06bbe18e73863f9fe293236752ae8685b079040e87f16981",
+            "input-validity-npy": "9bf26f1028252d960ea8b84dd15fc9c155620c9f5fb260da1d7c329652624391"
+          },
+          "parameters": {
+            "max_values": 64,
+            "operator": "chronological binary64 discharge integral"
+          },
+          "seeds": {}
+        },
+        "expected_array_headers": {},
+        "expected_outputs": [
+          "result.json",
+          "volume.bin",
+          "qa.json"
+        ],
+        "generation_id": "discharge-pilot-cearoi",
+        "release_id": "recovery-pilot-v1",
+        "required_gates": [
+          "independent-volume"
+        ],
+        "schema": "stage-contract-v1",
+        "stage_id": "discharge-volume",
+        "world_id": "cearoi"
+      },
+      "bindings": {
+        "inputs": {
+          "input-rates-npy": {
+            "root": "inputs",
+            "path": "rates.npy"
+          },
+          "input-indices-npz": {
+            "root": "inputs",
+            "path": "indices.npz"
+          },
+          "input-validity-npy": {
+            "root": "inputs",
+            "path": "validity.npy"
+          },
+          "input-config-json": {
+            "root": "inputs",
+            "path": "config.json"
+          }
+        },
+        "code": {
+          "source-0": {
+            "root": "project",
+            "path": "ChatGPT/world_model/__init__.py"
+          },
+          "source-1": {
+            "root": "project",
+            "path": "ChatGPT/world_model/__main__.py"
+          },
+          "source-2": {
+            "root": "project",
+            "path": "ChatGPT/world_model/catalog.py"
+          },
+          "source-3": {
+            "root": "project",
+            "path": "ChatGPT/world_model/checkpoint.py"
+          },
+          "source-4": {
+            "root": "project",
+            "path": "ChatGPT/world_model/completion.py"
+          },
+          "source-5": {
+            "root": "project",
+            "path": "ChatGPT/world_model/contracts.py"
+          },
+          "source-6": {
+            "root": "project",
+            "path": "ChatGPT/world_model/discharge.py"
+          },
+          "source-7": {
+            "root": "project",
+            "path": "ChatGPT/world_model/fields.py"
+          },
+          "source-8": {
+            "root": "project",
+            "path": "ChatGPT/world_model/geometry.py"
+          },
+          "source-9": {
+            "root": "project",
+            "path": "ChatGPT/world_model/legacy_identity.py"
+          },
+          "source-10": {
+            "root": "project",
+            "path": "ChatGPT/world_model/payload.py"
+          },
+          "source-11": {
+            "root": "project",
+            "path": "ChatGPT/world_model/provenance.py"
+          },
+          "source-12": {
+            "root": "project",
+            "path": "ChatGPT/world_model/registration.py"
+          },
+          "source-13": {
+            "root": "project",
+            "path": "ChatGPT/world_model/safe_io.py"
+          },
+          "source-14": {
+            "root": "project",
+            "path": "ChatGPT/world_model/supervisor.py"
+          },
+          "source-15": {
+            "root": "project",
+            "path": "ChatGPT/world_model/windows_job.py"
+          },
+          "source-16": {
+            "root": "project",
+            "path": "ChatGPT/world_model/tools/discharge_worker_v1.py"
+          },
+          "source-17": {
+            "root": "project",
+            "path": "ChatGPT/model_update_review_20261009/tools/run_discharge_recovery_v1.py"
+          },
+          "runtime-python-exe": {
+            "root": "runtime",
+            "path": "python.exe"
+          },
+          "runtime-python313-dll": {
+            "root": "runtime",
+            "path": "python313.dll"
+          }
+        },
+        "configuration": {
+          "world": {
+            "root": "project",
+            "path": "ChatGPT/world_model/profiles/cearoi_v1.json"
+          },
+          "operating-policy": {
+            "root": "project",
+            "path": "ChatGPT/world_model/profiles/numerical_recovery_policy_v1.json"
+          }
+        },
+        "geometry": {},
+        "controls": {}
+      },
+      "roots": {
+        "inputs": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\jobs\\discharge_recovery_v1\\cearoi-inputs",
+        "project": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding",
+        "runtime": "C:\\Users\\Zakalwe\\AppData\\Local\\Programs\\Python\\Python313"
+      },
+      "reference_outputs": {
+        "result.json": {
+          "sha256": "b5c2f8b8d23241e05aa321412dfa1a89f21db679b58ab048d3b29526f4b0d7b7",
+          "bytes": 376
+        },
+        "volume.bin": {
+          "sha256": "0adc26893dbf6bb101b87d19c253595ec41bfbf1dcde1163b181d95e75edb1b9",
+          "bytes": 32
+        }
+      }
+    },
+    {
+      "world": "example-moon",
+      "year_s": 21000000.0,
+      "phases": 3,
+      "dtype": "<f8",
+      "contract": {
+        "_meta": "Exact synthetic operator bindings; no geography or controls read",
+        "dependencies": {
+          "code": {
+            "runtime-python-exe": "08a64dc73ac3e3776b49f0097c6306bdb9c8f7990a037065213324d328467bf5",
+            "runtime-python313-dll": "c9f98606d0d06f4e8ae75ae385021e58b57c90d4fd325c0313c8c42abe1ebf63",
+            "source-0": "8d0d2a036b9fa465ca8d86127c058ff2a1c760fef5b1d505053263b6f9387b50",
+            "source-1": "9cd193baf69054313d17d27fbc060b694522e9e078eb8adde0fa04111735c4ac",
+            "source-10": "b8cb2ec3ab6026dfb9f8d7bcb4f0c532b45df99566c75c5ab7275cda8bd6de06",
+            "source-11": "0aafabe9c47a40d5ec84f8de28e7a9ae16ad182a4145fef0d648873c2861c9ab",
+            "source-12": "e93b51dbc4d13f1b2a320e5b691b94f30961167e02248c146b5af11d307ab592",
+            "source-13": "ad71ddb4cd08c469d52d7fad9f298ce1cb49d26facae0d8e01ae3bc6de6a67e0",
+            "source-14": "1280f4c85b45c70d73c06d55bde2083cdca4515a9f21a52720d90b2ce671ad79",
+            "source-15": "d948f30a257351a5a3b8e8655a134c7539a92f3b10464b43da5bd238bc380292",
+            "source-16": "6f4cedb9543982b180685897a20392e75e98bfef9fddc7dea83b06264617ba84",
+            "source-17": "bffba12bdadff384463082be0301fa31fba5685338418efd66e145efdf6367c0",
+            "source-2": "c66dfeeaf9401a55c59342896886232156b14266571a23f0f9ad917a7d0530a4",
+            "source-3": "dcc3c1ba1b421eee5a2b959a368b54d007032b40fd500632e9f9cb3ca6ce5fc5",
+            "source-4": "aede0cfba7df987b7be69b70f7a0f4b9162cfe539cc26cbb7abd7876baae785b",
+            "source-5": "29b46decb3b8da10acd65ea21cd31de152d79f2d6955fad20f17e1557e5bc39e",
+            "source-6": "ca5e792d925a7fed3739ea19190f8bb69acc66438ca35dff7ecccf180ae82af5",
+            "source-7": "f5a97aae1a54415c8528fa63ebe78018242458f62b46fc107d4d4bc770f153c2",
+            "source-8": "0241b855853ab3d3a4e2a010c281de6b4bb5673912519d5238f3859d5fca9928",
+            "source-9": "6f7a6040d69bde38b84da6306cd87ef567e4d3ac00619e95e7ed64c54339a693"
+          },
+          "configuration": {
+            "operating-policy": "dc6aa6b94e919c4eb5b8d22bd9cd75dd6ad658f359625bc6d9459f2b81faaf1f",
+            "world": "4540173fb1a09dc636af5ce9f44d77167e240d6806dd1eaffa0c5af6a21dbf00"
+          },
+          "controls": {},
+          "environment": {
+            "implementation": "cpython",
+            "os": "nt",
+            "python": "3.13.9 (tags/v3.13.9:8183fa5, Oct 14 2025, 14:09:13) [MSC v.1944 64 bit (AMD64)]",
+            "pythonpath": "removed; explicit worker package root",
+            "threads": "1"
+          },
+          "geometry": {},
+          "inputs": {
+            "input-config-json": "363d10814d56a7edc6f051e5a4cfeeb23b8cbf6518175518de950844cf0b4452",
+            "input-indices-npz": "963f3b8b2ec92233138c616a8cdaff9451d772eb72ee842a8592576cedf061b2",
+            "input-rates-npy": "ce80bb3f8406f1e299d34cc456f8e0870677bf8cc3f2e7aa106ee87e027edc03",
+            "input-validity-npy": "9bf26f1028252d960ea8b84dd15fc9c155620c9f5fb260da1d7c329652624391"
+          },
+          "parameters": {
+            "max_values": 64,
+            "operator": "chronological binary64 discharge integral"
+          },
+          "seeds": {}
+        },
+        "expected_array_headers": {},
+        "expected_outputs": [
+          "result.json",
+          "volume.bin",
+          "qa.json"
+        ],
+        "generation_id": "discharge-pilot-example-moon",
+        "release_id": "recovery-pilot-v1",
+        "required_gates": [
+          "independent-volume"
+        ],
+        "schema": "stage-contract-v1",
+        "stage_id": "discharge-volume",
+        "world_id": "example-moon"
+      },
+      "bindings": {
+        "inputs": {
+          "input-rates-npy": {
+            "root": "inputs",
+            "path": "rates.npy"
+          },
+          "input-indices-npz": {
+            "root": "inputs",
+            "path": "indices.npz"
+          },
+          "input-validity-npy": {
+            "root": "inputs",
+            "path": "validity.npy"
+          },
+          "input-config-json": {
+            "root": "inputs",
+            "path": "config.json"
+          }
+        },
+        "code": {
+          "source-0": {
+            "root": "project",
+            "path": "ChatGPT/world_model/__init__.py"
+          },
+          "source-1": {
+            "root": "project",
+            "path": "ChatGPT/world_model/__main__.py"
+          },
+          "source-2": {
+            "root": "project",
+            "path": "ChatGPT/world_model/catalog.py"
+          },
+          "source-3": {
+            "root": "project",
+            "path": "ChatGPT/world_model/checkpoint.py"
+          },
+          "source-4": {
+            "root": "project",
+            "path": "ChatGPT/world_model/completion.py"
+          },
+          "source-5": {
+            "root": "project",
+            "path": "ChatGPT/world_model/contracts.py"
+          },
+          "source-6": {
+            "root": "project",
+            "path": "ChatGPT/world_model/discharge.py"
+          },
+          "source-7": {
+            "root": "project",
+            "path": "ChatGPT/world_model/fields.py"
+          },
+          "source-8": {
+            "root": "project",
+            "path": "ChatGPT/world_model/geometry.py"
+          },
+          "source-9": {
+            "root": "project",
+            "path": "ChatGPT/world_model/legacy_identity.py"
+          },
+          "source-10": {
+            "root": "project",
+            "path": "ChatGPT/world_model/payload.py"
+          },
+          "source-11": {
+            "root": "project",
+            "path": "ChatGPT/world_model/provenance.py"
+          },
+          "source-12": {
+            "root": "project",
+            "path": "ChatGPT/world_model/registration.py"
+          },
+          "source-13": {
+            "root": "project",
+            "path": "ChatGPT/world_model/safe_io.py"
+          },
+          "source-14": {
+            "root": "project",
+            "path": "ChatGPT/world_model/supervisor.py"
+          },
+          "source-15": {
+            "root": "project",
+            "path": "ChatGPT/world_model/windows_job.py"
+          },
+          "source-16": {
+            "root": "project",
+            "path": "ChatGPT/world_model/tools/discharge_worker_v1.py"
+          },
+          "source-17": {
+            "root": "project",
+            "path": "ChatGPT/model_update_review_20261009/tools/run_discharge_recovery_v1.py"
+          },
+          "runtime-python-exe": {
+            "root": "runtime",
+            "path": "python.exe"
+          },
+          "runtime-python313-dll": {
+            "root": "runtime",
+            "path": "python313.dll"
+          }
+        },
+        "configuration": {
+          "world": {
+            "root": "project",
+            "path": "ChatGPT/world_model/profiles/example_world_v1.json"
+          },
+          "operating-policy": {
+            "root": "project",
+            "path": "ChatGPT/world_model/profiles/numerical_recovery_policy_v1.json"
+          }
+        },
+        "geometry": {},
+        "controls": {}
+      },
+      "roots": {
+        "inputs": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\jobs\\discharge_recovery_v1\\example-moon-inputs",
+        "project": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding",
+        "runtime": "C:\\Users\\Zakalwe\\AppData\\Local\\Programs\\Python\\Python313"
+      },
+      "reference_outputs": {
+        "result.json": {
+          "sha256": "fcf1ce51af745cdd8ddc0998dd0af5d76ab546920a6936b99a2f8b8a185e59c4",
+          "bytes": 371
+        },
+        "volume.bin": {
+          "sha256": "12631d23c0ff76dd6f9c98a5d2d0c2079d19be222641968f7e8e3894cff262e0",
+          "bytes": 32
+        }
+      }
+    }
+  ]
+}

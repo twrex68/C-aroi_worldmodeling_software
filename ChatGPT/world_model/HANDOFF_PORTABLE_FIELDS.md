@@ -1,5 +1,7 @@
 # Implementation handoff: bounded continuation and portable geometry/fields
 
+**Superseded continuation queue:** read [registration and numerical recovery](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/HANDOFF_NUMERICAL_RECOVERY.md>) for the current 10 October implementation status. This document preserves its earlier milestone and evidence.
+
 Recorded 10 October 2026 UTC (9 October local). The author directed continuation around host instability until replacement hardware is available. The [operating procedure](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/OPERATING_WITH_INSTABILITY.md>) supersedes the previous general operational hold; the host evidence and unresolved cause remain intact. No terrain/climate candidate, author ruling or production pointer changed.
 
 ## Delivered

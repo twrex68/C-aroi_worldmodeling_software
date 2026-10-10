@@ -1,0 +1,109 @@
+{
+  "schema": "discharge-worker-config-v1",
+  "grid": {
+    "grid_id": "pilot-example-moon",
+    "world_id": "example-moon",
+    "shape": [
+      3,
+      5
+    ],
+    "coordinate_system": "geographic_degrees",
+    "registration_asset_id": "synthetic-frame",
+    "cell_reference": "center"
+  },
+  "phase": {
+    "schema": "seasonal-axis-v1",
+    "_meta": "Synthetic interval edges",
+    "axis_id": "season-example-moon",
+    "world_id": "example-moon",
+    "period_s": 21000000.0,
+    "edges_s": [
+      0.0,
+      2100000.0,
+      8400000.0,
+      21000000.0
+    ],
+    "origin": "synthetic epoch",
+    "authority": "Explicit recovery fixture; no climate canon"
+  },
+  "index": {
+    "index_asset_id": "pilot-indices",
+    "grid_id": "pilot-example-moon",
+    "count": 4,
+    "dtype": "<i8",
+    "flattening": "C"
+  },
+  "field": {
+    "schema": "tensor-field-v1",
+    "_meta": "Synthetic indexed discharge",
+    "field_id": "pilot-discharge",
+    "world_id": "example-moon",
+    "grid_id": "pilot-example-moon",
+    "quantity": "discharge",
+    "units": "m3/s",
+    "vertical_datum": null,
+    "validity_asset_id": "pilot-validity",
+    "dtype": "<f8",
+    "fortran_order": false,
+    "layout": "indexed_grid",
+    "axes": [
+      {
+        "name": "entity",
+        "role": "entity",
+        "size": 4
+      },
+      {
+        "name": "phase",
+        "role": "phase",
+        "size": 3
+      }
+    ],
+    "temporal": {
+      "meaning": "interval_mean",
+      "axis_id": "season-example-moon"
+    },
+    "index_asset_id": "pilot-indices"
+  },
+  "arrays": {
+    "rates": {
+      "path": "rates.npy",
+      "header": {
+        "member": null,
+        "shape": [
+          4,
+          3
+        ],
+        "dtype": "<f8",
+        "fortran_order": false,
+        "payload_bytes": 96
+      }
+    },
+    "indices": {
+      "path": "indices.npz",
+      "header": {
+        "member": "indices",
+        "shape": [
+          4
+        ],
+        "dtype": "<i8",
+        "fortran_order": false,
+        "payload_bytes": 32
+      }
+    },
+    "validity": {
+      "path": "validity.npy",
+      "header": {
+        "member": null,
+        "shape": [
+          4
+        ],
+        "dtype": "|b1",
+        "fortran_order": false,
+        "payload_bytes": 4
+      }
+    }
+  },
+  "max_values": 64,
+  "max_payload_bytes": 1024,
+  "max_scan_bytes": 1024
+}

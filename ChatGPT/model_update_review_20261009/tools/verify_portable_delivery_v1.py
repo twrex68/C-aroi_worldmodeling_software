@@ -18,6 +18,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     for name in ("project-root", "cold-root", "world", "fixtures", "trace-job", "report"):
         p.add_argument("--" + name, type=Path, required=True)
+    p.add_argument("--expected-tests", type=int, required=True)
     args = p.parse_args()
     errors, counts = [], {"fixture_snapshots": 0, "declared_trace_files": 0, "indexed_field_pairs": 0}
 
@@ -26,7 +27,7 @@ def main():
             errors.append(reason)
 
     fixtures = load_json(args.fixtures)
-    require(fixtures["passed"] is True and fixtures["tests_run"] == 61 and not any(fixtures[k] for k in (
+    require(args.expected_tests > 0 and fixtures["passed"] is True and fixtures["tests_run"] == args.expected_tests and not any(fixtures[k] for k in (
         "failures", "errors", "skipped", "changed_during_run", "supervision_errors")), "Ordinary fixtures did not pass")
     require(fixtures["exit_code"] == 0 and fixtures["process_tree_stopped"] is True and
             fixtures["accounting"]["active_processes"] == 0, "Fixture process ownership differs")

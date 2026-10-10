@@ -2,7 +2,7 @@
 
 P1 denotes a blocker to promoting a reliable terrain or quantitative seasonal release. P2 denotes implementation needed for the agreed atlas or maintainability. These priorities are proposed work order, not amendments to the author's rulings. Evidence classes separate direct checks, source-confirmed defects, dated audit results and design choices.
 
-Implementation status: the [current handoff](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/HANDOFF_RUN_CONTROL.md>) records tested portable completion, checkpoint and Windows supervision, plus 184 verified immediate/implicit references. The legacy medium chain and scientific gates remain unchanged. Full closure, actual numerical/app/reboot recovery and diagnosis of an observed Python native fault remain blockers before heavy work.
+Implementation status, 10 October: the [current handoff](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/HANDOFF_NUMERICAL_RECOVERY.md>) records 82 passing ordinary methods, pinned native/polar registration, bounded primitive payload reads and a two-profile discharge-integral pilot with four exact numerical restarts. The 184-reference binding audit and inherited evidence remain preserved. The author authorized small bounded continuation despite diagnosed broader host instability; root cause and app/reboot recovery remain unresolved. Full model closure, real terrain/climate recovery and production integration remain requirements before enlarging jobs. The legacy medium chain and its scientific gates remain unchanged.
 
 | ID | Priority | Finding | Evidence class and current status | Work package |
 |---|---|---|---|---|

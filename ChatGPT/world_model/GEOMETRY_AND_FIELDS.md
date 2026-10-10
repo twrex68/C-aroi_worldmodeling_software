@@ -2,6 +2,8 @@
 
 These implementations are reusable, standard-library code. Cëaroi names, paths, 16 phases and a 620-Earth-day year belong to the separate legacy trace adapter. No inherited terrain/climate kernel has yet been switched to these interfaces.
 
+Continuation: [registration and numerical operators](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/REGISTRATION_AND_NUMERICS.md>) now adds the explicit native chain, fitted polar adapter, small primitive payload reader and discharge-volume integral. Statements below about those adapters being future work describe this guide's earlier milestone; the current handoff controls implementation status.
+
 ## Seasonal and field interfaces
 
 `PhaseAxis` declares world/axis identities, a period in seconds, strictly increasing interval edges from zero to that period, an epoch description and authority. Unequal intervals are supported. `validate_world` requires exact agreement with the explicit world year; it does not guess a day length or rescale intervals. At most 4,096 intervals are supported by this version.
