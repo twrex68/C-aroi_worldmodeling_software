@@ -1,0 +1,72 @@
+{
+  "schema": "carrand-pool-profile-study-v1",
+  "inputs": {
+    "source_view": {
+      "path": "ChatGPT/world_model/evidence/carrand_relief_survey_v1.work/northern_source_view.npz",
+      "sha256": "713d3bd99a82f943a5a1966844412e75b79dd3ddcbd17ca7d44e6e60146f6531"
+    },
+    "outlet_patch": {
+      "path": "ChatGPT/world_model/evidence/carrand_outlet_corrected_v3.work/CARRAND_OUTLET_TOPOLOGY_PATCH_v1.npz",
+      "sha256": "91fb04f6e9141d12ee44780de6ad4849493ce2fec50bf62a0c37551ba1b17275"
+    },
+    "previous_inventory": {
+      "path": "ChatGPT/world_model/evidence/carrand_reaches_v3.work/CARRAND_NORTHERN_REACHES_v1.json",
+      "sha256": "f113ca6dc41399565394d1590b7fffb53bec9d60f1eb6abaef229cbdda03d2ab"
+    },
+    "receiving_bindings": {
+      "path": "ChatGPT/world_model/evidence/carrand_receiving_bindings_v1.work/CARRAND_RECEIVING_BINDINGS_v1.json",
+      "sha256": "4e2f649899b68a4ee63330624966f5aefb37d0bd213ce74afcb83aa007e55548"
+    },
+    "falls_approval": {
+      "path": "ChatGPT/world_model/profiles/carrand_falls_geography_approval_v1.json",
+      "sha256": "942c0cd75bc4636e72c43fb92bf6cf00e4fea4b26187ccf77e121638be16535f"
+    },
+    "flow_approval": {
+      "path": "ChatGPT/world_model/profiles/carrand_broad_flow_approval_v1.json",
+      "sha256": "42da0085d0ed471ae3194239cca825524fabc8db25387dbf9fe927e9680ab3f5"
+    },
+    "flow": {
+      "path": "ChatGPT/world_model/evidence/carrand_flow_guidance_v3.work/CARRAND_BROAD_FLOW_v1.json",
+      "sha256": "8e82564363f50effcb609b51d4bda1a3bbd1b84d68712bfac2d2fba291040929"
+    },
+    "saral_approval": {
+      "path": "ChatGPT/world_model/profiles/saral_connection_approval_v1.json",
+      "sha256": "be88925d9e97f547bc1f89f2a24bb11105ccb48cb2d25aad3ad6816c02779be8"
+    },
+    "relief": {
+      "path": "ChatGPT/world_model/evidence/carrand_relief_survey_v1.work/worker.json",
+      "sha256": "e4c939d36367899242881cd1243165f85d08ed16798eb6558fd40490e82b2da2"
+    },
+    "geometry": {
+      "path": "ChatGPT/world_model/profiles/carrand_inventory_v3.json",
+      "sha256": "3178d9d9fa46e4ac7b6f8ebd9dbbdaab0c98cb575f0ea01055da0755613288ff"
+    },
+    "expansion_survey": {
+      "path": "ChatGPT/world_model/evidence/carrand_expansions_inspected_v1.work/worker.json",
+      "sha256": "cc8fb74b93451942ae78839f9b40e1f0c4eb4d4e97c1bc99b1bf2e4573a9f5ab"
+    }
+  },
+  "origin_yx": [
+    1180,
+    3400
+  ],
+  "design_search_radius_km": 50,
+  "search_scope": "Designer-selected search neighborhood around each accepted broad locator for an illustrative guide. Neither author area boundaries nor positional uncertainty; guide nodes have no approval.",
+  "morphology_radius_km": 25,
+  "minimum_core_cells": 30,
+  "sensitivity_radii_km": [
+    20,
+    25,
+    30
+  ],
+  "pool_gradient_factor": 0.2,
+  "gradient_multipliers": [
+    1,
+    1.5,
+    2
+  ],
+  "nominal_falls_head_m": 400,
+  "minimum_named_lake_m": 500,
+  "plain_mean_above_lake_m": 35,
+  "scope": "Unselected pool/reach morphology and three illustrative elevation families. Preserves all approved banks, lake masks and broad combination order. Not bathymetry, current geometry, a hydraulic solution or terrain adoption."
+}
