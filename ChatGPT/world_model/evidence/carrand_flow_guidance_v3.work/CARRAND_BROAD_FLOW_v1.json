@@ -1,0 +1,285 @@
+{
+  "schema": "carrand-author-broad-flow-v1",
+  "author_message": "I've added CARRAND_NORTHERN_REACHES_v2 flow direction.png it shows flow directions from each lake and where the flows combined and then turn.",
+  "author_precision_clarification": "these are broad, not precise currents, but they show more accurately where flows combine then the first.",
+  "author_image": {
+    "path": "Review/Cearoi reference images/CARRAND_NORTHERN_REACHES_v2 flow direction.png",
+    "sha256": "7678ed7562c651bec4540cd409dfaa710989e1bdc5d63b681569cd900350c813"
+  },
+  "base_plate": {
+    "path": "ChatGPT/world_model/evidence/carrand_reaches_plate_v2.work/CARRAND_NORTHERN_REACHES_v2.png",
+    "sha256": "964e56698348af3042f35db60cbe8afc0f6bd06c491b3ef4e31c6ab30e47fd7b"
+  },
+  "image_registration": {
+    "unchanged_outside_map": true,
+    "changed_map_pixels": 18046,
+    "panel": {
+      "pixel_origin_xy": [
+        35,
+        135
+      ],
+      "native_origin_yx": [
+        1180,
+        3400
+      ],
+      "pixels_per_native_cell": 1,
+      "size_xy": [
+        1280,
+        980
+      ]
+    }
+  },
+  "authority": "Author-drawn broad flow directions, combination order and approximate confluence areas; supersedes the earlier algorithmic junction placement.",
+  "confluence_areas": {
+    "wuran_osul_confluence": {
+      "symbol_centroid_pixel_xy": [
+        880.0,
+        641.5
+      ],
+      "approximate_native_locator_yx": [
+        1686,
+        4245
+      ],
+      "changed_red_pixels": 224,
+      "detected_rgb_median": [
+        181.0,
+        0.0,
+        9.0
+      ],
+      "role": "Locator for a broad confluence area, not a fixed hydraulic node",
+      "exact_physical_point": null,
+      "physical_boundary": null,
+      "uncertainty_extent": null,
+      "extent_note": "Author states broad guidance. No quantified positional uncertainty or area radius was supplied."
+    },
+    "carrand_main_confluence": {
+      "symbol_centroid_pixel_xy": [
+        982.5,
+        617.5
+      ],
+      "approximate_native_locator_yx": [
+        1662,
+        4348
+      ],
+      "changed_red_pixels": 208,
+      "detected_rgb_median": [
+        255.0,
+        4.0,
+        0.0
+      ],
+      "role": "Locator for a broad confluence area, not a fixed hydraulic node",
+      "exact_physical_point": null,
+      "physical_boundary": null,
+      "uncertainty_extent": null,
+      "extent_note": "Author states broad guidance. No quantified positional uncertainty or area radius was supplied."
+    }
+  },
+  "flow_edges": [
+    {
+      "id": "wuran_to_first_confluence",
+      "source": "wuran",
+      "destination": "wuran_osul_confluence",
+      "broad_direction": "east, then northeast"
+    },
+    {
+      "id": "osul_to_first_confluence",
+      "source": "osul",
+      "destination": "wuran_osul_confluence",
+      "broad_direction": "south toward the western confluence area"
+    },
+    {
+      "id": "combined_wuran_osul",
+      "source": "wuran_osul_confluence",
+      "destination": "carrand_main_confluence",
+      "broad_direction": "east-northeast"
+    },
+    {
+      "id": "carrand_to_main_confluence",
+      "source": "carrand",
+      "destination": "carrand_main_confluence",
+      "broad_direction": "north"
+    },
+    {
+      "id": "combined_outlet",
+      "source": "carrand_main_confluence",
+      "destination": "falls_head",
+      "broad_direction": "turn northeast, then east toward the approved falls"
+    }
+  ],
+  "exact_current_geometry_approved": false,
+  "exact_junction_coordinates_approved": false,
+  "interpretation": "Wuran and Osul first combine in the western marked area; their combined water meets northbound Carrand farther east, then turns northeast toward the falls.",
+  "retained": {
+    "lake_masks": "unchanged",
+    "individual_lake_levels": "separate, unresolved",
+    "falls_geography_approval": {
+      "path": "ChatGPT/world_model/profiles/carrand_falls_geography_approval_v1.json",
+      "sha256": "942c0cd75bc4636e72c43fb92bf6cf00e4fea4b26187ccf77e121638be16535f"
+    },
+    "outlet_patch": {
+      "path": "ChatGPT/world_model/evidence/carrand_outlet_corrected_v3.work/CARRAND_OUTLET_TOPOLOGY_PATCH_v1.npz",
+      "sha256": "91fb04f6e9141d12ee44780de6ad4849493ce2fec50bf62a0c37551ba1b17275"
+    },
+    "estuary": "approved northward brackish-to-sea passage",
+    "saral_carrand": "approved v3 course unchanged",
+    "carrand_side_pocket": [
+      {
+        "ownership_code": 201,
+        "lake_code": 1,
+        "native_cells_yx": [
+          [
+            2090,
+            4328
+          ],
+          [
+            2090,
+            4329
+          ],
+          [
+            2090,
+            4330
+          ],
+          [
+            2090,
+            4331
+          ],
+          [
+            2090,
+            4332
+          ],
+          [
+            2090,
+            4333
+          ]
+        ],
+        "meaning": "Bookkeeping cut pixels in a dead-end lake-side bay; connected through the named lake, not directly to the northern corridor",
+        "surface_binding": "same level as this individual lake; original mask code 5 retained"
+      }
+    ]
+  },
+  "superseded": {
+    "inventory": {
+      "path": "ChatGPT/world_model/evidence/carrand_reaches_v3.work/CARRAND_NORTHERN_REACHES_v1.json",
+      "sha256": "f113ca6dc41399565394d1590b7fffb53bec9d60f1eb6abaef229cbdda03d2ab"
+    },
+    "items": [
+      "computed exact junction positions",
+      "guide courses and station/length figures as current geometry",
+      "nearest-spine ownership as final physical reach partition",
+      "six local receiving-reach/station assignments"
+    ],
+    "reason": "They were bookkeeping proposals. The author has supplied better broad confluence placement, not precise replacement currents."
+  },
+  "current_physical_reach_partition": null,
+  "current_guide_lengths_km": null,
+  "receiving_roots": [
+    {
+      "id": "LP_trunk_761",
+      "mouth_native_yx": [
+        1503.3313160421771,
+        4492.292778619413
+      ],
+      "support_cell_yx": [
+        1503,
+        4492
+      ],
+      "receiving_system": "cearoi.connector.northern_canyon_lakes",
+      "local_reach_id": null,
+      "station_km": null,
+      "receiving_surface_m": null,
+      "status": "Rebind to resolved local geometry within the author-guided flow network; mouth unchanged"
+    },
+    {
+      "id": "LP_trunk_762",
+      "mouth_native_yx": [
+        1512.814213562373,
+        4511.685786437627
+      ],
+      "support_cell_yx": [
+        1513,
+        4512
+      ],
+      "receiving_system": "cearoi.connector.northern_canyon_lakes",
+      "local_reach_id": null,
+      "station_km": null,
+      "receiving_surface_m": null,
+      "status": "Rebind to resolved local geometry within the author-guided flow network; mouth unchanged"
+    },
+    {
+      "id": "LP_trunk_766",
+      "mouth_native_yx": [
+        1541.6671608994998,
+        4549.837667142531
+      ],
+      "support_cell_yx": [
+        1542,
+        4550
+      ],
+      "receiving_system": "cearoi.connector.northern_canyon_lakes",
+      "local_reach_id": null,
+      "station_km": null,
+      "receiving_surface_m": null,
+      "status": "Rebind to resolved local geometry within the author-guided flow network; mouth unchanged"
+    },
+    {
+      "id": "LP_trunk_769",
+      "mouth_native_yx": [
+        1562.5828030103335,
+        4444.599219556075
+      ],
+      "support_cell_yx": [
+        1563,
+        4445
+      ],
+      "receiving_system": "cearoi.connector.northern_canyon_lakes",
+      "local_reach_id": null,
+      "station_km": null,
+      "receiving_surface_m": null,
+      "status": "Rebind to resolved local geometry within the author-guided flow network; mouth unchanged"
+    },
+    {
+      "id": "LP_trunk_771",
+      "mouth_native_yx": [
+        1594.0028569492613,
+        4397.882442039235
+      ],
+      "support_cell_yx": [
+        1594,
+        4398
+      ],
+      "receiving_system": "cearoi.connector.northern_canyon_lakes",
+      "local_reach_id": null,
+      "station_km": null,
+      "receiving_surface_m": null,
+      "status": "Rebind to resolved local geometry within the author-guided flow network; mouth unchanged"
+    },
+    {
+      "id": "LP_trunk_775",
+      "mouth_native_yx": [
+        1617.6960485026134,
+        4322.051866563264
+      ],
+      "support_cell_yx": [
+        1618,
+        4322
+      ],
+      "receiving_system": "cearoi.connector.northern_canyon_lakes",
+      "local_reach_id": null,
+      "station_km": null,
+      "receiving_surface_m": null,
+      "status": "Rebind to resolved local geometry within the author-guided flow network; mouth unchanged"
+    }
+  ],
+  "family_features_preserved": 867,
+  "grade_constraints": {
+    "wuran_at_or_above": "wuran_osul_confluence",
+    "osul_at_or_above": "wuran_osul_confluence",
+    "wuran_osul_confluence_at_or_above": "carrand_main_confluence",
+    "carrand_at_or_above": "carrand_main_confluence",
+    "carrand_main_confluence_at_or_above": "falls_head",
+    "scope": "Downstream ordering only; does not fix lake levels, positive gradients, pool drops, currents or discharge"
+  },
+  "physical_terrain_modified": false,
+  "water_masks_modified": false,
+  "solve_ready": false
+}

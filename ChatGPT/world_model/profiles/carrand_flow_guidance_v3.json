@@ -1,0 +1,118 @@
+{
+  "schema": "carrand-author-flow-guidance-profile-v1",
+  "author_message": "I've added CARRAND_NORTHERN_REACHES_v2 flow direction.png it shows flow directions from each lake and where the flows combined and then turn.",
+  "author_precision_clarification": "these are broad, not precise currents, but they show more accurately where flows combine then the first.",
+  "author_image": {
+    "path": "Review/Cearoi reference images/CARRAND_NORTHERN_REACHES_v2 flow direction.png",
+    "sha256": "7678ed7562c651bec4540cd409dfaa710989e1bdc5d63b681569cd900350c813"
+  },
+  "base_plate": {
+    "path": "ChatGPT/world_model/evidence/carrand_reaches_plate_v2.work/CARRAND_NORTHERN_REACHES_v2.png",
+    "sha256": "964e56698348af3042f35db60cbe8afc0f6bd06c491b3ef4e31c6ab30e47fd7b"
+  },
+  "source_view": {
+    "path": "ChatGPT/world_model/evidence/carrand_relief_survey_v1.work/northern_source_view.npz",
+    "sha256": "713d3bd99a82f943a5a1966844412e75b79dd3ddcbd17ca7d44e6e60146f6531"
+  },
+  "outlet_patch": {
+    "path": "ChatGPT/world_model/evidence/carrand_outlet_corrected_v3.work/CARRAND_OUTLET_TOPOLOGY_PATCH_v1.npz",
+    "sha256": "91fb04f6e9141d12ee44780de6ad4849493ce2fec50bf62a0c37551ba1b17275"
+  },
+  "falls_approval": {
+    "path": "ChatGPT/world_model/profiles/carrand_falls_geography_approval_v1.json",
+    "sha256": "942c0cd75bc4636e72c43fb92bf6cf00e4fea4b26187ccf77e121638be16535f"
+  },
+  "previous_inventory": {
+    "path": "ChatGPT/world_model/evidence/carrand_reaches_v3.work/CARRAND_NORTHERN_REACHES_v1.json",
+    "sha256": "f113ca6dc41399565394d1590b7fffb53bec9d60f1eb6abaef229cbdda03d2ab"
+  },
+  "receiving_bindings": {
+    "path": "ChatGPT/world_model/evidence/carrand_receiving_bindings_v1.work/CARRAND_RECEIVING_BINDINGS_v1.json",
+    "sha256": "4e2f649899b68a4ee63330624966f5aefb37d0bd213ce74afcb83aa007e55548"
+  },
+  "panel": {
+    "pixel_origin_xy": [
+      35,
+      135
+    ],
+    "native_origin_yx": [
+      1180,
+      3400
+    ],
+    "pixels_per_native_cell": 1,
+    "size_xy": [
+      1280,
+      980
+    ]
+  },
+  "symbol_search_regions_px": {
+    "wuran_osul_confluence": [
+      867,
+      629,
+      895,
+      657
+    ],
+    "carrand_main_confluence": [
+      969,
+      604,
+      997,
+      631
+    ]
+  },
+  "symbol_rule": "These small search boxes locate the author's red symbols only. Neither a symbol centre, a search box, an arrow width nor an arrow spine is a precise physical junction, current, river width or confluence boundary.",
+  "flow_edges": [
+    {
+      "id": "wuran_to_first_confluence",
+      "source": "wuran",
+      "destination": "wuran_osul_confluence",
+      "broad_direction": "east, then northeast"
+    },
+    {
+      "id": "osul_to_first_confluence",
+      "source": "osul",
+      "destination": "wuran_osul_confluence",
+      "broad_direction": "south toward the western confluence area"
+    },
+    {
+      "id": "combined_wuran_osul",
+      "source": "wuran_osul_confluence",
+      "destination": "carrand_main_confluence",
+      "broad_direction": "east-northeast"
+    },
+    {
+      "id": "carrand_to_main_confluence",
+      "source": "carrand",
+      "destination": "carrand_main_confluence",
+      "broad_direction": "north"
+    },
+    {
+      "id": "combined_outlet",
+      "source": "carrand_main_confluence",
+      "destination": "falls_head",
+      "broad_direction": "turn northeast, then east toward the approved falls"
+    }
+  ],
+  "authority": "Author-drawn broad flow directions, combination order and approximate confluence areas; supersedes the earlier algorithmic junction placement.",
+  "exact_current_geometry_approved": false,
+  "exact_junction_coordinates_approved": false,
+  "physical_water_footprint_change": false,
+  "symbol_colour": {
+    "red_min": 150,
+    "green_max": 65,
+    "blue_max": 80,
+    "scope": "Locate red annotation symbols; no physical geometry threshold.",
+    "measured_colours": [
+      [
+        181,
+        0,
+        9
+      ],
+      [
+        255,
+        4,
+        0
+      ]
+    ],
+    "measurement": "ChatGPT/world_model/evidence/carrand_flow_ink_inspected_v1.work/worker.json"
+  }
+}

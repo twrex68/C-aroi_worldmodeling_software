@@ -54,3 +54,17 @@ Implementation record (Codex, not an additional author ruling): [contract v4](<C
 ## Carrand Falls geography approved
 
 The author reviewed that exact corrected plate and replied: **“looks good make sure this is marked as the geography for the carrand falls and proceed”**. The displayed open-channel, five-falls and northward estuary geography is now **author approved Carrand Falls geography**. The [approval record](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/profiles/carrand_falls_geography_approval_v1.json>) binds the exact plate, vector control and native topology patch by SHA256. Use these assets for subsequent Carrand modelling; the old retaining barrier and north–south placeholder are superseded. No repeat geography review is pending. Continue the physical pilot, retaining the four individual lake identities and R138/R139's vertical requirements. Numerical levels, widths, beds, flow and salinity still require their separate physical treatment.
+
+## Northern flow directions and broad confluence areas
+
+The author supplied [CARRAND_NORTHERN_REACHES_v2 flow direction.png](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/Review/Cearoi reference images/CARRAND_NORTHERN_REACHES_v2 flow direction.png>), SHA256 `7678ed7562c651bec4540cd409dfaa710989e1bdc5d63b681569cd900350c813`, with:
+
+> “I've added CARRAND_NORTHERN_REACHES_v2 flow direction.png it shows flow directions from each lake and where the flows combined and then turn.”
+
+The author then clarified:
+
+> “these are broad, not precise currents, but they show more accurately where flows combine then the first.”
+
+The drawing governs **broad flow directions, order of combination and approximate confluence areas**. Wuran flows east and Osul south to combine in the western marked area. Their combined water proceeds east-northeast to meet the northbound Carrand flow in the second marked area. The combined outlet then turns northeast toward the approved falls. This supersedes the earlier algorithmic confluence placement. The two drawn symbols are locators, not fixed hydraulic nodes or measured area boundaries; arrow shafts, tips and widths are not precise current geometry, physical channel widths or velocities. No quantified positional uncertainty was supplied.
+
+The [saved flow control](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/evidence/carrand_flow_guidance_v3.work/CARRAND_BROAD_FLOW_v1.json>) binds that scope to the exact author image and source plate. Its SHA256 is `8e82564363f50effcb609b51d4bda1a3bbd1b84d68712bfac2d2fba291040929`. The earlier computed junction coordinates, guide lengths, ownership partition and local mouth-to-guide stations remain historical evidence; they are not current physical constraints. Exact mouths and their family relationships remain unchanged. Separate lake levels, Saral v3 and the approved falls/open-channel/northward-estuary geography remain in force. [Contract v7](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/profiles/carrand_system_contract_v7.json>) is the current continuation input.
