@@ -1,0 +1,262 @@
+{
+  "inputs": {
+    "context": {
+      "path": "ChatGPT/world_model/evidence/carrand_source_context_v1.work/CARRAND_SOURCE_CONTEXT_v1.json",
+      "sha256": "566e7f6076b02e4e21a8101946489ed77e49308a351f6acf59738ef3c19635a7"
+    },
+    "source": {
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_uplift_field_v26_carrand.py",
+      "sha256": "e624a629748e19b0405eed1015714cfe85cc9ca85d3ba2eac7e6c9dad3125855"
+    },
+    "partition": {
+      "path": "v3_new_world/modeling/intermediates/rf1/partition_20260924_v17d_lp/lp_partition.npz",
+      "sha256": "6c1a2c01bce5cd41e06374ed5f52843feb4af416e8b450ce0fa4fa474ad10ab1"
+    },
+    "medium_chain_reference": {
+      "path": "v3_new_world/modeling/scripts/c1_s12_medium_chain_v3.py",
+      "sha256": "6e620e0f44871dab2dd788d77183e915db4693180e50619f9a708b31fed25198"
+    },
+    "fields": {
+      "path": "ChatGPT/world_model/evidence/carrand_gap_fields_v1.work/CARRAND_BEFORE_UPLANDS_v1.json",
+      "sha256": "32888b21e76c5a75179015d40fc34962bdb9b4e0887cd4b576acc6fd3fbaaea8"
+    },
+    "fjord_producer": {
+      "path": "v3_new_world/modeling/scripts/c1_fjord_regions_v5.py",
+      "sha256": "041e2bda02b5c7a898e6a0ce062c197380e1939cf37b5e1f0f6050fe526c9991"
+    },
+    "districts": {
+      "path": "v3_new_world/modeling/intermediates/rf1/fjord_districts_20261002_v1/fjord_districts.npz",
+      "sha256": "8e5e2e3a5721a8027445e8001c1f74bd37f4af9b7bf14a46a55d5e0e7da91736"
+    }
+  },
+  "fjord_arguments": [
+    "--slug",
+    "lp",
+    "--districts",
+    "v3_new_world/modeling/intermediates/rf1/fjord_districts_20261002_v1/fjord_districts.npz",
+    "--taper-km",
+    "150",
+    "--axis",
+    "snap"
+  ],
+  "native_shape": [
+    7572,
+    8192
+  ],
+  "complete_regions": [
+    {
+      "district_label": 1,
+      "cells": 4565277,
+      "bbox": [
+        62,
+        1724,
+        88,
+        7463
+      ],
+      "source_region_id": 1
+    }
+  ],
+  "windows": [
+    {
+      "id": "carrand_shore",
+      "bbox": [
+        2122,
+        2250,
+        3898,
+        4026
+      ],
+      "region_cells": 0,
+      "eligible_fjord_cells": 0,
+      "lone_cells_in_region": 0,
+      "active_region_ids": [],
+      "fjord_stage_pending": false,
+      "payload": {
+        "path": "ChatGPT/world_model/evidence/carrand_fjord_support_v2.work/carrand_shore_fjord_support.npz",
+        "sha256": "323fc11a2284a021213118bb0e1231b89ceabdf878f7ad50ef789d6b5bf38d09",
+        "bytes": 960
+      }
+    },
+    {
+      "id": "wuran_shore",
+      "bbox": [
+        1614,
+        1742,
+        3617,
+        3745
+      ],
+      "region_cells": 0,
+      "eligible_fjord_cells": 0,
+      "lone_cells_in_region": 0,
+      "active_region_ids": [],
+      "fjord_stage_pending": false,
+      "payload": {
+        "path": "ChatGPT/world_model/evidence/carrand_fjord_support_v2.work/wuran_shore_fjord_support.npz",
+        "sha256": "e629c86ba400bfe768ac7482863221b9c46a210d5ca014a3a89592f84b3cfecd",
+        "bytes": 960
+      }
+    },
+    {
+      "id": "osul_shore",
+      "bbox": [
+        1154,
+        1282,
+        3766,
+        3894
+      ],
+      "region_cells": 8112,
+      "eligible_fjord_cells": 6222,
+      "lone_cells_in_region": 954,
+      "active_region_ids": [
+        1
+      ],
+      "fjord_stage_pending": true,
+      "payload": {
+        "path": "ChatGPT/world_model/evidence/carrand_fjord_support_v2.work/osul_shore_fjord_support.npz",
+        "sha256": "834d50f77cfabb66d0e58d242ee40cbf6ee59d50b90203ef6f5c5d8be1ca9bae",
+        "bytes": 1330
+      }
+    },
+    {
+      "id": "saral_shore",
+      "bbox": [
+        2294,
+        2422,
+        2384,
+        2512
+      ],
+      "region_cells": 0,
+      "eligible_fjord_cells": 0,
+      "lone_cells_in_region": 0,
+      "active_region_ids": [],
+      "fjord_stage_pending": false,
+      "payload": {
+        "path": "ChatGPT/world_model/evidence/carrand_fjord_support_v2.work/saral_shore_fjord_support.npz",
+        "sha256": "d685b9f0c18ddffd088b13b8ea2ffd0664245ea1f63ddf86dc8109ecb90584ee",
+        "bytes": 960
+      }
+    },
+    {
+      "id": "carrand_feature_shore",
+      "bbox": [
+        3181,
+        3309,
+        3374,
+        3502
+      ],
+      "region_cells": 0,
+      "eligible_fjord_cells": 0,
+      "lone_cells_in_region": 0,
+      "active_region_ids": [],
+      "fjord_stage_pending": false,
+      "payload": {
+        "path": "ChatGPT/world_model/evidence/carrand_fjord_support_v2.work/carrand_feature_shore_fjord_support.npz",
+        "sha256": "5cb02529cea3737ea9cfa159da33557b23a01ab05960c0592c73b64fbe26fa52",
+        "bytes": 960
+      }
+    }
+  ],
+  "complete_lone_components": [
+    {
+      "label": 69,
+      "bbox": [
+        1103,
+        1180,
+        3845,
+        3916
+      ],
+      "cells": 4032,
+      "district_cells": {
+        "1": 4032
+      },
+      "recorded_summit_m": 3555.853515625,
+      "fjord_target_evaluation_pending": true
+    },
+    {
+      "label": 121,
+      "bbox": [
+        1699,
+        1758,
+        3545,
+        3651
+      ],
+      "cells": 4989,
+      "district_cells": {
+        "0": 4989
+      },
+      "recorded_summit_m": 4098.27734375,
+      "fjord_target_evaluation_pending": false
+    }
+  ],
+  "checks": [
+    {
+      "check": "carrand_shore_eligible_dry_unprotected",
+      "passed": true
+    },
+    {
+      "check": "wuran_shore_eligible_dry_unprotected",
+      "passed": true
+    },
+    {
+      "check": "osul_shore_eligible_dry_unprotected",
+      "passed": true
+    },
+    {
+      "check": "saral_shore_eligible_dry_unprotected",
+      "passed": true
+    },
+    {
+      "check": "carrand_feature_shore_eligible_dry_unprotected",
+      "passed": true
+    },
+    {
+      "check": "all_connected_lone_metadata_present",
+      "passed": true
+    },
+    {
+      "check": "lone_69_complete",
+      "passed": true
+    },
+    {
+      "check": "lone_121_complete",
+      "passed": true
+    },
+    {
+      "check": "original_fjord_profile_cannot_raise_selected_lones",
+      "passed": true
+    },
+    {
+      "check": "unchanged_context",
+      "passed": true
+    },
+    {
+      "check": "unchanged_source",
+      "passed": true
+    },
+    {
+      "check": "unchanged_partition",
+      "passed": true
+    },
+    {
+      "check": "unchanged_medium_chain_reference",
+      "passed": true
+    },
+    {
+      "check": "unchanged_fields",
+      "passed": true
+    },
+    {
+      "check": "unchanged_fjord_producer",
+      "passed": true
+    },
+    {
+      "check": "unchanged_districts",
+      "passed": true
+    }
+  ],
+  "fjord_lone_summits_unchanged_by_profile_bound": true,
+  "scope": "Fresh authored-district fjord support using the exact v5 land predicate and full-native label order. Osul has an active fjord uplift branch. Four other windows have zero support. Axis/taper, coastal distance, globally normalized texture and eligible-cell uplift are still required.",
+  "fjord_pass_complete": false,
+  "fresh_stage_c_complete": false,
+  "runnable_uplift_field": false,
+  "terrain_adopted": false
+}

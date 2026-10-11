@@ -1,0 +1,43 @@
+{
+  "schema": "carrand-fjord-exclusion-v1",
+  "inputs": {
+    "context": {
+      "path": "ChatGPT/world_model/evidence/carrand_source_context_v1.work/CARRAND_SOURCE_CONTEXT_v1.json",
+      "sha256": "566e7f6076b02e4e21a8101946489ed77e49308a351f6acf59738ef3c19635a7"
+    },
+    "source": {
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_uplift_field_v26_carrand.py",
+      "sha256": "e624a629748e19b0405eed1015714cfe85cc9ca85d3ba2eac7e6c9dad3125855"
+    },
+    "partition": {
+      "path": "v3_new_world/modeling/intermediates/rf1/partition_20260924_v17d_lp/lp_partition.npz",
+      "sha256": "6c1a2c01bce5cd41e06374ed5f52843feb4af416e8b450ce0fa4fa474ad10ab1"
+    },
+    "medium_chain_reference": {
+      "path": "v3_new_world/modeling/scripts/c1_s12_medium_chain_v3.py",
+      "sha256": "6e620e0f44871dab2dd788d77183e915db4693180e50619f9a708b31fed25198"
+    },
+    "fields": {
+      "path": "ChatGPT/world_model/evidence/carrand_gap_fields_v1.work/CARRAND_BEFORE_UPLANDS_v1.json",
+      "sha256": "32888b21e76c5a75179015d40fc34962bdb9b4e0887cd4b576acc6fd3fbaaea8"
+    },
+    "fjord_producer": {
+      "path": "v3_new_world/modeling/scripts/c1_fjord_regions_v5.py",
+      "sha256": "041e2bda02b5c7a898e6a0ce062c197380e1939cf37b5e1f0f6050fe526c9991"
+    },
+    "districts": {
+      "path": "v3_new_world/modeling/intermediates/rf1/fjord_districts_20261002_v1/fjord_districts.npz",
+      "sha256": "8e5e2e3a5721a8027445e8001c1f74bd37f4af9b7bf14a46a55d5e0e7da91736"
+    }
+  },
+  "fjord_arguments": [
+    "--slug",
+    "lp",
+    "--districts",
+    "v3_new_world/modeling/intermediates/rf1/fjord_districts_20261002_v1/fjord_districts.npz",
+    "--taper-km",
+    "150",
+    "--axis",
+    "snap"
+  ]
+}

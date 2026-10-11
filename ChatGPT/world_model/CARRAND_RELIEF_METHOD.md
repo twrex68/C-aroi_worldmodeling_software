@@ -410,11 +410,53 @@ All 53 independent delivery checks pass. They cover original-source family/gap/b
 
 Every job completes with zero active children under the unchanged serial one-CPU/256 MiB/120-second/8 MiB/single-attempt policy. No numerical attempt failed in this milestone. JSON products and exact source/configuration snapshots are retained in Git; numerical NPZ files remain managed local assets. Original producers and adopted geography are unchanged.
 
-### Current continuation queue
+### Continuation queue at v17 (superseded below)
 
 1. Evaluate the seven enclosed feature-shore gaps using complete unrestricted nearest-range shape, carving, ceiling and smoothing context. Reuse their verified global IDs; do not treat the 400 km family-distance output as an uncapped nearest-range map. The original gap pass also adjusts neighbouring range uplift where applicable.
 2. Evaluate fjord and lone-cluster support with complete component membership and global normalization, island/canyon precedence, regional blending and final source-family overrides. Reuse the verified regional targets and source prefixes; preserve full context when expanding windows.
 3. Apply final family blending and stamp-base rise. Derive fresh generated-feature ownership, recalibrate genuine plains to each lake plus 35 m, apply the accepted per-lake source carry and persist dry-shore floors.
 4. Complete D/seam/E/F integration, resampling/fits/recovery, full R138 joins, production lake identities and physical channel/receiver beds, followed by numerical and visual terrain acceptance.
 
-Reproduce with fresh serial receipts using `build_carrand_family_warp_y_v1.py`, `build_carrand_family_warp_x_v1.py`, `build_carrand_families_v1.py`, `build_carrand_enclosed_holes_v1.py`, `build_carrand_fabric_v1.py` and `verify_carrand_source_prefix_v1.py` in `ChatGPT/model_update_review_20261009/tools/`. Each takes `--report` with a new evidence path. Rebind dependent profiles when generating new predecessor products. The current machine entry is `profiles/carrand_system_contract_v17.json`.
+Reproduce with fresh serial receipts using `build_carrand_family_warp_y_v1.py`, `build_carrand_family_warp_x_v1.py`, `build_carrand_families_v1.py`, `build_carrand_enclosed_holes_v1.py`, `build_carrand_fabric_v1.py` and `verify_carrand_source_prefix_v1.py` in `ChatGPT/model_update_review_20261009/tools/`. Each takes `--report` with a new evidence path. Rebind dependent profiles when generating new predecessor products. The machine entry for that milestone is `profiles/carrand_system_contract_v17.json`.
+
+
+## Completed margin/gap source and Osul fjord dependency, 10 October
+
+Contract v18 preserves all author-control bindings and prior substantive proofs. Its new `fresh_margin_gap_source` section supersedes the pending seven-gap status recorded in v17. The five saved products now use `*_before_uplands` names and include `lem_extra_before_uplands`. They remain non-runnable partial Stage C fields; no source datum carry, fresh plain calibration or terrain adoption has occurred.
+
+A full-native range-cell scan certifies that all seven feature-shore gaps have the same unrestricted nearest range cell, native `(3250, 3040)`, owned by LP-R03. Distances are 632.42–669.34 km, beyond the earlier 400 km family cutoff. A finite EDT rectangle is accepted only after proving every omitted cell is farther away. An independent 97-row full-native scan confirms each nearest cell is unique and reproduces all seven distances. No cropped-range identity or capped family distance is substituted.
+
+The source range contains 392,239 cells across its complete owner extent `[2575,4178,2169,3041]` (y0,y1,x0,x1). This is an owner range, not one connected brush component. The original closed-height normalization, enclosed-hole-filled edge distances, eastward front and complete-range anisotropic noise are evaluated over the full required support. Fresh native fabric is sampled from regenerated global octave lattices and the already-verified whole-native moments; replay on the earlier feature-shore window is exact. The source point is unprotected. Its uplift multiplier after fabric is 0.0782526, erosion multiplier 1.1197112, initiation area 10 km2 and diffusion multiplier 1.0.
+
+No range cell lies within 40 native pixels of any pilot gap. That covers both original Gaussian supports (sigma 4 and sigma 10, each with four-sigma truncation). The gap pass therefore uses the nearest source directly; the funnel fallback cannot raise these cells. Gap uplift becomes 0.85 times source uplift, and carving/family/ceiling follow that source. The inherited 6,943.2002 m ceiling is a pre-upland cap, **not a proposed gap height or surface elevation**. Starts use the original reference plus the original 5 m seed and fresh 6 km, two-octave globally normalized start roughness. Preliminary margin uplift noise is omitted only because the enclosed-gap assignment overwrites it completely in this certified case.
+
+All 52 independent checks pass. They include the complete original margin block on both class-11 and class-12 fixtures, an alternate full-native nearest-source scan, independently arranged full-range anisotropic noise, native start-noise replay, saved seven-field values, exact registration/protection, and exact preservation of every non-gap cell in all five windows. The pass covers these windows; it does not claim all-sheet margin or neighbouring-range outputs.
+
+### Osul must retain its authored fjord treatment
+
+The attempted all-window fjord exclusion was false and is retained as `carrand_fjord_exclusion_v1.json`, its worker report, code and snapshots. Osul's entire raw district crop is marked, and its complete lone stamp 69 lies inside the district. The successful v2 support inventory scans the full native partition and authored `fjord_districts_20261002_v1/fjord_districts.npz`, following the exact v5 land predicate and sorted district-label order. It does not convert that failed check into a passing null branch.
+
+The inherited LP arguments are authored districts, taper 150 km, snapped axis, geometric centre, no extension. There is one complete LP region: label/region 1, 4,565,277 land cells, bounds `[62,1724,88,7463]`. In the Osul window, 8,112 cells have region support, including 954 lone cells; **6,222 dry, unprotected eligible cells need fjord uplift**. The other four pilot windows have no region support. Osul lone 69 is complete at 4,032 cells and 3,555.854 m recorded summit. Wuran lone 121 is complete at 4,989 cells, outside the district, and 4,098.277 m. The original fjord peak profile is bounded by 2,500 m and its taper by one, so that branch cannot raise either existing lone summit. The support report's pending local-profile flag records unresolved local values, while this bound resolves their effect on those summit targets.
+
+Osul's axis/profile must use the complete district, not its crop. Its taper needs non-region land support, its coastal ramp the source nearest-water metric, and its texture/stamp-density normalization the whole native sheet. The fresh support inventory is not the fjord uplift solve. It prevents Osul's authored fjord ground being silently reclassified as plain during later +35 m calibration.
+
+| Serial job | Seconds | Sampled peak private MiB |
+|---|---:|---:|
+| Unrestricted nearest-range context | 1.54 | 60.4 |
+| Full-native gap start noise | 14.66 | 226.7 |
+| Complete LP-R03 source evaluation | 8.79 | 191.5 |
+| Saved pre-upland fields | 0.73 | 53.5 |
+| Independent gap verification | 2.00 | 187.6 |
+| Fjord exclusion v1 — failed applicability check | 0.83 | 51.4 |
+| Full-native fjord support v2 | 1.64 | 65.0 |
+
+Every job terminates with zero active children under the unchanged serial one-CPU, 256 MiB, 120-second, 8 MiB, single-attempt policy. The failed exclusion is retained; no automatic retry or resource increase occurred. JSON, source/configuration snapshots and failure evidence are tracked. NPZ payloads remain managed local assets. Adopted geography and original producers remain unchanged.
+
+### Current continuation queue
+
+1. Evaluate the fjord source for Osul's 6,222 eligible cells. Use complete LP district geometry/global normalization and certified taper/coastal-distance support. Keep the other four windows unchanged through this branch; preserve both complete lone summit targets by the 2,500 m upper-bound proof.
+2. Evaluate lone-cluster support using full connected memberships, source component identities and global maximum normalization. Its candidate mask uses a 45 km Gaussian over lones plus range cells within 80 km of lones; acceptance depends on complete lone membership and range proximity. A window-local component count or normalization is insufficient. Complete island/canyon precedence, regional blending and final family overrides.
+3. Apply final family blending and stamp-base rise. Derive fresh feature ownership, recalibrate genuine plains to each lake +35 m, apply the accepted per-lake source carry and persist shore floors.
+4. Complete D/seam/E/F, resampling/fits/recovery, full R138 joins, production lake identities and physical channel/receiver beds, then numerical and visual terrain acceptance.
+
+Reproduce the gap pass serially with new receipt paths using `build_carrand_gap_context_v1.py`, `build_carrand_gap_noise_v1.py`, `build_carrand_gap_range_v1.py`, `build_carrand_gap_fields_v1.py`, and `verify_carrand_gap_fields_v1.py`; then `build_carrand_fjord_support_v2.py`. The exclusion v1 is retained failure evidence, not a required successful producer. Tools live under `ChatGPT/model_update_review_20261009/tools/` and accept `--report`; new predecessor paths require dependent profile rebinding. The current machine entry is `profiles/carrand_system_contract_v18.json`.

@@ -1,0 +1,77 @@
+{
+  "inputs": {
+    "context": {
+      "path": "ChatGPT/world_model/evidence/carrand_source_context_v1.work/CARRAND_SOURCE_CONTEXT_v1.json",
+      "sha256": "566e7f6076b02e4e21a8101946489ed77e49308a351f6acf59738ef3c19635a7"
+    },
+    "source": {
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_uplift_field_v26_carrand.py",
+      "sha256": "e624a629748e19b0405eed1015714cfe85cc9ca85d3ba2eac7e6c9dad3125855"
+    },
+    "gap_context": {
+      "path": "ChatGPT/world_model/evidence/carrand_gap_context_v1.work/CARRAND_GAP_CONTEXT_v1.json",
+      "sha256": "17fde06651dbb0ff6e70f88cd484673ddee3620412c7848868d0b55ea1557b36"
+    }
+  },
+  "windows": [
+    {
+      "id": "carrand_feature_shore",
+      "bbox": [
+        3181,
+        3309,
+        3374,
+        3502
+      ],
+      "payload": {
+        "path": "ChatGPT/world_model/evidence/carrand_gap_noise_v1.work/carrand_feature_shore_gap_start_noise.npz",
+        "sha256": "df7c2234612a1b08b48e62dedcf2991d55f00971617208dbab17259afab4b1c4",
+        "bytes": 58888
+      }
+    }
+  ],
+  "noise": {
+    "native_shape": [
+      7572,
+      8192
+    ],
+    "global_cells": 62029824,
+    "scale_px": 2.934584086247803,
+    "seed_keys": [
+      "lp",
+      "uplift_field_v7",
+      "margin_start"
+    ],
+    "octaves": 2,
+    "coefficient_bytes": 184583608,
+    "first_mean": 0.0008314135303668448,
+    "first_std": 0.6514003662593953,
+    "stagec_mean": 1.9003364420261404e-12,
+    "stagec_std": 1.0,
+    "reduction": "Bounded float64 moments rounded to float32; numerical tolerance applies"
+  },
+  "checks": [
+    {
+      "check": "whole_source_(113, 127)",
+      "passed": true,
+      "max_abs_noise_units": 3.725290298461914e-09
+    },
+    {
+      "check": "whole_source_(171, 203)",
+      "passed": true,
+      "max_abs_noise_units": 9.313225746154785e-10
+    },
+    {
+      "check": "unchanged_context",
+      "passed": true
+    },
+    {
+      "check": "unchanged_source",
+      "passed": true
+    },
+    {
+      "check": "unchanged_gap_context",
+      "passed": true
+    }
+  ],
+  "scope": "Start roughness only, using the full native lattice and global normalization."
+}

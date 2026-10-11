@@ -1,0 +1,201 @@
+{
+  "inputs": {
+    "source": {
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_uplift_field_v26_carrand.py",
+      "sha256": "e624a629748e19b0405eed1015714cfe85cc9ca85d3ba2eac7e6c9dad3125855"
+    },
+    "context": {
+      "path": "ChatGPT/world_model/evidence/carrand_source_context_v1.work/CARRAND_SOURCE_CONTEXT_v1.json",
+      "sha256": "566e7f6076b02e4e21a8101946489ed77e49308a351f6acf59738ef3c19635a7"
+    },
+    "starts": {
+      "path": "ChatGPT/world_model/evidence/carrand_seeded_starts_v1.work/CARRAND_SEEDED_STARTS_v1.json",
+      "sha256": "5961b310aa18a44326a308d70ffa29e43379defb66f4f009fea6e043412dd616"
+    },
+    "prefix": {
+      "path": "ChatGPT/world_model/evidence/carrand_fabric_v1.work/CARRAND_SOURCE_PREFIX_v1.json",
+      "sha256": "f97b12e7a1850b5afc6199cf6728ce2d5570f5f6dabaa2cff2873cbba87cb060"
+    },
+    "gap_context": {
+      "path": "ChatGPT/world_model/evidence/carrand_gap_context_v1.work/CARRAND_GAP_CONTEXT_v1.json",
+      "sha256": "17fde06651dbb0ff6e70f88cd484673ddee3620412c7848868d0b55ea1557b36"
+    },
+    "gap_noise": {
+      "path": "ChatGPT/world_model/evidence/carrand_gap_noise_v1.work/CARRAND_GAP_NOISE_v1.json",
+      "sha256": "aef4292b4c91e7176015dbfb47ef3bea707cd5f80ebfaced6f3f9dff648a3f18"
+    },
+    "source_range": {
+      "path": "ChatGPT/world_model/evidence/carrand_gap_range_v1.work/CARRAND_GAP_RANGE_v1.json",
+      "sha256": "592648a9819aee934c5769152a696c459caeca33106be07f55645d1c25c8694f"
+    }
+  },
+  "windows": [
+    {
+      "id": "carrand_shore",
+      "bbox": [
+        2122,
+        2250,
+        3898,
+        4026
+      ],
+      "completed_gap_cells": 0,
+      "gap_start_min_max_m": null,
+      "gap_ceiling_m": [],
+      "payload": {
+        "path": "ChatGPT/world_model/evidence/carrand_gap_fields_v1.work/carrand_shore_before_uplands.npz",
+        "sha256": "ec2525610578254eb4e9a9e6313e2f379d65a263382b3d5b532abfa518c6df0a",
+        "bytes": 83403
+      }
+    },
+    {
+      "id": "wuran_shore",
+      "bbox": [
+        1614,
+        1742,
+        3617,
+        3745
+      ],
+      "completed_gap_cells": 0,
+      "gap_start_min_max_m": null,
+      "gap_ceiling_m": [],
+      "payload": {
+        "path": "ChatGPT/world_model/evidence/carrand_gap_fields_v1.work/wuran_shore_before_uplands.npz",
+        "sha256": "911154e1a00067ce470aa5aadbd6cb43366b17b0d7f2070e27378180bbff18eb",
+        "bytes": 86494
+      }
+    },
+    {
+      "id": "osul_shore",
+      "bbox": [
+        1154,
+        1282,
+        3766,
+        3894
+      ],
+      "completed_gap_cells": 0,
+      "gap_start_min_max_m": null,
+      "gap_ceiling_m": [],
+      "payload": {
+        "path": "ChatGPT/world_model/evidence/carrand_gap_fields_v1.work/osul_shore_before_uplands.npz",
+        "sha256": "637bca8eb6eb0e806a7e07d4155d37adafc664b78bcbbeb42a2e930fb411b0cb",
+        "bytes": 91803
+      }
+    },
+    {
+      "id": "saral_shore",
+      "bbox": [
+        2294,
+        2422,
+        2384,
+        2512
+      ],
+      "completed_gap_cells": 0,
+      "gap_start_min_max_m": null,
+      "gap_ceiling_m": [],
+      "payload": {
+        "path": "ChatGPT/world_model/evidence/carrand_gap_fields_v1.work/saral_shore_before_uplands.npz",
+        "sha256": "aa67c12d2fca4d60425f6aa16a0a7c76e439e945b93db86564fd19404f2e0bf2",
+        "bytes": 79188
+      }
+    },
+    {
+      "id": "carrand_feature_shore",
+      "bbox": [
+        3181,
+        3309,
+        3374,
+        3502
+      ],
+      "completed_gap_cells": 7,
+      "gap_start_min_max_m": [
+        316.2001953125,
+        359.38336181640625
+      ],
+      "gap_ceiling_m": [
+        6943.2001953125
+      ],
+      "payload": {
+        "path": "ChatGPT/world_model/evidence/carrand_gap_fields_v1.work/carrand_feature_shore_before_uplands.npz",
+        "sha256": "b2f8cf2c1b2c260c90568491cebe30fb40f32ba8b4fc907dfe44743bc50ee5a5",
+        "bytes": 83805
+      }
+    }
+  ],
+  "checks": [
+    {
+      "check": "carrand_shore_outside_gaps_exact",
+      "passed": true
+    },
+    {
+      "check": "carrand_shore_finite_start",
+      "passed": true
+    },
+    {
+      "check": "wuran_shore_outside_gaps_exact",
+      "passed": true
+    },
+    {
+      "check": "wuran_shore_finite_start",
+      "passed": true
+    },
+    {
+      "check": "osul_shore_outside_gaps_exact",
+      "passed": true
+    },
+    {
+      "check": "osul_shore_finite_start",
+      "passed": true
+    },
+    {
+      "check": "saral_shore_outside_gaps_exact",
+      "passed": true
+    },
+    {
+      "check": "saral_shore_finite_start",
+      "passed": true
+    },
+    {
+      "check": "carrand_feature_shore_outside_gaps_exact",
+      "passed": true
+    },
+    {
+      "check": "carrand_feature_shore_finite_start",
+      "passed": true
+    },
+    {
+      "check": "unchanged_source",
+      "passed": true
+    },
+    {
+      "check": "unchanged_context",
+      "passed": true
+    },
+    {
+      "check": "unchanged_starts",
+      "passed": true
+    },
+    {
+      "check": "unchanged_prefix",
+      "passed": true
+    },
+    {
+      "check": "unchanged_gap_context",
+      "passed": true
+    },
+    {
+      "check": "unchanged_gap_noise",
+      "passed": true
+    },
+    {
+      "check": "unchanged_source_range",
+      "passed": true
+    }
+  ],
+  "completed_gap_cells": 7,
+  "scope": "Fresh source prefix through the margin/gap pass in five windows. No ordinary margins or range cells occur in these windows. Upland integration, final blending, stamp-base rise and individual source carry remain.",
+  "distant_range_ceiling_interpretation": "Inherited pre-upland cap, not a surface elevation, height target or terrain approval.",
+  "margin_gap_pass_complete_for_windows": true,
+  "fresh_stage_c_complete": false,
+  "runnable_uplift_field": false,
+  "terrain_adopted": false
+}
