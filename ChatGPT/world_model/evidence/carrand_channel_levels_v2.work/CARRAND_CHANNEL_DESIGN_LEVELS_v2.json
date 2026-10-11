@@ -1,0 +1,275 @@
+{
+  "schema": "carrand-channel-design-levels-v2",
+  "inputs": {
+    "partition": {
+      "path": "ChatGPT/world_model/evidence/carrand_basin_partition_v1.work/CARRAND_BASIN_PARTITION_CANDIDATE_v1.json",
+      "sha256": "8e74eb78e3697b566c4ab42940239e22038e2a42ea56f30dbbd3be30ed32c934"
+    },
+    "study": {
+      "path": "ChatGPT/world_model/evidence/carrand_pool_profile_study_v1.work/CARRAND_POOL_PROFILE_STUDY_v1.json",
+      "sha256": "dfc4ddcb18491a38bf3c6c3a46bdf7b202bff756106c74e4c05196b00d46b27a"
+    },
+    "design": {
+      "path": "ChatGPT/world_model/evidence/carrand_intermediate_basins_v2.work/CARRAND_INTERMEDIATE_BASINS_v2.json",
+      "sha256": "2fc3901eac792e9852138543fbde30fdb5afc82200332eb4ff5f040672015d34"
+    },
+    "selection": {
+      "path": "ChatGPT/world_model/profiles/carrand_middle_elevation_approval_v1.json",
+      "sha256": "1500cbd1efc3607706f681a1f688440ce0e6d995f96d3d9b8cb93aa14b5b67a7"
+    },
+    "approval": {
+      "path": "ChatGPT/world_model/profiles/carrand_intermediate_basins_approval_v1.json",
+      "sha256": "72d774b0ffa5e9fbf156b7bc13be84c0a9c4081b637d7376cbeca3ad5170b15d"
+    },
+    "context": {
+      "path": "ChatGPT/world_model/evidence/carrand_basin_context_v1.work/worker.json",
+      "sha256": "01548ff48ab5b0807b62a94ba88719451af41ea8a5ca046cb632e2ccd13ea1dc"
+    },
+    "source_view": {
+      "path": "ChatGPT/world_model/evidence/carrand_relief_survey_v1.work/northern_source_view.npz",
+      "sha256": "713d3bd99a82f943a5a1966844412e75b79dd3ddcbd17ca7d44e6e60146f6531"
+    },
+    "outlet_patch": {
+      "path": "ChatGPT/world_model/evidence/carrand_outlet_corrected_v3.work/CARRAND_OUTLET_TOPOLOGY_PATCH_v1.npz",
+      "sha256": "91fb04f6e9141d12ee44780de6ad4849493ce2fec50bf62a0c37551ba1b17275"
+    },
+    "geometry": {
+      "path": "ChatGPT/world_model/profiles/carrand_inventory_v3.json",
+      "sha256": "3178d9d9fa46e4ac7b6f8ebd9dbbdaab0c98cb575f0ea01055da0755613288ff"
+    }
+  },
+  "checks": [
+    {
+      "check": "converged_interpolation",
+      "passed": true
+    },
+    {
+      "check": "all_fixed_design_levels_exact",
+      "passed": true
+    },
+    {
+      "check": "maximum_principle",
+      "passed": true
+    },
+    {
+      "check": "all_domain_water_finite",
+      "passed": true
+    },
+    {
+      "check": "no_water_cell_is_a_dry_bank_constraint",
+      "passed": true
+    },
+    {
+      "check": "cearoi.lake.carrand.C1_flat",
+      "passed": true
+    },
+    {
+      "check": "cearoi.lake.carrand.C2_flat",
+      "passed": true
+    },
+    {
+      "check": "cearoi.lake.carrand.C3_flat",
+      "passed": true
+    },
+    {
+      "check": "cearoi.lake.carrand.C5_flat",
+      "passed": true
+    },
+    {
+      "check": "LP_trunk_761_local_finite_datum",
+      "passed": true
+    },
+    {
+      "check": "LP_trunk_762_local_finite_datum",
+      "passed": true
+    },
+    {
+      "check": "LP_trunk_766_local_finite_datum",
+      "passed": true
+    },
+    {
+      "check": "LP_trunk_769_local_finite_datum",
+      "passed": true
+    },
+    {
+      "check": "LP_trunk_771_local_finite_datum",
+      "passed": true
+    },
+    {
+      "check": "LP_trunk_775_local_finite_datum",
+      "passed": true
+    }
+  ],
+  "openings": [
+    {
+      "name": "carrand",
+      "cells": 36,
+      "surface_m": 644.5996153878111
+    },
+    {
+      "name": "wuran",
+      "cells": 69,
+      "surface_m": 605.9407663302295
+    },
+    {
+      "name": "osul",
+      "cells": 58,
+      "surface_m": 550.0
+    },
+    {
+      "name": "falls_head",
+      "cells": 36,
+      "surface_m": 400.0,
+      "scope": "Nominal design head; full downstream Falls profile and local estuarine tailwater remain separate."
+    }
+  ],
+  "guide_adjustments": [
+    {
+      "source": "carrand",
+      "reason": "Start the descent beyond the full lake mouth; retain downstream basin or junction target.",
+      "last_mouth_sample": 13,
+      "anchor_sample": 33,
+      "changed_samples": 32,
+      "max_change_m": 4.551077792813203
+    },
+    {
+      "source": "carrand_main_confluence",
+      "reason": "Complete the approach descent at the full Falls-head opening.",
+      "first_head_sample": 253,
+      "changed_samples": 0,
+      "max_change_m": 0.0
+    },
+    {
+      "source": "osul",
+      "reason": "Start the descent beyond the full lake mouth; retain downstream basin or junction target.",
+      "last_mouth_sample": 15,
+      "anchor_sample": 74,
+      "changed_samples": 73,
+      "max_change_m": 3.7073109295114364
+    },
+    {
+      "source": "wuran",
+      "reason": "Start the descent beyond the full lake mouth; retain downstream basin or junction target.",
+      "last_mouth_sample": 15,
+      "anchor_sample": 253,
+      "changed_samples": 252,
+      "max_change_m": 7.837746743788102
+    }
+  ],
+  "receivers": [
+    {
+      "id": "LP_trunk_761",
+      "mouth_native_yx": [
+        1503.3313160421771,
+        4492.292778619413
+      ],
+      "support_cell_yx": [
+        1503,
+        4492
+      ],
+      "candidate_feature_code": 2014,
+      "design_local_surface_m": 417.70137785438345,
+      "depth_below_receiving_m": 120.5,
+      "design_mouth_bed_m": 297.20137785438345,
+      "status": "Local design datum, interpolated over connected water; not hydraulically validated or an adopted glacial mouth. Relative authored depth unchanged."
+    },
+    {
+      "id": "LP_trunk_762",
+      "mouth_native_yx": [
+        1512.814213562373,
+        4511.685786437627
+      ],
+      "support_cell_yx": [
+        1513,
+        4512
+      ],
+      "candidate_feature_code": 2014,
+      "design_local_surface_m": 417.6298612189172,
+      "depth_below_receiving_m": 117.2,
+      "design_mouth_bed_m": 300.4298612189172,
+      "status": "Local design datum, interpolated over connected water; not hydraulically validated or an adopted glacial mouth. Relative authored depth unchanged."
+    },
+    {
+      "id": "LP_trunk_766",
+      "mouth_native_yx": [
+        1541.6671608994998,
+        4549.837667142531
+      ],
+      "support_cell_yx": [
+        1542,
+        4550
+      ],
+      "candidate_feature_code": 2014,
+      "design_local_surface_m": 411.500763119197,
+      "depth_below_receiving_m": 112.5,
+      "design_mouth_bed_m": 299.000763119197,
+      "status": "Local design datum, interpolated over connected water; not hydraulically validated or an adopted glacial mouth. Relative authored depth unchanged."
+    },
+    {
+      "id": "LP_trunk_769",
+      "mouth_native_yx": [
+        1562.5828030103335,
+        4444.599219556075
+      ],
+      "support_cell_yx": [
+        1563,
+        4445
+      ],
+      "candidate_feature_code": 2014,
+      "design_local_surface_m": 430.32894183183777,
+      "depth_below_receiving_m": 116.8,
+      "design_mouth_bed_m": 313.52894183183776,
+      "status": "Local design datum, interpolated over connected water; not hydraulically validated or an adopted glacial mouth. Relative authored depth unchanged."
+    },
+    {
+      "id": "LP_trunk_771",
+      "mouth_native_yx": [
+        1594.0028569492613,
+        4397.882442039235
+      ],
+      "support_cell_yx": [
+        1594,
+        4398
+      ],
+      "candidate_feature_code": 2014,
+      "design_local_surface_m": 455.9362410209156,
+      "depth_below_receiving_m": 117.3,
+      "design_mouth_bed_m": 338.6362410209156,
+      "status": "Local design datum, interpolated over connected water; not hydraulically validated or an adopted glacial mouth. Relative authored depth unchanged."
+    },
+    {
+      "id": "LP_trunk_775",
+      "mouth_native_yx": [
+        1617.6960485026134,
+        4322.051866563264
+      ],
+      "support_cell_yx": [
+        1618,
+        4322
+      ],
+      "candidate_feature_code": 2014,
+      "design_local_surface_m": 503.80016800881816,
+      "depth_below_receiving_m": 112.7,
+      "design_mouth_bed_m": 391.1001680088182,
+      "status": "Local design datum, interpolated over connected water; not hydraulically validated or an adopted glacial mouth. Relative authored depth unchanged."
+    }
+  ],
+  "interpolation": {
+    "kind": "Dirichlet weighted graph harmonic design interpolation",
+    "conductance": "inverse squared spherical edge length",
+    "iterations": 676,
+    "fixed_cells": 10804,
+    "unknown_cells": 50304,
+    "max_equation_residual": 1.8091888875915174e-07,
+    "relative_equation_residual": 9.381842122711334e-11
+  },
+  "payload": {
+    "path": "ChatGPT/world_model/evidence/carrand_channel_levels_v2.work/CARRAND_CHANNEL_DESIGN_LEVELS_v2.npz",
+    "sha256": "e3e7a3f47b3cdaa849c2200f600061e1999bba928596d809bf525b6e0d24a0fd",
+    "bytes": 438886
+  },
+  "scope": "Continuous candidate design water surface from accepted profile direction, bank-reaching basin candidates and full openings. No inferred currents, discharge, physical hydraulic solve or terrain adoption.",
+  "physical_partition_approved": false,
+  "physical_water_surface_approved": false,
+  "terrain_adopted": false
+}

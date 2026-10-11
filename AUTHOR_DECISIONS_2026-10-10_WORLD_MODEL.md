@@ -110,3 +110,6 @@ The author answered the fresh-shore review: **“keep steeper approach for osul�
 ## Intermediate Carrand basins accepted
 
 The author answered **“that works”** to the plate proposing C1, C2, C3 and C5 as lake basins and C4 as a wider flowing reach. [Approval v1](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/profiles/carrand_intermediate_basins_approval_v1.json>) binds the exact question, rendered v2 plate, design profile and reply. Approximate reviewed basin levels are 625, 600, 565 and 535 m; the underlying reproducible targets are 627.329, 599.390, 567.356 and 537.029 m. C4 descends from about 552.887 to 545.965 m along its study reach. These are design targets, not measured or hydraulically validated levels. This approves basin character and vertical direction, not exact physical pool boundaries, beds or currents. The four named-lake levels, broad flow order, open channel and Falls geography remain in force. Continue authorized terrain work; no review pause remains.
+
+
+The author subsequently submitted the explicit review answer **“Accept four basins and flowing C4”**. `ChatGPT/world_model/profiles/carrand_intermediate_basins_confirmation_v1.json` records this confirmation of the same accepted arrangement and unchanged review scope. No repeat approval is pending.
