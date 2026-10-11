@@ -256,3 +256,15 @@ No new author ruling. [Contract v51](<C:/Users/Zakalwe/Documents/Claude/Projects
 ## New estuary bed plate queued, 11 October 2026
 
 No new approval inferred. [Plate v3](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/evidence/carrand_estuary_review_v3.work/CARRAND_ESTUARY_REVIEW_v3.png>) proposes a curving deeper channel and shallow margins north of the accepted Falls. [Contract v52](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/profiles/carrand_system_contract_v52.json>) records the pending decision and all intervening glacial fixes, protected-contact findings and retained failures (audit SI-66–70). Work pauses at this substantive geography decision under the author’s standing instruction. Full terrain and hydrology remain unfinished.
+
+
+## Preserve terrain data; estuary channel design approved, 11 October 2026
+
+The author: **"Make sure as we are building the terrain we are preserving the data and arrays."** [Retention policy v1](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/profiles/carrand_data_retention_v1.json>) makes that continuing requirement explicit, with the first fresh integrity catalogue and the limits of local storage recorded in audit SI-71. No deletion or bulk relocation is authorized.
+
+The author then replies **"approved on channel design"**. [Estuary approval v1](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/profiles/carrand_estuary_bed_approval_v1.json>) binds the exact v3 channel-and-shelf design. [Contract v53](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/profiles/carrand_system_contract_v53.json>) resolves the review and continues physical integration. Full terrain and hydrology remain unfinished (SI-72).
+
+
+## Estuary local bed connection queued, 11 October 2026
+
+The main channel approval remains in force. [Contract v54](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/profiles/carrand_system_contract_v54.json>) queues [the local joining-bed plate v4](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/evidence/carrand_estuary_transition_v4.work/CARRAND_ESTUARY_TRANSITION_REVIEW_v4.png>): fill the terminal estuary support gap and grade the short bed connection while holding accepted Falls/island geometry. No approval of this new local treatment is inferred. Audit SI-73–76 records the datum-scope finding, retained failures, correction and independent checks. The second preservation catalogue confirms all earlier saved assets unchanged. Pause at the new plate; full terrain and hydrology remain unfinished.

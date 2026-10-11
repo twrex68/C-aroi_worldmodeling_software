@@ -1,0 +1,136 @@
+{
+  "schema": "carrand-estuary-transition-v1",
+  "passed": true,
+  "inputs": {
+    "approval": {
+      "path": "ChatGPT/world_model/profiles/carrand_estuary_bed_approval_v1.json",
+      "sha256": "726da2e750cb83ad2395d56d814216ad7a17a7bd4d519fcf3de60d8d63697a57"
+    },
+    "diagnostic": {
+      "path": "ChatGPT/world_model/evidence/carrand_estuary_join_v1.work/CARRAND_ESTUARY_JOIN_DIAGNOSTIC_v1.json",
+      "sha256": "74d6cb7af9124bf0979afb3e540a9ba21d617c2485dcb8319e426361f215ef03"
+    }
+  },
+  "parameters": {
+    "join_width_km": 5.0,
+    "grid_step_km": 1.0,
+    "status": "local joining-bed proposal for review; implementation parameters",
+    "gap_selection": "Only missing components adjoining the approved estuary with no fixed-water contact or every adjoining fixed surface within 1 m of mean sea; measured terminal contacts reach 0.2254 m. This separates the 250/400 m upstream fragments, not a solved tailwater constraint.",
+    "terminal_reference_band_m": 1.0
+  },
+  "checks": {
+    "accepted_falls_beds_exact": true,
+    "all_proposed_cells_outside_band_exact": true,
+    "all_existing_and_estuary_cells_have_bed": true,
+    "upstream_unsupplied_fragments_not_assigned": true,
+    "no_beds_on_dry": true,
+    "all_new_beds_below_mean_sea": true,
+    "islands_excluded": true,
+    "changes_within_five_km_water_path": true,
+    "gap_solve_converged": true
+  },
+  "measurements": {
+    "gap_components": [
+      {
+        "label": 1,
+        "cells": 4,
+        "adjoins_estuary": false,
+        "adjoining_fixed_surface_range_m": [
+          399.5707739175277,
+          399.9164585217986
+        ],
+        "selected": false,
+        "bounds_en_km": [
+          3.0,
+          6.0,
+          -46.0,
+          -46.0
+        ]
+      },
+      {
+        "label": 2,
+        "cells": 1,
+        "adjoins_estuary": false,
+        "adjoining_fixed_surface_range_m": [
+          250.162847388621,
+          250.34071819586103
+        ],
+        "selected": false,
+        "bounds_en_km": [
+          23.0,
+          23.0,
+          -37.0,
+          -37.0
+        ]
+      },
+      {
+        "label": 3,
+        "cells": 73,
+        "adjoins_estuary": true,
+        "adjoining_fixed_surface_range_m": [
+          0.003873131256177942,
+          0.2254008335782558
+        ],
+        "selected": true,
+        "bounds_en_km": [
+          42.0,
+          42.0,
+          -27.0,
+          45.0
+        ]
+      },
+      {
+        "label": 4,
+        "cells": 20,
+        "adjoins_estuary": true,
+        "adjoining_fixed_surface_range_m": null,
+        "selected": true,
+        "bounds_en_km": [
+          19.0,
+          25.0,
+          109.0,
+          115.0
+        ]
+      }
+    ],
+    "unsupported_upstream_or_other_samples": 5,
+    "missing_cells_filled": 93,
+    "gap_fill_passes": 11,
+    "gap_relaxation_iterations": 1819,
+    "gap_residual_m": 9.922437982368137e-09,
+    "approved_estuary_cells_changed": 282,
+    "approved_estuary_cells_unchanged": 24468,
+    "fixed_falls_cells": 5572,
+    "change_on_approved_estuary_range_m": [
+      -12.705793806122193,
+      -3.3411941070223863,
+      1.275944124800513
+    ],
+    "new_gap_bed_range_m": [
+      -31.749250282171026,
+      -25.96146870224512,
+      -4.360261614787884
+    ],
+    "largest_before_adjacent_join_m": 9.395186243380055,
+    "largest_after_adjacent_join_m": 0.9770993693115244,
+    "new_support_bounds_en_km": [
+      19.0,
+      45.0,
+      -27.0,
+      115.0
+    ]
+  },
+  "payload": {
+    "path": "ChatGPT/world_model/evidence/carrand_estuary_transition_v4.work/CARRAND_ESTUARY_TRANSITION_v4.npz",
+    "sha256": "76249b715d5a8e32ee2af220f5306ff7e79f1371b814e409390d241044b06faa",
+    "bytes": 705924
+  },
+  "plate": {
+    "path": "ChatGPT/world_model/evidence/carrand_estuary_transition_v4.work/CARRAND_ESTUARY_TRANSITION_REVIEW_v4.png",
+    "sha256": "59371977d1df603d96c8af3b67febdc429de7d4587fbbe7ba0ced4e5db505506",
+    "bytes": 175692
+  },
+  "approved": false,
+  "question": "Accept the short graded bed connection from the Falls into the approved estuary channel, retaining the established Falls beds and the channel beyond the join?",
+  "scope": "Local terminal-estuary joining-bed proposal on a 1 km design grid; unsupplied upstream fragments remain unsupported. Fixed Falls/islands and the main estuary beyond the 5 km water-path band are unchanged. This is not a final fine-grid bank or a hydraulic/tidal solution."
+}

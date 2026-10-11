@@ -1,0 +1,22 @@
+{
+  "schema": "carrand-data-retention-v1",
+  "author_instruction": "Make sure as we are building the terrain we are preserving the data and arrays.",
+  "rules": [
+    "Keep original shared inputs read-only at their existing paths.",
+    "Use unique generation directories and exclusive publication for new controls, arrays, plates and receipts; never replace earlier completed generations.",
+    "Retain superseded, failed and interrupted evidence with its status, source/config snapshots and input/output hashes. A failed attempt is not accepted terrain.",
+    "Preserve numerical arrays separately from display images, including masks, coordinate registration, water/bed identities, parameter and source provenance.",
+    "Retain each published recovery checkpoint. New long-running producer versions must use an immutable checkpoint journal or versioned step files; a rolling latest-state pointer is not the sole retained state.",
+    "Before promoting a generation, rerun the preservation audit with the previous catalogue and verify that prior retained assets still exist with identical bytes. Publish the next catalogue without overwriting the previous one.",
+    "No deletion, cleanup or bulk relocation is authorized by ordinary terrain progress; keep the earlier paused retention-triage operation separate.",
+    "Keep large arrays as managed assets and commit small manifests, source and audit records. Git commits and hashes do not constitute an independent backup."
+  ],
+  "implementation_status": "Standing producer/release requirement. Existing D46 rolling checkpoints are retained as currently saved; older overwritten intra-run states cannot be reconstructed. A successor is required before further long growth runs.",
+  "current_audit": {
+    "path": "ChatGPT/world_model/evidence/carrand_data_preservation_v1.json",
+    "sha256": "18ba1ef8e7937e2b89936889268e4764dff7dba0eb14ef326ef353e91c9a371d",
+    "bytes": 1457841
+  },
+  "independent_backup_verified": false,
+  "backup_scope": "No new backup device, remote copy or cleanup is configured by this instruction."
+}

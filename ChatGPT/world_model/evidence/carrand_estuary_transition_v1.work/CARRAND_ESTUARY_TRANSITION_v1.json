@@ -1,0 +1,69 @@
+{
+  "schema": "carrand-estuary-transition-v1",
+  "passed": false,
+  "inputs": {
+    "approval": {
+      "path": "ChatGPT/world_model/profiles/carrand_estuary_bed_approval_v1.json",
+      "sha256": "726da2e750cb83ad2395d56d814216ad7a17a7bd4d519fcf3de60d8d63697a57"
+    },
+    "diagnostic": {
+      "path": "ChatGPT/world_model/evidence/carrand_estuary_join_v1.work/CARRAND_ESTUARY_JOIN_DIAGNOSTIC_v1.json",
+      "sha256": "74d6cb7af9124bf0979afb3e540a9ba21d617c2485dcb8319e426361f215ef03"
+    }
+  },
+  "parameters": {
+    "join_width_km": 5.0,
+    "grid_step_km": 1.0,
+    "status": "local joining-bed proposal for review; implementation parameters"
+  },
+  "checks": {
+    "accepted_falls_beds_exact": true,
+    "all_proposed_cells_outside_band_exact": true,
+    "all_wet_cells_have_bed": true,
+    "no_beds_on_dry": true,
+    "all_new_beds_below_mean_sea": false,
+    "islands_excluded": true,
+    "changes_within_five_km_water_path": true,
+    "gap_solve_converged": true
+  },
+  "measurements": {
+    "missing_cells_filled": 98,
+    "gap_fill_passes": 11,
+    "gap_relaxation_iterations": 1819,
+    "gap_residual_m": 9.922437982368137e-09,
+    "approved_estuary_cells_changed": 282,
+    "approved_estuary_cells_unchanged": 24468,
+    "fixed_falls_cells": 5572,
+    "change_on_approved_estuary_range_m": [
+      -12.705793806122193,
+      -3.3411941070223863,
+      1.275944124800513
+    ],
+    "new_gap_bed_range_m": [
+      -31.749250282171026,
+      -25.921990666380374,
+      385.8565936359703
+    ],
+    "largest_before_adjacent_join_m": 9.395186243380055,
+    "largest_after_adjacent_join_m": 0.9770993693115244,
+    "new_support_bounds_en_km": [
+      3.0,
+      45.0,
+      -46.0,
+      115.0
+    ]
+  },
+  "payload": {
+    "path": "ChatGPT/world_model/evidence/carrand_estuary_transition_v1.work/CARRAND_ESTUARY_TRANSITION_v1.npz",
+    "sha256": "73513c8768a8a7d2f62b2dbb8e19787de8eaa337e8cc61c834776e974bc5fa5d",
+    "bytes": 705733
+  },
+  "plate": {
+    "path": "ChatGPT/world_model/evidence/carrand_estuary_transition_v1.work/CARRAND_ESTUARY_TRANSITION_REVIEW_v1.png",
+    "sha256": "735c4d2a29d05688b840fa2b560c01d3d722616aaf6375161fe245ec3fc4224a",
+    "bytes": 168153
+  },
+  "approved": false,
+  "question": "Accept the short graded bed connection from the Falls into the approved estuary channel, filling the intervening wet gap while retaining the established Falls beds and the channel beyond the join?",
+  "scope": "Local joining-bed proposal on a 1 km design grid. Fixed Falls/islands and the main estuary beyond the 5 km water-path band are unchanged. This is not a final fine-grid bank or a hydraulic/tidal solution."
+}

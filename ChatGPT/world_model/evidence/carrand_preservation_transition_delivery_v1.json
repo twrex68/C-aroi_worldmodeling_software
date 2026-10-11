@@ -1,0 +1,184 @@
+{
+  "schema": "carrand-preservation-transition-delivery-v1",
+  "passed": true,
+  "scope": "Author retention requirement and main-estuary approval recorded. All saved pilot assets verified. Local joining-bed v4 is independently checked and pending author review; full terrain/hydrology unfinished.",
+  "contract": {
+    "path": "ChatGPT/world_model/profiles/carrand_system_contract_v54.json",
+    "sha256": "51e2d6a248dc16c2e283d71863ec092c0c87d4451a0138771c629c911322a8c7",
+    "bytes": 280265
+  },
+  "approval": {
+    "path": "ChatGPT/world_model/profiles/carrand_estuary_bed_approval_v1.json",
+    "sha256": "726da2e750cb83ad2395d56d814216ad7a17a7bd4d519fcf3de60d8d63697a57",
+    "bytes": 1490
+  },
+  "retention_policy": {
+    "path": "ChatGPT/world_model/profiles/carrand_data_retention_v1.json",
+    "sha256": "a17a2092d466b14fe1ce3e6e3e596dd85fd658fbb27ece9109680a7640b00c18",
+    "bytes": 2084
+  },
+  "preservation": {
+    "path": "ChatGPT/world_model/evidence/carrand_data_preservation_v2.json",
+    "sha256": "787d704375e7efb65e78224ad90457064535a50a580af86623f18adbea9f05f5",
+    "bytes": 1474754
+  },
+  "prior_assets_unchanged": 393,
+  "current_assets_reverified": 401,
+  "jobs": [
+    {
+      "name": "carrand_estuary_join_v1",
+      "passed": true,
+      "receipt": {
+        "path": "ChatGPT/world_model/evidence/carrand_estuary_join_v1.json",
+        "sha256": "79ccca64e0051db740a01f902c47ab67bf8f7f83d2b16ac0224b3e7137af63b7",
+        "bytes": 8606
+      },
+      "seconds": 0.7821446000016294,
+      "peak_job_memory_bytes": 176594944
+    },
+    {
+      "name": "carrand_estuary_transition_v1",
+      "passed": false,
+      "receipt": {
+        "path": "ChatGPT/world_model/evidence/carrand_estuary_transition_v1.json",
+        "sha256": "2af6cacf6c48bb8f207a9b01ea606275766748e2aea9ae78a07d1d83622e22be",
+        "bytes": 9554
+      },
+      "seconds": 2.0458048000000417,
+      "peak_job_memory_bytes": 186003456
+    },
+    {
+      "name": "carrand_estuary_transition_v2",
+      "passed": false,
+      "receipt": {
+        "path": "ChatGPT/world_model/evidence/carrand_estuary_transition_v2.json",
+        "sha256": "de90a26634510cf4f4565b9f8d553f486406202871ea2104c600851d2f981298",
+        "bytes": 8478
+      },
+      "seconds": 1.0837293999793474,
+      "peak_job_memory_bytes": 184352768
+    },
+    {
+      "name": "carrand_estuary_transition_v3",
+      "passed": true,
+      "receipt": {
+        "path": "ChatGPT/world_model/evidence/carrand_estuary_transition_v3.json",
+        "sha256": "3db981d8be778a6228870136774e5e8356ee193019d31e133718227b31547d7a",
+        "bytes": 11197
+      },
+      "seconds": 0.8786214999854565,
+      "peak_job_memory_bytes": 187187200
+    },
+    {
+      "name": "carrand_estuary_transition_v4",
+      "passed": true,
+      "receipt": {
+        "path": "ChatGPT/world_model/evidence/carrand_estuary_transition_v4.json",
+        "sha256": "fafa6efafeb2a94c59bb540b421d00b35de6c2a8cc642b1879ea7d4827da8ad9",
+        "bytes": 11457
+      },
+      "seconds": 2.0440702000050806,
+      "peak_job_memory_bytes": 188272640
+    },
+    {
+      "name": "carrand_estuary_transition_verified_v1",
+      "passed": true,
+      "receipt": {
+        "path": "ChatGPT/world_model/evidence/carrand_estuary_transition_verified_v1.json",
+        "sha256": "1b2ce160fbcba321bb1561d262edd3d8e845c7618f8879470c1bf00104b6164c",
+        "bytes": 8031
+      },
+      "seconds": 0.9836658999847714,
+      "peak_job_memory_bytes": 181166080
+    }
+  ],
+  "bound_references_checked": 1328,
+  "maximum_job_seconds": 2.0458048000000417,
+  "maximum_job_memory_bytes": 188272640,
+  "pending_visual_decision": {
+    "id": "carrand_estuary_transition_v1",
+    "status": "awaiting_author_review",
+    "control": {
+      "path": "ChatGPT/world_model/evidence/carrand_estuary_transition_v4.work/CARRAND_ESTUARY_TRANSITION_v4.json",
+      "sha256": "7df5af0f125ff222dabff7f639837aaec0e982a59e3a0d8f7ae31390f3e3bb46",
+      "bytes": 4413
+    },
+    "plate": {
+      "path": "ChatGPT/world_model/evidence/carrand_estuary_transition_v4.work/CARRAND_ESTUARY_TRANSITION_REVIEW_v4.png",
+      "sha256": "59371977d1df603d96c8af3b67febdc429de7d4587fbbe7ba0ced4e5db505506",
+      "bytes": 175692
+    },
+    "question": "Accept the short graded bed connection from the Falls into the approved estuary channel, retaining the established Falls beds and the channel beyond the join?",
+    "reason": "New local joining-bed treatment changes 282 estuary samples and fills 93 previously unsupplied estuary samples. The main channel design remains approved; this is its local physical join."
+  },
+  "staged_files": [
+    "AUTHOR_DECISIONS_2026-10-10_WORLD_MODEL.md",
+    "ChatGPT/model_update_review_20261009/tools/audit_carrand_preservation_v1.py",
+    "ChatGPT/model_update_review_20261009/tools/build_carrand_estuary_transition_v1.py",
+    "ChatGPT/model_update_review_20261009/tools/build_carrand_estuary_transition_v2.py",
+    "ChatGPT/model_update_review_20261009/tools/build_carrand_estuary_transition_v3.py",
+    "ChatGPT/model_update_review_20261009/tools/build_carrand_estuary_transition_v4.py",
+    "ChatGPT/model_update_review_20261009/tools/deliver_carrand_preservation_transition_v1.py",
+    "ChatGPT/model_update_review_20261009/tools/inspect_carrand_estuary_join_v1.py",
+    "ChatGPT/model_update_review_20261009/tools/record_carrand_estuary_transition_v1.py",
+    "ChatGPT/model_update_review_20261009/tools/record_carrand_preservation_and_approval_v1.py",
+    "ChatGPT/model_update_review_20261009/tools/verify_carrand_estuary_transition_v1.py",
+    "ChatGPT/world_model/CARRAND_INPUT_CONTRACT.md",
+    "ChatGPT/world_model/CARRAND_RELIEF_METHOD.md",
+    "ChatGPT/world_model/HANDOFF_CARRAND_PILOT.md",
+    "ChatGPT/world_model/README.md",
+    "ChatGPT/world_model/RUN_CONTROL.md",
+    "ChatGPT/world_model/SARAL_INTEGRATION_AUDIT_2026-10-11.md",
+    "ChatGPT/world_model/evidence/carrand_data_preservation_v1.json",
+    "ChatGPT/world_model/evidence/carrand_data_preservation_v2.json",
+    "ChatGPT/world_model/evidence/carrand_estuary_join_v1.json",
+    "ChatGPT/world_model/evidence/carrand_estuary_join_v1.work/CARRAND_ESTUARY_JOIN_DIAGNOSTIC_v1.json",
+    "ChatGPT/world_model/evidence/carrand_estuary_join_v1.work/start.json",
+    "ChatGPT/world_model/evidence/carrand_estuary_join_v1.work/worker.json",
+    "ChatGPT/world_model/evidence/carrand_estuary_transition_v1.json",
+    "ChatGPT/world_model/evidence/carrand_estuary_transition_v1.work/CARRAND_ESTUARY_TRANSITION_v1.json",
+    "ChatGPT/world_model/evidence/carrand_estuary_transition_v1.work/start.json",
+    "ChatGPT/world_model/evidence/carrand_estuary_transition_v1.work/worker.json",
+    "ChatGPT/world_model/evidence/carrand_estuary_transition_v2.json",
+    "ChatGPT/world_model/evidence/carrand_estuary_transition_v2.work/start.json",
+    "ChatGPT/world_model/evidence/carrand_estuary_transition_v2.work/worker.json",
+    "ChatGPT/world_model/evidence/carrand_estuary_transition_v3.json",
+    "ChatGPT/world_model/evidence/carrand_estuary_transition_v3.work/CARRAND_ESTUARY_TRANSITION_v3.json",
+    "ChatGPT/world_model/evidence/carrand_estuary_transition_v3.work/start.json",
+    "ChatGPT/world_model/evidence/carrand_estuary_transition_v3.work/worker.json",
+    "ChatGPT/world_model/evidence/carrand_estuary_transition_v4.json",
+    "ChatGPT/world_model/evidence/carrand_estuary_transition_v4.work/CARRAND_ESTUARY_TRANSITION_v4.json",
+    "ChatGPT/world_model/evidence/carrand_estuary_transition_v4.work/start.json",
+    "ChatGPT/world_model/evidence/carrand_estuary_transition_v4.work/worker.json",
+    "ChatGPT/world_model/evidence/carrand_estuary_transition_verified_v1.json",
+    "ChatGPT/world_model/evidence/carrand_estuary_transition_verified_v1.work/start.json",
+    "ChatGPT/world_model/evidence/carrand_estuary_transition_verified_v1.work/worker.json",
+    "ChatGPT/world_model/evidence/carrand_preservation_transition_delivery_v1.json",
+    "ChatGPT/world_model/evidence/config_store/20/201738d2635b2c7e5468ed928a954b5ffed5b68675ae15ab9e01d5ce5d2a9670.json",
+    "ChatGPT/world_model/evidence/config_store/3a/3a58649544d68588ff7f37da7c1ee876255f7dc12f6f879ca33bf159724c83d5.json",
+    "ChatGPT/world_model/evidence/config_store/60/609097096b2cffe584d2023cafe116a2fed8ee10c98c4b66957144da31fdd284.json",
+    "ChatGPT/world_model/evidence/config_store/a3/a375490b87dfbd2eb0838226d2b92f14e3671648513f8b283e8c4cf0f65a63e9.json",
+    "ChatGPT/world_model/evidence/config_store/ab/ab24e05117a6a27c89632475b71b57a817ef3eb5f85bdd08bdf9b5eff542a5f2.json",
+    "ChatGPT/world_model/evidence/source_store/10/10e04e1e8a55f7394c32d6da6e90691870082d4543754df071247a0df26648ff.py",
+    "ChatGPT/world_model/evidence/source_store/1b/1be57f0adadbc56d5f6ac9f03243779f07cd5765a84fa8fae0b919539d259ae9.py",
+    "ChatGPT/world_model/evidence/source_store/40/403895218c5086282b8ea77a2ee214ee0ff88ee973b376ab7e3a05ad0eeaeb00.py",
+    "ChatGPT/world_model/evidence/source_store/4a/4a697c7c48be1e048576a11081672587298f69291abe274291fd37d362114c7b.py",
+    "ChatGPT/world_model/evidence/source_store/6c/6cca794d9bb7701104b0ae267759e09534e20ed69704188f9e558e7b514918c3.py",
+    "ChatGPT/world_model/evidence/source_store/c9/c922531afb2d1486e7448ccde83b20d5ddc11098144238b3bdf58365d7eec25c.py",
+    "ChatGPT/world_model/profiles/carrand_data_retention_v1.json",
+    "ChatGPT/world_model/profiles/carrand_estuary_bed_approval_v1.json",
+    "ChatGPT/world_model/profiles/carrand_estuary_join_v1.json",
+    "ChatGPT/world_model/profiles/carrand_estuary_transition_v1.json",
+    "ChatGPT/world_model/profiles/carrand_estuary_transition_v2.json",
+    "ChatGPT/world_model/profiles/carrand_estuary_transition_v3.json",
+    "ChatGPT/world_model/profiles/carrand_estuary_transition_v4.json",
+    "ChatGPT/world_model/profiles/carrand_estuary_transition_verify_v1.json",
+    "ChatGPT/world_model/profiles/carrand_system_contract_v53.json",
+    "ChatGPT/world_model/profiles/carrand_system_contract_v54.json"
+  ],
+  "unrelated_files_preserved": [
+    "ChatGPT/project_repository_20261009/TERRAIN_WORLDBUILDING_SOURCE_INDEX_2026-10-09.md",
+    "consulting - claude/README.md"
+  ],
+  "independent_backup_verified": false
+}

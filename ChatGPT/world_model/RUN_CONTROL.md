@@ -79,3 +79,10 @@ python ChatGPT/world_model/tools/run_legacy_binding_audit_v1.py --project-root .
 The audit uses a 600-second wall budget, 256 MiB private-commit cap, two CPUs, four-process limit, 16 MiB polled output budget and one attempt. These limits were selected for streaming metadata inspection, not for terrain generation. Choose fresh report/generation paths when sources or dependencies change; completion and evidence cannot be overwritten. The active test runner v3 snapshots all packet Python sources and four profiles before execution and checks for mutation afterward. Snapshot sources are archival evidence, not modules to import from their hash-named directories.
 
 Run the separate delivery verifier with explicit saved test and audit paths as described in the current handoff. It checks evidence, preserved sources, typed metadata, completion and documentation links; it does not repeat a 19 GB read or provide scientific acceptance.
+
+
+## Terrain data retention, 11 October 2026
+
+**Data preservation:** Keep all original inputs and versioned generated arrays, checkpoints, failed/superseded attempts and source/configuration provenance. [Retention policy v1](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/profiles/carrand_data_retention_v1.json>) and [integrity catalogue v1](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/evidence/carrand_data_preservation_v1.json>) govern continuation. Verify prior saved bytes before each delivery. Arrays are managed local assets outside Git; this is preservation and integrity verification, not a verified independent backup.
+
+Future long-running terrain producers must retain every published checkpoint in an immutable journal or versioned step files. Existing D46 stores a rolling latest state within each run; its separate reference/interruption/resume work directories are preserved, but earlier overwritten steps are not claimed as retained. Update and verify the successor before launching another long growth run. No cleanup or archive relocation is authorized.

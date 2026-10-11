@@ -1,0 +1,60 @@
+{
+  "schema": "carrand-estuary-join-diagnostic-v1",
+  "passed": true,
+  "inputs": {
+    "approval": {
+      "path": "ChatGPT/world_model/profiles/carrand_estuary_bed_approval_v1.json",
+      "sha256": "726da2e750cb83ad2395d56d814216ad7a17a7bd4d519fcf3de60d8d63697a57"
+    }
+  },
+  "checks": {
+    "approval_bound": true,
+    "accepted_grid_beds_unchanged": true,
+    "interfaces_found": true,
+    "all_new_beds_finite": true
+  },
+  "payload": {
+    "path": "ChatGPT/world_model/evidence/carrand_estuary_join_v1.work/CARRAND_ESTUARY_JOIN_DIAGNOSTIC_v1.npz",
+    "sha256": "c1881c4bd0189d02474740dcdb28623b7541683530e3d81ee874d461940319e4",
+    "bytes": 1969
+  },
+  "measurements": {
+    "edge_pairs": 19,
+    "old_water_range_m": [
+      7.105427357601002e-15,
+      0.0031344526273713313,
+      0.021162970428811434
+    ],
+    "old_bed_range_m": [
+      -24.024262334572548,
+      -19.960194590456126,
+      -3.0274437535975176
+    ],
+    "new_bed_range_m": [
+      -17.706870617684388,
+      -14.84527169796001,
+      -4.451488535740947
+    ],
+    "new_minus_old_bed_range_m": [
+      -1.4240447821434294,
+      3.6133785115092127,
+      9.395186243380055
+    ],
+    "absolute_bed_change_percentiles_m": [
+      3.6133785115092127,
+      7.696990782304924,
+      8.632046462196513,
+      9.242558287143346,
+      9.395186243380055
+    ],
+    "unrepresented_wet_cells": 98,
+    "unrepresented_adjacent_to_proposal": 72,
+    "largest_jump_edge_en_km": [
+      41.0,
+      46.0,
+      42.0,
+      46.0
+    ]
+  },
+  "scope": "Adjacent 1 km overview samples, not the exact subcell interface. Mean-sea zero is a design datum; water-surface and final joins remain unresolved. This diagnostic does not alter any accepted payload."
+}
