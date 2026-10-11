@@ -1,0 +1,99 @@
+{
+  "inputs": {
+    "source": {
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_uplift_field_v26_carrand.py",
+      "sha256": "e624a629748e19b0405eed1015714cfe85cc9ca85d3ba2eac7e6c9dad3125855"
+    },
+    "support": {
+      "path": "ChatGPT/world_model/evidence/carrand_fjord_support_v2.work/CARRAND_FJORD_SUPPORT_v2.json",
+      "sha256": "61a5422273960f1f3ae2e56ee81dd973795e0326e9366d461c30d880d564e503"
+    },
+    "provinces": {
+      "path": "ChatGPT/world_model/evidence/carrand_provinces_v2.work/CARRAND_PROVINCES_v2.json",
+      "sha256": "26c77cd713b9a1c560ef9d85245973923d7dba6a5db47707db4f6ce9b549ddfe"
+    }
+  },
+  "windows": [
+    {
+      "id": "osul_shore",
+      "bbox": [
+        1154,
+        1282,
+        3766,
+        3894
+      ],
+      "payload": {
+        "path": "ChatGPT/world_model/evidence/carrand_fjord_noise_v1.work/osul_shore_fjord_noise.npz",
+        "sha256": "afb756e834e8e3049baef9ffb02fe42c2e4742f441e34af29ecf3d7b824b55c5",
+        "bytes": 120174
+      }
+    }
+  ],
+  "noise": {
+    "fjord": {
+      "native_shape": [
+        7572,
+        8192
+      ],
+      "global_cells": 62029824,
+      "scale_px": 12.22743369269918,
+      "seed_keys": [
+        "lp",
+        "uplift_field_v9",
+        "fjord"
+      ],
+      "octaves": 3,
+      "coefficient_bytes": 71700928,
+      "first_mean": 0.0005506819892905331,
+      "first_std": 0.5735289832775496,
+      "stagec_mean": 1.2817542166532192e-12,
+      "stagec_std": 1.0,
+      "reduction": "Bounded float64 moments rounded to float32; numerical tolerance applies"
+    },
+    "fjord_k": {
+      "native_shape": [
+        7572,
+        8192
+      ],
+      "global_cells": 62029824,
+      "scale_px": 9.781946954159343,
+      "seed_keys": [
+        "lp",
+        "uplift_field_v9",
+        "fjord_k"
+      ],
+      "octaves": 3,
+      "coefficient_bytes": 111406640,
+      "first_mean": 8.997895999432099e-05,
+      "first_std": 0.5726913828926609,
+      "stagec_mean": 4.451719375075935e-12,
+      "stagec_std": 1.0,
+      "reduction": "Bounded float64 moments rounded to float32; numerical tolerance applies"
+    }
+  },
+  "checks": [
+    {
+      "check": "fjord_original_complete_noise",
+      "passed": true,
+      "max_abs_noise_units": 1.4901161193847656e-08
+    },
+    {
+      "check": "fjord_k_original_complete_noise",
+      "passed": true,
+      "max_abs_noise_units": 3.725290298461914e-09
+    },
+    {
+      "check": "unchanged_source",
+      "passed": true
+    },
+    {
+      "check": "unchanged_support",
+      "passed": true
+    },
+    {
+      "check": "unchanged_provinces",
+      "passed": true
+    }
+  ],
+  "scope": "Whole-native fjord texture at original 25 and 20 km scales and seed keys."
+}

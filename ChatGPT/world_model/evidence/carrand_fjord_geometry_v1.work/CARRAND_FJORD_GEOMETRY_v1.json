@@ -1,0 +1,147 @@
+{
+  "inputs": {
+    "source": {
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_uplift_field_v26_carrand.py",
+      "sha256": "e624a629748e19b0405eed1015714cfe85cc9ca85d3ba2eac7e6c9dad3125855"
+    },
+    "partition": {
+      "path": "v3_new_world/modeling/intermediates/rf1/partition_20260924_v17d_lp/lp_partition.npz",
+      "sha256": "6c1a2c01bce5cd41e06374ed5f52843feb4af416e8b450ce0fa4fa474ad10ab1"
+    },
+    "fjord_producer": {
+      "path": "v3_new_world/modeling/scripts/c1_fjord_regions_v5.py",
+      "sha256": "041e2bda02b5c7a898e6a0ce062c197380e1939cf37b5e1f0f6050fe526c9991"
+    },
+    "districts": {
+      "path": "v3_new_world/modeling/intermediates/rf1/fjord_districts_20261002_v1/fjord_districts.npz",
+      "sha256": "8e5e2e3a5721a8027445e8001c1f74bd37f4af9b7bf14a46a55d5e0e7da91736"
+    },
+    "support": {
+      "path": "ChatGPT/world_model/evidence/carrand_fjord_support_v2.work/CARRAND_FJORD_SUPPORT_v2.json",
+      "sha256": "61a5422273960f1f3ae2e56ee81dd973795e0326e9366d461c30d880d564e503"
+    },
+    "provinces": {
+      "path": "ChatGPT/world_model/evidence/carrand_provinces_v2.work/CARRAND_PROVINCES_v2.json",
+      "sha256": "26c77cd713b9a1c560ef9d85245973923d7dba6a5db47707db4f6ce9b549ddfe"
+    },
+    "transform": {
+      "path": "v3_new_world/modeling/intermediates/rf1/c1/refit_drymatched_20260918/lp/candidate_transform.json",
+      "sha256": "c1a587a302b455bed745782a77c9c60e351343d1ccc171893a08de6f600ecf7d"
+    },
+    "erosion_metric": {
+      "path": "v3_new_world/modeling/scripts/cearoi_erosion_v4.py",
+      "sha256": "88ca67f597a9c5cb4a03d09a1c07fc089fe4dc661dfb9fcd46e4cdf4ddc58343"
+    }
+  },
+  "axis": {
+    "cells": 4565277,
+    "mean_km": [
+      2195.051838544383,
+      3110.780534336284
+    ],
+    "covariance_km2": [
+      [
+        580169.9707121868,
+        441735.50161048246
+      ],
+      [
+        441735.50161048246,
+        2392145.2069252026
+      ]
+    ],
+    "principal_axis": [
+      0.2248884158494798,
+      0.9743845239004525
+    ],
+    "axis": [
+      0.0,
+      1.0
+    ],
+    "percentile_1_99_km": [
+      -2850.8419415852577,
+      2756.4118582180013
+    ],
+    "centre_km": -47.215041683628215,
+    "half_length_km": 2803.6268999016293
+  },
+  "stamp_density_global_max": 1.0,
+  "stamp_density_sigma_px": 7.336460215619508,
+  "windows": [
+    {
+      "id": "osul_shore",
+      "bbox": [
+        1154,
+        1282,
+        3766,
+        3894
+      ],
+      "halo_bbox": [
+        1026,
+        1410,
+        3638,
+        4022
+      ],
+      "t_min_max": [
+        0.06728416681289673,
+        0.13173845410346985
+      ],
+      "taper_min_max": [
+        1.0,
+        1.0
+      ],
+      "payload": {
+        "path": "ChatGPT/world_model/evidence/carrand_fjord_geometry_v1.work/osul_shore_fjord_geometry.npz",
+        "sha256": "c03255612ffdd49e8694ec30555e1c0d299e08012adc23cf03773363b8ab5a76",
+        "bytes": 74235
+      }
+    }
+  ],
+  "checks": [
+    {
+      "check": "osul_shore_complete_taper_support",
+      "passed": true,
+      "omitted_cell_lower_bound_km": 237.7459667187688
+    },
+    {
+      "check": "osul_shore_complete_nearest_water",
+      "passed": true,
+      "max_distance_px": 74.46475676452586,
+      "omitted_cell_lower_bound_px": 129
+    },
+    {
+      "check": "unchanged_source",
+      "passed": true
+    },
+    {
+      "check": "unchanged_partition",
+      "passed": true
+    },
+    {
+      "check": "unchanged_fjord_producer",
+      "passed": true
+    },
+    {
+      "check": "unchanged_districts",
+      "passed": true
+    },
+    {
+      "check": "unchanged_support",
+      "passed": true
+    },
+    {
+      "check": "unchanged_provinces",
+      "passed": true
+    },
+    {
+      "check": "unchanged_transform",
+      "passed": true
+    },
+    {
+      "check": "unchanged_erosion_metric",
+      "passed": true
+    }
+  ],
+  "scope": "Complete-region snapped profile and certified native taper/water distance; full-native stamp density. No fjord uplift yet.",
+  "fresh_stage_c_complete": false,
+  "terrain_adopted": false
+}

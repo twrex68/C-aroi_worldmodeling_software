@@ -1,0 +1,79 @@
+{
+  "inputs": {
+    "source": {
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_uplift_field_v26_carrand.py",
+      "sha256": "e624a629748e19b0405eed1015714cfe85cc9ca85d3ba2eac7e6c9dad3125855"
+    },
+    "context": {
+      "path": "ChatGPT/world_model/evidence/carrand_source_context_v1.work/CARRAND_SOURCE_CONTEXT_v1.json",
+      "sha256": "566e7f6076b02e4e21a8101946489ed77e49308a351f6acf59738ef3c19635a7"
+    },
+    "provinces": {
+      "path": "ChatGPT/world_model/evidence/carrand_provinces_v2.work/CARRAND_PROVINCES_v2.json",
+      "sha256": "26c77cd713b9a1c560ef9d85245973923d7dba6a5db47707db4f6ce9b549ddfe"
+    },
+    "lone_context": {
+      "path": "ChatGPT/world_model/evidence/carrand_lone_context_v1.work/CARRAND_LONE_CONTEXT_v1.json",
+      "sha256": "d6212ed9319a526fa9fc37b0c598b43c47a85cec9fc1ca6f91a6dc4dd47b7398"
+    }
+  },
+  "windows": [
+    {
+      "id": "wuran_shore",
+      "bbox": [
+        1614,
+        1742,
+        3617,
+        3745
+      ],
+      "payload": {
+        "path": "ChatGPT/world_model/evidence/carrand_lone_noise_v1.work/wuran_shore_lone_noise.npz",
+        "sha256": "83a531f4816ecf8bcc539b0d3ae8ee42c5c4e033a159097adf523d4517ca67fe",
+        "bytes": 60425
+      }
+    }
+  ],
+  "noise": {
+    "native_shape": [
+      7572,
+      8192
+    ],
+    "global_cells": 62029824,
+    "scale_px": 8.803752258743408,
+    "seed_keys": [
+      "lp",
+      "uplift_field_v9",
+      "lonecluster"
+    ],
+    "octaves": 3,
+    "coefficient_bytes": 137261408,
+    "first_mean": -0.0004454571051891149,
+    "first_std": 0.5719131820544331,
+    "stagec_mean": -3.0283776788347927e-12,
+    "stagec_std": 1.0,
+    "reduction": "Bounded float64 moments rounded to float32; numerical tolerance applies"
+  },
+  "checks": [
+    {
+      "check": "complete_original_noise",
+      "passed": true,
+      "max_abs_noise_units": 9.313225746154785e-10
+    },
+    {
+      "check": "unchanged_source",
+      "passed": true
+    },
+    {
+      "check": "unchanged_context",
+      "passed": true
+    },
+    {
+      "check": "unchanged_provinces",
+      "passed": true
+    },
+    {
+      "check": "unchanged_lone_context",
+      "passed": true
+    }
+  ]
+}

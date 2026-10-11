@@ -1,0 +1,193 @@
+{
+  "inputs": {
+    "context": {
+      "path": "ChatGPT/world_model/evidence/carrand_source_context_v1.work/CARRAND_SOURCE_CONTEXT_v1.json",
+      "sha256": "566e7f6076b02e4e21a8101946489ed77e49308a351f6acf59738ef3c19635a7"
+    },
+    "source": {
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_uplift_field_v26_carrand.py",
+      "sha256": "e624a629748e19b0405eed1015714cfe85cc9ca85d3ba2eac7e6c9dad3125855"
+    },
+    "starts": {
+      "path": "ChatGPT/world_model/evidence/carrand_seeded_starts_v1.work/CARRAND_SEEDED_STARTS_v1.json",
+      "sha256": "5961b310aa18a44326a308d70ffa29e43379defb66f4f009fea6e043412dd616"
+    },
+    "fields": {
+      "path": "ChatGPT/world_model/evidence/carrand_gap_fields_v1.work/CARRAND_BEFORE_UPLANDS_v1.json",
+      "sha256": "32888b21e76c5a75179015d40fc34962bdb9b4e0887cd4b576acc6fd3fbaaea8"
+    },
+    "support": {
+      "path": "ChatGPT/world_model/evidence/carrand_fjord_support_v2.work/CARRAND_FJORD_SUPPORT_v2.json",
+      "sha256": "61a5422273960f1f3ae2e56ee81dd973795e0326e9366d461c30d880d564e503"
+    },
+    "geometry": {
+      "path": "ChatGPT/world_model/evidence/carrand_fjord_geometry_v1.work/CARRAND_FJORD_GEOMETRY_v1.json",
+      "sha256": "9486d41d56c48ca950f2499cb62574bad6568438dd4aedee9bada937bf3a1e91"
+    },
+    "noise": {
+      "path": "ChatGPT/world_model/evidence/carrand_fjord_noise_v1.work/CARRAND_FJORD_NOISE_v1.json",
+      "sha256": "18ff02430245e41b2ec8054e24809b888cc9f0d4dfcd2143c5a32bf33d473783"
+    }
+  },
+  "windows": [
+    {
+      "id": "carrand_shore",
+      "bbox": [
+        2122,
+        2250,
+        3898,
+        4026
+      ],
+      "fjord_cells": 0,
+      "mean_target_min_max_m": null,
+      "payload": {
+        "path": "ChatGPT/world_model/evidence/carrand_fjord_fields_v2.work/carrand_shore_before_lone_clusters.npz",
+        "sha256": "9d80905807bd1dc18fa8e2a0fd63f4f88f9e5e57ecf319af704d6a86daece00c",
+        "bytes": 85086
+      }
+    },
+    {
+      "id": "wuran_shore",
+      "bbox": [
+        1614,
+        1742,
+        3617,
+        3745
+      ],
+      "fjord_cells": 0,
+      "mean_target_min_max_m": null,
+      "payload": {
+        "path": "ChatGPT/world_model/evidence/carrand_fjord_fields_v2.work/wuran_shore_before_lone_clusters.npz",
+        "sha256": "0d791373d642208424993100dd47cc5ed1b3c6a2b920d92f42a1bf9aeb45b0dc",
+        "bytes": 88376
+      }
+    },
+    {
+      "id": "osul_shore",
+      "bbox": [
+        1154,
+        1282,
+        3766,
+        3894
+      ],
+      "fjord_cells": 6222,
+      "mean_target_min_max_m": [
+        1792.8505859375,
+        1893.1614990234375
+      ],
+      "payload": {
+        "path": "ChatGPT/world_model/evidence/carrand_fjord_fields_v2.work/osul_shore_before_lone_clusters.npz",
+        "sha256": "4e26ab148c3210018e5bc456dbd356db76d8e2f142f075502d369ec8b4ee77d9",
+        "bytes": 191083
+      }
+    },
+    {
+      "id": "saral_shore",
+      "bbox": [
+        2294,
+        2422,
+        2384,
+        2512
+      ],
+      "fjord_cells": 0,
+      "mean_target_min_max_m": null,
+      "payload": {
+        "path": "ChatGPT/world_model/evidence/carrand_fjord_fields_v2.work/saral_shore_before_lone_clusters.npz",
+        "sha256": "9605f14f5dead8c7e10c1db99d2c9fac3264a09a0ff21e9bfb7554627c4c6c5b",
+        "bytes": 80871
+      }
+    },
+    {
+      "id": "carrand_feature_shore",
+      "bbox": [
+        3181,
+        3309,
+        3374,
+        3502
+      ],
+      "fjord_cells": 0,
+      "mean_target_min_max_m": null,
+      "payload": {
+        "path": "ChatGPT/world_model/evidence/carrand_fjord_fields_v2.work/carrand_feature_shore_before_lone_clusters.npz",
+        "sha256": "f74804e5a8caec376c5d5f8fa62a417426aaab6069e0a65a43d0204990a964b9",
+        "bytes": 85488
+      }
+    }
+  ],
+  "checks": [
+    {
+      "check": "carrand_shore_outside_fjord_exact",
+      "passed": true
+    },
+    {
+      "check": "carrand_shore_lone_summits_preserved",
+      "passed": true
+    },
+    {
+      "check": "wuran_shore_outside_fjord_exact",
+      "passed": true
+    },
+    {
+      "check": "wuran_shore_lone_summits_preserved",
+      "passed": true
+    },
+    {
+      "check": "osul_shore_outside_fjord_exact",
+      "passed": true
+    },
+    {
+      "check": "osul_shore_lone_summits_preserved",
+      "passed": true
+    },
+    {
+      "check": "saral_shore_outside_fjord_exact",
+      "passed": true
+    },
+    {
+      "check": "saral_shore_lone_summits_preserved",
+      "passed": true
+    },
+    {
+      "check": "carrand_feature_shore_outside_fjord_exact",
+      "passed": true
+    },
+    {
+      "check": "carrand_feature_shore_lone_summits_preserved",
+      "passed": true
+    },
+    {
+      "check": "unchanged_context",
+      "passed": true
+    },
+    {
+      "check": "unchanged_source",
+      "passed": true
+    },
+    {
+      "check": "unchanged_starts",
+      "passed": true
+    },
+    {
+      "check": "unchanged_fields",
+      "passed": true
+    },
+    {
+      "check": "unchanged_support",
+      "passed": true
+    },
+    {
+      "check": "unchanged_geometry",
+      "passed": true
+    },
+    {
+      "check": "unchanged_noise",
+      "passed": true
+    }
+  ],
+  "fjord_branch_complete_for_windows": true,
+  "lone_cluster_pass_complete": false,
+  "fresh_stage_c_complete": false,
+  "runnable_uplift_field": false,
+  "terrain_adopted": false,
+  "scope": "Fresh source through Osul fjord uplift; four other windows and complete selected lone summits stay unchanged. Targets are before accepted individual datum carry and final fits."
+}

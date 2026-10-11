@@ -452,7 +452,7 @@ Osul's axis/profile must use the complete district, not its crop. Its taper need
 
 Every job terminates with zero active children under the unchanged serial one-CPU, 256 MiB, 120-second, 8 MiB, single-attempt policy. The failed exclusion is retained; no automatic retry or resource increase occurred. JSON, source/configuration snapshots and failure evidence are tracked. NPZ payloads remain managed local assets. Adopted geography and original producers remain unchanged.
 
-### Current continuation queue
+### Continuation queue at v18 (superseded below)
 
 1. Evaluate the fjord source for Osul's 6,222 eligible cells. Use complete LP district geometry/global normalization and certified taper/coastal-distance support. Keep the other four windows unchanged through this branch; preserve both complete lone summit targets by the 2,500 m upper-bound proof.
 2. Evaluate lone-cluster support using full connected memberships, source component identities and global maximum normalization. Its candidate mask uses a 45 km Gaussian over lones plus range cells within 80 km of lones; acceptance depends on complete lone membership and range proximity. A window-local component count or normalization is insufficient. Complete island/canyon precedence, regional blending and final family overrides.
@@ -460,3 +460,24 @@ Every job terminates with zero active children under the unchanged serial one-CP
 4. Complete D/seam/E/F, resampling/fits/recovery, full R138 joins, production lake identities and physical channel/receiver beds, then numerical and visual terrain acceptance.
 
 Reproduce the gap pass serially with new receipt paths using `build_carrand_gap_context_v1.py`, `build_carrand_gap_noise_v1.py`, `build_carrand_gap_range_v1.py`, `build_carrand_gap_fields_v1.py`, and `verify_carrand_gap_fields_v1.py`; then `build_carrand_fjord_support_v2.py`. The exclusion v1 is retained failure evidence, not a required successful producer. Tools live under `ChatGPT/model_update_review_20261009/tools/` and accept `--report`; new predecessor paths require dependent profile rebinding. The current machine entry is `profiles/carrand_system_contract_v18.json`.
+
+
+## Completed fjord and lone-cluster source, 10 October
+
+The author directed continuous work until the terrain system is finished, stopping for decision/approval plates or substantive questions and retaining progress and decisions for audit. Technical checkpoints do not require another proceed. Contract v19 retains all earlier substantive bindings and proofs.
+
+Osul's 6,222 eligible fjord cells now use the full 4,565,277-cell LP district geometry, the original snapped axis/profile, complete taper/coastal support, full-native stamp-density normalization and globally normalized 25/20 km noise. Both complete lone summit targets are unchanged, by the existing 2,500 m profile bound. The other four windows are unchanged. The independent verifier passes 51 checks, including alternate full-native strip geometry/density and independently arranged source equations. Saved means of approximately 1,793–1,893 m are preliminary source targets, not changed lake elevations or a final surface.
+
+The lone-cluster producer scans the complete 7,572 by 8,192 sheet with finite Gaussian support. It finds 152 candidate clusters and all 252 lone components; 66 clusters meet the original complete-membership/range-proximity rule. Eligible membership is normalized by the full-native maximum 0.9481112957000732. Wuran receives 2,330 eligible cells from native cluster 67 (group 10067); Osul's candidate cluster 41 yields no additional cells because its eligible ground is already fjord upland. Complete nearest-lone context supplies reference summit envelopes and original families. Independent alternate strip widths reproduce every global component and the normalization exactly, with float64 equation comparisons within 0.001 m and 0.000002 dimensionless. All 47 verification checks pass.
+
+The current artifact is `evidence/carrand_lone_fields_v1.work/CARRAND_BEFORE_ISLANDS_REGIONS_v1.json`; its payloads retain all prior fields and their native registration. This is not a runnable complete Stage C field or a terrain adoption.
+
+The first fjord-field receipt path was reserved before its profile existed, following a failed mixed-line-ending metadata edit. No worker started. The preflight failure and empty work directory are retained; an explicit corrected preparation used receipt v2, without retrying a numerical job or increasing limits. Every numerical job completed under the unchanged serial one-CPU, 256 MiB, 120-second, 8 MiB, single-attempt policy with zero active children.
+
+### Current continuation queue
+
+1. Prove island/canyon exclusion or precedence against complete global land identities and the actual inherited LP arguments. Integrate the previously verified regional targets, including unrestricted nearest-lone family context and complete lone/region contact rules.
+2. Finish final source-family blending and stamp-base rise with certified finite support. Recalibrate genuine plain controls against fresh generated-feature ownership, then apply individual source datum carry and saved dry-shore floors.
+3. Finish D/seam/E/F, fits/resampling/recovery and full R138 joins, production lake identities, physical channel and receiving beds, then numerical and visual terrain acceptance.
+
+Reproduce serially with new receipt paths using `build_carrand_fjord_geometry_v1.py`, `build_carrand_fjord_noise_v1.py`, `build_carrand_fjord_fields_v1.py`, `verify_carrand_fjord_v1.py`, `build_carrand_lone_membership_v1.py`, `build_carrand_lone_context_v1.py`, `build_carrand_lone_noise_v1.py`, `build_carrand_lone_fields_v1.py` and `verify_carrand_lone_fields_v1.py`. Dependent profiles must bind new predecessor identities. JSON/source/configuration evidence is tracked; NPZ payloads are managed local assets.
