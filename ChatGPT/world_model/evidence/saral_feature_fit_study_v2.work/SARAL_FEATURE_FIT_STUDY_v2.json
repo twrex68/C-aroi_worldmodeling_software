@@ -1,0 +1,98 @@
+{
+  "inputs": {
+    "manifest": {
+      "path": "ChatGPT/world_model/profiles/carrand_saral_terrain_v9.json",
+      "sha256": "3a0ca93d9be1c264b1efc1f9d69e01a162bd01f450c2c57e487c89195c1ee805"
+    },
+    "diagnostics": {
+      "path": "ChatGPT/world_model/evidence/saral_bank_fit_diagnostics_v1.work/SARAL_BANK_FIT_DIAGNOSTICS_v1.json",
+      "sha256": "6a93604bef582d418027d13b11ab23e8acf21e6329017a6c4ba8c5bc824b9f67"
+    }
+  },
+  "payload": {
+    "path": "ChatGPT/world_model/evidence/saral_feature_fit_study_v2.work/SARAL_FEATURE_FIT_STUDY_v2.npz",
+    "sha256": "743ed2a3df91778e1af6c68e8ff73e762d21f59f499be75504687ce03507b78b",
+    "bytes": 2145434
+  },
+  "checks": {
+    "saral.2_finite_dry_fit": true,
+    "saral.2_outside_join_source_exact": true,
+    "saral.2_core_bank_shape_exact": true,
+    "saral.2_wet_bed_unchanged": true,
+    "saral.4_finite_dry_fit": true,
+    "saral.4_outside_join_source_exact": true,
+    "saral.4_core_bank_shape_exact": true,
+    "saral.4_wet_bed_unchanged": true,
+    "saral.6_finite_dry_fit": true,
+    "saral.6_outside_join_source_exact": true,
+    "saral.6_core_bank_shape_exact": true,
+    "saral.6_wet_bed_unchanged": true
+  },
+  "passed": true,
+  "patches": [
+    {
+      "id": "0",
+      "family": "saral.2",
+      "native_centre_yx": [
+        2193,
+        2610
+      ],
+      "half_extent_km": 20,
+      "pixel_step_km": 0.25,
+      "family_native_feature_contacts": 206,
+      "worst_native_source_cut_m": 422.6274514158174,
+      "feature_fit_cut_fill_min_max_m": [
+        -432.2793157854878,
+        2.2737367544323206e-13
+      ],
+      "dry_height_min_max_m": [
+        1032.7540816516137,
+        1757.2528205649758
+      ]
+    },
+    {
+      "id": "1",
+      "family": "saral.4",
+      "native_centre_yx": [
+        2214,
+        2667
+      ],
+      "half_extent_km": 20,
+      "pixel_step_km": 0.25,
+      "family_native_feature_contacts": 175,
+      "worst_native_source_cut_m": 192.86054632138246,
+      "feature_fit_cut_fill_min_max_m": [
+        -195.90374603968314,
+        0.0
+      ],
+      "dry_height_min_max_m": [
+        937.1395285879174,
+        1169.525429849591
+      ]
+    },
+    {
+      "id": "2",
+      "family": "saral.6",
+      "native_centre_yx": [
+        2175,
+        2769
+      ],
+      "half_extent_km": 20,
+      "pixel_step_km": 0.25,
+      "family_native_feature_contacts": 256,
+      "worst_native_source_cut_m": 575.436309021378,
+      "feature_fit_cut_fill_min_max_m": [
+        -676.2298876369815,
+        -3.3651303965598345e-11
+      ],
+      "dry_height_min_max_m": [
+        932.4632977565277,
+        1748.575077370129
+      ]
+    }
+  ],
+  "approved": false,
+  "terrain_adopted": false,
+  "method": "Within approved bank supports: fitted land = accepted plain-bank shape + (1-bank influence) * source relief. Outside supports: source exact. Bank influence is the exact linear source-datum coefficient complement of the accepted union. Wet controls fixed.",
+  "scope": "New local mountain-margin source-fitting proposal for eleven tributaries. Relief comes from the carried original input reference and bilinear source ownership, not a generated/evolved final terrain surface. No plateau/range relief is removed beyond bank supports. Detailed Stage C/D morphology and seams still required."
+}

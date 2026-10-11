@@ -1,0 +1,55 @@
+{
+  "inputs": {
+    "bank_source": {
+      "path": "ChatGPT/world_model/evidence/saral_native_bank_source_v1.work/SARAL_NATIVE_BANK_SOURCE_v1.json",
+      "sha256": "925d7d51ebcd74e67d220b1e0c3eb5b3a935ef97e2261e879ffe933b0965fb71"
+    },
+    "calibration": {
+      "path": "ChatGPT/world_model/evidence/saral_bank_plain_fit_v2.work/CARRAND_BANK_AWARE_PLAIN_CALIBRATION_v2.json",
+      "sha256": "f17be13d9f1d6f1401b433944acc9ed02da4c2536bd8aadcc361a96e3a25e321"
+    }
+  },
+  "payload": {
+    "path": "ChatGPT/world_model/evidence/saral_native_bank_source_v2.work/SARAL_NATIVE_BANK_SOURCE_v2.npz",
+    "sha256": "db9b22cf5f2c2b5375e254f5f99646809979eebb79c0997a6fa44ffe31800ea2",
+    "bytes": 706040
+  },
+  "checks": {
+    "held_indices_match": true,
+    "held_are_fixed_calibration_controls": true,
+    "held_targets_exact": true,
+    "mapped_features_not_held": true,
+    "all_plain_bank_targets_exact": true,
+    "feature_gates_retained": true,
+    "no_unresolved_native_mean_gates": true,
+    "1_mean_preserved": true,
+    "2_mean_preserved": true,
+    "3_mean_preserved": true,
+    "4_mean_preserved": true
+  },
+  "passed": true,
+  "measurements": {
+    "scanned_envelope_centres_with_repeats": 364128,
+    "possible_unique_centres": 32957,
+    "delivered_dry_bank_centres": 32448,
+    "water_or_island_priority_exclusions": 509,
+    "outside_support_centres": 0,
+    "source_kind_counts": {
+      "1": 26154,
+      "2": 637,
+      "3": 5657
+    },
+    "protected_centres": 11479,
+    "held_plain_controls": 557,
+    "maximum_bank_contributors": 4,
+    "influence_min_max": [
+      3.279992795549655e-20,
+      1.0
+    ],
+    "resolved_held_native_mean_controls": 557,
+    "unresolved_native_mean_controls": 0,
+    "pending_native_feature_fits": 637
+  },
+  "scope": "Native source controls: exact approved banks and reconciled lake-plain means. Feature fits remain blocked pending local-relief review. Reader v8 still reports analytic mean gates; this native pack resolves them with calibration v2. Original terrain untouched; whole-stage source generation and continuous/subcell mean fitting remain pending.",
+  "terrain_adopted": false
+}
