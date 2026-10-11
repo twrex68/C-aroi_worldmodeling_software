@@ -568,3 +568,32 @@ All jobs finish with zero active children under the unchanged serial one-CPU, 25
 The author answered **“keep steeper approach for osul”**. Contract v22 and `profiles/carrand_osul_shore_approval_v1.json` bind the exact review plate and calibrated profile. The preceding pending-decision section is historical and is now resolved. Retain existing variable widths/curvature, the reviewed rise multiplier and individual lake/mean levels.
 
 Resume: build native support packs from fresh full-area eligibility and accepted calibration, update coarse outer datum targets consistently with each calibrated apron, and carry them into certified fresh source cores. Preserve dry-shore floors as explicit downstream fields. Continue downstream terrain, recovery and physical water-system integration without another proceed request; pause for a substantive new decision or visual acceptance.
+
+
+## Fresh source carry, evolution and intermediate basins, 10 October
+
+Contract v23 retains all earlier rulings and proofs. The approved fresh calibration now supplies the five 80-by-80 C26 source cores. Coarse regional outer heights are recalculated using each lake’s fresh rise multiplier. The original coarse support replays bit-for-bit before that update. Exact native apron controls are retained; their residual from the coarse support extends to neighbouring terrain through a 32-native-cell smoothstep taper. This fixes the obsolete outer-height target without claiming a fully seamless regional terrain surface. The R138 external raise taper remains separately 32 native cells.
+
+Actual C26 carry assignment moves absolute feature targets together and retains relative relief/process fields. Native individual water IDs and dry-shore minima are explicitly serialized in the adapter’s source output. Production C/D serialization, resampling and later consumers still need the corresponding complete-chain integration; the inherited production chain was not launched. Independent verification uses global spatial-tree nearest controls, explicit bilinear interpolation, analytic transition distances, own-level/plain/floor checks, actual D/F source assignments and exact saved checkpoint bytes. All 80 checks pass. The source producer’s own 35 checks are separate.
+
+Six steps of the actual floor-aware D8/drain engine then ran on these fresh cores, consuming the serialized shore-floor field. Wuran/Osul/Carrand-feature active terrain evolves; ordinary Carrand and Saral plain cores stay held. Maximum terrain changes are 458.00, 468.01 and 599.54 m on the active cores respectively. The floor limits 44 incision operations in the Carrand feature sample. Every selected water cell and held plain remains exact; every sampled shore stays above its floor. Maximum diffusion volume residual is 1.863e-9 m km2; reported sediment residuals are zero. These are finite kernel steps, not a complete D controller/pre-raise/resampling/post-fit, equilibrium or complete terrain adoption. Earlier exact kernel interruption/recovery evidence is retained without claiming a new complete-stage recovery.
+
+The next physical-design dependency was the intermediate northern-arm basins. The author reviewed `evidence/carrand_intermediate_basins_v2.work/CARRAND_INTERMEDIATE_BASINS_v2.png` and answered **“that works”**. `profiles/carrand_intermediate_basins_approval_v1.json` binds the reply. C1/C2/C3/C5 become the lake-basin design; C4 remains a wider flowing reach. C4 has the smallest and weakest width-defined core, disappearing at a 30 km clearance threshold. This supports the design choice but is not proof of a hydraulic lake boundary. The four flat guide segments retain the selected Carrand and downstream middle-guide endpoint levels, with descent distributed across the intervening reaches. Exact target basin levels are 627.328993, 599.390235, 567.356414 and 537.029358 m. C4 descends 6.921998 m over 71.230959 guide kilometres. Connecting grade is about 0.277648 m/km, with 10 km cosine slope transitions at proposed basin edges. No new bank, divider, sill, dam or exact current was inserted. Physical boundaries and beds remain to be resolved.
+
+The first design attempt completed its draft PNG but failed strict audit JSON serialization because two check values were NumPy booleans. That failed receipt and draft remain. V2 explicitly converts checks to builtin booleans and labels the elevation axis; it changes no design equation or resource limit. The final v2 plate was visually inspected and the six design checks pass.
+
+| Serial job | Seconds | Sampled private MiB | Result |
+|---|---:|---:|---|
+| fresh carry v1 | 1.60 | 96.1 | Passed |
+| fresh carry verified v1 | 1.65 | 132.8 | 80 checks passed |
+| fresh evolution v1 | 1.96 | 122.7 | 20 checks passed |
+| intermediate basins v1 | 1.09 | 127.4 | Retained serialization failure |
+| intermediate basins v2 | 0.98 | 124.4 | Passed; author accepted |
+
+All jobs finish with zero active children under the unchanged serial one-CPU, 256 MiB, 120-second, 8 MiB, single-attempt policy.
+
+### Resume queue at v23
+
+1. Resolve actual connected basin extents and beds for approved C1/C2/C3/C5 and the flowing C4; preserve existing banks and broad confluence order. Complete individual water-identity and local receiving-feature bindings, then illustrative bed/width and Falls/Saral profiles. Present genuine new geometry decisions for review.
+2. Expand complete numerical C source beyond the five cores. Carry explicit floors and water identities through actual production source serialization, D pre-raise/controller/resampling/fits, seam/E/F, interiors/integrity and complete R138 joins. Preserve source equations and complete-context support.
+3. Complete numerical terrain gates and regional review plates, compatible forcing/catchments and separate lake/whole-system budgets. Continue through routine checkpoints; pause only for substantive decisions or approval plates. No current author decision remains pending.

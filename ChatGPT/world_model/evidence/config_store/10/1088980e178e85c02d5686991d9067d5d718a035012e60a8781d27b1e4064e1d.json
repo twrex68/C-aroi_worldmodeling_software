@@ -1,0 +1,71 @@
+{
+  "schema": "carrand-fresh-source-carry-v1",
+  "inputs": {
+    "mask": {
+      "path": "ChatGPT/world_model/evidence/carrand_individual_masks_v1.work/individual_lakes_candidate_v1.npz",
+      "sha256": "156a0f89ba589b1b1a0e4369ed6af425e9f0abfb7eb3a94e8a6e0c8cedad45cb"
+    },
+    "crop": {
+      "path": "ChatGPT/world_model/evidence/carrand_detail_v1.work/native_crop.npz",
+      "sha256": "4dcd1af4ec9025750f85e438caf6f682fd71647e3461935ceab7fe2610350afc"
+    },
+    "reference": {
+      "path": "v3_new_world/modeling/intermediates/rf1/partition_20260924_v17d_lp/lp_elev_feathered.npy",
+      "sha256": "3d55d4631f68a0e23b978ec4d480bcf9932f5513f23bac02e96d30570070b9c3"
+    },
+    "scaffold": {
+      "path": "ChatGPT/world_model/evidence/carrand_land_scaffold_v3.work/CARRAND_MIDDLE_LAND_SCAFFOLD_v3.npz",
+      "sha256": "e9fd8148d646b1b1dedbf3382cbd1377811ad5052600755fb8c4a5fd1a4710d3"
+    },
+    "control": {
+      "path": "ChatGPT/world_model/evidence/carrand_land_scaffold_v3.work/CARRAND_MIDDLE_LAND_SCAFFOLD_v3.json",
+      "sha256": "f928879b584ab1a4386c2f7297f39cc081325f72763022121c9a5395f3d81f81"
+    },
+    "raise_mask": {
+      "path": "Review/overlays and ai output/S13_compositions/r138_raise_mask_native.npy",
+      "sha256": "fd1f21f6af88eb24bd720e439d829762db15daf998058f4066a3a5446392c9b3"
+    },
+    "outlet_patch": {
+      "path": "ChatGPT/world_model/evidence/carrand_outlet_corrected_v3.work/CARRAND_OUTLET_TOPOLOGY_PATCH_v1.npz",
+      "sha256": "91fb04f6e9141d12ee44780de6ad4849493ce2fec50bf62a0c37551ba1b17275"
+    },
+    "candidates": {
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/CARRAND_SOURCE_CANDIDATES_v2.json",
+      "sha256": "336aff69ee47096cb65ad6480e24bca3531af9784903181d923027fbdb3e31fa"
+    },
+    "carry_implementation": {
+      "path": "ChatGPT/model_update_review_20261009/tools/carrand_source_support_v2.py",
+      "sha256": "fd8f3636ede76ca9f4669cc311efec8bda07fb052fbb257e7771974939edfc88"
+    },
+    "approval": {
+      "path": "ChatGPT/world_model/profiles/carrand_osul_shore_approval_v1.json",
+      "sha256": "fafd141dbf01832d4081bf21fa3438ab2ae1528fd94a035b4bae69bd3fcb6966"
+    },
+    "source": {
+      "path": "ChatGPT/world_model/evidence/carrand_source_cores_v3.work/CARRAND_PRE_CARRY_SOURCE_CORES_v3.json",
+      "sha256": "b6af20bbb2c62910048991eaa4c56f2c210d6a9e4473ee84f13aead2718d074f"
+    },
+    "source_verified": {
+      "path": "ChatGPT/world_model/evidence/carrand_source_cores_verified_v1.json",
+      "sha256": "06d09f65e76cad4182ae9d729e895e8149777c8e06ab8821418725333af48d63"
+    },
+    "calibration": {
+      "path": "ChatGPT/world_model/evidence/carrand_fresh_plains_v1.work/CARRAND_FRESH_PLAIN_CALIBRATION_v1.json",
+      "sha256": "0fbb02ca8a25fb1de5cdf5e899d5aedea69bdcc9d43edb7d25b48ad306f6bdef"
+    },
+    "calibration_verified": {
+      "path": "ChatGPT/world_model/evidence/carrand_fresh_plains_verified_v1.json",
+      "sha256": "3a8869dc590be333d907d0bb2d45836f1b02e0cda0167d4a8dc1520baae1c7a0"
+    },
+    "ownership": {
+      "path": "ChatGPT/world_model/evidence/carrand_area_ownership_v3.work/CARRAND_AREA_OWNERSHIP_v3.json",
+      "sha256": "097fef0f167cb797a11cbca67aed0d4e57bf65b87dbf1ea5b7c3fe3fe91aca46"
+    }
+  },
+  "parameters": {
+    "outside_raise_native_cells": 32,
+    "control_residual_radius_native_cells": 32,
+    "transition_shape": "smoothstep"
+  },
+  "scope": "Serial native source carry with updated coarse outer heights and exact approved controls; no complete terrain claim."
+}
