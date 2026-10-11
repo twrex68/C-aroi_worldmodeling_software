@@ -1,0 +1,200 @@
+{
+  "inputs": {
+    "context": {
+      "path": "ChatGPT/world_model/evidence/carrand_source_context_v1.work/CARRAND_SOURCE_CONTEXT_v1.json",
+      "sha256": "566e7f6076b02e4e21a8101946489ed77e49308a351f6acf59738ef3c19635a7"
+    },
+    "provinces": {
+      "path": "ChatGPT/world_model/evidence/carrand_provinces_v2.work/CARRAND_PROVINCES_v2.json",
+      "sha256": "26c77cd713b9a1c560ef9d85245973923d7dba6a5db47707db4f6ce9b549ddfe"
+    },
+    "partition": {
+      "path": "v3_new_world/modeling/intermediates/rf1/partition_20260924_v17d_lp/lp_partition.npz",
+      "sha256": "6c1a2c01bce5cd41e06374ed5f52843feb4af416e8b450ce0fa4fa474ad10ab1"
+    },
+    "aux": {
+      "path": "v3_new_world/modeling/intermediates/rf1/heights_v13_20260920_v3/lp_elev_v13_aux.npz",
+      "sha256": "90ea8a435b6fbd74ab323a45cac615743f0bf7fd8666ded3286aa6a0abb4d15c"
+    },
+    "districts": {
+      "path": "v3_new_world/modeling/intermediates/rf1/fjord_districts_20261002_v1/fjord_districts.npz",
+      "sha256": "8e5e2e3a5721a8027445e8001c1f74bd37f4af9b7bf14a46a55d5e0e7da91736"
+    },
+    "reference": {
+      "path": "v3_new_world/modeling/intermediates/rf1/partition_20260924_v17d_lp/lp_elev_feathered.npy",
+      "sha256": "3d55d4631f68a0e23b978ec4d480bcf9932f5513f23bac02e96d30570070b9c3"
+    },
+    "transform": {
+      "path": "v3_new_world/modeling/intermediates/rf1/c1/refit_drymatched_20260918/lp/candidate_transform.json",
+      "sha256": "c1a587a302b455bed745782a77c9c60e351343d1ccc171893a08de6f600ecf7d"
+    },
+    "erosion_metric": {
+      "path": "v3_new_world/modeling/scripts/cearoi_erosion_v4.py",
+      "sha256": "88ca67f597a9c5cb4a03d09a1c07fc089fe4dc661dfb9fcd46e4cdf4ddc58343"
+    },
+    "inventory": {
+      "path": "v3_new_world/modeling/intermediates/rf1/island_inventory_20260926_v2/inventory.json",
+      "sha256": "51e0db091623ce9cde4d20e0049341e5b96706c8a274e0d1999b0a893222ec48"
+    },
+    "fields": {
+      "path": "ChatGPT/world_model/evidence/carrand_regional_fields_v1.work/CARRAND_BEFORE_FINAL_BLEND_v1.json",
+      "sha256": "2efa7ffd65e34ea74f77eadaeb8a0ec2fd7c09f8353f6210a465b4c39e54aaa7"
+    },
+    "support": {
+      "path": "ChatGPT/world_model/evidence/carrand_regions_verified_v1.work/CARRAND_REGIONAL_SUPPORT_v1.json",
+      "sha256": "5fd5712803e589cc62d6c941c0d8e01de0fddeaa7ce8db3bdbb26ba58cb3ab36"
+    },
+    "geometry": {
+      "path": "ChatGPT/world_model/evidence/carrand_fjord_geometry_v1.work/CARRAND_FJORD_GEOMETRY_v1.json",
+      "sha256": "9486d41d56c48ca950f2499cb62574bad6568438dd4aedee9bada937bf3a1e91"
+    },
+    "membership": {
+      "path": "ChatGPT/world_model/evidence/carrand_lone_membership_v1.work/CARRAND_LONE_MEMBERSHIP_v1.json",
+      "sha256": "20cc373307935a971b01092291131ad0637f321379b2a520d82e92bc89afabf3"
+    }
+  },
+  "windows": [
+    {
+      "id": "wuran_shore",
+      "bbox": [
+        1550,
+        1806,
+        3553,
+        3809
+      ],
+      "input_bbox": [
+        1614,
+        1742,
+        3617,
+        3745
+      ],
+      "unknown_island_cells": 2835,
+      "fjord_cells": 0,
+      "lone_cluster_cells": 10933,
+      "payload": {
+        "path": "ChatGPT/world_model/evidence/carrand_stamp_support_v1.work/wuran_shore_stamp_support.npz",
+        "sha256": "d9fced041fbd957829ec32bd0fea9a3b70e79157a27de98e1e2f2d4a275dd8e0",
+        "bytes": 126045
+      }
+    },
+    {
+      "id": "osul_shore",
+      "bbox": [
+        1090,
+        1346,
+        3702,
+        3958
+      ],
+      "input_bbox": [
+        1154,
+        1282,
+        3766,
+        3894
+      ],
+      "unknown_island_cells": 0,
+      "fjord_cells": 31101,
+      "lone_cluster_cells": 0,
+      "payload": {
+        "path": "ChatGPT/world_model/evidence/carrand_stamp_support_v1.work/osul_shore_stamp_support.npz",
+        "sha256": "79906abd1583a185173367b0e8f83734b1baae9a7534ae15e2e9308ff889ecd9",
+        "bytes": 215049
+      }
+    }
+  ],
+  "checks": [
+    {
+      "check": "complete_cluster_memberships_preserved",
+      "passed": true
+    },
+    {
+      "check": "dominant_land_identity_unchanged",
+      "passed": true
+    },
+    {
+      "check": "wuran_shore_fjord_taper_support",
+      "passed": true
+    },
+    {
+      "check": "wuran_shore_lone_envelope_support",
+      "passed": true
+    },
+    {
+      "check": "wuran_shore_original_upland_ownership_replay",
+      "passed": true
+    },
+    {
+      "check": "wuran_shore_original_upland_ceiling_replay",
+      "passed": true
+    },
+    {
+      "check": "osul_shore_fjord_taper_support",
+      "passed": true
+    },
+    {
+      "check": "osul_shore_lone_envelope_support",
+      "passed": true
+    },
+    {
+      "check": "osul_shore_original_upland_ownership_replay",
+      "passed": true
+    },
+    {
+      "check": "osul_shore_original_upland_ceiling_replay",
+      "passed": true
+    },
+    {
+      "check": "unchanged_context",
+      "passed": true
+    },
+    {
+      "check": "unchanged_provinces",
+      "passed": true
+    },
+    {
+      "check": "unchanged_partition",
+      "passed": true
+    },
+    {
+      "check": "unchanged_aux",
+      "passed": true
+    },
+    {
+      "check": "unchanged_districts",
+      "passed": true
+    },
+    {
+      "check": "unchanged_reference",
+      "passed": true
+    },
+    {
+      "check": "unchanged_transform",
+      "passed": true
+    },
+    {
+      "check": "unchanged_erosion_metric",
+      "passed": true
+    },
+    {
+      "check": "unchanged_inventory",
+      "passed": true
+    },
+    {
+      "check": "unchanged_fields",
+      "passed": true
+    },
+    {
+      "check": "unchanged_support",
+      "passed": true
+    },
+    {
+      "check": "unchanged_geometry",
+      "passed": true
+    },
+    {
+      "check": "unchanged_membership",
+      "passed": true
+    }
+  ],
+  "scope": "Expanded known upland ceilings for nearest-source certification only. Island-contract cells are unknown and must be distance-excluded at every query. No final terrain surface.",
+  "fresh_stage_c_complete": false
+}

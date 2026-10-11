@@ -474,10 +474,45 @@ The current artifact is `evidence/carrand_lone_fields_v1.work/CARRAND_BEFORE_ISL
 
 The first fjord-field receipt path was reserved before its profile existed, following a failed mixed-line-ending metadata edit. No worker started. The preflight failure and empty work directory are retained; an explicit corrected preparation used receipt v2, without retrying a numerical job or increasing limits. Every numerical job completed under the unchanged serial one-CPU, 256 MiB, 120-second, 8 MiB, single-attempt policy with zero active children.
 
-### Current continuation queue
+### Continuation queue at v19 (superseded below)
 
 1. Prove island/canyon exclusion or precedence against complete global land identities and the actual inherited LP arguments. Integrate the previously verified regional targets, including unrestricted nearest-lone family context and complete lone/region contact rules.
 2. Finish final source-family blending and stamp-base rise with certified finite support. Recalibrate genuine plain controls against fresh generated-feature ownership, then apply individual source datum carry and saved dry-shore floors.
 3. Finish D/seam/E/F, fits/resampling/recovery and full R138 joins, production lake identities, physical channel and receiving beds, then numerical and visual terrain acceptance.
 
 Reproduce serially with new receipt paths using `build_carrand_fjord_geometry_v1.py`, `build_carrand_fjord_noise_v1.py`, `build_carrand_fjord_fields_v1.py`, `verify_carrand_fjord_v1.py`, `build_carrand_lone_membership_v1.py`, `build_carrand_lone_context_v1.py`, `build_carrand_lone_noise_v1.py`, `build_carrand_lone_fields_v1.py` and `verify_carrand_lone_fields_v1.py`. Dependent profiles must bind new predecessor identities. JSON/source/configuration evidence is tracked; NPZ payloads are managed local assets.
+
+
+## Regional integration and certified final source cores, 10 October
+
+Contract v20 preserves previous substantive bindings and all author decisions. Complete land-body evidence excludes the legacy island treatment in these windows: mainland component 8 contains more than half of all native land cells, and the only other bodies are one-cell islets. For the island contract, no inventory row can satisfy even the 5% fallback size match for the mainland, and fewer than three cells excludes the islets. The actual LP source arguments enable island treatments but contain no R99 random canyon input; this does not alter the approved Saral or northern channels. There are no class-7 pass cells in the five windows. Both complete pilot lones are separated by more than the three-cell contact distance from every bound region.
+
+Carrand's feature-shore window receives 3,368 regional cells, group 40007 (LP-7). All use unrestricted nearest lone 199, with maximum source distance 193.54586 native pixels and an omitted-cell lower bound of 321 pixels. A separate full-native spatial-tree search verifies nearest-lone distances and the nearest ruled-range family at those donors. The seven enclosed gaps do not overlap active regional support and retain their gap fields. A progress message briefly misstated a three-cell overlap; it was immediately corrected from the saved result, and no data or author ruling used that claim. The independent region verifier passes 124 checks. Its v1 implementation failed before completing the checks because NumPy refused adding 40000 to an int16 region ID; v2 explicitly widens to int32, matching the source. The original failure, source and snapshots are retained.
+
+Final family smoothing needs 23 surrounding native cells. An initial 24-cell guard sufficed for that convolution but failed the nearest-upland context proof used by stamp-base rise: the distance margin was -2.30387 km. This was a real support failure and the v1 receipt/partial output remain. A 32-cell guard produced valid 64-by-64 cores but excluded all range/lone stamp cells; v2 therefore does not prove a stamp-base repair.
+
+Expanded 256-by-256 upland-ceiling support was then built around Wuran and Osul, using complete native lone-cluster membership, full-component summit envelopes and the original authored-district fjord profile/taper. It replays prior ownership and ceiling fields exactly. Island-contract cells in the expanded Wuran area are explicitly unknown, and the final nearest-source proof uses both the outer boundary and these unknown cells as possible omitted sources. Every query needed by the stamp smoothing is closer to a known source; no island surface is inferred.
+
+V3 restores five 80-by-80 cores within the original 128-by-128 inputs. It includes one actual lone-stamp cell in Wuran and one in Osul, raised by 1,631.5355 m and 2,136.2172 m respectively before individual lake datum carry. Base and ceiling rise by the same delta; lone target tracks ceiling. The 8,424 m planetary cap is the only cap, and it does not bind in these cores. These tiny sampled stamp counts are not a complete-lone surface or full-component habitability assessment. The verifier uses independent finite Gaussian kernels, native spatial-tree distances, explicit source preservation and equal base/summit delta checks; all 111 checks pass.
+
+The artifact is `evidence/carrand_source_cores_v3.work/CARRAND_PRE_CARRY_SOURCE_CORES_v3.json`. It uses source output names, includes native registration, and remains explicitly pre-carry and non-runnable as a complete production field. Historical lake identities in this diagnostic output must be replaced through the accepted individual source carry. Full regional ownership and +35 m plain recalibration cannot be inferred from five cores.
+
+| Serial job | Seconds | Sampled private MiB | Result |
+|---|---:|---:|---|
+| carrand_regional_context_v1 | 10.56 | 87.0 | Passed |
+| carrand_regional_fields_v1 | 0.83 | 58.1 | Passed |
+| carrand_regional_verified_v1 | 2.25 | 145.1 | Retained failure |
+| carrand_regional_verified_v2 | 2.25 | 144.1 | Passed |
+| carrand_source_cores_v1 | 0.73 | 51.6 | Retained failure |
+| carrand_source_cores_v2 | 0.73 | 57.3 | Passed |
+| carrand_stamp_support_v1 | 55.41 | 201.2 | Passed |
+| carrand_source_cores_v3 | 0.78 | 55.5 | Passed |
+| carrand_source_cores_verified_v1 | 0.83 | 60.2 | Passed |
+
+All jobs use the unchanged serial one-CPU, 256 MiB, 120-second, 8 MiB, single-attempt policy and exit with zero active children. Corrected versions follow explicit diagnosis, never an automatic retry or raised resource ceiling. Local JSON/source/configuration evidence is tracked; NPZ outputs are managed local assets.
+
+### Current continuation queue
+
+1. Build fresh generated-feature ownership across the full Carrand/R138 area, including island/canyon/pass precedence; recalibrate genuine plain supports to each individual lake +35 m.
+2. Apply individual source carry and shore floors to the certified fresh cores; expand complete numerical source fields and all required supports beyond the pilot cores.
+3. Finish D/seam/E/F, fits/resampling/recovery and full R138 joins, production lake identity migration, physical channel and receiving beds, then numerical and visual terrain acceptance. Continue across ordinary checkpoints; stop for a substantive author decision or review plate.
