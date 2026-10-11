@@ -1,0 +1,48 @@
+{
+  "inputs": {
+    "mask": {
+      "path": "ChatGPT/world_model/evidence/carrand_individual_masks_v1.work/individual_lakes_candidate_v1.npz",
+      "sha256": "156a0f89ba589b1b1a0e4369ed6af425e9f0abfb7eb3a94e8a6e0c8cedad45cb"
+    },
+    "terrain": {
+      "path": "v3_new_world/modeling/intermediates/rf1/drainage_integrity_20261001_c2_lp/lp_elev_integrity.npy",
+      "sha256": "c2fb88466761896e7c521686e598a067d47c51e1b28c5f2b313685e60b6eb8e3"
+    },
+    "selection": {
+      "path": "ChatGPT/world_model/profiles/carrand_middle_elevation_approval_v1.json",
+      "sha256": "1500cbd1efc3607706f681a1f688440ce0e6d995f96d3d9b8cb93aa14b5b67a7"
+    },
+    "geometry": {
+      "path": "ChatGPT/world_model/profiles/carrand_inventory_v3.json",
+      "sha256": "3178d9d9fa46e4ac7b6f8ebd9dbbdaab0c98cb575f0ea01055da0755613288ff"
+    },
+    "northern_levels": {
+      "path": "ChatGPT/world_model/evidence/carrand_channel_levels_v2.work/CARRAND_CHANNEL_DESIGN_LEVELS_v2.json",
+      "sha256": "9f58ae22e8d926d59e2c19dec6a91ddf267f311d01152bb4e2ef50a03f81271a"
+    },
+    "northern_beds": {
+      "path": "ChatGPT/world_model/evidence/carrand_channel_beds_v1.work/CARRAND_CHANNEL_BED_FAMILIES_v1.json",
+      "sha256": "ad27d05506dcddabfee91368752f59cf71819c8c4799701f2aac288c77e06fe1"
+    },
+    "receiving_profiles": {
+      "path": "ChatGPT/world_model/evidence/carrand_valley_links_v1.work/CARRAND_RECEIVING_LINKS_v1.json",
+      "sha256": "9a622096f594849aece7fc07947c15eaa9c1fdffe84025a6b6d875fe7eee77d0"
+    },
+    "historical_depth_reference": {
+      "path": "AUTHOR_RULINGS_2026-09-18_R11.md",
+      "sha256": "dd1c037f3595f0e32bcadfe2162767c169bb325ed86cd99c9fe478494b6916bc"
+    }
+  },
+  "lake": "wuran",
+  "code": 2,
+  "proposal_mean_depth_m": 500,
+  "proposal_maximum_depth_m": 1100,
+  "cell_edge_depth_m": 2,
+  "port_blend_km": 25,
+  "crop_origin_native_yx": [
+    1120,
+    2100
+  ],
+  "proposal_basis": "Carrand 700/1500 and Wuran/Osul 500 means carry the historical R11 depth references as proposed targets on the new separated geometry. Wuran/Osul maxima and Saral mean/maximum are new design proposals. Bed shapes use true bank distances and inherited shore-relief context, not measured bathymetry.",
+  "scope": "Illustrative named-lake bed for author review; fixed surfaces and footprints unchanged. Northern/Falls middle beds and approved islands are not reopened."
+}
