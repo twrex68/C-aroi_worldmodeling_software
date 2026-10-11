@@ -123,3 +123,10 @@ The author first replied **"take the deeper"**, then corrected this to **"actual
 ## Carrand Falls curved fronts and physical widths approved
 
 The author answered the exact width-review plate: **"keep those fronts and widths"**. [Approval v1](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/profiles/carrand_falls_fronts_approval_v1.json>) binds plate SHA256 `ffdb5b6ac1e9343150232d5fa522fb03ac7b072d3515ec177834545e29547959` and front-control SHA256 `3ce146991c1222815a94ec8f9e5fb058d9fc19ee6be1065f028647c946913502`. Keep the five displayed curved fronts, with lengths 54.543, 50.724, 63.612, 65.222 and 67.660 km, spanning the existing open channel. This explicitly supersedes R15’s earlier actual width of about 20 miles/32 km for Carrand Falls. Mapped banks, five centres, the removed retaining barrier and northward brackish-to-sea passage remain authoritative. The width review is resolved and continuous terrain work resumes. This answer does not approve unreviewed beds, plunge pools, local tailwater, hydraulic results or completed terrain.
+
+
+## Falls beds approved; break-island drawing before finalization and hydrology
+
+The author wrote: **Beds approved. Give a zoomed in birds eye view plate of the falls zone with the ridges and distance marking. I'm going to put raised "break islands" in the falls before we finalize and compute the hydrology.**
+
+[Approval v1](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/profiles/carrand_falls_beds_approval_v1.json>) binds the displayed base bed/profile to the exact reviewed plate and controls. Base/middle Falls depths are accepted; the shallower and deeper sensitivity families remain unselected. This approval is distinct from the already selected northern middle beds. Prepare a zoomed bird’s-eye Falls-zone plate with ridge/crest lines and physical distance markings. The author intends to add raised break islands; do not infer their geometry or run hydrology before that drawing is incorporated and the revised geography finalized. The previous approved fronts and open channel form the starting design.
