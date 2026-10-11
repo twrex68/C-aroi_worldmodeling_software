@@ -1,0 +1,50 @@
+{
+  "inputs": {
+    "survey": {
+      "path": "ChatGPT/world_model/evidence/saral_outer_bank_survey_v1.work/SARAL_OUTER_BANK_SURVEY_v1.json",
+      "sha256": "93fd7d7edeca7cd5f2b86835a651eb24a0685df9da3e1c6231bd4f68e47e056f"
+    },
+    "calibration": {
+      "path": "ChatGPT/world_model/evidence/carrand_fresh_plains_v1.work/CARRAND_FRESH_PLAIN_CALIBRATION_v1.json",
+      "sha256": "0fbb02ca8a25fb1de5cdf5e899d5aedea69bdcc9d43edb7d25b48ad306f6bdef"
+    },
+    "historical_locator": {
+      "path": "ChatGPT/world_model/evidence/carrand_individual_masks_v1.work/individual_lakes_candidate_v1.npz",
+      "sha256": "156a0f89ba589b1b1a0e4369ed6af425e9f0abfb7eb3a94e8a6e0c8cedad45cb"
+    }
+  },
+  "checks": {
+    "registration_exact": true,
+    "all_class3_traced_to_retired_saral_guide": true,
+    "protection_categories_exhaustive": true
+  },
+  "passed": true,
+  "measurements": {
+    "historical_class3_cells": 1004,
+    "class3_inside_old_saral_locator": 1004,
+    "class3_outside_old_saral_locator": 0,
+    "protected_plain_cells": 899,
+    "protected_feature_cells": 0,
+    "protected_historical_channel_cells": 1004,
+    "held_lake_plain_controls": {
+      "1": {
+        "outer_or_bank": 0,
+        "core": 0
+      },
+      "2": {
+        "outer_or_bank": 0,
+        "core": 0
+      },
+      "3": {
+        "outer_or_bank": 0,
+        "core": 0
+      },
+      "4": {
+        "outer_or_bank": 0,
+        "core": 0
+      }
+    }
+  },
+  "scope": "Read-only source identity tracing for the complete native tributary-bank footprint. The old channel guide may be explicitly retired during source rebuilding. Protected plains and mapped uplands retain distinct treatment. Held lake-plain controls require mean reconciliation; none are changed here.",
+  "source_arrays_modified": false
+}

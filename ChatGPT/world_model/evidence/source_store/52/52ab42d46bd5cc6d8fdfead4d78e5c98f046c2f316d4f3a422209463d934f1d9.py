@@ -1,0 +1,15 @@
+"""Trace historical channel flags and held lake-plain controls under tributary banks."""
+import numpy as np
+from carrand_bounded_job_v1 import ROOT,PKG,load_json,file_identity,write_new_json,run
+PROFILE=PKG/'profiles/saral_bank_source_reconciliation_v1.json'
+def read(r):
+    assert file_identity(ROOT/r['path'])['sha256']==r['sha256']
+    return load_json(ROOT/r['path'])
+def arrays(r,keys):
+    assert file_identity(ROOT/r['path'])['sha256']==r['sha256']
+    with np.load(ROOT/r['path'],allow_pickle=False) as f:return {k:f[k] for k in keys}
+def worker(report):
+    p=load_json(PROFILE);survey=read(p['inputs']['survey']);assert survey['passed'];support=arrays(survey['payload'],['bank_support','bank_core']);own=read(survey['inputs']['ownership']);comp=read(own['inputs']['components']);fields=arrays(comp['payload'],['cls','source_protect']);fields.update(arrays(own['payload'],['generated_feature_except_pass_cols','class12_plain_candidate']));locator=arrays(p['inputs']['historical_locator'],['water_feature_id'])['water_feature_id'];cal=read(p['inputs']['calibration']);a=arrays(cal['payload'],['native_plain_index','native_plain_lake_code','genuine_plain_control']);idx=a['native_plain_index'];held=support['bank_support'].ravel()[idx]&a['genuine_plain_control'];core=support['bank_core'].ravel()[idx]&a['genuine_plain_control'];lakecounts={str(code):dict(outer_or_bank=int((held&(a['native_plain_lake_code']==code)).sum()),core=int((core&(a['native_plain_lake_code']==code)).sum())) for code in range(1,5)};s=support['bank_support'];old=s&(fields['cls']==3);flags=s&fields['source_protect'];stats=dict(historical_class3_cells=int(old.sum()),class3_inside_old_saral_locator=int((old&(locator==6)).sum()),class3_outside_old_saral_locator=int((old&(locator!=6)).sum()),protected_plain_cells=int((flags&fields['class12_plain_candidate']).sum()),protected_feature_cells=int((flags&fields['generated_feature_except_pass_cols']).sum()),protected_historical_channel_cells=int((flags&old).sum()),held_lake_plain_controls=lakecounts)
+    checks=dict(registration_exact=own['bbox']==cal['bbox'],all_class3_traced_to_retired_saral_guide=stats['class3_outside_old_saral_locator']==0,protection_categories_exhaustive=int(flags.sum())==stats['protected_plain_cells']+stats['protected_feature_cells']+stats['protected_historical_channel_cells'])
+    out=report.parent/'SARAL_BANK_SOURCE_RECONCILIATION_v1.json';rec=dict(inputs=p['inputs'],checks=checks,passed=all(checks.values()),measurements=stats,scope='Read-only source identity tracing for the complete native tributary-bank footprint. The old channel guide may be explicitly retired during source rebuilding. Protected plains and mapped uplands retain distinct treatment. Held lake-plain controls require mean reconciliation; none are changed here.',source_arrays_modified=False);write_new_json(out,rec);write_new_json(report,dict(passed=rec['passed'],checks=checks,measurements=stats,control=dict(path=out.relative_to(ROOT).as_posix(),**file_identity(out))))
+if __name__=='__main__':raise SystemExit(run(__file__,PROFILE,worker))
