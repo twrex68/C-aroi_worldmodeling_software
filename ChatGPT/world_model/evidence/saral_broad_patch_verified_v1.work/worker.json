@@ -1,0 +1,159 @@
+{
+  "passed": true,
+  "checks": {
+    "B1_2d_mean_15_to_20": true,
+    "B1_central_depth_40_to_50": true,
+    "B1_refinement_mean_change_below_0_5m": true,
+    "B1_refinement_area_change_below_2percent": true,
+    "B2_2d_mean_15_to_20": true,
+    "B2_central_depth_40_to_50": true,
+    "B2_refinement_mean_change_below_0_5m": true,
+    "B2_refinement_area_change_below_2percent": true,
+    "B3_2d_mean_15_to_20": true,
+    "B3_central_depth_40_to_50": true,
+    "B3_refinement_mean_change_below_0_5m": true,
+    "B3_refinement_area_change_below_2percent": true,
+    "B4_2d_mean_15_to_20": true,
+    "B4_central_depth_40_to_50": true,
+    "B4_refinement_mean_change_below_0_5m": true,
+    "B4_refinement_area_change_below_2percent": true
+  },
+  "check_count": 16,
+  "patches": [
+    {
+      "id": "B1",
+      "core_km": [
+        135,
+        165
+      ],
+      "measurements": [
+        {
+          "grid_step_m": 250.0,
+          "wet_centres": 2880,
+          "sampled_area_km2": 179.9999792273495,
+          "geometric_water_volume_km3": 3.2662531710504767,
+          "area_average_depth_m": 18.145853044377443,
+          "depth_min_max_m": [
+            3.6301919408288086e-06,
+            47.61799608122419
+          ]
+        },
+        {
+          "grid_step_m": 125.0,
+          "wet_centres": 11514,
+          "sampled_area_km2": 179.90622920257647,
+          "geometric_water_volume_km3": 3.265626204477011,
+          "area_average_depth_m": 18.151823974921285,
+          "depth_min_max_m": [
+            6.23668256594101e-07,
+            47.62171580474546
+          ]
+        }
+      ],
+      "refinement_mean_difference_m": 0.0059709305438424565,
+      "refinement_area_change_percent": 0.05208335310674661
+    },
+    {
+      "id": "B2",
+      "core_km": [
+        650,
+        690
+      ],
+      "measurements": [
+        {
+          "grid_step_m": 250.0,
+          "wet_centres": 3841,
+          "sampled_area_km2": 240.06245865946534,
+          "geometric_water_volume_km3": 4.145660518529737,
+          "area_average_depth_m": 17.269091309318217,
+          "depth_min_max_m": [
+            9.724306096359214e-06,
+            47.847675861571474
+          ]
+        },
+        {
+          "grid_step_m": 125.0,
+          "wet_centres": 15355,
+          "sampled_area_km2": 239.92183368439282,
+          "geometric_water_volume_km3": 4.145343088816534,
+          "area_average_depth_m": 17.27789015763176,
+          "depth_min_max_m": [
+            2.3755490019539138e-07,
+            47.8505702164249
+          ]
+        }
+      ],
+      "refinement_mean_difference_m": 0.008798848313542607,
+      "refinement_area_change_percent": 0.05857849488745126
+    },
+    {
+      "id": "B3",
+      "core_km": [
+        1015,
+        1045
+      ],
+      "measurements": [
+        {
+          "grid_step_m": 250.0,
+          "wet_centres": 2885,
+          "sampled_area_km2": 180.31248177578757,
+          "geometric_water_volume_km3": 3.3045906596052017,
+          "area_average_depth_m": 18.327021108357588,
+          "depth_min_max_m": [
+            3.238244346448482e-05,
+            47.93230390893939
+          ]
+        },
+        {
+          "grid_step_m": 125.0,
+          "wet_centres": 11517,
+          "sampled_area_km2": 179.95310679649924,
+          "geometric_water_volume_km3": 3.305447227528722,
+          "area_average_depth_m": 18.368380998649286,
+          "depth_min_max_m": [
+            1.9086384099864517e-05,
+            47.93467926572089
+          ]
+        }
+      ],
+      "refinement_mean_difference_m": 0.041359890291698065,
+      "refinement_area_change_percent": 0.19930676775621325
+    },
+    {
+      "id": "B4",
+      "core_km": [
+        1430,
+        1470
+      ],
+      "measurements": [
+        {
+          "grid_step_m": 250.0,
+          "wet_centres": 3841,
+          "sampled_area_km2": 240.06245867103615,
+          "geometric_water_volume_km3": 4.4367101817123835,
+          "area_average_depth_m": 18.481482720262076,
+          "depth_min_max_m": [
+            0.0003597966275492581,
+            43.66649769592357
+          ]
+        },
+        {
+          "grid_step_m": 125.0,
+          "wet_centres": 15359,
+          "sampled_area_km2": 239.98433368500972,
+          "geometric_water_volume_km3": 4.435604449865907,
+          "area_average_depth_m": 18.482891702788557,
+          "depth_min_max_m": [
+            2.446216365115106e-05,
+            43.670521503405894
+          ]
+        }
+      ],
+      "refinement_mean_difference_m": 0.0014089825264811395,
+      "refinement_area_change_percent": 0.03254360821718372
+    }
+  ],
+  "method": "250 m and 125 m midpoint sampling in a local spherical azimuthal-equidistant frame; area weights include sin(r/R)/(r/R). Core membership uses actual reader nearest-arc chainage and positive-depth water. Boundary pixels are not fractionally clipped.",
+  "threshold_standing": "Mean/central-depth limits are author direction. 0.5 m depth and 2% area refinement screens are implementation diagnostics, not author rulings.",
+  "scope": "Area-average depth and geometric water volume of candidate broad cores. Not discharge, hydraulic storage validation, exact clipped footprint area or completed river/bank topology."
+}

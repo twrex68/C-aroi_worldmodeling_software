@@ -177,3 +177,20 @@ Implementation review now staged: [bank variation plate](<C:/Users/Zakalwe/Docum
 The author: **"Let's make one of the steep double canyon sections longer otherwise looks good"**. The four-opening arrangement is accepted with an extension to one steep two-sided section. Amendment profiles/saral_bank_amendment_v1.json retains the exact reply and reviewed basis. The implementer lengthened the central steep core from 785-850 km to 785-920 km downstream of Saral (65 to 135 km), retaining 30 km end transitions and all other openings/reaches. The specific 135 km length is the implementation of the request, not separately quoted author wording. All wet geometry and accepted tributaries remain unchanged.
 
 Approval profiles/saral_bank_variation_approval_v1.json, confirmation plate SARAL_BANK_VARIATION_REVIEW_v2.png and contract v41 bind the exact implementation. The new plate has been visually checked by the maintainer; no separate author response to it is asserted. The amendment passes 38 checks; combined reader v5 passes 32, preserving all native lake beds, ten fine islands and sampled river wet fields. Old enclosing-bank minima are replaced by explicit bank targets. A failed bit-equality test and a one-point numerical edge-classification issue, their measured causes and corrections, are retained in SARAL_INTEGRATION_AUDIT_2026-10-11.md, SI-12 through SI-14. The complete bank survey traces 1,811 protected channel cells to the superseded Saral guide and identifies 9,707 plain cells, with no mapped authored/generated feature contacts. Source arrays remain unchanged; full regional fitting, production terrain and hydraulics are unfinished.
+
+
+## Longer Saral bank plate confirmed; river width/depth revised before carving, 11 October 2026
+
+The author confirmed the updated bank plate: **"Looks good continue"**. Approval profiles/saral_bank_variation_approval_v2.json binds the reviewed 135 km central steep core and four-opening arrangement.
+
+The author then wrote:
+
+> Before final carving, one update. This river is connecting two large basins, you had it as going from 1.6km to 5 I believe. It should vary from 1.5km at the narrowest (with corresponding depth, and likely speed/volume) in those areas, up to broad 8km patches. In the 8km wide patches it should average 15-20m deep with the middle nearing 40-50m, in the narrower passages it will be deeper/faster correspondingly.
+
+Before the first width proposal was reviewed, the author corrected it:
+
+> The update range to 1.6-6km instead of 8
+
+Direction profiles/saral_width_depth_direction_v2.json preserves the first instruction and latest precedence: **1.6-6 km water width**. The earlier broad-patch depths are carried to the revised 6 km maximum: 15-20 m average, central depths near 40-50 m. The degree of narrow deepening remains an implementation proposal. No discharge or velocity follows from width alone. The 8 km candidate and its successful bounded receipt are retained as superseded, not approved.
+
+Contract v42 and SARAL_WIDTH_DEPTH_REVIEW_v2.png stage four broad cores near the existing plains openings and two deeper narrows within the steep canyon reaches. The candidate passes 44 section/geometry checks plus 16 two-dimensional broad-patch depth checks. Proposed narrows average about 39-42 m and reach about 91-108 m centrally. Review concerns exact new reach locations/extents and narrow depths; existing bank-character extents, accepted courses and other system geography remain in force. Eleven tributary mouth ties, widened mouths/banks and production terrain need renewed integration. The audit records all findings, the superseded attempt, revised depth shape, proof limits and presentation correction. Final carving and hydrology remain held for this new design review.
