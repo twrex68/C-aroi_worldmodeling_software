@@ -1,0 +1,136 @@
+{
+  "inputs": {
+    "main": {
+      "path": "ChatGPT/world_model/evidence/saral_width_revision_design_v3.work/SARAL_WIDTH_REVISION_v3.json",
+      "sha256": "d3b8e1f30e98c69aa6ab6cf3c59b83c35e3a1e54aff22fe3d57169750f8e32a0"
+    },
+    "tributaries": {
+      "path": "ChatGPT/world_model/evidence/saral_headwater_adoption_v1.work/SARAL_TRIBUTARIES_v2.json",
+      "sha256": "0c3dfa696c785f1154e2e61df89ad0d7fd402da62f69b39ea1e2bbf033679342"
+    },
+    "regional_support": {
+      "path": "ChatGPT/world_model/evidence/carrand_fresh_carry_v1.work/CARRAND_FRESH_REGIONAL_SUPPORT_v1.npz",
+      "sha256": "dd0f9703da9b7178b27cc4f4a37b0c63437b1e30cc9b8f03d590c0352e6f5d52"
+    },
+    "scaffold": {
+      "path": "ChatGPT/world_model/evidence/carrand_land_scaffold_v3.work/CARRAND_MIDDLE_LAND_SCAFFOLD_v3.json",
+      "sha256": "f928879b584ab1a4386c2f7297f39cc081325f72763022121c9a5395f3d81f81"
+    },
+    "ownership": {
+      "path": "ChatGPT/world_model/evidence/carrand_area_ownership_v3.work/CARRAND_AREA_OWNERSHIP_v3.json",
+      "sha256": "097fef0f167cb797a11cbca67aed0d4e57bf65b87dbf1ea5b7c3fe3fe91aca46"
+    },
+    "network_verified": {
+      "path": "ChatGPT/world_model/evidence/saral_network_composition_v2.json",
+      "sha256": "2e014e91888ebe3627bf0001d617757236530a7c98a35424e76327cdbf8905f8"
+    }
+  },
+  "parameters": {
+    "main_outer_join_km": 15.0,
+    "branch_outer_join_km": {
+      "1": 4.0,
+      "2": 2.0,
+      "3": 1.0
+    }
+  },
+  "reader": {
+    "path": "ChatGPT/model_update_review_20261009/tools/saral_bank_join_candidate_v1.py",
+    "sha256": "c4743d5867daeaa06f230f017abf28e073941052e866611f92b144cbcf8943d8",
+    "bytes": 3813
+  },
+  "payload": {
+    "path": "ChatGPT/world_model/evidence/saral_bank_join_study_v1.work/SARAL_BANK_JOIN_STUDY_v1.npz",
+    "sha256": "75ff9ed7a99138fbc252992188470390936b310a95f81122fd20ac00be3afe9d",
+    "bytes": 2355373
+  },
+  "patches": [
+    {
+      "id": "main_junction",
+      "branch": "saral.9",
+      "station": "mouth",
+      "half_extent_km": 8,
+      "pixels": 201,
+      "native_centre_yx": [
+        2170.1304079438205,
+        2960.882232187598
+      ],
+      "spacing_m": 80.00000000000007,
+      "dry_cells": 29155,
+      "mapped_feature_dry_cells": 0,
+      "dry_target_minus_regional_min_max_m": [
+        24.75693527492774,
+        148.85797080625866
+      ],
+      "maximum_dry_shore_probe_error_m": 6.5465428633615375e-09,
+      "dry_shore_probes": 50,
+      "maximum_dry_bank_contributors": 2,
+      "reference_water_at_centre_m": 749.1463969896001,
+      "scope": "Local source-datum fitting candidate. Detailed inherited feature relief is not rendered or overwritten."
+    },
+    {
+      "id": "small_junction",
+      "branch": "saral.0.0",
+      "station": "mouth",
+      "half_extent_km": 2,
+      "pixels": 201,
+      "native_centre_yx": [
+        2241.0557217428113,
+        2456.4997115528813
+      ],
+      "spacing_m": 20.000000000000018,
+      "dry_cells": 35893,
+      "mapped_feature_dry_cells": 0,
+      "dry_target_minus_regional_min_max_m": [
+        -80.6217545514935,
+        51.060509831931995
+      ],
+      "maximum_dry_shore_probe_error_m": 9.95217305899132e-07,
+      "dry_shore_probes": 77,
+      "maximum_dry_bank_contributors": 2,
+      "reference_water_at_centre_m": 1038.470405353464,
+      "scope": "Local source-datum fitting candidate. Detailed inherited feature relief is not rendered or overwritten."
+    },
+    {
+      "id": "moved_head",
+      "branch": "saral.11.1.1",
+      "station": "head",
+      "half_extent_km": 6,
+      "pixels": 241,
+      "native_centre_yx": [
+        2122.8377130738572,
+        3078.928151207446
+      ],
+      "spacing_m": 49.99999999999982,
+      "dry_cells": 41405,
+      "mapped_feature_dry_cells": 0,
+      "dry_target_minus_regional_min_max_m": [
+        -34.76353699837409,
+        45.47564270612554
+      ],
+      "maximum_dry_shore_probe_error_m": 4.5918113755760714e-10,
+      "dry_shore_probes": 62,
+      "maximum_dry_bank_contributors": 2,
+      "reference_water_at_centre_m": 720.049301908454,
+      "scope": "Local source-datum fitting candidate. Detailed inherited feature relief is not rendered or overwritten."
+    }
+  ],
+  "checks": {
+    "main_junction_finite_surface": true,
+    "main_junction_accepted_wet_fields_exact": true,
+    "main_junction_dry_shore_limit": true,
+    "main_junction_source_ownership_available": true,
+    "small_junction_finite_surface": true,
+    "small_junction_accepted_wet_fields_exact": true,
+    "small_junction_dry_shore_limit": true,
+    "small_junction_source_ownership_available": true,
+    "moved_head_finite_surface": true,
+    "moved_head_accepted_wet_fields_exact": true,
+    "moved_head_dry_shore_limit": true,
+    "moved_head_source_ownership_available": true
+  },
+  "passed": true,
+  "approved": false,
+  "terrain_adopted": false,
+  "hydrology_computed": false,
+  "scope": "Local candidate dry-bank union, outer-source joins and moved-head divide. Original wet geometry exact; existing feature relief and whole-area plain means remain protected integration work. Proposed 4/2/1 km branch outer joins need visual review; 15 km main outer transition inherits the existing source-join scale."
+}

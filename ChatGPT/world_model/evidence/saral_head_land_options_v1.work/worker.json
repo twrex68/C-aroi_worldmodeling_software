@@ -1,0 +1,48 @@
+{
+  "passed": true,
+  "checks": {
+    "gentle_accepted_water_and_bed_exact": true,
+    "gentle_finite_surface": true,
+    "gentle_bank_controls_after_8km_exact": true,
+    "wide_accepted_water_and_bed_exact": true,
+    "wide_finite_surface": true,
+    "wide_bank_controls_after_8km_exact": true
+  },
+  "alternatives": [
+    {
+      "id": "gentle",
+      "head_rims_above_water_m": {
+        "left_rim_above_water_m": 6.0,
+        "right_rim_above_water_m": 6.0
+      },
+      "outer_join_at_head_km": 1.0,
+      "head_water_m": 720.049301908454,
+      "dry_min_max_m": [
+        687.2680730278655,
+        758.0855945624531
+      ],
+      "mainward_section_highest_land_m": 726.0444664840245,
+      "bank_adjustment_taper_km": 8.0
+    },
+    {
+      "id": "wide",
+      "head_rims_above_water_m": {
+        "left_rim_above_water_m": 40.221522916721014,
+        "right_rim_above_water_m": 46.95923935895752
+      },
+      "outer_join_at_head_km": 4.0,
+      "head_water_m": 720.049301908454,
+      "dry_min_max_m": [
+        687.2680730278655,
+        767.589067074424
+      ],
+      "mainward_section_highest_land_m": 760.1674816806097,
+      "bank_adjustment_taper_km": 8.0
+    }
+  ],
+  "control": {
+    "path": "ChatGPT/world_model/evidence/saral_head_land_options_v1.work/SARAL_HEAD_LAND_OPTIONS_v1.json",
+    "sha256": "94f447f1c2eecaec9924001771085e122f682fedeb9af90dd836f63369dfaa68",
+    "bytes": 3863
+  }
+}

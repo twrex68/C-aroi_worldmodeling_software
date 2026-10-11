@@ -1,0 +1,95 @@
+{
+  "inputs": {
+    "study": {
+      "path": "ChatGPT/world_model/evidence/saral_bank_join_study_v1.work/SARAL_BANK_JOIN_STUDY_v1.json",
+      "sha256": "3ba562108b9984841b88148599c32cf8b2d8be18791f62cefe7241c7bd08d808"
+    },
+    "selection": {
+      "path": "ChatGPT/world_model/profiles/saral_headwater_approval_v1.json",
+      "sha256": "1e3ab37c613054d35c0a8f493d98a430cbaa7687ddad4126023a4bc750a2b90e"
+    }
+  },
+  "upstream_inputs": {
+    "main": {
+      "path": "ChatGPT/world_model/evidence/saral_width_revision_design_v3.work/SARAL_WIDTH_REVISION_v3.json",
+      "sha256": "d3b8e1f30e98c69aa6ab6cf3c59b83c35e3a1e54aff22fe3d57169750f8e32a0"
+    },
+    "tributaries": {
+      "path": "ChatGPT/world_model/evidence/saral_headwater_adoption_v1.work/SARAL_TRIBUTARIES_v2.json",
+      "sha256": "0c3dfa696c785f1154e2e61df89ad0d7fd402da62f69b39ea1e2bbf033679342"
+    },
+    "regional_support": {
+      "path": "ChatGPT/world_model/evidence/carrand_fresh_carry_v1.work/CARRAND_FRESH_REGIONAL_SUPPORT_v1.npz",
+      "sha256": "dd0f9703da9b7178b27cc4f4a37b0c63437b1e30cc9b8f03d590c0352e6f5d52"
+    },
+    "scaffold": {
+      "path": "ChatGPT/world_model/evidence/carrand_land_scaffold_v3.work/CARRAND_MIDDLE_LAND_SCAFFOLD_v3.json",
+      "sha256": "f928879b584ab1a4386c2f7297f39cc081325f72763022121c9a5395f3d81f81"
+    },
+    "ownership": {
+      "path": "ChatGPT/world_model/evidence/carrand_area_ownership_v3.work/CARRAND_AREA_OWNERSHIP_v3.json",
+      "sha256": "097fef0f167cb797a11cbca67aed0d4e57bf65b87dbf1ea5b7c3fe3fe91aca46"
+    },
+    "network_verified": {
+      "path": "ChatGPT/world_model/evidence/saral_network_composition_v2.json",
+      "sha256": "2e014e91888ebe3627bf0001d617757236530a7c98a35424e76327cdbf8905f8"
+    }
+  },
+  "parameters": {
+    "branch": "saral.11.1.1",
+    "head_taper_km": 8.0,
+    "gentle_minimum_rim_above_terrace_m": 2.0,
+    "wide_head_outer_join_km": 4.0,
+    "half_extent_km": 6.0,
+    "pixels": 301
+  },
+  "payload": {
+    "path": "ChatGPT/world_model/evidence/saral_head_land_options_v1.work/SARAL_HEAD_LAND_OPTIONS_v1.npz",
+    "sha256": "b09446b285110fff8e3347ab2be16d7fceecc94553a0fedce787687c61156778",
+    "bytes": 2088496
+  },
+  "alternatives": [
+    {
+      "id": "gentle",
+      "head_rims_above_water_m": {
+        "left_rim_above_water_m": 6.0,
+        "right_rim_above_water_m": 6.0
+      },
+      "outer_join_at_head_km": 1.0,
+      "head_water_m": 720.049301908454,
+      "dry_min_max_m": [
+        687.2680730278655,
+        758.0855945624531
+      ],
+      "mainward_section_highest_land_m": 726.0444664840245,
+      "bank_adjustment_taper_km": 8.0
+    },
+    {
+      "id": "wide",
+      "head_rims_above_water_m": {
+        "left_rim_above_water_m": 40.221522916721014,
+        "right_rim_above_water_m": 46.95923935895752
+      },
+      "outer_join_at_head_km": 4.0,
+      "head_water_m": 720.049301908454,
+      "dry_min_max_m": [
+        687.2680730278655,
+        767.589067074424
+      ],
+      "mainward_section_highest_land_m": 760.1674816806097,
+      "bank_adjustment_taper_km": 8.0
+    }
+  ],
+  "checks": {
+    "gentle_accepted_water_and_bed_exact": true,
+    "gentle_finite_surface": true,
+    "gentle_bank_controls_after_8km_exact": true,
+    "wide_accepted_water_and_bed_exact": true,
+    "wide_finite_surface": true,
+    "wide_bank_controls_after_8km_exact": true
+  },
+  "passed": true,
+  "selected": null,
+  "approved": false,
+  "scope": "Only dry-bank treatment within the first 8 km of the selected moved head. Gentle retains the 4 m terrace and eases rims to local source support with a 6 m minimum, tapering back to original rims. Wide retains original rims and broadens the outer join from 1 to 4 km at the head, tapering back over 8 km. Wet controls and all other branch bank inputs are exact. Representative plain-source fitting; final land means and hydraulics remain unproven."
+}
