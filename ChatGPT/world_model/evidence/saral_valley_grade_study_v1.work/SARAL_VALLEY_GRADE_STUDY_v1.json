@@ -1,0 +1,95 @@
+{
+  "inputs": {
+    "manifest": {
+      "path": "ChatGPT/world_model/profiles/carrand_saral_terrain_v11.json",
+      "sha256": "242c6805e7c95eb2b348b2cfdd5c415611087127de3dd46d978ede9015d0d4eb"
+    },
+    "grade": {
+      "path": "ChatGPT/world_model/evidence/saral_valley_grade_v3.work/SARAL_VALLEY_GRADE_v3.json",
+      "sha256": "12a4560f3895126901212f247b252eac640160805eb043d164667c7ba0480c70"
+    },
+    "cut_study": {
+      "path": "ChatGPT/world_model/evidence/saral_feature_fit_study_v2.work/SARAL_FEATURE_FIT_STUDY_v2.json",
+      "sha256": "16e85399653886e88f536eeaa744bb59d6906a390ade39fbb32d72a278daa9ad"
+    }
+  },
+  "payload": {
+    "path": "ChatGPT/world_model/evidence/saral_valley_grade_study_v1.work/SARAL_VALLEY_GRADE_STUDY_v1.npz",
+    "sha256": "d23c502f069718ca56c9aa04dd7582a0a5dca0e784b50b7cb35e05093cb9caa3",
+    "bytes": 2996570
+  },
+  "checks": {
+    "0_accepted_cuts_replayed": true,
+    "0_accepted_water_exact": true,
+    "0_wet_and_inner_banks_exact": true,
+    "0_finite_grade": true,
+    "0_only_lowering": true,
+    "1_accepted_cuts_replayed": true,
+    "1_accepted_water_exact": true,
+    "1_wet_and_inner_banks_exact": true,
+    "1_finite_grade": true,
+    "1_only_lowering": true,
+    "2_accepted_cuts_replayed": true,
+    "2_accepted_water_exact": true,
+    "2_wet_and_inner_banks_exact": true,
+    "2_finite_grade": true,
+    "2_only_lowering": true
+  },
+  "passed": true,
+  "patches": [
+    {
+      "id": "0",
+      "family": "saral.2",
+      "half_extent_km": 40,
+      "spacing_km": 0.3333333333333357,
+      "native_centre_yx": [
+        2193,
+        2610
+      ],
+      "changed_points": 4880,
+      "additional_lowering_max_m": 133.44666224447562,
+      "additional_lowering_mean_m": 51.66953382102357,
+      "dry_height_min_max_m": [
+        1020.1907173996743,
+        2540.1435147658603
+      ]
+    },
+    {
+      "id": "1",
+      "family": "saral.4",
+      "half_extent_km": 40,
+      "spacing_km": 0.3333333333333357,
+      "native_centre_yx": [
+        2214,
+        2667
+      ],
+      "changed_points": 9658,
+      "additional_lowering_max_m": 57.03023520470369,
+      "additional_lowering_mean_m": 25.459256348657927,
+      "dry_height_min_max_m": [
+        918.0978476490137,
+        1178.4668635576284
+      ]
+    },
+    {
+      "id": "2",
+      "family": "saral.6",
+      "half_extent_km": 40,
+      "spacing_km": 0.3333333333333357,
+      "native_centre_yx": [
+        2175,
+        2769
+      ],
+      "changed_points": 12375,
+      "additional_lowering_max_m": 156.0428292819557,
+      "additional_lowering_mean_m": 49.34582259628117,
+      "dry_height_min_max_m": [
+        903.2432134045328,
+        2019.9701127105616
+      ]
+    }
+  ],
+  "approved": false,
+  "terrain_adopted": false,
+  "scope": "Expanded 80 km views comparing accepted canyon cuts and newly requested surrounding mountain/hill grading. Both use inherited source relief; final fine terrain and hydrology remain separate. Fixed water and inner bank shapes are retained analytically."
+}

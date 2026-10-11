@@ -1,0 +1,68 @@
+{
+  "passed": true,
+  "checks": {
+    "wet_height_exact": true,
+    "bank_core_height_exact": true,
+    "protected_height_exact": true,
+    "mean_held_height_exact": true,
+    "nonfeatures_exact": true,
+    "outer_edges_exact": true,
+    "finite_and_no_raising": true,
+    "stored_lowering_exact": true,
+    "no_new_plain_floor_violation": true,
+    "every_changed_node_has_downhill_bank_path": true,
+    "all_changes_inside_20km_paths": true,
+    "additional_neighbour_grade_bounded": true,
+    "all_637_feature_targets_exact": true,
+    "other_native_targets_exact": true,
+    "source_protection_exact": true,
+    "native_feature_and_mean_gates_resolved": true,
+    "reader_bank_shape_and_influence_exact": true,
+    "native_cut_difference_explained_by_float32_carry": true,
+    "native_cut_agreement_within_source_ulp": true
+  },
+  "measurements": {
+    "changed_points": 11914,
+    "minimum_parent_drop_m_per_km": 0.25,
+    "maximum_additional_neighbour_grade_m_per_km": 60.00000000000023,
+    "first_candidate_additional_neighbour_grade_m_per_km": 440.77521168331987,
+    "maximum_additional_lowering_m": 161.9467093019814,
+    "mean_additional_lowering_m": 42.36736280873319,
+    "protected_feature_points": 633,
+    "native_reader_maximum_cut_difference_m": 3.0517578125e-05,
+    "source_float32_ulp_bound_m": 0.0001220703125,
+    "unexplained_carry_difference_m": 2.5173709078114663e-13,
+    "precision_note": "The accepted review computes max(new32-old32,0) before promotion, while native diagnostics subtract the float64-promoted new datum. The difference is measured and explained, not called bit-exact. The accepted visual replay is separately tested at 1e-8 m."
+  },
+  "inputs": {
+    "manifest": {
+      "path": "ChatGPT/world_model/profiles/carrand_saral_terrain_v11.json",
+      "sha256": "242c6805e7c95eb2b348b2cfdd5c415611087127de3dd46d978ede9015d0d4eb"
+    },
+    "context": {
+      "path": "ChatGPT/world_model/evidence/saral_valley_context_v1.work/SARAL_VALLEY_CONTEXT_v1.json",
+      "sha256": "1b6e182a65b3dabe7ba08c8d76c7316dc133ceabf668b20a282b63953f157e49"
+    },
+    "grade": {
+      "path": "ChatGPT/world_model/evidence/saral_valley_grade_v3.work/SARAL_VALLEY_GRADE_v3.json",
+      "sha256": "12a4560f3895126901212f247b252eac640160805eb043d164667c7ba0480c70"
+    },
+    "first_grade": {
+      "path": "ChatGPT/world_model/evidence/saral_valley_grade_v1.work/SARAL_VALLEY_GRADE_v1.json",
+      "sha256": "1d606d7bc6942b55852b4327061ff63b662d60536e1de4714b7df0993a7ad04e"
+    },
+    "native_bank": {
+      "path": "ChatGPT/world_model/evidence/saral_feature_cut_adoption_v2.work/SARAL_NATIVE_BANK_SOURCE_v4.json",
+      "sha256": "4b59a0ad09041a29d6d90f21ff83b88f8e088a7fb31dab90f767e65909181e66"
+    },
+    "prior_bank": {
+      "path": "ChatGPT/world_model/evidence/saral_native_bank_source_v2.work/SARAL_NATIVE_BANK_SOURCE_v2.json",
+      "sha256": "f0b19c18f7031d6d83734425d1f8a3056660e4e0cea6239d5839f0286fc4d02b"
+    },
+    "diagnostics": {
+      "path": "ChatGPT/world_model/evidence/saral_bank_fit_diagnostics_v1.work/SARAL_BANK_FIT_DIAGNOSTICS_v1.json",
+      "sha256": "6a93604bef582d418027d13b11ab23e8acf21e6329017a6c4ba8c5bc824b9f67"
+    }
+  },
+  "scope": "Independent complete 500 m grading-field downhill-path and preservation proof, plus all 637 adopted native cut controls through actual combined reader v9. Fine continuous routing, regenerated mountain detail and production-stage propagation are not certified by this receipt."
+}

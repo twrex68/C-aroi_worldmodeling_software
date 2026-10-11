@@ -1,0 +1,70 @@
+{
+  "inputs": {
+    "direction": {
+      "path": "ChatGPT/world_model/profiles/saral_feature_fit_approval_v1.json",
+      "sha256": "244e0ccb9b1848cb0502e8b45c6131cfc04673f35e87e2b969eb8d2d09b800ca"
+    },
+    "context": {
+      "path": "ChatGPT/world_model/evidence/saral_valley_context_v1.work/SARAL_VALLEY_CONTEXT_v1.json",
+      "sha256": "1b6e182a65b3dabe7ba08c8d76c7316dc133ceabf668b20a282b63953f157e49"
+    }
+  },
+  "parameters": {
+    "step_km": 0.5,
+    "reach_km": 20.0,
+    "hillside_fraction": 0.35,
+    "ravine_fraction": 0.5,
+    "ravine_area_km2": 2.0,
+    "shoulder_sigma_km": 2.0,
+    "ravine_sigma_km": 0.5,
+    "divide_taper_km": 3.0,
+    "edge_taper_km": 5.0,
+    "protection_taper_km": 1.5,
+    "shoulder_mix": 0.65,
+    "minimum_grade_m_per_km": 0.25,
+    "additional_grade_limit_m_per_km": 60.0,
+    "maximum_limiter_passes": 64,
+    "limiter_tolerance_m": 0.0001
+  },
+  "payload": {
+    "path": "ChatGPT/world_model/evidence/saral_valley_grade_v2.work/SARAL_VALLEY_GRADE_v2.npz",
+    "sha256": "f424dc9e6ab3ee6a97f43c2f3b25da306a25c2bbc8dea5cc04ce1a22d45cc526",
+    "bytes": 3322664
+  },
+  "checks": {
+    "wet_exact": true,
+    "inner_banks_exact": true,
+    "protected_exact": true,
+    "held_means_exact": true,
+    "nonfeature_exact": true,
+    "finite": true,
+    "only_lowering": true,
+    "every_graded_point_reaches_fixed_bank": true,
+    "outer_boundary_exact": true,
+    "limiter_converged": true,
+    "additional_grade_bounded": true,
+    "fixed_water_and_banks_exact": true,
+    "nonempty_surrounding_grade": true
+  },
+  "passed": true,
+  "measurements": {
+    "graded_points": 12614,
+    "maximum_additional_lowering_m": 161.9467093019814,
+    "mean_additional_lowering_m": 43.14545946701804,
+    "blocked_requested_points": 1299,
+    "monotonic_limited_points": 1225,
+    "maximum_graded_path_km": 19.97056274847714,
+    "original_spill_fill_max_m": 50.58955200001492,
+    "routing_cells": 182381,
+    "initial_maximum_additional_lowering_m": 290.7348072850539,
+    "limiter_passes": 3,
+    "limiter_last_maximum_change_m": 2.2737367544323206e-13,
+    "maximum_additional_difference_grade_m_per_km": 60.00000000000023,
+    "final_blocked_requested_points": 0
+  },
+  "approved": false,
+  "terrain_adopted": false,
+  "hydrology_computed": false,
+  "method": "One common low-spill routing forest rooted in fixed river/inner-bank cells and context edges. Dry contributing plan area varies the additional lowering into ravines and shoulders. Grading fades over a maximum 20 km path; watershed/context/protected boundaries taper to zero. Every graded cell is limited to a strictly downhill parent chain ending on fixed banks. An additional-field difference-grade limiter prevents sharp joins at stopped grading. Accepted inner banks and water are exact.",
+  "scope": "Broader mountain/hill source-shape candidate requested after cut approval. Inherited reference relief on a 500 m regional lattice; analytic wet/inner-bank geometry remains separate. Plan area and routing paths are terrain-shape controls, not discharge or proven whole-system catchments. Fresh full terrain generation, fine continuity and hydrology remain pending."
+}
