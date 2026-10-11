@@ -1,0 +1,141 @@
+{
+  "passed": true,
+  "checks": {
+    "carrand_2x2_finite_positive_convex_depth": true,
+    "carrand_4x4_finite_positive_convex_depth": true,
+    "carrand_native_area_matches_control": true,
+    "carrand_native_volume_matches_control": true,
+    "carrand_representation_change_below_screen": true,
+    "carrand_quadrature_convergence_below_screen": true,
+    "wuran_2x2_finite_positive_convex_depth": true,
+    "wuran_4x4_finite_positive_convex_depth": true,
+    "wuran_native_area_matches_control": true,
+    "wuran_native_volume_matches_control": true,
+    "wuran_representation_change_below_screen": true,
+    "wuran_quadrature_convergence_below_screen": true,
+    "osul_2x2_finite_positive_convex_depth": true,
+    "osul_4x4_finite_positive_convex_depth": true,
+    "osul_native_area_matches_control": true,
+    "osul_native_volume_matches_control": true,
+    "osul_representation_change_below_screen": true,
+    "osul_quadrature_convergence_below_screen": true,
+    "saral_2x2_finite_positive_convex_depth": true,
+    "saral_4x4_finite_positive_convex_depth": true,
+    "saral_native_area_matches_control": true,
+    "saral_native_volume_matches_control": true,
+    "saral_representation_change_below_screen": true,
+    "saral_quadrature_convergence_below_screen": true
+  },
+  "check_count": 24,
+  "lakes": [
+    {
+      "lake": "carrand",
+      "cells": 991658,
+      "area_km2": 3260370.742419323,
+      "native_volume_km3": 2282259.5196935176,
+      "native_mean_depth_m": 699.9999999999974,
+      "estimates": [
+        {
+          "subdivision": 2,
+          "volume_km3": 2282267.9680720433,
+          "mean_depth_m": 700.0025912324655,
+          "relative_volume_change": 3.7017606686591313e-06,
+          "minimum_depth_m": 6.1151882610463595,
+          "maximum_depth_m": 1499.081042802713
+        },
+        {
+          "subdivision": 4,
+          "volume_km3": 2282265.7711572004,
+          "mean_depth_m": 700.0019174088372,
+          "relative_volume_change": 2.7391554855671777e-06,
+          "minimum_depth_m": 6.058887921243539,
+          "maximum_depth_m": 1499.5409113369392
+        }
+      ]
+    },
+    {
+      "lake": "wuran",
+      "cells": 141028,
+      "area_km2": 334624.89857411664,
+      "native_volume_km3": 167312.44928705823,
+      "native_mean_depth_m": 499.9999999999997,
+      "estimates": [
+        {
+          "subdivision": 2,
+          "volume_km3": 167313.69783197675,
+          "mean_depth_m": 500.0037311775775,
+          "relative_volume_change": 7.462355155512761e-06,
+          "minimum_depth_m": 9.541527075126027,
+          "maximum_depth_m": 1098.7321535279582
+        },
+        {
+          "subdivision": 4,
+          "volume_km3": 167313.3731639497,
+          "mean_depth_m": 500.00276093289926,
+          "relative_volume_change": 5.521865799002964e-06,
+          "minimum_depth_m": 9.541527075126027,
+          "maximum_depth_m": 1099.3743142839687
+        }
+      ]
+    },
+    {
+      "lake": "osul",
+      "cells": 110529,
+      "area_km2": 238312.44221537712,
+      "native_volume_km3": 119156.22110768897,
+      "native_mean_depth_m": 500.0000000000017,
+      "estimates": [
+        {
+          "subdivision": 2,
+          "volume_km3": 119156.81253178607,
+          "mean_depth_m": 500.00248171724485,
+          "relative_volume_change": 4.963434486301747e-06,
+          "minimum_depth_m": 5.943559803371546,
+          "maximum_depth_m": 1295.7152473227875
+        },
+        {
+          "subdivision": 4,
+          "volume_km3": 119156.65874059328,
+          "mean_depth_m": 500.00183638294607,
+          "relative_volume_change": 3.6727658887380674e-06,
+          "minimum_depth_m": 5.943559803371546,
+          "maximum_depth_m": 1297.6786214220197
+        }
+      ]
+    },
+    {
+      "lake": "saral",
+      "cells": 52913,
+      "area_km2": 165518.66796532116,
+      "native_volume_km3": 49655.60038959683,
+      "native_mean_depth_m": 300.00000000000296,
+      "estimates": [
+        {
+          "subdivision": 2,
+          "volume_km3": 49655.80254665959,
+          "mean_depth_m": 300.0012213550636,
+          "relative_volume_change": 4.071183535567583e-06,
+          "minimum_depth_m": 8.906657762720187,
+          "maximum_depth_m": 799.639894521427
+        },
+        {
+          "subdivision": 4,
+          "volume_km3": 49655.74997799714,
+          "mean_depth_m": 300.00090375546534,
+          "relative_volume_change": 3.012518208121342e-06,
+          "minimum_depth_m": 8.906657762720187,
+          "maximum_depth_m": 799.8185692101738
+        }
+      ]
+    }
+  ],
+  "screening": {
+    "control": {
+      "path": "ChatGPT/world_model/evidence/carrand_water_terrain_integration_v1.work/CARRAND_WATER_TERRAIN_v1.json",
+      "sha256": "08ca26d2355f9466eb0f8aae4d20323849c5499442fd125781b76ac0404612af"
+    },
+    "relative_volume_screen": 0.001,
+    "relative_convergence_screen": 0.0001
+  },
+  "scope": "Same native wet-cell footprint, spherical midpoint quadrature at 2x2 and 4x4. Native source values and physical targets remain approved; subcell volume is a measured representation change, not exact conservation or hydraulic validation. Screening bounds are implementation checks, not author rulings."
+}

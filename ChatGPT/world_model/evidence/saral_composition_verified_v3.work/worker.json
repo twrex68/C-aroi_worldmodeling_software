@@ -1,0 +1,91 @@
+{
+  "passed": true,
+  "checks": {
+    "carrand_all_approved_cells_preserved": true,
+    "wuran_all_approved_cells_preserved": true,
+    "osul_all_approved_cells_preserved": true,
+    "saral_all_approved_cells_preserved": true,
+    "main_centreline_all_wet": true,
+    "main_only_expected_receivers": true,
+    "centre_profile_preserved_outside_local_joins": true,
+    "composed_centre_water_descends": true,
+    "composed_centre_bed_descends": true,
+    "dry_banks_have_water_clearance": true,
+    "saral_actual_mouth_connected": true,
+    "saral_positive_submerged_depth": true,
+    "carrand_actual_mouth_connected": true,
+    "carrand_positive_submerged_depth": true,
+    "v1_edge_failure_fixed_-1": true,
+    "v1_edge_failure_fixed_1": true,
+    "saral_one_sided_face_water_continuity": true,
+    "saral_one_sided_face_bed_continuity": true,
+    "carrand_one_sided_face_water_continuity": true,
+    "carrand_one_sided_face_bed_continuity": true
+  },
+  "check_count": 20,
+  "lake_cell_counts": {
+    "carrand": 991658,
+    "wuran": 141028,
+    "osul": 110529,
+    "saral": 52913
+  },
+  "mouths": [
+    {
+      "lake": "saral",
+      "spacing_m": 50,
+      "shape": [
+        241,
+        241
+      ],
+      "connected_shared_components": 1,
+      "contacts_4_neighbor": 67,
+      "maximum_sampled_water_jump_m": 0.00015131158579606563,
+      "maximum_sampled_bed_jump_m": 0.39429006632371966
+    },
+    {
+      "lake": "carrand",
+      "spacing_m": 50,
+      "shape": [
+        241,
+        241
+      ],
+      "connected_shared_components": 1,
+      "contacts_4_neighbor": 102,
+      "maximum_sampled_water_jump_m": 7.145055951696122e-05,
+      "maximum_sampled_bed_jump_m": 0.7303080907381627
+    }
+  ],
+  "centre_refinement": {
+    "water_m": 0.26470919961639083,
+    "bed_m": 0.3133222556095916
+  },
+  "face_continuity": [
+    {
+      "lake": "saral",
+      "face_samples": 16,
+      "offset_native_cells": 1e-06,
+      "water_error_m": 4.547473508864641e-13,
+      "bed_error_m": 9.360255717183463e-07
+    },
+    {
+      "lake": "carrand",
+      "face_samples": 23,
+      "offset_native_cells": 1e-06,
+      "water_error_m": 3.410605131648481e-13,
+      "bed_error_m": 3.5913672036258504e-10
+    }
+  ],
+  "bank_controls_above_coarse_support": 914,
+  "maximum_sampled_bank_raise_m": 35.011236536128536,
+  "exact_edge_issue": {
+    "v1_zero_depth_wet_points": 4,
+    "maximum_distance_error_km": 1.1102230246251565e-15,
+    "fixed_in_v2": true
+  },
+  "mouth_diagnostic": {
+    "path": "ChatGPT/world_model/evidence/saral_composition_verified_v3.work/SARAL_MOUTH_COMPOSITION_v3.npz",
+    "sha256": "c1e3722f1f0fc4f0f7ec316ef4fbe8cc9b95ed86370c3cfe6a64dd5688f3b865",
+    "bytes": 820243
+  },
+  "scope": "Approved lake priority, continuous main-centre fidelity, source bank minima and sampled open mouth topology. Reported water/bed boundary jumps are unresolved integration diagnostics, not silently accepted continuity."
+}
