@@ -1,0 +1,142 @@
+{
+  "inputs": {
+    "approval": {
+      "path": "ChatGPT/world_model/profiles/saral_confluence_approval_v1.json",
+      "sha256": "16724afed92bf6f87d7df899616134158ec8f04cda94c18ab4e1db6dc176705b"
+    },
+    "main": {
+      "path": "ChatGPT/world_model/evidence/saral_width_revision_design_v3.work/SARAL_WIDTH_REVISION_v3.json",
+      "sha256": "d3b8e1f30e98c69aa6ab6cf3c59b83c35e3a1e54aff22fe3d57169750f8e32a0"
+    },
+    "tributaries": {
+      "path": "ChatGPT/world_model/evidence/saral_tributary_reties_v1.work/SARAL_TRIBUTARY_RETIES_v1.json",
+      "sha256": "1d461fb9bd0176adef883694547f9aa5867fccf0fcd52131f9966f4c880a6215"
+    },
+    "geometry_audit": {
+      "path": "ChatGPT/world_model/evidence/saral_network_geometry_v1.work/SARAL_NETWORK_GEOMETRY_v1.json",
+      "sha256": "88c802f4a31b6d640eded5983b11fe4b9268b8cdeaab5de2b4d42b2d3df7b3e4"
+    },
+    "ownership": {
+      "path": "ChatGPT/world_model/evidence/carrand_area_ownership_v3.work/CARRAND_AREA_OWNERSHIP_v3.json",
+      "sha256": "097fef0f167cb797a11cbca67aed0d4e57bf65b87dbf1ea5b7c3fe3fe91aca46"
+    },
+    "composed": {
+      "path": "ChatGPT/world_model/profiles/carrand_saral_terrain_v6.json",
+      "sha256": "77b13ac3a80dbf8deb35e4fcd2184a4a958cd65e01b21344a6a84712ded727e2"
+    }
+  },
+  "branch": "saral.11.1.1",
+  "parent": "saral.11.1",
+  "payload": {
+    "path": "ChatGPT/world_model/evidence/saral_headwater_conflict_v1.work/SARAL_HEADWATER_OPTIONS_v1.npz",
+    "sha256": "e6ab723e640c76695f41e537af2ba3f9315f4bde928028fc5095c487227f32ca",
+    "bytes": 29916
+  },
+  "original": {
+    "length_km": 30.526948788511877,
+    "head_water_m": 720.049301908454,
+    "main_water_at_head_m": 688.2685830743775,
+    "head_water_level_difference_m": 31.780718834076538,
+    "head_depth_m": 1.5935904937686072,
+    "maximum_overlap_depth_into_main_footprint_km": 0.6337776378965252,
+    "last_sampled_overlap_distance_from_head_km": 1.2490568244071962,
+    "head_native_yx": [
+      2122.628064372904,
+      3081.2538226809074
+    ],
+    "main_chainage_at_head_km": 1414.8080856205522
+  },
+  "alternatives": [
+    {
+      "id": "A",
+      "name": "Shorten the headwater",
+      "removed_head_length_km": 4.446642294889619,
+      "length_km": 26.08030649362226,
+      "minimum_sampled_edge_to_main_water_km": 2.022915528110069,
+      "sample_count": 1569,
+      "missing_ownership_samples": 0,
+      "generated_feature_sample_hits": 0,
+      "plain_sample_count": 1569,
+      "head_native_yx": [
+        2124.36425869549,
+        3079.7294607453373
+      ],
+      "head_water_m": 718.9728145327265,
+      "head_width_m": 26.67078081330849,
+      "head_depth_m": 1.9417808880699312
+    },
+    {
+      "id": "B",
+      "name": "Move the head landward",
+      "head_shift_km": 3,
+      "taper_length_original_km": 8.0,
+      "minimum_sampled_water_gap_km": 2.3662223621014378,
+      "proposed_length_km": 29.937652859960696,
+      "clearance_pass": true,
+      "length_km": 29.937652859960696,
+      "minimum_sampled_edge_to_main_water_km": 2.3663396042751943,
+      "sample_count": 1800,
+      "missing_ownership_samples": 0,
+      "generated_feature_sample_hits": 0,
+      "plain_sample_count": 1800,
+      "head_native_yx": [
+        2122.8377130738572,
+        3078.928151207446
+      ],
+      "head_water_m": 720.049301908454,
+      "head_width_m": 21.71317757483378,
+      "head_depth_m": 1.5935904937686072
+    }
+  ],
+  "shift_trials": [
+    {
+      "head_shift_km": 3,
+      "taper_length_original_km": 8.0,
+      "minimum_sampled_water_gap_km": 2.3662223621014378,
+      "proposed_length_km": 29.937652859960696,
+      "clearance_pass": true
+    },
+    {
+      "head_shift_km": 4,
+      "taper_length_original_km": 8.0,
+      "minimum_sampled_water_gap_km": 2.6832316882487834,
+      "proposed_length_km": 29.9886030796587,
+      "clearance_pass": true
+    },
+    {
+      "head_shift_km": 5,
+      "taper_length_original_km": 8.0,
+      "minimum_sampled_water_gap_km": 2.708693996218548,
+      "proposed_length_km": 30.18660529716921,
+      "clearance_pass": true
+    },
+    {
+      "head_shift_km": 6,
+      "taper_length_original_km": 8.0,
+      "minimum_sampled_water_gap_km": 2.7338838305113478,
+      "proposed_length_km": 30.536419874367816,
+      "clearance_pass": true
+    },
+    {
+      "head_shift_km": 8,
+      "taper_length_original_km": 8.0,
+      "minimum_sampled_water_gap_km": 2.7837613915409123,
+      "proposed_length_km": 31.58749753488438,
+      "clearance_pass": true
+    }
+  ],
+  "proposed_clearance_km": 2.0,
+  "checks": {
+    "actual_old_head_in_main_water": true,
+    "only_terminal_leaf_altered": true,
+    "both_alternatives_clear_main_water": true,
+    "both_have_ownership": true,
+    "both_no_mapped_feature_sample_hits": true,
+    "parent_mouth_exact": true,
+    "shift_retained_course_after_taper_exact": true
+  },
+  "approved": false,
+  "terrain_adopted": false,
+  "hydrology_computed": false,
+  "scope": "Two local planform alternatives for a terminal headwater swallowed by the widened main footprint. A trims the first segment span; B shifts only its head reach. Existing main and all other branches remain unchanged. Two-kilometre water separation is a proposed layout margin, not a solved drainage divide or final bank width. Source feature checks are nearest-native membership samples, not complete subcell clearance."
+}

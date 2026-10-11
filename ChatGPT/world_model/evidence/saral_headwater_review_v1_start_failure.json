@@ -1,0 +1,22 @@
+{
+  "schema": "prelaunch-render-failure-v1",
+  "source": {
+    "path": "ChatGPT/model_update_review_20261009/tools/render_saral_headwater_review_v1.py",
+    "sha256": "80827ba869206f17c532e5f027888eee46c6999ba7d26ddfcd04e86e6592a64e"
+  },
+  "profile": {
+    "path": "ChatGPT/world_model/profiles/saral_headwater_review_v1.json",
+    "sha256": "07da6f31e641db03cd6bf4f16c236fffe80f6605176cccfcfa028958436b09e9"
+  },
+  "stage": "Python source parsing before bounded supervisor entry",
+  "error": "SyntaxError: unterminated string literal (detected at line 43)",
+  "cause": "A generated single-quoted caption contained an unescaped apostrophe.",
+  "bounded_job_started": false,
+  "receipt_created": false,
+  "source_preserved": true,
+  "correction": {
+    "path": "ChatGPT/model_update_review_20261009/tools/render_saral_headwater_review_v2.py",
+    "sha256": "b1588b0d145a47dfb3d79dffa5dd3a99c1f67780dd7f65edbee5a266f1b8ef75"
+  },
+  "automatic_retry": false
+}

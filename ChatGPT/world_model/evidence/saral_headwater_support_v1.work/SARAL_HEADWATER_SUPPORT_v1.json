@@ -1,0 +1,48 @@
+{
+  "inputs": {
+    "options": {
+      "path": "ChatGPT/world_model/evidence/saral_headwater_conflict_v1.work/SARAL_HEADWATER_OPTIONS_v1.json",
+      "sha256": "42c7234d34e7300d3d2a2acd058890a6b44810f8899f2aa1a064dc11df46ed4a"
+    }
+  },
+  "regional_support": {
+    "path": "ChatGPT/world_model/evidence/carrand_fresh_carry_v1.work/CARRAND_FRESH_REGIONAL_SUPPORT_v1.npz",
+    "sha256": "dd0f9703da9b7178b27cc4f4a37b0c63437b1e30cc9b8f03d590c0352e6f5d52",
+    "bytes": 353238
+  },
+  "payload": {
+    "path": "ChatGPT/world_model/evidence/saral_headwater_support_v1.work/SARAL_HEADWATER_SUPPORT_v1.npz",
+    "sha256": "335298b8695b238ea7efd9c18d249df31a1272e6ea05f0a892fa65f73ae007c1",
+    "bytes": 470
+  },
+  "alternatives": [
+    {
+      "id": "A",
+      "vertices": 28,
+      "maximum_support_metadata_change_m": 0.0,
+      "head_actual_coarse_support_m": 722.031005859375,
+      "head_water_m": 718.9728145327265,
+      "minimum_support_above_reference_water_m": 3.0581913266485117,
+      "vertices_water_above_support": 0
+    },
+    {
+      "id": "B",
+      "vertices": 29,
+      "maximum_support_metadata_change_m": 0.0,
+      "head_actual_coarse_support_m": 722.031005859375,
+      "head_water_m": 720.049301908454,
+      "minimum_support_above_reference_water_m": 1.9817039509209735,
+      "vertices_water_above_support": 0
+    }
+  ],
+  "checks": {
+    "A_finite_support": true,
+    "A_no_reference_water_above_coarse_support": true,
+    "B_finite_support": true,
+    "B_no_reference_water_above_coarse_support": true
+  },
+  "integration_requirement": "Use these resampled regional_support_m arrays when adopting either geometry option. The geometry-study payload retained old/interpolated support metadata; do not treat that metadata as a measurement at shifted positions.",
+  "scope": "Coarse source-datum metadata only; does not validate final dry banks, a drainage divide, feature relief or finished terrain.",
+  "approved": false,
+  "terrain_adopted": false
+}
