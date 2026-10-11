@@ -1,0 +1,62 @@
+{
+  "schema": "carrand-saral-terrain-reader-v4",
+  "inputs": {
+    "water_terrain": {
+      "path": "ChatGPT/world_model/evidence/carrand_water_terrain_integration_v1.work/CARRAND_WATER_TERRAIN_v1.json",
+      "sha256": "08ca26d2355f9466eb0f8aae4d20323849c5499442fd125781b76ac0404612af"
+    },
+    "saral_approval": {
+      "path": "ChatGPT/world_model/profiles/saral_main_sections_approval_v1.json",
+      "sha256": "c90671c86dedf1f532d0a0b69d5c9e1827ed8b07d782e595fe47fb72a6daf20e"
+    },
+    "regional_support": {
+      "path": "ChatGPT/world_model/evidence/carrand_fresh_carry_v1.work/CARRAND_FRESH_REGIONAL_SUPPORT_v1.npz",
+      "sha256": "dd0f9703da9b7178b27cc4f4a37b0c63437b1e30cc9b8f03d590c0352e6f5d52",
+      "bytes": 353238
+    },
+    "scaffold": {
+      "path": "ChatGPT/world_model/evidence/carrand_land_scaffold_v3.work/CARRAND_MIDDLE_LAND_SCAFFOLD_v3.json",
+      "sha256": "f928879b584ab1a4386c2f7297f39cc081325f72763022121c9a5395f3d81f81"
+    },
+    "mouth_aprons": {
+      "path": "ChatGPT/world_model/evidence/saral_mouth_aprons_v1.work/SARAL_MOUTH_APRONS_v1.json",
+      "sha256": "8d1e0018fa6f09dc8cadf5b5df53d3a94bd20956855b38f66f608ec0ce5d771a"
+    },
+    "bank_approval": {
+      "path": "ChatGPT/world_model/profiles/saral_bank_variation_approval_v1.json",
+      "sha256": "d36c8e4467b97d5e97fba45852fc7003abac7af6d9c088f228500491a97326c1"
+    }
+  },
+  "land_join_km": 15,
+  "reader": {
+    "path": "ChatGPT/model_update_review_20261009/tools/carrand_saral_terrain_reader_v4.py",
+    "sha256": "a07e1e6807c006fb0cafdf43eda85c046bde48b6b38440f1a39ede6f894647b7"
+  },
+  "continuous_reader": {
+    "path": "ChatGPT/model_update_review_20261009/tools/saral_continuous_terrain_v2.py",
+    "sha256": "2f92092a3d626501104f1fd21e464de1a7c0a293ca18f7f8e4806476b0c22451"
+  },
+  "land_role": "Changed banks expose explicit bank_target_m and bank_override; do not max-combine with old enclosing rims. These are approved shape source controls requiring protected-feature, regional/plain-mean and global-continuity integration before production. Other banks retain legacy minimum constraints.",
+  "main_water_feature_id": 6,
+  "legacy_locator_code6_used": false,
+  "full_terrain_adopted": false,
+  "hydrology_computed": false,
+  "prior_reader": {
+    "path": "ChatGPT/model_update_review_20261009/tools/carrand_saral_terrain_reader_v1.py",
+    "sha256": "b45dc7076901dea7a69bccf0cd88b8b4c752a17e9e9b6820335ed2989244b1ed"
+  },
+  "interface_refinement": "Only new river-side fields within 2 km of accepted lake footprints; preserves all existing lake/island samples and main widths.",
+  "reconstruction": {
+    "path": "ChatGPT/model_update_review_20261009/tools/carrand_lake_reconstruction_v1.py",
+    "sha256": "1229fae47a1c556ce47318f7dc86e343336a363de88579372f202309d8ef9df8"
+  },
+  "lake_representation": "Same-lake normalized bilinear depth at subcells; accepted native centres and masks exact. Subcell geometric volume must be measured separately.",
+  "prior_combined_reader": {
+    "path": "ChatGPT/model_update_review_20261009/tools/carrand_saral_terrain_reader_v3.py",
+    "sha256": "d38f418a054bab174a293acb7ed2342f08f2504eae89b8367fc7d9e594245f9c"
+  },
+  "bank_consumer": {
+    "path": "ChatGPT/model_update_review_20261009/tools/saral_bank_preview_v1.py",
+    "sha256": "9e2af69046b7f5b96e1d53fcb518a5df01a127255c0ad605062d783a6177bef1"
+  }
+}
