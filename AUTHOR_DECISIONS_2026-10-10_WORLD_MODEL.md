@@ -146,3 +146,8 @@ Implementation interpretation, presented for review: ten islands are registered,
 ## Break-island design approved, 11 October 2026
 
 The author replied **"These are good proceed"** to the displayed ten-island coast and terrain review. [Approval v1](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/profiles/carrand_break_islands_approval_v1.json>) binds the exact reviewed plate (SHA256 `da5009ec3e513ab3de5020598072a58a17429692cd20b13ecff71acf3f176066`), BI01 detail and design v3. The ten outlines, natural coasts, varied interior terrain, two largest-island mountains, individual upstream-water mean-height reference and beach/cliff treatment are accepted for implementation. The review pause is resolved. Continue authorized integration and terrain completion, pausing only for a new substantive question or decision plate. No hydraulic result or finished-terrain adoption is implied.
+
+
+## Named-lake beds approved, 11 October 2026
+
+The author: **"accepted continue"**. Approval `ChatGPT/world_model/profiles/carrand_named_lake_beds_approval_v1.json` binds the displayed four-lake review v2 (plate SHA256 `41dbf6e92455c35e20a90f4b8f2683d4bc0074e1748b4074c587f1c33a36fbc8`) and all four v3 bed controls. Mean/maximum depths: Carrand 700/1,500 m; Wuran 500/1,100 m; Osul 500/1,300 m; Saral 300/800 m. This accepts the designed bed shapes and targets on the separate lake masks and selected individual surfaces. Prior northern middle beds, Falls beds/fronts and break islands remain approved. Full terrain-chain and hydraulic validation are not implied. Continue under the standing serial work and plate-review instruction.

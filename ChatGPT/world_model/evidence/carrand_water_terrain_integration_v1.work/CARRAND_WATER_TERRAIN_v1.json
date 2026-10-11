@@ -1,0 +1,52 @@
+{
+  "schema": "carrand-water-terrain-v1",
+  "inputs": {
+    "carrand": {
+      "path": "ChatGPT/world_model/evidence/carrand_named_lake_bed_carrand_v3.work/CARRAND_CARRAND_BED_v3.json",
+      "sha256": "aa2912b00db5126cb19d23db64c86c63f92ee290bcb6d619f97d47fe832d70b8"
+    },
+    "wuran": {
+      "path": "ChatGPT/world_model/evidence/carrand_named_lake_bed_wuran_v3.work/CARRAND_WURAN_BED_v3.json",
+      "sha256": "ecfc2ff02b2046df31beee7e39b2e2639af212160260ae312e97dab24e2e21e7"
+    },
+    "osul": {
+      "path": "ChatGPT/world_model/evidence/carrand_named_lake_bed_osul_v3.work/CARRAND_OSUL_BED_v3.json",
+      "sha256": "f544b2b95586f217a8cd582772683c561396408aeab64ab8d3822b76655cb62b"
+    },
+    "saral": {
+      "path": "ChatGPT/world_model/evidence/carrand_named_lake_bed_saral_v3.work/CARRAND_SARAL_BED_v3.json",
+      "sha256": "91bd912e65aad46941afcffaa0e6b88c2dd8eaa10a4691f89f63e4ea19b80f1f"
+    },
+    "approval": {
+      "path": "ChatGPT/world_model/profiles/carrand_named_lake_beds_approval_v1.json",
+      "sha256": "712c7a2422beedadde08c706d429486edc1be850340c5af66a918c3565297223"
+    },
+    "falls": {
+      "path": "ChatGPT/world_model/evidence/carrand_falls_terrain_integration_v1.work/CARRAND_FALLS_TERRAIN_v1.json",
+      "sha256": "85816f6732af5a6f1e6b886c705a7bce04b2c033c1714011209d68b81c2246f0"
+    }
+  },
+  "reader": {
+    "path": "ChatGPT/model_update_review_20261009/tools/carrand_water_terrain_reader_v1.py",
+    "sha256": "7dc25706311287b62d7b595fa7e5bafc981d5a95f9b6b4528f318538ee91d6be"
+  },
+  "feature_ids": {
+    "1": "Carrand",
+    "2": "Wuran",
+    "3": "Osul",
+    "4": "Saral",
+    "5": "northern/Falls water",
+    "101-110": "BI01-BI10"
+  },
+  "representation": "Separate water/depth/solid fields. Exact named-lake cell masks and fine Falls islands; unknown terrain remains unsupported.",
+  "native_cell_interpretation": "Nearest native cell; fine island footprints take precedence and must not overlap named lakes.",
+  "unresolved": [
+    "Saral physical course bed/width",
+    "estuary bed/tailwater",
+    "surrounding mainland",
+    "full production terrain chain"
+  ],
+  "approved_geometry": true,
+  "full_terrain_adopted": false,
+  "hydrology_computed": false
+}
