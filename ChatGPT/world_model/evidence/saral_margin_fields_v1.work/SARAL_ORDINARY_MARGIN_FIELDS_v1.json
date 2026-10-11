@@ -1,0 +1,56 @@
+{
+  "inputs": {
+    "context": {
+      "path": "ChatGPT/world_model/evidence/saral_margin_context_v1.work/SARAL_MARGIN_CONTEXT_v1.json",
+      "sha256": "6403079e978e30fe658cb9c0f932b39b0c2119e614de349b7ee8fe4fcfc13eb3"
+    },
+    "noise": {
+      "path": "ChatGPT/world_model/evidence/saral_margin_noise_v2.work/SARAL_MARGIN_NOISE_v2.json",
+      "sha256": "872c87607ce11045db4f5597364f8dec5e601aa6421c6c9fd30303e22af09746"
+    },
+    "source": {
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_uplift_field_v26_carrand.py",
+      "sha256": "e624a629748e19b0405eed1015714cfe85cc9ca85d3ba2eac7e6c9dad3125855"
+    },
+    "native_grade": {
+      "path": "ChatGPT/world_model/evidence/saral_valley_grade_adoption_v2.work/SARAL_NATIVE_VALLEY_SOURCE_v2.json",
+      "sha256": "c9e79ee2a8fb73a6d6c3a7bd46a80194857979f5dc4e95d2540955334f0cdbe8"
+    }
+  },
+  "payload": {
+    "path": "ChatGPT/world_model/evidence/saral_margin_fields_v1.work/SARAL_ORDINARY_MARGIN_FIELDS_v1.npz",
+    "sha256": "3cd1e82ec5e5f349af2233ef814155208b129941a93d02d96a25b46f405cae18",
+    "bytes": 162802
+  },
+  "passed": true,
+  "checks": {
+    "nonempty_exact_margin_domain": true,
+    "all_fields_finite": true,
+    "nonnegative_u": true,
+    "range_family_preserved": true,
+    "no_protected_or_enclosed_cells": true
+  },
+  "measurements": {
+    "ordinary_margin_cells": 16008,
+    "hinterland_cells": 0,
+    "foothill_cells": 16008,
+    "accepted_native_grade_controls": 1062,
+    "accepted_native_grade_controls_on_ordinary_margins": 1062,
+    "accepted_native_grade_class_counts": {
+      "11": 1062
+    },
+    "start_min_max_m": [
+      285.1334533691406,
+      1477.1131591796875
+    ],
+    "ceiling_min_max_m": [
+      2501.65966796875,
+      3229.495849609375
+    ]
+  },
+  "source_stage": "C26 prefix through ordinary-margin equations",
+  "fresh_stage_c_complete": false,
+  "runnable_uplift_field": false,
+  "terrain_adopted": false,
+  "scope": "Fresh source terms for every ordinary class-11 margin in the guarded Saral valley context. Range cells, upland precedence, final blending, approved geometry carry and downstream terrain evolution remain separate stages."
+}

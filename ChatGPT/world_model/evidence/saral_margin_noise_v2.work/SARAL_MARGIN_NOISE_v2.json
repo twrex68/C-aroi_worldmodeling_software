@@ -1,0 +1,55 @@
+{
+  "inputs": {
+    "context": {
+      "path": "ChatGPT/world_model/evidence/saral_margin_context_v1.work/SARAL_MARGIN_CONTEXT_v1.json",
+      "sha256": "6403079e978e30fe658cb9c0f932b39b0c2119e614de349b7ee8fe4fcfc13eb3"
+    },
+    "start": {
+      "path": "ChatGPT/world_model/evidence/carrand_gap_noise_v1.work/CARRAND_GAP_NOISE_v1.json",
+      "sha256": "aef4292b4c91e7176015dbfb47ef3bea707cd5f80ebfaced6f3f9dff648a3f18"
+    },
+    "seed": {
+      "path": "ChatGPT/world_model/evidence/carrand_seeded_starts_v1.work/CARRAND_SEEDED_STARTS_v1.json",
+      "sha256": "5961b310aa18a44326a308d70ffa29e43379defb66f4f009fea6e043412dd616"
+    }
+  },
+  "checks": {
+    "whole_legacy_(113, 127)": true,
+    "whole_legacy_(171, 203)": true,
+    "start_random_access_replay": true,
+    "seed_random_access_replay": true
+  },
+  "passed": true,
+  "native_bbox": [
+    2086,
+    2295,
+    2514,
+    2864
+  ],
+  "noise": {
+    "native_shape": [
+      7572,
+      8192
+    ],
+    "global_cells": 62029824,
+    "scale_px": 5.869168172495606,
+    "seed_keys": [
+      "lp",
+      "uplift_field_v7",
+      "margin"
+    ],
+    "octaves": 3,
+    "coefficient_bytes": 199587720,
+    "first_mean": 0.00046245541216233374,
+    "first_std": 0.5724911318604615,
+    "stagec_mean": 5.289293742577472e-12,
+    "stagec_std": 1.0,
+    "reduction": "Bounded float64 moments rounded to float32; numerical tolerance applies"
+  },
+  "payload": {
+    "path": "ChatGPT/world_model/evidence/saral_margin_noise_v2.work/SARAL_MARGIN_NOISE_v2.npz",
+    "sha256": "e5546cd667c811b3a4a708c1cf925b1a8cdd1faf0c8f8bf46b23a47c5aebe1e1",
+    "bytes": 794081
+  },
+  "scope": "Original native seeds, lattices and global normalization. No local renormalization or rescaled crop noise."
+}

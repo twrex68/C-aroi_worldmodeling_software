@@ -1,0 +1,9 @@
+{
+  "status": "refused_before_numerical_launch",
+  "error": "WinError 32 while acquiring the existing host_serial.lock",
+  "cause": "The caller attempted to start margin noise while the explicit integration verifier still owned the serial job lock.",
+  "running_job": "saral_grade_integration_verified_v1",
+  "numerical_worker_started": false,
+  "fix": "Wait for the active verifier to report zero active processes, then explicitly create a new version and fresh work directory. No concurrent numerical jobs were admitted.",
+  "start_snapshot": "ChatGPT/world_model/evidence/saral_margin_noise_v1.work/start.json"
+}
