@@ -241,3 +241,8 @@ The author: **"cut as proposed then grade surrounding mountains and hills so the
 ## Surrounding valley grading approved, 11 October 2026
 
 The author: **"approved"**. [Approval v1](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/profiles/saral_valley_grade_approval_v1.json>) binds the preceding surrounding-valley plate and grade v3. [Contract v49](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/profiles/carrand_system_contract_v49.json>) integrates it into current source controls; all accepted maps and lake/island/wet geometry are verified. Fresh ordinary mountain-margin equations cover 16,008 cells, including all 1,062 graded native controls. Audit SI-55 through SI-58 records failures, fixes and remaining support. Continue source completion and full terrain integration under the standing instruction; no new visual decision is pending. Full terrain and hydraulics remain unfinished.
+
+
+## Approved valley source completion, 11 October 2026
+
+No new author ruling: continuing the accepted grading. [Contract v50](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/profiles/carrand_system_contract_v50.json>) binds the complete fresh 81 × 222 Stage C core and verified current source carry. Audit SI-59–61 documents neighbouring support, all current native controls, a corrected carry-radius parameter and the actual driver work still required. No visual approval is pending; full terrain and hydraulics are unfinished.

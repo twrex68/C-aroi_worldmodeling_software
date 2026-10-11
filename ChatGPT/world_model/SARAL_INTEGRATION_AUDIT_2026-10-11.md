@@ -415,3 +415,22 @@ The fresh source job evaluates the actual C26 ordinary-margin arithmetic extract
 The caller attempted to start noise v1 while the explicit integration verifier still owned the serial lock. The existing guard refused before a numerical worker started (WinError 32). Its start snapshots and a prelaunch refusal record are retained. The verifier then completed; explicit noise v2 ran successfully in a new work directory. This is an orchestration error caught by the guard, not a concurrent numerical run or an approval denial. Read-only filename lookup misses were corrected; no original data, accepted image or inherited producer was modified.
 
 Continue the actual neighbouring source fields/final blend and current source carry, then the complete terrain stages and routing. Current native controls and the bank-aware mean calibration must survive those stages. All accepted forms remain fixed; production terrain, fine continuity, estuary beds/tailwater, forcing/catchments and separate hydrologic ledgers remain unfinished. Contract v49 and the delivery receipt record the checkpoint; no new visual approval is required for routine integration.
+
+
+## SI-59: neighbouring source support and final blend completed
+
+The 1,045 missing blend neighbourhoods recorded in SI-57 are resolved for a registered 81 × 222 core [2150,2231,2578,2800]. Complete global component metadata and guarded source context establish that regional, fjord, island, lone-cluster, canyon and pass modifiers are inactive in this support. LP-R01's complete 458,219-cell range is evaluated with the actual C26 equations, complete component base and normalization, original anisotropic noise, protection and ceiling rules. All 21,627 adjoining range cells are populated. No crop-normalized noise or inherited evolved terrain is substituted.
+
+The actual final 12 km Gaussian blend uses the complete 64-cell guard and matches a separate 48-cell context exactly on the delivered core. Funnel and stamp-base donors are excluded by finite-support proofs. The 17,982-cell core contains 665 range, 11,931 ordinary-margin and 5,386 plain cells. This completes Stage C source equations for this core before current design carry, not the entire sheet or production terrain.
+
+## SI-60: current banks, valleys and water carried into fresh source
+
+Designed source core v2 applies the current manifest, native valley v2, native bank v6 and bank-aware plain calibration. Relative erosion fields and inherited protection/outlet metadata remain unchanged; absolute source start, ceiling and applicable elevation targets move together. Wet cells use current surfaces and retain distinct feature identities and separate beds. Fixed inner banks start at their exact accepted native targets. The control includes explicit native origin and current design masks for downstream consumers.
+
+Independent verification passes 20 checks: all 2,711 native bank targets, all 1,062 grade controls (540 overlapping banks), 534 fixed inner-bank cells and 273 current wet cells. Reference-to-ceiling headroom error is 2.27e-13 m. The overlapping grade representation differs by at most 0.00003052 m under the established native float precision convention. There are zero genuine held lake-plain mean controls inside this core; binding their current calibration is not proof of full-system mean migration.
+
+## SI-61: carry-radius correction and remaining driver work
+
+Configuration review found that initial source-design v1 used an unrequested 8-cell residual radius instead of the existing 32-native-cell carry policy. Both numerical runs passed their checks; v2 explicitly binds the existing policy. Independent v1/v2 comparison finds zero physical difference in this core. The v1 source and receipt remain as superseded evidence. Six bounded jobs in this checkpoint pass, with no failed worker or parallel numerical execution.
+
+The actual C44 driver still assumes full-sheet fields at origin zero and does not consume the new fixed-bank/current-water masks. Passing the cropped source directly would misregister native partition and geometry. Next work is explicit registered source consumption and holds through actual erosion, inverse resampling and downstream fits, followed by complete coverage/stages and hydrology. No new visual decision is pending; this is authorized implementation work. Original data, accepted images and inherited producers remain untouched.
