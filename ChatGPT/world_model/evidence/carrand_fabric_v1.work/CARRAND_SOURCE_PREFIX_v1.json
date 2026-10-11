@@ -1,0 +1,252 @@
+{
+  "inputs": {
+    "context": {
+      "path": "ChatGPT/world_model/evidence/carrand_source_context_v1.work/CARRAND_SOURCE_CONTEXT_v1.json",
+      "sha256": "566e7f6076b02e4e21a8101946489ed77e49308a351f6acf59738ef3c19635a7"
+    },
+    "provinces": {
+      "path": "ChatGPT/world_model/evidence/carrand_provinces_v2.work/CARRAND_PROVINCES_v2.json",
+      "sha256": "26c77cd713b9a1c560ef9d85245973923d7dba6a5db47707db4f6ce9b549ddfe"
+    },
+    "source": {
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_uplift_field_v26_carrand.py",
+      "sha256": "e624a629748e19b0405eed1015714cfe85cc9ca85d3ba2eac7e6c9dad3125855"
+    },
+    "families": {
+      "path": "ChatGPT/world_model/evidence/carrand_families_v1.work/CARRAND_FAMILIES_v1.json",
+      "sha256": "6fce2aecb35ddd2dd254b860b4e33820b1e6c42421b9f40b58a04826e07a0473"
+    },
+    "initial": {
+      "path": "ChatGPT/world_model/evidence/carrand_initial_stamps_v2.work/CARRAND_INITIAL_STAMPS_v2.json",
+      "sha256": "5f17cf77432c04fcb5cca7ac97401250d286456295566df63cc5a19dc68502cf"
+    },
+    "starts": {
+      "path": "ChatGPT/world_model/evidence/carrand_seeded_starts_v1.work/CARRAND_SEEDED_STARTS_v1.json",
+      "sha256": "5961b310aa18a44326a308d70ffa29e43379defb66f4f009fea6e043412dd616"
+    },
+    "holes": {
+      "path": "ChatGPT/world_model/evidence/carrand_enclosed_holes_v1.work/CARRAND_ENCLOSED_HOLES_v1.json",
+      "sha256": "90d2c55df400d7c970e9f7c804326c6f5e7050e4e1f3a3cbf2f23ba00ccfdd0e"
+    }
+  },
+  "windows": [
+    {
+      "id": "carrand_shore",
+      "bbox": [
+        2122,
+        2250,
+        3898,
+        4026
+      ],
+      "active_stamp_cells": 0,
+      "enclosed_gap_cells_requiring_next_pass": 0,
+      "fabric_multiplier_min_max": null,
+      "payload": {
+        "path": "ChatGPT/world_model/evidence/carrand_fabric_v1.work/carrand_shore_source_prefix.npz",
+        "sha256": "60c0e5aa62ac30fef440e5de4e4304bcafa15fad9e2f839c24fd6c5a8e6042d4",
+        "bytes": 83134
+      }
+    },
+    {
+      "id": "wuran_shore",
+      "bbox": [
+        1614,
+        1742,
+        3617,
+        3745
+      ],
+      "active_stamp_cells": 1027,
+      "enclosed_gap_cells_requiring_next_pass": 0,
+      "fabric_multiplier_min_max": [
+        0.8374283909797668,
+        1.162571668624878
+      ],
+      "payload": {
+        "path": "ChatGPT/world_model/evidence/carrand_fabric_v1.work/wuran_shore_source_prefix.npz",
+        "sha256": "6e4cc4414427b84595bfa43612b9e9da8a0eb629295099a0420787ba35a354b9",
+        "bytes": 86225
+      }
+    },
+    {
+      "id": "osul_shore",
+      "bbox": [
+        1154,
+        1282,
+        3766,
+        3894
+      ],
+      "active_stamp_cells": 954,
+      "enclosed_gap_cells_requiring_next_pass": 0,
+      "fabric_multiplier_min_max": [
+        0.7974846363067627,
+        1.2025153636932373
+      ],
+      "payload": {
+        "path": "ChatGPT/world_model/evidence/carrand_fabric_v1.work/osul_shore_source_prefix.npz",
+        "sha256": "1f7685d278712984535cc935b3c8d1e156dfd6b34776e6bfa5bee51de86f0045",
+        "bytes": 91534
+      }
+    },
+    {
+      "id": "saral_shore",
+      "bbox": [
+        2294,
+        2422,
+        2384,
+        2512
+      ],
+      "active_stamp_cells": 0,
+      "enclosed_gap_cells_requiring_next_pass": 0,
+      "fabric_multiplier_min_max": null,
+      "payload": {
+        "path": "ChatGPT/world_model/evidence/carrand_fabric_v1.work/saral_shore_source_prefix.npz",
+        "sha256": "4b88cf51462e71ea24391d2a7c694d50192cfbc8ed30f4c1e843c8f6cb077b61",
+        "bytes": 78919
+      }
+    },
+    {
+      "id": "carrand_feature_shore",
+      "bbox": [
+        3181,
+        3309,
+        3374,
+        3502
+      ],
+      "active_stamp_cells": 530,
+      "enclosed_gap_cells_requiring_next_pass": 7,
+      "fabric_multiplier_min_max": [
+        0.8460240960121155,
+        1.1455391645431519
+      ],
+      "payload": {
+        "path": "ChatGPT/world_model/evidence/carrand_fabric_v1.work/carrand_feature_shore_source_prefix.npz",
+        "sha256": "451374c25e31217b77f097aecadfc7cf7499b6e2aa1f974d613f9ad22ff52c52",
+        "bytes": 83462
+      }
+    }
+  ],
+  "checks": [
+    {
+      "check": "whole_fabric_(113, 127)",
+      "passed": true,
+      "max_abs_noise_units": 2.3283064365386963e-10
+    },
+    {
+      "check": "whole_fabric_(171, 203)",
+      "passed": true,
+      "max_abs_noise_units": 9.313225746154785e-10
+    },
+    {
+      "check": "carrand_shore_nonnegative_u",
+      "passed": true
+    },
+    {
+      "check": "carrand_shore_protected_u_zero",
+      "passed": true
+    },
+    {
+      "check": "carrand_shore_only_stamp_u_changed",
+      "passed": true
+    },
+    {
+      "check": "wuran_shore_nonnegative_u",
+      "passed": true
+    },
+    {
+      "check": "wuran_shore_protected_u_zero",
+      "passed": true
+    },
+    {
+      "check": "wuran_shore_only_stamp_u_changed",
+      "passed": true
+    },
+    {
+      "check": "osul_shore_nonnegative_u",
+      "passed": true
+    },
+    {
+      "check": "osul_shore_protected_u_zero",
+      "passed": true
+    },
+    {
+      "check": "osul_shore_only_stamp_u_changed",
+      "passed": true
+    },
+    {
+      "check": "saral_shore_nonnegative_u",
+      "passed": true
+    },
+    {
+      "check": "saral_shore_protected_u_zero",
+      "passed": true
+    },
+    {
+      "check": "saral_shore_only_stamp_u_changed",
+      "passed": true
+    },
+    {
+      "check": "carrand_feature_shore_nonnegative_u",
+      "passed": true
+    },
+    {
+      "check": "carrand_feature_shore_protected_u_zero",
+      "passed": true
+    },
+    {
+      "check": "carrand_feature_shore_only_stamp_u_changed",
+      "passed": true
+    },
+    {
+      "check": "unchanged_context",
+      "passed": true
+    },
+    {
+      "check": "unchanged_provinces",
+      "passed": true
+    },
+    {
+      "check": "unchanged_source",
+      "passed": true
+    },
+    {
+      "check": "unchanged_families",
+      "passed": true
+    },
+    {
+      "check": "unchanged_initial",
+      "passed": true
+    },
+    {
+      "check": "unchanged_starts",
+      "passed": true
+    },
+    {
+      "check": "unchanged_holes",
+      "passed": true
+    }
+  ],
+  "fabric_noise": {
+    "native_shape": [
+      7572,
+      8192
+    ],
+    "global_cells": 62029824,
+    "scale_px": 5.869168172495606,
+    "seed_keys": [
+      "lp",
+      "uplift_field_v2",
+      "fabric"
+    ],
+    "octaves": 3,
+    "coefficient_bytes": 199587720,
+    "first_mean": 0.0006816426060668758,
+    "first_std": 0.5722369936603793,
+    "stagec_mean": -1.605094421090747e-12,
+    "stagec_std": 1.0,
+    "reduction": "Bounded float64 moments rounded to float32; numerical tolerance applies"
+  },
+  "scope": "Fresh Stage C prefix through family, seeded stamp, fabric and protection. Margin/enclosed-gap evaluation (including seven Carrand feature-shore cells), upland precedence, regional blending, family blending, stamp-base rise and individual source carry are still absent.",
+  "runnable_uplift_field": false,
+  "fresh_stage_c_complete": false,
+  "terrain_adopted": false
+}

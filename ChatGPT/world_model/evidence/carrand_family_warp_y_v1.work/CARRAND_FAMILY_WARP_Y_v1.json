@@ -1,0 +1,148 @@
+{
+  "inputs": {
+    "context": {
+      "path": "ChatGPT/world_model/evidence/carrand_source_context_v1.work/CARRAND_SOURCE_CONTEXT_v1.json",
+      "sha256": "566e7f6076b02e4e21a8101946489ed77e49308a351f6acf59738ef3c19635a7"
+    },
+    "provinces": {
+      "path": "ChatGPT/world_model/evidence/carrand_provinces_v2.work/CARRAND_PROVINCES_v2.json",
+      "sha256": "26c77cd713b9a1c560ef9d85245973923d7dba6a5db47707db4f6ce9b549ddfe"
+    },
+    "source": {
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_uplift_field_v26_carrand.py",
+      "sha256": "e624a629748e19b0405eed1015714cfe85cc9ca85d3ba2eac7e6c9dad3125855"
+    }
+  },
+  "stats": {
+    "axis": "y",
+    "native_shape": [
+      7572,
+      8192
+    ],
+    "full_native_cells": 62029824,
+    "seed": 913096959,
+    "amplitude_km": 25.0,
+    "wavelength_km": 120.0,
+    "sigma_px": 26.71209492763399,
+    "gaussian_radius_px": 107,
+    "random_padding_px": 89,
+    "full_padded_shape": [
+      7750,
+      8370
+    ],
+    "first_axis_samples_skipped": 0,
+    "mean": -4.2228107078233334e-05,
+    "std": 0.010563879577881964,
+    "rows": 256,
+    "max_raw_strip_shape": [
+      470,
+      8370
+    ],
+    "normalization": "Whole-native float64 moments; reduction order may differ from whole-array source"
+  },
+  "windows": [
+    {
+      "id": "carrand_shore",
+      "bbox": [
+        2122,
+        2250,
+        3898,
+        4026
+      ],
+      "payload": {
+        "path": "ChatGPT/world_model/evidence/carrand_family_warp_y_v1.work/carrand_shore_warp_y.npz",
+        "sha256": "326e94a0062b3b8b4914728ad6734e390fd8dab974b30681fa01c7c5286667a2",
+        "bytes": 60261
+      }
+    },
+    {
+      "id": "wuran_shore",
+      "bbox": [
+        1614,
+        1742,
+        3617,
+        3745
+      ],
+      "payload": {
+        "path": "ChatGPT/world_model/evidence/carrand_family_warp_y_v1.work/wuran_shore_warp_y.npz",
+        "sha256": "9205606ce5a67db7124b2bca31a72f36bf4d5988799a7ce2169c38ecaf9d8fb2",
+        "bytes": 59942
+      }
+    },
+    {
+      "id": "osul_shore",
+      "bbox": [
+        1154,
+        1282,
+        3766,
+        3894
+      ],
+      "payload": {
+        "path": "ChatGPT/world_model/evidence/carrand_family_warp_y_v1.work/osul_shore_warp_y.npz",
+        "sha256": "039ff4c2fa83099dfbcc44dfa32eb8169b33e9a49186b275d57edcbe5f18444c",
+        "bytes": 60460
+      }
+    },
+    {
+      "id": "saral_shore",
+      "bbox": [
+        2294,
+        2422,
+        2384,
+        2512
+      ],
+      "payload": {
+        "path": "ChatGPT/world_model/evidence/carrand_family_warp_y_v1.work/saral_shore_warp_y.npz",
+        "sha256": "d3f6a6ef0e8a0ad61103544ab25c2cee2dc2f97f4f4388061a9d882564a4a4d9",
+        "bytes": 60383
+      }
+    },
+    {
+      "id": "carrand_feature_shore",
+      "bbox": [
+        3181,
+        3309,
+        3374,
+        3502
+      ],
+      "payload": {
+        "path": "ChatGPT/world_model/evidence/carrand_family_warp_y_v1.work/carrand_feature_shore_warp_y.npz",
+        "sha256": "702facf18b12e8aff1a8435c725837e32d3cb4b6aae26b5881942676cfcc6ffa",
+        "bytes": 60649
+      }
+    }
+  ],
+  "checks": [
+    {
+      "check": "whole_source_(141, 159)",
+      "passed": true,
+      "max_abs_km": 0.0
+    },
+    {
+      "check": "overlap_(141, 159)",
+      "passed": true
+    },
+    {
+      "check": "whole_source_(213, 227)",
+      "passed": true,
+      "max_abs_km": 0.0
+    },
+    {
+      "check": "overlap_(213, 227)",
+      "passed": true
+    },
+    {
+      "check": "unchanged_context",
+      "passed": true
+    },
+    {
+      "check": "unchanged_provinces",
+      "passed": true
+    },
+    {
+      "check": "unchanged_source",
+      "passed": true
+    }
+  ],
+  "scope": "Fresh source district-lookup displacement only; no terrain or final ownership."
+}

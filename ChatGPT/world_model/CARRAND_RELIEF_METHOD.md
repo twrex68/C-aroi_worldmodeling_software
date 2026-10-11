@@ -1,6 +1,6 @@
 # Individual lake relief and outlet support
 
-**Current method:** the final section records fresh regional source support and the remaining integration work. [Contract v16](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/profiles/carrand_system_contract_v16.json>) binds the current generation; earlier sections retain their historical evidence.
+**Current method:** the final section records fresh family/fabric source fields, global enclosed-gap classification and the remaining integration work. [Contract v17](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/profiles/carrand_system_contract_v17.json>) binds the current generation; earlier sections retain their historical evidence.
 
 **Current elevation selection:** the author selected the middle family and directed “now proceed”. [Selection v1](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/profiles/carrand_middle_elevation_approval_v1.json>) binds Carrand ≈645 m, Wuran ≈605 m, Osul 550 m and Saral ≈1,045 m. These are individual design targets; joint surrounding-land fitting is in progress. Older unselected/null-level statements below describe their historical stage, not the current selection. Exact currents, physical pool boundaries, local receiving levels and terrain adoption remain separate.
 
@@ -362,7 +362,7 @@ The target producer passes 40 checks. Independent saved-output verification pass
 
 Every job retains the one-CPU, 256 MiB, 120-second, 8 MiB, single-attempt policy and finishes with zero active children. Sampled memory and the kernel's reported peak remain distinct measurements. Numerical assets are managed locally; source/configuration snapshots, JSON products, receipts and failures are tracked. Installed producers and adopted geography are unchanged.
 
-### Current continuation queue
+### Continuation queue at v16 (superseded below)
 
 1. Complete fresh source family/nearest-range fields, fabric and family warp/blend, and enclosed-hole classification using full required contexts. The province/region membership and unblended target work above can now be reused.
 2. Evaluate fjord, lone-cluster, island and canyon precedence, regional blending and stamp-base rise. Preserve original component identities, complete region normalization and inherited source arguments. Do not run the stale whole-sheet chain.
@@ -370,3 +370,51 @@ Every job retains the one-CPU, 256 MiB, 120-second, 8 MiB, single-attempt policy
 4. Continue complete D/seam/E/F integration, resampling/fits/recovery, full R138 joins, production lake identities and physical channel/receiver beds. These source checks do not satisfy final terrain or visual acceptance.
 
 Reproduce in serial with fresh receipt paths: `build_carrand_provinces_v2.py`; `build_carrand_region_lp3_v1.py`, `build_carrand_region_lp5_v1.py`, `build_carrand_region_lp7_v2.py`, `build_carrand_region_lp8_v2.py`; `verify_carrand_regions_v1.py`; `build_carrand_regional_noise_v1.py`; `build_carrand_regional_targets_v1.py`; `verify_carrand_regional_targets_v1.py`. All live under `ChatGPT/model_update_review_20261009/tools/` and take `--report` with a new path under `ChatGPT/world_model/evidence/`. Profiles bind exact predecessor products, so new output generations require new dependent bindings. The machine entry is `profiles/carrand_system_contract_v16.json`.
+
+## Fresh family, enclosed-gap and fabric prefix, 10 October
+
+Contract v17 preserves every v16 author-control and substantive source/erosion proof. It adds the actual source-family, district displacement, enclosed-gap and stamp-fabric calculations for the same five native windows. Fields are explicitly named `*_before_margins`; they are not runnable Stage C fields. Individual lake/land datum carry remains downstream.
+
+The family lookup reads LP's ruled range ownership and the original district loader with `purpose="terrain"`. The selected district generation is v9. Its NPZ and report also match the frozen hashes after normalizing path separators; no review-mode fallback or replacement district defaults were used. The nearby-range branch is evaluated with complete support out to the source's 400 km threshold. Every omitted source cell lies beyond that threshold. Distances and range IDs beyond it are deliberately unreported, not global nearest-range results. The gap/margin pass needs a separate unrestricted nearest-range calculation.
+
+The district displacement uses the source's 25 km amplitude, 120 km wavelength, SHA-derived seed, original padded random sample order, Gaussian filtering order and full-native normalization. The X stream skips every padded Y random sample before generating its own values. Streaming Gaussian halos retain global padded-edge reflection. Two complete small references on both axes are identical after float32 delivery; an independent native repeat with 97-row strips instead of 256 reproduces all five saved pixel lookups exactly. This does not assert general full-native byte equivalence with the original whole-array allocation. The block lookup matches the source's edge padding. Drawn mountains/hills retain their unwarped assignments.
+
+| Native window | Drawn stamp cells | Changed background family cells | Pending enclosed-gap cells |
+|---|---:|---:|---:|
+| Carrand ordinary shore | 0 | 9 | 0 |
+| Wuran shore | 1,027 | 1,732 | 0 |
+| Osul shore | 954 | 0 | 0 |
+| Saral shore | 0 | 1,350 | 0 |
+| Carrand feature shore | 766 | 270 | 7 |
+
+These are source lookup changes, not changed lake masks or surface levels. There are no drawn range or class-11 margin cells inside the five windows. Saral has 11,432 cells within 400 km of a ruled range, but none is a drawn stamp; its background still follows the district lookup. The sampled drawn lones/hills take the source's alpine fallback, and later upland overrides remain pending.
+
+The gap pass scans all 62,029,824 native cells, preserving global eight-neighbour component identities and bad-neighbour contact across strip boundaries. It finds 609 candidate components; 257, covering 11,756 cells, satisfy the inherited enclosed-gap rule. Both area thresholds are 1,000 km2, so the class-11 fraction does not affect this configuration. The independent check executes the actual original classification on a complete fixture, including diagonal links, water contact and an oversized closed basin; 1-, 7-, 13- and 64-row scans match its labels and decisions. A full-native 113-row repeat reproduces every component record and accepted label.
+
+The pilot touches a 20,597,533-cell open component and a 21,397-cell closed basin; neither becomes a small enclosed gap merely because the pilot crops it. The only accepted gaps inside these windows are Carrand feature-shore components 394 and 395, of six and one cells. Their mask is carried into the prefix as pending work. Their uplift, ceiling and nearest-range inheritance have not yet been evaluated, so they must not be classified as ordinary plain during final calibration.
+
+The fabric field retains the full-native 12 km seed lattice and three octaves. It uses 199,587,720 bytes of float64 coefficients with bounded interpolation and normalization. Noise adapter v3 raises only its internal coefficient preflight to 205 MB; the enforced job ceiling stays 256 MiB. This run peaked at 244.2 MiB sampled private memory. Two complete small references differ by at most 9.32e-10 noise units against a 2e-6 numerical tolerance. The saved noise is clipped to the source's effective ±2 fabric range. The actual C26 fabric/protection assignments and ruled carving parameters are applied to fresh stamp shapes, preserving seeded starts and pre-upland ceilings.
+
+The active fabric cells are Wuran 1,027, Osul 954 and Carrand feature shore 530. The latter contains 236 protected stamp cells, retained by the original source predicate. Fabric multipliers span approximately 0.837–1.163, 0.797–1.203 and 0.846–1.146 respectively. These are dimensionless source uplift multipliers, not physical shore grades. The accepted individual-water controls have not yet been applied to these raw-source prefixes.
+
+All 53 independent delivery checks pass. They cover original-source family/gap/block references, nearest-range ties and bounded support, native alternate-strip replay, saved registration, raw-component reconstruction of fabric uplift, carving parameters, protection, and preserved starts/ceilings. The largest raw-reconstruction uplift discrepancy is 1.78e-7 against a 1e-6 dimensionless tolerance. These tests do not certify later uplands, seam joins, lake-ID migration or final terrain.
+
+| Serial job | Seconds | Sampled peak private MiB |
+|---|---:|---:|
+| Native Y district displacement | 10.11 | 135.4 |
+| Native X district displacement | 10.41 | 137.5 |
+| Family lookup | 1.04 | 70.0 |
+| Global enclosed-gap classification | 7.07 | 79.5 |
+| Native fabric and saved source prefix | 20.48 | 244.2 |
+| Independent prefix verification | 32.09 | 108.9 |
+
+Every job completes with zero active children under the unchanged serial one-CPU/256 MiB/120-second/8 MiB/single-attempt policy. No numerical attempt failed in this milestone. JSON products and exact source/configuration snapshots are retained in Git; numerical NPZ files remain managed local assets. Original producers and adopted geography are unchanged.
+
+### Current continuation queue
+
+1. Evaluate the seven enclosed feature-shore gaps using complete unrestricted nearest-range shape, carving, ceiling and smoothing context. Reuse their verified global IDs; do not treat the 400 km family-distance output as an uncapped nearest-range map. The original gap pass also adjusts neighbouring range uplift where applicable.
+2. Evaluate fjord and lone-cluster support with complete component membership and global normalization, island/canyon precedence, regional blending and final source-family overrides. Reuse the verified regional targets and source prefixes; preserve full context when expanding windows.
+3. Apply final family blending and stamp-base rise. Derive fresh generated-feature ownership, recalibrate genuine plains to each lake plus 35 m, apply the accepted per-lake source carry and persist dry-shore floors.
+4. Complete D/seam/E/F integration, resampling/fits/recovery, full R138 joins, production lake identities and physical channel/receiver beds, followed by numerical and visual terrain acceptance.
+
+Reproduce with fresh serial receipts using `build_carrand_family_warp_y_v1.py`, `build_carrand_family_warp_x_v1.py`, `build_carrand_families_v1.py`, `build_carrand_enclosed_holes_v1.py`, `build_carrand_fabric_v1.py` and `verify_carrand_source_prefix_v1.py` in `ChatGPT/model_update_review_20261009/tools/`. Each takes `--report` with a new evidence path. Rebind dependent profiles when generating new predecessor products. The current machine entry is `profiles/carrand_system_contract_v17.json`.
