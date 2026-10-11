@@ -251,3 +251,8 @@ No new author ruling: continuing the accepted grading. [Contract v50](<C:/Users/
 ## Approved valley driver integration, 11 October 2026
 
 No new author ruling. [Contract v51](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/profiles/carrand_system_contract_v51.json>) records actual driver preservation, convergence at step 220 and exact interruption/restart proof. Audit SI-62–65 states the raw-growth limitations and remaining full-component fits, late design carry and later stages. Continue under existing authorization; no visual question is pending.
+
+
+## New estuary bed plate queued, 11 October 2026
+
+No new approval inferred. [Plate v3](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/evidence/carrand_estuary_review_v3.work/CARRAND_ESTUARY_REVIEW_v3.png>) proposes a curving deeper channel and shallow margins north of the accepted Falls. [Contract v52](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/profiles/carrand_system_contract_v52.json>) records the pending decision and all intervening glacial fixes, protected-contact findings and retained failures (audit SI-66–70). Work pauses at this substantive geography decision under the author’s standing instruction. Full terrain and hydrology remain unfinished.

@@ -455,3 +455,30 @@ A separate bounded worker intentionally exits with code 86 after saving step 75.
 ## SI-65: next consumers and bookkeeping
 
 Five bounded driver jobs comprise four passing runs and the planned interruption. No inherited producer or original array was overwritten; D45/D46 are opt-in candidates. Read-only lookup misses for guessed glacial/profile filenames were corrected with the file inventory; no numerical retry or approval rejection occurred. The known actual glacial-v10 floor clamp, control-profile domain and final-domain restoration issues remain next, together with protected contacts, source coverage, component-wide fitting, estuary and hydrology. Contract v51 supersedes the earlier claim that only fixed-step kernel recovery had been proven; complete production recovery remains unfinished.
+
+
+## SI-66: glacial receiving-floor and admitted-domain repairs
+
+The actual v10 control profiler clamps receiving floors below 1 m, profiles surrounding cells only through the original sculpt mask despite admitting extra mouth cells, and restores every cell outside that original mask at finalization. Its later basin fill can also undo receiving cuts. Optional candidate v11 retains explicit receiving-datum submerged floors, passes the admitted domain into the actual U-profile, preserves the receiving-only cut through basin filling, and uses the union domain for final restoration/gates. Unrelated protected cells and lone summits remain excluded. Twelve actual-statement/function tests pass, including bit-exact no-flag floor/profile/finalization paths and a -76 m diagnostic bed. This is an operator repair, not a full glacial stage run or adopted terrain.
+
+## SI-67: full-width versus radius mismatch
+
+R136-1 specifies physical mouth widths of 1–15 km; current profile and geometric overlap controls use full widths. The inherited carver inserts those station values directly as the U-profile radius, doubling the intended span. Candidate v12 adds an explicit full_width convention; the inherited legacy_radius default remains available and unchanged. Five checks pass using the actual interpolation and U-profile: a 10 km full-width control affects only the region inside +/-5 km and keeps both boundary banks unchanged. No source width station or primary geometry was edited. Current receiving packages must explicitly request full_width. Water-surface width versus total valley-wall width still requires final-section verification.
+
+## SI-68: all 148 generated-link protection footprints surveyed
+
+A conservative spherical survey includes the maximum full width, native-cell circumradius and half sample spacing. Every appended link and its complete support are included. Six links contact protected solid ground: LP_branch_o2178_s1, LP_branch_o2286_s1, LP_branch_o2388_s5, LP_branch_o2417, LP_branch_o2422_s2 and LP_branch_o2424_s4. The contact lists contain 69 entries (not asserted unique across overlapping links). A separate current-reader check shows all remain dry, all are class 12, and all carry exactly protection bit 1. The actual source constants and integrity contract identify this as the R12 lake seal ring, not a pass, cliff, Riftlands feature or other hard protection.
+
+The survey is not a waiver: migrate the old seal locally with current receiving-channel geometry and preserve the remainder. The actual final-bed consumer must admit the appropriate below-water interface; the old integrity land-ring floor is not a submerged-channel bed. Twelve further links have conservative lone-stamp contacts; no summit-point conflict has yet been established. Original protected arrays remain untouched. Full 148-link raster junction and locality proof is still pending.
+
+## SI-69: new estuary bed concept and retained failures
+
+The next unresolved physical design is the estuary north of the accepted Falls. Proposal v3 places a smooth curving deeper channel inside the existing open-water corridor, with shallow margins and gradual seaward deepening. Its guide is 324.095 km long, with depths about 35.783–147.617 m; the map uses a 1 km concept grid, true local equal axes, approved Falls-front vectors, accepted island samples and a system locator. Mean sea zero is a reference, not a new solved water surface. Salinity, tides, discharge, final seabed joins and fine coast/bank treatment are not inferred.
+
+The initial v1 guide was rejected before rendering because 278 samples crossed existing land. A separate diagnostic measured actual water bounds; the revised curving v2 guide stays inside the unchanged coastline. Artifact review then found that v2 cast saved depths to float32 after its in-memory preservation gate. Its image and layout were sound, but this did not retain accepted depth bits. V3 saves float64 depths; the image is byte-identical to v2. Both superseded producers, receipts and diagnostic are preserved. This is explicit revision after identified defects, not automatic numerical retry.
+
+## SI-70: independent plate verification and author pause
+
+The independent verifier reopens the saved payload, checks all accepted overview depth/island queries, tests every dense guide sample directly against native source topology, and confirms that proposed cells exclude all accepted fields and dry land. It verifies the depth range, northward order, unchanged v2 layout and byte-identical plate. All eleven checks pass. The small precision loss in the superseded artifact is measured in the verifier receipt; no accepted original data was modified.
+
+Contract v52 queues the exact estuary v3 plate for author review under the standing instruction to pause at decision plates. This does not reopen the accepted Saral valley, Falls or islands, and does not approve any new seabed by implication. Resume by binding the reply, then complete source coverage, component-wide fits, local seal migration, final current-bed consumers, protected/raster joins and later terrain stages; hydrology follows the completed terrain and tailwater/catchment/forcing contracts. Read-only filename lookup misses were corrected through inventory; no approval rejection, install, deletion or remote publication occurred.
