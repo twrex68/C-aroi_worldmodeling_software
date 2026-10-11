@@ -1,0 +1,57 @@
+{
+  "schema": "carrand-area-ownership-v3",
+  "inputs": {
+    "region_lp3": {
+      "path": "ChatGPT/world_model/evidence/carrand_region_lp3_v1.work/CARRAND_REGION_LP-3_v1.json",
+      "sha256": "4422301425210f4860dfaf83e179b2e551e5b244df07667a936026026b1a424c"
+    },
+    "region_lp5": {
+      "path": "ChatGPT/world_model/evidence/carrand_region_lp5_v1.work/CARRAND_REGION_LP-5_v1.json",
+      "sha256": "79985ccea164d18e80dffba29318424730449ebca0674b537a924bd28f75664a"
+    },
+    "region_lp7": {
+      "path": "ChatGPT/world_model/evidence/carrand_region_lp7_v2.work/CARRAND_REGION_LP-7_v2.json",
+      "sha256": "a3c36713788a4bcd051fbaf7b4d2793832f1aa0940f8ad9318ca1265c2bf8fd6"
+    },
+    "region_lp8": {
+      "path": "ChatGPT/world_model/evidence/carrand_region_lp8_v2.work/CARRAND_REGION_LP-8_v2.json",
+      "sha256": "4e7d8e73aa9fd31c7ac7b46bd7c1e974da942454b0615621c5b24c7d047ea1d1"
+    },
+    "inventory": {
+      "path": "v3_new_world/modeling/intermediates/rf1/island_inventory_20260926_v2/inventory.json",
+      "sha256": "51e0db091623ce9cde4d20e0049341e5b96706c8a274e0d1999b0a893222ec48"
+    },
+    "args": {
+      "path": "v3_new_world/modeling/scripts/s12_medium_stage_args_v1.json",
+      "sha256": "b37f882dcfc8323ed5276a88406c365100b8177593ec6ff6a1b73498cbd8952f"
+    },
+    "components": {
+      "path": "ChatGPT/world_model/evidence/carrand_area_components_v1.work/CARRAND_AREA_COMPONENTS_v1.json",
+      "sha256": "3446f3e6fe02adcd26c6597181bbfaf7e24ea173fad438d819c10cb958efe255"
+    },
+    "membership": {
+      "path": "ChatGPT/world_model/evidence/carrand_area_membership_v1.work/CARRAND_AREA_MEMBERSHIP_v1.json",
+      "sha256": "7e64c75aba8cdf5069fc480f861945c1bd0c33948d672f0ca62e6d624e06d0c3"
+    },
+    "holes": {
+      "path": "ChatGPT/world_model/evidence/carrand_area_holes_v1.work/CARRAND_AREA_HOLES_v1.json",
+      "sha256": "d607e5ba21b357ccfed74be595713b0ba1c90fdc107c2e2f85ae4082e19bdde5"
+    },
+    "pilot": {
+      "path": "ChatGPT/world_model/evidence/carrand_regional_fields_v1.work/CARRAND_BEFORE_FINAL_BLEND_v1.json",
+      "sha256": "2efa7ffd65e34ea74f77eadaeb8a0ec2fd7c09f8353f6210a465b4c39e54aaa7"
+    },
+    "region_lp1": {
+      "path": "ChatGPT/world_model/evidence/carrand_region_lp1_v1.work/CARRAND_REGION_LP-1_v1.json",
+      "sha256": "7c14f8cf6feb3393a6897731b5b2b23a74b3a14c1387507c25106fb9dfd3b99c"
+    }
+  },
+  "region_inputs": [
+    "region_lp1",
+    "region_lp3",
+    "region_lp5",
+    "region_lp7",
+    "region_lp8"
+  ],
+  "correction": "V2 completed the numerical payload but its metadata writer refused a NumPy boolean in the exact-inventory-match record. V3 explicitly converts that audit value to a Python bool. V1/v2 failures and the v2 numerical payload remain preserved."
+}

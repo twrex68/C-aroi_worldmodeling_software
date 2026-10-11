@@ -1,0 +1,109 @@
+{
+  "inputs": {
+    "ownership": {
+      "path": "ChatGPT/world_model/evidence/carrand_area_ownership_v3.work/CARRAND_AREA_OWNERSHIP_v3.json",
+      "sha256": "097fef0f167cb797a11cbca67aed0d4e57bf65b87dbf1ea5b7c3fe3fe91aca46"
+    },
+    "control": {
+      "path": "ChatGPT/world_model/evidence/carrand_land_scaffold_v3.work/CARRAND_MIDDLE_LAND_SCAFFOLD_v3.json",
+      "sha256": "f928879b584ab1a4386c2f7297f39cc081325f72763022121c9a5395f3d81f81"
+    },
+    "mask": {
+      "path": "ChatGPT/world_model/evidence/carrand_individual_masks_v1.work/individual_lakes_candidate_v1.npz",
+      "sha256": "156a0f89ba589b1b1a0e4369ed6af425e9f0abfb7eb3a94e8a6e0c8cedad45cb"
+    },
+    "crop": {
+      "path": "ChatGPT/world_model/evidence/carrand_detail_v1.work/native_crop.npz",
+      "sha256": "4dcd1af4ec9025750f85e438caf6f682fd71647e3461935ceab7fe2610350afc"
+    },
+    "outlet_patch": {
+      "path": "ChatGPT/world_model/evidence/carrand_outlet_corrected_v3.work/CARRAND_OUTLET_TOPOLOGY_PATCH_v1.npz",
+      "sha256": "91fb04f6e9141d12ee44780de6ad4849493ce2fec50bf62a0c37551ba1b17275"
+    },
+    "calibration": {
+      "path": "ChatGPT/world_model/evidence/carrand_fresh_plains_v1.work/CARRAND_FRESH_PLAIN_CALIBRATION_v1.json",
+      "sha256": "0fbb02ca8a25fb1de5cdf5e899d5aedea69bdcc9d43edb7d25b48ad306f6bdef"
+    },
+    "verification": {
+      "path": "ChatGPT/world_model/evidence/carrand_fresh_plains_verified_v1.json",
+      "sha256": "3a8869dc590be333d907d0bb2d45836f1b02e0cda0167d4a8dc1520baae1c7a0"
+    },
+    "saral": {
+      "path": "ChatGPT/world_model/evidence/saral_connection_design_v3.work/SARAL_CONNECTION_PLANFORM_v3.json",
+      "sha256": "8b07a9407e9a54047bf05d287a34c9bbde9fefa9084e5cffafbe313f4bf14bcf"
+    }
+  },
+  "checks": [
+    {
+      "check": "unchanged_ownership",
+      "passed": true
+    },
+    {
+      "check": "unchanged_control",
+      "passed": true
+    },
+    {
+      "check": "unchanged_mask",
+      "passed": true
+    },
+    {
+      "check": "unchanged_crop",
+      "passed": true
+    },
+    {
+      "check": "unchanged_outlet_patch",
+      "passed": true
+    },
+    {
+      "check": "unchanged_calibration",
+      "passed": true
+    },
+    {
+      "check": "unchanged_verification",
+      "passed": true
+    },
+    {
+      "check": "unchanged_saral",
+      "passed": true
+    }
+  ],
+  "plate": {
+    "path": "ChatGPT/world_model/evidence/carrand_fresh_shore_review_v1.work/CARRAND_FRESH_SHORE_REVIEW_v1.png",
+    "sha256": "838927381cc4026c22b2c0f7b62aff570939bdd23ef184bc6abc633ed5c103df",
+    "bytes": 195927
+  },
+  "profiles": [
+    {
+      "lake": "cearoi.lake.carrand",
+      "rise_scale": 1.0197586886168961,
+      "typical_width_km": 47.999631690361376,
+      "original_typical_grade_m_per_km": 1.529734793911703,
+      "fresh_typical_grade_m_per_km": 1.5599603473710362
+    },
+    {
+      "lake": "cearoi.lake.wuran",
+      "rise_scale": 1.104764563404197,
+      "typical_width_km": 34.00020725170435,
+      "original_typical_grade_m_per_km": 2.1772498734655117,
+      "fresh_typical_grade_m_per_km": 2.405348505880969
+    },
+    {
+      "lake": "cearoi.lake.osul",
+      "rise_scale": 1.832511610565233,
+      "typical_width_km": 18.0,
+      "original_typical_grade_m_per_km": 4.066275704860936,
+      "fresh_typical_grade_m_per_km": 7.451497440916992
+    },
+    {
+      "lake": "cearoi.lake.saral",
+      "rise_scale": 1.0000000018800614,
+      "typical_width_km": 24.999292384252108,
+      "original_typical_grade_m_per_km": 2.839358687601732,
+      "fresh_typical_grade_m_per_km": 2.8393586929399004
+    }
+  ],
+  "decision": "Does the steeper Osul plain approach still fit the intended middle shore-grade family, or should the apron be revised to retain gentler approaches?",
+  "decision_status": "awaiting_author_visual_review",
+  "terrain_adopted": false,
+  "scope": "Review of fresh plain-support recalibration with preserved authored uplands; no change to lake levels, Saral planform, falls geography or flow guidance."
+}

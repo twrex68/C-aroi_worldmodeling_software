@@ -511,8 +511,53 @@ The artifact is `evidence/carrand_source_cores_v3.work/CARRAND_PRE_CARRY_SOURCE_
 
 All jobs use the unchanged serial one-CPU, 256 MiB, 120-second, 8 MiB, single-attempt policy and exit with zero active children. Corrected versions follow explicit diagnosis, never an automatic retry or raised resource ceiling. Local JSON/source/configuration evidence is tracked; NPZ outputs are managed local assets.
 
-### Current continuation queue
+### Continuation queue at v20 (superseded below)
 
 1. Build fresh generated-feature ownership across the full Carrand/R138 area, including island/canyon/pass precedence; recalibrate genuine plain supports to each individual lake +35 m.
 2. Apply individual source carry and shore floors to the certified fresh cores; expand complete numerical source fields and all required supports beyond the pilot cores.
 3. Finish D/seam/E/F, fits/resampling/recovery and full R138 joins, production lake identity migration, physical channel and receiving beds, then numerical and visual terrain acceptance. Continue across ordinary checkpoints; stop for a substantive author decision or review plate.
+
+
+## Full-area plain ownership and Osul review pause, 10 October
+
+Contract v21 preserves all author decisions and previous substantive proofs. Fresh classification now covers native bounds `[1120,3424,2100,4860]` (2,304 by 2,760 cells), replacing the use of historical v20 ownership for plain calibration. This is full-area class-12 feature eligibility, not a completed numerical terrain field. Class-7 pass-col release remains outside this product, but cannot change the class-12 selection.
+
+LP-1 was the additional complete region needed outside the five pilot windows. The original global lone-cluster scan was reused with only its unused returned float raster allocation removed; full component records and global normalization replay exactly, as do the original windows. The complete native land and enclosed-gap identities also replay. Smaller row strips and omission of the unused float return keep the whole-area classification within the same memory limit.
+
+Every relevant island larger than two cells is fully contained in this work area. Eleven eligible inventory bodies are exact matches; each has a 100% lake-water ring, so none enters the seeded plain-kept legacy pool. Their complete contract eligibility preserves existing fjord and bound-region cells. The four-cell body 126 and smaller islets remain outside the plateau treatment. These facts resolve island precedence without substituting an invented generic island surface. Across the area, 1,161,151 class-12 cells have generated-feature ownership; 2,702,901 remain plain candidates before accepted wet masks and dry-land/outlet filtering.
+
+Two ownership-wrapper failures remain: v1 read region bounds at the wrong JSON level; v2 produced its numerical payload but failed to serialize a NumPy boolean in the audit record. V3 corrects the metadata schema/conversion, retains both earlier failures and the v2 payload, and passes 29 checks. No numerical rule or resource limit was weakened.
+
+The accepted individual lake masks, native dry-land predicate and complete outlet-barrier removal are applied before fitting the existing apron controls. Independent verification reconstructs every control’s eligibility from raw component/source masks, verifies complete island free-cell counts, and independently recomputes all four calibrations. All 35 checks pass. A redundant index-identity check in the calibration producer is not counted as independent evidence; the verifier compares delivered indices and lake codes directly to the original scaffold.
+
+| Lake | Genuine plain controls | Proposed rise multiplier | Required / achieved plain mean, m |
+|---|---:|---:|---:|
+| Carrand | 222,562 | 1.019759 | 679.599615 |
+| Wuran | 34,343 | 1.104765 | 640.940766 |
+| Osul | 9,132 | 1.832512 | 585.000000 |
+| Saral | 17,464 | 1.000000 | 1079.185631 |
+
+The multiplier applies to rise above the existing shore margin, retaining the existing variable approach widths and curvature. It is not a water-surface grade. Osul’s fit is materially different: its retained fjord ground leaves only 9,132 plain controls, so the existing 18 km typical sector changes from 4.0663 to 7.4517 m/km. The three terrain-conditioned sectors remain different. Carrand, Wuran and Saral change much less. Exact width/slope assignments were implementation choices, not separate author rulings; this comparison asks whether the new Osul result still expresses the intended middle family before source carry and terrain fitting.
+
+The rendered and visually inspected decision artifact is `evidence/carrand_fresh_shore_review_v1.work/CARRAND_FRESH_SHORE_REVIEW_v1.png`; its JSON binds source maps, actual profile equations, calibrated values and the exact image hash. The map retains individual levels, the approved Saral curve and the open outlet patch. It shows feature ownership and plain controls, not an eroded elevation surface.
+
+### Pending author decision / resume point
+
+**Pause for the author**, following the explicit continuous-work directive. Does the steeper Osul plain approach still fit the intended middle shore-grade family, or should the apron be revised to retain gentler approaches? No new lake levels, flow directions, masks, Saral planform or Falls geography are up for review. Do not treat a numerical pass or this pending plate as approval.
+
+On the answer, bind its exact scope and the reviewed plate. If accepted, carry the fresh calibrated controls and dry-shore floors into the verified fresh source cores, then expand complete source fields and continue D/seam/E/F, fits/resampling/recovery, full R138 joins, lake-identity migration and physical channel/receiver beds. If revision is requested, revise the shore-support design while preserving the author’s own-lake +35 m means and generated-feature relief, then return the changed plate. Continue across subsequent ordinary checkpoints; ask only for substantive decisions or visual approval.
+
+| Serial job | Seconds | Sampled private MiB | Result |
+|---|---:|---:|---|
+| carrand_region_lp1_v1 | 1.89 | 124.5 | Passed |
+| carrand_area_membership_v1 | 52.98 | 185.9 | Passed |
+| carrand_area_components_v1 | 8.03 | 159.6 | Passed |
+| carrand_area_holes_v1 | 8.04 | 109.3 | Passed |
+| carrand_area_ownership_v1 | 0.89 | 151.6 | Retained failure |
+| carrand_area_ownership_v2 | 1.13 | 199.1 | Retained failure |
+| carrand_area_ownership_v3 | 1.14 | 208.7 | Passed |
+| carrand_fresh_plains_v1 | 0.98 | 81.8 | Passed |
+| carrand_fresh_plains_verified_v1 | 0.99 | 156.3 | Passed |
+| carrand_fresh_shore_review_v1 | 1.09 | 152.6 | Passed |
+
+All jobs finish with zero active children under the unchanged serial one-CPU, 256 MiB, 120-second, 8 MiB, single-attempt policy. JSON and exact source/configuration snapshots are tracked; NPZ and PNG outputs remain managed local assets. No installations, deletions, remote publication or terrain adoption occurred.

@@ -89,3 +89,14 @@ The author then clarified:
 The author directed **“then proceed”**. [grade direction v1](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/profiles/carrand_shore_grade_direction_v1.json>) preserves these exact replies. “Middle” now combines the previously selected individual water elevations with differing average **land grades inland from the shore**, plus terrain-dependent variation within every lake’s shoreline. This does not slope water surfaces or prescribe channel gradients.
 
 Implementation: [varied inland-grade preview](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/evidence/carrand_land_scaffold_v3.work/CARRAND_MIDDLE_LAND_SCAFFOLD_v3.png>) uses broader approaches for Carrand and Wuran, shorter approaches for Osul, and an intermediate Saral treatment, all locally varied using surrounding land relief. Their exact widths, slope values and assignments are design choices made to implement the instruction, not separate author-selected numbers. The +35 m own-plain-mean rule applies to each variable physical apron; the former uniform twelve-cell ring remains a historical diagnostic. Contract v12 records 26 passing independent control checks. Existing water masks, elevations, approved Saral course, broad flow directions and Carrand Falls geography remain in force. Source-stage terrain integration is still required.
+
+
+## Continuous terrain work, with author review pauses
+
+The author instructed:
+
+> “Keep progress until the terrain system is finished. Pause when you need to present plates for decisions or approval or if questions are raised. Continue to document progress and decisions for audit and review”
+
+Continue serial bounded terrain work across ordinary technical checkpoints, retaining source identities, failed attempts, checks and a resume queue. Do not ask for another proceed at each milestone. Pause for a substantive question or decision/approval plate. This changes the workflow, not any existing terrain ruling or visual acceptance requirement.
+
+The fresh source/ownership work reached an Osul shore-grade review under this direction. Contract v21 and `ChatGPT/world_model/evidence/carrand_fresh_shore_review_v1.work/CARRAND_FRESH_SHORE_REVIEW_v1.json` bind the pending plate and question. Retaining the fresh fjord features requires a steeper fit over the existing plain apron to retain its own-lake +35 m mean. **This paragraph records a pending implementation decision, not an author answer or terrain approval.** Lake levels and all previously approved geography remain unchanged.

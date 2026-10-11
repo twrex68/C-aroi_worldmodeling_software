@@ -1,0 +1,166 @@
+{
+  "inputs": {
+    "scaffold": {
+      "path": "ChatGPT/world_model/evidence/carrand_land_scaffold_v3.work/CARRAND_MIDDLE_LAND_SCAFFOLD_v3.npz",
+      "sha256": "e9fd8148d646b1b1dedbf3382cbd1377811ad5052600755fb8c4a5fd1a4710d3"
+    },
+    "control": {
+      "path": "ChatGPT/world_model/evidence/carrand_land_scaffold_v3.work/CARRAND_MIDDLE_LAND_SCAFFOLD_v3.json",
+      "sha256": "f928879b584ab1a4386c2f7297f39cc081325f72763022121c9a5395f3d81f81"
+    },
+    "crop": {
+      "path": "ChatGPT/world_model/evidence/carrand_detail_v1.work/native_crop.npz",
+      "sha256": "4dcd1af4ec9025750f85e438caf6f682fd71647e3461935ceab7fe2610350afc"
+    },
+    "mask": {
+      "path": "ChatGPT/world_model/evidence/carrand_individual_masks_v1.work/individual_lakes_candidate_v1.npz",
+      "sha256": "156a0f89ba589b1b1a0e4369ed6af425e9f0abfb7eb3a94e8a6e0c8cedad45cb"
+    },
+    "outlet_patch": {
+      "path": "ChatGPT/world_model/evidence/carrand_outlet_corrected_v3.work/CARRAND_OUTLET_TOPOLOGY_PATCH_v1.npz",
+      "sha256": "91fb04f6e9141d12ee44780de6ad4849493ce2fec50bf62a0c37551ba1b17275"
+    },
+    "ownership": {
+      "path": "ChatGPT/world_model/evidence/carrand_area_ownership_v3.work/CARRAND_AREA_OWNERSHIP_v3.json",
+      "sha256": "097fef0f167cb797a11cbca67aed0d4e57bf65b87dbf1ea5b7c3fe3fe91aca46"
+    }
+  },
+  "bbox": [
+    1120,
+    3424,
+    2100,
+    4860
+  ],
+  "lakes": [
+    {
+      "code": 1,
+      "lake": "cearoi.lake.carrand",
+      "lake_surface_m": 644.5996153878111,
+      "plain_control_cells": 222562,
+      "feature_or_wet_control_cells": 37326,
+      "required_plain_mean_m": 679.5996153878111,
+      "rise_scale": 1.0197586886168961,
+      "calibrated_mean_m": 679.5996153878111,
+      "minimum_genuine_datum_m": 646.709045932025,
+      "maximum_genuine_datum_m": 722.1474938051787,
+      "original_unrecalibrated_mean_m": 678.969806683312
+    },
+    {
+      "code": 2,
+      "lake": "cearoi.lake.wuran",
+      "lake_surface_m": 605.9407663302295,
+      "plain_control_cells": 34343,
+      "feature_or_wet_control_cells": 20917,
+      "required_plain_mean_m": 640.9407663302295,
+      "rise_scale": 1.104764563404197,
+      "calibrated_mean_m": 640.9407663302295,
+      "minimum_genuine_datum_m": 608.2180775147082,
+      "maximum_genuine_datum_m": 690.2949804306518,
+      "original_unrecalibrated_mean_m": 637.8573256526132
+    },
+    {
+      "code": 3,
+      "lake": "cearoi.lake.osul",
+      "lake_surface_m": 550.0,
+      "plain_control_cells": 9132,
+      "feature_or_wet_control_cells": 20277,
+      "required_plain_mean_m": 585.0,
+      "rise_scale": 1.832511610565233,
+      "calibrated_mean_m": 585.0,
+      "minimum_genuine_datum_m": 552.0900821345242,
+      "maximum_genuine_datum_m": 686.7747097403436,
+      "original_unrecalibrated_mean_m": 570.2437705241741
+    },
+    {
+      "code": 4,
+      "lake": "cearoi.lake.saral",
+      "lake_surface_m": 1044.1856313242267,
+      "plain_control_cells": 17464,
+      "feature_or_wet_control_cells": 0,
+      "required_plain_mean_m": 1079.1856313242267,
+      "rise_scale": 1.0000000018800614,
+      "calibrated_mean_m": 1079.1856313242267,
+      "minimum_genuine_datum_m": 1046.3670654296875,
+      "maximum_genuine_datum_m": 1117.9909669302904,
+      "original_unrecalibrated_mean_m": 1079.1856312631633
+    }
+  ],
+  "issues": [],
+  "checks": [
+    {
+      "check": "cearoi.lake.carrand_genuine_mean",
+      "passed": true
+    },
+    {
+      "check": "cearoi.lake.carrand_positive_grade_scale",
+      "passed": true
+    },
+    {
+      "check": "cearoi.lake.wuran_genuine_mean",
+      "passed": true
+    },
+    {
+      "check": "cearoi.lake.wuran_positive_grade_scale",
+      "passed": true
+    },
+    {
+      "check": "cearoi.lake.osul_genuine_mean",
+      "passed": true
+    },
+    {
+      "check": "cearoi.lake.osul_positive_grade_scale",
+      "passed": true
+    },
+    {
+      "check": "cearoi.lake.saral_genuine_mean",
+      "passed": true
+    },
+    {
+      "check": "cearoi.lake.saral_positive_grade_scale",
+      "passed": true
+    },
+    {
+      "check": "all_lakes_have_genuine_plain_controls",
+      "passed": true
+    },
+    {
+      "check": "outside_control_datum_identity_unchanged",
+      "passed": true
+    },
+    {
+      "check": "unchanged_scaffold",
+      "passed": true
+    },
+    {
+      "check": "unchanged_control",
+      "passed": true
+    },
+    {
+      "check": "unchanged_crop",
+      "passed": true
+    },
+    {
+      "check": "unchanged_mask",
+      "passed": true
+    },
+    {
+      "check": "unchanged_outlet_patch",
+      "passed": true
+    },
+    {
+      "check": "unchanged_ownership",
+      "passed": true
+    }
+  ],
+  "payload": {
+    "path": "ChatGPT/world_model/evidence/carrand_fresh_plains_v1.work/CARRAND_FRESH_PLAIN_CALIBRATION_v1.npz",
+    "sha256": "4845c9581f8847156875e3c2a8adb07652fe64163831009e6b7aa94a63a9bc26",
+    "bytes": 3245473
+  },
+  "source_feature_ownership": "Fresh C26 predicates over the full Carrand area; no historical uplift raster used.",
+  "accepted_individual_water_and_outlet_patch_applied": true,
+  "fresh_plain_calibration_complete": true,
+  "terrain_adopted": false,
+  "fresh_stage_c_complete": false,
+  "scope": "Accepted variable apron controls recalibrated over genuine fresh class-12 plain cells, preserving individual levels and existing shore margins. These are source datum controls, not a completed terrain surface."
+}
