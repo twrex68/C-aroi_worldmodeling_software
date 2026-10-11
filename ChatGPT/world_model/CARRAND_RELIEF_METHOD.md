@@ -1,6 +1,6 @@
 # Individual lake relief and outlet support
 
-**Current method:** the final sections below define the varied inland grades and their tested source-input interfaces. [Contract v14](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/profiles/carrand_system_contract_v13.json>) binds the current generation; earlier sections retain their historical evidence.
+**Current method:** the final section records fresh regional source support and the remaining integration work. [Contract v16](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/profiles/carrand_system_contract_v16.json>) binds the current generation; earlier sections retain their historical evidence.
 
 **Current elevation selection:** the author selected the middle family and directed “now proceed”. [Selection v1](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/profiles/carrand_middle_elevation_approval_v1.json>) binds Carrand ≈645 m, Wuran ≈605 m, Osul 550 m and Saral ≈1,045 m. These are individual design targets; joint surrounding-land fitting is in progress. Older unselected/null-level statements below describe their historical stage, not the current selection. Exact currents, physical pool boundaries, local receiving levels and terrain adoption remain separate.
 
@@ -315,7 +315,7 @@ Four small complete fields match the original `cearoi_noise_v1.value_noise` exac
 
 Every job uses the unchanged one-CPU, 256 MiB, 120-second, 8 MiB, single-attempt policy and finishes with zero active children. NPZ assets remain local managed files; JSON receipts, exact source snapshots and failed evidence are retained in Git. No installed producer, canonical geometry, terrain candidate or author choice changed.
 
-### Continue from here
+### Continuation queue at v15 (superseded below)
 
 1. Use the verified component context and global-noise adapter to finish source family/nearest-range fields and fabric, enclosed-hole classification, province/region membership and finite-support envelopes. Full region normalization and component identity must survive windowing. Do not run the whole-sheet legacy main under the bounded policy.
 2. Evaluate fjord, lone-cluster, island, region, family-blend and stamp-base-rise passes with their complete contexts. The inherited LP stage arguments are recorded in `s12_medium_stage_args_v1.json`; that file supplies input provenance, not authorization to launch its stale chain.
@@ -323,3 +323,50 @@ Every job uses the unchanged one-CPU, 256 MiB, 120-second, 8 MiB, single-attempt
 4. Then integrate complete D/seam/E/F stages, stop/resampling/fits and recovery, full R138 joins, production water identities and physical channel/receiver beds. The old historical-field erosion proof remains valid in its stated scope and is not evidence that these fresh source stages have run.
 
 Reproduce serially with fresh receipt paths using `build_carrand_source_context_v1.py`, `verify_carrand_source_context_v1.py`, `build_carrand_initial_stamps_v2.py`, `build_carrand_seeded_starts_v1.py` and `verify_carrand_seeded_starts_v1.py`. Profiles bind saved products explicitly; a new generation needs new dependent bindings. The new machine entry is `profiles/carrand_system_contract_v15.json`.
+
+## Fresh regional support and unblended source targets, 10 October
+
+Contract v16 adds regional source preparation while preserving every v15 author-control, source-carry, erosion/recovery and earlier source-preparation field. The reconstruction reads the raw native partition and reference heights; it does not consume the historical v20 uplift field. These products remain non-runnable partial Stage C inputs.
+
+The province adapter reconstructs all 610 global province labels with the original Q=2 pooling, 50 km joining and 20 km fringe. All 524 ledger comparisons pass; the largest relative area difference is 0.000279 against the inherited 0.005 gate. This uses the ledger's float32 row-area convention, not a new area model. Two fringe-only provinces have no source core: the first adapter stopped on this case, and explicit v2 retains both labels with null core extents so later IDs do not shift.
+
+The four complete regions whose bounds can affect the windows and their source halos are LP-3, LP-5, LP-7 and LP-8. Global region order, geodesic water barriers, lake taper, regional noise normalization and the original greater-than/first-winner merge are retained. LP-7 v1 exceeded the existing memory limit while interpolating a temporary array. Its explicit v2 uses strips and releases spent temporaries; both LP-7 and LP-8 then complete under the same limit. LP-8 v1 was prepared but never run. All failed records remain preserved.
+
+Regional verification passes 42 checks. The complete synthetic reference includes two province kinds, a narrow water barrier, lake taper and tilt. The unmodified original routine also runs on the full native LP-3 region. Membership, core, mean/peak fractions, tilt and distance all match exactly in these comparisons. This establishes the tested regional paths, not every possible region or complete Stage C.
+
+The regional seed fields retain the full 7,572-by-8,192 lattice, original seed keys and three octaves. The 60 km lobe, 18 km erosion and 60 km sector fields use whole-sheet normalization. The original second float32 normalization is approximated by streamed float64 moments rounded to float32. Three small complete references differ by at most 1.49e-8 noise units; the declared tolerance remains 2e-6, without a claim of full-native byte equivalence.
+
+Source target evaluation rescans complete lone/hill components to obtain global peaks in expanded contexts. The 60 km maximum-filter envelope, 20 km smoothing and 60 km regional averaging need a 170-cell native halo. Evaluation uses 186 cells; the saved 128-by-128 interiors are unchanged when that extra margin is removed. The actual C26 unblended regional assignments generate mean/peak targets, uplift shape and erodibility. This is before lone-cluster blending and fjord/island/canyon precedence.
+
+| Native window | Region support cells | Potentially eligible cells |
+|---|---:|---:|
+| Carrand ordinary shore | 0 | 0 |
+| Wuran shore | 0 | 0 |
+| Osul shore | 0 | 0 |
+| Saral shore | 0 | 0 |
+| Carrand feature shore | 3,788 | 3,368 |
+
+The feature window's potentially eligible cells all belong to LP-7. Their unblended mean rise has 10th/50th/90th percentiles of 2.39/18.51/41.59 m. These are upstream source terms, not the selected lake elevation, a new shore grade, final ownership or finished terrain. In particular, zero regional membership does not classify the other shore windows as genuine plains: later source families still apply.
+
+The target producer passes 40 checks. Independent saved-output verification passes 41, including original whole-source envelope execution, a finite-halo comparison against that whole field, native registration, source reference and regional payload agreement, water/protection eligibility and float64 formula-input checks. The envelope differences are zero. The largest serialized height discrepancy is 0.0000238 m against the 0.001 m check tolerance; neither value is a physical precision claim.
+
+| Serial job | Seconds | Sampled peak private MiB |
+|---|---:|---:|
+| Complete province reconstruction v2 | 4.94 | 187.8 |
+| Complete LP-7 v2 | 2.40 | 194.1 |
+| Complete LP-8 v2 | 2.05 | 167.9 |
+| Regional verification | 1.55 | 210.6 |
+| Full-native regional noise | 62.68 | 184.1 |
+| Regional targets | 22.21 | 100.8 |
+| Saved-target verification | 1.40 | 82.5 |
+
+Every job retains the one-CPU, 256 MiB, 120-second, 8 MiB, single-attempt policy and finishes with zero active children. Sampled memory and the kernel's reported peak remain distinct measurements. Numerical assets are managed locally; source/configuration snapshots, JSON products, receipts and failures are tracked. Installed producers and adopted geography are unchanged.
+
+### Current continuation queue
+
+1. Complete fresh source family/nearest-range fields, fabric and family warp/blend, and enclosed-hole classification using full required contexts. The province/region membership and unblended target work above can now be reused.
+2. Evaluate fjord, lone-cluster, island and canyon precedence, regional blending and stamp-base rise. Preserve original component identities, complete region normalization and inherited source arguments. Do not run the stale whole-sheet chain.
+3. Derive final fresh generated-feature ownership, recalibrate genuine plains to each lake plus 35 m, apply the accepted individual source datum carry and persist dry-shore minimum fields. Historical v20 ownership remains insufficient for this calibration.
+4. Continue complete D/seam/E/F integration, resampling/fits/recovery, full R138 joins, production lake identities and physical channel/receiver beds. These source checks do not satisfy final terrain or visual acceptance.
+
+Reproduce in serial with fresh receipt paths: `build_carrand_provinces_v2.py`; `build_carrand_region_lp3_v1.py`, `build_carrand_region_lp5_v1.py`, `build_carrand_region_lp7_v2.py`, `build_carrand_region_lp8_v2.py`; `verify_carrand_regions_v1.py`; `build_carrand_regional_noise_v1.py`; `build_carrand_regional_targets_v1.py`; `verify_carrand_regional_targets_v1.py`. All live under `ChatGPT/model_update_review_20261009/tools/` and take `--report` with a new path under `ChatGPT/world_model/evidence/`. Profiles bind exact predecessor products, so new output generations require new dependent bindings. The machine entry is `profiles/carrand_system_contract_v16.json`.

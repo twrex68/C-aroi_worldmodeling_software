@@ -1,0 +1,576 @@
+{
+  "inputs": {
+    "partition": {
+      "path": "v3_new_world/modeling/intermediates/rf1/partition_20260924_v17d_lp/lp_partition.npz",
+      "sha256": "6c1a2c01bce5cd41e06374ed5f52843feb4af416e8b450ce0fa4fa474ad10ab1"
+    },
+    "ledger": {
+      "path": "v3_new_world/modeling/intermediates/rf1/rough_country_locator_20260926_v1/ledger.json",
+      "sha256": "181341f871dd4f8fc68257c6b6bc9909c3324a903891590ba0dd40bc0e609518"
+    },
+    "bindings": {
+      "path": "v3_new_world/modeling/intermediates/rf1/rough_region_bindings_20260926_v2/rough_region_bindings_all_v2.json",
+      "sha256": "2d668ff53fef0ccab553a349e5886226b662684d3985785e90756b587ec90b25"
+    },
+    "region_source": {
+      "path": "v3_new_world/modeling/scripts/c1_rough_regions_v2.py",
+      "sha256": "ead7c1437aa31d5a430b5844fcbfa0d7dc9ed927be8e7ce9c639be144b17df9b"
+    },
+    "provinces": {
+      "path": "ChatGPT/world_model/evidence/carrand_provinces_v2.work/CARRAND_PROVINCES_v2.json",
+      "sha256": "26c77cd713b9a1c560ef9d85245973923d7dba6a5db47707db4f6ce9b549ddfe"
+    },
+    "source_context": {
+      "path": "ChatGPT/world_model/evidence/carrand_source_context_v1.work/CARRAND_SOURCE_CONTEXT_v1.json",
+      "sha256": "566e7f6076b02e4e21a8101946489ed77e49308a351f6acf59738ef3c19635a7"
+    },
+    "region_lp3": {
+      "path": "ChatGPT/world_model/evidence/carrand_region_lp3_v1.work/CARRAND_REGION_LP-3_v1.json",
+      "sha256": "4422301425210f4860dfaf83e179b2e551e5b244df07667a936026026b1a424c"
+    },
+    "region_lp5": {
+      "path": "ChatGPT/world_model/evidence/carrand_region_lp5_v1.work/CARRAND_REGION_LP-5_v1.json",
+      "sha256": "79985ccea164d18e80dffba29318424730449ebca0674b537a924bd28f75664a"
+    },
+    "region_lp7": {
+      "path": "ChatGPT/world_model/evidence/carrand_region_lp7_v2.work/CARRAND_REGION_LP-7_v2.json",
+      "sha256": "a3c36713788a4bcd051fbaf7b4d2793832f1aa0940f8ad9318ca1265c2bf8fd6"
+    },
+    "region_lp8": {
+      "path": "ChatGPT/world_model/evidence/carrand_region_lp8_v2.work/CARRAND_REGION_LP-8_v2.json",
+      "sha256": "4e7d8e73aa9fd31c7ac7b46bd7c1e974da942454b0615621c5b24c7d047ea1d1"
+    }
+  },
+  "windows": [
+    {
+      "id": "carrand_shore",
+      "bbox": [
+        2122,
+        2250,
+        3898,
+        4026
+      ],
+      "region_cells": 0,
+      "region_codes": [],
+      "payload": {
+        "path": "ChatGPT/world_model/evidence/carrand_regions_verified_v1.work/carrand_shore_regional_support.npz",
+        "sha256": "eba53265148b28228ff54f4bedff5a658a00823a55423041935f421c0698302d",
+        "bytes": 1631
+      }
+    },
+    {
+      "id": "wuran_shore",
+      "bbox": [
+        1614,
+        1742,
+        3617,
+        3745
+      ],
+      "region_cells": 0,
+      "region_codes": [],
+      "payload": {
+        "path": "ChatGPT/world_model/evidence/carrand_regions_verified_v1.work/wuran_shore_regional_support.npz",
+        "sha256": "0bb039bf94cc6a66876e0f7345a1a45c9e6b19313404d88bed5d9f18ba5044fa",
+        "bytes": 1631
+      }
+    },
+    {
+      "id": "osul_shore",
+      "bbox": [
+        1154,
+        1282,
+        3766,
+        3894
+      ],
+      "region_cells": 0,
+      "region_codes": [],
+      "payload": {
+        "path": "ChatGPT/world_model/evidence/carrand_regions_verified_v1.work/osul_shore_regional_support.npz",
+        "sha256": "67764ff4b7bf36a22606085acdfb4dbc3a83a2aaba0ad01398cfea7be3bf53c2",
+        "bytes": 1634
+      }
+    },
+    {
+      "id": "saral_shore",
+      "bbox": [
+        2294,
+        2422,
+        2384,
+        2512
+      ],
+      "region_cells": 0,
+      "region_codes": [],
+      "payload": {
+        "path": "ChatGPT/world_model/evidence/carrand_regions_verified_v1.work/saral_shore_regional_support.npz",
+        "sha256": "8dd9ea56f793facc70ea370d7eeb25467e1b85ad3abee99e4227781ed41ee7ad",
+        "bytes": 1631
+      }
+    },
+    {
+      "id": "carrand_feature_shore",
+      "bbox": [
+        3181,
+        3309,
+        3374,
+        3502
+      ],
+      "region_cells": 3788,
+      "region_codes": [
+        7
+      ],
+      "payload": {
+        "path": "ChatGPT/world_model/evidence/carrand_regions_verified_v1.work/carrand_feature_shore_regional_support.npz",
+        "sha256": "9e5b504940a66b72690af311daee04a31d2966420edf7d7a1d3588fbef9fe500",
+        "bytes": 10362
+      }
+    }
+  ],
+  "all_region_bounds": [
+    {
+      "id": "LP-1",
+      "source_index": 1,
+      "upl_group": 40001,
+      "bbox_q": [
+        852,
+        1120,
+        2198,
+        2902
+      ],
+      "native_bbox": [
+        1704,
+        2240,
+        4396,
+        5804
+      ],
+      "reg": {
+        "id": "LP-1",
+        "provinces": [
+          "LP-RC01"
+        ],
+        "kind": "raised plateau / canyonlands",
+        "province_kinds": {},
+        "tilt": null,
+        "description": "rough front range with canyonlands fading from mountain to fjordland",
+        "ruling": "R101-1 (bindings), R102-1 (the height rule and fractions)"
+      }
+    },
+    {
+      "id": "LP-3",
+      "source_index": 2,
+      "upl_group": 40002,
+      "bbox_q": [
+        964,
+        1338,
+        1811,
+        2158
+      ],
+      "native_bbox": [
+        1928,
+        2676,
+        3622,
+        4316
+      ],
+      "reg": {
+        "id": "LP-3",
+        "provinces": [
+          "LP-RC105",
+          "LP-RC106",
+          "LP-RC113",
+          "LP-RC165",
+          "LP-RC248"
+        ],
+        "kind": "hill and valley",
+        "province_kinds": {},
+        "tilt": null,
+        "description": "furthese southern extent of fjordlands high country",
+        "ruling": "R101-1 (bindings), R102-1 (the height rule and fractions)"
+      }
+    },
+    {
+      "id": "LP-4",
+      "source_index": 3,
+      "upl_group": 40003,
+      "bbox_q": [
+        3048,
+        3415,
+        920,
+        1830
+      ],
+      "native_bbox": [
+        6096,
+        6830,
+        1840,
+        3660
+      ],
+      "reg": {
+        "id": "LP-4",
+        "provinces": [
+          "LP-RC11",
+          "LP-RC13",
+          "LP-RC32",
+          "LP-RC61",
+          "LP-RC70"
+        ],
+        "kind": "hill and valley",
+        "province_kinds": {},
+        "tilt": null,
+        "description": "small mountain range with hills and valleys to the west and raised fin valleys",
+        "ruling": "R101-1 (bindings), R102-1 (the height rule and fractions)"
+      }
+    },
+    {
+      "id": "LP-5",
+      "source_index": 4,
+      "upl_group": 40004,
+      "bbox_q": [
+        741,
+        1205,
+        737,
+        1221
+      ],
+      "native_bbox": [
+        1482,
+        2410,
+        1474,
+        2442
+      ],
+      "reg": {
+        "id": "LP-5",
+        "provinces": [
+          "LP-RC22",
+          "LP-RC68",
+          "LP-RC94",
+          "LP-RC99",
+          "LP-RC126"
+        ],
+        "kind": "hill and valley",
+        "province_kinds": {},
+        "tilt": null,
+        "description": "hill country that transitions to light fjordlands northh",
+        "ruling": "R101-1 (bindings), R102-1 (the height rule and fractions)"
+      }
+    },
+    {
+      "id": "LP-6",
+      "source_index": 5,
+      "upl_group": 40005,
+      "bbox_q": [
+        1197,
+        1871,
+        662,
+        1003
+      ],
+      "native_bbox": [
+        2394,
+        3742,
+        1324,
+        2006
+      ],
+      "reg": {
+        "id": "LP-6",
+        "provinces": [
+          "LP-RC10",
+          "LP-RC20",
+          "LP-RC36",
+          "LP-RC58",
+          "LP-RC147"
+        ],
+        "kind": "hill and valley",
+        "province_kinds": {},
+        "tilt": null,
+        "description": "hill and valley dissected country.",
+        "ruling": "R101-1 (bindings), R102-1 (the height rule and fractions)"
+      }
+    },
+    {
+      "id": "LP-2",
+      "source_index": 6,
+      "upl_group": 40006,
+      "bbox_q": [
+        888,
+        1548,
+        2822,
+        3287
+      ],
+      "native_bbox": [
+        1776,
+        3096,
+        5644,
+        6574
+      ],
+      "reg": {
+        "id": "LP-2",
+        "provinces": [
+          "LP-RC21",
+          "LP-RC15",
+          "LP-RC07",
+          "LP-RC04",
+          "LP-RC39",
+          "LP-RC79"
+        ],
+        "kind": "raised ridge and hill",
+        "province_kinds": {},
+        "tilt": null,
+        "description": "includes LP-rc21,15,07,04,39,79 mountain front upper hill country",
+        "ruling": "R101-1 (bindings), R102-1 (the height rule and fractions)"
+      }
+    },
+    {
+      "id": "LP-7",
+      "source_index": 7,
+      "upl_group": 40007,
+      "bbox_q": [
+        1328,
+        2219,
+        1008,
+        1771
+      ],
+      "native_bbox": [
+        2656,
+        4438,
+        2016,
+        3542
+      ],
+      "reg": {
+        "id": "LP-7",
+        "provinces": [
+          "LP-RC88",
+          "LP-RC05",
+          "LP-RC108",
+          "LP-RC25",
+          "LP-RC23",
+          "LP-RC51",
+          "LP-RC14",
+          "LP-RC06"
+        ],
+        "kind": "raised plateau / canyonlands",
+        "province_kinds": {},
+        "tilt": null,
+        "description": "canyonlands, buttes, mesas, similar to utah rough country fading into the LPr03 mountains",
+        "ruling": "R101-1 (bindings), R102-1 (the height rule and fractions)"
+      }
+    },
+    {
+      "id": "LP-8",
+      "source_index": 8,
+      "upl_group": 40008,
+      "bbox_q": [
+        1608,
+        2394,
+        1435,
+        2041
+      ],
+      "native_bbox": [
+        3216,
+        4788,
+        2870,
+        4082
+      ],
+      "reg": {
+        "id": "LP-8",
+        "provinces": [
+          "LP-RC95",
+          "LP-RC12",
+          "LP-RC66",
+          "LP-RC37",
+          "LP-RC18",
+          "LP-RC34",
+          "LP-RC35",
+          "LP-RC77"
+        ],
+        "kind": "raised plateau",
+        "province_kinds": {},
+        "tilt": {
+          "toward_deg": 270.0,
+          "drop": 0.3
+        },
+        "description": "western back edge of the himalayan structures LP r05 and LPro4, fades to a high plain in the west, before picking up the utah like canyons and rough lands near lp-ro3",
+        "ruling": "R101-1 (bindings), R102-1 (the height rule and fractions); R103-2 (the tilt)"
+      }
+    }
+  ],
+  "checks": [
+    {
+      "check": "full_fixture_original_m",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "check": "full_fixture_original_core",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "check": "full_fixture_original_fm",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "check": "full_fixture_original_fp",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "check": "full_fixture_original_tf",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "check": "full_fixture_original_dist_km",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "check": "province_payload_identity",
+      "passed": true
+    },
+    {
+      "check": "region_lp3_payload_identity",
+      "passed": true
+    },
+    {
+      "check": "region_lp3_producer_checks",
+      "passed": true
+    },
+    {
+      "check": "region_lp5_payload_identity",
+      "passed": true
+    },
+    {
+      "check": "region_lp5_producer_checks",
+      "passed": true
+    },
+    {
+      "check": "region_lp7_payload_identity",
+      "passed": true
+    },
+    {
+      "check": "region_lp7_producer_checks",
+      "passed": true
+    },
+    {
+      "check": "region_lp8_payload_identity",
+      "passed": true
+    },
+    {
+      "check": "region_lp8_producer_checks",
+      "passed": true
+    },
+    {
+      "check": "native_LP3_original_m",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "check": "native_LP3_original_core",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "check": "native_LP3_original_fm",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "check": "native_LP3_original_fp",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "check": "native_LP3_original_tf",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "check": "native_LP3_original_dist_km",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "check": "native_LP3_original_statistics",
+      "passed": true
+    },
+    {
+      "check": "carrand_shore_water_excluded",
+      "passed": true
+    },
+    {
+      "check": "carrand_shore_ids_have_support",
+      "passed": true
+    },
+    {
+      "check": "wuran_shore_water_excluded",
+      "passed": true
+    },
+    {
+      "check": "wuran_shore_ids_have_support",
+      "passed": true
+    },
+    {
+      "check": "osul_shore_water_excluded",
+      "passed": true
+    },
+    {
+      "check": "osul_shore_ids_have_support",
+      "passed": true
+    },
+    {
+      "check": "saral_shore_water_excluded",
+      "passed": true
+    },
+    {
+      "check": "saral_shore_ids_have_support",
+      "passed": true
+    },
+    {
+      "check": "carrand_feature_shore_water_excluded",
+      "passed": true
+    },
+    {
+      "check": "carrand_feature_shore_ids_have_support",
+      "passed": true
+    },
+    {
+      "check": "unchanged_partition",
+      "passed": true
+    },
+    {
+      "check": "unchanged_ledger",
+      "passed": true
+    },
+    {
+      "check": "unchanged_bindings",
+      "passed": true
+    },
+    {
+      "check": "unchanged_region_source",
+      "passed": true
+    },
+    {
+      "check": "unchanged_provinces",
+      "passed": true
+    },
+    {
+      "check": "unchanged_source_context",
+      "passed": true
+    },
+    {
+      "check": "unchanged_region_lp3",
+      "passed": true
+    },
+    {
+      "check": "unchanged_region_lp5",
+      "passed": true
+    },
+    {
+      "check": "unchanged_region_lp7",
+      "passed": true
+    },
+    {
+      "check": "unchanged_region_lp8",
+      "passed": true
+    }
+  ],
+  "fresh_stage_c_complete": false,
+  "scope": "Fresh complete regional support in five pilot windows. Original whole LP-3 and full synthetic region oracle; no final source height or ownership acceptance."
+}

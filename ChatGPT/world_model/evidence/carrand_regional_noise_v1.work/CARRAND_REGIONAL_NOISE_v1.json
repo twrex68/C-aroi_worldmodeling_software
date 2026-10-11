@@ -1,0 +1,186 @@
+{
+  "inputs": {
+    "context": {
+      "path": "ChatGPT/world_model/evidence/carrand_source_context_v1.work/CARRAND_SOURCE_CONTEXT_v1.json",
+      "sha256": "566e7f6076b02e4e21a8101946489ed77e49308a351f6acf59738ef3c19635a7"
+    },
+    "provinces": {
+      "path": "ChatGPT/world_model/evidence/carrand_provinces_v2.work/CARRAND_PROVINCES_v2.json",
+      "sha256": "26c77cd713b9a1c560ef9d85245973923d7dba6a5db47707db4f6ce9b549ddfe"
+    },
+    "source": {
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_uplift_field_v26_carrand.py",
+      "sha256": "e624a629748e19b0405eed1015714cfe85cc9ca85d3ba2eac7e6c9dad3125855"
+    }
+  },
+  "windows": [
+    {
+      "id": "carrand_shore",
+      "bbox": [
+        2122,
+        2250,
+        3898,
+        4026
+      ],
+      "payload": {
+        "path": "ChatGPT/world_model/evidence/carrand_regional_noise_v1.work/carrand_shore_regional_noise.npz",
+        "sha256": "1b3c9d9e702a6902afab428c3381a10f7598255f42140647d9bdf03c509506fe",
+        "bytes": 180191
+      }
+    },
+    {
+      "id": "wuran_shore",
+      "bbox": [
+        1614,
+        1742,
+        3617,
+        3745
+      ],
+      "payload": {
+        "path": "ChatGPT/world_model/evidence/carrand_regional_noise_v1.work/wuran_shore_regional_noise.npz",
+        "sha256": "ca104a050e4456e7fba0af8d6c8266ba9c7b05c3ed8dfbd2853a588e7e3d6d3b",
+        "bytes": 181408
+      }
+    },
+    {
+      "id": "osul_shore",
+      "bbox": [
+        1154,
+        1282,
+        3766,
+        3894
+      ],
+      "payload": {
+        "path": "ChatGPT/world_model/evidence/carrand_regional_noise_v1.work/osul_shore_regional_noise.npz",
+        "sha256": "2e6d45a7aec4fbdee1a99aa3be9b857ab20f48e4b4618d22a6f8a4a3242019f3",
+        "bytes": 179881
+      }
+    },
+    {
+      "id": "saral_shore",
+      "bbox": [
+        2294,
+        2422,
+        2384,
+        2512
+      ],
+      "payload": {
+        "path": "ChatGPT/world_model/evidence/carrand_regional_noise_v1.work/saral_shore_regional_noise.npz",
+        "sha256": "1fddeb17dbe623b4e5c53d3b5533469c0e6369a25d315a13ec4a4346cc59a512",
+        "bytes": 179051
+      }
+    },
+    {
+      "id": "carrand_feature_shore",
+      "bbox": [
+        3181,
+        3309,
+        3374,
+        3502
+      ],
+      "payload": {
+        "path": "ChatGPT/world_model/evidence/carrand_regional_noise_v1.work/carrand_feature_shore_regional_noise.npz",
+        "sha256": "27004f497c7b5004ffd1fe52b0891b53d3ca27d93dfd9247858c2144a0e563e5",
+        "bytes": 177059
+      }
+    }
+  ],
+  "fields": [
+    {
+      "name": "region_lobes",
+      "wavelength_km": 60.0,
+      "native_shape": [
+        7572,
+        8192
+      ],
+      "global_cells": 62029824,
+      "scale_px": 29.34584086247803,
+      "seed_keys": [
+        "lp",
+        "uplift_field_v9",
+        "region_lobes"
+      ],
+      "octaves": 3,
+      "coefficient_bytes": 12953808,
+      "first_mean": -0.0010991611599645724,
+      "first_std": 0.5719562381958405,
+      "stagec_mean": -4.404056980211735e-12,
+      "stagec_std": 1.0,
+      "reduction": "Bounded float64 moments rounded to float32; numerical tolerance applies"
+    },
+    {
+      "name": "region_k",
+      "wavelength_km": 18.0,
+      "native_shape": [
+        7572,
+        8192
+      ],
+      "global_cells": 62029824,
+      "scale_px": 8.803752258743408,
+      "seed_keys": [
+        "lp",
+        "uplift_field_v9",
+        "region_k"
+      ],
+      "octaves": 3,
+      "coefficient_bytes": 137261408,
+      "first_mean": -0.00017102604757218543,
+      "first_std": 0.5717568339273448,
+      "stagec_mean": 1.4492175905503335e-12,
+      "stagec_std": 1.0,
+      "reduction": "Bounded float64 moments rounded to float32; numerical tolerance applies"
+    },
+    {
+      "name": "region_sector",
+      "wavelength_km": 60.0,
+      "native_shape": [
+        7572,
+        8192
+      ],
+      "global_cells": 62029824,
+      "scale_px": 29.34584086247803,
+      "seed_keys": [
+        "lp",
+        "uplift_field_v9",
+        "region_sector"
+      ],
+      "octaves": 3,
+      "coefficient_bytes": 12953808,
+      "first_mean": -0.0007007203612832074,
+      "first_std": 0.5743488017398416,
+      "stagec_mean": -2.6197106550024385e-12,
+      "stagec_std": 1.0,
+      "reduction": "Bounded float64 moments rounded to float32; numerical tolerance applies"
+    }
+  ],
+  "checks": [
+    {
+      "check": "region_lobes_complete_legacy_reference",
+      "passed": true,
+      "max_abs_error": 1.4901161193847656e-08
+    },
+    {
+      "check": "region_k_complete_legacy_reference",
+      "passed": true,
+      "max_abs_error": 2.3283064365386963e-10
+    },
+    {
+      "check": "region_sector_complete_legacy_reference",
+      "passed": true,
+      "max_abs_error": 1.4901161193847656e-08
+    },
+    {
+      "check": "unchanged_context",
+      "passed": true
+    },
+    {
+      "check": "unchanged_provinces",
+      "passed": true
+    },
+    {
+      "check": "unchanged_source",
+      "passed": true
+    }
+  ],
+  "scope": "Original Stage C regional noise keys and full native normalization; float32 reduction order agrees numerically, not guaranteed byte-identically."
+}
