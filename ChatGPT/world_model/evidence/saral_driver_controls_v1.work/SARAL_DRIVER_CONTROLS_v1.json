@@ -1,0 +1,303 @@
+{
+  "passed": true,
+  "checks": {
+    "native_all_807_fixed_exact": true,
+    "native_wet_not_eroded": true,
+    "native_registered_bbox": true,
+    "native_actual_six_steps": true,
+    "native_unheld_terrain_evolved": true,
+    "native_signature_contains_controls": true,
+    "crop_refused_by_full_sheet_entry": true,
+    "native_null_bit_exact": true,
+    "native_fixed_exact": true,
+    "native_movable_evolves": true,
+    "rows_up_null_bit_exact": true,
+    "rows_up_fixed_exact": true,
+    "rows_up_movable_evolves": true,
+    "cols_down_null_bit_exact": true,
+    "cols_down_fixed_exact": true,
+    "cols_down_movable_evolves": true,
+    "cols_up_null_bit_exact": true,
+    "cols_up_fixed_exact": true,
+    "cols_up_movable_evolves": true,
+    "rows_down_null_bit_exact": true,
+    "rows_down_fixed_exact": true,
+    "rows_down_movable_evolves": true
+  },
+  "cases": [
+    {
+      "case": "current_native_core",
+      "metadata": {
+        "tile": 0,
+        "bbox": [
+          2150,
+          2231,
+          2578,
+          2800
+        ],
+        "groups": 1,
+        "own_px": 11798,
+        "tile_px": 17982,
+        "steps": 6,
+        "stopped_at": null,
+        "sig": "bounded-saral-controls-v1|saral45:26b18fc573c85007bce2b82f757364ad718512e3daf7ee3332809594450daca1",
+        "no_stop": true,
+        "iso_factor": 1.727,
+        "iso_mode": "fine",
+        "resampled": true,
+        "seconds": 0.5,
+        "warm_step": 0.039,
+        "pid": 11020
+      },
+      "fixed_cells": 807,
+      "floor_violations": 0,
+      "maximum_floor_shortfall_m": 0.0
+    },
+    {
+      "case": "native",
+      "plan": {
+        "fiso": 1.0,
+        "len_y_km": 1.0,
+        "len_x_km": 1.0,
+        "axis": null,
+        "mode": "fine",
+        "native_hw": [
+          24,
+          26
+        ],
+        "model_hw": [
+          24,
+          26
+        ],
+        "sig": ""
+      },
+      "metadata": {
+        "tile": 0,
+        "bbox": [
+          0,
+          24,
+          0,
+          26
+        ],
+        "groups": 1,
+        "own_px": 500,
+        "tile_px": 624,
+        "steps": 2,
+        "stopped_at": null,
+        "sig": "bounded-saral-controls-v1|saral45:8426a503b2445455ac1c3c2fcb95c619d9394747e695ff11597e301e395fc578",
+        "no_stop": true,
+        "iso_factor": 1.0,
+        "iso_mode": "fine",
+        "resampled": false,
+        "seconds": 0.0,
+        "warm_step": 0.0,
+        "pid": 11020
+      },
+      "legacy_fixed_drift_m": 120.0
+    },
+    {
+      "case": "rows_up",
+      "plan": {
+        "fiso": 2.0,
+        "len_y_km": 2.0,
+        "len_x_km": 1.0,
+        "axis": null,
+        "mode": "fine",
+        "native_hw": [
+          24,
+          26
+        ],
+        "model_hw": [
+          24,
+          26
+        ],
+        "sig": ""
+      },
+      "metadata": {
+        "tile": 0,
+        "bbox": [
+          0,
+          24,
+          0,
+          26
+        ],
+        "groups": 1,
+        "own_px": 500,
+        "tile_px": 624,
+        "steps": 2,
+        "stopped_at": null,
+        "sig": "bounded-saral-controls-v1|saral45:8426a503b2445455ac1c3c2fcb95c619d9394747e695ff11597e301e395fc578",
+        "no_stop": true,
+        "iso_factor": 2.0,
+        "iso_mode": "fine",
+        "resampled": true,
+        "seconds": 0.0,
+        "warm_step": 0.001,
+        "pid": 11020
+      },
+      "legacy_fixed_drift_m": 119.99984741210938
+    },
+    {
+      "case": "cols_down",
+      "plan": {
+        "fiso": 2.0,
+        "len_y_km": 2.0,
+        "len_x_km": 1.0,
+        "axis": null,
+        "mode": "coarse",
+        "native_hw": [
+          24,
+          26
+        ],
+        "model_hw": [
+          24,
+          26
+        ],
+        "sig": ""
+      },
+      "metadata": {
+        "tile": 0,
+        "bbox": [
+          0,
+          24,
+          0,
+          26
+        ],
+        "groups": 1,
+        "own_px": 500,
+        "tile_px": 624,
+        "steps": 2,
+        "stopped_at": null,
+        "sig": "bounded-saral-controls-v1|saral45:8426a503b2445455ac1c3c2fcb95c619d9394747e695ff11597e301e395fc578",
+        "no_stop": true,
+        "iso_factor": 2.0,
+        "iso_mode": "coarse",
+        "resampled": true,
+        "seconds": 0.0,
+        "warm_step": 0.0,
+        "pid": 11020
+      },
+      "legacy_fixed_drift_m": 120.325927734375
+    },
+    {
+      "case": "cols_up",
+      "plan": {
+        "fiso": 0.5,
+        "len_y_km": 1.0,
+        "len_x_km": 2.0,
+        "axis": "cols_up",
+        "mode": "fine",
+        "native_hw": [
+          24,
+          26
+        ],
+        "model_hw": [
+          24,
+          52
+        ],
+        "sig": "|iso33:{\"axis\": \"cols_up\", \"fiso\": 0.5, \"mode\": \"fine\", \"model_hw\": [24, 52]}"
+      },
+      "metadata": {
+        "tile": 0,
+        "bbox": [
+          0,
+          24,
+          0,
+          26
+        ],
+        "groups": 1,
+        "own_px": 500,
+        "tile_px": 624,
+        "steps": 2,
+        "stopped_at": null,
+        "sig": "bounded-saral-controls-v1|saral45:8426a503b2445455ac1c3c2fcb95c619d9394747e695ff11597e301e395fc578",
+        "no_stop": true,
+        "iso_factor": 0.5,
+        "iso_mode": "fine",
+        "resampled": true,
+        "seconds": 0.0,
+        "warm_step": 0.001,
+        "pid": 11020,
+        "iso33": {
+          "axis": "cols_up",
+          "mode": "fine",
+          "fiso_plan": 0.5,
+          "fiso_job": 0.5,
+          "native_hw": [
+            24,
+            26
+          ],
+          "model_hw": [
+            24,
+            52
+          ],
+          "model_px": 1248
+        }
+      },
+      "legacy_fixed_drift_m": 120.00048828125
+    },
+    {
+      "case": "rows_down",
+      "plan": {
+        "fiso": 0.5,
+        "len_y_km": 1.0,
+        "len_x_km": 2.0,
+        "axis": "rows_down",
+        "mode": "coarse",
+        "native_hw": [
+          24,
+          26
+        ],
+        "model_hw": [
+          12,
+          26
+        ],
+        "sig": "|iso33:{\"axis\": \"rows_down\", \"fiso\": 0.5, \"mode\": \"coarse\", \"model_hw\": [12, 26]}"
+      },
+      "metadata": {
+        "tile": 0,
+        "bbox": [
+          0,
+          24,
+          0,
+          26
+        ],
+        "groups": 1,
+        "own_px": 500,
+        "tile_px": 624,
+        "steps": 2,
+        "stopped_at": null,
+        "sig": "bounded-saral-controls-v1|saral45:8426a503b2445455ac1c3c2fcb95c619d9394747e695ff11597e301e395fc578",
+        "no_stop": true,
+        "iso_factor": 0.5,
+        "iso_mode": "coarse",
+        "resampled": true,
+        "seconds": 0.0,
+        "warm_step": 0.0,
+        "pid": 11020,
+        "iso33": {
+          "axis": "rows_down",
+          "mode": "coarse",
+          "fiso_plan": 0.5,
+          "fiso_job": 0.5,
+          "native_hw": [
+            24,
+            26
+          ],
+          "model_hw": [
+            12,
+            26
+          ],
+          "model_px": 312
+        }
+      },
+      "legacy_fixed_drift_m": 119.90420532226562
+    }
+  ],
+  "payload": {
+    "path": "ChatGPT/world_model/evidence/saral_driver_controls_v1.work/SARAL_DRIVER_HOLD_CORE_v1.npz",
+    "sha256": "346f43354fd88e60ae7531382576c3a8ac29a421d2813ea71c0e88fefb63a40f",
+    "bytes": 62280
+  },
+  "scope": "Actual _tile_job and _grow functions, with native registered source and every resampling branch. Six-step native pilot, not production erosion/fits/terrain. Floor violations are measured separately; v45 preserves current held banks/water only."
+}

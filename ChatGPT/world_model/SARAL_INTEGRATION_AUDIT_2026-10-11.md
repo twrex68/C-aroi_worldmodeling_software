@@ -434,3 +434,24 @@ Independent verification passes 20 checks: all 2,711 native bank targets, all 1,
 Configuration review found that initial source-design v1 used an unrequested 8-cell residual radius instead of the existing 32-native-cell carry policy. Both numerical runs passed their checks; v2 explicitly binds the existing policy. Independent v1/v2 comparison finds zero physical difference in this core. The v1 source and receipt remain as superseded evidence. Six bounded jobs in this checkpoint pass, with no failed worker or parallel numerical execution.
 
 The actual C44 driver still assumes full-sheet fields at origin zero and does not consume the new fixed-bank/current-water masks. Passing the cropped source directly would misregister native partition and geometry. Next work is explicit registered source consumption and holds through actual erosion, inverse resampling and downstream fits, followed by complete coverage/stages and hydrology. No new visual decision is pending; this is authorized implementation work. Original data, accepted images and inherited producers remain untouched.
+
+
+## SI-62: actual driver holds and native registration
+
+Optional candidate D45 consumes the current inner-bank/water mask before erosion, excludes those cells from evolution, treats current water surfaces as routing base levels and restores their exact native float32 source heights after inverse resampling. The full driver also excludes these cells from subsequent fit domains and restores them before final gates. Source beds and identities remain separate. The direct full-sheet entry refuses a registered cropped source, preventing origin-zero misregistration; the bounded tile adapter passes the certified native origin and full-sheet geometry explicitly.
+
+Twenty-two checks exercise the actual _tile_job and _grow functions. The real 81 × 222 core uses a 1.727 resampling ratio and retains all 807 fixed cells (534 banks, 273 water). Small asymmetric controls exercise native, rows-up, columns-down, columns-up and rows-down branches; each retains the fixed values exactly. All five no-control paths match D44 bit for bit. These are actual erosion/resampling functions, not a surrogate. The complete main-stage fits were not executed.
+
+## SI-63: converged raw growth and its limits
+
+After the measured pilot, the inherited up-to-600-step clock and crest convergence rule complete the current core at step 220. All 807 fixed cells remain exact and no saved dry-shore minimum is violated. There are 11,798 movable cells. This result is raw growth before range-wide fitting and late design carry; the 1,025 movable graded cells change from their source by a median -12.943 m and a maximum +2,121.016 m. Source-only grading is therefore insufficient to retain the approved finished form. The result is evidence, not adopted terrain or a visual proposal. Do not derive a global range scale from the small cropped range fragment. Wider component statistics and accepted late-stage design carry remain required.
+
+## SI-64: exact driver checkpoint recovery
+
+Candidate D46 replaces growth-state handling only when current Saral controls are active. It saves the engine's float64 end-of-step state, original pit baseline, complete rounded crest history and canonical step diagnostics every 25 steps. It retains the inherited convergence rule; mismatched/incomplete checkpoints fail instead of silently restarting. The uninterrupted checkpointed result matches D45 bit for bit at step 220.
+
+A separate bounded worker intentionally exits with code 86 after saving step 75. Its failed supervisor receipt is expected and retained, with no resource violation, native fault or live descendant. A fresh worker loads the hash-bound state and finishes at the same step 220. Fourteen resumed checks pass: delivered native terrain, internal float64 state, original pits, crest history, canonical diagnostics, signature and stopping state all match the reference exactly. This proves current D8 zero-denudation core evolution with actual resampling. It does not prove all later fits, D-infinity floor treatment, full-chain completion or wider source coverage.
+
+## SI-65: next consumers and bookkeeping
+
+Five bounded driver jobs comprise four passing runs and the planned interruption. No inherited producer or original array was overwritten; D45/D46 are opt-in candidates. Read-only lookup misses for guessed glacial/profile filenames were corrected with the file inventory; no numerical retry or approval rejection occurred. The known actual glacial-v10 floor clamp, control-profile domain and final-domain restoration issues remain next, together with protected contacts, source coverage, component-wide fitting, estuary and hydrology. Contract v51 supersedes the earlier claim that only fixed-step kernel recovery had been proven; complete production recovery remains unfinished.

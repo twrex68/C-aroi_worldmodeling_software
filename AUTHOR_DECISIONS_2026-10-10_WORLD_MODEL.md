@@ -246,3 +246,8 @@ The author: **"approved"**. [Approval v1](<C:/Users/Zakalwe/Documents/Claude/Pro
 ## Approved valley source completion, 11 October 2026
 
 No new author ruling: continuing the accepted grading. [Contract v50](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/profiles/carrand_system_contract_v50.json>) binds the complete fresh 81 × 222 Stage C core and verified current source carry. Audit SI-59–61 documents neighbouring support, all current native controls, a corrected carry-radius parameter and the actual driver work still required. No visual approval is pending; full terrain and hydraulics are unfinished.
+
+
+## Approved valley driver integration, 11 October 2026
+
+No new author ruling. [Contract v51](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/profiles/carrand_system_contract_v51.json>) records actual driver preservation, convergence at step 220 and exact interruption/restart proof. Audit SI-62–65 states the raw-growth limitations and remaining full-component fits, late design carry and later stages. Continue under existing authorization; no visual question is pending.
