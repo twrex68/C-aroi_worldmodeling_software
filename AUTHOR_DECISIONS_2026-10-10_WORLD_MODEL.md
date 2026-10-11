@@ -113,3 +113,8 @@ The author answered **“that works”** to the plate proposing C1, C2, C3 and C
 
 
 The author subsequently submitted the explicit review answer **“Accept four basins and flowing C4”**. `ChatGPT/world_model/profiles/carrand_intermediate_basins_confirmation_v1.json` records this confirmation of the same accepted arrangement and unchanged review scope. No repeat approval is pending.
+
+
+## Middle northern bed family selected after correction
+
+The author first replied **"take the deeper"**, then corrected this to **"actually take the middle"** before any selection record or deeper integration was applied. [Selection v1](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/profiles/carrand_channel_bed_selection_v1.json>) records both messages, with **middle** authoritative, and binds the exact reviewed plate, basin extents, levels and bed-family payload. The reviewed middle option includes the displayed basin limits. Continue their integration with approximately 190-220 m maximum basin depths and 40-50 m along C4. Accepted named-lake levels, Osul shore approach, Saral course and Falls geography remain in force. This approves the northern design for implementation, not finished terrain or hydraulic validation. The review pause is resolved.
