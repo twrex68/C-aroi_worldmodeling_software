@@ -1,0 +1,73 @@
+{
+  "passed": true,
+  "checks": {
+    "all_other_86411_grid_results_exact": true,
+    "exactly_five_upstream_grid_points_resolved": true,
+    "own_upstream_datums_retained": true,
+    "every_donor_same_original_native_cell": true,
+    "all_donor_water_and_bed_values_exact": true,
+    "no_original_dry_native_cell_flooded": true,
+    "upstream_water_not_relabelled_estuary": true,
+    "fine_coast_probes_exercised": true
+  },
+  "inputs": {
+    "manifest": {
+      "path": "ChatGPT/world_model/profiles/carrand_saral_terrain_v16.json",
+      "sha256": "d47185ae0a26ed9263c8d38b52f657299e64e3dfd1e661f4dcea9d2f156f53b2"
+    },
+    "grid_before": {
+      "path": "ChatGPT/world_model/evidence/carrand_estuary_consumer_full_v1.json",
+      "sha256": "46a336201b2aaece0c244bde64d6798decbfc53763dafcf287edc784f678c254"
+    }
+  },
+  "resolved_grid_points": [
+    {
+      "index": 5337,
+      "east_km": 3.0,
+      "north_km": -46.0,
+      "water_m": 399.8125316119771,
+      "bed_m": 384.1474059742595,
+      "feature_id": 5
+    },
+    {
+      "index": 5338,
+      "east_km": 4.0,
+      "north_km": -46.0,
+      "water_m": 399.71050263286486,
+      "bed_m": 383.4791039718617,
+      "feature_id": 5
+    },
+    {
+      "index": 5339,
+      "east_km": 5.0,
+      "north_km": -46.0,
+      "water_m": 399.63840010966555,
+      "bed_m": 383.47218750766575,
+      "feature_id": 5
+    },
+    {
+      "index": 5340,
+      "east_km": 6.0,
+      "north_km": -46.0,
+      "water_m": 399.57984929424737,
+      "bed_m": 383.6772508576664,
+      "feature_id": 5
+    },
+    {
+      "index": 7346,
+      "east_km": 23.0,
+      "north_km": -37.0,
+      "water_m": 250.19487055446984,
+      "bed_m": 248.19487055446984,
+      "feature_id": 5
+    }
+  ],
+  "measurements": {
+    "coarse_grid_points": 86411,
+    "fine_coast_corner_probes": 3624,
+    "fine_corner_extensions": 1127,
+    "maximum_donor_distance_km": 0.15799877841141624,
+    "remaining_native_wet_unsupported_probe_points": 0
+  },
+  "scope": "Coast sampling repair only inside the same original wet native cell and saved fine grid. Exact accepted values retained; all other coarse queries replayed. Remaining unsupported probes, if any, are not silently extrapolated."
+}

@@ -1,0 +1,84 @@
+{
+  "passed": true,
+  "checks": {
+    "original_query_fields_unchanged_outside_new_estuary": true,
+    "all_claims_original_native_water": true,
+    "authored_grid_beds_exact": true,
+    "estuary_feature_id_separate": true,
+    "five_upstream_points_not_claimed": true,
+    "mean_sea_only_reference": true
+  },
+  "inputs": {
+    "manifest": {
+      "path": "ChatGPT/world_model/profiles/carrand_saral_terrain_v15.json",
+      "sha256": "1ac58ec1c3c22b893b645c7791e55e043b234a8331583e79a8e9826e5c21ddc4",
+      "bytes": 8771
+    },
+    "measured_pilot": {
+      "path": "ChatGPT/world_model/evidence/carrand_estuary_consumer_pilot_v2.json",
+      "sha256": "d19d9a06eac0a4b912fc2506c17627d6b2d7b41b59c1382692634375bcbe0e92"
+    }
+  },
+  "payload": {
+    "path": "ChatGPT/world_model/evidence/carrand_estuary_consumer_full_v1.work/CARRAND_ESTUARY_CONSUMER_QUERIES_v1.npz",
+    "sha256": "0211d36482f2d6e1f585a8267aa71d69af1b9f9383440d27b152edd691a7fc6f",
+    "bytes": 392498
+  },
+  "measurements": {
+    "queried": 86411,
+    "new_estuary_samples": 24843,
+    "untouched_samples": 61568
+  },
+  "upstream_edge_points": {
+    "east_km": [
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      23.0
+    ],
+    "north_km": [
+      -46.0,
+      -46.0,
+      -46.0,
+      -46.0,
+      -37.0
+    ],
+    "native_y": [
+      1588.4796347590575,
+      1588.479916299956,
+      1588.4802782810598,
+      1588.4807207023277,
+      1584.4937726997362
+    ],
+    "native_x": [
+      4588.848230386208,
+      4589.797640225879,
+      4590.7470498177845,
+      4591.696459099977,
+      4607.871854050827
+    ],
+    "kind": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "feature_id": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "bed_m": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "scope": "Actual combined reader and native coastline, with coarse-node replay. Fine island exhaustive coverage and subcell interface continuity require separate checks; water zero is a design datum, not a hydraulic solution."
+}
