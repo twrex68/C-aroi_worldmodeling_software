@@ -561,3 +561,10 @@ On the answer, bind its exact scope and the reviewed plate. If accepted, carry t
 | carrand_fresh_shore_review_v1 | 1.09 | 152.6 | Passed |
 
 All jobs finish with zero active children under the unchanged serial one-CPU, 256 MiB, 120-second, 8 MiB, single-attempt policy. JSON and exact source/configuration snapshots are tracked; NPZ and PNG outputs remain managed local assets. No installations, deletions, remote publication or terrain adoption occurred.
+
+
+## Osul decision and resumed integration, 10 October
+
+The author answered **“keep steeper approach for osul”**. Contract v22 and `profiles/carrand_osul_shore_approval_v1.json` bind the exact review plate and calibrated profile. The preceding pending-decision section is historical and is now resolved. Retain existing variable widths/curvature, the reviewed rise multiplier and individual lake/mean levels.
+
+Resume: build native support packs from fresh full-area eligibility and accepted calibration, update coarse outer datum targets consistently with each calibrated apron, and carry them into certified fresh source cores. Preserve dry-shore floors as explicit downstream fields. Continue downstream terrain, recovery and physical water-system integration without another proceed request; pause for a substantive new decision or visual acceptance.

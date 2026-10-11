@@ -100,3 +100,8 @@ The author instructed:
 Continue serial bounded terrain work across ordinary technical checkpoints, retaining source identities, failed attempts, checks and a resume queue. Do not ask for another proceed at each milestone. Pause for a substantive question or decision/approval plate. This changes the workflow, not any existing terrain ruling or visual acceptance requirement.
 
 The fresh source/ownership work reached an Osul shore-grade review under this direction. Contract v21 and `ChatGPT/world_model/evidence/carrand_fresh_shore_review_v1.work/CARRAND_FRESH_SHORE_REVIEW_v1.json` bind the pending plate and question. Retaining the fresh fjord features requires a steeper fit over the existing plain apron to retain its own-lake +35 m mean. **This paragraph records a pending implementation decision, not an author answer or terrain approval.** Lake levels and all previously approved geography remain unchanged.
+
+
+## Osul steeper shore approach accepted
+
+The author answered the fresh-shore review: **“keep steeper approach for osul”**. [Approval v1](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/profiles/carrand_osul_shore_approval_v1.json>) binds that answer to the exact reviewed plate and fresh calibration. Keep the variable Osul approach widths and curvature with rise multiplier 1.832511610565233; the typical 18 km sector is 7.451497440916992 m/km. This approves the land approach treatment, with Osul surface 550 m and genuine surrounding plain mean 585 m. All earlier lake identities, levels, flows, Saral course and Falls geography remain in force. The review pause is resolved; continue authorized terrain integration. This is not completed-terrain adoption.
