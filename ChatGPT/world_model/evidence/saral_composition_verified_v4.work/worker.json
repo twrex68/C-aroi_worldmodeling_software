@@ -1,0 +1,85 @@
+{
+  "passed": true,
+  "checks": {
+    "carrand_all_approved_cells_preserved": true,
+    "wuran_all_approved_cells_preserved": true,
+    "osul_all_approved_cells_preserved": true,
+    "saral_all_approved_cells_preserved": true,
+    "main_centreline_all_wet": true,
+    "main_only_expected_receivers": true,
+    "centre_profile_preserved_outside_local_joins": true,
+    "composed_centre_water_descends": true,
+    "composed_centre_bed_always_submerged": true,
+    "dry_banks_have_water_clearance": true,
+    "saral_actual_mouth_connected": true,
+    "saral_positive_submerged_depth": true,
+    "carrand_actual_mouth_connected": true,
+    "carrand_positive_submerged_depth": true,
+    "saral_one_sided_face_water_continuity": true,
+    "saral_one_sided_face_bed_continuity": true,
+    "carrand_one_sided_face_water_continuity": true,
+    "carrand_one_sided_face_bed_continuity": true
+  },
+  "check_count": 18,
+  "lake_cell_counts": {
+    "carrand": 991658,
+    "wuran": 141028,
+    "osul": 110529,
+    "saral": 52913
+  },
+  "mouths": [
+    {
+      "lake": "saral",
+      "spacing_m": 50,
+      "shape": [
+        241,
+        241
+      ],
+      "connected_shared_components": 1,
+      "contacts_4_neighbor": 67,
+      "maximum_sampled_water_jump_m": 0.00015131158579606563,
+      "maximum_sampled_bed_jump_m": 0.3944454463257898
+    },
+    {
+      "lake": "carrand",
+      "spacing_m": 50,
+      "shape": [
+        241,
+        241
+      ],
+      "connected_shared_components": 1,
+      "contacts_4_neighbor": 102,
+      "maximum_sampled_water_jump_m": 7.145055951696122e-05,
+      "maximum_sampled_bed_jump_m": 0.7255211379592765
+    }
+  ],
+  "centre_refinement": {
+    "water_m": 0.26470919961639083,
+    "bed_m": 0.6880153044039616,
+    "bed_rising_segments": 427
+  },
+  "face_continuity": [
+    {
+      "lake": "saral",
+      "face_samples": 16,
+      "offset_native_cells": 1e-06,
+      "water_error_m": 4.547473508864641e-13,
+      "bed_error_m": 9.360232979815919e-07
+    },
+    {
+      "lake": "carrand",
+      "face_samples": 23,
+      "offset_native_cells": 1e-06,
+      "water_error_m": 3.410605131648481e-13,
+      "bed_error_m": 3.062723408220336e-10
+    }
+  ],
+  "bank_controls_above_coarse_support": 911,
+  "maximum_sampled_bank_raise_m": 35.06653220311864,
+  "mouth_diagnostic": {
+    "path": "ChatGPT/world_model/evidence/saral_composition_verified_v4.work/SARAL_MOUTH_COMPOSITION_v4.npz",
+    "sha256": "f3002d00d8c6910cff9a427dc016bc83b746d2d6eb7938161b7dbe4e9bb2025a",
+    "bytes": 823015
+  },
+  "scope": "Amended main geometry with exact accepted lake samples and sampled lake-mouth continuity. Local rising beds are allowed below descending reference water; hydraulics, full banks and tributaries remain unproven."
+}

@@ -1,0 +1,58 @@
+{
+  "schema": "saral-confluence-review-v1",
+  "inputs": {
+    "study": {
+      "path": "ChatGPT/world_model/evidence/saral_confluence_study_v2.work/SARAL_CONFLUENCE_STUDY_v2.json",
+      "sha256": "382d128d8e9e7eb3c3248cf51ce90cd77c4b22636d6974a30a9656b9c5f849ed"
+    },
+    "broad_verification": {
+      "path": "ChatGPT/world_model/evidence/saral_broad_patch_verified_v3.work/worker.json",
+      "sha256": "cb8c5f6e48fe9fd987071df9f95c1cddd5d7a3a70df5786d2091caa60a81cd63"
+    }
+  },
+  "plate": {
+    "path": "ChatGPT/world_model/evidence/saral_confluence_review_v1.work/SARAL_CONFLUENCE_REVIEW_v1.png",
+    "sha256": "3c75195584d0e7a965ea1e4e06bb94c1a29a607de68416975677d51ff5debc5c",
+    "bytes": 293213
+  },
+  "examples": [
+    "saral.6",
+    "saral.9",
+    "saral.12"
+  ],
+  "profiles": [
+    {
+      "id": "saral.6",
+      "profile_maximum_bed_raise_m": 0.0
+    },
+    {
+      "id": "saral.9",
+      "profile_maximum_bed_raise_m": 0.0
+    },
+    {
+      "id": "saral.12",
+      "profile_maximum_bed_raise_m": 0.0
+    }
+  ],
+  "crop_diagnostic": {
+    "id": "saral.8",
+    "small_width_km": 14,
+    "small_spacing_m": 50,
+    "small_components": 2,
+    "extra_components_touch_crop_boundary": true,
+    "expanded_width_km": 28,
+    "expanded_spacing_m": 100,
+    "expanded_components": 1,
+    "all_expanded_wet_cells_connected": true,
+    "scope": "The small detached map fragment touches the crop boundary; expanded crop checks whether it reconnects outside the original panel. No geometry changed."
+  },
+  "checks": {
+    "B3_crop_fragment_reconnects_in_larger_window": true,
+    "source_study_and_broad_depth_checks_pass": true
+  },
+  "question": "Accept the joined-bed forms at the eleven primary tributary mouths, represented by these narrow, curved and broad-reach examples?",
+  "review_scope": "Submerged junction geometry only. Reference water is illustrative; banks, full-network continuity and hydraulics remain pending.",
+  "approved": false,
+  "terrain_adopted": false,
+  "hydrology_computed": false
+}

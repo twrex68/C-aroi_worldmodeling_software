@@ -1,0 +1,24 @@
+{
+  "inputs": {
+    "main": {
+      "path": "ChatGPT/world_model/evidence/saral_width_revision_design_v3.work/SARAL_WIDTH_REVISION_v3.json",
+      "sha256": "d3b8e1f30e98c69aa6ab6cf3c59b83c35e3a1e54aff22fe3d57169750f8e32a0"
+    },
+    "tributaries": {
+      "path": "ChatGPT/world_model/evidence/saral_tributary_reties_v1.work/SARAL_TRIBUTARY_RETIES_v1.json",
+      "sha256": "1d461fb9bd0176adef883694547f9aa5867fccf0fcd52131f9966f4c880a6215"
+    },
+    "tributary_approval": {
+      "path": "ChatGPT/world_model/profiles/saral_tributary_sections_approval_v1.json",
+      "sha256": "7dcedb77f22d8d7074177c3a75dae8f30e9c20e2641210bf525742f915a4e6d3"
+    }
+  },
+  "grid_spacing_km": 0.05,
+  "review_ids": [
+    "saral.0",
+    "saral.6",
+    "saral.12"
+  ],
+  "patch_half_extent_km": 7.0,
+  "blend": "Inside the overlap, parent weight=(1-q_parent)^2 and tributary weight=(1-q_tributary)^2*q_parent^2. Normalize and blend reference water and positive depth. Retain exact parent centre and exact exclusive channel regions. q is distance divided by half width, clipped to [0,1]."
+}

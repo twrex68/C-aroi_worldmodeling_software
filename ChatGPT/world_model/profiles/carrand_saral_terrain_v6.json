@@ -1,0 +1,75 @@
+{
+  "schema": "carrand-saral-terrain-reader-v6",
+  "inputs": {
+    "water_terrain": {
+      "path": "ChatGPT/world_model/evidence/carrand_water_terrain_integration_v1.work/CARRAND_WATER_TERRAIN_v1.json",
+      "sha256": "08ca26d2355f9466eb0f8aae4d20323849c5499442fd125781b76ac0404612af"
+    },
+    "saral_approval": {
+      "path": "ChatGPT/world_model/profiles/saral_main_sections_approval_v1.json",
+      "sha256": "c90671c86dedf1f532d0a0b69d5c9e1827ed8b07d782e595fe47fb72a6daf20e"
+    },
+    "regional_support": {
+      "path": "ChatGPT/world_model/evidence/carrand_fresh_carry_v1.work/CARRAND_FRESH_REGIONAL_SUPPORT_v1.npz",
+      "sha256": "dd0f9703da9b7178b27cc4f4a37b0c63437b1e30cc9b8f03d590c0352e6f5d52",
+      "bytes": 353238
+    },
+    "scaffold": {
+      "path": "ChatGPT/world_model/evidence/carrand_land_scaffold_v3.work/CARRAND_MIDDLE_LAND_SCAFFOLD_v3.json",
+      "sha256": "f928879b584ab1a4386c2f7297f39cc081325f72763022121c9a5395f3d81f81"
+    },
+    "mouth_aprons": {
+      "path": "ChatGPT/world_model/evidence/saral_mouth_aprons_v1.work/SARAL_MOUTH_APRONS_v1.json",
+      "sha256": "8d1e0018fa6f09dc8cadf5b5df53d3a94bd20956855b38f66f608ec0ce5d771a"
+    },
+    "bank_approval": {
+      "path": "ChatGPT/world_model/profiles/saral_bank_variation_approval_v2.json",
+      "sha256": "06c1a9321e6503a0768c1a7a1d55c6a5aff22c375d2a8af06916cc0fe4de0960"
+    },
+    "width_approval": {
+      "path": "ChatGPT/world_model/profiles/saral_width_amendment_approval_v1.json",
+      "sha256": "b7bab5bf54e0bc202f2c975fde576586eef7131b772baff49a9bff6ba9fb114f"
+    },
+    "width_revision": {
+      "path": "ChatGPT/world_model/evidence/saral_width_revision_design_v3.work/SARAL_WIDTH_REVISION_v3.json",
+      "sha256": "d3b8e1f30e98c69aa6ab6cf3c59b83c35e3a1e54aff22fe3d57169750f8e32a0"
+    }
+  },
+  "land_join_km": 15,
+  "reader": {
+    "path": "ChatGPT/model_update_review_20261009/tools/carrand_saral_terrain_reader_v6.py",
+    "sha256": "bd8ef45b86b37a8de05c328fe8a06eb3aaf96efbaf4bd45015c9be537d758f7a"
+  },
+  "continuous_reader": {
+    "path": "ChatGPT/model_update_review_20261009/tools/saral_continuous_terrain_v2.py",
+    "sha256": "2f92092a3d626501104f1fd21e464de1a7c0a293ca18f7f8e4806476b0c22451"
+  },
+  "land_role": "Changed banks expose explicit bank_target_m and bank_override; do not max-combine with old enclosing rims. These are approved shape source controls requiring protected-feature, regional/plain-mean and global-continuity integration before production. Other banks retain legacy minimum constraints.",
+  "main_water_feature_id": 6,
+  "legacy_locator_code6_used": false,
+  "full_terrain_adopted": false,
+  "hydrology_computed": false,
+  "prior_reader": {
+    "path": "ChatGPT/model_update_review_20261009/tools/carrand_saral_terrain_reader_v1.py",
+    "sha256": "b45dc7076901dea7a69bccf0cd88b8b4c752a17e9e9b6820335ed2989244b1ed"
+  },
+  "interface_refinement": "New widths/depths composed with existing lake reconstructions and 2 km river-side mouth aprons; this successor requires renewed physical-footprint checks.",
+  "reconstruction": {
+    "path": "ChatGPT/model_update_review_20261009/tools/carrand_lake_reconstruction_v1.py",
+    "sha256": "1229fae47a1c556ce47318f7dc86e343336a363de88579372f202309d8ef9df8"
+  },
+  "lake_representation": "Same-lake normalized bilinear depth at subcells; accepted native centres and masks exact. Subcell geometric volume must be measured separately.",
+  "prior_combined_reader": {
+    "path": "ChatGPT/model_update_review_20261009/tools/carrand_saral_terrain_reader_v3.py",
+    "sha256": "d38f418a054bab174a293acb7ed2342f08f2504eae89b8367fc7d9e594245f9c"
+  },
+  "bank_consumer": {
+    "path": "ChatGPT/model_update_review_20261009/tools/saral_bank_preview_v2.py",
+    "sha256": "1e821ff8676c5daccf646a45c684dcc1769c1de33ca67782b92867bcbffc81c6"
+  },
+  "outer_support_edge_tolerance_km": 1e-09,
+  "width_consumer": {
+    "path": "ChatGPT/model_update_review_20261009/tools/saral_width_revision_reader_v1.py",
+    "sha256": "f0676d9c160007fe30b6552841a92d6e5ec6186ff95a2d0301c36aaf2acc7472"
+  }
+}
