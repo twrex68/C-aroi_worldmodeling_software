@@ -1,0 +1,61 @@
+{
+  "passed": true,
+  "inputs": {
+    "legacy_noise": {
+      "path": "v3_new_world/modeling/scripts/cearoi_noise_v1.py",
+      "sha256": "c68a536c9b8107dde29d5061c5021b717eb93e53432d7e245347ea61379e1161"
+    },
+    "prior": {
+      "path": "ChatGPT/world_model/evidence/carrand_fabric_v1.work/CARRAND_SOURCE_PREFIX_v1.json",
+      "sha256": "f97b12e7a1850b5afc6199cf6728ce2d5570f5f6dabaa2cff2873cbba87cb060",
+      "bytes": 7033
+    },
+    "seed_source": {
+      "path": "v3_new_world/modeling/scripts/cearoi_seeds_v1.py",
+      "sha256": "6a8b00124b199ecba9ade5e78a48520965e1bc31e566b346b8a271e67653a704"
+    },
+    "source": {
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_uplift_field_v29_carrand.py",
+      "sha256": "bd226f0a9fd4dff25e53ec676fa2e1caa8e15908706289a214522554891ab643",
+      "bytes": 143434
+    },
+    "support": {
+      "bytes": 6095,
+      "sha256": "2c312729e7c925086aef83a53fcbfba9e260bf2f7c74ff3e827e82aa587ed76d",
+      "path": "ChatGPT/world_model/evidence/carrand_raw_stamp_families_v1.work/CARRAND_RAW_STAMP_FAMILIES_v1.json"
+    }
+  },
+  "checks": {
+    "all_prior_windows_replayed": true,
+    "all_raw_stamp_values_finite": true
+  },
+  "name": "fabric",
+  "cells": 1349448,
+  "stats": {
+    "native_shape": [
+      7572,
+      8192
+    ],
+    "global_cells": 62029824,
+    "scale_px": 5.869168172495606,
+    "seed_keys": [
+      "lp",
+      "uplift_field_v2",
+      "fabric"
+    ],
+    "octaves": 3,
+    "coefficient_bytes": 199587720,
+    "first_mean": 0.0006816426060668758,
+    "first_std": 0.5722369936603793,
+    "stagec_mean": -1.605094421090747e-12,
+    "stagec_std": 1.0,
+    "reduction": "Bounded float64 moments rounded to float32; numerical tolerance applies"
+  },
+  "maximum_witness_error": 0.0,
+  "payload": {
+    "path": "ChatGPT/world_model/evidence/carrand_raw_stamp_texture_fabric_v1.work/CARRAND_RAW_STAMP_TEXTURE_v1.npz",
+    "sha256": "68c35d411b0c838c56324ff13f81bdfd540ce4f1f42a6e3daa1ea52c1e111bf3",
+    "bytes": 6696763
+  },
+  "scope": "Every raw mountain/hill source cell, preserving the original seed keys, native coordinates and verified whole-native moments."
+}

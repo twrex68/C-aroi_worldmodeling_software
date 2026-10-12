@@ -952,3 +952,37 @@ Five bounded jobs passed and two normal Python failures are retained; all seven 
 Catalogue v17 verifies all 552 prior assets unchanged and binds five new arrays, including the failed membership mask, the corrected mask and zero-margin ledger, the fixed-intersection table and the current northern group. It covers 557 assets / 321,242,910 bytes: 407 NPY/NPZ containers, 84 checkpoint blobs and 66 plates. Both original input hashes match. This is local integrity/preservation evidence; no independent backup is certified.
 
 Contract v68 retains the larger 51-group source fitting dependencies and all earlier source findings. Continue complete numeric raw lone/hill and expanded fjord/lone-upland/region/island fields, source-pass donors, final source blending/base/datum carry and the four required fixed-water controls. Then complete actual D47 preparation, growth and whole-group fitting, receiving carving and downstream terrain/hydraulic gates. No visual decision is pending, solve_ready remains false, and the goal remains active.
+
+## SI-138: complete raw mountain and hill components
+
+The earlier source-context registry contains whole-source totals but filtered feature records (158 of 252 lone stamps, 1,023 of 2,223 hill stamps). Those filtered records must not become a global numerical source table. A new streamed export retains every class-5/6 cell and all 2,475 complete component records, without changing the original eight-neighbour labeling order or statistics. Totals are 862,505 lone cells and 486,943 hill cells. Protection retains 50 and 2,080 cells respectively. Every previously saved regional record matches exactly.
+
+Independent verification separately streams original class/lake/protection inputs and compares every saved cell and flag. Every full component is then labeled monolithically within its original bounding box plus a one-cell halo containing all same-class neighbours. This proves connectedness and excludes a truncated or split neighbour. Original z13/reference arrays independently reproduce every extrema, bbox, first-cell ordering and coordinate sum. All 14 component checks pass. Maximum proof rectangles are 42,924 cells for lones and 13,000 for hills.
+
+## SI-139: original range-family inheritance over all raw stamps
+
+All 1,349,448 raw cells now have their original family and structural coherence. A complete global range-boundary search identifies nearest donors; 139 near ties are resolved by the original EDT rule. 448,140 cells inherit a range family within 400 km; 901,308 use the original unwarped frozen-district fallback. The terrain district loader agrees with its frozen source. Both previous contact-family windows match exactly at all raw stamp cells.
+
+The independent verifier reconstructs the actual raw class-4 family raster from original class and range-owner streams, then runs original EDTs with a complete 400 km halo. Every donor, distance, family and fallback matches, including all ties. This uses whole range cells independently of the producer's boundary/KD-tree search. Membership, component labels, protection and coherence also match. Eight checks pass.
+
+## SI-140: complete raw numerical fields and ceiling diagnostics
+
+Original seed and fabric values are sampled over the entire raw stamp membership using the existing native coordinates, seed keys and verified global moments. Every prior texture witness is replayed. Separate direct-coordinate interpolation independently checks all 1,349,448 samples in each field; six checks pass at the pre-existing 2e-6 comparison tolerance (fabric maximum difference 5.960464477539063e-08). No crop normalization or reseeding is introduced.
+
+Four bounded batches evaluate the actual C29 stamp, fabric, protection and start equations, with original whole-component extrema, family parameters and ceilings. The original extrema reductions are float32, confirmed at runtime. The independent field verifier recomputes complete-component extrema directly from original height/reference arrays and reconstructs the formulas separately. Every saved uplift-shape, erodibility multiplier, initiation-area threshold, diffusion multiplier, starting height and ceiling matches bit-for-bit; all metadata matches. All 31 field checks pass. Across this milestone, 59 independent checks pass.
+
+The global raw diagnostic finds 290 unprotected starting heights above raw ceilings, including two unprotected negative raw ceilings. These reproduce the inherited source exactly. They are not a claim that 290 final Carrand cells are defective, because regional/upland overrides and datum carry have not yet run over this expanded support. Retain these raw arrays; trace surviving cases after later source operations and preserve the actual D47 guard max(ceiling,z_start+1). Do not lower starting elevations to their raw ceilings. The earlier 38 source-pass dependencies remain separate.
+
+## SI-141: retained configuration failure and explicit repair
+
+An inline PowerShell profile constructor wrote four null draft profiles after an array-comma/multiplication precedence error (System.Object[] has no op_Multiply). The first v1 worker failed with NoneType not subscriptable while reading the null configuration, before any numerical payload was produced. The serial sequence stopped; v1 parts 2-4 were never launched. All four null profiles, the source/config snapshot and the first failed receipt are retained.
+
+The explicit new constructor configure_carrand_raw_stamp_prefix_v2.ps1 uses separate scalar start/stop calculations, terminating PowerShell errors, and profile shape/input-count checks. Four new v2 profiles ran successfully with the same numerical source and unchanged limits. No automatic retry, source equation alteration or array overwrite occurred. A read-only attempt to inspect the installed SciPy source was denied by the sandbox; the bounded producer instead established the actual reduction dtype through the installed API. This caused no input change or incomplete verification.
+
+## SI-142: preservation and continuation after complete raw stamps
+
+Thirteen numerical jobs passed and one configuration failure is preserved. All fourteen have zero active processes; maximum successful reported private commitment is about 221.03 MiB under the unchanged 256 MiB bound. Each job retained the one-CPU, 120-second, 8 MiB-output, single-attempt policy. There was no native fault in this milestone. The two older native faults remain undiagnosed.
+
+Catalogue v18 verifies all 557 previous assets unchanged and binds nine new arrays: two complete component/member tables, one family table, two global texture fields and four raw numerical batches. It covers 566 assets / 354,814,810 bytes (416 NPY/NPZ containers, 84 checkpoint blobs and 66 plates), with both original input hashes unchanged. This proves local integrity, not an independent backup.
+
+Contract v69 keeps all earlier approvals and evidence. Complete raw class-4, class-5/6 and margin/hole source fields are now retained. Continue expanded fjord/lone-upland/region/island numerical fields, exact pass-donor inheritance, final family blending/base rise/current datum carry, and serialization of the four approved northern water controls. Then complete D47 numerical preparation and all 51 whole fitting groups, actual growth, receiving carving, final joins and hydraulic prerequisites. No visual decision is pending; terrain adoption and solve_ready remain false; the goal is active.
