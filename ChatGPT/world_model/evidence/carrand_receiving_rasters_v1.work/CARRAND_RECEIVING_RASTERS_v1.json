@@ -1,0 +1,4193 @@
+{
+  "schema": "carrand-receiving-raster-survey-v1",
+  "passed": true,
+  "checks": {
+    "all_148_links": true,
+    "all_footprints_bounded": true,
+    "all_unprotected_link_rasters_connected": true,
+    "all_parent_rasters_overlap": true,
+    "all_release_cells_exactly_old_seal": true,
+    "all_hard_protections_retained": true,
+    "all_source_geometry_retained": true
+  },
+  "inputs": {
+    "partition": {
+      "path": "v3_new_world/modeling/intermediates/rf1/partition_20260924_v17d_lp/lp_partition.npz",
+      "sha256": "6c1a2c01bce5cd41e06374ed5f52843feb4af416e8b450ce0fa4fa474ad10ab1"
+    },
+    "aux": {
+      "path": "v3_new_world/modeling/intermediates/rf1/heights_v13_20260920_v3/lp_elev_v13_aux.npz",
+      "sha256": "90ea8a435b6fbd74ab323a45cac615743f0bf7fd8666ded3286aa6a0abb4d15c"
+    },
+    "links": {
+      "path": "ChatGPT/world_model/evidence/carrand_valley_links_v1.work/CARRAND_RECEIVING_LINKS_v1.json",
+      "sha256": "9a622096f594849aece7fc07947c15eaa9c1fdffe84025a6b6d875fe7eee77d0"
+    },
+    "geometry": {
+      "path": "ChatGPT/world_model/profiles/carrand_inventory_v3.json",
+      "sha256": "3178d9d9fa46e4ac7b6f8ebd9dbbdaab0c98cb575f0ea01055da0755613288ff"
+    },
+    "cearoi_s12_sheet_geom_v2": {
+      "path": "v3_new_world/modeling/scripts/cearoi_s12_sheet_geom_v2.py",
+      "bytes": 5361,
+      "sha256": "1468c4c5bc7b60dc4037bf441bf3b5b35498f4775e83ecb68cb72d624cbef4e1"
+    },
+    "cearoi_s12_sheet_geom_v1": {
+      "path": "v3_new_world/modeling/scripts/cearoi_s12_sheet_geom_v1.py",
+      "bytes": 10542,
+      "sha256": "428d84a05ed5b90c08404b2cac2ef6a164ef9627dd58220ec14a1e4da9a053d8"
+    },
+    "cearoi_native_geom_v1": {
+      "path": "v3_new_world/modeling/scripts/cearoi_native_geom_v1.py",
+      "bytes": 10343,
+      "sha256": "657f19fe54774030833d85092aae48abc6c014b76c71e291e37b77a0124e9e32"
+    },
+    "cearoi_metric_v1": {
+      "path": "v3_new_world/modeling/scripts/cearoi_metric_v1.py",
+      "bytes": 7231,
+      "sha256": "ecab189e46f2d92b77585d6bc0f0dadc86689edfd3f30b577282882cc975e404"
+    },
+    "registration": {
+      "path": "v3_new_world/modeling/intermediates/rf1/c1/refit_drymatched_20260918/lp/candidate_transform.json",
+      "bytes": 378,
+      "sha256": "c1a587a302b455bed745782a77c9c60e351343d1ccc171893a08de6f600ecf7d"
+    },
+    "candidate": {
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_glacial_v12_carrand.py",
+      "sha256": "62111bad000a01902928401de8d1ea467c3d2edc5fd52bb3de9322623149d471",
+      "bytes": 60010
+    },
+    "measured_survey": {
+      "path": "ChatGPT/world_model/evidence/carrand_link_protection_v1.json",
+      "sha256": "4a50284fc49401f0b9b26062280953c18eb0efb28e18c960e06d0fdc8c78e41b",
+      "bytes": 7442
+    }
+  },
+  "links": [
+    {
+      "id": "LP_branch_o2147_s2",
+      "parent": "LP_trunk_700",
+      "bbox": [
+        1135,
+        1161,
+        3908,
+        3933
+      ],
+      "footprint_cells": 10,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        13,
+        12
+      ],
+      "end_local_yx": [
+        11,
+        13
+      ],
+      "parent_overlap_cells": 10
+    },
+    {
+      "id": "LP_branch_o2166",
+      "parent": "LP_trunk_703",
+      "bbox": [
+        1163,
+        1184,
+        3965,
+        3983
+      ],
+      "footprint_cells": 19,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        9,
+        9
+      ],
+      "end_local_yx": [
+        11,
+        8
+      ],
+      "parent_overlap_cells": 9
+    },
+    {
+      "id": "LP_branch_o2166_s4",
+      "parent": "LP_trunk_703",
+      "bbox": [
+        1163,
+        1184,
+        3965,
+        3983
+      ],
+      "footprint_cells": 10,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        9,
+        9
+      ],
+      "end_local_yx": [
+        11,
+        8
+      ],
+      "parent_overlap_cells": 5
+    },
+    {
+      "id": "LP_branch_o2166_s5",
+      "parent": "LP_trunk_703",
+      "bbox": [
+        1174,
+        1193,
+        3965,
+        3985
+      ],
+      "footprint_cells": 9,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        8,
+        11
+      ],
+      "end_local_yx": [
+        9,
+        8
+      ],
+      "parent_overlap_cells": 4
+    },
+    {
+      "id": "LP_branch_LP_trunk_706_r5",
+      "parent": "LP_trunk_706",
+      "bbox": [
+        1167,
+        1190,
+        3808,
+        3830
+      ],
+      "footprint_cells": 10,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        12,
+        11
+      ],
+      "end_local_yx": [
+        10,
+        10
+      ],
+      "parent_overlap_cells": 10
+    },
+    {
+      "id": "LP_branch_o2165_s4",
+      "parent": "LP_trunk_706",
+      "bbox": [
+        1161,
+        1185,
+        3796,
+        3818
+      ],
+      "footprint_cells": 10,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        12,
+        10
+      ],
+      "end_local_yx": [
+        10,
+        11
+      ],
+      "parent_overlap_cells": 6
+    },
+    {
+      "id": "LP_branch_o2159_s1",
+      "parent": "LP_trunk_707",
+      "bbox": [
+        1171,
+        1188,
+        4055,
+        4074
+      ],
+      "footprint_cells": 9,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        9,
+        7
+      ],
+      "end_local_yx": [
+        8,
+        10
+      ],
+      "parent_overlap_cells": 1
+    },
+    {
+      "id": "LP_branch_o2159_s3",
+      "parent": "LP_trunk_707",
+      "bbox": [
+        1169,
+        1187,
+        4054,
+        4072
+      ],
+      "footprint_cells": 8,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        9,
+        8
+      ],
+      "end_local_yx": [
+        8,
+        10
+      ],
+      "parent_overlap_cells": 2
+    },
+    {
+      "id": "LP_branch_o2159_s5",
+      "parent": "LP_trunk_707",
+      "bbox": [
+        1171,
+        1188,
+        4055,
+        4074
+      ],
+      "footprint_cells": 9,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        9,
+        7
+      ],
+      "end_local_yx": [
+        8,
+        10
+      ],
+      "parent_overlap_cells": 1
+    },
+    {
+      "id": "LP_branch_o2178",
+      "parent": "LP_trunk_707",
+      "bbox": [
+        1180,
+        1197,
+        4064,
+        4081
+      ],
+      "footprint_cells": 8,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        7,
+        8
+      ],
+      "end_local_yx": [
+        8,
+        8
+      ],
+      "parent_overlap_cells": 4
+    },
+    {
+      "id": "LP_branch_o2178_s1",
+      "parent": "LP_trunk_707",
+      "bbox": [
+        1188,
+        1204,
+        4062,
+        4080
+      ],
+      "footprint_cells": 9,
+      "release_cells": 9,
+      "release_native_yx": [
+        [
+          1195,
+          4068
+        ],
+        [
+          1195,
+          4069
+        ],
+        [
+          1195,
+          4070
+        ],
+        [
+          1195,
+          4071
+        ],
+        [
+          1196,
+          4069
+        ],
+        [
+          1196,
+          4070
+        ],
+        [
+          1196,
+          4071
+        ],
+        [
+          1196,
+          4072
+        ],
+        [
+          1196,
+          4073
+        ]
+      ],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": false,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        7,
+        8
+      ],
+      "end_local_yx": [
+        8,
+        10
+      ],
+      "parent_overlap_cells": 4
+    },
+    {
+      "id": "LP_branch_o2178_s2",
+      "parent": "LP_trunk_707",
+      "bbox": [
+        1178,
+        1195,
+        4062,
+        4078
+      ],
+      "footprint_cells": 7,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        8,
+        7
+      ],
+      "end_local_yx": [
+        9,
+        7
+      ],
+      "parent_overlap_cells": 6
+    },
+    {
+      "id": "LP_branch_o2178_s3",
+      "parent": "LP_trunk_707",
+      "bbox": [
+        1180,
+        1197,
+        4064,
+        4081
+      ],
+      "footprint_cells": 6,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        7,
+        8
+      ],
+      "end_local_yx": [
+        8,
+        8
+      ],
+      "parent_overlap_cells": 4
+    },
+    {
+      "id": "LP_branch_o2178_s5",
+      "parent": "LP_trunk_707",
+      "bbox": [
+        1178,
+        1195,
+        4062,
+        4078
+      ],
+      "footprint_cells": 6,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        8,
+        7
+      ],
+      "end_local_yx": [
+        9,
+        7
+      ],
+      "parent_overlap_cells": 6
+    },
+    {
+      "id": "LP_branch_o2167",
+      "parent": "LP_trunk_708",
+      "bbox": [
+        1163,
+        1185,
+        4019,
+        4039
+      ],
+      "footprint_cells": 6,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        11,
+        10
+      ],
+      "end_local_yx": [
+        10,
+        10
+      ],
+      "parent_overlap_cells": 5
+    },
+    {
+      "id": "LP_branch_o2167_s1",
+      "parent": "LP_trunk_708",
+      "bbox": [
+        1163,
+        1185,
+        4019,
+        4040
+      ],
+      "footprint_cells": 6,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        11,
+        10
+      ],
+      "end_local_yx": [
+        10,
+        10
+      ],
+      "parent_overlap_cells": 5
+    },
+    {
+      "id": "LP_branch_o2168_s3",
+      "parent": "LP_trunk_711",
+      "bbox": [
+        1171,
+        1193,
+        3747,
+        3768
+      ],
+      "footprint_cells": 8,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        10,
+        9
+      ],
+      "end_local_yx": [
+        11,
+        11
+      ],
+      "parent_overlap_cells": 5
+    },
+    {
+      "id": "LP_branch_o2181_s1",
+      "parent": "LP_trunk_711",
+      "bbox": [
+        1182,
+        1204,
+        3751,
+        3771
+      ],
+      "footprint_cells": 11,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        9,
+        10
+      ],
+      "end_local_yx": [
+        11,
+        10
+      ],
+      "parent_overlap_cells": 9
+    },
+    {
+      "id": "LP_branch_LP_trunk_713_r2",
+      "parent": "LP_trunk_713",
+      "bbox": [
+        1175,
+        1198,
+        4116,
+        4138
+      ],
+      "footprint_cells": 10,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        10,
+        11
+      ],
+      "end_local_yx": [
+        12,
+        10
+      ],
+      "parent_overlap_cells": 10
+    },
+    {
+      "id": "LP_branch_LP_trunk_713_r4",
+      "parent": "LP_trunk_713",
+      "bbox": [
+        1168,
+        1191,
+        4122,
+        4144
+      ],
+      "footprint_cells": 7,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        12,
+        10
+      ],
+      "end_local_yx": [
+        11,
+        11
+      ],
+      "parent_overlap_cells": 6
+    },
+    {
+      "id": "LP_branch_o2175_s1",
+      "parent": "LP_trunk_713",
+      "bbox": [
+        1168,
+        1191,
+        4122,
+        4146
+      ],
+      "footprint_cells": 7,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        12,
+        12
+      ],
+      "end_local_yx": [
+        11,
+        11
+      ],
+      "parent_overlap_cells": 4
+    },
+    {
+      "id": "LP_branch_o2175_s3",
+      "parent": "LP_trunk_713",
+      "bbox": [
+        1173,
+        1197,
+        4117,
+        4139
+      ],
+      "footprint_cells": 11,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        12,
+        11
+      ],
+      "end_local_yx": [
+        10,
+        11
+      ],
+      "parent_overlap_cells": 11
+    },
+    {
+      "id": "LP_branch_o2189_s1",
+      "parent": "LP_trunk_713",
+      "bbox": [
+        1183,
+        1207,
+        4116,
+        4138
+      ],
+      "footprint_cells": 11,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        13,
+        10
+      ],
+      "end_local_yx": [
+        11,
+        10
+      ],
+      "parent_overlap_cells": 9
+    },
+    {
+      "id": "LP_branch_o2194",
+      "parent": "LP_trunk_713",
+      "bbox": [
+        1191,
+        1215,
+        4108,
+        4131
+      ],
+      "footprint_cells": 13,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        13,
+        12
+      ],
+      "end_local_yx": [
+        10,
+        11
+      ],
+      "parent_overlap_cells": 12
+    },
+    {
+      "id": "LP_branch_o2194_s1",
+      "parent": "LP_trunk_713",
+      "bbox": [
+        1191,
+        1215,
+        4108,
+        4131
+      ],
+      "footprint_cells": 13,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        13,
+        12
+      ],
+      "end_local_yx": [
+        10,
+        11
+      ],
+      "parent_overlap_cells": 12
+    },
+    {
+      "id": "LP_branch_o2194_s2",
+      "parent": "LP_trunk_713",
+      "bbox": [
+        1188,
+        1213,
+        4107,
+        4130
+      ],
+      "footprint_cells": 10,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        11,
+        11
+      ],
+      "end_local_yx": [
+        13,
+        12
+      ],
+      "parent_overlap_cells": 7
+    },
+    {
+      "id": "LP_branch_o2197_s4",
+      "parent": "LP_trunk_719",
+      "bbox": [
+        1203,
+        1229,
+        4166,
+        4191
+      ],
+      "footprint_cells": 10,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        13,
+        13
+      ],
+      "end_local_yx": [
+        11,
+        12
+      ],
+      "parent_overlap_cells": 6
+    },
+    {
+      "id": "LP_branch_o2214_s3",
+      "parent": "LP_trunk_719",
+      "bbox": [
+        1205,
+        1233,
+        4157,
+        4181
+      ],
+      "footprint_cells": 16,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        16,
+        11
+      ],
+      "end_local_yx": [
+        12,
+        12
+      ],
+      "parent_overlap_cells": 8
+    },
+    {
+      "id": "LP_branch_o2222",
+      "parent": "LP_trunk_719",
+      "bbox": [
+        1209,
+        1235,
+        4149,
+        4173
+      ],
+      "footprint_cells": 9,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        13,
+        11
+      ],
+      "end_local_yx": [
+        11,
+        11
+      ],
+      "parent_overlap_cells": 9
+    },
+    {
+      "id": "LP_branch_o2222_s1",
+      "parent": "LP_trunk_719",
+      "bbox": [
+        1209,
+        1235,
+        4149,
+        4173
+      ],
+      "footprint_cells": 11,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        13,
+        11
+      ],
+      "end_local_yx": [
+        11,
+        11
+      ],
+      "parent_overlap_cells": 11
+    },
+    {
+      "id": "LP_branch_o2227_s2",
+      "parent": "LP_trunk_719",
+      "bbox": [
+        1215,
+        1241,
+        4136,
+        4162
+      ],
+      "footprint_cells": 13,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        11,
+        12
+      ],
+      "end_local_yx": [
+        14,
+        13
+      ],
+      "parent_overlap_cells": 12
+    },
+    {
+      "id": "LP_branch_o2232_s1",
+      "parent": "LP_trunk_719",
+      "bbox": [
+        1217,
+        1244,
+        4128,
+        4152
+      ],
+      "footprint_cells": 12,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        15,
+        12
+      ],
+      "end_local_yx": [
+        12,
+        12
+      ],
+      "parent_overlap_cells": 11
+    },
+    {
+      "id": "LP_branch_LP_trunk_730_r3",
+      "parent": "LP_trunk_730",
+      "bbox": [
+        1232,
+        1258,
+        4173,
+        4198
+      ],
+      "footprint_cells": 5,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        14,
+        11
+      ],
+      "end_local_yx": [
+        12,
+        13
+      ],
+      "parent_overlap_cells": 5
+    },
+    {
+      "id": "LP_branch_o2240_s4",
+      "parent": "LP_trunk_730",
+      "bbox": [
+        1232,
+        1257,
+        4194,
+        4221
+      ],
+      "footprint_cells": 4,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        13,
+        14
+      ],
+      "end_local_yx": [
+        12,
+        12
+      ],
+      "parent_overlap_cells": 3
+    },
+    {
+      "id": "LP_branch_o2240_s5",
+      "parent": "LP_trunk_730",
+      "bbox": [
+        1231,
+        1256,
+        4194,
+        4220
+      ],
+      "footprint_cells": 5,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        11,
+        14
+      ],
+      "end_local_yx": [
+        13,
+        12
+      ],
+      "parent_overlap_cells": 3
+    },
+    {
+      "id": "LP_branch_o2240_s6",
+      "parent": "LP_trunk_730",
+      "bbox": [
+        1230,
+        1256,
+        4182,
+        4207
+      ],
+      "footprint_cells": 2,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        12,
+        12
+      ],
+      "end_local_yx": [
+        13,
+        12
+      ],
+      "parent_overlap_cells": 2
+    },
+    {
+      "id": "LP_branch_o2244_s1",
+      "parent": "LP_trunk_730",
+      "bbox": [
+        1234,
+        1261,
+        4171,
+        4196
+      ],
+      "footprint_cells": 3,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        12,
+        12
+      ],
+      "end_local_yx": [
+        14,
+        12
+      ],
+      "parent_overlap_cells": 3
+    },
+    {
+      "id": "LP_branch_o2267_s1",
+      "parent": "LP_trunk_735",
+      "bbox": [
+        1263,
+        1285,
+        4219,
+        4244
+      ],
+      "footprint_cells": 4,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        10,
+        13
+      ],
+      "end_local_yx": [
+        11,
+        11
+      ],
+      "parent_overlap_cells": 3
+    },
+    {
+      "id": "LP_branch_o2272_s1",
+      "parent": "LP_trunk_735",
+      "bbox": [
+        1263,
+        1288,
+        4219,
+        4241
+      ],
+      "footprint_cells": 5,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        14,
+        10
+      ],
+      "end_local_yx": [
+        11,
+        11
+      ],
+      "parent_overlap_cells": 4
+    },
+    {
+      "id": "LP_branch_o2284_s1",
+      "parent": "LP_trunk_735",
+      "bbox": [
+        1274,
+        1298,
+        4197,
+        4220
+      ],
+      "footprint_cells": 4,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        12,
+        10
+      ],
+      "end_local_yx": [
+        10,
+        11
+      ],
+      "parent_overlap_cells": 4
+    },
+    {
+      "id": "LP_branch_o2285_s1",
+      "parent": "LP_trunk_739",
+      "bbox": [
+        1278,
+        1297,
+        3693,
+        3712
+      ],
+      "footprint_cells": 4,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        10,
+        10
+      ],
+      "end_local_yx": [
+        8,
+        9
+      ],
+      "parent_overlap_cells": 2
+    },
+    {
+      "id": "LP_branch_o2286_s1",
+      "parent": "LP_trunk_739",
+      "bbox": [
+        1279,
+        1298,
+        3713,
+        3732
+      ],
+      "footprint_cells": 4,
+      "release_cells": 4,
+      "release_native_yx": [
+        [
+          1287,
+          3721
+        ],
+        [
+          1288,
+          3721
+        ],
+        [
+          1288,
+          3722
+        ],
+        [
+          1289,
+          3722
+        ]
+      ],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": false,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        8,
+        8
+      ],
+      "end_local_yx": [
+        10,
+        9
+      ],
+      "parent_overlap_cells": 3
+    },
+    {
+      "id": "LP_branch_o2288_s1",
+      "parent": "LP_trunk_739",
+      "bbox": [
+        1278,
+        1298,
+        3696,
+        3715
+      ],
+      "footprint_cells": 5,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        11,
+        10
+      ],
+      "end_local_yx": [
+        8,
+        8
+      ],
+      "parent_overlap_cells": 1
+    },
+    {
+      "id": "LP_branch_o2301_s2",
+      "parent": "LP_trunk_743",
+      "bbox": [
+        1302,
+        1329,
+        4256,
+        4280
+      ],
+      "footprint_cells": 5,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        14,
+        12
+      ],
+      "end_local_yx": [
+        11,
+        11
+      ],
+      "parent_overlap_cells": 5
+    },
+    {
+      "id": "LP_branch_o2308",
+      "parent": "LP_trunk_743",
+      "bbox": [
+        1312,
+        1338,
+        4252,
+        4277
+      ],
+      "footprint_cells": 13,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        14,
+        12
+      ],
+      "end_local_yx": [
+        11,
+        13
+      ],
+      "parent_overlap_cells": 10
+    },
+    {
+      "id": "LP_branch_o2308_s1",
+      "parent": "LP_trunk_743",
+      "bbox": [
+        1313,
+        1339,
+        4236,
+        4262
+      ],
+      "footprint_cells": 5,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        12,
+        12
+      ],
+      "end_local_yx": [
+        14,
+        14
+      ],
+      "parent_overlap_cells": 3
+    },
+    {
+      "id": "LP_branch_o2308_s2",
+      "parent": "LP_trunk_743",
+      "bbox": [
+        1312,
+        1338,
+        4252,
+        4277
+      ],
+      "footprint_cells": 5,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        14,
+        12
+      ],
+      "end_local_yx": [
+        11,
+        13
+      ],
+      "parent_overlap_cells": 4
+    },
+    {
+      "id": "LP_branch_o2312_s2",
+      "parent": "LP_trunk_743",
+      "bbox": [
+        1326,
+        1352,
+        4232,
+        4256
+      ],
+      "footprint_cells": 3,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        12,
+        12
+      ],
+      "end_local_yx": [
+        14,
+        12
+      ],
+      "parent_overlap_cells": 3
+    },
+    {
+      "id": "LP_branch_o2312_s4",
+      "parent": "LP_trunk_743",
+      "bbox": [
+        1326,
+        1352,
+        4232,
+        4256
+      ],
+      "footprint_cells": 3,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        12,
+        12
+      ],
+      "end_local_yx": [
+        14,
+        12
+      ],
+      "parent_overlap_cells": 3
+    },
+    {
+      "id": "LP_branch_o2315_s2",
+      "parent": "LP_trunk_743",
+      "bbox": [
+        1328,
+        1354,
+        4216,
+        4241
+      ],
+      "footprint_cells": 4,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        11,
+        11
+      ],
+      "end_local_yx": [
+        13,
+        12
+      ],
+      "parent_overlap_cells": 3
+    },
+    {
+      "id": "LP_branch_o2316_s2",
+      "parent": "LP_trunk_743",
+      "bbox": [
+        1330,
+        1356,
+        4213,
+        4237
+      ],
+      "footprint_cells": 4,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        11,
+        11
+      ],
+      "end_local_yx": [
+        14,
+        11
+      ],
+      "parent_overlap_cells": 4
+    },
+    {
+      "id": "LP_branch_o2318",
+      "parent": "LP_trunk_747",
+      "bbox": [
+        1337,
+        1357,
+        3719,
+        3738
+      ],
+      "footprint_cells": 16,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        11,
+        10
+      ],
+      "end_local_yx": [
+        9,
+        9
+      ],
+      "parent_overlap_cells": 4
+    },
+    {
+      "id": "LP_branch_o2318_s1",
+      "parent": "LP_trunk_747",
+      "bbox": [
+        1340,
+        1357,
+        3710,
+        3729
+      ],
+      "footprint_cells": 5,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        7,
+        8
+      ],
+      "end_local_yx": [
+        9,
+        10
+      ],
+      "parent_overlap_cells": 2
+    },
+    {
+      "id": "LP_branch_o2318_s3",
+      "parent": "LP_trunk_747",
+      "bbox": [
+        1338,
+        1356,
+        3720,
+        3737
+      ],
+      "footprint_cells": 4,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        10,
+        9
+      ],
+      "end_local_yx": [
+        8,
+        8
+      ],
+      "parent_overlap_cells": 1
+    },
+    {
+      "id": "LP_branch_o2319",
+      "parent": "LP_trunk_747",
+      "bbox": [
+        1345,
+        1362,
+        3706,
+        3723
+      ],
+      "footprint_cells": 4,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        7,
+        8
+      ],
+      "end_local_yx": [
+        9,
+        9
+      ],
+      "parent_overlap_cells": 3
+    },
+    {
+      "id": "LP_branch_o2319_s3",
+      "parent": "LP_trunk_747",
+      "bbox": [
+        1342,
+        1360,
+        3708,
+        3725
+      ],
+      "footprint_cells": 4,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        8,
+        7
+      ],
+      "end_local_yx": [
+        10,
+        8
+      ],
+      "parent_overlap_cells": 2
+    },
+    {
+      "id": "LP_branch_o2322_s1",
+      "parent": "LP_trunk_747",
+      "bbox": [
+        1347,
+        1365,
+        3704,
+        3722
+      ],
+      "footprint_cells": 4,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        9,
+        9
+      ],
+      "end_local_yx": [
+        7,
+        8
+      ],
+      "parent_overlap_cells": 1
+    },
+    {
+      "id": "LP_branch_o2322_s2",
+      "parent": "LP_trunk_747",
+      "bbox": [
+        1349,
+        1365,
+        3697,
+        3713
+      ],
+      "footprint_cells": 3,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        7,
+        8
+      ],
+      "end_local_yx": [
+        8,
+        7
+      ],
+      "parent_overlap_cells": 1
+    },
+    {
+      "id": "LP_branch_o2325_s2",
+      "parent": "LP_trunk_747",
+      "bbox": [
+        1350,
+        1368,
+        3694,
+        3711
+      ],
+      "footprint_cells": 4,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        10,
+        9
+      ],
+      "end_local_yx": [
+        8,
+        8
+      ],
+      "parent_overlap_cells": 1
+    },
+    {
+      "id": "LP_branch_LP_trunk_748_r4",
+      "parent": "LP_trunk_748",
+      "bbox": [
+        1347,
+        1364,
+        3812,
+        3828
+      ],
+      "footprint_cells": 2,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        8,
+        7
+      ],
+      "end_local_yx": [
+        9,
+        7
+      ],
+      "parent_overlap_cells": 2
+    },
+    {
+      "id": "LP_branch_o2320",
+      "parent": "LP_trunk_748",
+      "bbox": [
+        1343,
+        1362,
+        3820,
+        3838
+      ],
+      "footprint_cells": 17,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        10,
+        9
+      ],
+      "end_local_yx": [
+        8,
+        9
+      ],
+      "parent_overlap_cells": 5
+    },
+    {
+      "id": "LP_branch_o2320_s1",
+      "parent": "LP_trunk_748",
+      "bbox": [
+        1344,
+        1361,
+        3821,
+        3837
+      ],
+      "footprint_cells": 4,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        9,
+        8
+      ],
+      "end_local_yx": [
+        7,
+        8
+      ],
+      "parent_overlap_cells": 1
+    },
+    {
+      "id": "LP_branch_o2320_s2",
+      "parent": "LP_trunk_748",
+      "bbox": [
+        1359,
+        1376,
+        3802,
+        3820
+      ],
+      "footprint_cells": 5,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        8,
+        10
+      ],
+      "end_local_yx": [
+        7,
+        7
+      ],
+      "parent_overlap_cells": 2
+    },
+    {
+      "id": "LP_branch_o2320_s3",
+      "parent": "LP_trunk_748",
+      "bbox": [
+        1345,
+        1362,
+        3812,
+        3828
+      ],
+      "footprint_cells": 3,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        9,
+        8
+      ],
+      "end_local_yx": [
+        7,
+        8
+      ],
+      "parent_overlap_cells": 3
+    },
+    {
+      "id": "LP_branch_o2336",
+      "parent": "LP_trunk_750",
+      "bbox": [
+        1376,
+        1392,
+        3848,
+        3865
+      ],
+      "footprint_cells": 3,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        7,
+        7
+      ],
+      "end_local_yx": [
+        8,
+        8
+      ],
+      "parent_overlap_cells": 1
+    },
+    {
+      "id": "LP_branch_o2336_s1",
+      "parent": "LP_trunk_750",
+      "bbox": [
+        1375,
+        1392,
+        3849,
+        3865
+      ],
+      "footprint_cells": 3,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        7,
+        7
+      ],
+      "end_local_yx": [
+        9,
+        7
+      ],
+      "parent_overlap_cells": 1
+    },
+    {
+      "id": "LP_branch_o2338_s2",
+      "parent": "LP_trunk_750",
+      "bbox": [
+        1380,
+        1397,
+        3846,
+        3862
+      ],
+      "footprint_cells": 2,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        9,
+        7
+      ],
+      "end_local_yx": [
+        8,
+        7
+      ],
+      "parent_overlap_cells": 1
+    },
+    {
+      "id": "LP_branch_o2335",
+      "parent": "LP_trunk_752",
+      "bbox": [
+        1367,
+        1393,
+        4260,
+        4285
+      ],
+      "footprint_cells": 19,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        13,
+        11
+      ],
+      "end_local_yx": [
+        11,
+        12
+      ],
+      "parent_overlap_cells": 14
+    },
+    {
+      "id": "LP_branch_o2335_s1",
+      "parent": "LP_trunk_752",
+      "bbox": [
+        1367,
+        1393,
+        4260,
+        4285
+      ],
+      "footprint_cells": 4,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        13,
+        11
+      ],
+      "end_local_yx": [
+        11,
+        12
+      ],
+      "parent_overlap_cells": 4
+    },
+    {
+      "id": "LP_branch_o2335_s2",
+      "parent": "LP_trunk_752",
+      "bbox": [
+        1371,
+        1397,
+        4248,
+        4273
+      ],
+      "footprint_cells": 3,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        13,
+        11
+      ],
+      "end_local_yx": [
+        12,
+        12
+      ],
+      "parent_overlap_cells": 2
+    },
+    {
+      "id": "LP_branch_o2335_s3",
+      "parent": "LP_trunk_752",
+      "bbox": [
+        1370,
+        1395,
+        4253,
+        4279
+      ],
+      "footprint_cells": 4,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        11,
+        13
+      ],
+      "end_local_yx": [
+        13,
+        12
+      ],
+      "parent_overlap_cells": 4
+    },
+    {
+      "id": "LP_branch_o2345_s2",
+      "parent": "LP_trunk_753",
+      "bbox": [
+        1388,
+        1407,
+        3882,
+        3900
+      ],
+      "footprint_cells": 3,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        8,
+        9
+      ],
+      "end_local_yx": [
+        9,
+        8
+      ],
+      "parent_overlap_cells": 2
+    },
+    {
+      "id": "LP_branch_o2357_s1",
+      "parent": "LP_trunk_753",
+      "bbox": [
+        1406,
+        1425,
+        3871,
+        3890
+      ],
+      "footprint_cells": 4,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        10,
+        10
+      ],
+      "end_local_yx": [
+        9,
+        8
+      ],
+      "parent_overlap_cells": 1
+    },
+    {
+      "id": "LP_branch_o2358_s2",
+      "parent": "LP_trunk_757",
+      "bbox": [
+        1412,
+        1427,
+        3933,
+        3947
+      ],
+      "footprint_cells": 3,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        6,
+        6
+      ],
+      "end_local_yx": [
+        7,
+        7
+      ],
+      "parent_overlap_cells": 1
+    },
+    {
+      "id": "LP_branch_o2358_s3",
+      "parent": "LP_trunk_757",
+      "bbox": [
+        1427,
+        1443,
+        3933,
+        3948
+      ],
+      "footprint_cells": 4,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        9,
+        8
+      ],
+      "end_local_yx": [
+        7,
+        7
+      ],
+      "parent_overlap_cells": 1
+    },
+    {
+      "id": "LP_branch_o2365",
+      "parent": "LP_trunk_758",
+      "bbox": [
+        1415,
+        1441,
+        4308,
+        4333
+      ],
+      "footprint_cells": 10,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        11,
+        12
+      ],
+      "end_local_yx": [
+        13,
+        13
+      ],
+      "parent_overlap_cells": 4
+    },
+    {
+      "id": "LP_branch_o2365_s1",
+      "parent": "LP_trunk_758",
+      "bbox": [
+        1417,
+        1443,
+        4308,
+        4333
+      ],
+      "footprint_cells": 5,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        13,
+        11
+      ],
+      "end_local_yx": [
+        11,
+        13
+      ],
+      "parent_overlap_cells": 5
+    },
+    {
+      "id": "LP_branch_o2365_s2",
+      "parent": "LP_trunk_758",
+      "bbox": [
+        1417,
+        1443,
+        4308,
+        4333
+      ],
+      "footprint_cells": 5,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        13,
+        11
+      ],
+      "end_local_yx": [
+        11,
+        13
+      ],
+      "parent_overlap_cells": 5
+    },
+    {
+      "id": "LP_branch_o2365_s3",
+      "parent": "LP_trunk_758",
+      "bbox": [
+        1417,
+        1443,
+        4308,
+        4333
+      ],
+      "footprint_cells": 5,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        13,
+        11
+      ],
+      "end_local_yx": [
+        11,
+        13
+      ],
+      "parent_overlap_cells": 5
+    },
+    {
+      "id": "LP_branch_o2365_s4",
+      "parent": "LP_trunk_758",
+      "bbox": [
+        1417,
+        1443,
+        4308,
+        4333
+      ],
+      "footprint_cells": 5,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        13,
+        11
+      ],
+      "end_local_yx": [
+        11,
+        13
+      ],
+      "parent_overlap_cells": 5
+    },
+    {
+      "id": "LP_branch_o2365_s5",
+      "parent": "LP_trunk_758",
+      "bbox": [
+        1415,
+        1441,
+        4308,
+        4333
+      ],
+      "footprint_cells": 5,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        11,
+        12
+      ],
+      "end_local_yx": [
+        13,
+        13
+      ],
+      "parent_overlap_cells": 2
+    },
+    {
+      "id": "LP_branch_o2365_s6",
+      "parent": "LP_trunk_758",
+      "bbox": [
+        1417,
+        1442,
+        4308,
+        4333
+      ],
+      "footprint_cells": 4,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        13,
+        12
+      ],
+      "end_local_yx": [
+        11,
+        13
+      ],
+      "parent_overlap_cells": 4
+    },
+    {
+      "id": "LP_branch_o2365_s7",
+      "parent": "LP_trunk_758",
+      "bbox": [
+        1414,
+        1441,
+        4309,
+        4333
+      ],
+      "footprint_cells": 5,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        12,
+        12
+      ],
+      "end_local_yx": [
+        14,
+        12
+      ],
+      "parent_overlap_cells": 2
+    },
+    {
+      "id": "LP_branch_o2369",
+      "parent": "LP_trunk_758",
+      "bbox": [
+        1429,
+        1452,
+        4298,
+        4323
+      ],
+      "footprint_cells": 5,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        10,
+        11
+      ],
+      "end_local_yx": [
+        12,
+        13
+      ],
+      "parent_overlap_cells": 3
+    },
+    {
+      "id": "LP_branch_o2369_s1",
+      "parent": "LP_trunk_758",
+      "bbox": [
+        1429,
+        1454,
+        4283,
+        4307
+      ],
+      "footprint_cells": 6,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        10,
+        11
+      ],
+      "end_local_yx": [
+        13,
+        13
+      ],
+      "parent_overlap_cells": 4
+    },
+    {
+      "id": "LP_branch_o2372_s1",
+      "parent": "LP_trunk_758",
+      "bbox": [
+        1432,
+        1457,
+        4270,
+        4292
+      ],
+      "footprint_cells": 6,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        10,
+        11
+      ],
+      "end_local_yx": [
+        13,
+        11
+      ],
+      "parent_overlap_cells": 5
+    },
+    {
+      "id": "LP_branch_o2370_s1",
+      "parent": "LP_trunk_760",
+      "bbox": [
+        1454,
+        1470,
+        3963,
+        3978
+      ],
+      "footprint_cells": 3,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        7,
+        7
+      ],
+      "end_local_yx": [
+        9,
+        7
+      ],
+      "parent_overlap_cells": 1
+    },
+    {
+      "id": "LP_branch_o2370_s2",
+      "parent": "LP_trunk_760",
+      "bbox": [
+        1461,
+        1475,
+        3960,
+        3975
+      ],
+      "footprint_cells": 3,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        7,
+        8
+      ],
+      "end_local_yx": [
+        6,
+        7
+      ],
+      "parent_overlap_cells": 1
+    },
+    {
+      "id": "LP_branch_o2370_s3",
+      "parent": "LP_trunk_760",
+      "bbox": [
+        1455,
+        1470,
+        3964,
+        3978
+      ],
+      "footprint_cells": 4,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        6,
+        7
+      ],
+      "end_local_yx": [
+        8,
+        6
+      ],
+      "parent_overlap_cells": 1
+    },
+    {
+      "id": "LP_branch_o2370_s4",
+      "parent": "LP_trunk_760",
+      "bbox": [
+        1455,
+        1470,
+        3964,
+        3978
+      ],
+      "footprint_cells": 3,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        6,
+        7
+      ],
+      "end_local_yx": [
+        8,
+        6
+      ],
+      "parent_overlap_cells": 2
+    },
+    {
+      "id": "LP_branch_o2370_s5",
+      "parent": "LP_trunk_760",
+      "bbox": [
+        1435,
+        1449,
+        3965,
+        3980
+      ],
+      "footprint_cells": 3,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        7,
+        6
+      ],
+      "end_local_yx": [
+        6,
+        8
+      ],
+      "parent_overlap_cells": 2
+    },
+    {
+      "id": "LP_branch_o2370_s6",
+      "parent": "LP_trunk_760",
+      "bbox": [
+        1435,
+        1449,
+        3965,
+        3980
+      ],
+      "footprint_cells": 4,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        7,
+        6
+      ],
+      "end_local_yx": [
+        6,
+        8
+      ],
+      "parent_overlap_cells": 2
+    },
+    {
+      "id": "LP_branch_LP_trunk_761_r3",
+      "parent": "LP_trunk_761",
+      "bbox": [
+        1446,
+        1469,
+        4443,
+        4467
+      ],
+      "footprint_cells": 5,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        11,
+        13
+      ],
+      "end_local_yx": [
+        10,
+        10
+      ],
+      "parent_overlap_cells": 5
+    },
+    {
+      "id": "LP_branch_o2374",
+      "parent": "LP_trunk_761",
+      "bbox": [
+        1439,
+        1463,
+        4435,
+        4457
+      ],
+      "footprint_cells": 10,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        12,
+        11
+      ],
+      "end_local_yx": [
+        10,
+        10
+      ],
+      "parent_overlap_cells": 8
+    },
+    {
+      "id": "LP_branch_o2374_s1",
+      "parent": "LP_trunk_761",
+      "bbox": [
+        1439,
+        1463,
+        4435,
+        4458
+      ],
+      "footprint_cells": 4,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        12,
+        11
+      ],
+      "end_local_yx": [
+        10,
+        10
+      ],
+      "parent_overlap_cells": 4
+    },
+    {
+      "id": "LP_branch_o2374_s2",
+      "parent": "LP_trunk_761",
+      "bbox": [
+        1440,
+        1464,
+        4439,
+        4462
+      ],
+      "footprint_cells": 4,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        11,
+        11
+      ],
+      "end_local_yx": [
+        13,
+        10
+      ],
+      "parent_overlap_cells": 3
+    },
+    {
+      "id": "LP_branch_o2380_s11",
+      "parent": "LP_trunk_761",
+      "bbox": [
+        1457,
+        1480,
+        4458,
+        4482
+      ],
+      "footprint_cells": 4,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        10,
+        11
+      ],
+      "end_local_yx": [
+        12,
+        12
+      ],
+      "parent_overlap_cells": 4
+    },
+    {
+      "id": "LP_branch_o2380_s2",
+      "parent": "LP_trunk_761",
+      "bbox": [
+        1450,
+        1473,
+        4450,
+        4474
+      ],
+      "footprint_cells": 5,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        10,
+        11
+      ],
+      "end_local_yx": [
+        12,
+        13
+      ],
+      "parent_overlap_cells": 5
+    },
+    {
+      "id": "LP_branch_o2380_s4",
+      "parent": "LP_trunk_761",
+      "bbox": [
+        1450,
+        1473,
+        4450,
+        4474
+      ],
+      "footprint_cells": 5,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        10,
+        11
+      ],
+      "end_local_yx": [
+        12,
+        13
+      ],
+      "parent_overlap_cells": 5
+    },
+    {
+      "id": "LP_branch_o2380_s6",
+      "parent": "LP_trunk_761",
+      "bbox": [
+        1478,
+        1503,
+        4463,
+        4486
+      ],
+      "footprint_cells": 5,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        13,
+        11
+      ],
+      "end_local_yx": [
+        10,
+        12
+      ],
+      "parent_overlap_cells": 5
+    },
+    {
+      "id": "LP_branch_o2379_s3",
+      "parent": "LP_trunk_762",
+      "bbox": [
+        1450,
+        1474,
+        4527,
+        4550
+      ],
+      "footprint_cells": 3,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        11,
+        11
+      ],
+      "end_local_yx": [
+        12,
+        10
+      ],
+      "parent_overlap_cells": 3
+    },
+    {
+      "id": "LP_branch_o2379_s5",
+      "parent": "LP_trunk_762",
+      "bbox": [
+        1459,
+        1484,
+        4523,
+        4546
+      ],
+      "footprint_cells": 5,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        13,
+        12
+      ],
+      "end_local_yx": [
+        11,
+        10
+      ],
+      "parent_overlap_cells": 4
+    },
+    {
+      "id": "LP_branch_o2384_s1",
+      "parent": "LP_trunk_762",
+      "bbox": [
+        1462,
+        1486,
+        4520,
+        4543
+      ],
+      "footprint_cells": 4,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        13,
+        12
+      ],
+      "end_local_yx": [
+        11,
+        11
+      ],
+      "parent_overlap_cells": 3
+    },
+    {
+      "id": "LP_branch_o2389",
+      "parent": "LP_trunk_762",
+      "bbox": [
+        1475,
+        1499,
+        4511,
+        4533
+      ],
+      "footprint_cells": 13,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        10,
+        10
+      ],
+      "end_local_yx": [
+        13,
+        11
+      ],
+      "parent_overlap_cells": 13
+    },
+    {
+      "id": "LP_branch_o2389_s1",
+      "parent": "LP_trunk_762",
+      "bbox": [
+        1475,
+        1499,
+        4510,
+        4533
+      ],
+      "footprint_cells": 5,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        10,
+        11
+      ],
+      "end_local_yx": [
+        13,
+        12
+      ],
+      "parent_overlap_cells": 5
+    },
+    {
+      "id": "LP_branch_o2388_s4",
+      "parent": "LP_trunk_765",
+      "bbox": [
+        1484,
+        1500,
+        4027,
+        4045
+      ],
+      "footprint_cells": 3,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        8,
+        9
+      ],
+      "end_local_yx": [
+        7,
+        8
+      ],
+      "parent_overlap_cells": 1
+    },
+    {
+      "id": "LP_branch_o2388_s5",
+      "parent": "LP_trunk_765",
+      "bbox": [
+        1479,
+        1496,
+        4037,
+        4053
+      ],
+      "footprint_cells": 3,
+      "release_cells": 2,
+      "release_native_yx": [
+        [
+          1486,
+          4045
+        ],
+        [
+          1487,
+          4045
+        ]
+      ],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": false,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        9,
+        8
+      ],
+      "end_local_yx": [
+        7,
+        8
+      ],
+      "parent_overlap_cells": 1
+    },
+    {
+      "id": "LP_branch_o2390_s1",
+      "parent": "LP_trunk_765",
+      "bbox": [
+        1484,
+        1501,
+        4013,
+        4030
+      ],
+      "footprint_cells": 2,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 2,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": false,
+      "start_local_yx": [
+        8,
+        8
+      ],
+      "end_local_yx": [
+        7,
+        8
+      ],
+      "parent_overlap_cells": 1
+    },
+    {
+      "id": "LP_branch_o2392_s1",
+      "parent": "LP_trunk_765",
+      "bbox": [
+        1484,
+        1502,
+        4011,
+        4028
+      ],
+      "footprint_cells": 6,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 6,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": false,
+      "start_local_yx": [
+        10,
+        9
+      ],
+      "end_local_yx": [
+        7,
+        7
+      ],
+      "parent_overlap_cells": 2
+    },
+    {
+      "id": "LP_branch_o2395_s5",
+      "parent": "LP_trunk_766",
+      "bbox": [
+        1492,
+        1511,
+        4543,
+        4561
+      ],
+      "footprint_cells": 4,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        8,
+        9
+      ],
+      "end_local_yx": [
+        10,
+        8
+      ],
+      "parent_overlap_cells": 4
+    },
+    {
+      "id": "LP_branch_o2404",
+      "parent": "LP_trunk_767",
+      "bbox": [
+        1504,
+        1527,
+        4307,
+        4332
+      ],
+      "footprint_cells": 8,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        10,
+        13
+      ],
+      "end_local_yx": [
+        11,
+        11
+      ],
+      "parent_overlap_cells": 3
+    },
+    {
+      "id": "LP_branch_o2404_s1",
+      "parent": "LP_trunk_767",
+      "bbox": [
+        1505,
+        1528,
+        4307,
+        4329
+      ],
+      "footprint_cells": 3,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        12,
+        11
+      ],
+      "end_local_yx": [
+        10,
+        11
+      ],
+      "parent_overlap_cells": 1
+    },
+    {
+      "id": "LP_branch_o2404_s2",
+      "parent": "LP_trunk_767",
+      "bbox": [
+        1505,
+        1528,
+        4307,
+        4329
+      ],
+      "footprint_cells": 4,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        12,
+        10
+      ],
+      "end_local_yx": [
+        10,
+        11
+      ],
+      "parent_overlap_cells": 1
+    },
+    {
+      "id": "LP_branch_o2404_s3",
+      "parent": "LP_trunk_767",
+      "bbox": [
+        1505,
+        1528,
+        4307,
+        4329
+      ],
+      "footprint_cells": 4,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        12,
+        10
+      ],
+      "end_local_yx": [
+        10,
+        11
+      ],
+      "parent_overlap_cells": 1
+    },
+    {
+      "id": "LP_branch_o2404_s4",
+      "parent": "LP_trunk_767",
+      "bbox": [
+        1504,
+        1527,
+        4307,
+        4332
+      ],
+      "footprint_cells": 4,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        10,
+        13
+      ],
+      "end_local_yx": [
+        11,
+        11
+      ],
+      "parent_overlap_cells": 2
+    },
+    {
+      "id": "LP_branch_o2404_s5",
+      "parent": "LP_trunk_767",
+      "bbox": [
+        1505,
+        1529,
+        4307,
+        4329
+      ],
+      "footprint_cells": 4,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        12,
+        10
+      ],
+      "end_local_yx": [
+        10,
+        11
+      ],
+      "parent_overlap_cells": 1
+    },
+    {
+      "id": "LP_branch_o2407_s1",
+      "parent": "LP_trunk_769",
+      "bbox": [
+        1522,
+        1543,
+        4394,
+        4415
+      ],
+      "footprint_cells": 3,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        10,
+        10
+      ],
+      "end_local_yx": [
+        11,
+        11
+      ],
+      "parent_overlap_cells": 3
+    },
+    {
+      "id": "LP_branch_o2407_s4",
+      "parent": "LP_trunk_769",
+      "bbox": [
+        1530,
+        1553,
+        4416,
+        4436
+      ],
+      "footprint_cells": 5,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        12,
+        10
+      ],
+      "end_local_yx": [
+        9,
+        9
+      ],
+      "parent_overlap_cells": 5
+    },
+    {
+      "id": "LP_branch_o2407_s7",
+      "parent": "LP_trunk_769",
+      "bbox": [
+        1527,
+        1549,
+        4408,
+        4429
+      ],
+      "footprint_cells": 4,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        11,
+        11
+      ],
+      "end_local_yx": [
+        10,
+        9
+      ],
+      "parent_overlap_cells": 4
+    },
+    {
+      "id": "LP_branch_o2407_s9",
+      "parent": "LP_trunk_769",
+      "bbox": [
+        1517,
+        1538,
+        4389,
+        4409
+      ],
+      "footprint_cells": 5,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        9,
+        9
+      ],
+      "end_local_yx": [
+        11,
+        9
+      ],
+      "parent_overlap_cells": 2
+    },
+    {
+      "id": "LP_branch_o2417",
+      "parent": "LP_trunk_769",
+      "bbox": [
+        1542,
+        1564,
+        4428,
+        4448
+      ],
+      "footprint_cells": 5,
+      "release_cells": 4,
+      "release_native_yx": [
+        [
+          1552,
+          4437
+        ],
+        [
+          1553,
+          4437
+        ],
+        [
+          1553,
+          4438
+        ],
+        [
+          1554,
+          4438
+        ]
+      ],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": false,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        12,
+        10
+      ],
+      "end_local_yx": [
+        9,
+        9
+      ],
+      "parent_overlap_cells": 5
+    },
+    {
+      "id": "LP_branch_o2422_s2",
+      "parent": "LP_trunk_769",
+      "bbox": [
+        1547,
+        1569,
+        4432,
+        4453
+      ],
+      "footprint_cells": 4,
+      "release_cells": 4,
+      "release_native_yx": [
+        [
+          1557,
+          4442
+        ],
+        [
+          1558,
+          4442
+        ],
+        [
+          1559,
+          4441
+        ],
+        [
+          1559,
+          4442
+        ]
+      ],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": false,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        10,
+        10
+      ],
+      "end_local_yx": [
+        12,
+        9
+      ],
+      "parent_overlap_cells": 4
+    },
+    {
+      "id": "LP_branch_LP_trunk_770_r3",
+      "parent": "LP_trunk_770",
+      "bbox": [
+        1544,
+        1563,
+        4017,
+        4036
+      ],
+      "footprint_cells": 2,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        9,
+        9
+      ],
+      "end_local_yx": [
+        10,
+        9
+      ],
+      "parent_overlap_cells": 2
+    },
+    {
+      "id": "LP_branch_LP_trunk_770_r4",
+      "parent": "LP_trunk_770",
+      "bbox": [
+        1539,
+        1559,
+        4026,
+        4044
+      ],
+      "footprint_cells": 2,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        10,
+        9
+      ],
+      "end_local_yx": [
+        9,
+        9
+      ],
+      "parent_overlap_cells": 2
+    },
+    {
+      "id": "LP_branch_o2413_s1",
+      "parent": "LP_trunk_770",
+      "bbox": [
+        1542,
+        1561,
+        4024,
+        4044
+      ],
+      "footprint_cells": 3,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        9,
+        9
+      ],
+      "end_local_yx": [
+        9,
+        11
+      ],
+      "parent_overlap_cells": 3
+    },
+    {
+      "id": "LP_branch_o2413_s3",
+      "parent": "LP_trunk_770",
+      "bbox": [
+        1544,
+        1564,
+        4014,
+        4032
+      ],
+      "footprint_cells": 4,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 2,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": false,
+      "start_local_yx": [
+        8,
+        8
+      ],
+      "end_local_yx": [
+        10,
+        9
+      ],
+      "parent_overlap_cells": 2
+    },
+    {
+      "id": "LP_branch_o2411_s1",
+      "parent": "LP_trunk_771",
+      "bbox": [
+        1534,
+        1560,
+        4360,
+        4385
+      ],
+      "footprint_cells": 4,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 1,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": false,
+      "start_local_yx": [
+        12,
+        11
+      ],
+      "end_local_yx": [
+        13,
+        13
+      ],
+      "parent_overlap_cells": 4
+    },
+    {
+      "id": "LP_branch_o2411_s2",
+      "parent": "LP_trunk_771",
+      "bbox": [
+        1542,
+        1567,
+        4366,
+        4391
+      ],
+      "footprint_cells": 3,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 1,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": false,
+      "start_local_yx": [
+        11,
+        12
+      ],
+      "end_local_yx": [
+        13,
+        12
+      ],
+      "parent_overlap_cells": 3
+    },
+    {
+      "id": "LP_branch_o2411_s5",
+      "parent": "LP_trunk_771",
+      "bbox": [
+        1543,
+        1570,
+        4366,
+        4391
+      ],
+      "footprint_cells": 5,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 4,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": false,
+      "start_local_yx": [
+        14,
+        12
+      ],
+      "end_local_yx": [
+        12,
+        12
+      ],
+      "parent_overlap_cells": 5
+    },
+    {
+      "id": "LP_branch_o2425_s3",
+      "parent": "LP_trunk_771",
+      "bbox": [
+        1550,
+        1576,
+        4369,
+        4393
+      ],
+      "footprint_cells": 3,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        12,
+        11
+      ],
+      "end_local_yx": [
+        13,
+        12
+      ],
+      "parent_overlap_cells": 3
+    },
+    {
+      "id": "LP_branch_o2434_s4",
+      "parent": "LP_trunk_771",
+      "bbox": [
+        1567,
+        1593,
+        4375,
+        4399
+      ],
+      "footprint_cells": 4,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        11,
+        12
+      ],
+      "end_local_yx": [
+        14,
+        12
+      ],
+      "parent_overlap_cells": 4
+    },
+    {
+      "id": "LP_branch_o2424_s4",
+      "parent": "LP_trunk_773",
+      "bbox": [
+        1554,
+        1569,
+        4066,
+        4080
+      ],
+      "footprint_cells": 3,
+      "release_cells": 3,
+      "release_native_yx": [
+        [
+          1561,
+          4072
+        ],
+        [
+          1561,
+          4073
+        ],
+        [
+          1562,
+          4073
+        ]
+      ],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": false,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        8,
+        7
+      ],
+      "end_local_yx": [
+        7,
+        7
+      ],
+      "parent_overlap_cells": 2
+    },
+    {
+      "id": "LP_branch_o2427_s1",
+      "parent": "LP_trunk_774",
+      "bbox": [
+        1561,
+        1581,
+        4264,
+        4282
+      ],
+      "footprint_cells": 3,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        10,
+        9
+      ],
+      "end_local_yx": [
+        9,
+        8
+      ],
+      "parent_overlap_cells": 1
+    },
+    {
+      "id": "LP_branch_o2428_s5",
+      "parent": "LP_trunk_774",
+      "bbox": [
+        1559,
+        1578,
+        4278,
+        4297
+      ],
+      "footprint_cells": 4,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        8,
+        10
+      ],
+      "end_local_yx": [
+        9,
+        8
+      ],
+      "parent_overlap_cells": 1
+    },
+    {
+      "id": "LP_branch_o2431",
+      "parent": "LP_trunk_774",
+      "bbox": [
+        1561,
+        1581,
+        4241,
+        4260
+      ],
+      "footprint_cells": 4,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        10,
+        9
+      ],
+      "end_local_yx": [
+        8,
+        10
+      ],
+      "parent_overlap_cells": 1
+    },
+    {
+      "id": "LP_branch_o2431_s1",
+      "parent": "LP_trunk_774",
+      "bbox": [
+        1561,
+        1581,
+        4242,
+        4260
+      ],
+      "footprint_cells": 4,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        10,
+        8
+      ],
+      "end_local_yx": [
+        8,
+        9
+      ],
+      "parent_overlap_cells": 1
+    },
+    {
+      "id": "LP_branch_o2441_s1",
+      "parent": "LP_trunk_775",
+      "bbox": [
+        1588,
+        1609,
+        4322,
+        4343
+      ],
+      "footprint_cells": 4,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 4,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": false,
+      "start_local_yx": [
+        11,
+        10
+      ],
+      "end_local_yx": [
+        9,
+        9
+      ],
+      "parent_overlap_cells": 4
+    },
+    {
+      "id": "LP_branch_o2441_s2",
+      "parent": "LP_trunk_775",
+      "bbox": [
+        1591,
+        1612,
+        4316,
+        4336
+      ],
+      "footprint_cells": 3,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 3,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": false,
+      "start_local_yx": [
+        11,
+        9
+      ],
+      "end_local_yx": [
+        9,
+        9
+      ],
+      "parent_overlap_cells": 3
+    },
+    {
+      "id": "LP_branch_o2441_s4",
+      "parent": "LP_trunk_775",
+      "bbox": [
+        1588,
+        1608,
+        4322,
+        4345
+      ],
+      "footprint_cells": 5,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 5,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": false,
+      "start_local_yx": [
+        10,
+        12
+      ],
+      "end_local_yx": [
+        9,
+        9
+      ],
+      "parent_overlap_cells": 3
+    },
+    {
+      "id": "LP_branch_LP_trunk_777_r1",
+      "parent": "LP_trunk_777",
+      "bbox": [
+        1609,
+        1626,
+        4084,
+        4102
+      ],
+      "footprint_cells": 3,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        8,
+        9
+      ],
+      "end_local_yx": [
+        7,
+        8
+      ],
+      "parent_overlap_cells": 2
+    },
+    {
+      "id": "LP_branch_o2442_s4",
+      "parent": "LP_trunk_777",
+      "bbox": [
+        1599,
+        1618,
+        4088,
+        4105
+      ],
+      "footprint_cells": 5,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        7,
+        8
+      ],
+      "end_local_yx": [
+        11,
+        8
+      ],
+      "parent_overlap_cells": 1
+    },
+    {
+      "id": "LP_branch_o2444_s1",
+      "parent": "LP_trunk_777",
+      "bbox": [
+        1609,
+        1626,
+        4084,
+        4101
+      ],
+      "footprint_cells": 4,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        9,
+        9
+      ],
+      "end_local_yx": [
+        7,
+        8
+      ],
+      "parent_overlap_cells": 2
+    },
+    {
+      "id": "LP_branch_o2444_s3",
+      "parent": "LP_trunk_777",
+      "bbox": [
+        1609,
+        1626,
+        4084,
+        4101
+      ],
+      "footprint_cells": 4,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        9,
+        9
+      ],
+      "end_local_yx": [
+        7,
+        8
+      ],
+      "parent_overlap_cells": 2
+    },
+    {
+      "id": "LP_branch_o2444_s4",
+      "parent": "LP_trunk_777",
+      "bbox": [
+        1602,
+        1619,
+        4086,
+        4103
+      ],
+      "footprint_cells": 5,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        7,
+        7
+      ],
+      "end_local_yx": [
+        9,
+        9
+      ],
+      "parent_overlap_cells": 2
+    },
+    {
+      "id": "LP_branch_o2445_s1",
+      "parent": "LP_trunk_778",
+      "bbox": [
+        1616,
+        1633,
+        4131,
+        4148
+      ],
+      "footprint_cells": 3,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        9,
+        9
+      ],
+      "end_local_yx": [
+        8,
+        8
+      ],
+      "parent_overlap_cells": 1
+    },
+    {
+      "id": "LP_branch_o2445_s2",
+      "parent": "LP_trunk_778",
+      "bbox": [
+        1615,
+        1632,
+        4131,
+        4147
+      ],
+      "footprint_cells": 2,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        8,
+        8
+      ],
+      "end_local_yx": [
+        9,
+        8
+      ],
+      "parent_overlap_cells": 2
+    },
+    {
+      "id": "LP_branch_o2445_s3",
+      "parent": "LP_trunk_778",
+      "bbox": [
+        1615,
+        1632,
+        4131,
+        4148
+      ],
+      "footprint_cells": 2,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        8,
+        8
+      ],
+      "end_local_yx": [
+        9,
+        8
+      ],
+      "parent_overlap_cells": 2
+    },
+    {
+      "id": "LP_branch_o2445_s4",
+      "parent": "LP_trunk_778",
+      "bbox": [
+        1604,
+        1621,
+        4131,
+        4148
+      ],
+      "footprint_cells": 4,
+      "release_cells": 0,
+      "release_native_yx": [],
+      "hard_protected_contacts": 0,
+      "lone_stamp_contacts": 0,
+      "route_before": true,
+      "route_after_local_seal_migration": true,
+      "route_avoiding_entire_lone_stamps": true,
+      "start_local_yx": [
+        8,
+        9
+      ],
+      "end_local_yx": [
+        9,
+        7
+      ],
+      "parent_overlap_cells": 3
+    }
+  ],
+  "measurements": {
+    "links": 148,
+    "local_grid_cells": 67946,
+    "unique_seal_release_cells": 26,
+    "links_requiring_seal_migration": 6,
+    "routes_before": 142,
+    "routes_after_local_seal_migration": 148,
+    "routes_avoiding_entire_lone_stamps": 139,
+    "links_with_actual_lone_stamp_contacts": 9,
+    "hard_protected_contacts": 0
+  },
+  "payload": {
+    "path": "ChatGPT/world_model/evidence/carrand_receiving_rasters_v1.work/CARRAND_RECEIVING_RASTERS_v1.npz",
+    "sha256": "702d543ce542279464e32604c68bf3d419426829f9194c4f3ca79d57e8e39a40",
+    "bytes": 393814
+  },
+  "maximum_dense_step_km": 0.125,
+  "full_width_convention": true,
+  "scope": "Actual v12 U-profile support on registered native grids, using a unit-height response, current unchanged controls and original protection. Eight-neighbour structural routes and parent overlap are measured. Proposed local seal release is not installed. No finished terrain elevation, current summit safety, cardinal navigation, hydraulic solve or full glacial-stage completion is claimed."
+}

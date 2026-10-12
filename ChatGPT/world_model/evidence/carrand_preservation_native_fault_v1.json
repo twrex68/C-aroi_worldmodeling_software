@@ -1,0 +1,24 @@
+{
+  "schema": "carrand-preservation-native-fault-v1",
+  "passed": false,
+  "intended_report": "ChatGPT/world_model/evidence/carrand_data_preservation_v4.json",
+  "report_exists": false,
+  "shell_exit_code": 1,
+  "events": [
+    {
+      "TimeCreated": "2026-10-11T18:08:50.9029618-06:00",
+      "Id": 1001,
+      "ProviderName": "Windows Error Reporting",
+      "Message": "Fault bucket 1841240184411793177, type 4\r\nEvent Name: APPCRASH\r\nResponse: Not available\r\nCab Id: 0\r\n\r\nProblem signature:\r\nP1: python.exe\r\nP2: 3.13.9150.1013\r\nP3: 68ee5a66\r\nP4: python313.dll\r\nP5: 3.13.9150.1013\r\nP6: 68ee5a13\r\nP7: c0000005\r\nP8: 0000000000091280\r\nP9: \r\nP10: \r\n\r\nAttached files:\r\n\\\\?\\C:\\ProgramData\\Microsoft\\Windows\\WER\\Temp\\WER.392b90c1-b535-4d33-9a9c-90b7ffca25d0.tmp.dmp\r\n\\\\?\\C:\\ProgramData\\Microsoft\\Windows\\WER\\Temp\\WER.18a41b62-49ed-4260-9bfe-a6042302ef95.tmp.WERInternalMetadata.xml\r\n\\\\?\\C:\\ProgramData\\Microsoft\\Windows\\WER\\Temp\\WER.acb826bc-c181-479c-94fc-d69fb5556fcc.tmp.csv\r\n\\\\?\\C:\\ProgramData\\Microsoft\\Windows\\WER\\Temp\\WER.68cd196f-a18d-4af5-b159-1a7a22286e9c.tmp.txt\r\n\\\\?\\C:\\ProgramData\\Microsoft\\Windows\\WER\\Temp\\WER.5af75885-6d78-4275-b1f6-bd81609418e8.tmp.xml\r\n\r\nThese files may be available here:\r\n\\\\?\\C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\AppCrash_python.exe_8f5c2bd239fc93669471ad1c987c5a4952bde_7e3168a6_cecf4184-7656-408a-92d6-f77c666409a5\r\n\r\nAnalysis symbol: \r\nRechecking for solution: 0\r\nReport Id: 48ee3375-39eb-4a08-89b8-2991c92a22e1\r\nReport Status: 268435456\r\nHashed bucket: 8a62dc995106855eb98d6631420a2719\r\nCab Guid: 0"
+    },
+    {
+      "TimeCreated": "2026-10-11T18:08:49.5227678-06:00",
+      "Id": 1000,
+      "ProviderName": "Application Error",
+      "Message": "Faulting application name: python.exe, version: 3.13.9150.1013, time stamp: 0x68ee5a66\r\nFaulting module name: python313.dll, version: 3.13.9150.1013, time stamp: 0x68ee5a13\r\nException code: 0xc0000005\r\nFault offset: 0x0000000000091280\r\nFaulting process id: 0xD618\r\nFaulting application start time: 0x1DD59DDD8745C9B\r\nFaulting application path: C:\\Users\\Zakalwe\\AppData\\Local\\Programs\\Python\\Python313\\python.exe\r\nFaulting module path: C:\\Users\\Zakalwe\\AppData\\Local\\Programs\\Python\\Python313\\python313.dll\r\nReport Id: 48ee3375-39eb-4a08-89b8-2991c92a22e1\r\nFaulting package full name: \r\nFaulting package-relative application ID: "
+    }
+  ],
+  "classification": "Windows-reported python313.dll access violation 0xc0000005 during read-only preservation audit; root cause unknown.",
+  "active_python_processes": [],
+  "action": "No numerical run repeated. Preserve incident and use an independent .NET streaming-hash audit in a fresh generation."
+}
