@@ -621,3 +621,34 @@ The nine lone-contact windows intersect the bounds of only three original comple
 PowerShell/.NET catalogue v6 confirms all 435 prior assets unchanged and binds the five new arrays to their producer records. It inventories 440 assets totaling 192,362,275 bytes: 290 NPY/NPZ containers, 84 checkpoint blobs and 66 plates. All 440 producer/prior bindings and the two original inputs match. This is local integrity evidence, not independent backup or a new numerical/header audit.
 
 All eight bounded jobs in this continuation use the unchanged serial one-CPU / 256 MiB / 120 s policy: runtime probe, retained export-size refusal, four corrected parts, independent full-pack verification and full-network operator verification. Each returns zero active processes. The runtime cause remains unresolved; there is no new native fault, installation, overwrite or deletion. Contract v58 preserves every author decision and advances the queue to complete source/component terrain and supported window integration, then the remaining terrain/hydraulic/rollout proofs. No new plate decision is needed for this technical milestone.
+
+
+## SI-94: complete original mountain membership and source domains
+
+The immediately preceding goal turn answered the author's rollout-readiness question but did not change artifacts; it is a no-progress turn for the goal audit, with no blocking condition. This continuation revalidated the retained component work and executed the next source jobs. The earlier read-only filename misses (guessed fjord-lones files) were resolved through the actual file inventory; no data substitution followed.
+
+Component v1 maps all nine actual appended-link contacts to complete original lone mountains 100, 103 and 108: 2,978 / 5,621 / 1,670 cells. There are 26 unique mountain-contact cells, all originally dry and unprotected under the real bitmask. These are a different set from the 26 obsolete-seal cells. Pixel counts, bounding boxes, coordinate sums and original height extrema match the whole-sheet component records. Three raw context packs are retained; this certifies identities, not current elevations or summit clearance.
+
+Source support v1 streams the complete original partition and component identities. Mountains 100 and 108 belong to accepted lone-cluster 52, containing eight lones, so its full bounds are included in the western source domain [1209,1779,3535,4256]. The eastern source domain [1469,1681,4210,4444] contains complete mountain 103. All five previously recorded component families replay exactly; the earlier raw arrays remain exact inside these domains. Complete global extrema are available for neighbouring components even where the preparation boundary clips them. These are source-preparation domains, not proven independently draining driver tiles.
+
+## SI-95: actual modifier ownership and full-native membership replay
+
+Both domains contain active authored fjord terrain: 100,261 and 20,186 eligible cells. Neither intersects a bound rough-region support rectangle. The western domain also has 74 hill cells, 364 pass cells and several original lake-island bodies; their actual source passes still need evaluation. The eastern domain is on the main land body. Do not generalize older Saral absence proofs to these locations.
+
+Membership v1 executes the existing whole-sheet strip algorithm for the new domains. Its current C29 lone-upland branch matches the previously verified source branch exactly; all global cluster records and normalization replay. Target mountains 100/108 map to accepted group 52, whose entire membership is retained. Mountain 103 maps to rejected single-lone candidate 61; it gains no lone-cluster upland. With fjord precedence applied, the remaining lone-upland eligibility is 9,750 cells in the western domain and zero in the eastern. Other accepted groups partly touch the western preparation boundary; no completed driver-group claim is made.
+
+## SI-96: fresh fjord geometry, two preserved refusals and correction
+
+Geometry v1 stops normally before computation: the new AST signature checker assumes FJ_MEAN and FJ_PEAK are separate assignment statements, but the original source uses one tuple assignment. V2 inspects tuple targets correctly and confirms the actual C29 fjord branch and target constants match the verified prior source. It then refuses the larger western domain because the earlier 128-cell water-search guarantee is insufficient under its conservative maximum-distance test. Both exit-1 receipts and immutable source snapshots remain; neither is a native fault or a terrain output.
+
+V3 expands the search to 256 cells and proves each cell's selected nearest-water distance is strictly below its lower bound to every omitted source cell. Minimum proof margins are 94.1933662285 and 141.891355668 native pixels; maximum selected water distances are 166.652332717 and 115.108644332. It retains the original whole-region axis with matching input identities, replays full-native stamp-density normalization, and reproduces every earlier Osul geometry array exactly. All 17 checks pass. The two new packs retain profile coordinates, inland taper, receiving-water distance, normalized stamp density and fjord eligibility.
+
+The initial fjord summit rule cannot raise these three original summit targets because all exceed its 2,500 m upper bound. That is not current summit approval: later stamp-base rise, separate lake datum carry, driver growth and fitting can change their targets and shape. No noise was locally renormalized, source input changed or channel geometry moved.
+
+## SI-97: preservation and continuation
+
+PowerShell/.NET catalogue v7 verifies all 440 prior retained assets unchanged and all nine new arrays against their producer bindings: 449 assets, 299 NPY/NPZ containers, 84 checkpoint blobs and 66 plates, totaling 197,106,822 bytes. All 449 bindings and the same two original inputs match. This is local integrity evidence, not a new numerical/header audit or independent backup.
+
+The six retained bounded receipts covering the uncommitted component work and this continuation are terminal with zero active processes: four passes and two diagnosed normal refusals. The existing serial one-CPU / 256 MiB / 120 s / 8 MiB policy is unchanged. No new native fault, installation, deletion or terrain adoption occurred.
+
+Contract v59 retains every author approval. Next build actual current source fields from these complete identities, globally normalized source texture and prepared fjord/lone geometry; evaluate islands, passes and enclosed gaps where present; apply source blending, base rise and individual lake/valley carry. Then close real driver groups, run growth and whole-component fits, and test current summit/bed clearance. Full-feature glacial context, downstream terrain survival, water accounting, recovery and other-plate proofs remain. No new visual decision is pending.

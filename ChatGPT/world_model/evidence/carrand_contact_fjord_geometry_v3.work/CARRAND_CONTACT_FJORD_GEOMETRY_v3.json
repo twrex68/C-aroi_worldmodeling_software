@@ -1,0 +1,182 @@
+{
+  "passed": true,
+  "checks": {
+    "complete_region_axis_bound": true,
+    "current_fjord_source_branch_and_targets_exact": true,
+    "full_native_density_normalization_exact": true,
+    "contact_domain_1_complete_taper_support": true,
+    "contact_domain_1_complete_nearest_water": true,
+    "contact_domain_1_eligibility_matches_source_survey": true,
+    "contact_domain_1_profile_coordinates_bounded": true,
+    "target_100_fjord_summit_bound": true,
+    "target_108_fjord_summit_bound": true,
+    "contact_domain_2_complete_taper_support": true,
+    "contact_domain_2_complete_nearest_water": true,
+    "contact_domain_2_eligibility_matches_source_survey": true,
+    "contact_domain_2_profile_coordinates_bounded": true,
+    "target_103_fjord_summit_bound": true,
+    "osul_shore_complete_taper_support": true,
+    "osul_shore_complete_nearest_water": true,
+    "earlier_osul_geometry_exact": true
+  },
+  "inputs": {
+    "partition": {
+      "path": "v3_new_world/modeling/intermediates/rf1/partition_20260924_v17d_lp/lp_partition.npz",
+      "sha256": "6c1a2c01bce5cd41e06374ed5f52843feb4af416e8b450ce0fa4fa474ad10ab1"
+    },
+    "districts": {
+      "path": "v3_new_world/modeling/intermediates/rf1/fjord_districts_20261002_v1/fjord_districts.npz",
+      "sha256": "8e5e2e3a5721a8027445e8001c1f74bd37f4af9b7bf14a46a55d5e0e7da91736"
+    },
+    "transform": {
+      "path": "v3_new_world/modeling/intermediates/rf1/c1/refit_drymatched_20260918/lp/candidate_transform.json",
+      "sha256": "c1a587a302b455bed745782a77c9c60e351343d1ccc171893a08de6f600ecf7d"
+    },
+    "erosion_metric": {
+      "path": "v3_new_world/modeling/scripts/cearoi_erosion_v4.py",
+      "sha256": "88ca67f597a9c5cb4a03d09a1c07fc089fe4dc661dfb9fcd46e4cdf4ddc58343"
+    },
+    "fjord_producer": {
+      "path": "v3_new_world/modeling/scripts/c1_fjord_regions_v5.py",
+      "sha256": "041e2bda02b5c7a898e6a0ce062c197380e1939cf37b5e1f0f6050fe526c9991"
+    },
+    "provinces": {
+      "path": "ChatGPT/world_model/evidence/carrand_provinces_v2.work/CARRAND_PROVINCES_v2.json",
+      "sha256": "26c77cd713b9a1c560ef9d85245973923d7dba6a5db47707db4f6ce9b549ddfe"
+    },
+    "previous_source": {
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_uplift_field_v26_carrand.py",
+      "sha256": "e624a629748e19b0405eed1015714cfe85cc9ca85d3ba2eac7e6c9dad3125855"
+    },
+    "source": {
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_uplift_field_v29_carrand.py",
+      "bytes": 143434,
+      "sha256": "bd226f0a9fd4dff25e53ec676fa2e1caa8e15908706289a214522554891ab643"
+    },
+    "previous_support": {
+      "path": "ChatGPT/world_model/evidence/carrand_fjord_support_v2.work/CARRAND_FJORD_SUPPORT_v2.json",
+      "sha256": "61a5422273960f1f3ae2e56ee81dd973795e0326e9366d461c30d880d564e503"
+    },
+    "support": {
+      "path": "ChatGPT/world_model/evidence/carrand_contact_support_v1.work/CARRAND_CONTACT_SUPPORT_v1.json",
+      "bytes": 1444763,
+      "sha256": "4f357b9f15007424a1c66716da562d9a7e9b66e5f2bbdf4fb1a69c5b3ef83a40"
+    },
+    "previous_geometry": {
+      "path": "ChatGPT/world_model/evidence/carrand_fjord_geometry_v1.work/CARRAND_FJORD_GEOMETRY_v1.json",
+      "bytes": 4051,
+      "sha256": "9486d41d56c48ca950f2499cb62574bad6568438dd4aedee9bada937bf3a1e91"
+    }
+  },
+  "axis": {
+    "cells": 4565277,
+    "mean_km": [
+      2195.051838544383,
+      3110.780534336284
+    ],
+    "covariance_km2": [
+      [
+        580169.9707121868,
+        441735.50161048246
+      ],
+      [
+        441735.50161048246,
+        2392145.2069252026
+      ]
+    ],
+    "principal_axis": [
+      0.2248884158494798,
+      0.9743845239004525
+    ],
+    "axis": [
+      0.0,
+      1.0
+    ],
+    "percentile_1_99_km": [
+      -2850.8419415852577,
+      2756.4118582180013
+    ],
+    "centre_km": -47.215041683628215,
+    "half_length_km": 2803.6268999016293
+  },
+  "stamp_density_global_max": 1.0,
+  "stamp_density_sigma_px": 7.336460215619508,
+  "domains": [
+    {
+      "id": "contact_domain_1",
+      "bbox": [
+        1209,
+        1779,
+        3535,
+        4256
+      ],
+      "halo_bbox": [
+        953,
+        2035,
+        3279,
+        4512
+      ],
+      "omitted_cell_lower_bound_km": 473.6489414474696,
+      "maximum_water_distance_px": 166.652332716947,
+      "omitted_cell_lower_bound_px": 257,
+      "minimum_cellwise_water_support_margin_px": 94.1933662285225,
+      "eligible_cells": 100261,
+      "targets": [
+        {
+          "component": 100,
+          "reference_summit_m": 3460.05810546875,
+          "fjord_cells": 2978,
+          "unchanged_by_initial_fjord_summit_rule": true,
+          "later_stamp_base_rise_and_current_datum_pending": true
+        },
+        {
+          "component": 108,
+          "reference_summit_m": 3076.628173828125,
+          "fjord_cells": 1670,
+          "unchanged_by_initial_fjord_summit_rule": true,
+          "later_stamp_base_rise_and_current_datum_pending": true
+        }
+      ],
+      "payload": {
+        "path": "ChatGPT/world_model/evidence/carrand_contact_fjord_geometry_v3.work/contact_domain_1_fjord_geometry_v3.npz",
+        "sha256": "00c1b6d6a707beff47d47c66062482dd2d3db0eff3c8db5fc84b8e09900475b0",
+        "bytes": 1571083
+      }
+    },
+    {
+      "id": "contact_domain_2",
+      "bbox": [
+        1469,
+        1681,
+        4210,
+        4444
+      ],
+      "halo_bbox": [
+        1213,
+        1937,
+        3954,
+        4700
+      ],
+      "omitted_cell_lower_bound_km": 473.6489414474696,
+      "maximum_water_distance_px": 115.10864433221339,
+      "omitted_cell_lower_bound_px": 257,
+      "minimum_cellwise_water_support_margin_px": 141.89135566778663,
+      "eligible_cells": 20186,
+      "targets": [
+        {
+          "component": 103,
+          "reference_summit_m": 4602.322265625,
+          "fjord_cells": 5621,
+          "unchanged_by_initial_fjord_summit_rule": true,
+          "later_stamp_base_rise_and_current_datum_pending": true
+        }
+      ],
+      "payload": {
+        "path": "ChatGPT/world_model/evidence/carrand_contact_fjord_geometry_v3.work/contact_domain_2_fjord_geometry_v3.npz",
+        "sha256": "db1dac6592a663b1cfe48529bddb848c086bfd6fef0c0d069c6d965451b69dbb",
+        "bytes": 301958
+      }
+    }
+  ],
+  "scope": "Fresh fjord profile coordinates, coastal distance, inland taper and globally normalized stamp density for complete contact source domains. Earlier Osul geometry replays exactly. Current source heights, later base-rise/datum carry and driver terrain are not yet built."
+}
