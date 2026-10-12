@@ -216,3 +216,8 @@ Contract v79 / SI-179–185: native preparation and all 22,995,828 fine-grid cel
 ## 12 October: ten-minute limit active; complete-grid recovery and continuation verified
 
 Contract v80 / SI-186–189: 600-second / four-core / 12 decimal GB / 256 MiB scoped limits approved. Full northern steps 1 and 2 pass, with exact fresh recovery and immutable journal segments. Catalogue v29 verifies all previous assets and new checkpoints. The pinned serial chain covers inherited steps 3–300 and stops without retry at the first failure. Read evidence/carrand_northern_growth_chain_v1/START.json, per-step RESULT files, STOPPED.json or COMPLETE.json before any continuation; never duplicate a running chain. COMPLETE means raw growth, not completed terrain or hydrology. All later fits, final local ceiling checks, terrain joins and hydrology remain.
+
+
+## 12 October: serial growth active; exact native return prepared
+
+Contract v81 / SI-190–192 records source-only preparation of the original float32-delivery return and its full-cell verifier. Numerical proof remains queued behind the active controller. Observe controller PID from its START record and confirm the live process before waiting; inspect STOPPED/COMPLETE/results before any next launch. Whole fitting needs 51 source groups, 37 with bounds outside the current tile. All 997 prior retained assets and both originals rehash unchanged. Do not confuse prepared code or partial return checks with finished terrain.
