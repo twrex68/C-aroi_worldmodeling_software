@@ -1,0 +1,90 @@
+{
+  "passed": true,
+  "inputs": {
+    "partition": {
+      "path": "v3_new_world/modeling/intermediates/rf1/partition_20260924_v17d_lp/lp_partition.npz",
+      "sha256": "6c1a2c01bce5cd41e06374ed5f52843feb4af416e8b450ce0fa4fa474ad10ab1"
+    },
+    "aux": {
+      "path": "v3_new_world/modeling/intermediates/rf1/heights_v13_20260920_v3/lp_elev_v13_aux.npz",
+      "sha256": "90ea8a435b6fbd74ab323a45cac615743f0bf7fd8666ded3286aa6a0abb4d15c"
+    },
+    "holes": {
+      "path": "ChatGPT/world_model/evidence/carrand_global_holes_v1.work/CARRAND_GLOBAL_HOLES_v1.json",
+      "sha256": "16729b2aacbbd5586e183f54cd59e5f78ad8f98839b99becec0817c5ad7a149a",
+      "bytes": 68709
+    },
+    "recipes": {
+      "path": "ChatGPT/world_model/evidence/carrand_island_recipes_v1.work/CARRAND_ISLAND_RECIPES_v1.json",
+      "sha256": "638997883b72e1b25c119682893b4a0f738eba58e57caaa8c0c55f11754c6866",
+      "bytes": 43333
+    }
+  },
+  "checks": {
+    "whole_native_hole_candidate_cells_exact": true,
+    "all_hole_component_sizes_match_original": true,
+    "all_hole_bad_neighbour_decisions_match_original": true,
+    "all_hole_acceptance_decisions_recomputed": true,
+    "every_saved_accepted_hole_bit_matches_remap": true,
+    "accepted_hole_total_exact": true,
+    "every_accepted_hole_is_one_complete_component": true,
+    "all_160_island_crops_complete": true,
+    "all_original_dilation_shore_counts_exact": true,
+    "all_original_lake_shore_counts_exact": true,
+    "recipe_pool_membership_exact": true,
+    "recipe_exclusion_membership_exact": true,
+    "all_seeded_draws_exact": true,
+    "integer_apportionment_reproduces_original_selection": true,
+    "remaining_contract_body_flags_exact": true,
+    "selected_legacy_recipe_flags_exact": true
+  },
+  "holes": {
+    "components": 609,
+    "accepted_components": 257,
+    "accepted_cells": 11756
+  },
+  "islands": {
+    "eligible": 160,
+    "pool": 87,
+    "plain_kept": 36,
+    "selected_bodies": [
+      96,
+      107,
+      116,
+      135,
+      168,
+      171,
+      178,
+      179,
+      182,
+      184,
+      186,
+      190,
+      191,
+      192,
+      197,
+      199,
+      202,
+      211,
+      212,
+      213,
+      221,
+      222,
+      231,
+      232,
+      235,
+      237,
+      240,
+      245,
+      247,
+      248,
+      250,
+      251,
+      256,
+      262,
+      264,
+      265
+    ]
+  },
+  "scope": "Independent all-native mask/remap and bad-neighbour checks, monolithic accepted holes and complete-island original dilation shores, seeded draws and integer quota selection. Numeric hole/island terrain and final driver fitting remain pending."
+}
