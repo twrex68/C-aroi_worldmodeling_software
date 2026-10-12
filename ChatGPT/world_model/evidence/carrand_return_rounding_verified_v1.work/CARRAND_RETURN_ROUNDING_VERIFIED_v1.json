@@ -1,0 +1,73 @@
+{
+  "passed": true,
+  "checks": {
+    "exact_original_geometry": true,
+    "every_positive_owned_contributor_bounded": true,
+    "nonnegative_unit_weight_sum": true,
+    "original_operator_matches_independent_rounded_weights": true,
+    "actual_dtype_sequence_preserves_all_native_floors": true,
+    "original_bounds_unchanged": true,
+    "no_start_height_raised": true
+  },
+  "inputs": {
+    "source_binding": {
+      "path": "ChatGPT/world_model/profiles/carrand_source_prefix_reader_v2.json",
+      "bytes": 18118,
+      "sha256": "5f520799a771d25934fbbf6262eefd52d95594be52a07373ebe97842e0602bc2"
+    },
+    "provenance_dependencies": {
+      "bytes": 21977,
+      "path": "ChatGPT/world_model/profiles/carrand_return_rounding_verified_v1_dependencies.json",
+      "sha256": "58eac2057746499e2615ab27ab3b97f41944cc56f008f057017509e9d58397d9"
+    },
+    "source": {
+      "path": "ChatGPT/world_model/evidence/carrand_northern_complete_source_v1.work/CARRAND_NORTHERN_COMPLETE_SOURCE_v1.json",
+      "bytes": 191637,
+      "sha256": "17b279bd05c07ac675871315099b2b7ce5663163db40c169508e91d30ee3f7de"
+    },
+    "driver": {
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_mountain_lem_v47_saral.py",
+      "bytes": 347002,
+      "sha256": "01c3f9086405d0736dce0b20e9ac9739363483d8411862f3b5843e84c20d7bbf"
+    },
+    "runtime_probe": {
+      "path": "ChatGPT/world_model/evidence/carrand_runtime_probe_v4.json",
+      "bytes": 12641,
+      "sha256": "e5c34e70f0065a2d90fa878015229dcb69916fdea74ba66a6089e23af1260204"
+    },
+    "fine_start": {
+      "bytes": 4431,
+      "path": "ChatGPT/world_model/evidence/carrand_fine_start_v1.work/CARRAND_FINE_START_v1.json",
+      "sha256": "33a9f08697dd1276a4b519d03bd8042eb7a5718dc8dc5876d2c84ee114f0296f"
+    }
+  },
+  "operator": {
+    "driver": {
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_mountain_lem_v47_saral.py",
+      "bytes": 347002,
+      "sha256": "01c3f9086405d0736dce0b20e9ac9739363483d8411862f3b5843e84c20d7bbf"
+    },
+    "start_line": 1288,
+    "end_line": 1291,
+    "block_sha256": "a5e758afbe7cb277615faf1b7f040a8c4dad303f5fec82c93829422deb0a3c99",
+    "precision_order": [
+      "checkpoint float64",
+      "engine delivery float32",
+      "Gaussian float64",
+      "linear return float64",
+      "native float32"
+    ]
+  },
+  "payload": {
+    "path": "ChatGPT/world_model/evidence/carrand_return_rounding_verified_v1.work/CARRAND_RETURN_ROUNDING_v1.npz",
+    "sha256": "8ad9803d2eed7e46b8c62dc0e4cf1ffa4ad50815cf0d681b31f57162dc49c574",
+    "bytes": 16156
+  },
+  "native_floor_cells": 1555,
+  "model_floor_cells": 9412,
+  "minimum_actual_native_margin_m": 0.00994873046875,
+  "maximum_change_from_previous_return_check_m": 0.0001220703125,
+  "original_dtype_return_verified": true,
+  "growth_inputs_changed": false,
+  "scope": "Monotone float32 rounding followed by the original positive Gaussian/linear return preserves all native bounds on the simultaneous limiting surface. Every contributing movable cell has a bound; held contributors remain exact. This adds the omitted intermediate engine-delivery rounding; it does not change growth or perform whole fits."
+}

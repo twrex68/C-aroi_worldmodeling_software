@@ -221,3 +221,8 @@ Contract v80 / SI-186–189: 600-second / four-core / 12 decimal GB / 256 MiB sc
 ## 12 October: serial growth active; exact native return prepared
 
 Contract v81 / SI-190–192 records source-only preparation of the original float32-delivery return and its full-cell verifier. Numerical proof remains queued behind the active controller. Observe controller PID from its START record and confirm the live process before waiting; inspect STOPPED/COMPLETE/results before any next launch. Whole fitting needs 51 source groups, 37 with bounds outside the current tile. All 997 prior retained assets and both originals rehash unchanged. Do not confuse prepared code or partial return checks with finished terrain.
+
+
+## 12 October: exact return proof passed; serial growth resumed
+
+Contract v82 / SI-193–195: the original intermediate float32 rounding is now included and all native shore-floor bounds pass on the limiting surface. The actual fit membership contains 28 of 51 required source groups; complete external preparation/growth still precedes whole fits. Controller PID 51192 resumed after step eight, both proofs and stable catalogue v30 (1,011 assets, both originals unchanged). Check the process start identity and chain terminal/result records before any launch. Do not overlap jobs or replace held context with invented grown group data.
