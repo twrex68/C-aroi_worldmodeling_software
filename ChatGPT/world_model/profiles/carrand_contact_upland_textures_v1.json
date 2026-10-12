@@ -1,0 +1,77 @@
+{
+  "name": "upland_textures",
+  "inputs": {
+    "support": {
+      "path": "ChatGPT/world_model/evidence/carrand_contact_support_v1.work/CARRAND_CONTACT_SUPPORT_v1.json",
+      "sha256": "4f357b9f15007424a1c66716da562d9a7e9b66e5f2bbdf4fb1a69c5b3ef83a40",
+      "bytes": 1444763
+    },
+    "legacy_noise": {
+      "path": "v3_new_world/modeling/scripts/cearoi_noise_v1.py",
+      "sha256": "c68a536c9b8107dde29d5061c5021b717eb93e53432d7e245347ea61379e1161"
+    },
+    "seed_source": {
+      "path": "v3_new_world/modeling/scripts/cearoi_seeds_v1.py",
+      "sha256": "6a8b00124b199ecba9ade5e78a48520965e1bc31e566b346b8a271e67653a704"
+    },
+    "source": {
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_uplift_field_v29_carrand.py",
+      "sha256": "bd226f0a9fd4dff25e53ec676fa2e1caa8e15908706289a214522554891ab643",
+      "bytes": 143434
+    },
+    "fjord_reference": {
+      "path": "ChatGPT/world_model/evidence/carrand_fjord_noise_v1.work/CARRAND_FJORD_NOISE_v1.json",
+      "sha256": "18ff02430245e41b2ec8054e24809b888cc9f0d4dfcd2143c5a32bf33d473783",
+      "bytes": 2721
+    },
+    "lone_reference": {
+      "path": "ChatGPT/world_model/evidence/carrand_lone_noise_v1.work/CARRAND_LONE_NOISE_v1.json",
+      "sha256": "227338e126d81b5e0edb23f7ce0c186c66675d9e496487ace408c0d09e68ed9f",
+      "bytes": 2190
+    }
+  },
+  "fields": [
+    {
+      "block_rows": 8,
+      "seed_keys": [
+        "lp",
+        "uplift_field_v9",
+        "fjord"
+      ],
+      "name": "fjord",
+      "octaves": 3,
+      "stats": "noise.fjord",
+      "normalization": "unit",
+      "control": "fjord_reference",
+      "payload_key": "fjord"
+    },
+    {
+      "block_rows": 8,
+      "seed_keys": [
+        "lp",
+        "uplift_field_v9",
+        "fjord_k"
+      ],
+      "name": "fjord_k",
+      "octaves": 3,
+      "stats": "noise.fjord_k",
+      "normalization": "unit",
+      "control": "fjord_reference",
+      "payload_key": "fjord_k"
+    },
+    {
+      "block_rows": 8,
+      "seed_keys": [
+        "lp",
+        "uplift_field_v9",
+        "lonecluster"
+      ],
+      "name": "lonecluster",
+      "octaves": 3,
+      "stats": "noise",
+      "normalization": "unit",
+      "control": "lone_reference",
+      "payload_key": "lonecluster"
+    }
+  ]
+}

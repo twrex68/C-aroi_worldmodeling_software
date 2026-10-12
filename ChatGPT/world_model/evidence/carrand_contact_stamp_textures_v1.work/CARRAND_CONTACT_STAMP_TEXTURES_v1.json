@@ -1,0 +1,143 @@
+{
+  "passed": true,
+  "checks": {
+    "seed_all_saved_windows_replayed": true,
+    "seed_overlap_exact": true,
+    "fabric_all_saved_windows_replayed": true,
+    "fabric_overlap_exact": true
+  },
+  "inputs": {
+    "support": {
+      "path": "ChatGPT/world_model/evidence/carrand_contact_support_v1.work/CARRAND_CONTACT_SUPPORT_v1.json",
+      "sha256": "4f357b9f15007424a1c66716da562d9a7e9b66e5f2bbdf4fb1a69c5b3ef83a40",
+      "bytes": 1444763
+    },
+    "legacy_noise": {
+      "path": "v3_new_world/modeling/scripts/cearoi_noise_v1.py",
+      "sha256": "c68a536c9b8107dde29d5061c5021b717eb93e53432d7e245347ea61379e1161"
+    },
+    "seed_source": {
+      "path": "v3_new_world/modeling/scripts/cearoi_seeds_v1.py",
+      "sha256": "6a8b00124b199ecba9ade5e78a48520965e1bc31e566b346b8a271e67653a704"
+    },
+    "source": {
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_uplift_field_v29_carrand.py",
+      "sha256": "bd226f0a9fd4dff25e53ec676fa2e1caa8e15908706289a214522554891ab643",
+      "bytes": 143434
+    },
+    "seed_reference": {
+      "path": "ChatGPT/world_model/evidence/carrand_seeded_starts_v1.work/CARRAND_SEEDED_STARTS_v1.json",
+      "sha256": "5961b310aa18a44326a308d70ffa29e43379defb66f4f009fea6e043412dd616",
+      "bytes": 5898
+    },
+    "fabric_reference": {
+      "path": "ChatGPT/world_model/evidence/carrand_fabric_v1.work/CARRAND_SOURCE_PREFIX_v1.json",
+      "sha256": "f97b12e7a1850b5afc6199cf6728ce2d5570f5f6dabaa2cff2873cbba87cb060",
+      "bytes": 7033
+    }
+  },
+  "domains": [
+    {
+      "id": "contact_domain_1",
+      "bbox": [
+        1209,
+        1779,
+        3535,
+        4256
+      ],
+      "payload": {
+        "path": "ChatGPT/world_model/evidence/carrand_contact_stamp_textures_v1.work/contact_domain_1_stamp_textures_v1.npz",
+        "sha256": "1bbc8daa6b46066a9d447df5a6ebb4f6f5bb3d0b75b47ac03df7509d4544a7a5",
+        "bytes": 3032328
+      }
+    },
+    {
+      "id": "contact_domain_2",
+      "bbox": [
+        1469,
+        1681,
+        4210,
+        4444
+      ],
+      "payload": {
+        "path": "ChatGPT/world_model/evidence/carrand_contact_stamp_textures_v1.work/contact_domain_2_stamp_textures_v1.npz",
+        "sha256": "795842bcc0793f9a1368c247ee6d6746814cee746eb0dc2dfc190893e1b12c9c",
+        "bytes": 366443
+      }
+    }
+  ],
+  "statistics": {
+    "seed": {
+      "moments": {
+        "shape": [
+          7572,
+          8192
+        ],
+        "scale_px": 3.0,
+        "seed_keys": [
+          "lp",
+          "uplift_field_v2",
+          "seed"
+        ],
+        "octaves": 2,
+        "persistence": 0.5,
+        "block_rows": 8,
+        "coefficient_bytes": 182053256,
+        "global_cells": 62029824,
+        "raw_mean": 0.00011720460632380277,
+        "raw_std": 0.6513920959867666,
+        "arithmetic": "Global float64 sum/squared-sum; window interpolation via affine_transform. Numerical agreement, not byte identity, with legacy zoom.",
+        "seconds": 9.153556599994772
+      },
+      "sampling": {
+        "peak_coefficient_bytes": 125767992,
+        "retained_float64_bytes": 4339984,
+        "global_moments_reused": true,
+        "local_normalization": false,
+        "block_rows": 8,
+        "interpolated_row_blocks": 130
+      }
+    },
+    "fabric": {
+      "moments": {
+        "native_shape": [
+          7572,
+          8192
+        ],
+        "global_cells": 62029824,
+        "scale_px": 5.869168172495606,
+        "seed_keys": [
+          "lp",
+          "uplift_field_v2",
+          "fabric"
+        ],
+        "octaves": 3,
+        "coefficient_bytes": 199587720,
+        "first_mean": 0.0006816426060668758,
+        "first_std": 0.5722369936603793,
+        "stagec_mean": -1.605094421090747e-12,
+        "stagec_std": 1.0,
+        "reduction": "Bounded float64 moments rounded to float32; numerical tolerance applies"
+      },
+      "sampling": {
+        "peak_coefficient_bytes": 125767992,
+        "retained_float64_bytes": 4339984,
+        "global_moments_reused": true,
+        "local_normalization": false,
+        "block_rows": 4,
+        "interpolated_row_blocks": 256
+      }
+    }
+  },
+  "replay": {
+    "seed": {
+      "windows": 5,
+      "maximum_error": 0.0
+    },
+    "fabric": {
+      "windows": 5,
+      "maximum_error": 0.0
+    }
+  },
+  "scope": "Original seeded full-native texture sampled with prior verified global moments. Every corresponding saved source window is replayed and overlap is exact. These are source inputs, not completed current terrain."
+}

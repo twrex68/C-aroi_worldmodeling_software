@@ -1,0 +1,96 @@
+{
+  "passed": true,
+  "checks": {
+    "all_global_lone_component_statistics_exact": true,
+    "contact_domain_1_complete_envelope_halo": true,
+    "contact_domain_1_complete_nearest_lone": true,
+    "contact_domain_1_complete_family_reach": true,
+    "wuran_shore_complete_envelope_halo": true,
+    "wuran_shore_complete_nearest_lone": true,
+    "wuran_shore_complete_family_reach": true,
+    "earlier_wuran_lone_context_exact": true
+  },
+  "inputs": {
+    "partition": {
+      "path": "v3_new_world/modeling/intermediates/rf1/partition_20260924_v17d_lp/lp_partition.npz",
+      "sha256": "6c1a2c01bce5cd41e06374ed5f52843feb4af416e8b450ce0fa4fa474ad10ab1"
+    },
+    "reference": {
+      "path": "v3_new_world/modeling/intermediates/rf1/partition_20260924_v17d_lp/lp_elev_feathered.npy",
+      "sha256": "3d55d4631f68a0e23b978ec4d480bcf9932f5513f23bac02e96d30570070b9c3"
+    },
+    "provinces": {
+      "path": "ChatGPT/world_model/evidence/carrand_provinces_v2.work/CARRAND_PROVINCES_v2.json",
+      "sha256": "26c77cd713b9a1c560ef9d85245973923d7dba6a5db47707db4f6ce9b549ddfe"
+    },
+    "ruled": {
+      "path": "v3_new_world/modeling/intermediates/rf1/range_types_ruled_20260925_v4/range_types_ruled.json",
+      "sha256": "acaef788cef7218e332968def3bfaf2d5f125546e93a4dfd750a394344bc9744"
+    },
+    "ranges": {
+      "path": "v3_new_world/modeling/intermediates/rf1/ranges_20260918_v3/lp_ranges.npz",
+      "sha256": "b0f9699de29fa4acbe51992a20bccb1acf743b8f7fb07ea2271bac5846a670eb"
+    },
+    "district_data": {
+      "path": "v3_new_world/modeling/intermediates/rf1/districts_20260920_v9/lp_districts.npz",
+      "sha256": "a3ef29def5404934adf33ef516e9631f12ae1e4bb8c358737ec564a5a4d12bc9"
+    },
+    "z13": {
+      "path": "v3_new_world/modeling/intermediates/rf1/heights_v13_20260920_v3/lp_elev_v13.npy",
+      "sha256": "2512530a1a79fdf2279a1b5596e87fd8fee70cd4f809971f91ab7ad0af73db92"
+    },
+    "source": {
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_uplift_field_v29_carrand.py",
+      "bytes": 143434,
+      "sha256": "bd226f0a9fd4dff25e53ec676fa2e1caa8e15908706289a214522554891ab643"
+    },
+    "support": {
+      "path": "ChatGPT/world_model/evidence/carrand_contact_support_v1.work/CARRAND_CONTACT_SUPPORT_v1.json",
+      "sha256": "4f357b9f15007424a1c66716da562d9a7e9b66e5f2bbdf4fb1a69c5b3ef83a40",
+      "bytes": 1444763
+    },
+    "membership": {
+      "path": "ChatGPT/world_model/evidence/carrand_contact_membership_v1.work/CARRAND_CONTACT_MEMBERSHIP_v1.json",
+      "sha256": "da91c3f1a1d4bd54cebc2b91bc02dcf71682919f0177c4a19406fe8930963fcc",
+      "bytes": 52703
+    },
+    "previous_context": {
+      "path": "ChatGPT/world_model/evidence/carrand_lone_context_v1.work/CARRAND_LONE_CONTEXT_v1.json",
+      "sha256": "d6212ed9319a526fa9fc37b0c598b43c47a85cec9fc1ca6f91a6dc4dd47b7398",
+      "bytes": 4551
+    }
+  },
+  "domains": [
+    {
+      "id": "contact_domain_1",
+      "bbox": [
+        1209,
+        1779,
+        3535,
+        4256
+      ],
+      "active_cells": 9750,
+      "envelope_halo_required": 53,
+      "context_bbox": [
+        1065,
+        1923,
+        3391,
+        4400
+      ],
+      "maximum_active_lone_distance_px": 35.84689665786984,
+      "nearest_possible_omitted_lone_distance_px": 145,
+      "source_lone_ids": [
+        114,
+        115,
+        121,
+        124
+      ],
+      "payload": {
+        "path": "ChatGPT/world_model/evidence/carrand_contact_lone_context_v1.work/contact_domain_1_lone_context_v1.npz",
+        "sha256": "a891284c2d7ab2f5d6139fa51db39dbd8d144f380f8daa0086e3f9614e627707",
+        "bytes": 857551
+      }
+    }
+  ],
+  "scope": "Full original component summit envelope, certified nearest-lone support and unwarped source family for all eligible contact-domain lone uplands. Earlier Wuran context replayed exactly. No current elevation carry or terrain growth yet."
+}

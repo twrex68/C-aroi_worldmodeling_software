@@ -652,3 +652,36 @@ PowerShell/.NET catalogue v7 verifies all 440 prior retained assets unchanged an
 The six retained bounded receipts covering the uncommitted component work and this continuation are terminal with zero active processes: four passes and two diagnosed normal refusals. The existing serial one-CPU / 256 MiB / 120 s / 8 MiB policy is unchanged. No new native fault, installation, deletion or terrain adoption occurred.
 
 Contract v59 retains every author approval. Next build actual current source fields from these complete identities, globally normalized source texture and prepared fjord/lone geometry; evaluate islands, passes and enclosed gaps where present; apply source blending, base rise and individual lake/valley carry. Then close real driver groups, run growth and whole-component fits, and test current summit/bed clearance. Full-feature glacial context, downstream terrain survival, water accounting, recovery and other-plate proofs remain. No new visual decision is pending.
+
+
+## SI-98: fresh source continuation and exact native texture sampling
+
+The previous goal turn made progress, preserved in commit b4aeb15: complete component/support/membership/fjord geometry. This turn revalidated that state and continued into actual C29 source fields. A guessed read-only margin-field filename was absent; the file inventory resolved the actual helpers, with no source substitution or failed numerical generation.
+
+The new sampler retains original full-native seeded lattices and verified global moments, holding one octave's coefficients at a time. It uses the prior globally aligned, full-width interpolation strips; no cropped seed or local normalization is introduced. The saved seed, fabric, fjord, fjord-k and lone-cluster windows replay with exactly zero error, as do overlapping samples in the new domains. All five texture fields are preserved in four new NPZ packs. This extends sampling to larger source domains while retaining the existing 256 MiB limit; it does not change the terrain recipe.
+
+## SI-99: actual family fields, enclosed gaps and fjord elevations
+
+Family v1 recomputes both original whole-native warp axes, reproducing global statistics and every earlier saved warp window exactly. Frozen terrain-district loading is enforced. Both domains have complete 400 km ruled-range context, unwarped mountain-family lookups, warped background families, glacial flags and coherence. The two complete family/warp packs are retained.
+
+The full-native hole scan reproduces every prior component, accepted label and count. The western domain has 31 enclosed-gap cells; the eastern has none. All 31 lie in the later fjord assignment mask, and neither source domain has range or class-11 cells. The original margin branch can therefore only write those local holes, all of whose affected fields are overwritten by the actual fjord branch. Its separate hole/lem-extra ownership is retained. This is a checked specialization for these domains, not a general margin bypass.
+
+Fresh source fields execute the actual C29 stamp-uplift, globally seeded low-start, fabric/protection and fjord assignment statements with complete global component reductions. All 13 encountered lone components have original summits above the initial fjord profile's 2,500 m upper bound. The 100,261 / 20,186 fjord cells receive actual source mean and peak targets; original protected heights and process fields remain held. These are pre-carry source levels, not final lake-relative terrain. Both source stages and all input textures remain saved independently.
+
+## SI-100: complete neighbouring lone support and actual upland fields
+
+The lone-context job streams all native lone components again and matches their complete original statistics. The finite 60 km maximum/20 km Gaussian summit envelope agrees under two sufficient halos. Nearest-lone distances for the 9,750 eligible cells are at most 35.8468966579 pixels, below the 145-pixel omitted-source lower bound. Their source lones are 114, 115, 121 and 124; this support would be lost by considering only the three target mountains or cluster 52. The prior Wuran context replays exactly, including its nearest family and coordinates. Context classes/labels and the new sampled fields are retained.
+
+The actual C29 lone assignments apply to those 9,750 western cells and zero eastern cells using the whole-native membership maximum and the original 18 km texture. They preserve all other fields, fjord cells, protected cells and lone summit targets exactly. The new before-island source packs retain all intermediate fields. Original island/pass rules, final family blending, stamp-base rise and current separate lake/valley datum carry remain required before driver use.
+
+## SI-101: independent saved-field verification
+
+A separate worker reopens the retained before-island fields and passes 51 checks. It verifies shapes/registration, exact protection, all protected start heights and process values, finite fields, no water-upland claims, target/ceiling order and exact fjord/lone precedence. Independent whole-component lone-uplift and low-start equations have zero error; every source lone ceiling/target uses its complete original summit. All fields agree exactly across the two saved domains' 9,752-cell overlap. No enclosed gap is left without an upland treatment.
+
+This verifies the actual source prefix over 410,970 and 49,608 stored cells (overlap counted in each). It does not complete source island/pass/base-rise/datum stages, actual driver-group closure, terrain growth or fitting, present-day summit clearance, full glacial carving or physical hydrology. Lower old source-water values are intentionally not treated as the approved current lake surfaces.
+
+## SI-102: preservation and next work
+
+PowerShell/.NET catalogue v8 verifies all 449 prior assets unchanged and binds 13 new arrays: 462 assets, 312 NPY/NPZ containers, 84 checkpoint blobs and 66 plates, totaling 215,829,476 bytes. All 462 producer/prior bindings and the same two original inputs match. Independent backup and new numerical/header inspection are not claimed by this hash audit.
+
+All eight new bounded jobs pass, with zero active processes and the unchanged serial one-CPU / 256 MiB / 120 s / 8 MiB policy. There is no failed numerical attempt, new native fault, installation, deletion or author-design change in this continuation. Contract v60 queues the original island/pass treatments and complete source finishing, followed by current terrain growth/fitting, receiving-network carving and the remaining system/rollout proofs. The goal remains active; no new plate decision is pending.

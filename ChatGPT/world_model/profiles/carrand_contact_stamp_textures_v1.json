@@ -1,0 +1,64 @@
+{
+  "name": "stamp_textures",
+  "inputs": {
+    "support": {
+      "path": "ChatGPT/world_model/evidence/carrand_contact_support_v1.work/CARRAND_CONTACT_SUPPORT_v1.json",
+      "sha256": "4f357b9f15007424a1c66716da562d9a7e9b66e5f2bbdf4fb1a69c5b3ef83a40",
+      "bytes": 1444763
+    },
+    "legacy_noise": {
+      "path": "v3_new_world/modeling/scripts/cearoi_noise_v1.py",
+      "sha256": "c68a536c9b8107dde29d5061c5021b717eb93e53432d7e245347ea61379e1161"
+    },
+    "seed_source": {
+      "path": "v3_new_world/modeling/scripts/cearoi_seeds_v1.py",
+      "sha256": "6a8b00124b199ecba9ade5e78a48520965e1bc31e566b346b8a271e67653a704"
+    },
+    "source": {
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_uplift_field_v29_carrand.py",
+      "sha256": "bd226f0a9fd4dff25e53ec676fa2e1caa8e15908706289a214522554891ab643",
+      "bytes": 143434
+    },
+    "seed_reference": {
+      "path": "ChatGPT/world_model/evidence/carrand_seeded_starts_v1.work/CARRAND_SEEDED_STARTS_v1.json",
+      "sha256": "5961b310aa18a44326a308d70ffa29e43379defb66f4f009fea6e043412dd616",
+      "bytes": 5898
+    },
+    "fabric_reference": {
+      "path": "ChatGPT/world_model/evidence/carrand_fabric_v1.work/CARRAND_SOURCE_PREFIX_v1.json",
+      "sha256": "f97b12e7a1850b5afc6199cf6728ce2d5570f5f6dabaa2cff2873cbba87cb060",
+      "bytes": 7033
+    }
+  },
+  "fields": [
+    {
+      "block_rows": 8,
+      "seed_keys": [
+        "lp",
+        "uplift_field_v2",
+        "seed"
+      ],
+      "name": "seed",
+      "octaves": 2,
+      "stats": "noise",
+      "normalization": "value",
+      "control": "seed_reference",
+      "payload_key": "seed_noise"
+    },
+    {
+      "name": "fabric",
+      "block_rows": 4,
+      "control": "fabric_reference",
+      "compare_clip_2": true,
+      "stats": "fabric_noise",
+      "octaves": 3,
+      "normalization": "unit",
+      "payload_key": "fabric_clipped_2",
+      "seed_keys": [
+        "lp",
+        "uplift_field_v2",
+        "fabric"
+      ]
+    }
+  ]
+}

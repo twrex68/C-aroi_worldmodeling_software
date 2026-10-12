@@ -113,3 +113,8 @@ C29/glacial15/helper3 and the complete-pack reader remain opt-in candidates. A w
 ## Complete contact-mountain source preparation
 
 Contract v59 binds exact component membership, complete source domains, whole-native lone-cluster membership and fjord geometry. All jobs used the unchanged serial limits; two normal failed checks were diagnosed and retained as separate generations. Source windows are not independently draining driver tiles. Complete actual group boundaries before growth/fitting, and do not infer current summit safety from original source extrema or the initial fjord height bound. Catalogue v7 is the next retention comparison: 449 assets, with all 440 prior assets unchanged and nine new arrays bound.
+
+
+## Actual contact source prefix
+
+Contract v60 binds fresh source fields through the original stamp/fabric/start/fjord/lone equations. Native noise moments and family warps replay old windows exactly; no cropped normalization is used. Fifty-one independent checks validate the retained prefix, including exact overlap and full-component mountain equations. Do not feed these before-island fields to Stage D: island/pass rules, final blending/base rise, lake-ID migration and current datum carry remain. Catalogue v8 is the next retention baseline (462 assets, all 449 previous assets unchanged). All eight jobs passed at the existing serial limits.

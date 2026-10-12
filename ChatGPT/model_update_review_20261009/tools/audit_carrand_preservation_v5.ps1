@@ -1,0 +1,115 @@
+param(
+    [Parameter(Mandatory=$true)][string]$Previous,
+    [Parameter(Mandatory=$true)][string]$Report
+)
+$ErrorActionPreference = 'Stop'
+$taskRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../../..'))
+$evidenceRoot = Join-Path $taskRoot 'ChatGPT/world_model/evidence'
+$reportPath = Join-Path $taskRoot $Report
+if (Test-Path -LiteralPath $reportPath) { throw 'Fresh audit report required' }
+$clock = [Diagnostics.Stopwatch]::StartNew()
+function Read-Json([string]$Path) {
+    return ([IO.File]::ReadAllText($Path, [Text.Encoding]::UTF8) | ConvertFrom-Json)
+}
+function Get-Identity([string]$Path) {
+    $before = Get-Item -LiteralPath $Path
+    $size = $before.Length; $ticks = $before.LastWriteTimeUtc.Ticks
+    $stream = [IO.File]::Open($Path, [IO.FileMode]::Open, [IO.FileAccess]::Read, [IO.FileShare]::Read)
+    $hasher = [Security.Cryptography.SHA256]::Create()
+    try { $hash = [BitConverter]::ToString($hasher.ComputeHash($stream)).Replace('-', '').ToLowerInvariant() }
+    finally { $stream.Dispose(); $hasher.Dispose() }
+    $after = Get-Item -LiteralPath $Path
+    if ($size -ne $after.Length -or $ticks -ne $after.LastWriteTimeUtc.Ticks) { throw "Changed during audit: $Path" }
+    return [ordered]@{sha256=$hash;bytes=$size}
+}
+function Write-NewJson([string]$Path, $Value) {
+    $stream = [IO.File]::Open($Path,[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::None)
+    $writer = [IO.StreamWriter]::new($stream,[Text.UTF8Encoding]::new($false))
+    try { $writer.Write(($Value | ConvertTo-Json -Depth 60)); $writer.Write("`n") }
+    finally { $writer.Dispose() }
+}
+$previousPath = Join-Path $taskRoot $Previous
+$prior = Read-Json $previousPath
+if (!$prior.passed) { throw 'Previous catalogue is not passing' }
+$known = @{}
+foreach ($asset in $prior.assets) { $known[$asset.path] = $asset }
+$extraBindings = @{}
+foreach ($item in @(
+    @('carrand_receiving_rasters_v1.work/CARRAND_RECEIVING_RASTERS_v1.json','payload'),
+    @('carrand_receiving_seals_v1.work/CARRAND_RECEIVING_SEALS_v1.json','control_npz'),
+    @('carrand_receiving_seal_verified_v3.work/CARRAND_RECEIVING_SEAL_VERIFICATION_v1.json','payload'),
+    @('carrand_receiving_network_part_1_v2.work/CARRAND_RECEIVING_NETWORK_PART_MANIFEST_v2.json','payload'),
+    @('carrand_receiving_network_part_2_v2.work/CARRAND_RECEIVING_NETWORK_PART_MANIFEST_v2.json','payload'),
+    @('carrand_receiving_network_part_3_v2.work/CARRAND_RECEIVING_NETWORK_PART_MANIFEST_v2.json','payload'),
+    @('carrand_receiving_network_part_4_v2.work/CARRAND_RECEIVING_NETWORK_PART_MANIFEST_v2.json','payload'),
+    @('carrand_network_consumer_verified_v1.work/CARRAND_FULL_NETWORK_OPERATOR_VERIFICATION_v1.json','payload')
+)) {
+    $record = Read-Json (Join-Path $evidenceRoot $item[0])
+    $binding = $record.($item[1]); $extraBindings[$binding.path] = $binding
+}
+foreach ($item in @(
+    @('carrand_contact_components_v1.work/CARRAND_CONTACT_COMPONENTS_v1.json','components'),
+    @('carrand_contact_support_v1.work/CARRAND_CONTACT_SUPPORT_v1.json','domains'),
+    @('carrand_contact_membership_v1.work/CARRAND_CONTACT_MEMBERSHIP_v1.json','domains'),
+    @('carrand_contact_fjord_geometry_v3.work/CARRAND_CONTACT_FJORD_GEOMETRY_v3.json','domains')
+)) {
+    $record = Read-Json (Join-Path $evidenceRoot $item[0])
+    if (!$record.passed) { throw 'New source-context control did not pass' }
+    foreach ($row in $record.($item[1])) {
+        $binding = $row.payload
+        $extraBindings[$binding.path] = $binding
+    }
+}
+foreach ($recordName in @(
+    'carrand_contact_stamp_textures_v1.work/CARRAND_CONTACT_STAMP_TEXTURES_v1.json',
+    'carrand_contact_upland_textures_v1.work/CARRAND_CONTACT_UPLAND_TEXTURES_v1.json',
+    'carrand_contact_families_v1.work/CARRAND_CONTACT_FAMILIES_v1.json',
+    'carrand_contact_holes_v1.work/CARRAND_CONTACT_HOLES_v1.json',
+    'carrand_contact_fjord_fields_v1.work/CARRAND_CONTACT_BEFORE_LONE_FIELDS_v1.json',
+    'carrand_contact_lone_context_v1.work/CARRAND_CONTACT_LONE_CONTEXT_v1.json',
+    'carrand_contact_lone_fields_v1.work/CARRAND_CONTACT_BEFORE_ISLAND_FIELDS_v1.json'
+)) {
+    $record = Read-Json (Join-Path $evidenceRoot $recordName)
+    if (!$record.passed) { throw 'New source-prefix control did not pass' }
+    foreach ($row in $record.domains) { $binding=$row.payload; $extraBindings[$binding.path]=$binding }
+}
+$assets = [Collections.Generic.List[object]]::new()
+$failures = [Collections.Generic.List[object]]::new()
+$counts = @{}; $seen = @{}; $totalBytes = 0L; $matched = 0
+foreach ($file in Get-ChildItem -LiteralPath $evidenceRoot -File -Recurse) {
+    $extension = $file.Extension.ToLowerInvariant()
+    if ($extension -notin @('.npy','.npz','.bin','.png','.jpg','.jpeg')) { continue }
+    $relative = $file.FullName.Substring($taskRoot.Length+1).Replace('\','/')
+    $identity = Get-Identity $file.FullName
+    $binding = if ($known.ContainsKey($relative)) { $known[$relative] } elseif ($extraBindings.ContainsKey($relative)) { $extraBindings[$relative] } else { $null }
+    $ok = $null
+    if ($null -ne $binding) {
+        $ok = $identity.sha256 -eq $binding.sha256 -and $identity.bytes -eq $binding.bytes
+        if ($ok) { $matched++ } else { $failures.Add(@{path=$relative;issue='Recorded bytes differ'}) }
+    }
+    $assets.Add([ordered]@{path=$relative;sha256=$identity.sha256;bytes=$identity.bytes;existing_binding_matches=$ok;
+        metadata_scope='Streaming hash/length only. Earlier header evidence remains valid for unchanged files; no new array-header or numerical semantic inspection in this audit.'})
+    $seen[$relative]=$true; $counts[$extension]++; $totalBytes += $identity.bytes
+}
+foreach ($path in $known.Keys) { if (!$seen.ContainsKey($path)) { $failures.Add(@{path=$path;issue='Previously retained file missing'}) } }
+$originals = @()
+foreach ($source in $prior.original_inputs) {
+    $id = Get-Identity (Join-Path $taskRoot $source.path)
+    $ok = $id.sha256 -eq $source.sha256 -and $id.bytes -eq $source.bytes
+    $originals += [ordered]@{name=$source.name;path=$source.path;sha256=$id.sha256;bytes=$id.bytes;passed=$ok;expected_sha256=$source.sha256}
+    if (!$ok) { $failures.Add(@{path=$source.path;issue='Original input changed'}) }
+}
+$scriptIdentity = Get-Identity $PSCommandPath
+$priorIdentity = Get-Identity $previousPath
+$result = [ordered]@{
+    schema='carrand-data-preservation-audit-v2-dotnet';written_utc=[DateTime]::UtcNow.ToString('o');passed=($failures.Count -eq 0)
+    scope='All saved array/checkpoint/image assets under world_model/evidence, plus the same two original inputs; independent PowerShell/.NET streaming hashes.'
+    previous_catalogue=@{path=$Previous;sha256=$priorIdentity.sha256;bytes=$priorIdentity.bytes}
+    producer=@{path=$PSCommandPath.Substring($taskRoot.Length+1).Replace('\','/');sha256=$scriptIdentity.sha256;bytes=$scriptIdentity.bytes}
+    summary=@{asset_count=$assets.Count;array_containers=($counts['.npy']+$counts['.npz']);checkpoint_blobs=$counts['.bin'];extension_counts=$counts;bytes=$totalBytes;matching_existing_binding=$matched;prior_assets_checked=$known.Count;original_inputs_checked=$originals.Count}
+    assets=$assets.ToArray();original_inputs=$originals;failures=$failures.ToArray();seconds=$clock.Elapsed.TotalSeconds
+    limitations=@('Integrity verification, not an independent backup.','This fallback audit verifies hashes and lengths only; it does not newly inspect array headers or numerical semantics.','Older world archives and external libraries are not re-audited.','The Python access violation has no established root cause and is not resolved by this successful independent hash check.')
+}
+Write-NewJson $reportPath $result
+@{passed=$result.passed;summary=$result.summary;failures=$result.failures;seconds=$result.seconds} | ConvertTo-Json -Depth 8
+if (!$result.passed) { exit 1 }
