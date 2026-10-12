@@ -1,0 +1,448 @@
+{
+  "passed": true,
+  "inputs": {
+    "provenance_dependencies": {
+      "path": "ChatGPT/world_model/profiles/carrand_contract_island_dependencies_v1.json",
+      "bytes": 10063,
+      "sha256": "6a026b77e8351711b974ddbc4538a4ca5b80cdd2f1bbc18723d5d4231e38a2e6"
+    },
+    "runtime_probe": {
+      "bytes": 12641,
+      "sha256": "e5c34e70f0065a2d90fa878015229dcb69916fdea74ba66a6089e23af1260204",
+      "path": "ChatGPT/world_model/evidence/carrand_runtime_probe_v4.json"
+    },
+    "source": {
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_uplift_field_v29_carrand.py",
+      "bytes": 143434,
+      "sha256": "bd226f0a9fd4dff25e53ec676fa2e1caa8e15908706289a214522554891ab643"
+    },
+    "reference": {
+      "path": "v3_new_world/modeling/intermediates/rf1/partition_20260924_v17d_lp/lp_elev_feathered.npy",
+      "sha256": "3d55d4631f68a0e23b978ec4d480bcf9932f5513f23bac02e96d30570070b9c3"
+    },
+    "seed_reference": {
+      "bytes": 5898,
+      "sha256": "5961b310aa18a44326a308d70ffa29e43379defb66f4f009fea6e043412dd616",
+      "path": "ChatGPT/world_model/evidence/carrand_seeded_starts_v1.work/CARRAND_SEEDED_STARTS_v1.json"
+    },
+    "metrics": {
+      "path": "ChatGPT/world_model/evidence/carrand_provinces_v2.work/CARRAND_PROVINCES_v2.json",
+      "sha256": "26c77cd713b9a1c560ef9d85245973923d7dba6a5db47707db4f6ce9b549ddfe",
+      "bytes": 291580
+    },
+    "support": {
+      "bytes": 54842,
+      "sha256": "a1ae75b0ba154658f79bf1e3c2ce1856ad6b9f1430ff5e8b4d6ba10f4a116ded",
+      "path": "ChatGPT/world_model/evidence/carrand_island_numeric_support_v1.work/CARRAND_ISLAND_NUMERIC_SUPPORT_v1.json"
+    },
+    "support_verified": {
+      "bytes": 3129,
+      "sha256": "ee169779fad698505d518bc646d0c5ddc5c7f57c8109a0c3ae149d68d3ae1171",
+      "path": "ChatGPT/world_model/evidence/carrand_island_numeric_support_verified_v1.work/CARRAND_ISLAND_NUMERIC_SUPPORT_VERIFIED_v1.json"
+    },
+    "transform": {
+      "path": "v3_new_world/modeling/intermediates/rf1/c1/refit_drymatched_20260918/lp/candidate_transform.json",
+      "sha256": "c1a587a302b455bed745782a77c9c60e351343d1ccc171893a08de6f600ecf7d"
+    },
+    "inventory": {
+      "path": "v3_new_world/modeling/intermediates/rf1/island_inventory_20260926_v2/inventory.json",
+      "sha256": "51e0db091623ce9cde4d20e0049341e5b96706c8a274e0d1999b0a893222ec48",
+      "bytes": 797792
+    },
+    "args": {
+      "path": "v3_new_world/modeling/scripts/s12_medium_stage_args_v1.json",
+      "sha256": "b37f882dcfc8323ed5276a88406c365100b8177593ec6ff6a1b73498cbd8952f",
+      "bytes": 31939
+    },
+    "chain": {
+      "path": "v3_new_world/modeling/scripts/c1_s12_medium_chain_v3.py",
+      "sha256": "6e620e0f44871dab2dd788d77183e915db4693180e50619f9a708b31fed25198",
+      "bytes": 14604
+    }
+  },
+  "checks": {
+    "259_complete_source_membership_exact": true,
+    "260_complete_source_membership_exact": true,
+    "261_complete_source_membership_exact": true,
+    "263_complete_source_membership_exact": true,
+    "all_bodies_built_or_explicitly_skipped": true,
+    "all_fields_finite": true,
+    "original_group_membership_exact": true,
+    "seed_starts_exact": true,
+    "island_u_positive": true
+  },
+  "bodies": [
+    259,
+    260,
+    261,
+    263
+  ],
+  "cells": 64903,
+  "islands": [
+    {
+      "body": 259,
+      "gazetteer_id": "LP-ISL-027",
+      "name": null,
+      "size_bin": "large",
+      "area_km2": 85580.9,
+      "area_km2_inventory": 85580.9,
+      "px": 16986,
+      "cells": 16986,
+      "stamp_px": 0,
+      "texture": "medium",
+      "plateau_class_m": 2000.0,
+      "top_inventory_m": 1969.0,
+      "level_m": 1941.9,
+      "block_levels_m": [
+        1941.9,
+        1768.4
+      ],
+      "cover_target": 0.58,
+      "cover_designed": 0.596,
+      "cover_designed_of_cells": 0.596,
+      "core_design_share": 0.6,
+      "core_capped": false,
+      "blocks": 2,
+      "core_components": 1,
+      "core_specks_dropped": 0,
+      "centres_yx": [
+        [
+          7245,
+          1970
+        ],
+        [
+          7180,
+          1942
+        ]
+      ],
+      "shoulder_km": 30.0,
+      "off_coast_km": 15.0,
+      "coast_taper_km": 10.5,
+      "lowland_frac": 0.086,
+      "k_core": 0.85,
+      "k_edge": 1.4,
+      "k_level_factor": 0.974,
+      "k_amp": 0.2,
+      "u_amp": 0.06,
+      "acc_core_km2": 10.0,
+      "acc_edge_km2": 10.0,
+      "d_mult": 1.0,
+      "survival_assumed": 0.72,
+      "upl_group": 25259,
+      "took_upland_cells": {
+        "fjord": 0,
+        "lone_cluster": 0,
+        "other_upland": 0
+      },
+      "centroid_yx": [
+        7209,
+        1983
+      ],
+      "region_px": 0,
+      "regions": [],
+      "bbox_yxyx": [
+        7134,
+        1899,
+        7284,
+        2079
+      ],
+      "override_note": null,
+      "seed_keys": [
+        "lp",
+        "uplift_field_v18",
+        "island_contract",
+        "gaz",
+        "LP-ISL-027"
+      ],
+      "cell_metric_km": [
+        2.246173620223999,
+        2.243154525756836
+      ]
+    },
+    {
+      "body": 260,
+      "gazetteer_id": "LP-ISL-039",
+      "name": "Deira",
+      "size_bin": "large",
+      "area_km2": 67894.8,
+      "area_km2_inventory": 67894.8,
+      "px": 13484,
+      "cells": 13484,
+      "stamp_px": 0,
+      "texture": "medium",
+      "plateau_class_m": 2000.0,
+      "top_inventory_m": 1899.0,
+      "level_m": 1902.9,
+      "block_levels_m": [
+        1902.9
+      ],
+      "cover_target": 0.48,
+      "cover_designed": 0.597,
+      "cover_designed_of_cells": 0.597,
+      "core_design_share": 0.6,
+      "core_capped": false,
+      "blocks": 1,
+      "core_components": 1,
+      "core_specks_dropped": 0,
+      "centres_yx": [
+        [
+          7228,
+          150
+        ]
+      ],
+      "shoulder_km": 30.0,
+      "off_coast_km": 15.0,
+      "coast_taper_km": 10.5,
+      "lowland_frac": 0.093,
+      "k_core": 0.85,
+      "k_edge": 1.4,
+      "k_level_factor": 0.981,
+      "k_amp": 0.2,
+      "u_amp": 0.06,
+      "acc_core_km2": 10.0,
+      "acc_edge_km2": 10.0,
+      "d_mult": 1.0,
+      "survival_assumed": 0.72,
+      "upl_group": 25260,
+      "took_upland_cells": {
+        "fjord": 0,
+        "lone_cluster": 0,
+        "other_upland": 0
+      },
+      "centroid_yx": [
+        7233,
+        154
+      ],
+      "region_px": 0,
+      "regions": [],
+      "bbox_yxyx": [
+        7137,
+        99,
+        7319,
+        210
+      ],
+      "override_note": null,
+      "seed_keys": [
+        "lp",
+        "uplift_field_v18",
+        "island_contract",
+        "gaz",
+        "LP-ISL-039"
+      ],
+      "cell_metric_km": [
+        2.246173620223999,
+        2.2417914867401123
+      ]
+    },
+    {
+      "body": 261,
+      "gazetteer_id": "LP-ISL-055",
+      "name": "Fodan Tia",
+      "size_bin": "large",
+      "area_km2": 33147.9,
+      "area_km2_inventory": 33147.9,
+      "px": 6586,
+      "cells": 6586,
+      "stamp_px": 0,
+      "texture": "medium",
+      "plateau_class_m": 2000.0,
+      "top_inventory_m": 1892.0,
+      "level_m": 1931.6,
+      "block_levels_m": [
+        1931.6
+      ],
+      "cover_target": 0.51,
+      "cover_designed": 0.593,
+      "cover_designed_of_cells": 0.593,
+      "core_design_share": 0.6,
+      "core_capped": false,
+      "blocks": 1,
+      "core_components": 1,
+      "core_specks_dropped": 1,
+      "centres_yx": [
+        [
+          7241,
+          2247
+        ]
+      ],
+      "shoulder_km": 25.7,
+      "off_coast_km": 12.8,
+      "coast_taper_km": 9.0,
+      "lowland_frac": 0.082,
+      "k_core": 0.85,
+      "k_edge": 1.4,
+      "k_level_factor": 0.976,
+      "k_amp": 0.2,
+      "u_amp": 0.06,
+      "acc_core_km2": 10.0,
+      "acc_edge_km2": 10.0,
+      "d_mult": 1.0,
+      "survival_assumed": 0.72,
+      "upl_group": 25261,
+      "took_upland_cells": {
+        "fjord": 0,
+        "lone_cluster": 0,
+        "other_upland": 0
+      },
+      "centroid_yx": [
+        7250,
+        2250
+      ],
+      "region_px": 0,
+      "regions": [],
+      "bbox_yxyx": [
+        7201,
+        2200,
+        7302,
+        2302
+      ],
+      "override_note": null,
+      "seed_keys": [
+        "lp",
+        "uplift_field_v18",
+        "island_contract",
+        "gaz",
+        "LP-ISL-055"
+      ],
+      "cell_metric_km": [
+        2.246173620223999,
+        2.2407901287078857
+      ]
+    },
+    {
+      "body": 263,
+      "gazetteer_id": "LP-ISL-016",
+      "name": "Gran Rensa",
+      "size_bin": "large",
+      "area_km2": 139291.7,
+      "area_km2_inventory": 139291.7,
+      "px": 27847,
+      "cells": 27847,
+      "stamp_px": 0,
+      "texture": "medium",
+      "plateau_class_m": 2000.0,
+      "top_inventory_m": 1734.0,
+      "level_m": 1754.1,
+      "block_levels_m": [
+        1754.1,
+        1558.8
+      ],
+      "cover_target": 0.54,
+      "cover_designed": 0.6,
+      "cover_designed_of_cells": 0.6,
+      "core_design_share": 0.6,
+      "core_capped": false,
+      "blocks": 2,
+      "core_components": 1,
+      "core_specks_dropped": 1,
+      "centres_yx": [
+        [
+          7470,
+          1718
+        ],
+        [
+          7401,
+          1747
+        ]
+      ],
+      "shoulder_km": 30.0,
+      "off_coast_km": 15.0,
+      "coast_taper_km": 10.5,
+      "lowland_frac": 0.117,
+      "k_core": 0.85,
+      "k_edge": 1.4,
+      "k_level_factor": 1.009,
+      "k_amp": 0.2,
+      "u_amp": 0.06,
+      "acc_core_km2": 10.0,
+      "acc_edge_km2": 10.0,
+      "d_mult": 1.0,
+      "survival_assumed": 0.72,
+      "upl_group": 25263,
+      "took_upland_cells": {
+        "fjord": 0,
+        "lone_cluster": 0,
+        "other_upland": 0
+      },
+      "centroid_yx": [
+        7447,
+        1725
+      ],
+      "region_px": 0,
+      "regions": [],
+      "bbox_yxyx": [
+        7336,
+        1604,
+        7570,
+        1809
+      ],
+      "override_note": null,
+      "seed_keys": [
+        "lp",
+        "uplift_field_v18",
+        "island_contract",
+        "gaz",
+        "LP-ISL-016"
+      ],
+      "cell_metric_km": [
+        2.246173620223999,
+        2.227034568786621
+      ]
+    }
+  ],
+  "skipped": [],
+  "tapers": [
+    {
+      "site": "island_core",
+      "body": 259,
+      "nominal_km": 8.0,
+      "half_width_km": 26.29,
+      "guard_km": 10.51,
+      "eff_km": 8.0,
+      "changed_px": 301
+    },
+    {
+      "site": "island_core",
+      "body": 260,
+      "nominal_km": 8.0,
+      "half_width_km": 24.19,
+      "guard_km": 9.67,
+      "eff_km": 8.0,
+      "changed_px": 196
+    },
+    {
+      "site": "island_core",
+      "body": 261,
+      "nominal_km": 8.0,
+      "half_width_km": 19.04,
+      "guard_km": 7.61,
+      "eff_km": 7.615,
+      "changed_px": 146
+    },
+    {
+      "site": "island_core",
+      "body": 263,
+      "nominal_km": 8.0,
+      "half_width_km": 31.25,
+      "guard_km": 12.5,
+      "eff_km": 8.0,
+      "changed_px": 332
+    }
+  ],
+  "constants": {
+    "family": 1,
+    "upl_type": 3
+  },
+  "aliases": {
+    "ceiling": "upl_peak"
+  },
+  "unchanged_source_fields": [
+    "source_protect"
+  ],
+  "payload": {
+    "path": "ChatGPT/world_model/evidence/carrand_contract_island_numeric_4_v1.work/CARRAND_CONTRACT_ISLAND_NUMERIC_v1.npz",
+    "sha256": "ca2a429833a0a4170b7261ff37089d5a927975bac0fadb4e7b44c43509bd27d8",
+    "bytes": 1037308
+  },
+  "scope": "Original complete island plateau-contract loop with original global centroids, true cell areas, per-island noise normalization, seeds, 8 km support taper and region/fjord precedence. No cropped body or reselected plateau layout. Independent numerical verification and source assembly remain."
+}

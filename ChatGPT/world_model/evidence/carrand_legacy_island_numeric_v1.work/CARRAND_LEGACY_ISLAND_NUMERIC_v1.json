@@ -1,0 +1,886 @@
+{
+  "passed": true,
+  "inputs": {
+    "provenance_dependencies": {
+      "bytes": 9287,
+      "sha256": "f7b1483ef23962075d45832e2dc1f772c73b9ac3db317ec0f6ca8c6b9f0aba26",
+      "path": "ChatGPT/world_model/profiles/carrand_regional_verify_dependencies_v2.json"
+    },
+    "runtime_probe": {
+      "bytes": 12641,
+      "sha256": "e5c34e70f0065a2d90fa878015229dcb69916fdea74ba66a6089e23af1260204",
+      "path": "ChatGPT/world_model/evidence/carrand_runtime_probe_v4.json"
+    },
+    "source": {
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_uplift_field_v29_carrand.py",
+      "bytes": 143434,
+      "sha256": "bd226f0a9fd4dff25e53ec676fa2e1caa8e15908706289a214522554891ab643"
+    },
+    "reference": {
+      "path": "v3_new_world/modeling/intermediates/rf1/partition_20260924_v17d_lp/lp_elev_feathered.npy",
+      "sha256": "3d55d4631f68a0e23b978ec4d480bcf9932f5513f23bac02e96d30570070b9c3"
+    },
+    "seed_reference": {
+      "bytes": 5898,
+      "sha256": "5961b310aa18a44326a308d70ffa29e43379defb66f4f009fea6e043412dd616",
+      "path": "ChatGPT/world_model/evidence/carrand_seeded_starts_v1.work/CARRAND_SEEDED_STARTS_v1.json"
+    },
+    "metrics": {
+      "path": "ChatGPT/world_model/evidence/carrand_provinces_v2.work/CARRAND_PROVINCES_v2.json",
+      "sha256": "26c77cd713b9a1c560ef9d85245973923d7dba6a5db47707db4f6ce9b549ddfe",
+      "bytes": 291580
+    },
+    "support": {
+      "bytes": 54842,
+      "sha256": "a1ae75b0ba154658f79bf1e3c2ce1856ad6b9f1430ff5e8b4d6ba10f4a116ded",
+      "path": "ChatGPT/world_model/evidence/carrand_island_numeric_support_v1.work/CARRAND_ISLAND_NUMERIC_SUPPORT_v1.json"
+    },
+    "support_verified": {
+      "bytes": 3129,
+      "sha256": "ee169779fad698505d518bc646d0c5ddc5c7f57c8109a0c3ae149d68d3ae1171",
+      "path": "ChatGPT/world_model/evidence/carrand_island_numeric_support_verified_v1.work/CARRAND_ISLAND_NUMERIC_SUPPORT_VERIFIED_v1.json"
+    }
+  },
+  "checks": {
+    "all_45_selected_components_built": true,
+    "all_free_cells_retained": true,
+    "original_whole_prepass_group_exact": true,
+    "all_numeric_fields_finite": true,
+    "every_complete_island_normalization_and_seed_retained": true,
+    "constants_and_ceiling_alias_exact": true,
+    "all_peaks_above_reference_by_5m": true
+  },
+  "cells": 194270,
+  "islands": [
+    {
+      "island": 20,
+      "area_km2": 136.6,
+      "character": "rugged",
+      "peak_m": 642.8,
+      "stamp_top_m": null,
+      "cells": 33,
+      "bbox": [
+        419,
+        427,
+        5763,
+        5776
+      ],
+      "complete_component_cells": 33,
+      "full_precision_peak_m": 642.8402092291052,
+      "noise_mean_after_normalization": -2.292486422916795e-09,
+      "noise_std_after_normalization": 1.0
+    },
+    {
+      "island": 79,
+      "area_km2": 178.0,
+      "character": "rolling",
+      "peak_m": 183.9,
+      "stamp_top_m": null,
+      "cells": 43,
+      "bbox": [
+        1052,
+        1063,
+        6588,
+        6600
+      ],
+      "complete_component_cells": 43,
+      "full_precision_peak_m": 183.91134279629617,
+      "noise_mean_after_normalization": 0.0,
+      "noise_std_after_normalization": 1.0
+    },
+    {
+      "island": 82,
+      "area_km2": 107.6,
+      "character": "flat",
+      "peak_m": 26.1,
+      "stamp_top_m": null,
+      "cells": 26,
+      "bbox": [
+        1063,
+        1073,
+        2362,
+        2367
+      ],
+      "complete_component_cells": 26,
+      "full_precision_peak_m": 26.086956915362997,
+      "noise_mean_after_normalization": 0.00690654618665576,
+      "noise_std_after_normalization": 0.9813432097434998
+    },
+    {
+      "island": 89,
+      "area_km2": 74.5,
+      "character": "rugged",
+      "peak_m": 474.8,
+      "stamp_top_m": null,
+      "cells": 18,
+      "bbox": [
+        1287,
+        1295,
+        4871,
+        4875
+      ],
+      "complete_component_cells": 18,
+      "full_precision_peak_m": 474.76895889286055,
+      "noise_mean_after_normalization": 7.450580596923828e-09,
+      "noise_std_after_normalization": 1.0
+    },
+    {
+      "island": 96,
+      "area_km2": 64148.5,
+      "character": "hilly",
+      "peak_m": 1258.4,
+      "stamp_top_m": null,
+      "cells": 15496,
+      "bbox": [
+        1404,
+        1533,
+        7118,
+        7309
+      ],
+      "complete_component_cells": 15496,
+      "full_precision_peak_m": 1258.3634865468807,
+      "noise_mean_after_normalization": 0.0007904509548097849,
+      "noise_std_after_normalization": 0.9881749749183655
+    },
+    {
+      "island": 98,
+      "area_km2": 132.5,
+      "character": "hilly",
+      "peak_m": 633.0,
+      "stamp_top_m": null,
+      "cells": 32,
+      "bbox": [
+        1416,
+        1434,
+        6726,
+        6734
+      ],
+      "complete_component_cells": 32,
+      "full_precision_peak_m": 633.0252785238141,
+      "noise_mean_after_normalization": 3.311369178859991e-09,
+      "noise_std_after_normalization": 1.0
+    },
+    {
+      "island": 105,
+      "area_km2": 161.4,
+      "character": "rolling",
+      "peak_m": 332.3,
+      "stamp_top_m": null,
+      "cells": 39,
+      "bbox": [
+        1477,
+        1488,
+        6754,
+        6762
+      ],
+      "complete_component_cells": 39,
+      "full_precision_peak_m": 332.3101610882852,
+      "noise_mean_after_normalization": -0.0059159668162465096,
+      "noise_std_after_normalization": 0.9841766953468323
+    },
+    {
+      "island": 107,
+      "area_km2": 360.2,
+      "character": "hilly",
+      "peak_m": 646.7,
+      "stamp_top_m": null,
+      "cells": 87,
+      "bbox": [
+        1549,
+        1564,
+        6784,
+        6798
+      ],
+      "complete_component_cells": 87,
+      "full_precision_peak_m": 646.6560089545817,
+      "noise_mean_after_normalization": -0.0010398138547316194,
+      "noise_std_after_normalization": 0.9973092675209045
+    },
+    {
+      "island": 110,
+      "area_km2": 115.9,
+      "character": "flat",
+      "peak_m": 26.6,
+      "stamp_top_m": null,
+      "cells": 28,
+      "bbox": [
+        1674,
+        1680,
+        7027,
+        7035
+      ],
+      "complete_component_cells": 28,
+      "full_precision_peak_m": 26.629132704752195,
+      "noise_mean_after_normalization": 9.934107758624577e-09,
+      "noise_std_after_normalization": 1.0
+    },
+    {
+      "island": 111,
+      "area_km2": 136.6,
+      "character": "hilly",
+      "peak_m": 642.8,
+      "stamp_top_m": null,
+      "cells": 33,
+      "bbox": [
+        1683,
+        1695,
+        7305,
+        7314
+      ],
+      "complete_component_cells": 33,
+      "full_precision_peak_m": 642.8402092291052,
+      "noise_mean_after_normalization": -0.0008088140748441219,
+      "noise_std_after_normalization": 0.997940182685852
+    },
+    {
+      "island": 116,
+      "area_km2": 273.2,
+      "character": "flat",
+      "peak_m": 47.9,
+      "stamp_top_m": null,
+      "cells": 66,
+      "bbox": [
+        1970,
+        1980,
+        7502,
+        7515
+      ],
+      "complete_component_cells": 66,
+      "full_precision_peak_m": 47.8686491863958,
+      "noise_mean_after_normalization": 7.335956286880219e-09,
+      "noise_std_after_normalization": 1.0
+    },
+    {
+      "island": 134,
+      "area_km2": 111.8,
+      "character": "hilly",
+      "peak_m": 581.5,
+      "stamp_top_m": null,
+      "cells": 27,
+      "bbox": [
+        3393,
+        3400,
+        1411,
+        1420
+      ],
+      "complete_component_cells": 27,
+      "full_precision_peak_m": 581.4708474999552,
+      "noise_mean_after_normalization": 0.008337238803505898,
+      "noise_std_after_normalization": 0.977247953414917
+    },
+    {
+      "island": 167,
+      "area_km2": 10717.6,
+      "character": "rolling",
+      "peak_m": 466.7,
+      "stamp_top_m": null,
+      "cells": 2589,
+      "bbox": [
+        5610,
+        5671,
+        2971,
+        3032
+      ],
+      "complete_component_cells": 2589,
+      "full_precision_peak_m": 466.7041333711464,
+      "noise_mean_after_normalization": 0.0028918890748173,
+      "noise_std_after_normalization": 0.9817451238632202
+    },
+    {
+      "island": 170,
+      "area_km2": 8399.4,
+      "character": "hilly",
+      "peak_m": 697.6,
+      "stamp_top_m": null,
+      "cells": 2029,
+      "bbox": [
+        5672,
+        5725,
+        2884,
+        2937
+      ],
+      "complete_component_cells": 2029,
+      "full_precision_peak_m": 697.6294234086705,
+      "noise_mean_after_normalization": 0.0007418017485179007,
+      "noise_std_after_normalization": 0.9916480183601379
+    },
+    {
+      "island": 177,
+      "area_km2": 65858.2,
+      "character": "rolling",
+      "peak_m": 333.5,
+      "stamp_top_m": 3483.0,
+      "cells": 12973,
+      "bbox": [
+        5720,
+        5877,
+        1030,
+        1203
+      ],
+      "complete_component_cells": 15909,
+      "full_precision_peak_m": 333.4539595241343,
+      "noise_mean_after_normalization": 0.00017612830561120063,
+      "noise_std_after_normalization": 0.9862543940544128
+    },
+    {
+      "island": 178,
+      "area_km2": 23029.0,
+      "character": "hilly",
+      "peak_m": 986.1,
+      "stamp_top_m": null,
+      "cells": 5563,
+      "bbox": [
+        5737,
+        5840,
+        2720,
+        2826
+      ],
+      "complete_component_cells": 5563,
+      "full_precision_peak_m": 986.0537915381769,
+      "noise_mean_after_normalization": 0.0017353155417367816,
+      "noise_std_after_normalization": 0.990915060043335
+    },
+    {
+      "island": 181,
+      "area_km2": 9082.5,
+      "character": "flat",
+      "peak_m": 25.9,
+      "stamp_top_m": null,
+      "cells": 2194,
+      "bbox": [
+        5870,
+        5933,
+        7762,
+        7810
+      ],
+      "complete_component_cells": 2194,
+      "full_precision_peak_m": 25.914315294743137,
+      "noise_mean_after_normalization": -0.0013093872694298625,
+      "noise_std_after_normalization": 0.9900735020637512
+    },
+    {
+      "island": 183,
+      "area_km2": 7261.0,
+      "character": "rolling",
+      "peak_m": 356.7,
+      "stamp_top_m": null,
+      "cells": 1754,
+      "bbox": [
+        5884,
+        5926,
+        3031,
+        3088
+      ],
+      "complete_component_cells": 1754,
+      "full_precision_peak_m": 356.68979787507607,
+      "noise_mean_after_normalization": 0.0028541041538119316,
+      "noise_std_after_normalization": 0.9868749976158142
+    },
+    {
+      "island": 185,
+      "area_km2": 30770.2,
+      "character": "rugged",
+      "peak_m": 1915.5,
+      "stamp_top_m": null,
+      "cells": 7433,
+      "bbox": [
+        5899,
+        6016,
+        3161,
+        3264
+      ],
+      "complete_component_cells": 7433,
+      "full_precision_peak_m": 1915.541041871275,
+      "noise_mean_after_normalization": 0.000229594690608792,
+      "noise_std_after_normalization": 0.987260639667511
+    },
+    {
+      "island": 189,
+      "area_km2": 12592.9,
+      "character": "flat",
+      "peak_m": 55.3,
+      "stamp_top_m": null,
+      "cells": 3042,
+      "bbox": [
+        6017,
+        6083,
+        616,
+        678
+      ],
+      "complete_component_cells": 3042,
+      "full_precision_peak_m": 55.2810064605828,
+      "noise_mean_after_normalization": -0.0008699187892489135,
+      "noise_std_after_normalization": 0.9926401972770691
+    },
+    {
+      "island": 190,
+      "area_km2": 15619.0,
+      "character": "rolling",
+      "peak_m": 348.8,
+      "stamp_top_m": null,
+      "cells": 3773,
+      "bbox": [
+        6025,
+        6084,
+        7909,
+        8010
+      ],
+      "complete_component_cells": 3773,
+      "full_precision_peak_m": 348.78016227673373,
+      "noise_mean_after_normalization": -0.0026692317333072424,
+      "noise_std_after_normalization": 0.989363431930542
+    },
+    {
+      "island": 191,
+      "area_km2": 9740.7,
+      "character": "rugged",
+      "peak_m": 1522.0,
+      "stamp_top_m": null,
+      "cells": 2353,
+      "bbox": [
+        6044,
+        6115,
+        2901,
+        2944
+      ],
+      "complete_component_cells": 2353,
+      "full_precision_peak_m": 1521.9823836261955,
+      "noise_mean_after_normalization": -0.0012906147167086601,
+      "noise_std_after_normalization": 0.9935871958732605
+    },
+    {
+      "island": 196,
+      "area_km2": 6180.5,
+      "character": "rolling",
+      "peak_m": 357.4,
+      "stamp_top_m": null,
+      "cells": 1493,
+      "bbox": [
+        6124,
+        6175,
+        3161,
+        3204
+      ],
+      "complete_component_cells": 1493,
+      "full_precision_peak_m": 357.3938117673205,
+      "noise_mean_after_normalization": -0.0045117707923054695,
+      "noise_std_after_normalization": 0.9869080185890198
+    },
+    {
+      "island": 198,
+      "area_km2": 8979.0,
+      "character": "flat",
+      "peak_m": 44.3,
+      "stamp_top_m": null,
+      "cells": 2169,
+      "bbox": [
+        6167,
+        6222,
+        2464,
+        2524
+      ],
+      "complete_component_cells": 2169,
+      "full_precision_peak_m": 44.34977289144353,
+      "noise_mean_after_normalization": -0.0005088251200504601,
+      "noise_std_after_normalization": 0.9915605783462524
+    },
+    {
+      "island": 201,
+      "area_km2": 7128.5,
+      "character": "rolling",
+      "peak_m": 389.3,
+      "stamp_top_m": null,
+      "cells": 1722,
+      "bbox": [
+        6218,
+        6269,
+        7434,
+        7484
+      ],
+      "complete_component_cells": 1722,
+      "full_precision_peak_m": 389.257870599604,
+      "noise_mean_after_normalization": 0.0038195920642465353,
+      "noise_std_after_normalization": 0.9765730500221252
+    },
+    {
+      "island": 206,
+      "area_km2": 53.8,
+      "character": "flat",
+      "peak_m": 41.9,
+      "stamp_top_m": null,
+      "cells": 13,
+      "bbox": [
+        6273,
+        6279,
+        5035,
+        5041
+      ],
+      "complete_component_cells": 13,
+      "full_precision_peak_m": 41.88086099217799,
+      "noise_mean_after_normalization": 3.311369178859991e-09,
+      "noise_std_after_normalization": 1.0
+    },
+    {
+      "island": 210,
+      "area_km2": 8382.9,
+      "character": "hilly",
+      "peak_m": 755.8,
+      "stamp_top_m": null,
+      "cells": 2025,
+      "bbox": [
+        6327,
+        6377,
+        2353,
+        2415
+      ],
+      "complete_component_cells": 2025,
+      "full_precision_peak_m": 755.7922346850391,
+      "noise_mean_after_normalization": -0.007144516799598932,
+      "noise_std_after_normalization": 0.9757457971572876
+    },
+    {
+      "island": 211,
+      "area_km2": 7716.4,
+      "character": "rolling",
+      "peak_m": 429.1,
+      "stamp_top_m": null,
+      "cells": 1864,
+      "bbox": [
+        6330,
+        6385,
+        7729,
+        7782
+      ],
+      "complete_component_cells": 1864,
+      "full_precision_peak_m": 429.06923126936255,
+      "noise_mean_after_normalization": -0.0004976773052476346,
+      "noise_std_after_normalization": 0.9929665923118591
+    },
+    {
+      "island": 212,
+      "area_km2": 9070.0,
+      "character": "rolling",
+      "peak_m": 250.6,
+      "stamp_top_m": null,
+      "cells": 2191,
+      "bbox": [
+        6366,
+        6427,
+        2183,
+        2233
+      ],
+      "complete_component_cells": 2191,
+      "full_precision_peak_m": 250.59841947971427,
+      "noise_mean_after_normalization": 0.0005349743878468871,
+      "noise_std_after_normalization": 0.991912305355072
+    },
+    {
+      "island": 220,
+      "area_km2": 45710.3,
+      "character": "flat",
+      "peak_m": 59.5,
+      "stamp_top_m": null,
+      "cells": 11042,
+      "bbox": [
+        6438,
+        6602,
+        2417,
+        2581
+      ],
+      "complete_component_cells": 11042,
+      "full_precision_peak_m": 59.54504044222031,
+      "noise_mean_after_normalization": -0.0006135581061244011,
+      "noise_std_after_normalization": 0.9887362122535706
+    },
+    {
+      "island": 221,
+      "area_km2": 44658.9,
+      "character": "rolling",
+      "peak_m": 284.5,
+      "stamp_top_m": null,
+      "cells": 10788,
+      "bbox": [
+        6460,
+        6602,
+        2222,
+        2361
+      ],
+      "complete_component_cells": 10788,
+      "full_precision_peak_m": 284.5445772780447,
+      "noise_mean_after_normalization": 0.0014278690796345472,
+      "noise_std_after_normalization": 0.9891747832298279
+    },
+    {
+      "island": 230,
+      "area_km2": 12464.6,
+      "character": "rolling",
+      "peak_m": 211.8,
+      "stamp_top_m": null,
+      "cells": 3011,
+      "bbox": [
+        6496,
+        6576,
+        5254,
+        5316
+      ],
+      "complete_component_cells": 3011,
+      "full_precision_peak_m": 211.75897902068218,
+      "noise_mean_after_normalization": -0.002470185747370124,
+      "noise_std_after_normalization": 0.984402060508728
+    },
+    {
+      "island": 231,
+      "area_km2": 69919.2,
+      "character": "rugged",
+      "peak_m": 1713.8,
+      "stamp_top_m": null,
+      "cells": 16890,
+      "bbox": [
+        6502,
+        6668,
+        36,
+        205
+      ],
+      "complete_component_cells": 16890,
+      "full_precision_peak_m": 1713.7912053938526,
+      "noise_mean_after_normalization": 0.0002150524378521368,
+      "noise_std_after_normalization": 0.9871127009391785
+    },
+    {
+      "island": 234,
+      "area_km2": 6064.6,
+      "character": "rolling",
+      "peak_m": 120.5,
+      "stamp_top_m": null,
+      "cells": 1465,
+      "bbox": [
+        6578,
+        6624,
+        2353,
+        2397
+      ],
+      "complete_component_cells": 1465,
+      "full_precision_peak_m": 120.49655898061843,
+      "noise_mean_after_normalization": 0.002613289514556527,
+      "noise_std_after_normalization": 0.9905964136123657
+    },
+    {
+      "island": 236,
+      "area_km2": 17750.9,
+      "character": "hilly",
+      "peak_m": 420.7,
+      "stamp_top_m": null,
+      "cells": 4288,
+      "bbox": [
+        6622,
+        6690,
+        5358,
+        5460
+      ],
+      "complete_component_cells": 4288,
+      "full_precision_peak_m": 420.72332015803187,
+      "noise_mean_after_normalization": -0.001514112576842308,
+      "noise_std_after_normalization": 0.9891160130500793
+    },
+    {
+      "island": 239,
+      "area_km2": 12754.4,
+      "character": "hilly",
+      "peak_m": 850.9,
+      "stamp_top_m": null,
+      "cells": 3081,
+      "bbox": [
+        6667,
+        6736,
+        1854,
+        1921
+      ],
+      "complete_component_cells": 3081,
+      "full_precision_peak_m": 850.9082000393794,
+      "noise_mean_after_normalization": 0.0032977235969156027,
+      "noise_std_after_normalization": 0.9880879521369934
+    },
+    {
+      "island": 244,
+      "area_km2": 99066.7,
+      "character": "flat",
+      "peak_m": 48.1,
+      "stamp_top_m": null,
+      "cells": 23931,
+      "bbox": [
+        6743,
+        6937,
+        57,
+        234
+      ],
+      "complete_component_cells": 23931,
+      "full_precision_peak_m": 48.08084992837212,
+      "noise_mean_after_normalization": -0.0007940951618365943,
+      "noise_std_after_normalization": 0.9830420613288879
+    },
+    {
+      "island": 246,
+      "area_km2": 65357.3,
+      "character": "hilly",
+      "peak_m": 1665.9,
+      "stamp_top_m": null,
+      "cells": 15788,
+      "bbox": [
+        6766,
+        6903,
+        1280,
+        1482
+      ],
+      "complete_component_cells": 15788,
+      "full_precision_peak_m": 1665.868705649432,
+      "noise_mean_after_normalization": -0.00041895476169884205,
+      "noise_std_after_normalization": 0.9881360530853271
+    },
+    {
+      "island": 247,
+      "area_km2": 14406.1,
+      "character": "hilly",
+      "peak_m": 525.5,
+      "stamp_top_m": null,
+      "cells": 3480,
+      "bbox": [
+        6782,
+        6861,
+        2899,
+        2975
+      ],
+      "complete_component_cells": 3480,
+      "full_precision_peak_m": 525.4880018557709,
+      "noise_mean_after_normalization": 0.0016855205176398158,
+      "noise_std_after_normalization": 0.984186589717865
+    },
+    {
+      "island": 249,
+      "area_km2": 7410.0,
+      "character": "rolling",
+      "peak_m": 307.6,
+      "stamp_top_m": null,
+      "cells": 1790,
+      "bbox": [
+        6831,
+        6879,
+        7448,
+        7498
+      ],
+      "complete_component_cells": 1790,
+      "full_precision_peak_m": 307.5554518542094,
+      "noise_mean_after_normalization": -0.0004953002789989114,
+      "noise_std_after_normalization": 0.9842110872268677
+    },
+    {
+      "island": 250,
+      "area_km2": 56552.2,
+      "character": "hilly",
+      "peak_m": 773.1,
+      "stamp_top_m": null,
+      "cells": 13661,
+      "bbox": [
+        6838,
+        6982,
+        1895,
+        2047
+      ],
+      "complete_component_cells": 13661,
+      "full_precision_peak_m": 773.1161110832412,
+      "noise_mean_after_normalization": 0.0003300591488368809,
+      "noise_std_after_normalization": 0.9887082576751709
+    },
+    {
+      "island": 255,
+      "area_km2": 28567.9,
+      "character": "rolling",
+      "peak_m": 278.7,
+      "stamp_top_m": null,
+      "cells": 6901,
+      "bbox": [
+        6993,
+        7130,
+        2456,
+        2550
+      ],
+      "complete_component_cells": 6901,
+      "full_precision_peak_m": 278.66598768035846,
+      "noise_mean_after_normalization": 0.00017072295304387808,
+      "noise_std_after_normalization": 0.991025984287262
+    },
+    {
+      "island": 261,
+      "area_km2": 11437.9,
+      "character": "flat",
+      "peak_m": 49.3,
+      "stamp_top_m": null,
+      "cells": 2763,
+      "bbox": [
+        7212,
+        7272,
+        7141,
+        7203
+      ],
+      "complete_component_cells": 2763,
+      "full_precision_peak_m": 49.275992812132756,
+      "noise_mean_after_normalization": -0.001784650725312531,
+      "noise_std_after_normalization": 0.9872444868087769
+    },
+    {
+      "island": 263,
+      "area_km2": 16488.3,
+      "character": "rolling",
+      "peak_m": 370.4,
+      "stamp_top_m": null,
+      "cells": 3983,
+      "bbox": [
+        7374,
+        7448,
+        2175,
+        2266
+      ],
+      "complete_component_cells": 3983,
+      "full_precision_peak_m": 370.355455578399,
+      "noise_mean_after_normalization": -0.001553845009766519,
+      "noise_std_after_normalization": 0.9859980940818787
+    },
+    {
+      "island": 264,
+      "area_km2": 1241.9,
+      "character": "rolling",
+      "peak_m": 273.9,
+      "stamp_top_m": null,
+      "cells": 300,
+      "bbox": [
+        7559,
+        7572,
+        6686,
+        6740
+      ],
+      "complete_component_cells": 300,
+      "full_precision_peak_m": 273.8974302303393,
+      "noise_mean_after_normalization": -0.0001845509250415489,
+      "noise_std_after_normalization": 0.9939150810241699
+    }
+  ],
+  "constants": {
+    "k_mult": 1.0,
+    "acc_crit_km2": 10.0,
+    "d_mult": 1.0,
+    "family": 1,
+    "upl_type": 3
+  },
+  "aliases": {
+    "ceiling": "upl_peak"
+  },
+  "unchanged_source_fields": [
+    "upl_mean",
+    "source_protect"
+  ],
+  "payload": {
+    "path": "ChatGPT/world_model/evidence/carrand_legacy_island_numeric_v1.work/CARRAND_LEGACY_ISLAND_NUMERIC_v1.npz",
+    "sha256": "bab6ea450ccc86baf42ae6b1f2c7875f744eee96b14a3f5de0394c3f0cd5eeac",
+    "bytes": 1766395
+  },
+  "scope": "Actual original legacy-island equations on every selected complete component with original global bbox RNG keys and complete local normalization. Prior upl_mean is intentionally preserved by this source pass; the assembler must not replace it with zero. Later final blend/base-rise/datum carry and actual growth remain."
+}
