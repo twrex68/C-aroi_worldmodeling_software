@@ -1,0 +1,69 @@
+{
+  "passed": true,
+  "checks": {
+    "four_cpu_affinity_slots_enforced": true,
+    "decimal_12gb_ceiling": true,
+    "original_output_deadline_attempts_retained": true,
+    "wrong_scope_rejected": true,
+    "unknown_phase_rejected": true,
+    "premature_growth_rejected": true,
+    "fresh_process_exact_recovery": true,
+    "fresh_process_signature_exact": true,
+    "fresh_process_contiguous_steps": true,
+    "interrupted_attempt_unchanged": true,
+    "large_blob_fresh_process_bit_exact": true
+  },
+  "inputs": {
+    "source_binding": {
+      "path": "ChatGPT/world_model/profiles/carrand_source_prefix_reader_v2.json",
+      "bytes": 18118,
+      "sha256": "5f520799a771d25934fbbf6262eefd52d95594be52a07373ebe97842e0602bc2"
+    },
+    "provenance_dependencies": {
+      "path": "ChatGPT/world_model/profiles/carrand_resource_ceiling_dependencies_v1.json",
+      "bytes": 20670,
+      "sha256": "695e6686f79d89d39fea958c74c73fa0f502160b3877336fbea4563dd98dd3e0"
+    },
+    "source": {
+      "path": "ChatGPT/world_model/evidence/carrand_northern_complete_source_v1.work/CARRAND_NORTHERN_COMPLETE_SOURCE_v1.json",
+      "bytes": 191637,
+      "sha256": "17b279bd05c07ac675871315099b2b7ce5663163db40c169508e91d30ee3f7de"
+    },
+    "driver": {
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_mountain_lem_v47_saral.py",
+      "bytes": 347002,
+      "sha256": "01c3f9086405d0736dce0b20e9ac9739363483d8411862f3b5843e84c20d7bbf"
+    },
+    "runtime_probe": {
+      "path": "ChatGPT/world_model/evidence/carrand_runtime_probe_v4.json",
+      "bytes": 12641,
+      "sha256": "e5c34e70f0065a2d90fa878015229dcb69916fdea74ba66a6089e23af1260204"
+    }
+  },
+  "execution": {
+    "scope_id": "carrand-northern-connected-group",
+    "prerequisites": [],
+    "policy": {
+      "path": "ChatGPT/world_model/profiles/carrand_northern_execution_policy_v2.json",
+      "bytes": 1297,
+      "sha256": "0ab73580050949f593ee765189a5d37d9684a82605c5584199efc0e141605b01"
+    },
+    "phase": "checkpoint-check"
+  },
+  "checkpoint_state": {
+    "reference": {
+      "path": "ChatGPT/world_model/evidence/carrand_resource_ceiling_v1.work/CHECKPOINT_REFERENCE_v1.npz",
+      "sha256": "85bd414f2714a020653d4ca03a2be8646cc1510cc7a3de74bce76910193112a1",
+      "bytes": 2206
+    },
+    "interrupted_path": "ChatGPT/world_model/evidence/carrand_resource_ceiling_v1.work/interrupted.npz",
+    "signature": "c37e8045723a6be032ab825de061889b38848ba02f4a5aabebfaf645fe99eb99",
+    "large_path": "ChatGPT/world_model/evidence/carrand_resource_ceiling_v1.work/large_checkpoint.npz",
+    "large_signature": "f31b5f8fa9efc41e57f29804c7b161d6b342774fb070620156308ba03d7deef2",
+    "large_blob_bytes": 9446904
+  },
+  "exact_recovery_verified": true,
+  "cpu_affinity_mask": 15,
+  "full_growth_step_verified": false,
+  "scope": "Resource enforcement and actual-engine tiny checkpoint witnesses only. Full northern driver preparation and growth still required; no synthetic terrain adopted. The 126 MiB blob ceiling reserves 2 MiB within each job output limit; it does not guarantee a full evolved checkpoint will compress to fit."
+}

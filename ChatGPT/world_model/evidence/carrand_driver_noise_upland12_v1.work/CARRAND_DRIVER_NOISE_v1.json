@@ -1,0 +1,82 @@
+{
+  "passed": true,
+  "checks": {
+    "original_full_sheet_call": true,
+    "finite_full_field": true,
+    "native_shape_exact": true,
+    "support_shape_exact": true,
+    "global_normalization_not_crop_normalization": true,
+    "noise_support_includes_actual_tile": true,
+    "saved_float32_field_exact": true,
+    "below_output_ceiling": true
+  },
+  "inputs": {
+    "source_binding": {
+      "path": "ChatGPT/world_model/profiles/carrand_source_prefix_reader_v2.json",
+      "bytes": 18118,
+      "sha256": "5f520799a771d25934fbbf6262eefd52d95594be52a07373ebe97842e0602bc2"
+    },
+    "provenance_dependencies": {
+      "sha256": "85dd1a85b23795adf94d1cfe5323577d9214db3a3d31213cec18453cd6841dd2",
+      "bytes": 21108,
+      "path": "ChatGPT/world_model/profiles/carrand_driver_noise_dependencies_v1.json"
+    },
+    "source": {
+      "path": "ChatGPT/world_model/evidence/carrand_northern_complete_source_v1.work/CARRAND_NORTHERN_COMPLETE_SOURCE_v1.json",
+      "bytes": 191637,
+      "sha256": "17b279bd05c07ac675871315099b2b7ce5663163db40c169508e91d30ee3f7de"
+    },
+    "driver": {
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_mountain_lem_v47_saral.py",
+      "bytes": 347002,
+      "sha256": "01c3f9086405d0736dce0b20e9ac9739363483d8411862f3b5843e84c20d7bbf"
+    },
+    "runtime_probe": {
+      "path": "ChatGPT/world_model/evidence/carrand_runtime_probe_v4.json",
+      "bytes": 12641,
+      "sha256": "e5c34e70f0065a2d90fa878015229dcb69916fdea74ba66a6089e23af1260204"
+    },
+    "noise_source": {
+      "sha256": "c68a536c9b8107dde29d5061c5021b717eb93e53432d7e245347ea61379e1161",
+      "bytes": 4212,
+      "path": "v3_new_world/modeling/scripts/cearoi_noise_v1.py"
+    }
+  },
+  "spec": {
+    "octaves": 2,
+    "id": "upland12",
+    "keys": [
+      "lp",
+      "lem_v12",
+      "upland_rough",
+      12
+    ],
+    "scale_km": 12
+  },
+  "native_shape": [
+    7572,
+    8192
+  ],
+  "native_bbox": [
+    0,
+    1826,
+    0,
+    4924
+  ],
+  "global_cells": 62029824,
+  "global_field_bytes": 248119296,
+  "global_float32_value_sha256": "7f872b77d0a4d0ef2db79961da7046d440aede892437f130f7fd6ca1b50aa4f4",
+  "global_driver_mean_float32": -7.871717166985093e-11,
+  "global_driver_std_float32": 1.0,
+  "mean_step_km": 2.044582749602407,
+  "saved_unit_noise_sha256": "3ea9939f3369dee11fb3eddfd7fd32fb4081770ba37b717cdd501006123986ea",
+  "payload": {
+    "path": "ChatGPT/world_model/evidence/carrand_driver_noise_upland12_v1.work/CARRAND_DRIVER_NOISE_v1.npz",
+    "sha256": "377fcec02d20400f63db2aa4538fbd48ae2f5c8dee58efa386cb72bdd81d239a",
+    "bytes": 32988492
+  },
+  "seconds": 7.914239599998837,
+  "full_driver_prepared": false,
+  "terrain_grown": false,
+  "scope": "Original seeded value_noise evaluated and normalized over all 62,029,824 native LP cells. Saved exact float32 driver unit-noise on the northern preparation support, including 96 native cells beyond the actual tile. Full-sheet temporary outside this support is reproducible from the unchanged original source/seeds; full hash retained. Not an evolved terrain surface."
+}

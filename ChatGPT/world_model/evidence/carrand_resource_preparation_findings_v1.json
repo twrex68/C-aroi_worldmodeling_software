@@ -1,0 +1,55 @@
+{
+  "schema": "carrand-resource-preparation-findings-v1",
+  "new_native_faults": 0,
+  "failed_inventory": {
+    "fix": "v2 uses the original distance <=4 pixels and eight-connected grouping, selects the single group containing saved ownership, and proves exact membership. The 629,200 other domain cells stay outside the selected solve.",
+    "finding": "Initial inventory compared every movable cell in the buffered tile with ownership of the selected connected group. It failed without a native fault. The driver intentionally holds unrelated groups within a tile buffer.",
+    "preserved_payload": {
+      "path": "ChatGPT/world_model/evidence/carrand_driver_preparation_inventory_v1.work/CARRAND_PREPARATION_SUPPORT_v1.npz",
+      "bytes": 143424,
+      "sha256": "18515a7ddc182a87b06bb6653500b51ea0b422f4714e5c00ecf254a311287088"
+    },
+    "error": {
+      "path": "ChatGPT/world_model/evidence/carrand_driver_preparation_inventory_v1.work/worker.json",
+      "bytes": 1523,
+      "sha256": "49f4c7d9f94c96b0316688f8a26d9f6b951457e2305626734dfa7469b6cf1a70"
+    },
+    "receipt": {
+      "path": "ChatGPT/world_model/evidence/carrand_driver_preparation_inventory_v1.json",
+      "bytes": 30512,
+      "sha256": "5784ccb1396ff4d111b9428b4edbc788319067f4bd46709ea63cfc91d465707b"
+    }
+  },
+  "diagnostic_correction": {
+    "finding": "The optional family-relief diagnostic wrongly restricted the original family mask to class 4. v3 removes this restriction, finding 2,405 family-5 target cells. v2 remains a passing ownership record, not the current family diagnostic.",
+    "previous": {
+      "path": "ChatGPT/world_model/evidence/carrand_driver_preparation_inventory_v2.work/CARRAND_DRIVER_PREPARATION_INVENTORY_v2.json",
+      "bytes": 135945,
+      "sha256": "e8ea4f4e8b25faa49ab60dd60952c26387b0a6d2d39c34198e318324372a05b3"
+    },
+    "current": {
+      "path": "ChatGPT/world_model/evidence/carrand_driver_preparation_inventory_v3.work/CARRAND_DRIVER_PREPARATION_INVENTORY_v3.json",
+      "bytes": 135948,
+      "sha256": "90e1f1149f064e1afeeaa1ab6e20a15411cc825cac7781da50ea5162cc1cef14"
+    }
+  },
+  "prejob_setup": {
+    "fix": {
+      "path": "ChatGPT/model_update_review_20261009/tools/prepare_carrand_driver_noise_v2.ps1",
+      "bytes": 1934,
+      "sha256": "13c1091727cdc9db3a3099090ac843b4b37b308ccdae895a0ccc71cac77abc04"
+    },
+    "finding": "PowerShell comma/concatenation precedence produced one combined filename while assembling dependencies. No worker was launched or output created. v2 parenthesizes each concatenated path.",
+    "source": {
+      "path": "ChatGPT/model_update_review_20261009/tools/prepare_carrand_driver_noise_v1.ps1",
+      "bytes": 1928,
+      "sha256": "9702ddf7f9839cb74e79eb8c34299ddb0e856ddfb31b52fbb74ff4c3f1f0a4a2"
+    }
+  },
+  "known_future_requirements": [
+    "Complete full-context Gaussian/nearest-water/stamp and whole-group statistics before driver preparation is certified.",
+    "The source contains current physical water as a separate mask; water-derived driver geometry must use it, including the removed barrier, while accepted islands remain dry.",
+    "The 1,555 movable dry-floor constraints require enforcement inside actual resampled erosion; source preservation alone is not an erosion proof.",
+    "The 126 MiB blob limit with a 128 MiB per-job output limit is an explicit storage bound, not proof that full fine-grid evolved checkpoints fit. Preserve every attempt; measure actual checkpoint size and cumulative journal output."
+  ]
+}

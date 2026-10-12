@@ -1,0 +1,39 @@
+{
+  "schema": "bounded-host-scoped-policy-v2",
+  "scope_id": "carrand-northern-connected-group",
+  "approved": true,
+  "active": true,
+  "approval": {
+    "path": "ChatGPT/world_model/profiles/carrand_northern_execution_approval_v2.json",
+    "bytes": 1538,
+    "sha256": "b75992420ecf51b88be522f968aff7697c3b303f73d2550a5b9c37e46a967c8a"
+  },
+  "prior_policy": {
+    "sha256": "0af8ca7a40dcfb2d0551d144351e9a9e201886e5180fe1a459b73b569da62e85",
+    "path": "ChatGPT/world_model/profiles/bounded_host_policy_v1.json",
+    "bytes": 590
+  },
+  "limits": {
+    "memory_bytes": 12000000000,
+    "output_bytes": 134217728,
+    "wall_seconds": 120,
+    "process_limit": 2,
+    "cpu_count": 4,
+    "max_attempts": 1,
+    "poll_seconds": 0.05,
+    "min_free_bytes": 1073741824,
+    "max_files": 4096
+  },
+  "serial_jobs": true,
+  "automatic_retry": false,
+  "stop_on_native_fault": true,
+  "numerical_rollout_requires_measured_pilot": true,
+  "allowed_phases": [
+    "policy-check",
+    "checkpoint-check",
+    "preparation",
+    "growth",
+    "recovery"
+  ],
+  "scope": "Measured full northern connected-group geometry/preparation/growth pilots, followed by checkpointed execution only after each preceding stage passes. Not a world rollout or geography approval."
+}

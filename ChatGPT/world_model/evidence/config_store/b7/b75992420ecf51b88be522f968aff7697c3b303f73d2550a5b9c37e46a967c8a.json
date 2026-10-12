@@ -1,0 +1,33 @@
+{
+  "schema": "carrand-northern-execution-approval-v2",
+  "author_reply": "Max memory allocation can be as high as 4 cores and 12 gb mem",
+  "date": "2026-10-12",
+  "approved": true,
+  "scope_id": "carrand-northern-connected-group",
+  "responds_to_proposal": {
+    "path": "ChatGPT/world_model/profiles/carrand_northern_resampled_policy_proposal_v1.json",
+    "bytes": 3253,
+    "sha256": "b08be5d3856be2b6598f7d0793531a1537910bd15aaf2e58d88036fd5c49a313"
+  },
+  "previous_scoped_policy": {
+    "path": "ChatGPT/world_model/profiles/carrand_northern_execution_policy_v1.json",
+    "bytes": 1267,
+    "sha256": "bda09f1c48870dbcd4330ad51063b21abe677a832ca1b21fa0723bb589c9ee0e"
+  },
+  "approved_limits": {
+    "memory_bytes": 12000000000,
+    "output_bytes": 134217728,
+    "wall_seconds": 120,
+    "process_limit": 2,
+    "cpu_count": 4,
+    "max_attempts": 1,
+    "poll_seconds": 0.05,
+    "min_free_bytes": 1073741824,
+    "max_files": 4096
+  },
+  "unit_interpretation": "12 decimal GB = 12,000,000,000 bytes (conservative, below 12 GiB); up to four CPU affinity slots, serial jobs. Numerical library threads stay at one for deterministic reductions. Existing 128 MiB output limit remains.",
+  "scope": "Measured full northern connected-group geometry/preparation/growth pilots, followed by checkpointed execution only after each preceding stage passes. Not a world rollout or geography approval.",
+  "geography_approval": false,
+  "world_rollout_authorized": false,
+  "ordinary_policy_unchanged": true
+}
