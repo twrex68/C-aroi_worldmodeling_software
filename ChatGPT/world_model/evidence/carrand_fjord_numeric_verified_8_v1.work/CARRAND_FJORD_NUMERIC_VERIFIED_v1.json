@@ -1,0 +1,100 @@
+{
+  "passed": true,
+  "inputs": {
+    "support": {
+      "bytes": 4755,
+      "sha256": "7db3ec8e25207778608c5b89e2e6ca1868cd235d1fa98f3acac71d57915c6971",
+      "path": "ChatGPT/world_model/evidence/carrand_fjord_source_support_v1.work/CARRAND_FJORD_SOURCE_SUPPORT_v1.json"
+    },
+    "fjord_noise": {
+      "bytes": 2721,
+      "sha256": "18ff02430245e41b2ec8054e24809b888cc9f0d4dfcd2143c5a32bf33d473783",
+      "path": "ChatGPT/world_model/evidence/carrand_fjord_noise_v1.work/CARRAND_FJORD_NOISE_v1.json"
+    },
+    "previous_fields": {
+      "bytes": 4378,
+      "sha256": "fd400d079b4761594c99f74f111d46363186302c416c6805fd177a28b58b8523",
+      "path": "ChatGPT/world_model/evidence/carrand_contact_fjord_fields_v1.work/CARRAND_CONTACT_BEFORE_LONE_FIELDS_v1.json"
+    },
+    "support_verified": {
+      "bytes": 2994,
+      "sha256": "321fc421a138a0ad0eb8108e2c31b602b749c7cfd719a4d96547a4deaaf4b3f8",
+      "path": "ChatGPT/world_model/evidence/carrand_fjord_source_support_verified_v1.work/CARRAND_FJORD_SOURCE_SUPPORT_VERIFIED_v1.json"
+    },
+    "reference": {
+      "path": "v3_new_world/modeling/intermediates/rf1/partition_20260924_v17d_lp/lp_elev_feathered.npy",
+      "sha256": "3d55d4631f68a0e23b978ec4d480bcf9932f5513f23bac02e96d30570070b9c3"
+    },
+    "raw_stamps": {
+      "bytes": 1275071,
+      "sha256": "1674e31c1aa92a5bafb962ce79cb26809cf723a94548aaf921c0cbdf93071574",
+      "path": "ChatGPT/world_model/evidence/carrand_raw_stamps_v1.work/CARRAND_RAW_STAMPS_v1.json"
+    },
+    "source": {
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_uplift_field_v29_carrand.py",
+      "bytes": 143434,
+      "sha256": "bd226f0a9fd4dff25e53ec676fa2e1caa8e15908706289a214522554891ab643"
+    },
+    "partition": {
+      "path": "v3_new_world/modeling/intermediates/rf1/partition_20260924_v17d_lp/lp_partition.npz",
+      "sha256": "6c1a2c01bce5cd41e06374ed5f52843feb4af416e8b450ce0fa4fa474ad10ab1"
+    },
+    "seed_reference": {
+      "bytes": 5898,
+      "sha256": "5961b310aa18a44326a308d70ffa29e43379defb66f4f009fea6e043412dd616",
+      "path": "ChatGPT/world_model/evidence/carrand_seeded_starts_v1.work/CARRAND_SEEDED_STARTS_v1.json"
+    },
+    "provinces": {
+      "path": "ChatGPT/world_model/evidence/carrand_provinces_v2.work/CARRAND_PROVINCES_v2.json",
+      "sha256": "26c77cd713b9a1c560ef9d85245973923d7dba6a5db47707db4f6ce9b549ddfe"
+    },
+    "transform": {
+      "path": "v3_new_world/modeling/intermediates/rf1/c1/refit_drymatched_20260918/lp/candidate_transform.json",
+      "sha256": "c1a587a302b455bed745782a77c9c60e351343d1ccc171893a08de6f600ecf7d"
+    },
+    "erosion_metric": {
+      "path": "v3_new_world/modeling/scripts/cearoi_erosion_v4.py",
+      "sha256": "88ca67f597a9c5cb4a03d09a1c07fc089fe4dc661dfb9fcd46e4cdf4ddc58343"
+    },
+    "candidate": {
+      "sha256": "5ca5959a898a2c8b23ef6b7133d6772151a6ee5c2a3dc5b9b0072435f07fda3c",
+      "path": "ChatGPT/world_model/evidence/carrand_fjord_numeric_8_v1.work/CARRAND_FJORD_NUMERIC_v1.json",
+      "bytes": 16583
+    }
+  },
+  "checks": {
+    "exact_complete_membership_batch": true,
+    "every_water_query_has_complete_original_EDT_context": true,
+    "u_shape_every_value_matches_independent_oracle": true,
+    "k_mult_every_value_matches_independent_oracle": true,
+    "z_start_every_value_matches_independent_oracle": true,
+    "upl_group_every_value_matches_independent_oracle": true,
+    "upl_mean_every_value_matches_independent_oracle": true,
+    "upl_peak_every_value_matches_independent_oracle": true,
+    "source_constants_and_ceiling_alias_exact": true
+  },
+  "slice": [
+    2450000,
+    2800000
+  ],
+  "cells": 350000,
+  "proof_tiles": 70,
+  "minimum_water_context_clearance_pixels": 6.593316923810875,
+  "maximum_absolute_errors": {
+    "u_shape": 0.0,
+    "k_mult": 0.0,
+    "z_start": 0.0,
+    "upl_group": 0.0,
+    "upl_mean": 0.0,
+    "upl_peak": 0.0
+  },
+  "tolerances": {
+    "u_shape": 1e-06,
+    "k_mult": 5e-07,
+    "z_start": 0.0002,
+    "upl_group": 0.0,
+    "upl_mean": 0.0,
+    "upl_peak": 0.0
+  },
+  "scope": "All-point independent direct-coordinate noise, original full-water EDT in certified rectangles, density from original complete stamp membership with finite Gaussian halos, and separately written numerical equations. Only noise interpolation roundoff is tolerated; target profiles and group assignments must be exact."
+}

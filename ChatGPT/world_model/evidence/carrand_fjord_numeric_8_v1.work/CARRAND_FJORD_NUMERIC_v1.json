@@ -1,0 +1,719 @@
+{
+  "passed": true,
+  "inputs": {
+    "support": {
+      "bytes": 4755,
+      "sha256": "7db3ec8e25207778608c5b89e2e6ca1868cd235d1fa98f3acac71d57915c6971",
+      "path": "ChatGPT/world_model/evidence/carrand_fjord_source_support_v1.work/CARRAND_FJORD_SOURCE_SUPPORT_v1.json"
+    },
+    "fjord_noise": {
+      "bytes": 2721,
+      "sha256": "18ff02430245e41b2ec8054e24809b888cc9f0d4dfcd2143c5a32bf33d473783",
+      "path": "ChatGPT/world_model/evidence/carrand_fjord_noise_v1.work/CARRAND_FJORD_NOISE_v1.json"
+    },
+    "previous_fields": {
+      "bytes": 4378,
+      "sha256": "fd400d079b4761594c99f74f111d46363186302c416c6805fd177a28b58b8523",
+      "path": "ChatGPT/world_model/evidence/carrand_contact_fjord_fields_v1.work/CARRAND_CONTACT_BEFORE_LONE_FIELDS_v1.json"
+    },
+    "support_verified": {
+      "bytes": 2994,
+      "sha256": "321fc421a138a0ad0eb8108e2c31b602b749c7cfd719a4d96547a4deaaf4b3f8",
+      "path": "ChatGPT/world_model/evidence/carrand_fjord_source_support_verified_v1.work/CARRAND_FJORD_SOURCE_SUPPORT_VERIFIED_v1.json"
+    },
+    "reference": {
+      "path": "v3_new_world/modeling/intermediates/rf1/partition_20260924_v17d_lp/lp_elev_feathered.npy",
+      "sha256": "3d55d4631f68a0e23b978ec4d480bcf9932f5513f23bac02e96d30570070b9c3"
+    },
+    "raw_stamps": {
+      "bytes": 1275071,
+      "sha256": "1674e31c1aa92a5bafb962ce79cb26809cf723a94548aaf921c0cbdf93071574",
+      "path": "ChatGPT/world_model/evidence/carrand_raw_stamps_v1.work/CARRAND_RAW_STAMPS_v1.json"
+    },
+    "source": {
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_uplift_field_v29_carrand.py",
+      "bytes": 143434,
+      "sha256": "bd226f0a9fd4dff25e53ec676fa2e1caa8e15908706289a214522554891ab643"
+    },
+    "partition": {
+      "path": "v3_new_world/modeling/intermediates/rf1/partition_20260924_v17d_lp/lp_partition.npz",
+      "sha256": "6c1a2c01bce5cd41e06374ed5f52843feb4af416e8b450ce0fa4fa474ad10ab1"
+    },
+    "seed_reference": {
+      "bytes": 5898,
+      "sha256": "5961b310aa18a44326a308d70ffa29e43379defb66f4f009fea6e043412dd616",
+      "path": "ChatGPT/world_model/evidence/carrand_seeded_starts_v1.work/CARRAND_SEEDED_STARTS_v1.json"
+    },
+    "provinces": {
+      "path": "ChatGPT/world_model/evidence/carrand_provinces_v2.work/CARRAND_PROVINCES_v2.json",
+      "sha256": "26c77cd713b9a1c560ef9d85245973923d7dba6a5db47707db4f6ce9b549ddfe"
+    },
+    "transform": {
+      "path": "v3_new_world/modeling/intermediates/rf1/c1/refit_drymatched_20260918/lp/candidate_transform.json",
+      "sha256": "c1a587a302b455bed745782a77c9c60e351343d1ccc171893a08de6f600ecf7d"
+    },
+    "erosion_metric": {
+      "path": "v3_new_world/modeling/scripts/cearoi_erosion_v4.py",
+      "sha256": "88ca67f597a9c5cb4a03d09a1c07fc089fe4dc661dfb9fcd46e4cdf4ddc58343"
+    }
+  },
+  "checks": {
+    "whole_native_density_max_exact": true,
+    "actual_source_eligibility_everywhere": true,
+    "constant_source_assignments_exact": true,
+    "ceiling_exact_alias_of_upl_peak": true,
+    "every_numeric_field_finite": true,
+    "all_u_positive_and_targets_ordered": true
+  },
+  "slice": [
+    2450000,
+    2800000
+  ],
+  "cells": 350000,
+  "lone_summit_overrides_included": false,
+  "constants": {
+    "family": 8,
+    "upl_type": 1,
+    "acc_crit_km2": 10.0,
+    "d_mult": 1.0,
+    "source_protect": false
+  },
+  "aliases": {
+    "ceiling": "upl_peak"
+  },
+  "field_min_max": {
+    "u_shape": [
+      0.00014534832735080272,
+      1.4264953136444092
+    ],
+    "k_mult": [
+      0.625,
+      1.375
+    ],
+    "z_start": [
+      -11.901860237121582,
+      451.779541015625
+    ],
+    "upl_group": [
+      64.0,
+      95.0
+    ],
+    "upl_mean": [
+      106.96651458740234,
+      1999.9984130859375
+    ],
+    "upl_peak": [
+      207.50218200683594,
+      2499.99853515625
+    ]
+  },
+  "water_context": {
+    "maximum_native_distance_pixels": 242.40668307618913,
+    "ambiguous_water_points": 12523,
+    "tie_proofs": [
+      {
+        "tile": 512,
+        "points": 60,
+        "bbox": [
+          1009,
+          1167,
+          0,
+          143
+        ],
+        "minimum_omitted_distance_clearance_pixels": 3.9584054212077042
+      },
+      {
+        "tile": 513,
+        "points": 375,
+        "bbox": [
+          936,
+          1240,
+          40,
+          344
+        ],
+        "minimum_omitted_distance_clearance_pixels": 3.437157597471085
+      },
+      {
+        "tile": 514,
+        "points": 259,
+        "bbox": [
+          964,
+          1212,
+          196,
+          444
+        ],
+        "minimum_omitted_distance_clearance_pixels": 8.754912874553156
+      },
+      {
+        "tile": 517,
+        "points": 1,
+        "bbox": [
+          829,
+          1347,
+          445,
+          963
+        ],
+        "minimum_omitted_distance_clearance_pixels": 52.68515397921044
+      },
+      {
+        "tile": 518,
+        "points": 12,
+        "bbox": [
+          896,
+          1280,
+          640,
+          1024
+        ],
+        "minimum_omitted_distance_clearance_pixels": 42.95213984358814
+      },
+      {
+        "tile": 519,
+        "points": 43,
+        "bbox": [
+          943,
+          1233,
+          815,
+          1105
+        ],
+        "minimum_omitted_distance_clearance_pixels": 4.507962187238377
+      },
+      {
+        "tile": 520,
+        "points": 183,
+        "bbox": [
+          889,
+          1287,
+          889,
+          1287
+        ],
+        "minimum_omitted_distance_clearance_pixels": 19.76914127178935
+      },
+      {
+        "tile": 521,
+        "points": 277,
+        "bbox": [
+          944,
+          1232,
+          1072,
+          1360
+        ],
+        "minimum_omitted_distance_clearance_pixels": 11.896173895195062
+      },
+      {
+        "tile": 522,
+        "points": 247,
+        "bbox": [
+          983,
+          1193,
+          1239,
+          1449
+        ],
+        "minimum_omitted_distance_clearance_pixels": 4.516670372017373
+      },
+      {
+        "tile": 523,
+        "points": 638,
+        "bbox": [
+          925,
+          1251,
+          1309,
+          1635
+        ],
+        "minimum_omitted_distance_clearance_pixels": 3.1237903301331613
+      },
+      {
+        "tile": 524,
+        "points": 408,
+        "bbox": [
+          967,
+          1209,
+          1479,
+          1721
+        ],
+        "minimum_omitted_distance_clearance_pixels": 3.5481864397520724
+      },
+      {
+        "tile": 525,
+        "points": 226,
+        "bbox": [
+          940,
+          1236,
+          1580,
+          1876
+        ],
+        "minimum_omitted_distance_clearance_pixels": 25.599674267964993
+      },
+      {
+        "tile": 526,
+        "points": 407,
+        "bbox": [
+          967,
+          1209,
+          1735,
+          1977
+        ],
+        "minimum_omitted_distance_clearance_pixels": 8.438108537185038
+      },
+      {
+        "tile": 527,
+        "points": 182,
+        "bbox": [
+          1005,
+          1171,
+          1901,
+          2067
+        ],
+        "minimum_omitted_distance_clearance_pixels": 8.819660112501051
+      },
+      {
+        "tile": 528,
+        "points": 161,
+        "bbox": [
+          1005,
+          1171,
+          2029,
+          2195
+        ],
+        "minimum_omitted_distance_clearance_pixels": 10.183346173608031
+      },
+      {
+        "tile": 529,
+        "points": 245,
+        "bbox": [
+          1002,
+          1174,
+          2154,
+          2326
+        ],
+        "minimum_omitted_distance_clearance_pixels": 3.895026825457201
+      },
+      {
+        "tile": 530,
+        "points": 428,
+        "bbox": [
+          988,
+          1188,
+          2268,
+          2468
+        ],
+        "minimum_omitted_distance_clearance_pixels": 3.7584597228106773
+      },
+      {
+        "tile": 531,
+        "points": 155,
+        "bbox": [
+          927,
+          1249,
+          2335,
+          2657
+        ],
+        "minimum_omitted_distance_clearance_pixels": 11.978725811654726
+      },
+      {
+        "tile": 532,
+        "points": 32,
+        "bbox": [
+          826,
+          1350,
+          2362,
+          2886
+        ],
+        "minimum_omitted_distance_clearance_pixels": 8.5671470811522
+      },
+      {
+        "tile": 533,
+        "points": 23,
+        "bbox": [
+          787,
+          1389,
+          2451,
+          3053
+        ],
+        "minimum_omitted_distance_clearance_pixels": 13.202214661211087
+      },
+      {
+        "tile": 534,
+        "points": 69,
+        "bbox": [
+          838,
+          1338,
+          2630,
+          3130
+        ],
+        "minimum_omitted_distance_clearance_pixels": 3.6287917910775036
+      },
+      {
+        "tile": 535,
+        "points": 281,
+        "bbox": [
+          956,
+          1220,
+          2876,
+          3140
+        ],
+        "minimum_omitted_distance_clearance_pixels": 3.2352678101704697
+      },
+      {
+        "tile": 536,
+        "points": 520,
+        "bbox": [
+          959,
+          1217,
+          3007,
+          3265
+        ],
+        "minimum_omitted_distance_clearance_pixels": 24.521849295064996
+      },
+      {
+        "tile": 537,
+        "points": 35,
+        "bbox": [
+          890,
+          1286,
+          3066,
+          3462
+        ],
+        "minimum_omitted_distance_clearance_pixels": 34.773385897922495
+      },
+      {
+        "tile": 538,
+        "points": 256,
+        "bbox": [
+          963,
+          1213,
+          3267,
+          3517
+        ],
+        "minimum_omitted_distance_clearance_pixels": 3.305877636683242
+      },
+      {
+        "tile": 539,
+        "points": 73,
+        "bbox": [
+          913,
+          1263,
+          3345,
+          3695
+        ],
+        "minimum_omitted_distance_clearance_pixels": 7.252586237648856
+      },
+      {
+        "tile": 540,
+        "points": 210,
+        "bbox": [
+          903,
+          1273,
+          3463,
+          3833
+        ],
+        "minimum_omitted_distance_clearance_pixels": 14.932222854836468
+      },
+      {
+        "tile": 541,
+        "points": 113,
+        "bbox": [
+          877,
+          1299,
+          3565,
+          3987
+        ],
+        "minimum_omitted_distance_clearance_pixels": 20.75595251593313
+      },
+      {
+        "tile": 542,
+        "points": 40,
+        "bbox": [
+          925,
+          1251,
+          3741,
+          4067
+        ],
+        "minimum_omitted_distance_clearance_pixels": 45.29168253364028
+      },
+      {
+        "tile": 543,
+        "points": 537,
+        "bbox": [
+          957,
+          1219,
+          3901,
+          4163
+        ],
+        "minimum_omitted_distance_clearance_pixels": 5.968757625671515
+      },
+      {
+        "tile": 544,
+        "points": 365,
+        "bbox": [
+          886,
+          1290,
+          3958,
+          4362
+        ],
+        "minimum_omitted_distance_clearance_pixels": 3.9407537411821636
+      },
+      {
+        "tile": 545,
+        "points": 174,
+        "bbox": [
+          886,
+          1290,
+          4086,
+          4490
+        ],
+        "minimum_omitted_distance_clearance_pixels": 3.9407537411821636
+      },
+      {
+        "tile": 546,
+        "points": 337,
+        "bbox": [
+          966,
+          1210,
+          4294,
+          4538
+        ],
+        "minimum_omitted_distance_clearance_pixels": 6.1340891061463125
+      },
+      {
+        "tile": 547,
+        "points": 102,
+        "bbox": [
+          943,
+          1233,
+          4399,
+          4689
+        ],
+        "minimum_omitted_distance_clearance_pixels": 11.1976253670111
+      },
+      {
+        "tile": 548,
+        "points": 214,
+        "bbox": [
+          949,
+          1227,
+          4533,
+          4811
+        ],
+        "minimum_omitted_distance_clearance_pixels": 7.054815100652462
+      },
+      {
+        "tile": 549,
+        "points": 188,
+        "bbox": [
+          1004,
+          1172,
+          4716,
+          4884
+        ],
+        "minimum_omitted_distance_clearance_pixels": 9.721179403900294
+      },
+      {
+        "tile": 550,
+        "points": 83,
+        "bbox": [
+          1007,
+          1169,
+          4847,
+          5009
+        ],
+        "minimum_omitted_distance_clearance_pixels": 7.819660112501051
+      },
+      {
+        "tile": 551,
+        "points": 390,
+        "bbox": [
+          997,
+          1179,
+          4965,
+          5147
+        ],
+        "minimum_omitted_distance_clearance_pixels": 25.0
+      },
+      {
+        "tile": 552,
+        "points": 70,
+        "bbox": [
+          1012,
+          1164,
+          5108,
+          5260
+        ],
+        "minimum_omitted_distance_clearance_pixels": 6.944614861862583
+      },
+      {
+        "tile": 553,
+        "points": 429,
+        "bbox": [
+          997,
+          1179,
+          5221,
+          5403
+        ],
+        "minimum_omitted_distance_clearance_pixels": 4.813226755104353
+      },
+      {
+        "tile": 554,
+        "points": 284,
+        "bbox": [
+          959,
+          1217,
+          5311,
+          5569
+        ],
+        "minimum_omitted_distance_clearance_pixels": 5.350179569291662
+      },
+      {
+        "tile": 555,
+        "points": 448,
+        "bbox": [
+          957,
+          1219,
+          5437,
+          5699
+        ],
+        "minimum_omitted_distance_clearance_pixels": 4.649397827215324
+      },
+      {
+        "tile": 556,
+        "points": 483,
+        "bbox": [
+          973,
+          1203,
+          5581,
+          5811
+        ],
+        "minimum_omitted_distance_clearance_pixels": 4.492268657460386
+      },
+      {
+        "tile": 557,
+        "points": 476,
+        "bbox": [
+          980,
+          1196,
+          5716,
+          5932
+        ],
+        "minimum_omitted_distance_clearance_pixels": 11.131157169083359
+      },
+      {
+        "tile": 558,
+        "points": 473,
+        "bbox": [
+          988,
+          1188,
+          5852,
+          6052
+        ],
+        "minimum_omitted_distance_clearance_pixels": 12.241163193720105
+      },
+      {
+        "tile": 559,
+        "points": 134,
+        "bbox": [
+          977,
+          1199,
+          5969,
+          6191
+        ],
+        "minimum_omitted_distance_clearance_pixels": 4.446661180109075
+      },
+      {
+        "tile": 560,
+        "points": 362,
+        "bbox": [
+          861,
+          1315,
+          5981,
+          6435
+        ],
+        "minimum_omitted_distance_clearance_pixels": 4.485203174286767
+      },
+      {
+        "tile": 561,
+        "points": 131,
+        "bbox": [
+          909,
+          1267,
+          6157,
+          6515
+        ],
+        "minimum_omitted_distance_clearance_pixels": 6.728008835685117
+      },
+      {
+        "tile": 562,
+        "points": 42,
+        "bbox": [
+          942,
+          1234,
+          6318,
+          6610
+        ],
+        "minimum_omitted_distance_clearance_pixels": 9.669656263407475
+      },
+      {
+        "tile": 563,
+        "points": 466,
+        "bbox": [
+          976,
+          1200,
+          6480,
+          6704
+        ],
+        "minimum_omitted_distance_clearance_pixels": 4.119721012182154
+      },
+      {
+        "tile": 564,
+        "points": 171,
+        "bbox": [
+          922,
+          1254,
+          6554,
+          6886
+        ],
+        "minimum_omitted_distance_clearance_pixels": 11.375705774143626
+      },
+      {
+        "tile": 565,
+        "points": 12,
+        "bbox": [
+          914,
+          1262,
+          6674,
+          7022
+        ],
+        "minimum_omitted_distance_clearance_pixels": 7.995327204836514
+      },
+      {
+        "tile": 566,
+        "points": 49,
+        "bbox": [
+          915,
+          1261,
+          6803,
+          7149
+        ],
+        "minimum_omitted_distance_clearance_pixels": 30.487089984359173
+      },
+      {
+        "tile": 567,
+        "points": 144,
+        "bbox": [
+          997,
+          1179,
+          7013,
+          7195
+        ],
+        "minimum_omitted_distance_clearance_pixels": 16.0
+      }
+    ]
+  },
+  "prior_witnesses": [],
+  "payload": {
+    "path": "ChatGPT/world_model/evidence/carrand_fjord_numeric_8_v1.work/CARRAND_FJORD_NUMERIC_v1.npz",
+    "sha256": "cfd7d933e889750c63eac783bc317499e00ca5b10e4fc0f3591590041a62bffa",
+    "bytes": 6428294
+  },
+  "source_complete": false,
+  "driver_ready": false,
+  "scope": "Exact initial fjord assignments at every point in this declared ordinal batch of complete source membership. Whole-region axis and global normalization retained. Constants/alias explicitly reconstruct omitted redundant fields. Whole-component lone-summit overrides and later source operations remain."
+}

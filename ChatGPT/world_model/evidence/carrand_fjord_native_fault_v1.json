@@ -1,0 +1,80 @@
+{
+  "schema": "carrand-fjord-verifier-native-startup-fault-v1",
+  "written_utc": "2026-10-12T16:55:22.0599608Z",
+  "attempted_report": "ChatGPT/world_model/evidence/carrand_fjord_numeric_verified_9_v1.json",
+  "work_folder_created": false,
+  "worker_started": false,
+  "reported_tool_exit_code": 1,
+  "exception": "0xc0000005",
+  "module": "python313.dll",
+  "fault_offset": "0x2d7d7",
+  "report_id": "f6a876d0-5979-4fdf-a814-1ac380542330",
+  "observed_faulthandler_location": {
+    "source": "ChatGPT/model_update_review_20261009/tools/verify_carrand_fjord_numeric_v1.py",
+    "function": "<module>",
+    "phase": "Recursive AST dependency discovery, before bounded run() and any verification worker",
+    "line": 93
+  },
+  "verifier": {
+    "sha256": "03d9793cd87b417d880486ce105e6a702abed6f46751e64139da6904b43751a0",
+    "bytes": 7929,
+    "path": "ChatGPT/model_update_review_20261009/tools/verify_carrand_fjord_numeric_v1.py"
+  },
+  "configuration": {
+    "sha256": "0e0ab21f982f6baac971cbbed2634877b9d529bf76932b46bd67de09cc153735",
+    "bytes": 3136,
+    "path": "ChatGPT/world_model/profiles/carrand_fjord_numeric_verified_9_v1.json"
+  },
+  "last_verified_batch": {
+    "sha256": "91989a429d5f231d08352f1e047f3b6c651ae385b98fa33ff86f3a2efae0abe0",
+    "bytes": 11503,
+    "path": "ChatGPT/world_model/evidence/carrand_fjord_numeric_verified_8_v1.json"
+  },
+  "preserved_unverified_batch": {
+    "sha256": "7b0ab64cdbcc6d12b06147e4643498b179680f94a2e647bfb9a22f07d4b6649c",
+    "bytes": 11276,
+    "path": "ChatGPT/world_model/evidence/carrand_fjord_numeric_9_v1.json"
+  },
+  "verified_batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "built_batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "remaining_builds_not_started": [
+    10,
+    11,
+    12
+  ],
+  "python_processes_remaining": 0,
+  "events": [
+    {
+      "message": "Fault bucket 1447123542224198063, type 4\r\nEvent Name: APPCRASH\r\nResponse: Not available\r\nCab Id: 0\r\n\r\nProblem signature:\r\nP1: python.exe\r\nP2: 3.13.9150.1013\r\nP3: 68ee5a66\r\nP4: python313.dll\r\nP5: 3.13.9150.1013\r\nP6: 68ee5a13\r\nP7: c0000005\r\nP8: 000000000002d7d7\r\nP9: \r\nP10: \r\n\r\nAttached files:\r\n\\\\?\\C:\\ProgramData\\Microsoft\\Windows\\WER\\Temp\\WER.97a3f5ca-0b55-4dd6-8216-c78bfe345518.tmp.dmp\r\n\\\\?\\C:\\ProgramData\\Microsoft\\Windows\\WER\\Temp\\WER.03fd9702-be61-443a-854e-7b91a3cf0fd3.tmp.WERInternalMetadata.xml\r\n\\\\?\\C:\\ProgramData\\Microsoft\\Windows\\WER\\Temp\\WER.2ea0986b-3f51-490c-8a2a-8a4ad0e53d8d.tmp.csv\r\n\\\\?\\C:\\ProgramData\\Microsoft\\Windows\\WER\\Temp\\WER.906fb205-e3fe-4059-9067-da22ee596d09.tmp.txt\r\n\\\\?\\C:\\ProgramData\\Microsoft\\Windows\\WER\\Temp\\WER.68e8e4d5-53d8-4a7c-890d-97898323f7e7.tmp.xml\r\n\r\nThese files may be available here:\r\n\\\\?\\C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\AppCrash_python.exe_3cd18e6931f35aac40efe0b8d34455419eeaf834_7e3168a6_93a2fa2a-afb7-4643-bec6-41834812daee\r\n\r\nAnalysis symbol: \r\nRechecking for solution: 0\r\nReport Id: f6a876d0-5979-4fdf-a814-1ac380542330\r\nReport Status: 268435456\r\nHashed bucket: 5c656bb5d9ec76d584153731c860d9af\r\nCab Guid: 0",
+      "time_local": "2026-10-12T10:52:04.5640068-06:00",
+      "event_id": 1001
+    },
+    {
+      "message": "Faulting application name: python.exe, version: 3.13.9150.1013, time stamp: 0x68ee5a66\r\nFaulting module name: python313.dll, version: 3.13.9150.1013, time stamp: 0x68ee5a13\r\nException code: 0xc0000005\r\nFault offset: 0x000000000002d7d7\r\nFaulting process id: 0x3AF8\r\nFaulting application start time: 0x1DD5A6A0060A85B\r\nFaulting application path: C:\\Users\\Zakalwe\\AppData\\Local\\Programs\\Python\\Python313\\python.exe\r\nFaulting module path: C:\\Users\\Zakalwe\\AppData\\Local\\Programs\\Python\\Python313\\python313.dll\r\nReport Id: f6a876d0-5979-4fdf-a814-1ac380542330\r\nFaulting package full name: \r\nFaulting package-relative application ID: ",
+      "time_local": "2026-10-12T10:52:01.8992447-06:00",
+      "event_id": 1000
+    }
+  ],
+  "root_cause_established": false,
+  "default_process_query_denied_then_scoped_read_succeeded": true,
+  "scope": "Numerical sequence stopped on the new fault. No worker output or memory-cap violation is inferred. Original source, saved batches, Python installation and resource policy remain unchanged. One explicit fresh bounded runtime diagnostic may assess continuation; no failed numerical worker is automatically rerun."
+}

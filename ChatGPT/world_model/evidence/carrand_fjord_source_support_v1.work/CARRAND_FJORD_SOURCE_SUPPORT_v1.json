@@ -1,0 +1,131 @@
+{
+  "passed": true,
+  "inputs": {
+    "partition": {
+      "path": "v3_new_world/modeling/intermediates/rf1/partition_20260924_v17d_lp/lp_partition.npz",
+      "sha256": "6c1a2c01bce5cd41e06374ed5f52843feb4af416e8b450ce0fa4fa474ad10ab1"
+    },
+    "source": {
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_uplift_field_v29_carrand.py",
+      "bytes": 143434,
+      "sha256": "bd226f0a9fd4dff25e53ec676fa2e1caa8e15908706289a214522554891ab643"
+    },
+    "districts": {
+      "path": "v3_new_world/modeling/intermediates/rf1/fjord_districts_20261002_v1/fjord_districts.npz",
+      "sha256": "8e5e2e3a5721a8027445e8001c1f74bd37f4af9b7bf14a46a55d5e0e7da91736"
+    },
+    "fjord_producer": {
+      "path": "v3_new_world/modeling/scripts/c1_fjord_regions_v5.py",
+      "sha256": "041e2bda02b5c7a898e6a0ce062c197380e1939cf37b5e1f0f6050fe526c9991"
+    },
+    "geometry": {
+      "sha256": "fe713d9a627968a2e0224b2c03d3e17590471ef868601611fb028f39b92114a0",
+      "bytes": 6540,
+      "path": "ChatGPT/world_model/evidence/carrand_contact_fjord_geometry_v3.work/CARRAND_CONTACT_FJORD_GEOMETRY_v3.json"
+    },
+    "previous_source": {
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_uplift_field_v26_carrand.py",
+      "sha256": "e624a629748e19b0405eed1015714cfe85cc9ca85d3ba2eac7e6c9dad3125855"
+    },
+    "erosion_metric": {
+      "path": "v3_new_world/modeling/scripts/cearoi_erosion_v4.py",
+      "sha256": "88ca67f597a9c5cb4a03d09a1c07fc089fe4dc661dfb9fcd46e4cdf4ddc58343"
+    },
+    "aux": {
+      "path": "v3_new_world/modeling/intermediates/rf1/heights_v13_20260920_v3/lp_elev_v13_aux.npz",
+      "sha256": "90ea8a435b6fbd74ab323a45cac615743f0bf7fd8666ded3286aa6a0abb4d15c"
+    },
+    "transform": {
+      "path": "v3_new_world/modeling/intermediates/rf1/c1/refit_drymatched_20260918/lp/candidate_transform.json",
+      "sha256": "c1a587a302b455bed745782a77c9c60e351343d1ccc171893a08de6f600ecf7d"
+    }
+  },
+  "checks": {
+    "original_fjord_branch_and_targets_exact": true,
+    "whole_original_district_axis_count_exact": true,
+    "source_water_boundary_sorted_unique": true,
+    "all_source_eligible_classes_allowed": true
+  },
+  "native_shape": [
+    7572,
+    8192
+  ],
+  "counts": {
+    "water": 35480240,
+    "nonregion_land": 21984307,
+    "region": 4565277,
+    "eligible_fjord": 4167292
+  },
+  "eligible_bbox": [
+    62,
+    1724,
+    88,
+    7463
+  ],
+  "eligible_classes": {
+    "12": 4019433,
+    "6": 147859
+  },
+  "source_water_boundary_cells": 242746,
+  "axis": {
+    "cells": 4565277,
+    "mean_km": [
+      2195.051838544383,
+      3110.780534336284
+    ],
+    "covariance_km2": [
+      [
+        580169.9707121868,
+        441735.50161048246
+      ],
+      [
+        441735.50161048246,
+        2392145.2069252026
+      ]
+    ],
+    "principal_axis": [
+      0.2248884158494798,
+      0.9743845239004525
+    ],
+    "axis": [
+      0.0,
+      1.0
+    ],
+    "percentile_1_99_km": [
+      -2850.8419415852577,
+      2756.4118582180013
+    ],
+    "centre_km": -47.215041683628215,
+    "half_length_km": 2803.6268999016293
+  },
+  "stamp_density_global_max": 1.0,
+  "stamp_density_sigma_px": 7.336460215619508,
+  "payloads": {
+    "water": {
+      "path": "ChatGPT/world_model/evidence/carrand_fjord_source_support_v1.work/CARRAND_FJORD_WATER_v1.npz",
+      "sha256": "56c45af19eb61b60d271355771edaeb38e26103e7cc90fdc25fd0aa8dfd5eab3",
+      "bytes": 228633
+    },
+    "nonregion_land": {
+      "path": "ChatGPT/world_model/evidence/carrand_fjord_source_support_v1.work/CARRAND_FJORD_NONREGION_LAND_v1.npz",
+      "sha256": "c224727876eff9b6ec009d3492550f425084232a705fcb2f540346ee2b774df6",
+      "bytes": 153790
+    },
+    "region": {
+      "path": "ChatGPT/world_model/evidence/carrand_fjord_source_support_v1.work/CARRAND_FJORD_REGION_v1.npz",
+      "sha256": "36cfaf947948d48b711e33d14b241dac25be8959f7f69414c2f4aebc4468918f",
+      "bytes": 97465
+    },
+    "eligible_fjord": {
+      "path": "ChatGPT/world_model/evidence/carrand_fjord_source_support_v1.work/CARRAND_FJORD_ELIGIBLE_FJORD_v1.npz",
+      "sha256": "110d509f9e0e710b98553952a400f9c9c20651067b8dfe95c40885c48fede334",
+      "bytes": 113180
+    },
+    "water_boundary": {
+      "path": "ChatGPT/world_model/evidence/carrand_fjord_source_support_v1.work/CARRAND_SOURCE_WATER_BOUNDARY_v1.npz",
+      "sha256": "77fc34415b931fc368b808919e9568e9912d50cf6080b76d7161d5c1cb0a4101",
+      "bytes": 448529
+    }
+  },
+  "scope": "Original full-native water, outside-district land, full district and initial fjord eligibility. Water boundaries use actual neighbours across every streaming seam; original sheet edges are not invented coastlines. Initial fjord cells remain available even where later islands override them."
+}
