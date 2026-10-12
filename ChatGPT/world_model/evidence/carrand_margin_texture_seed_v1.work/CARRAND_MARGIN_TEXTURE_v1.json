@@ -1,0 +1,55 @@
+{
+  "passed": true,
+  "inputs": {
+    "support": {
+      "sha256": "89cea5db56e53d6e5ae1c358b1d0121d8e7c40e662311ac230291b96b3cd74a7",
+      "bytes": 142025,
+      "path": "ChatGPT/world_model/evidence/carrand_margin_support_v1.work/CARRAND_MARGIN_SUPPORT_v1.json"
+    },
+    "source": {
+      "sha256": "bd226f0a9fd4dff25e53ec676fa2e1caa8e15908706289a214522554891ab643",
+      "bytes": 143434,
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_uplift_field_v29_carrand.py"
+    },
+    "prior": {
+      "sha256": "5961b310aa18a44326a308d70ffa29e43379defb66f4f009fea6e043412dd616",
+      "bytes": 5898,
+      "path": "ChatGPT/world_model/evidence/carrand_seeded_starts_v1.work/CARRAND_SEEDED_STARTS_v1.json"
+    }
+  },
+  "checks": {
+    "all_prior_saved_windows_replayed": true,
+    "all_exact_margin_cells_finite": true
+  },
+  "name": "seed",
+  "cells": 698576,
+  "stats": {
+    "shape": [
+      7572,
+      8192
+    ],
+    "scale_px": 3.0,
+    "seed_keys": [
+      "lp",
+      "uplift_field_v2",
+      "seed"
+    ],
+    "octaves": 2,
+    "persistence": 0.5,
+    "block_rows": 8,
+    "coefficient_bytes": 182053256,
+    "global_cells": 62029824,
+    "raw_mean": 0.00011720460632380277,
+    "raw_std": 0.6513920959867666,
+    "arithmetic": "Global float64 sum/squared-sum; window interpolation via affine_transform. Numerical agreement, not byte identity, with legacy zoom.",
+    "seconds": 9.153556599994772
+  },
+  "maximum_witness_error": 0.0,
+  "witnesses": 5,
+  "payload": {
+    "path": "ChatGPT/world_model/evidence/carrand_margin_texture_seed_v1.work/CARRAND_MARGIN_TEXTURE_v1.npz",
+    "sha256": "219f80f72e9f54a2b1ad53dd1487b63c568a2ba09ffcc99f523ab2c337b3deee",
+    "bytes": 3556552
+  },
+  "scope": "Original native source noise or family warp sampled at every margin/hole cell. Full native normalization and every prior saved window retained; no local rescaling or new seed."
+}

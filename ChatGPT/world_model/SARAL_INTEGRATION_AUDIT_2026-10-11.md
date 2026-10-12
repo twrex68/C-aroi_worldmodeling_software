@@ -892,3 +892,33 @@ Nineteen bounded jobs passed, one verifier allocation refusal is retained, and o
 Catalogue v15 verifies all 509 prior assets unchanged and binds 33 new arrays: 11 range-geometry, 11 component-base and 11 source-prefix containers. It covers 542 assets / 292,347,700 bytes, including 392 NPY/NPZ containers, 84 checkpoint blobs and 66 plates. Both original input hashes match. This is local preservation/integrity evidence, not an independent backup.
 
 Contract v66 preserves all approved geography and earlier source-support findings. Continue ordinary margins, enclosed-hole smoothing and the remaining complete numeric source passes, then actual prepared-domain/growth/fitting closure and the full receiving carve. The larger 51-group fitting support still applies. No new visual decision is pending, solve_ready remains false, and the continuous-work goal remains active.
+
+## SI-130: complete margin support and exact nearest-range donors
+
+The source margin predicate is now evaluated over the entire native LP grid, using the original protection bits, class and lake masks plus the exact accepted holes. It contains 686,820 ordinary-margin cells and 11,756 enclosed-hole cells: 698,576 total. The global range boundary contains 49,905 cells. Sparse native indices preserve the original membership; computational 128-cell tiles do not redefine source regions.
+
+Nearest-range donors preserve the original whole-sheet metric and tie order. The 935 ambiguous nearest cases use the original EDT on rectangles whose omitted boundary is strictly farther away. Independent verification compares 693,262 cells with original raw-range EDT crops (minimum omitted-distance clearance 5.52898 km), then exhaustively compares the remaining 5,314 remote cells against every range boundary cell. Every ambiguous case is inside the EDT proof; all remote minima are unique. Every copied donor field is checked against the complete range prefix. Ten independent checks pass.
+
+The maximum original donor distance is 4,146.870623 km, occurring in remote enclosed-gap source assignments. It is retained as inherited source behavior, not interpreted as a physical mountain connection. Later upland precedence remains authoritative. No local nearest replacement or new outlet is introduced.
+
+## SI-131: complete margin textures and numeric fields
+
+Five sparse arrays retain the original seed noise, margin modulation, start noise and both family-warp axes for all 698,576 source cells. They use the original whole-sheet random stream, coefficients and global normalization. Independent direct-coordinate interpolation checks every noise sample within 2e-6 absolute tolerance; independent original rectangular warp sampling checks every warp value and its global moments exactly. Twelve independent texture checks pass. A read-only reference to the absent margin-noise v1 control was corrected to the retained v2 control; no source or prior data changed.
+
+Two bounded numeric partitions then evaluate the original C29 margin arithmetic with certified global donors, whole-range centroids, the frozen terrain district gate and the verified textures. An independently expressed all-cell calculation passes 11 checks. Every saved field matches exactly, as do all prior Saral ordinary-margin fields. There are 123,892 hinterland cells and 14,820 ordinary-margin cells with zero initial uplift. The latter must be reconciled with later positive-upland/source-pass precedence before closing the initial erosion domain; they are not automatically missing terrain.
+
+## SI-132: enclosed-gap fill and nearby range smoothing
+
+The actual C29 enclosed-hole arithmetic is evaluated with 64 cells of source context: the 40-cell smoothing radius plus the 24-cell hole-distance influence. Only four nearest-donor array expressions are redirected to their certified global values, allowing distant donors without allocating their full rectangles. All 11,756 accepted holes receive finite positive uplift. The adjacent range influence contains 162,694 cells; 102,875 uplift-shape values change, and all changes are raises. The maximum increase is 0.7858924866 in dimensionless u_shape, not metres. Only the original write masks are retained in the sparse patch.
+
+Independent verification rebuilds every range-zone membership bit directly from raw classes and packed holes in 47-row strips. It re-expresses the arithmetic with separable Gaussian filters and a larger 80-cell context. Every saved range value and all five changed hole fields match exactly; 11 checks pass. Starts and family assignments retain their previous prefix values. Later upland/source-pass overrides, final blending, stamp-base rise and approved datum carry remain separate work.
+
+## SI-133: preserved checkpoint and next source-domain proof
+
+All 18 bounded jobs passed, with zero active processes and no native fault or allocation refusal in this milestone. They retain the unchanged one CPU / 256 MiB / 120 seconds / 8 MiB / one-attempt policy. The independent checks total 44. Earlier runtime incidents and failed evidence remain untouched; their root cause is still unknown. Read-only helper-path lookups that found no file were resolved through the actual import/file inventory; no missing helper was synthesized.
+
+Catalogue v16 verifies all 542 previous assets unchanged and binds ten new arrays: margin membership, donors, five textures, two numeric margin partitions and the hole/range patch. It covers 552 assets / 320,562,153 bytes, including 402 NPY/NPZ containers, 84 checkpoint blobs and 66 plates. Both original input hashes match. This is local preservation and integrity verification, not independent backup.
+
+Source-tail inspection confirms that family blending changes acc/dm/k/starts and stamp-base rise changes absolute heights, but neither changes u_shape. The current datum-carry adapter likewise leaves u_shape, protect and lem_extra unchanged; the receiving-seal adapter adds its separate receiving-only mask and provenance without releasing native erosion protection. These are inspected code properties, not a completed expanded carry execution. They permit the next proof to combine actual margin positivity with the exact upland/pass membership instead of retaining every margin as possibly positive.
+
+Contract v67 preserves all previously approved geography and source findings. Next close initial source positivity, complete the remaining expanded numeric source passes and actual driver preparation/growth/fitting, then integrate the receiving carve and verify downstream terrain and hydraulics. No review plate or author decision is needed at this source milestone. solve_ready remains false and the continuous-work goal remains active.

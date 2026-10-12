@@ -1,0 +1,62 @@
+{
+  "passed": true,
+  "inputs": {
+    "support": {
+      "sha256": "89cea5db56e53d6e5ae1c358b1d0121d8e7c40e662311ac230291b96b3cd74a7",
+      "bytes": 142025,
+      "path": "ChatGPT/world_model/evidence/carrand_margin_support_v1.work/CARRAND_MARGIN_SUPPORT_v1.json"
+    },
+    "source": {
+      "sha256": "bd226f0a9fd4dff25e53ec676fa2e1caa8e15908706289a214522554891ab643",
+      "bytes": 143434,
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_uplift_field_v29_carrand.py"
+    },
+    "prior": {
+      "sha256": "e047834acb7376418a7a834c456b514716eef46e055c22edcb84e1976927f4a1",
+      "bytes": 3791,
+      "path": "ChatGPT/world_model/evidence/carrand_family_warp_x_v1.work/CARRAND_FAMILY_WARP_X_v1.json"
+    }
+  },
+  "checks": {
+    "whole_native_warp_moments_exact": true,
+    "all_prior_saved_windows_replayed": true,
+    "all_exact_margin_cells_finite": true
+  },
+  "name": "warp_x",
+  "cells": 698576,
+  "stats": {
+    "axis": "x",
+    "native_shape": [
+      7572,
+      8192
+    ],
+    "full_native_cells": 62029824,
+    "seed": 913096959,
+    "amplitude_km": 25.0,
+    "wavelength_km": 120.0,
+    "sigma_px": 26.71209492763399,
+    "gaussian_radius_px": 107,
+    "random_padding_px": 89,
+    "full_padded_shape": [
+      7750,
+      8370
+    ],
+    "first_axis_samples_skipped": 64867500,
+    "mean": -9.160218348959164e-05,
+    "std": 0.010635158062858582,
+    "rows": 256,
+    "max_raw_strip_shape": [
+      470,
+      8370
+    ],
+    "normalization": "Whole-native float64 moments; reduction order may differ from whole-array source"
+  },
+  "maximum_witness_error": 0.0,
+  "witnesses": 5,
+  "payload": {
+    "path": "ChatGPT/world_model/evidence/carrand_margin_texture_warp_x_v1.work/CARRAND_MARGIN_TEXTURE_v1.npz",
+    "sha256": "29591c54793f428c318fb84b560af89ea01be421ab29e5423f66d2d4b78e8ae7",
+    "bytes": 3522361
+  },
+  "scope": "Original native source noise or family warp sampled at every margin/hole cell. Full native normalization and every prior saved window retained; no local rescaling or new seed."
+}

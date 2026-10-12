@@ -1,0 +1,54 @@
+{
+  "passed": true,
+  "inputs": {
+    "support": {
+      "sha256": "89cea5db56e53d6e5ae1c358b1d0121d8e7c40e662311ac230291b96b3cd74a7",
+      "bytes": 142025,
+      "path": "ChatGPT/world_model/evidence/carrand_margin_support_v1.work/CARRAND_MARGIN_SUPPORT_v1.json"
+    },
+    "source": {
+      "sha256": "bd226f0a9fd4dff25e53ec676fa2e1caa8e15908706289a214522554891ab643",
+      "bytes": 143434,
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_uplift_field_v29_carrand.py"
+    },
+    "prior": {
+      "sha256": "872c87607ce11045db4f5597364f8dec5e601aa6421c6c9fd30303e22af09746",
+      "bytes": 1739,
+      "path": "ChatGPT/world_model/evidence/saral_margin_noise_v2.work/SARAL_MARGIN_NOISE_v2.json"
+    }
+  },
+  "checks": {
+    "all_prior_saved_windows_replayed": true,
+    "all_exact_margin_cells_finite": true
+  },
+  "name": "margin",
+  "cells": 698576,
+  "stats": {
+    "native_shape": [
+      7572,
+      8192
+    ],
+    "global_cells": 62029824,
+    "scale_px": 5.869168172495606,
+    "seed_keys": [
+      "lp",
+      "uplift_field_v7",
+      "margin"
+    ],
+    "octaves": 3,
+    "coefficient_bytes": 199587720,
+    "first_mean": 0.00046245541216233374,
+    "first_std": 0.5724911318604615,
+    "stagec_mean": 5.289293742577472e-12,
+    "stagec_std": 1.0,
+    "reduction": "Bounded float64 moments rounded to float32; numerical tolerance applies"
+  },
+  "maximum_witness_error": 0.0,
+  "witnesses": 1,
+  "payload": {
+    "path": "ChatGPT/world_model/evidence/carrand_margin_texture_margin_v1.work/CARRAND_MARGIN_TEXTURE_v1.npz",
+    "sha256": "034104080d0707584fc5986c9cedc3abe23783c70fd4f024608edb0dc5df3998",
+    "bytes": 3456078
+  },
+  "scope": "Original native source noise or family warp sampled at every margin/hole cell. Full native normalization and every prior saved window retained; no local rescaling or new seed."
+}
