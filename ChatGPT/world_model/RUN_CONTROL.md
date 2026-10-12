@@ -191,3 +191,8 @@ Contract v74 / SI-160 through SI-164 binds the reusable native source readers, c
 ## 12 October continuation: complete northern movable source
 
 Contract v75 / SI-165 through SI-169 binds all 2,383,909 movable source cells in 96 tiles, four fixed-water source cells and the restored full registered raise transition. Twenty-eight jobs pass; two ordinary failures are retained. Reuse source readers v2 with saved exact pass starts to avoid the 120 MiB noise-lattice allocation. Catalogue v25 preserves all 618 prior assets plus 101 new arrays. Full driver background/boundary fields, whole fits, growth/carving and hydrology remain; no visual decision is pending and no job is live.
+
+
+## 12 October continuation: full-group resource decision
+
+Contract v76 / SI-170 binds the exact 7,746,264-cell northern driver tile and proves that its mandatory inputs/geometry exceed the original 256 MiB cap. A scoped 4 GiB memory / 128 MiB-output pilot is proposed, not active. Keep the original policy until explicit author choice. No full solve was launched; v75 source and catalogue v25 remain intact.
