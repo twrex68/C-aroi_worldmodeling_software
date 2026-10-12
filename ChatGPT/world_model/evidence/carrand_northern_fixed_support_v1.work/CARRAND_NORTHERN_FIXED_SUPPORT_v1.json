@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "inputs": {
+    "domain": {
+      "sha256": "90b6e178e1fbe7528055ddc8514f8bf2cf9ac8f7c974e5dcef8d49f73a9c86c9",
+      "path": "ChatGPT/world_model/evidence/carrand_initial_source_domain_v2.work/CARRAND_INITIAL_SOURCE_DOMAIN_v2.json",
+      "bytes": 86699
+    },
+    "native_banks": {
+      "path": "ChatGPT/world_model/evidence/saral_valley_grade_adoption_v2.work/SARAL_NATIVE_BANK_SOURCE_v6.json",
+      "sha256": "c9a35507880e0e416235eed4071c418e356451f8871ef593ac48c19ab3052c24"
+    },
+    "domain_verified": {
+      "sha256": "b1ac968088cde1e3e3dd9670a15129bc94c3b1fc166ba8e246b229930d0c2afe",
+      "path": "ChatGPT/world_model/evidence/carrand_initial_source_domain_verified_v2.work/CARRAND_INITIAL_SOURCE_DOMAIN_VERIFIED_v2.json",
+      "bytes": 2496
+    },
+    "terrain": {
+      "sha256": "d47185ae0a26ed9263c8d38b52f657299e64e3dfd1e661f4dcea9d2f156f53b2",
+      "path": "ChatGPT/world_model/profiles/carrand_saral_terrain_v16.json",
+      "bytes": 9202
+    }
+  },
+  "checks": {
+    "every_initial_source_cell_in_complete_context_sampled": true,
+    "fixed_native_indices_unique": true,
+    "current_wet_or_island_heights_finite": true,
+    "approved_native_bank_control_matches_manifest": true
+  },
+  "native_bbox": [
+    100,
+    1734,
+    60,
+    4832
+  ],
+  "queried_source_cells": 3017783,
+  "current_wet_source_cells": 4,
+  "fixed_bank_source_cells": 0,
+  "island_source_cells": 0,
+  "native_bank_controls_in_context": 0,
+  "water_features": {
+    "5": 4
+  },
+  "initial_source_domain_unchanged_by_current_fixed_controls": false,
+  "payload": {
+    "path": "ChatGPT/world_model/evidence/carrand_northern_fixed_support_v1.work/CARRAND_NORTHERN_FIXED_SUPPORT_v1.npz",
+    "sha256": "c38e8afdc31b19c75193b4affbc55241fcf2048118d1c81753a01fc6364984d9",
+    "bytes": 663
+  },
+  "scope": "Current approved reader at every initial source cell within the full northern connected-group rectangle plus 24-cell buffer. Uses the actual wet-or-registered-inner-bank fixed predicate. This records intersections; an empty result proves these fixed controls cannot shrink this northern source group. It does not rebuild numeric terrain fields or certify later fitting operations."
+}
