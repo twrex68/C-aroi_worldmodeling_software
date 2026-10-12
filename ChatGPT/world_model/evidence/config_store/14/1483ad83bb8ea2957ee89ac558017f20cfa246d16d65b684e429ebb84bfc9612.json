@@ -1,0 +1,78 @@
+{
+  "schema": "carrand-northern-step-time-proposal-v1",
+  "approved": false,
+  "active": false,
+  "scope_id": "carrand-northern-connected-group",
+  "current_policy": {
+    "path": "ChatGPT/world_model/profiles/carrand_northern_execution_policy_v2.json",
+    "sha256": "0ab73580050949f593ee765189a5d37d9684a82605c5584199efc0e141605b01",
+    "bytes": 1297
+  },
+  "requested_limits": {
+    "memory_bytes": 12000000000,
+    "output_bytes": 134217728,
+    "wall_seconds": 600,
+    "process_limit": 2,
+    "cpu_count": 4,
+    "max_attempts": 1,
+    "poll_seconds": 0.05,
+    "min_free_bytes": 1073741824,
+    "max_files": 4096
+  },
+  "only_changed_limit": "wall_seconds: 120 -> 600",
+  "evidence": {
+    "full_attempt": {
+      "path": "ChatGPT/world_model/evidence/carrand_northern_growth_step_v1.json",
+      "sha256": "feafda38b9dc3aeaf90cc056f39ca009b06a100f31fd9193a36d9283372f25c3",
+      "bytes": 31167
+    },
+    "fine_grid": {
+      "path": "ChatGPT/world_model/evidence/carrand_fine_grid_verified_v1.work/CARRAND_FINE_GRID_VERIFIED_v1.json",
+      "sha256": "d0a31e41ae71d7ab43aa196f9356d6238c6fcd3b5896376c134e773449f49812",
+      "bytes": 7309
+    },
+    "native_preparation": {
+      "path": "ChatGPT/world_model/evidence/carrand_native_preparation_verified_v1.work/CARRAND_NATIVE_PREPARATION_VERIFIED_v1.json",
+      "sha256": "487b40d0d2af776bbeedca2a308e5ed5cbc62999f0166ecdd416e76e62a62610",
+      "bytes": 4182
+    },
+    "compiled_floor": {
+      "path": "ChatGPT/world_model/evidence/carrand_compiled_floor_verified_v1.work/CARRAND_COMPILED_FLOOR_VERIFIED_v1.json",
+      "sha256": "1a4c70683e503d1c4bcfca6d85c4e530b5176ff4b010109588aa65201881bcb2",
+      "bytes": 3928
+    },
+    "preflight": {
+      "path": "ChatGPT/world_model/evidence/carrand_northern_growth_step_v1.work/CARRAND_FULL_GROWTH_PREFLIGHT_v1.json",
+      "sha256": "9dd406ad6fdf97dce42abf88677e0546626829d6a4eb1689ccb8f5d68a1911a1",
+      "bytes": 2872
+    },
+    "fresh_floor_recovery": {
+      "path": "ChatGPT/world_model/evidence/carrand_floor_recovery_verified_v1.work/CARRAND_FLOOR_RECOVERY_VERIFIED_v1.json",
+      "sha256": "bf1ca26125477e5f429dccc380ea216ff7b220a7f20dab4f191811b3383617c5",
+      "bytes": 3043
+    }
+  },
+  "measured": {
+    "diffusion_substeps": 486,
+    "peak_memory_bytes": 6568112128,
+    "owned_model_cells": 7076948,
+    "completed_full_steps": 0,
+    "model_cells": 22995828,
+    "timeout_seconds": 120.37722870000289,
+    "full_checkpoint_size_measured": false
+  },
+  "next_attempt": {
+    "stop_at_checkpoint": true,
+    "long_evolution_not_launched_until_pilot_passes": true,
+    "write_float64_checkpoint": true,
+    "must_follow_with_full_size_fresh_process_recovery": true,
+    "planned_full_steps": 1,
+    "worker": "grow_carrand_northern_step_v1",
+    "one_attempt": true,
+    "fresh_output_required": true,
+    "reuse_all_verified_inputs": true,
+    "no_automatic_retry": true
+  },
+  "alternative": "Keep the 120-second ceiling and implement exact checkpoints inside the erosion step. This requires a separately verified phase-resume adapter and more preserved intermediate states.",
+  "reason": "The complete native preparation, fine resampling and small active-floor recovery pass. The first actual northern step exceeded the retained 120-second policy, with memory below the authorized cap. Its last completed phase record is input preflight; the exact interrupted operator is not instrumented. A ten-minute ceiling is a bounded measurement proposal, not a completion-time promise."
+}

@@ -1,0 +1,51 @@
+{
+  "worker_api": "profile",
+  "worker_module": "verify_carrand_segments_v1",
+  "worker_source": {
+    "path": "ChatGPT/model_update_review_20261009/tools/verify_carrand_segments_v1.py",
+    "sha256": "d45363d495fe83e46d7865d076050e670359657c941b89e0569099b1d7516e64",
+    "bytes": 3629
+  },
+  "inputs": {
+    "source_binding": {
+      "path": "ChatGPT/world_model/profiles/carrand_source_prefix_reader_v2.json",
+      "bytes": 18118,
+      "sha256": "5f520799a771d25934fbbf6262eefd52d95594be52a07373ebe97842e0602bc2"
+    },
+    "provenance_dependencies": {
+      "path": "ChatGPT/world_model/profiles/carrand_segments_verified_v1_dependencies.json",
+      "sha256": "d223451abe7901e9d6bcdb7f3dd59b91b33a572257fad55379a7c6cb59e5c53a",
+      "bytes": 22625
+    },
+    "source": {
+      "path": "ChatGPT/world_model/evidence/carrand_northern_complete_source_v1.work/CARRAND_NORTHERN_COMPLETE_SOURCE_v1.json",
+      "bytes": 191637,
+      "sha256": "17b279bd05c07ac675871315099b2b7ce5663163db40c169508e91d30ee3f7de"
+    },
+    "driver": {
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_mountain_lem_v47_saral.py",
+      "bytes": 347002,
+      "sha256": "01c3f9086405d0736dce0b20e9ac9739363483d8411862f3b5843e84c20d7bbf"
+    },
+    "runtime_probe": {
+      "path": "ChatGPT/world_model/evidence/carrand_runtime_probe_v4.json",
+      "bytes": 12641,
+      "sha256": "e5c34e70f0065a2d90fa878015229dcb69916fdea74ba66a6089e23af1260204"
+    },
+    "engine": {
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v3/cearoi_erosion_v9_carrand.py",
+      "sha256": "b608eac2d07aa6e517be66838637b3b965a3d5706ad3b09173ef4b4b63fcfb4d",
+      "bytes": 11075
+    }
+  },
+  "execution": {
+    "scope_id": "carrand-northern-connected-group",
+    "prerequisites": [],
+    "policy": {
+      "bytes": 1297,
+      "path": "ChatGPT/world_model/profiles/carrand_northern_execution_policy_v3.json",
+      "sha256": "0bddfc180e06dd711124119ff35ee101daa3209303547b34384a6c7403020ac6"
+    },
+    "phase": "checkpoint-check"
+  }
+}

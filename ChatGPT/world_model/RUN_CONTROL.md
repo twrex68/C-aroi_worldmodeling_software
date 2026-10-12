@@ -211,3 +211,8 @@ Contract v78 / SI-175–178 binds the author-authorized four-core / 12 decimal G
 ## 12 October: complete fine-grid inputs; first full step reaches wall limit
 
 Contract v79 / SI-179–185: native preparation and all 22,995,828 fine-grid cells verified. Current physical water/island flags corrected without source changes. Conservative model-cell floors prove all 1,555 native shore minimums through the original return operator; compiled active-floor recovery is exact on a small witness. First whole-group step: 120-second timeout, 6.568 GB peak, no completed step or checkpoint, zero active processes and unchanged inputs. Retain current policy until the scoped 600-second proposal is answered; do not request CPU/RAM again. Catalogue v28 preserves all 979 assets, including failed attempts; all 910 prior assets and both original inputs remain exact. Full evolution and hydrology are unfinished.
+
+
+## 12 October: ten-minute limit active; complete-grid recovery and continuation verified
+
+Contract v80 / SI-186–189: 600-second / four-core / 12 decimal GB / 256 MiB scoped limits approved. Full northern steps 1 and 2 pass, with exact fresh recovery and immutable journal segments. Catalogue v29 verifies all previous assets and new checkpoints. The pinned serial chain covers inherited steps 3–300 and stops without retry at the first failure. Read evidence/carrand_northern_growth_chain_v1/START.json, per-step RESULT files, STOPPED.json or COMPLETE.json before any continuation; never duplicate a running chain. COMPLETE means raw growth, not completed terrain or hydrology. All later fits, final local ceiling checks, terrain joins and hydrology remain.

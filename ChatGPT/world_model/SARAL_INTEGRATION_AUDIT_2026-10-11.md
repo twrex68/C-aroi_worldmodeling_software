@@ -1264,3 +1264,28 @@ Catalogue v28 independently verifies 979 producer-bound assets / 1,225,180,393 b
 
 Contract v79 is the current standing. Completed: full native preparation, fine-grid data/geometry and conservative floor/recovery witnesses. Pending: wall-time choice, first full step and full-size recovery, remaining evolution, whole connected fits and final local ceilings, subsequent terrain/carving stages, author plates and hydrology. No new geography or plate has been accepted by these numerical gates.
 Delivery validation note: the first delivery script incorrectly assumed every failed numerical gate has a nonzero worker exit. The bounded wrapper correctly reports semantic failure even when a worker returns normally with passed=false. Delivery v2 accepts and records that distinction, while still rejecting unexpected exits, live workers, mutated inputs and resource violations. Final validation: 20 passing jobs, six ordinary semantic/setup failures and one full-grid timeout; 16,428 references checked and 101 prior contract fields unchanged.
+
+
+## SI-186: author approves the ten-minute limit and earlier output proposal
+
+The delayed answer 'Approve 8 GiB / 256 MiB pilots (Recommended)' resolves the old output proposal. The separately stated ceiling of four cores and 12 decimal GB remains. The subsequent 'update time limit' answers the concrete 600-second proposal. Approval/policy v3 preserve both replies and their provenance; the original proposals remain unchanged historical records. Launcher v4 validates exact approvals, prerequisites and limits. The first fresh profile differs only in its policy binding, retaining the exact worker, numerical signature and inputs. Ordinary policy is unchanged. An initial sandbox Python syntax launch was denied before execution; the approved bounded launches used escalation. No automatic approval review rejected them.
+
+## SI-187: first full northern step and fresh-process recovery pass
+
+The 22,995,828-cell step completed in 244.006221200001 seconds, with peak 6567895040 bytes. Its exact float64 checkpoint is 75,189,190 bytes; nine checks pass, including all held cells and all 1,555 native shore limits after original return filtering. Minimum native margin is 37.3781128 m. Internal limiting was exercised at 61 incision cells and 13 diffusion faces. The rounded sediment balance is zero and diffusion volume residual is 1.52587890625e-5 m km2. The ledger records 7,009 new pits; raw growth is not final drainage integrity or hydraulic certification.
+
+Fresh recovery passes 23 checks in 8.95585299999948 seconds. It executes the original signed state adapter through entry to the next erosion call and compares every float64 cell, original pit baseline, retained history and all numerical operands. It does not itself execute a second step; the following actual continuation supplies that separate evidence. No original array or checkpoint is modified.
+
+## SI-188: bounded journal continuation and retained metadata failure
+
+Copying an ever-growing journal would eventually exceed per-job output limits and the old 256-entry journal limit. Each fresh segment instead seeds the exact parent blob, retains its global step, original pits, full history, ledger and signature, and records a hash-bound link to the untouched parent commit. Local sequence numbers restart at one; no previous state is deleted. Every commit reserves space for existing output, temporary/published hardlink names and metadata before publication. The original numerical engine and state adapter are unchanged.
+
+The first small segmentation proof failed on a duplicate parent-sidecar filename at the second segment. Helper v2 puts the sidecar inside its own segment directory. Failed v1 journals remain intact. Corrected v2 matches three uninterrupted reference steps bit-for-bit in float64, original pits, crest history, ledgers, signature and final output. This is a bookkeeping fix, not a numerical change.
+
+The actual full-size second step completed in 242.279577900001 seconds with peak 6565654528 bytes and 150513055 bytes of final output. It explicitly hashes the recovered state at the real next-step engine call, advances exactly one inherited step, and retains the complete previous histories. All 15 checks pass, including native shore margin 23.6854248046875 m and conservation. Its checkpoint is 75198939 bytes. Completed raw steps: 2 of 300; whole fits and final local ceilings remain mandatory.
+
+## SI-189: preservation and finite serial continuation
+
+Catalogue v29 verifies 997 producer-bound assets / 1450851475 bytes. All 979 prior assets and both original inputs are unchanged; failed witness journals and all full-size checkpoint copies are included. Independent backup remains unverified. Source/configuration snapshots and receipts preserve all attempts; no new native fault occurred.
+
+The pinned controller runs only inherited raw steps 3 through 300, serially, using one fresh bounded attempt per step. Each passing receipt and checkpoint is checked before the next dispatch. It reserves the maximum permitted output for all remaining jobs (plus disk floor), checks pinned sources, and stops on any failed execution, semantic or integrity gate. There is no automatic retry or world rollout. At the first measured cold-step rate, the remaining raw growth is roughly 20 hours; this is an extrapolation, not a completion promise. Raw-growth completion still requires whole-component fits, final ceiling/shore validation, later terrain/carving stages, author plates and hydrology. Live progress is in evidence/carrand_northern_growth_chain_v1; the static contract records the verified two-step starting point.
