@@ -1,0 +1,1119 @@
+{
+  "passed": true,
+  "inputs": {
+    "driver": {
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_mountain_lem_v47_saral.py",
+      "bytes": 347002,
+      "sha256": "01c3f9086405d0736dce0b20e9ac9739363483d8411862f3b5843e84c20d7bbf"
+    },
+    "geometry_source": {
+      "path": "v3_new_world/modeling/scripts/cearoi_erosion_v4.py",
+      "bytes": 26436,
+      "sha256": "88ca67f597a9c5cb4a03d09a1c07fc089fe4dc661dfb9fcd46e4cdf4ddc58343"
+    },
+    "provenance_dependencies": {
+      "bytes": 19796,
+      "path": "ChatGPT/world_model/profiles/carrand_resampled_memory_dependencies_v1.json",
+      "sha256": "2e08636d8d7337a34da6f8fb44fcdc3d486bbb73af5de17acb790ca3cb6988f2"
+    },
+    "registration": {
+      "path": "v3_new_world/modeling/intermediates/rf1/c1/refit_drymatched_20260918/lp/candidate_transform.json",
+      "bytes": 378,
+      "sha256": "c1a587a302b455bed745782a77c9c60e351343d1ccc171893a08de6f600ecf7d"
+    },
+    "runtime_probe": {
+      "path": "ChatGPT/world_model/evidence/carrand_runtime_probe_v4.json",
+      "bytes": 12641,
+      "sha256": "e5c34e70f0065a2d90fa878015229dcb69916fdea74ba66a6089e23af1260204"
+    },
+    "source_manifest": {
+      "path": "ChatGPT/world_model/evidence/carrand_northern_source_manifest_v1.work/CARRAND_NORTHERN_SOURCE_MANIFEST_v1.json",
+      "bytes": 89959,
+      "sha256": "ff3741c21651f0407790c292e653bd9436bf9c28bd0910ccbd836a01105e7c2f"
+    },
+    "policy": {
+      "path": "ChatGPT/world_model/profiles/bounded_host_policy_v1.json",
+      "bytes": 590,
+      "sha256": "0af8ca7a40dcfb2d0551d144351e9a9e201886e5180fe1a459b73b569da62e85"
+    },
+    "budget": {
+      "sha256": "ca252d1503d4cdbb7583207a5dd4f7287d10fcd5e6f8e05b89be224310dd7da7",
+      "path": "ChatGPT/world_model/evidence/carrand_northern_driver_budget_v1.work/CARRAND_NORTHERN_DRIVER_BUDGET_v1.json",
+      "bytes": 7007
+    },
+    "geometry": {
+      "sha256": "891a763f47a1aa84f2125ec5caaf40a2be29742c36223889aa5d3a416b160807",
+      "bytes": 4855,
+      "path": "ChatGPT/world_model/evidence/carrand_northern_geometry_v2.work/CARRAND_NORTHERN_GEOMETRY_v1.json"
+    },
+    "receipt": {
+      "sha256": "8950e14d77438929ed86ea0301ad4dc7d88c19c8650a54f8f2f1f54194852a2f",
+      "bytes": 26832,
+      "path": "ChatGPT/world_model/evidence/carrand_northern_geometry_v2.json"
+    },
+    "job_profile": {
+      "sha256": "505b39ea1ac88ff839fc86cc4cf0abab4daf1f86c35790e54ff42c1ee34b3fbd",
+      "bytes": 2576,
+      "path": "ChatGPT/world_model/profiles/carrand_northern_geometry_v2.json"
+    },
+    "background_plan": {
+      "bytes": 74150,
+      "path": "ChatGPT/world_model/evidence/carrand_northern_background_plan_v2.work/CARRAND_NORTHERN_BACKGROUND_PLAN_v2.json",
+      "sha256": "c385caaf77c960306a0c176748dd31190cd9ec343a103c316da3167b4ba58e20"
+    },
+    "engine4": {
+      "bytes": 26436,
+      "path": "v3_new_world/modeling/scripts/cearoi_erosion_v4.py",
+      "sha256": "88ca67f597a9c5cb4a03d09a1c07fc089fe4dc661dfb9fcd46e4cdf4ddc58343"
+    },
+    "engine6": {
+      "bytes": 13462,
+      "path": "v3_new_world/modeling/scripts/cearoi_erosion_v6.py",
+      "sha256": "95dfa364bd96bc515627f611f47b3bb9ff8e58b03509bfeb7ee62a80b86d5ce1"
+    },
+    "engine7": {
+      "bytes": 23313,
+      "path": "v3_new_world/modeling/scripts/cearoi_erosion_v7.py",
+      "sha256": "7378a9775ebddc2dea72410d3164f73f49e570eaef1cd172dd2fd3c1211b536b"
+    },
+    "growth_state": {
+      "bytes": 6934,
+      "path": "ChatGPT/model_update_review_20261009/tools/saral_driver_growth_state_v2.py",
+      "sha256": "951fd8f7c2229f2877b3b51cb8fc05ded8cb2d5862fbd46a16fcd685765736cd"
+    }
+  },
+  "checks": {
+    "two_original_body_witnesses_agree": true,
+    "actual_driver_fine_model_shape": true,
+    "original_geometry_and_resampling_bodies_used": true,
+    "original_exact_state_and_d8_control_flow_used": true,
+    "lower_bound_excludes_extra_allocations": true
+  },
+  "samples": [
+    {
+      "native_shape": [
+        24,
+        19
+      ],
+      "model_shape": [
+        76,
+        19
+      ],
+      "bytes_per_native_cell": 56,
+      "bytes_per_model_cell": 200,
+      "live_arrays": [
+        {
+          "grid": "model",
+          "dtype": "<f8",
+          "bytes_per_cell": 8,
+          "names": [
+            "erode.z",
+            "grow.z"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "<f4",
+          "bytes_per_cell": 4,
+          "names": [
+            "erode.geom.gyy",
+            "erode.gyy"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "<f4",
+          "bytes_per_cell": 4,
+          "names": [
+            "erode.geom.gxy",
+            "erode.gxy"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "<f4",
+          "bytes_per_cell": 4,
+          "names": [
+            "erode.geom.gyx",
+            "erode.gyx",
+            "_tile_job.g_c.gyx"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "<f4",
+          "bytes_per_cell": 4,
+          "names": [
+            "erode.geom.gxx",
+            "erode.gxx",
+            "_tile_job.g_c.gxx"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "<f8",
+          "bytes_per_cell": 8,
+          "names": [
+            "erode.geom.area_km2",
+            "erode.cell_area"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "|u1",
+          "bytes_per_cell": 1,
+          "names": [
+            "erode.protect",
+            "grow.prot",
+            "grow.args.protect"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "|b1",
+          "bytes_per_cell": 1,
+          "names": [
+            "erode.outlets",
+            "erode.seeds",
+            "erode.seeds_flat",
+            "grow.outl",
+            "grow.args.outlets",
+            "_tile_job.ot_c"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "<f8",
+          "bytes_per_cell": 8,
+          "names": [
+            "erode.params.K",
+            "erode.p.K",
+            "grow.K",
+            "grow.args.params.K"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "<f8",
+          "bytes_per_cell": 8,
+          "names": [
+            "erode.params.D",
+            "erode.p.D",
+            "grow.D",
+            "grow.args.params.D"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "<f8",
+          "bytes_per_cell": 8,
+          "names": [
+            "erode.uplift",
+            "erode.u",
+            "grow.U",
+            "grow.args.uplift"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "<f8",
+          "bytes_per_cell": 8,
+          "names": [
+            "erode.acc_crit_km2",
+            "erode.acc_field",
+            "grow.acc",
+            "grow.args.acc_crit_km2"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "|b1",
+          "bytes_per_cell": 1,
+          "names": [
+            "erode.track_mask",
+            "erode.track",
+            "grow.track",
+            "grow.args.track_mask",
+            "_tile_job.own_c"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "<f8",
+          "bytes_per_cell": 8,
+          "names": [
+            "erode.z64",
+            "erode.zr"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "|b1",
+          "bytes_per_cell": 1,
+          "names": [
+            "erode.prot"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "<f8",
+          "bytes_per_cell": 8,
+          "names": [
+            "erode.k_f"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "<f8",
+          "bytes_per_cell": 8,
+          "names": [
+            "erode.kc_f"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "<f8",
+          "bytes_per_cell": 8,
+          "names": [
+            "erode.d_f"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "|b1",
+          "bytes_per_cell": 1,
+          "names": [
+            "erode.sinks"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "<f8",
+          "bytes_per_cell": 8,
+          "names": [
+            "erode.len_y"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "<f8",
+          "bytes_per_cell": 8,
+          "names": [
+            "erode.len_x"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "|b1",
+          "bytes_per_cell": 1,
+          "names": [
+            "erode.pits0"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "|b1",
+          "bytes_per_cell": 1,
+          "names": [
+            "erode.movable"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "<f8",
+          "bytes_per_cell": 8,
+          "names": [
+            "erode.u_dt"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "<f8",
+          "bytes_per_cell": 8,
+          "names": [
+            "erode.zf"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "<i4",
+          "bytes_per_cell": 4,
+          "names": [
+            "erode.recv"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "<f4",
+          "bytes_per_cell": 4,
+          "names": [
+            "erode.dist_m"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "<i4",
+          "bytes_per_cell": 4,
+          "names": [
+            "erode.order"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "<f8",
+          "bytes_per_cell": 8,
+          "names": [
+            "erode.acc"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "<f8",
+          "bytes_per_cell": 8,
+          "names": [
+            "erode.z_before"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "<f8",
+          "bytes_per_cell": 8,
+          "names": [
+            "erode.eroded_vol"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "<f4",
+          "bytes_per_cell": 4,
+          "names": [
+            "grow.z_in",
+            "_tile_job.zs_c"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "|b1",
+          "bytes_per_cell": 1,
+          "names": [
+            "grow.pits"
+          ]
+        },
+        {
+          "grid": "native",
+          "dtype": "<f4",
+          "bytes_per_cell": 4,
+          "names": [
+            "_tile_job.job.zs",
+            "_tile_job.zs_t"
+          ]
+        },
+        {
+          "grid": "native",
+          "dtype": "<f4",
+          "bytes_per_cell": 4,
+          "names": [
+            "_tile_job.job.km",
+            "_tile_job.km_t"
+          ]
+        },
+        {
+          "grid": "native",
+          "dtype": "<f4",
+          "bytes_per_cell": 4,
+          "names": [
+            "_tile_job.job.dmf",
+            "_tile_job.dmf_t"
+          ]
+        },
+        {
+          "grid": "native",
+          "dtype": "<f4",
+          "bytes_per_cell": 4,
+          "names": [
+            "_tile_job.job.u",
+            "_tile_job.u_t"
+          ]
+        },
+        {
+          "grid": "native",
+          "dtype": "<f4",
+          "bytes_per_cell": 4,
+          "names": [
+            "_tile_job.job.accf",
+            "_tile_job.accf_t"
+          ]
+        },
+        {
+          "grid": "native",
+          "dtype": "|b1",
+          "bytes_per_cell": 1,
+          "names": [
+            "_tile_job.job.own",
+            "_tile_job.own"
+          ]
+        },
+        {
+          "grid": "native",
+          "dtype": "|b1",
+          "bytes_per_cell": 1,
+          "names": [
+            "_tile_job.job.outl",
+            "_tile_job.outl_t"
+          ]
+        },
+        {
+          "grid": "native",
+          "dtype": "|u1",
+          "bytes_per_cell": 1,
+          "names": [
+            "_tile_job.job.cls",
+            "_tile_job.cls_t"
+          ]
+        },
+        {
+          "grid": "native",
+          "dtype": "|b1",
+          "bytes_per_cell": 1,
+          "names": [
+            "_tile_job.job.saral_controls.fixed"
+          ]
+        },
+        {
+          "grid": "native",
+          "dtype": "|b1",
+          "bytes_per_cell": 1,
+          "names": [
+            "_tile_job.job.saral_controls.wet"
+          ]
+        },
+        {
+          "grid": "native",
+          "dtype": "<f4",
+          "bytes_per_cell": 4,
+          "names": [
+            "_tile_job.job.saral_controls.target"
+          ]
+        },
+        {
+          "grid": "native",
+          "dtype": "|b1",
+          "bytes_per_cell": 1,
+          "names": [
+            "_tile_job.job.trunk"
+          ]
+        },
+        {
+          "grid": "native",
+          "dtype": "<f4",
+          "bytes_per_cell": 4,
+          "names": [
+            "_tile_job.geom.gyy"
+          ]
+        },
+        {
+          "grid": "native",
+          "dtype": "<f4",
+          "bytes_per_cell": 4,
+          "names": [
+            "_tile_job.geom.gxy"
+          ]
+        },
+        {
+          "grid": "native",
+          "dtype": "<f4",
+          "bytes_per_cell": 4,
+          "names": [
+            "_tile_job.geom.gyx"
+          ]
+        },
+        {
+          "grid": "native",
+          "dtype": "<f4",
+          "bytes_per_cell": 4,
+          "names": [
+            "_tile_job.geom.gxx"
+          ]
+        },
+        {
+          "grid": "native",
+          "dtype": "<f8",
+          "bytes_per_cell": 8,
+          "names": [
+            "_tile_job.geom.area_km2"
+          ]
+        },
+        {
+          "grid": "native",
+          "dtype": "|b1",
+          "bytes_per_cell": 1,
+          "names": [
+            "_tile_job.pt"
+          ]
+        },
+        {
+          "grid": "native",
+          "dtype": "|b1",
+          "bytes_per_cell": 1,
+          "names": [
+            "_tile_job.ot"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "<f8",
+          "bytes_per_cell": 8,
+          "names": [
+            "_tile_job.lat_c"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "<f4",
+          "bytes_per_cell": 4,
+          "names": [
+            "_tile_job.g_c.gyy"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "<f4",
+          "bytes_per_cell": 4,
+          "names": [
+            "_tile_job.g_c.gxy"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "<f8",
+          "bytes_per_cell": 8,
+          "names": [
+            "_tile_job.g_c.area_km2"
+          ]
+        }
+      ]
+    },
+    {
+      "native_shape": [
+        33,
+        27
+      ],
+      "model_shape": [
+        104,
+        27
+      ],
+      "bytes_per_native_cell": 56,
+      "bytes_per_model_cell": 200,
+      "live_arrays": [
+        {
+          "grid": "model",
+          "dtype": "<f8",
+          "bytes_per_cell": 8,
+          "names": [
+            "erode.z",
+            "grow.z"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "<f4",
+          "bytes_per_cell": 4,
+          "names": [
+            "erode.geom.gyy",
+            "erode.gyy"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "<f4",
+          "bytes_per_cell": 4,
+          "names": [
+            "erode.geom.gxy",
+            "erode.gxy"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "<f4",
+          "bytes_per_cell": 4,
+          "names": [
+            "erode.geom.gyx",
+            "erode.gyx",
+            "_tile_job.g_c.gyx"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "<f4",
+          "bytes_per_cell": 4,
+          "names": [
+            "erode.geom.gxx",
+            "erode.gxx",
+            "_tile_job.g_c.gxx"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "<f8",
+          "bytes_per_cell": 8,
+          "names": [
+            "erode.geom.area_km2",
+            "erode.cell_area"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "|u1",
+          "bytes_per_cell": 1,
+          "names": [
+            "erode.protect",
+            "grow.prot",
+            "grow.args.protect"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "|b1",
+          "bytes_per_cell": 1,
+          "names": [
+            "erode.outlets",
+            "erode.seeds",
+            "erode.seeds_flat",
+            "grow.outl",
+            "grow.args.outlets",
+            "_tile_job.ot_c"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "<f8",
+          "bytes_per_cell": 8,
+          "names": [
+            "erode.params.K",
+            "erode.p.K",
+            "grow.K",
+            "grow.args.params.K"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "<f8",
+          "bytes_per_cell": 8,
+          "names": [
+            "erode.params.D",
+            "erode.p.D",
+            "grow.D",
+            "grow.args.params.D"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "<f8",
+          "bytes_per_cell": 8,
+          "names": [
+            "erode.uplift",
+            "erode.u",
+            "grow.U",
+            "grow.args.uplift"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "<f8",
+          "bytes_per_cell": 8,
+          "names": [
+            "erode.acc_crit_km2",
+            "erode.acc_field",
+            "grow.acc",
+            "grow.args.acc_crit_km2"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "|b1",
+          "bytes_per_cell": 1,
+          "names": [
+            "erode.track_mask",
+            "erode.track",
+            "grow.track",
+            "grow.args.track_mask",
+            "_tile_job.own_c"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "<f8",
+          "bytes_per_cell": 8,
+          "names": [
+            "erode.z64",
+            "erode.zr"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "|b1",
+          "bytes_per_cell": 1,
+          "names": [
+            "erode.prot"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "<f8",
+          "bytes_per_cell": 8,
+          "names": [
+            "erode.k_f"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "<f8",
+          "bytes_per_cell": 8,
+          "names": [
+            "erode.kc_f"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "<f8",
+          "bytes_per_cell": 8,
+          "names": [
+            "erode.d_f"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "|b1",
+          "bytes_per_cell": 1,
+          "names": [
+            "erode.sinks"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "<f8",
+          "bytes_per_cell": 8,
+          "names": [
+            "erode.len_y"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "<f8",
+          "bytes_per_cell": 8,
+          "names": [
+            "erode.len_x"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "|b1",
+          "bytes_per_cell": 1,
+          "names": [
+            "erode.pits0"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "|b1",
+          "bytes_per_cell": 1,
+          "names": [
+            "erode.movable"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "<f8",
+          "bytes_per_cell": 8,
+          "names": [
+            "erode.u_dt"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "<f8",
+          "bytes_per_cell": 8,
+          "names": [
+            "erode.zf"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "<i4",
+          "bytes_per_cell": 4,
+          "names": [
+            "erode.recv"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "<f4",
+          "bytes_per_cell": 4,
+          "names": [
+            "erode.dist_m"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "<i4",
+          "bytes_per_cell": 4,
+          "names": [
+            "erode.order"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "<f8",
+          "bytes_per_cell": 8,
+          "names": [
+            "erode.acc"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "<f8",
+          "bytes_per_cell": 8,
+          "names": [
+            "erode.z_before"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "<f8",
+          "bytes_per_cell": 8,
+          "names": [
+            "erode.eroded_vol"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "<f4",
+          "bytes_per_cell": 4,
+          "names": [
+            "grow.z_in",
+            "_tile_job.zs_c"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "|b1",
+          "bytes_per_cell": 1,
+          "names": [
+            "grow.pits"
+          ]
+        },
+        {
+          "grid": "native",
+          "dtype": "<f4",
+          "bytes_per_cell": 4,
+          "names": [
+            "_tile_job.job.zs",
+            "_tile_job.zs_t"
+          ]
+        },
+        {
+          "grid": "native",
+          "dtype": "<f4",
+          "bytes_per_cell": 4,
+          "names": [
+            "_tile_job.job.km",
+            "_tile_job.km_t"
+          ]
+        },
+        {
+          "grid": "native",
+          "dtype": "<f4",
+          "bytes_per_cell": 4,
+          "names": [
+            "_tile_job.job.dmf",
+            "_tile_job.dmf_t"
+          ]
+        },
+        {
+          "grid": "native",
+          "dtype": "<f4",
+          "bytes_per_cell": 4,
+          "names": [
+            "_tile_job.job.u",
+            "_tile_job.u_t"
+          ]
+        },
+        {
+          "grid": "native",
+          "dtype": "<f4",
+          "bytes_per_cell": 4,
+          "names": [
+            "_tile_job.job.accf",
+            "_tile_job.accf_t"
+          ]
+        },
+        {
+          "grid": "native",
+          "dtype": "|b1",
+          "bytes_per_cell": 1,
+          "names": [
+            "_tile_job.job.own",
+            "_tile_job.own"
+          ]
+        },
+        {
+          "grid": "native",
+          "dtype": "|b1",
+          "bytes_per_cell": 1,
+          "names": [
+            "_tile_job.job.outl",
+            "_tile_job.outl_t"
+          ]
+        },
+        {
+          "grid": "native",
+          "dtype": "|u1",
+          "bytes_per_cell": 1,
+          "names": [
+            "_tile_job.job.cls",
+            "_tile_job.cls_t"
+          ]
+        },
+        {
+          "grid": "native",
+          "dtype": "|b1",
+          "bytes_per_cell": 1,
+          "names": [
+            "_tile_job.job.saral_controls.fixed"
+          ]
+        },
+        {
+          "grid": "native",
+          "dtype": "|b1",
+          "bytes_per_cell": 1,
+          "names": [
+            "_tile_job.job.saral_controls.wet"
+          ]
+        },
+        {
+          "grid": "native",
+          "dtype": "<f4",
+          "bytes_per_cell": 4,
+          "names": [
+            "_tile_job.job.saral_controls.target"
+          ]
+        },
+        {
+          "grid": "native",
+          "dtype": "|b1",
+          "bytes_per_cell": 1,
+          "names": [
+            "_tile_job.job.trunk"
+          ]
+        },
+        {
+          "grid": "native",
+          "dtype": "<f4",
+          "bytes_per_cell": 4,
+          "names": [
+            "_tile_job.geom.gyy"
+          ]
+        },
+        {
+          "grid": "native",
+          "dtype": "<f4",
+          "bytes_per_cell": 4,
+          "names": [
+            "_tile_job.geom.gxy"
+          ]
+        },
+        {
+          "grid": "native",
+          "dtype": "<f4",
+          "bytes_per_cell": 4,
+          "names": [
+            "_tile_job.geom.gyx"
+          ]
+        },
+        {
+          "grid": "native",
+          "dtype": "<f4",
+          "bytes_per_cell": 4,
+          "names": [
+            "_tile_job.geom.gxx"
+          ]
+        },
+        {
+          "grid": "native",
+          "dtype": "<f8",
+          "bytes_per_cell": 8,
+          "names": [
+            "_tile_job.geom.area_km2"
+          ]
+        },
+        {
+          "grid": "native",
+          "dtype": "|b1",
+          "bytes_per_cell": 1,
+          "names": [
+            "_tile_job.pt"
+          ]
+        },
+        {
+          "grid": "native",
+          "dtype": "|b1",
+          "bytes_per_cell": 1,
+          "names": [
+            "_tile_job.ot"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "<f8",
+          "bytes_per_cell": 8,
+          "names": [
+            "_tile_job.lat_c"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "<f4",
+          "bytes_per_cell": 4,
+          "names": [
+            "_tile_job.g_c.gyy"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "<f4",
+          "bytes_per_cell": 4,
+          "names": [
+            "_tile_job.g_c.gxy"
+          ]
+        },
+        {
+          "grid": "model",
+          "dtype": "<f8",
+          "bytes_per_cell": 8,
+          "names": [
+            "_tile_job.g_c.area_km2"
+          ]
+        }
+      ]
+    }
+  ],
+  "native_cells": 7746264,
+  "model_cells": 22995828,
+  "retained_native_bytes_per_cell": 56,
+  "retained_model_bytes_per_cell": 200,
+  "pre_sediment_live_array_lower_bound_bytes": 5032956384,
+  "pre_sediment_lower_bound_gib": 4.687305897474289,
+  "exceeds_approved_4gib": true,
+  "model_float64_checkpoint_uncompressed_bytes": 183966624,
+  "existing_growth_journal_max_blob_bytes": 8388608,
+  "full_growth_launched": false,
+  "exclusions": [
+    "Python/NumPy/Numba runtime and JIT",
+    "outer full-source preparation arrays",
+    "one-dimensional resampling arrays",
+    "Numba kernel internal buffers",
+    "sediment flux and diffusion temporaries",
+    "checkpoint hashing/compression/captured terrain"
+  ],
+  "scope": "Source-defined live-array lower bound at entry to sediment routing, witnessed on two tiny synthetic grids using original Python bodies with decorators removed. No synthetic terrain is adopted; this is neither a full-tile solve nor a measured full-solver peak."
+}

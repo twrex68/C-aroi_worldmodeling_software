@@ -1,0 +1,54 @@
+{
+  "schema": "carrand-resampled-pilot-policy-proposal-v1",
+  "approved": false,
+  "active": false,
+  "status": "PROPOSED_AWAITING_AUTHOR_RESOURCE_CHOICE",
+  "prior_approval": {
+    "bytes": 1864,
+    "sha256": "f179fbb354bdff1bdcb6f1a1d6f628fc4812ecb76878d1339bc10df53211b2a5",
+    "path": "ChatGPT/world_model/profiles/carrand_northern_execution_approval_v1.json"
+  },
+  "current_policy": {
+    "bytes": 1267,
+    "sha256": "bda09f1c48870dbcd4330ad51063b21abe677a832ca1b21fa0723bb589c9ee0e",
+    "path": "ChatGPT/world_model/profiles/carrand_northern_execution_policy_v1.json"
+  },
+  "allocation_evidence": {
+    "bytes": 26564,
+    "sha256": "305529a4bd0b6d3aceacda413304a88e0d09af93a8ca654d787030674cd9823c",
+    "path": "ChatGPT/world_model/evidence/carrand_resampled_memory_v1.work/CARRAND_RESAMPLED_MEMORY_v1.json"
+  },
+  "complete_native_source": {
+    "bytes": 191637,
+    "sha256": "17b279bd05c07ac675871315099b2b7ce5663163db40c169508e91d30ee3f7de",
+    "path": "ChatGPT/world_model/evidence/carrand_northern_complete_source_v1.work/CARRAND_NORTHERN_COMPLETE_SOURCE_v1.json"
+  },
+  "proposed_limits": {
+    "memory_bytes": 8589934592,
+    "output_bytes": 268435456,
+    "wall_seconds": 120,
+    "process_limit": 2,
+    "cpu_count": 1,
+    "max_attempts": 1,
+    "poll_seconds": 0.05,
+    "min_free_bytes": 1073741824,
+    "max_files": 4096
+  },
+  "serial_jobs": true,
+  "automatic_retry": false,
+  "stop_on_native_fault": true,
+  "scope": "Northern connected-group preparation/resampling and one-step growth/checkpoint pilots only; later chunks require passing constraints and recovery. No world rollout or geography approval.",
+  "rationale": "Actual latitude geometry selects inherited fine-mode resampling from 1,626 x 4,764 to 4,827 x 4,764 cells. Original-body allocation witnesses require at least 4.6873 GiB before sediment/diffusion buffers, runtime/JIT, parent preparation arrays or checkpoint compression. The exact float64 model state is 175.444 MiB before compression; 256 MiB output accommodates it and the 29.55 MiB native height without assuming compressibility. Eight GiB is a pilot ceiling, not a measured solver peak or timing guarantee.",
+  "alternative": "Keep the approved 4 GiB / 128 MiB ceiling and change memory lifetimes/serialization, with independent numerical equivalence and recovery proofs. Preserve the same connected solve, resolution and physical controls.",
+  "sequence": [
+    "Finish numerical D47 preparation with whole-group statistics and fixed-water/island priorities. Reuse all completed source arrays.",
+    "Repair the growth helper internal 8 MiB blob bound through an explicit versioned checkpoint policy; preserve its old default/null path and prove recovery.",
+    "Measure the original full resampling/pre-growth allocation before one complete growth step; retain one CPU, serial jobs, 120-second deadline, one attempt and stop-on-failure.",
+    "Validate exact checkpoint restoration, fixed cells, dry floors, ownership and signatures before additional growth chunks."
+  ],
+  "changed_geography": false,
+  "larger_job_launched": false,
+  "full_solver_peak_measured": false,
+  "full_growth_launched": false,
+  "host_health_certified": false
+}

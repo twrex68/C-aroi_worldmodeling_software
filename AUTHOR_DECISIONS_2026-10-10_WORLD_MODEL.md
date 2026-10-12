@@ -273,3 +273,9 @@ The main channel approval remains in force. [Contract v54](<C:/Users/Zakalwe/Doc
 ## Local estuary bed connection accepted, 11 October 2026
 
 The author: **"accepted proceed"**. [Approval v1](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/profiles/carrand_estuary_transition_approval_v1.json>) binds the exact transition v4 control, payload and displayed plate. [Contract v55](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/profiles/carrand_system_contract_v55.json>) resolves the pending review and resumes physical integration. Earlier accepted channel/Falls/island geometry remains fixed; fine interfaces, remaining terrain stages and hydrology remain unfinished.
+
+## Scoped northern execution limits approved, 12 October 2026
+
+The author: **"Approved"**, in response to the scoped 4 GiB memory / 128 MiB output pilot proposal. [Execution approval v1](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/profiles/carrand_northern_execution_approval_v1.json>) binds that exact proposal: one CPU, serial jobs, 120-second deadlines, one attempt and stop-on-failure. Ordinary exports retain their 256 MiB / 8 MiB limits. This is execution authorization, not geography approval.
+
+[Contract v77](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/profiles/carrand_system_contract_v77.json>) records a passing full native geometry pilot and complete preserved source for the northern connected tile. Subsequent fine-grid allocation evidence exceeds the approved cap; the proposed 8 GiB / 256 MiB continuation remains unapproved. Audit SI-171–174 records the findings, setup repairs, fixed-island source correction and preservation of all attempts. Full terrain and hydrology remain unfinished.

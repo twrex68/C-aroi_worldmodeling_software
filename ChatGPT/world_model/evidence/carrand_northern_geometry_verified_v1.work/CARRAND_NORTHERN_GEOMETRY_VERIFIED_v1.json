@@ -1,0 +1,92 @@
+{
+  "passed": true,
+  "inputs": {
+    "driver": {
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_mountain_lem_v47_saral.py",
+      "bytes": 347002,
+      "sha256": "01c3f9086405d0736dce0b20e9ac9739363483d8411862f3b5843e84c20d7bbf"
+    },
+    "geometry_source": {
+      "path": "v3_new_world/modeling/scripts/cearoi_erosion_v4.py",
+      "bytes": 26436,
+      "sha256": "88ca67f597a9c5cb4a03d09a1c07fc089fe4dc661dfb9fcd46e4cdf4ddc58343"
+    },
+    "provenance_dependencies": {
+      "sha256": "6b03e08d6767b96542be7189bdd2afff7a7a0a81d797849445a38d8d71fea0ae",
+      "bytes": 19391,
+      "path": "ChatGPT/world_model/profiles/carrand_scoped_geometry_dependencies_v2.json"
+    },
+    "registration": {
+      "path": "v3_new_world/modeling/intermediates/rf1/c1/refit_drymatched_20260918/lp/candidate_transform.json",
+      "bytes": 378,
+      "sha256": "c1a587a302b455bed745782a77c9c60e351343d1ccc171893a08de6f600ecf7d"
+    },
+    "runtime_probe": {
+      "path": "ChatGPT/world_model/evidence/carrand_runtime_probe_v4.json",
+      "bytes": 12641,
+      "sha256": "e5c34e70f0065a2d90fa878015229dcb69916fdea74ba66a6089e23af1260204"
+    },
+    "source_manifest": {
+      "path": "ChatGPT/world_model/evidence/carrand_northern_source_manifest_v1.work/CARRAND_NORTHERN_SOURCE_MANIFEST_v1.json",
+      "bytes": 89959,
+      "sha256": "ff3741c21651f0407790c292e653bd9436bf9c28bd0910ccbd836a01105e7c2f"
+    },
+    "policy": {
+      "path": "ChatGPT/world_model/profiles/bounded_host_policy_v1.json",
+      "bytes": 590,
+      "sha256": "0af8ca7a40dcfb2d0551d144351e9a9e201886e5180fe1a459b73b569da62e85"
+    },
+    "budget": {
+      "sha256": "ca252d1503d4cdbb7583207a5dd4f7287d10fcd5e6f8e05b89be224310dd7da7",
+      "path": "ChatGPT/world_model/evidence/carrand_northern_driver_budget_v1.work/CARRAND_NORTHERN_DRIVER_BUDGET_v1.json",
+      "bytes": 7007
+    },
+    "geometry": {
+      "sha256": "891a763f47a1aa84f2125ec5caaf40a2be29742c36223889aa5d3a416b160807",
+      "bytes": 4855,
+      "path": "ChatGPT/world_model/evidence/carrand_northern_geometry_v2.work/CARRAND_NORTHERN_GEOMETRY_v1.json"
+    },
+    "receipt": {
+      "sha256": "8950e14d77438929ed86ea0301ad4dc7d88c19c8650a54f8f2f1f54194852a2f",
+      "bytes": 26832,
+      "path": "ChatGPT/world_model/evidence/carrand_northern_geometry_v2.json"
+    },
+    "job_profile": {
+      "sha256": "505b39ea1ac88ff839fc86cc4cf0abab4daf1f86c35790e54ff42c1ee34b3fbd",
+      "bytes": 2576,
+      "path": "ChatGPT/world_model/profiles/carrand_northern_geometry_v2.json"
+    }
+  },
+  "checks": {
+    "gyy_all_bytes_exact": true,
+    "gxy_all_bytes_exact": true,
+    "gyx_all_bytes_exact": true,
+    "gxx_all_bytes_exact": true,
+    "area_km2_all_bytes_exact": true,
+    "gyy_bounds_exact": true,
+    "gxy_bounds_exact": true,
+    "gyx_bounds_exact": true,
+    "gxx_bounds_exact": true,
+    "area_km2_bounds_exact": true,
+    "scoped_limits_applied": true,
+    "job_stopped": true,
+    "affinity_single_cpu": true,
+    "measured_peak_within_cap": true,
+    "elapsed_and_output_within_cap": true,
+    "all_invalid_policy_cases_rejected": true,
+    "ordinary_policy_unchanged": true,
+    "no_growth_or_terrain_mutation": true
+  },
+  "cells": 7746264,
+  "all_five_geometry_fields_byte_exact": true,
+  "original_geometry_peak_job_mib": 622.05078125,
+  "original_geometry_seconds": 2.2881754000009096,
+  "fiso": 2.968708321575734,
+  "rejected_policy_cases": [
+    "unapproved_scope",
+    "unknown_phase",
+    "growth_without_readiness"
+  ],
+  "terrain_grown": false,
+  "scope": "Independent analytic strip reconstruction hashes every returned full-geometry byte; checks enforced job bounds and rejects wrong scope, unknown phase and premature growth. Full driver resampling/solver memory remains unmeasured."
+}

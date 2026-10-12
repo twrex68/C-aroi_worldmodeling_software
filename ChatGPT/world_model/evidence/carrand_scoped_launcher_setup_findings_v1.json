@@ -1,0 +1,45 @@
+{
+  "schema": "carrand-scoped-launcher-setup-findings-v1",
+  "numerical_jobs_started": 0,
+  "native_faults": 0,
+  "findings": [
+    {
+      "issue": "CRLF-specific patch anchor failed on LF source after approval/policy had been saved; no runner or numerical worker created.",
+      "fix": {
+        "sha256": "17588d4a3d56f7b6132f898405b906a1929a0c8fa398ed2e72ee8ae2ecab53cb",
+        "bytes": 5115,
+        "path": "ChatGPT/model_update_review_20261009/tools/prepare_carrand_scoped_geometry_v2.ps1"
+      },
+      "preservation": "Existing approval/policy retained; v2 resumes setup with LF anchor.",
+      "source": {
+        "sha256": "8799274b1fcd3fca6d74446883b342aceaa795157b248f5a6e6a24a0fa503b0f",
+        "bytes": 5013,
+        "path": "ChatGPT/model_update_review_20261009/tools/prepare_carrand_scoped_geometry_v1.ps1"
+      }
+    },
+    {
+      "runner": {
+        "sha256": "c21ca5bc5501d9929cb1ae4af0b18142a5b810909dffcf2b6047fd77fbbce158",
+        "bytes": 5022,
+        "path": "ChatGPT/model_update_review_20261009/tools/carrand_bounded_job_v2.py"
+      },
+      "source": {
+        "sha256": "05dfea4c1c358a8d3e04d44ee3d7c6750c88c8248deda5c1ecae62a1842f65a8",
+        "bytes": 3291,
+        "path": "ChatGPT/model_update_review_20261009/tools/launch_carrand_scoped_worker_v1.py"
+      },
+      "launcher": {
+        "sha256": "922ed3ae041f86ae258d657e7428c9399902d710301473e3f4a284431e2c0c6f",
+        "bytes": 3291,
+        "path": "ChatGPT/model_update_review_20261009/tools/launch_carrand_scoped_worker_v2.py"
+      },
+      "fix": {
+        "sha256": "23413668c0c3ec80e4bb654adc13158f45bc82e91c19272349d6a3f9b50dfd33",
+        "bytes": 5103,
+        "path": "ChatGPT/model_update_review_20261009/tools/carrand_bounded_job_v3.py"
+      },
+      "issue": "Parent provenance snapshot refused JSON approval/config files passed in the extra-source list. No Windows job started; empty v1 work folder retained.",
+      "preservation": "Separate Python source and JSON config snapshots; exact identities retained. Fresh v2 report/profile."
+    }
+  ]
+}

@@ -196,3 +196,8 @@ Contract v75 / SI-165 through SI-169 binds all 2,383,909 movable source cells in
 ## 12 October continuation: full-group resource decision
 
 Contract v76 / SI-170 binds the exact 7,746,264-cell northern driver tile and proves that its mandatory inputs/geometry exceed the original 256 MiB cap. A scoped 4 GiB memory / 128 MiB-output pilot is proposed, not active. Keep the original policy until explicit author choice. No full solve was launched; v75 source and catalogue v25 remain intact.
+
+
+## 12 October continuation: approved geometry pilot and complete northern native source
+
+Contract v77 / SI-171 through SI-174 records author approval of 4 GiB / 128 MiB, a passing full native geometry pilot, and every native source cell saved and independently verified. All 42 ordinary background exports passed, including accepted fixed-island source classification. Catalogue v26 preserves 888 assets. Actual fine resampling needs 22,995,828 model cells; original-body allocation witnesses prove a 4.6873 GiB lower bound before runtime/buffers. The growth journal still has its internal 8 MiB blob limit. A concrete 8 GiB / 256 MiB policy is proposed, not active; author choice pending. No job is live or full terrain grown. Reuse the complete native source; finish D47 numeric preparation and global fits, checkpoint adaptation and the actual bounded growth/recovery proof after resource resolution.
