@@ -1,0 +1,158 @@
+{
+  "passed": true,
+  "inputs": {
+    "driver": {
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_mountain_lem_v47_saral.py",
+      "sha256": "01c3f9086405d0736dce0b20e9ac9739363483d8411862f3b5843e84c20d7bbf",
+      "bytes": 347002
+    },
+    "carried_1": {
+      "path": "ChatGPT/world_model/evidence/carrand_contact_carry_1_v1.work/CARRAND_CONTACT_CARRIED_SOURCE_v1.json",
+      "sha256": "391562f359a648cd35b660f8f15a76afd4c7df059980170525cae576948797bc",
+      "bytes": 4165
+    },
+    "carried_2": {
+      "path": "ChatGPT/world_model/evidence/carrand_contact_carry_2_v1.work/CARRAND_CONTACT_CARRIED_SOURCE_v1.json",
+      "sha256": "a4679ed7b84d6cd12bdb855d34f1cd6eaeeb1d70db1878d3d51194e1f924de21",
+      "bytes": 4136
+    }
+  },
+  "checks": {
+    "known_cells_equal_saved_cores": true,
+    "no_unknown_cell_treated_as_domain": true,
+    "all_three_target_mountains_in_initial_groups": true
+  },
+  "bbox": [
+    1232,
+    1756,
+    3558,
+    4421
+  ],
+  "known_cells": 384908,
+  "initial_domain_cells": 142883,
+  "initial_local_groups": 7,
+  "initial_local_tiles": 3,
+  "constants": {
+    "BUCKET_PX": 512,
+    "BUFFER_PX": 24,
+    "DOMAIN_CLS": [
+      4,
+      5,
+      6,
+      11
+    ],
+    "GROUP_PX": 4,
+    "SMALL_PX": 192
+  },
+  "targets": [
+    {
+      "lone": 100,
+      "initial_local_group": 1,
+      "initial_local_group_cells": 98730,
+      "initial_local_group_bbox": [
+        1232,
+        1706,
+        3558,
+        4202
+      ],
+      "minimum_distance_to_unknown_cells": 1.0,
+      "domain_cells_near_unknown": 3077,
+      "group_can_connect_to_unknown": true,
+      "full_held_buffer_inside_known": false,
+      "local_tile_bbox": [
+        1232,
+        1730,
+        3558,
+        4226
+      ],
+      "unknown_cells_inside_local_tile": 0,
+      "upland_fit_groups_seen": [
+        0,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        10052
+      ],
+      "whole_upland_fit_groups_proven": false,
+      "actual_pass_preparation_applied": false,
+      "driver_ready": false
+    },
+    {
+      "lone": 103,
+      "initial_local_group": 5,
+      "initial_local_group_cells": 19985,
+      "initial_local_group_bbox": [
+        1492,
+        1623,
+        4241,
+        4421
+      ],
+      "minimum_distance_to_unknown_cells": 1.0,
+      "domain_cells_near_unknown": 2305,
+      "group_can_connect_to_unknown": true,
+      "full_held_buffer_inside_known": false,
+      "local_tile_bbox": [
+        1232,
+        1647,
+        4028,
+        4421
+      ],
+      "unknown_cells_inside_local_tile": 48880,
+      "upland_fit_groups_seen": [
+        0,
+        87,
+        88,
+        89
+      ],
+      "whole_upland_fit_groups_proven": false,
+      "actual_pass_preparation_applied": false,
+      "driver_ready": false
+    },
+    {
+      "lone": 108,
+      "initial_local_group": 1,
+      "initial_local_group_cells": 98730,
+      "initial_local_group_bbox": [
+        1232,
+        1706,
+        3558,
+        4202
+      ],
+      "minimum_distance_to_unknown_cells": 1.0,
+      "domain_cells_near_unknown": 3077,
+      "group_can_connect_to_unknown": true,
+      "full_held_buffer_inside_known": false,
+      "local_tile_bbox": [
+        1232,
+        1730,
+        3558,
+        4226
+      ],
+      "unknown_cells_inside_local_tile": 0,
+      "upland_fit_groups_seen": [
+        0,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        10052
+      ],
+      "whole_upland_fit_groups_proven": false,
+      "actual_pass_preparation_applied": false,
+      "driver_ready": false
+    }
+  ],
+  "held_pass_cells_in_known_support": 0,
+  "scope": "Actual D47 initial domain and grouping operator on the union of known source cores, before pass preparation. Groups are local lower bounds. No unknown cell becomes a physical boundary or final outlet; no driver tile ran. Complete pass, growth, fit and receiving-network support must be closed before execution."
+}

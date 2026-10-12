@@ -1,0 +1,176 @@
+{
+  "passed": true,
+  "inputs": {
+    "partition": {
+      "path": "v3_new_world/modeling/intermediates/rf1/partition_20260924_v17d_lp/lp_partition.npz",
+      "sha256": "6c1a2c01bce5cd41e06374ed5f52843feb4af416e8b450ce0fa4fa474ad10ab1"
+    },
+    "mask": {
+      "path": "ChatGPT/world_model/evidence/carrand_individual_masks_v1.work/individual_lakes_candidate_v1.npz",
+      "sha256": "156a0f89ba589b1b1a0e4369ed6af425e9f0abfb7eb3a94e8a6e0c8cedad45cb"
+    },
+    "contract": {
+      "path": "ChatGPT/world_model/profiles/carrand_system_contract_v61.json",
+      "sha256": "99b937aada67f69759dffdda400142d77fb537bb50727d750f9111d7ce18fa02",
+      "bytes": 317451
+    }
+  },
+  "checks": {
+    "original_namespace_fully_inventoried": true,
+    "four_distinct_reserved_ids_outside_original_namespace": true,
+    "intermediate_basins_remain_distinct_from_flowing_C4": true
+  },
+  "native_shape": [
+    7572,
+    8192
+  ],
+  "legacy_max_id": 5,
+  "legacy_lakes": [
+    {
+      "legacy_lake_id": 1,
+      "cells": 1303264,
+      "bbox": [
+        1195,
+        3347,
+        3229,
+        4787
+      ],
+      "classes": {
+        "2": 1303264
+      }
+    },
+    {
+      "legacy_lake_id": 2,
+      "cells": 55428,
+      "bbox": [
+        2034,
+        2340,
+        6309,
+        6656
+      ],
+      "classes": {
+        "2": 55428
+      }
+    },
+    {
+      "legacy_lake_id": 3,
+      "cells": 52913,
+      "bbox": [
+        2284,
+        2563,
+        2183,
+        2533
+      ],
+      "classes": {
+        "2": 52913
+      }
+    },
+    {
+      "legacy_lake_id": 4,
+      "cells": 50848,
+      "bbox": [
+        4060,
+        4273,
+        4030,
+        4441
+      ],
+      "classes": {
+        "2": 50848
+      }
+    },
+    {
+      "legacy_lake_id": 5,
+      "cells": 8242,
+      "bbox": [
+        6678,
+        6802,
+        3154,
+        3264
+      ],
+      "classes": {
+        "2": 8242
+      }
+    }
+  ],
+  "named_lakes": [
+    {
+      "feature_code": 1,
+      "lake": "cearoi.lake.carrand",
+      "surface_m": 644.5996153878111,
+      "source_legacy_ids": [
+        {
+          "legacy_lake_id": 1,
+          "cells": 991658
+        }
+      ],
+      "reserved_production_lake_id": 6
+    },
+    {
+      "feature_code": 2,
+      "lake": "cearoi.lake.wuran",
+      "surface_m": 605.9407663302295,
+      "source_legacy_ids": [
+        {
+          "legacy_lake_id": 1,
+          "cells": 141028
+        }
+      ],
+      "reserved_production_lake_id": 7
+    },
+    {
+      "feature_code": 3,
+      "lake": "cearoi.lake.osul",
+      "surface_m": 550.0,
+      "source_legacy_ids": [
+        {
+          "legacy_lake_id": 1,
+          "cells": 110529
+        }
+      ],
+      "reserved_production_lake_id": 8
+    },
+    {
+      "feature_code": 4,
+      "lake": "cearoi.lake.saral",
+      "surface_m": 1044.1856313242267,
+      "source_legacy_ids": [
+        {
+          "legacy_lake_id": 3,
+          "cells": 52913
+        }
+      ],
+      "reserved_production_lake_id": 9
+    }
+  ],
+  "connecting_mask_codes": [
+    {
+      "feature_code": 5,
+      "legacy_lake_id": 1,
+      "cells": 60049
+    },
+    {
+      "feature_code": 6,
+      "legacy_lake_id": 0,
+      "cells": 10835
+    }
+  ],
+  "intermediate_basin_reservations": [
+    {
+      "basin_code": 11,
+      "reserved_production_lake_id": 10
+    },
+    {
+      "basin_code": 12,
+      "reserved_production_lake_id": 11
+    },
+    {
+      "basin_code": 13,
+      "reserved_production_lake_id": 12
+    },
+    {
+      "basin_code": 15,
+      "reserved_production_lake_id": 13
+    }
+  ],
+  "scope": "Whole original namespace and exact approved named-lake footprint crosswalk. New IDs are reserved above all legacy IDs; no production raster or consumer has yet been migrated. Connecting reaches retain graph identity, not a shared flat lake."
+}

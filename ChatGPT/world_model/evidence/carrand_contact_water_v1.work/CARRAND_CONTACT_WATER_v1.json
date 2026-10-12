@@ -1,0 +1,69 @@
+{
+  "passed": true,
+  "inputs": {
+    "source": {
+      "path": "ChatGPT/world_model/evidence/carrand_contact_source_cores_v3.work/CARRAND_CONTACT_PRE_CARRY_SOURCE_v3.json",
+      "sha256": "c6dfc5d3e5631b14ecf42ae52e463b63d8b51f5079f419ec3857c40c3d8685d5",
+      "bytes": 6444
+    },
+    "terrain": {
+      "path": "ChatGPT/world_model/profiles/carrand_saral_terrain_v16.json",
+      "sha256": "d47185ae0a26ed9263c8d38b52f657299e64e3dfd1e661f4dcea9d2f156f53b2",
+      "bytes": 9202
+    }
+  },
+  "checks": {
+    "contact_domain_1_wet_levels_and_beds_finite": true,
+    "contact_domain_1_wet_beds_below_water": true,
+    "contact_domain_2_wet_levels_and_beds_finite": true,
+    "contact_domain_2_wet_beds_below_water": true
+  },
+  "domains": [
+    {
+      "id": "contact_domain_1",
+      "bbox": [
+        1232,
+        1756,
+        3558,
+        4233
+      ],
+      "wet_cells": 209472,
+      "fine_island_cells": 0,
+      "bank_cells": 0,
+      "valley_grade_cells": 0,
+      "water_features": {
+        "2": 94224,
+        "3": 101256,
+        "5": 13992
+      },
+      "payload": {
+        "path": "ChatGPT/world_model/evidence/carrand_contact_water_v1.work/contact_domain_1_water_v1.npz",
+        "sha256": "69a2bbd59efdc59c955f02986123caa7ae4a88a0118862fe42d4e39d7a37e808",
+        "bytes": 1734445
+      }
+    },
+    {
+      "id": "contact_domain_2",
+      "bbox": [
+        1492,
+        1658,
+        4233,
+        4421
+      ],
+      "wet_cells": 9640,
+      "fine_island_cells": 0,
+      "bank_cells": 0,
+      "valley_grade_cells": 0,
+      "water_features": {
+        "3": 1770,
+        "5": 7870
+      },
+      "payload": {
+        "path": "ChatGPT/world_model/evidence/carrand_contact_water_v1.work/contact_domain_2_water_v1.npz",
+        "sha256": "fad08b639c13482be072c06c4cffa59e728486b8c6eb51bb64742a7b2a67e89d",
+        "bytes": 133258
+      }
+    }
+  ],
+  "scope": "Current approved composite reader at every native centre of the contact source cores. Bed, surface and feature identity remain separate; no source datum carry, production lake migration or hydraulics yet."
+}
