@@ -1,0 +1,81 @@
+{
+  "schema": "carrand-regional-parent-import-fatal-v1",
+  "written_utc": "2026-10-12T17:37:14.8782907Z",
+  "attempted_report": "ChatGPT/world_model/evidence/carrand_regional_numeric_verified_6_v1.json",
+  "worker_started": false,
+  "work_folder_created": false,
+  "reported_sequence_exit_code": 1,
+  "python_fatal_message": "Fatal Python error: _PyEval_EvalFrameDefault: Executing a cache.",
+  "trace_excerpt": [
+    "verify_carrand_regional_numeric_v1.py:7 <module>: from scipy import ndimage",
+    "scipy/ndimage/_interpolation.py:38 -> scipy.special import",
+    "scipy/special/_support_alternative_backends.py:928 <module> -> wrapper:124",
+    "scipy/_lib/_array_api.py:934 decorator -> scipy/_lib/_docscrape.py:589,148 __init__",
+    "scipy/_lib/_docscrape.py:390 _parse -> 386 _parse_summary -> 202 _read_to_next_section -> 83 read_to_next_empty_line -> 73 read_to_condition -> 64 eof"
+  ],
+  "trace_standing": "Selected frames transcribed from the terminal fatal traceback, not a complete crash dump.",
+  "windows_exception": "0xc0000409",
+  "fault_module": "ucrtbase.dll",
+  "fault_offset": "0xa527e",
+  "report_id": "710991f1-5f1a-4e3f-b64c-50dc4ae4b36a",
+  "events": [
+    {
+      "event_id": 1001,
+      "message": "Fault bucket 2161986750336242434, type 5\r\nEvent Name: BEX64\r\nResponse: Not available\r\nCab Id: 0\r\n\r\nProblem signature:\r\nP1: python.exe\r\nP2: 3.13.9150.1013\r\nP3: 68ee5a66\r\nP4: ucrtbase.dll\r\nP5: 10.0.26100.8875\r\nP6: 303b538a\r\nP7: 00000000000a527e\r\nP8: c0000409\r\nP9: 0000000000000007\r\nP10: \r\n\r\nAttached files:\r\n\\\\?\\C:\\ProgramData\\Microsoft\\Windows\\WER\\Temp\\WER.0243445b-0e0c-42a2-ad7e-7bc04f7f1095.tmp.dmp\r\n\\\\?\\C:\\ProgramData\\Microsoft\\Windows\\WER\\Temp\\WER.ef7843fb-34a5-464f-b61c-dc78693c146d.tmp.WERInternalMetadata.xml\r\n\\\\?\\C:\\ProgramData\\Microsoft\\Windows\\WER\\Temp\\WER.0996884a-b26a-4b66-89b8-8afc107a14e8.tmp.csv\r\n\\\\?\\C:\\ProgramData\\Microsoft\\Windows\\WER\\Temp\\WER.5d4fc4b9-6584-42f8-9c46-bf6fe3176cd7.tmp.txt\r\n\\\\?\\C:\\ProgramData\\Microsoft\\Windows\\WER\\Temp\\WER.df62a547-49b5-4028-a668-452b1f91278f.tmp.xml\r\n\r\nThese files may be available here:\r\n\\\\?\\C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\AppCrash_python.exe_d8b2cdbd2c39658fa685c2206a5b21642b702bea_7e3168a6_66804efe-b23e-4365-96e3-9d84e2161507\r\n\r\nAnalysis symbol: \r\nRechecking for solution: 0\r\nReport Id: 710991f1-5f1a-4e3f-b64c-50dc4ae4b36a\r\nReport Status: 268435456\r\nHashed bucket: 4eab62965fdaca631e00eb7ea6e49302\r\nCab Guid: 0",
+      "time_local": "2026-10-12T11:33:48.7854830-06:00"
+    },
+    {
+      "event_id": 1000,
+      "message": "Faulting application name: python.exe, version: 3.13.9150.1013, time stamp: 0x68ee5a66\r\nFaulting module name: ucrtbase.dll, version: 10.0.26100.8875, time stamp: 0x303b538a\r\nException code: 0xc0000409\r\nFault offset: 0x00000000000a527e\r\nFaulting process id: 0x8DF8\r\nFaulting application start time: 0x1DD5A6FD5AE5592\r\nFaulting application path: C:\\Users\\Zakalwe\\AppData\\Local\\Programs\\Python\\Python313\\python.exe\r\nFaulting module path: C:\\WINDOWS\\System32\\ucrtbase.dll\r\nReport Id: 710991f1-5f1a-4e3f-b64c-50dc4ae4b36a\r\nFaulting package full name: \r\nFaulting package-relative application ID: ",
+      "time_local": "2026-10-12T11:33:46.9203379-06:00"
+    }
+  ],
+  "verifier": {
+    "sha256": "d9da51cc82c6bbe7704b607892b19c794b1815d2651ddcd14ef1529fba876e3a",
+    "path": "ChatGPT/model_update_review_20261009/tools/verify_carrand_regional_numeric_v1.py",
+    "bytes": 9423
+  },
+  "configuration": {
+    "sha256": "0d62361ac87f934792521da555315ef5b5a18d9410d0892b71ea92363838772e",
+    "path": "ChatGPT/world_model/profiles/carrand_regional_numeric_verified_6_v1.json",
+    "bytes": 5705
+  },
+  "last_verified_batch": {
+    "sha256": "a44f9b178d122624ba13750581a4a94eb5fbc76342fc9342e9e8c98ba07dd924",
+    "path": "ChatGPT/world_model/evidence/carrand_regional_numeric_verified_5_v1.json",
+    "bytes": 16192
+  },
+  "preserved_unverified_batch": {
+    "sha256": "4815d06350cb6881882415c99b6ed5bd9e8d58c08798a6b4b21fe8f5c83ece5c",
+    "path": "ChatGPT/world_model/evidence/carrand_regional_numeric_6_v1.json",
+    "bytes": 15740
+  },
+  "built_batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "verified_batches": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "unstarted_verifiers": [
+    7,
+    8,
+    9,
+    10
+  ],
+  "active_carrand_processes": 0,
+  "root_cause_established": false,
+  "scope": "Serial sequence stopped at a fourth native/fatal runtime incident, before bounded worker creation. All ten numerical batches retained. No failed numerical worker was retried. A new bounded import diagnostic and explicit launcher mitigation are required before numerical continuation; installed runtime and job policy remain unchanged."
+}

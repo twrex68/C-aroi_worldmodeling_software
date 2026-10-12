@@ -1040,3 +1040,33 @@ All seven bounded jobs are terminal, passing and retain the one-CPU/256 MiB/120-
 Catalogue v20 confirms all 584 previous assets unchanged and four new arrays (one support and three numerical parts): 588 assets / 451,485,617 bytes, comprising 438 NPY/NPZ containers, 84 checkpoint blobs and 66 plates. Both original input hashes and immutable source/configuration snapshots remain intact. This is local integrity verification, not a verified independent backup.
 
 Contract v71 retains all prior rulings and evidence except the explicit one-field diagnostic correction above. Next complete original regional and island numerical passes, exact source-pass inheritance, final family blend, stamp-base rise and current datum/fixed-water carry. Actual D47 numerical preparation, 51-group fitting, terrain growth/carving, final joins and hydrology remain. No visual decision is pending; terrain adoption and solve_ready remain false, and the goal remains active.
+
+## SI-151: regional support packing correction
+
+The first support export refused a two-cell-aligned region bbox because it assumed eight-cell alignment for packed bits. No arrays were written. The failed v1 receipt, source and configuration remain retained. Export v2 pads the left/right bits before packing without moving any cell or altering the region. An independent full-width strip merge reconstructs the original maximum-membership winner and source eligibility, verifying all 1,903,615 cells and complete smoothing-support bits. Five support checks pass.
+
+## SI-152: complete regional numerical source fields
+
+All eight regions are retained in original source order, with groups 40001 through 40008. Ten numerical parts contain the complete region membership, original summit envelope, nearest-lone donor/family, prior lone-upland overlap, source shape/erodibility/start and group/mean/peak. The actual C29 target equations and original convex overlap blend run with whole reference component peaks and globally normalized noise. Constant initiation area is 12 km2, diffusion multiplier 1, upland type 2; ceiling aliases peak. Later island fields preserve regional precedence.
+
+Independent verification recomputes original whole-component peaks, maximum-winning regional parameters, complete envelope contexts on differently sized tiles, original full-class nearest-lone EDT for every donor including ties, native-coordinate noise and separately written equations. All 160 checks pass. The largest source-shape difference is 7.450580596923828e-9 in part 7, below the original 1e-6 tolerance; all other measured fields match exactly. Prior contact witnesses remain exact. Producer tie contexts enclose each query and all equally nearest sites; the independent full-radius EDT verifies the original tie choice rather than accepting an arbitrary tree winner.
+
+## SI-153: complete regional mountain-prominence rule
+
+The actual original C29 loop evaluates every complete lone component against its full three-cell regional ring and the blended regional peak targets. All 252 mountain targets remain retained. Eighty-one touch regions; only component 148 needs a raise: its 30 cells receive 1,753.6484375 m instead of 314.1735534667969 m. The regional ring p90 is 1,653.6484375 m; the source's existing 100 m prominence floor exceeds this component's 1.677459716796875 m reference relief. This is the standing R100-5 source rule, not a new terrain decision or final summit height after base rise/growth.
+
+Fourteen independent checks reconstruct bounds from actual component membership, the ring with a seven-cell maximum filter, the edge with explicit four-neighbour comparisons and the original reference-height formula. Every saved target and diagnostic matches exactly. Noncontact ring diagnostics are deliberately NaN; all target heights are finite. Final island peak overrides, base rise and datum carry still remain.
+
+## SI-154: fourth runtime incident and explicit recovery
+
+The sixth independent verifier aborted in its parent during SciPy import before bounded run()/worker creation. Python reported _PyEval_EvalFrameDefault: Executing a cache; Windows recorded ucrtbase.dll exception 0xc0000409, report 710991f1-5f1a-4e3f-b64c-50dc4ae4b36a. Exact Windows events and trace excerpts, original profile and already completed source batch are preserved. There was no job receipt/work folder for the aborted parent, and the serial sequence stopped. This is the fourth native/fatal incident, not a fourth access violation. Cause remains unresolved.
+
+A fresh bounded diagnostic passed seven checks, including the fault-site documentation parser, existing JIT/physical-profile checks and cache isolation. The new v3 launcher imports numerical libraries only inside the owned bounded worker. Each worker reads source through a new empty pycache prefix with bytecode writes disabled; existing caches and installed runtime are untouched. Frozen source manifests and early worker logs remain. The unchanged numerical verifier completed parts 6-10 under explicit v2 profiles; both mountain jobs also used v3. This is an execution mitigation with observed successful runs, not proof of cache corruption, a hardware diagnosis or a runtime repair.
+
+## SI-155: regional preservation and continuation
+
+The first summary recorder stopped before writing any contract or documentation because it incorrectly assumed every field difference was zero. The retained v1 script records that assumption; v2 retains the actual part-7 source-shape error and the verifier's already-established tolerance. No numerical array, verifier or tolerance changed. Early commentary claiming zero differences was premature and is corrected by this record.
+
+All 25 successful serial bounded jobs are terminal under the unchanged one-CPU/256 MiB/120-second/8 MiB/one-attempt policy. The ordinary failed packing attempt and parent runtime abort remain recorded separately. All 179 independent terrain checks and seven runtime checks pass. Catalogue v21 verifies all 588 prior assets unchanged and 13 new arrays: 601 assets / 500,897,843 bytes, comprising 451 NPY/NPZ containers, 84 checkpoint blobs and 66 plates. Original input hashes and immutable source/config snapshots remain preserved; independent backup remains unverified.
+
+Contract v72 keeps every prior terrain ruling and evidence field intact. Next finish original island numerical passes, source-pass inheritance, final family blend, stamp-base rise and current datum/four fixed-water controls. Actual D47 preparation, 51 whole fitting groups, growth/carving, final joins and hydrology remain. No visual decision is pending; terrain adoption and solve_ready remain false. The goal remains active.

@@ -1,0 +1,34 @@
+{
+  "passed": true,
+  "checks": {
+    "jit_integer_kernel": true,
+    "actual_profile_matches_independent_formula": true,
+    "held_domain_exact": true,
+    "finite_only_lowering": true
+  },
+  "inputs": {
+    "previous_probe": {
+      "sha256": "9e4eaccebe168d51c82b10b0b5b4262be501a5db086ee0f52d50b5ecf7915f16",
+      "path": "ChatGPT/world_model/evidence/carrand_runtime_probe_v3.json",
+      "bytes": 8618
+    },
+    "candidate": {
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_glacial_v14_carrand.py",
+      "bytes": 61475,
+      "sha256": "4e5f58c0bc2e0fc58fed2409fa57f12bb22acd01b805b474cd1d9744b92adc9c"
+    },
+    "incident": {
+      "sha256": "720b93a8662a8463dc75a227a3480b52a75ebd1ffec07fec07b0b90bcf6d902c",
+      "path": "ChatGPT/world_model/evidence/carrand_regional_runtime_fault_v1.json",
+      "bytes": 4929
+    }
+  },
+  "runtime": {
+    "python": "3.13.9 (tags/v3.13.9:8183fa5, Oct 14 2025, 14:09:13) [MSC v.1944 64 bit (AMD64)]",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "numba": "0.67.0",
+    "llvmlite": "0.49.0"
+  },
+  "scope": "One pinned-runtime import/JIT probe and actual glacial profile on 357 diagnostic cells. No model array changed, failed generation retried, runtime repaired, root cause established or full-stage terrain proven."
+}
