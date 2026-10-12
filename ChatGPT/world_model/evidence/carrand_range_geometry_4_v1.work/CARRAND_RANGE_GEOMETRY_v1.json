@@ -1,0 +1,75 @@
+{
+  "passed": true,
+  "inputs": {
+    "registry": {
+      "path": "ChatGPT/world_model/evidence/carrand_range_sources_v1.work/CARRAND_RANGE_SOURCES_v1.json",
+      "bytes": 8333,
+      "sha256": "fa6cdcad05c8767d5b2eac0878bd07dcfc08f34702269fc25f5a6c89ba811b65"
+    },
+    "holes": {
+      "path": "ChatGPT/world_model/evidence/carrand_global_holes_v1.work/CARRAND_GLOBAL_HOLES_v1.json",
+      "sha256": "16729b2aacbbd5586e183f54cd59e5f78ad8f98839b99becec0817c5ad7a149a",
+      "bytes": 68709
+    },
+    "partition": {
+      "path": "v3_new_world/modeling/intermediates/rf1/partition_20260924_v17d_lp/lp_partition.npz",
+      "sha256": "6c1a2c01bce5cd41e06374ed5f52843feb4af416e8b450ce0fa4fa474ad10ab1"
+    },
+    "ranges": {
+      "path": "v3_new_world/modeling/intermediates/rf1/ranges_20260918_v3/lp_ranges.npz",
+      "sha256": "b0f9699de29fa4acbe51992a20bccb1acf743b8f7fb07ea2271bac5846a670eb"
+    },
+    "source": {
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_uplift_field_v29_carrand.py",
+      "sha256": "bd226f0a9fd4dff25e53ec676fa2e1caa8e15908706289a214522554891ab643",
+      "bytes": 143434
+    },
+    "z13": {
+      "path": "v3_new_world/modeling/intermediates/rf1/heights_v13_20260920_v3/lp_elev_v13.npy",
+      "sha256": "2512530a1a79fdf2279a1b5596e87fd8fee70cd4f809971f91ab7ad0af73db92"
+    }
+  },
+  "checks": {
+    "range_4_complete_membership": true,
+    "range_4_complete_closed_height_reductions": true,
+    "range_4_omitted_distance_strictly_farther": true,
+    "range_4_finite_positive_raw_u": true,
+    "range_4_normalized_geometry": true
+  },
+  "ranges": [
+    {
+      "range_id": 4,
+      "cells": 271729,
+      "source_bbox": [
+        2825,
+        3811,
+        3852,
+        4742
+      ],
+      "edt_bbox": [
+        2793,
+        3843,
+        3820,
+        4774
+      ],
+      "closed_height_bbox": [
+        2785,
+        3851,
+        3812,
+        4782
+      ],
+      "maximum_edge_distance_pixels": 122.3315167894194,
+      "minimum_omitted_distance_clearance_pixels": 32.0,
+      "raw_u_min_max": [
+        0.017513597384095192,
+        0.9999985694885254
+      ],
+      "payload": {
+        "path": "ChatGPT/world_model/evidence/carrand_range_geometry_4_v1.work/RANGE_04_RAW_GEOMETRY_v1.npz",
+        "sha256": "c1ed63074806d6b9c848199227e480ddc1a22dd63d2710c2e1f65bab388740f3",
+        "bytes": 1762682
+      }
+    }
+  ],
+  "scope": "Original unmodified C29 complete-range geometry and raw uplift. Global native projection, all enclosed-hole membership, complete p/q normalization and finite morphology support are preserved. This precedes fabric, protection, hole smoothing, base carry, growth and final fitting."
+}
