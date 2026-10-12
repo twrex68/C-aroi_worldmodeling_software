@@ -1,0 +1,103 @@
+{
+  "passed": true,
+  "inputs": {
+    "support": {
+      "path": "ChatGPT/world_model/evidence/carrand_contact_support_v1.work/CARRAND_CONTACT_SUPPORT_v1.json",
+      "sha256": "4f357b9f15007424a1c66716da562d9a7e9b66e5f2bbdf4fb1a69c5b3ef83a40",
+      "bytes": 1444763
+    },
+    "fields": {
+      "path": "ChatGPT/world_model/evidence/carrand_contact_island_pass_fields_v1.work/CARRAND_CONTACT_BEFORE_BLEND_FIELDS_v1.json",
+      "sha256": "4cff536e865551ed8c1d18e7c1edb90aed652945e98bcba31795b8d2b72b0864",
+      "bytes": 9015
+    },
+    "provinces": {
+      "path": "ChatGPT/world_model/evidence/carrand_provinces_v2.work/CARRAND_PROVINCES_v2.json",
+      "sha256": "26c77cd713b9a1c560ef9d85245973923d7dba6a5db47707db4f6ce9b549ddfe"
+    },
+    "partition": {
+      "path": "v3_new_world/modeling/intermediates/rf1/partition_20260924_v17d_lp/lp_partition.npz",
+      "sha256": "6c1a2c01bce5cd41e06374ed5f52843feb4af416e8b450ce0fa4fa474ad10ab1"
+    },
+    "aux": {
+      "path": "v3_new_world/modeling/intermediates/rf1/heights_v13_20260920_v3/lp_elev_v13_aux.npz",
+      "sha256": "90ea8a435b6fbd74ab323a45cac615743f0bf7fd8666ded3286aa6a0abb4d15c"
+    },
+    "reference": {
+      "path": "v3_new_world/modeling/intermediates/rf1/partition_20260924_v17d_lp/lp_elev_feathered.npy",
+      "sha256": "3d55d4631f68a0e23b978ec4d480bcf9932f5513f23bac02e96d30570070b9c3"
+    },
+    "source": {
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_uplift_field_v29_carrand.py",
+      "bytes": 143434,
+      "sha256": "bd226f0a9fd4dff25e53ec676fa2e1caa8e15908706289a214522554891ab643"
+    }
+  },
+  "checks": {
+    "contact_domain_1_saved_overlap_exact": true,
+    "contact_domain_1_eligibility_upper_bound_covers_all_known_sources": true,
+    "contact_domain_1_classification_certified": true,
+    "contact_domain_1_all_required_donors_certified": true,
+    "contact_domain_2_saved_overlap_exact": true,
+    "contact_domain_2_eligibility_upper_bound_covers_all_known_sources": true,
+    "contact_domain_2_classification_certified": true,
+    "contact_domain_2_all_required_donors_certified": true
+  },
+  "domains": [
+    {
+      "id": "contact_domain_1",
+      "bbox": [
+        1145,
+        1843,
+        3471,
+        4320
+      ],
+      "input_bbox": [
+        1209,
+        1779,
+        3535,
+        4256
+      ],
+      "extra_halo_native_cells": 64,
+      "known_cells": 424538,
+      "possible_unknown_donors": 118977,
+      "raw_excluded_unknown_cells": 49087,
+      "needed_cells": 51820,
+      "uncertified_cells": 0,
+      "minimum_donor_margin_km": 4.73818689293325,
+      "payload": {
+        "path": "ChatGPT/world_model/evidence/carrand_contact_base_support_v1.work/contact_domain_1_base_support_v1.npz",
+        "sha256": "079f2a00540987ad0f969f1572b4a958808b4e4e993d80357d3874a4999de3fd",
+        "bytes": 1491024
+      }
+    },
+    {
+      "id": "contact_domain_2",
+      "bbox": [
+        1405,
+        1745,
+        4146,
+        4508
+      ],
+      "input_bbox": [
+        1469,
+        1681,
+        4210,
+        4444
+      ],
+      "extra_halo_native_cells": 64,
+      "known_cells": 77256,
+      "possible_unknown_donors": 30205,
+      "raw_excluded_unknown_cells": 15619,
+      "needed_cells": 8507,
+      "uncertified_cells": 0,
+      "minimum_donor_margin_km": 101.38944328027283,
+      "payload": {
+        "path": "ChatGPT/world_model/evidence/carrand_contact_base_support_v1.work/contact_domain_2_base_support_v1.npz",
+        "sha256": "774fdf0136ad8c7dfa47a976f3b62d7abab45f73033a41c5bc70bbb049b5d882",
+        "bytes": 324497
+      }
+    }
+  ],
+  "scope": "Expanded raw class/lake/protection eligibility and exact saved source donors. Unknown possible donors are excluded only by strict physical-distance certification; no missing height or upland field is invented."
+}

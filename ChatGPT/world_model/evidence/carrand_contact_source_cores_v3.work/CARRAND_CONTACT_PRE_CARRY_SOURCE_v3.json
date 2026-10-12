@@ -1,0 +1,175 @@
+{
+  "passed": true,
+  "inputs": {
+    "source": {
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_uplift_field_v29_carrand.py",
+      "sha256": "bd226f0a9fd4dff25e53ec676fa2e1caa8e15908706289a214522554891ab643",
+      "bytes": 143434
+    },
+    "support": {
+      "path": "ChatGPT/world_model/evidence/carrand_contact_support_v1.work/CARRAND_CONTACT_SUPPORT_v1.json",
+      "sha256": "4f357b9f15007424a1c66716da562d9a7e9b66e5f2bbdf4fb1a69c5b3ef83a40",
+      "bytes": 1444763
+    },
+    "provinces": {
+      "path": "ChatGPT/world_model/evidence/carrand_provinces_v2.work/CARRAND_PROVINCES_v2.json",
+      "sha256": "26c77cd713b9a1c560ef9d85245973923d7dba6a5db47707db4f6ce9b549ddfe"
+    },
+    "fields": {
+      "path": "ChatGPT/world_model/evidence/carrand_contact_island_pass_fields_v1.work/CARRAND_CONTACT_BEFORE_BLEND_FIELDS_v1.json",
+      "sha256": "4cff536e865551ed8c1d18e7c1edb90aed652945e98bcba31795b8d2b72b0864",
+      "bytes": 9015
+    },
+    "regions": {
+      "path": "ChatGPT/world_model/evidence/carrand_regions_verified_v1.work/CARRAND_REGIONAL_SUPPORT_v1.json",
+      "sha256": "5fd5712803e589cc62d6c941c0d8e01de0fddeaa7ce8db3bdbb26ba58cb3ab36",
+      "bytes": 13957
+    },
+    "base_support": {
+      "path": "ChatGPT/world_model/evidence/carrand_contact_base_support_v1.work/CARRAND_CONTACT_BASE_SUPPORT_v1.json",
+      "sha256": "7ec8fb8c11296372a5c1b6a4ebbf8c8713f72b90ae4b48a250e8f1394b4f6469",
+      "bytes": 3821
+    },
+    "start_ceiling_diagnosis": {
+      "path": "ChatGPT/world_model/evidence/carrand_contact_start_ceiling_diagnosis_v1.work/CARRAND_CONTACT_START_CEILING_DIAGNOSIS_v1.json",
+      "sha256": "eba1357fa1b828ca21ed9bb868d059db0b2cff384c111d5261482fc623b5efaa",
+      "bytes": 8383
+    }
+  },
+  "checks": {
+    "contact_domain_1_family_blend_support": true,
+    "contact_domain_1_stamp_near_classification_support": true,
+    "contact_domain_1_stamp_smoothing_support": true,
+    "contact_domain_1_every_needed_nearest_upland_certified": true,
+    "contact_domain_1_finite_source_start": true,
+    "contact_domain_1_nonpass_source_peak_order": true,
+    "contact_domain_1_original_protected_heights": true,
+    "contact_domain_2_family_blend_support": true,
+    "contact_domain_2_stamp_near_classification_support": true,
+    "contact_domain_2_stamp_smoothing_support": true,
+    "contact_domain_2_every_needed_nearest_upland_certified": true,
+    "contact_domain_2_finite_source_start": true,
+    "contact_domain_2_nonpass_source_peak_order": true,
+    "contact_domain_2_original_protected_heights": true
+  },
+  "domains": [
+    {
+      "id": "contact_domain_1",
+      "bbox": [
+        1232,
+        1756,
+        3558,
+        4233
+      ],
+      "input_bbox": [
+        1209,
+        1779,
+        3535,
+        4256
+      ],
+      "guard_native_cells": 23,
+      "source_checks": [
+        {
+          "check": "family_blend_support",
+          "passed": true,
+          "required_halo": 23,
+          "available_halo": 23
+        },
+        {
+          "check": "stamp_near_classification_support",
+          "passed": true
+        },
+        {
+          "check": "stamp_smoothing_support",
+          "passed": true,
+          "required_halo": 10
+        },
+        {
+          "check": "every_needed_nearest_upland_certified",
+          "passed": true,
+          "needed_cells": 51820,
+          "min_distance_margin_km": 4.73818689293325
+        }
+      ],
+      "blend_cells": 7089,
+      "stamp_cells": 28405,
+      "stamp_near_upland_cells": 8241,
+      "risen_stamp_cells": 8241,
+      "max_stamp_rise_m": 2212.4226629982095,
+      "planetary_cap_bind_cells": 0,
+      "source_pass_start_above_copied_ceiling_cells": 38,
+      "source_pass_start_max_excess_m": 603.8208618164062,
+      "source_pass_ceiling_requires_driver_preparation": true,
+      "completed_target_lones": [
+        100,
+        108
+      ],
+      "payload": {
+        "path": "ChatGPT/world_model/evidence/carrand_contact_source_cores_v3.work/contact_domain_1_pre_carry_source_v3.npz",
+        "sha256": "953e6d0215b5dc41f6e22088a6150702637b714021bc88e06cd69c0cb5b7d733",
+        "bytes": 2822198
+      }
+    },
+    {
+      "id": "contact_domain_2",
+      "bbox": [
+        1492,
+        1658,
+        4233,
+        4421
+      ],
+      "input_bbox": [
+        1469,
+        1681,
+        4210,
+        4444
+      ],
+      "guard_native_cells": 23,
+      "source_checks": [
+        {
+          "check": "family_blend_support",
+          "passed": true,
+          "required_halo": 23,
+          "available_halo": 23
+        },
+        {
+          "check": "stamp_near_classification_support",
+          "passed": true
+        },
+        {
+          "check": "stamp_smoothing_support",
+          "passed": true,
+          "required_halo": 10
+        },
+        {
+          "check": "every_needed_nearest_upland_certified",
+          "passed": true,
+          "needed_cells": 8507,
+          "min_distance_margin_km": 101.38944328027283
+        }
+      ],
+      "blend_cells": 34,
+      "stamp_cells": 5621,
+      "stamp_near_upland_cells": 1327,
+      "risen_stamp_cells": 1327,
+      "max_stamp_rise_m": 1523.3697184535013,
+      "planetary_cap_bind_cells": 0,
+      "source_pass_start_above_copied_ceiling_cells": 0,
+      "source_pass_start_max_excess_m": 0.0,
+      "source_pass_ceiling_requires_driver_preparation": false,
+      "completed_target_lones": [
+        103
+      ],
+      "payload": {
+        "path": "ChatGPT/world_model/evidence/carrand_contact_source_cores_v3.work/contact_domain_2_pre_carry_source_v3.npz",
+        "sha256": "20795674d9f4b5f5fd97dfc614c2497f67643357572974af197d90b370e4d894",
+        "bytes": 441539
+      }
+    }
+  ],
+  "source_equations_through_stamp_base_rise_complete_for_cores": true,
+  "current_datum_carry_complete": false,
+  "driver_ready": false,
+  "source_start_order_note": "Released passes copy neighbouring upland ceilings while retaining local reference starts. D47 reconciles finite transient-upland ceilings after pre-raise; the final pass profile still needs the full driver/fits. No source heights or targets changed to satisfy the former overbroad gate.",
+  "scope": "Certified interiors through original family blending and R135 stamp-base rise. All three target mountains remain whole. Original lake identities and old source datums remain; separate lake carry, complete driver groups and current summit clearance are not yet proven."
+}

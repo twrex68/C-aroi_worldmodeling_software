@@ -1,0 +1,167 @@
+{
+  "passed": true,
+  "inputs": {
+    "source": {
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_uplift_field_v29_carrand.py",
+      "sha256": "bd226f0a9fd4dff25e53ec676fa2e1caa8e15908706289a214522554891ab643",
+      "bytes": 143434
+    },
+    "support": {
+      "path": "ChatGPT/world_model/evidence/carrand_contact_support_v1.work/CARRAND_CONTACT_SUPPORT_v1.json",
+      "sha256": "4f357b9f15007424a1c66716da562d9a7e9b66e5f2bbdf4fb1a69c5b3ef83a40",
+      "bytes": 1444763
+    },
+    "provinces": {
+      "path": "ChatGPT/world_model/evidence/carrand_provinces_v2.work/CARRAND_PROVINCES_v2.json",
+      "sha256": "26c77cd713b9a1c560ef9d85245973923d7dba6a5db47707db4f6ce9b549ddfe"
+    },
+    "fields": {
+      "path": "ChatGPT/world_model/evidence/carrand_contact_island_pass_fields_v1.work/CARRAND_CONTACT_BEFORE_BLEND_FIELDS_v1.json",
+      "sha256": "4cff536e865551ed8c1d18e7c1edb90aed652945e98bcba31795b8d2b72b0864",
+      "bytes": 9015
+    },
+    "regions": {
+      "path": "ChatGPT/world_model/evidence/carrand_regions_verified_v1.work/CARRAND_REGIONAL_SUPPORT_v1.json",
+      "sha256": "5fd5712803e589cc62d6c941c0d8e01de0fddeaa7ce8db3bdbb26ba58cb3ab36",
+      "bytes": 13957
+    }
+  },
+  "domains": [
+    {
+      "id": "contact_domain_1",
+      "needed_cells": 51820,
+      "uncertified_cells": 34,
+      "affected_lones": [
+        {
+          "component": 73,
+          "target_cells": 19
+        },
+        {
+          "component": 74,
+          "target_cells": 25
+        }
+      ],
+      "uncertified_bbox": [
+        1222,
+        1242,
+        3563,
+        4243
+      ],
+      "examples": [
+        {
+          "y": 1222,
+          "x": 3563,
+          "nearest_y": 1236,
+          "nearest_x": 3563,
+          "known_distance_km": 31.44642912791575,
+          "omitted_lower_bound_km": 31.44642912791575
+        },
+        {
+          "y": 1222,
+          "x": 3564,
+          "nearest_y": 1236,
+          "nearest_x": 3563,
+          "known_distance_km": 31.500389273348397,
+          "omitted_lower_bound_km": 31.44642912791575
+        },
+        {
+          "y": 1222,
+          "x": 3565,
+          "nearest_y": 1236,
+          "nearest_x": 3563,
+          "known_distance_km": 31.661717938211233,
+          "omitted_lower_bound_km": 31.44642912791575
+        },
+        {
+          "y": 1222,
+          "x": 3566,
+          "nearest_y": 1236,
+          "nearest_x": 3563,
+          "known_distance_km": 31.928787640249052,
+          "omitted_lower_bound_km": 31.44642912791575
+        },
+        {
+          "y": 1222,
+          "x": 3567,
+          "nearest_y": 1236,
+          "nearest_x": 3563,
+          "known_distance_km": 32.29897547143413,
+          "omitted_lower_bound_km": 31.44642912791575
+        },
+        {
+          "y": 1222,
+          "x": 3568,
+          "nearest_y": 1236,
+          "nearest_x": 3563,
+          "known_distance_km": 32.76878685248198,
+          "omitted_lower_bound_km": 31.44642912791575
+        },
+        {
+          "y": 1222,
+          "x": 3569,
+          "nearest_y": 1236,
+          "nearest_x": 3573,
+          "known_distance_km": 32.29897547143413,
+          "omitted_lower_bound_km": 31.44642912791575
+        },
+        {
+          "y": 1222,
+          "x": 3570,
+          "nearest_y": 1236,
+          "nearest_x": 3573,
+          "known_distance_km": 31.928787640249052,
+          "omitted_lower_bound_km": 31.44642912791575
+        },
+        {
+          "y": 1222,
+          "x": 3571,
+          "nearest_y": 1234,
+          "nearest_x": 3580,
+          "known_distance_km": 31.648834415901618,
+          "omitted_lower_bound_km": 31.44642912791575
+        },
+        {
+          "y": 1222,
+          "x": 4230,
+          "nearest_y": 1227,
+          "nearest_x": 4214,
+          "known_distance_km": 31.55419102979998,
+          "omitted_lower_bound_km": 31.44642912791575
+        },
+        {
+          "y": 1222,
+          "x": 4231,
+          "nearest_y": 1227,
+          "nearest_x": 4214,
+          "known_distance_km": 33.28295981782743,
+          "omitted_lower_bound_km": 31.44642912791575
+        },
+        {
+          "y": 1232,
+          "x": 4237,
+          "nearest_y": 1242,
+          "nearest_x": 4221,
+          "known_distance_km": 37.068371005902286,
+          "omitted_lower_bound_km": 35.01684781129153
+        }
+      ],
+      "union_context_sufficient": false
+    },
+    {
+      "id": "contact_domain_2",
+      "needed_cells": 8507,
+      "uncertified_cells": 0,
+      "affected_lones": [],
+      "uncertified_bbox": null,
+      "examples": [],
+      "union_context_sufficient": true
+    }
+  ],
+  "union_bbox": [
+    1209,
+    1779,
+    3535,
+    4444
+  ],
+  "scope": "Diagnostic of required base-rise support using both saved domains; does not waive any failed context cell, crop output further or certify terrain."
+}

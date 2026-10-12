@@ -118,3 +118,8 @@ Contract v59 binds exact component membership, complete source domains, whole-na
 ## Actual contact source prefix
 
 Contract v60 binds fresh source fields through the original stamp/fabric/start/fjord/lone equations. Native noise moments and family warps replay old windows exactly; no cropped normalization is used. Fifty-one independent checks validate the retained prefix, including exact overlap and full-component mountain equations. Do not feed these before-island fields to Stage D: island/pass rules, final blending/base rise, lake-ID migration and current datum carry remain. Catalogue v8 is the next retention baseline (462 assets, all 449 previous assets unchanged). All eight jobs passed at the existing serial limits.
+
+
+## Contact source finishing and retained stage dependencies
+
+Contract v61 binds original complete-island/pass assignments and certified source interiors through final family blending and R135 stamp-base rise. Thirty-seven independent checks reproduce actual source operators and retain all three complete target mountains. Expanded raw eligibility certifies every base-rise donor without changing the output footprint. Thirty-eight released-pass starts exceed copied source ceilings; the actual isolated D47 guard reconciles them, while the full driver/pass-shape proof remains required. Current lake-ID/datum carry and complete driver groups are next. Ten jobs ran serially (seven passes; two source-finishing refusals and one verifier memory refusal retained); no native fault or policy change. Catalogue v9 is the retention baseline: 470 assets, all 462 prior assets unchanged. These cores are not driver-ready terrain.
