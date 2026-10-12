@@ -1,0 +1,90 @@
+{
+  "passed": true,
+  "inputs": {
+    "calibration": {
+      "path": "ChatGPT/world_model/evidence/saral_bank_plain_fit_v2.work/CARRAND_BANK_AWARE_PLAIN_CALIBRATION_v2.json",
+      "sha256": "f17be13d9f1d6f1401b433944acc9ed02da4c2536bd8aadcc361a96e3a25e321",
+      "bytes": 6145
+    },
+    "raise_mask": {
+      "path": "Review/overlays and ai output/S13_compositions/r138_raise_mask_native.npy",
+      "sha256": "fd1f21f6af88eb24bd720e439d829762db15daf998058f4066a3a5446392c9b3"
+    },
+    "runtime_probe": {
+      "bytes": 12641,
+      "path": "ChatGPT/world_model/evidence/carrand_runtime_probe_v4.json",
+      "sha256": "e5c34e70f0065a2d90fa878015229dcb69916fdea74ba66a6089e23af1260204"
+    },
+    "regional_support": {
+      "path": "ChatGPT/world_model/evidence/carrand_fresh_carry_v1.work/CARRAND_FRESH_REGIONAL_SUPPORT_v1.npz",
+      "sha256": "dd0f9703da9b7178b27cc4f4a37b0c63437b1e30cc9b8f03d590c0352e6f5d52",
+      "bytes": 353238
+    },
+    "provenance_dependencies": {
+      "bytes": 10580,
+      "path": "ChatGPT/world_model/profiles/carrand_source_assembly_dependencies_v2.json",
+      "sha256": "eb9637729813a3042be873edd98649c93b8fc733531ea198ca59fa83fa80ce64"
+    }
+  },
+  "checks": {
+    "regional_geometry_matches_calibration": true,
+    "raw_mask_embedding_shape": true,
+    "calibrated_indices_inside_crop": true,
+    "coarse_and_reference_shapes_match": true
+  },
+  "native_origin_yx": [
+    1120,
+    2100
+  ],
+  "native_shape": [
+    2304,
+    2760
+  ],
+  "coarse_shape": [
+    288,
+    345
+  ],
+  "original_raise_mask_shape": [
+    2274,
+    2797
+  ],
+  "raised_cells": 3417154,
+  "raised_local_bbox": [
+    30,
+    2304,
+    0,
+    2760
+  ],
+  "raised_native_bbox": [
+    1150,
+    3424,
+    2100,
+    4860
+  ],
+  "raised_clearance_to_regional_edges_cells": [
+    30,
+    0,
+    0,
+    0
+  ],
+  "transition_radius_cells": 32,
+  "truncated_transition_directions": [
+    "north",
+    "south",
+    "west",
+    "east"
+  ],
+  "raised_cells_in_omitted_original_mask_columns": {
+    "left": 856,
+    "right": 6575
+  },
+  "calibration_cells": 362021,
+  "genuine_plain_controls": 283501,
+  "calibrated_native_bbox": [
+    1188,
+    3369,
+    2169,
+    4821
+  ],
+  "scope": "Read-only extent audit. A support-edge finding is not permission to expand geography or silently claim complete current datum carry."
+}

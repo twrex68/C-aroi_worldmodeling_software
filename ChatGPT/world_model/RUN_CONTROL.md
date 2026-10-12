@@ -187,3 +187,7 @@ Contract v73 / SI-156 through SI-159 records 45 legacy and 65 built plateau isla
 ## 12 October continuation: assembled source through base rise
 
 Contract v74 / SI-160 through SI-164 binds the reusable native source readers, complete background family raster, all 47 exact source-pass connections and seven finished source cores. Six jobs pass; 266 independent checks are exact. One ordinary JSON-reporting failure and a pre-worker name-collision refusal are preserved, with the old verifier restored byte-for-byte. Catalogue v23 retains all 607 prior assets and 11 new arrays (618 total). Continue current individual datum/four fixed-water carry and complete driver/fitting support, then actual D47 preparation, 51 whole groups and growth/carving. The complete pass set has 856 starts above copied ceilings before the later D47 guard. No numerical job is live; no decision is pending.
+
+## 12 October continuation: complete northern movable source
+
+Contract v75 / SI-165 through SI-169 binds all 2,383,909 movable source cells in 96 tiles, four fixed-water source cells and the restored full registered raise transition. Twenty-eight jobs pass; two ordinary failures are retained. Reuse source readers v2 with saved exact pass starts to avoid the 120 MiB noise-lattice allocation. Catalogue v25 preserves all 618 prior assets plus 101 new arrays. Full driver background/boundary fields, whole fits, growth/carving and hydrology remain; no visual decision is pending and no job is live.

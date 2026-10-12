@@ -1120,3 +1120,35 @@ A drafted independent verifier inadvertently reused the old verify_carrand_sourc
 Six successful serial bounded jobs and one retained ordinary reporting failure ran under the unchanged one-CPU / 256 MiB / 120-second / 8 MiB / one-attempt policy; the name collision was refused before job creation. No new native/fatal incident occurred. All 266 independent checks pass with zero measured field differences. Catalogue v23 verifies all 607 previous assets unchanged plus 11 new arrays: 618 assets / 518,193,235 bytes, comprising 468 NPY/NPZ containers, 84 checkpoint blobs and 66 plates. Both original inputs and source/configuration snapshots remain intact. Integrity verification is not an independent backup.
 
 Contract v74 preserves all prior geography and evidence. Next carry the current separate lakes/flowing waters and four northern physical fixed-water cells through this assembled source, serialize complete needed driver/fitting support, and run actual D47 preparation, 51 whole fitting groups, growth/carving and later-stage joins. Catchments, forcing, system water ledgers, hydraulics and transfer proof on another plate remain downstream. No visual decision is pending; terrain_adopted and solve_ready remain false and the goal stays active.
+
+## SI-165: complete registered raise support
+
+The earlier regional crop [1120,3424,2100,4860] truncated the original registered mask [1150,3424,2088,4885], omitting 856 left-edge and 6,575 right-edge raised cells. The crop also could not supply the whole existing 32-cell exterior taper. The original inventory registration, mask and current calibrated controls remain authoritative; no new geography is inferred.
+
+The registered datum reader queries the entire original mask with a complete finite halo, returning zero beyond its support. It retains the earlier nearest-edge bilinear coarse interpolation and exact native control residuals. Both contact domains' target, baseline and blend arrays remain bit-exact. The saved support spans [1118,3456,2056,4917]: 3,424,585 original raised cells, 274,879 transition cells and 2,989,554 zero cells. All 6,689,018 cells independently match direct KD-tree distances to the original mask perimeter exactly. This is datum support; land/water eligibility remains separate.
+
+## SI-166: actual fixed-water source preparation
+
+All four current wet intersections of the complete northern source domain are serialized at row 1545, columns 4564 through 4567. Their original float64 surfaces (407.254181 through 406.648504 m), beds (397.572389 through 396.966712 m) and reader depths (9.681792 m) remain separate. Source/reference starts use their normal float32 precision. Production lake ID is zero; flowing body code 2014 is retained.
+
+The actual saral_driver_controls adapter removes all four from ownership, makes uplift zero, retains their routing base levels and physical outlet/trunk semantics, and restores fixed heights exactly. The source's relative terrain fields remain unchanged. These sparse physical controls join the complete movable source; this preparation does not stand in for full D47 preparation or terrain growth. The water export's legacy check label depths_exact uses an explicitly coded 1e-12 m arithmetic tolerance for surface-minus-bed; direct reader depth values themselves are preserved exactly.
+
+## SI-167: bounded source allocation repaired with saved passes
+
+The first complete-source pilot hit the existing memory cap while allocating the 120 MiB finest pass-noise coefficient lattice. NumPy raised an ordinary allocation exception, the job exited cleanly after saving its first source tile. This is not a new native/fatal incident. The requested resource limits remain unchanged. The partial tile is byte-identical to the corresponding completed v2 tile; both are retained. Catalogue v24 initially recorded this extra file without a producer binding. Its explicit counterpart binding and a complete v25 re-audit close that catalogue gap.
+
+All 10,029 exact pass starts were already retained and independently reconstructed in v74. Prefix reader v2 consumes those saved values, with the same global pass indices and donors, instead of regenerating the noise lattice. Final source reader v2 changes only that input reader. Every field of all 148,585 prefix witnesses and all seven finished cores (44,800 cells) matches v1 exactly. The revised first export passed at 155.84375 MiB. Its 19 follow-on parts ran serially, stopping on any failure, without automatic retry.
+
+The first complete-blend verifier separately failed because it called a NumPy private header helper unavailable in this runtime. Version 2 uses the public v1 header reader and passed; both versions and receipts are retained. Inspection-only missing-file lookups changed no evidence. No dependency install, cache repair, limit increase or original input edit occurred.
+
+## SI-168: complete northern movable-source arrays
+
+The current physical reader was evaluated at every one of the group's 2,383,909 movable source cells. None intersects current water, break islands, Saral bank/valley priority or a finite reader floor. Registered scaffold/northern shore floors are still applied separately during carry. The four removed water cells remain in their separate fixed source pack.
+
+Twenty bounded exports retain all movable source fields in 96 registered native tiles, including datum-adjusted absolute targets, references, unchanged relative process/ownership fields, explicit native indices and shore minima. The whole-group verifier reloads every tile, proves exact membership with no omissions/duplicates, checks every relative-field byte hash against its pre-carry source, and verifies saved heights/floors and the four fixed controls. No tile boundary is made into an outlet and no local terrain evolution is represented as whole-group growth.
+
+## SI-169: preservation and continuation boundary
+
+Contract v75 records this complete movable-source milestone. Twenty-eight serial jobs pass under unchanged one-CPU / 256 MiB / 120-second / 8 MiB limits; the two ordinary failed jobs are retained, and no new native fault occurred. Catalogue v25 verifies all 618 previous assets unchanged and retains 101 new arrays, for 719 total assets. Source/configuration snapshots, original inputs and failed attempts remain intact; independent backup remains unverified.
+
+Next reuse these source arrays and cached-pass readers for complete driver background/boundary fields and the remaining whole fitting support. Actual D47 preparation, all 51 whole fitting groups, growth/carving and later joins remain. Complete the other system areas' source priorities, catchments, forcing, water ledgers, hydraulics and transfer proof. No visual decision is pending; terrain_adopted and solve_ready remain false. The user's continuous-work direction remains in force.
