@@ -1,0 +1,70 @@
+{
+  "passed": true,
+  "checks": {
+    "existing_water_mask_exact": true,
+    "expanded_cells_sampled": true,
+    "all_needed_upland_water_donors_proven": true,
+    "actual_islands_remain_dry": true,
+    "no_source_reexport": true
+  },
+  "inputs": {
+    "source_binding": {
+      "path": "ChatGPT/world_model/profiles/carrand_source_prefix_reader_v2.json",
+      "bytes": 18118,
+      "sha256": "5f520799a771d25934fbbf6262eefd52d95594be52a07373ebe97842e0602bc2"
+    },
+    "provenance_dependencies": {
+      "bytes": 21549,
+      "path": "ChatGPT/world_model/profiles/carrand_water_donors_v1_dependencies.json",
+      "sha256": "9c7b56317ee899f36a244c8c699e6efdbe26df0c5a5404b05a61e1a0d3d8fb39"
+    },
+    "source": {
+      "path": "ChatGPT/world_model/evidence/carrand_northern_complete_source_v1.work/CARRAND_NORTHERN_COMPLETE_SOURCE_v1.json",
+      "bytes": 191637,
+      "sha256": "17b279bd05c07ac675871315099b2b7ce5663163db40c169508e91d30ee3f7de"
+    },
+    "driver": {
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_mountain_lem_v47_saral.py",
+      "bytes": 347002,
+      "sha256": "01c3f9086405d0736dce0b20e9ac9739363483d8411862f3b5843e84c20d7bbf"
+    },
+    "runtime_probe": {
+      "path": "ChatGPT/world_model/evidence/carrand_runtime_probe_v4.json",
+      "bytes": 12641,
+      "sha256": "e5c34e70f0065a2d90fa878015229dcb69916fdea74ba66a6089e23af1260204"
+    },
+    "terrain": {
+      "bytes": 9202,
+      "path": "ChatGPT/world_model/profiles/carrand_saral_terrain_v16.json",
+      "sha256": "d47185ae0a26ed9263c8d38b52f657299e64e3dfd1e661f4dcea9d2f156f53b2"
+    },
+    "context_attempt": {
+      "bytes": 6847,
+      "path": "ChatGPT/world_model/evidence/carrand_driver_context_verified_v1.work/CARRAND_DRIVER_CONTEXT_VERIFIED_v1.json",
+      "sha256": "715054134868973c539930199196536e5c07c6b667be6e49ee5a5810bba4b9c9"
+    }
+  },
+  "native_bbox": [
+    0,
+    1826,
+    0,
+    4924
+  ],
+  "water_support_bbox": [
+    0,
+    2210,
+    0,
+    5308
+  ],
+  "extra_sampled_cells": 2739456,
+  "extra_physical_water_cells": 132039,
+  "extra_dry_islands": 0,
+  "minimum_donor_clearance_px": 12.854934200988907,
+  "unproven_cells": 0,
+  "payload": {
+    "path": "ChatGPT/world_model/evidence/carrand_water_donors_v1.work/CARRAND_WATER_DONORS_v1.npz",
+    "sha256": "694053d6d536efdeefe2a81877dde26dc8991e17e02358b32987e0777b0b6d5c",
+    "bytes": 1380427
+  },
+  "scope": "Expanded physical-water search only. Strict positive clearance to all unknown exterior cells proves every needed source water donor is present; selected growth/source ownership unchanged."
+}

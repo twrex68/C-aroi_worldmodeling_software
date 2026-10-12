@@ -1,0 +1,62 @@
+"""One real whole-group fine-grid step, with immutable float64 checkpoint."""
+import hashlib
+import importlib.util
+import sys
+import time
+import numpy as np
+from scipy import ndimage
+from carrand_bounded_job_v1 import ROOT,load_json,file_identity,write_new_json
+from launch_carrand_scoped_worker_v3 import bound
+import saral_driver_growth_state_v4 as STATE
+
+
+def worker(report,profile):
+    cfg=load_json(profile)
+    for r in cfg['inputs'].values():bound(r)
+    control=load_json(bound(cfg['inputs']['fine_grid']));assert control['passed'] and control['full_resampling_verified']
+    fine=load_json(bound(cfg['inputs']['fine_start']));geo=load_json(bound(cfg['inputs']['native_geometry']))
+    with np.load(bound(control['start_payload']),allow_pickle=False) as p:
+        z=p['z_start'];own=np.unpackbits(p['packed_owned'],axis=1,count=4764,bitorder='little').astype(bool);outlets=np.unpackbits(p['packed_outlets'],axis=1,count=4764,bitorder='little').astype(bool)
+        floor=np.full(z.shape,-np.inf);floor.ravel()[p['floor_index']]=p['floor_m'];q0=p['q0'];q1=p['q1'];vq=p['vq'];yy=p['native_floor_y'];xx=p['native_floor_x'];target=p['native_floor_m']
+    params={}
+    for key,r in control['parameters'].items():
+        with np.load(bound(r['payload']),allow_pickle=False) as p:params[key]=p[key]
+    sys.path.insert(0,str(ROOT/'v3_new_world/modeling/scripts'))
+    import cearoi_erosion_v4 as E
+    H,W=z.shape;fy=fine['fy'];c0,cy,cx=geo['lat_affine'];J=np.array(geo['jacobian']);geom={k:np.empty(z.shape,np.dtype(v['dtype'])) for k,v in control['geometry'].items()}
+    for y0 in range(0,H,128):
+        y1=min(y0+128,H);yc=(np.arange(y0,y1)+.5)/fy-.5;lat=c0+np.add.outer(cy*(yc+104),cx*np.arange(64,4828,dtype=np.float64))
+        g=E.geom_from_affine(J,geo['ns_km'],geo['ew_km_equator'],lat)
+        for k in geom:geom[k][y0:y1]=g[k]/fy if k in ('gyy','gxy','area_km2') else g[k]
+    del lat,g
+    assert all(hashlib.sha256(memoryview(v).cast('B')).hexdigest()==control['geometry'][k]['sha256'] for k,v in geom.items())
+    spec=importlib.util.spec_from_file_location('carrand_northern_floor_engine',bound(cfg['inputs']['engine']));engine=importlib.util.module_from_spec(spec);spec.loader.exec_module(engine)
+    sigma=.5*fy;min_len=min(float(np.hypot(geom['gyy'],geom['gxy']).min()),float(np.hypot(geom['gyx'],geom['gxx']).min()));nsub=engine.derive_diff_substeps(float(params['D'].max()),.6,100000.,min_len)
+    start_time=time.perf_counter()
+    pre=report.parent/'CARRAND_FULL_GROWTH_PREFLIGHT_v1.json'
+    write_new_json(pre,dict(passed=True,inputs=cfg['inputs'],model_shape=list(z.shape),model_cells=z.size,owned_cells=int(own.sum()),floor_cells=int(np.isfinite(floor).sum()),diffusion_substeps=nsub,
+        minimum_step_km=min_len,maximum_D=float(params['D'].max()),native_floor_cells=len(target),planned_step=1,inherited_total_steps=300,no_stop=True,
+        scope='All saved full-grid inputs and registered geometry loaded and checked before real erosion; not a completed step.'))
+    paused=False
+    try:
+        STATE.grow(engine,z,geom,(~own).astype(np.uint8),outlets,params['K'],params['D'],params['U'],params['acc'],own,report.parent/'northern.npz',
+            cfg['algorithm_signature'],300,100000.,True,chunk_steps=1,pause_after_steps=1,checkpoint_max_blob_bytes=126*1048576,bed_floor=floor)
+    except SystemExit as e:
+        if e.code!=86:raise
+        paused=True
+    journal=report.parent/'northern.journal';commit=load_json(journal/'commit-000001.json');blob=journal/commit['blob']['path']
+    with np.load(blob,allow_pickle=False) as p:current=p['z64'];hist=p['hist'];done=int(p['done']);records=str(p['records']);pits=p['initial_pits']
+    checks=dict(intentional_boundary_stop=paused,one_full_group_step=done==1 and current.shape==(4827,4764),exact_float64_checkpoint=current.dtype==np.float64,
+        finite_state=bool(np.isfinite(current).all()),held_model_cells_bit_exact=np.array_equal(current[~own],z[~own]),
+        floor_enforced_inside_engine=bool(np.all(current>=floor-1e-8)),history_complete=len(hist)==1,
+        checkpoint_within_blob_limit=blob.stat().st_size<=126*1048576)
+    filtered=ndimage.gaussian_filter1d(current,sigma,axis=0,mode='nearest');back=(filtered[q0[yy],xx]*(1-vq[yy])+filtered[q1[yy],xx]*vq[yy]).astype(np.float32);del filtered
+    checks['every_native_shore_floor_survives_real_step']=bool((back>=target).all())
+    doc=report.parent/'CARRAND_NORTHERN_GROWTH_STEP_v1.json'
+    write_new_json(doc,dict(passed=all(checks.values()),checks=checks,inputs=cfg['inputs'],preflight=dict(path=pre.relative_to(ROOT).as_posix(),**file_identity(pre)),
+        model_cells=current.size,completed_steps=done,inherited_total_steps=300,remaining_steps=299,
+        checkpoint=dict(path=blob.relative_to(ROOT).as_posix(),**file_identity(blob)),commit=dict(path=(journal/'commit-000001.json').relative_to(ROOT).as_posix(),**file_identity(journal/'commit-000001.json')),
+        algorithm_signature=cfg['algorithm_signature'],journal_signature=commit['signature'],native_floor_margin_min_m=float(np.min(back-target)),initial_pits=int(pits.sum()),records=records,
+        step_and_checkpoint_seconds=time.perf_counter()-start_time,full_growth_step_verified=all(checks.values()),full_terrain_grown=False,exact_full_state_recovery_verified=False,
+        scope='Actual full northern connected group advanced one fine-grid erosion step with internal conservative shoreline bounds. Exact float64 state retained; all owned native shore floors survive original return filtering. Full-size fresh-process recovery, remaining evolution, whole fits, later stages and hydrology still required.'))
+    write_new_json(report,dict(passed=all(checks.values()),control=dict(path=doc.relative_to(ROOT).as_posix(),**file_identity(doc))))

@@ -1,0 +1,69 @@
+{
+  "passed": true,
+  "checks": {
+    "independent_every_cell_acc": true,
+    "finite_nonnegative_acc": true,
+    "payload_below_output_ceiling": true
+  },
+  "inputs": {
+    "source_binding": {
+      "path": "ChatGPT/world_model/profiles/carrand_source_prefix_reader_v2.json",
+      "bytes": 18118,
+      "sha256": "5f520799a771d25934fbbf6262eefd52d95594be52a07373ebe97842e0602bc2"
+    },
+    "provenance_dependencies": {
+      "sha256": "298beb6838f8c3a7e2541a02b3a2c0e1ffb3022dac69d3fa67793ed2ce88a507",
+      "bytes": 21549,
+      "path": "ChatGPT/world_model/profiles/carrand_fine_parameter_acc_v2_dependencies.json"
+    },
+    "source": {
+      "path": "ChatGPT/world_model/evidence/carrand_northern_complete_source_v1.work/CARRAND_NORTHERN_COMPLETE_SOURCE_v1.json",
+      "bytes": 191637,
+      "sha256": "17b279bd05c07ac675871315099b2b7ce5663163db40c169508e91d30ee3f7de"
+    },
+    "driver": {
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_mountain_lem_v47_saral.py",
+      "bytes": 347002,
+      "sha256": "01c3f9086405d0736dce0b20e9ac9739363483d8411862f3b5843e84c20d7bbf"
+    },
+    "runtime_probe": {
+      "path": "ChatGPT/world_model/evidence/carrand_runtime_probe_v4.json",
+      "bytes": 12641,
+      "sha256": "e5c34e70f0065a2d90fa878015229dcb69916fdea74ba66a6089e23af1260204"
+    },
+    "preparation": {
+      "sha256": "487b40d0d2af776bbeedca2a308e5ed5cbc62999f0166ecdd416e76e62a62610",
+      "bytes": 4182,
+      "path": "ChatGPT/world_model/evidence/carrand_native_preparation_verified_v1.work/CARRAND_NATIVE_PREPARATION_VERIFIED_v1.json"
+    },
+    "fine_start": {
+      "sha256": "33a9f08697dd1276a4b519d03bd8042eb7a5718dc8dc5876d2c84ee114f0296f",
+      "bytes": 4431,
+      "path": "ChatGPT/world_model/evidence/carrand_fine_start_v1.work/CARRAND_FINE_START_v1.json"
+    }
+  },
+  "fields": {
+    "acc": {
+      "shape": [
+        4827,
+        4764
+      ],
+      "dtype": "<f8",
+      "sha256": "637a11389b730fb83413ac08e0d1a6655badb343405883ab6ff81e7580825ab3"
+    }
+  },
+  "payload": {
+    "path": "ChatGPT/world_model/evidence/carrand_fine_parameter_acc_v2.work/CARRAND_FINE_PARAMETER_acc_v2.npz",
+    "sha256": "3be6c9ed9c6683ed1116016790933a87b3a209def300562647b5d16ee979f512",
+    "bytes": 9068528
+  },
+  "inherited_tile_steps": 300,
+  "inherited_upland_scale": 2.0,
+  "no_stop": true,
+  "dt_years": 100000.0,
+  "field": "acc",
+  "compressed_bytes": 9068528,
+  "full_resampling_verified": false,
+  "terrain_grown": false,
+  "scope": "Every fine-grid K/D/U/area-threshold cell independently replayed row-wise. Original >=90% upland tile rule sets 300 steps and doubles only upland-clock coefficients; original transient tile disables convergence stopping. Not an erosion result."
+}

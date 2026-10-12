@@ -1,0 +1,92 @@
+{
+  "passed": true,
+  "checks": {
+    "diffusion_matches_numpy_oracle": true,
+    "diffusion_respects_floors": true,
+    "diffusion_protected_exact": true,
+    "diffusion_limiting_exercised": true,
+    "diffusion_conserves_volume": true,
+    "incision_exact": true,
+    "incision_report_exact": true,
+    "incision_limiting_exercised": true,
+    "incision_respects_floors": true,
+    "no_floor_path_bit_exact": true,
+    "active_engine_matches_oracle_float32": true,
+    "compiled_kernels_used": true,
+    "intentional_interruption_recorded": true,
+    "active_floor_checkpoint_continuation_exact": true,
+    "continuation_reports_resumed": true
+  },
+  "inputs": {
+    "source_binding": {
+      "path": "ChatGPT/world_model/profiles/carrand_source_prefix_reader_v2.json",
+      "bytes": 18118,
+      "sha256": "5f520799a771d25934fbbf6262eefd52d95594be52a07373ebe97842e0602bc2"
+    },
+    "provenance_dependencies": {
+      "path": "ChatGPT/world_model/profiles/carrand_compiled_floor_verified_v1_dependencies.json",
+      "bytes": 22183,
+      "sha256": "c4a6800cf24155239e37f454f2f8981ae5d82b6ea017dfb1b58057b945b27191"
+    },
+    "source": {
+      "path": "ChatGPT/world_model/evidence/carrand_northern_complete_source_v1.work/CARRAND_NORTHERN_COMPLETE_SOURCE_v1.json",
+      "bytes": 191637,
+      "sha256": "17b279bd05c07ac675871315099b2b7ce5663163db40c169508e91d30ee3f7de"
+    },
+    "driver": {
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_mountain_lem_v47_saral.py",
+      "bytes": 347002,
+      "sha256": "01c3f9086405d0736dce0b20e9ac9739363483d8411862f3b5843e84c20d7bbf"
+    },
+    "runtime_probe": {
+      "path": "ChatGPT/world_model/evidence/carrand_runtime_probe_v4.json",
+      "bytes": 12641,
+      "sha256": "e5c34e70f0065a2d90fa878015229dcb69916fdea74ba66a6089e23af1260204"
+    },
+    "engine": {
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v3/cearoi_erosion_v9_carrand.py",
+      "bytes": 11075,
+      "sha256": "b608eac2d07aa6e517be66838637b3b965a3d5706ad3b09173ef4b4b63fcfb4d"
+    },
+    "oracle_engine": {
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v3/cearoi_erosion_v8_carrand.py",
+      "bytes": 11076,
+      "sha256": "12505ff5d772ab8a6024985b811c7ac33fad47b50ac94da1fc6c7f08bcaf2a71"
+    }
+  },
+  "diffusion_maximum_oracle_error_m": 0.0,
+  "diffusion_report": {
+    "diffusion_limited_faces": 1383,
+    "diffusion_withheld_m_km2": 80.88422276673721,
+    "diffusion_volume_residual_m_km2": -1.7462298274040222e-10
+  },
+  "incision_report": {
+    "incision_limited_cells": 512,
+    "incision_withheld_m_km2": 230.62585000000385
+  },
+  "checkpoint_reference": {
+    "schema": "saral-driver-state-v2",
+    "signature": "8302132f8977f0929a3e76371d3f8470072885e2c6329e0fe12610d415d9a4ad",
+    "resumed": false,
+    "chunk_steps": 1,
+    "checkpoint_journal": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\carrand_compiled_floor_verified_v1.work\\reference.journal",
+    "commits": 2,
+    "original_pits": 0,
+    "done": 2,
+    "stopped_at": null
+  },
+  "checkpoint_continuation": {
+    "schema": "saral-driver-state-v2",
+    "signature": "8302132f8977f0929a3e76371d3f8470072885e2c6329e0fe12610d415d9a4ad",
+    "resumed": true,
+    "chunk_steps": 1,
+    "checkpoint_journal": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\carrand_compiled_floor_verified_v1.work\\continuation.journal",
+    "commits": 2,
+    "original_pits": 0,
+    "done": 2,
+    "stopped_at": null
+  },
+  "full_growth_step_verified": false,
+  "exact_recovery_verified": false,
+  "scope": "Compiled optional-floor numerical witness; no-floor engine path exactly inherited, active-floor result matches v8 oracle. Immutable continuation exact inside one bounded process. Fresh-process active-floor recovery and full-grid runtime remain."
+}

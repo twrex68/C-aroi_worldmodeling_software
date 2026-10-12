@@ -1,0 +1,857 @@
+{
+  "passed": true,
+  "part": 2,
+  "inputs": {
+    "source_binding": {
+      "path": "ChatGPT/world_model/profiles/carrand_source_prefix_reader_v2.json",
+      "bytes": 18118,
+      "sha256": "5f520799a771d25934fbbf6262eefd52d95594be52a07373ebe97842e0602bc2"
+    },
+    "provenance_dependencies": {
+      "sha256": "c3a7f6b1183911f193d9101ae4a367a119670c1044cfaa29bfe9cba0ebda6c84",
+      "bytes": 22400,
+      "path": "ChatGPT/world_model/profiles/carrand_native_preparation_part_2_v5_dependencies.json"
+    },
+    "source": {
+      "path": "ChatGPT/world_model/evidence/carrand_northern_complete_source_v1.work/CARRAND_NORTHERN_COMPLETE_SOURCE_v1.json",
+      "bytes": 191637,
+      "sha256": "17b279bd05c07ac675871315099b2b7ce5663163db40c169508e91d30ee3f7de"
+    },
+    "driver": {
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_mountain_lem_v47_saral.py",
+      "bytes": 347002,
+      "sha256": "01c3f9086405d0736dce0b20e9ac9739363483d8411862f3b5843e84c20d7bbf"
+    },
+    "runtime_probe": {
+      "path": "ChatGPT/world_model/evidence/carrand_runtime_probe_v4.json",
+      "bytes": 12641,
+      "sha256": "e5c34e70f0065a2d90fa878015229dcb69916fdea74ba66a6089e23af1260204"
+    },
+    "region_bindings": {
+      "sha256": "2d668ff53fef0ccab553a349e5886226b662684d3985785e90756b587ec90b25",
+      "bytes": 32119,
+      "path": "v3_new_world/modeling/intermediates/rf1/rough_region_bindings_20260926_v2/rough_region_bindings_all_v2.json"
+    },
+    "plan": {
+      "sha256": "796e5bf591af238957850e2fb775fb3010bf803e1bc4f486695d621f5e77d730",
+      "bytes": 19417,
+      "path": "ChatGPT/world_model/evidence/carrand_preparation_context_plan_v1.work/CARRAND_PREPARATION_CONTEXT_PLAN_v1.json"
+    },
+    "global_groups": {
+      "sha256": "6c48df365fcf370dcbe5c6bb9f0324847e68271f70295b1da93c0b39f9cd74a8",
+      "bytes": 47785,
+      "path": "ChatGPT/world_model/evidence/carrand_global_pass_donors_v1.work/CARRAND_GLOBAL_POSTPASS_UPLAND_GROUPS_v1.json"
+    },
+    "inherited_args": {
+      "sha256": "b37f882dcfc8323ed5276a88406c365100b8177593ec6ff6a1b73498cbd8952f",
+      "bytes": 31939,
+      "path": "v3_new_world/modeling/scripts/s12_medium_stage_args_v1.json"
+    },
+    "primary_attempt": {
+      "sha256": "6a73717791c33df0f26eb8cbe28834771bdac99bda4f71c7dc508add8282c5b7",
+      "bytes": 24826,
+      "path": "ChatGPT/world_model/evidence/carrand_native_preparation_part_1_v3.work/CARRAND_NATIVE_PREPARATION_v1.json"
+    },
+    "water_donors": {
+      "sha256": "299ff5aad7fc6d6e990c57a4cc1002653522399b9f0c27697adfd70d69090437",
+      "bytes": 2597,
+      "path": "ChatGPT/world_model/evidence/carrand_water_donors_v1.work/CARRAND_WATER_DONORS_v1.json"
+    },
+    "context_attempt": {
+      "sha256": "715054134868973c539930199196536e5c07c6b667be6e49ee5a5810bba4b9c9",
+      "bytes": 6847,
+      "path": "ChatGPT/world_model/evidence/carrand_driver_context_verified_v1.work/CARRAND_DRIVER_CONTEXT_VERIFIED_v1.json"
+    },
+    "held_passes": {
+      "sha256": "43acde27b6d59efa1bf29b6edb656475f662bf443e372c3cf50bfef35e2818cf",
+      "bytes": 9717,
+      "path": "ChatGPT/world_model/evidence/carrand_held_pass_support_v1.work/CARRAND_HELD_PASS_SUPPORT_v1.json"
+    }
+  },
+  "noises": {
+    "upland4": {
+      "sha256": "b0f85933e0c4ef7c44e6cb7fa865e4c44a7d8b500bdd5c663d0c3caf910c6d01",
+      "path": "ChatGPT/world_model/evidence/carrand_driver_noise_upland4_v1.work/CARRAND_DRIVER_NOISE_v1.json",
+      "bytes": 3072
+    },
+    "fjord25": {
+      "sha256": "177c85eaebbeda7bad811b2fb997b907f049c8551035300c376638bc38114a17",
+      "path": "ChatGPT/world_model/evidence/carrand_driver_noise_fjord25_v1.work/CARRAND_DRIVER_NOISE_v1.json",
+      "bytes": 3057
+    },
+    "family6": {
+      "sha256": "813c48874743a1ecb1876e290637ead8c1cf9adde11880eaf7993e07c12a5c99",
+      "path": "ChatGPT/world_model/evidence/carrand_driver_noise_family6_v1.work/CARRAND_DRIVER_NOISE_v1.json",
+      "bytes": 3071
+    },
+    "family3": {
+      "sha256": "d9541875398164f244f49471c2f5c46093f51239c9160b28dde20db7379cec58",
+      "path": "ChatGPT/world_model/evidence/carrand_driver_noise_family3_v1.work/CARRAND_DRIVER_NOISE_v1.json",
+      "bytes": 3053
+    },
+    "family12": {
+      "sha256": "ea2ec9bbc51a8e7ba2f3dc70ab5110833b9dd0370fbccb5f3e900f857950bc81",
+      "path": "ChatGPT/world_model/evidence/carrand_driver_noise_family12_v1.work/CARRAND_DRIVER_NOISE_v1.json",
+      "bytes": 3076
+    },
+    "fjord60": {
+      "sha256": "cb5ee172aac26212ffd64ce811becc2da6c50a8f684494cadd7370ecfe656335",
+      "path": "ChatGPT/world_model/evidence/carrand_driver_noise_fjord60_v1.work/CARRAND_DRIVER_NOISE_v1.json",
+      "bytes": 3078
+    },
+    "fjord8": {
+      "sha256": "aec3c8e217586d82b284d841aeadea7e6c57ab56202e4848611dda13154c6cbf",
+      "path": "ChatGPT/world_model/evidence/carrand_driver_noise_fjord8_v1.work/CARRAND_DRIVER_NOISE_v1.json",
+      "bytes": 3071
+    },
+    "upland12": {
+      "sha256": "8bc6c546c3c1e85029b0635a5d099e3a4eb670523c11ec2ea41c40d90a0ed77d",
+      "path": "ChatGPT/world_model/evidence/carrand_driver_noise_upland12_v1.work/CARRAND_DRIVER_NOISE_v1.json",
+      "bytes": 3076
+    }
+  },
+  "parts": [
+    {
+      "control": {
+        "path": "ChatGPT/world_model/evidence/carrand_preparation_context_part_1_v1.work/CARRAND_PREPARATION_CONTEXT_PART_v1.json",
+        "bytes": 17216,
+        "sha256": "8489794f996cd8c5b2472a2d03888e265aa88bb8d6c3af8ba9f636f8e5b44d7c"
+      },
+      "receipt": {
+        "path": "ChatGPT/world_model/evidence/carrand_preparation_context_part_1_v1.json",
+        "bytes": 30354,
+        "sha256": "51a4a9fadfe8bf49dcefc1c4e133c93b52621e6e15a270a7e20bb736077997d3"
+      }
+    },
+    {
+      "control": {
+        "path": "ChatGPT/world_model/evidence/carrand_preparation_context_part_2_v1.work/CARRAND_PREPARATION_CONTEXT_PART_v1.json",
+        "bytes": 17266,
+        "sha256": "b6db40eefc847df5a2a3a257d78f8458d366f6b9f88f6fa301f44ca4c9ef4ebb"
+      },
+      "receipt": {
+        "path": "ChatGPT/world_model/evidence/carrand_preparation_context_part_2_v1.json",
+        "bytes": 30355,
+        "sha256": "30135fcb8584d51ec640d327f60ed0320cc88e56e9f3fa73ebf83d1466aec8fc"
+      }
+    },
+    {
+      "control": {
+        "path": "ChatGPT/world_model/evidence/carrand_preparation_context_part_3_v1.work/CARRAND_PREPARATION_CONTEXT_PART_v1.json",
+        "bytes": 17702,
+        "sha256": "35febba2c28f46f027ce399f72a156fa399ed54d232b7df035ed70d4dfcec968"
+      },
+      "receipt": {
+        "path": "ChatGPT/world_model/evidence/carrand_preparation_context_part_3_v1.json",
+        "bytes": 30356,
+        "sha256": "68e0eac2325cda6961feaae14b77397ae83853f99e94d4231d6ac4c5edcd006c"
+      }
+    },
+    {
+      "control": {
+        "path": "ChatGPT/world_model/evidence/carrand_preparation_context_part_4_v1.work/CARRAND_PREPARATION_CONTEXT_PART_v1.json",
+        "bytes": 17368,
+        "sha256": "efafd1279e17043dac4c23e27b48d4db2f0e76545fd77907759b052db32ba894"
+      },
+      "receipt": {
+        "path": "ChatGPT/world_model/evidence/carrand_preparation_context_part_4_v1.json",
+        "bytes": 30352,
+        "sha256": "bbdbe625667bfed431ab951f26d00e3c851113116c0660ed8cc6cdbc05be8988"
+      }
+    },
+    {
+      "control": {
+        "path": "ChatGPT/world_model/evidence/carrand_preparation_context_part_5_v1.work/CARRAND_PREPARATION_CONTEXT_PART_v1.json",
+        "bytes": 17209,
+        "sha256": "79513873bd9ef61b4d2fcda23280e08bddec24808479308867f0c7de4cf00389"
+      },
+      "receipt": {
+        "path": "ChatGPT/world_model/evidence/carrand_preparation_context_part_5_v1.json",
+        "bytes": 30354,
+        "sha256": "c3baec249f721330e78777c55577bc8647d57d8b966f95a4aef5d99ed900e7c4"
+      }
+    },
+    {
+      "control": {
+        "path": "ChatGPT/world_model/evidence/carrand_preparation_context_part_6_v1.work/CARRAND_PREPARATION_CONTEXT_PART_v1.json",
+        "bytes": 17300,
+        "sha256": "b0d01f056807265e8710ab26e6025faa83c558038836f6efea12ef1bf63dbd7b"
+      },
+      "receipt": {
+        "path": "ChatGPT/world_model/evidence/carrand_preparation_context_part_6_v1.json",
+        "bytes": 30354,
+        "sha256": "d59717fac0e4afa3e1f4272a68b1de6c0b587554a1ca51d39d76d72e948f4125"
+      }
+    },
+    {
+      "control": {
+        "path": "ChatGPT/world_model/evidence/carrand_preparation_context_part_7_v1.work/CARRAND_PREPARATION_CONTEXT_PART_v1.json",
+        "bytes": 9839,
+        "sha256": "3ae2ad274f7bbcc7dbd9c8b0d8a38a356d3ff1e7892374fb5956979f28bc6c3d"
+      },
+      "receipt": {
+        "path": "ChatGPT/world_model/evidence/carrand_preparation_context_part_7_v1.json",
+        "bytes": 30355,
+        "sha256": "1eebeb5550d6b601ebccaceb6c9b43850a0218432178a9bd05683f9af0c95516"
+      }
+    }
+  ],
+  "checks": {
+    "all_context_cells_covered": true,
+    "original_selected_cells": true,
+    "all_owned_cells_still_eligible": true,
+    "current_water_all_outlets": true,
+    "islands_not_outlets": true,
+    "islands_not_water": true,
+    "combined_gaussian_support_complete_for_tile": true,
+    "all_tile_stamp_clock_donors_complete": true,
+    "lones_whole_components_present": true,
+    "hills_whole_components_present": true,
+    "current_water_island_edits_do_not_change_stamp_mask": true,
+    "expanded_water_donors_passed": true,
+    "same_upland_mask_as_geometry_proof": true,
+    "every_held_saddle_effect_outside_entire_context": true,
+    "whole_island_uplift_maxima_present": true,
+    "no_unprovided_family_k_noise_in_actual_tile": true,
+    "fixed_native_height_bit_exact": true,
+    "dry_native_floors_preserved": true,
+    "all_owned_cells_remain_in_original_domain": true,
+    "finite_growth_fields": true,
+    "inherited_growth_has_no_ceiling_argument": true,
+    "ceiling_fields_valid_for_later_fitting": true,
+    "primary_replay_exact_zs": true,
+    "primary_replay_exact_u": true,
+    "primary_replay_exact_km": true,
+    "primary_replay_exact_dmf": true,
+    "primary_replay_exact_accf": true,
+    "primary_replay_exact_ceil": true,
+    "output_below_ceiling": true
+  },
+  "island_group_closure": [
+    {
+      "group": 20082,
+      "global_bbox": [
+        1063,
+        1073,
+        2362,
+        2367
+      ],
+      "all_global_members_in_context": true
+    },
+    {
+      "group": 25097,
+      "global_bbox": [
+        1410,
+        1494,
+        417,
+        567
+      ],
+      "all_global_members_in_context": true
+    },
+    {
+      "group": 25099,
+      "global_bbox": [
+        1419,
+        1498,
+        320,
+        396
+      ],
+      "all_global_members_in_context": true
+    },
+    {
+      "group": 25106,
+      "global_bbox": [
+        1487,
+        1518,
+        3584,
+        3624
+      ],
+      "all_global_members_in_context": true
+    },
+    {
+      "group": 25109,
+      "global_bbox": [
+        1650,
+        1733,
+        3763,
+        3847
+      ],
+      "all_global_members_in_context": true
+    }
+  ],
+  "adaptations": [
+    {
+      "original": "wat_ = np.isin(cls, (0, 1, 2))",
+      "adapter": "wat_ = effective_water",
+      "count": 1
+    },
+    {
+      "original": "_, (wy_, wx_) = ndimage.distance_transform_edt(~wat_, return_indices=True)",
+      "adapter": "wy_, wx_ = water_indices",
+      "count": 1
+    },
+    {
+      "original": "f_ = NZ.value_noise((Hf, Wf), max(2.0, sc_km / step), slug, 'lem_v12', 'fjord_plateau', int(sc_km), octaves=3)[sw].astype(np.float32)",
+      "adapter": "f_ = unit_noise('fjord', sc_km)",
+      "count": 1
+    },
+    {
+      "original": "fb_ = NZ.value_noise((Hf, Wf), max(2.0, wbig_[0] / step), slug, 'lem_v12', 'fjord_plateau_big', int(wbig_[0]), octaves=2)[sw].astype(np.float32)",
+      "adapter": "fb_ = unit_noise('fjord', wbig_[0])",
+      "count": 1
+    },
+    {
+      "original": "f_ = NZ.value_noise((Hf, Wf), max(2.0, sc_km / step), slug, 'lem_v12', 'upland_rough', int(sc_km), octaves=2)[sw].astype(np.float32)",
+      "adapter": "f_ = unit_noise('upland', sc_km)",
+      "count": 1
+    },
+    {
+      "original": "f_ = NZ.value_noise((Hf, Wf), max(2.0, sc_km / step), slug, 'lem_v12', 'family_rough', int(sc_km), octaves=2)[sw].astype(np.float32)",
+      "adapter": "f_ = unit_noise('family', sc_km)",
+      "count": 1
+    },
+    {
+      "original": "np.clip((f_ - f_.mean()) / max(float(f_.std()), 1e-9), -2.5, 2.5)",
+      "adapter": "f_",
+      "count": 3
+    },
+    {
+      "original": "np.clip((fb_ - fb_.mean()) / max(float(fb_.std()), 1e-9), -2.5, 2.5)",
+      "adapter": "fb_",
+      "count": 1
+    },
+    {
+      "original": "st_ = ndimage.gaussian_filter(np.isin(cls, (5, 6)).astype(np.float32), max(1.0, 15.0 / step))\n                st_ = st_ / max(float(st_.max()), 1e-6)",
+      "adapter": "st_ = stamp_density",
+      "count": 1
+    },
+    {
+      "original": "_, (ny_, nx_) = ndimage.distance_transform_edt(~UM, return_indices=True)",
+      "adapter": "ny_, nx_ = upland_indices",
+      "count": 1
+    },
+    {
+      "original": "mf = dom & (fam == fcode) & ~((upl > 0) if upl is not None else False)",
+      "adapter": "mf = dom & core_mask & (fam == fcode) & ~((upl > 0) if upl is not None else False)",
+      "count": 1
+    }
+  ],
+  "adapted_source_sha256": "ad27de0ed59e0f0e582906422297b4fb0dd0fc541b4db44d97e1807ca7841326",
+  "original_block_sha256": "b2aad3e4011dead083999ff8c7cc58daf617bafee357c3a5a2393f2f41b9bb33",
+  "reports": {
+    "tr_report": {
+      "mode": "transient",
+      "T_myr": {
+        "1": 35.0,
+        "2": 25.0,
+        "3": 12.0,
+        "4": 25.0
+      },
+      "T_run_myr": 60.0,
+      "fjord_ramp_km": [
+        4.0,
+        40.0,
+        0.2
+      ],
+      "fjord_noise": [
+        [
+          25.0,
+          0.25
+        ],
+        [
+          8.0,
+          0.012
+        ]
+      ],
+      "u_frac": 0.06,
+      "q0": {
+        "1": 0.95,
+        "2": 0.75
+      },
+      "qa": 0.5,
+      "island_pre": 0.85,
+      "lones_on_plateau": 108,
+      "hills_on_plateau": 498,
+      "pass_col_px": 6843,
+      "pass_col_frac": 0.9,
+      "fjord": {
+        "px": 2598253,
+        "record_mean": 188.4,
+        "precarve_mean": 1532.0,
+        "target_mean": 1348.9,
+        "precarve_p99": 2605.5,
+        "target_peak_p99": 2781.8,
+        "time_factor": 0.58333
+      },
+      "lone_cluster": {
+        "px": 130671,
+        "record_mean": 379.7,
+        "precarve_mean": 755.8,
+        "target_mean": 652.8,
+        "precarve_p99": 2202.6,
+        "target_peak_p99": 2403.9,
+        "time_factor": 0.41667
+      },
+      "island": {
+        "px": 13442,
+        "record_mean": 296.7,
+        "precarve_mean": 854.0,
+        "target_mean": 1006.7,
+        "precarve_p99": 1374.7,
+        "target_peak_p99": 1551.1,
+        "time_factor": 0.2
+      }
+    },
+    "phc_rep": {
+      "px": 9917,
+      "components": 498,
+      "lift_m": {
+        "p50": 159.6,
+        "p90": 313.6,
+        "max": 511.4
+      }
+    },
+    "rk_rep": {
+      "enabled": true,
+      "applied": true,
+      "bindings": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\rough_region_bindings_20260926_v2\\rough_region_bindings_all_v2.json",
+      "kind_set": "hill and valley:0.35:50,rolling:0.35:50,raised ridge and hill:0.55:35,canyon and hill:0.55:35",
+      "mapping": "derived: the bindings' regions of this sheet in file order, index = position from 1, upl_group = 40000 + index (Stage C v16's enumeration)",
+      "group0": 40000,
+      "table": {
+        "raised plateau / canyonlands": {
+          "q0": 0.75,
+          "T_myr": 25.0
+        },
+        "high plateau canyon and valley": {
+          "q0": 0.75,
+          "T_myr": 25.0
+        },
+        "raised plateau": {
+          "q0": 0.75,
+          "T_myr": 25.0
+        },
+        "raised ridge and hill": {
+          "q0": 0.55,
+          "T_myr": 35.0
+        },
+        "canyon and hill": {
+          "q0": 0.55,
+          "T_myr": 35.0
+        },
+        "hill and valley": {
+          "q0": 0.35,
+          "T_myr": 50.0
+        },
+        "rolling": {
+          "q0": 0.35,
+          "T_myr": 50.0
+        }
+      },
+      "v24_type2": {
+        "q0": 0.75,
+        "T_myr": 25.0
+      },
+      "T_run_myr": 60.0,
+      "px": 51045,
+      "px_non_default": 32803,
+      "signature": "|rk25:LP-5=0.35:50.0",
+      "signature_reach_px": 0,
+      "warnings": [],
+      "regions": [
+        {
+          "region": "LP-1",
+          "index": 1,
+          "group": 40001,
+          "kind": "raised plateau / canyonlands",
+          "q0": 0.75,
+          "T_myr": 25.0,
+          "time_factor": 0.41667,
+          "px": 18242,
+          "px_non_default": 0
+        },
+        {
+          "region": "LP-3",
+          "index": 2,
+          "group": 40002,
+          "kind": "hill and valley",
+          "q0": 0.35,
+          "T_myr": 50.0,
+          "time_factor": 0.83333,
+          "px": 0,
+          "px_non_default": 0
+        },
+        {
+          "region": "LP-4",
+          "index": 3,
+          "group": 40003,
+          "kind": "hill and valley",
+          "q0": 0.35,
+          "T_myr": 50.0,
+          "time_factor": 0.83333,
+          "px": 0,
+          "px_non_default": 0
+        },
+        {
+          "region": "LP-5",
+          "index": 4,
+          "group": 40004,
+          "kind": "hill and valley",
+          "q0": 0.35,
+          "T_myr": 50.0,
+          "time_factor": 0.83333,
+          "px": 32803,
+          "px_non_default": 32803
+        },
+        {
+          "region": "LP-6",
+          "index": 5,
+          "group": 40005,
+          "kind": "hill and valley",
+          "q0": 0.35,
+          "T_myr": 50.0,
+          "time_factor": 0.83333,
+          "px": 0,
+          "px_non_default": 0
+        },
+        {
+          "region": "LP-2",
+          "index": 6,
+          "group": 40006,
+          "kind": "raised ridge and hill",
+          "q0": 0.55,
+          "T_myr": 35.0,
+          "time_factor": 0.58333,
+          "px": 0,
+          "px_non_default": 0
+        },
+        {
+          "region": "LP-7",
+          "index": 7,
+          "group": 40007,
+          "kind": "raised plateau / canyonlands",
+          "q0": 0.75,
+          "T_myr": 25.0,
+          "time_factor": 0.41667,
+          "px": 0,
+          "px_non_default": 0
+        },
+        {
+          "region": "LP-8",
+          "index": 8,
+          "group": 40008,
+          "kind": "raised plateau",
+          "q0": 0.75,
+          "T_myr": 25.0,
+          "time_factor": 0.41667,
+          "px": 0,
+          "px_non_default": 0
+        }
+      ],
+      "lones_v26": {
+        "px": 4792,
+        "components": 2,
+        "T_myr": 25.0,
+        "time_factor": 0.41667,
+        "q0_background": 0.75,
+        "background_v24_minus_v25_m_p10_p50_p90": [
+          0.0,
+          350.2,
+          486.7
+        ]
+      }
+    },
+    "fam_rough_rep": {
+      "5": {
+        "px": 5179,
+        "start_amp_m": 30.0,
+        "uplift_var": 0.0,
+        "k_var": 0.0,
+        "version": 2
+      }
+    },
+    "hh_rep": {
+      "enabled": true,
+      "set": {
+        "margin": 150.0,
+        "href": 1000.0,
+        "excl": 10.0,
+        "sloc": 30.0
+      },
+      "kinds": [
+        "hill and valley",
+        "rolling"
+      ],
+      "cap_k": 1.4,
+      "u_min": 0.05,
+      "groups": [],
+      "rule": "(1) the run uplift x clip((max(upl_peak, upl_mean + margin) - record) / href, UPL_U_MIN, 1); (2) the cells within excl km of a lone stamp out of the fit statistics; (3) the shaped lift meeting the mean, the symmetric scale s = min(1, 1 / e99') on margin' = max(upl_peak - upl_mean, margin), no adjustment pass, no v21 p99 step, the spread at 1, the knee at tm + UPL_PEAK_K margin'",
+      "regions": [
+        {
+          "region": "LP-3",
+          "group": 40002,
+          "kind": "hill and valley",
+          "px": 0
+        },
+        {
+          "region": "LP-4",
+          "group": 40003,
+          "kind": "hill and valley",
+          "px": 0
+        },
+        {
+          "region": "LP-5",
+          "group": 40004,
+          "kind": "hill and valley",
+          "px": 32803
+        },
+        {
+          "region": "LP-6",
+          "group": 40005,
+          "kind": "hill and valley",
+          "px": 0
+        }
+      ],
+      "hill_groups": [
+        40004
+      ],
+      "exclusion": {
+        "km": 10.0,
+        "steps_yx_km": [
+          2.2462,
+          1.843
+        ],
+        "lone_px_padded": 368893,
+        "pad_px": 8,
+        "field_mask_keys": null,
+        "field_mask_note": "the field carries no raised-lone-surrounding mask (looked for ['lone_surround', 'lone_raised', 'lone_ring'])",
+        "excluded_px": 1557
+      },
+      "part1": {
+        "active": true,
+        "href_m": 1000.0,
+        "margin_m": 150.0,
+        "px": 32803,
+        "changed_px": 21879,
+        "signature": "|hh32:{\"href\": 1000.0, \"margin\": 150.0, \"umin\": 0.05}",
+        "groups": [
+          {
+            "group": 40004,
+            "px": 32803,
+            "changed_px": 21879,
+            "headroom_ruled_m_p10_p50_p90": [
+              10.5,
+              176.9,
+              813.7
+            ],
+            "headroom_widened_m_p10_p50_p90": [
+              155.1,
+              241.0,
+              813.7
+            ],
+            "mult_v21_p10_p50_p90": [
+              0.05,
+              0.1769,
+              0.8137
+            ],
+            "mult_v32_p10_p50_p90": [
+              0.1551,
+              0.241,
+              0.8137
+            ]
+          }
+        ]
+      }
+    },
+    "uhr_rep": {
+      "enabled": true,
+      "href_m": 1000.0,
+      "u_min": 0.05,
+      "px": 130671,
+      "groups": [
+        {
+          "group": 10050,
+          "px": 35,
+          "headroom_m_p50": 30.0,
+          "mult_p50": 0.05,
+          "mult_p10_p90": [
+            0.05,
+            0.05
+          ]
+        },
+        {
+          "group": 10052,
+          "px": 414,
+          "headroom_m_p50": 1504.2,
+          "mult_p50": 1.0,
+          "mult_p10_p90": [
+            0.8435,
+            1.0
+          ]
+        },
+        {
+          "group": 10063,
+          "px": 11508,
+          "headroom_m_p50": 465.0,
+          "mult_p50": 0.465,
+          "mult_p10_p90": [
+            0.05,
+            1.0
+          ]
+        },
+        {
+          "group": 10066,
+          "px": 16313,
+          "headroom_m_p50": 713.3,
+          "mult_p50": 0.7133,
+          "mult_p10_p90": [
+            0.05,
+            1.0
+          ]
+        },
+        {
+          "group": 10067,
+          "px": 27217,
+          "headroom_m_p50": 581.0,
+          "mult_p50": 0.581,
+          "mult_p10_p90": [
+            0.05,
+            1.0
+          ]
+        },
+        {
+          "group": 10069,
+          "px": 24139,
+          "headroom_m_p50": 802.1,
+          "mult_p50": 0.8021,
+          "mult_p10_p90": [
+            0.05,
+            1.0
+          ]
+        },
+        {
+          "group": 40001,
+          "px": 18242,
+          "headroom_m_p50": 22.6,
+          "mult_p50": 0.05,
+          "mult_p10_p90": [
+            0.05,
+            0.05
+          ]
+        },
+        {
+          "group": 40004,
+          "px": 32803,
+          "headroom_m_p50": 176.9,
+          "mult_p50": 0.241,
+          "mult_p10_p90": [
+            0.1551,
+            0.8137
+          ]
+        }
+      ],
+      "mult_p10_p50_p90": [
+        0.05,
+        0.2613,
+        1.0
+      ]
+    }
+  },
+  "fields": {
+    "zs_fit": {
+      "shape": [
+        1626,
+        4764
+      ],
+      "dtype": "<f4",
+      "sha256": "f87098d0f90800a9ae1d463955546fee1a0b231bf43b8d5085aa14a934b920e6"
+    },
+    "upl_tr": {
+      "shape": [
+        1626,
+        4764
+      ],
+      "dtype": "|b1",
+      "sha256": "bbda918300f6ab678b8aff08ec3041bbbb7e0a781fe68a49121a975cf629a844"
+    },
+    "phc_hills": {
+      "shape": [
+        1626,
+        4764
+      ],
+      "dtype": "|b1",
+      "sha256": "1c2ffdf06de1843dbff61b5a05f9281d747a9e00ad13395f84b27bd61aa24a4a"
+    },
+    "phc_bgp": {
+      "shape": [
+        1626,
+        4764
+      ],
+      "dtype": "<f8",
+      "sha256": "8f33c3fa23210fa6b1620ca1dd95ad827be31d444a7abcaa1c8ecb4fd49435c9"
+    },
+    "hh_excl": {
+      "shape": [
+        1626,
+        4764
+      ],
+      "dtype": "|b1",
+      "sha256": "084974a867d842987f072bd06cb703e1a5530408cb95c85a810311be77bde5ba"
+    },
+    "rk_aff": {
+      "shape": [
+        1626,
+        4764
+      ],
+      "dtype": "|b1",
+      "sha256": "76b20de5dc79cf091dc2b4aba3e694d51a16ddef56cee6fd2194a9af3f2d5b0a"
+    },
+    "lab_l0": {
+      "shape": [
+        1626,
+        4764
+      ],
+      "dtype": "<i4",
+      "sha256": "4402e5d3305280d4e07d57e045ac334e202ed061786339f1a51a411205c64fe1"
+    },
+    "driver_outlets": {
+      "shape": [
+        1626,
+        4764
+      ],
+      "dtype": "|b1",
+      "sha256": "a4c974c557042bc03d9f5df80eb7f8c7b00f3db2acb17a5b5e28faea708d064d"
+    },
+    "driver_protect": {
+      "shape": [
+        1626,
+        4764
+      ],
+      "dtype": "|b1",
+      "sha256": "6c18bc7b1065152af61ee9547f6358d7d7bd07f871f14ae97c8758a02c3c0abd"
+    },
+    "owned": {
+      "shape": [
+        1626,
+        4764
+      ],
+      "dtype": "|b1",
+      "sha256": "e883d66e7f82acc5876ae350b7935d5b5e782364768f6c95c5f9dd048d3eb518"
+    }
+  },
+  "payload": {
+    "path": "ChatGPT/world_model/evidence/carrand_native_preparation_part_2_v5.work/CARRAND_NATIVE_PREPARATION_PART_2_v1.npz",
+    "sha256": "d6cdfef942e789d90dbabd3b93c57571ab821e6fcfbed914c9577be16e3faa3e",
+    "bytes": 33981635
+  },
+  "compressed_bytes": 33981635,
+  "adapted_source": {
+    "path": "ChatGPT/world_model/evidence/carrand_native_preparation_part_2_v5.work/D47_NATIVE_PREPARATION_ADAPTED_v1.py",
+    "sha256": "34b6682e101cb01a33532affb3388ea3b190212578038ca7ec6e8f49f119b145",
+    "bytes": 32412
+  },
+  "full_driver_prepared": false,
+  "terrain_grown": false,
+  "whole_fits_complete": false,
+  "scope": "Original D47 transient pre-raise, plateau stamp clocks/bases, family relief and hill headroom executed on certified dependency support; exact actual-tile native fields saved. Current physical water/island precedence corrects legacy outlet/class flags. Needs independent validation and the other saved half before preparation acceptance; no resampling or erosion."
+}
