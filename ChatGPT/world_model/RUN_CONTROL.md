@@ -128,3 +128,8 @@ Contract v61 binds original complete-island/pass assignments and certified sourc
 ## Current contact source carry and driver context survey
 
 Contract v62 binds separate current lake/flowing-body identities, physical water/beds and source land datum carry for 384,908 native cells. The actual C29 boundary runs in two serial jobs; 75 independent checks pass. Exact latest native plain controls and 5,334 dry-shore minima survive. Original IDs/reference and all relative source fields are preserved. The actual D47 initial group survey shows both target growth groups reach unknown support; a local tile also crosses unknown cells. Complete driver/pass/fitting context must be acquired before growth. Seven jobs pass without policy changes or native faults. Catalogue v10 preserves all 470 prior assets, with 476 now bound. This is source proof, not final terrain or hydrology acceptance.
+
+
+## Whole-native driver-support preparation
+
+Contract v63 retains exact whole-native lone and nonmain-land masks/remaps and complete membership for all eight LP rough regions. Refinement removes 3,769,954 cells introduced by coarse support bounds; the three contact mountains remain in a conservative northern initial group of 2,535,413 dilated cells (2,383,913 possible source cells). Twelve independent monolithic topology and whole-native packing checks pass. Actual pass preparation, exact source eligibility, full fit-group support, expanded source fields and growth remain; the 7,797,448-cell buffered rectangle is not a driver-ready tile. Eight serial jobs pass without a policy change or native fault. Catalogue v11 binds 485 retained assets, all 476 prior assets unchanged.
