@@ -133,3 +133,8 @@ Contract v62 binds separate current lake/flowing-body identities, physical water
 ## Whole-native driver-support preparation
 
 Contract v63 retains exact whole-native lone and nonmain-land masks/remaps and complete membership for all eight LP rough regions. Refinement removes 3,769,954 cells introduced by coarse support bounds; the three contact mountains remain in a conservative northern initial group of 2,535,413 dilated cells (2,383,913 possible source cells). Twelve independent monolithic topology and whole-native packing checks pass. Actual pass preparation, exact source eligibility, full fit-group support, expanded source fields and growth remain; the 7,797,448-cell buffered rectangle is not a driver-ready tile. Eight serial jobs pass without a policy change or native fault. Catalogue v11 binds 485 retained assets, all 476 prior assets unchanged.
+
+
+## 11 October continuation: full-native pass and island membership
+
+Current contract v64 / audit SI-116 through SI-119 records eight serial bounded jobs. Source-pass decisions and positive island/upland membership are resolved. Held driver-pass effects are excluded from the northern contact group, including absorbed pockets. The refined upper mask remains a support envelope, not a final driver tile. Continue numeric source fields, raw stamp/margin positivity, exact hole support and complete fitting groups. The island v1 provenance gap was repaired by a transform-bound v2 replay, with every NPY member unchanged; both runs remain retained. Preservation catalogue v13 binds 498 assets and supersedes v12/v11 for future delivery checks. All prior arrays remain unchanged. No visual decision is pending and no growth job is live.
