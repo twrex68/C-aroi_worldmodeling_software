@@ -301,3 +301,8 @@ Contract v96 / SI-251–254. Two full erosion steps preserve all fixed banks and
 ## 12 October: all remaining numeric sources verified
 
 Contract v97 / SI-255–258. All 63 smaller fitting dependencies have separate verified numeric sources. Driver context, nonlocal preparation and growth remain. Region 121 controller 40604 is held at 23; release only carrand_remaining_sources_v1 after delivery to resume 24. Parent regional and northern holds stay intact. Catalogue v47 preserves every source array and checkpoint.
+
+
+## 13 October: complete smaller-region context and noise operands
+
+Contract v98 / SI-259–263. All63 context surveys, original preparation requirements and eleven full-sheet noise recipes are retained. See exact gate results before preparation. Region121 is held41; release only remaining_context_v1 after delivery to resume42. Parent holds remain. Catalogue v48 covers every new array and checkpoint.

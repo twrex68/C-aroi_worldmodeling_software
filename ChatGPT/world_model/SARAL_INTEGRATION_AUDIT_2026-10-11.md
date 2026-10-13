@@ -1688,3 +1688,34 @@ There are 5,621 passing regional source checks. Each region now has its own comp
 Catalogue v47 independently verifies 1,956 assets / 11,309,434,101 bytes, with all 1,673 prior assets and both original inputs unchanged. It preserves all 63 ownership masks, 115 exported source tiles, 63 complete source containers, independent evidence and Region 121 checkpoints 3–23. No new numerical failure, native fault or automatic retry occurred. Integrity verification is not a verified independent backup.
 
 After delivery release only the exact remaining-sources hold for controller 40604 to resume 24. Do not release its regional or northern parents. Next inspect the original driver support requirements for each of the 63 complete sources, then prepare complete context/nonlocal operands, working geometry and full original growth. The 51 whole fitting groups, later terrain/carving/joins, author plates and hydrology remain open. No new author decision is needed for this source milestone.
+
+
+## SI-259: complete driver context for all remaining source regions
+
+The previous user-facing turn answered a status question and did not change authoritative terrain state. This continuation revalidated the 12 successful export receipts and the actual live held controllers before running the independent survey. Region121 had advanced to41/600 before its checkpoint-boundary hold; no numerical worker was interrupted. Read-only navigation encountered two absent guessed historical preparation filenames; actual file inventories resolved the paths and no data was changed by those misses.
+
+The actual original grouping and 24-cell tile buffers require 5,876,049 additional context cells across the63 regions. All370 ring tiles were exported with the unchanged complete physical/source reader. Rebatching changed only the schedule from47 groups of at most8 tiles to12 groups of at most32: tile IDs, order, bounds, cell counts and source equations were checked unchanged. It reduces repeated source loading while retaining streaming export and the approved limits.
+
+## SI-260: independent context arithmetic and nonlocal closure
+
+The survey replays every ring's source arithmetic, registered datum and exact native bank/valley controls. It checks saved routing, distinct lake identities, ownership, finite Gaussian support, nearest water/clock support and complete intersecting stamp components. Whole-sheet stamp density is evaluated from the original classes and normalized by its original global maximum; the cached field is reused read-only across regions.
+
+There are 11,129 passing checks of 11,132; all context closure gates passed = False. Explicit unresolved regions: [{"initial_region": 104, "failed_checks": ["all_needed_fjord_water_donors_inside_complete_context"]}, {"initial_region": 106, "failed_checks": ["all_needed_fjord_water_donors_inside_complete_context"]}, {"initial_region": 115, "failed_checks": ["all_needed_fjord_water_donors_inside_complete_context"]}]. Survey success does not relabel failed nonlocal gates: each region keeps its exact result and any failure blocks actual preparation.
+
+The three failures are regions104/106/115, solely their nearest-water support. Each receives the established384-cell water-only extension, sampling current physical water and preserving dry islands and inner banks. Independent replay changes the batching, checks every external cell, uses a KD-tree to verify nearest distances, and additionally reproduces EDT coordinates including ties. All 27 independent water checks pass. The composite manifest passes 191 checks and binds every resolved dependency for all63 regions. It retains the original failed local proofs rather than overwriting them.
+
+The first water-extension attempt is retained as failed:104/106 passed, while115 had222 unproven conservative queries and minimum clearance -15.002cells. The diagnosed v2 correction increases only115's search from384 to448cells; the other two searches are reused unchanged. Both the builder and independent checker preserve this distinction. This is an explicit support repair after inspection, not an automatic retry or altered terrain recipe.
+
+## SI-261: original preparation requirements measured
+
+The follow-up inventory measures local transient-upland presence, original noise-call predicates and complete type3 island groups needed for their global uplift maxima. These are actual full-context/core predicates. All measured preparation requirements satisfied = False; unresolved: [{"initial_region": 104, "failed_checks": ["context_closure_verified"]}, {"initial_region": 106, "failed_checks": ["context_closure_verified"]}, {"initial_region": 115, "failed_checks": ["context_closure_verified"]}]. A locally empty transient domain or missing island maximum cannot silently be treated as a valid cropped version of the global recipe.
+
+The original inventory's only unmet requirements were those same three water checks; its transient and island-group requirements pass in every region. The independent water repairs and composite manifest close these dependencies. All63 regions are now admitted to original native preparation; that numerical stage has not yet run.
+
+## SI-262: all original noise operands preserved by region
+
+Eleven bounded serial jobs evaluate the original full-sheet seeded noise fields once each. Every full-field hash and float32 mean/standard deviation equals the earlier preserved original calculation. Each job saves raw and normalized arrays for each of the63 contexts, checks every actual overlap against Region143's retained arrays, and reads the saved arrays back exactly. Family-K inputs remain unclipped until their original weighted combination in the driver. All693 new per-region containers total 660,321,378 bytes. These are preparation operands, not grown terrain or completed fitting.
+
+## SI-263: preservation and continuation
+
+Catalogue v48 verifies 3,185 assets / 12,759,858,819 bytes, with all1,956 prior assets and both original inputs unchanged. It includes all new context/geometry/noise arrays and Region121 checkpoints24–41. No new native fault or automatic retry occurred. Integrity verification is not an independent backup. After committed delivery release only the exact remaining-context hold to resume Region121 at42. Its two parent holds remain in place. Continue original driver preparation and growth, then51 whole fitting groups, later carving/stages/joins, visual review and hydrology. No new author decision is required for this milestone.
