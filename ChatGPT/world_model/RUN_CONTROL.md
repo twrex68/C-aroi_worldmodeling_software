@@ -371,3 +371,8 @@ Contract v110 / SI-290. ACK_postfit_context_v1 holds controller21780 before Regi
 ## 13 October: texture source coverage and native returns
 
 Contract v111 / SI-291. ACK_texture_source_v1 holds controller21780 before Region34; release after final delivery/commit. All41 completed original smaller regions have verified native returns.63,587 missing texture source cells are retained and verified.59 additional candidate growth components require separate admission; never patch the running controller's pinned plan. Continue22 original small regions and four large schedules serially under policyv4.
+
+
+## 13 October: additional texture source admission and completed original small returns
+
+Contract v112 / SI-292. All63 original smaller regions have verified native returns. All59 extra donor source components are admitted and retained; wider context/preparation/erosion are pending. The failed no-saddle context check and read-only PowerShell native fault remain explicit records. Bounded recovery passed. Controller21780 stays held before Region121 step115 until final delivery/commit, then RELEASE_texture_admission_v1 resumes its unchanged larger-region queue. Policyv4 remains1800seconds,4 affinity slots,12,000,000,000-byte memory,serial numerical jobs,oneattempt,stoponfault.
