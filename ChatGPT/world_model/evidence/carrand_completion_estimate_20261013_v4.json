@@ -1,0 +1,89 @@
+{
+  "schema": "carrand-completion-estimate-v4",
+  "observed_utc": "2026-10-13T21:05:53.2058498Z",
+  "scope": "Carrand connected terrain, hydrology validation and representative reuse proof; excludes world rollout",
+  "basis": "Engineering estimate, not a measured percentage of terrain cells or simulation steps",
+  "estimated_work_remaining_percent": [
+    50,
+    60
+  ],
+  "estimated_known_serial_compute_remaining_hours": [
+    25,
+    35
+  ],
+  "estimated_total_continued_work_days": [
+    4,
+    10
+  ],
+  "excludes": "Author review waiting time; not a guaranteed finish date",
+  "uncertainty": "Low confidence overall. Later fitting, terrain integration and hydrology have not been timed end to end. Further host interruptions or defects can extend the estimate. Work percentage is an engineering judgement, not elapsed-time or completed-cell percentage.",
+  "small_regions": {
+    "grids_prepared": 63,
+    "complete_erosion": 27,
+    "queued_or_running": 36,
+    "next_region": 58,
+    "controller_pid": 21780,
+    "controller_filetime": 134363945879720415,
+    "controller_initially_held": true,
+    "status": "Controller21780 is acknowledged at HOLD_postfit_context_v1 before Region58. Post-fit dependency inventory runs serially; no erosion was interrupted."
+  },
+  "larger_progress": [
+    {
+      "target": 600,
+      "region": "121",
+      "recent_seconds_per_step": 11.819453500000236,
+      "done": 93
+    },
+    {
+      "target": 600,
+      "region": "143",
+      "recent_seconds_per_step": 13.443411000000197,
+      "done": 57
+    },
+    {
+      "target": 300,
+      "region": "northern",
+      "recent_seconds_per_step": 185.21294479999779,
+      "done": 31
+    },
+    {
+      "target": 300,
+      "region": "12",
+      "recent_seconds_per_step": 80.82347959999606,
+      "done": 2
+    }
+  ],
+  "remaining": [
+    "Finish erosion of smaller and larger regions, retaining all checkpoints.",
+    "Fit and assemble complete terrain groups with all neighbouring dependencies; preserve separate lake identities and verify native returns.",
+    "Complete receiving-channel carving, downstream terrain stages, mountain/shore/island joins and integrity checks.",
+    "Present integrated terrain review plates.",
+    "Validate catchments, water balance, river/falls/tailwater hydraulics and representative reuse on another plate."
+  ],
+  "preservation_catalogue": "ChatGPT/world_model/evidence/carrand_data_preservation_v57.json",
+  "runtime_note": "Controller21780 held cooperatively for bounded post-fit checks, then resumes the unchanged serial erosion queue. Earlier Windows interruption remains preserved with underlying cause unknown.",
+  "interruption": {
+    "path": "ChatGPT/world_model/evidence/carrand_controller_interruption_v2.json",
+    "bytes": 3935,
+    "sha256": "7f5974e0352a5582815d3357753ae4ee27b982d2d6f01f7873a1b7510879c22d"
+  },
+  "native_returns": {
+    "independently_verified_regions": 9,
+    "completed_regions_awaiting_return": 18
+  },
+  "fitting_inputs": {
+    "status": "Core fields, plateau-following operands and 15 km spread independently verified. Complete-component and composed texture-context inventory is in progress; whole fits are incomplete.",
+    "groups": 55,
+    "native_core_cells": 5300166
+  },
+  "current_evidence": [
+    "ChatGPT/world_model/evidence/carrand_continuation_chain_v2/ACK_postfit_context_v1.json",
+    "ChatGPT/world_model/evidence/carrand_continuation_chain_v2/JOB_0022_RESULT.json",
+    "ChatGPT/world_model/profiles/carrand_system_contract_v109.json"
+  ],
+  "supersedes": {
+    "path": "ChatGPT/world_model/evidence/carrand_completion_estimate_20261013_v3.json",
+    "bytes": 3488,
+    "sha256": "151b272d450b2f016f827e29b010e01a8435ad6e37daa40ee652dd12d9e935cf"
+  }
+}
