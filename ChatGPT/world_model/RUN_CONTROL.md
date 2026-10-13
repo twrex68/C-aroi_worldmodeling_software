@@ -246,3 +246,8 @@ Contract v85 / SI-202–205: complete context, expanded water-donor closure, eig
 ## 12 October evening: region-12 fine grid and two actual growth steps verified
 
 Contract v86 / SI-206–209: 11,842,614 fine-grid cells replay the original driver inputs exactly; 200 model bounds protect 27 native floors through the exact rounded return. First full step, fresh complete-state recovery and a contiguous second step pass. Region-12 step three is prepared, not executed; 298 raw steps remain. The original northern controller resumed after step seventeen. Catalogue v34 covers stable regional data through step two and northern data through step seventeen. Confirm live process identity and terminal records; keep jobs serial. Other dependencies, whole fits, final terrain and hydrology remain.
+
+
+## 12 October evening: complete region-143 source and original pass geometry verified
+
+Contract v87 / SI-210-213: 3,125,178 source-buffer cells and 118 held-pass geometry arrays retained. All 695 source checks and 46 geometry checks pass. Four of thirteen candidates have shaped geometry; eight small and one no-flank skip follow original rules. Saddle application and actual erosion ownership remain pending. Original northern controller resumed after step nineteen; Region 12 remains at two steps. Catalogue v35 verifies 1,270 assets / 4,703,500,626 bytes and original inputs. Policy: 600 seconds per job, four cores, 12 decimal GB, 256 MiB output, serial, one attempt, no automatic retry. Continue complete preparation and exact checkpointed evolution before whole fits, final terrain and hydrology.
