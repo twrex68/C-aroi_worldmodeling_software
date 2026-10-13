@@ -331,3 +331,8 @@ Contractv102 / SI-276–277. All3806 assets and1820 metadata files pass in the o
 ## 13 October: full prepared fitting membership verified
 
 Contract v103 / SI-278–279. All 67 preparations and 51 group memberships are independently verified; four source-plan exclusions are approved water. Regions 66, 7 and 5 completed 300 steps. Controller 40240 is held at Region 16 for bounded metadata delivery and a local commit, then resumes its 60 remaining regions. Source pins, parent holds, resource limits and no-retry rules remain intact. Catalogue v51 preserves all 3,813 assets. Exact release/terminal receipts govern live state.
+
+
+## 13 October: original native returns verified
+
+Contract v104 / SI-280–281. Regions 66, 7, 5 and 16 have complete verified native returns. Controller 40240 is held at Region 38 for bounded delivery and local commit, then continues59 smaller regions. Preserve every parent hold until its controller's completion. Catalogue v52 retains all assets. Exact release/terminal receipts govern live state.
