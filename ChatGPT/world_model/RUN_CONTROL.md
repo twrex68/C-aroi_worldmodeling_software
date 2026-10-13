@@ -341,3 +341,8 @@ Contract v104 / SI-280–281. Regions 66, 7, 5 and 16 have complete verified nat
 ## 13 October: replacement serial controller after held-process loss
 
 Contract v105 / SI-282–283. Old controllers are absent; old holds remain history. New controller10996 uses carrand_continuation_chain_v1, an initial exact START-bound RUN_RELEASE and cooperative next_task acknowledgments. It continues59 small regions and four larger schedules from verified checkpoints, with no numerical retry. Preflight revalidated all3823 assets, sources and eight checkpoint states. Boundaries, stop records and actual process identities govern live status.
+
+
+## 13 October: recovery after observed host reboot
+
+Contractv106 / SI-284–285. Controller10996 is absent after an unexpected Windows reboot. Region38 is complete; Region42 v2 has three retained zero-filled setup records and no published work. Recovery checks all3829 assets and nine growth states. New controller21780 / carrand_continuation_chain_v2 continues58 small regions and the four large schedules after exact initial release. Fresh v3 setup and controller records flush bytes before publication; profile bytes are flushed before numerical launch. No power-loss or host-stability guarantee is claimed. Old controller records and damaged setup remain historical; never overwrite them or retry them automatically.

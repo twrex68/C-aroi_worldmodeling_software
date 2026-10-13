@@ -1,0 +1,69 @@
+{
+  "schema": "carrand-completion-estimate-v2",
+  "observed_utc": "2026-10-13T19:52:18.3318029Z",
+  "scope": "Carrand connected terrain, hydrology validation and representative reuse proof; excludes world rollout",
+  "basis": "Engineering estimate, not a measured percentage of terrain cells or simulation steps",
+  "estimated_work_remaining_percent": [
+    50,
+    60
+  ],
+  "estimated_known_serial_compute_remaining_hours": [
+    25,
+    35
+  ],
+  "estimated_total_continued_work_days": [
+    4,
+    10
+  ],
+  "excludes": "Author review waiting time; not a guaranteed finish date",
+  "uncertainty": "Low confidence overall. Later fitting, terrain integration and hydrology have not been timed end to end. Further host interruptions or defects can extend the estimate. Work percentage is an engineering judgement, not elapsed-time or completed-cell percentage.",
+  "small_regions": {
+    "grids_prepared": 63,
+    "complete_erosion": 5,
+    "queued_or_running": 58,
+    "next_region": 42,
+    "controller_pid": 21780,
+    "controller_filetime": 134363945879720415,
+    "controller_initially_held": true
+  },
+  "larger_progress": [
+    {
+      "target": 600,
+      "region": "121",
+      "recent_seconds_per_step": 11.819453500000236,
+      "done": 93
+    },
+    {
+      "target": 600,
+      "region": "143",
+      "recent_seconds_per_step": 13.443411000000197,
+      "done": 57
+    },
+    {
+      "target": 300,
+      "region": "northern",
+      "recent_seconds_per_step": 185.21294479999779,
+      "done": 31
+    },
+    {
+      "target": 300,
+      "region": "12",
+      "recent_seconds_per_step": 80.82347959999606,
+      "done": 2
+    }
+  ],
+  "remaining": [
+    "Finish erosion of smaller and larger regions, retaining all checkpoints.",
+    "Fit and assemble the 51 complete terrain groups; migrate distinct lake identities and verify native return.",
+    "Complete receiving-channel carving, downstream terrain stages, mountain/shore/island joins and integrity checks.",
+    "Present integrated terrain review plates.",
+    "Validate catchments, water balance, river/falls/tailwater hydraulics and representative reuse on another plate."
+  ],
+  "preservation_catalogue": "ChatGPT/world_model/evidence/carrand_data_preservation_v53.json",
+  "runtime_note": "An unexpected Windows reboot is observed. Region38 completed; three Region42 setup files are zero-filled and its work directory is empty. All3829 assets and nine saved growth states reverified. Replacement controller is initially held. Underlying reboot cause remains unknown; no completed growth repeated.",
+  "interruption": {
+    "path": "ChatGPT/world_model/evidence/carrand_controller_interruption_v2.json",
+    "bytes": 3935,
+    "sha256": "7f5974e0352a5582815d3357753ae4ee27b982d2d6f01f7873a1b7510879c22d"
+  }
+}
