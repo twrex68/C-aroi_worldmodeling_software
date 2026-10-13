@@ -1552,3 +1552,32 @@ The independent full-buffer verifier passes 2927 checks. It reconstructs origina
 Catalogue v42 preserves 1,483 assets / 7,773,438,321 bytes and verifies all prior v41 assets unchanged. The failed plan, inventory, prototype, amended plan, eleven source exports, verification and regional steps 3-13 retain receipts and original source/configuration snapshots. No new native fault occurred. Read-only navigation encountered unsupported literal rg globs and a nonexistent legacy helper/log path; navigation was corrected without changing source or arrays.
 
 After this stable delivery, release the exact regional hold so the same Region 143 controller resumes step 14. Northern remains held until the regional chain completes 600 steps. Region 121 still requires its five held-pass effects, post-saddle ownership and fixed-bank protection proofs, complete numerical operands and geometry before erosion. Whole fitting membership must respect physical fixed exclusions; no partial means or percentiles are admitted. Final terrain joins, review and hydrology remain open. No author decision is needed for this implementation of already approved controls.
+
+
+## SI-236: sixth contextual pass requires a complete source enclosure
+
+The previous goal turn made concrete progress: v92 preserved complete native land priority and resumed regional growth. Region 143 has now reached 22/600. Both existing controllers are cooperatively held; no numerical worker was interrupted. The first Region 121 saddle-geometry job correctly failed an ordinary assertion: the five passes touching original ownership omitted context pass 20. Its padded effect extended beyond the old right edge. All six passes (1, 15, 16, 17, 18, 20) must be calculated from complete context, even when one does not belong to the selected growth region.
+
+## SI-237: expanded native land controls and exact source extension
+
+The first four-column source extension failed the bank-mask guard: the finite old inventory did not cover 120 additional bank cells and seven water cells. No guard was bypassed. The corrected full-context inventory passes 16 checks, including all previous controls unchanged. The 3,329,794-cell buffer carries 17,924 bank cells, all 1,062 valley cells, 54,303 wet cells and 6,926 fixed inner banks. The 145 analytic mean flags remain covered by the already reconciled native pack. The extra 8,632 cells are context only; initial source ownership stays 1,048,830.
+
+All prior source values and dtypes survive the extension exactly. Independent verification passes 63 checks, including all twenty fields across the entire enlarged 231,450-cell northern overlap, resampled physical contacts, native targets and fixed routing. It found four inherited summary totals in the immutable extension record: source-domain cells 1,361,565 -> 1,366,317; unrelated source cells 312,735 -> 317,487; shared prior source cells 230,850 -> 231,450; source-tile bytes 84,528,033 -> 84,754,107. The verified companion explicitly supersedes those totals. Payloads and downstream saddle results are unchanged and remain valid; never silently rewrite the original record.
+
+## SI-238: original held-pass arithmetic, noise and donors proven
+
+All six held-pass geometries pass 25 checks against original global identities and a second complete enclosure. Four original full-sheet-normalized noise fields are retained with their original working precision. Donors pass 8 independent checks, including exact alternate-context ties and strictly farther omitted support. The original D47 saddle block is applied unedited; all original masks, relief and coefficients are retained.
+
+The original block casts working start heights to float32. The corrected verifier tests that exact representation and separately retains authoritative float64 targets, instead of demanding impossible float64 equality after the original cast. Largest fixed-height rounding is 6.10303143276e-05 m (about 0.061 mm), with no change beyond the original float32 rounding. All fixed water/bank controls and shore minima pass.
+
+## SI-239: select only the connected Region 121 domain
+
+The context includes a sixth pass associated with a different region. Seeding all released pass cells would incorrectly add that unrelated component. Selection now seeds surviving original Region 121 members, using the unchanged original post-saddle domain; all context pass effects remain saved. Of 3,956 released cells, 3,184 join Region 121 and 772 remain unrelated context. Removing 245 held cells leaves exactly 1,051,769 selected cells in one connected component. Application passes 32 checks; independent replay passes 63, including alternative enclosure, original equations, independent disk connectivity and fixed routing. Region 121 erosion has not yet begun.
+
+The preparation-support inventory passes 9 checks. Six outer-context parts must add 705,472 cells around the preserved source; their proposed box is [1488, 3830, 1247, 2970]. Extend native bank/valley priority to any new contacts rather than applying the finite inventory outside its bounds. Full-context nonlocal operands, native/fine geometry and growth remain next.
+
+## SI-240: preservation, continuation and provisional completion estimate
+
+Catalogue v43 preserves 1,514 assets / 8,348,599,912 bytes and verifies all previous v42 assets unchanged. Both ordinary failed attempts, corrected exports, inventories, noise/donor fields, saddle payload/replay and regional steps 14-22 retain their source/configuration snapshots and receipts. No new native fault occurred. Release only the exact regional saddle hold after stable delivery; keep northern held until regional growth completes. All jobs remain serial with the approved 1800-second limit, four-core affinity, 12 decimal GB memory and 256 MiB output.
+
+At the author's status request, the planning estimate remains 50-60% of the full Carrand pilot work left, including hydrology and representative reuse proof. Three already measured growth sequences alone need roughly 23-30 further serial hours. Region 121 and downstream fitting/integration/hydrology are not yet fully timed. Provisionally allow 4-10 days of continued work plus review pauses; this excludes whole-world rollout and is not a measured overall completion percentage. Final stages still include full terrain fitting/carving/joins, independent terrain and checkpoint proof, author visual review, estuary/tailwater, current catchments/forcing, separate lake/system ledgers and other-plate checks.

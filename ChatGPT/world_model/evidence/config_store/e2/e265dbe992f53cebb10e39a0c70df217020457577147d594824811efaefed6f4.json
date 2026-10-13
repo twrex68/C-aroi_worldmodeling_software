@@ -1,0 +1,149 @@
+{
+  "passed": true,
+  "checks": {
+    "every_needed_donor_present": true,
+    "range_source_exists_no_fallback": true,
+    "all_omitted_donors_strictly_farther": true,
+    "independent_nearest_distance_exact": true,
+    "every_donor_original_range": true,
+    "alternate_context_complete": true,
+    "every_donor_and_tie_exact_in_second_context": true,
+    "saved_donors_and_values_exact": true
+  },
+  "inputs": {
+    "source_binding": {
+      "path": "ChatGPT/world_model/profiles/carrand_source_prefix_reader_v2.json",
+      "bytes": 18118,
+      "sha256": "5f520799a771d25934fbbf6262eefd52d95594be52a07373ebe97842e0602bc2"
+    },
+    "provenance_dependencies": {
+      "path": "ChatGPT/world_model/profiles/carrand_fit_region_121_saddle_donors_v2_dependencies.json",
+      "bytes": 22854,
+      "sha256": "3a3c3c7cc10fad88dc8d6e70c9853b1e03f2bb23381b5116cb21173e75cc408f"
+    },
+    "source": {
+      "path": "ChatGPT/world_model/evidence/carrand_northern_complete_source_v1.work/CARRAND_NORTHERN_COMPLETE_SOURCE_v1.json",
+      "bytes": 191637,
+      "sha256": "17b279bd05c07ac675871315099b2b7ce5663163db40c169508e91d30ee3f7de"
+    },
+    "driver": {
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_mountain_lem_v47_saral.py",
+      "bytes": 347002,
+      "sha256": "01c3f9086405d0736dce0b20e9ac9739363483d8411862f3b5843e84c20d7bbf"
+    },
+    "runtime_probe": {
+      "path": "ChatGPT/world_model/evidence/carrand_runtime_probe_v4.json",
+      "bytes": 12641,
+      "sha256": "e5c34e70f0065a2d90fa878015229dcb69916fdea74ba66a6089e23af1260204"
+    },
+    "terrain": {
+      "path": "ChatGPT/world_model/profiles/carrand_saral_terrain_v17.json",
+      "bytes": 9889,
+      "sha256": "a7cb554ebaee699cce08addb9429ca9220fe01291fddbd7b0494938e0220b03b"
+    },
+    "held_passes": {
+      "bytes": 9717,
+      "path": "ChatGPT/world_model/evidence/carrand_held_pass_support_v1.work/CARRAND_HELD_PASS_SUPPORT_v1.json",
+      "sha256": "43acde27b6d59efa1bf29b6edb656475f662bf443e372c3cf50bfef35e2818cf"
+    },
+    "regional_source": {
+      "path": "ChatGPT/world_model/evidence/carrand_region121_source_extended_v1.work/CARRAND_REGION121_EXTENDED_SOURCE_v1.json",
+      "sha256": "066c141fa3ec4c876f8b77213f80f84377c5294a13e1ab7fec0ecbaa34844eae",
+      "bytes": 180657
+    },
+    "background_profile": {
+      "bytes": 2508,
+      "path": "ChatGPT/world_model/profiles/carrand_northern_background_part_1_v1.json",
+      "sha256": "ddc4bd3b55888153a26f312a87db0000a37c13c68f3536387eafecebf1314574"
+    },
+    "plan": {
+      "path": "ChatGPT/world_model/evidence/carrand_region121_source_extended_v1.work/CARRAND_REGION121_EXTENDED_PLAN_v1.json",
+      "sha256": "1a340eec470e8459d0f1da739e0f27287b089d68ee24b69040881a1344ac0580",
+      "bytes": 53253
+    },
+    "noise_source": {
+      "path": "v3_new_world/modeling/scripts/cearoi_noise_v1.py",
+      "bytes": 4212,
+      "sha256": "c68a536c9b8107dde29d5061c5021b717eb93e53432d7e245347ea61379e1161"
+    },
+    "held_geometry": {
+      "path": "ChatGPT/world_model/evidence/carrand_fit_region_121_saddle_geometry_v2.work/CARRAND_HELD_REGION_GEOMETRY_v1.json",
+      "sha256": "cbb49e95e8248f312de3c9b99f8ae32a3b9fbd519811170c82b73da952b9e3e4",
+      "bytes": 44202
+    }
+  },
+  "native_bbox": [
+    1580,
+    3738,
+    1339,
+    2882
+  ],
+  "alternate_context_bbox": [
+    2014,
+    3465,
+    1685,
+    2882
+  ],
+  "donor_queries": 3956,
+  "minimum_omitted_clearance_pixels": 24.658335935873666,
+  "minimum_alternate_clearance_pixels": 22.188611699158102,
+  "maximum_donor_distance_pixels": 15.811388300841896,
+  "fields": {
+    "native_index": {
+      "shape": [
+        3956
+      ],
+      "dtype": "<i8",
+      "sha256": "1417e8965cc369fb26e756f8b7dcd84b9d5c515fe1b5f0421f0cf777aa061668"
+    },
+    "donor_native_index": {
+      "shape": [
+        3956
+      ],
+      "dtype": "<i8",
+      "sha256": "090335f2fc96e2fe8442613f6e3f538bad531e037705103802f67062241b6fb2"
+    },
+    "distance_squared": {
+      "shape": [
+        3956
+      ],
+      "dtype": "<i4",
+      "sha256": "14f3b27aad854cc680eb6ea4a49f5f5596bcb094c82da474c02384db90a644f0"
+    },
+    "k_mult": {
+      "shape": [
+        3956
+      ],
+      "dtype": "<f4",
+      "sha256": "3b00548ac598ea481d5b83a243f973de1b3328354e7b5c918f6bc898160995b3"
+    },
+    "d_mult": {
+      "shape": [
+        3956
+      ],
+      "dtype": "<f4",
+      "sha256": "7bbd7353532168518ea2798c188c17936e1ad4f91e9e6a8716d174fc988a699a"
+    },
+    "acc_crit_km2": {
+      "shape": [
+        3956
+      ],
+      "dtype": "<f4",
+      "sha256": "da909f9dc55daced0350b2b5d4941a5e187d5f52500757cdec9f96a0e6b21bbd"
+    },
+    "family": {
+      "shape": [
+        3956
+      ],
+      "dtype": "|u1",
+      "sha256": "26cf91d0e763be498e06074a60653013e4ee51a2dff3cb792af4e8f86d0cc14d"
+    }
+  },
+  "payload": {
+    "path": "ChatGPT/world_model/evidence/carrand_fit_region_121_saddle_donors_v2.work/CARRAND_HELD_RANGE_DONORS_v1.npz",
+    "sha256": "6ea0ec644bcbe48cdbbd9f2fb70e4e4c6739f717084cc8a1f96a89062bf0de98",
+    "bytes": 13940
+  },
+  "saddle_heights_applied": false,
+  "scope": "All released-approach donor coordinates and original coefficient values retained. Range-source existence proves global fallback inactive. Independent KD-tree nearest distances, exact EDT ties in two enclosures and strict omitted-support separation certify every needed donor."
+}

@@ -276,3 +276,8 @@ Contract v91 / SI-228-231. Region 143 has two actual verified steps on its 4,972
 ## 12 October: native Saral land priority in Region 121
 
 Contract v92 / SI-232-235: complete source export and independent verification preserve bank/valley targets and explicit fixed inner-bank routing. Region 143 is held at 13/600 for delivery; release only its carrand_region121_source_v1 hold to resume 14. Northern stays held at 31/300; Region 12 stays 2/300. No native fault, retry or new terrain decision. Catalogue v42 covers this stable checkpoint; later growth outputs require a fresh audit.
+
+
+## 12 October: Region 121 contextual held passes verified
+
+Contract v93 / SI-236-240: all six contextual held passes and independent replay pass; selected erosion ownership is 1,051,769 cells. Expanded source metadata has an explicit independent correction companion. Region 143 is held at 22/600 for delivery; release only carrand_region121_saddles_v1 to resume 23. Northern stays 31/300 and Region 12 stays 2/300. Catalogue v43 preserves both failed attempts and all corrected arrays. Six outer-context parts and full Region 121 driver preparation remain. No geography question or policy change.
