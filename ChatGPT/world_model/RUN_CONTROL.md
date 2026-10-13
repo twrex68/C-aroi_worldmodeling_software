@@ -346,3 +346,8 @@ Contract v105 / SI-282–283. Old controllers are absent; old holds remain histo
 ## 13 October: recovery after observed host reboot
 
 Contractv106 / SI-284–285. Controller10996 is absent after an unexpected Windows reboot. Region38 is complete; Region42 v2 has three retained zero-filled setup records and no published work. Recovery checks all3829 assets and nine growth states. New controller21780 / carrand_continuation_chain_v2 continues58 small regions and the four large schedules after exact initial release. Fresh v3 setup and controller records flush bytes before publication; profile bytes are flushed before numerical launch. No power-loss or host-stability guarantee is claimed. Old controller records and damaged setup remain historical; never overwrite them or retry them automatically.
+
+
+## 13 October: complete prepared spread support
+
+Contractv107 / SI-286. Seven small regions complete. Controller21780 acknowledges HOLD_prepared_spread_v1 before Region29; release only that hold after delivery/commit. Original full-grid fitting spread and independent cropped verification agree at every prepared member. This stage supplies the saved denominator and support, not completed terrain fitting. Continue56 small regions and the four large schedules; sources and limits unchanged.
