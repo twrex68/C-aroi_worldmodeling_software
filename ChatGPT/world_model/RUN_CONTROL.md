@@ -281,3 +281,8 @@ Contract v92 / SI-232-235: complete source export and independent verification p
 ## 12 October: Region 121 contextual held passes verified
 
 Contract v93 / SI-236-240: all six contextual held passes and independent replay pass; selected erosion ownership is 1,051,769 cells. Expanded source metadata has an explicit independent correction companion. Region 143 is held at 22/600 for delivery; release only carrand_region121_saddles_v1 to resume 23. Northern stays 31/300 and Region 12 stays 2/300. Catalogue v43 preserves both failed attempts and all corrected arrays. Six outer-context parts and full Region 121 driver preparation remain. No geography question or policy change.
+
+
+## 12 October: Region 121 full native preparation verified
+
+Contract v94 / SI-241-246: complete context, expanded nonlocal operands and original D47 preparation pass. Retain explicit bank protection and float64 native targets in context reader v3 and preparation v3. Region 143 is held at 41/600; release only carrand_region121_context_v1 after delivery to resume 42. Northern remains 31/300; Region 12 remains 2/300. Catalogue v44 includes all failures, outputs and original inputs. Next: actual fine-grid geometry/resampling, Region 121 growth and recovery.

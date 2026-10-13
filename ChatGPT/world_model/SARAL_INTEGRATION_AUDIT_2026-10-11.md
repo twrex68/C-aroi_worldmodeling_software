@@ -1581,3 +1581,39 @@ The preparation-support inventory passes 9 checks. Six outer-context parts must 
 Catalogue v43 preserves 1,514 assets / 8,348,599,912 bytes and verifies all previous v42 assets unchanged. Both ordinary failed attempts, corrected exports, inventories, noise/donor fields, saddle payload/replay and regional steps 14-22 retain their source/configuration snapshots and receipts. No new native fault occurred. Release only the exact regional saddle hold after stable delivery; keep northern held until regional growth completes. All jobs remain serial with the approved 1800-second limit, four-core affinity, 12 decimal GB memory and 256 MiB output.
 
 At the author's status request, the planning estimate remains 50-60% of the full Carrand pilot work left, including hydrology and representative reuse proof. Three already measured growth sequences alone need roughly 23-30 further serial hours. Region 121 and downstream fitting/integration/hydrology are not yet fully timed. Provisionally allow 4-10 days of continued work plus review pauses; this excludes whole-world rollout and is not a measured overall completion percentage. Final stages still include full terrain fitting/carving/joins, independent terrain and checkpoint proof, author visual review, estuary/tailwater, current catchments/forcing, separate lake/system ledgers and other-plate checks.
+
+
+## SI-241: complete native targets and fixed-bank context routing
+
+The previous goal turn was progress: v93 committed all held-pass proofs and successfully resumed the existing regional controller. It advanced to 41/600 before acknowledging this turn's cooperative hold at 42. Northern remains held at 31/300; Region 12 remains 2/300. No worker was interrupted.
+
+Code inspection found the older context assembler recomputed routing from water and islands only, losing fixed inner-bank flags in a newly added context ring. New land-context v1 and post-saddle reader v3 preserve explicit saved routing, fixed-bank masks and exact native targets. NativeLandPriority v2 takes the complete approved bank/valley packs and reuses the verified absolute-carry arithmetic. All six context exports pass. Their 44 tiles add exactly 705,472 cells; the complete buffer is 4,035,266 cells. No approved target or original source array was overwritten.
+
+## SI-242: preserved reference-metadata failures and independent full context check
+
+Verification v1 stopped before array reads because two inherited native-control references omitted byte counts required by strict binding. Profile v2 adds checked sizes but then finds the inherited partition is also a hash-only reference. Verification v3 uses the existing partition's recorded SHA256 before cropping and retains both previous failed receipts/source snapshots. No numerical source was regenerated and no guard was bypassed. Read-only navigation also found several guessed historical helper/log names absent; subsequent navigation used the actual file inventory.
+
+The completed context check passes 1,168 of 1,170 gates. All land, source and routing checks pass: 21,781 bank targets, 1,062 valley targets, 8,571 fixed inner banks, original absolute source equations, relative fields, distinct lake IDs, full stamp components and unchanged saddle data. The ring adds 3,857 bank targets, 1,645 inner banks and 283 wet cells. Maximum original float32 working-height rounding remains 0.061 mm; authoritative float64 targets remain exact. The two remaining gates concern nonlocal water and stamp clocks, not terrain geometry or approval.
+
+## SI-243: exact expanded nonlocal support closes both outstanding gates
+
+The donor pass samples 3,711,744 additional surrounding cells, finding 18,129 current water cells. The search box is [1104, 4214, 863, 3354]. Every actual dry inner bank and island is excluded from the water mask. All 369 needed water donors are strictly inside complete support, with at least 262.614 pixels clearance from possible omitted water. All 88,276 actual clock queries have proven internal nearest upland donors; the minimum squared-distance advantage over any possible outside donor is 9,209 pixels squared. All 132,045 tested stamp cells also have complete nearest support.
+
+The independent whole-sheet proof passes 10 checks: separately computed external distances, complete stamp-component touch predicates, actual clock masks, differently batched physical-water replay and independently measured nearest water distances. Both missing counts are zero. The context's failed receipt stays failed; its two specific outstanding dependencies are resolved by these new, explicitly bound passing records.
+
+## SI-244: original noise operands and complete native driver preparation
+
+Eleven original full-sheet noise operands are preserved with original float32 global moments and the original family-K clipping order. The native driver calls five in this context: fjord25, fjord8, fjord60, upland12, upland4. Inspection identified an inherited verifier assumption requiring all eleven calls regardless of the actual source masks. Before executing the new preparation verifier, its expectation was changed to derive calls from the original bound constants, inherited flags and eligible cell masks. Unused fields remain preserved; no roughness is added where the original recipe skips it.
+
+Both native preparation halves pass the original D47 arithmetic on certified complete support. The second independently replays all six primary fields exactly. Extra secondary arrays retain native bank/valley masks, float64 targets/reference and inner-bank mask for downstream geometry. The fresh preparation verifier passes 63 checks, including exact values and routing on all 6,826 core inner banks. The actual core is 2150 by 1531 (3,291,650 cells), with 1,051,769 movable cells and 54,291 fixed wet cells. Original step selection requires 600 raw growth steps. This completes native preparation, not fine-grid resampling, erosion or whole fits.
+
+## SI-245: preservation and runtime accounting
+
+Catalogue v44 retains 1,611 assets / 9,589,772,629 bytes and verifies every previous v43 asset unchanged. All exports, failed attempts, corrected verification, nonlocal search arrays, noise fields, both prepared payloads and regional checkpoints 23-41 retain receipts and immutable configuration/source identities. No new native fault or automatic retry occurred; all jobs were serial under the unchanged four-core / 12 decimal GB / 256 MiB / 1,800-second policy. Independent backup is not verified.
+
+## SI-246: continuation at the actual working-grid boundary
+
+After delivery release only the exact regional context hold, so existing controller 4500 resumes at 42. Do not release northern directly. Region 121 next needs original actual fine-grid geometry and resampling with its explicit fixed native banks, native/fine floor and routing proof, bounded full-region growth/checkpoint recovery, all 600 inherited steps and whole fitting. Preserve the new bank/valley arrays through that path; do not return to the old water/island-only context assembler. Final terrain stages/joins, author plates and hydrology remain incomplete. No new author decision is required here.
+
+
+Delivery diagnostic: the first metadata-validation invocation reported a JSON parse error at line 557, column 18 without naming its file. A complete untracked-JSON scan then found no invalid files, and the full delivery revalidation passed after adding path-aware error reporting. No JSON or array was edited to resolve the diagnostic; its cause is unverified. The incident is retained in carrand_region121_delivery_diagnostic_v1.json. No numerical job was retried.
