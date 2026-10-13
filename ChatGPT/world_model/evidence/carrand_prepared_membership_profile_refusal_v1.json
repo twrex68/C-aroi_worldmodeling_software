@@ -1,0 +1,10 @@
+{
+  "schema": "carrand-membership-profile-refusal-v1",
+  "written_utc": "2026-10-13T07:22:24.8098328Z",
+  "failed_builder": "ChatGPT/model_update_review_20261009/tools/prepare_carrand_prepared_fit_membership_v1.py",
+  "error": "ValueError: Named preceding-stage receipts required",
+  "diagnosis": "The preparation policy requires stages named native_source and geometry; the builder omitted those names while including later preparation proofs.",
+  "worker_launched": false,
+  "dependencies_retained": "ChatGPT/world_model/profiles/carrand_prepared_fit_membership_v1_dependencies.json",
+  "fix": "Builder v2 adds the actual passed source and geometry receipts. No policy gate or numerical recipe changed."
+}
