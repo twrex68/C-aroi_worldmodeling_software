@@ -1,0 +1,53 @@
+{
+  "schema": "carrand-powershell-profile-setup-native-fault-v1",
+  "written_utc": "2026-10-13T01:37:07.684394+00:00",
+  "observed_exit_code": -1073741819,
+  "exception": "0xC0000005",
+  "tool_chunk": "554f77",
+  "trace_excerpt": [
+    "System.Reflection.Emit.DynamicMethod.CreateDelegate(System.Type, System.Object)",
+    "System.Linq.Expressions.Expression`1.Compile()",
+    "System.Runtime.CompilerServices.CallSiteBinder.BindCore",
+    "System.Dynamic.UpdateDelegates.UpdateAndExecute2",
+    "System.Management.Automation.Interpreter.DynamicInstruction`3.Run"
+  ],
+  "trace_standing": "Selected frames transcribed from the fatal tool output; not a complete crash dump. Read-only recent Windows Application event query found no matching entry.",
+  "phase": "PowerShell copied a fresh context runner and created an empty dependency manifest before aborting. No runnable context profile or worker was created.",
+  "script_created": {
+    "path": "ChatGPT/model_update_review_20261009/tools/run_carrand_fit_region143_context_exports_v1.ps1",
+    "bytes": 4658,
+    "sha256": "b81e2008bdc1f86fe5b59c19dc0e2d3f1c296ddddee08a3f094d4f929630d8a4"
+  },
+  "profile_preparer": {
+    "path": "ChatGPT/model_update_review_20261009/tools/prepare_carrand_fit_region_context_part_v2.ps1",
+    "bytes": 2116,
+    "sha256": "dcfe1fe548ff91033226d55ca5c233531dfb802ea1b2cc3f72f44e1894fad7cd"
+  },
+  "latest_numeric_receipt": {
+    "path": "ChatGPT/world_model/evidence/carrand_northern_segment_023_v1.json",
+    "bytes": 33843,
+    "sha256": "32ab322fe542c9c5db9b6729154aa8b65af69f7505a3ad080596e8032a8e3223"
+  },
+  "support_receipt": {
+    "path": "ChatGPT/world_model/evidence/carrand_fit_region_143_preparation_support_v2.json",
+    "bytes": 31464,
+    "sha256": "ed34f409df3ff560c57a84d240bf3fe75b35d0a7cb1ac979a4b57aee4a1daecf"
+  },
+  "held_controller": {
+    "path": "ChatGPT/world_model/evidence/carrand_chain_hold_region143_preparation_v1.json",
+    "bytes": 745,
+    "sha256": "a6f5dfc84e26a5cdc0e450822ecc497304c7dfee4a81e7476ac615e445f6586b"
+  },
+  "empty_dependency_manifest": {
+    "path": "ChatGPT/world_model/profiles/carrand_fit_region_143_context_part_01_v1_dependencies.json",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "runnable_context_profiles_created": 0,
+  "context_workers_started": 0,
+  "active_carrand_numerical_processes_observed": 0,
+  "observation_correction": "Initial mixed-format PowerShell listing obscured the empty dependency file. The first incident-preparer guard refused that assumption before writing anything; a fresh explicit listing identified the zero-byte manifest. Both the file and refused helper are retained.",
+  "root_cause_established": false,
+  "automatic_retry": false,
+  "scope": "Numerical launches stopped after the setup-shell access violation. Preserve all saved outputs. Assess one explicit bounded PowerShell fixture, then use a versioned stdlib-only Python profile builder; installed runtimes, numerical workers and limits remain unchanged."
+}
