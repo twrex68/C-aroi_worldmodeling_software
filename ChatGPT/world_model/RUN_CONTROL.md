@@ -296,3 +296,8 @@ Contract v95 / SI-247-250. Source v48 prevents fixed dry-bank outlets in all fiv
 ## 12 October: Region 121 full growth and recovery verified
 
 Contract v96 / SI-251–254. Two full erosion steps preserve all fixed banks and exact float64 history. Child controller 40604 waits for RUN_RELEASE after delivery, then runs 3–600 serially and releases Region143 at58. Regional then releases northern at32 after its completion. Do not release parents independently; use child boundary holds for intervening numerical jobs. Catalogue v46 preserves all evidence.
+
+
+## 12 October: all remaining numeric sources verified
+
+Contract v97 / SI-255–258. All 63 smaller fitting dependencies have separate verified numeric sources. Driver context, nonlocal preparation and growth remain. Region 121 controller 40604 is held at 23; release only carrand_remaining_sources_v1 after delivery to resume 24. Parent regional and northern holds stay intact. Catalogue v47 preserves every source array and checkpoint.

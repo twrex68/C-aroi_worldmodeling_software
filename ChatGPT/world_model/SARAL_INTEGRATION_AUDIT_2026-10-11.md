@@ -1665,3 +1665,26 @@ After successful step600 the child releases only HOLD_carrand_region121_growth_v
 Catalogue v46 independently verifies 1,673 assets / 10,420,904,503 bytes, all1,660 prior assets unchanged and both original inputs intact. Region121 first/second float64 checkpoints and exact-recovery evidence plus regional steps53–57 are retained. No new fault or numerical refusal occurred. Integrity retention is not a verified independent backup.
 
 After stable delivery release the child's RUN_RELEASE only. The next independent work remains other full fitting dependencies, whole fitted terrain, native return and source lake-ID migration, complete-context receiving carve, later terrain joins and recovery, visual plates, catchments/forcing, lake/system ledgers and hydrology. No new author decision is needed for this numerical continuation. The goal remains active.
+
+
+## SI-255: every remaining fit dependency planned with separate ownership
+
+The previous goal turn made progress: v96 proved full Region 121 growth and recovery and released its serial controller. It advanced to 23/600 before acknowledging this turn's checkpoint-boundary hold at 24. All three controller process identities were rechecked; no worker was interrupted. Guessed historical builder and log filenames were absent during read-only navigation; subsequent inspection used the actual inventories.
+
+The current dependency inventory has 63 remaining regions after the four already prepared large regions. All 687,724 source cells remain owned: none meets a fixed physical control. Their 2,249,341 buffer cells include overlaps and remain separate per region. None touches a held pass, and their complete native-control packs contain no bank/valley targets in these buffers. The planner schedules 115 complete source tiles in 15 bounded exports. It preserves each ownership mask and all source-floor constraints separately.
+
+## SI-256: independent ownership and physical-control proof
+
+The independent planner verifier passes 887 checks. Integer-disk dilation reproduces the original distance-based grouping; every original component, ownership cell, exclusion, native registration and floor value matches. Physical queries use a different batch size, and original native control packs independently confirm bank/valley/inner-bank membership. All owned regions are disjoint and every buffer cell is scheduled exactly once within its own region. Shared export batches are bookkeeping, not merged geographical masks.
+
+## SI-257: complete source exports and independent arithmetic replay
+
+All 15 source exports pass using the already verified final source reader, registered datum carry, current physical reader and complete native-priority packs. Export geometry does not replace the original Gaussian/nearest-source context. The new verification batch checks every region independently with the established source equations: relative processes, absolute height/reference carry, current physical values, fixed routing, distinct lake identities, positive source-domain membership, tile coverage and all actual overlaps with the preserved northern source. Disjoint buffers do not require an artificial overlap. The prior source is cached read-only across checks.
+
+There are 5,621 passing regional source checks. Each region now has its own complete serialized source container; the combined new container size is 20,736,184 bytes. Every one of the 687,724 owned cells and 2,249,341 buffer cells is accounted for. This completes source assembly, not actual driver preparation, nonlocal support, resampling, erosion or terrain fitting.
+
+## SI-258: retained progress and continuation
+
+Catalogue v47 independently verifies 1,956 assets / 11,309,434,101 bytes, with all 1,673 prior assets and both original inputs unchanged. It preserves all 63 ownership masks, 115 exported source tiles, 63 complete source containers, independent evidence and Region 121 checkpoints 3–23. No new numerical failure, native fault or automatic retry occurred. Integrity verification is not a verified independent backup.
+
+After delivery release only the exact remaining-sources hold for controller 40604 to resume 24. Do not release its regional or northern parents. Next inspect the original driver support requirements for each of the 63 complete sources, then prepare complete context/nonlocal operands, working geometry and full original growth. The 51 whole fitting groups, later terrain/carving/joins, author plates and hydrology remain open. No new author decision is needed for this source milestone.
