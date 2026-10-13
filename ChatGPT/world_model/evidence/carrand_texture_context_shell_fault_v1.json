@@ -1,0 +1,27 @@
+{
+  "schema": "carrand-powershell-clr-fault-v1",
+  "operation": "Prepare serial raw-context export loop",
+  "tool_chunk_id": "7ea6b5",
+  "exit_code": -1073741819,
+  "reported_error": "Fatal error. Internal CLR error. (0x80131506)",
+  "stack_area": "System.ModuleHandle.ResolveType; Reflection.CustomAttribute; PowerShell module loading and command discovery",
+  "export_profiles_created": 0,
+  "export_attempts_created": 0,
+  "post_fault_observation": {
+    "tool_chunk_id": "573e7a",
+    "controller_pid": 21780,
+    "creation_filetime": 134363945879720415,
+    "controller_live": true,
+    "hold": "texture_context_v1",
+    "worker_active": false,
+    "only_python_processes": "Controller and the read-only observer",
+    "next_region": 121,
+    "next_step": 131
+  },
+  "additional_setup_findings": [
+    "Two cmd-based inline Python quoting probes failed before useful execution. Neither created an export profile or numerical attempt.",
+    "A file-based Python command through the existing cmd.exe succeeds and confirms zero export attempts."
+  ],
+  "cause": "Unknown; the CLR stack identifies the failing runtime area, not its underlying cause.",
+  "next_action": "Use file-based Python orchestration through existing cmd.exe, run bounded metadata recovery, then execute each export once under the unchanged numerical policy. Preserve both shell faults and all failed setup evidence."
+}

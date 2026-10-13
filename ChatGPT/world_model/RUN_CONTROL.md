@@ -376,3 +376,8 @@ Contract v111 / SI-291. ACK_texture_source_v1 holds controller21780 before Regio
 ## 13 October: additional texture source admission and completed original small returns
 
 Contract v112 / SI-292. All63 original smaller regions have verified native returns. All59 extra donor source components are admitted and retained; wider context/preparation/erosion are pending. The failed no-saddle context check and read-only PowerShell native fault remain explicit records. Bounded recovery passed. Controller21780 stays held before Region121 step115 until final delivery/commit, then RELEASE_texture_admission_v1 resumes its unchanged larger-region queue. Policyv4 remains1800seconds,4 affinity slots,12,000,000,000-byte memory,serial numerical jobs,oneattempt,stoponfault.
+
+
+## 13 October: complete texture contexts and command-runtime workaround
+
+Contract v113 / SI-293. All59 raw and post-saddle context arrays are preserved and independently verified. 35 pass measured spatial gates;24 water-donor and two whole-hill/contact-halo closures remain, as do original noise/global group operands. Controller21780 is held before Region121 step131 until final delivery/commit, then RELEASE_texture_context_v1 resumes the unchanged queue. After the PowerShell CLR setup fault, use file-based Python commands via the existing cmd.exe; do not infer the underlying fault is fixed. Await setup completion before dependent launches. Policyv4 remains1800seconds,4 affinity slots,12,000,000,000-byte memory, 268,435,456-byte output,serial jobs,one attempt and stop on fault. No host configuration change is authorized by this workaround.
