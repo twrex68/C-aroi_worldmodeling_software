@@ -351,3 +351,8 @@ Contractv106 / SI-284–285. Controller10996 is absent after an unexpected Windo
 ## 13 October: complete prepared spread support
 
 Contractv107 / SI-286. Seven small regions complete. Controller21780 acknowledges HOLD_prepared_spread_v1 before Region29; release only that hold after delivery/commit. Original full-grid fitting spread and independent cropped verification agree at every prepared member. This stage supplies the saved denominator and support, not completed terrain fitting. Continue56 small regions and the four large schedules; sources and limits unchanged.
+
+
+## 13 October: complete core fitting fields and nine native returns
+
+Contractv108 / SI-287–288. Controller21780 is acknowledged before Region27 under HOLD_core_fit_fields_v1. Complete raw core fields are verified at all51 groups and5,069,771 cells; five incremental native returns are disjoint from the previous four. After delivery/commit, release only this hold and continue54 small regions and four large schedules. All sources, checkpoints, failed setup evidence and author decisions remain preserved.
