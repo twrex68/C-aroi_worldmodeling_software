@@ -1642,3 +1642,26 @@ Catalogue v45 preserves 1,660 assets / 10,141,820,989 bytes. All1,611 v44 assets
 At the author's status request, estimate50-60% of the complete Carrand terrain/hydrology pilot remains, including representative other-plate transfer proof. Three benchmarked growth sequences alone require approximately23-30 further serial compute hours. Provisionally allow4-10 more days of continued work plus author review waits; Region121 growth and downstream stages are not fully benchmarked, so confidence is low. Whole-world rollout is excluded. Remaining work includes erosion and whole fits, river/lake/tributary/falls/island integration, banks and mountain joins, visual review, catchments and forcing, separate lake/system balances, hydraulic capacities and downstream water levels, and reuse proof.
 
 After stable delivery release only the exact regional fine-grid hold to resume53; never release northern directly. Region121 next needs a full-region v48 growth step and exact checkpoint recovery, then its full schedule and fitting. No new terrain decision is needed at this numerical milestone.
+
+
+## SI-251: full Region 121 erosion with explicit fixed-bank gates
+
+The previous goal turn made progress: v95 delivered the complete fine-grid proof and resumed regional erosion. This continuation observed both parent processes alive with their recorded creation identities. Region 143 reached57/600, then acknowledged a cooperative boundary hold before58; no worker was interrupted. Northern remains31/300.
+
+New versioned growth/recovery/segment workers preserve the existing numerical loader and engine path while adding explicit bank registration, nonownership, nonoutlet and exact-height gates. The first full5,000,246-cell erosion step passed 15 checks in 10.643 seconds, with OS-reported peak job memory 1,100,402,688 bytes. All10,358 fixed model banks and all other held cells stayed exact; the sediment ledger balanced. This region has no movable floor constraints, so the original v7 delegate was actually used. Its absent diffusion-volume diagnostic is not invented or claimed measured.
+
+## SI-252: fresh-process recovery and actual second step
+
+The read-only recovery verifier passed 28 checks. Every float64 state cell, geometry, parameter, ownership, outlet, floor, initial pit and signed history was exact at entry to the next erosion call; the original journal remained unchanged. This probe did not itself execute erosion. A separate second-step job then actually resumed from that exact parent, passing 19 checks in 12.586 seconds at 1,100,505,088 peak bytes. Previous crest history, ledgers and pit baseline survived exactly, all protected banks remained fixed/nonoutlets, and the next checkpoint was preserved. A full-size uninterrupted-versus-resumed comparison is not claimed; the separate prior segmentation proof remains bound.
+
+## SI-253: serial child continuation and exact parent release
+
+Controller40604, launched hidden at2026-10-13T04:50:03.1906880Z, is initially held for a hash-bound RUN_RELEASE after delivery. It runs only the remaining original Region121 steps3–600, one fresh bounded attempt per step. Each result must pass all numerical and fixed-bank gates; parent checkpoint, commit and source identities are checked. The existing Region143 process must still be alive with FILETIME134363345526766463 and held for58. Disk reservation covers every remaining maximum-budget output. No concurrent numerical worker or automatic retry is authorized.
+
+After successful step600 the child releases only HOLD_carrand_region121_growth_v1 for Region143. Region143 then resumes58 and alone releases northern32 when it completes. Failure leaves both parent holds intact and creates STOPPED evidence. Existing pinned controllers/sources are unchanged. The measured two-step Region121 rate suggests roughly1.8–2.1 further compute hours before overhead; this extrapolation covers raw growth only, not terrain completion.
+
+## SI-254: retained milestone and next required work
+
+Catalogue v46 independently verifies 1,673 assets / 10,420,904,503 bytes, all1,660 prior assets unchanged and both original inputs intact. Region121 first/second float64 checkpoints and exact-recovery evidence plus regional steps53–57 are retained. No new fault or numerical refusal occurred. Integrity retention is not a verified independent backup.
+
+After stable delivery release the child's RUN_RELEASE only. The next independent work remains other full fitting dependencies, whole fitted terrain, native return and source lake-ID migration, complete-context receiving carve, later terrain joins and recovery, visual plates, catchments/forcing, lake/system ledgers and hydrology. No new author decision is needed for this numerical continuation. The goal remains active.

@@ -291,3 +291,8 @@ Contract v94 / SI-241-246: complete context, expanded nonlocal operands and orig
 ## 12 October: Region121 fine grid and dry-bank correction verified
 
 Contract v95 / SI-247-250. Source v48 prevents fixed dry-bank outlets in all five tile branches. Full5,000,246-cell fine grid passes50 checks with only18 outlet flags changed. Use fine_verified_v3 for first growth/recovery. Region143 held52/600: release only carrand_region121_fine_v1 after delivery to resume53. Northern stays31/300 and Region12 2/300. Catalogue v45 preserves every array and failed attempt.
+
+
+## 12 October: Region 121 full growth and recovery verified
+
+Contract v96 / SI-251–254. Two full erosion steps preserve all fixed banks and exact float64 history. Child controller 40604 waits for RUN_RELEASE after delivery, then runs 3–600 serially and releases Region143 at58. Regional then releases northern at32 after its completion. Do not release parents independently; use child boundary holds for intervening numerical jobs. Catalogue v46 preserves all evidence.
