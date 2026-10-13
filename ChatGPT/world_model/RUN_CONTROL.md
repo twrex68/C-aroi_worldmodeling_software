@@ -226,3 +226,8 @@ Contract v81 / SI-190–192 records source-only preparation of the original floa
 ## 12 October: exact return proof passed; serial growth resumed
 
 Contract v82 / SI-193–195: the original intermediate float32 rounding is now included and all native shore-floor bounds pass on the limiting surface. The actual fit membership contains 28 of 51 required source groups; complete external preparation/growth still precedes whole fits. Controller PID 51192 resumed after step eight, both proofs and stable catalogue v30 (1,011 assets, both originals unchanged). Check the process start identity and chain terminal/result records before any launch. Do not overlap jobs or replace held context with invented grown group data.
+
+
+## 12 October evening: complete source-fit dependency inventory
+
+Contract v83 / SI-196–198: source dependency mapping and independent verification pass. Four apparent missing members equal existing approved Falls water; 2,949,664 nonfixed source fit members remain in 66 other initial erosion regions. Region 12 has no held-pass contacts and a prepared, unexecuted source planner. Preserve exact source/current-datum context before D47 preparation. Controller PID 51192 resumed after the serial proof slot; always check its actual live handle and terminal records before launches. Catalogue v31 covers 1,019 unchanged/bound assets and both originals through step eleven, not later changing work directories. This remains preparation and raw growth, not final terrain or hydrology.
