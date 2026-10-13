@@ -366,3 +366,8 @@ Contract v109 / SI-289. Controller21780 is acknowledged before Region104 under H
 ## 13 October: complete-component inventory
 
 Contract v110 / SI-290. ACK_postfit_context_v1 holds controller21780 before Region58. Complete component selection and composed43-pixel texture support independently verified;63,587 missing source-context cells remain explicit. After delivery/commit, release this hold and continue36 smaller regions plus four larger schedules. Numerical jobs remain serial under policyv4; no erosion job was interrupted or repeated.
+
+
+## 13 October: texture source coverage and native returns
+
+Contract v111 / SI-291. ACK_texture_source_v1 holds controller21780 before Region34; release after final delivery/commit. All41 completed original smaller regions have verified native returns.63,587 missing texture source cells are retained and verified.59 additional candidate growth components require separate admission; never patch the running controller's pinned plan. Continue22 original small regions and four large schedules serially under policyv4.
