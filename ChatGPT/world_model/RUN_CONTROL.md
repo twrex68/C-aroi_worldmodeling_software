@@ -306,3 +306,8 @@ Contract v97 / SI-255–258. All 63 smaller fitting dependencies have separate v
 ## 13 October: complete smaller-region context and noise operands
 
 Contract v98 / SI-259–263. All63 context surveys, original preparation requirements and eleven full-sheet noise recipes are retained. See exact gate results before preparation. Region121 is held41; release only remaining_context_v1 after delivery to resume42. Parent holds remain. Catalogue v48 covers every new array and checkpoint.
+
+
+## 13 October: all smaller-region native preparations verified
+
+Contractv99 / SI-264–268. All63 native preparations and registered geometry pass. Working grids and growth remain; Region66 has four movable floor constraints. Preservation audit parser incident retained; dictionary-reader auditv27 passes unchanged integrity gates. Cataloguev49 retains every array and Region121 checkpoint42–74. Release only remaining_preparation_v1 after delivery to resume75; parents remain held.
