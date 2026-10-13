@@ -356,3 +356,8 @@ Contractv107 / SI-286. Seven small regions complete. Controller21780 acknowledge
 ## 13 October: complete core fitting fields and nine native returns
 
 Contractv108 / SI-287–288. Controller21780 is acknowledged before Region27 under HOLD_core_fit_fields_v1. Complete raw core fields are verified at all51 groups and5,069,771 cells; five incremental native returns are disjoint from the previous four. After delivery/commit, release only this hold and continue54 small regions and four large schedules. All sources, checkpoints, failed setup evidence and author decisions remain preserved.
+
+
+## 13 October: plateau-following inputs
+
+Contract v109 / SI-289. Controller21780 is acknowledged before Region104 under HOLD_fit_followers_v1. Follower fields and original10-km operator probes pass independent verification. After delivery/commit, release only this hold and continue49 small regions and four large schedules. Full Windows FILETIME identity comes from Get-Process; CIM CreationDate is rounded and must not be used for an exact100ns comparison.
