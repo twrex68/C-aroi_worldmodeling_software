@@ -1,0 +1,116 @@
+{
+  "passed": true,
+  "checks": {
+    "exact_full_sheet_shape": true,
+    "finite_full_sheet": true,
+    "raw_float32_preserved": true,
+    "cast_before_global_moments": true,
+    "family_k_not_individually_clipped": true,
+    "full_context_support": true,
+    "global_field_matches_prior": true,
+    "global_moments_match_prior": true,
+    "every_overlap_value_exact": true,
+    "saved_operands_exact": true,
+    "bounded_payload": true
+  },
+  "inputs": {
+    "source_binding": {
+      "path": "ChatGPT/world_model/profiles/carrand_source_prefix_reader_v2.json",
+      "bytes": 18118,
+      "sha256": "5f520799a771d25934fbbf6262eefd52d95594be52a07373ebe97842e0602bc2"
+    },
+    "provenance_dependencies": {
+      "path": "ChatGPT/world_model/profiles/carrand_fit_region_143_noise_family12_v2_dependencies.json",
+      "bytes": 22203,
+      "sha256": "478550c842b56a63ee2099f2c1dba26c23d9b2d91e2ab475b98a3eff9823b35b"
+    },
+    "source": {
+      "path": "ChatGPT/world_model/evidence/carrand_northern_complete_source_v1.work/CARRAND_NORTHERN_COMPLETE_SOURCE_v1.json",
+      "bytes": 191637,
+      "sha256": "17b279bd05c07ac675871315099b2b7ce5663163db40c169508e91d30ee3f7de"
+    },
+    "driver": {
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_mountain_lem_v47_saral.py",
+      "bytes": 347002,
+      "sha256": "01c3f9086405d0736dce0b20e9ac9739363483d8411862f3b5843e84c20d7bbf"
+    },
+    "runtime_probe": {
+      "path": "ChatGPT/world_model/evidence/carrand_runtime_probe_v4.json",
+      "bytes": 12641,
+      "sha256": "e5c34e70f0065a2d90fa878015229dcb69916fdea74ba66a6089e23af1260204"
+    },
+    "noise_source": {
+      "bytes": 4212,
+      "path": "v3_new_world/modeling/scripts/cearoi_noise_v1.py",
+      "sha256": "c68a536c9b8107dde29d5061c5021b717eb93e53432d7e245347ea61379e1161"
+    },
+    "preparation_support": {
+      "path": "ChatGPT/world_model/evidence/carrand_fit_region_143_preparation_support_v2.work/CARRAND_FIT_REGION_PREPARATION_SUPPORT_v2.json",
+      "sha256": "6b627299a0c4731bddc8f5cb920a2e5754d3d2bf5595ee10ee8c451a2c7829e8",
+      "bytes": 116244
+    },
+    "noise_reference": {
+      "bytes": 3076,
+      "path": "ChatGPT/world_model/evidence/carrand_driver_noise_family12_v1.work/CARRAND_DRIVER_NOISE_v1.json",
+      "sha256": "ea2ec9bbc51a8e7ba2f3dc70ab5110833b9dd0370fbccb5f3e900f857950bc81"
+    },
+    "donors_verified": {
+      "path": "ChatGPT/world_model/evidence/carrand_fit_region_143_donors_verified_v1.work/CARRAND_REGION143_NONLOCAL_DONORS_VERIFIED_v1.json",
+      "sha256": "7844cec10cf1b76b6d07a1e396f6ba6572267549c7916f9e7e513bcd8c4c6b24",
+      "bytes": 5300
+    }
+  },
+  "spec": {
+    "id": "family12",
+    "scale_km": 12,
+    "keys": [
+      "lp",
+      "lem_v12",
+      "family_rough",
+      12
+    ],
+    "octaves": 2
+  },
+  "native_bbox": [
+    1623,
+    3266,
+    4333,
+    6659
+  ],
+  "native_shape": [
+    7572,
+    8192
+  ],
+  "global_cells": 62029824,
+  "global_float32_sha256": "7cc08db2ba44178cf22b0843680724ddea65f9bd8018012618ab0b70b2ab9840",
+  "driver_moment_dtype": "<f4",
+  "driver_mean": 4.723030647135751e-11,
+  "driver_std": 1.0,
+  "mean_step_km": 2.044582749602407,
+  "reference_overlap_cells": 119973,
+  "fields": {
+    "raw_noise": {
+      "dtype": "<f4",
+      "shape": [
+        1643,
+        2326
+      ],
+      "sha256": "985158bb35df250b68b34b2b60e769c9e94c35b238cf62957846a40ba340de36"
+    },
+    "driver_normalized_noise": {
+      "dtype": "<f4",
+      "shape": [
+        1643,
+        2326
+      ],
+      "sha256": "9837121d39447c4f3f2bbaf8fc529aa7d51cb049480d073a6718cf61583ef0cf"
+    }
+  },
+  "payload": {
+    "path": "ChatGPT/world_model/evidence/carrand_fit_region_143_noise_family12_v2.work/CARRAND_FIT_REGION_NOISE_v2.npz",
+    "sha256": "185e74373d0a0822f4d3b7387aa1262ff2ed14bf59184a68450634c4664d005f",
+    "bytes": 28179294
+  },
+  "full_driver_prepared": false,
+  "scope": "Original seeded full-LP noise with float32 global moments. Raw support and exact driver-normalized operands retained. Family-K operands are standardized but not individually clipped; the unedited driver combines them before clipping. Other fields match prior full-sheet hashes and moments."
+}

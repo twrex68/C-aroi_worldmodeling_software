@@ -261,3 +261,8 @@ Contract v88 / SI-214-217: original full-sheet pass textures, 2,500 certified mo
 ## 12 October: author extends scoped jobs to 30 minutes
 
 Contract v89 / SI-218-222: approval v4 and policy v4 change only wall_seconds from 600 to 1800. Use launch_carrand_scoped_worker_v5.py with newly bound profiles; old immutable profiles retain their historical limits. Four cores / 12 decimal GB / 256 MiB output, serial jobs, one attempt and no automatic retry remain. Exact northern step 24 passed. Controller v2 continues from it, with cooperative between-step holds. Old held controller 51192 was safely retired, not resumed. Catalogue v37 verifies 1,306 assets / 5,594,996,516 bytes. Region 143 source-context part 3 correctly refuses one omitted Carrand pocket cell; the six-cell prior Carrand assignment is located, but physical repair remains. The PowerShell setup native fault, diagnostic pass, partial outputs and ordinary guard refusals are retained. No native-fault cause or overall host stability is claimed. Continue via the current handoff.
+
+
+## 12 October: Region 143 native preparation verified
+
+Contract v90 / SI-223-227 binds the pocket repair, full nonlocal dependency proof, eleven saved original noise inputs, native preparation and actual fine geometry. Policy v4 remains unchanged. Northern controller v2 is held after step 30 only for the stable delivery, then resumes through its exact RELEASE record. No worker was interrupted. Region 143 needs fine-input null-floor handling and post-saddle ownership before actual 600-step growth. Catalogue v40 preserves 1,358 assets including all failed attempts.
