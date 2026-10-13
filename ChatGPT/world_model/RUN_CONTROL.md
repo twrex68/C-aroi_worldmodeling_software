@@ -336,3 +336,8 @@ Contract v103 / SI-278–279. All 67 preparations and 51 group memberships are i
 ## 13 October: original native returns verified
 
 Contract v104 / SI-280–281. Regions 66, 7, 5 and 16 have complete verified native returns. Controller 40240 is held at Region 38 for bounded delivery and local commit, then continues59 smaller regions. Preserve every parent hold until its controller's completion. Catalogue v52 retains all assets. Exact release/terminal receipts govern live state.
+
+
+## 13 October: replacement serial controller after held-process loss
+
+Contract v105 / SI-282–283. Old controllers are absent; old holds remain history. New controller10996 uses carrand_continuation_chain_v1, an initial exact START-bound RUN_RELEASE and cooperative next_task acknowledgments. It continues59 small regions and four larger schedules from verified checkpoints, with no numerical retry. Preflight revalidated all3823 assets, sources and eight checkpoint states. Boundaries, stop records and actual process identities govern live status.

@@ -1,0 +1,129 @@
+{
+  "passed": true,
+  "checks": {
+    "full_expected_model_shape": true,
+    "original_native_membership_unchanged": true,
+    "fixed_model_cells_exact": true,
+    "islands_not_outlets": true,
+    "water_held_and_outlet": true,
+    "original_return_satisfies_all_native_floors": true,
+    "model_floor_not_above_start": true,
+    "all_return_floor_constraints_proven": true,
+    "return_weights_match_original_operator": true,
+    "only_owned_model_cells_have_bounds": true,
+    "full_geometry_finite_and_positive_area": true,
+    "payload_below_output_ceiling": true
+  },
+  "inputs": {
+    "source_binding": {
+      "path": "ChatGPT/world_model/profiles/carrand_source_prefix_reader_v2.json",
+      "bytes": 18118,
+      "sha256": "5f520799a771d25934fbbf6262eefd52d95594be52a07373ebe97842e0602bc2"
+    },
+    "provenance_dependencies": {
+      "sha256": "366a333ed34ebb1f9a6e55a8aac5c79874676227da7722736e00112f02fdbccc",
+      "path": "ChatGPT/world_model/profiles/carrand_fine_start_v1_dependencies.json",
+      "bytes": 21741
+    },
+    "source": {
+      "path": "ChatGPT/world_model/evidence/carrand_northern_complete_source_v1.work/CARRAND_NORTHERN_COMPLETE_SOURCE_v1.json",
+      "bytes": 191637,
+      "sha256": "17b279bd05c07ac675871315099b2b7ce5663163db40c169508e91d30ee3f7de"
+    },
+    "driver": {
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_mountain_lem_v47_saral.py",
+      "bytes": 347002,
+      "sha256": "01c3f9086405d0736dce0b20e9ac9739363483d8411862f3b5843e84c20d7bbf"
+    },
+    "runtime_probe": {
+      "path": "ChatGPT/world_model/evidence/carrand_runtime_probe_v4.json",
+      "bytes": 12641,
+      "sha256": "e5c34e70f0065a2d90fa878015229dcb69916fdea74ba66a6089e23af1260204"
+    },
+    "geometry": {
+      "sha256": "891a763f47a1aa84f2125ec5caaf40a2be29742c36223889aa5d3a416b160807",
+      "path": "ChatGPT/world_model/evidence/carrand_northern_geometry_v2.work/CARRAND_NORTHERN_GEOMETRY_v1.json",
+      "bytes": 4855
+    },
+    "preparation": {
+      "sha256": "487b40d0d2af776bbeedca2a308e5ed5cbc62999f0166ecdd416e76e62a62610",
+      "path": "ChatGPT/world_model/evidence/carrand_native_preparation_verified_v1.work/CARRAND_NATIVE_PREPARATION_VERIFIED_v1.json",
+      "bytes": 4182
+    }
+  },
+  "model_shape": [
+    4827,
+    4764
+  ],
+  "model_cells": 22995828,
+  "model_owned_cells": 7076948,
+  "native_bbox": [
+    104,
+    1730,
+    64,
+    4828
+  ],
+  "fiso": 2.968708321575734,
+  "fy": 2.9686346863468636,
+  "model_floor_cells": 9412,
+  "native_floor_cells": 1555,
+  "initial_native_floor_margin_min_m": 42.54471852196639,
+  "return_floor_margin_min_m": 0.009999999999536158,
+  "maximum_weighted_return_error_m": 6.821210263296962e-13,
+  "model_floor_above_start_cells": 0,
+  "geometry": {
+    "gyy": {
+      "shape": [
+        4827,
+        4764
+      ],
+      "dtype": "<f4",
+      "bytes": 91983312,
+      "sha256": "3e65c97b8bbf4ff52ab11ff4f4429658dae917461a077ca69ec8839a2eb7702d"
+    },
+    "gxy": {
+      "shape": [
+        4827,
+        4764
+      ],
+      "dtype": "<f4",
+      "bytes": 91983312,
+      "sha256": "70ee5f4d8413a98a5a3e660aa3ea5841f09545637876b64f178a787c9a34784b"
+    },
+    "gyx": {
+      "shape": [
+        4827,
+        4764
+      ],
+      "dtype": "<f4",
+      "bytes": 91983312,
+      "sha256": "70ee5f4d8413a98a5a3e660aa3ea5841f09545637876b64f178a787c9a34784b"
+    },
+    "gxx": {
+      "shape": [
+        4827,
+        4764
+      ],
+      "dtype": "<f4",
+      "bytes": 91983312,
+      "sha256": "f7bc9e98a2c8160c24c89b4d87e4465b84fb075f288700625effc67e9402ccf2"
+    },
+    "area_km2": {
+      "shape": [
+        4827,
+        4764
+      ],
+      "dtype": "<f8",
+      "bytes": 183966624,
+      "sha256": "01453e3c7f0342f0b3fb49ae31e9ebc16cab4498c9a5b30923a4a0ce5fa0e592"
+    }
+  },
+  "payload": {
+    "path": "ChatGPT/world_model/evidence/carrand_fine_start_v1.work/CARRAND_FINE_START_v1.npz",
+    "sha256": "8d9842df4d90397cb816775f7761069c4d427a7a60ff49299ce3726b32b24bb1",
+    "bytes": 32112834
+  },
+  "full_resampling_verified": false,
+  "terrain_grown": false,
+  "scope": "Original full 22,995,828-cell fine start and registered geometry evaluated. Conservative per-model-cell removal bounds derived from positive return weights, held contributions and existing native-floor slack; no height is raised or patched. Saved sparse bounds must be enforced inside erosion. Parameter resampling and independent verification remain."
+}
