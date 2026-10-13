@@ -311,3 +311,18 @@ Contract v98 / SI-259–263. All63 context surveys, original preparation require
 ## 13 October: all smaller-region native preparations verified
 
 Contractv99 / SI-264–268. All63 native preparations and registered geometry pass. Working grids and growth remain; Region66 has four movable floor constraints. Preservation audit parser incident retained; dictionary-reader auditv27 passes unchanged integrity gates. Cataloguev49 retains every array and Region121 checkpoint42–74. Release only remaining_preparation_v1 after delivery to resume75; parents remain held.
+
+
+## 13 October: working grids complete; full smaller-region erosion underway
+
+Contractv100 / SI-270–274. All63 working grids verified; Regions66/7 completed300 steps; checkpointed/uninterrupted Region66 exact. Child controller40240 awaits RUN_RELEASE after delivery, then finishes61 regions and alone releases Region12194. Parent holds remain until successful child completion. Cataloguev50 retains all arrays and histories.
+
+
+## 13 October: numerical continuation held after native metadata fault
+
+Contractv101 / SI-275. Controller40240 remains initially held and has an explicit native-fault hold. RUN_RELEASE absent; parents unchanged. Preserve all completed numerical work. Diagnose the direct metadata runtime in a new bounded attempt and complete stable delivery before releasing any numerical work. Root cause remains unverified.
+
+
+## 13 October: bounded metadata diagnostic passed
+
+Contractv102 / SI-276–277. All3806 assets and1820 metadata files pass in the owned runtime; root cause remains unverified. Finish bounded publication and commit before releasing the exact child native-fault hold and RUN_RELEASE. All parent holds and numerical sources remain unchanged.

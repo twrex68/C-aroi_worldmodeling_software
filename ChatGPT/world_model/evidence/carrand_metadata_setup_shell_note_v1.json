@@ -1,0 +1,9 @@
+{
+  "schema": "carrand-metadata-shell-note-v1",
+  "written_utc": "2026-10-13T07:02:50.3392235Z",
+  "finding": "PowerShell recovery-record script completed successfully and published contractv102. The surrounding shell then inspected stale LASTEXITCODE, which an ordinary PowerShell script does not reset, and raised a false failure.",
+  "record_completed": true,
+  "record_repeated": false,
+  "numerical_job_launched": false,
+  "correction": "Use terminating PowerShell errors for PowerShell scripts; reserve LASTEXITCODE checks for native executable calls. Continue with profile construction only."
+}
