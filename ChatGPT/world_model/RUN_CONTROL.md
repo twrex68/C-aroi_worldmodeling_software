@@ -241,3 +241,8 @@ Contract v84 / SI-199–201: all 96 source tiles and assembled region-12 arrays 
 ## 12 October evening: region-12 native driver preparation verified
 
 Contract v85 / SI-202–205: complete context, expanded water-donor closure, eight exact full-sheet noise fields and both original D47 preparation halves pass. Thirty-two independent checks certify native preparation; preserve 27 source-owned minimum-height constraints in subsequent finer-grid conversion. Two bounded failures and one pre-job setup error are retained with fixes. Catalogue v33 verifies 1,178 assets and both originals through northern step fifteen. The same northern controller resumed; confirm its actual process identity and terminal records before any next numerical launch. Region-12 fine resampling, growth, whole fits and remaining terrain/hydrology remain.
+
+
+## 12 October evening: region-12 fine grid and two actual growth steps verified
+
+Contract v86 / SI-206–209: 11,842,614 fine-grid cells replay the original driver inputs exactly; 200 model bounds protect 27 native floors through the exact rounded return. First full step, fresh complete-state recovery and a contiguous second step pass. Region-12 step three is prepared, not executed; 298 raw steps remain. The original northern controller resumed after step seventeen. Catalogue v34 covers stable regional data through step two and northern data through step seventeen. Confirm live process identity and terminal records; keep jobs serial. Other dependencies, whole fits, final terrain and hydrology remain.
