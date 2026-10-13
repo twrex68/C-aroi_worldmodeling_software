@@ -1617,3 +1617,28 @@ After delivery release only the exact regional context hold, so existing control
 
 
 Delivery diagnostic: the first metadata-validation invocation reported a JSON parse error at line 557, column 18 without naming its file. A complete untracked-JSON scan then found no invalid files, and the full delivery revalidation passed after adding path-aware error reporting. No JSON or array was edited to resolve the diagnostic; its cause is unverified. The incident is retained in carrand_region121_delivery_diagnostic_v1.json. No numerical job was retried.
+
+
+## SI-247: actual Region 121 fine geometry and dry-bank boundary defect
+
+The previous milestone delivered complete native preparation. Regional erosion advanced to 52/600, then acknowledged a cooperative hold before 53; northern remains31/300 and Region12 2/300. Actual geometry is2150 by1531 native cells, resampled by the original rows-up factor1.5191174507184786 to3266 by1531 (5,000,246 cells). The inherited pre-sediment memory lower bound is1,184,381,600 bytes; this is not a measured growth peak.
+
+The first full fine-start attempt correctly failed two explicit bank gates: inherited native-edge seeding turned12 fixed dry-bank cells into outlets, becoming18 on the model grid. All other checks passed, including approved heights. The failed receipt and payload remain immutable. This was an inherited boundary-rule defect, not approval to change bank geometry.
+
+## SI-248: source correction and exact five-branch proof
+
+Version48 and controls helper v2 exclude fixed dry controls after native and each model-edge seeding. Wet controls remain outlets. Jobs with dry controls receive a distinct checkpoint signature. Existing v47 sources and live controllers remain untouched. A bounded probe runs the actual old/new tile function across native, rows-up, columns-down, columns-up and rows-down branches; 37 checks pass. The no-control path and every non-outlet growth operand remain exact, original native preparation is unchanged, fixed targets restore exactly and signatures differ as intended. Twenty case payloads are retained. The growth function in this probe only returns its input: this is a zero-step driver proof, not erosion.
+
+## SI-249: corrected full grid, metadata refusal and independent replay
+
+Builder v2 was refused before worker launch because prerequisite labels used source/preparation rather than native_source/driver_preparation. Its source and partial dependency manifest are retained. Builder v3 fixes only those labels and uses a fresh generation. No failed numerical job was automatically retried and no native fault occurred.
+
+Corrected start, four growth parameters, dtype return and independent verification pass. All 50 full-grid checks are green. Actual v48 driver statements reproduce every saved start/membership/outlet/geometry field and all four growth arguments. Comparison with the failed attempt proves only18 outlet flags changed; all other NPZ fields, including authoritative float64 bank targets, are exact. All6,826 native banks and10,358 model banks remain held and nonoutlets. Region121 has no movable native-floor constraints; none were invented. Original schedule remains600 steps. Growth/recovery has not yet run.
+
+## SI-250: preservation, completion estimate and continuation
+
+Catalogue v45 preserves 1,660 assets / 10,141,820,989 bytes. All1,611 v44 assets and both original inputs match. Regional checkpoints42-52, failed and corrected starts, all proof arrays and provenance are retained. This is integrity verification, not independent backup.
+
+At the author's status request, estimate50-60% of the complete Carrand terrain/hydrology pilot remains, including representative other-plate transfer proof. Three benchmarked growth sequences alone require approximately23-30 further serial compute hours. Provisionally allow4-10 more days of continued work plus author review waits; Region121 growth and downstream stages are not fully benchmarked, so confidence is low. Whole-world rollout is excluded. Remaining work includes erosion and whole fits, river/lake/tributary/falls/island integration, banks and mountain joins, visual review, catchments and forcing, separate lake/system balances, hydraulic capacities and downstream water levels, and reuse proof.
+
+After stable delivery release only the exact regional fine-grid hold to resume53; never release northern directly. Region121 next needs a full-region v48 growth step and exact checkpoint recovery, then its full schedule and fitting. No new terrain decision is needed at this numerical milestone.

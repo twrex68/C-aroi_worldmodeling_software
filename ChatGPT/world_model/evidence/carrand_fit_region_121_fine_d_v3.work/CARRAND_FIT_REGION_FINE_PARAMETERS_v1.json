@@ -1,0 +1,94 @@
+{
+  "passed": true,
+  "checks": {
+    "independent_every_cell_D": true,
+    "finite_nonnegative_D": true,
+    "payload_below_output_ceiling": true
+  },
+  "inputs": {
+    "source_binding": {
+      "path": "ChatGPT/world_model/profiles/carrand_source_prefix_reader_v2.json",
+      "bytes": 18118,
+      "sha256": "5f520799a771d25934fbbf6262eefd52d95594be52a07373ebe97842e0602bc2"
+    },
+    "provenance_dependencies": {
+      "path": "ChatGPT/world_model/profiles/carrand_fit_region_121_fine_d_v3_dependencies.json",
+      "bytes": 23496,
+      "sha256": "82f83aeb9af9d071a7259f52d902861a0196c460fde80530f40656a64f0cc64b"
+    },
+    "driver": {
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_mountain_lem_v48_saral.py",
+      "bytes": 347498,
+      "sha256": "bd05bb088c139e072cde8cb7930fddbcc8d9399c4229603750d0a5998c4232c8"
+    },
+    "runtime_probe": {
+      "path": "ChatGPT/world_model/evidence/carrand_runtime_probe_v4.json",
+      "bytes": 12641,
+      "sha256": "e5c34e70f0065a2d90fa878015229dcb69916fdea74ba66a6089e23af1260204"
+    },
+    "preparation": {
+      "path": "ChatGPT/world_model/evidence/carrand_fit_region_121_preparation_verified_v1.work/CARRAND_FIT_REGION_PREPARATION_VERIFIED_v3.json",
+      "sha256": "a402e769ac3651d52c7a932c86eb954351fd0a9527f29c4fec988a12f56bb192",
+      "bytes": 13902
+    },
+    "geometry": {
+      "path": "ChatGPT/world_model/evidence/carrand_fit_region_121_geometry_v1.work/CARRAND_FIT_REGION_GEOMETRY_v1.json",
+      "sha256": "9d4de69e63385704418f5baf9a7e447cc570498081b26b9c415a032c88d78efa",
+      "bytes": 5444
+    },
+    "regional_source": {
+      "path": "ChatGPT/world_model/evidence/carrand_region121_source_extended_v1.work/CARRAND_REGION121_EXTENDED_SOURCE_v1.json",
+      "sha256": "066c141fa3ec4c876f8b77213f80f84377c5294a13e1ab7fec0ecbaa34844eae",
+      "bytes": 180657
+    },
+    "source": {
+      "path": "ChatGPT/world_model/evidence/carrand_region121_source_extended_v1.work/CARRAND_REGION121_EXTENDED_SOURCE_v1.json",
+      "sha256": "066c141fa3ec4c876f8b77213f80f84377c5294a13e1ab7fec0ecbaa34844eae",
+      "bytes": 180657
+    },
+    "fine_start": {
+      "path": "ChatGPT/world_model/evidence/carrand_fit_region_121_fine_start_v3.work/CARRAND_FIT_REGION_FINE_START_v4.json",
+      "sha256": "aed3f5a535397997889c1ed71026098c7a2dc5b6d60b33667eed52907e964d05",
+      "bytes": 6083
+    },
+    "extended_source_verified": {
+      "path": "ChatGPT/world_model/evidence/carrand_region121_source_extended_verified_v1.work/CARRAND_REGION121_EXTENDED_SOURCE_VERIFIED_v1.json",
+      "sha256": "ef3454264952e80d33b654dbab8f8e11ae7899c3d143e5184d963964e431e1b1",
+      "bytes": 7970
+    },
+    "dry_outlet_proof": {
+      "path": "ChatGPT/world_model/evidence/saral_driver_dry_outlets_verified_v1.work/SARAL_DRIVER_DRY_OUTLETS_VERIFIED_v1.json",
+      "sha256": "1c60ee711e9a35c3b4d07b6fae2c7ce42e5bbafc03f9c7200fe7035e2a951296",
+      "bytes": 10561
+    },
+    "failed_fine_start": {
+      "path": "ChatGPT/world_model/evidence/carrand_fit_region_121_fine_start_v1.work/CARRAND_FIT_REGION_FINE_START_v3.json",
+      "sha256": "c3e830c2b2d2bb08d813a25327a93dda407488fe111ea2846d0fd69425b2c136",
+      "bytes": 5556
+    }
+  },
+  "fields": {
+    "D": {
+      "shape": [
+        3266,
+        1531
+      ],
+      "dtype": "<f8",
+      "sha256": "782e3dcd590306555d46811923bf3162a35335c07aa0d3949ab7856cd3f3611d"
+    }
+  },
+  "payload": {
+    "path": "ChatGPT/world_model/evidence/carrand_fit_region_121_fine_d_v3.work/CARRAND_FIT_REGION_FINE_PARAMETER_D_v2.npz",
+    "sha256": "7c674c4d8b9b6e9e61ae59466bdea55027e75197210bcab0f9c5e3935297b137",
+    "bytes": 5382792
+  },
+  "inherited_tile_steps": 600,
+  "inherited_upland_scale": 1.0,
+  "no_stop": true,
+  "dt_years": 100000.0,
+  "field": "D",
+  "compressed_bytes": 5382792,
+  "full_resampling_verified": false,
+  "terrain_grown": false,
+  "scope": "Every fine-grid K/D/U/area-threshold cell independently replayed row-wise. Original >=90% upland tile rule sets 300 steps and doubles only upland-clock coefficients; original transient tile disables convergence stopping. Not an erosion result."
+}
