@@ -1,0 +1,95 @@
+{
+  "passed": true,
+  "checks": {
+    "original_full_sheet_call": true,
+    "finite_full_field": true,
+    "native_shape_exact": true,
+    "support_shape_exact": true,
+    "global_normalization_not_crop_normalization": true,
+    "noise_support_includes_actual_tile": true,
+    "full_field_hash_matches_original_northern_proof": true,
+    "original_global_normalization_exact": true,
+    "every_shared_unit_noise_cell_exact": true,
+    "saved_float32_field_exact": true,
+    "below_output_ceiling": true
+  },
+  "inputs": {
+    "source_binding": {
+      "path": "ChatGPT/world_model/profiles/carrand_source_prefix_reader_v2.json",
+      "bytes": 18118,
+      "sha256": "5f520799a771d25934fbbf6262eefd52d95594be52a07373ebe97842e0602bc2"
+    },
+    "provenance_dependencies": {
+      "bytes": 21767,
+      "path": "ChatGPT/world_model/profiles/carrand_fit_region_012_noise_upland4_v1_dependencies.json",
+      "sha256": "bb17e6c4646ba0512d8bb38139515a893a927613862f86ebf952e15a55816b10"
+    },
+    "source": {
+      "path": "ChatGPT/world_model/evidence/carrand_northern_complete_source_v1.work/CARRAND_NORTHERN_COMPLETE_SOURCE_v1.json",
+      "bytes": 191637,
+      "sha256": "17b279bd05c07ac675871315099b2b7ce5663163db40c169508e91d30ee3f7de"
+    },
+    "driver": {
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_mountain_lem_v47_saral.py",
+      "bytes": 347002,
+      "sha256": "01c3f9086405d0736dce0b20e9ac9739363483d8411862f3b5843e84c20d7bbf"
+    },
+    "runtime_probe": {
+      "path": "ChatGPT/world_model/evidence/carrand_runtime_probe_v4.json",
+      "bytes": 12641,
+      "sha256": "e5c34e70f0065a2d90fa878015229dcb69916fdea74ba66a6089e23af1260204"
+    },
+    "noise_source": {
+      "bytes": 4212,
+      "path": "v3_new_world/modeling/scripts/cearoi_noise_v1.py",
+      "sha256": "c68a536c9b8107dde29d5061c5021b717eb93e53432d7e245347ea61379e1161"
+    },
+    "preparation_support": {
+      "bytes": 77550,
+      "path": "ChatGPT/world_model/evidence/carrand_fit_region_012_preparation_support_v1.work/CARRAND_FIT_REGION_PREPARATION_SUPPORT_v1.json",
+      "sha256": "0ec760caf00d88f163a339aa917d9ea04fa8bef350d0807f674136eb2ec6da22"
+    },
+    "noise_reference": {
+      "bytes": 3072,
+      "path": "ChatGPT/world_model/evidence/carrand_driver_noise_upland4_v1.work/CARRAND_DRIVER_NOISE_v1.json",
+      "sha256": "b0f85933e0c4ef7c44e6cb7fa865e4c44a7d8b500bdd5c663d0c3caf910c6d01"
+    }
+  },
+  "spec": {
+    "octaves": 2,
+    "id": "upland4",
+    "keys": [
+      "lp",
+      "lem_v12",
+      "upland_rough",
+      4
+    ],
+    "scale_km": 4
+  },
+  "native_shape": [
+    7572,
+    8192
+  ],
+  "native_bbox": [
+    172,
+    1844,
+    4319,
+    7353
+  ],
+  "global_cells": 62029824,
+  "global_field_bytes": 248119296,
+  "global_float32_value_sha256": "c1f6d547a2f2e30b8c377b8b144f2f44abb1f8ee1cfc59bee0e8b9d2bfb33632",
+  "global_driver_mean_float32": 3.9358585834925464e-11,
+  "global_driver_std_float32": 1.0,
+  "mean_step_km": 2.044582749602407,
+  "saved_unit_noise_sha256": "4815d5bee690c1e62516c5979c38b16d3dfa8984de74ab61adcac173790dd9cb",
+  "payload": {
+    "path": "ChatGPT/world_model/evidence/carrand_fit_region_012_noise_upland4_v1.work/CARRAND_FIT_REGION_NOISE_v1.npz",
+    "sha256": "e0aaf36725c2d7eb087198cc8c9c2031c1948fb4b5819185b1287f3586d5ce7d",
+    "bytes": 18664821
+  },
+  "seconds": 13.092690499994205,
+  "full_driver_prepared": false,
+  "terrain_grown": false,
+  "scope": "Original seeded value_noise evaluated and normalized over all 62,029,824 native LP cells. Saved exact float32 driver unit-noise on the fit-region preparation support; the complete global hash, normalization and shared unit-noise cells match the preserved original northern proof. Full-sheet temporary outside this support is reproducible from the unchanged original source/seeds; full hash retained. Not an evolved terrain surface."
+}

@@ -1,0 +1,80 @@
+{
+  "passed": true,
+  "checks": {
+    "existing_water_mask_exact": true,
+    "expanded_cells_sampled": true,
+    "all_needed_upland_water_donors_proven": true,
+    "all_selected_donors_are_water": true,
+    "actual_islands_remain_dry": true,
+    "all_interior_edges_checked": true,
+    "no_source_reexport": true
+  },
+  "inputs": {
+    "source_binding": {
+      "path": "ChatGPT/world_model/profiles/carrand_source_prefix_reader_v2.json",
+      "bytes": 18118,
+      "sha256": "5f520799a771d25934fbbf6262eefd52d95594be52a07373ebe97842e0602bc2"
+    },
+    "provenance_dependencies": {
+      "sha256": "15de11aa3525ece88e82b2030be2e77d3427e56ba45f5134114ac987adc2fbd1",
+      "bytes": 21560,
+      "path": "ChatGPT/world_model/profiles/carrand_fit_region_012_water_donors_v2_dependencies.json"
+    },
+    "source": {
+      "path": "ChatGPT/world_model/evidence/carrand_northern_complete_source_v1.work/CARRAND_NORTHERN_COMPLETE_SOURCE_v1.json",
+      "bytes": 191637,
+      "sha256": "17b279bd05c07ac675871315099b2b7ce5663163db40c169508e91d30ee3f7de"
+    },
+    "driver": {
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_mountain_lem_v47_saral.py",
+      "bytes": 347002,
+      "sha256": "01c3f9086405d0736dce0b20e9ac9739363483d8411862f3b5843e84c20d7bbf"
+    },
+    "runtime_probe": {
+      "path": "ChatGPT/world_model/evidence/carrand_runtime_probe_v4.json",
+      "bytes": 12641,
+      "sha256": "e5c34e70f0065a2d90fa878015229dcb69916fdea74ba66a6089e23af1260204"
+    },
+    "context_attempt": {
+      "sha256": "1090895bc9bfd795a469a8cc38c8474883a5ef4fb544248f58337d79ebfd8305",
+      "bytes": 6180,
+      "path": "ChatGPT/world_model/evidence/carrand_fit_region_012_context_verified_v1.work/CARRAND_FIT_REGION_CONTEXT_VERIFIED_v1.json"
+    },
+    "preparation_support": {
+      "sha256": "0ec760caf00d88f163a339aa917d9ea04fa8bef350d0807f674136eb2ec6da22",
+      "bytes": 77550,
+      "path": "ChatGPT/world_model/evidence/carrand_fit_region_012_preparation_support_v1.work/CARRAND_FIT_REGION_PREPARATION_SUPPORT_v1.json"
+    },
+    "terrain": {
+      "sha256": "d47185ae0a26ed9263c8d38b52f657299e64e3dfd1e661f4dcea9d2f156f53b2",
+      "bytes": 9202,
+      "path": "ChatGPT/world_model/profiles/carrand_saral_terrain_v16.json"
+    }
+  },
+  "native_bbox": [
+    172,
+    1844,
+    4319,
+    7353
+  ],
+  "water_support_bbox": [
+    0,
+    2228,
+    3935,
+    7737
+  ],
+  "needed_cells": 1841948,
+  "extra_sampled_cells": 3398008,
+  "extra_physical_water_cells": 167124,
+  "extra_dry_islands": 0,
+  "minimum_donor_clearance_px": 199.6553999027338,
+  "unproven_cells": 0,
+  "payload": {
+    "path": "ChatGPT/world_model/evidence/carrand_fit_region_012_water_donors_v2.work/CARRAND_FIT_REGION_WATER_DONORS_v2.npz",
+    "sha256": "45d60e4b55f86fd9258f5eb5bbc54023bdef403d988960fc7f32509c28ca6d6f",
+    "bytes": 786836
+  },
+  "full_driver_prepared": false,
+  "terrain_grown": false,
+  "scope": "Water-only search extension. Strict positive clearance to every omitted native edge certifies nearest-water donors for all tile uplands plus the original 20-pixel halo. Global native indices retained; source terrain and ownership unchanged."
+}

@@ -236,3 +236,8 @@ Contract v83 / SI-196–198: source dependency mapping and independent verificat
 ## 12 October evening: region-12 complete source preserved
 
 Contract v84 / SI-199–201: all 96 source tiles and assembled region-12 arrays pass coverage, physical-control, source-ownership and shared-field checks. The next five queued context exports cover 832,048 cells; complete nonlocal operators remain unproven and no additional erosion is ready. The original controller resumed after step thirteen and the serial preparation slot. Catalogue v32 covers 1,122 bound assets and both originals, excluding subsequent live outputs. Confirm the actual live PID/start and terminal records before any numerical launch.
+
+
+## 12 October evening: region-12 native driver preparation verified
+
+Contract v85 / SI-202–205: complete context, expanded water-donor closure, eight exact full-sheet noise fields and both original D47 preparation halves pass. Thirty-two independent checks certify native preparation; preserve 27 source-owned minimum-height constraints in subsequent finer-grid conversion. Two bounded failures and one pre-job setup error are retained with fixes. Catalogue v33 verifies 1,178 assets and both originals through northern step fifteen. The same northern controller resumed; confirm its actual process identity and terminal records before any next numerical launch. Region-12 fine resampling, growth, whole fits and remaining terrain/hydrology remain.

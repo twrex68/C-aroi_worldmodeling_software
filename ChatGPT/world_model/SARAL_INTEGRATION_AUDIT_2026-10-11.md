@@ -1349,3 +1349,27 @@ The 96-cell ring is a finite-support starting extent, not proof of every nonloca
 ## SI-201: original growth resumed; source and state arrays retained
 
 Step thirteen completed normally in 250.130 seconds while only its orchestration shell was held. The source plan, 12 exports, complete-source verifier and preparation inventory ran serially under the existing policy. Catalogue v32 verifies 1,122 assets / 3,255,806,772 bytes (916 array containers, 140 checkpoint blobs, 66 images), all with matching bindings, plus both unchanged original inputs. The same northern controller resumed and step fourteen started; its pinned sources remain unchanged. Latest complete step at this record is 13. Later live outputs are outside the stable catalogue and remain separately bound by the controller. No worker was interrupted, no failed numerical attempt or automatic retry occurred, and no author geography decision changed. Contract v84 records complete source serialization and the still-required driver/terrain/hydrology work.
+
+## SI-202: complete region-12 context; nearest-water gap and repair
+
+Five serial exports saved the 832,048-cell outer context ring in 40 tiles. Combined with the earlier source, the native context holds 5,072,848 cells. Coverage, ownership, current water/island flags, finite Gaussian support, stamp-clock donors, whole footprints for 28 lones and 284 hills, and the original global stamp-density normalization all pass. The original water-donor check failed for 10,389 relevant cells; its minimum clearance was -64.485 native pixels. That failed control and its geometry payload remain unchanged.
+
+The correction extends physical-water search only to [0,2228,3935,7737], independently querying 3,398,008 additional cells with the approved terrain reader. Existing context water flags remain exact. Every interior edge is checked; true sheet edges are excluded from omitted-cell distance. All 1,841,948 required upland/halo donor queries are now certified, minimum clearance 199.655 native pixels, zero unproven. The original source/context terrain is not re-exported or modified. Seven repair checks pass.
+
+The first repair worker stopped ordinarily on KeyError: bytes: an inherited partition reference supplies SHA256 but not size. Version 2 explicitly validates that inherited SHA256. Preserve v1 code and its terminal failure; no native fault or retry of the same job occurred.
+
+## SI-203: original full-sheet noise and actual native driver preparation
+
+All eight original noise fields were evaluated over 62,029,824 native LP cells and saved on this context. Each complete raw field hash, global normalization, and every shared unit-noise cell matches the preserved northern proof exactly. The original D47 pre-growth arithmetic then runs on certified operands; physical water/island precedence and held-pass exclusion are checked before preparation. Both saved halves retain the actual 1480 by 2842 tile: 4,206,160 cells, with exactly 1,547,312 selected source-owned cells. Unrelated buffer cells are not added to growth ownership.
+
+A separate process reproduces all six primary arrays exactly; independent verification passes 32 checks. It preserves 23,977 fixed water cells, 155 fixed islands, source reference heights, original ownership and all retained field hashes. The native prepared upland share is 0.999922446151778, giving the inherited 300-step recipe and factor two. No ceiling clamp is invented before erosion; later fitting remains mandatory. Both NPZs are retained (29,407,421 and 20,545,151 bytes). No erosion or finer-grid resampling has run for region 12.
+
+The first profile-setup command failed before creating a profile or numerical job because PowerShell concatenation combined two extra-source paths. Helper v2 parenthesizes each path; helper v1 is preserved. This is a setup error, separate from the two bounded failed jobs.
+
+## SI-204: native minimum-height constraints must survive resampling
+
+The accepted regional source contains 27 finite source-owned minimum-height constraints, all preserved by the native preparation. Earlier absence of direct bank/valley controls in the dependency map does not imply absence of source/datum constraints. The next region-12 step must derive actual model geometry, conservative model-cell bounds, and the original native return with its intermediate float32 rounding; then measure full-grid resources and exact checkpoint recovery. No permission to skip these constraints or use partial whole-group statistics follows from native preparation passing.
+
+## SI-205: all arrays retained; original growth resumed
+
+Nineteen bounded jobs ran in this preparation slot: seventeen successful and two preserved ordinary failures. The original northern step fifteen finished normally in 206.287 seconds while only its orchestration shell was held. Catalogue v33 verifies 1178 assets / 3774463261 bytes: 968 array containers, 144 checkpoint blobs and 66 images, all producer-bound; all 1,122 prior assets and both original inputs remain exact. No independent backup is asserted. The same controller resumed and step sixteen started; its source bindings remain unchanged. Later live outputs are outside this stable catalogue and separately bound by the chain. Contract v85 adopts native preparation only; complete terrain and hydrology remain unfinished. No new author design decision is needed at this checkpoint.
