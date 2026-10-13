@@ -266,3 +266,8 @@ Contract v89 / SI-218-222: approval v4 and policy v4 change only wall_seconds fr
 ## 12 October: Region 143 native preparation verified
 
 Contract v90 / SI-223-227 binds the pocket repair, full nonlocal dependency proof, eleven saved original noise inputs, native preparation and actual fine geometry. Policy v4 remains unchanged. Northern controller v2 is held after step 30 only for the stable delivery, then resumes through its exact RELEASE record. No worker was interrupted. Region 143 needs fine-input null-floor handling and post-saddle ownership before actual 600-step growth. Catalogue v40 preserves 1,358 assets including all failed attempts.
+
+
+## 12 October: serial Region 143 continuation before northern resume
+
+Contract v91 / SI-228-231. Region 143 has two actual verified steps on its 4,972,220-cell grid and exact recovery. The new regional controller starts held for delivery, then runs 3-600 under unchanged policy v4. Northern controller 28784 stays held after step 31 until the regional chain completes successfully. Never independently release the northern hold during regional work. Both chains preserve all checkpoints, stop on failure and support cooperative between-step holds. Catalogue v41 verifies the stable 1,371 assets; later active output is excluded until catalogued.

@@ -1502,3 +1502,28 @@ Catalogue v40 verifies 1,358 assets / 6,866,064,049 bytes: all 1,342 prior asset
 
 
 Delivery check note: the default Git whitespace check treated preserved CRLF carriage returns as trailing whitespace. The repository explicitly preserves original file bytes. Rechecking with the per-command core.whitespace=cr-at-eol setting passed with zero diagnostics; no source, receipt, array or line-ending bytes were rewritten to satisfy the check.
+
+
+## SI-228: exact fine grid with post-saddle ownership and empty bounds
+
+Fine helpers v2 use the verified preparation's post-saddle owned mask, preserving released passes and excluded crests/spurs. An empty native floor set produces empty sparse constraints and null minima; no artificial floor is inserted. The original driver's resampling statements and argument expressions reproduce all saved starts, ownership, outlets, five geometry arrays and four parameters exactly. All 23 checks pass on 4,972,220 model cells, including 2,246,742 owned cells. The original mixed-tile schedule remains 600 steps with coefficient scale 1.
+
+The first profile setup copied an existing geometry prerequisite and appended another. The strict unique-stage check refused it before a profile or numerical worker was created. The dependency manifest and stopped v2 chain are preserved. Fresh builder v3 uses unique actual regional prerequisites and records future setup failures. Its seven bounded jobs all passed.
+
+## SI-229: actual erosion and exact continuation
+
+First step: 11.841931 seconds, 1,094,688,768 bytes peak job memory. Second step: 12.273194 seconds, 1,097,486,336 bytes. The full model advances through the original no-floor v7 delegate; the actual delegation is observed once per step. Eroded sediment equals deposition plus export/trapping under the inherited ledger check; every protected model cell stays exact. Active-floor diffusion residuals are absent on this inherited branch, and are explicitly unreported rather than fabricated or claimed proven.
+
+The fresh-process recovery proof passes 24 checks at the actual next-engine-call boundary, including every float64 state cell, geometry, parameter, uplift, outlet, ownership, floor and original step duration. It does not itself advance erosion. The second real step passes 15 checks, receives the exact parent float64 state, and retains prior crest history, ledgers and initial pit baseline. All previous journals remain immutable. Two of 600 regional raw steps are complete; this is not a whole fit or final terrain.
+
+## SI-230: active-floor compatibility and preservation
+
+The new fine-start and rounded-return helpers replay the complete existing Region 12 case. All 28 checks pass: every saved field, dtype and geometry fingerprint remains exact, including 27 native and 200 model floor constraints. Region 12's existing growth inputs and checkpoints are unchanged.
+
+Catalogue v41 verifies 1,371 assets / 7,161,709,845 bytes, including all 1,358 prior assets. It contains 1,123 array containers, 182 checkpoint blobs and 66 images. The failed setup, successful numerical receipts, source/configuration snapshots, current arrays and two regional checkpoints are preserved. No new native fault occurred. Prior goal turn was concrete progress; this turn advances actual fine-grid growth and recovery.
+
+## SI-231: serial regional completion followed by northern continuation
+
+Regional controller 4500 (start 2026-10-13T03:09:12.6766463Z) is launched hidden and initially waits for a hash-bound RUN_RELEASE after this stable delivery. It starts from exact regional step 2 and runs fresh bounded steps 3-600, preserving every checkpoint and stopping on the first failure. Its sources and inputs are pinned; each step verifies its parent, the live northern process creation identity, the exact unreleased northern hold, and enough disk for all remaining maximum-budget outputs. No concurrent numerical job or automatic retry is enabled.
+
+The northern controller 28784 remains alive, cooperatively held after step 31. Only after verified Region 143 step 600 does the regional controller release that exact northern hold so northern step 32 continues. On failure it retains the hold and STOPPED evidence. To perform intervening numerical work, use the same HOLD/ACK/RELEASE protocol against the regional controller, leaving the northern hold intact. Completing this raw regional run still leaves other dependencies, whole fits, final terrain, review and hydrology. Do not mark the terrain complete on the chain's raw-growth COMPLETE record.

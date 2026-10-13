@@ -1,0 +1,79 @@
+{
+  "passed": true,
+  "checks": {
+    "independent_every_cell_acc": true,
+    "finite_nonnegative_acc": true,
+    "payload_below_output_ceiling": true
+  },
+  "inputs": {
+    "source_binding": {
+      "path": "ChatGPT/world_model/profiles/carrand_source_prefix_reader_v2.json",
+      "bytes": 18118,
+      "sha256": "5f520799a771d25934fbbf6262eefd52d95594be52a07373ebe97842e0602bc2"
+    },
+    "provenance_dependencies": {
+      "path": "ChatGPT/world_model/profiles/carrand_fit_region_143_fine_acc_v3_dependencies.json",
+      "bytes": 22838,
+      "sha256": "8093849ab9d040691375f095f0fd1a92ebad1dad061df668411cba18d58a6c6d"
+    },
+    "driver": {
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_mountain_lem_v47_saral.py",
+      "bytes": 347002,
+      "sha256": "01c3f9086405d0736dce0b20e9ac9739363483d8411862f3b5843e84c20d7bbf"
+    },
+    "runtime_probe": {
+      "path": "ChatGPT/world_model/evidence/carrand_runtime_probe_v4.json",
+      "bytes": 12641,
+      "sha256": "e5c34e70f0065a2d90fa878015229dcb69916fdea74ba66a6089e23af1260204"
+    },
+    "preparation": {
+      "path": "ChatGPT/world_model/evidence/carrand_fit_region_143_preparation_verified_v2.work/CARRAND_FIT_REGION_PREPARATION_VERIFIED_v2.json",
+      "sha256": "c3d22b73cb5aa2e2feeb8364d87335df6c05cf7130fd546b3dcb71d7478c5204",
+      "bytes": 11363
+    },
+    "geometry": {
+      "path": "ChatGPT/world_model/evidence/carrand_fit_region_143_geometry_v1.work/CARRAND_FIT_REGION_GEOMETRY_v1.json",
+      "sha256": "ab96d7e864007ec42ec3db278b9f142685e2ffa6cf4c7be7a91dcd407b9ca273",
+      "bytes": 5441
+    },
+    "regional_source": {
+      "path": "ChatGPT/world_model/evidence/carrand_fit_region_143_source_verified_v1.work/CARRAND_FIT_REGION_COMPLETE_SOURCE_v2.json",
+      "sha256": "83ba2f1a27a8b8f96072abba60c8f0d03937906595c20921d22961958a99a375",
+      "bytes": 186775
+    },
+    "source": {
+      "path": "ChatGPT/world_model/evidence/carrand_fit_region_143_source_verified_v1.work/CARRAND_FIT_REGION_COMPLETE_SOURCE_v2.json",
+      "sha256": "83ba2f1a27a8b8f96072abba60c8f0d03937906595c20921d22961958a99a375",
+      "bytes": 186775
+    },
+    "fine_start": {
+      "path": "ChatGPT/world_model/evidence/carrand_fit_region_143_fine_start_v3.work/CARRAND_FIT_REGION_FINE_START_v2.json",
+      "sha256": "4ed6da31bdd8f1b1922b105bfa710593ad26d0af3af4c496ef5292d8b30f5f5c",
+      "bytes": 4949
+    }
+  },
+  "fields": {
+    "acc": {
+      "shape": [
+        2330,
+        2134
+      ],
+      "dtype": "<f8",
+      "sha256": "0aa71d97e80e775caf221c56171e26b96fb63ed403a1e7a71cc1a310a64a6802"
+    }
+  },
+  "payload": {
+    "path": "ChatGPT/world_model/evidence/carrand_fit_region_143_fine_acc_v3.work/CARRAND_FIT_REGION_FINE_PARAMETER_acc_v2.npz",
+    "sha256": "9df8877bf0ba40a3ae68e736c1923532b6e45a5b730eeb1ee79f859d38070be2",
+    "bytes": 6392484
+  },
+  "inherited_tile_steps": 600,
+  "inherited_upland_scale": 1.0,
+  "no_stop": true,
+  "dt_years": 100000.0,
+  "field": "acc",
+  "compressed_bytes": 6392484,
+  "full_resampling_verified": false,
+  "terrain_grown": false,
+  "scope": "Every fine-grid K/D/U/area-threshold cell independently replayed row-wise. Original >=90% upland tile rule sets 300 steps and doubles only upland-clock coefficients; original transient tile disables convergence stopping. Not an erosion result."
+}

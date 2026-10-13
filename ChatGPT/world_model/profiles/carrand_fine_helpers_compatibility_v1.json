@@ -1,0 +1,137 @@
+{
+  "worker_api": "profile",
+  "worker_module": "verify_carrand_fine_compatibility_v1",
+  "worker_source": {
+    "path": "ChatGPT/model_update_review_20261009/tools/verify_carrand_fine_compatibility_v1.py",
+    "bytes": 2922,
+    "sha256": "716f52434e5d39d8438cf56487d5d54e3bf24061bcf03c099f530af439f8a8a3"
+  },
+  "inputs": {
+    "source_binding": {
+      "path": "ChatGPT/world_model/profiles/carrand_source_prefix_reader_v2.json",
+      "bytes": 18118,
+      "sha256": "5f520799a771d25934fbbf6262eefd52d95594be52a07373ebe97842e0602bc2"
+    },
+    "provenance_dependencies": {
+      "path": "ChatGPT/world_model/profiles/carrand_fine_helpers_compatibility_v1_dependencies.json",
+      "bytes": 23509,
+      "sha256": "fd0521a93a7659754dad8f291d9d5e2b44db2e1efbb59bd7d040a9ecf8af3f91"
+    },
+    "driver": {
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_mountain_lem_v47_saral.py",
+      "bytes": 347002,
+      "sha256": "01c3f9086405d0736dce0b20e9ac9739363483d8411862f3b5843e84c20d7bbf"
+    },
+    "runtime_probe": {
+      "path": "ChatGPT/world_model/evidence/carrand_runtime_probe_v4.json",
+      "bytes": 12641,
+      "sha256": "e5c34e70f0065a2d90fa878015229dcb69916fdea74ba66a6089e23af1260204"
+    },
+    "preparation": {
+      "path": "ChatGPT/world_model/evidence/carrand_fit_region_012_preparation_verified_v1.work/CARRAND_FIT_REGION_PREPARATION_VERIFIED_v1.json",
+      "sha256": "5147e28d7cd8fd1ed761db5500d566347497bd4a18a1ed23c0e9ff2650de371b",
+      "bytes": 9170
+    },
+    "regional_source": {
+      "path": "ChatGPT/world_model/evidence/carrand_fit_region_012_source_verified_v1.work/CARRAND_FIT_REGION_COMPLETE_SOURCE_v1.json",
+      "sha256": "6cd3398986f869561e040eb1031f1dccb117773f83289c5dc1f77b17cee926f3",
+      "bytes": 261310
+    },
+    "source": {
+      "path": "ChatGPT/world_model/evidence/carrand_fit_region_012_source_verified_v1.work/CARRAND_FIT_REGION_COMPLETE_SOURCE_v1.json",
+      "sha256": "6cd3398986f869561e040eb1031f1dccb117773f83289c5dc1f77b17cee926f3",
+      "bytes": 261310
+    },
+    "geometry": {
+      "path": "ChatGPT/world_model/evidence/carrand_fit_region_012_geometry_v1.work/CARRAND_FIT_REGION_GEOMETRY_v1.json",
+      "sha256": "1075d9f7eced60c4089f6298c25f1949e4fcf113ecb32b1f99c9dacc314bf7df",
+      "bytes": 5443
+    },
+    "prior_fine_start": {
+      "path": "ChatGPT/world_model/evidence/carrand_fit_region_012_fine_start_v1.work/CARRAND_FIT_REGION_FINE_START_v1.json",
+      "sha256": "3635b1b292bec1f9452e3a7dbf7b2dda6916432187efb32c12e91ea5b1fe8d6d",
+      "bytes": 4835
+    },
+    "prior_rounding": {
+      "path": "ChatGPT/world_model/evidence/carrand_fit_region_012_return_rounding_v1.work/CARRAND_FIT_REGION_RETURN_ROUNDING_VERIFIED_v1.json",
+      "sha256": "0054e48e32f4e8d32134580c7a14f80e3a95bf55c8eebe7d165477b643142b93",
+      "bytes": 4051
+    }
+  },
+  "execution": {
+    "scope_id": "carrand-northern-connected-group",
+    "prerequisites": [
+      {
+        "receipt": {
+          "path": "ChatGPT/world_model/evidence/carrand_fit_region_012_source_verified_v1.json",
+          "sha256": "71217f4b59d4de0f017dc781f15f4035f03ddb0811a05a1d1b41600b6ba7eeb2",
+          "bytes": 30789
+        },
+        "control": {
+          "path": "ChatGPT/world_model/evidence/carrand_fit_region_012_source_verified_v1.work/CARRAND_FIT_REGION_COMPLETE_SOURCE_v1.json",
+          "sha256": "6cd3398986f869561e040eb1031f1dccb117773f83289c5dc1f77b17cee926f3",
+          "bytes": 261310
+        },
+        "stage": "native_source"
+      },
+      {
+        "receipt": {
+          "path": "ChatGPT/world_model/evidence/carrand_fit_region_012_geometry_v1.json",
+          "sha256": "8a246f8f72495920f62674903bfc014fa446ee834c0533d2cffeb43f82501080",
+          "bytes": 30542
+        },
+        "control": {
+          "path": "ChatGPT/world_model/evidence/carrand_fit_region_012_geometry_v1.work/CARRAND_FIT_REGION_GEOMETRY_v1.json",
+          "sha256": "1075d9f7eced60c4089f6298c25f1949e4fcf113ecb32b1f99c9dacc314bf7df",
+          "bytes": 5443
+        },
+        "stage": "geometry"
+      },
+      {
+        "receipt": {
+          "path": "ChatGPT/world_model/evidence/carrand_fit_region_012_preparation_verified_v1.json",
+          "sha256": "8cf82e28ed28b538a22a879ceaa1ed98e43527f718f14a984c0fd29335dc4d64",
+          "bytes": 32092
+        },
+        "control": {
+          "path": "ChatGPT/world_model/evidence/carrand_fit_region_012_preparation_verified_v1.work/CARRAND_FIT_REGION_PREPARATION_VERIFIED_v1.json",
+          "sha256": "5147e28d7cd8fd1ed761db5500d566347497bd4a18a1ed23c0e9ff2650de371b",
+          "bytes": 9170
+        },
+        "stage": "driver_preparation"
+      },
+      {
+        "stage": "prior_fine_start",
+        "receipt": {
+          "path": "ChatGPT/world_model/evidence/carrand_fit_region_012_fine_start_v1.json",
+          "bytes": 31878,
+          "sha256": "c0ba6f170620d3719c2f693a27747d74109eaa7bb29a695fe954f2ac97999688"
+        },
+        "control": {
+          "path": "ChatGPT/world_model/evidence/carrand_fit_region_012_fine_start_v1.work/CARRAND_FIT_REGION_FINE_START_v1.json",
+          "sha256": "3635b1b292bec1f9452e3a7dbf7b2dda6916432187efb32c12e91ea5b1fe8d6d",
+          "bytes": 4835
+        }
+      },
+      {
+        "stage": "prior_rounding",
+        "receipt": {
+          "path": "ChatGPT/world_model/evidence/carrand_fit_region_012_return_rounding_v1.json",
+          "bytes": 31907,
+          "sha256": "0e540f4440039a74257dfb3176e8fff9bf286a842d0115fce8eea2d60558ff04"
+        },
+        "control": {
+          "path": "ChatGPT/world_model/evidence/carrand_fit_region_012_return_rounding_v1.work/CARRAND_FIT_REGION_RETURN_ROUNDING_VERIFIED_v1.json",
+          "sha256": "0054e48e32f4e8d32134580c7a14f80e3a95bf55c8eebe7d165477b643142b93",
+          "bytes": 4051
+        }
+      }
+    ],
+    "policy": {
+      "path": "ChatGPT/world_model/profiles/carrand_northern_execution_policy_v4.json",
+      "bytes": 1512,
+      "sha256": "a8ccd6e4e8bc99d8d4676a0b22d7eea2ba614f8f7725409fe9909dac406bca1c"
+    },
+    "phase": "preparation"
+  }
+}
