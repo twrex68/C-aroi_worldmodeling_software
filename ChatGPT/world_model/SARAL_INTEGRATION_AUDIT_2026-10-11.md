@@ -1413,3 +1413,27 @@ Northern step nineteen finished normally in 248.299 seconds while only its orche
 ## SI-213: next preparation boundary and remaining work
 
 The next region-143 boundary requires original globally seeded pass-start and pass-rim fields, exact nearest-range coefficient donors, original saddle application before transient upland preparation, and fresh post-saddle ownership/support checks. Region 121 also has held-pass dependencies and remains unexported. Region 12 remains at two actual steps with step three prepared but unexecuted. Do not substitute pre-saddle masks or partial group statistics for complete evolved membership. Whole fits, final joins, shore/relief checks, author plates and hydrology remain. Contract v87 preserves all previous contract fields and records no new author geography approval.
+
+## SI-214: original seeded saddle operands and complete range donors
+
+The four original LP pass-noise calls were evaluated over all 62,029,824 cells. Pass starts retain the original float32 cast before normalization at 12, 6 and 3 km; the 6 km rim uses the original float64 cast and moments. Raw float32 and cast-correct normalized support are saved, with whole-field hashes, exact moments, seeds and source bindings. The first measured call used 9.598 seconds, peak 2159632384 bytes; all remaining calls ran serially after it passed. No cropped normalization or new seed was introduced.
+
+Every one of the 2,500 released-approach cells has a certified original range donor. Local range-source existence proves the global fallback is inactive. An independent KD-tree agrees on every nearest distance, and EDT reproduces every chosen donor and tie in the alternate enclosure. Minimum omitted-donor separation is 438.583592135001 pixels on the full source buffer and 23.1339312526815 pixels on the smaller enclosure. All donor coordinates and original K, diffusion, accumulation and family values are retained.
+
+## SI-215: actual saddle heights, held ridges and approach grading
+
+The original D47 saddle block executes with its arithmetic statements unmodified. The noise adapter changes storage extent only: it supplies exact raw saved values and the original whole-sheet mean/std at the original cast boundary. Original pass geometry and nearest-range lookup run on complete certified support. The resulting 27 arrays retain start heights, ceilings, uplift and erosion coefficients, source family, protection/outlet fields, pass masks, approach weights, selected component and each shaped start surface.
+
+All 30 application checks pass. There are 2,500 released approach cells, 295 held crest cells, 209 held spur/rim cells and 5,168 margin cells with faded uplift. The affected component remains one fully enclosed region: 1,396,881 initial source-owned cells plus 2,500 released cells minus 209 held spur/rim cells gives 1,399,172 selected cells. Original fixed physical values, water routing and all existing native shore constraints remain exact or above their floor. Application used 6.451 seconds and peak 615825408 bytes; the retained output archive is 27078072 bytes. No fitting, erosion or new geography approval is implied.
+
+## SI-216: independent replay and post-saddle closure
+
+Fresh verification runs the unedited original saddle block in the previously proven alternate enclosure and matches all fifteen output fields exactly. Separately, retained normalized texture operands reproduce each pass start formula, and every held crest equals its recorded control height. A Euclidean radius-four disk dilation independently reconstructs the selected connected component; every newly selected cell is a released approach and every removed source cell is a held spur/rim. All 54 checks pass. The packed independent membership witness is retained. Verification used 4.929 seconds and peak 623861760 bytes. Full driver preparation and final erosion ownership remain explicitly false: the later transient preparation and fine-grid conversion must consume these actual saddle fields first.
+
+## SI-217: preservation, continuation and next terrain boundary
+
+All seven numerical jobs passed without failure or retry. Northern step twenty-one finished normally in 182.201 seconds while only the orchestration shell was held. Catalogue v36 verifies 1281 assets / 5132773726 bytes, all 1270 prior assets and both original inputs unchanged. It includes 1,056 array containers, 159 checkpoint blobs and 66 review images, through northern step twenty-one, region-12 step two and the new saddle fields. This is integrity preservation, not a verified independent backup. The same northern controller resumed and started step twenty-two with unchanged pinned sources.
+
+A delivery-helper patch initially expected old helper names after the copied file was renamed; the patch refused without changes. Correcting its context resolved the setup issue before helper execution. No numerical job or saved result was affected.
+
+Carry the applied saddle fields and masks into the subsequent transient preparation, including changed upland donors, complete Gaussian support and any affected global group maxima. Preserve pass masks for later fits, ramp and route proofs. Region 121 and other fit dependencies remain; Region 12 still has 298 raw steps remaining. Whole fits require complete grown memberships. Contract v88 retains all previous contract fields; remaining joins, terrain review and hydrology stay open. No author question is required for this existing numerical recipe.

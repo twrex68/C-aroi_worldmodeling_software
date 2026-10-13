@@ -1,0 +1,108 @@
+{
+  "passed": true,
+  "inputs": {
+    "source_binding": {
+      "path": "ChatGPT/world_model/profiles/carrand_source_prefix_reader_v2.json",
+      "bytes": 18118,
+      "sha256": "5f520799a771d25934fbbf6262eefd52d95594be52a07373ebe97842e0602bc2"
+    },
+    "provenance_dependencies": {
+      "sha256": "c574239f32a385df0058bba28151bfa695248b63561d8279355579ec523518c2",
+      "path": "ChatGPT/world_model/profiles/carrand_fit_region_143_saddle_noise_rim6_v1_dependencies.json",
+      "bytes": 22414
+    },
+    "source": {
+      "path": "ChatGPT/world_model/evidence/carrand_northern_complete_source_v1.work/CARRAND_NORTHERN_COMPLETE_SOURCE_v1.json",
+      "bytes": 191637,
+      "sha256": "17b279bd05c07ac675871315099b2b7ce5663163db40c169508e91d30ee3f7de"
+    },
+    "driver": {
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_mountain_lem_v47_saral.py",
+      "bytes": 347002,
+      "sha256": "01c3f9086405d0736dce0b20e9ac9739363483d8411862f3b5843e84c20d7bbf"
+    },
+    "runtime_probe": {
+      "path": "ChatGPT/world_model/evidence/carrand_runtime_probe_v4.json",
+      "bytes": 12641,
+      "sha256": "e5c34e70f0065a2d90fa878015229dcb69916fdea74ba66a6089e23af1260204"
+    },
+    "held_geometry": {
+      "sha256": "2c90a1e648fb7163a346ebaa77082e008a21cf7a142690d0e7338ef3857a014b",
+      "path": "ChatGPT/world_model/evidence/carrand_fit_region_143_saddle_geometry_v1.work/CARRAND_HELD_REGION_GEOMETRY_v1.json",
+      "bytes": 40746
+    },
+    "regional_source": {
+      "sha256": "83ba2f1a27a8b8f96072abba60c8f0d03937906595c20921d22961958a99a375",
+      "path": "ChatGPT/world_model/evidence/carrand_fit_region_143_source_verified_v1.work/CARRAND_FIT_REGION_COMPLETE_SOURCE_v2.json",
+      "bytes": 186775
+    },
+    "noise_source": {
+      "sha256": "c68a536c9b8107dde29d5061c5021b717eb93e53432d7e245347ea61379e1161",
+      "path": "v3_new_world/modeling/scripts/cearoi_noise_v1.py",
+      "bytes": 4212
+    }
+  },
+  "spec": {
+    "driver_dtype": "<f8",
+    "id": "rim6",
+    "keys": [
+      "lp",
+      "lem_v20",
+      "pass_rim",
+      6
+    ],
+    "octaves": 2,
+    "scale_km": 6
+  },
+  "checks": {
+    "original_full_sheet_noise": true,
+    "exact_driver_cast_before_moments": true,
+    "finite_full_field": true,
+    "source_support_shape_exact": true,
+    "raw_float32_retained": true,
+    "finite_original_normalized_operand": true,
+    "retained_raw_and_normalized_values_exact": true,
+    "below_output_budget": true
+  },
+  "native_bbox": [
+    1715,
+    3174,
+    4425,
+    6567
+  ],
+  "native_shape": [
+    7572,
+    8192
+  ],
+  "global_cells": 62029824,
+  "global_float32_sha256": "958c4d033aa53359fba3a12aaeda7ee51717d7704413dcdb931c1609059fc1e4",
+  "driver_moment_dtype": "<f8",
+  "driver_mean": 3.13546687439854e-12,
+  "driver_std": 1.000000000000969,
+  "mean_step_km": 2.044582749602407,
+  "fields": {
+    "raw_noise": {
+      "shape": [
+        1459,
+        2142
+      ],
+      "dtype": "<f4",
+      "sha256": "c8e6db66eaa63c6d2a90bde5d4a38e70ed2e2ba4e281c42ee877593a7c154b86"
+    },
+    "driver_normalized_noise": {
+      "shape": [
+        1459,
+        2142
+      ],
+      "dtype": "<f8",
+      "sha256": "63057e50a59e0d941c4b62d0bc1893ef28731e1774ac92585cbf2b661820fede"
+    }
+  },
+  "payload": {
+    "path": "ChatGPT/world_model/evidence/carrand_fit_region_143_saddle_noise_rim6_v1.work/CARRAND_HELD_NOISE_v1.npz",
+    "sha256": "5d981e0beab179ed5f77c0819660cef8bce2e6147373546e92afc57a9c9a4145",
+    "bytes": 31773335
+  },
+  "saddle_heights_applied": false,
+  "scope": "Exact original full-LP seeded noise and driver normalization. Both raw float32 support and cast-correct normalized support retained. Full temporary field hash and moments retained; all outside-support values remain reproducible from pinned original seeds/code. No terrain changed."
+}

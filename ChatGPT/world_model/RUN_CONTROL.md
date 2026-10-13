@@ -251,3 +251,8 @@ Contract v86 / SI-206–209: 11,842,614 fine-grid cells replay the original driv
 ## 12 October evening: complete region-143 source and original pass geometry verified
 
 Contract v87 / SI-210-213: 3,125,178 source-buffer cells and 118 held-pass geometry arrays retained. All 695 source checks and 46 geometry checks pass. Four of thirteen candidates have shaped geometry; eight small and one no-flank skip follow original rules. Saddle application and actual erosion ownership remain pending. Original northern controller resumed after step nineteen; Region 12 remains at two steps. Catalogue v35 verifies 1,270 assets / 4,703,500,626 bytes and original inputs. Policy: 600 seconds per job, four cores, 12 decimal GB, 256 MiB output, serial, one attempt, no automatic retry. Continue complete preparation and exact checkpointed evolution before whole fits, final terrain and hydrology.
+
+
+## 12 October evening: Region 143 saddle heights and slopes applied and verified
+
+Contract v88 / SI-214-217: original full-sheet pass textures, 2,500 certified mountain donors and the unedited saddle block produce 1,399,172 post-saddle selected cells. All 30 application checks and 54 independent checks pass. Fixed water and shore constraints remain preserved. Catalogue v36 verifies 1,281 assets / 5,132,773,726 bytes. The same northern controller resumed after step twenty-one. Continue complete transient preparation with the new held/released masks, then final ownership/fine-grid proofs and exact checkpointed growth. Other fit dependencies, whole fits, final terrain and hydrology remain. Scoped policy stays 600 seconds / four cores / 12 decimal GB / 256 MiB, serial, one attempt, no automatic retries.
