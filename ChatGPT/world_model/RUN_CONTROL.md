@@ -231,3 +231,8 @@ Contract v82 / SI-193–195: the original intermediate float32 rounding is now i
 ## 12 October evening: complete source-fit dependency inventory
 
 Contract v83 / SI-196–198: source dependency mapping and independent verification pass. Four apparent missing members equal existing approved Falls water; 2,949,664 nonfixed source fit members remain in 66 other initial erosion regions. Region 12 has no held-pass contacts and a prepared, unexecuted source planner. Preserve exact source/current-datum context before D47 preparation. Controller PID 51192 resumed after the serial proof slot; always check its actual live handle and terminal records before launches. Catalogue v31 covers 1,019 unchanged/bound assets and both originals through step eleven, not later changing work directories. This remains preparation and raw growth, not final terrain or hydrology.
+
+
+## 12 October evening: region-12 complete source preserved
+
+Contract v84 / SI-199–201: all 96 source tiles and assembled region-12 arrays pass coverage, physical-control, source-ownership and shared-field checks. The next five queued context exports cover 832,048 cells; complete nonlocal operators remain unproven and no additional erosion is ready. The original controller resumed after step thirteen and the serial preparation slot. Catalogue v32 covers 1,122 bound assets and both originals, excluding subsequent live outputs. Confirm the actual live PID/start and terminal records before any numerical launch.
