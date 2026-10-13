@@ -1,0 +1,156 @@
+{
+  "worker_api": "profile",
+  "worker_module": "export_carrand_preparation_context_v3",
+  "worker_source": {
+    "path": "ChatGPT/model_update_review_20261009/tools/export_carrand_preparation_context_v3.py",
+    "bytes": 7225,
+    "sha256": "b4e06a4b180c4c1e0c3c058715bdac60e308b011cfa3668fb2e1a1fc3d18baca"
+  },
+  "inputs": {
+    "source_binding": {
+      "path": "ChatGPT/world_model/profiles/carrand_source_prefix_reader_v2.json",
+      "bytes": 18118,
+      "sha256": "5f520799a771d25934fbbf6262eefd52d95594be52a07373ebe97842e0602bc2"
+    },
+    "provenance_dependencies": {
+      "path": "ChatGPT/world_model/profiles/carrand_fit_region_121_source_part_01_v2_dependencies.json",
+      "bytes": 22867,
+      "sha256": "b54606fa247a39ca2fc85a447f1deea6b3f3cbf1891647ec0fbc4bd481adbf15"
+    },
+    "source": {
+      "path": "ChatGPT/world_model/evidence/carrand_northern_complete_source_v1.work/CARRAND_NORTHERN_COMPLETE_SOURCE_v1.json",
+      "bytes": 191637,
+      "sha256": "17b279bd05c07ac675871315099b2b7ce5663163db40c169508e91d30ee3f7de"
+    },
+    "driver": {
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_mountain_lem_v47_saral.py",
+      "bytes": 347002,
+      "sha256": "01c3f9086405d0736dce0b20e9ac9739363483d8411862f3b5843e84c20d7bbf"
+    },
+    "runtime_probe": {
+      "path": "ChatGPT/world_model/evidence/carrand_runtime_probe_v4.json",
+      "bytes": 12641,
+      "sha256": "e5c34e70f0065a2d90fa878015229dcb69916fdea74ba66a6089e23af1260204"
+    },
+    "terrain": {
+      "path": "ChatGPT/world_model/profiles/carrand_saral_terrain_v17.json",
+      "bytes": 9889,
+      "sha256": "a7cb554ebaee699cce08addb9429ca9220fe01291fddbd7b0494938e0220b03b"
+    },
+    "background_profile": {
+      "bytes": 2508,
+      "sha256": "ddc4bd3b55888153a26f312a87db0000a37c13c68f3536387eafecebf1314574",
+      "path": "ChatGPT/world_model/profiles/carrand_northern_background_part_1_v1.json"
+    },
+    "plan": {
+      "path": "ChatGPT/world_model/evidence/carrand_fit_region_121_source_plan_v2.work/CARRAND_FIT_REGION_SOURCE_PLAN_v4.json",
+      "sha256": "d744524517fac613f17dfa82625b45411e1f29afc7e17c604b54424aa6de033e",
+      "bytes": 48706
+    },
+    "pocket_verification": {
+      "path": "ChatGPT/world_model/evidence/carrand_pocket_bed_verified_v1.work/CARRAND_POCKET_BED_VERIFIED_v1.json",
+      "sha256": "df22aed62ba088d89ac0499e7b83e92d40cc76a23dbe1998420c34734115f7a4",
+      "bytes": 6602
+    },
+    "land_inventory": {
+      "path": "ChatGPT/world_model/evidence/carrand_region121_land_controls_v1.work/CARRAND_REGION121_LAND_CONTROLS_v1.json",
+      "sha256": "e03f1f0a65d8c74de59c42b06b21f4902daf476c2df8c0b0803ca5904932bb90",
+      "bytes": 6003
+    },
+    "land_carry_proof": {
+      "path": "ChatGPT/world_model/evidence/carrand_region121_land_carry_v1.work/CARRAND_REGION121_LAND_CARRY_v1.json",
+      "sha256": "4881aa2b8a8981e0626896fac51637d62e9c9cb479777a1c8559c0b6a6429c4d",
+      "bytes": 7435
+    }
+  },
+  "execution": {
+    "scope_id": "carrand-northern-connected-group",
+    "prerequisites": [
+      {
+        "stage": "native_source",
+        "receipt": {
+          "path": "ChatGPT/world_model/evidence/carrand_northern_complete_source_v1.json",
+          "bytes": 24814,
+          "sha256": "f4938dc51a2636aea56e2bc230b520308cd8b4198041207e075b05e0bd4048e0"
+        },
+        "control": {
+          "path": "ChatGPT/world_model/evidence/carrand_northern_complete_source_v1.work/CARRAND_NORTHERN_COMPLETE_SOURCE_v1.json",
+          "bytes": 191637,
+          "sha256": "17b279bd05c07ac675871315099b2b7ce5663163db40c169508e91d30ee3f7de"
+        }
+      },
+      {
+        "stage": "geometry",
+        "receipt": {
+          "path": "ChatGPT/world_model/evidence/carrand_northern_geometry_verified_v1.json",
+          "bytes": 26094,
+          "sha256": "6d6cb72db3e08a2b83e73c67f287ecc3274e343b4da649daf719c1ab3808784e"
+        },
+        "control": {
+          "path": "ChatGPT/world_model/evidence/carrand_northern_geometry_verified_v1.work/CARRAND_NORTHERN_GEOMETRY_VERIFIED_v1.json",
+          "bytes": 3773,
+          "sha256": "82d5f3d9b9839467e12a3c24c4b266027da167e9c142c0d34998ce34cf99ce5b"
+        }
+      },
+      {
+        "stage": "pocket_repair",
+        "receipt": {
+          "path": "ChatGPT/world_model/evidence/carrand_pocket_bed_verified_v1.json",
+          "bytes": 35179,
+          "sha256": "fb886566a3477d6a9f40027ae96c89603de526a2be94b7178dde2a517cee9630"
+        },
+        "control": {
+          "path": "ChatGPT/world_model/evidence/carrand_pocket_bed_verified_v1.work/CARRAND_POCKET_BED_VERIFIED_v1.json",
+          "sha256": "df22aed62ba088d89ac0499e7b83e92d40cc76a23dbe1998420c34734115f7a4",
+          "bytes": 6602
+        }
+      },
+      {
+        "stage": "regional_source_plan",
+        "receipt": {
+          "path": "ChatGPT/world_model/evidence/carrand_fit_region_121_source_plan_v2.json",
+          "bytes": 33822,
+          "sha256": "8be47277dc2b7bafa7e969250fcf964f54fa6f713d1e5e41cd80a3c70b0f0aed"
+        },
+        "control": {
+          "path": "ChatGPT/world_model/evidence/carrand_fit_region_121_source_plan_v2.work/CARRAND_FIT_REGION_SOURCE_PLAN_v4.json",
+          "sha256": "d744524517fac613f17dfa82625b45411e1f29afc7e17c604b54424aa6de033e",
+          "bytes": 48706
+        }
+      },
+      {
+        "stage": "land_inventory",
+        "receipt": {
+          "path": "ChatGPT/world_model/evidence/carrand_region121_land_controls_v1.json",
+          "bytes": 32941,
+          "sha256": "f2d48d38a7814e36007fbe748723c21148ba0f22bd0632ecb4054ccac777ae1a"
+        },
+        "control": {
+          "path": "ChatGPT/world_model/evidence/carrand_region121_land_controls_v1.work/CARRAND_REGION121_LAND_CONTROLS_v1.json",
+          "sha256": "e03f1f0a65d8c74de59c42b06b21f4902daf476c2df8c0b0803ca5904932bb90",
+          "bytes": 6003
+        }
+      },
+      {
+        "stage": "land_carry_proof",
+        "receipt": {
+          "path": "ChatGPT/world_model/evidence/carrand_region121_land_carry_v1.json",
+          "bytes": 33813,
+          "sha256": "e60590d1c8f2f4776e4b7f0791d3b1758002d286fa522ea5a84fa5be0a57d631"
+        },
+        "control": {
+          "path": "ChatGPT/world_model/evidence/carrand_region121_land_carry_v1.work/CARRAND_REGION121_LAND_CARRY_v1.json",
+          "sha256": "4881aa2b8a8981e0626896fac51637d62e9c9cb479777a1c8559c0b6a6429c4d",
+          "bytes": 7435
+        }
+      }
+    ],
+    "policy": {
+      "path": "ChatGPT/world_model/profiles/carrand_northern_execution_policy_v4.json",
+      "bytes": 1512,
+      "sha256": "a8ccd6e4e8bc99d8d4676a0b22d7eea2ba614f8f7725409fe9909dac406bca1c"
+    },
+    "phase": "preparation"
+  },
+  "part": 1
+}

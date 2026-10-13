@@ -1527,3 +1527,28 @@ Catalogue v41 verifies 1,371 assets / 7,161,709,845 bytes, including all 1,358 p
 Regional controller 4500 (start 2026-10-13T03:09:12.6766463Z) is launched hidden and initially waits for a hash-bound RUN_RELEASE after this stable delivery. It starts from exact regional step 2 and runs fresh bounded steps 3-600, preserving every checkpoint and stopping on the first failure. Its sources and inputs are pinned; each step verifies its parent, the live northern process creation identity, the exact unreleased northern hold, and enough disk for all remaining maximum-budget outputs. No concurrent numerical job or automatic retry is enabled.
 
 The northern controller 28784 remains alive, cooperatively held after step 31. Only after verified Region 143 step 600 does the regional controller release that exact northern hold so northern step 32 continues. On failure it retains the hold and STOPPED evidence. To perform intervening numerical work, use the same HOLD/ACK/RELEASE protocol against the regional controller, leaving the northern hold intact. Completing this raw regional run still leaves other dependencies, whole fits, final terrain, review and hydrology. Do not mark the terrain complete on the chain's raw-growth COMPLETE record.
+
+
+## SI-232: Region 121 source admission correctly rejects missing Saral land priority
+
+The previous goal turn made concrete progress: v91 was committed, its controller was released and Region 143 advanced to 13/600. Both existing controllers are live and cooperatively held, with the regional ACK requesting step 14 and the northern ACK requesting step 32. No worker was interrupted or restarted.
+
+The first complete Region 121 source plan reproduced its component but failed the explicit no-unintegrated-bank/valley gate. This ordinary failed numerical attempt and its payload are retained. It intersects 35 current wet cells in the old source ownership. The old plain-region exporter is insufficient here; the gate was not bypassed and no incompatible source was exported.
+
+## SI-233: complete physical inventory and exact approved native source priority
+
+All 3,321,162 buffer cells were sampled. The 12-check inventory retains 72,622 physical contacts: 54,296 wet cells, 17,804 bank cells and 1,062 valley controls, with 540 bank/valley overlaps. All native contacts have their existing approved target. The analytic reader still reports 145 mean gates, but its exact native bank pack already contains the reconciled calibration values; no new mean is inferred. None is unclassified. Of the initial owned cells, 608 intersect bank targets, 1,025 intersect valley targets and 49 are fixed inner banks.
+
+NativeLandPriority v1 applies the saved valley controls, then the saved bank targets with their established overlap priority. It shifts absolute start/ceiling/feature targets about the current reference while leaving relative erosion and source classification fields unchanged. Only approved inner banks are fixed. Absolute fields use float64 consistently across export parts; unchanged values stay exact. The full previously verified 17,982-cell Saral core passes 37 checks against all 2,711 old bank controls, all 1,062 valley controls, the old fixed-bank mask, original fresh source and absolute-headroom algebra.
+
+## SI-234: complete Region 121 source migration and independent verification
+
+The new plan excludes 35 wet and 49 inner-bank cells from the original 1,048,914 source members, leaving 1,048,830 movable pre-saddle cells. All eleven export parts pass under unchanged resource limits. The new exporter carries native land priority after regional datum carry, marks inner banks protected and excludes them from water and outlet masks. It retains original source protect/outlet fields separately from effective driver routing.
+
+The independent full-buffer verifier passes 2927 checks. It reconstructs original complete-context source fields and existing datum carry, replays absolute target equations without calling the new priority helper, checks every relative field, all physical water/bed values and separate lake IDs, the 6,875 fixed inner-bank cells and complete source ownership. All twenty prior fields match in the entire 230,850-cell northern overlap. Every source tile and complete payload are retained, including explicit bank/valley targets, masks and source shifts. No terrain is yet grown in Region 121.
+
+## SI-235: retained evidence and next integration boundary
+
+Catalogue v42 preserves 1,483 assets / 7,773,438,321 bytes and verifies all prior v41 assets unchanged. The failed plan, inventory, prototype, amended plan, eleven source exports, verification and regional steps 3-13 retain receipts and original source/configuration snapshots. No new native fault occurred. Read-only navigation encountered unsupported literal rg globs and a nonexistent legacy helper/log path; navigation was corrected without changing source or arrays.
+
+After this stable delivery, release the exact regional hold so the same Region 143 controller resumes step 14. Northern remains held until the regional chain completes 600 steps. Region 121 still requires its five held-pass effects, post-saddle ownership and fixed-bank protection proofs, complete numerical operands and geometry before erosion. Whole fitting membership must respect physical fixed exclusions; no partial means or percentiles are admitted. Final terrain joins, review and hydrology remain open. No author decision is needed for this implementation of already approved controls.

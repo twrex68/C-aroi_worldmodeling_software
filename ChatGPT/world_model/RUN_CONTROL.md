@@ -271,3 +271,8 @@ Contract v90 / SI-223-227 binds the pocket repair, full nonlocal dependency proo
 ## 12 October: serial Region 143 continuation before northern resume
 
 Contract v91 / SI-228-231. Region 143 has two actual verified steps on its 4,972,220-cell grid and exact recovery. The new regional controller starts held for delivery, then runs 3-600 under unchanged policy v4. Northern controller 28784 stays held after step 31 until the regional chain completes successfully. Never independently release the northern hold during regional work. Both chains preserve all checkpoints, stop on failure and support cooperative between-step holds. Catalogue v41 verifies the stable 1,371 assets; later active output is excluded until catalogued.
+
+
+## 12 October: native Saral land priority in Region 121
+
+Contract v92 / SI-232-235: complete source export and independent verification preserve bank/valley targets and explicit fixed inner-bank routing. Region 143 is held at 13/600 for delivery; release only its carrand_region121_source_v1 hold to resume 14. Northern stays held at 31/300; Region 12 stays 2/300. No native fault, retry or new terrain decision. Catalogue v42 covers this stable checkpoint; later growth outputs require a fresh audit.

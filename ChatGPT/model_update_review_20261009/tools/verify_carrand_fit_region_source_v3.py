@@ -1,0 +1,93 @@
+"""Verify and preserve complete source assembly for a northern fit dependency."""
+import hashlib
+import numpy as np
+from scipy import ndimage as ndi
+from carrand_bounded_job_v1 import ROOT, load_json, file_identity, write_new_json
+from launch_carrand_scoped_worker_v4 import bound
+from inspect_carrand_driver_preparation_v3 import KEYS, assemble
+from carrand_saral_terrain_reader_v14 import SaralSystemTerrain
+
+
+def worker(report, profile):
+    cfg = load_json(profile)
+    for ref in cfg['inputs'].values(): bound(ref)
+    plan = load_json(bound(cfg['inputs']['plan'])); assert plan['passed']
+    b = plan['native_bbox']; shape = (b[1]-b[0], b[3]-b[2])
+    with np.load(bound(plan['payload']), allow_pickle=False) as f:
+        owned = np.unpackbits(f['packed_source_ownership'], axis=1, count=shape[1], bitorder='little').astype(bool)
+    previous = load_json(bound(cfg['inputs']['source'])); previous_fields = assemble(previous); pb = previous['native_bbox']
+    terrain = SaralSystemTerrain(bound(cfg['inputs']['terrain']))
+    base = load_json(bound(cfg['inputs']['background_profile']))
+    ledger = load_json(bound(base['inputs']['identities']))
+    seen = np.zeros(shape,bool); out = {}; rows = []; checks = {}; overlap_cells = 0
+    extra = ('saral_design_fixed','carrand_selected_water','carrand_island_active','driver_protect','driver_outlets','carrand_effective_water')
+    parts = []; total_bytes = 0; peak = 0; seconds = 0.
+    for pair in cfg['parts']:
+        rr = load_json(bound(pair['receipt'])); doc = load_json(bound(pair['control']))
+        assert rr['passed'] and rr['accounting']['active_processes'] == 0 and rr['changed'] == [] and doc['passed']
+        assert rr['result']['control'] == pair['control']
+        expected = next(p for p in plan['parts'] if p['part'] == doc['part'])
+        assert [r['id'] for r in doc['tiles']] == [r['id'] for r in expected['tiles']]
+        parts.append(pair); seconds += rr['seconds']; peak = max(peak,rr['accounting']['reported_peak_job_memory_bytes'])
+        for row in doc['tiles']:
+            bb = row['bbox']; sl = (slice(bb[0]-b[0],bb[1]-b[0]),slice(bb[2]-b[2],bb[3]-b[2])); prefix = row['id']+'_'
+            with np.load(bound(row['payload']),allow_pickle=False) as f: a = {k:f[k] for k in f.files}
+            checks[prefix+'registration_and_nonoverlap'] = list(a['native_bbox']) == bb and not bool(seen[sl].any())
+            seen[sl] = True
+            for key in KEYS+extra:
+                if key not in out: out[key] = np.empty(shape,a[key].dtype)
+                assert out[key].dtype == a[key].dtype and a[key].shape == (bb[1]-bb[0],bb[3]-bb[2])
+                out[key][sl] = a[key]
+            checks[prefix+'finite_start_and_reference'] = bool(np.isfinite(a['z_start']).all() and np.isfinite(a['carrand_reference_m']).all())
+            checks[prefix+'dry_floors_preserved'] = bool((a['z_start'] >= a['carrand_minimum_land_height_m']-.002).all())
+            yy,xx = np.mgrid[bb[0]:bb[1],bb[2]:bb[3]]; yy=yy.ravel();xx=xx.ravel(); samples=[]
+            for k in range(0,len(yy),1024): samples.append(terrain.sample_native(yy[k:k+1024],xx[k:k+1024]))
+            physical={key:np.concatenate([v[key] for v in samples]).reshape(a['z_start'].shape)
+                for key in ('kind','feature_id','water_m','solid_m','depth_m','bank_contributors','valley_grade_applied')}
+            wet=physical['kind']==1; island=physical['kind']==2; fixed=wet|island
+            checks[prefix+'approved_fixed_masks_exact'] = np.array_equal(wet,a['carrand_selected_water']) and np.array_equal(island,a['carrand_island_active']) and np.array_equal(fixed,a['saral_design_fixed'])
+            checks[prefix+'physical_values_exact'] = all(np.array_equal(a[k][fixed],physical[v][fixed],equal_nan=True)
+                for k,v in (('carrand_water_surface_m','water_m'),('carrand_water_bed_m','solid_m'),('carrand_water_depth_m','depth_m'),('carrand_water_feature_id','feature_id')))
+            target=np.where(wet,physical['water_m'],physical['solid_m']).astype(np.float32)
+            checks[prefix+'fixed_source_and_reference_exact'] = np.array_equal(a['z_start'][fixed],target[fixed]) and np.array_equal(a['carrand_reference_m'][fixed],target[fixed])
+            checks[prefix+'fixed_routing_semantics'] = bool(a['driver_protect'][fixed].all()) and bool(a['driver_outlets'][wet].all()) and not bool(a['driver_outlets'][island].any())
+            checks[prefix+'no_unintegrated_land_controls'] = not bool((physical['bank_contributors']>0).any() or physical['valley_grade_applied'].any())
+            lake=a['legacy_lake_id'].astype(np.int32).copy();lake[fixed]=0
+            for r in ledger['named_lakes']: lake[wet&(physical['feature_id']==r['feature_code'])]=r['reserved_production_lake_id']
+            for r in ledger['intermediate_basin_reservations']: lake[wet&(a['carrand_water_body_code']==r['basin_code'])]=r['reserved_production_lake_id']
+            checks[prefix+'separate_lake_identity_exact'] = np.array_equal(lake,a['lake_id']) and np.array_equal(lake,a['carrand_lake_id'])
+            overlap=[max(bb[0],pb[0]),min(bb[1],pb[1]),max(bb[2],pb[2]),min(bb[3],pb[3])]
+            if overlap[0]<overlap[1] and overlap[2]<overlap[3]:
+                old_sl=(slice(overlap[0]-pb[0],overlap[1]-pb[0]),slice(overlap[2]-pb[2],overlap[3]-pb[2]))
+                new_sl=(slice(overlap[0]-bb[0],overlap[1]-bb[0]),slice(overlap[2]-bb[2],overlap[3]-bb[2]))
+                for key in KEYS:
+                    checks[prefix+'shared_'+key+'_exact'] = np.array_equal(previous_fields[key][old_sl],a[key][new_sl],equal_nan=True)
+                overlap_cells+=(overlap[1]-overlap[0])*(overlap[3]-overlap[2])
+            rows.append(row);total_bytes+=row['payload']['bytes']
+    del previous_fields
+    dom=~out['driver_protect']&(out['u_shape']>0)&(np.isin(out['cls'],(4,5,6,11))|out['lem_extra'])
+    labels,_=ndi.label(ndi.distance_transform_edt(~dom)<=4,np.ones((3,3),bool))
+    ids=np.unique(labels[owned]); selected=dom&np.isin(labels,ids)
+    checks.update(complete_source_buffer_covered=bool(seen.all()),all_scheduled_tiles_once=sorted(r['id'] for r in rows)==sorted(r['id'] for r in plan['tiles']),
+        one_positive_current_source_component=len(ids)==1 and ids[0]>0,
+        actual_numeric_source_ownership_exact=np.array_equal(selected,owned),
+        owned_count_exact=int(owned.sum())==plan['source_owned_cells'],
+        fixed_controls_not_owned=not bool((owned&out['saral_design_fixed']).any()),
+        shared_source_overlap_present=overlap_cells>0)
+    arrays={k:v for k,v in out.items() if k in KEYS}
+    arrays.update(saved_own=owned,fixed=out['saral_design_fixed'],wet=out['carrand_selected_water'],island=out['carrand_island_active'],
+                  driver_protect=out['driver_protect'],driver_outlets=out['driver_outlets'],effective_water=out['carrand_effective_water'],native_bbox=np.asarray(b))
+    fields={k:dict(shape=list(v.shape),dtype=v.dtype.str,sha256=hashlib.sha256(memoryview(np.ascontiguousarray(v)).cast('B')).hexdigest()) for k,v in arrays.items()}
+    payload=report.parent/'CARRAND_FIT_REGION_COMPLETE_SOURCE_v2.npz'
+    with payload.open('xb') as f: np.savez_compressed(f,**arrays)
+    dest=report.parent/'CARRAND_FIT_REGION_COMPLETE_SOURCE_v2.json'
+    write_new_json(dest,dict(passed=all(checks.values()),checks={k:bool(v) for k,v in checks.items()},inputs=cfg['inputs'],parts=parts,
+        initial_region=plan['initial_region'],native_bbox=b,native_shape=list(shape),complete_source_cells=owned.size,movable_source_cells=int(owned.sum()),
+        source_domain_cells_in_buffer=int(dom.sum()),unrelated_buffer_source_cells=int((dom&~owned).sum()),
+        shared_prior_source_cells=overlap_cells,shared_prior_fields=list(KEYS),fixed_water_cells=int(out['carrand_selected_water'].sum()),
+        fixed_island_cells=int(out['carrand_island_active'].sum()),source_tiles=rows,source_tile_bytes=total_bytes,
+        fields=fields,payload=dict(path=payload.relative_to(ROOT).as_posix(),**file_identity(payload)),export_seconds=seconds,peak_export_memory_bytes=peak,
+        complete_numeric_source_serialized=True,full_driver_prepared=False,whole_fits_complete=False,terrain_grown=False,
+        held_pass_dependencies=plan.get('held_pass_dependencies',[]),saddle_preparation_pending=plan.get('saddle_preparation_pending',False),source_ownership_stage='before_D47_held_saddle_release_and_crest_holding',actual_growth_ownership_verified=False,
+        scope='All pre-saddle source-buffer cells serialized, with independent complete coverage, source-stage ownership, every physical control and separate lake-ID checks. All twenty shared prior source fields match throughout the full overlap. Other source fields inherit the unchanged bound and previously verified complete-context reader. Held-saddle effects and resulting actual erosion ownership remain unapplied. Full driver preparation still needs complete nonlocal operands and actual working-grid/resource proof; no additional erosion or fitting has run.'))
+    write_new_json(report,dict(passed=all(checks.values()),control=dict(path=dest.relative_to(ROOT).as_posix(),**file_identity(dest))))
