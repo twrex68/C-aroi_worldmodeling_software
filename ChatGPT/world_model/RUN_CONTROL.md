@@ -424,3 +424,8 @@ Contract119/SI-301. All three packs /16 additional columns passed full independe
 
 
 Contract119 committed as 8a253377ade2940fefc0d63d152904cbf413644c; the matching remaining_fit_columns_v1 release was published for Region121 step282. The current runtime status is released; older held-state paragraphs describe their audit boundary. Numerical controls and policyv4 are unchanged.
+
+
+## 16 October: all-owner complete component inventory
+
+Contract120/SI-302. All126 original owners checked;4 additional lone and82 hill components included with complete source coverage. Fourteen independent checks and catalogue68 pass. Controller21708 held before301; final delivery/local commit precedes matching release. Complete numerical context and original ordered fitting remain pending.
