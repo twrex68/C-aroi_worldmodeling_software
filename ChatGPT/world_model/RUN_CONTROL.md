@@ -386,3 +386,8 @@ Contract v113 / SI-293. All59 raw and post-saddle context arrays are preserved a
 ## 16 October: additional inputs delivered and idle-controller recovery
 
 Contract v114 / SI-294. All59 spatial contexts and all11 original noise operands are saved and checked. Actual preparation, context-adapter validation, working grids and erosion remain. Requirementsv1 and extension-exportv1 stopped on diagnosed legacy identity-format mismatches; corrected fresh v2 attempts passed and all evidence is retained. Controller21780 is absent after an acknowledged idle boundary; cause unknown. Recovery checked all5654 assets and four journals. Replacement21708 waits before Region121 step145 until final delivery/commit, then chainv3 RUN_RELEASE resumes its unchanged large queue. Old chainv2 hold is retained. Policyv4, data retention and stop-on-fault remain unchanged.
+
+
+## 16 October: all59 additional native preparations verified
+
+Contract115/SI-295. Primary and secondary batches plus independent verification pass;59 regions,28,670 owned cells,5,889 independent checks. Every new region inherits600 growth steps. Working grids/resampling, recovery, erosion and native returns remain. Controller21708 completed Region121 through157 and is held before158. Final delivery/commit precedes chainv3 RELEASE_texture_preparation_v1. The setup prerequisite omission is diagnosed and retained; fresh profiles preserve all original gates. Policyv4 and stop-on-fault remain unchanged.

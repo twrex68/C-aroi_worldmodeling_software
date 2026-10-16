@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "issue": "Setup discarded inherited native_source/geometry prerequisite gates, so validate_policy rejected the incomplete profile before publication or worker launch.",
+  "error": "ValueError: Named preceding-stage receipts required",
+  "old_source": {
+    "path": "ChatGPT/model_update_review_20261009/tools/prepare_carrand_texture_preparation_v1.py",
+    "bytes": 2977,
+    "sha256": "3454dccea5d3233881354ce657588ae142bbbd429490400c7ddd87768dcf3b5e"
+  },
+  "corrected_source": {
+    "path": "ChatGPT/model_update_review_20261009/tools/prepare_carrand_texture_preparation_v2.py",
+    "bytes": 3107,
+    "sha256": "9c2d28916707e97d71ed4ed63d8a0ef3a0a176460e61d7d0e612ca507dcfd590"
+  },
+  "retained_dependency_file": {
+    "path": "ChatGPT/world_model/profiles/carrand_texture_preparation_part_1_v1_dependencies.json",
+    "bytes": 38787,
+    "sha256": "ad68d15f7faac82c96f9f89d3675a0a037ae8f7cb8dd3960957af12a31e2721a"
+  },
+  "correction": "Append the new completed-input gate while preserving all inherited bound preceding-stage receipts. Use fresh v2 profile paths.",
+  "numerical_worker_attempted": false,
+  "numerical_recipe_changed": false,
+  "policy_changed": false
+}
