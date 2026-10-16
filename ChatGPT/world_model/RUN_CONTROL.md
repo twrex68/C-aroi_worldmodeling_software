@@ -406,3 +406,8 @@ Contract116 was committed and released; Region121 completed through191 at the sa
 ## 16 October: large native-return qualification
 
 Contract117/SI-298. Four full native-return paths qualified on preserved partial checkpoints, with68 independent checks. Region143 legacy-schema failure is retained and corrected by evidence-backed absence handling; Region12 original prerequisite binding is preserved. No diagnostic may enter completed terrain assembly. All122 smaller regions remain complete; four larger schedules remain. Chainv3 held before211; final delivery/commit precedes matching release. Policyv4 unchanged; catalogue65 preserves every asset.
+
+
+## 16 October: whole-fitting source preparation while chain v3 runs
+
+Contract117 was committed and released. Region 121 completed through 247/600 at the saved observation. SI-299 records the original 13-stage fitting packet, seven independent structural checks and the retained source-inspection failure/fix. No auxiliary numerical job ran. Continue live erosion; after terminal returns and complete assembly, qualify actual fitting state and numerical scope equivalence under unchanged policyv4. The source-only plan cannot admit unfinished checkpoints.

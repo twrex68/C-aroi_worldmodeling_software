@@ -1,0 +1,353 @@
+{
+  "schema": "carrand-whole-fit-source-plan-v1",
+  "passed": true,
+  "metadata_only": true,
+  "written_utc": "2026-10-16T20:12:37.745106+00:00",
+  "inputs": {
+    "driver": {
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_mountain_lem_v48_saral.py",
+      "bytes": 347498,
+      "sha256": "bd05bb088c139e072cde8cb7930fddbcc8d9399c4229603750d0a5998c4232c8"
+    },
+    "adapter": {
+      "path": "ChatGPT/model_update_review_20261009/tools/carrand_original_postgrowth_v1.py",
+      "bytes": 4851,
+      "sha256": "2e4c7de9644f447ef34de98a16422bd31e77cb5a07492e16645b367166fc7604"
+    },
+    "assembly_plan": {
+      "path": "ChatGPT/world_model/evidence/carrand_native_assembly_plan_v1.json",
+      "bytes": 204321,
+      "sha256": "bb7ff006ce269872003e48265edfbce837124635cf2caa4cce3c288749b2b6d3"
+    },
+    "followers": {
+      "path": "ChatGPT/world_model/evidence/carrand_fit_followers_v2.work/CARRAND_FIT_FOLLOWERS_v2.json",
+      "bytes": 307289,
+      "sha256": "d2a44e671c2395ccaf17db76f83e5bc4b61bfbadc908ffee8de9b6cff6e816cd"
+    },
+    "followers_verified": {
+      "path": "ChatGPT/world_model/evidence/carrand_fit_followers_verified_v2.work/CARRAND_FIT_FOLLOWERS_VERIFIED_v2.json",
+      "bytes": 15543,
+      "sha256": "025d519628e2753f7f2364e0192b5476d8a28b45d7b47c279bf1b4094d38a50a"
+    },
+    "spread": {
+      "path": "ChatGPT/world_model/evidence/carrand_expanded_spread_v1.work/CARRAND_EXPANDED_SPREAD_v1.json",
+      "bytes": 26974,
+      "sha256": "b6066819486c8848ce231a30984a7f8038b1fad1e0df4632694c66621becb95a"
+    },
+    "spread_verified": {
+      "path": "ChatGPT/world_model/evidence/carrand_expanded_spread_verified_v1.work/CARRAND_EXPANDED_SPREAD_VERIFIED_v1.json",
+      "bytes": 22863,
+      "sha256": "e5f337d1b36a3df6a5251296b74a6ac1ed799345f83d4db3f1a3a2d9ef6d7765"
+    },
+    "postfit_inventory": {
+      "path": "ChatGPT/world_model/evidence/carrand_postfit_context_v5.work/CARRAND_POSTFIT_CONTEXT_v1.json",
+      "bytes": 854867,
+      "sha256": "ce21a3559f832809e6adefe7a81fa2b9e9f7d9f8a5b351739de028feb27046fd"
+    },
+    "texture_closed": {
+      "path": "ChatGPT/world_model/evidence/carrand_texture_dependencies_closed_v1.work/CARRAND_TEXTURE_DEPENDENCIES_CLOSED_v1.json",
+      "bytes": 352898,
+      "sha256": "0584e4e82e55b736bceacdd839de8c204858fa372962072188ab6b329acb552c"
+    },
+    "texture_preparations_verified": {
+      "path": "ChatGPT/world_model/evidence/carrand_texture_preparation_verified_v2.work/CARRAND_TEXTURE_PREPARATION_VERIFIED_v1.json",
+      "bytes": 116891,
+      "sha256": "e5deeb78c43d867715bcbe27842aa5a14cdaf4066a406753e916a60b8181083c"
+    }
+  },
+  "source_packet": {
+    "original_source_text_sha256": "1b227fd700c89356e02fc5d95a6ca95660a26e07dc6455bd37ca264f949b907f",
+    "original_ast_sha256": "ecb9a0d9ba871b9a7344f565f2e0686ced9e355a74be8215f36bd79435631ed8",
+    "adapted_ast_sha256": "2b3e309905e9b3d8618c92fccc214780c8fc9fdce9b7943dd5def4a8c508cd42",
+    "stages": [
+      {
+        "name": "raw_snapshot",
+        "start_line": 2869,
+        "end_line": 2870,
+        "statements": 2,
+        "ast_sha256": "df3d445f1be273d36eec22fa857deac69e6df2818dba1dc05087a16e42cad123",
+        "text_sha256": "7837ab1a74db4524406a8075c424cac013b486f0ac2792649b6f6a87d9da70fa",
+        "required_context": "Keep original float32 native raw heights independently; fits use float64 zz."
+      },
+      {
+        "name": "range_envelopes",
+        "start_line": 2872,
+        "end_line": 2942,
+        "statements": 10,
+        "ast_sha256": "b202c878ebe830a1c97d60f64ae94369905f3f81f913ed3aa7ba03e69841b9ab",
+        "text_sha256": "4437ea4d6c67e90ff001a7fffb48405eb954756c10898292ef7783fd97ac03d7",
+        "required_context": "Complete global class-4 connected components, prepared start and ceilings; whole-component p99."
+      },
+      {
+        "name": "nearest_range_margins",
+        "start_line": 2943,
+        "end_line": 2985,
+        "statements": 5,
+        "ast_sha256": "eac3d497735401fdf7256ca40697eb6aa2eb8ba3cbbd0b33937bf426aceb1fe5",
+        "text_sha256": "f97ec07b11da4231f1c5399e7e1d26d0c1e419947696c7c3b4288bf7a219a9c4",
+        "required_context": "Saved full-native unweighted nearest-range identities; pass exclusions and approach weights."
+      },
+      {
+        "name": "upland_groups_and_followers",
+        "start_line": 2991,
+        "end_line": 3527,
+        "statements": 5,
+        "ast_sha256": "17aeeaa1d2617407d6af85937887120f88971840c0f47121a579ffda126c1036",
+        "text_sha256": "98a8eabbc154906e90d970882b9b70d438b91956cfff46b96b8bd52359983c37",
+        "required_context": "All55 groups, original15-km spread, complete30-km global block fitting for hill groups40004/40005, island stamp caps, then10-km changes on followers."
+      },
+      {
+        "name": "lone_setup_and_deferral",
+        "start_line": 3528,
+        "end_line": 3669,
+        "statements": 15,
+        "ast_sha256": "27f6ac6fc6fedb67a48f64079bf72dcd35edc63918bcd8ce66bd8b0a6c4a55a3",
+        "text_sha256": "98c83f3bf09136f1de42dc250b144e40a2576ccc58f6fd9485133d0b94212e5e",
+        "required_context": "Original global lone IDs and order; complete fitted rings, native metric adapter and source targets."
+      },
+      {
+        "name": "ordinary_hills",
+        "start_line": 3672,
+        "end_line": 3685,
+        "statements": 3,
+        "ast_sha256": "fe38206bde497e58d29bb4e9b2f820ded653259c761b243752856228348bbc1a",
+        "text_sha256": "6a44ae598321de6ed3cb263becf37084de8321cb21f2bf26f1e2b792e93c3fd9",
+        "required_context": "Complete original nontransient hill components, record and grown p99, original relief clip."
+      },
+      {
+        "name": "plateau_hills",
+        "start_line": 3689,
+        "end_line": 3712,
+        "statements": 2,
+        "ast_sha256": "64a6fded4c12cbb46d23be2ec2cacab40837983f0a5f1e51294debad101d8214",
+        "text_sha256": "a602a8cfd8b6975302e2f846cfcb4bc7b6a2b032e9829e51cb43571bb55236e0",
+        "required_context": "Complete plateau-hill components; per-cell original base plus the preceding follower change."
+      },
+      {
+        "name": "pass_approaches",
+        "start_line": 3719,
+        "end_line": 3758,
+        "statements": 2,
+        "ast_sha256": "cc1f6b6f08723244967fd7d778845c851ba6ab2a5996d3a2ed64a99f3103d3a8",
+        "text_sha256": "6a26c9a21d9770ea25971d193d50965ed32fb47cb23eb4fe6632eba4f19586c4",
+        "required_context": "Original entire pass records, nearest-side indices, crest and spur constraints."
+      },
+      {
+        "name": "lone_prominence_and_cones",
+        "start_line": 3765,
+        "end_line": 4006,
+        "statements": 2,
+        "ast_sha256": "4aa8c3c767c8c826c192b5f77e63e7374a1d81addd2990778064f5aff756cff0",
+        "text_sha256": "6d842617e739722e88e1c110fd14d6e47908350f8eb8f3a2bbbbbc8565adb86d",
+        "required_context": "Preserve global component order, lowering, cone skirts, fill, exclusions, and second-pass checks; independent windows cannot imply equivalence."
+      },
+      {
+        "name": "soft_ceiling_and_held_cells",
+        "start_line": 4010,
+        "end_line": 4039,
+        "statements": 9,
+        "ast_sha256": "85115ed8ba546dfc1ef34ce9779e2f9be3c39e1a9a86db1b592e2817e59373c7",
+        "text_sha256": "9aaff70f0dbf6581c4134b720bd25a9914371aac12fb993d7e4d2fb61b7846c5",
+        "required_context": "Original knees and updated ceilings, float32 conversion, held-cell restoration and floor order."
+      },
+      {
+        "name": "pass_ramps",
+        "start_line": 4047,
+        "end_line": 4076,
+        "statements": 3,
+        "ast_sha256": "4c45757f3ab1def90b21b8a7a6e7f7e4a74317268e888323f1f98fcee13f82ee",
+        "text_sha256": "0b3c438c46dd4828ece609f41d8d151a99be1f5a36f4ecf9a7cf965ef4992b97",
+        "required_context": "Original route proof and conditional raise, with ceiling updates kept for later texture."
+      },
+      {
+        "name": "guarded_texture",
+        "start_line": 4077,
+        "end_line": 4102,
+        "statements": 2,
+        "ast_sha256": "3bffc32219ab83735a988ccfb6b8d6fe4ea2cfa3db47638a13791417f5828fd3",
+        "text_sha256": "59489edc6013145db932752b29186c2885ca0de256c8c766b714b646cea6389a",
+        "required_context": "Original10-km envelope and12-km amplitude filters with composed finite support; both raw and fully fitted context, global masks and ceilings."
+      },
+      {
+        "name": "restore_authored_water_and_banks",
+        "start_line": 4103,
+        "end_line": 4103,
+        "statements": 1,
+        "ast_sha256": "f29e1f429e0d928a449ee5f75efd422b6dcd3c31023ebc115641f7601470b284",
+        "text_sha256": "18d23da3e4594ba9541e4704e2e8a9b035158f40efe6ba33afe90c708b3da5e6",
+        "required_context": "Actual SARAL.restore at the original position; prove approved separate waters, islands, dry banks and shore floors on final values."
+      }
+    ],
+    "original_statements": 61,
+    "scope_changes": [
+      {
+        "line": 3626,
+        "names": [
+          "n_sec"
+        ],
+        "before": "nonlocal",
+        "after": "global"
+      }
+    ],
+    "transitive_driver_helpers": [
+      {
+        "name": "_fill_from_edge",
+        "start_line": 1455,
+        "end_line": 1466,
+        "ast_sha256": "19a976c73efbfb3900040b20b13502808ca52c916d490bce22fbdfbbc68ae6c2"
+      },
+      {
+        "name": "_grid_graph",
+        "start_line": 1403,
+        "end_line": 1429,
+        "ast_sha256": "e6c40dec4a0b9c1af458435a17ec07192bfb7f0f38ae432c193ffc15210859ef"
+      },
+      {
+        "name": "_parse_ftp",
+        "start_line": 919,
+        "end_line": 932,
+        "ast_sha256": "65a74e6032146f1f0097a0491d96de74c8a448adf36b78c5188f088eefe4e8f4"
+      },
+      {
+        "name": "_slope_max",
+        "start_line": 1444,
+        "end_line": 1452,
+        "ast_sha256": "68b80b72bcd49484a51d3cbd533c688926eb4d315f1dc90c376b83ca2a52f981"
+      },
+      {
+        "name": "_smooth01",
+        "start_line": 1398,
+        "end_line": 1400,
+        "ast_sha256": "9a35ce4112e162afc9d6a87b6025780be573b9f55c2cfbcab38a65fdf884b0ff"
+      },
+      {
+        "name": "hh_local_s",
+        "start_line": 629,
+        "end_line": 658,
+        "ast_sha256": "df41ba5ed9521d93d0dfa322029bde40f85d8ee85902c1b911060ce0e4847fcd"
+      },
+      {
+        "name": "lone_cap",
+        "start_line": 1795,
+        "end_line": 1801,
+        "ast_sha256": "27ceb9f312d5e3108ca1832ccf42f056121845cb4721ed3e35d9f517554426a5"
+      },
+      {
+        "name": "lone_checks",
+        "start_line": 1808,
+        "end_line": 1858,
+        "ast_sha256": "2aee02ba2388997703b50ee1df80d343bb8e5185982ea125428724939107e482"
+      },
+      {
+        "name": "lone_ring",
+        "start_line": 1781,
+        "end_line": 1792,
+        "ast_sha256": "220789516c4759388379c70f6a149c74d9a1a77514f605ab8c72f9120231d720"
+      },
+      {
+        "name": "pass_ramp_floor",
+        "start_line": 1753,
+        "end_line": 1778,
+        "ast_sha256": "05edc8512047e3ed42ee3fb3f2bf84aeedd0636c674455d3b7ca959e60e15453"
+      },
+      {
+        "name": "pass_route_proof",
+        "start_line": 1624,
+        "end_line": 1750,
+        "ast_sha256": "eaa32f7c1f00471388337375017112d32ecb57c8786a7e5efd0279ad16628a99"
+      },
+      {
+        "name": "sc_keep_fit",
+        "start_line": 538,
+        "end_line": 607,
+        "ast_sha256": "992c161b6a4a881fe74de330e40c8a3ab2249fc0a60a9000e23d4aca2be5e0c2"
+      },
+      {
+        "name": "sc_lowpass",
+        "start_line": 479,
+        "end_line": 483,
+        "ast_sha256": "65dd544fc6231df6192f58da2b347cee3e92596f5ed5b9d3fd30ec104d0578b1"
+      },
+      {
+        "name": "sc_split_apply",
+        "start_line": 486,
+        "end_line": 499,
+        "ast_sha256": "96699c9a8c28510632c7090259efa825a31bed6aa11dace5e94012111a6cebb1"
+      },
+      {
+        "name": "sc_tex_fit",
+        "start_line": 502,
+        "end_line": 535,
+        "ast_sha256": "d80dc22f6a5499b6c625f1ae7f6fac4b719571ba7802c01d3e1fa6b8927dc8c7"
+      },
+      {
+        "name": "texture_preserving_fit",
+        "start_line": 1115,
+        "end_line": 1126,
+        "ast_sha256": "87378e34a792f4fb225e0e51afd6c714c0c498c982902500f4da2d1d2d328620"
+      }
+    ],
+    "compile_passed": true,
+    "numerical_execution_performed": false,
+    "complete_input_numerical_qualification": false
+  },
+  "bound_operand_summary": {
+    "core_groups": 55,
+    "core_cells": 5300166,
+    "follower_cells": 556183,
+    "plateau_hill_cells": 18664,
+    "spread_radius_pixels": 29,
+    "follower_radius_pixels": 20,
+    "hill_headroom": {
+      "margin": 150.0,
+      "href": 1000.0,
+      "excl": 10.0,
+      "sloc": 30.0
+    },
+    "hill_groups": [
+      40004,
+      40005
+    ],
+    "selected_type_counts": {
+      "1": 4174079,
+      "2": 1125713,
+      "3": 374,
+      "4": 0
+    },
+    "flags": {
+      "upland_peak_fit": true,
+      "plateau_hill_ceiling": true,
+      "plateau_hill_base_fit": true,
+      "pass_saddles": true,
+      "pass_ramp": true,
+      "lone_prominence": true
+    },
+    "texture": {
+      "env": 10.0,
+      "types": [
+        1,
+        2
+      ]
+    },
+    "ftp_guard": true,
+    "inherited_worker_count_not_execution_authority": true
+  },
+  "missing_terminal_regions": [
+    4,
+    12,
+    121,
+    143
+  ],
+  "numerical_execution_admissible": false,
+  "whole_fits_complete": false,
+  "pending_gates": [
+    "Four terminal raw schedules and independent native returns, then complete126-region ownership assembly and independent proof.",
+    "Assemble actual prepared fields and held context at original coordinates; verify masks, caps, complete component identities, pass records and overlap equality.",
+    "Run bounded numerical equivalence of the scope adapter against the untouched original enclosing-function form; the static AST check alone is not numerical qualification.",
+    "Prove bounded execution of whole-group and spatial operators using original global origin, boundaries, dtype sequence and ordering; do not replace full reductions with tile statistics.",
+    "Measure real peak memory/time/output under policyv4; stage or crop only with an exact-context proof if the complete source sequence exceeds limits.",
+    "Run actual whole fitting and independent final gates, preserving each input/output and diagnostic before later terrain consumers."
+  ],
+  "execution_policy": "Serial bounded policyv4: maximum4 affinity slots,12,000,000,000bytes memory,1800seconds per job,268435456bytes output. No auxiliary numerical run during live erosion.",
+  "scope": "Original source extraction and verified-operand binding only. It creates no fitted terrain, does not qualify a full-native invocation, and does not alter the running driver, controller or author geography."
+}
