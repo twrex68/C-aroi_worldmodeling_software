@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "failed_source": {
+    "path": "ChatGPT/model_update_review_20261009/tools/prepare_carrand_full_growth_sources_v1.py",
+    "bytes": 1638,
+    "sha256": "b9e33fa027d369f2d777458dccd3a9055e313ed9669cf8bb4ef4c410f342d66f"
+  },
+  "corrected_source": {
+    "path": "ChatGPT/model_update_review_20261009/tools/prepare_carrand_full_growth_sources_v2.py",
+    "bytes": 1674,
+    "sha256": "6874241a8dc648e8062d9725ab2817564597f616660d9efb4be30d8ce7d041e6"
+  },
+  "issue": "Source-generation exact-occurrence guard found two matches for steps=300,chunk_steps=, including an inherited_total_steps suffix. It stopped before publishing a worker or running any numerical code.",
+  "correction": "Anchor the preflight steps replacement to its full indentation; the terminal completed/inherited step pair has a separate explicit replacement.",
+  "numerical_worker_attempted": false,
+  "numerical_recipe_changed": false,
+  "old_source_retained": true
+}

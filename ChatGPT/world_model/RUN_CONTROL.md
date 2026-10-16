@@ -391,3 +391,8 @@ Contract v114 / SI-294. All59 spatial contexts and all11 original noise operands
 ## 16 October: all59 additional native preparations verified
 
 Contract115/SI-295. Primary and secondary batches plus independent verification pass;59 regions,28,670 owned cells,5,889 independent checks. Every new region inherits600 growth steps. Working grids/resampling, recovery, erosion and native returns remain. Controller21708 completed Region121 through157 and is held before158. Final delivery/commit precedes chainv3 RELEASE_texture_preparation_v1. The setup prerequisite omission is diagnosed and retained; fresh profiles preserve all original gates. Policyv4 and stop-on-fault remain unchanged.
+
+
+## 16 October: additional working grids,600-step growth and native return complete
+
+Contract116/SI-296. All59 additional regions passed resampling, full600-step growth and independent native return. Largest-region checkpointed/uninterrupted comparison is exact;708 production checkpoints plus the separate pilot are retained. Combined122 smaller regions/716,394 native owned cells are complete. Four larger schedules and whole integration remain. Controller21708 is held before Region121167; final delivery/commit precedes RELEASE_texture_working_growth_v1. Policyv4 remains unchanged.
