@@ -2202,3 +2202,6 @@ Result:4,271,834 covered unowned cells are outside the original erosion domain, 
 Four successful numeric jobs total27.182s, with peak1051488256 bytes; all finish with zero active processes under unchanged policyv4. Height payload18,505,604 bytes; domain payload8321675 bytes. Catalogue73 verifies7400 assets/27993315245 bytes including all7,368 prior assets and new Region121 states370–384. Final delivery/local commit precedes release385. This verifies retained local integrity, not an independent backup.
 
 Next resolve85,257 active unowned cells and923,611 uncovered coordinates while preserving all original cone/ring/fill dependencies, globally normalized noise, separate lake geometry and source provenance. Complete the four terminal raw schedules/native returns, full raw/numerical-state assembly, original whole fitting, physical receiving-water and land joins, integrated author plates and hydrology. The full goal remains active; there is no pending design question.
+
+
+Contract125 committed as 54bfe2f23d22214bfa1dd7d094af76d2b94327dd; the matching unowned_height_context_v1 release was published for Region121 step385. The current runtime status is released; older held-state paragraphs describe their audit boundary. Numerical controls and policyv4 are unchanged.
