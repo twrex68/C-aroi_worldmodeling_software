@@ -2108,3 +2108,6 @@ The independent verifier relabels complete selected component crops, recovers al
 Metadata and catalogue68 pass: 7215 assets /24616115505 bytes, including all7,176 earlier assets, the new inventory and Region121 states282–300. The prior malformed forensic files remain hashed and retained, not admitted as valid controls. Original input hashes are unchanged. Final delivery and local commit precede release at301.
 
 Next use this expanded selection when constructing the complete numerical fitting state; do not revert to the old67-owner selection. The four terminal raw schedules/native returns and owned raw assembly remain pending. Original ordered fitting, downstream terrain consumers, integrated author plates and connected hydrology remain required. No geography decision is pending and the goal remains active.
+
+
+Contract120 committed as bb4ab6778931c6356478af21b033eecb207ae7e9; the matching all_owner_postfit_context_v1 release was published for Region121 step301. The current runtime status is released; older held-state paragraphs describe their audit boundary. Numerical controls and policyv4 are unchanged.
