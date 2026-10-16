@@ -445,3 +445,6 @@ Contract121 committed as 00955b58b3e8a8948584e262136a6f5df5dd926f; the matching 
 ## 16 October: original lone spatial dependency bounds
 
 Contract122/SI-304. All252 original lone bounds verified; conservative closure exposes60 additional potential lone dependencies and pass19. No new erosion admitted. Failed verifier v1 retained; corrected signature v2 passes. Catalogue70 passes. Controller21708 held before338; final delivery/local commit precedes matching release. Refine actual eligible read/write support and finite ordering next.
+
+
+Contract122 committed as 031e064b0b10a0fb275b6f09be0650d296808122; the matching lone_spatial_dependencies_v1 release was published for Region121 step338. The current runtime status is released; older held-state paragraphs describe their audit boundary. Numerical controls and policyv4 are unchanged.

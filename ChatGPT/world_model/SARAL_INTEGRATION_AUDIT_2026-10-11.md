@@ -2142,3 +2142,6 @@ The verifier uses unedited geometry-only prefixes extracted from the original dr
 Inventory 5.666s; corrected verification 5.929s. Every job finishes with zero active processes. The retained support container is176246 bytes. Catalogue70 verifies7291 assets /26090740496 bytes, including all7,246 previous assets, this container and Region121 states316–337. Original input hashes remain unchanged. Final delivery/local commit precedes release at338.
 
 Next refine the upper envelope, preserving the source's actual ordered ring/cone/lowering/fill/second-pass interactions and full-sheet normalized lowering noise. Do not silently use source elevations as missing evolved context, independently fit disconnected windows, or treat these conservative rectangular bounds as mandatory new terrain scope. Complete numerical context, the four terminal raw schedules/native returns, original whole fitting, downstream terrain integration, author review plates and connected hydrology remain unfinished. No geography decision is currently required; the goal stays active.
+
+
+Contract122 committed as 031e064b0b10a0fb275b6f09be0650d296808122; the matching lone_spatial_dependencies_v1 release was published for Region121 step338. The current runtime status is released; older held-state paragraphs describe their audit boundary. Numerical controls and policyv4 are unchanged.
