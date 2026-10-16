@@ -2160,3 +2160,6 @@ The refined upper envelope contains12,379,258 potential height reads, down from1
 Build5.876s, verification6.078s; both bounded jobs finish with zero active processes. The retained packed eligibility/support payload is343050 bytes. Catalogue71 verifies7340 assets /27047046069 bytes, including all7,291 previous assets and Region121 states338–361. The previous conservative maps, failed checker and fix remain intact. Original inputs, accepted geography and resource policyv4 are unchanged. Final delivery/local commit precedes release362.
 
 Next resolve surviving context and pass19 using original source/state, refine actual masks and finite ordered phase dependencies where justified, and retain global normalized lowering noise. Do not fill missing evolved heights with source values. Four terminal schedules/native returns, raw assembly, complete fitting state, original whole fits, downstream terrain joins, author plates and hydrology are still required. This milestone is concrete progress; the active goal is not complete and no author decision is pending.
+
+
+Contract123 committed as 1f1ca30a468c34a16ccfc4cfd78d81bf5aae406b; the matching lone_lowering_eligibility_v1 release was published for Region121 step362. The current runtime status is released; older held-state paragraphs describe their audit boundary. Numerical controls and policyv4 are unchanged.

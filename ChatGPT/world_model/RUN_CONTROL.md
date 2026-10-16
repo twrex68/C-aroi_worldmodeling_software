@@ -453,3 +453,6 @@ Contract122 committed as 031e064b0b10a0fb275b6f09be0650d296808122; the matching 
 ## 16 October: narrower lone lowering dependency envelope
 
 Contract123/SI-305. Original maximal-domain eligibility and all owned source values verified; 13 checks pass, 5,591,741 impossible rectangular height reads removed. Pass19 and full numeric context remain unresolved. Catalogue71 passes. Controller21708 held before362; final delivery/local commit precedes release. No new erosion or changed geography admitted.
+
+
+Contract123 committed as 1f1ca30a468c34a16ccfc4cfd78d81bf5aae406b; the matching lone_lowering_eligibility_v1 release was published for Region121 step362. The current runtime status is released; older held-state paragraphs describe their audit boundary. Numerical controls and policyv4 are unchanged.
