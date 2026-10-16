@@ -480,3 +480,8 @@ Contract126/SI-308. All923611 missing coordinates/60 source fields recovered and
 
 
 Contract126 committed as 2674660bd4ac17f4d74f259aa733975013af0eda; the matching uncovered_source_v1 release was published for Region121 step395. The current runtime status is released; older held-state paragraphs describe their audit boundary. Numerical controls and policyv4 are unchanged.
+
+
+## 16 October: recovered saddle phase and active-context region dependencies
+
+Contract127/SI-309. Original saddle/cast replay and independent global topology/graph checks pass.504803 active unowned coordinates map to52 conservatively required source regions;1374641 original domain cells, possible pass contacts19/21/22. No new erosion admitted. Catalogue75 passes. Controller21708 held before405 pending committed delivery/release. Full actual preparation, fitting and hydrology remain unfinished.
