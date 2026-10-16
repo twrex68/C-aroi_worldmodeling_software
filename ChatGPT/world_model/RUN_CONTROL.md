@@ -381,3 +381,8 @@ Contract v112 / SI-292. All63 original smaller regions have verified native retu
 ## 13 October: complete texture contexts and command-runtime workaround
 
 Contract v113 / SI-293. All59 raw and post-saddle context arrays are preserved and independently verified. 35 pass measured spatial gates;24 water-donor and two whole-hill/contact-halo closures remain, as do original noise/global group operands. Controller21780 is held before Region121 step131 until final delivery/commit, then RELEASE_texture_context_v1 resumes the unchanged queue. After the PowerShell CLR setup fault, use file-based Python commands via the existing cmd.exe; do not infer the underlying fault is fixed. Await setup completion before dependent launches. Policyv4 remains1800seconds,4 affinity slots,12,000,000,000-byte memory, 268,435,456-byte output,serial jobs,one attempt and stop on fault. No host configuration change is authorized by this workaround.
+
+
+## 16 October: additional inputs delivered and idle-controller recovery
+
+Contract v114 / SI-294. All59 spatial contexts and all11 original noise operands are saved and checked. Actual preparation, context-adapter validation, working grids and erosion remain. Requirementsv1 and extension-exportv1 stopped on diagnosed legacy identity-format mismatches; corrected fresh v2 attempts passed and all evidence is retained. Controller21780 is absent after an acknowledged idle boundary; cause unknown. Recovery checked all5654 assets and four journals. Replacement21708 waits before Region121 step145 until final delivery/commit, then chainv3 RUN_RELEASE resumes its unchanged large queue. Old chainv2 hold is retained. Policyv4, data retention and stop-on-fault remain unchanged.

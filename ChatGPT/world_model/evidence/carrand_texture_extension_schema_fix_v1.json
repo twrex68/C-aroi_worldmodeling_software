@@ -1,0 +1,10 @@
+{
+  "failed_attempt": {
+    "path": "ChatGPT/world_model/evidence/carrand_texture_extension_sources_v1.json",
+    "bytes": 54599,
+    "sha256": "5fa8240be002aab1bb3dce2eb75a9e21b63ff8591943760081b3162b899fe1fa"
+  },
+  "diagnosis": "Exporter v4 requires exact equality to terrain binding control dictionaries. Preparation profile used path/sha256/bytes; unchanged terrain binding stores path/sha256. File contents and SHA-256 are identical.",
+  "fix": "For exporter profile only, independently check full identity then use exact declared terrain control dictionaries, matching all prior successful source-export profiles. Keep full identities for downstream bound() consumers.",
+  "numerical_state": "Stopped before source export loop; no array payload was emitted. Fresh v2 profile retains original code, plan and failed v1 attempt."
+}

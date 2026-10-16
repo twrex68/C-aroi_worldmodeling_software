@@ -1,0 +1,121 @@
+{
+  "passed": true,
+  "checks": {
+    "full_context_shape": true,
+    "raw_float32_preserved": true,
+    "family_k_not_individually_clipped": true,
+    "saved_operands_exact": true,
+    "bounded_payload": true
+  },
+  "inputs": {
+    "source_binding": {
+      "path": "ChatGPT/world_model/profiles/carrand_source_prefix_reader_v2.json",
+      "bytes": 18118,
+      "sha256": "5f520799a771d25934fbbf6262eefd52d95594be52a07373ebe97842e0602bc2"
+    },
+    "provenance_dependencies": {
+      "path": "ChatGPT/world_model/profiles/carrand_texture_noise_familyk4_v1_dependencies.json",
+      "bytes": 23150,
+      "sha256": "1e06403049f05700a281ed70f3eca3c01954b266a6336d4e4fb4953e4f5e06b6"
+    },
+    "source": {
+      "path": "ChatGPT/world_model/evidence/carrand_northern_complete_source_v1.work/CARRAND_NORTHERN_COMPLETE_SOURCE_v1.json",
+      "bytes": 191637,
+      "sha256": "17b279bd05c07ac675871315099b2b7ce5663163db40c169508e91d30ee3f7de"
+    },
+    "driver": {
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_mountain_lem_v48_saral.py",
+      "bytes": 347498,
+      "sha256": "bd05bb088c139e072cde8cb7930fddbcc8d9399c4229603750d0a5998c4232c8"
+    },
+    "runtime_probe": {
+      "path": "ChatGPT/world_model/evidence/carrand_runtime_probe_v4.json",
+      "bytes": 12641,
+      "sha256": "e5c34e70f0065a2d90fa878015229dcb69916fdea74ba66a6089e23af1260204"
+    },
+    "noise_source": {
+      "bytes": 4212,
+      "path": "v3_new_world/modeling/scripts/cearoi_noise_v1.py",
+      "sha256": "c68a536c9b8107dde29d5061c5021b717eb93e53432d7e245347ea61379e1161"
+    },
+    "context_schedule": {
+      "path": "ChatGPT/world_model/evidence/carrand_texture_extended_contexts_verified_v2.work/CARRAND_TEXTURE_EXTENDED_CONTEXTS_VERIFIED_v1.json",
+      "sha256": "be95270828b8f0b4c2ce25b3f8ff19ade941abf8cba38c9f9c46274b6057f550",
+      "bytes": 129086
+    },
+    "context_survey": {
+      "path": "ChatGPT/world_model/evidence/carrand_texture_extended_contexts_verified_v2.work/CARRAND_TEXTURE_EXTENDED_CONTEXTS_VERIFIED_v1.json",
+      "sha256": "be95270828b8f0b4c2ce25b3f8ff19ade941abf8cba38c9f9c46274b6057f550",
+      "bytes": 129086
+    },
+    "noise_reference": {
+      "path": "ChatGPT/world_model/evidence/carrand_fit_region_143_noise_familyk4_v2.work/CARRAND_FIT_REGION_NOISE_v2.json",
+      "sha256": "8f954d8428d85ed032a35d5b3617b021da990a24c35be851d37463906d0c1f9c",
+      "bytes": 3805
+    },
+    "boundary_hold": {
+      "path": "ChatGPT/world_model/evidence/carrand_continuation_chain_v2/HOLD_texture_dependencies_v1.json",
+      "bytes": 281,
+      "sha256": "875f91457c547aa3c2b22975fa4635668d5f06001fb46e058da9ce843fb5eea9"
+    },
+    "boundary_ack": {
+      "path": "ChatGPT/world_model/evidence/carrand_continuation_chain_v2/ACK_texture_dependencies_v1.json",
+      "bytes": 775,
+      "sha256": "9284cf8c4aac15cfa5583be853dad45495fcc90a8e64074c4ffe8196e1191af0"
+    }
+  },
+  "spec": {
+    "id": "familyk4",
+    "scale_km": 4,
+    "keys": [
+      "lp",
+      "lem_v13",
+      "family_k",
+      4
+    ],
+    "octaves": 2
+  },
+  "initial_region": 193,
+  "native_bbox": [
+    2450,
+    2701,
+    1209,
+    1479
+  ],
+  "native_shape": [
+    7572,
+    8192
+  ],
+  "global_cells": 62029824,
+  "global_float32_sha256": "db0a90e1ebcbf16482271fef12796ef9f8b48cb4f530a87426ee0634b8820da7",
+  "driver_moment_dtype": "<f4",
+  "driver_mean": 6.297373733588074e-11,
+  "driver_std": 1.0,
+  "mean_step_km": 2.044582749602407,
+  "reference_overlap_cells": 0,
+  "fields": {
+    "raw_noise": {
+      "dtype": "<f4",
+      "shape": [
+        251,
+        270
+      ],
+      "sha256": "13e11d56c12d08e534a34725550c9ccf184df81f6af38fbdc5c77fc96b4f9afd"
+    },
+    "driver_normalized_noise": {
+      "dtype": "<f4",
+      "shape": [
+        251,
+        270
+      ],
+      "sha256": "5574d1911a6f812a228eb3f08ac1b75eca3e5beb98e8ae26b6f28e49daf02b55"
+    }
+  },
+  "payload": {
+    "path": "ChatGPT/world_model/evidence/carrand_texture_noise_familyk4_v1.work/region_193/CARRAND_FIT_REGION_NOISE_v3.npz",
+    "sha256": "d316a36f1cce4377b02a5ecb9c26a05f80d2b8ac09f19c7dab91ff9f12152311",
+    "bytes": 502833
+  },
+  "full_driver_prepared": false,
+  "scope": "Original full-sheet raw noise and float32 moments, retained per region. Family-K operands stay unclipped before their original weighted sum. Context closure and actual preparation are separate gates."
+}
