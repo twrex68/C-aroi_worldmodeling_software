@@ -504,3 +504,8 @@ Contract129/SI-311. All22 original pass records and52 complete computational com
 
 
 Contract129 committed as decee80febb55878b756e777e3abc6b3f0ece4d8; matching pass2122_v1 release published for Region121 step432. Current runtime status is released; earlier held paragraphs describe their audit boundary. Numerical controls and policyv4 remain unchanged.
+
+
+## 16 October: computational preparation support and source rings
+
+Contract130/SI-312:52 original native tile partitions independently verified;296 missing-ring tiles/4,915,560 cells exported and retained. Expanded pass1 contact at172 explicitly pending. All22 numerical jobs passed. Catalogue78 preserves all prior8,180 assets. Controller21708 held before444 pending final delivery/local commit/release. Expanded source assembly and original preparation follow; resource policyv4 unchanged.

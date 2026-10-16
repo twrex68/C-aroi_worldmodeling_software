@@ -2299,3 +2299,18 @@ Next complete the original native transient preparation for these verified compu
 
 
 Contract129 committed as decee80febb55878b756e777e3abc6b3f0ece4d8; matching pass2122_v1 release published for Region121 step432. Current runtime status is released; earlier held paragraphs describe their audit boundary. Numerical controls and policyv4 remain unchanged.
+
+
+## SI-312: original native preparation support and surrounding source exports
+
+The prior turn made concrete numerical progress: contract129 and release432 were committed as decee80febb55878b756e777e3abc6b3f0ece4d8 and14d07faf65698dbdb88061b08279db4e2019c760. Live controller21708 was observed advancing through438,442 and443. A cooperative hold was acknowledged before444 without interrupting the numerical job. An early read of the acknowledgement correctly failed while443 was still running; no setup profile or job was created until the live controller acknowledged. No controller restart or numeric retry occurred.
+
+The52 independently verified post-saddle computation components retain1,377,734 cells. Original GROUP_PX4 and BUFFER_PX24 define their native tiles. The support inspector was adapted by exact reversible source substitutions: use candidate_growth_own/post_saddle_domain, preserve original tile logic, and explicitly register saddle contacts as pending work rather than incorrectly claiming no saddle effects. Independent verification compared component-derived native bounds, unpacked ownership/upland masks and every missing-ring rectangle with dense exact coverage. All52 partitions have no overlap or omission, with the previously saved complete source buffers reused.
+
+The96-cell surrounding context is a starting finite extent, not a claim of sufficient nonlocal preparation. It requires4,915,560 source cells in296 tiles. Expanded support introduces pass1 at region172. Region195 touches19,20,21,22;217 touches19. Their full saddle effects must be carried after source assembly. Whole group/stamp, nearest-donor, global noise/statistics and composed finite operator requirements still need proof. Existing126 fitting target regions/7,098,556 cells remain unchanged; no extra erosion is admitted by this inventory.
+
+All19 serial exports passed using the unchanged export_carrand_preparation_context_v5 source reader. Each retains original datum, distinct water/island identity, bank/valley targets, protected inner banks and floor checks. A separate bounded collection job hashes and opens every payload, checks exact plan geometry,296 unique tile identities, complete19-part coverage, all array shapes/dtypes, finite starts and shore floors. The source set contains61 fields and121784097 compressed bytes. Collection is not misrepresented as independent replay of every physical source equation: that and numeric overlap checks remain for assembly.
+
+All22 numerical jobs passed; no numerical failure. Source arrays, support masks, exact profiles, receipts and previous states are preserved. Read-only discovery initially guessed a nonexistent older helper filename; scoped discovery found the actual helpers, with no state mutation. Catalogue78 verifies8552 assets/30896451127 bytes including all8,180 prior assets and Region121 states432–443. Every original source remains unchanged. Final delivery/local commit precedes exact release444.
+
+Next assemble the expanded contexts and independently verify all source equations and overlaps; apply original saddle fields and prove the remaining nonlocal operands before native preparation and working-grid admission. Existing terminal schedules, complete ordered fitting, receiving-water/land joins, integrated author plates and hydrology remain required. The full goal remains active.
