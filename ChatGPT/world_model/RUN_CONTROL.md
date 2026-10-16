@@ -396,3 +396,8 @@ Contract115/SI-295. Primary and secondary batches plus independent verification 
 ## 16 October: additional working grids,600-step growth and native return complete
 
 Contract116/SI-296. All59 additional regions passed resampling, full600-step growth and independent native return. Largest-region checkpointed/uninterrupted comparison is exact;708 production checkpoints plus the separate pilot are retained. Combined122 smaller regions/716,394 native owned cells are complete. Four larger schedules and whole integration remain. Controller21708 is held before Region121167; final delivery/commit precedes RELEASE_texture_working_growth_v1. Policyv4 remains unchanged.
+
+
+## 16 October: assembly preparation during live growth
+
+Contract116 was committed and released; Region121 completed through191 at the saved observation. All126 preparations are bound by the assembly plan. Four terminal native returns remain. Both staged assembly workers reject incomplete input before array access; no additional numerical job ran. Continue chainv3 unchanged, then complete native returns, refresh the plan and run bounded assembly plus independent verification. See SI-297.

@@ -1,0 +1,51 @@
+{
+  "schema": "carrand-assembly-admission-check-v1",
+  "passed": true,
+  "assembly_plan": {
+    "path": "ChatGPT/world_model/evidence/carrand_native_assembly_plan_v1.json",
+    "bytes": 204321,
+    "sha256": "bb7ff006ce269872003e48265edfbce837124635cf2caa4cce3c288749b2b6d3"
+  },
+  "checks": [
+    {
+      "worker": {
+        "path": "ChatGPT/model_update_review_20261009/tools/assemble_carrand_owned_native_v1.py",
+        "bytes": 5681,
+        "sha256": "a484123a7bfcebcfd1bc4d7790daf472847f0992f4fcdef7728f6e2ab8260011"
+      },
+      "syntax_valid": true,
+      "incomplete_inventory_rejected": true,
+      "rejection_line": 16,
+      "no_array_access": true,
+      "metadata_reads": [
+        "profile",
+        "ChatGPT/world_model/evidence/carrand_native_assembly_plan_v1.json"
+      ]
+    },
+    {
+      "worker": {
+        "path": "ChatGPT/model_update_review_20261009/tools/verify_carrand_owned_native_v1.py",
+        "bytes": 4697,
+        "sha256": "3c7c1ab95c86fb6b83a058e7d20101a733ee4dc588f318d8c720103ac105eca0"
+      },
+      "syntax_valid": true,
+      "incomplete_inventory_rejected": true,
+      "rejection_line": 13,
+      "no_array_access": true,
+      "metadata_reads": [
+        "profile",
+        "ChatGPT/world_model/evidence/carrand_native_assembly_plan_v1.json",
+        "unavailable-terminal-candidate.json"
+      ]
+    }
+  ],
+  "rejected_missing_regions": [
+    4,
+    12,
+    121,
+    143
+  ],
+  "numerical_assembly_executed": false,
+  "complete_input_path_tested": false,
+  "scope": "Actual worker admission statements reject the current incomplete 126-region inventory before numerical access. Full assembly and independent verification must still run under a bounded profile after all terminal native returns exist."
+}
