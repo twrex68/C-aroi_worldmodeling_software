@@ -421,3 +421,6 @@ Contract118/SI-300. All126 regions /7,098,556 owned cells exported and independe
 ## 16 October: remaining owned fitting columns
 
 Contract119/SI-301. All three packs /16 additional columns passed full independent checks on all126 regions and exact alignment with previous heights. Catalogue67 passes. Controller21708 held before282; final delivery/local commit precedes matching release. Unowned context, physical restoration controls, complete component/pass state and numerical fitting remain required.
+
+
+Contract119 committed as 8a253377ade2940fefc0d63d152904cbf413644c; the matching remaining_fit_columns_v1 release was published for Region121 step282. The current runtime status is released; older held-state paragraphs describe their audit boundary. Numerical controls and policyv4 are unchanged.
