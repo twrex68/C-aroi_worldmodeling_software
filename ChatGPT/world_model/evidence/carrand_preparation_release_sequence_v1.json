@@ -1,0 +1,43 @@
+{
+  "schema": "carrand-release-sequence-audit-v1",
+  "observed_utc": "2026-10-16T19:25:08.947426+00:00",
+  "related_audit": "SI-295",
+  "milestone_commit": "6d2fd5aa88a2009509ec1d27acb80d82439f2d4a",
+  "controller": {
+    "controller_pid": 21708,
+    "creation_filetime": 134366516296682302,
+    "next_task": {
+      "kind": "segment",
+      "region": 121,
+      "step": 158,
+      "total": 600,
+      "stem": "carrand_fit_region_121_segment_158_v1",
+      "builder": "prepare_carrand_region121_growth_v1.py",
+      "args": [
+        "segment",
+        "--step",
+        "158",
+        "--parent",
+        "carrand_fit_region_121_segment_157_v1"
+      ],
+      "parent_stem": "carrand_fit_region_121_segment_157_v1"
+    },
+    "worker_active": false
+  },
+  "finding": "The commit command returned a running session after10seconds. Release was checked before that session had finished. The held-boundary guard detected the still-running commit Python process and refused release before any mutation.",
+  "fix": "Waited on the existing commit session90109 to successful completion; did not relaunch the commit. Rechecked the exact controller identity, idle boundary and absence of a release record.",
+  "early_release_changed_files": false,
+  "numerical_worker_started": false,
+  "numerical_job_retried": false,
+  "source": {
+    "path": "ChatGPT/model_update_review_20261009/tools/commit_carrand_texture_preparation_v1.py",
+    "bytes": 4780,
+    "sha256": "1bde0589ec85cb6caffa6ead581164be3eba82579afc5f068176a79324e2069a"
+  },
+  "boundary_ack": {
+    "path": "ChatGPT/world_model/evidence/carrand_continuation_chain_v3/ACK_texture_preparation_v1.json",
+    "bytes": 774,
+    "sha256": "f15462cba122dfaea23ace02e31020e126bd5515bcaf2602e2b0e3d93f3dc4b5"
+  },
+  "next_action": "Release the already committed milestone from the same exact acknowledged boundary."
+}
