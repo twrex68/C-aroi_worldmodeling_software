@@ -2185,3 +2185,20 @@ Next use the combined records v2 and resolve surviving unowned source/evolved-he
 
 
 Contract124 committed as fd9764b48b01ac22bbcfcbc919668ab1c88f0e70; the matching pass19_context_v1 release was published for Region121 step370. The current runtime status is released; older held-state paragraphs describe their audit boundary. Numerical controls and policyv4 are unchanged.
+
+
+## SI-307: exact unowned heights and corrected original erosion-domain classification
+
+Contract124/SI-306 was committed asfd9764b48b01ac22bbcfcbc919668ab1c88f0e70, release370 as33c74897e9a5863dd79dcca5ca76214dd09dbb6e. The verified controller progressed through384/600, then acknowledged unowned_height_context_v1 before385 with no active numeric worker. No source or approved geography was changed.
+
+The refined envelope requires5,280,702 unowned coordinates. All126 existing preparations supply4,357,091 distinct coordinates and6,080,257 observations. Every repeated height, ceiling, fit-reference, protection and presence value agrees exactly. The saved sparse vector retains original dtypes (lossless common promotion for ceiling/fit reference), first provider, all observation/protection/presence counts, disagreement bits and explicit NaNs for923,611 uncovered coordinates. The independent12-check verifier gathers by sorted native indices, rechecks every first-provider byte and every overlap, and matches prior independent coverage/protection masks. Pass19 source-only coverage remains separate:16,812 uncovered coordinates have source context, not completed transient preparation.
+
+Finding/fix: the initial height-survey label all_movable_exact_height_cells was too broad. Its1,365,613 cells are unprotected, which alone does not establish original erosion-domain membership. V1 evidence is preserved; summaryv2 and contract125 explicitly supersede that terminology. No numeric values were altered.
+
+The domain followup evaluates source class, positive uplift and enclosed-hole flags, with actual final protection and pass release/crest/spur masks. All124 retained post_saddle_domain grids agree over their complete preparation rectangles. Regions4/12 lack an explicit saved domain; both are reconstructed from original rules, and all22 global held-pass padded boxes are proven disjoint from these rectangles, so no missing saddle effect is inferred away. Every owned cell is in the reconstructed domain and prepared uplift is zero outside it. The independent11-check verifier executes the pinned original AST domain statements and independently gathers sparse global indices. Every domain overlap and source class/type/group label agrees; there are zero conflicts.
+
+Result:4,271,834 covered unowned cells are outside the original erosion domain, comprising2,991,478 protected cells and1,280,356 unprotected cells. Their exact prepared starts are candidates for original raw context. Only85,257 covered unowned cells are inside the original erosion domain and require evolved-state/finite-ordered-dependency resolution. The923,611 uncovered coordinates remain explicitly unresolved. No additional erosion was admitted and no active prepared start is substituted for evolved terrain. These proofs do not supply every fitting operand or settle finite ordered numerical closure.
+
+Four successful numeric jobs total27.182s, with peak1051488256 bytes; all finish with zero active processes under unchanged policyv4. Height payload18,505,604 bytes; domain payload8321675 bytes. Catalogue73 verifies7400 assets/27993315245 bytes including all7,368 prior assets and new Region121 states370–384. Final delivery/local commit precedes release385. This verifies retained local integrity, not an independent backup.
+
+Next resolve85,257 active unowned cells and923,611 uncovered coordinates while preserving all original cone/ring/fill dependencies, globally normalized noise, separate lake geometry and source provenance. Complete the four terminal raw schedules/native returns, full raw/numerical-state assembly, original whole fitting, physical receiving-water and land joins, integrated author plates and hydrology. The full goal remains active; there is no pending design question.

@@ -464,3 +464,8 @@ Contract124/SI-306. Source, geometry, donors, global noise, original saddle stat
 
 
 Contract124 committed as fd9764b48b01ac22bbcfcbc919668ab1c88f0e70; the matching pass19_context_v1 release was published for Region121 step370. The current runtime status is released; older held-state paragraphs describe their audit boundary. Numerical controls and policyv4 are unchanged.
+
+
+## 16 October: exact unowned context and domain distinction
+
+Contract125/SI-307. Four height/domain jobs passed.4,271,834 outside-domain raw-context candidates;85,257 active unowned cells;923,611 uncovered cells. The prior movable label now explicitly means unprotected. Catalogue73 passes. Controller21708 held before385 pending committed delivery/release. No new erosion, resource or geography change.
