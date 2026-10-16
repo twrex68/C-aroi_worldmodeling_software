@@ -472,3 +472,8 @@ Contract125/SI-307. Four height/domain jobs passed.4,271,834 outside-domain raw-
 
 
 Contract125 committed as 54bfe2f23d22214bfa1dd7d094af76d2b94327dd; the matching unowned_height_context_v1 release was published for Region121 step385. The current runtime status is released; older held-state paragraphs describe their audit boundary. Numerical controls and policyv4 are unchanged.
+
+
+## 16 October: missing current-source coverage complete
+
+Contract126/SI-308. All923611 missing coordinates/60 source fields recovered and independently verified across15 paired-source batches. Initial schema-reference failure retained and corrected without source arithmetic changes. Catalogue74 passes. Controller21708 held before395 pending committed delivery/release. Source coverage complete; preparation/evolved context and whole terrain remain unfinished.

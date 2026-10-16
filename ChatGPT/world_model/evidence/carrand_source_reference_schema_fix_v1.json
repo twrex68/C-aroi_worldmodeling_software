@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "failed_receipt": {
+    "path": "ChatGPT/world_model/evidence/carrand_uncovered_source_part_001_v1.json",
+    "bytes": 49017,
+    "sha256": "5755e515703a642ce841bac5cd1cef2b6117c683ad7d9daabd3dadc2269388bd"
+  },
+  "failed_worker": {
+    "path": "ChatGPT/world_model/evidence/carrand_uncovered_source_part_001_v1.work/worker.json",
+    "bytes": 1394,
+    "sha256": "1a80991570bb7748090810ff288bc4d57f933bcb690ec3e4aab3d5c2fed86393"
+  },
+  "old_source": {
+    "path": "ChatGPT/model_update_review_20261009/tools/export_carrand_preparation_context_v4.py",
+    "bytes": 7586,
+    "sha256": "1372604bb0563f583721ea1316bdecca27d8512f335a30c8202d724fdfebd511"
+  },
+  "new_source": {
+    "path": "ChatGPT/model_update_review_20261009/tools/export_carrand_preparation_context_v5.py",
+    "bytes": 7861,
+    "sha256": "951a6c64846e9150b8ea1bb73189eed92eb1065a381a9c53e177dc4f637d6fb1"
+  },
+  "successor_builder": {
+    "path": "ChatGPT/model_update_review_20261009/tools/prepare_carrand_uncovered_source_v2.py",
+    "bytes": 3384,
+    "sha256": "16bfbcb981d546f2674d3db3637cd862ddf2f0d7f8998d01ac3a85450097e227"
+  },
+  "original_arithmetic_source_text_exact_after_reversing_two_reference_checks": true,
+  "problem": "Canonical profile references include verified byte counts; pinned terrain control carries SHA-only references. Strict dict equality rejected identical files before array export.",
+  "fix": "Compare path/SHA and measure actual file bytes against canonical reference. Check any older byte count if present. Preserve old worker, failed receipt and pinned terrain/source control. Use fresh v2 batch paths.",
+  "source_arrays_changed": false
+}
