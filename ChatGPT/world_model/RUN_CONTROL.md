@@ -411,3 +411,8 @@ Contract117/SI-298. Four full native-return paths qualified on preserved partial
 ## 16 October: whole-fitting source preparation while chain v3 runs
 
 Contract117 was committed and released. Region 121 completed through 247/600 at the saved observation. SI-299 records the original 13-stage fitting packet, seven independent structural checks and the retained source-inspection failure/fix. No auxiliary numerical job ran. Continue live erosion; after terminal returns and complete assembly, qualify actual fitting state and numerical scope equivalence under unchanged policyv4. The source-only plan cannot admit unfinished checkpoints.
+
+
+## 16 October: complete prepared-height input columns
+
+Contract118/SI-300. All126 regions /7,098,556 owned cells exported and independently compared against original inputs and prior core/follower operands. Catalogue66 passes. Controller21708 is held before267; final delivery and local commit precede RELEASE_prepared_height_columns_v1. No additional raw region, fit, integrated terrain or hydrology completion is claimed.

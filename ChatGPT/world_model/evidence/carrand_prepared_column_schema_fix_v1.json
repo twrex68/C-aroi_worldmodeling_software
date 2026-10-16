@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "diagnostic": {
+    "path": "ChatGPT/world_model/evidence/carrand_prepared_column_schema_diagnostic_v1.json",
+    "bytes": 4538,
+    "sha256": "9b86a947d0f8a34d887b66b764e24b8c840f7281d61cfa1b0843ed003d7ce023"
+  },
+  "corrected_planner": {
+    "path": "ChatGPT/model_update_review_20261009/tools/plan_carrand_prepared_columns_v1.py",
+    "bytes": 3852,
+    "sha256": "f2b07aefc00f08a02d8202cbdb1c86b93fc6fd062a609ec1dbf4f367190916b7"
+  },
+  "original_independent_verifier": {
+    "path": "ChatGPT/model_update_review_20261009/tools/verify_carrand_native_preparation_v1.py",
+    "bytes": 3878,
+    "sha256": "14d8f2e2c042c91098ea6516c91e267d5496e1998d3b98b5ffc7e2b42b7ac5a8"
+  },
+  "fresh_full_column_verification": {
+    "path": "ChatGPT/world_model/evidence/carrand_prepared_height_columns_v1_verified.work/CARRAND_PREPARED_HEIGHT_COLUMNS_VERIFIED_v1.json",
+    "sha256": "f1e5f5dcb82c61be93ee7762e729733e6f8077f8df856e34a760c151d8c18095",
+    "bytes": 38158
+  },
+  "finding": "The first planner required every historical producer passed flag. Northern primary retains its known wrong-stage ceilings_above_start failure, while the independently verified adoption records an exact fresh replay of all six arrays.",
+  "resolution": "Require that sole recorded failure, all original adoption checks, the exact six-array secondary replay and unchanged payload identity. No general failed-input bypass or array alteration.",
+  "terrain_inputs_changed": false
+}

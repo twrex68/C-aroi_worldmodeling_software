@@ -1,0 +1,34 @@
+{
+  "passed": false,
+  "exception": "AssertionError comparing full payload-reference dictionaries in the metadata planner",
+  "failed_source": {
+    "path": "ChatGPT/model_update_review_20261009/tools/plan_carrand_prepared_columns_v1.py",
+    "bytes": 3127,
+    "sha256": "b535d207e78a52bf539ddc322180b31e17e26c6de78d0eb0264d8b332d23efaa"
+  },
+  "failed_source_text": "\"\"\"Bind every preserved prepared height column before fitting; metadata only.\"\"\"\nimport datetime\nimport json\nfrom plan_carrand_native_assembly_v1 import ROOT, E, ref, read\nfrom carrand_durable_metadata_v1 import save\n\n\ndef build():\n    assembly_ref=ref(E+'carrand_native_assembly_plan_v1.json')\n    assembly=read(assembly_ref)\n    rows=[]\n    for row in assembly['regions']:\n        prep=read(row['preparation'])\n        assert prep['passed'] and prep['full_driver_prepared'] and all(prep['checks'].values())\n        assert prep['native_bbox']==row['native_bbox'] and prep['owned_cells']==row['owned_cells']\n        assert set(prep['payloads'])=={'primary','secondary'}\n        parts={key:read(prep['inputs'][key]) for key in ('primary','secondary')}\n        for key,part in parts.items():\n            assert part['passed'] and part['payload']==prep['payloads'][key]\n        # Some original generations do not list field metadata. Do not infer\n        # presence from those generations; the bounded array worker resolves it.\n        field_meta={key:part.get('fields',{}) for key,part in parts.items()}\n        rows.append(dict(initial_region=row['initial_region'], preparation=row['preparation'],\n            native_bbox=row['native_bbox'],owned_cells=row['owned_cells'],\n            primary_control=prep['inputs']['primary'],secondary_control=prep['inputs']['secondary'],\n            payloads=prep['payloads'],field_metadata=field_meta,\n            schema_presence_requires_array_inspection=not all(field_meta.values())))\n    assert len(rows)==126 and sum(r['owned_cells'] for r in rows)==7098556\n    return dict(passed=True,metadata_only=True,schema='carrand-prepared-height-columns-plan-v1',\n        written_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),inputs=dict(assembly_inventory=assembly_ref),\n        native_shape=assembly['native_shape'],expected_regions=126,expected_owned_cells=7098556,regions=rows,\n        fields=dict(native_index='int64',initial_growth_region='int16',prepared_start_m='float32',\n            prepared_ceiling_m='float64',fit_reference_m='float64',fit_reference_present='bool'),\n        uncompressed_output_bytes=7098556*31,\n        semantics='Only actual owned prepared values. Optional zs_fit is accompanied by an explicit presence mask; absent entries are NaN, never substitutes for terrain or an implied global branch. Original per-region dtypes must be retained and recoverable.',\n        numerical_export_complete=False,whole_fits_complete=False,\n        prerequisites='Original126 verified preparations are complete. Raw erosion completion is not needed to preserve these unchanged input columns. Real final fitting still requires terminal raw returns and whole context.')\n\n\nif __name__=='__main__':\n    result=build()\n    dest=E+'carrand_prepared_height_columns_plan_v1.json'\n    save(dest,result)\n    print(json.dumps(dict(path=dest,regions=len(result['regions']),owned_cells=result['expected_owned_cells'],\n        metadata_only=True,schemas_requiring_array_inspection=[r['initial_region'] for r in result['regions'] if r['schema_presence_requires_array_inspection']])))\n",
+  "mismatches": [
+    {
+      "region": 4,
+      "part": "primary",
+      "passed": false,
+      "part_reference": {
+        "sha256": "6a73717791c33df0f26eb8cbe28834771bdac99bda4f71c7dc508add8282c5b7",
+        "path": "ChatGPT/world_model/evidence/carrand_native_preparation_part_1_v3.work/CARRAND_NATIVE_PREPARATION_v1.json",
+        "bytes": 24826
+      },
+      "part_payload": {
+        "path": "ChatGPT/world_model/evidence/carrand_native_preparation_part_1_v3.work/CARRAND_NATIVE_PREPARATION_PART_1_v1.npz",
+        "sha256": "788d87b256f41f38db721f49a65587899ec5ecda0ae8d3a9ccb8adbe5622ac7f",
+        "bytes": 48276301
+      },
+      "verified_payload": {
+        "path": "ChatGPT/world_model/evidence/carrand_native_preparation_part_1_v3.work/CARRAND_NATIVE_PREPARATION_PART_1_v1.npz",
+        "sha256": "788d87b256f41f38db721f49a65587899ec5ecda0ae8d3a9ccb8adbe5622ac7f",
+        "bytes": 48276301
+      }
+    }
+  ],
+  "arrays_read": false,
+  "numerical_work_performed": false
+}
