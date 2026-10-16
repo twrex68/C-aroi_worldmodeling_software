@@ -416,3 +416,8 @@ Contract117 was committed and released. Region 121 completed through 247/600 at 
 ## 16 October: complete prepared-height input columns
 
 Contract118/SI-300. All126 regions /7,098,556 owned cells exported and independently compared against original inputs and prior core/follower operands. Catalogue66 passes. Controller21708 is held before267; final delivery and local commit precede RELEASE_prepared_height_columns_v1. No additional raw region, fit, integrated terrain or hydrology completion is claimed.
+
+
+## 16 October: remaining owned fitting columns
+
+Contract119/SI-301. All three packs /16 additional columns passed full independent checks on all126 regions and exact alignment with previous heights. Catalogue67 passes. Controller21708 held before282; final delivery/local commit precedes matching release. Unowned context, physical restoration controls, complete component/pass state and numerical fitting remain required.
