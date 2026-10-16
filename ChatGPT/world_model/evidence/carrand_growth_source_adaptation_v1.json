@@ -1,0 +1,105 @@
+{
+  "passed": true,
+  "metadata_only": true,
+  "records": [
+    {
+      "original": {
+        "path": "ChatGPT/model_update_review_20261009/tools/plan_carrand_texture_sources_v1.py",
+        "bytes": 7640,
+        "sha256": "803a7c71397c2b287478a1ce51ceaf826b640094772ab4b44f499f41461b4540"
+      },
+      "adapted": {
+        "path": "ChatGPT/model_update_review_20261009/tools/plan_carrand_growth_sources_v1.py",
+        "bytes": 7901,
+        "sha256": "ef4b30502218066748105c65be7c313cecb41bd5107c335c2ea699b1f96600b8"
+      },
+      "replacements": [
+        {
+          "before": "assert skip==deps['existing_prepared_regions']",
+          "after": "assert skip==cfg['registered_target_regions']"
+        },
+        {
+          "before": "assert len(regions)==len(deps['source_regions']) and not any(r['touching_held_passes'] for r in regions)",
+          "after": "assert len(regions)==52==len(deps['source_regions']); assert sorted(r['label'] for r in regions)==deps['required_initial_regions']"
+        },
+        {
+          "before": "row['source_domain_cells']",
+          "after": "row['initial_source_domain_cells']"
+        },
+        {
+          "before": "no_held_pass_dependency=not row['touching_held_passes']",
+          "after": "held_pass_dependencies_explicit=set(row['possible_held_passes']).issubset(set(deps['required_passes']))"
+        },
+        {
+          "before": "held_pass_dependencies=[],saddle_preparation_pending=False",
+          "after": "held_pass_dependencies=row['possible_held_passes'],saddle_preparation_pending=bool(row['possible_held_passes']),computation_only=True,target_ownership_admitted=False"
+        },
+        {
+          "before": "CARRAND_TEXTURE_SOURCE_PLANS_v1.json",
+          "after": "CARRAND_GROWTH_SOURCE_PLANS_v1.json"
+        },
+        {
+          "before": "independent_verified=False,numeric_source_exported=False",
+          "after": "computation_only=True,target_ownership_admitted=False,scope_binding=cfg['inputs']['ownership_scope'],independent_verified=False,numeric_source_exported=False"
+        },
+        {
+          "before": "All additional texture source regions remain separate with complete membership, physical exclusions and source export schedules. Complete native bank/valley packs are bound. Driver grouping, numeric source and nonlocal preparation are still pending.",
+          "after": "All 52 computational source regions remain separate after physical exclusions. These masks are source candidates, not new fitting targets or admitted erosion ownership. Passes 19, 21 and 22 remain explicit dependencies. Numeric export, post-saddle grouping and original transient preparation are still pending."
+        }
+      ],
+      "reverse_source_exact": true
+    },
+    {
+      "original": {
+        "path": "ChatGPT/model_update_review_20261009/tools/verify_carrand_texture_sources_v1.py",
+        "bytes": 7347,
+        "sha256": "7b671ef5902a1a5201a7d93a3be93180acbd0068b44bbd34886c17ad30a1b6d2"
+      },
+      "adapted": {
+        "path": "ChatGPT/model_update_review_20261009/tools/verify_carrand_growth_sources_v1.py",
+        "bytes": 8126,
+        "sha256": "da13e354963af0d622a59924b5403cb226839721b40f69de3abf5c699bf69e36"
+      },
+      "replacements": [
+        {
+          "before": "assert certified==deps and certified['checks']['candidate_membership_independently_replayed']",
+          "after": "assert certified['inputs']['candidate']==cfg['inputs']['dependencies'] and all(certified['checks'].values())"
+        },
+        {
+          "before": "deps['existing_prepared_regions']",
+          "after": "cfg['registered_target_regions']"
+        },
+        {
+          "before": "row['source_domain_cells']",
+          "after": "row['initial_source_domain_cells']"
+        },
+        {
+          "before": "r['source_domain_cells']",
+          "after": "r['initial_source_domain_cells']"
+        },
+        {
+          "before": "no_held_passes=not row['touching_held_passes'] and not doc['held_pass_dependencies']",
+          "after": "held_passes_explicit=doc['held_pass_dependencies']==row['possible_held_passes'] and doc['saddle_preparation_pending']==bool(row['possible_held_passes'])"
+        },
+        {
+          "before": "ix=np.concatenate(allowned)",
+          "after": "ix=np.concatenate(allowned)\n    inventory=load_json(bound(cfg['inputs']['inventory']))\n    with np.load(bound(inventory['payload']),allow_pickle=False) as f:assert not f['owners'].ravel()[ix].any()\n    scope=load_json(bound(cfg['inputs']['ownership_scope']));assert scope['registered_target_cells']==7098556 and scope['registered_target_regions']==126\n    assert scope['context_only_original_regions']==sorted(rows) and not scope['raw_context_completion_promotes_new_fitting_targets']\n    checks['all_context_masks_disjoint_from_existing_target_owners']=True\n    checks['target_set_unchanged_and_bound']=plan['scope_binding']==cfg['inputs']['ownership_scope'] and plan['computation_only'] and not plan['target_ownership_admitted']"
+        },
+        {
+          "before": "CARRAND_TEXTURE_SOURCE_PLANS_VERIFIED_v1.json",
+          "after": "CARRAND_GROWTH_SOURCE_PLANS_VERIFIED_v1.json"
+        },
+        {
+          "before": "numeric_source_exported=False,full_driver_prepared=False",
+          "after": "computation_only=True,target_ownership_admitted=False,numeric_source_exported=False,full_driver_prepared=False"
+        },
+        {
+          "before": "Every remaining region independently grouped with integer-disk morphology and replayed in different physical-query batches. Original native control packs independently match every owned bank/valley contact. All masks remain separate; source export and numerical preparation are pending.",
+          "after": "All 52 computational source masks independently grouped by integer-disk morphology and checked against original physical controls in different query batches. Existing target owners remain disjoint. Pending held passes are retained explicitly; no extra erosion or target admission is implied."
+        }
+      ],
+      "reverse_source_exact": true
+    }
+  ],
+  "scope": "Generalize established physical source plans to 52 context-only regions. Preserve pending saddles and existing target ownership. No terrain formula changed."
+}

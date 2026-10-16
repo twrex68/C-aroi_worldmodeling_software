@@ -488,3 +488,8 @@ Contract127/SI-309. Original saddle/cast replay and independent global topology/
 
 
 Contract127 committed as 1286f22f9523b845e2868eb962d831dd427efc58; the matching uncovered_postsaddle_v1 release was published for Region121 step405. The current runtime status is released; older held-state paragraphs describe their audit boundary. Numerical controls and policyv4 are unchanged.
+
+
+## 16 October: complete computational source arrays
+
+Contract128/SI-310. All52 source regions/6291273 source-buffer cells independently verified;8064 checks pass. Existing fitting targets unchanged. Region195 retains original pass19/21/22 dependencies. Catalogue76 passes. Controller21708 held before425 pending committed delivery/release. Actual post-saddle closure, transient preparation, fitting, terrain joins and hydrology remain unfinished.
