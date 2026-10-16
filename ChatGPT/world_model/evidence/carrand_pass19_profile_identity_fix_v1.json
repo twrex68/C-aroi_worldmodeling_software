@@ -1,0 +1,69 @@
+{
+  "passed": true,
+  "failed_receipt": {
+    "path": "ChatGPT/world_model/evidence/carrand_pass19_source_verified_v1.json",
+    "bytes": 49442,
+    "sha256": "0d725e7a6afb7df40496b0890583c1eac630f36e4060e6f441841c2324f95518"
+  },
+  "failed_profile": {
+    "path": "ChatGPT/world_model/profiles/carrand_pass19_source_verified_v1.json",
+    "bytes": 22021,
+    "sha256": "1ebe8b366453e4226501408e37ea485f8239614aeb87515871f2f96bf1e2f7ed"
+  },
+  "old_builder": {
+    "path": "ChatGPT/model_update_review_20261009/tools/prepare_carrand_pass19_context_v1.py",
+    "bytes": 6407,
+    "sha256": "ae20fe6a9d70fd84854f4631ae83809927f6c746f653f9db1146e1517161950b"
+  },
+  "new_builder": {
+    "path": "ChatGPT/model_update_review_20261009/tools/prepare_carrand_pass19_context_v2.py",
+    "bytes": 6807,
+    "sha256": "9d0bde261f893d7a5addf86f8376216024f78677f8599dfb24d8e2f9d0cc4b75"
+  },
+  "missing_byte_identity_inputs": {
+    "native_bank_control": {
+      "path": "ChatGPT/world_model/evidence/saral_valley_grade_adoption_v2.work/SARAL_NATIVE_BANK_SOURCE_v6.json",
+      "sha256": "c9a35507880e0e416235eed4071c418e356451f8871ef593ac48c19ab3052c24"
+    },
+    "native_valley_control": {
+      "path": "ChatGPT/world_model/evidence/saral_valley_grade_adoption_v2.work/SARAL_NATIVE_VALLEY_SOURCE_v2.json",
+      "sha256": "c9e79ee2a8fb73a6d6c3a7bd46a80194857979f5dc4e95d2540955334f0cdbe8"
+    }
+  },
+  "verified_complete_identities": {
+    "native_bank_control": {
+      "path": "ChatGPT/world_model/evidence/saral_valley_grade_adoption_v2.work/SARAL_NATIVE_BANK_SOURCE_v6.json",
+      "bytes": 2051,
+      "sha256": "c9a35507880e0e416235eed4071c418e356451f8871ef593ac48c19ab3052c24"
+    },
+    "native_valley_control": {
+      "path": "ChatGPT/world_model/evidence/saral_valley_grade_adoption_v2.work/SARAL_NATIVE_VALLEY_SOURCE_v2.json",
+      "bytes": 2051,
+      "sha256": "c9e79ee2a8fb73a6d6c3a7bd46a80194857979f5dc4e95d2540955334f0cdbe8"
+    }
+  },
+  "controller_boundary": {
+    "controller_pid": 21708,
+    "creation_filetime": 134366516296682302,
+    "next_task": {
+      "kind": "segment",
+      "region": 121,
+      "step": 370,
+      "total": 600,
+      "stem": "carrand_fit_region_121_segment_370_v1",
+      "builder": "prepare_carrand_region121_growth_v1.py",
+      "args": [
+        "segment",
+        "--step",
+        "370",
+        "--parent",
+        "carrand_fit_region_121_segment_369_v1"
+      ],
+      "parent_stem": "carrand_fit_region_121_segment_369_v1"
+    },
+    "worker_active": false
+  },
+  "diagnosis": "The inherited exporter profile allows SHA-only identities; the verifier bound() requires both sha256 and bytes and stopped before reading numeric payloads. All missing byte counts now measured with original SHA256 equality. No numerical source/worker/array or terrain changes.",
+  "original_failed_source_and_receipt_retained": true,
+  "terrain_changed": false
+}

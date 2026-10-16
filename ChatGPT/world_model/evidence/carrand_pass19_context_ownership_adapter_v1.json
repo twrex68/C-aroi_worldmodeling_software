@@ -1,0 +1,49 @@
+{
+  "passed": true,
+  "workers": [
+    {
+      "original": {
+        "path": "ChatGPT/model_update_review_20261009/tools/build_carrand_held_saddles_v2.py",
+        "bytes": 7298,
+        "sha256": "bf2eb9fd1397f056e8d0669766f3519077f2f354e7125f6da5a921e5d970ba96"
+      },
+      "context_worker": {
+        "path": "ChatGPT/model_update_review_20261009/tools/build_carrand_pass19_saddle_state_v1.py",
+        "bytes": 6825,
+        "sha256": "9c0d39af5588aeeeaf2b99779c20b1cc36d3d84ff3923b1210b6cd2d79bae232"
+      },
+      "changes": "Replace positive erosion-owner/component assertions with explicit empty-ownership assertions; suppress component-closure claim and label context-only scope. Numerical statements, original apply() call, all field retention and actual source/donor/physical checks are unchanged."
+    },
+    {
+      "original": {
+        "path": "ChatGPT/model_update_review_20261009/tools/verify_carrand_held_saddles_v2.py",
+        "bytes": 8473,
+        "sha256": "d7e520dab7953d42253b049319f189a915d70150217f3f1ae2c29716d9c45c74"
+      },
+      "context_worker": {
+        "path": "ChatGPT/model_update_review_20261009/tools/verify_carrand_pass19_saddle_state_v1.py",
+        "bytes": 8080,
+        "sha256": "855008075fe926bcca19453316a4268d9d4743f65e8a089b8ff1291078e23664"
+      },
+      "changes": "Replace positive erosion-owner/component assertions with explicit empty-ownership assertions; suppress component-closure claim and label context-only scope. Numerical statements, original apply() call, all field retention and actual source/donor/physical checks are unchanged."
+    }
+  ],
+  "old_builder": {
+    "path": "ChatGPT/model_update_review_20261009/tools/prepare_carrand_pass19_context_v3.py",
+    "bytes": 6817,
+    "sha256": "dfc1051b79abf6e85b30a70fca4adf4fea6d8d40d556e9489e1e581c843a7857"
+  },
+  "new_builder": {
+    "path": "ChatGPT/model_update_review_20261009/tools/prepare_carrand_pass19_context_v4.py",
+    "bytes": 6831,
+    "sha256": "32938a9153885dff7b0326b81b7737aba39a4f1471476273ac137e19d496b307"
+  },
+  "original_saddle_runner": {
+    "path": "ChatGPT/model_update_review_20261009/tools/carrand_held_saddles_v1.py",
+    "bytes": 4724,
+    "sha256": "7749f6857dc6cc862361065eb823291855526e90a0afe498ddbb9932b23f7911"
+  },
+  "reason": "Existing region adapters require a positive erosion component. Pass19 is a fitting dependency only; assigning it an invented owner would violate scope. Keep empty saved_own, execute the unchanged original saddle block, retain exact state and prove no erosion ownership.",
+  "terrain_changed": false,
+  "new_erosion_admitted": false
+}

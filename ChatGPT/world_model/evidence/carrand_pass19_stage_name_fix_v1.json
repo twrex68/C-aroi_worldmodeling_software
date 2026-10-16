@@ -1,0 +1,69 @@
+{
+  "passed": true,
+  "old_builder": {
+    "path": "ChatGPT/model_update_review_20261009/tools/prepare_carrand_pass19_context_v2.py",
+    "bytes": 6807,
+    "sha256": "9d0bde261f893d7a5addf86f8376216024f78677f8599dfb24d8e2f9d0cc4b75"
+  },
+  "new_builder": {
+    "path": "ChatGPT/model_update_review_20261009/tools/prepare_carrand_pass19_context_v3.py",
+    "bytes": 6817,
+    "sha256": "dfc1051b79abf6e85b30a70fca4adf4fea6d8d40d556e9489e1e581c843a7857"
+  },
+  "retained_unadmitted_dependencies": {
+    "path": "ChatGPT/world_model/profiles/carrand_pass19_geometry_v1_dependencies.json",
+    "bytes": 28099,
+    "sha256": "46ae1a6144907820fb3d8ec8724f8486c380e33544ecaf322e13cab6a509d20c"
+  },
+  "inherited_gate_names": [
+    "native_source",
+    "geometry",
+    "pocket_repair",
+    "regional_source_plan",
+    "land_carry_proof",
+    "complete_regional_source",
+    "land_inventory",
+    "regional_source",
+    "extended_source_verified",
+    "plan",
+    "saddle_application",
+    "saddle_verified",
+    "held_geometry",
+    "pocket_repair_current",
+    "remaining_source_plan",
+    "remaining_plan_verified",
+    "texture_admission_dependencies",
+    "texture_source_plans",
+    "texture_source_plans_verified",
+    "raw_context_complete_sources",
+    "raw_context_plan"
+  ],
+  "duplicate_gate": "regional_source",
+  "controller_boundary": {
+    "controller_pid": 21708,
+    "creation_filetime": 134366516296682302,
+    "next_task": {
+      "kind": "segment",
+      "region": 121,
+      "step": 370,
+      "total": 600,
+      "stem": "carrand_fit_region_121_segment_370_v1",
+      "builder": "prepare_carrand_region121_growth_v1.py",
+      "args": [
+        "segment",
+        "--step",
+        "370",
+        "--parent",
+        "carrand_fit_region_121_segment_369_v1"
+      ],
+      "parent_stem": "carrand_fit_region_121_segment_369_v1"
+    },
+    "worker_active": false
+  },
+  "original_profile_created": false,
+  "numeric_geometry_launched": false,
+  "all_inherited_gates_retained": true,
+  "execution_policy_unchanged": true,
+  "diagnosis": "Geometry profile admission rejected a duplicate regional_source stage inherited from the exporter base and added for pass19. New pass19 prerequisites now have explicit pass19_ names. Required named stages and every predecessor remain present. The dependent launch found no admitted profile and executed no numeric worker. The unused dependency manifest remains preserved. Geometry uses a fresh v2 profile path.",
+  "terrain_changed": false
+}
