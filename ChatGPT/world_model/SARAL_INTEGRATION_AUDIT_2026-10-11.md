@@ -2182,3 +2182,6 @@ Issues/fixes retained: the first source verifier stopped before numeric reads wi
 The12 successful numerical jobs total62.543s; largest observed memory2225741824 bytes, well below the unchanged12GB ceiling. Every job ends with zero active processes. Catalogue72 verifies7368 assets /27368953363 bytes, including all7,340 previous assets, new pass19 payloads and Region121 states362–369. Final delivery/local commit precedes release370. Original inputs and accepted geography are unchanged.
 
 Next use the combined records v2 and resolve surviving unowned source/evolved-height context and finite ordered dependencies. Never substitute raw source elevations for missing evolved/fitted state. Four terminal raw schedules/native returns, full raw assembly and numerical fitting state, original whole fitting, downstream land/water joins, author plates and physical hydrology remain unfinished. The full goal stays active; no author decision is pending.
+
+
+Contract124 committed as fd9764b48b01ac22bbcfcbc919668ab1c88f0e70; the matching pass19_context_v1 release was published for Region121 step370. The current runtime status is released; older held-state paragraphs describe their audit boundary. Numerical controls and policyv4 are unchanged.
