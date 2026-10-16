@@ -440,3 +440,8 @@ Contract121/SI-303. Nineteen original pass records /10 shaped systems reconstruc
 
 
 Contract121 committed as 00955b58b3e8a8948584e262136a6f5df5dd926f; the matching postfit_pass_records_v1 release was published for Region121 step316. The current runtime status is released; older held-state paragraphs describe their audit boundary. Numerical controls and policyv4 are unchanged.
+
+
+## 16 October: original lone spatial dependency bounds
+
+Contract122/SI-304. All252 original lone bounds verified; conservative closure exposes60 additional potential lone dependencies and pass19. No new erosion admitted. Failed verifier v1 retained; corrected signature v2 passes. Catalogue70 passes. Controller21708 held before338; final delivery/local commit precedes matching release. Refine actual eligible read/write support and finite ordering next.

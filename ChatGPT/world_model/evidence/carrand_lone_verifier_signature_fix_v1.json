@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "metadata_only": true,
+  "failed_receipt": {
+    "path": "ChatGPT/world_model/evidence/carrand_lone_spatial_dependencies_verified_v1.json",
+    "bytes": 68758,
+    "sha256": "d12f9bd837d6f241449620a7ec6a5175aa2b22c328b4704c56728534fcd62a43"
+  },
+  "original_verifier": {
+    "path": "ChatGPT/model_update_review_20261009/tools/verify_carrand_lone_dependencies_v1.py",
+    "bytes": 8560,
+    "sha256": "d6e35c112d37f311f95b3aece68f1d890eba1754ca0ba33f7d37546a7b1904d0"
+  },
+  "corrected_verifier": {
+    "path": "ChatGPT/model_update_review_20261009/tools/verify_carrand_lone_dependencies_v2.py",
+    "bytes": 8575,
+    "sha256": "f4ffb5903feeb2e1e86febc3afa7a341ec5d1d2e11541573b4bd29ba45178dff"
+  },
+  "exact_error": "Traceback (most recent call last):\n  File \"C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\model_update_review_20261009\\tools\\carrand_bounded_job_v3.py\", line 32, in run\n    try: worker(args.report); return 0\n         ~~~~~~^^^^^^^^^^^^^\n  File \"C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\model_update_review_20261009\\tools\\launch_carrand_scoped_worker_v5.py\", line 51, in <lambda>\n    raise SystemExit(run(__file__, profile, lambda report: worker(report, profile),\n                                                           ~~~~~~^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\model_update_review_20261009\\tools\\launch_carrand_source_worker_v3.py\", line 26, in worker\n    if cfg['worker_api']=='profile':module.worker(report,profile)\n                                    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\model_update_review_20261009\\tools\\verify_carrand_lone_dependencies_v1.py\", line 53, in worker\n    general=box(env['lp_cone'](i,s,dict(r_eq_km=rounded),0.0,False,dy,dx))\n                ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: lp_cone() missing 1 required positional argument: 'reason_'\n",
+  "replacement": {
+    "before": "env['lp_cone'](i,s,dict(r_eq_km=rounded),0.0,False,dy,dx)",
+    "after": "env['lp_cone'](i,s,dict(r_eq_km=rounded),0.0,False,dy,dx,'extent-proof')",
+    "count": 1
+  },
+  "original_reason_parameter_not_read_by_geometry_prefix": true,
+  "numerical_recipe_changed": false,
+  "terrain_changed": false,
+  "scope": "Verifier-only missing original function argument. Preserve the failed receipt and source unmodified; use a fresh versioned verifier job. The reason string is not used by the geometry prefix, and no geometry arithmetic changes."
+}
