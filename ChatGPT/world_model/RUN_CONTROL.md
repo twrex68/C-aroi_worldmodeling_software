@@ -493,3 +493,6 @@ Contract127 committed as 1286f22f9523b845e2868eb962d831dd427efc58; the matching 
 ## 16 October: complete computational source arrays
 
 Contract128/SI-310. All52 source regions/6291273 source-buffer cells independently verified;8064 checks pass. Existing fitting targets unchanged. Region195 retains original pass19/21/22 dependencies. Catalogue76 passes. Controller21708 held before425 pending committed delivery/release. Actual post-saddle closure, transient preparation, fitting, terrain joins and hydrology remain unfinished.
+
+
+Contract128 committed as e4128ac62ff018fb6d5a1ac3695f5d4077e82fe6; matching growth_source_v1 release published for Region121 step425. Current runtime status is released; earlier held paragraphs describe their audit boundary. Numerical controls and policyv4 remain unchanged.
