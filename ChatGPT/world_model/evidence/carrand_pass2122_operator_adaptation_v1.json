@@ -1,0 +1,69 @@
+{
+  "passed": true,
+  "metadata_only": true,
+  "records": [
+    {
+      "original": {
+        "path": "ChatGPT/model_update_review_20261009/tools/verify_carrand_pass19_context_v1.py",
+        "bytes": 4367,
+        "sha256": "a8d171d3711bd653738a0900f764fc6017885d269a7c4a129568d0e3fa8b8dcd"
+      },
+      "adapted": {
+        "path": "ChatGPT/model_update_review_20261009/tools/verify_carrand_pass2122_context_v1.py",
+        "bytes": 4552,
+        "sha256": "2f8703dd85c44338ea926f86f4abadf35bed5424f56a121311fcef8a196dcad8"
+      },
+      "changes": [
+        {
+          "before": "checks.update(exact_original_held_pass19_mask=np.array_equal(mask,labels==19),only_pass19_present=set(np.unique(labels))=={0,19},\n        complete_1603_pass_cells=int(mask.sum())==1603",
+          "after": "expected=[r['label'] for r in plan['held_pass_dependencies']];assert expected==[21,22]\n    checks.update(exact_original_held_pass_masks=np.array_equal(mask,np.isin(labels,expected)),only_registered_passes_present=set(np.unique(labels))=={0,21,22},\n        complete_registered_pass_cells=int(mask.sum())==sum(r['cells'] for r in plan['held_pass_dependencies'])==1816"
+        },
+        {
+          "before": "CARRAND_PASS19_SOURCE_CONTEXT_v1",
+          "after": "CARRAND_PASS2122_SOURCE_CONTEXT_v1"
+        }
+      ],
+      "reverse_source_exact": true
+    },
+    {
+      "original": {
+        "path": "ChatGPT/model_update_review_20261009/tools/build_carrand_pass19_saddle_state_v1.py",
+        "bytes": 6825,
+        "sha256": "9c0d39af5588aeeeaf2b99779c20b1cc36d3d84ff3923b1210b6cd2d79bae232"
+      },
+      "adapted": {
+        "path": "ChatGPT/model_update_review_20261009/tools/build_carrand_pass2122_saddle_state_v1.py",
+        "bytes": 6834,
+        "sha256": "583de91355fdd412ff971dc17dfce49a67de7deefff97897e6919318e365c82b"
+      },
+      "changes": [
+        {
+          "before": "This pass19 record is context only",
+          "after": "This joint pass21/22 record is context only"
+        }
+      ],
+      "reverse_source_exact": true
+    },
+    {
+      "original": {
+        "path": "ChatGPT/model_update_review_20261009/tools/verify_carrand_pass19_saddle_state_v1.py",
+        "bytes": 8080,
+        "sha256": "855008075fe926bcca19453316a4268d9d4743f65e8a089b8ff1291078e23664"
+      },
+      "adapted": {
+        "path": "ChatGPT/model_update_review_20261009/tools/verify_carrand_pass2122_saddle_state_v1.py",
+        "bytes": 8089,
+        "sha256": "22426d9da5011d88ca9fc7fa18dfde12375cc31c9c0cb55c0f071d2c7b4f93c3"
+      },
+      "changes": [
+        {
+          "before": "This pass19 record is context only",
+          "after": "This joint pass21/22 record is context only"
+        }
+      ],
+      "reverse_source_exact": true
+    }
+  ],
+  "numerical_saddle_arithmetic_changed": false,
+  "scope": "Register exact joint pass21/22 source identity and describe the original context-only saddle operators correctly. Arithmetic, original geometry order, retained operand and alternate-frame checks are unchanged."
+}

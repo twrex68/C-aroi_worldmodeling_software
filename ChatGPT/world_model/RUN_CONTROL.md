@@ -496,3 +496,8 @@ Contract128/SI-310. All52 source regions/6291273 source-buffer cells independent
 
 
 Contract128 committed as e4128ac62ff018fb6d5a1ac3695f5d4077e82fe6; matching growth_source_v1 release published for Region121 step425. Current runtime status is released; earlier held paragraphs describe their audit boundary. Numerical controls and policyv4 remain unchanged.
+
+
+## 16 October: original saddle state and complete context components
+
+Contract129/SI-311. All22 original pass records and52 complete computational components verified; 1,377,734 candidate cells cover all504,803 required active identities. Minimum omitted-source guard clearance25 cells. Existing fitting targets unchanged; native preparation and further erosion admission remain pending. Catalogue77 passes. Controller21708 held before432 pending committed delivery/release.
