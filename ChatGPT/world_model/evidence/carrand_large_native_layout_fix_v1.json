@@ -1,0 +1,39 @@
+{
+  "passed": true,
+  "failed_receipt": {
+    "path": "ChatGPT/world_model/evidence/carrand_region143_native_return_qualification_v1.json",
+    "bytes": 55402,
+    "sha256": "5f5c2771c26b56599898d6e8fc1120a151f1ac6e6e6fe84a7679c2d580b7768a"
+  },
+  "failure": {
+    "path": "ChatGPT/world_model/evidence/carrand_region143_native_return_qualification_v1.work/worker.json",
+    "bytes": 2161,
+    "sha256": "c611db1629760061d9d337d7ae78b0e2b0f71d8a9d709c79db167699ddbb0f28"
+  },
+  "layout_diagnostic": {
+    "path": "ChatGPT/world_model/evidence/carrand_large_native_layout_diagnostic_v1.json",
+    "bytes": 71371,
+    "sha256": "39250a0b7cb720b93241aa09256b1c417aee30250b7f8e955de6937d58d53af7"
+  },
+  "sources": [
+    {
+      "path": "ChatGPT/model_update_review_20261009/tools/return_carrand_large_region_v2.py",
+      "bytes": 11147,
+      "sha256": "53b05eb323118021819fbc59a344e25b7e68e59df30333627352ea22f9ebb49f"
+    },
+    {
+      "path": "ChatGPT/model_update_review_20261009/tools/verify_carrand_large_native_return_v2.py",
+      "bytes": 10549,
+      "sha256": "54e1e673ae2b2c3b41ee28eb63fffa3d9de9b499afdc9965bf8eddf3184876c0"
+    },
+    {
+      "path": "ChatGPT/model_update_review_20261009/tools/prepare_carrand_large_native_return_v2.py",
+      "bytes": 6662,
+      "sha256": "88f35afc28252d00d476802b678472588753f4ac3f9952de8e31b215485ce94b"
+    }
+  ],
+  "reason": "Region143 uses the preserved pre-bank-schema source; Region12 also has an older growth input binding. V2 accepts missing bank fields only for12/143 with every physical source tile proving no unintegrated land controls and actual fixed mask equal to water|island. Region12 preparation is bound through its original receipt-pinned growth profile prerequisite. No field is guessed merely from absence.",
+  "numerical_return_arithmetic_changed": false,
+  "growth_inputs_changed": false,
+  "original_attempt_retained": true
+}

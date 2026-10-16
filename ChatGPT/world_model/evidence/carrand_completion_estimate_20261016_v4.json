@@ -1,0 +1,133 @@
+{
+  "schema": "carrand-completion-estimate-v10",
+  "observed_utc": "2026-10-16T20:04:46.253208+00:00",
+  "scope": "Carrand connected terrain, hydrology validation and representative reuse proof; excludes world rollout",
+  "basis": "Engineering estimate, not a measured percentage of terrain cells or simulation steps",
+  "estimated_work_remaining_percent": [
+    50,
+    60
+  ],
+  "estimated_known_serial_compute_remaining_hours": [
+    25,
+    35
+  ],
+  "estimated_total_continued_work_days": [
+    4,
+    10
+  ],
+  "excludes": "Author review waiting time; not a guaranteed finish date",
+  "uncertainty": "Low confidence overall. Later fitting, terrain integration and hydrology have not been timed end to end. Further host interruptions or defects can extend the estimate. Work percentage is an engineering judgement, not elapsed-time or completed-cell percentage.",
+  "small_regions": {
+    "grids_prepared": 122,
+    "complete_erosion": 122,
+    "queued_or_running": 0,
+    "independently_verified_native_returns": 122,
+    "controller_pid": 21708,
+    "controller_filetime": 134366516296682302,
+    "controller_initially_held": true,
+    "status": "Original63 plus added59 regions have complete erosion and independently verified native returns:122 regions,716394 owned cells."
+  },
+  "larger_progress": [
+    {
+      "target": 600,
+      "region": "121",
+      "recent_seconds_per_step": 11.819453500000236,
+      "done": 210
+    },
+    {
+      "target": 600,
+      "region": "143",
+      "recent_seconds_per_step": 13.443411000000197,
+      "done": 57
+    },
+    {
+      "target": 300,
+      "region": "northern",
+      "recent_seconds_per_step": 185.21294479999779,
+      "done": 31
+    },
+    {
+      "target": 300,
+      "region": "12",
+      "recent_seconds_per_step": 80.82347959999606,
+      "done": 2
+    }
+  ],
+  "remaining": [
+    "Finish the four larger erosion schedules and their native returns, retaining every checkpoint. All 122 smaller regions are complete.",
+    "Fit and assemble complete terrain groups with all neighbouring dependencies; preserve separate lake identities and verify native returns.",
+    "Complete receiving-channel carving, downstream terrain stages, mountain/shore/island joins and integrity checks.",
+    "Present integrated terrain review plates.",
+    "Validate catchments, water balance, river/falls/tailwater hydraulics and representative reuse on another plate."
+  ],
+  "preservation_catalogue": "ChatGPT/world_model/evidence/carrand_data_preservation_v65.json",
+  "runtime_note": "Chainv3 completed Region121210, then held before211 for the native-return qualification milestone. Matching committed release governs continuation. Four large terminal schedules remain; all122 smaller regions are complete.",
+  "interruption": {
+    "path": "ChatGPT/world_model/evidence/carrand_controller_interruption_v2.json",
+    "bytes": 3935,
+    "sha256": "7f5974e0352a5582815d3357753ae4ee27b982d2d6f01f7873a1b7510879c22d"
+  },
+  "native_returns": {
+    "independently_verified_regions": 122,
+    "completed_regions_awaiting_return": 0
+  },
+  "fitting_inputs": {
+    "status": "Core fields, plateau-following operands and 15 km spread independently verified. Complete-component and composed texture-context inventory is in progress; whole fits are incomplete.",
+    "groups": 55,
+    "native_core_cells": 5300166
+  },
+  "current_evidence": [
+    "ChatGPT/world_model/profiles/carrand_system_contract_v117.json",
+    "ChatGPT/world_model/evidence/carrand_large_native_return_qualification_summary_v1.json",
+    "ChatGPT/world_model/evidence/carrand_continuation_chain_v3/ACK_large_native_return_qualification_v1.json"
+  ],
+  "supersedes": {
+    "path": "ChatGPT/world_model/evidence/carrand_completion_estimate_20261016_v3.json",
+    "bytes": 5057,
+    "sha256": "74ede3593703ea235b52b8858b6bdf6b314292fd0298f16e5b89b88a089fc8a4"
+  },
+  "additional_texture_regions": {
+    "source_components": 59,
+    "source_owned_cells": 28670,
+    "source_verified": true,
+    "driver_prepared": true,
+    "erosion_complete": true,
+    "wider_context_saddle_regions": [
+      180,
+      181,
+      182,
+      184,
+      185
+    ],
+    "current_source_coverage_providers": 22,
+    "raw_contexts_verified": true,
+    "post_saddle_contexts_verified": true,
+    "context_cells": 4304127,
+    "measured_spatial_gates_passed": 59,
+    "unresolved_water_donor_regions": 0,
+    "unresolved_whole_hill_contact_regions": [],
+    "noise_and_global_group_operands_complete": true,
+    "preparation_inputs_complete": true,
+    "prepared_core_cells": 361768,
+    "independent_preparation_checks": 5889,
+    "inherited_steps_per_region": 600,
+    "working_grids_complete": true,
+    "model_cells": 715152,
+    "native_returns_verified": true,
+    "completed_region_steps": 35400,
+    "production_checkpoint_count": 708,
+    "observed_production_growth_receipt_seconds": 396.44303279999076
+  },
+  "known_large_steps_seconds_at_recent_rates": 85817.03810999842,
+  "large_native_return_qualification": {
+    "regions": 4,
+    "native_owned_cells": 6382162,
+    "terminal_returns_complete": false,
+    "summary": {
+      "path": "ChatGPT/world_model/evidence/carrand_large_native_return_qualification_summary_v1.json",
+      "bytes": 8330,
+      "sha256": "6b31e77a46cefeb5afe9712160cad9dbf9fc153dbc9eaf2c8236774d33cf2e1e"
+    },
+    "explicit_incomplete_admission_rejection_verified": true
+  }
+}

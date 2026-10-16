@@ -401,3 +401,8 @@ Contract116/SI-296. All59 additional regions passed resampling, full600-step gro
 ## 16 October: assembly preparation during live growth
 
 Contract116 was committed and released; Region121 completed through191 at the saved observation. All126 preparations are bound by the assembly plan. Four terminal native returns remain. Both staged assembly workers reject incomplete input before array access; no additional numerical job ran. Continue chainv3 unchanged, then complete native returns, refresh the plan and run bounded assembly plus independent verification. See SI-297.
+
+
+## 16 October: large native-return qualification
+
+Contract117/SI-298. Four full native-return paths qualified on preserved partial checkpoints, with68 independent checks. Region143 legacy-schema failure is retained and corrected by evidence-backed absence handling; Region12 original prerequisite binding is preserved. No diagnostic may enter completed terrain assembly. All122 smaller regions remain complete; four larger schedules remain. Chainv3 held before211; final delivery/commit precedes matching release. Policyv4 unchanged; catalogue65 preserves every asset.
