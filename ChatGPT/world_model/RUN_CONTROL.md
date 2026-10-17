@@ -544,3 +544,8 @@ Contract134/SI-316: real surrounding terrain verified; all52 measured local spat
 
 
 Contract134 committed as ba52f25218de8e1753766ee7b43694d0a2aeb444; matching region110_context_v1 release published for Region121 step468. Earlier held paragraphs describe the audit boundary. Policyv4 and numerical controls unchanged.
+
+
+## 17 October UTC: growth noise operands complete
+
+Contract135/SI-317: all572 original noise pairs retained and verified; global geometry/group statistics and native preparation pending. Catalogue83 retains all9098 prior assets. Controller held before473 pending delivery/commit/release. Policyv4 unchanged.

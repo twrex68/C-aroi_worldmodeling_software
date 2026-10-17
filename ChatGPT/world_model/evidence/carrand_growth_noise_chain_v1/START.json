@@ -1,0 +1,46 @@
+{
+  "started_utc": "2026-10-17T00:34:30.871725+00:00",
+  "names": [
+    "fjord25",
+    "fjord8",
+    "fjord60",
+    "upland12",
+    "upland4",
+    "family12",
+    "family6",
+    "family3",
+    "familyk16",
+    "familyk8",
+    "familyk4"
+  ],
+  "contexts": {
+    "path": "ChatGPT/world_model/evidence/carrand_growth_spatial_measurements_v3.work/CARRAND_GROWTH_SPATIAL_MEASUREMENTS_v1.json",
+    "sha256": "b4f1d57e9b5f7a7196a09721b07bc29842a168f28e06568c0af35d4710e14733",
+    "bytes": 68701
+  },
+  "source_worker": {
+    "path": "ChatGPT/model_update_review_20261009/tools/build_carrand_remaining_noise_v1.py",
+    "bytes": 6180,
+    "sha256": "886ef5a9c56a026515fd8a03b8f4692ae0ec401570182bf1e351e4ecc021e31a"
+  },
+  "worker": {
+    "path": "ChatGPT/model_update_review_20261009/tools/build_carrand_growth_noise_v1.py",
+    "bytes": 6171,
+    "sha256": "637165cd5ed608c9cd0a7c36e353ad16e1ba1c748e15e8f8327ce355f0118f82"
+  },
+  "only_source_replacements": {
+    "assert survey['inputs']['context_schedule'] == cfg['inputs']['context_schedule']": "assert cfg['inputs']['context_survey'] == cfg['inputs']['context_schedule']",
+    "box = entry['context_bbox']": "box = entry['native_bbox']",
+    "len(rows) == len(schedule['regions']) == 63": "len(rows) == len(schedule['regions']) == 52",
+    "CARRAND_REMAINING_NOISE_v1": "CARRAND_GROWTH_NOISE_v1"
+  },
+  "serial": true,
+  "automatic_retry": false,
+  "stop_on_failure": true,
+  "inventory": {
+    "path": "ChatGPT/world_model/evidence/carrand_saved_noise_inventory_v2.json",
+    "bytes": 1577160,
+    "sha256": "f9906a68d4d4a3893c2d7dd551f82483a9c3d45a613c93a8b4fbd35fad798c61"
+  },
+  "scope": "Original full-sheet noise seeds, recipes, float32 values and moments. Save all11 inputs over52 full contexts; geometry/global preparation remains separate."
+}

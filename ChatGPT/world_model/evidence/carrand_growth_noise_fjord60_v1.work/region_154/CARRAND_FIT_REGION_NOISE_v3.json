@@ -1,0 +1,121 @@
+{
+  "passed": true,
+  "checks": {
+    "full_context_shape": true,
+    "raw_float32_preserved": true,
+    "family_k_not_individually_clipped": true,
+    "saved_operands_exact": true,
+    "bounded_payload": true
+  },
+  "inputs": {
+    "source_binding": {
+      "path": "ChatGPT/world_model/profiles/carrand_source_prefix_reader_v2.json",
+      "bytes": 18118,
+      "sha256": "5f520799a771d25934fbbf6262eefd52d95594be52a07373ebe97842e0602bc2"
+    },
+    "provenance_dependencies": {
+      "path": "ChatGPT/world_model/profiles/carrand_growth_noise_fjord60_v1_dependencies.json",
+      "bytes": 23356,
+      "sha256": "51cc60de2e6ee6a3af7b694383a61e8510d0e271cb997a46e02f273c835841b8"
+    },
+    "source": {
+      "path": "ChatGPT/world_model/evidence/carrand_northern_complete_source_v1.work/CARRAND_NORTHERN_COMPLETE_SOURCE_v1.json",
+      "bytes": 191637,
+      "sha256": "17b279bd05c07ac675871315099b2b7ce5663163db40c169508e91d30ee3f7de"
+    },
+    "driver": {
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_mountain_lem_v48_saral.py",
+      "bytes": 347498,
+      "sha256": "bd05bb088c139e072cde8cb7930fddbcc8d9399c4229603750d0a5998c4232c8"
+    },
+    "runtime_probe": {
+      "path": "ChatGPT/world_model/evidence/carrand_runtime_probe_v4.json",
+      "bytes": 12641,
+      "sha256": "e5c34e70f0065a2d90fa878015229dcb69916fdea74ba66a6089e23af1260204"
+    },
+    "noise_source": {
+      "bytes": 4212,
+      "path": "v3_new_world/modeling/scripts/cearoi_noise_v1.py",
+      "sha256": "c68a536c9b8107dde29d5061c5021b717eb93e53432d7e245347ea61379e1161"
+    },
+    "noise_reference": {
+      "path": "ChatGPT/world_model/evidence/carrand_fit_region_143_noise_fjord60_v2.work/CARRAND_FIT_REGION_NOISE_v2.json",
+      "sha256": "e4ac02130f017e9b4615ae51086b904073e72d12ab33b4070e8d6760ec02a6ec",
+      "bytes": 4185
+    },
+    "context_schedule": {
+      "path": "ChatGPT/world_model/evidence/carrand_growth_spatial_measurements_v3.work/CARRAND_GROWTH_SPATIAL_MEASUREMENTS_v1.json",
+      "sha256": "b4f1d57e9b5f7a7196a09721b07bc29842a168f28e06568c0af35d4710e14733",
+      "bytes": 68701
+    },
+    "context_survey": {
+      "path": "ChatGPT/world_model/evidence/carrand_growth_spatial_measurements_v3.work/CARRAND_GROWTH_SPATIAL_MEASUREMENTS_v1.json",
+      "sha256": "b4f1d57e9b5f7a7196a09721b07bc29842a168f28e06568c0af35d4710e14733",
+      "bytes": 68701
+    },
+    "boundary_hold": {
+      "path": "ChatGPT/world_model/evidence/carrand_continuation_chain_v3/HOLD_growth_noise_v1.json",
+      "bytes": 279,
+      "sha256": "e9e2530a371b255309334e06ce1b0f6455f8ab773512d54938d567ebd364be54"
+    },
+    "boundary_ack": {
+      "path": "ChatGPT/world_model/evidence/carrand_continuation_chain_v3/ACK_growth_noise_v1.json",
+      "bytes": 767,
+      "sha256": "8f434d1a8d24111b0f417b9ebfab9613a6415f68c8e7d136418b2dec984e3ae8"
+    }
+  },
+  "spec": {
+    "octaves": 2,
+    "id": "fjord60",
+    "keys": [
+      "lp",
+      "lem_v12",
+      "fjord_plateau_big",
+      60
+    ],
+    "scale_km": 60
+  },
+  "initial_region": 154,
+  "native_bbox": [
+    1665,
+    1915,
+    3229,
+    3495
+  ],
+  "native_shape": [
+    7572,
+    8192
+  ],
+  "global_cells": 62029824,
+  "global_float32_sha256": "db76f7cbabd4234d8f98ba885c4cc8d2001ee2ade4e9fa5c9b027f552c8d1fd3",
+  "driver_moment_dtype": "<f4",
+  "driver_mean": 3.148686866794037e-10,
+  "driver_std": 1.0,
+  "mean_step_km": 2.044582749602407,
+  "reference_overlap_cells": 0,
+  "fields": {
+    "raw_noise": {
+      "dtype": "<f4",
+      "shape": [
+        250,
+        266
+      ],
+      "sha256": "570650b515b6fbbef905a423ccebf0744710b3f18721bb3781b5d170b21dc933"
+    },
+    "driver_normalized_noise": {
+      "dtype": "<f4",
+      "shape": [
+        250,
+        266
+      ],
+      "sha256": "6841a3a0b953557abdefb49cb0a987ad0abf2d328cd534c07e303df523a55934"
+    }
+  },
+  "payload": {
+    "path": "ChatGPT/world_model/evidence/carrand_growth_noise_fjord60_v1.work/region_154/CARRAND_FIT_REGION_NOISE_v3.npz",
+    "sha256": "dbd8dd3026d7636c4e7ad8972afe3ba7e3751a05b77ad44e5b94fc85124a133b",
+    "bytes": 488732
+  },
+  "full_driver_prepared": false,
+  "scope": "Original full-sheet raw noise and float32 moments, retained per region. Family-K operands stay unclipped before their original weighted sum. Context closure and actual preparation are separate gates."
+}

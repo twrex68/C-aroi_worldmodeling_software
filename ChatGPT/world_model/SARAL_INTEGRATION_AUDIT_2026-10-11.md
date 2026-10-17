@@ -2397,3 +2397,18 @@ Catalogue82 verifies9098 assets/32696745797 bytes, including all8,924 prior asse
 
 
 Contract134 committed as ba52f25218de8e1753766ee7b43694d0a2aeb444; matching region110_context_v1 release published for Region121 step468. Earlier held paragraphs describe the audit boundary. Policyv4 and numerical controls unchanged.
+
+
+## SI-317: complete original noise operands for52 growth contexts
+
+Prior turn made progress: Contract134 commit ba52f25218de8e1753766ee7b43694d0a2aeb444 and release8ce70873a64e95b3230ce697d1026d3359271fd7. Live controller21708 completed472; cooperative hold acknowledged before473. No numerical job interrupted.
+
+Recursive metadata inventory scanned1,662 controls in saved noise work folders, finding1,364 valid provider controls with no invalid JSON. Only110 of572 full region/operand rectangles had a single covering provider. The earlier116 missing count covered the inventory's required subset, not all11 operands for every region. This is a coverage finding, not a claim of lost data. Partial mosaics were not counted; old providers remain preserved.
+
+Generated all11 original noise recipes over the original7572x8192 full native sheet, retaining raw float32 and original normalized arrays for each of52 registered contexts. Exact original seeds, scales, octaves, sheet geometry, full-field SHA and float32 global means/standard deviations were checked against prior references. Family-K components remain unclipped before their original weighted sum. The worker differs from the original remaining-regions worker only in schedule registration,52 count and output name; substitutions and source hashes are recorded in the chain START.
+
+Independent saved-array checks cover all572 pairs, 4004 checks and915384005 payload bytes across11266027 context cells. Every crop registration, raw dtype/shape/hash, normalization hash/value, recipe and global moments passed. All12 bounded jobs passed in185.405 seconds, peak2227277824 bytes. No numerical failures or retries. No change to geography, ownership, previous arrays or erosion equations.
+
+Catalogue83 verifies9680 assets/33811380437 bytes including all9,098 prior assets and Region121 states468–472. All source arrays, failed historical records, profiles and checkpoints retained. Delivery and local commit precede release473.
+
+Noise completeness does not prove global class/stamp-density equivalence, whole-group statistics or independent geometry. Those proofs and actual original native preparation remain before working-grid admission and context erosion. Existing terminal schedules, whole fitting, land-water joins, author plates and hydrology remain unfinished; goal active.
