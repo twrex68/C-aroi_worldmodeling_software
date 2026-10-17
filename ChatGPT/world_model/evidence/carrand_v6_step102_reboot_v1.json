@@ -1,0 +1,81 @@
+{
+  "schema": "carrand-v6-step102-reboot-v1",
+  "written_utc": "2026-10-17T15:34:10.860576+00:00",
+  "old_controller": {
+    "pid": 64248,
+    "present": false,
+    "open_process_error": 87
+  },
+  "launch": {
+    "path": "ChatGPT/world_model/evidence/carrand_continuation_chain_v6_launch.json",
+    "bytes": 2826,
+    "sha256": "1014a4f983115a2ddb2312abccdaa6675bd0d83182b8a5559d1c93c34bacb052"
+  },
+  "start": {
+    "path": "ChatGPT/world_model/evidence/carrand_continuation_chain_v6/START.json",
+    "bytes": 73196,
+    "sha256": "788c95d398ed96be5452ba44c1c4c5807a4ca3e1e83cca63c862ec1621a15b24"
+  },
+  "release": {
+    "path": "ChatGPT/world_model/evidence/carrand_continuation_chain_v6/RUN_RELEASE.json",
+    "bytes": 1044,
+    "sha256": "1bbba4d60e6ea8728281304aeaaaef5843391ab69a432bc247f5d8e0f00760bf"
+  },
+  "last_passing_result": {
+    "path": "ChatGPT/world_model/evidence/carrand_continuation_chain_v6/JOB_0005_RESULT.json",
+    "bytes": 1081,
+    "sha256": "094186c0f4ed5470634be86e9772e7665a950e6e23ed418850dc3d64122ff906"
+  },
+  "interrupted_start": {
+    "path": "ChatGPT/world_model/evidence/carrand_continuation_chain_v6/JOB_0006_START.json",
+    "bytes": 536,
+    "sha256": "55b96588899dfbfa0d5c8ae9b29a43bc143dc425fa0b45cb6f1a895fe3169c65"
+  },
+  "profile102": {
+    "path": "ChatGPT/world_model/profiles/carrand_northern_segment_102_v2.json",
+    "bytes": 8124,
+    "sha256": "441544f972f131e19417533f19b9318985cbd8ad2440d2c786d3a2c780e9f11e"
+  },
+  "dependencies102": {
+    "path": "ChatGPT/world_model/profiles/carrand_northern_segment_102_v2_dependencies.json",
+    "bytes": 22835,
+    "sha256": "9c2bd7b07c1bdaf49cf69d4e5e82f8a4ef03e4a46fec3a8bb3ada5e67c7f100c"
+  },
+  "partial_parent_link": {
+    "path": "ChatGPT/world_model/evidence/carrand_northern_segment_102_v2.work/CARRAND_SEGMENT_PARENT_v1.json",
+    "bytes": 1331,
+    "sha256": "e3baabe037d8fc178e4a09b35b41cbd71b3d446b486ec1d6732ab3e1b6d454d6"
+  },
+  "partial_preflight": {
+    "path": "ChatGPT/world_model/evidence/carrand_northern_segment_102_v2.work/CARRAND_SEGMENT_PREFLIGHT_v1.json",
+    "bytes": 494,
+    "sha256": "ffdad12d779fc94e8a03e37963df0e23f98403fc03954c3bac1a38d8db201731"
+  },
+  "partial_seed_commit": {
+    "path": "ChatGPT/world_model/evidence/carrand_northern_segment_102_v2.work/northern.journal/commit-000001.json",
+    "bytes": 473,
+    "sha256": "f94edb55f68c4a738df8a4d44761fbc6b44eb7a6bf06d678896ba9054903dc48"
+  },
+  "partial_seed_blob": {
+    "path": "ChatGPT/world_model/evidence/carrand_northern_segment_102_v2.work/northern.journal/blobs/006aea50674f7f3ce4328ae567a9fdafc237956b2def6f47b4522ffa6ec6274c.bin",
+    "sha256": "006aea50674f7f3ce4328ae567a9fdafc237956b2def6f47b4522ffa6ec6274c",
+    "bytes": 75570732
+  },
+  "reboot_observation": {
+    "path": "ChatGPT/world_model/evidence/carrand_v6_reboot_event_v1.json",
+    "bytes": 1451,
+    "sha256": "cde8efec4750e84acf9e06d001ba06d2ed73d00f347be639dc994224148ac212"
+  },
+  "preservation": {
+    "path": "ChatGPT/world_model/evidence/carrand_data_preservation_v100.json",
+    "bytes": 6618430,
+    "sha256": "3308f5fa72e6f122a09213cac31560c912e266fe71115b5ffccd9bab582923c2"
+  },
+  "completed_jobs_verified": 5,
+  "completed_northern_steps": 101,
+  "step102_completed_checkpoint_exists": false,
+  "step102_receipt_exists": false,
+  "automatic_retry": false,
+  "cause": "Host reboot observed; exact power or kernel cause unproven.",
+  "recovery": "Retain interrupted step102 v2 metadata and seed journal. Run the same numerical recipe in a fresh v3 step102 target from exact step101 state, then resume v2 names from step103. No completed numerical step is replayed."
+}
