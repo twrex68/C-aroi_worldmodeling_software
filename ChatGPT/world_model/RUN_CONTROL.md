@@ -592,3 +592,8 @@ Contract140/SI-322. Native195 working inputs pass;165 and213 each complete one f
 
 
 Contract140 committed as 3c3941d4887682966cfaeec1c1c57f045633bfbe; matching growth_native195_v1 release published for Region121 step497. Earlier held paragraphs describe the audit boundary. Policyv4 and numerical controls unchanged.
+
+
+## Localized full schedules and replay
+
+Contract141/SI-323:165 at600/600 and213 at300/300, exact independent uninterrupted replay. Catalogue89 preserves all10247 prior assets. Main controller held before504 pending final delivery/commit/release. Policyv4 unchanged.

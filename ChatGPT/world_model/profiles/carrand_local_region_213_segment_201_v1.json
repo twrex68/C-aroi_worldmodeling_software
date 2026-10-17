@@ -1,0 +1,186 @@
+{
+  "worker_api": "profile",
+  "initial_region": 213,
+  "inputs": {
+    "runtime_probe": {
+      "sha256": "e5c34e70f0065a2d90fa878015229dcb69916fdea74ba66a6089e23af1260204",
+      "bytes": 12641,
+      "path": "ChatGPT/world_model/evidence/carrand_runtime_probe_v4.json"
+    },
+    "engine": {
+      "sha256": "b608eac2d07aa6e517be66838637b3b965a3d5706ad3b09173ef4b4b63fcfb4d",
+      "bytes": 11075,
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v3/cearoi_erosion_v9_carrand.py"
+    },
+    "driver": {
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_mountain_lem_v48_saral.py",
+      "bytes": 347498,
+      "sha256": "bd05bb088c139e072cde8cb7930fddbcc8d9399c4229603750d0a5998c4232c8"
+    },
+    "fine_grid": {
+      "path": "ChatGPT/world_model/evidence/carrand_local_inputs_verified_v1.work/region_213/CARRAND_FIT_REGION_FINE_GRID_VERIFIED_v6.json",
+      "sha256": "87a4fe464cb9aa9bfac2b856127c07ffdcd4f0ffc5f5a25c62f1c847d76cb150",
+      "bytes": 23069
+    },
+    "fine_start": {
+      "path": "ChatGPT/world_model/evidence/carrand_growth_rows_local_start_v1.work/region_213/CARRAND_FIT_REGION_FINE_START_v5.json",
+      "sha256": "f2714443bc6eee10f191bcd69f7216f5f2ba8df3faeeda80b9fd6662a4736285",
+      "bytes": 19016
+    },
+    "native_geometry": {
+      "path": "ChatGPT/world_model/evidence/carrand_growth_working_geometry_v1.work/region_213/CARRAND_FIT_REGION_GEOMETRY_v2.json",
+      "sha256": "cd61037463422c67f525caacce2610b176b2d54e844ce384dcf280feeb6369b8",
+      "bytes": 18707
+    },
+    "boundary_hold": {
+      "path": "ChatGPT/world_model/evidence/carrand_continuation_chain_v3/HOLD_local_schedules_v1.json",
+      "bytes": 266,
+      "sha256": "407b19beb40a12eea9f41ffd9e9593e3fede25adacc7a96a2388a52a14f37524"
+    },
+    "boundary_ack": {
+      "path": "ChatGPT/world_model/evidence/carrand_continuation_chain_v3/ACK_local_schedules_v1.json",
+      "bytes": 770,
+      "sha256": "e9ed4aa066209cf0381aa5ae6811c8e1b1d8a551ebe6b4d5d3fd380b768ac1b4"
+    },
+    "checkpoint_proof": {
+      "path": "ChatGPT/world_model/evidence/carrand_floor_recovery_verified_v1.work/CARRAND_FLOOR_RECOVERY_VERIFIED_v1.json",
+      "sha256": "bf1ca26125477e5f429dccc380ea216ff7b220a7f20dab4f191811b3383617c5",
+      "bytes": 3043
+    },
+    "local_return_proof": {
+      "path": "ChatGPT/world_model/evidence/carrand_local_return_verified_v1.work/CARRAND_LOCAL_RETURN_VERIFIED_v1.json",
+      "sha256": "9ea5c726990635ae376733eb166d2dfeead51ef768c6f3a7ce86deb4b11c6638",
+      "bytes": 114100
+    },
+    "provenance_dependencies": {
+      "path": "ChatGPT/world_model/profiles/carrand_local_region_213_segment_201_v1_dependencies.json",
+      "bytes": 57911,
+      "sha256": "2c6f7dc91185934d99d34af93ff9ac8704f40cbb9fb2339ca25d1701a182b793"
+    },
+    "previous_growth": {
+      "path": "ChatGPT/world_model/evidence/carrand_local_region_213_segment_176_v1.work/CARRAND_FIT_REGION_GROWTH_SEGMENT_v5.json",
+      "sha256": "83521882d154e96a729c5b1ebdd40760274b710c740b2f4efb06efe7009652fb",
+      "bytes": 25152
+    },
+    "original_worker": {
+      "path": "ChatGPT/model_update_review_20261009/tools/grow_carrand_fit_region_step_v4.py",
+      "bytes": 7971,
+      "sha256": "42fea9ea561de2ddc376edb9482063840e3fa1368e90552f36d3f6665a977a1f"
+    },
+    "segment_proof": {
+      "path": "ChatGPT/world_model/evidence/carrand_local_region_213_recovery_v2.work/CARRAND_FIT_REGION_RECOVERY_VERIFIED_v4.json",
+      "sha256": "3e6927aaa7a4e078fe4765d32023404b09ce0d14c0827569fe39bb4e1d2d4fca",
+      "bytes": 5608
+    }
+  },
+  "execution": {
+    "scope_id": "carrand-northern-connected-group",
+    "prerequisites": [
+      {
+        "stage": "resampling",
+        "receipt": {
+          "path": "ChatGPT/world_model/evidence/carrand_local_inputs_verified_v1.json",
+          "bytes": 82948,
+          "sha256": "a870474313e88f659564d41708d46d8d2ab3900d29a6d635ef823f56e7f23b17"
+        },
+        "control": {
+          "path": "ChatGPT/world_model/evidence/carrand_local_inputs_verified_v1.work/CARRAND_LOCAL_INPUTS_VERIFIED_v1.json",
+          "sha256": "002723055e05d8387d3e13812f3f0488991aae6208e92db6669fd12ff157b146",
+          "bytes": 44730
+        }
+      },
+      {
+        "stage": "localized_return",
+        "receipt": {
+          "path": "ChatGPT/world_model/evidence/carrand_local_return_verified_v1.json",
+          "bytes": 80047,
+          "sha256": "c4543f9ecd807399f20114f156bdc91faee85060338e5c6b983900828afaf9d1"
+        },
+        "control": {
+          "path": "ChatGPT/world_model/evidence/carrand_local_return_verified_v1.work/CARRAND_LOCAL_RETURN_VERIFIED_v1.json",
+          "sha256": "9ea5c726990635ae376733eb166d2dfeead51ef768c6f3a7ce86deb4b11c6638",
+          "bytes": 114100
+        }
+      },
+      {
+        "stage": "checkpoint",
+        "receipt": {
+          "path": "ChatGPT/world_model/evidence/carrand_floor_recovery_verified_v1.json",
+          "bytes": 30747,
+          "sha256": "a2bd31d5bfa8087066cfa45d43c187ed56ac66d8fdc4d028f68fb86972a3a5c5"
+        },
+        "control": {
+          "path": "ChatGPT/world_model/evidence/carrand_floor_recovery_verified_v1.work/CARRAND_FLOOR_RECOVERY_VERIFIED_v1.json",
+          "sha256": "bf1ca26125477e5f429dccc380ea216ff7b220a7f20dab4f191811b3383617c5",
+          "bytes": 3043
+        }
+      },
+      {
+        "stage": "native_source",
+        "receipt": {
+          "path": "ChatGPT/world_model/evidence/carrand_growth_preparation_inputs_v1.json",
+          "bytes": 70538,
+          "sha256": "3798a123a8399368c3e0f4ea4ee31d54866d0c111544a8af975ba26e93832f84"
+        },
+        "control": {
+          "path": "ChatGPT/world_model/evidence/carrand_growth_preparation_inputs_v1.work/CARRAND_GROWTH_PREPARATION_INPUTS_v1.json",
+          "sha256": "c78915e61c92a6f3533efc4e818a6a596b652ef5ce3fc20d16d4812b9028b4c4",
+          "bytes": 275249
+        }
+      },
+      {
+        "stage": "driver_preparation",
+        "receipt": {
+          "path": "ChatGPT/world_model/evidence/carrand_growth_native_verified_v1.json",
+          "bytes": 72550,
+          "sha256": "da8a7445a0580c00f044bc2d832876ab84d5b611f6af02a03f9fb739cefa53d6"
+        },
+        "control": {
+          "path": "ChatGPT/world_model/evidence/carrand_growth_native_verified_v1.work/CARRAND_GROWTH_PREPARATION_VERIFIED_v1.json",
+          "sha256": "2b3e600286e8d46f1cfc3078b10a637bb7120311ff1803199efe7658b81b145c",
+          "bytes": 107321
+        }
+      },
+      {
+        "stage": "growth",
+        "receipt": {
+          "path": "ChatGPT/world_model/evidence/carrand_local_region_213_segment_176_v1.json",
+          "bytes": 70662,
+          "sha256": "5a9b39d39700b3155bc8e8241bf043b692d3c49b2737627bf6ac28b5d8176915"
+        },
+        "control": {
+          "path": "ChatGPT/world_model/evidence/carrand_local_region_213_segment_176_v1.work/CARRAND_FIT_REGION_GROWTH_SEGMENT_v5.json",
+          "sha256": "83521882d154e96a729c5b1ebdd40760274b710c740b2f4efb06efe7009652fb",
+          "bytes": 25152
+        }
+      },
+      {
+        "stage": "localized_recovery",
+        "receipt": {
+          "path": "ChatGPT/world_model/evidence/carrand_local_region_213_recovery_v2.json",
+          "bytes": 69316,
+          "sha256": "02914091fe57789c2b6d7bc4e3ff4e548db06c9f67bc339ba948e2279d7abece"
+        },
+        "control": {
+          "path": "ChatGPT/world_model/evidence/carrand_local_region_213_recovery_v2.work/CARRAND_FIT_REGION_RECOVERY_VERIFIED_v4.json",
+          "sha256": "3e6927aaa7a4e078fe4765d32023404b09ce0d14c0827569fe39bb4e1d2d4fca",
+          "bytes": 5608
+        }
+      }
+    ],
+    "policy": {
+      "path": "ChatGPT/world_model/profiles/carrand_northern_execution_policy_v4.json",
+      "bytes": 1512,
+      "sha256": "a8ccd6e4e8bc99d8d4676a0b22d7eea2ba614f8f7725409fe9909dac406bca1c"
+    },
+    "phase": "growth"
+  },
+  "algorithm_signature": "carrand-local-return-growth-v1|87a4fe464cb9aa9bfac2b856127c07ffdcd4f0ffc5f5a25c62f1c847d76cb150|b608eac2d07aa6e517be66838637b3b965a3d5706ad3b09173ef4b4b63fcfb4d|bd05bb088c139e072cde8cb7930fddbcc8d9399c4229603750d0a5998c4232c8|42fea9ea561de2ddc376edb9482063840e3fa1368e90552f36d3f6665a977a1f|ab06c3f0a1213725c0f3d7227127f1f886a544ecde5006d9fe262aa96c0a938a|40459dd66bcf486b41bd662e46bd32e534c4ee016aa23c0939be6c5d6bef114b|b1ee370edab391b37071b4c1540f7cc9d60723f0840785e0923fe5f9665bff0f",
+  "worker_module": "grow_carrand_fit_region_segment_v5",
+  "worker_source": {
+    "path": "ChatGPT/model_update_review_20261009/tools/grow_carrand_fit_region_segment_v5.py",
+    "bytes": 8448,
+    "sha256": "b6f72534c3ed238e22980b18a57e087c17d2b692f8cd7f7795c084f6969af086"
+  },
+  "target_step": 201
+}

@@ -2507,3 +2507,12 @@ All seven numerical jobs pass with191 checks, total35.018seconds. Catalogue88 ve
 
 
 Contract140 committed as 3c3941d4887682966cfaeec1c1c57f045633bfbe; matching growth_native195_v1 release published for Region121 step497. Earlier held paragraphs describe the audit boundary. Policyv4 and numerical controls unchanged.
+
+
+## SI-323: complete localized floor-bearing schedules and exact replay
+
+Controller21708 completed Region121 step503 and acknowledged local_schedules_v1 before504. No side numerical work overlapped the main controller. Prelaunch inspection found the proposed25-step segment wrapper still had a two-entry checkpoint container. It was never used numerically. Fresh segmented storev3 and workerv5 retain parent-plus-all-new commits, preserving the original one-step numerical signature, exact parent state, histories, pit baseline and byte reservations. A staging substitution typo affecting the helper default was corrected before any profile binding or numerical launch. Original sources and earlier candidate wrappers remain retained.
+
+Region165 completed600 steps over370140 working cells and Region213 completed300 over44454. Every new step was saved and checked for finite state, held-cell identity, internal floor constraints and native shoreline floors. Independent full-schedule runs use the same initial arrays, geometry, coefficients, engine and localized return, with one uninterrupted erosion call. The verifier traverses every segmented parent and hashes retained checkpoints. Complete float64 terrain, original pits, crest history, stopped/done state and every numerical ledger field match exactly; only elapsed seconds are excluded. Both maximum differences are0m. This proves these two floor-bearing schedules; it does not prove all other contexts or hydrology.
+
+All40 numerical jobs pass,1692 recorded checks,918.964s combined bounded runtime. Catalogue89 verifies11197 retained assets/36096203547bytes, including all10247 prior assets and Region121 states497–503. No arrays deleted or replaced. Remaining50 additional contexts, principal large schedules, final native returns, whole fitting, joins, integrated review plates and hydrology remain. Final delivery and local commit precede exact release504. Goal active.
