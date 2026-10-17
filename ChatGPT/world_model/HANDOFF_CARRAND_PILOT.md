@@ -12,6 +12,8 @@
 
 **After v5 completion (SI-342):** A staged, unexecuted preparer `prepare_carrand_v5_terminal_preservation_v99.py` checks the exact completed1,082-job queue and exited controller, then prepares the bounded catalogue99 audit before terminal native returns. Run and verify that audit, preserve the local milestone, then run the already guarded terminal-return/owned-assembly/sparse-support runbook v4 serially. This preparation does not itself establish catalogue99 or permit fitting. At the observation the v5 controller had passed Region143 step252/600 and remained live.
 
+**Midpoint proof (SI-343):** V5 has all215 passing Region143 results for steps86–300 with no step85 replay; step301 also passed. The step300 checkpoint blob, commit and parent link match their saved hashes and sizes. The controller remains live and Region143 is only halfway through its600 steps, so terminal native returns and fitting are still gated on later queue completion.
+
 **Completed terminal native195 work:** The full600-step schedule, native restoration/ownership arrays and independent all52-context disjointness check are complete and bound by Contract143. Earlier prepared-work statements are superseded by the current runtime status.
 
 **Completed native195 follow-up after Contract142:** Native195 completed600 steps in24 immutable25-step checkpoints. Fresh recovery and exact full-grid50-step continuation comparison passed. The native admission issue below remains historical audit evidence; current delivery/release is governed by Contract143.
