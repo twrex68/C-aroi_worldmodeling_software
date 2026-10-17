@@ -2544,3 +2544,6 @@ Native195 used its original5,071,206-cell grid and exact metric fingerprints,1,0
 The entire600-step schedule then completed with24 retained25-step checkpoints and every step's numerical ledger. Each continuation verifies exact recovered state, unchanged signature, fixed cells/banks, finite values and numerical balance. Terminal return preserves engine native float32 output, original fixed restoration and ownership-only assembly separately. Independent direct reconstruction passes every saved cell and verifies no overlap with the51 prior context returns: all52 own1,377,734 distinct native cells. These remain raw pre-fit surfaces.
 
 All29 numerical receipts pass, combined2568.087s, maximum reported job memory1195159552bytes. Catalogue91 verifies11853 assets/37439328161bytes, including all11792 prior assets and main steps506–511. Delivery/commit precede exact release512. Four principal terminal schedules/returns, complete native assembly, whole fitting, later terrain joins, author plates and hydrology remain. Goal active.
+
+
+Contract143 committed as 339b10ed19dac2b653198df527190b3fb66d85ee; matching native195_growth_v1 release published for Region121 step512. Earlier held paragraphs describe the audit boundary. Policyv4 and numerical controls unchanged.
