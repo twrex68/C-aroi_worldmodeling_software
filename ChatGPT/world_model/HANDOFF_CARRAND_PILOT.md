@@ -1,14 +1,6 @@
 # Continuation handoff: Carrand system pilot
 
-**Latest retained checkpoint (SI-350):** V5 passed Region143 step450/600; all25 step426–450 results are contiguous and passing, and direct hashes/lengths match its receipt, control, checkpoint, commit and parent link. The controller remained live without stop or completion. Continue its remaining150 Region143 steps and the queued Region4/12 jobs before terminal returns.
-
-**Earlier retained checkpoint (SI-349):** V5 passed Region143 step425/600. Steps401–425 are all passing and parent-linked; direct hashes and lengths match the step425 receipt, control, checkpoint, commit and parent link. The controller remained live with no stop/completion record. Continue the serial raw-growth queue before terminal returns and fitting.
-
-**Earlier retained checkpoint (SI-348):** V5 passed Region143 step400/600; all25 step376–400 results are contiguous and passing, and direct hashes/lengths match its receipt, control, checkpoint, commit and parent link. The controller remained live without stop or completion. This is an in-flight raw-growth checkpoint; Region4/12, terminal returns, whole fits and hydrology still follow.
-
-**Earlier retained checkpoint (SI-347):** V5 passed Region143 step375/600. All25 step351–375 results are contiguous, passing and parent-linked; hashes and lengths match the step375 receipt, control, checkpoint, commit and parent link. The controller was live without a stop or completion record at inspection. Continue the unchanged serial queue toward the terminal returns.
-
-**Earlier retained checkpoint (SI-346):** V5 passed Region143 step350/600; all25 step326–350 results are contiguous and passing, and direct hashes/lengths match the step350 receipt, control, checkpoint, commit and parent link. The exact controller remained live without a stop or completion record. Continue the serial queue; no terminal return or fit has yet run.
+**Latest retained checkpoint (SI-351):** V5 passed Region143 step475/600. All25 step451–475 results are contiguous, passing and parent-linked; direct hashes and lengths match its receipt, control, checkpoint, commit and parent link. The exact controller remained live with no stop or completion record at inspection. Continue its remaining125 Region143 steps and the queued Region4/12 jobs before terminal returns. Earlier step325–450 checkpoint proofs remain in audit SI-344 and SI-346…350.
 
 **Post-growth source fallback (SI-345):** A staged, unexecuted `carrand_postgrowth_text_packet_v1.py` extracts the original v48 fit block and16 transitive helpers by fixed, bound source lines, avoiding the failed AST traversal. Independent source-only checks matched the normalized driver hash, all13 stage-text hashes and all helper starts; explicit expected driver-hash and helper-name constants now reject a substituted plan/source. It still needs Python compilation and numerical equivalence qualification after the v5 serial controller exits; it does not supply the missing full fit context or authorize terrain adoption.
 
