@@ -2467,3 +2467,20 @@ Catalogue86 preserves 9822 assets / 34586810214 bytes, including all9811 previou
 
 
 Contract138 committed as 4ca736a4cfa82c8a5370d57fd3437e02e319d0a6; matching growth_working_v1 release published for Region121 step490. Earlier held paragraphs describe the audit boundary. Policyv4 and numerical controls unchanged.
+
+
+## SI-321: localized shore return and51 complete working-input sets
+
+Previous turn progressed through Contract138 and local release commit2598b88887daa1c3e690330b71f153f5cfae5bad. Live controller21708 completed492 and held before493 under growth_return_comparison_v1. No active solver was interrupted.
+
+The all52 comparison measures every actual geometry branch and all326 native shore constraints:51 rows-up, native195 unchanged. It finds seven original zero-step return violations, six in165 and one in213. A global increment return passes614 candidate checks, but removes intentional original smoothing everywhere (maximum absolute zero-step difference about496m in225). Thus it is retained as a diagnostic and is not selected for production. No claim that every original smoothing difference is a defect.
+
+The localized candidate rebases only the seven preidentified infeasible native shore cells: native_start + R(engine_float32_final - model_float32_start). Every other native cell uses the original AST return, bit-for-bit. It is not a final-height clamp. The fixed repair mask, native start references, original model start and positive return weights define the bounds before erosion. Native floor slack funds allowable removal; zero slack permits zero removal, without an artificial1cm raise. Sparse lower bounds round upward to representable float32 values. All326 constraints retain their source minima. No source height, mask, shore profile, model input or erosion equation changes.
+
+Localized comparison passes767 checks over52 contexts. Seven zero-step corrections are confined to165/213, maximum3.834212569m relative to original smoothed output. Saved full owned-cell bias arrays and both candidate comparisons preserve the scope evidence. The actual fine-start-v5 producer then builds all51 rows-up starts (918 checks). It retains original start/ownership/outlets/geometry and adds explicit repair coordinates/native targets with conservative bounds. All four original parameter fields K,D,U,acc complete serially.
+
+The separately implemented carrand_local_native_return_v1 delegates ordinary output to the original driver AST and handles only the seven repair sites. Independent verification passes1142 checks: mask derived from original zero-step infeasibility; source minima/native starts; bounded positive contributors; exact dtype sequence; zero, simultaneous limiting and mixed-change states; sparse Gaussian/linear oracle; original output everywhere else. Full input verification passes1479 checks by replaying the original driver AST and all four growth argument expressions for every cell of all51 grids. No erosion has been run on these new inputs. Native195 still needs its separate native input path; it must not receive row interpolation or Gaussian return.
+
+Nine numerical jobs all pass, total102.948seconds. No numerical retry or source mutation. Catalogue87 verifies10236 assets/34734376671bytes including all9822 prior assets and Region121 states490–492. Earlier failed evidence and broader candidate remain retained. Delivery and local commit precede release493.
+
+Next: native195 inputs; bind localized algorithm signatures and repair controls into actual erosion, restart/checkpoint and terminal-return consumers; prove the end-to-end path before admission. Then additional computation schedules, remaining original terminal schedules, ordered whole fitting, receiving-water and land joins, integrated author plates, catchments and hydrology. These52 contexts do not become new fitting targets. Goal active; no author question.

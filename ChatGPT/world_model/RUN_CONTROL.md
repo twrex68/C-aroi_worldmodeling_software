@@ -576,3 +576,8 @@ Contract138/SI-320. Held before490 pending preservation/delivery/commit. All52 g
 
 
 Contract138 committed as 4ca736a4cfa82c8a5370d57fd3437e02e319d0a6; matching growth_working_v1 release published for Region121 step490. Earlier held paragraphs describe the audit boundary. Policyv4 and numerical controls unchanged.
+
+
+## Localized shore return and working inputs
+
+Contract139/SI-321. All51 rows-up inputs verified; seven-site return repair separately verified. Native195 and erosion/checkpoint/terminal integration remain. Catalogue87 retains all9822 prior assets. Held before493 pending delivery/commit/release. Policyv4 unchanged.
