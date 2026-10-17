@@ -2700,3 +2700,7 @@ The SI-340 optional AST inventory failed during `copy.deepcopy`, `ast.walk` and 
 ## SI-346: Region143 step350 retained sequence
 
 The immutable v5 `JOB_0265_RESULT.json` passed Region143 step350/600. A read-only recount found all25 result records for steps326–350 present, passing and parent-linked in order. Direct SHA-256 and byte-length checks matched the step350 receipt, control, 22,011,215-byte checkpoint blob, commit and parent link, with zero mismatches. The step control reports `full_growth_step_verified=true` and `raw_growth_complete=false`; the latter is expected before step600. PID65868 retained its launch start time and remained live, with no `STOPPED.json` or `COMPLETE.json`. This is an in-flight checkpoint, not a terminal return or fitted terrain.
+
+## SI-347: Region143 step375 retained sequence
+
+The immutable v5 `JOB_0290_RESULT.json` passed Region143 step375/600. An independent read found every result for steps351–375 present, passing, and linked to the expected preceding step. Direct SHA-256 and byte-length checks matched the step375 receipt, control, 22,013,697-byte checkpoint blob, commit and parent link; no mismatches were found. Its control reports `full_growth_step_verified=true` and `raw_growth_complete=false`. PID65868 remained live with no stop or completion record at inspection. This records the next in-flight 25-step span and preserves its checkpoint evidence; terminal returns, whole fits and hydrology remain pending.
