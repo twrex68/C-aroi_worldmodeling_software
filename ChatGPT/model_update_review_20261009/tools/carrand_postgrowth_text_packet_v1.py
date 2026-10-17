@@ -11,6 +11,8 @@ FIRST = 2869
 LAST = 4103
 NONLOCAL_LINE = 3626
 EXPECTED_SOURCE_SHA256 = '1b227fd700c89356e02fc5d95a6ca95660a26e07dc6455bd37ca264f949b907f'
+EXPECTED_ADAPTED_SHA256 = '9bb440d64e4b2441058f738f50ae64bc2e0fa3c19469e2ba4782b0f4255f107d'
+EXPECTED_HELPERS_SHA256 = 'adac3ad75cc166164e54967a1422c569e0215022a55e5d839b09a6dba99a2969'
 STAGES = (
     ('raw_snapshot', 2869, 2870),
     ('range_envelopes', 2872, 2942),
@@ -84,11 +86,14 @@ def packet(source, source_plan):
     assert changes == 1
     adapted = '\n'.join(block) + '\n'
     helpers_text = '\n\n'.join(helpers) + '\n'
+    assert digest(adapted) == EXPECTED_ADAPTED_SHA256
+    assert digest(helpers_text) == EXPECTED_HELPERS_SHA256
     return dict(
         helpers=compile(helpers_text, '<Carrand original driver helpers>', 'exec'),
         body=compile(adapted, '<Carrand original post-growth fit>', 'exec'),
         source_text_sha256=binding['original_source_text_sha256'],
-        adapted_text_sha256=digest(adapted),
+        adapted_text_sha256=EXPECTED_ADAPTED_SHA256,
+        helpers_text_sha256=EXPECTED_HELPERS_SHA256,
         original_line_span=(FIRST, LAST),
         scope_change=dict(line=NONLOCAL_LINE, before='nonlocal n_sec',
                           after='global n_sec'),
