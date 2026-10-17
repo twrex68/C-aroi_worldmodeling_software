@@ -1,5 +1,7 @@
 # Continuation handoff: Carrand system pilot
 
+**Northern step95 (SI-375):** Steps91–95/300 passed all15 controls; direct hashes and lengths of retained receipts, controls, checkpoints, commits and parent links found zero mismatches. Step96 began under exact controller PID65868 with no stop record. Its start reserve check left638.02GiB disk headroom, not a backup. Region12 and terminal/fitting/hydrology work remain pending.
+
 **Northern step90 (SI-374):** Steps86–90/300 passed all15 controls; direct hashes and lengths of retained receipts, controls, checkpoints, commits and parent links found zero mismatches. Step91 began under exact controller PID65868 with no stop record. Its start reserve check left637.50GiB disk headroom, not a backup. Region12 and terminal/fitting/hydrology work remain pending.
 
 **Northern step85 (SI-373):** Steps81–85/300 passed all15 controls; direct hashes and lengths of retained receipts, controls, checkpoints, commits and parent links found zero mismatches. Step86 began under exact controller PID65868 with no stop record. Its start reserve check left636.97GiB disk headroom, not a backup. Region12 and terminal/fitting/hydrology work remain pending.
