@@ -1,5 +1,7 @@
 # Continuation handoff: Carrand system pilot
 
+**Terminal ordering fix (SI-361):** The staged, unexecuted terminal native-return runbook now requires the completed v5 queue **and** passing catalogue99/root-copy identity before any return can start. Its PowerShell source parses cleanly. Northern step36/300 passed under the scoped limits; step37 began with the exact controller still live and no stop record. Catalogue99 and all terminal returns remain pending.
+
 **Live northern continuation (SI-356/357):** V5 completed Region143 step600/600 with all15 terminal regional checks true and `raw_growth_complete=true`; finished terrain and hydrology remain false. Northern Region4 steps32–34/300 then passed, with their receipts, controls, checkpoints, commits and parent links matching saved hashes and lengths. The exact controller has started step35 with no stop record. The first three northern jobs took about170s each under the approved8GiB/256MiB/1,800s limits; this is not a throughput guarantee. Region12 and four terminal native returns still follow. Region143 checkpoint proofs remain in audit SI-343…356.
 
 **Retained-output reserve (SI-359):** At completed job518, the live controller's current remaining-job reserve was142.00GiB against772.25GiB free. This is disk headroom, not an independent backup; catalogue99 remains gated on clean completion of all1,082 jobs and controller exit.

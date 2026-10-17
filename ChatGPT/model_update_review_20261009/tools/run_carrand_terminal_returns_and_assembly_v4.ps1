@@ -26,6 +26,29 @@ if (-not $carrandComplete.passed -or
     throw 'The v5 completion, final receipt, or exited controller check failed.'
 }
 
+$carrandPreservationStem = 'carrand_v5_terminal_preservation_v99'
+$carrandPreservationReportPath = $carrandEvidence + $carrandPreservationStem + '.json'
+$carrandCataloguePath = $carrandEvidence + 'carrand_data_preservation_v99.json'
+if (-not (Test-Path -LiteralPath $carrandPreservationReportPath) -or
+    -not (Test-Path -LiteralPath $carrandCataloguePath)) {
+    throw 'Catalogue99 and its bounded receipt must pass before terminal native returns.'
+}
+$carrandPreservationReport = Get-Content -LiteralPath $carrandPreservationReportPath -Raw | ConvertFrom-Json
+$carrandCatalogue = Get-Content -LiteralPath $carrandCataloguePath -Raw | ConvertFrom-Json
+$carrandCatalogueFile = Get-Item -LiteralPath $carrandCataloguePath
+$carrandCatalogueHash = (Get-FileHash -LiteralPath $carrandCataloguePath -Algorithm SHA256).Hash.ToLowerInvariant()
+if (-not $carrandPreservationReport.passed -or
+    -not $carrandPreservationReport.result.passed -or
+    $carrandPreservationReport.accounting.active_processes -ne 0 -or
+    -not $carrandCatalogue.passed -or
+    @($carrandCatalogue.failures).Count -ne 0 -or
+    $carrandCatalogue.schema -ne 'carrand-data-preservation-audit-v3-bounded' -or
+    $carrandCatalogue.previous_catalogue.path -ne ($carrandEvidence + 'carrand_data_preservation_v98.json') -or
+    $carrandPreservationReport.control.bytes -ne $carrandCatalogueFile.Length -or
+    $carrandPreservationReport.control.sha256 -ne $carrandCatalogueHash) {
+    throw 'Catalogue99 failed or its root copy differs from the bounded worker control.'
+}
+
 function Invoke-CarrandStep {
     param([string]$Script, [string[]]$Arguments)
     & $carrandPython -B ($carrandTools + $Script) @Arguments
