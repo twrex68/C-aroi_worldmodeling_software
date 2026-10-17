@@ -68,6 +68,7 @@ def main():
     sources = {row['path']: row for row in deps['sources']}
     for name in ('audit_carrand_preservation_bounded_v3',
                  'prepare_carrand_v5_terminal_preservation_v99',
+                 'run_carrand_terminal_preservation_v99',
                  'run_carrand_terminal_returns_and_assembly_v4',
                  'prepare_carrand_terminal_large_return_v3',
                  'assemble_carrand_fit_raw_support_v1',
