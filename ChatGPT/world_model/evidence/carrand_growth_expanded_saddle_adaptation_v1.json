@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "metadata_only": true,
+  "original": {
+    "path": "ChatGPT/model_update_review_20261009/tools/verify_carrand_growth_saddle_sources_v2.py",
+    "bytes": 10517,
+    "sha256": "1f4c808439a233b0c4a66423ba12379a2d6cdab3c367e7f7a24ff2a2ffa2fde7"
+  },
+  "adapted": {
+    "path": "ChatGPT/model_update_review_20261009/tools/verify_carrand_growth_expanded_saddles_v1.py",
+    "bytes": 10800,
+    "sha256": "f7035c911e8574d450914163d770571cf18a04b239f4d6d76fde91edce4516c5"
+  },
+  "before": "        for k in raw:\n            assert exact(a[k],expected[k] if k in MAPPING else raw[k]),(label,k);field_checks+=1",
+  "after": "        for k in raw:\n            # Expanded raw contexts carry the PRE-saddle domain under this key.\n            # Its before/after values are independently replayed by the original\n            # AST below, rather than incorrectly asserted unchanged here.\n            if k=='post_saddle_domain':continue\n            assert exact(a[k],expected[k] if k in MAPPING else raw[k]),(label,k);field_checks+=1",
+  "reverse_source_exact": true,
+  "original_cast_domain_and_topology_proofs_unchanged": true,
+  "scope": "Raw expanded payloads additionally store their pre-saddle domain. Validate it through the unchanged independent original AST before/after replay, not an inappropriate unchanged-field comparison. No numerical rule changed or check waived."
+}

@@ -1,0 +1,71 @@
+{
+  "passed": true,
+  "metadata_only": true,
+  "records": [
+    {
+      "original": {
+        "path": "ChatGPT/model_update_review_20261009/tools/assemble_carrand_texture_raw_context_v1.py",
+        "bytes": 5659,
+        "sha256": "a6a79ac98c2ad5b2e16bb4765879ad2e2b54b6495d8a452c12c2218e70c6776d"
+      },
+      "adapted": {
+        "path": "ChatGPT/model_update_review_20261009/tools/assemble_carrand_growth_raw_context_v1.py",
+        "bytes": 5669,
+        "sha256": "9eae90598b566475f606f5f8607d34e2d3181fa39b0c10451d8c4d2ff3544897"
+      },
+      "changes": [
+        {
+          "before": "doc['inputs']['plan']==cfg['inputs']['plan']",
+          "after": "doc['inputs']['plan']==cfg['inputs']['context_schedule']"
+        },
+        {
+          "before": "texture_region_",
+          "after": "growth_region_"
+        },
+        {
+          "before": "CARRAND_TEXTURE_RAW_CONTEXTS_v1",
+          "after": "CARRAND_GROWTH_RAW_CONTEXTS_v1"
+        }
+      ],
+      "reverse_source_exact": true
+    },
+    {
+      "original": {
+        "path": "ChatGPT/model_update_review_20261009/tools/verify_carrand_texture_raw_context_v1.py",
+        "bytes": 7471,
+        "sha256": "137a635ec7206e564351bbaab160cb9c021b9ebf1bffde5e6b269814468cb20d"
+      },
+      "adapted": {
+        "path": "ChatGPT/model_update_review_20261009/tools/verify_carrand_growth_raw_context_v1.py",
+        "bytes": 7482,
+        "sha256": "d8a2ed0dff7bd8f7c80e4d0bf7ba6fac588a1869dbb4a36dba82341b757cf3a0"
+      },
+      "changes": [
+        {
+          "before": "texture_region_",
+          "after": "growth_region_"
+        },
+        {
+          "before": "all28670_owned_indices_unique",
+          "after": "all1374641_initial_source_indices_unique"
+        },
+        {
+          "before": "plan['owned_cells']==28670",
+          "after": "plan['owned_cells']==1374641"
+        },
+        {
+          "before": "CARRAND_TEXTURE_RAW_CONTEXTS_VERIFIED_v1",
+          "after": "CARRAND_GROWTH_RAW_CONTEXTS_VERIFIED_v1"
+        },
+        {
+          "before": "across all59 regions",
+          "after": "across all52 regions"
+        }
+      ],
+      "reverse_source_exact": true
+    }
+  ],
+  "source_arithmetic_unchanged": true,
+  "physical_verifier_unchanged": true,
+  "scope": "Raw pre-saddle source buffers and rings assembled with the original initial source mask. Verified post-saddle candidate masks remain separately retained and must be carried at the saddle stage; no fitting target promotion."
+}

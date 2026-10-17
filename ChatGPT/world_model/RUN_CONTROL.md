@@ -512,3 +512,8 @@ Contract130/SI-312:52 original native tile partitions independently verified;296
 
 
 Contract130 committed as 2d691eaf047d9352930b30f3d9690f8cc9170b23; matching growth_preparation_support_v1 release published for Region121 step444. Earlier held paragraphs describe the audit boundary. Policyv4 and numerical controls unchanged.
+
+
+## 16 October: expanded raw contexts and original saddle state
+
+Contract131/SI-313:all52 expanded contexts/11,206,833 cells independently verified, original saddle effects carried, computational topology witness byte-identical. Catalogue79 preserves all prior8,552 assets. Controller21708 held before450 pending final delivery/local commit/release. Nonlocal operands and original native preparation remain next; policyv4 unchanged.

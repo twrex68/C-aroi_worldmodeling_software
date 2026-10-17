@@ -2317,3 +2317,22 @@ Next assemble the expanded contexts and independently verify all source equation
 
 
 Contract130 committed as 2d691eaf047d9352930b30f3d9690f8cc9170b23; matching growth_preparation_support_v1 release published for Region121 step444. Earlier held paragraphs describe the audit boundary. Policyv4 and numerical controls unchanged.
+
+
+## SI-313: expanded physical source contexts and exact original saddle state
+
+The prior turn made numerical progress: contract130 and release444 were committed as2d691eaf047d9352930b30f3d9690f8cc9170b23 andc6840a8c3961e9cebaa730b13d1e78bc60dfc84a. Live controller21708 advanced through449/600; a cooperative hold acknowledged before450 without interruption. Serial work remains under policyv4:12GB,1800seconds,4core maximum, no concurrent numerical jobs.
+
+All52 expanded source contexts were assembled from the retained original complete buffers and296 surrounding tiles. Their11,206,833 cells retain the original1,374,641 initial source-mask cells. The post-saddle candidate controls remain separately bound, avoiding premature reuse of their changed masks as raw source ownership. Header-based conservative allocation estimate was6,537,042,932 bytes, below12GB. Raw payloads total131482735 bytes.
+
+The existing complete source assembler and independent verifier were adapted with reversible source substitutions only: fresh names, the current export-plan reference and exact new source count. Source arithmetic and the physical verifier were unchanged. Every assembled field was exhaustively reconstructed by global native indices; every original source-buffer value and ownership mask matched. Fresh rings additionally replayed physical water/island fields, bank/valley masks and targets, datum carry, relative source fields, inner-bank protection/routing and separate lake identities. All10140 regional checks passed, including disjoint initial source ownership. These are full regional array checks, not sampled visual agreement.
+
+The expanded sources were then registered without rewriting their arrays and passed through the existing original ordered saddle provider transfer. Every intersecting support was carried: region172/pass1,195/passes19,20,21,22 and217/pass19. All corresponding raw-source fields matched the verified original provider byte-for-byte before transfer. Other context cells retained original global casts and neutral saddle fields. Initial source masks stayed saved separately from candidate_growth_own.
+
+The independent saddle proof executes the original cast/domain AST and uses separate global-index gathers plus integer-disk morphology and omitted-source support clearance. Expanded raw payloads already contain their PRE-saddle domain; the verifier therefore routes that one field through its unchanged original before/after AST replay instead of incorrectly requiring it unchanged. This representation adjustment is documented with exact reverse-source proof; no numerical rule or topology gate was relaxed.
+
+All1976 source/saddle field checks and62 component checks passed. Expanded post-saddle arrays total128853369 bytes. The52 actual components still contain1,377,734 cells, cover every504,803 required active context identity once, and overlap no existing fitting target. The sparse component witness is byte-identical to the prior verified witness (9faf995c23a18345a1f01acdd6a5a8886bbcf3c4deebdf10ccf0824922e254a2); minimum omitted-source clearance is117 cells. Expanding preparation context has not enlarged computational ownership or the126 fitting targets.
+
+All four numerical jobs passed, taking426.733 seconds total with peak3245125632 bytes. No numerical failure or retry. Catalogue79 verifies8669 assets/31397988278 bytes, including all8,552 prior assets and Region121 states444–449. All original arrays, failures, checkpoints, controls and approved geography remain retained unchanged. Final delivery/local commit precedes release450.
+
+Still required: prove complete whole-stamp/group operands, global moments/noise, nearest donors and composed finite support; original native transient preparation with the verified actual candidate mask; working-grid/resource admission and additional context erosion; four existing terminal schedules and returns; complete ordered fitting, land-water joins, author review plates and hydrology. This milestone verifies expanded source/saddle inputs, not finished terrain. The full goal remains active.
