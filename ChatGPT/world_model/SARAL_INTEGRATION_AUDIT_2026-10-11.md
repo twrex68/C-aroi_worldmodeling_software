@@ -2732,3 +2732,7 @@ The immutable v5 `JOB_0440_RESULT.json` passed Region143 step525/600. All25 resu
 ## SI-354: Region143 step550 retained sequence
 
 The immutable v5 `JOB_0465_RESULT.json` passed Region143 step550/600. All25 results for steps526–550 are present, passing and parent-linked in exact order. Direct SHA-256 and byte-length checks match the step550 receipt, control, 22,029,626-byte checkpoint blob, commit and parent link, with zero mismatches. Its control reports `full_growth_step_verified=true` and `raw_growth_complete=false`. PID65868 remained live with no stop or completion record at inspection. Region143 has50 raw-growth steps remaining; Region4 and Region12 still follow before terminal returns, fitting and hydrology.
+
+## SI-355: Region143 step575 retained sequence
+
+The immutable v5 `JOB_0490_RESULT.json` passed Region143 step575/600. All25 results for steps551–575 are present, passing and parent-linked in exact order. Direct SHA-256 and byte-length checks match the step575 receipt, control, 22,030,924-byte checkpoint blob, commit and parent link, with zero mismatches. Its control reports `full_growth_step_verified=true` and `raw_growth_complete=false`. PID65868 remained live with no stop or completion record at inspection. Region143 has25 raw-growth steps remaining; the queued Region4 and Region12 jobs, terminal returns, whole fitting and hydrology still follow.
