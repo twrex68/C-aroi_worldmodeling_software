@@ -1,0 +1,10 @@
+"""Summarize verified real-context closure without claiming native preparation complete."""
+import json
+from prepare_carrand_region143_context_v3 import E,read,passed
+from carrand_durable_metadata_v1 import save
+jobs=['carrand_region110_upland_context_v1','carrand_region110_context_export_v1','carrand_growth_raw_contexts_v3','carrand_growth_raw_contexts_verified_v3','carrand_growth_expanded_saddles_v3','carrand_growth_expanded_saddles_verified_v3','carrand_growth_spatial_measurements_v3','carrand_growth_driver_requirements_v4','carrand_region110_real_context_verified_v1']
+rs={k:passed(k)[0] for k in jobs};cs={k:r['result']['control'] for k,r in rs.items()};ds={k:read(r['path']) for k,r in cs.items()}
+raw=ds[jobs[2]];rv=ds[jobs[3]];pv=ds[jobs[5]];sp=ds[jobs[6]];req=ds[jobs[7]];proof=ds[jobs[8]]
+assert sp['all_local_spatial_gates_passed'] and not req['context_extensions'] and rv['context_cells']==11266027
+s=dict(passed=True,controls=cs,regions=52,context_cells=rv['context_cells'],raw_payload_bytes=raw['payload_bytes'],source_checks=rv['regional_checks'],post_saddle_counts=pv['counts'],saddle_field_checks=pv['field_checks'],component_witness=pv['payload'],geometry_bytes=sp['geometry_bytes'],all_measured_local_spatial_gates_passed=True,remaining_extent_extensions=req['context_extensions'],missing_noise_count=len(req['missing_noise_providers']),missing_noise=req['missing_noise_providers'],region110_branch_checks=len(proof['checks']),region110_context_upland_cells=proof['context_upland_cells'],region110_owned_upland_cells=proof['owned_upland_cells'],provider_overlap_cells=proof['provider_overlap_cells'],witness=proof['witness'],total_numeric_seconds=sum(r['seconds'] for r in rs.values()),peak_memory_bytes=max(r['accounting']['reported_peak_job_memory_bytes'] for r in rs.values()),full_native_values_verified=False,global_operands_complete=False,full_driver_prepared=False,new_erosion_admitted=False)
+save(E+'carrand_region110_context_summary_v1.json',s);print(json.dumps({k:v for k,v in s.items() if k not in ('controls','missing_noise')}))

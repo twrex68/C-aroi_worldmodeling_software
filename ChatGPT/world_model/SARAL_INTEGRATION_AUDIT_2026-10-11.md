@@ -2381,3 +2381,16 @@ Next prove original branch equivalence for110, global class/stamp-density and wh
 
 
 Contract133 committed as 307618b95df8d683632f761aa12c6d6fbf52fde7; matching growth_extensions_v1 release published for Region121 step461. Earlier held paragraphs describe the audit boundary. Policyv4 and numerical controls unchanged.
+
+
+## SI-316: region110 real surrounding terrain closes local branch gate
+
+Region121 completed467 and held before468. Extended only region110 from [1414,1718,2802,3110] to [1414,1718,2746,3110], adding17,024 real source cells in3 tiles. The search chose the smallest added rectangle among verified neighboring contexts, not a global nearest claim. Native core and initial ownership remain unchanged. Witness [1662,2750] in region111 is type2/group10069, class12, z_start298.85089111328125. It is neither fixed, protected nor owned.
+
+All original region110 fields compare byte-for-byte; independent neighboring provider overlap39,273 cells also matches. Actual context contains139 upland cells, owned upland0. Original UM.any() branch is now true from real data, without a forced condition. All88 branch/source checks pass. This proves the branch predicate and preserved inputs, not yet full numerical native equivalence.
+
+All52 raw/saddle contexts reverified:11,266,027 cells, 2522 source checks, 1976 saddle-field checks. Raw bytes132094646; post-saddle bytes129454857; geometry bytes17654626. Component witness remains SHA9faf995c23a18345a1f01acdd6a5a8886bbcf3c4deebdf10ccf0824922e254a2. Initial ownership1,374,641 and candidate1,377,734 in52 components are unchanged; existing126 fitting targets remain unchanged. All measured local spatial gates pass; no further measured extent extensions or missing water/clock donors.
+
+Nine numerical jobs passed in192.526 seconds, peak3295113216 bytes. No numerical failure. Current limited saved-noise inventory leaves116 operands uncovered, including two newly needed region110 operands; this is not an exhaustive claim of missing stored data. Global class/density, whole-group statistics, independent geometry and exact noise remain to prove before original native preparation. Full native values, complete driver preparation and new erosion admission remain false.
+
+Catalogue82 verifies9098 assets/32696745797 bytes, including all8,924 prior assets and Region121 states461–467. All arrays, failures and decisions retained. Final delivery and local commit precede exact release468. Continue global operands/native preparation, context erosion, existing terminal schedules, whole fitting, joins, author plates and hydrology. Goal remains active.
