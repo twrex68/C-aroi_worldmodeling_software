@@ -621,3 +621,5 @@ Contract143 committed as 339b10ed19dac2b653198df527190b3fb66d85ee; matching nati
 ## Controller v3 terminal metadata repair
 
 Region121 step600 passed numerically. V3 stopped afterward on the predicted `KeyError('final_checkpoint')`. V4 initial gate is held before Region143 step58; catalogue92 and Contract144 record the state. No completed numerical step is replayed.
+
+V4 initial release was committed as b0d7e21a98141fa5afcd67e9ac01537e71319bc1 after catalogue92 passed. Region143 step58 passed in `carrand_continuation_chain_v4/JOB_0001_RESULT.json`. The controller remains serial; later receipts govern progress.

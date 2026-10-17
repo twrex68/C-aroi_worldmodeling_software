@@ -2568,3 +2568,5 @@ A versioned bounded streaming integrity audit (`audit_carrand_preservation_bound
 
 
 **Observed SI-327 closure:** The predicted `KeyError('final_checkpoint')` occurred after a passed Region121 step600 numerical receipt; the v3 controller exited without starting Region143. Versioned v4 plan and launcher passed their initial admission and remain behind `RUN_RELEASE.json`. The streaming integrity audit passed with 12031 assets and 11853 prior assets verified. No terminal native return, whole fit, join or hydrology result is claimed.
+
+Local milestone2416758e4ed6c998bf5182e0dc21acc90509b750 committed Contract144, catalogue92 and the retained v3 stop. Exact v4 initial release was then committed as b0d7e21a98141fa5afcd67e9ac01537e71319bc1. V4's first job, Region143 step58, passed in `carrand_continuation_chain_v4/JOB_0001_RESULT.json`. No Region121 step was replayed. Later receipts govern the running queue; the four terminal returns, whole fits, joins and hydrology remain pending.
