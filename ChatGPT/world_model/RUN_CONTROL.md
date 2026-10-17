@@ -517,3 +517,6 @@ Contract130 committed as 2d691eaf047d9352930b30f3d9690f8cc9170b23; matching grow
 ## 16 October: expanded raw contexts and original saddle state
 
 Contract131/SI-313:all52 expanded contexts/11,206,833 cells independently verified, original saddle effects carried, computational topology witness byte-identical. Catalogue79 preserves all prior8,552 assets. Controller21708 held before450 pending final delivery/local commit/release. Nonlocal operands and original native preparation remain next; policyv4 unchanged.
+
+
+Contract131 committed as 13a3d09f2171fbb3c1e0303ecc347ca3f5146acb; matching growth_raw_context_v1 release published for Region121 step450. Earlier held paragraphs describe the audit boundary. Policyv4 and numerical controls unchanged.
