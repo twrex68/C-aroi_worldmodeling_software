@@ -1,6 +1,8 @@
 # Continuation handoff: Carrand system pilot
 
-**Latest retained checkpoint (SI-349):** V5 passed Region143 step425/600. Steps401–425 are all passing and parent-linked; direct hashes and lengths match the step425 receipt, control, checkpoint, commit and parent link. The controller remained live with no stop/completion record. Continue the serial raw-growth queue before terminal returns and fitting.
+**Latest retained checkpoint (SI-350):** V5 passed Region143 step450/600; all25 step426–450 results are contiguous and passing, and direct hashes/lengths match its receipt, control, checkpoint, commit and parent link. The controller remained live without stop or completion. Continue its remaining150 Region143 steps and the queued Region4/12 jobs before terminal returns.
+
+**Earlier retained checkpoint (SI-349):** V5 passed Region143 step425/600. Steps401–425 are all passing and parent-linked; direct hashes and lengths match the step425 receipt, control, checkpoint, commit and parent link. The controller remained live with no stop/completion record. Continue the serial raw-growth queue before terminal returns and fitting.
 
 **Earlier retained checkpoint (SI-348):** V5 passed Region143 step400/600; all25 step376–400 results are contiguous and passing, and direct hashes/lengths match its receipt, control, checkpoint, commit and parent link. The controller remained live without stop or completion. This is an in-flight raw-growth checkpoint; Region4/12, terminal returns, whole fits and hydrology still follow.
 
