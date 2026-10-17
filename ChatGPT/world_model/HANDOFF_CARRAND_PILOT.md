@@ -8,6 +8,8 @@
 
 **SI-340 release follow-up:** The failed candidate and evidence were preserved at local commit `c0b802b4`. An exact guarded release resumed the unchanged queue; Region143 step211 passed in `JOB_0126_RESULT.json`, with controller65868 live and no stop record at the observation. The failed source-only inventory remains unqualified. Continue the terminal growth queue and use a separately proven fit-input method after the four returns; do not use the disabled inventory candidate.
 
+**Authority correction for later consumers (SI-341):** Contract v144 has stale early prose saying Falls break islands await review and v4 awaits its initial release. Its later typed island field and `carrand_break_islands_approval_v1.json` bind the author's approval of all ten designs; the v5 controller is already running. Treat the explicit approval as current and do not request island design approval again. A future versioned contract must correct those summaries before it is used as the final stand-alone status; no terrain or bound v144 source changed here.
+
 **Completed terminal native195 work:** The full600-step schedule, native restoration/ownership arrays and independent all52-context disjointness check are complete and bound by Contract143. Earlier prepared-work statements are superseded by the current runtime status.
 
 **Completed native195 follow-up after Contract142:** Native195 completed600 steps in24 immutable25-step checkpoints. Fresh recovery and exact full-grid50-step continuation comparison passed. The native admission issue below remains historical audit evidence; current delivery/release is governed by Contract143.
