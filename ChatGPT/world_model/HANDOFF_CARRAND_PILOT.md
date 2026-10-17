@@ -10,6 +10,8 @@
 
 **Authority correction for later consumers (SI-341):** Contract v144 has stale early prose saying Falls break islands await review and v4 awaits its initial release. Its later typed island field and `carrand_break_islands_approval_v1.json` bind the author's approval of all ten designs; the v5 controller is already running. Treat the explicit approval as current and do not request island design approval again. A future versioned contract must correct those summaries before it is used as the final stand-alone status; no terrain or bound v144 source changed here.
 
+**After v5 completion (SI-342):** A staged, unexecuted preparer `prepare_carrand_v5_terminal_preservation_v99.py` checks the exact completed1,082-job queue and exited controller, then prepares the bounded catalogue99 audit before terminal native returns. Run and verify that audit, preserve the local milestone, then run the already guarded terminal-return/owned-assembly/sparse-support runbook v4 serially. This preparation does not itself establish catalogue99 or permit fitting. At the observation the v5 controller had passed Region143 step252/600 and remained live.
+
 **Completed terminal native195 work:** The full600-step schedule, native restoration/ownership arrays and independent all52-context disjointness check are complete and bound by Contract143. Earlier prepared-work statements are superseded by the current runtime status.
 
 **Completed native195 follow-up after Contract142:** Native195 completed600 steps in24 immutable25-step checkpoints. Fresh recovery and exact full-grid50-step continuation comparison passed. The native admission issue below remains historical audit evidence; current delivery/release is governed by Contract143.
