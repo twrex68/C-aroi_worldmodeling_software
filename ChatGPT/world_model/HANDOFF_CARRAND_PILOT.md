@@ -6,6 +6,8 @@
 
 **Held source-analysis failure (SI-340):** Controller65868 is acknowledged idle before Region143 step211. The optional post-growth symbol inventory failed five source-only attempts, including Python AST access violations; no inventory or terrain array was published. Its candidate entry point is disabled and the failures are retained. Release the exact held step211 after local audit/commit, then let the unchanged serial queue continue. The previously verified post-growth packet remains the source authority; diagnose the AST runtime separately before fitting.
 
+**SI-340 release follow-up:** The failed candidate and evidence were preserved at local commit `c0b802b4`. An exact guarded release resumed the unchanged queue; Region143 step211 passed in `JOB_0126_RESULT.json`, with controller65868 live and no stop record at the observation. The failed source-only inventory remains unqualified. Continue the terminal growth queue and use a separately proven fit-input method after the four returns; do not use the disabled inventory candidate.
+
 **Completed terminal native195 work:** The full600-step schedule, native restoration/ownership arrays and independent all52-context disjointness check are complete and bound by Contract143. Earlier prepared-work statements are superseded by the current runtime status.
 
 **Completed native195 follow-up after Contract142:** Native195 completed600 steps in24 immutable25-step checkpoints. Fresh recovery and exact full-grid50-step continuation comparison passed. The native admission issue below remains historical audit evidence; current delivery/release is governed by Contract143.
