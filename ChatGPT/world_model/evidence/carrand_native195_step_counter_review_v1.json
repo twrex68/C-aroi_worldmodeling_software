@@ -1,0 +1,11 @@
+{
+  "schema": "carrand-source-review-v1",
+  "written_utc": "2026-10-17T02:37:02.4752005Z",
+  "source": "v3_new_world/modeling/scripts/cearoi_erosion_v6.py",
+  "sha256": "95dfa364bd96bc515627f611f47b3bb9ff8e58b03509bfeb7ee62a80b86d5ce1",
+  "inspected_lines": "166-235",
+  "finding": "The loop-local si is used for diagnostic step numbering and the optional stop callback; it is not used by the terrain update expressions in this loop.",
+  "qualification": "This source inspection supplements the existing exact 25+25 versus 50-step prefix comparison. It does not establish uninterrupted 600-step numerical equivalence or final terrain acceptance. The post-loop denudation branch must remain disabled as required by the checkpoint adapter.",
+  "numerical_work_launched": false,
+  "source_changed": false
+}

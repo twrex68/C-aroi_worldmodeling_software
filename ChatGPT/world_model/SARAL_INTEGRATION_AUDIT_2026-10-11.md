@@ -2533,3 +2533,14 @@ Catalogue90 retains11792 assets/36237042957bytes, including all11197 prior asset
 
 
 Contract142 committed as c70cb3a6376c04b19d58f073130978c8fd5ccc24; matching context_schedules_v1 release published for Region121 step506. Earlier held paragraphs describe the audit boundary. Policyv4 and numerical controls unchanged.
+
+
+## SI-325: complete native195 and all52 raw context returns
+
+Main controller21708 completed Region121 steps506–511 and acknowledged native195_growth_v1 before512. The legacy v5 growth gate rejected native inputs as unverified resampling before any numerical launch. Its orphan dependency record remains. A separate region195-only native_grid/native_trunk admission path retains the exact approval chain, scope, resource limits, completed-receipt binding and checkpoint requirements. Eleven positive/negative stdlib checks pass. No author limit or original launcher changed.
+
+Native195 used its original5,071,206-cell grid and exact metric fingerprints,1,047,515 owned cells, empty movable-floor support and original engine delegation. No interpolation or Gaussian return. The first25 steps completed in103.605s at1,195,159,552bytes reported peak; fresh-process actual next-call recovery passed. The resumed25+25 prefix and independent50-step run match exactly in float64 terrain, pits, crest history, native float32 delivery and every numerical ledger field except elapsed seconds. That comparison is explicitly a50-step prefix proof, not an uninterrupted600-step claim.
+
+The entire600-step schedule then completed with24 retained25-step checkpoints and every step's numerical ledger. Each continuation verifies exact recovered state, unchanged signature, fixed cells/banks, finite values and numerical balance. Terminal return preserves engine native float32 output, original fixed restoration and ownership-only assembly separately. Independent direct reconstruction passes every saved cell and verifies no overlap with the51 prior context returns: all52 own1,377,734 distinct native cells. These remain raw pre-fit surfaces.
+
+All29 numerical receipts pass, combined2568.087s, maximum reported job memory1195159552bytes. Catalogue91 verifies11853 assets/37439328161bytes, including all11792 prior assets and main steps506–511. Delivery/commit precede exact release512. Four principal terminal schedules/returns, complete native assembly, whole fitting, later terrain joins, author plates and hydrology remain. Goal active.

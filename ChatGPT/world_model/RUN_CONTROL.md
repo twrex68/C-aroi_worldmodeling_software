@@ -608,3 +608,8 @@ Contract142/SI-324:51 contexts complete and independently returned;330219 native
 
 
 Contract142 committed as c70cb3a6376c04b19d58f073130978c8fd5ccc24; matching context_schedules_v1 release published for Region121 step506. Earlier held paragraphs describe the audit boundary. Policyv4 and numerical controls unchanged.
+
+
+## Native195 complete; all52 raw context returns
+
+Contract143/SI-325. Native195600/600 and independent native return pass; all52 contexts own1377734 distinct native cells. Catalogue91 preserves all11792 prior assets. Main held before512 pending delivery/commit/release. Principal schedules, whole fitting and hydrology remain. Policyv4 unchanged.

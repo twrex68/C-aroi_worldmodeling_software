@@ -1,0 +1,93 @@
+{
+  "passed": true,
+  "checks": {
+    "native_same_full_grid": true,
+    "same_algorithm": true,
+    "expected_prefixes": true,
+    "independent_chunk_policies": true,
+    "inherited600_retained": true,
+    "exact_parent_link": true,
+    "parent_signature_preserved": true,
+    "no_resampling_or_filter": true,
+    "same_input_native_inputs": true,
+    "same_input_native_trunk_proof": true,
+    "same_input_engine": true,
+    "same_input_driver": true,
+    "exact_z64": true,
+    "exact_initial_pits": true,
+    "exact_hist": true,
+    "exact_done": true,
+    "exact_stopped": true,
+    "every_numerical_ledger_exact": true,
+    "every50_step_present": true,
+    "parent_history_retained": true,
+    "native_float32_delivery_exact": true
+  },
+  "inputs": {
+    "runtime_probe": {
+      "sha256": "e5c34e70f0065a2d90fa878015229dcb69916fdea74ba66a6089e23af1260204",
+      "bytes": 12641,
+      "path": "ChatGPT/world_model/evidence/carrand_runtime_probe_v4.json"
+    },
+    "engine": {
+      "sha256": "b608eac2d07aa6e517be66838637b3b965a3d5706ad3b09173ef4b4b63fcfb4d",
+      "bytes": 11075,
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v3/cearoi_erosion_v9_carrand.py"
+    },
+    "driver": {
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_mountain_lem_v48_saral.py",
+      "bytes": 347498,
+      "sha256": "bd05bb088c139e072cde8cb7930fddbcc8d9399c4229603750d0a5998c4232c8"
+    },
+    "native_inputs": {
+      "path": "ChatGPT/world_model/evidence/carrand_native195_inputs_verified_v1.work/CARRAND_NATIVE195_INPUTS_VERIFIED_v1.json",
+      "sha256": "487dd90a644437c3134d54c08ad136dc6e43e22ac5c9c4dd09c827812b5f39ba",
+      "bytes": 19197
+    },
+    "native_trunk_proof": {
+      "path": "ChatGPT/world_model/evidence/carrand_native195_trunk_verified_v1.work/CARRAND_NATIVE195_TRUNK_VERIFIED_v1.json",
+      "sha256": "96f2ac3228d39ebf69483289dddd2b828a4e9787132ceb44d2244f98bdee29e2",
+      "bytes": 45514
+    },
+    "boundary_hold": {
+      "path": "ChatGPT/world_model/evidence/carrand_continuation_chain_v3/HOLD_native195_growth_v1.json",
+      "bytes": 310,
+      "sha256": "a100f97df8acc00188011b7c21100ae85ca5f7a25daf7bd5f91f819070e0836b"
+    },
+    "boundary_ack": {
+      "path": "ChatGPT/world_model/evidence/carrand_continuation_chain_v3/ACK_native195_growth_v1.json",
+      "bytes": 771,
+      "sha256": "975290a707a81ecd70bda0d7fa34b627898a7e4172c5d4351a294713c22ba61a"
+    },
+    "provenance_dependencies": {
+      "path": "ChatGPT/world_model/profiles/carrand_native195_prefix_verified_v1_dependencies.json",
+      "bytes": 54249,
+      "sha256": "74b1ddcc1cc4a65f9fcdcd3f0b5d4dbfcf4989d6074089c18e4cbd527040b3a8"
+    },
+    "continued": {
+      "path": "ChatGPT/world_model/evidence/carrand_native195_segment_050_v1.work/CARRAND_NATIVE195_GROWTH_SEGMENT_v1.json",
+      "sha256": "3ce9d913406914dad5bf3b5e4c2cc492166321bf0c771d20dd1a0bc479e4f6f7",
+      "bytes": 7369
+    },
+    "reference": {
+      "path": "ChatGPT/world_model/evidence/carrand_native195_reference050_v2.work/CARRAND_NATIVE195_GROWTH_v1.json",
+      "sha256": "38c3693b6146f1dca85c5e339d5c3a2dc301e43dc3244881fcfd554bc0dd3210",
+      "bytes": 4926
+    },
+    "parent": {
+      "path": "ChatGPT/world_model/evidence/carrand_native195_prefix025_v2.work/CARRAND_NATIVE195_GROWTH_v1.json",
+      "sha256": "bec2bc2476853d608ef4e641c99e04d99e4a51db15b620d09d33a4fa272a4f63",
+      "bytes": 4913
+    }
+  },
+  "initial_region": 195,
+  "model_cells": 5071206,
+  "compared_steps": 50,
+  "inherited_total_steps": 600,
+  "maximum_float64_difference_m": 0.0,
+  "exact_native_prefix_equivalence": true,
+  "remaining_steps": 550,
+  "full_schedule_complete": false,
+  "terrain_complete": false,
+  "scope": "Actual entire native grid,25-step checkpoint followed by25 resumed steps versus one independent50-step engine call. Exact numerical state, histories and ledgers, excluding elapsed seconds. This proves the50-step continuation prefix, not the remaining550 steps or whole terrain."
+}

@@ -1,0 +1,113 @@
+{
+  "passed": true,
+  "checks": {
+    "expected_complete_chunk": true,
+    "float64_state": true,
+    "finite_state": true,
+    "held_cells_exact": true,
+    "complete_history": true,
+    "all_steps_present": true,
+    "sediment_ledgers_balanced": true,
+    "original_empty_floor_delegate": true,
+    "native_geometry_exact": true,
+    "no_native_floor_constraints": true,
+    "fixed_bank_registration": true,
+    "fixed_banks_not_owned": true,
+    "fixed_banks_not_drainage_outlets": true,
+    "fixed_bank_heights_exact": true,
+    "native_engine_delivery_exact": true
+  },
+  "inputs": {
+    "runtime_probe": {
+      "sha256": "e5c34e70f0065a2d90fa878015229dcb69916fdea74ba66a6089e23af1260204",
+      "bytes": 12641,
+      "path": "ChatGPT/world_model/evidence/carrand_runtime_probe_v4.json"
+    },
+    "engine": {
+      "sha256": "b608eac2d07aa6e517be66838637b3b965a3d5706ad3b09173ef4b4b63fcfb4d",
+      "bytes": 11075,
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v3/cearoi_erosion_v9_carrand.py"
+    },
+    "driver": {
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_mountain_lem_v48_saral.py",
+      "bytes": 347498,
+      "sha256": "bd05bb088c139e072cde8cb7930fddbcc8d9399c4229603750d0a5998c4232c8"
+    },
+    "native_inputs": {
+      "path": "ChatGPT/world_model/evidence/carrand_native195_inputs_verified_v1.work/CARRAND_NATIVE195_INPUTS_VERIFIED_v1.json",
+      "sha256": "487dd90a644437c3134d54c08ad136dc6e43e22ac5c9c4dd09c827812b5f39ba",
+      "bytes": 19197
+    },
+    "native_trunk_proof": {
+      "path": "ChatGPT/world_model/evidence/carrand_native195_trunk_verified_v1.work/CARRAND_NATIVE195_TRUNK_VERIFIED_v1.json",
+      "sha256": "96f2ac3228d39ebf69483289dddd2b828a4e9787132ceb44d2244f98bdee29e2",
+      "bytes": 45514
+    },
+    "boundary_hold": {
+      "path": "ChatGPT/world_model/evidence/carrand_continuation_chain_v3/HOLD_native195_growth_v1.json",
+      "bytes": 310,
+      "sha256": "a100f97df8acc00188011b7c21100ae85ca5f7a25daf7bd5f91f819070e0836b"
+    },
+    "boundary_ack": {
+      "path": "ChatGPT/world_model/evidence/carrand_continuation_chain_v3/ACK_native195_growth_v1.json",
+      "bytes": 771,
+      "sha256": "975290a707a81ecd70bda0d7fa34b627898a7e4172c5d4351a294713c22ba61a"
+    },
+    "provenance_dependencies": {
+      "path": "ChatGPT/world_model/profiles/carrand_native195_prefix025_v2_dependencies.json",
+      "bytes": 53812,
+      "sha256": "571f4e593f4e784899d6151c70a70887ea958c10259f7967d4398e7e6eba4235"
+    }
+  },
+  "preflight": {
+    "path": "ChatGPT/world_model/evidence/carrand_native195_prefix025_v2.work/CARRAND_NATIVE195_GROWTH_PREFLIGHT_v1.json",
+    "sha256": "5e2468edb18d8dcf2de9e9ef72eee82c18cef60c3707bc9d383c2dff58602fb5",
+    "bytes": 219
+  },
+  "initial_region": 195,
+  "model_cells": 5071206,
+  "model_shape": [
+    2569,
+    1974
+  ],
+  "native_bbox": [
+    2609,
+    5178,
+    2871,
+    4845
+  ],
+  "completed_steps": 25,
+  "inherited_total_steps": 600,
+  "chunk_steps": 25,
+  "remaining_steps": 575,
+  "checkpoint": {
+    "path": "ChatGPT/world_model/evidence/carrand_native195_prefix025_v2.work/native_region_195.journal/blobs/1937bb96a86e27ec5dedcd84944715380a68a4e7c668c17f495d0f89343e63f4.bin",
+    "sha256": "1937bb96a86e27ec5dedcd84944715380a68a4e7c668c17f495d0f89343e63f4",
+    "bytes": 19125671
+  },
+  "commit": {
+    "path": "ChatGPT/world_model/evidence/carrand_native195_prefix025_v2.work/native_region_195.journal/commit-000001.json",
+    "sha256": "2e6cc4ca95841a566baaea417320a83692a7fa10dc66f331d3232b6acb7026c4",
+    "bytes": 472
+  },
+  "algorithm_signature": "carrand-native195-growth-v1|487dd90a644437c3134d54c08ad136dc6e43e22ac5c9c4dd09c827812b5f39ba|96f2ac3228d39ebf69483289dddd2b828a4e9787132ceb44d2244f98bdee29e2|b608eac2d07aa6e517be66838637b3b965a3d5706ad3b09173ef4b4b63fcfb4d|bd05bb088c139e072cde8cb7930fddbcc8d9399c4229603750d0a5998c4232c8|1e844e6df7fe0741841127be2a633f5d24529b707eb1116ceebb90882c34c2ef|40459dd66bcf486b41bd662e46bd32e534c4ee016aa23c0939be6c5d6bef114b|b1ee370edab391b37071b4c1540f7cc9d60723f0840785e0923fe5f9665bff0f",
+  "journal_signature": "242f90850e94ecdcde31533bbc7fbffb189b4c676ec898813f9a2c2efcdc5b43",
+  "return_operator": {
+    "branch": "native",
+    "precision_order": [
+      "checkpoint float64",
+      "engine delivery float32"
+    ],
+    "resampling": false,
+    "filter": false
+  },
+  "native_floor_cells": 0,
+  "fixed_bank_cells": 0,
+  "active_floor_path": false,
+  "step_and_checkpoint_seconds": 99.96394019999934,
+  "full_growth_step_verified": true,
+  "raw_growth_complete": false,
+  "full_terrain_grown": false,
+  "hydrology_computed": false,
+  "scope": "Actual original native-grid bounded prefix; no axis resampling or Gaussian return. Empty floor delegates to original engine. Float64 checkpoint and all numerical ledgers retained. Recovery, continued schedule, native restoration, whole fitting and hydrology remain."
+}
