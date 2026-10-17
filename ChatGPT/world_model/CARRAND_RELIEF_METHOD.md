@@ -1,6 +1,6 @@
 # Individual lake relief and outlet support
 
-**Current Saral integration:** [Contract v142](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/profiles/carrand_system_contract_v142.json>) binds all51 completed rows-up contexts and independently verified native returns. Region121 completed505/600; chain v3 is held before506 pending committed delivery. Native195, principal schedules, whole fitting, joins and hydrology remain unfinished.
+**Current Saral integration:** [Contract v142](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/profiles/carrand_system_contract_v142.json>) binds all51 completed rows-up contexts and independently verified native returns. Region121 completed505/600; the committed milestone releases chain v3 at506. Later immutable job receipts govern progress. Native195, principal schedules, whole fitting, joins and hydrology remain unfinished.
 
 **Current elevation selection:** the author selected the middle family and directed “now proceed”. [Selection v1](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/profiles/carrand_middle_elevation_approval_v1.json>) binds Carrand ≈645 m, Wuran ≈605 m, Osul 550 m and Saral ≈1,045 m. These are individual design targets; joint surrounding-land fitting is in progress. Older unselected/null-level statements below describe their historical stage, not the current selection. Exact currents, physical pool boundaries, local receiving levels and terrain adoption remain separate.
 
