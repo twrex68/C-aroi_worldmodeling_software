@@ -2704,3 +2704,7 @@ The immutable v5 `JOB_0265_RESULT.json` passed Region143 step350/600. A read-onl
 ## SI-347: Region143 step375 retained sequence
 
 The immutable v5 `JOB_0290_RESULT.json` passed Region143 step375/600. An independent read found every result for steps351–375 present, passing, and linked to the expected preceding step. Direct SHA-256 and byte-length checks matched the step375 receipt, control, 22,013,697-byte checkpoint blob, commit and parent link; no mismatches were found. Its control reports `full_growth_step_verified=true` and `raw_growth_complete=false`. PID65868 remained live with no stop or completion record at inspection. This records the next in-flight 25-step span and preserves its checkpoint evidence; terminal returns, whole fits and hydrology remain pending.
+
+## SI-348: Region143 step400 retained sequence
+
+The immutable v5 `JOB_0315_RESULT.json` passed Region143 step400/600. All25 results for steps376–400 are present, passing and linked to the expected preceding steps. Direct SHA-256 and byte-length checks matched the step400 receipt, control, 22,016,706-byte checkpoint blob, commit and parent link, with zero mismatches. The control reports `full_growth_step_verified=true` and `raw_growth_complete=false`; PID65868 remained live with no stop or completion record at inspection. This is two thirds of Region143's600-step raw evolution, not two thirds of the Carrand terrain work. The remaining Region143, northern Region4 and Region12 growth, terminal returns, fitting, hydrology and visual review are still required.
