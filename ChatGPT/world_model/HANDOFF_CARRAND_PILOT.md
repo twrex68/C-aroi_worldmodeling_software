@@ -1,5 +1,7 @@
 # Continuation handoff: Carrand system pilot
 
+**Northern step40 (SI-364):** Steps39–40/300 passed all15 checks under scoped limits; direct hashes and lengths of receipts, controls, checkpoints, commits and parent links matched, including prior-step links. Step41 began with exact controller PID65868 live and no stop record. Job522's disk observation left630.69GiB above the remaining-output reserve; this is not a backup. Region12, terminal returns, whole fits and hydrology remain pending.
+
 **Northern retained-state check (SI-363):** Steps35–38/300 pass all15 controls; direct hash/length checks of each receipt, control, checkpoint, commit and parent link, plus links to preceding controls, found zero mismatches. Step39 began with the exact controller still live and no stop record. This remains regional raw growth; later fitting and hydrology are unproved.
 
 **Staged preservation command (SI-362):** After all1,082 v5 jobs complete and the exact controller exits, `run_carrand_terminal_preservation_v99.ps1` prepares and runs the bounded catalogue99 audit, verifies its work control, then retains a matching root copy. It is source-checked but unexecuted; no catalogue99 exists yet. The native-return runbook requires its passing receipt and root/control identity. Northern step37 passed and step38 began while the controller remained live without a stop record.
