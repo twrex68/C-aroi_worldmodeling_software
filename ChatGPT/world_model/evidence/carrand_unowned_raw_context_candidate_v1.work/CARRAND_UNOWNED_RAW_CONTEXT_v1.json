@@ -1,0 +1,385 @@
+{
+  "passed": true,
+  "checks": {
+    "all_required_coordinates_once": true,
+    "exact_partition": true,
+    "prepared_outside_domain": true,
+    "all_source_only_held": true,
+    "exact_52_native_return_owner_sets": true,
+    "finite_float32_values": true
+  },
+  "inputs": {
+    "runtime_probe": {
+      "sha256": "e5c34e70f0065a2d90fa878015229dcb69916fdea74ba66a6089e23af1260204",
+      "bytes": 12641,
+      "path": "ChatGPT/world_model/evidence/carrand_runtime_probe_v4.json"
+    },
+    "boundary_hold": {
+      "sha256": "39bc110289985bcd2ecbb1c0a25e052640d5e2f27efbcaff186eb67a311b54c3",
+      "bytes": 255,
+      "path": "ChatGPT/world_model/evidence/carrand_continuation_chain_v5/HOLD_unowned_raw_context_v1.json"
+    },
+    "boundary_ack": {
+      "sha256": "9c5756e7cb4b77a53d8355d10cdc983150ebc50f77ffc1d296c919fc31e87b85",
+      "bytes": 774,
+      "path": "ChatGPT/world_model/evidence/carrand_continuation_chain_v5/ACK_unowned_raw_context_v1.json"
+    },
+    "unowned_heights": {
+      "path": "ChatGPT/world_model/evidence/carrand_unowned_height_context_v1.work/CARRAND_UNOWNED_HEIGHT_CONTEXT_v1.json",
+      "sha256": "a11765aa77ec39d1e3e7eb8cf17e505f95b19be06a06e8ade3c43a480220aadc",
+      "bytes": 76900
+    },
+    "unowned_heights_verified": {
+      "path": "ChatGPT/world_model/evidence/carrand_unowned_height_context_v1_verified.work/CARRAND_UNOWNED_HEIGHT_CONTEXT_VERIFIED_v1.json",
+      "sha256": "0dcd91908cd26d783350e68e06bd8be69ab9a0f6850116aadc4e61bb73b72e3a",
+      "bytes": 5793
+    },
+    "unowned_domain": {
+      "path": "ChatGPT/world_model/evidence/carrand_unowned_domain_v1.work/CARRAND_UNOWNED_DOMAIN_v1.json",
+      "sha256": "d988bd3505ecca59a8ebc4ba9abcb469fbf10c46c33d48ff8f210ccb9090c1c9",
+      "bytes": 50479
+    },
+    "unowned_domain_verified": {
+      "path": "ChatGPT/world_model/evidence/carrand_unowned_domain_v1_verified.work/CARRAND_UNOWNED_DOMAIN_VERIFIED_v1.json",
+      "sha256": "b74e94af588b9685601d4063b0d00e0eb378c946ac2276475067c5bbedfac6ba",
+      "bytes": 6390
+    },
+    "source_columns": {
+      "path": "ChatGPT/world_model/evidence/carrand_uncovered_source_columns_v1.work/CARRAND_UNCOVERED_SOURCE_COLUMNS_v1.json",
+      "sha256": "e6be381e86397f6c48fc61424c8b5fa7c4546d24090c07fe808615545c222e89",
+      "bytes": 88109
+    },
+    "source_columns_verified": {
+      "path": "ChatGPT/world_model/evidence/carrand_uncovered_source_columns_v1_verified.work/CARRAND_UNCOVERED_SOURCE_COLUMNS_VERIFIED_v1.json",
+      "sha256": "4204b6e048ebaeabe10bb13f82dbe7cef716b1681faba5e7a7205a7413fcdf8a",
+      "bytes": 9416
+    },
+    "context_returns": {
+      "path": "ChatGPT/world_model/evidence/carrand_context_native_returns_v1.work/CARRAND_CONTEXT_NATIVE_RETURNS_v1.json",
+      "sha256": "e38faf00fcfff7644f28f2b989ad7afefdbcfd8462a3dae7ee36cf7472c60277",
+      "bytes": 34108
+    },
+    "context_returns_verified": {
+      "path": "ChatGPT/world_model/evidence/carrand_context_native_returns_verified_v1.work/CARRAND_CONTEXT_NATIVE_RETURNS_VERIFIED_v1.json",
+      "sha256": "2da4cdf43247eefea71e4b1a57d605a5c7429b0dd69d0cfe29b43600ecef70d1",
+      "bytes": 41708
+    },
+    "native195": {
+      "path": "ChatGPT/world_model/evidence/carrand_native195_return_v1.work/CARRAND_NATIVE195_RAW_RETURN_v1.json",
+      "sha256": "b12cc7b720d79016c80b82ff4041037d4da6b183a2be20df8024e1a766806bd6",
+      "bytes": 20581
+    },
+    "native195_verified": {
+      "path": "ChatGPT/world_model/evidence/carrand_native195_return_verified_v1.work/CARRAND_NATIVE195_RETURN_VERIFIED_v1.json",
+      "sha256": "9b2ac568b1660b517d459fbed6a0399a5c69014bce7e5c68c64a71f79b77e41b",
+      "bytes": 5162
+    },
+    "postfit_context": {
+      "path": "ChatGPT/world_model/evidence/carrand_postfit_context_v6.work/CARRAND_POSTFIT_CONTEXT_v1.json",
+      "sha256": "7e435bee8aab2b3f3b521a6c7dc234b0c1856f49507a8328b0d8e25d55e09a13",
+      "bytes": 949635
+    },
+    "postfit_context_verified": {
+      "path": "ChatGPT/world_model/evidence/carrand_postfit_context_verified_v6.work/CARRAND_POSTFIT_CONTEXT_VERIFIED_v1.json",
+      "sha256": "0015c874d1c06f2b47579e0dfb5b5364180bbefe4e8906b9b3f1844161d77a18",
+      "bytes": 11156
+    },
+    "provenance_dependencies": {
+      "path": "ChatGPT/world_model/profiles/carrand_raw_context_overlap_v1_dependencies.json",
+      "bytes": 45440,
+      "sha256": "33b6705f50dfc15b618ea8666ecb1f763e8dc3dee40dff56a66f382d405022d4"
+    },
+    "source_post_saddle": {
+      "sha256": "1fac76e03dc17b2b2aef07d95dd30a155ab1497d569e984c67f886942c047316",
+      "bytes": 17373,
+      "path": "ChatGPT/world_model/evidence/carrand_uncovered_postsaddle_v1.work/CARRAND_UNCOVERED_POSTSADDLE_v1.json"
+    },
+    "overlap": {
+      "sha256": "ebed64dfecdadcee79d69d4b5246a49e7818c41da62dd53f9777d3668eb2082d",
+      "bytes": 6208,
+      "path": "ChatGPT/world_model/evidence/carrand_raw_context_overlap_v1.work/CARRAND_RAW_CONTEXT_OVERLAP_v1.json"
+    },
+    "held_raw_verified": {
+      "sha256": "8d3ef8cd28dc7d213687cf6ff8b6c271464e36bbcdb91eedc75be1346797b957",
+      "bytes": 4615,
+      "path": "ChatGPT/world_model/evidence/carrand_texture_held_raw_verified_v1.work/CARRAND_TEXTURE_HELD_RAW_VERIFIED_v1.json"
+    }
+  },
+  "source_counts": {
+    "prepared_held": 4271834,
+    "retained_raw": 504803,
+    "source_only_held": 504065
+  },
+  "return_rows": [
+    {
+      "region": 78,
+      "owned_cells": 147,
+      "required_unowned_cells": 147
+    },
+    {
+      "region": 81,
+      "owned_cells": 4548,
+      "required_unowned_cells": 4548
+    },
+    {
+      "region": 82,
+      "owned_cells": 346,
+      "required_unowned_cells": 346
+    },
+    {
+      "region": 84,
+      "owned_cells": 162,
+      "required_unowned_cells": 162
+    },
+    {
+      "region": 85,
+      "owned_cells": 282,
+      "required_unowned_cells": 282
+    },
+    {
+      "region": 90,
+      "owned_cells": 448,
+      "required_unowned_cells": 147
+    },
+    {
+      "region": 92,
+      "owned_cells": 471,
+      "required_unowned_cells": 103
+    },
+    {
+      "region": 96,
+      "owned_cells": 363,
+      "required_unowned_cells": 304
+    },
+    {
+      "region": 100,
+      "owned_cells": 831,
+      "required_unowned_cells": 831
+    },
+    {
+      "region": 102,
+      "owned_cells": 215,
+      "required_unowned_cells": 215
+    },
+    {
+      "region": 109,
+      "owned_cells": 156,
+      "required_unowned_cells": 129
+    },
+    {
+      "region": 110,
+      "owned_cells": 3128,
+      "required_unowned_cells": 3128
+    },
+    {
+      "region": 111,
+      "owned_cells": 103,
+      "required_unowned_cells": 103
+    },
+    {
+      "region": 117,
+      "owned_cells": 55405,
+      "required_unowned_cells": 55405
+    },
+    {
+      "region": 119,
+      "owned_cells": 155,
+      "required_unowned_cells": 60
+    },
+    {
+      "region": 125,
+      "owned_cells": 4038,
+      "required_unowned_cells": 4038
+    },
+    {
+      "region": 129,
+      "owned_cells": 103,
+      "required_unowned_cells": 103
+    },
+    {
+      "region": 133,
+      "owned_cells": 363,
+      "required_unowned_cells": 119
+    },
+    {
+      "region": 137,
+      "owned_cells": 282,
+      "required_unowned_cells": 282
+    },
+    {
+      "region": 142,
+      "owned_cells": 162,
+      "required_unowned_cells": 162
+    },
+    {
+      "region": 145,
+      "owned_cells": 363,
+      "required_unowned_cells": 363
+    },
+    {
+      "region": 146,
+      "owned_cells": 233,
+      "required_unowned_cells": 179
+    },
+    {
+      "region": 151,
+      "owned_cells": 95,
+      "required_unowned_cells": 95
+    },
+    {
+      "region": 154,
+      "owned_cells": 162,
+      "required_unowned_cells": 15
+    },
+    {
+      "region": 160,
+      "owned_cells": 1926,
+      "required_unowned_cells": 1926
+    },
+    {
+      "region": 162,
+      "owned_cells": 2447,
+      "required_unowned_cells": 2447
+    },
+    {
+      "region": 164,
+      "owned_cells": 2448,
+      "required_unowned_cells": 2448
+    },
+    {
+      "region": 165,
+      "owned_cells": 66636,
+      "required_unowned_cells": 54916
+    },
+    {
+      "region": 167,
+      "owned_cells": 410,
+      "required_unowned_cells": 410
+    },
+    {
+      "region": 168,
+      "owned_cells": 822,
+      "required_unowned_cells": 238
+    },
+    {
+      "region": 169,
+      "owned_cells": 1507,
+      "required_unowned_cells": 875
+    },
+    {
+      "region": 172,
+      "owned_cells": 180,
+      "required_unowned_cells": 168
+    },
+    {
+      "region": 178,
+      "owned_cells": 786,
+      "required_unowned_cells": 786
+    },
+    {
+      "region": 207,
+      "owned_cells": 3428,
+      "required_unowned_cells": 3428
+    },
+    {
+      "region": 213,
+      "owned_cells": 7950,
+      "required_unowned_cells": 7950
+    },
+    {
+      "region": 217,
+      "owned_cells": 30346,
+      "required_unowned_cells": 30346
+    },
+    {
+      "region": 219,
+      "owned_cells": 8968,
+      "required_unowned_cells": 8968
+    },
+    {
+      "region": 221,
+      "owned_cells": 746,
+      "required_unowned_cells": 746
+    },
+    {
+      "region": 222,
+      "owned_cells": 2093,
+      "required_unowned_cells": 2093
+    },
+    {
+      "region": 223,
+      "owned_cells": 912,
+      "required_unowned_cells": 912
+    },
+    {
+      "region": 225,
+      "owned_cells": 113250,
+      "required_unowned_cells": 113250
+    },
+    {
+      "region": 227,
+      "owned_cells": 261,
+      "required_unowned_cells": 227
+    },
+    {
+      "region": 228,
+      "owned_cells": 665,
+      "required_unowned_cells": 665
+    },
+    {
+      "region": 231,
+      "owned_cells": 359,
+      "required_unowned_cells": 359
+    },
+    {
+      "region": 232,
+      "owned_cells": 202,
+      "required_unowned_cells": 202
+    },
+    {
+      "region": 233,
+      "owned_cells": 172,
+      "required_unowned_cells": 172
+    },
+    {
+      "region": 234,
+      "owned_cells": 5879,
+      "required_unowned_cells": 5879
+    },
+    {
+      "region": 236,
+      "owned_cells": 359,
+      "required_unowned_cells": 359
+    },
+    {
+      "region": 237,
+      "owned_cells": 4083,
+      "required_unowned_cells": 4083
+    },
+    {
+      "region": 239,
+      "owned_cells": 27,
+      "required_unowned_cells": 27
+    },
+    {
+      "region": 241,
+      "owned_cells": 796,
+      "required_unowned_cells": 33
+    },
+    {
+      "region": 195,
+      "owned_cells": 1047515,
+      "required_unowned_cells": 189624
+    }
+  ],
+  "payload": {
+    "path": "ChatGPT/world_model/evidence/carrand_unowned_raw_context_candidate_v1.work/CARRAND_UNOWNED_RAW_CONTEXT_v1.npz",
+    "sha256": "f4e12482d86579c8a4253e52b8a3f27b668217356bcb21b56a09ea7976d9f384",
+    "bytes": 15550704
+  },
+  "independently_verified": false,
+  "unowned_raw_complete": true,
+  "full_raw_surface_complete": false,
+  "whole_fits_complete": false,
+  "scope": "Unowned raw pre-fit context only. No owned terrain assembly, whole fit or downstream hydrology."
+}
