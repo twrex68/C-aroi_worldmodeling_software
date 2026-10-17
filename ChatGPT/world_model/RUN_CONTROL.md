@@ -573,3 +573,6 @@ Contract137 committed as af9db221be92246a8c18fd31738ee638f3fe4d84; matching grow
 ## Working-grid branch and shore-return diagnosis
 
 Contract138/SI-320. Held before490 pending preservation/delivery/commit. All52 geometries pass; region165 zero-step shore-return failure remains unadmitted. Increment-transfer probe is experimental. Catalogue86 includes all9811 prior assets. Policyv4 unchanged.
+
+
+Contract138 committed as 4ca736a4cfa82c8a5370d57fd3437e02e319d0a6; matching growth_working_v1 release published for Region121 step490. Earlier held paragraphs describe the audit boundary. Policyv4 and numerical controls unchanged.
