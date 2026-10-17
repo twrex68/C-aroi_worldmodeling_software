@@ -581,3 +581,6 @@ Contract138 committed as 4ca736a4cfa82c8a5370d57fd3437e02e319d0a6; matching grow
 ## Localized shore return and working inputs
 
 Contract139/SI-321. All51 rows-up inputs verified; seven-site return repair separately verified. Native195 and erosion/checkpoint/terminal integration remain. Catalogue87 retains all9822 prior assets. Held before493 pending delivery/commit/release. Policyv4 unchanged.
+
+
+Contract139 committed as 1162081a26aefc5541f28775aacb2a7dbce04e0b; matching growth_return_comparison_v1 release published for Region121 step493. Earlier held paragraphs describe the audit boundary. Policyv4 and numerical controls unchanged.

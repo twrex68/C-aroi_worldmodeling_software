@@ -2484,3 +2484,6 @@ The separately implemented carrand_local_native_return_v1 delegates ordinary out
 Nine numerical jobs all pass, total102.948seconds. No numerical retry or source mutation. Catalogue87 verifies10236 assets/34734376671bytes including all9822 prior assets and Region121 states490–492. Earlier failed evidence and broader candidate remain retained. Delivery and local commit precede release493.
 
 Next: native195 inputs; bind localized algorithm signatures and repair controls into actual erosion, restart/checkpoint and terminal-return consumers; prove the end-to-end path before admission. Then additional computation schedules, remaining original terminal schedules, ordered whole fitting, receiving-water and land joins, integrated author plates, catchments and hydrology. These52 contexts do not become new fitting targets. Goal active; no author question.
+
+
+Contract139 committed as 1162081a26aefc5541f28775aacb2a7dbce04e0b; matching growth_return_comparison_v1 release published for Region121 step493. Earlier held paragraphs describe the audit boundary. Policyv4 and numerical controls unchanged.
