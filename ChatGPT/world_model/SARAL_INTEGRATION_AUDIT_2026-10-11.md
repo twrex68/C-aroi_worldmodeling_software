@@ -2394,3 +2394,6 @@ All52 raw/saddle contexts reverified:11,266,027 cells, 2522 source checks, 1976 
 Nine numerical jobs passed in192.526 seconds, peak3295113216 bytes. No numerical failure. Current limited saved-noise inventory leaves116 operands uncovered, including two newly needed region110 operands; this is not an exhaustive claim of missing stored data. Global class/density, whole-group statistics, independent geometry and exact noise remain to prove before original native preparation. Full native values, complete driver preparation and new erosion admission remain false.
 
 Catalogue82 verifies9098 assets/32696745797 bytes, including all8,924 prior assets and Region121 states461–467. All arrays, failures and decisions retained. Final delivery and local commit precede exact release468. Continue global operands/native preparation, context erosion, existing terminal schedules, whole fitting, joins, author plates and hydrology. Goal remains active.
+
+
+Contract134 committed as ba52f25218de8e1753766ee7b43694d0a2aeb444; matching region110_context_v1 release published for Region121 step468. Earlier held paragraphs describe the audit boundary. Policyv4 and numerical controls unchanged.
