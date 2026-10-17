@@ -2736,3 +2736,9 @@ The immutable v5 `JOB_0465_RESULT.json` passed Region143 step550/600. All25 resu
 ## SI-355: Region143 step575 retained sequence
 
 The immutable v5 `JOB_0490_RESULT.json` passed Region143 step575/600. All25 results for steps551–575 are present, passing and parent-linked in exact order. Direct SHA-256 and byte-length checks match the step575 receipt, control, 22,030,924-byte checkpoint blob, commit and parent link, with zero mismatches. Its control reports `full_growth_step_verified=true` and `raw_growth_complete=false`. PID65868 remained live with no stop or completion record at inspection. Region143 has25 raw-growth steps remaining; the queued Region4 and Region12 jobs, terminal returns, whole fitting and hydrology still follow.
+
+## SI-356: Region143 raw evolution completed and northern queue entered
+
+The immutable v5 `JOB_0515_RESULT.json` passed Region143 step600/600. All25 step576–600 results are present, passing and parent-linked in order. Direct SHA-256 and byte-length checks matched the terminal regional receipt, control, 22,033,580-byte checkpoint blob, commit and parent link, with zero mismatches. The bounded receipt and result passed, its active-process count is zero, and all15 control checks are true. The control reports `raw_growth_complete=true`, `remaining_steps=0`, `full_terrain_grown=false` and `hydrology_computed=false`. Its ledger records step600 with zero balance error; its 12,785 new-interior-pit diagnostic remains a later integrity/hydrology review input, not a terrain acceptance claim.
+
+The exact v5 controller PID65868 remained live with neither `STOPPED.json` nor `COMPLETE.json`, and `JOB_0516_START.json` began the next serial job: northern Region4 step32/300 from its retained step31 parent. The four terminal native returns are still gated on the entire1,082-job queue, including northern and Region12 growth, completing cleanly and the controller exiting.
