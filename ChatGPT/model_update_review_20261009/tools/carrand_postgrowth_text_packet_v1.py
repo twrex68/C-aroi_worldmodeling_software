@@ -10,6 +10,7 @@ import hashlib
 FIRST = 2869
 LAST = 4103
 NONLOCAL_LINE = 3626
+EXPECTED_SOURCE_SHA256 = '1b227fd700c89356e02fc5d95a6ca95660a26e07dc6455bd37ca264f949b907f'
 STAGES = (
     ('raw_snapshot', 2869, 2870),
     ('range_envelopes', 2872, 2942),
@@ -24,6 +25,12 @@ STAGES = (
     ('pass_ramps', 4047, 4076),
     ('guarded_texture', 4077, 4102),
     ('restore_authored_water_and_banks', 4103, 4103),
+)
+EXPECTED_HELPERS = (
+    '_fill_from_edge', '_grid_graph', '_parse_ftp', '_slope_max',
+    '_smooth01', 'hh_local_s', 'lone_cap', 'lone_checks', 'lone_ring',
+    'pass_ramp_floor', 'pass_route_proof', 'sc_keep_fit', 'sc_lowpass',
+    'sc_split_apply', 'sc_tex_fit', 'texture_preserving_fit',
 )
 
 
@@ -41,8 +48,9 @@ def packet(source, source_plan):
     assert source_plan['schema'] == 'carrand-whole-fit-source-plan-v3'
     assert source_plan['passed'] and source_plan['metadata_only']
     binding = source_plan['source_packet']
+    assert binding['original_source_text_sha256'] == EXPECTED_SOURCE_SHA256
     source = source.replace('\r\n', '\n').replace('\r', '\n')
-    assert digest(source) == binding['original_source_text_sha256']
+    assert digest(source) == EXPECTED_SOURCE_SHA256
     lines = source.splitlines()
     assert len(lines) >= LAST
     stages = binding['stages']
@@ -56,8 +64,7 @@ def packet(source, source_plan):
     assert lines[NONLOCAL_LINE - 1].startswith('        ')
 
     helper_rows = binding['transitive_driver_helpers']
-    assert len(helper_rows) == 16
-    assert len({row['name'] for row in helper_rows}) == len(helper_rows)
+    assert tuple(row['name'] for row in helper_rows) == EXPECTED_HELPERS
     helpers = []
     for row in sorted(helper_rows, key=lambda item: item['start_line']):
         lo, hi = row['start_line'], row['end_line']
