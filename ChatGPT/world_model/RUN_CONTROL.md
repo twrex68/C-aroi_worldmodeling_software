@@ -525,3 +525,6 @@ Contract131 committed as 13a3d09f2171fbb3c1e0303ecc347ca3f5146acb; matching grow
 ## 17 October UTC: spatial requirements and measured extensions
 
 Contract132/SI-314:52 geometry surveys retained; six exact context extensions/24 tiles/42,170 cells exported. Four hill closure gaps, region110 empty-local-upland branch and114 noise gaps explicitly pending. Legacy SHA-only metadata reference repaired in fresh v2 after retained v1 failure. Catalogue80 passes. Controller21708 held before456 pending delivery/commit/release; policyv4 unchanged.
+
+
+Contract132 committed as 5f9457e4603aec9055cbc1a02661de91285d2f6d; matching growth_spatial_v1 release published for Region121 step456. Earlier held paragraphs describe the audit boundary. Policyv4 and numerical controls unchanged.
