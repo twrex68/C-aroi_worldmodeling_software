@@ -1,5 +1,7 @@
 # Continuation handoff: Carrand system pilot
 
+**Northern retained-state check (SI-363):** Steps35–38/300 pass all15 controls; direct hash/length checks of each receipt, control, checkpoint, commit and parent link, plus links to preceding controls, found zero mismatches. Step39 began with the exact controller still live and no stop record. This remains regional raw growth; later fitting and hydrology are unproved.
+
 **Staged preservation command (SI-362):** After all1,082 v5 jobs complete and the exact controller exits, `run_carrand_terminal_preservation_v99.ps1` prepares and runs the bounded catalogue99 audit, verifies its work control, then retains a matching root copy. It is source-checked but unexecuted; no catalogue99 exists yet. The native-return runbook requires its passing receipt and root/control identity. Northern step37 passed and step38 began while the controller remained live without a stop record.
 
 **Terminal ordering fix (SI-361):** The staged, unexecuted terminal native-return runbook now requires the completed v5 queue **and** passing catalogue99/root-copy identity before any return can start. Its PowerShell source parses cleanly. Northern step36/300 passed under the scoped limits; step37 began with the exact controller still live and no stop record. Catalogue99 and all terminal returns remain pending.
