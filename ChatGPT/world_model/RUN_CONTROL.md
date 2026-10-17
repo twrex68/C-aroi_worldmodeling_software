@@ -560,3 +560,8 @@ Contract136/SI-318: independent donor geometry, required island-group maxima and
 
 
 Contract136 committed as 26ed6e779d01ff0e8a0d78b44656f41f387ea96e; matching growth_geometry_v1 release published for Region121 step479. Earlier held paragraphs describe the audit boundary. Policyv4 and numerical controls unchanged.
+
+
+## 17 October UTC: additional native preparation verified
+
+Contract137/SI-319: all52 native preparations pass, both ownership masks retained. Working grids/context erosion and full terrain completion pending. Catalogue85 retains all9693 prior assets. Held before486 pending delivery/commit/release. Policyv4 unchanged.

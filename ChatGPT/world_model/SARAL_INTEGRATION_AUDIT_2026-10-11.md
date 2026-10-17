@@ -2433,3 +2433,18 @@ Next integrate the verified inputs into original native preparation with actual 
 
 
 Contract136 committed as 26ed6e779d01ff0e8a0d78b44656f41f387ea96e; matching growth_geometry_v1 release published for Region121 step479. Earlier held paragraphs describe the audit boundary. Policyv4 and numerical controls unchanged.
+
+
+## SI-319: original native preparation complete for52 additional contexts
+
+Prior turn progressed: Contract136 commit26ed6e779d01ff0e8a0d78b44656f41f387ea96e and releasee8d22818077400088afda57876305618a3d5c010. Live controller21708 completed485, then cooperatively held before486. No active job interrupted.
+
+Verified the eight actual source regions against the inherited bindings in exact file order: LP-1, LP-3, LP-4, LP-5, LP-6, LP-2, LP-7, LP-8; group IDs40001–40008 and kinds match. None has province-specific kinds. Thus native-v5's original table fallback is correct here; the suspected setup dependency is closed without altering region arithmetic or inventing a table. The completed source, saddle, geometry, whole-group, global stamp-density and all572 noise operands were bound in52 regional input records.
+
+Fresh native-v6 retains original D47 numerical statements unchanged. Its context reader uses actual candidate_growth_own for computation while retaining the on-disk initial saved_own and an explicit initial_saved_own view. The secondary output saves both owned and initial_owned. Multi-provider source fields are bound to the earlier independent raw/saddle reconstruction and every retained field is rechecked against that immutable proven payload; this is reuse of the completed independent reconstruction, not a claim of rerunning it anew.
+
+Both native halves completed for all52 regions, including region195's5,071,206-cell core. Total native core cells6157425; actual computation ownership1377734, initial ownership1374641. Primary output bytes44997671, secondary52161663. Each secondary run replayed all six primary arrays exactly. Fresh-process verification passed5508 regional checks covering payload hashes/dtypes/registration, physical beds/islands/inner banks, protected/outlet fields, floors, saddle masks, source reference, original noise predicates, retained bank/valley targets, both ownership masks and inherited per-region schedules. The original adapted arithmetic/source hashes remain retained with each region.
+
+All four bounded jobs passed in101.069 seconds, peak1954476032 bytes. No numerical failure or retry. Catalogue85 verifies9811 assets/34426612578 bytes including all9,693 prior assets and Region121 states479–485. Earlier arrays and author decisions remain preserved. Delivery/local commit precedes exact release486.
+
+This completes native preparation for the52 extra computation contexts, not their erosion or the terrain system. Next build and independently verify original fine working grids/resampling, then resource admission and original erosion schedules. Existing126 fitting targets remain unchanged; no context is silently promoted to a new height-fitting target. Remaining terminal schedules, ordered whole fitting, receiving-water seals, joins, author plates and hydrology remain required. Goal active.
