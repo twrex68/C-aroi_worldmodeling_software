@@ -1,0 +1,162 @@
+{
+  "passed": true,
+  "checks": {
+    "intentional_boundary_stop": true,
+    "one_full_group_step": true,
+    "exact_float64_checkpoint": true,
+    "finite_state": true,
+    "held_model_cells_bit_exact": true,
+    "floor_enforced_inside_engine": true,
+    "history_complete": true,
+    "checkpoint_within_blob_limit": true,
+    "fixed_bank_registration": true,
+    "fixed_banks_not_owned": true,
+    "fixed_banks_not_drainage_outlets": true,
+    "fixed_bank_heights_exact": true,
+    "sediment_ledger_balanced": true,
+    "diffusion_conservation_within_roundoff": true,
+    "original_no_floor_delegate_used_when_applicable": true,
+    "every_native_shore_floor_survives_real_step": true
+  },
+  "inputs": {
+    "runtime_probe": {
+      "sha256": "e5c34e70f0065a2d90fa878015229dcb69916fdea74ba66a6089e23af1260204",
+      "bytes": 12641,
+      "path": "ChatGPT/world_model/evidence/carrand_runtime_probe_v4.json"
+    },
+    "engine": {
+      "sha256": "b608eac2d07aa6e517be66838637b3b965a3d5706ad3b09173ef4b4b63fcfb4d",
+      "bytes": 11075,
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v3/cearoi_erosion_v9_carrand.py"
+    },
+    "driver": {
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_mountain_lem_v48_saral.py",
+      "bytes": 347498,
+      "sha256": "bd05bb088c139e072cde8cb7930fddbcc8d9399c4229603750d0a5998c4232c8"
+    },
+    "fine_grid": {
+      "path": "ChatGPT/world_model/evidence/carrand_local_inputs_verified_v1.work/region_165/CARRAND_FIT_REGION_FINE_GRID_VERIFIED_v6.json",
+      "sha256": "2f8c4c6024dc590f29467e85aaf54b60e6789ddfa23fc0187130c400e08776aa",
+      "bytes": 23071
+    },
+    "fine_start": {
+      "path": "ChatGPT/world_model/evidence/carrand_growth_rows_local_start_v1.work/region_165/CARRAND_FIT_REGION_FINE_START_v5.json",
+      "sha256": "d75b796684ba166bd1bee79f8a5767cd129f6eeef2bbe27cccb3a581834be521",
+      "bytes": 18990
+    },
+    "native_geometry": {
+      "path": "ChatGPT/world_model/evidence/carrand_growth_working_geometry_v1.work/region_165/CARRAND_FIT_REGION_GEOMETRY_v2.json",
+      "sha256": "e4b5db1f131c03de2fa0d0ecd06920ed93d446ec021549e9c172a8e972d76f58",
+      "bytes": 18714
+    },
+    "boundary_hold": {
+      "path": "ChatGPT/world_model/evidence/carrand_continuation_chain_v3/HOLD_growth_native195_v1.json",
+      "bytes": 256,
+      "sha256": "1a837d384c6b658dca7e12eea17d587963f053fe0af998ad6a9a99f66e69d4c4"
+    },
+    "boundary_ack": {
+      "path": "ChatGPT/world_model/evidence/carrand_continuation_chain_v3/ACK_growth_native195_v1.json",
+      "bytes": 771,
+      "sha256": "e6863ea7ffe6060347a1bfa31a73f1785f0c1493fbda7ccf7744ce3bfeb261c8"
+    },
+    "checkpoint_proof": {
+      "path": "ChatGPT/world_model/evidence/carrand_floor_recovery_verified_v1.work/CARRAND_FLOOR_RECOVERY_VERIFIED_v1.json",
+      "sha256": "bf1ca26125477e5f429dccc380ea216ff7b220a7f20dab4f191811b3383617c5",
+      "bytes": 3043
+    },
+    "local_return_proof": {
+      "path": "ChatGPT/world_model/evidence/carrand_local_return_verified_v1.work/CARRAND_LOCAL_RETURN_VERIFIED_v1.json",
+      "sha256": "9ea5c726990635ae376733eb166d2dfeead51ef768c6f3a7ce86deb4b11c6638",
+      "bytes": 114100
+    },
+    "provenance_dependencies": {
+      "path": "ChatGPT/world_model/profiles/carrand_local_region_165_growth_v2_dependencies.json",
+      "bytes": 57063,
+      "sha256": "83d49338be076b01af49524768fc4a6384d5370896b1619f4146a160dbddda54"
+    }
+  },
+  "preflight": {
+    "path": "ChatGPT/world_model/evidence/carrand_local_region_165_growth_v2.work/CARRAND_FIT_REGION_GROWTH_PREFLIGHT_v1.json",
+    "sha256": "02a03a8e53145b32a8bb39f9d7f7201b8e5da8293ea164f1a1edaef99399b7ac",
+    "bytes": 3217
+  },
+  "localized_return_repair_cells": 6,
+  "fixed_bank_cells": 0,
+  "model_cells": 370140,
+  "model_shape": [
+    620,
+    597
+  ],
+  "native_bbox": [
+    1856,
+    2197,
+    3695,
+    4292
+  ],
+  "initial_region": 165,
+  "return_operator": {
+    "driver": {
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_mountain_lem_v48_saral.py",
+      "bytes": 347498,
+      "sha256": "bd05bb088c139e072cde8cb7930fddbcc8d9399c4229603750d0a5998c4232c8"
+    },
+    "start_line": 1292,
+    "end_line": 1295,
+    "block_sha256": "a5e758afbe7cb277615faf1b7f040a8c4dad303f5fec82c93829422deb0a3c99",
+    "precision_order": [
+      "checkpoint float64",
+      "engine delivery float32",
+      "Gaussian float64",
+      "linear return float64",
+      "native float32"
+    ],
+    "localized_shore_repair_cells": 6,
+    "localized_method": "native_start + original_positive_return(engine_float32_final - model_float32_start)",
+    "posthoc_clipping": false
+  },
+  "diffusion_residual_tolerance_m_km2": 0.00040637995125921875,
+  "latest_ledger": {
+    "balance_err": -0.0,
+    "blocked_on_protected": 18759946.769,
+    "crest_p99_m": 1203.766,
+    "deposited": 80075.706,
+    "diffusion_limited_faces": 246,
+    "diffusion_volume_residual_m_km2": 5.900859832763672e-06,
+    "diffusion_withheld_m_km2": 0.5265968811327888,
+    "eroded_m_km2": 171494.235,
+    "exported": 91418.529,
+    "incision_limited_cells": 19,
+    "incision_withheld_m_km2": 33.357130158916995,
+    "mean_m": 756.783,
+    "new_interior_pits": 126,
+    "step": 1,
+    "trapped": 0.0
+  },
+  "completed_steps": 1,
+  "inherited_total_steps": 600,
+  "remaining_steps": 599,
+  "checkpoint": {
+    "path": "ChatGPT/world_model/evidence/carrand_local_region_165_growth_v2.work/fit_region_165.journal/blobs/c3bc88def5642bf3c714f191da493aa8a7f481805fab856afacf28c24cf1e981.bin",
+    "sha256": "c3bc88def5642bf3c714f191da493aa8a7f481805fab856afacf28c24cf1e981",
+    "bytes": 1306267
+  },
+  "commit": {
+    "path": "ChatGPT/world_model/evidence/carrand_local_region_165_growth_v2.work/fit_region_165.journal/commit-000001.json",
+    "sha256": "899cf8614a6cf8db86d55bf0c1f81d9696d20a1e6056a6ba0367f961c1d0a284",
+    "bytes": 468
+  },
+  "algorithm_signature": "carrand-local-return-growth-v1|2f8c4c6024dc590f29467e85aaf54b60e6789ddfa23fc0187130c400e08776aa|b608eac2d07aa6e517be66838637b3b965a3d5706ad3b09173ef4b4b63fcfb4d|bd05bb088c139e072cde8cb7930fddbcc8d9399c4229603750d0a5998c4232c8|42fea9ea561de2ddc376edb9482063840e3fa1368e90552f36d3f6665a977a1f|ab06c3f0a1213725c0f3d7227127f1f886a544ecde5006d9fe262aa96c0a938a|40459dd66bcf486b41bd662e46bd32e534c4ee016aa23c0939be6c5d6bef114b|b1ee370edab391b37071b4c1540f7cc9d60723f0840785e0923fe5f9665bff0f",
+  "journal_signature": "1b8137a851fc81d7fa0a6910847eb9480cd891bf30f2a2326cd6e6f4847882d8",
+  "native_floor_margin_min_m": 0.0201416015625,
+  "initial_pits": 4427,
+  "records": "[{\"balance_err\": -0.0, \"blocked_on_protected\": 18759946.769, \"crest_p99_m\": 1203.766, \"deposited\": 80075.706, \"diffusion_limited_faces\": 246, \"diffusion_volume_residual_m_km2\": 5.900859832763672e-06, \"diffusion_withheld_m_km2\": 0.5265968811327888, \"eroded_m_km2\": 171494.235, \"exported\": 91418.529, \"incision_limited_cells\": 19, \"incision_withheld_m_km2\": 33.357130158916995, \"mean_m\": 756.783, \"new_interior_pits\": 126, \"step\": 1, \"trapped\": 0.0}]",
+  "native_floor_cells": 24,
+  "active_floor_path": true,
+  "original_no_floor_delegate_calls": 0,
+  "diffusion_ledger_reported": true,
+  "step_and_checkpoint_seconds": 3.239813399999548,
+  "full_growth_step_verified": true,
+  "full_terrain_grown": false,
+  "exact_full_state_recovery_verified": false,
+  "scope": "Actual complete fit-dependency region advanced one original fine-grid erosion step on its verified inherited schedule. Empty floor support delegates to the original v7 engine; its absent diffusion-volume diagnostic is not claimed measured. Active floor support retains conservative internal bounds. Exact float64 state is retained; recovery, remaining growth and later terrain stages remain."
+}

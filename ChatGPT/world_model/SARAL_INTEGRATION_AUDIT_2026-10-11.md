@@ -2487,3 +2487,20 @@ Next: native195 inputs; bind localized algorithm signatures and repair controls 
 
 
 Contract139 committed as 1162081a26aefc5541f28775aacb2a7dbce04e0b; matching growth_return_comparison_v1 release published for Region121 step493. Earlier held paragraphs describe the audit boundary. Policyv4 and numerical controls unchanged.
+
+
+## SI-322: native195 inputs and localized erosion/recovery
+
+Contract139 milestone1162081a26aefc5541f28775aacb2a7dbce04e0b and release096905730269ddae9c884b9b5fc361de041c3abf progressed. Live controller21708 completed496 before acknowledging growth_native195_v1 at497. Serial numerical work followed that hold.
+
+Region195 retains the native branch:5,071,206 cells,1,047,515 owned, no movable floor constraints. Saved original native float32 start, ownership, outlets, inner-bank controls and all four native K/D/U/acc arrays. Independent verification replays the original upland scale/outlet statements and native _grow argument AST, including float32 multiplication before float64 casting for D/acc. Native metrics reproduce the earlier independent whole-grid fingerprints. No row/column interpolation or Gaussian return is introduced.
+
+One optional-input concern was investigated: the builder used the wet mask for the trunk argument, whereas the original optional canyon-trunk field must be followed. The additional proof binds actual prefix controls and all layer payloads: canyon_trunk initializes false, no constants/aliases override it, all available layer trunk arrays are false, and LP has no --canyons recipe. Replaying native outlets with no optional trunk gives the exact saved array; the wet-mask addition was redundant. No array repair was required. These statements concern inherited source bookkeeping, not removal or redrawing of the authored Saral river.
+
+Localized growth setup v1 was rejected by validate_policy before a numerical launch because required named native_source/driver_preparation/resampling/checkpoint gates were absent. Its dependency record and source remain retained. Fresh setup v2 supplies real passed source/native-preparation/resampling/checkpoint receipts under those exact names. No policy bypass or retry of a numerical job occurred.
+
+Actual first-step worker v4 retains original erosion and state-adapter code, adding the previously verified localized native return at its seven registered cells. Signature binds working-input control, driver, engine, state/floor implementation and localized return source. Region165 advanced its entire370,140-cell model to step1/600; region213 advanced44,454 cells to step1/300. Internal floor enforcement, unchanged held cells/banks, finite float64 checkpoints and sediment/diffusion ledgers pass. Minimum returned shore margins are0.0201416015625m (165) and1.46038818359375m (213). Both exact immutable journals are retained.
+
+Fresh-process recovery v4 reached the actual next erosion-call boundary for each full grid, checking every recovered cell, history/pits, geometry, parameters, uplift, area threshold, floor, ownership, outlets, routing, time step and signature. Original journals remain unchanged. It recomputes the localized return and all native shore constraints pass again. This is exact next-call recovery, not a second erosion step or an uninterrupted-versus-resumed full-size continuation comparison. Those checks, remaining schedules and terminal-return integration remain next.
+
+All seven numerical jobs pass with191 checks, total35.018seconds. Catalogue88 verifies10247 assets/34932860151bytes including all10236 prior assets, new native arrays, both journals, and Region121 states493–496. Local delivery/commit precedes release497. All52 extra computation contexts have verified working inputs, but only the two localized pilots have begun erosion. Native195 growth and all context terminal schedules remain. Existing126 fitting targets are unchanged. Whole fitting, receiving-water and land joins, author plates, catchments and hydrology remain required. Goal active.
