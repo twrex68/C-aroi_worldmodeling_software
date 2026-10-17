@@ -616,3 +616,8 @@ Contract143/SI-325. Native195600/600 and independent native return pass; all52 c
 
 
 Contract143 committed as 339b10ed19dac2b653198df527190b3fb66d85ee; matching native195_growth_v1 release published for Region121 step512. Earlier held paragraphs describe the audit boundary. Policyv4 and numerical controls unchanged.
+
+
+## Controller v3 terminal metadata repair
+
+Region121 step600 passed numerically. V3 stopped afterward on the predicted `KeyError('final_checkpoint')`. V4 initial gate is held before Region143 step58; catalogue92 and Contract144 record the state. No completed numerical step is replayed.
