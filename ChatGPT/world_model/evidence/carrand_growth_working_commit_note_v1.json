@@ -1,0 +1,7 @@
+{
+  "scope": "Local commit formatting exception; no numerical or terrain change",
+  "finding": "The first commit attempt stopped at git diff --cached --check because two newly generated scripts and the preserved source-store copy contain one extra blank line at EOF.",
+  "resolution": "Retain the already hashed source bytes and their provenance. Recheck staged content with only blank-at-eof disabled, retaining other whitespace checks. Then commit the previously validated scoped files and this note.",
+  "numerical_checks_changed": false,
+  "preserved_sources_modified": false
+}

@@ -568,3 +568,8 @@ Contract137/SI-319: all52 native preparations pass, both ownership masks retaine
 
 
 Contract137 committed as af9db221be92246a8c18fd31738ee638f3fe4d84; matching growth_preparation_v1 release published for Region121 step486. Earlier held paragraphs describe the audit boundary. Policyv4 and numerical controls unchanged.
+
+
+## Working-grid branch and shore-return diagnosis
+
+Contract138/SI-320. Held before490 pending preservation/delivery/commit. All52 geometries pass; region165 zero-step shore-return failure remains unadmitted. Increment-transfer probe is experimental. Catalogue86 includes all9811 prior assets. Policyv4 unchanged.

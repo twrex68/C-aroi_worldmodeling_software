@@ -1,0 +1,89 @@
+{
+  "passed": true,
+  "sources": [
+    {
+      "original": {
+        "path": "ChatGPT/model_update_review_20261009/tools/measure_carrand_texture_geometry_v1.py",
+        "bytes": 2778,
+        "sha256": "0759eb844fe2549b680d618643c50d4d42a0fd036ebd162031bfaa23d103215b"
+      },
+      "adapted": {
+        "path": "ChatGPT/model_update_review_20261009/tools/measure_carrand_growth_working_geometry_v1.py",
+        "bytes": 2751,
+        "sha256": "c09abdde18f0d3e3894d0f0483450d6bb2b6d7ae6462ac74b64600c5241cd147"
+      }
+    },
+    {
+      "original": {
+        "path": "ChatGPT/model_update_review_20261009/tools/run_carrand_texture_fine_v1.py",
+        "bytes": 5585,
+        "sha256": "3a0afcc0d44ddb0704b5fef427dd873a36989865677e0b263785605a961ad1bd"
+      },
+      "adapted": {
+        "path": "ChatGPT/model_update_review_20261009/tools/run_carrand_growth_fine_v1.py",
+        "bytes": 5511,
+        "sha256": "426ff77d59dc5829b3129738de870a244a2c076d6b94c3931d8d6c7403e7ad44"
+      }
+    },
+    {
+      "original": {
+        "path": "ChatGPT/model_update_review_20261009/tools/prepare_carrand_texture_fine_v1.py",
+        "bytes": 3707,
+        "sha256": "caf2d73e7d5d586fb23dab587ad7b7d329121340ba61a4b85b062d3661a87d46"
+      },
+      "adapted": {
+        "path": "ChatGPT/model_update_review_20261009/tools/prepare_carrand_growth_fine_v1.py",
+        "bytes": 3682,
+        "sha256": "735a8a0d79a0ab42fc2f1710ef1c1b601ce584042d8c0154ee91927a2f35d5b2"
+      }
+    }
+  ],
+  "setup_failure": {
+    "source": {
+      "path": "ChatGPT/model_update_review_20261009/tools/stage_carrand_growth_fine_v1.py",
+      "bytes": 2441,
+      "sha256": "1337e4c40d521effaf1777b306dd5080ed542a277474567f5c71ce884020e164"
+    },
+    "reason": "The broad carrand_texture_fine_ substitution had already renamed the setup module before a redundant final replacement assertion. Two valid orchestration modules were staged; no profile, hold or numerical job existed. Retained v1 and completed the remaining metadata in v2."
+  },
+  "correction_source": {
+    "path": "ChatGPT/model_update_review_20261009/tools/stage_carrand_growth_fine_v2.py",
+    "bytes": 2363,
+    "sha256": "5c0b09b18f55f4de79a78b2610f53a27ed7b0129a49e2d79c64a935c97e47ad5"
+  },
+  "replacements": [
+    [
+      "to59",
+      "to52"
+    ],
+    [
+      "texture_working_growth_v1",
+      "growth_working_v1"
+    ],
+    [
+      "carrand_texture_preparation_verified_v2",
+      "carrand_growth_native_verified_v1"
+    ],
+    [
+      "measure_carrand_texture_geometry_v1",
+      "measure_carrand_growth_working_geometry_v1"
+    ],
+    [
+      "carrand_texture_geometry_v1",
+      "carrand_growth_working_geometry_v1"
+    ],
+    [
+      "run_carrand_texture_fine_v1",
+      "run_carrand_growth_fine_v1"
+    ],
+    [
+      "carrand_texture_fine_",
+      "carrand_growth_fine_"
+    ],
+    [
+      "prepare_carrand_growth_fine_sources_v1",
+      "stage_carrand_growth_fine_v2"
+    ]
+  ],
+  "scope": "Batch count52, native input binding, hold/output names only. Original numerical geometry/resampling workers unchanged. Require measured rows_up for all52 before resampling."
+}
