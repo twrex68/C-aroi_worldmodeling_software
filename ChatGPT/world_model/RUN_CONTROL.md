@@ -533,3 +533,6 @@ Contract132 committed as 5f9457e4603aec9055cbc1a02661de91285d2f6d; matching grow
 ## 17 October UTC: exact whole-feature extensions verified
 
 Contract133/SI-315:all52 enlarged raw/saddle contexts verified; six measured extension requirements closed, component witness byte-identical. Region110 branch,114 noise operands and independent global/geometry proofs remain. Catalogue81 retains all prior8,757 assets. Controller21708 held before461 pending delivery/local commit/release; policyv4 unchanged.
+
+
+Contract133 committed as 307618b95df8d683632f761aa12c6d6fbf52fde7; matching growth_extensions_v1 release published for Region121 step461. Earlier held paragraphs describe the audit boundary. Policyv4 and numerical controls unchanged.
