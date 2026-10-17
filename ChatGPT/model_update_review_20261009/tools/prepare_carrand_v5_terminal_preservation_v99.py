@@ -35,6 +35,8 @@ def main():
     final = read(final_ref['path'])
     assert final['passed'] and final['task']['region'] == 12
     assert final['task']['step'] == final['task']['total'] == 300
+    assert ref(final['receipt']['path']) == final['receipt']
+    assert ref(final['control']['path']) == final['control']
     assert read(final['receipt']['path'])['passed']
     assert read(final['control']['path'])['passed']
     prior_ref = ref(E + 'carrand_data_preservation_v98.json')
