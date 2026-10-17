@@ -557,3 +557,6 @@ Contract135 committed as 63bb8ad821e673246c84260ed5a60f5015947173; matching grow
 ## 17 October UTC: preparation geometry and density verified
 
 Contract136/SI-318: independent donor geometry, required island-group maxima and full stamp-density equivalence pass. Native adapter/source-table mapping and actual preparation remain. Catalogue84 retains all9680 prior assets. Held before479 pending delivery/commit/release. Policyv4 unchanged.
+
+
+Contract136 committed as 26ed6e779d01ff0e8a0d78b44656f41f387ea96e; matching growth_geometry_v1 release published for Region121 step479. Earlier held paragraphs describe the audit boundary. Policyv4 and numerical controls unchanged.

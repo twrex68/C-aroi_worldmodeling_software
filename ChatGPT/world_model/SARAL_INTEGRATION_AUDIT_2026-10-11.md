@@ -2430,3 +2430,6 @@ Saved density fields match a new full original-partition Gaussian calculation an
 Both numerical jobs passed in13.114 seconds with peak1116278784 bytes; no failures or retries. No terrain arrays changed. Catalogue84 verifies9693 assets/34050486379 bytes, including all9,680 previous assets and Region121 states473–478. Delivery/local commit precede release479.
 
 Next integrate the verified inputs into original native preparation with actual multi-provider saddle fields and candidate_growth_own, retaining initial masks. Review native-v5's table={} fallback against the original field-table mapping and province-blend setup dependencies before numerical admission. The original driver supports a fallback, so this observation alone is not a numerical defect. Actual native values, working grids, added erosion, remaining terminal schedules, whole fitting, joins, author plates and hydrology remain unfinished. Goal active.
+
+
+Contract136 committed as 26ed6e779d01ff0e8a0d78b44656f41f387ea96e; matching growth_geometry_v1 release published for Region121 step479. Earlier held paragraphs describe the audit boundary. Policyv4 and numerical controls unchanged.
