@@ -549,3 +549,6 @@ Contract134 committed as ba52f25218de8e1753766ee7b43694d0a2aeb444; matching regi
 ## 17 October UTC: growth noise operands complete
 
 Contract135/SI-317: all572 original noise pairs retained and verified; global geometry/group statistics and native preparation pending. Catalogue83 retains all9098 prior assets. Controller held before473 pending delivery/commit/release. Policyv4 unchanged.
+
+
+Contract135 committed as 63bb8ad821e673246c84260ed5a60f5015947173; matching growth_noise_v1 release published for Region121 step473. Earlier held paragraphs describe the audit boundary. Policyv4 and numerical controls unchanged.
