@@ -1,0 +1,42 @@
+{
+  "schema": "carrand-postgrowth-name-inventory-failure-v1",
+  "passed": false,
+  "source_only": true,
+  "controller_pid": 65868,
+  "creation_filetime": 134366820238465270,
+  "held_step": 211,
+  "hold": "ChatGPT/world_model/evidence/carrand_continuation_chain_v5/HOLD_postgrowth_names_v1.json",
+  "ack": "ChatGPT/world_model/evidence/carrand_continuation_chain_v5/ACK_postgrowth_names_v1.json",
+  "attempts": [
+    {
+      "attempt": 1,
+      "result": "TypeError: read() was called with a path string instead of a reference",
+      "exit_code": 1
+    },
+    {
+      "attempt": 2,
+      "result": "Python terminated without traceback; observed Windows process exit -1073740791",
+      "exit_code": -1073740791
+    },
+    {
+      "attempt": 3,
+      "result": "Windows fatal access violation in copy.deepcopy inside carrand_original_postgrowth_v1.packet",
+      "exit_code": -1073741819
+    },
+    {
+      "attempt": 4,
+      "result": "AST-only traversal reached candidate names then failed during repeated ast.walk",
+      "exit_code": 1
+    },
+    {
+      "attempt": 5,
+      "result": "original_nodes failed inside Python ast.unparse with TypeError: NoneType is not a context manager",
+      "exit_code": 1
+    }
+  ],
+  "inventory_published": false,
+  "numerical_execution_performed": false,
+  "automatic_retry": false,
+  "next_action": "Keep original verified source packet. Do not run this candidate again during the live queue; diagnose Python AST/runtime instability separately before scoped fit work.",
+  "recorded_utc": "2026-10-17T04:28:10.2700369Z"
+}
