@@ -2415,3 +2415,18 @@ Noise completeness does not prove global class/stamp-density equivalence, whole-
 
 
 Contract135 committed as 63bb8ad821e673246c84260ed5a60f5015947173; matching growth_noise_v1 release published for Region121 step473. Earlier held paragraphs describe the audit boundary. Policyv4 and numerical controls unchanged.
+
+
+## SI-318: independent donor geometry, complete group maxima and global density proof
+
+Previous turn progressed: Contract135 commit63bb8ad821e673246c84260ed5a60f5015947173 and release1570bfdd58e95fadfda0124b33cb802311555292. The live controller completed478 before acknowledging the cooperative hold at479; no job interrupted.
+
+Independent geometry checks across52 contexts passed496 regional assertions. KD-tree nearest-distance queries checked all230398 required plateau-clock donors; original EDT tie choices replayed exactly, donor membership matched, and every omitted candidate was strictly farther. Required water donor queries were0: no such cells occur in the certified core-plus-background support of this52-region batch. This does not claim a new whole-system water proof. Packed transient and plateau masks also match.
+
+Current saved type/group arrays matched the independently verified full native maps in every context. For12 relevant island-group/context combinations, all full native members are present, with preserved membership hashes. Independent maxima agree bit-for-bit with original np.maximum.at float32 group maxima. This proves the maxima needed by original preparation, not the later whole-terrain fitting statistics.
+
+Saved density fields match a new full original-partition Gaussian calculation and full-sheet normalization. The separate current-class proof reviewed and hash-bound the source route: raw classes come from the partition; prefix mappings and actual constants/aliases do not change cls; blend, datum and bank priority preserve it; the exporter changes only physical islands to class12. Physical reader subclasses only write kind1, so island support cannot exceed actual Falls kind2 support. All1349448 original class5/6 native cells (862,505 lones and486,943 hills) were tested against actual Falls support; island overlap0. Thus the entire current stamp mask, Gaussian field and global normalization equal the original partition. The retained overlap array is empty. Other class values need not be unchanged.
+
+Both numerical jobs passed in13.114 seconds with peak1116278784 bytes; no failures or retries. No terrain arrays changed. Catalogue84 verifies9693 assets/34050486379 bytes, including all9,680 previous assets and Region121 states473–478. Delivery/local commit precede release479.
+
+Next integrate the verified inputs into original native preparation with actual multi-provider saddle fields and candidate_growth_own, retaining initial masks. Review native-v5's table={} fallback against the original field-table mapping and province-blend setup dependencies before numerical admission. The original driver supports a fallback, so this observation alone is not a numerical defect. Actual native values, working grids, added erosion, remaining terminal schedules, whole fitting, joins, author plates and hydrology remain unfinished. Goal active.
