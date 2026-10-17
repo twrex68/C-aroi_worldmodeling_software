@@ -1,5 +1,7 @@
 # Continuation handoff: Carrand system pilot
 
+**Current live boundary (SI-338, 16 October):** The no-replay v5 controller PID65868 remains live. Its immutable `JOB_0075_RESULT.json` passed Region143 step160/600; later receipts supersede this point-in-time observation. It still must finish Region143, the northern region and Region12 before the four terminal native returns. The staged `run_carrand_terminal_returns_and_assembly_v4.ps1` now refuses entry until the exact v5 controller has completed all1,082 jobs and exited cleanly. It then serially runs four returns and independent proofs, complete owned raw assembly and proof, and the sparse12,379,258-cell raw fit-support merge and proof. This runbook and the new Python fit-support sources remain unexecuted. The original ordered whole-sheet fits, joins, hydrology and visual review remain pending. The retained audit records the runbook finding and fix; no live numerical source or resource limit changed.
+
 **Completed terminal native195 work:** The full600-step schedule, native restoration/ownership arrays and independent all52-context disjointness check are complete and bound by Contract143. Earlier prepared-work statements are superseded by the current runtime status.
 
 **Completed native195 follow-up after Contract142:** Native195 completed600 steps in24 immutable25-step checkpoints. Fresh recovery and exact full-grid50-step continuation comparison passed. The native admission issue below remains historical audit evidence; current delivery/release is governed by Contract143.

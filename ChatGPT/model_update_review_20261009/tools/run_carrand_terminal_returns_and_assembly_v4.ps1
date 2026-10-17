@@ -2,6 +2,29 @@ $ErrorActionPreference = 'Stop'
 $carrandPython = 'C:\Users\Zakalwe\AppData\Local\Programs\Python\Python313\python.exe'
 $carrandTools = 'ChatGPT/model_update_review_20261009/tools/'
 $carrandEvidence = 'ChatGPT/world_model/evidence/'
+$carrandChain = $carrandEvidence + 'carrand_continuation_chain_v5/'
+
+$carrandLaunch = Get-Content -LiteralPath ($carrandEvidence + 'carrand_continuation_chain_v5_launch.json') -Raw | ConvertFrom-Json
+$carrandPlan = Get-Content -LiteralPath 'ChatGPT/world_model/profiles/carrand_continuation_plan_v5.json' -Raw | ConvertFrom-Json
+if ($carrandLaunch.schema -ne 'carrand-controller-launch-v5' -or
+    $carrandLaunch.controller_pid -ne 65868 -or
+    $carrandLaunch.creation_filetime -ne 134366820238465270 -or
+    $carrandPlan.remaining_jobs -ne 1082 -or
+    (Test-Path -LiteralPath ($carrandChain + 'STOPPED.json')) -or
+    -not (Test-Path -LiteralPath ($carrandChain + 'COMPLETE.json'))) {
+    throw 'The exact v5 continuation has not completed cleanly; terminal work is held.'
+}
+$carrandComplete = Get-Content -LiteralPath ($carrandChain + 'COMPLETE.json') -Raw | ConvertFrom-Json
+$carrandLast = Get-Content -LiteralPath ($carrandChain + 'JOB_1082_RESULT.json') -Raw | ConvertFrom-Json
+if (-not $carrandComplete.passed -or
+    -not $carrandComplete.all_requested_raw_growth_complete -or
+    $carrandComplete.completed_jobs -ne $carrandPlan.remaining_jobs -or
+    -not $carrandLast.passed -or
+    $carrandLast.task.region -ne 12 -or
+    $carrandLast.task.step -ne $carrandLast.task.total -or
+    (Get-Process -Id $carrandLaunch.controller_pid -ErrorAction SilentlyContinue)) {
+    throw 'The v5 completion, final receipt, or exited controller check failed.'
+}
 
 function Invoke-CarrandStep {
     param([string]$Script, [string[]]$Arguments)
