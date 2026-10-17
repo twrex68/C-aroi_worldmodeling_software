@@ -589,3 +589,6 @@ Contract139 committed as 1162081a26aefc5541f28775aacb2a7dbce04e0b; matching grow
 ## Native195 inputs and localized real erosion/recovery
 
 Contract140/SI-322. Native195 working inputs pass;165 and213 each complete one full-model step and exact recovery. Remaining schedules/returns unfinished. Catalogue88 preserves all10236 prior assets. Held before497 pending delivery/commit/release. Policyv4 unchanged.
+
+
+Contract140 committed as 3c3941d4887682966cfaeec1c1c57f045633bfbe; matching growth_native195_v1 release published for Region121 step497. Earlier held paragraphs describe the audit boundary. Policyv4 and numerical controls unchanged.
