@@ -2547,3 +2547,9 @@ All29 numerical receipts pass, combined2568.087s, maximum reported job memory119
 
 
 Contract143 committed as 339b10ed19dac2b653198df527190b3fb66d85ee; matching native195_growth_v1 release published for Region121 step512. Earlier held paragraphs describe the audit boundary. Policyv4 and numerical controls unchanged.
+
+## SI-326: terminal-return boundary after the serial controller exits
+
+Contract143 released the main controller at Region121 step512. The live chain subsequently passed step523 while this issue was inspected; later immutable receipts govern its current position. All four principal regional growth targets remain in its serial queue, ending with Region12 step300. The existing `prepare_carrand_large_native_return_v2.py` requires a live, acknowledged hold. Once the final Region12 job completes, there is no next task at which the controller can acknowledge such a hold, so that preparer cannot safely admit the last terminal return after normal controller exit.
+
+`prepare_carrand_terminal_large_return_v1.py` is staged to bind the controller's successful `COMPLETE.json`, matching start/job counts, exact final Region12 receipt, and exited process identity before preparing any of the four terminal returns. It retains the existing policyv4 limits, per-region growth and preparation references, verified previous-return chain, worker sources, and independent verification path. The source is **not yet executed or qualified**; no terminal return, native assembly, fitting or terrain adoption is claimed. After controller completion, check this admission path in a fresh process, fix any failure in a new version while retaining diagnostics, then run returns and their independent proofs serially.
