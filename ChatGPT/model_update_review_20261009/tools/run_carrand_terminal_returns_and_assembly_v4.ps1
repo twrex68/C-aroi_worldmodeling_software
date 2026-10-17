@@ -37,6 +37,13 @@ $carrandPreservationReport = Get-Content -LiteralPath $carrandPreservationReport
 $carrandCatalogue = Get-Content -LiteralPath $carrandCataloguePath -Raw | ConvertFrom-Json
 $carrandCatalogueFile = Get-Item -LiteralPath $carrandCataloguePath
 $carrandCatalogueHash = (Get-FileHash -LiteralPath $carrandCataloguePath -Algorithm SHA256).Hash.ToLowerInvariant()
+$carrandBoundCataloguePath = $carrandPreservationReport.result.control.path
+if ($carrandBoundCataloguePath -ne ($carrandEvidence + $carrandPreservationStem + '.work/CARRAND_DATA_PRESERVATION_v99.json') -or
+    -not (Test-Path -LiteralPath $carrandBoundCataloguePath)) {
+    throw 'The bounded catalogue99 control file is missing or points outside its exact work directory.'
+}
+$carrandBoundCatalogueFile = Get-Item -LiteralPath $carrandBoundCataloguePath
+$carrandBoundCatalogueHash = (Get-FileHash -LiteralPath $carrandBoundCataloguePath -Algorithm SHA256).Hash.ToLowerInvariant()
 if (-not $carrandPreservationReport.passed -or
     -not $carrandPreservationReport.result.passed -or
     $carrandPreservationReport.accounting.active_processes -ne 0 -or
@@ -44,8 +51,10 @@ if (-not $carrandPreservationReport.passed -or
     @($carrandCatalogue.failures).Count -ne 0 -or
     $carrandCatalogue.schema -ne 'carrand-data-preservation-audit-v3-bounded' -or
     $carrandCatalogue.previous_catalogue.path -ne ($carrandEvidence + 'carrand_data_preservation_v98.json') -or
-    $carrandPreservationReport.control.bytes -ne $carrandCatalogueFile.Length -or
-    $carrandPreservationReport.control.sha256 -ne $carrandCatalogueHash) {
+    $carrandPreservationReport.result.control.bytes -ne $carrandCatalogueFile.Length -or
+    $carrandPreservationReport.result.control.sha256 -ne $carrandCatalogueHash -or
+    $carrandPreservationReport.result.control.bytes -ne $carrandBoundCatalogueFile.Length -or
+    $carrandPreservationReport.result.control.sha256 -ne $carrandBoundCatalogueHash) {
     throw 'Catalogue99 failed or its root copy differs from the bounded worker control.'
 }
 
