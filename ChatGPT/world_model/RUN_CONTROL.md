@@ -528,3 +528,8 @@ Contract132/SI-314:52 geometry surveys retained; six exact context extensions/24
 
 
 Contract132 committed as 5f9457e4603aec9055cbc1a02661de91285d2f6d; matching growth_spatial_v1 release published for Region121 step456. Earlier held paragraphs describe the audit boundary. Policyv4 and numerical controls unchanged.
+
+
+## 17 October UTC: exact whole-feature extensions verified
+
+Contract133/SI-315:all52 enlarged raw/saddle contexts verified; six measured extension requirements closed, component witness byte-identical. Region110 branch,114 noise operands and independent global/geometry proofs remain. Catalogue81 retains all prior8,757 assets. Controller21708 held before461 pending delivery/local commit/release; policyv4 unchanged.

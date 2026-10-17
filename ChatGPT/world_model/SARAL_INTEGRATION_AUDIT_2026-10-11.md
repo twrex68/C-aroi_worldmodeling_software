@@ -2359,3 +2359,22 @@ Next assemble and independently verify the six extensions; prove region110's ori
 
 
 Contract132 committed as 5f9457e4603aec9055cbc1a02661de91285d2f6d; matching growth_spatial_v1 release published for Region121 step456. Earlier held paragraphs describe the audit boundary. Policyv4 and numerical controls unchanged.
+
+
+## SI-315: exact whole-feature context extensions assembled and verified
+
+The previous turn made numerical progress: contract132 commit 5f9457e4603aec9055cbc1a02661de91285d2f6d and release fd4af8be7b5c2c610dce164efbcd90afec92e8c6 preserved measured dependencies and24 source strips. Controller21708 was observed live at457 after456 passed, then completed460. The cooperative extension hold acknowledged before461 without interrupting work.
+
+All52 raw contexts were rebuilt using their previously independently verified complete arrays, adding only the exact24 strips/42,170 cells to six contexts117,168,195,217,223,241. All original source masks remain unchanged. Total context size11,249,003 cells; conservative header-based allocation estimate6,554,531,216 bytes. The original assembler/verifier modules were reused unchanged through fresh profiles and output paths. Raw arrays total131878706 bytes.
+
+Every enlarged raw field was independently reconstructed by native index, every retained source-buffer value compared, and all fresh-strip physical/source, shore-floor, bank/valley and separate lake-ID equations replayed. All3068 regional source checks passed. Earlier surrounding-ring proofs remain bound and retained; they were not discarded or replaced by a narrow new-strip test.
+
+The original saddle transfer and independent original-cast/domain/component proof were rerun on all52 enlarged contexts. All1976 field comparisons passed. Candidate ownership remains1,377,734 cells in52 complete components, covering all504,803 required active context identities without existing fitting-target overlap. The2,121,726-byte component witness is byte-identical to the prior witness, SHA9faf995c23a18345a1f01acdd6a5a8886bbcf3c4deebdf10ccf0824922e254a2. Expanded post-saddle arrays total129242306 bytes; initial1,374,641-cell source masks remain separately preserved.
+
+The unchanged spatial equations were rerun and saved17606482 bytes of geometry. All four whole-hill and contact-halo failures from SI-314 are closed. A repeat of the original whole-feature/group-extent inventory returns no further context extensions. No water or plateau-clock donor gap is measured. This closes measured extents, not independent global class/density equivalence or group statistics.
+
+The only remaining local preparation gate is region110's absence of local transient upland. It remains failed/pending; the original globally active branch and initialized fitting arrays still require explicit proof. Current saved-noise coverage still leaves114 required operands uncovered. No geometry/global/noise completeness or native preparation approval is inferred from inventory success. Existing126 fitting targets are unchanged.
+
+All six numerical jobs passed, total196.284 seconds and peak3295125504 bytes. No new numerical failure or retry. Catalogue81 verifies8924 assets/32136008243 bytes including all8,757 prior assets and Region121 states456–460. All earlier data, failures, profiles and author geography remain preserved. Final delivery/local commit precedes exact release461.
+
+Next prove original branch equivalence for110, global class/stamp-density and whole-group operands, independent geometry and original noise recipes/moments. Then original native preparation, actual working grids and context erosion. Existing terminal schedules, whole ordered fitting, land-water joins, integrated author plates and hydrology remain required. Full goal active.
