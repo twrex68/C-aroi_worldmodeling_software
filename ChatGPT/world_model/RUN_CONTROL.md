@@ -520,3 +520,8 @@ Contract131/SI-313:all52 expanded contexts/11,206,833 cells independently verifi
 
 
 Contract131 committed as 13a3d09f2171fbb3c1e0303ecc347ca3f5146acb; matching growth_raw_context_v1 release published for Region121 step450. Earlier held paragraphs describe the audit boundary. Policyv4 and numerical controls unchanged.
+
+
+## 17 October UTC: spatial requirements and measured extensions
+
+Contract132/SI-314:52 geometry surveys retained; six exact context extensions/24 tiles/42,170 cells exported. Four hill closure gaps, region110 empty-local-upland branch and114 noise gaps explicitly pending. Legacy SHA-only metadata reference repaired in fresh v2 after retained v1 failure. Catalogue80 passes. Controller21708 held before456 pending delivery/commit/release; policyv4 unchanged.

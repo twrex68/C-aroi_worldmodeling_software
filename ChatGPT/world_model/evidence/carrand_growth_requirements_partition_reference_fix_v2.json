@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "metadata_only": true,
+  "failed_attempt": {
+    "path": "ChatGPT/world_model/evidence/carrand_growth_driver_requirements_v1.json",
+    "bytes": 64908,
+    "sha256": "00a752dd14d1a74200379a2d4f73ddf84e615efdeba1dd5fee3c5c0fc686c97a"
+  },
+  "original": {
+    "path": "ChatGPT/model_update_review_20261009/tools/inspect_carrand_growth_requirements_v1.py",
+    "bytes": 5139,
+    "sha256": "1f00896d56743b4e61d25418734c27472a8ffd4c4c350413cd27e23698bfb0dd"
+  },
+  "adapted": {
+    "path": "ChatGPT/model_update_review_20261009/tools/inspect_carrand_growth_requirements_v2.py",
+    "bytes": 5410,
+    "sha256": "278e58dfe0e22e0e18c791c284eb2492c40c19cb5ae31e969ca2103be7d05b54"
+  },
+  "before": "    with np.load(bound(binding['inputs']['partition']), allow_pickle=False) as f:",
+  "after": "    partition=binding['inputs']['partition'];partition_path=ROOT/partition['path']\n    actual=file_identity(partition_path);assert actual['sha256']==partition['sha256']\n    if 'bytes' in partition:assert actual['bytes']==partition['bytes']\n    canonical=dict(partition,bytes=actual['bytes'])\n    with np.load(bound(canonical), allow_pickle=False) as f:",
+  "reverse_source_exact": true,
+  "source_identity_unchanged": true,
+  "numerical_arithmetic_unchanged": true,
+  "scope": "The retained partition binding has SHA256 but no byte-count field. Confirm its original SHA, optionally verify existing byte count, then supply measured bytes to the strict reference checker. Preserve failed v1 and original binding unchanged."
+}
