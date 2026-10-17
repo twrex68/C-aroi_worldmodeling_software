@@ -2749,6 +2749,8 @@ The serial v5 northern `JOB_0516_RESULT.json` and `JOB_0517_RESULT.json` passed 
 
 Step32 took172.64s and peaked at6,566,264,832bytes; step33 took169.61s and peaked at about6.12GiB, with about143.87MiB of output. Both remain within the author's scoped8GiB memory,256MiB output and1,800s per-job limits. These are two observations, not a stable throughput or an ETA. The northern raw evolution, Region12, terminal native returns, whole fits, hydrology and terrain review remain pending.
 
+**Step34 follow-up:** `JOB_0518_RESULT.json` passed after171.77s, peaking at about6.11GiB and143.88MiB of output. Its15 controls all pass; direct hashes and lengths match its receipt, control, checkpoint, commit and parent link. The controller began step35 without a stop record. Three passing jobs are still too few to certify a stable throughput, and the broader completion gates above are unchanged.
+
 ## SI-358: exact source-text fit packet bound before compilation
 
 While the serial northern worker ran, a read-only independent PowerShell reconstruction normalized the bound v48 driver, extracted its original lines2869–4103, removed exactly four leading spaces per nonblank line and changed only line3626 `nonlocal n_sec` to `global n_sec`. It produced the adapted-body SHA-256 `9bb440d64e4b2441058f738f50ae64bc2e0fa3c19469e2ba4782b0f4255f107d` over89,097 UTF-8bytes. Separately concatenating the16 source-plan helper line spans in original line order produced SHA-256 `adac3ad75cc166164e54967a1422c569e0215022a55e5d839b09a6dba99a2969` over27,367bytes. The fallback extractor now requires these exact hashes in addition to the original full-driver and13 stage hashes; static checks found all three constants match the independently calculated values.
