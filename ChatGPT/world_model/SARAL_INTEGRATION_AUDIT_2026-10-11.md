@@ -2519,3 +2519,14 @@ All40 numerical jobs pass,1692 recorded checks,918.964s combined bounded runtime
 
 
 Contract141 committed as cc222f0bc5f03f6898cefc17570312526481ed72; matching local_schedules_v1 release published for Region121 step504. Earlier held paragraphs describe the audit boundary. Policyv4 and numerical controls unchanged.
+
+
+## SI-324: all51 rows-up context schedules and raw native returns
+
+Contract141 commits cc222f0bc5f03f6898cefc17570312526481ed72 and590d6d43d157cf73cec4e8519475e40e71739d29 preserved localized schedules and exact replay. Main controller21708 completed steps504–505 before acknowledging context_schedules_v1 at506. The hold helper's reason retains old59-context boilerplate; this work is the exact49 remaining rows-up contexts, not59 new regions. Native195 remains a separate native-grid job.
+
+Region125 first completed300 steps with all109 shore constraints. The remaining48 ran serially, largest first, using unchanged verified inputs, inherited300/600-step schedules, original engine arithmetic and50-step checkpoints. All51 rows-up contexts now have complete schedules, including previously proven165/213. Their full-run controls record6716 checks and735.565s combined runtime; this includes the two prior independent full runs, not an estimate of total historical compute.
+
+Native-return production retains three separate float32 arrays per region: filtered/localized native return, fixed-control restoration, and ownership-only assembly. The seven registered repairs retain native-start plus filtered evolution; all other return cells follow the original filter. Independent verification reads the source arrays directly and reconstructs Gaussian/linear arithmetic and localized increments without calling the producer or return helper. Every native value, ownership index, floor support, fixed water/island/bank value and unowned buffer is compared. All51 returns pass,768 independent checks,330219 uniquely owned native cells. These are raw pre-fit surfaces, not final adopted terrain.
+
+Catalogue90 retains11792 assets/36237042957bytes, including all11197 prior assets. All source arrays, checkpoints and failed/superseded variants remain. Delivery/commit precede exact release506. Native195, the four principal large-region terminal schedules/returns, whole fitting and joins, author review plates, catchments and hydrology remain. Goal active.

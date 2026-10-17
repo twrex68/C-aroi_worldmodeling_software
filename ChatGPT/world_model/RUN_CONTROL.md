@@ -600,3 +600,8 @@ Contract141/SI-323:165 at600/600 and213 at300/300, exact independent uninterrupt
 
 
 Contract141 committed as cc222f0bc5f03f6898cefc17570312526481ed72; matching local_schedules_v1 release published for Region121 step504. Earlier held paragraphs describe the audit boundary. Policyv4 and numerical controls unchanged.
+
+
+## Complete rows-up context schedules and native returns
+
+Contract142/SI-324:51 contexts complete and independently returned;330219 native owned cells. Native195 and principal large schedules remain. Catalogue90 retains all11197 prior assets. Main controller held before506 pending delivery/commit/release. Policyv4 unchanged.
