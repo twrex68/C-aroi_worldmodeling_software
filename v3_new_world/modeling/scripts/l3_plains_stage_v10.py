@@ -1,0 +1,1445 @@
+#!/usr/bin/env python3
+"""
+l3_plains_stage_v10.py -- v9 with optional registered source carry from Stage C.
+With no source markers, the numerical path is v9. A carried field supplies the
+approved reference and plain datum; final dry-shore minima are enforced after
+plains carving and checked with the selected-water datum.
+
+l3_plains_stage_v9.py (2026-10-02, Sonnet 5 builder; R123-4, S3, the medium update comb/orientation
+repair) -- v8 with TWO independent, default-OFF flags, both argument-only / gated so with both off the
+output is v8 bit-exact. --plain-erod-bands [SET]: folds oriented erodibility bands (REUSED BY IMPORT
+from the installed l3_mountain_lem_v39.py: erod_band_field / erod_band_field_v39_local /
+_parse_erod_bands -- the S1/local-strike principle) into the plains dissection threshold (dissect()'s
+new band_mult), on non-protected plain cells, excluding the two R122-2 oddity discs (Kal Torith
+cy1536/cx1216, Maris cy6720/cx2960; 25 km radius each). --plain-destripe [SET]: removes residual
+raster-axis periodicity from the carved plains surface, gated by a per-pixel axis-lock field (Worker
+B's cearoi_comb_metrics_v1.axis_lock formula, reimplemented inline, block-averaged) above a reference
+ceiling, via a directional anisotropic smooth (erod_band_field's own rotate/gaussian/rotate-back, at
+the four raster angles, nearest-bin blended) across the locally dominant raster direction -- measured
+to cut axis_lock 2.75 -> 1.02 at the real Sironia comb site, where a tried-first FFT band-notch did
+not -- blended in only where the gate is > 0 (gate==0 cells returned byte-unchanged); the same two
+oddity discs are excluded
+and re-verified bit-exact after the pass. Reference: Worker B RUNBOOK_comb_repair_v1.md S3d/S7. Null
+proof: both flags absent reproduces v8 bit-for-bit (np.array_equal), proven on a real full-sheet run.
+l3_plains_stage_v8.py (2026-10-01, agent_K; Stage H) -- v7 with the districts loader v2 and --h13 DIR / --h14 FILE
+(the heights-v13 record + aux and the heights-v14 surface; unset = v7's paths); every other sheet == v7.
+l3_plains_stage_v7.py (2026-09-29, agent_J) -- v6 with the sheet geometry through cearoi_s12_sheet_geom_v1 (the window's frame
+and the mean steps from the adapter), so Polnaria (the azeq sheet) runs; the ten sheets == v6 bit-exact.
+
+l3_plains_stage_v6.py -- v5 with the antecedent carve's lateral spread bounded by the nearest channel bed and
+the land floor (ET v2 put 9,939 plain cells below sea level through the spread), and the land floor again after the super rivers.
+
+l3_plains_stage_v5.py -- v4 with a land floor in the antecedent carve (ET cut coastal cells below sea level),
+the R99 canyon trunk out of the record-protection gate, and de-duplicated super-river mouths.
+
+l3_plains_stage_v4.py -- v3 with canyons moved to Stage C v11 / driver v12 (the stamp is legacy, --stamp-canyons),
+domain-warped plains-variety noise, the antecedent carve of the pre-variety trunks, and super rivers traced on this surface
+with width-scaled meanders, bend-apex oxbows and a lobate fan delta.
+
+l3_plains_stage_v3.py -- v2 + plains variety (R98), canyon systems (R99), super rivers (R97) and the cliff pass (R96).
+
+l3_plains_stage_v2.py -- v1 with a pre-relief floor at the intermontane value for plains inside mountain districts
+(no long straight D8 channels on smooth mountain-district plains; R93-1).
+
+l3_plains_stage_v1.py -- Stage F, the plains and floors stage on the FULL SHEET (architecture §F; ADQ-98 GO and the
+author 2026-09-25: "build full sheet, include plains uplifts, cliffs, carving, and all"). The S11 carve pilot's pipeline
+(l3_carve_windows_v5) ported from 2048-px windows to the whole native sheet, after Stages D (mountains) and E (glacial),
+with the author's picks:
+  ADQ-55  plains lever B = 3 (quiet-class pre-relief and trunk depth x B), the amplitude factor a = 1 (C2);
+  ADQ-70  soft block-mean conservation, 25 m, for the plains only;
+  ADQ-71  plains re-detailed from the v13 base (unprotected plain cells outside the R78-2 rim band and the Stage G
+          feather band);
+  ADQ-72  the Riftlands floor released and carved (LP; v5's wall ring / rim band / steep / crater / channel rules);
+  ADQ-73  per-row defaults (carried through the district recipes);
+  R82-3/4 pre-relief + multi-scale dissection, fans at mountain exits, valley floors, looping meanders with oxbows,
+          LAKE BEDS as a separate render field, DELTAS at the large mouths (declared heuristics, no sediment budget).
+The mountain sub-stage of the pilot (micro scale, S1 fabric, S5 ridge) is RETIRED (architecture §F): the mountain-stage
+cells (Stage D domain) and the glacial pass's cells are HELD here, as are protected cells (cliffs R23-3, passes,
+channels, the Riftlands walls, water). Drainage is routed over the whole sheet, so the mountains' rivers cross the plains.
+
+    python l3_plains_stage_v1.py --slug lp --field <Stage C dir> --lem <Stage D dir> --glacial <Stage E dir> --out <new dir>
+Outputs <slug>_elev_v17.npy, <slug>_lake_bed.npy (depth below the surface, m), <slug>_heights_v17.json, a sheet plate.
+"""
+import argparse
+import os   # v9 (R123-4, S3): for CEAROI_PROJECT (see PROJECT below)
+import json
+import time
+from datetime import date
+from pathlib import Path
+
+import numpy as np
+from numba import njit
+from PIL import Image, ImageDraw
+from scipy import ndimage
+
+import cearoi_carve_families_v2 as FAM
+import cearoi_channels_v1 as CH
+import cearoi_districts_loader_v2 as DL     # v8: + the Stage H generation v11 (sparse; every other sheet == v7)
+import cearoi_erosion_v6 as E5
+import cearoi_f5_metrics_v1 as F5
+import cearoi_metric_v1 as M
+import cearoi_native_geom_v1 as G
+import cearoi_s12_sheet_geom_v1 as SGEO     # v7: the sheet geometry adapter (the ten sheets' NativeTransform; Polnaria's azeq frame)
+import cearoi_noise_v1 as NZ
+import cearoi_operators_v1 as OPS
+import l3_source_support_v1 as SOURCE
+import cearoi_seeds_v1 as SS
+import cearoi_sheet_geom_v2 as SG
+import l3_mountain_lem_v39 as MTN39   # v9 (R123-4, S3): reused for --plain-erod-bands (erod_band_field,
+                                       # erod_band_field_v39_local, _parse_erod_bands) -- imported, not copied
+
+PROJECT = Path(os.environ["CEAROI_PROJECT"]) if os.environ.get("CEAROI_PROJECT") else Path(__file__).resolve().parents[3]   # v9 (R123-4): env override (a copy run outside scripts/), mirroring l3_mountain_lem_v39
+RF = PROJECT / "v3_new_world/modeling/intermediates/rf1"
+SEED = 20260918
+BLOCK = 96
+A_AMP = 1.0                 # ADQ-55: C2
+PLAINS_B = 3.0              # ADQ-55: plains lever
+CONSERVE_T_M = 25.0         # ADQ-70
+SCALES = [("coarse", 4000.0, 0.55, 1.0), ("mid", 400.0, 0.30, 0.5), ("fine", 40.0, 0.15, 0.25)]
+RIFT_FLOOR = dict(depth=40.0, prerelief=14.0, width=8.0, floor_frac=0.5, fabric=8.0, ridge=0.0)
+EXTRA_DEPTH_CAP = {8: 120.0, 9: 120.0, 7: 0.0}          # v1: valleys / corridors inside ranges (declared)
+EXTRA_PRERELIEF = {11: 1.0}                              # v1: margins beyond the R91 reach are plain-like
+DELTA_Q = 5000.0            # m3/s: L8 river class 4+ (R82-4 "the large mouths")
+DELTA_SLOPE = 0.12          # m per km across the delta plain
+QUIET_CAP_MULT = 2.0        # quiet-class trunk depth cap after B = 2 x the partition cap (plains 180 m)
+VARIETY_AMP = {6: 90.0, 7: 40.0, 12: 120.0, 13: 60.0, 15: 12.0, 14: 70.0, 3: 100.0, 16: 120.0, 5: 150.0, 4: 40.0, 9: 60.0}   # R98, m
+VARIETY_DEFAULT_AMP, VAR_COAST_KM, VAR_FOOT_KM = 80.0, 40.0, 25.0
+SUPER_STEM_FRAC, SUPER_MIN_KM = 0.05, 800.0   # R97
+ANT_ACC_KM2, ANT_MAX_CUT_M, ANT_EPS_PER_KM, ANT_SPREAD_PX = 1000.0, 350.0, 0.05, 2.0   # v4: antecedent carve of the pre-variety trunks
+SUPER_TRACE_MIN_FRAC = 0.6                 # v4: a super river needs a main stem of at least 0.6 x SUPER_MIN_KM on this surface
+
+
+@njit(cache=True)
+def antecedent_carve(order_desc, recv, z, chan, free, dist_m, eps_per_m, max_cut, floor_m=1.0):
+    '''v4: walk the pre-variety channel cells downstream; lower each free receiver below its donor (cut capped).'''
+    n = 0
+    for i in range(order_desc.size):
+        c = order_desc[i]
+        if not chan[c]:
+            continue
+        r = recv[c]
+        if r < 0 or not free[r]:
+            continue
+        lim = z[c] - eps_per_m * dist_m[c]
+        if z[r] > lim:
+            new = lim
+            if z[r] - new > max_cut:
+                new = z[r] - max_cut
+            if new < floor_m:                  # v5: never below the land floor
+                new = floor_m
+            if new >= z[r]:
+                continue
+            z[r] = new
+            n += 1
+    return n
+ISL_MAX_KM2, CLIFF_BENCH_KM = 150000.0, 10.0   # R96
+PRERELIEF_FLOOR_PX = [0]      # v2: count of floored cells (reported)
+V13_FADE_PX = 12            # ~25 km: the plains meet the mountain stage at the record base level
+CLS = dict(ocean=0, fjord=1, lake=2, channel=3, range=4, lone=5, hill=6, pass_authored=7, valley=8, pass_corridor=9,
+           rift=10, margin=11, plain=12)
+
+
+def blocks_to_px(blk, H, W):
+    a = np.kron(blk, np.ones((BLOCK, BLOCK), blk.dtype))
+    return np.pad(a, ((0, max(0, H - a.shape[0])), (0, max(0, W - a.shape[1]))), mode="edge")[:H, :W]
+
+
+def smoothstep(t):
+    t = np.clip(t, 0, 1)
+    return t * t * (3 - 2 * t)
+
+
+# v9 (R123-4, S3): the two R122-2 kept-oddity protection discs (native cy, cx, radius_km). Excluded from BOTH
+# --plain-erod-bands and --plain-destripe's eligible masks -- these are legitimate, already-reviewed textures, not
+# the raster-locked defect the two flags repair.
+ODDITY_DISCS_V9 = {
+    "kal_torith": [(1536, 1216, 25.0)],   # EXC-COMB-1
+    "maris": [(6720, 2960, 25.0)],        # EXC-COMB-2
+}
+
+
+def _oddity_disc_mask_v9(slug, H, W, dy_km, dx_km):
+    """v9 (R122-2): True within radius_km (physical, via the sheet's own per-axis step) of each listed oddity
+    centre for this slug; all-False for every other slug."""
+    import numpy as _np
+    m = _np.zeros((H, W), bool)
+    for cy, cx, r_km in ODDITY_DISCS_V9.get(slug, []):
+        if not (0 <= cy < H and 0 <= cx < W):
+            continue
+        ry = max(1, int(round(r_km / max(dy_km, 1e-6))))
+        rx = max(1, int(round(r_km / max(dx_km, 1e-6))))
+        ya, yb = max(0, cy - ry - 1), min(H, cy + ry + 2)
+        xa, xb = max(0, cx - rx - 1), min(W, cx + rx + 2)
+        yy, xx = _np.mgrid[ya:yb, xa:xb]
+        d_km = _np.hypot((yy - cy) * dy_km, (xx - cx) * dx_km)
+        m[ya:yb, xa:xb] |= (d_km <= r_km)
+    return m
+
+
+def _parse_plain_destripe(spec):
+    """v9 (R123-4, S3): the --plain-destripe SET 'thresh=<axis-lock ceiling>;tile_km=<km>;hop_km=<km>;across=<km>;
+    along=<km>;hp=<km>;tensor=<km>;ax_tol=<deg>;rel_km=<km>;rel_floor=<m>'. Defaults: thresh=1.6 (Worker B's atlas
+    axis_lock_real_ceiling, out/defect_atlas_v1.json); tile_km=64.0, hop_km=32.0 (the gate's tile scale and 50%
+    overlap hop -- MEASURED: axis_lock has no validated generalization finer than Worker B's own single 64 km
+    rough-masked window; gating with a smoothed per-pixel/block FIELD at 8-96 km either diluted the comb site's
+    own exceedance or leaked onto ordinary gently-sloping terrain -- gating with a HARD per-TILE scalar AT the
+    validated 64 km scale is what kept a quiet control's gate near 0); across=1.0, along=3.0 (the directional-
+    smooth filter's anisotropic sigmas: MEASURED on the real Sironia comb site that an FFT band-notch barely
+    moved axis_lock -- it is a broadband GRADIENT/structure-tensor measure, not a single spectral line -- while
+    a short anisotropic smooth ACROSS the locally dominant raster direction does); hp=6.0 (Worker B's HP_KM);
+    tensor=8.0 (Worker B's TENSOR_WIN_KM); ax_tol=8.0 (Worker B's AX_TOL_DEG, also the destripe filter's bin
+    width); rel_km=10.0 (Worker B's REL_KM), rel_floor=75.0 (Worker B's plain-family rel_min*0.5, the atlas's own
+    relaxed fallback for low-relief families) -- MEASURED NECESSARY: without a relief floor, ordinary gently-
+    sloping low-relief ground can transiently register a high ratio just because its local gradient direction
+    happens to point near a raster axis, not because of a comb; excluding low-relief cells from the ratio (the
+    same rough-mask idea Worker B's own tool uses) removes that false-positive source."""
+    cfg = dict(thresh=1.6, tile_km=64.0, hop_km=32.0, across=1.0, along=3.0, hp=6.0, tensor=8.0, ax_tol=8.0,
+               rel_km=10.0, rel_floor=75.0)
+    for part in (spec or "").split(";"):
+        part = part.strip()
+        if not part:
+            continue
+        k, v = part.split("=")
+        cfg[k.strip()] = float(v)
+    return cfg
+
+
+def _axis_lock_field_v9(z64, step_km, hp_km, tensor_km, ax_tol_deg, rel_km, rel_floor_m):
+    """v9 (R123-4, S3): per-pixel inputs for --plain-destripe's gate: Worker B's axis_lock formula (structure-
+    tensor energy within +-ax_tol_deg of the raster axes/diagonals, over uniform expectation), evaluated per
+    pixel in native pixel-index space (no iso-resample: raster-axis lock is a pixel-grid-alignment concept, not
+    a physical-angle one), with Worker B's rough-mask idea (relief >= rel_floor_m over a rel_km window) applied
+    so low-relief ground never contributes -- MEASURED necessary: without it, ordinary gently-sloping plain with
+    no comb at all can transiently register a high ratio just because its local gradient direction happens to
+    point near a raster axis. The actual gate is a TILE-SCALAR at Worker B's own validated 64 km aggregation
+    footprint, built by _axis_lock_gate_v9 from this function's output, because MEASURED (on the real Sironia
+    comb/control sites): a smoothed per-pixel/block FIELD at any block size from 8-96 km either dilutes the
+    targeted site's own exceedance (coarse) or leaks onto ordinary terrain whose LOCAL gradient transiently
+    points near a raster axis (fine) -- axis_lock has no validated generalization finer than the single 64 km
+    rough-masked window Worker B's own tool uses. Returns (lam_rough float64 HxW, near float64 HxW, hp float64
+    HxW, th_deg float64 HxW) -- the raw per-pixel ingredients _axis_lock_gate_v9 aggregates per tile, and the
+    high-pass/orientation the destripe filter reuses."""
+    import numpy as _np
+    from scipy import ndimage as _ndi
+    hp = z64 - _ndi.gaussian_filter(z64, hp_km / step_km)
+    gy, gx = _np.gradient(hp)
+    w = tensor_km / step_km
+    jxx = _ndi.gaussian_filter(gx * gx, w); jyy = _ndi.gaussian_filter(gy * gy, w); jxy = _ndi.gaussian_filter(gx * gy, w)
+    lam = _np.sqrt((jxx - jyy) ** 2 + 4.0 * jxy ** 2)
+    th = (_np.degrees(0.5 * _np.arctan2(2.0 * jxy, jxx - jyy)) + 180.0) % 180.0
+    d = _np.abs(((th + 22.5) % 45.0) - 22.5)
+    near = (d <= ax_tol_deg).astype(_np.float64)
+    n = max(3, int(round(rel_km / step_km)))
+    rel = _ndi.maximum_filter(z64, n) - _ndi.minimum_filter(z64, n)
+    rough = (rel >= rel_floor_m).astype(_np.float64)
+    del rel, gy, gx, jxx, jyy, jxy, d
+    lam_rough = lam * rough
+    del lam, rough
+    return lam_rough, near, hp, th
+
+
+def _axis_lock_gate_v9(lam_rough, near, step_km, ax_tol_deg, thresh, tile_km=64.0, hop_km=32.0):
+    """v9 (R123-4, S3): the --plain-destripe GATE, a hard per-TILE scalar (1.0 if that 64 km tile's Worker-B-
+    style rough-masked axis_lock exceeds thresh, else 0.0), overlap-added (50% hop, Hanning synthesis weight)
+    into a smooth 0..1 map so tile edges are not hard seams. tile_km defaults to Worker B's own FOOTPRINT_KM
+    (64) -- MEASURED (see _axis_lock_field_v9): this is the ONLY aggregation scale the discriminator is
+    validated at; gating at it, rather than at a finer smoothed field, is what keeps a quiet control's gate at
+    or near 0.0 (measured 0.000 at hop=64 (non-overlapping), ~0.015 mean / 0.42 max at hop=32 (the better-
+    covering default) on the real Sironia control site) while still lighting up the comb site's own tile(s)."""
+    import numpy as _np
+    H, W = lam_rough.shape
+    tpx = max(32, int(round(tile_km / step_km))); tpx += tpx % 2
+    tpx = min(tpx, H, W)
+    hop = max(16, int(round(hop_km / step_km)))
+    win1 = _np.hanning(tpx).astype(_np.float64); win1 = _np.maximum(win1, 1e-3)
+    win2d = _np.outer(win1, win1)
+    uniform_exp = (2.0 * ax_tol_deg * 4.0) / 180.0
+    ys = sorted(set(list(range(0, max(1, H - tpx), hop)) + [max(0, H - tpx)]))
+    xs = sorted(set(list(range(0, max(1, W - tpx), hop)) + [max(0, W - tpx)]))
+    gate_acc = _np.zeros((H, W), _np.float64)
+    wsum = _np.zeros((H, W), _np.float64)
+    num_full = lam_rough * near
+    for y0 in ys:
+        for x0 in xs:
+            den_s = float(lam_rough[y0:y0 + tpx, x0:x0 + tpx].sum())
+            num_s = float(num_full[y0:y0 + tpx, x0:x0 + tpx].sum())
+            axl = (num_s / den_s) / uniform_exp if den_s > 1e-6 else 1.0
+            g = 1.0 if axl > thresh else 0.0
+            gate_acc[y0:y0 + tpx, x0:x0 + tpx] += g * win2d
+            wsum[y0:y0 + tpx, x0:x0 + tpx] += win2d
+    del num_full
+    return gate_acc / _np.maximum(wsum, 1e-9)
+
+
+def _destripe_apply_v9(hp, th_deg, step_km, across_km, along_km):
+    """v9 (R123-4, S3): a directional anisotropic-smooth destripe, built the SAME way erod_band_field already
+    builds its oriented bands (rotate -> anisotropic gaussian -> rotate back), applied at the FOUR raster angles
+    (0, 45, 90, 135) and blended per-pixel between the two nearest bins by th_deg (from _axis_lock_field_v9).
+    MEASURED on the real Sironia comb site (not assumed): an FFT band-notch across the diagnosed comb
+    wavelength/angle barely moved axis_lock (a global pass left comb_prom unchanged or worse; a block-tiled pass
+    still only cut axis_lock a few percent), because axis_lock is a broadband gradient/structure-tensor measure,
+    not a single spectral line -- a short anisotropic smooth ACROSS the locally dominant raster direction (small
+    across_km, larger along_km to leave along-direction shape alone) is what actually reduces it: 2.75 -> 1.02 at
+    that site (a 63% cut) with across=1.0, along=3.0 km. Returns hp_filtered float64 HxW."""
+    import numpy as _np
+    from scipy import ndimage as _ndi
+    H, W = hp.shape
+    s = float(step_km)
+    across_px = max(0.5, across_km / s); along_px = max(across_px, along_km / s)
+    bins_deg = (0.0, 45.0, 90.0, 135.0)
+
+    def _dir_smooth(angle_deg):
+        if angle_deg == 0.0:
+            return _ndi.gaussian_filter(hp, (across_px, along_px))
+        if angle_deg == 90.0:
+            return _ndi.gaussian_filter(hp, (along_px, across_px))
+        rot = _ndi.rotate(hp, -angle_deg, reshape=True, order=1, mode="reflect")
+        rot = _ndi.gaussian_filter(rot, (across_px, along_px))
+        back = _ndi.rotate(rot, angle_deg, reshape=True, order=1, mode="reflect")
+        del rot
+        cy0, cx0 = back.shape[0] // 2, back.shape[1] // 2
+        out = back[cy0 - H // 2: cy0 - H // 2 + H, cx0 - W // 2: cx0 - W // 2 + W]
+        if out.shape != (H, W):
+            out = _np.resize(out, (H, W))
+        return out
+
+    idx_f = (th_deg % 180.0) / 45.0
+    i0 = (_np.floor(idx_f).astype(_np.int64) % 4)
+    i1 = (i0 + 1) % 4
+    frac = idx_f - _np.floor(idx_f)
+    out = _np.zeros((H, W), _np.float64)
+    for bi, ang in enumerate(bins_deg):
+        sm = _dir_smooth(ang)
+        sel0 = (i0 == bi); sel1 = (i1 == bi)
+        out[sel0] += sm[sel0] * (1.0 - frac[sel0])
+        out[sel1] += sm[sel1] * frac[sel1]
+        del sm, sel0, sel1
+    return out
+
+
+def network(z, geom, outlets, weights):
+    H, W = z.shape
+    gyy = np.ascontiguousarray(geom["gyy"], np.float32).ravel(); gxy = np.ascontiguousarray(geom["gxy"], np.float32).ravel()
+    gyx = np.ascontiguousarray(geom["gyx"], np.float32).ravel(); gxx = np.ascontiguousarray(geom["gxx"], np.float32).ravel()
+    area = np.ascontiguousarray(geom["area_km2"], np.float64).ravel()
+    seeds = np.ascontiguousarray(outlets)
+    zf = E5.fill_epsilon(z.astype(np.float64), seeds, 1e-4, np.ones(8, np.float64), False)
+    recv, dist = E5.steepest_receivers(zf, seeds.ravel(), gyy, gxy, gyx, gxx, H, W, False)
+    order = np.argsort(zf, kind="stable").astype(np.int32)
+    acc = np.zeros(H * W, np.float64)
+    E5.accumulate_area(order, recv, (area * weights.ravel()), acc)
+    return zf, recv, np.asarray(dist), acc.reshape(H, W)
+
+
+def recipe_fields(dist_px, cls, protect):
+    H, W = cls.shape
+    keys = ("depth", "prerelief", "width", "floor_frac")
+    luts = {k: np.zeros(17, np.float32) for k in keys}
+    mean_lut = np.zeros(17, bool)
+    for code in range(17):
+        r = FAM.recipe_for(code)
+        for k in keys:
+            luts[k][code] = float(r[k])
+        mean_lut[code] = bool(r["meander"])
+    fields = {k: ndimage.gaussian_filter(luts[k][dist_px], 24) for k in keys}
+    meander = mean_lut[dist_px]
+    capd = np.full((H, W), 1e9, np.float32)
+    for c, v in {**FAM.PARTITION_DEPTH_CAP, **EXTRA_DEPTH_CAP}.items():
+        capd[cls == c] = v
+    fields["depth"] = np.minimum(fields["depth"], capd)
+    rift = cls == CLS["rift"]
+    for k in keys:
+        fields[k] = np.where(rift, np.float32(RIFT_FLOOR[k]), fields[k]).astype(np.float32)
+    meander = meander | rift
+    pre_share = np.zeros((H, W), np.float32)
+    for c, v in {**FAM.PARTITION_PRERELIEF, **EXTRA_PRERELIEF}.items():
+        pre_share[cls == c] = v
+    fields["prerelief"] = np.where(rift, fields["prerelief"], fields["prerelief"] * pre_share)
+    # v2 (R93-1): plains / unreached margins in mountain districts get the intermontane pre-relief floor and may meander
+    im_ = FAM.recipe_for(13)
+    mtn_d_ = [c_ for c_ in range(1, 17) if float(FAM.recipe_for(c_)['prerelief']) == 0.0]   # mountain districts (recipe pre-relief 0)
+    low_ = np.isin(cls, (11, 12)) & np.isin(dist_px, mtn_d_) & (fields['prerelief'] < float(im_['prerelief']))
+    fields['prerelief'] = np.where(low_, np.float32(im_['prerelief']), fields['prerelief'])
+    meander = meander | (low_ & bool(im_['meander']))
+    PRERELIEF_FLOOR_PX[0] = int(low_.sum())
+    qm = np.isin(cls, FAM.QUIET_CLS + (11,))
+    fields["prerelief"] = np.where(qm, fields["prerelief"] * PLAINS_B, fields["prerelief"])
+    fields["depth"] = np.where(qm, np.minimum(fields["depth"] * PLAINS_B, QUIET_CAP_MULT * capd), fields["depth"])
+    quiet = qm & ~protect
+    return fields, meander, quiet
+
+
+def prerelief(z, amp_field, protect, water, step, *keys):
+    H, W = z.shape
+    scale_px = max(4.0, 120.0 / step)
+    f = NZ.value_noise((H, W), scale_px, *keys, "prerelief", octaves=5, persistence=0.55)
+    f = f - f.mean(); f = f / max(float(f.std()) * 2.5, 1e-9)
+    d = ndimage.distance_transform_edt(~(protect | water))
+    taper = np.clip(d / 6.0, 0.0, 1.0)
+    dz = amp_field * f * taper
+    dz[protect] = 0.0
+    return (z.astype(np.float64) + dz).astype(np.float32), float(np.abs(dz).max())
+
+
+def dissect(z, z_orig, acc, recv, depth_field, width_field, floor_frac, acc0, dshare, wshare, protect, land_floor, a, band_mult=None):
+    H, W = z.shape
+    rel = acc / acc0
+    if band_mult is not None:
+        rel = rel * np.asarray(band_mult, np.float64)   # v9 (R123-4, S3): --plain-erod-bands
+    chan = (rel >= 1.0) & ~protect
+    if not chan.any():
+        return z, chan, 0.0
+    dch = depth_field * a * dshare * np.clip(rel ** 0.35, 0, 1)
+    wch = np.maximum(1.0, width_field * wshare * np.clip(rel, 1, 64) ** 0.25)
+    dist, (iy, ix) = ndimage.distance_transform_edt(~chan, return_indices=True)
+    d_near = dch[iy, ix]; w_near = wch[iy, ix]; ff = floor_frac[iy, ix]
+    del iy, ix
+    t = np.clip(dist / np.maximum(w_near, 1e-6), 0, 1)
+    prof = np.where(t < ff, 1.0, ((1.0 - t) / np.maximum(1.0 - ff, 1e-6)) ** 1.6)
+    cut = np.where(dist <= w_near, d_near * prof, 0.0)
+    del dist, t, prof, d_near, w_near, ff
+    cut[protect] = 0.0
+    z64 = z.astype(np.float64)
+    out = z64 - cut
+    out = np.where(land_floor & (out < 1.0), np.minimum(z64, 1.0), out)
+    rr = recv.reshape(H, W); valid = rr >= 0
+    flat = out.ravel()
+    rz = np.where(valid.ravel(), flat[np.clip(rr.ravel(), 0, H * W - 1)], -1e9)
+    lim = np.minimum(rz - 0.1, z64.ravel())
+    m = (~protect.ravel()) & (flat < lim) & (cut.ravel() > 0)
+    flat[m] = lim[m]
+    out = np.minimum(flat.reshape(H, W), z_orig.astype(np.float64) + 1e-6)
+    return out.astype(np.float32), chan, float(cut.max())
+
+
+def fans(z, cls, mtn, acc, recv, protect, acc_mid, a, *keys):
+    """Alluvial fans where a trunk leaves the mountain stage onto the plain: a declared lift <= 25 m x a at the apex."""
+    H, W = z.shape
+    rr = recv.ravel(); ok = rr >= 0
+    donors = np.zeros(H * W, bool)
+    src = np.nonzero(ok & mtn.ravel() & (acc.ravel() >= acc_mid))[0]
+    donors[rr[src]] = True
+    apex = donors.reshape(H, W) & (cls == CLS["plain"]) & ~protect
+    ys, xs = np.nonzero(apex)
+    if ys.size == 0:
+        return z, 0
+    rng = SS.rng(SEED, "stageF-fans", *keys)
+    lift = np.zeros((H, W), np.float32)
+    for y, x in zip(ys, xs):
+        r = float(np.clip(8 + 4 * np.log2(max(acc[y, x] / acc_mid, 1.0)), 8, 40)) * float(rng.uniform(0.97, 1.03))
+        h0 = 25.0 * a * float(rng.uniform(0.97, 1.03))
+        ya, yb = max(0, int(y - r)), min(H, int(y + r + 1)); xa, xb = max(0, int(x - r)), min(W, int(x + r + 1))
+        yy, xx = np.mgrid[ya:yb, xa:xb]
+        d = np.hypot(yy - y, xx - x) / r
+        f = np.where(d < 1, h0 * (1 - d) ** 2, 0.0).astype(np.float32)
+        sub = lift[ya:yb, xa:xb]
+        np.maximum(sub, f, out=sub)
+    lift[protect | (cls != CLS["plain"])] = 0.0
+    return (z.astype(np.float64) + lift).astype(np.float32), int(ys.size)
+
+
+def meander_loops(z, chan_mid, cls, zf, recv, dist_m, protect, meander_ok, step, a, *keys):
+    """Re-draw low-gradient plain trunks as looping courses with oxbows (R82-3); per-reach bounding boxes."""
+    H, W = z.shape
+    rr = recv.reshape(H, W)
+    ok = rr >= 0
+    zfl = zf.ravel()
+    slope = np.zeros(H * W)
+    o = ok.ravel()
+    slope[o] = (zfl[o] - zfl[rr.ravel()[o]]) / np.maximum(dist_m.ravel()[o], 1.0)
+    slope = slope.reshape(H, W)
+    low = chan_mid & meander_ok & np.isin(cls, (CLS["plain"], CLS["rift"])) & (slope < 0.0008) & ~protect
+    del slope
+    lab, n = ndimage.label(low, np.ones((3, 3), bool))
+    out = z.astype(np.float64)
+    valid = ~protect & ~np.isin(cls, (0, 1, 2, 3))
+    rng = SS.rng(SEED, "stageF-meander", *keys)
+    reaches = []
+    sizes = ndimage.sum(low, lab, range(1, n + 1)) if n else []
+    for i, sl in enumerate(ndimage.find_objects(lab), 1):
+        if sl is None or sizes[i - 1] < 60:
+            continue
+        pad = 30
+        y0, y1 = max(0, sl[0].start - pad), min(H, sl[0].stop + pad); x0, x1 = max(0, sl[1].start - pad), min(W, sl[1].stop + pad)
+        comp = lab[y0:y1, x0:x1] == i
+        try:
+            path = CH._farthest_pair_path(comp)
+        except Exception:
+            continue
+        if path is None or len(path) < 12:
+            continue
+        path = np.asarray(path, np.float64)
+        L = float(np.sum(np.hypot(*np.diff(path, axis=0).T)))
+        width_px = max(1.0, 1.5 * a)
+        corridor = float(np.clip(0.06 * L, 4.0, 18.0))
+        so = out[y0:y1, x0:x1]; sv = valid[y0:y1, x0:x1]; sp = protect[y0:y1, x0:x1]
+        hh, ww = so.shape
+        course = CH.meander_course(path, SEED, (*keys, "reach", i), corridor, width_px, terrain=so, valid=sv, h=3.0, n_waves=7)
+        yy = np.clip(np.rint(course[:, 0]).astype(int), 0, hh - 1); xx = np.clip(np.rint(course[:, 1]).astype(int), 0, ww - 1)
+        prof = so[yy, xx] - (3.0 + 4.0 * a)
+        prof = np.minimum.accumulate(prof) if so[yy[0], xx[0]] >= so[yy[-1], xx[-1]] else np.minimum.accumulate(prof[::-1])[::-1]
+        okc = ~sp[yy, xx]
+        np.minimum.at(so, (yy[okc], xx[okc]), prof[okc])
+        cm = np.zeros((hh, ww), bool); cm[yy[okc], xx[okc]] = True
+        wid = int(round(width_px - 1))
+        if wid >= 1:
+            dil = ndimage.binary_dilation(cm, iterations=wid)
+            bank = dil & ~cm & ~sp
+            _, (iy, ix) = ndimage.distance_transform_edt(~cm, return_indices=True)
+            so[bank] = np.minimum(so[bank], so[iy, ix][bank] + 1.0)
+        n_ox = int(rng.poisson(L * step / 60.0)) if len(yy) >= 12 else 0
+        for _ in range(n_ox):
+            k = int(rng.integers(3, len(yy) - 3))
+            t = course[k + 2] - course[k - 2]; t = t / max(np.hypot(*t), 1e-9)
+            nrm = np.array([-t[1], t[0]]) * (1 if rng.random() < 0.5 else -1)
+            c = course[k] + nrm * corridor * 1.4
+            r = corridor * 0.9
+            ang0 = np.arctan2(-nrm[0], -nrm[1])
+            for ang in np.linspace(ang0 - 1.2, ang0 + 1.2, int(6 * r)):
+                py, px = int(round(c[0] + r * np.sin(ang))), int(round(c[1] + r * np.cos(ang)))
+                if 0 <= py < hh and 0 <= px < ww and not sp[py, px] and sv[py, px]:
+                    so[py, px] = so[py, px] - 2.0
+        L2 = float(np.sum(np.hypot(*np.diff(course, axis=0).T)))
+        reaches.append(dict(reach=i, px=int(comp.sum()), sinuosity_d8=round(L / max(float(np.hypot(*(path[-1] - path[0]))), 1.0), 3),
+                            sinuosity_meandered=round(L2 / max(float(np.hypot(*(course[-1] - course[0]))), 1.0), 3), oxbows=n_ox))
+    return out.astype(np.float32), reaches
+
+
+def conserve_block_means(z, z0, protect, step, block_km=64.0):
+    H, W = z.shape
+    b = max(4, int(round(block_km / step)))
+    hb, wb = -(-H // b), -(-W // b)
+    dz = np.zeros((hb * b, wb * b)); cnt = np.zeros((hb * b, wb * b))
+    dz[:H, :W] = np.where(protect, 0.0, z.astype(np.float64) - z0); cnt[:H, :W] = (~protect)
+    S = dz.reshape(hb, b, wb, b).sum(axis=(1, 3)); C = cnt.reshape(hb, b, wb, b).sum(axis=(1, 3))
+    del dz, cnt
+    mean_b = np.where(C > 0, S / np.maximum(C, 1), 0.0)
+    before = float(np.abs(mean_b).max())
+    yy = (np.arange(H) + 0.5) / b - 0.5; xx = (np.arange(W) + 0.5) / b - 0.5
+    out = z.astype(np.float64)
+    free = ~protect
+    for it in range(8):                                 # v1: iterate (the sigma-1 smoothing diluted isolated deficits)
+        ex = np.sign(mean_b) * np.maximum(np.abs(mean_b) - CONSERVE_T_M, 0.0)
+        if np.abs(ex).max() < 1.0:
+            break
+        for r0 in range(0, H, 512):                     # bilinear block-centre correction, row blocks
+            Y, X = np.meshgrid(yy[r0:r0 + 512], xx, indexing="ij")
+            corr = ndimage.map_coordinates(ex, [Y, X], order=1, mode="nearest")
+            sub = out[r0:r0 + 512]; fr = free[r0:r0 + 512]
+            sub[fr] -= corr[fr]
+        dz = np.zeros((hb * b, wb * b)); dz[:H, :W] = np.where(protect, 0.0, out - z0)
+        S = dz.reshape(hb, b, wb, b).sum(axis=(1, 3)); del dz
+        mean_b = np.where(C > 0, S / np.maximum(C, 1), 0.0)
+    return out.astype(np.float32), before
+
+
+def lake_beds(lake_id, cls, valley_lake, terminal_lake, area_km2, *keys):
+    H, W = cls.shape
+    depth = np.zeros((H, W), np.float32)
+    bodies = (lake_id > 0) | (cls == CLS["lake"])
+    lab, n = ndimage.label(bodies)
+    rng = SS.rng(SEED, "lake-beds", *keys)
+    kinds = {"terminal": 0, "valley": 0, "open": 0}
+    for i, sl in enumerate(ndimage.find_objects(lab), 1):
+        if sl is None:
+            continue
+        m = lab[sl] == i
+        A = float(area_km2[sl][m].sum())
+        d = ndimage.distance_transform_edt(np.pad(m, 1))[1:-1, 1:-1]
+        R = max(float(d[m].max()), 1.0)
+        bowl = np.clip(1.0 - ((R - d) / R) ** 2, 0.0, 1.0)
+        if terminal_lake[sl][m].mean() > 0.5:
+            dmax, bowl = 2.0, np.ones_like(bowl); kinds["terminal"] += 1
+        elif valley_lake[sl][m].mean() > 0.5:
+            dmax = min(20.0, 0.8 * np.sqrt(A)); kinds["valley"] += 1
+        else:
+            dmax = 0.8 * np.sqrt(A) * float(rng.uniform(0.97, 1.03)); kinds["open"] += 1
+        sub = depth[sl]; sub[m] = (dmax * bowl)[m]
+    return depth, n, kinds
+
+
+def deltas(z, cls, lake_id, protect, Q, rclass, end_mask, step, dy, dx, *keys):
+    """R82-4: deltas at the large mouths (L8 river class >= 4, Q >= 5,000 m3/s). The shoreline is the partition's (not
+    moved): the land within R of the mouth is graded to a delta plain (water level + 0.5 m + 0.12 m/km), fading at R and
+    never touching ground > 60 m above the plain (bluffs), with seeded distributaries cut to the water."""
+    H, W = z.shape
+    sea = np.isin(cls, (0, 1)); lake = (cls == 2) | (lake_id > 0); water = sea | lake
+    near_w = ndimage.distance_transform_edt(~water) <= 3
+    mouths_m = (rclass >= 4) & near_w & ~water & end_mask
+    labd, n = ndimage.label(ndimage.binary_dilation(mouths_m, iterations=3), np.ones((3, 3), bool))
+    lab = np.where(mouths_m, labd, 0)
+    rng = SS.rng(SEED, "stageF-deltas", *keys)
+    out = z.astype(np.float64)
+    recs = []
+    wd, (wy, wx) = ndimage.distance_transform_edt(~water, return_indices=True)
+    for i, sl in enumerate(ndimage.find_objects(lab), 1):
+        if sl is None:
+            continue
+        m = lab[sl] == i
+        ys, xs = np.nonzero(m); ys = ys + sl[0].start; xs = xs + sl[1].start
+        q = Q[ys, xs]; j = int(np.argmax(q)); qm = float(q[j])
+        if qm < DELTA_Q:
+            continue
+        my, mx = int(ys[j]), int(xs[j])
+        ty, tx = int(wy[my, mx]), int(wx[my, mx])
+        into_lake = bool(lake[ty, tx])
+        zw = float(z[ty, tx]) if into_lake else 0.0
+        R = float(np.clip(15.0 * (qm / DELTA_Q) ** 0.4, 10.0, 80.0)) * (0.6 if into_lake else 1.0)
+        rp = int(np.ceil(R / min(dy, dx))) + 2
+        ya, yb, xa, xb = max(0, my - rp), min(H, my + rp + 1), max(0, mx - rp), min(W, mx + rp + 1)
+        YY, XX = np.mgrid[ya:yb, xa:xb]
+        dkm = np.hypot((YY - ty) * dy, (XX - tx) * dx)
+        sub = out[ya:yb, xa:xb]; sp = protect[ya:yb, xa:xb] | water[ya:yb, xa:xb]
+        plane = zw + 0.5 + DELTA_SLOPE * dkm
+        above = sub - plane
+        w = smoothstep((R - dkm) / (0.35 * R)) * np.clip(1.0 - (above - 30.0) / 30.0, 0.0, 1.0)
+        w[sp] = 0.0
+        # keep only the lobe connected to the mouth through graded land
+        lobe, _ = ndimage.label(w > 0.05)
+        lid = lobe[my - ya, mx - xa]
+        if lid == 0:
+            continue
+        w = np.where(lobe == lid, w, 0.0)
+        sub -= w * np.maximum(above, 0.0)
+        # distributaries: from an apex 0.7 R inland along the mouth->land axis
+        land_c = np.array([np.average(YY[w > 0.5], weights=None) if (w > 0.5).any() else my,
+                           np.average(XX[w > 0.5]) if (w > 0.5).any() else mx], np.float64)
+        axis = np.array([land_c[0] - ty, land_c[1] - tx], np.float64); axis /= max(np.hypot(*axis), 1e-9)
+        apex = np.array([ty, tx], np.float64) + axis * (0.7 * R / (0.5 * (dy + dx)))
+        n_d = int(3 + np.clip(2 * np.log10(qm / DELTA_Q), 0, 3) + rng.integers(0, 3))
+        depth_d = 2.0 + 2.0 * (qm / DELTA_Q) ** 0.2
+        for _ in range(n_d):
+            ang = np.arctan2(-axis[0], -axis[1]) + np.radians(rng.uniform(-55, 55))
+            p = apex.copy()
+            for _s in range(int(3 * R / min(dy, dx))):
+                ang += np.radians(rng.normal(0, 12))
+                p += np.array([np.sin(ang), np.cos(ang)])
+                iy_, ix_ = int(round(p[0])), int(round(p[1]))
+                if not (ya <= iy_ < yb and xa <= ix_ < xb):
+                    break
+                if water[iy_, ix_]:
+                    break
+                if not sp[iy_ - ya, ix_ - xa]:
+                    sub[iy_ - ya, ix_ - xa] = min(sub[iy_ - ya, ix_ - xa], max(zw + 0.1, plane[iy_ - ya, ix_ - xa] - depth_d))
+        recs.append(dict(y=my, x=mx, q_m3s=round(qm), into="lake" if into_lake else "sea", radius_km=round(R, 1),
+                         graded_px=int((w > 0.05).sum()), distributaries=n_d))
+    return out.astype(np.float32), recs
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--slug", default="lp")
+    ap.add_argument("--field", required=True)
+    ap.add_argument("--lem", required=True)
+    ap.add_argument("--glacial", required=True)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--plains-variety", action="store_true")
+    ap.add_argument("--canyons", default="")
+    ap.add_argument("--stamp-canyons", action="store_true", help="v4: the legacy v3 canyon stamp (canyons are Stage C v11 / driver v12)")
+    ap.add_argument("--super-rivers", type=int, default=0)
+    ap.add_argument("--cliff-island", type=float, default=0.0)
+    ap.add_argument("--cliff-mainland", type=float, default=0.0)
+    ap.add_argument("--h13", default=None, help="v8: the heights-v13 folder (<slug>_elev_v13.npy + _aux.npz); unset = v7's table by slug")
+    ap.add_argument("--h14", default=None, help="v8: the heights-v14 surface (npy) for the feather-band test; unset = cearoi_sheet_geom_v2.elev_path(slug)")
+    ap.add_argument("--plain-erod-bands", nargs="?", const="", default=None, help="v9 (R123-4, S3): fold oriented erodibility bands (reused from l3_mountain_lem_v39) into the plains dissection threshold on non-protected plain cells (excludes the two R122-2 oddity discs); optional SET 'rel=0.9;along=28;across=4.5;strike=domain|local;sscale=60;bins=12;cmin=0.2' (off = v8)")
+    ap.add_argument("--plain-destripe", nargs="?", const="", default=None, help="v9 (R123-4, S3): remove residual raster-axis periodicity from the plains carve only where a local axis-lock field exceeds a reference ceiling, never on the two R122-2 oddity discs; optional SET 'thresh=1.6;remove=0.85;lam_lo=1.5;lam_hi=16;blk=32' (off = v8)")
+    a = ap.parse_args()
+    slug, out = a.slug, Path(a.out)
+    if out.exists():
+        raise SystemExit(f"REFUSED: {out} exists")
+    t0 = time.perf_counter()
+    log = []
+
+    def say(s):
+        print(s, flush=True); log.append(f"{time.perf_counter() - t0:7.0f}s {s}")
+    F = np.load(Path(a.field) / f"{slug}_uplift_field.npz")
+    lemrep = json.loads((Path(a.lem) / "report.json").read_text(encoding="utf-8"))
+    y0w, x0w, hw, ww = lemrep["window"]
+    sw = (slice(y0w, y0w + hw), slice(x0w, x0w + ww))
+    protC, outl = F["protect"][sw], F["outlets"][sw].copy()
+    trunk_c = F["canyon_trunk"][sw] if "canyon_trunk" in F.files else np.zeros(protC.shape, bool)   # v5
+    part = lemrep["partition"]
+    P = np.load(RF / part / f"{slug}_partition.npz")
+    Hf, Wf = P["cls"].shape
+    if (hw, ww) != (Hf, Wf):
+        outl[0, :] = outl[-1, :] = outl[:, 0] = outl[:, -1] = True
+    cls, lake_id = P["cls"][sw], P["lake_id"][sw]
+    z_rec = np.load(RF / part / f"{slug}_elev_feathered.npy")[sw].astype(np.float32)
+    original_reference = z_rec
+    z_rec = SOURCE.reference_from_field(F, sw, z_rec)
+    source_minimum = SOURCE.minimum_from_field(F, sw)
+    dom = np.load(Path(a.lem) / f"{slug}_lem_domain.npy")
+    zE = np.load(Path(a.glacial) / f"{slug}_glacial.npy").astype(np.float32)
+    touched = np.load(Path(a.glacial) / f"{slug}_glacial_touched.npy")
+    H, W = cls.shape
+    h13 = Path(a.h13) if a.h13 else RF / {"polnaria": "heights_v13_20260920_v4", "ela_tarem": "heights_v13_20260921_v5"}.get(slug, "heights_v13_20260920_v3")   # v8
+    aux = np.load(h13 / f"{slug}_elev_v13_aux.npz")
+    chan_mask = aux["chan_mask"][sw]; cliff = aux["cliff_arcs"][sw]
+    nt = SGEO.sheet_geom(slug, Hf, Wf)     # v7: the adapter (the ten sheets: v6's NativeTransform arithmetic; Polnaria: azeq)
+    geom = nt.geom_grid(np.arange(y0w, y0w + H, dtype=np.float64), np.arange(x0w, x0w + W, dtype=np.float64))
+    dy, dx = nt.mean_step_km(); step = float(0.5 * (dy + dx))
+    # ---- the Riftlands floor release (LP; carve v5's rules on the full sheet)
+    released = np.zeros((H, W), bool)
+    rim_band = np.zeros((H, W), bool)
+    if slug == "lp":
+        cz = np.load(SG.canyon_path(), allow_pickle=False)
+        cshape = tuple(int(v) for v in cz["shape"])
+        canyon = np.unpackbits(cz["canyon"])[: cshape[0] * cshape[1]].reshape(cshape).astype(bool)[sw]
+        crater = np.zeros((H, W), bool)
+        for c in json.loads(SG.elev_path("lp").with_suffix(".json").read_text(encoding="utf-8"))["craters"]:
+            a_, b_, c2, d_ = c["window"]
+            a_, c2, b_, d_ = a_ - y0w, c2 - y0w, b_ - x0w, d_ - x0w
+            crater[max(a_ - 6, 0):max(c2 + 7, 0), max(b_ - 6, 0):max(d_ + 7, 0)] = True
+        wall_ring = canyon & ~ndimage.binary_erosion(canyon, iterations=8)
+        z15 = np.load(RF / "heights_v15_20260921_v1/lp_elev_v15.npy", mmap_mode="r")
+        z16 = np.load(SG.elev_path("lp"), mmap_mode="r")
+        rim_band = np.asarray(z15[sw]) != np.asarray(z16[sw])
+        gy_, gx_ = np.gradient(z_rec.astype(np.float64))
+        steep = np.hypot(gy_, gx_) > (0.08 * 2000.0)
+        del gy_, gx_
+        released = (cls == CLS["rift"]) & protC & ~wall_ring & ~rim_band & ~steep & ~crater & ~chan_mask
+        del canyon, wall_ring, steep
+    protF = (protC & ~released) | dom | touched
+    water = np.isin(cls, (0, 1, 2))
+    say(f"held {int(protF.sum())} px (mountain stage {int(dom.sum())}, glacial {int(touched.sum())}); rift floor released {int(released.sum())}")
+    # ---- plains from the v13 base (ADQ-71), outside the rim band and the Stage G feather band
+    z13 = np.load(h13 / f"{slug}_elev_v13.npy")[sw].astype(np.float32)
+    z13 = SOURCE.plain_base_from_field(F, sw, z13)
+    z_pre = np.load(Path(a.h14) if a.h14 else SG.elev_path(slug), mmap_mode="r")     # v8: --h14
+    feather_band = np.asarray(z_pre[sw]) != original_reference
+    from_v13 = (cls == CLS["plain"]) & ~protF & ~rim_band & ~feather_band
+    # the v13 re-detail fades to the record within V13_FADE_PX of the held mountain stage (the ranges grew on the record plains)
+    wfade = np.clip(1.0 - ndimage.distance_transform_edt(~(dom | touched)) / V13_FADE_PX, 0.0, 1.0)
+    zs = np.where(from_v13, z13 + (zE - z13) * wfade, zE).astype(np.float32)
+    del wfade
+    del z13, feather_band
+    if released.any():
+        m = released.astype(np.float64)
+        num = ndimage.gaussian_filter(zs.astype(np.float64) * m, 3.0); den = ndimage.gaussian_filter(m, 3.0)
+        zs = np.where(released, np.where(den > 1e-3, num / np.maximum(den, 1e-3), zs), zs).astype(np.float32)
+        del num, den, m
+    # ---- districts, runoff, recipes
+    dist_px = blocks_to_px(DL.load_districts(slug, purpose="terrain")["district"].astype(np.uint8), Hf, Wf)[sw]
+    l8 = np.load(RF / f"l8_routing_20260924_v16_p2d_{slug}/{slug}_l8.npz", mmap_mode="r")
+    rf = np.asarray(l8["runoff_mm_yr"][sw], np.float64)
+    rmean = max(float(np.nanmean(rf[~water])), 1e-6)
+    weights = np.where(np.isnan(rf), 1.0, np.clip(rf / rmean, 0.1, 3.0))
+    del rf
+    fields, meander_ok, quiet = recipe_fields(dist_px, cls, protF)
+    land_floor = ~(cls == CLS["rift"])
+    outlets = outl.copy()
+    if released.any():
+        for c in json.loads(SG.elev_path("lp").with_suffix(".json").read_text(encoding="utf-8"))["craters"]:
+            a_, b_, c2, d_ = c["window"]
+            a_, c2, b_, d_ = a_ - y0w, c2 - y0w, b_ - x0w, d_ - x0w
+            if c2 >= 0 and d_ >= 0 and a_ < H and b_ < W:
+                outlets[max(a_, 0):c2 + 1, max(b_, 0):d_ + 1] = True
+    keys = (slug, "stageF_v1")
+    rep = dict(amplitude_a=A_AMP, plains_B=PLAINS_B)
+    # ---- v3: R98 PLAINS VARIETY and R99 CANYON SYSTEMS (deliberate height changes, outside the ADQ-70 conservation) -------
+    vfield = np.zeros((H, W), np.float32)
+    held_v = protF & ~water
+    qv = np.isin(cls, (8, 9, 11, 12)) & ~protF & ~water
+    zs_before_v = zs.copy()
+
+    def unit_noise_f(scale_km, *k_, octaves=3):
+        # v4: DOMAIN-WARPED value noise (the lattice noise's level sets run along the raster axes)
+        s_px = max(2.0, scale_km / step)
+        f_ = NZ.value_noise((H, W), s_px, *keys, "v3", *k_, octaves=octaves).astype(np.float32)
+        w1 = NZ.value_noise((H, W), 1.7 * s_px, *keys, "v4w1", *k_, octaves=2).astype(np.float32)
+        w2 = NZ.value_noise((H, W), 1.7 * s_px, *keys, "v4w2", *k_, octaves=2).astype(np.float32)
+        Yg, Xg = np.mgrid[0:H, 0:W].astype(np.float32)
+        Yg += np.float32(0.6 * s_px) * w1; Xg += np.float32(0.6 * s_px) * w2
+        del w1, w2
+        f_ = ndimage.map_coordinates(f_, [Yg, Xg], order=1, mode="nearest").astype(np.float32)
+        del Yg, Xg
+        return np.clip((f_ - f_.mean()) / max(float(f_.std()), 1e-9), -2.5, 2.5)
+
+    def terrace(n_, steps=3.0, rise=0.3):
+        t_ = (n_ + 2.5) / 5.0 * steps
+        fl_ = np.floor(t_); fr_ = t_ - fl_
+        return ((fl_ + smoothstep((fr_ - (1.0 - rise)) / rise)) / steps * 5.0 - 2.5).astype(np.float32)
+    if a.plains_variety and qv.any():
+        amp_lut = np.full(17, VARIETY_DEFAULT_AMP, np.float32)
+        for code_, amp_ in VARIETY_AMP.items():
+            amp_lut[code_] = amp_
+        A_v = ndimage.gaussian_filter(amp_lut[dist_px], 24).astype(np.float32)
+        d_w = ndimage.distance_transform_edt(~water, sampling=(dy, dx)).astype(np.float32)
+        d_h = (ndimage.distance_transform_edt(~held_v, sampling=(dy, dx)).astype(np.float32) if held_v.any()
+               else np.full((H, W), 1e9, np.float32))
+        fade = smoothstep(d_w / VAR_COAST_KM) * smoothstep(d_h / VAR_FOOT_KM)
+        nb = unit_noise_f(220.0, "variety_big", octaves=3)
+        nm = unit_noise_f(70.0, "variety_mid", octaves=2)
+        V = (A_v * (0.65 * nb + 0.35 * terrace(nm)) * fade).astype(np.float32)
+        V[~qv] = 0.0
+        zs = np.where(qv, np.maximum(zs + V, np.minimum(zs, 1.0)), zs).astype(np.float32)
+        rep["plains_variety_R98"] = dict(px=int(qv.sum()), amp_by_district=VARIETY_AMP, default_amp=VARIETY_DEFAULT_AMP,
+                                         coast_fade_km=VAR_COAST_KM, foot_fade_km=VAR_FOOT_KM,
+                                         v_p1_p50_p99=[round(float(np.percentile(V[qv], q_)), 1) for q_ in (1, 50, 99)])
+        say(f"plains variety: {int(qv.sum())} px, V p1/p50/p99 {rep['plains_variety_R98']['v_p1_p50_p99']}")
+        del A_v, d_w, d_h, fade, nb, nm, V
+    canyon_rep = []
+    if a.canyons and not a.stamp_canyons:
+        rep["canyons_R99"] = dict(note="built as Stage C v11 / driver v12 canyon plateaus (landscape-model carving); the v3 stamp is legacy (--stamp-canyons)")
+    if a.canyons and a.stamp_canyons:
+        kinds_ = [k_.strip() for k_ in a.canyons.split(",") if k_.strip()]
+        spec = {"large": (170.0, 1800.0, 5.0, 14), "medium": (85.0, 1000.0, 4.0, 7)}
+        cls_full = P["cls"]; landF = ~np.isin(cls_full, (0, 1, 2)) & (P["lake_id"] == 0)
+        rowsF = np.nonzero(landF.any(axis=1))[0]
+        ylim = rowsF.min() + (rowsF.max() - rowsF.min()) / 3.0
+        qs = 8
+        pq = (cls_full == 12)[::qs, ::qs].astype(np.float32)
+        rngC = SS.rng(SEED, slug, "stageF_v3", "canyons")
+        taken = []
+        for kind in kinds_:
+            R_km, H_p, K_w, n_trib = spec[kind]
+            rq = R_km / (qs * step)
+            frac = ndimage.uniform_filter(pq, size=max(3, int(2 * rq + 1)))
+            ok = (frac > 0.85) & (pq > 0) & ((np.arange(pq.shape[0]) * qs)[:, None] < ylim)
+            for (ty0, tx0, tR) in taken:
+                yy_q, xx_q = np.mgrid[0:pq.shape[0], 0:pq.shape[1]]
+                ok &= np.hypot((yy_q * qs - ty0) * dy, (xx_q * qs - tx0) * dx) > 1.15 * (tR + R_km)
+            cand = np.argwhere(ok)
+            if not cand.size:
+                canyon_rep.append(dict(kind=kind, placed=False, reason="no plain site of that size in the northern third"))
+                continue
+            cyF, cxF = (cand[int(rngC.integers(len(cand)))] * qs).tolist()
+            taken.append((cyF, cxF, R_km))
+            cy_, cx_ = cyF - y0w, cxF - x0w
+            rp = int(np.ceil(1.35 * R_km / min(dy, dx)))
+            ya, yb, xa, xb = max(0, cy_ - rp), min(H, cy_ + rp + 1), max(0, cx_ - rp), min(W, cx_ + rp + 1)
+            rec_c = dict(kind=kind, placed=True, centre_yx_full=[int(cyF), int(cxF)], radius_km=R_km, plateau_m=H_p)
+            if ya >= yb or xa >= xb:
+                rec_c["in_window"] = False; canyon_rep.append(rec_c); continue
+            Ys, Xs = np.mgrid[ya:yb, xa:xb]
+            dkm = np.hypot((Ys - cy_) * dy, (Xs - cx_) * dx)
+            ang = np.arctan2((Ys - cy_) * dy, (Xs - cx_) * dx)
+            ph = rngC.uniform(0, 2 * np.pi, 4); am = rngC.uniform(0.04, 0.09, 4)
+            R_eff = R_km * (1.0 + sum(am[i_] * np.sin((i_ + 2) * ang + ph[i_]) for i_ in range(4)))
+            sub_q = qv[ya:yb, xa:xb]
+            base_ = zs[ya:yb, xa:xb].astype(np.float64)
+            plat = H_p * smoothstep((R_eff - dkm) / (0.18 * R_km))
+            zp = np.where(sub_q, base_ + plat, base_)
+            # trunk canyon: entry inside the far side, exit through the rim; sinuous
+            th = float(rngC.uniform(0, 2 * np.pi))
+            e_in = np.array([cy_ - 0.7 * R_km / dy * np.sin(th), cx_ - 0.7 * R_km / dx * np.cos(th)])
+            e_out = np.array([cy_ + 1.12 * R_km / dy * np.sin(th), cx_ + 1.12 * R_km / dx * np.cos(th)])
+
+            def sinuous(p0, p1, amp_frac, waves, seed_k):
+                L_px = float(np.hypot(*(p1 - p0)))
+                n_ = max(8, int(L_px * 2))
+                s_ = np.linspace(0, 1, n_)
+                tang = (p1 - p0) / max(L_px, 1e-9); nrm_ = np.array([-tang[1], tang[0]])
+                r_ = SS.rng(SEED, slug, "stageF_v3", "canyon_path", *seed_k)
+                phs = r_.uniform(0, 2 * np.pi, 3); amps = amp_frac * L_px * np.array([1.0, 0.45, 0.2]) * r_.uniform(0.7, 1.3, 3)
+                off = sum(amps[i_] * np.sin(np.pi * (i_ + 1) * waves * s_ + phs[i_]) for i_ in range(3)) * np.sin(np.pi * s_)
+                return p0[None, :] + s_[:, None] * (p1 - p0)[None, :] + off[:, None] * nrm_[None, :]
+            segs = []
+            trunk = sinuous(e_in, e_out, 0.10, 1.5, (kind, "trunk"))
+            L_tr = float(np.sum(np.hypot(np.diff(trunk[:, 0]) * dy, np.diff(trunk[:, 1]) * dx)))
+            yo, xo = int(np.clip(round(e_out[0]), ya, yb - 1)), int(np.clip(round(e_out[1]), xa, xb - 1))
+            f_exit = float(zs[yo, xo]) if 0 <= yo < H and 0 <= xo < W else float(np.median(base_))
+            f_in = float(np.median(base_)) + 0.35 * H_p
+            s_tr = np.linspace(0, 1, len(trunk))
+            f_tr = f_in + (f_exit - f_in) * s_tr
+            segs.append((trunk, f_tr, "trunk"))
+            for j_ in range(n_trib):
+                sj = float(rngC.uniform(0.08, 0.9))
+                ij = int(sj * (len(trunk) - 1))
+                p0 = trunk[ij]
+                tv = trunk[min(ij + 1, len(trunk) - 1)] - trunk[max(ij - 1, 0)]
+                tv = tv / max(np.hypot(*tv), 1e-9)
+                side = 1 if rngC.random() < 0.5 else -1
+                rot = np.radians(rngC.uniform(55, 115)) * side
+                dvec = np.array([np.sin(rot) * tv[1] + np.cos(rot) * tv[0], np.cos(rot) * tv[1] - np.sin(rot) * tv[0]])
+                Lt = float(rngC.uniform(0.18, 0.42)) * R_km
+                p1 = p0 + dvec * np.array([Lt / dy, Lt / dx])
+                tri = sinuous(p0, p1, 0.12, 1.2, (kind, "trib", j_))
+                f_top = float(np.median(base_)) + H_p * float(rngC.uniform(0.55, 0.8))
+                ftri = f_tr[ij] + 20.0 + (f_top - f_tr[ij]) * np.linspace(0, 1, len(tri)) ** 0.8
+                segs.append((tri, ftri, "trib"))
+                for b_ in range(int(rngC.integers(1, 3))):
+                    ib = int(rngC.uniform(0.3, 0.8) * (len(tri) - 1))
+                    q0 = tri[ib]
+                    tv2 = tri[min(ib + 1, len(tri) - 1)] - tri[max(ib - 1, 0)]; tv2 = tv2 / max(np.hypot(*tv2), 1e-9)
+                    rot2 = np.radians(rngC.uniform(40, 90)) * (1 if rngC.random() < 0.5 else -1)
+                    dv2 = np.array([np.sin(rot2) * tv2[1] + np.cos(rot2) * tv2[0], np.cos(rot2) * tv2[1] - np.sin(rot2) * tv2[0]])
+                    L2 = 0.45 * Lt
+                    q1 = q0 + dv2 * np.array([L2 / dy, L2 / dx])
+                    br = sinuous(q0, q1, 0.12, 1.0, (kind, "branch", j_, b_))
+                    fb = ftri[ib] + 15.0 + (f_top + 0.1 * H_p - ftri[ib]) * np.linspace(0, 1, len(br)) ** 0.8
+                    segs.append((br, fb, "branch"))
+            # rasterise every segment: nearest-segment floor and half-width, then the stepped canyon profile
+            hh_, ww_ = yb - ya, xb - xa
+            zc = np.full((hh_, ww_), np.inf)
+            for pts, fl_s, kind_s in segs:
+                py = np.clip(np.rint(pts[:, 0]).astype(int) - ya, 0, hh_ - 1); px_ = np.clip(np.rint(pts[:, 1]).astype(int) - xa, 0, ww_ - 1)
+                line = np.zeros((hh_, ww_), bool); line[py, px_] = True
+                fl_map = np.zeros((hh_, ww_)); fl_map[py, px_] = fl_s
+                dl, (iy_, ix_) = ndimage.distance_transform_edt(~line, sampling=(dy, dx), return_indices=True)
+                fl_n = fl_map[iy_, ix_]
+                rim_n = zp[iy_, ix_]
+                depth_km = np.maximum(rim_n - fl_n, 1.0) / 1000.0
+                kw = K_w if kind_s == "trunk" else (0.75 * K_w if kind_s == "trib" else 0.55 * K_w)
+                hw_c = np.maximum(kw * depth_km, 2.0 * min(dy, dx))
+                t_c = dl / hw_c
+                tt_ = np.clip((t_c - 0.05) / 0.95, 0, 1) * 4.0
+                fl2 = np.floor(tt_); fr2 = tt_ - fl2
+                step_prof = (fl2 + smoothstep((fr2 - 0.55) / 0.45)) / 4.0
+                zcan = np.where(t_c < 0.05, fl_n, fl_n + (zp - fl_n) * step_prof ** 0.9)
+                zc = np.where(t_c < 1.0, np.minimum(zc, zcan), zc)
+            znew = np.where(np.isfinite(zc), np.minimum(zp, zc), zp)
+            znew = np.maximum(znew, np.minimum(base_, 1.0))
+            sub_z = zs[ya:yb, xa:xb]
+            sub_z[sub_q] = znew[sub_q].astype(np.float32)
+            rec_c.update(in_window=True, trunk_length_km=round(L_tr, 1), segments=len(segs),
+                         max_depth_m=round(float((zp - znew)[sub_q].max()), 1) if sub_q.any() else None, px=int(sub_q.sum()))
+            canyon_rep.append(rec_c)
+            say(f"canyon system {kind}: centre {cyF},{cxF}, trunk {L_tr:.0f} km, segments {len(segs)}")
+        rep["canyons_R99"] = canyon_rep
+    if a.plains_variety and qv.any():
+        # v4: ANTECEDENT CARVE: the pre-variety trunks keep their courses through the variety's rises
+        # the routing runs on the pre-variety surface ROUGHENED by seeded 2-6 km relief, so the trunks wander as rivers do
+        # (on the smooth base plains D8 draws straight lines; carved as they were, the QA alignment index rose from 2.0 to 5.2)
+        rough_ = 18.0 * unit_noise_f(6.0, "ant_rough6", octaves=2) + 8.0 * unit_noise_f(2.5, "ant_rough2", octaves=1)
+        zf0, rc0, ds0, ac0 = network(zs_before_v + rough_, geom, outlets, weights)
+        del rough_
+        ch0 = ((ac0 >= ANT_ACC_KM2) & qv).ravel()
+        ord0 = np.argsort(-np.asarray(zf0).ravel(), kind="stable").astype(np.int64)
+        zfl = zs.astype(np.float64).ravel().copy()
+        n_ant = antecedent_carve(ord0, np.asarray(rc0).astype(np.int64).ravel(), zfl, ch0, qv.ravel().copy(), np.asarray(ds0, np.float64).ravel(),
+                                 ANT_EPS_PER_KM / 1000.0, ANT_MAX_CUT_M)
+        cut_a = zs.astype(np.float64).ravel() - zfl
+        # the cut is a valley, not a slot: spread laterally (grey dilation with a Gaussian falloff); the channel keeps its full cut
+        c2_ = cut_a.reshape(H, W)
+        spread_ = c2_.copy()
+        for dd_ in range(1, int(3 * ANT_SPREAD_PX) + 1):
+            fct = float(np.exp(-0.5 * (dd_ / ANT_SPREAD_PX) ** 2))
+            spread_ = np.maximum(spread_, fct * ndimage.grey_dilation(c2_, size=(2 * dd_ + 1, 2 * dd_ + 1)))
+        # v6: the spread lowers a neighbour at most to the bed of its nearest carved channel cell and never below the
+        # land floor (v5 subtracted the full cut from low neighbours: ET v2 went below sea level in ~900 patches)
+        chm_ = c2_ > 0.01
+        if chm_.any():
+            bed_ = zfl.reshape(H, W)
+            _, (iyb_, ixb_) = ndimage.distance_transform_edt(~chm_, return_indices=True)
+            lim_ = np.maximum(bed_[iyb_, ixb_], 1.0)
+            del iyb_, ixb_
+            zs64 = zs.astype(np.float64)
+            low_ = np.minimum(zs64, lim_)
+            zs = np.where(qv, np.maximum(zs64 - spread_, low_), zs64).astype(np.float32)
+            rep_spread = dict(bounded_px=int((qv & (zs64 - spread_ < low_)).sum()))
+            del bed_, lim_, zs64, low_
+        else:
+            rep_spread = dict(bounded_px=0)
+        cut_a = spread_.ravel()
+        del c2_, spread_
+        rep["antecedent_carve_v4"] = dict(channel_px=int(ch0.sum()), cells_lowered=int(n_ant), acc_km2=ANT_ACC_KM2, max_cut_m=ANT_MAX_CUT_M, spread_bound_v6=rep_spread,
+                                           cut_m_p50_p99_max=[round(float(np.percentile(cut_a[cut_a > 0.01], q_)), 1) for q_ in (50, 99)] + [round(float(cut_a.max()), 1)] if (cut_a > 0.01).any() else None)
+        say(f"antecedent carve: {int(n_ant)} channel cells lowered through the variety rises")
+        del zf0, rc0, ds0, ac0, ch0, ord0, zfl, cut_a
+    vfield = (zs - zs_before_v).astype(np.float32)
+    del zs_before_v
+    # 1 pre-relief (the plains uplift), quiet classes
+    z1, pmax = prerelief(zs, fields["prerelief"] * A_AMP, protF, water, step, *keys)
+    rep["prerelief_max_m"] = round(pmax, 1)
+    say(f"pre-relief max {pmax:.1f} m")
+    z = z1
+    mtn = dom | touched
+    cuts = []
+    zf_mid = recv_mid = dist_mid = chan_mid = chan_fine = None
+    eb_mult = None   # v9 (R123-4, S3): --plain-erod-bands band multiplier, folded into dissect()'s rel
+    if a.plain_erod_bands is not None:
+        eb_cfg = MTN39._parse_erod_bands(a.plain_erod_bands)
+        eb_mask0 = (cls == CLS["plain"]) & ~protF & ~water
+        odd_disc_eb = _oddity_disc_mask_v9(slug, H, W, dy, dx)   # v9 (R122-2): never touched
+        eb_mask = eb_mask0 & ~odd_disc_eb
+        if eb_cfg.get("strike") == "local":
+            eb_mult, eb_strike, eb_rep = MTN39.erod_band_field_v39_local(
+                z1.shape, step, dy, dx, z1, eb_mask, slug, eb_cfg["rel"], eb_cfg["along"], eb_cfg["across"],
+                eb_cfg["sscale"], eb_cfg["bins"], eb_cfg["cmin"])
+        else:
+            eb_mult, eb_strike, eb_rep = MTN39.erod_band_field(
+                z1.shape, step, z1, eb_mask, slug, eb_cfg["rel"], eb_cfg["along"], eb_cfg["across"])
+        eb_mult = np.where(odd_disc_eb, np.float32(1.0), eb_mult).astype(np.float32)
+        eb_rep = dict(eb_rep, oddity_disc_px=int(odd_disc_eb.sum()), eligible_px=int(eb_mask.sum()))
+        rep["plain_erod_bands_v9"] = eb_rep
+        say(f"plain-erod-bands: strike {eb_cfg.get('strike','domain')}, {int(eb_mask.sum())} px eligible, "
+            f"{int(odd_disc_eb.sum())} oddity px excluded")
+    for sname, acc0, dshare, wshare in SCALES:
+        zf, recv, dist_m, acc = network(z, geom, outlets, weights)
+        if sname == "fine":
+            z, nf = fans(z, cls, mtn, acc, recv, protF, SCALES[1][1], A_AMP, *keys)
+            rep["fans"] = nf
+            zf, recv, dist_m, acc = network(z, geom, outlets, weights)
+        z, chan, cmax = dissect(z, z1, acc, recv, fields["depth"], fields["width"], fields["floor_frac"], acc0, dshare, wshare,
+                                protF, land_floor, A_AMP, band_mult=eb_mult)
+        cuts.append(dict(scale=sname, acc0_km2=acc0, channel_px=int(chan.sum()), max_cut_m=round(cmax, 1)))
+        say(f"dissection {sname}: {int(chan.sum())} channel px, max cut {cmax:.1f} m")
+        if sname == "mid":
+            chan_mid = chan; zf_mid, recv_mid, dist_mid = zf, recv, dist_m
+        if sname == "fine":
+            chan_fine = chan
+        del acc
+    rep["dissection"] = cuts
+    z, _ = OPS.op_floor(z, chan_fine, protF, 3.0, 8.0, 1.5, *keys)
+    z, reaches = meander_loops(z, chan_mid, cls, zf_mid, recv_mid, dist_mid, protF, meander_ok, step, A_AMP, *keys)
+    del zf_mid, recv_mid, dist_mid
+    rep["meander_reaches"] = len(reaches)
+    rep["sinuosity_meandered_p50"] = float(np.median([r["sinuosity_meandered"] for r in reaches])) if reaches else None
+    rep["sinuosity_d8_p50"] = float(np.median([r["sinuosity_d8"] for r in reaches])) if reaches else None
+    rep["oxbows"] = int(sum(r["oxbows"] for r in reaches))
+    say(f"meanders: {len(reaches)} reaches, sinuosity p50 {rep['sinuosity_meandered_p50']}")
+    z = np.where(land_floor & ~water & ~protF & (z < 0.5), np.maximum(z, np.minimum(zs, 0.5)), z).astype(np.float32)   # land floor
+    # soft conservation of the plains' block means (ADQ-70) against the record
+    z, bm_before = conserve_block_means(z, zE + vfield, protF, step)   # v3: the deliberate R98/R99 changes are kept
+    rep["block64_mean_dz_max_before_conservation_m"] = round(bm_before, 1)
+    # deltas at the large mouths (after conservation: declared local lowlands)
+    Q = np.nan_to_num(np.asarray(l8["Q_ann_m3s"][sw], np.float32), nan=0.0)
+    rclass = np.asarray(l8["river_class"][sw])
+    # river ends: class >= 4 cells whose L8 receiver is an outlet code (< 0) or now water (partition v17)
+    fy, fx = np.nonzero(rclass >= 4)
+    t_ = np.asarray(l8["rcv"])[np.ravel_multi_index((fy + y0w, fx + x0w), (Hf, Wf))]
+    ty_, tx_ = np.divmod(np.maximum(t_, 0), Wf)
+    ty_ -= y0w; tx_ -= x0w
+    inside = (t_ >= 0) & (ty_ >= 0) & (ty_ < H) & (tx_ >= 0) & (tx_ < W)
+    endm = t_ < 0
+    endm[inside] |= water[ty_[inside], tx_[inside]]
+    end_mask = np.zeros((H, W), bool); end_mask[fy[endm], fx[endm]] = True
+    z, drec = deltas(z, cls, lake_id, protF, Q, rclass, end_mask, step, dy, dx, *keys)
+    z = np.where(land_floor & ~water & ~protF & (z < 0.5), np.maximum(z, np.minimum(zs, 0.5)), z).astype(np.float32)
+    # ---- v4: R97 SUPER RIVERS, traced on the CURRENT terrain ------------------------------------------------------------
+    # v3 followed the L8 record path, which on the flat record plains was a straight D8 line: a 600 km canal ending in
+    # a circular bowl (ET prototype, 2026-09-25). v4 keeps the choice by L8 discharge (the author's "super river" is the
+    # sheet's dominant river) but takes the COURSE from this surface: from the mouth up the largest-area tributary of
+    # the routed network. The floodplain follows the smoothed centreline, widening with discharge. The channel is a
+    # quasi-periodic meander: wavelength about 11 channel widths (varying +-30% along the river), amplitude within the
+    # floodplain, oxbow scars at bend apices, anabranches on the lower course. The DELTA is a lobate fan in the last
+    # reach's direction (only low ground is graded), with 4-7 distributaries branching from its apex and wandering to
+    # the coast. Every channel reach is a geomorphic candidate until the L8 rerouting (spec point 9).
+    super_rep = dict(chosen=[], candidates=[])
+    if a.super_rivers > 0:
+        QF = np.nan_to_num(np.asarray(l8["Q_ann_m3s"]), nan=0.0).ravel().astype(np.float64)
+        rcvF = np.asarray(l8["rcv"]).ravel()
+        clsF = P["cls"]
+        seaF = np.isin(clsF, (0, 1))
+        near_seaF = ndimage.binary_dilation(seaF, np.ones((3, 3), bool), 3).ravel()
+        riv = np.nonzero(QF >= 20.0)[0]
+        tgt_ = rcvF[riv]; okm = tgt_ >= 0
+        src_ = riv[okm]; tgt_ = tgt_[okm]
+        o_ = np.argsort(tgt_, kind="stable"); tg_s = tgt_[o_]; src_s = src_[o_]
+        endm_ = (rcvF[riv] < 0) | seaF.ravel()[np.clip(rcvF[riv], 0, None)]
+        mouthsF = riv[endm_ & near_seaF[riv]]
+        mouthsF = mouthsF[np.argsort(-QF[mouthsF])]
+        keep_m = []
+        for mo_ in mouthsF:                    # v5: one candidate per river mouth (adjacent mouth cells within 5 px)
+            my_, mx_ = divmod(int(mo_), Wf)
+            if all(abs(my_ - k_ // Wf) > 5 or abs(mx_ - k_ % Wf) > 5 for k_ in keep_m):
+                keep_m.append(int(mo_))
+            if len(keep_m) >= 60:
+                break
+        mouthsF = np.array(keep_m, np.int64)
+        cands = []
+        for mo in mouthsF:
+            path = [int(mo)]; cur = int(mo)
+            while len(path) < 400000:
+                lo_ = np.searchsorted(tg_s, cur); hi_ = np.searchsorted(tg_s, cur, side="right")
+                if hi_ <= lo_:
+                    break
+                dons = src_s[lo_:hi_]
+                best = int(dons[np.argmax(QF[dons])])
+                if QF[best] < SUPER_STEM_FRAC * QF[mo]:
+                    break
+                path.append(best); cur = best
+            pyF, pxF = np.divmod(np.array(path[::-1]), Wf)
+            L_km = float(np.sum(np.hypot(np.diff(pyF) * dy, np.diff(pxF) * dx)))
+            cands.append(dict(mouth_yx=[int(pyF[-1]), int(pxF[-1])], q_m3s=round(float(QF[mo])), l8_length_km=round(L_km)))
+        chosen = [c_ for c_ in sorted(cands, key=lambda c: -c["q_m3s"]) if c_["l8_length_km"] >= SUPER_MIN_KM]
+        built = []
+        super_rep["candidates"] = sorted(cands, key=lambda c: -c["q_m3s"])[:12]
+        valid_s = ~protF & ~water
+        zf_s, recv_s, dist_s, acc_s = network(z, geom, outlets, weights)
+        rr_s = np.asarray(recv_s).ravel(); acc_f = acc_s.ravel()
+        okd = rr_s >= 0
+        srcd = np.nonzero(okd)[0]; dstd = rr_s[okd]
+        od_ = np.argsort(dstd, kind="stable"); dst_sorted = dstd[od_]; src_sorted = srcd[od_]
+        for ci, c_ in enumerate(chosen):
+            if len(built) >= a.super_rivers:
+                break
+            if any(np.hypot((c_["mouth_yx"][0] - o[0]) * dy, (c_["mouth_yx"][1] - o[1]) * dx) < 300.0 for o in built):
+                continue
+            rec_s = dict(c_)
+            my0, mx0 = c_["mouth_yx"][0] - y0w, c_["mouth_yx"][1] - x0w
+            if not (0 <= my0 < H and 0 <= mx0 < W):
+                rec_s["in_window"] = False; super_rep["chosen"].append(rec_s); continue
+            # the mouth on this surface: the coastal land cell within 30 px of the L8 mouth with the largest accumulation
+            # (the dissected surface may deliver the river to the sea a few cells from the record's mouth)
+            ya_, yb_, xa_, xb_ = max(0, my0 - 30), min(H, my0 + 31), max(0, mx0 - 30), min(W, mx0 + 31)
+            coast_ = ndimage.binary_dilation(water, np.ones((3, 3), bool))[ya_:yb_, xa_:xb_] & ~water[ya_:yb_, xa_:xb_]
+            sub_a = np.where(coast_, acc_s[ya_:yb_, xa_:xb_], -1.0)
+            iy_, ix_ = np.unravel_index(np.argmax(sub_a), sub_a.shape)
+            m_cell = (ya_ + iy_) * W + (xa_ + ix_)
+            a_m = float(acc_f[m_cell])
+            path = [int(m_cell)]; cur = int(m_cell)
+            while len(path) < 400000:
+                lo_ = np.searchsorted(dst_sorted, cur, "left"); hi_ = np.searchsorted(dst_sorted, cur, "right")
+                if hi_ <= lo_:
+                    break
+                dons = src_sorted[lo_:hi_]
+                nxt = int(dons[np.argmax(acc_f[dons])])
+                if acc_f[nxt] < SUPER_STEM_FRAC * a_m:
+                    break
+                path.append(nxt); cur = nxt
+            pa = np.array(path[::-1])
+            if pa.size >= 2:
+                pyc, pxc = np.divmod(pa, W)
+                L_try = float(np.sum(np.hypot(np.diff(pyc) * dy, np.diff(pxc) * dx)))
+            else:
+                L_try = 0.0
+            if pa.size < 20 or L_try < SUPER_TRACE_MIN_FRAC * SUPER_MIN_KM:
+                # e.g. a lake-fed outlet: its reach below the lakes is too short for super-river geomorphology; the next
+                # candidate by discharge is tried (reported for the author)
+                rec_s["in_window"] = True; rec_s["skipped"] = f"the main stem on this surface is {L_try:.0f} km (< {SUPER_TRACE_MIN_FRAC * SUPER_MIN_KM:.0f} km)"
+                super_rep["chosen"].append(rec_s); continue
+            yy_p, xx_p = np.divmod(pa, W)
+            Qp = float(c_["q_m3s"]) * np.clip(acc_f[pa] / max(a_m, 1e-9), 0.0, 1.0)
+            # the smoothed centreline (removes the D8 staircase), arc length in km
+            sgp = 6.0
+            cyl = ndimage.gaussian_filter1d(yy_p.astype(np.float64), sgp, mode="nearest")
+            cxl = ndimage.gaussian_filter1d(xx_p.astype(np.float64), sgp, mode="nearest")
+            cyl[-1], cxl[-1] = yy_p[-1], xx_p[-1]
+            s_km = np.concatenate([[0.0], np.cumsum(np.hypot(np.diff(cyl) * dy, np.diff(cxl) * dx))])
+            L_val = float(s_km[-1])
+            # floodplain: half-width 2 sqrt(Q / 1000) km (1.5..30), floor 15..90 m below ground, monotone to the sea
+            zpath = z[yy_p, xx_p].astype(np.float64)
+            wat_p = water[yy_p, xx_p]
+            Dp = np.clip(15.0 * (Qp / 1000.0) ** 0.3, 15.0, 90.0)
+            fl = np.where(wat_p, zpath, zpath - Dp)
+            fl = ndimage.uniform_filter1d(fl, size=31, mode="nearest")
+            fl = np.minimum.accumulate(fl)
+            fl = np.where(wat_p, zpath, np.maximum(fl, 1.0))
+            hw_km = np.clip(2.0 * np.sqrt(np.maximum(Qp, 1.0) / 1000.0), 1.5, 30.0)
+            cyi = np.clip(np.rint(cyl).astype(int), 0, H - 1); cxi = np.clip(np.rint(cxl).astype(int), 0, W - 1)
+            line = np.zeros((H, W), bool); line[cyi, cxi] = True
+            fl_map = np.zeros((H, W), np.float32); fl_map[cyi, cxi] = fl
+            hw_map = np.zeros((H, W), np.float32); hw_map[cyi, cxi] = hw_km
+            dl, (iy2, ix2) = ndimage.distance_transform_edt(~line, sampling=(dy, dx), return_indices=True)
+            fln = fl_map[iy2, ix2]; hwn = hw_map[iy2, ix2]
+            del iy2, ix2
+            t_s = dl / np.maximum(hwn, 1e-3)
+            tex = 1.5 * NZ.value_noise((H, W), max(2.0, 3.0 / step), *keys, "super_fp", ci, octaves=2).astype(np.float32)
+            zf_ = np.where(t_s < 0.85, fln + tex, fln + (z - fln) * smoothstep((t_s - 0.85) / 0.15))
+            carve = valid_s & (t_s < 1.0) & (zf_ < z)
+            z = np.where(carve, zf_, z).astype(np.float32)
+            del dl, fln, hwn, t_s, tex, zf_
+            # the channel: quasi-periodic meanders, wavelength ~11 widths (+-30% along the river)
+            w_km = np.clip(0.0048 * np.sqrt(np.maximum(Qp, 1.0)), 0.3, 3.0)          # hydraulic geometry, km
+            lam = np.maximum(11.0 * w_km, 5.0 * step)
+            rngS = SS.rng(SEED, slug, "stageF_v4", "super_meander", ci)
+            nl_ = ndimage.gaussian_filter1d(rngS.standard_normal(s_km.size), max(3.0, 60.0 / max(step, 1e-6)), mode="nearest")
+            nl_ = nl_ / max(float(np.abs(nl_).max()), 1e-9)
+            lam_s = lam * (1.0 + 0.3 * nl_)
+            phase = 2 * np.pi * np.concatenate([[0.0], np.cumsum(np.diff(s_km) / np.maximum(lam_s[1:], 1e-6))]) + float(rngS.uniform(0, 2 * np.pi))
+            amp_km = np.minimum(0.45 * hw_km, 0.35 * lam_s)
+            na_ = ndimage.gaussian_filter1d(rngS.standard_normal(s_km.size), max(3.0, 40.0 / max(step, 1e-6)), mode="nearest")
+            amp_km = amp_km * np.clip(0.75 + 0.25 * na_ / max(float(np.abs(na_).max()), 1e-9), 0.4, 1.0)
+            off_km = amp_km * np.sin(phase) + 0.25 * amp_km * np.sin(2.0 * phase + 1.3)
+            taper = np.clip(np.minimum(s_km, L_val - s_km) / 20.0, 0.0, 1.0)
+            off_km = off_km * taper
+            ty_ = np.gradient(cyl) * dy; tx_ = np.gradient(cxl) * dx
+            tn_ = np.maximum(np.hypot(ty_, tx_), 1e-9)
+            ny_, nx_ = -tx_ / tn_, ty_ / tn_                                          # unit normal (km frame)
+            chy = cyl + off_km * ny_ / dy; chx = cxl + off_km * nx_ / dx
+            cht = np.column_stack([chy, chx])
+            L_ch = float(np.sum(np.hypot(np.diff(chy) * dy, np.diff(chx) * dx)))
+            width_px = float(np.clip(np.median(w_km) / step, 1.0, 3.0))
+            ch_depth = float(6.0 + 4.0 * np.sqrt(float(np.max(Qp)) / 50000.0))
+            courses = [(cht, ch_depth, "main")]
+            half = len(cht) // 2
+            for an in range(2):
+                if len(cht) - half > 24:
+                    rA = SS.rng(SEED, slug, "stageF_v4", "super_anab", ci, an)
+                    ph2 = phase[half:] * float(rA.uniform(0.8, 1.2)) + float(rA.uniform(0, 2 * np.pi))
+                    oa = (amp_km[half:] * (1.3 + 0.4 * an)) * np.sin(ph2) * taper[half:]
+                    courses.append((np.column_stack([cyl[half:] + oa * ny_[half:] / dy, cxl[half:] + oa * nx_[half:] / dx]), 0.6 * ch_depth, "anabranch"))
+            n_ox = 0
+            for crs, dep_, kind_c in courses:
+                cy_c = np.clip(np.rint(crs[:, 0]).astype(int), 0, H - 1); cx_c = np.clip(np.rint(crs[:, 1]).astype(int), 0, W - 1)
+                okc = valid_s[cy_c, cx_c]
+                bed = ndimage.minimum_filter1d(z[cy_c, cx_c].astype(np.float64), size=5) - dep_
+                bed = np.minimum.accumulate(bed)
+                bed = np.maximum(bed, 0.2)
+                np.minimum.at(z, (cy_c[okc], cx_c[okc]), bed[okc].astype(np.float32))
+                wid = int(round(width_px - 1)) if kind_c == "main" else 0
+                if wid >= 1:
+                    cm_ = np.zeros((H, W), bool); cm_[cy_c[okc], cx_c[okc]] = True
+                    bank = ndimage.binary_dilation(cm_, iterations=wid) & ~cm_ & valid_s
+                    _, (by_, bx_) = ndimage.distance_transform_edt(~cm_, return_indices=True)
+                    z[bank] = np.minimum(z[bank], z[by_, bx_][bank] + 1.0)
+                    del cm_, bank, by_, bx_
+            # oxbow scars at bend apices (dry scars: shallow crescents just outside a tight bend)
+            rngO = SS.rng(SEED, slug, "stageF_v4", "super_oxbow", ci)
+            apex = np.nonzero((np.abs(off_km[1:-1]) >= np.abs(off_km[:-2])) & (np.abs(off_km[1:-1]) > np.abs(off_km[2:]))
+                              & (np.abs(off_km[1:-1]) > 0.6 * amp_km[1:-1]))[0] + 1
+            for k_ in apex:
+                if rngO.random() > 0.35:
+                    continue
+                sgn = np.sign(off_km[k_])
+                r_km = 0.28 * lam_s[k_]
+                cyo = cyl[k_] + (off_km[k_] + sgn * 0.9 * r_km) * ny_[k_] / dy
+                cxo = cxl[k_] + (off_km[k_] + sgn * 0.9 * r_km) * nx_[k_] / dx
+                a0 = np.arctan2(-sgn * ny_[k_], -sgn * nx_[k_])
+                for an_ in np.linspace(a0 - 1.6, a0 + 1.6, 24):
+                    oy, ox = int(round(cyo + r_km * np.sin(an_) / dy)), int(round(cxo + r_km * np.cos(an_) / dx))
+                    if 0 <= oy < H and 0 <= ox < W and valid_s[oy, ox] and z[oy, ox] > 1.5:
+                        z[oy, ox] = z[oy, ox] - 2.5
+                n_ox += 1
+            # the delta: a lobate fan along the last reach's direction, grading only low ground, with distributaries
+            my_, mx_ = int(yy_p[-1]), int(xx_p[-1])
+            k0 = max(0, len(cyl) - 40)
+            fdir = np.arctan2((cyl[-1] - cyl[k0]) * dy, (cxl[-1] - cxl[k0]) * dx)
+            Rd = float(np.clip(30.0 * (float(Qp[-1]) / 10000.0) ** 0.4, 40.0, 150.0))
+            apex_i = int(np.argmin(np.abs(s_km - max(L_val - 0.55 * Rd, 0.0))))
+            ay_, ax_ = cyl[apex_i], cxl[apex_i]
+            rpd = int(np.ceil(1.2 * Rd / min(dy, dx))) + 2
+            ya, yb, xa, xb = max(0, int(ay_) - rpd), min(H, int(ay_) + rpd + 1), max(0, int(ax_) - rpd), min(W, int(ax_) + rpd + 1)
+            Yd, Xd = np.mgrid[ya:yb, xa:xb]
+            ddy_, ddx_ = (Yd - ay_) * dy, (Xd - ax_) * dx
+            dkm_d = np.hypot(ddy_, ddx_); angd = np.arctan2(ddy_, ddx_)
+            dang = np.abs(((angd - fdir) + np.pi) % (2 * np.pi) - np.pi)
+            subz = z[ya:yb, xa:xb]; spd = ~valid_s[ya:yb, xa:xb]
+            plane = 0.4 + 0.035 * np.maximum(Rd - dkm_d, 0.0)
+            lobe = smoothstep((Rd * (1.0 + 0.12 * np.cos(3 * angd)) - dkm_d) / (0.25 * Rd)) * smoothstep((np.radians(42.0) - dang) / np.radians(14.0))
+            wd = lobe * np.clip(1.0 - (subz - plane - 25.0) / 35.0, 0.0, 1.0)
+            wd[spd] = 0.0
+            subz -= (wd * np.maximum(subz - plane, 0.0)).astype(np.float32)
+            n_dist = int(4 + rngO.integers(0, 4))
+            dist_len = []
+            for jd in range(n_dist):
+                ang = fdir + float(rngO.uniform(-0.6, 0.6)); p_ = np.array([ay_, ax_], np.float64); steps_ = 0
+                while steps_ < int(2.0 * Rd / min(dy, dx)):
+                    ang += float(rngO.normal(0, 0.12)); ang = fdir + np.clip(((ang - fdir) + np.pi) % (2 * np.pi) - np.pi, -0.75, 0.75)
+                    p_ += np.array([np.sin(ang) / dy, np.cos(ang) / dx]) * min(dy, dx)
+                    iy3, ix3 = int(round(p_[0])), int(round(p_[1]))
+                    if not (ya <= iy3 < yb and xa <= ix3 < xb) or water[iy3, ix3]:
+                        break
+                    if not spd[iy3 - ya, ix3 - xa]:
+                        subz[iy3 - ya, ix3 - xa] = min(subz[iy3 - ya, ix3 - xa], max(0.3, 0.7 * float(plane[iy3 - ya, ix3 - xa])))
+                    steps_ += 1
+                dist_len.append(steps_)
+            rec_s.update(in_window=True, course_source="this surface (largest-area tributary from the mouth)",
+                         valley_length_km=round(L_val, 1), channel_length_km=round(L_ch, 1), sinuosity=round(L_ch / max(L_val, 1e-9), 3),
+                         meander_wavelength_km=[round(float(np.percentile(lam_s, 10)), 1), round(float(np.percentile(lam_s, 90)), 1)],
+                         channel_width_km=[round(float(w_km.min()), 2), round(float(w_km.max()), 2)],
+                         floodplain_halfwidth_km=[round(float(hw_km.min()), 1), round(float(hw_km.max()), 1)],
+                         depth_below_ground_m=[round(float(Dp.min()), 1), round(float(Dp.max()), 1)],
+                         oxbow_scars=n_ox, anabranches=max(0, len(courses) - 1), delta_radius_km=round(Rd, 1), distributaries=n_dist,
+                         distributary_px=dist_len, status="geomorphic candidate (spec point 9): not a validated active waterway until the L8 rerouting")
+            super_rep["chosen"].append(rec_s)
+            built.append(c_["mouth_yx"])
+            say(f"super river {ci + 1}: Q {c_['q_m3s']} m3/s, valley {L_val:.0f} km, sinuosity {L_ch / max(L_val, 1e-9):.2f}, mouth {c_['mouth_yx']}")
+        del zf_s, recv_s, dist_s, acc_s
+    rep["super_rivers_R97"] = super_rep
+    del Q
+    rep["deltas"] = drec
+    say(f"deltas: {len(drec)}")
+    z = np.where(land_floor & ~water & ~protF & (z < 0.5), np.maximum(z, np.minimum(zs, 0.5)), z).astype(np.float32)   # v6: the land floor after the super rivers
+    # protection restore (bit-exact)
+    z = z.astype(np.float32)
+    z[protF] = zE[protF]
+    if a.plain_destripe is not None:   # v9 (R123-4, S3): remove residual raster-axis periodicity
+        ds_cfg = _parse_plain_destripe(a.plain_destripe)
+        ds_elig0 = (cls == CLS["plain"]) & ~protF & ~water
+        odd_disc_ds = _oddity_disc_mask_v9(slug, H, W, dy, dx)   # v9 (R122-2): never touched
+        ds_elig = ds_elig0 & ~odd_disc_ds
+        lam_rough_ds, near_ds, hp_ds, th_ds = _axis_lock_field_v9(z.astype(np.float64), step, ds_cfg["hp"], ds_cfg["tensor"], ds_cfg["ax_tol"], ds_cfg["rel_km"], ds_cfg["rel_floor"])
+        gate = _axis_lock_gate_v9(lam_rough_ds, near_ds, step, ds_cfg["ax_tol"], ds_cfg["thresh"], ds_cfg["tile_km"], ds_cfg["hop_km"])
+        gate = np.where(ds_elig, gate, 0.0)
+        touched = gate > 0.0
+        odd_before_ds = z[odd_disc_ds].copy() if odd_disc_ds.any() else None
+        if touched.any():
+            hp_f = _destripe_apply_v9(hp_ds, th_ds, step, ds_cfg["across"], ds_cfg["along"])
+            blended = z.astype(np.float64) + gate * (hp_f - hp_ds)
+            zf64 = z.astype(np.float64)
+            blended = np.where(land_floor & ~water & (blended < 0.5), np.maximum(blended, np.minimum(zf64, 0.5)), blended)   # v9: same floor idiom as the dissection/super-river land floor above
+            blended = blended.astype(np.float32)
+            z = np.where(touched, blended, z).astype(np.float32)
+            del hp_f, blended, zf64
+        ds_rep = dict(cfg=ds_cfg, eligible_px=int(ds_elig.sum()), touched_px=int(touched.sum()),
+                      oddity_disc_px=int(odd_disc_ds.sum()),
+                      oddity_disc_bitexact=bool(odd_before_ds is None or np.array_equal(z[odd_disc_ds], odd_before_ds)),
+                      gate_p50_p90_p99=([round(float(np.percentile(gate[ds_elig0], q_)), 3) for q_ in (50, 90, 99)]
+                                         if ds_elig0.any() else None))
+        rep["plain_destripe_v9"] = ds_rep
+        say(f"plain-destripe: {int(touched.sum())} px touched of {int(ds_elig.sum())} eligible; "
+            f"oddity bit-exact {ds_rep['oddity_disc_bitexact']}")
+        del lam_rough_ds, near_ds, hp_ds, th_ds, gate, touched
+    # ---- v3: R96 CLIFF PASS (after the held-cell restore; its own gate) -------------------------------------------------
+    # Island coasts (land bodies < ISL_MAX_KM2 apart from the main continent) reach --cliff-island of their coastline in
+    # cliff arcs, the mainland --cliff-mainland (0 = keep the record's R23-3 arcs). New arcs are seeded coastal segments;
+    # behind each the land is raised to the drop (100-300 m, R23-3) with the step at the coast, fading inland over
+    # CLIFF_BENCH_KM. Only raising; record protections (channels, passes, the Riftlands, the R23-3 arcs) never touched.
+    g_prot_pre = bool(np.array_equal(z[protF], zE[protF]))
+    cliff_rep = None
+    if a.cliff_island > 0 or a.cliff_mainland > 0:
+        seaC = np.isin(cls, (0, 1)); landC = ~water
+        coastC = landC & ndimage.binary_dilation(seaC, np.ones((3, 3), bool), 2)
+        near_dw = ndimage.binary_dilation((lake_id > 0) | (cls == 3), np.ones((3, 3), bool), 40)
+        rec_prot = (protC & ~released) & ~cliff
+        riv_near = ndimage.binary_dilation(rclass >= 3, np.ones((3, 3), bool), 6)   # never dam a river mouth
+        elig = coastC & ~near_dw & ~rec_prot & ~riv_near
+        lab_c, n_c = ndimage.label(landC, np.ones((3, 3), bool))
+        size_c = np.bincount(lab_c.ravel(), minlength=n_c + 1).astype(np.float64) * dy * dx
+        main_c = int(np.argmax(size_c[1:]) + 1) if n_c else 0
+        island_cell = (lab_c > 0) & (lab_c != main_c) & (size_c[lab_c] < ISL_MAX_KM2)
+        # v4: each coast cell's coastline length: its edges shared with the sea (N/S edges are one E-W step long,
+        # E/W edges one N-S step; per-cell metric), so shares are physical lengths, not pixel counts (D10)
+        ew_ = np.hypot(np.asarray(geom['gyx'], np.float64), np.asarray(geom['gxx'], np.float64))
+        ns_ = np.hypot(np.asarray(geom['gyy'], np.float64), np.asarray(geom['gxy'], np.float64))
+        sp_ = np.pad(seaC, 1, constant_values=False)
+        clen = np.where(landC, (sp_[:-2, 1:-1].astype(np.float64) + sp_[2:, 1:-1]) * ew_ + (sp_[1:-1, :-2].astype(np.float64) + sp_[1:-1, 2:]) * ns_, 0.0)
+        del sp_, ew_, ns_
+        rngK = SS.rng(SEED, slug, "stageF_v3", "cliffs")
+        new_arcs = np.zeros((H, W), bool)
+        raise_ = np.zeros((H, W), np.float32)
+        cliff_rep = {}
+        for grp, share in (("island", a.cliff_island), ("mainland", a.cliff_mainland)):
+            gmask = island_cell if grp == "island" else (landC & ~island_cell)
+            gcoast = coastC & gmask
+            n_gc = int(gcoast.sum())
+            have = int((gcoast & cliff).sum())
+            L_gc = float(clen[gcoast].sum()); L_have = float(clen[gcoast & cliff].sum())   # v4: km of coastline
+            if share <= 0 or n_gc == 0:
+                cliff_rep[grp] = dict(coast_px=n_gc, coast_km=round(L_gc, 1), existing_share=round(have / max(n_gc, 1), 4),
+                                      existing_share_by_length=round(L_have / max(L_gc, 1e-9), 4), target_share=share, added_px=0)
+                continue
+            target = share * L_gc                 # v4: by length
+            ge = elig & gmask & ~cliff
+            eys, exs = np.nonzero(ge)
+            covered = L_have; drops = []
+            box = 24 if grp == "island" else 90
+            tries = 0
+            while covered < target and eys.size and tries < 20000:
+                tries += 1
+                k_ = int(rngK.integers(len(eys)))
+                ay, ax = int(eys[k_]), int(exs[k_])
+                sl_ = (slice(max(0, ay - box), min(H, ay + box + 1)), slice(max(0, ax - box), min(W, ax + box + 1)))
+                seg = ge[sl_] & ~new_arcs[sl_]
+                if grp == "island":
+                    seg &= lab_c[sl_] == lab_c[ay, ax]
+                new_px = int(seg.sum())
+                if not new_px:
+                    continue
+                room_km = target - covered
+                sy, sx = np.nonzero(seg)
+                cl_ = clen[sl_][sy, sx]
+                if float(cl_.sum()) > room_km:
+                    d2 = (sy - (ay - sl_[0].start)) ** 2 + (sx - (ax - sl_[1].start)) ** 2
+                    o2_ = np.argsort(d2); cs_ = np.cumsum(cl_[o2_])
+                    keep = o2_[:max(int(np.searchsorted(cs_, room_km)) + 1, 1)]
+                    sy, sx = sy[keep], sx[keep]
+                segm = np.zeros(seg.shape, bool); segm[sy, sx] = True
+                new_arcs[sl_] |= segm
+                covered += float(clen[sl_][segm].sum())
+                drop = float(rngK.uniform(100.0, 300.0))
+                drops.append(drop)
+                rb = int(np.ceil(CLIFF_BENCH_KM / min(dy, dx))) + 2
+                sl2 = (slice(max(0, ay - box - rb), min(H, ay + box + rb + 1)), slice(max(0, ax - box - rb), min(W, ax + box + rb + 1)))
+                arc2 = new_arcs[sl2] & np.zeros_like(new_arcs[sl2])
+                oy, ox = sl_[0].start - sl2[0].start, sl_[1].start - sl2[1].start
+                arc2[oy:oy + segm.shape[0], ox:ox + segm.shape[1]] = segm
+                dkm_ = ndimage.distance_transform_edt(~arc2, sampling=(dy, dx))
+                bench = (drop * smoothstep(1.0 - dkm_ / CLIFF_BENCH_KM)).astype(np.float32)
+                okb = landC[sl2] & ~rec_prot[sl2]
+                if grp == "island":
+                    okb &= lab_c[sl2] == lab_c[ay, ax]
+                sub_r = raise_[sl2]
+                np.maximum(sub_r, np.where(okb, bench, 0.0), out=sub_r)
+            cliff_rep[grp] = dict(coast_px=n_gc, coast_km=round(L_gc, 1), existing_share_by_length=round(L_have / max(L_gc, 1e-9), 4), target_share=share,
+                                  added_px=int((new_arcs & gmask).sum()), achieved_share_by_length=round(covered / max(L_gc, 1e-9), 4),
+                                  achieved_share_px=round(int(((new_arcs | cliff) & gcoast).sum()) / max(n_gc, 1), 4),
+                                  drop_m_p10_p50_p90=[round(float(np.percentile(drops, q_)), 1) for q_ in (10, 50, 90)] if drops else None,
+                                  arcs=len(drops))
+        z = np.maximum(z, np.where(raise_ > 0, raise_, -1e9)).astype(np.float32)
+        cliff_rep["only_raising"] = True
+        cliff_rep["record_protection_untouched"] = bool(not (raise_[rec_prot] > 0).any())
+        rep["cliffs_R96"] = cliff_rep
+        say(f"cliff pass: {cliff_rep}")
+    if source_minimum is not None:
+        z, rep["source_minimum"] = SOURCE.enforce_minimum(z, source_minimum)
+    # lake beds (separate render field)
+    lb, n_lakes, kinds = lake_beds(lake_id, cls, np.asarray(l8["valley_lake"][sw]), np.asarray(l8["terminal_lake"][sw]),
+                                   np.asarray(geom["area_km2"]), *keys)
+    rep["lake_beds"] = dict(bodies=n_lakes, kinds=kinds, max_depth_m=round(float(lb.max()), 1))
+    # ---- gates and measures
+    dzr = z.astype(np.float64) - z_rec
+    g = dict(protected_bitexact=g_prot_pre,
+             record_protection_bitexact=bool(np.array_equal(z[protC & ~released & ~trunk_c], z_rec[protC & ~released & ~trunk_c])),   # v5: the R99 trunk is its own profile
+             chan_bed_bitexact=bool(np.array_equal(z[chan_mask], z_rec[chan_mask])),
+             cliffs_bitexact=bool(np.array_equal(z[cliff], z_rec[cliff])),
+             no_nan=bool(np.isfinite(z).all()),
+             land_above_sea=bool((z[~water & ~(cls == CLS["rift"])] >= np.minimum(z_rec[~water & ~(cls == CLS["rift"])], 0.0) - 1e-3).all()))
+    net, _ = F5.network_stats(z, geom, outlets, 40.0)
+    g["outlet_connected"] = net["outlet_connected_frac"] >= 0.999
+    if source_minimum is not None:
+        finite_source_floor = np.isfinite(source_minimum)
+        selected_water = F["source_selected_water"][sw]
+        g["source_minimum_respected"] = bool((z[finite_source_floor] >= source_minimum[finite_source_floor]).all())
+        g["source_selected_water_bitexact"] = bool(np.array_equal(z[selected_water], z_rec[selected_water]))
+    rep["network_40km2"] = net
+    qmask = quiet & ~protF
+    rep["plains_band_relief_m"] = dict(record=F5.band_rms(z_rec, step, ((2, 6), (6, 15), (15, 40)), qmask),
+                                       v17=F5.band_rms(z, step, ((2, 6), (6, 15), (15, 40)), qmask)) if qmask.sum() > 5000 else None
+    bpx = max(4, int(round(64.0 / step)))
+    bm = ndimage.uniform_filter(np.where(water, 0.0, dzr), bpx)
+    qf = qmask.astype(np.float64)
+    bq = ndimage.uniform_filter(np.where(qmask, dzr, 0.0), bpx) / np.maximum(ndimage.uniform_filter(qf, bpx), 1e-9)
+    okb = qmask & (ndimage.uniform_filter(qf, bpx) > 0.25)
+    rep["block64_mean_change_vs_record_m"] = dict(plains_only_absmax=round(float(np.abs(bq[okb]).max()), 1) if okb.any() else None,
+                                                  plains_only_p99=round(float(np.percentile(np.abs(bq[okb]), 99)), 1) if okb.any() else None,
+                                                  all_land_min=round(float(bm[~water].min()), 1), all_land_max=round(float(bm[~water].max()), 1))
+    lifts = dzr[~protF & ~water]
+    rep["plains_dz_vs_record_m"] = dict(max_lift=round(float(lifts.max()), 1), max_cut=round(float(-lifts.min()), 1)) if lifts.size else None
+    # cliffs (R23-3): share of the sea coastline, drop to the sea
+    sea = np.isin(cls, (0, 1))
+    coast = ~sea & ndimage.binary_dilation(sea, np.ones((3, 3), bool))
+    cc = coast & ndimage.binary_dilation(cliff, iterations=1)
+    top = ndimage.maximum_filter(np.where(sea, -1e9, z), size=5)
+    rep["cliffs_R23_3"] = dict(cliff_px=int(cliff.sum()), coast_px=int(coast.sum()), coastline_share=round(float(cc.sum() / max(coast.sum(), 1)), 4),
+                               drop_m=dict(p10=round(float(np.percentile(top[cc], 10)), 1), p50=round(float(np.median(top[cc])), 1),
+                                           p90=round(float(np.percentile(top[cc], 90)), 1)) if cc.any() else None)
+    report = dict(producer=Path(__file__).name, slug=slug, generation=out.name, date=str(date.today()),
+                  authority="ADQ-98 GO; the author 2026-09-25 ('build full sheet, include plains uplifts, cliffs, carving, and all'); "
+                            "ADQ-55 B 3, ADQ-70/71/72/73 (R85); R82-3/4; architecture §F",
+                  inputs=dict(field=Path(a.field).name, lem=Path(a.lem).name, glacial=Path(a.glacial).name, partition=part,
+                              v13=h13.name, l8=f"l8_routing_20260924_v16_p2d_{slug}", districts="loader chain (terrain)"),
+                  params=dict(prerelief_floor='intermontane recipe (v2)', prerelief_floored_px=PRERELIEF_FLOOR_PX[0], a=A_AMP, B=PLAINS_B, conserve_tolerance_m=CONSERVE_T_M, scales=SCALES, rift_floor=RIFT_FLOOR,
+                              extra_depth_cap=EXTRA_DEPTH_CAP, extra_prerelief=EXTRA_PRERELIEF, delta_q_m3s=DELTA_Q,
+                              delta_slope_m_per_km=DELTA_SLOPE, families="cearoi_carve_families_v2", seeds=list(keys),
+                              retired="micro scale, S1 fabric, S5 ridge (architecture §F)"),
+                  window=[y0w, x0w, hw, ww], held_px=int(protF.sum()), from_v13_px=int(from_v13.sum()), released_rift_floor_px=int(released.sum()),
+                  stage=rep, gates=g, all_green=all(g.values()), log=log, seconds=round(time.perf_counter() - t0, 1),
+                  meander_reach_list=reaches[:200])
+    out.mkdir(parents=True)
+    np.save(out / f"{slug}_elev_v17.npy", z)
+    np.save(out / f"{slug}_lake_bed.npy", lb)
+    (out / f"{slug}_heights_v17.json").write_text(json.dumps(report, indent=1, default=float), encoding="utf-8")
+    f = max(1, int(np.ceil(max(H, W) / 1400)))
+    def hs(zz, st):
+        gy, gx = np.gradient(zz.astype(np.float64), st * 1000.0)
+        a_, h_ = np.radians(315.0), np.radians(45.0)
+        v = (np.sin(h_) + np.cos(h_) * (gx * np.cos(a_) - gy * np.sin(a_))) / np.sqrt(1 + gx ** 2 + gy ** 2)
+        return (np.clip(v, 0, 1) * 255).astype(np.uint8)
+    ims = []
+    for zz in (z_rec, z):
+        rgb = np.stack([hs(zz[::f, ::f], step * f)] * 3, -1); rgb[water[::f, ::f]] = (150, 180, 210); ims.append(rgb)
+    cv = Image.new("RGB", (2 * ims[0].shape[1] + 10, ims[0].shape[0] + 40), (240, 240, 240)); d = ImageDraw.Draw(cv)
+    d.text((6, 6), f"heights v17 {slug}: record (v17d) | v17 full build (D mountains + E glacial + F plains), fixed light 1/{f}; "
+                   f"gates {'GREEN' if report['all_green'] else g}", fill=(10, 10, 10))
+    cv.paste(Image.fromarray(ims[0]), (0, 40)); cv.paste(Image.fromarray(ims[1]), (ims[0].shape[1] + 10, 40))
+    cv.save(out / f"{slug}_v17_sheet_plate.png")
+    print(json.dumps(dict(gates=g, stage={k: v for k, v in rep.items() if k not in ("deltas",)}, deltas=len(drec),
+                          cliffs=rep["cliffs_R23_3"], seconds=report["seconds"]), indent=0, default=float)[:3000])
+
+
+if __name__ == "__main__":
+    main()

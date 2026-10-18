@@ -1,0 +1,105 @@
+{
+  "schema": "source-carry-downstream-window-v1",
+  "status": "BOUNDED_ENGINEERING_PROOF",
+  "origin_yx": [
+    3181,
+    3374
+  ],
+  "shape": [
+    128,
+    128
+  ],
+  "driver_steps": 5,
+  "water_cells": 11227,
+  "finite_dry_shore_floor_cells": 411,
+  "water_mismatch_cells": {
+    "driver": 0,
+    "seam": 0,
+    "glacial": 0,
+    "plains_v9": 0,
+    "plains_v10": 0,
+    "integrity_v5": 0,
+    "integrity_v6": 0
+  },
+  "dry_shore_below_minimum_cells": {
+    "driver": 0,
+    "seam": 0,
+    "glacial": 0,
+    "plains_v9": 74,
+    "plains_v10": 0,
+    "integrity_v5": 11,
+    "integrity_v6": 0
+  },
+  "v9_plains_worst_shortfall_m": 131.64691162109375,
+  "v5_integrity_worst_shortfall_m": 1.9971923828125,
+  "source_aware_plains_changed_cells": 1027,
+  "source_aware_plains_floor_repair": {
+    "cells_raised": 35,
+    "worst_shortfall_m": 6.96307373046875
+  },
+  "integrity_floor_constraint_changed_cells": 235,
+  "integrity_unresolved_km2": 0,
+  "null_output_hashes_equal": {
+    "plains": {
+      "lp_elev_v17.npy": true,
+      "lp_lake_bed.npy": true,
+      "lp_v17_sheet_plate.png": true
+    },
+    "integrity": {
+      "lp_elev_integrity.npy": true,
+      "lp_integrity_basins.npy": true,
+      "lp_integrity_cut.npy": true,
+      "lp_integrity_fill.npy": true,
+      "lp_integrity_sinks.npy": true,
+      "lp_integrity_plate.png": true
+    }
+  },
+  "artifacts": {
+    "field": {
+      "path": "ChatGPT/model_update_review_20261009/evidence/source_carry_window_field_v2/lp_uplift_field.npz",
+      "bytes": 315872824,
+      "sha256": "1b318906115f23e83543d7cc640c100034a99a9838693d10a9bdffc309dba119"
+    },
+    "driver": {
+      "path": "ChatGPT/model_update_review_20261009/evidence/driver_source_v44_floor/lp_lem.npy",
+      "bytes": 65664,
+      "sha256": "20c0708231f1c35cb5ff1467f7546e123b163a558ab00df8d5c9168b1bd5e24c"
+    },
+    "seam": {
+      "path": "ChatGPT/model_update_review_20261009/evidence/seam_source_v7_floor/lp_lem.npy",
+      "bytes": 65664,
+      "sha256": "20c0708231f1c35cb5ff1467f7546e123b163a558ab00df8d5c9168b1bd5e24c"
+    },
+    "glacial": {
+      "path": "ChatGPT/model_update_review_20261009/evidence/glacial_source_v10_floor/lp_glacial.npy",
+      "bytes": 65664,
+      "sha256": "20c0708231f1c35cb5ff1467f7546e123b163a558ab00df8d5c9168b1bd5e24c"
+    },
+    "plains_v9": {
+      "path": "ChatGPT/model_update_review_20261009/evidence/plains_source_v9_floor/lp_elev_v17.npy",
+      "bytes": 65664,
+      "sha256": "26a9bbb90af3d44de39e7890dfac91d47e88bd890021d874310d574246610ae8"
+    },
+    "plains_v10": {
+      "path": "ChatGPT/model_update_review_20261009/evidence/plains_source_v10_floor/lp_elev_v17.npy",
+      "bytes": 65664,
+      "sha256": "4d4ae9ed151a04dcb875fda4bcfb9f37e14cd287850ed30be9ff19235206a930"
+    },
+    "integrity_v5": {
+      "path": "ChatGPT/model_update_review_20261009/evidence/integrity_source_v5_floor/lp_elev_integrity.npy",
+      "bytes": 65664,
+      "sha256": "704272a2f2f7abeff3e1e17fd0774932dc58cce1cf42274885b64169f49c367a"
+    },
+    "integrity_v6": {
+      "path": "ChatGPT/model_update_review_20261009/evidence/integrity_source_v6_floor/lp_elev_integrity.npy",
+      "bytes": 65664,
+      "sha256": "7f8b5b33b6325c600422717f8325990754d4c08d30b411348dc65b58fe09492f"
+    }
+  },
+  "limits": [
+    "Review-only field derived from an older LP field; no complete Stage C v26 producer run.",
+    "Five driver steps, not the full erosion duration.",
+    "This window has no glacial sources and seam grading changed no cells.",
+    "Water and floor carry do not establish discharge, bed hydraulics, or full-sheet acceptance."
+  ]
+}
