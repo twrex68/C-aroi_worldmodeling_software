@@ -1,4 +1,5 @@
 """Compare the generic source carry with the preserved five-window pilot operator."""
+import argparse
 import importlib.util
 import json
 from pathlib import Path
@@ -35,7 +36,13 @@ def proof():
         manifest = PACKS / f"{name}_support.json"
         meta = json.loads(manifest.read_text(encoding="utf-8"))
         old = pilot.load_pack(manifest, meta["shape"], meta["origin_yx"])
-        new = dict(old, land_floor_m=500.0, height_cap_m=8424.0)
+        registered = PACKS / f"{name}_terrain_source_support.json"
+        new = generic.load_pack(registered, (7572, 8192), meta["origin_yx"])
+        for key, value in old.items():
+            if isinstance(value, np.ndarray) and not np.array_equal(value, new[key]):
+                raise AssertionError(f"{name}: registered payload changed {key}")
+        if (new["land_floor_m"], new["height_cap_m"]) != (500.0, 8424.0):
+            raise AssertionError(f"{name}: floor/cap policy changed")
         shape = tuple(meta["shape"])
         reference = old["baseline_base_m"].copy()
         cls = np.full(shape, 12, np.uint8)
@@ -62,10 +69,19 @@ def proof():
             raise AssertionError(f"{name}: count differs")
         results.append({"window": name, "shape": list(shape), "plain_cells": br["plain_cells"],
                         "feature_cells": br["feature_cells"], "water_cells": br["selected_water_cells"],
-                        "arrays_elementwise_exact": True})
+                        "arrays_elementwise_exact": True, "actual_generic_loader": True})
     return {"schema": "generic-source-carry-window-proof-v1", "windows": results,
             "scope": "Source carry with real support windows and deterministic feature fixture; not full Stage C or driver output"}
 
 
 if __name__ == "__main__":
-    print(json.dumps(proof(), indent=2))
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", help="optional fresh JSON evidence path")
+    args = ap.parse_args()
+    result = proof()
+    if args.out:
+        destination = Path(args.out)
+        if destination.exists():
+            raise SystemExit(f"REFUSED: output exists: {destination}")
+        destination.write_bytes((json.dumps(result, indent=2) + "\n").encode("utf-8"))
+    print(json.dumps(result, indent=2))
