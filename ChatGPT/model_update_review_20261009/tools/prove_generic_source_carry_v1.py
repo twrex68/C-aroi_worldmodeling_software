@@ -1,5 +1,6 @@
 """Compare the generic source carry with the preserved five-window pilot operator."""
 import argparse
+import hashlib
 import importlib.util
 import json
 from pathlib import Path
@@ -10,6 +11,8 @@ ROOT = Path(__file__).resolve().parents[3]
 GENERIC = ROOT / "v3_new_world/modeling/scripts/l3_source_support_v1.py"
 PILOT = Path(__file__).with_name("carrand_source_support_v2.py")
 PACKS = ROOT / "ChatGPT/world_model/evidence/carrand_source_carry_v3.work"
+MASK = ROOT / "ChatGPT/world_model/evidence/carrand_individual_masks_v1.work/individual_lakes_candidate_v1.npz"
+MASK_CONTROL = ROOT / "ChatGPT/world_model/evidence/carrand_individual_masks_v1.work/worker.json"
 NAMES = ("carrand_shore", "wuran_shore", "osul_shore", "saral_shore", "carrand_feature_shore")
 RENAMED = {
     "carrand_reference_m": "source_reference_m",
@@ -28,16 +31,36 @@ def module(path, name):
     return loaded
 
 
+def sha256(path):
+    h = hashlib.sha256()
+    with Path(path).open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
 def proof():
     generic = module(GENERIC, "source_generic")
     pilot = module(PILOT, "source_pilot")
     results = []
+    mask_control = json.loads(MASK_CONTROL.read_text(encoding="utf-8"))
+    y0, y1, x0, x1 = mask_control["crop_bbox_y0_y1_x0_x1"]
+    with np.load(MASK, allow_pickle=False) as data:
+        lake_id = data["water_feature_id"]
+    if lake_id.shape != (y1-y0, x1-x0):
+        raise AssertionError("Approved mask crop registration changed")
+    coverage = np.zeros(lake_id.shape, np.uint8)
     for name in NAMES:
         manifest = PACKS / f"{name}_support.json"
         meta = json.loads(manifest.read_text(encoding="utf-8"))
         old = pilot.load_pack(manifest, meta["shape"], meta["origin_yx"])
         registered = PACKS / f"{name}_terrain_source_support.json"
         new = generic.load_pack(registered, (7572, 8192), meta["origin_yx"])
+        py, px = new["origin_yx"]
+        h, w = new["selected_water"].shape
+        if py < y0 or py+h > y1 or px < x0 or px+w > x1:
+            raise AssertionError(f"{name}: outside approved mask crop")
+        coverage[py-y0:py-y0+h, px-x0:px-x0+w] += new["selected_water"].astype(np.uint8)
         for key, value in old.items():
             if isinstance(value, np.ndarray) and not np.array_equal(value, new[key]):
                 raise AssertionError(f"{name}: registered payload changed {key}")
@@ -70,8 +93,19 @@ def proof():
         results.append({"window": name, "shape": list(shape), "plain_cells": br["plain_cells"],
                         "feature_cells": br["feature_cells"], "water_cells": br["selected_water_cells"],
                         "arrays_elementwise_exact": True, "actual_generic_loader": True})
-    return {"schema": "generic-source-carry-window-proof-v1", "windows": results,
-            "scope": "Source carry with real support windows and deterministic feature fixture; not full Stage C or driver output"}
+    covered = coverage > 0
+    census = {str(code): {"approved_cells": int(np.count_nonzero(lake_id == code)),
+                          "covered_cells": int(np.count_nonzero((lake_id == code) & covered)),
+                          "missing_cells": int(np.count_nonzero((lake_id == code) & ~covered))}
+              for code in (1, 2, 3, 4, 5, 6)}
+    return {"schema": "generic-source-carry-window-proof-v2", "windows": results,
+            "coverage": {"mask_sha256": sha256(MASK),
+                         "crop_bbox_y0_y1_x0_x1": [y0, y1, x0, x1],
+                         "unique_selected_water_cells": int(np.count_nonzero(covered)),
+                         "overlap_cells": int(np.count_nonzero(coverage > 1)),
+                         "outside_approved_mask_cells": int(np.count_nonzero(covered & (lake_id == 0))),
+                         "by_water_code": census},
+            "scope": "Actual generic loader and source parity plus original approved-mask coverage; not full Stage C or driver output"}
 
 
 if __name__ == "__main__":
