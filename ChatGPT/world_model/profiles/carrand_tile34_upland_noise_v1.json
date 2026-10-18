@@ -1,0 +1,61 @@
+{
+  "worker_api": "profile",
+  "inputs": {
+    "runtime_probe": {
+      "sha256": "e5c34e70f0065a2d90fa878015229dcb69916fdea74ba66a6089e23af1260204",
+      "bytes": 12641,
+      "path": "ChatGPT/world_model/evidence/carrand_runtime_probe_v4.json"
+    },
+    "classification": {
+      "path": "ChatGPT/world_model/evidence/carrand_final_missing_tiles_classification_v2.work/CARRAND_FINAL_MISSING_TILE_CLASSIFICATION_v2.json",
+      "sha256": "334f6ad8560cbef17b385d257f5a666167a70b745bee80496e627ce0192c8e70",
+      "bytes": 63250
+    },
+    "upland12": {
+      "path": "ChatGPT/world_model/evidence/carrand_fit_region_143_noise_upland12_v2.work/CARRAND_FIT_REGION_NOISE_v2.json",
+      "sha256": "8aa8c60e807d3eefe0434ce38d8e9878c7a3cf5c743e002aee7afd577e75e6bd",
+      "bytes": 4185
+    },
+    "upland4": {
+      "path": "ChatGPT/world_model/evidence/carrand_fit_region_143_noise_upland4_v2.work/CARRAND_FIT_REGION_NOISE_v2.json",
+      "sha256": "80b1e2c6de59b1117207f04178f95d2c04d58cc0caf4a725f6977659d67120a9",
+      "bytes": 4179
+    },
+    "provenance_dependencies": {
+      "path": "ChatGPT/world_model/profiles/carrand_tile34_upland_noise_v1_dependencies.json",
+      "bytes": 49428,
+      "sha256": "a4b951610205d7f4853a5c6e398af613eaa218e527bd6e6c7d8ade4ca51e6099"
+    }
+  },
+  "execution": {
+    "scope_id": "carrand-northern-connected-group",
+    "phase": "policy-check",
+    "policy": {
+      "path": "ChatGPT/world_model/profiles/carrand_northern_execution_policy_v4.json",
+      "bytes": 1512,
+      "sha256": "a8ccd6e4e8bc99d8d4676a0b22d7eea2ba614f8f7725409fe9909dac406bca1c"
+    },
+    "prerequisites": [
+      {
+        "stage": "complete_tile_classification",
+        "receipt": {
+          "path": "ChatGPT/world_model/evidence/carrand_final_missing_tiles_classification_v2.json",
+          "bytes": 59353,
+          "sha256": "4b71b5760f4a4622279d7c093e693a3464d41d8b3b42ae0027914f5d7e485040"
+        },
+        "control": {
+          "path": "ChatGPT/world_model/evidence/carrand_final_missing_tiles_classification_v2.work/CARRAND_FINAL_MISSING_TILE_CLASSIFICATION_v2.json",
+          "sha256": "334f6ad8560cbef17b385d257f5a666167a70b745bee80496e627ce0192c8e70",
+          "bytes": 63250
+        }
+      }
+    ]
+  },
+  "worker_module": "export_carrand_tile34_upland_noise_v1",
+  "worker_source": {
+    "path": "ChatGPT/model_update_review_20261009/tools/export_carrand_tile34_upland_noise_v1.py",
+    "bytes": 3128,
+    "sha256": "7bbc46636137c2a975583d1b57a290807bea92fca58ff450af66f9eb9a8308cb"
+  },
+  "algorithm_signature": "carrand-tile34-full-sheet-upland-noise-v1"
+}
