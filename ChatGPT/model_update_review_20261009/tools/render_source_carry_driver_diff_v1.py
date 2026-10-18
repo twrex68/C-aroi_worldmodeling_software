@@ -1,6 +1,7 @@
 """Measured five-step native LP driver comparison; engineering plate only."""
 import json
 import hashlib
+import argparse
 from pathlib import Path
 
 import matplotlib
@@ -13,7 +14,6 @@ AUDIT = ROOT / "ChatGPT/model_update_review_20261009/evidence"
 PACK = ROOT / "ChatGPT/world_model/evidence/carrand_source_carry_v3.work/carrand_feature_shore_support.npz"
 OLD = AUDIT / "driver_null_v43"
 NEW = AUDIT / "driver_source_v44"
-NULL = AUDIT / "driver_null_v44"
 
 
 def sha(path):
@@ -31,8 +31,14 @@ def artifact(path):
 
 
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--floor", action="store_true", help="render the preserved one-cell dry-shore repair as v2")
+    args = ap.parse_args()
+    positive = AUDIT / ("driver_source_v44_floor" if args.floor else "driver_source_v44")
+    null = AUDIT / ("driver_null_v44_floor_same_tag" if args.floor else "driver_null_v44")
+    suffix = "v2" if args.floor else "v1"
     a = np.load(OLD / "lp_lem.npy", allow_pickle=False)
-    b = np.load(NEW / "lp_lem.npy", allow_pickle=False)
+    b = np.load(positive / "lp_lem.npy", allow_pickle=False)
     with np.load(PACK, allow_pickle=False) as pack:
         wet = pack["selected_water"]
         land = pack["eligible_land"]
@@ -43,10 +49,10 @@ def main():
     d = b - a
     below = land & (b < minimum - 0.001)
     names = ("lp_lem_domain.npy", "lp_lem_raw.npy", "lp_lem_start.npy", "lp_lem.npy", "lp_lem_sheet_plate.png")
-    null_hashes = {name: {"v43": sha(OLD / name), "v44": sha(NULL / name)} for name in names}
-    driver_report = json.loads((NEW / "report.json").read_text(encoding="utf-8"))
+    null_hashes = {name: {"v43": sha(OLD / name), "v44": sha(null / name)} for name in names}
+    driver_report = json.loads((positive / "report.json").read_text(encoding="utf-8"))
     metrics = {
-        "schema": "source-carry-driver-window-diff-v1",
+        "schema": f"source-carry-driver-window-diff-{suffix}",
         "origin_yx": [3181, 3374], "shape": [128, 128],
         "cell_step_km_yx": [2.246173509136839, 1.6803444096009947],
         "center_latlon_deg": [41.91690487138514, 59.604318833210066],
@@ -57,10 +63,10 @@ def main():
         "artifacts": {
             "retained_source_field": artifact(ROOT / "v3_new_world/modeling/intermediates/rf1/uplift_field_20260927_v2_lp/lp_uplift_field.npz"),
             "source_pack": artifact(PACK),
-            "review_only_carried_field": artifact(AUDIT / "source_carry_window_field_v1/lp_uplift_field.npz"),
+            "review_only_carried_field": artifact(AUDIT / ("source_carry_window_field_v2/lp_uplift_field.npz" if args.floor else "source_carry_window_field_v1/lp_uplift_field.npz")),
             "baseline_driver_height": artifact(OLD / "lp_lem.npy"),
-            "null_driver_height": artifact(NULL / "lp_lem.npy"),
-            "carried_driver_height": artifact(NEW / "lp_lem.npy"),
+            "null_driver_height": artifact(null / "lp_lem.npy"),
+            "carried_driver_height": artifact(positive / "lp_lem.npy"),
         },
         "old_height_range_m": [float(a.min()), float(a.max())],
         "new_height_range_m": [float(b.min()), float(b.max())],
@@ -73,11 +79,18 @@ def main():
         "dry_shore_worst_shortfall_m": float(np.max(minimum[below] - b[below])) if below.any() else 0.0,
         "scope": "Review-only historical LP field with one carried source window; not final Stage C, full driver duration, or accepted terrain",
     }
-    fig, axes = plt.subplots(1, 3, figsize=(15, 6.4), constrained_layout=True)
+    if args.floor:
+        prior = np.load(NEW / "lp_lem.npy", allow_pickle=False)
+        correction = b - prior
+        metrics["dry_shore_repair"] = {"changed_cells": int(np.count_nonzero(correction)),
+                                        "maximum_raise_m": float(correction.max()),
+                                        "newly_below_minimum_cells": int(below.sum())}
+    fig, axes = plt.subplots(1, 3, figsize=(15, 7.2))
+    fig.subplots_adjust(left=0.055, right=0.97, top=0.86, bottom=0.22, wspace=0.32)
     extent = [0, 128 * metrics["cell_step_km_yx"][1], 0, 128 * metrics["cell_step_km_yx"][0]]
     for ax, data, title, vmin, vmax, cmap in (
         (axes[0], a, "Installed driver v43 · historical field", 0, 900, "terrain"),
-        (axes[1], b, "Ported driver v44 · carried source", 0, 900, "terrain"),
+        (axes[1], b, "Ported driver v44 · carried source" + (" + shore floor" if args.floor else ""), 0, 900, "terrain"),
         (axes[2], d, "Change in elevation (m)", 0, 600, "magma"),
     ):
         img = ax.imshow(data, origin="upper", extent=extent, cmap=cmap, vmin=vmin, vmax=vmax,
@@ -98,10 +111,10 @@ def main():
              "128 × 128 cells · local steps 2.25 km N–S × 1.68 km E–W · LP origin (3181, 3374) · center 41.917°N, 59.604°E · 5 driver steps · cyan = selected water boundary\n"
              f"Water datum exact on {metrics['water_cells']:,} cells; {metrics['dry_shore_below_minimum_cells']} dry-shore cells fall below the input minimum (worst {metrics['dry_shore_worst_shortfall_m']:.2f} m). Engineering evidence only.",
              ha="center", va="bottom", fontsize=9)
-    output = AUDIT / "source_carry_driver_diff_v1.png"
+    output = AUDIT / f"source_carry_driver_diff_{suffix}.png"
     fig.savefig(output, dpi=150, facecolor="white")
     plt.close(fig)
-    (AUDIT / "source_carry_driver_diff_v1.json").write_text(json.dumps(metrics, indent=2) + "\n",
+    (AUDIT / f"source_carry_driver_diff_{suffix}.json").write_text(json.dumps(metrics, indent=2) + "\n",
                                                              encoding="utf-8", newline="\n")
     print(json.dumps(metrics, indent=2))
 

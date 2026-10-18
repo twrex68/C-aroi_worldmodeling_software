@@ -1941,6 +1941,7 @@ def main():
     z_rec = np.load(RF / part / f"{slug}_elev_feathered.npy")[sw].astype(np.float32)
     z_rec = SOURCE.reference_from_field(F, sw, z_rec)
     source_feature_shift = SOURCE.feature_shift_from_field(F, sw)
+    source_minimum = SOURCE.minimum_from_field(F, sw)
     # v34: the sheet geometry through the adapter -- `nt` is the adapter from here on (the ten sheets delegate to their
     # NativeTransform with v33's arithmetic; c0 / cy / cx / J / dlat / dlon are its values; Polnaria: the azeq frame)
     nt = SGEO.sheet_geom(slug, Hf, Wf)
@@ -4068,8 +4069,14 @@ def main():
                            envelope_mean_abs_err_m=round(float(np.mean(np.abs((lpf - lpn)[ftp_mask]))), 3),
                            mean_abs_change_m=round(float(np.mean(np.abs((z.astype(np.float64) - z_old_ftp.astype(np.float64))[ftp_mask]))), 2))
             print('v38 fit-texture-preserve (R123-4):', ftp_rep, flush=True)
+    z, source_floor_report = SOURCE.enforce_minimum(z, source_minimum)
+    if source_floor_report:
+        print('source shore minimum:', source_floor_report, flush=True)
     # ---- gates and metrics
     g = {}
+    if source_minimum is not None:
+        finite_source_floor = np.isfinite(source_minimum)
+        g['source_minimum_respected'] = bool((z[finite_source_floor] >= source_minimum[finite_source_floor]).all())
     g["protection_bit_exact"] = bool(np.array_equal(z[prot], zs[prot]))
     g["held_bit_exact"] = bool(np.array_equal(z[~dom], zs[~dom]))
     fin = np.isfinite(ceil)
@@ -4454,6 +4461,8 @@ def main():
                                              min=round(float(bm[mtm].min()), 1) if mtm.any() else None),
                   range_mean_m=dict(record=round(float(z_rec[rngm].mean()), 1), lem=round(float(z[rngm].mean()), 1)) if rngm.any() else None,
                   hill_at_cap_share=g_hill_atc, plateau_hill_ceiling_v16=phc_rep, plateau_hill_base_fit_v18=phb_rep, pass_saddles_v19=ps_rep, **({'pass_ramp_v24': pr_rep} if a.pass_ramp else {}), lone_prominence_v19=lp_rep, soft_ceiling_v13=knee_rep, uplands_v10=upl_report, upland_transient_v12=tr_report, upland_carve_v12=carve_rep, canyon_plateaus_v12=canyon_rep, family_roughness_v12=fam_rough_rep, parallel_v11=dict(workers=a.workers, pool_breaks=pool_breaks), lone_secondary_tops_lowered=n_sec, plateau_lone_lowered_v23=n_low23[0], upland_u_headroom_v21=uhr_rep, upland_peak_fit_v21=upf_rep, **({'upland_fit_v30': fit30_rep} if fit30_rep is not None else {}), **({'region_kinds_v25': rk_rep} if a.region_kinds else {}), **({'island_peak_fit_v27': isl27_rep} if isl27_rep is not None else {}), **({'fjord_detail_v28': fjd_rep} if fjd_rep is not None else {}), **({'small_cell_case_v31': sc_rep} if sc_rep is not None else {}), **({'hill_floor_v31': sc_hrep} if (sc_hrep is not None and sc_rep is None) else {}), **({'hill_headroom_v32': hh_rep} if hh_rep is not None else {}), **({'iso_inverse_v33': iso33_rep} if iso33_rep is not None else {}), **({'tile_plan_v35': tp35_rep} if tp35_rep is not None else {}), routing_v38=a.routing, **({'erod_bands_v38': eb_rep} if eb_rep is not None else {}), **({'fit_texture_preserve_v38': ftp_rep} if ftp_rep is not None else {}), gates=g, all_green=all(g.values()), tile_ledger=ledger)
+    if source_floor_report:
+        report['source_shore_minimum'] = source_floor_report
     out.mkdir(parents=True)
     np.save(out / f"{slug}_lem.npy", z)
     np.save(out / f"{slug}_lem_domain.npy", dom)

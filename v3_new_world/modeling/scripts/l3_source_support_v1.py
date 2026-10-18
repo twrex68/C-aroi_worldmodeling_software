@@ -54,11 +54,13 @@ def rebase_stage_c(fields,reference,cls,support=None):
         patch,report=_rebase_local(local,reference[win],cls[win],support)
         out=fields.copy()
         marker_keys=('source_reference_m','source_plain_datum_m','source_plain_active',
-                     'source_feature_shift_m','source_selected_water','source_support_active')
+                     'source_feature_shift_m','source_selected_water','source_support_active',
+                     'source_minimum_land_height_m')
         for key,value in patch.items():
             if key in marker_keys:
                 if key in fields:whole=fields[key].copy()
                 elif key=='source_reference_m':whole=reference.copy()
+                elif key=='source_minimum_land_height_m':whole=np.full(reference.shape,-np.inf,dtype=value.dtype)
                 else:whole=np.zeros(reference.shape,dtype=value.dtype)
                 whole[win]=value;out[key]=whole
             elif not np.array_equal(value,fields[key][win]):
@@ -115,7 +117,8 @@ def _rebase_local(fields,reference,cls,support):
     # original reference. Relative depths and process parameters are untouched.
     out.update(source_reference_m=source_reference,source_plain_datum_m=plain_datum.astype(np.float32),
         source_plain_active=plain,source_feature_shift_m=shift.astype(np.float32),
-        source_selected_water=water.copy(),source_support_active=allowed|water)
+        source_selected_water=water.copy(),source_support_active=allowed|water,
+        source_minimum_land_height_m=minimum.astype(np.float32))
     summary=dict(schema='terrain-source-carry-v1',binding=support['binding'],plain_cells=int(plain.sum()),
         feature_cells=int(carried.sum()),selected_water_cells=int(water.sum()),transition_cells=int(np.count_nonzero(allowed&(blend<1))),
         feature_rise_range_m=[float(shift[carried].min()),float(shift[carried].max())] if carried.any() else None,
@@ -136,6 +139,20 @@ def plain_base_from_field(field,window,fallback):
 
 def feature_shift_from_field(field,window):
     return field['source_feature_shift_m'][window] if 'source_feature_shift_m' in field else None
+
+
+def minimum_from_field(field,window):
+    return field['source_minimum_land_height_m'][window] if 'source_minimum_land_height_m' in field else None
+
+
+def enforce_minimum(height,minimum):
+    if minimum is None:return height,{}
+    if minimum.shape!=height.shape or np.isnan(minimum).any() or np.isposinf(minimum).any():raise ValueError('Source minimum registration')
+    low=np.isfinite(minimum)&(height<minimum)
+    report=dict(cells_raised=int(low.sum()),worst_shortfall_m=float(np.max(minimum[low]-height[low])) if low.any() else 0.0)
+    if not low.any():return height,report
+    out=height.copy();out[low]=minimum[low]
+    return out,report
 
 
 def island_pre_target(peak,fraction,shift=None):

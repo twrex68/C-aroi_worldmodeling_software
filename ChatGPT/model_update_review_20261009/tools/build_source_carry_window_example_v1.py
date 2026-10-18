@@ -69,9 +69,12 @@ def main():
                     np.save(member, original, allow_pickle=False)
                 del original
             for key in ("source_reference_m", "source_plain_datum_m", "source_plain_active",
-                        "source_feature_shift_m", "source_selected_water", "source_support_active"):
+                        "source_feature_shift_m", "source_selected_water", "source_support_active",
+                        "source_minimum_land_height_m"):
                 if key == "source_reference_m":
                     array = np.asarray(reference_full).copy()
+                elif key == "source_minimum_land_height_m":
+                    array = np.full(reference_full.shape, -np.inf, dtype=carried[key].dtype)
                 else:
                     array = np.zeros(reference_full.shape, dtype=carried[key].dtype)
                 array[win] = carried[key]

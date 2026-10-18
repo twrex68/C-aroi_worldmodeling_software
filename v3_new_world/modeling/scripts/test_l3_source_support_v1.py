@@ -41,6 +41,8 @@ class SourceSupportTests(unittest.TestCase):
             "height_cap_m": 1000.0, "land_floor_m": 500.0,
             "binding": {"fixture": "source-carry"},
         }
+        self.pack["minimum_land_height_m"] = np.full(self.shape, -np.inf, np.float32)
+        self.pack["minimum_land_height_m"][1, 2] = 850
 
     def test_null_path_and_original_arrays(self):
         out, report = source.rebase_stage_c(self.fields, self.ref, self.cls)
@@ -62,6 +64,11 @@ class SourceSupportTests(unittest.TestCase):
         self.assertEqual(source.island_pre_target(np.array([790.]), 0.5, np.array([200.]))[0], 495)
         self.assertEqual(report["plain_cells"], 1)
         self.assertEqual(report["feature_cells"], 1)
+        eroded = out["z_start"].copy()
+        eroded[1, 2] = 849.5
+        restored, floor_report = source.enforce_minimum(eroded, out["source_minimum_land_height_m"])
+        self.assertEqual(restored[1, 2], 850)
+        self.assertEqual(floor_report["cells_raised"], 1)
 
     def test_registration_hash_and_floor(self):
         with tempfile.TemporaryDirectory() as tmp:
