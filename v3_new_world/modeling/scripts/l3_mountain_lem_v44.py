@@ -1855,7 +1855,7 @@ def main():
     ap.add_argument("--workers", type=int, default=6, help="v11: parallel tile processes (1 = sequential)")
     ap.add_argument("--upland-mode", choices=("transient", "grow"), default="transient", help="v12: raise-then-carve uplands (grow = v11)")
     ap.add_argument("--upl-t", default="", help="v12: carving time override, e.g. 1:4,2:2,3:2 (Myr by upland type)")
-    ap.add_argument("--upland-steps", type=int, default=0, help="v12: steps for tiles >= 90% upland (0 = max-steps); their upland clock is rescaled so T holds")
+    ap.add_argument("--upland-steps", type=int, default=0, help="v12: steps for tiles >= 90%% upland (0 = max-steps); their upland clock is rescaled so T holds")
     ap.add_argument("--fj-warp", default="", help="v12: the large fjord-plateau distance warp KM:AMP (default off)")
     ap.add_argument("--family-rough", action="store_true", help="v12: seeded start relief for the dissected / plateau / volcanic families")
     ap.add_argument("--family-carve", nargs="*", default=[], help="CODE:ACC:DMULT[:KMULT]")
