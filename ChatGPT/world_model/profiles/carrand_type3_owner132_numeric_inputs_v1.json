@@ -1,0 +1,121 @@
+{
+  "worker_api": "profile",
+  "selection": {
+    "tile_id": 132,
+    "group_ids": [
+      458
+    ]
+  },
+  "inputs": {
+    "runtime_probe": {
+      "sha256": "e5c34e70f0065a2d90fa878015229dcb69916fdea74ba66a6089e23af1260204",
+      "bytes": 12641,
+      "path": "ChatGPT/world_model/evidence/carrand_runtime_probe_v4.json"
+    },
+    "pre_growth": {
+      "path": "ChatGPT/world_model/evidence/carrand_type3_owner132_growth_v2.work/CARRAND_TYPE3_OWNER_0132_PRE_GROWTH_v2.json",
+      "sha256": "eb13139e777990fdb00220068978eb5514e1b0f875755e69c690379821980d06",
+      "bytes": 3071
+    },
+    "tile_context": {
+      "path": "ChatGPT/world_model/evidence/carrand_type3_owner132_context_v1.work/CARRAND_TYPE3_OWNER_0132_CONTEXT_v1.json",
+      "sha256": "b0dd4418e3c14d5a7865fe25c5a290e971795f5e0ed7a7b90d3563da5306567c",
+      "bytes": 3560
+    },
+    "pilot": {
+      "path": "ChatGPT/world_model/evidence/carrand_type3_owner132_pilot_v1.work/CARRAND_TYPE3_OWNER_0132_GROWTH_v1.json",
+      "sha256": "6c0a9a00d33a23adcf6df33fa4267f4b43279f05638b8192f233eba5fb2a0da1",
+      "bytes": 3012
+    },
+    "pilot_verified": {
+      "path": "ChatGPT/world_model/evidence/carrand_type3_owner132_pilot_verified_v2.work/CARRAND_TYPE3_OWNER_0132_GROWTH_VERIFIED_v2.json",
+      "sha256": "e860b19f475fa6481138ff11fdc342029037a90340f78059a4c274cddb8e7b21",
+      "bytes": 5726
+    },
+    "driver": {
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_mountain_lem_v48_saral.py",
+      "bytes": 347498,
+      "sha256": "bd05bb088c139e072cde8cb7930fddbcc8d9399c4229603750d0a5998c4232c8"
+    },
+    "inherited_args": {
+      "bytes": 31939,
+      "path": "v3_new_world/modeling/scripts/s12_medium_stage_args_v1.json",
+      "sha256": "b37f882dcfc8323ed5276a88406c365100b8177593ec6ff6a1b73498cbd8952f"
+    },
+    "provenance_dependencies": {
+      "path": "ChatGPT/world_model/profiles/carrand_type3_owner132_numeric_inputs_v1_dependencies.json",
+      "bytes": 48508,
+      "sha256": "72c967f42d609c7761b5dbd831436698895f5aafb6d6fe5499a47da0d45df84e"
+    }
+  },
+  "execution": {
+    "scope_id": "carrand-northern-connected-group",
+    "phase": "policy-check",
+    "policy": {
+      "path": "ChatGPT/world_model/profiles/carrand_northern_execution_policy_v4.json",
+      "bytes": 1512,
+      "sha256": "a8ccd6e4e8bc99d8d4676a0b22d7eea2ba614f8f7725409fe9909dac406bca1c"
+    },
+    "prerequisites": [
+      {
+        "stage": "certified_pre_growth",
+        "receipt": {
+          "path": "ChatGPT/world_model/evidence/carrand_type3_owner132_growth_v2.json",
+          "bytes": 58159,
+          "sha256": "77384939ff6ac9e311138092d423ee25ff4f2b55a76de2f8b96e7d90124ff059"
+        },
+        "control": {
+          "path": "ChatGPT/world_model/evidence/carrand_type3_owner132_growth_v2.work/CARRAND_TYPE3_OWNER_0132_PRE_GROWTH_v2.json",
+          "sha256": "eb13139e777990fdb00220068978eb5514e1b0f875755e69c690379821980d06",
+          "bytes": 3071
+        }
+      },
+      {
+        "stage": "verified_current_source",
+        "receipt": {
+          "path": "ChatGPT/world_model/evidence/carrand_type3_owner132_context_v1.json",
+          "bytes": 60385,
+          "sha256": "e651f2abdd4f5654e0d09125667cac765075df0b5005338bcf5a93a4d73d28ca"
+        },
+        "control": {
+          "path": "ChatGPT/world_model/evidence/carrand_type3_owner132_context_v1.work/CARRAND_TYPE3_OWNER_0132_CONTEXT_v1.json",
+          "sha256": "b0dd4418e3c14d5a7865fe25c5a290e971795f5e0ed7a7b90d3563da5306567c",
+          "bytes": 3560
+        }
+      },
+      {
+        "stage": "completed_original_driver",
+        "receipt": {
+          "path": "ChatGPT/world_model/evidence/carrand_type3_owner132_pilot_v1.json",
+          "bytes": 58819,
+          "sha256": "6522b20fda170cd63aec3e6d9fb21e66d487b185dcfb645e708004b69edaa3d4"
+        },
+        "control": {
+          "path": "ChatGPT/world_model/evidence/carrand_type3_owner132_pilot_v1.work/CARRAND_TYPE3_OWNER_0132_GROWTH_v1.json",
+          "sha256": "6c0a9a00d33a23adcf6df33fa4267f4b43279f05638b8192f233eba5fb2a0da1",
+          "bytes": 3012
+        }
+      },
+      {
+        "stage": "independent_journal_verification",
+        "receipt": {
+          "path": "ChatGPT/world_model/evidence/carrand_type3_owner132_pilot_verified_v2.json",
+          "bytes": 58600,
+          "sha256": "c56922a4f985719933886318dcc2898e632b293ccb2cbc6bb4010678dcd6b98b"
+        },
+        "control": {
+          "path": "ChatGPT/world_model/evidence/carrand_type3_owner132_pilot_verified_v2.work/CARRAND_TYPE3_OWNER_0132_GROWTH_VERIFIED_v2.json",
+          "sha256": "e860b19f475fa6481138ff11fdc342029037a90340f78059a4c274cddb8e7b21",
+          "bytes": 5726
+        }
+      }
+    ]
+  },
+  "worker_module": "certify_carrand_type3_owner_numeric_inputs_v1",
+  "worker_source": {
+    "path": "ChatGPT/model_update_review_20261009/tools/certify_carrand_type3_owner_numeric_inputs_v1.py",
+    "bytes": 5291,
+    "sha256": "f39e1d2b9bfa2f6ce2c3f61f45f0ec9bd676003ee3455aae6936c8284c62d441"
+  },
+  "algorithm_signature": "carrand-generic-type3-owner-numeric-input-content-v1|tile132"
+}
