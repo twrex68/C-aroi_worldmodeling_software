@@ -1,0 +1,239 @@
+{
+  "schema": "carrand-r71-lake-surface-flux-v2",
+  "status": "PROVISIONAL_INCOMPLETE",
+  "period": "620 Earth days (one Cëaroi year)",
+  "inputs": {
+    "approval": {
+      "path": "ChatGPT/world_model/profiles/carrand_named_lake_beds_approval_v1.json",
+      "sha256": "712c7a2422beedadde08c706d429486edc1be850340c5af66a918c3565297223"
+    },
+    "native_masks": {
+      "path": "ChatGPT/world_model/evidence/carrand_individual_masks_v1.work/individual_lakes_candidate_v1.npz",
+      "sha256": "156a0f89ba589b1b1a0e4369ed6af425e9f0abfb7eb3a94e8a6e0c8cedad45cb"
+    },
+    "air2d": {
+      "version": "20260922_v4_r69_sth",
+      "sha256": "32e80e090ce07fb51764e6250867b4f22ecf9c777343b5de1d361ce1fb26dcd8"
+    },
+    "precip": {
+      "version": "20260922_v8_sth",
+      "sha256": "73c925506f853d2b673fbf046637cc31d72aaabffaad04a94051b5b09d3cd926"
+    },
+    "l8_crosscheck": {
+      "path": "v3_new_world/modeling/intermediates/rf1/l8_water_balance_20260923_v2_r71_carrand_provisional/water_balance_v1.npz",
+      "sha256": "893815a1b25840343a9ecc99c983a5f864d3978ee60e37a558f80fc0b75f2c14"
+    }
+  },
+  "forcing": "Adopted R71 v16; open-water evaporation from the existing L8 bucket, with approved lake surface heights",
+  "sensitivity": {
+    "precipitation_scales": [
+      0.8,
+      1.2
+    ],
+    "temperature_shifts_C": [
+      -4.0,
+      4.0
+    ],
+    "meaning": "declared scenario envelope, not a confidence interval or calibrated error"
+  },
+  "lakes": [
+    {
+      "lake": "carrand",
+      "surface_m": 644.5996153878111,
+      "native_cells": 991658,
+      "approved_area_km2": 3260370.7424194794,
+      "remeasured_area_km2": 3260370.748622253,
+      "r71_climate_cells": 2276,
+      "lat_range_deg": [
+        40.68039079995197,
+        56.86525815079018
+      ],
+      "independent_l8_precipitation_km3_per_620Ed": 6928.343392695843,
+      "precipitation_crosscheck_difference_km3": -6.048373870726209e-05,
+      "central": {
+        "precipitation_km3_per_620Ed": 6928.3433322121045,
+        "evaporation_km3_per_620Ed": 4822.7822542956355,
+        "net_surface_km3_per_620Ed": 2105.561078927597,
+        "phase_balance_max_mm": 5.6624412536621094e-05
+      },
+      "scenario_envelope": {
+        "precipitation_km3_per_620Ed": [
+          5542.674757953138,
+          8314.012333257571
+        ],
+        "evaporation_km3_per_620Ed": [
+          4069.444591594316,
+          5784.492726953571
+        ],
+        "net_surface_km3_per_620Ed": [
+          -241.81796891753132,
+          4244.56774166625
+        ]
+      },
+      "ledger": {
+        "scope_id": "carrand",
+        "period_id": "r71_year",
+        "units": "m3",
+        "missing_terms": [
+          "catchment_inflow",
+          "storage_change",
+          "throughflow_out"
+        ],
+        "residual_derived_terms": [],
+        "independent_closure_verified": false,
+        "passed": false,
+        "status": "INCOMPLETE"
+      }
+    },
+    {
+      "lake": "wuran",
+      "surface_m": 605.9407663302295,
+      "native_cells": 141028,
+      "approved_area_km2": 334624.8985741305,
+      "remeasured_area_km2": 334624.89921074593,
+      "r71_climate_cells": 354,
+      "lat_range_deg": [
+        59.08118930850706,
+        64.81077926326674
+      ],
+      "independent_l8_precipitation_km3_per_620Ed": 775.4735164491361,
+      "precipitation_crosscheck_difference_km3": -7.415039590341621e-06,
+      "central": {
+        "precipitation_km3_per_620Ed": 775.4735090340965,
+        "evaporation_km3_per_620Ed": 358.4591435450987,
+        "net_surface_km3_per_620Ed": 417.0143654507106,
+        "phase_balance_max_mm": 3.600120544433594e-05
+      },
+      "scenario_envelope": {
+        "precipitation_km3_per_620Ed": [
+          620.3788177458722,
+          930.5682479808099
+        ],
+        "evaporation_km3_per_620Ed": [
+          280.31614676831373,
+          404.72959698567564
+        ],
+        "net_surface_km3_per_620Ed": [
+          215.64922048513253,
+          650.2521011163278
+        ]
+      },
+      "ledger": {
+        "scope_id": "wuran",
+        "period_id": "r71_year",
+        "units": "m3",
+        "missing_terms": [
+          "catchment_inflow",
+          "storage_change",
+          "throughflow_out"
+        ],
+        "residual_derived_terms": [],
+        "independent_closure_verified": false,
+        "passed": false,
+        "status": "INCOMPLETE"
+      }
+    },
+    {
+      "lake": "osul",
+      "surface_m": 550.0,
+      "native_cells": 110529,
+      "approved_area_km2": 238312.44221538468,
+      "remeasured_area_km2": 238312.44266876817,
+      "r71_climate_cells": 284,
+      "lat_range_deg": [
+        61.945984285886894,
+        67.01446770740506
+      ],
+      "independent_l8_precipitation_km3_per_620Ed": 519.7532971009305,
+      "precipitation_crosscheck_difference_km3": -3.2557682061451487e-06,
+      "central": {
+        "precipitation_km3_per_620Ed": 519.7532938451623,
+        "evaporation_km3_per_620Ed": 232.4377520064648,
+        "net_surface_km3_per_620Ed": 287.31554188118804,
+        "phase_balance_max_mm": 3.24249267578125e-05
+      },
+      "scenario_envelope": {
+        "precipitation_km3_per_620Ed": [
+          415.80264242205175,
+          623.7039772459711
+        ],
+        "evaporation_km3_per_620Ed": [
+          190.54121295416124,
+          275.6735259017074
+        ],
+        "net_surface_km3_per_620Ed": [
+          140.12911675163696,
+          433.16276440189216
+        ]
+      },
+      "ledger": {
+        "scope_id": "osul",
+        "period_id": "r71_year",
+        "units": "m3",
+        "missing_terms": [
+          "catchment_inflow",
+          "storage_change",
+          "throughflow_out"
+        ],
+        "residual_derived_terms": [],
+        "independent_closure_verified": false,
+        "passed": false,
+        "status": "INCOMPLETE"
+      }
+    },
+    {
+      "lake": "saral",
+      "surface_m": 1044.1856313242267,
+      "native_cells": 52913,
+      "approved_area_km2": 165518.66796532762,
+      "remeasured_area_km2": 165518.66828022274,
+      "r71_climate_cells": 139,
+      "lat_range_deg": [
+        50.27867824553228,
+        53.68215262036814
+      ],
+      "independent_l8_precipitation_km3_per_620Ed": 228.4043229252417,
+      "precipitation_crosscheck_difference_km3": -1.8824576386577974e-06,
+      "central": {
+        "precipitation_km3_per_620Ed": 228.40432104278406,
+        "evaporation_km3_per_620Ed": 204.003653503756,
+        "net_surface_km3_per_620Ed": 24.400667199685245,
+        "phase_balance_max_mm": 3.933906555175781e-05
+      },
+      "scenario_envelope": {
+        "precipitation_km3_per_620Ed": [
+          182.7234601988063,
+          274.08519682562337
+        ],
+        "evaporation_km3_per_620Ed": [
+          166.18125195285725,
+          250.45065425685584
+        ],
+        "net_surface_km3_per_620Ed": [
+          -67.72719385277259,
+          107.90394482515266
+        ]
+      },
+      "ledger": {
+        "scope_id": "saral",
+        "period_id": "r71_year",
+        "units": "m3",
+        "missing_terms": [
+          "catchment_inflow",
+          "storage_change",
+          "throughflow_out"
+        ],
+        "residual_derived_terms": [],
+        "independent_closure_verified": false,
+        "passed": false,
+        "status": "INCOMPLETE"
+      }
+    }
+  ],
+  "limitations": [
+    "Old R71 air temperatures are sampled without a new lake-climate solve or elevation-lapse correction.",
+    "Nearest-cell climate sampling is area-weighted on the approved native masks; subgrid precipitation and shoreline changes remain unresolved.",
+    "Catchment inflow, channel throughflow, storage changes and routed conservation are missing; the old one-lake LP inventory is not substituted for four approved lakes.",
+    "Bathymetry and 3-D lake circulation do not follow from a surface P–E balance."
+  ]
+}
