@@ -48,7 +48,9 @@ class SupervisorTests(unittest.TestCase):
             key = f"source.{index}"
             self.bindings["code"][key] = {"root": "code", "path": path.relative_to(PACKAGE.parent).as_posix()}
             dependencies["code"][key] = file_identity(path)["sha256"]
-        for path in (Path(sys.executable), Path(sys.executable).with_name("python313.dll")):
+        runtime_dll = Path(sys.executable).with_name(
+            f"python{sys.version_info.major}{sys.version_info.minor}.dll")
+        for path in (Path(sys.executable), runtime_dll):
             key = "runtime." + path.name.replace(".", "-")
             self.bindings["code"][key] = {"root": "runtime", "path": path.name}
             dependencies["code"][key] = file_identity(path)["sha256"]
