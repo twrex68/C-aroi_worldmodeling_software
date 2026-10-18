@@ -1,0 +1,97 @@
+{
+  "worker_api": "profile",
+  "inputs": {
+    "runtime_probe": {
+      "sha256": "e5c34e70f0065a2d90fa878015229dcb69916fdea74ba66a6089e23af1260204",
+      "bytes": 12641,
+      "path": "ChatGPT/world_model/evidence/carrand_runtime_probe_v4.json"
+    },
+    "pre_growth": {
+      "path": "ChatGPT/world_model/evidence/carrand_tile32_growth_v1.work/CARRAND_TILE32_PRE_GROWTH_v1.json",
+      "sha256": "32dd0fc9210a820f1eebceaa9234bc204f961079fed12ff182a00a5f71e02d0d",
+      "bytes": 3758
+    },
+    "tile_context": {
+      "path": "ChatGPT/world_model/evidence/carrand_tile32_context_v1.work/CARRAND_TILE32_CONTEXT_v1.json",
+      "sha256": "ad2c705098926e583486a3c7fce86c08f05fa6905530f4eff946dbf809039a22",
+      "bytes": 3822
+    },
+    "resource_preflight": {
+      "path": "ChatGPT/world_model/evidence/carrand_final_driver_tile_preflight_v1.work/CARRAND_FINAL_DRIVER_TILE_PREFLIGHT_v1.json",
+      "sha256": "0fe653abb2bb437d180fafe237d0e88b3f15e85fd4c505c4bbbca8f38505fe41",
+      "bytes": 43392
+    },
+    "driver": {
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_mountain_lem_v48_saral.py",
+      "bytes": 347498,
+      "sha256": "bd05bb088c139e072cde8cb7930fddbcc8d9399c4229603750d0a5998c4232c8"
+    },
+    "inherited_args": {
+      "bytes": 31939,
+      "path": "v3_new_world/modeling/scripts/s12_medium_stage_args_v1.json",
+      "sha256": "b37f882dcfc8323ed5276a88406c365100b8177593ec6ff6a1b73498cbd8952f"
+    },
+    "provenance_dependencies": {
+      "path": "ChatGPT/world_model/profiles/carrand_tile32_pilot_v1_dependencies.json",
+      "bytes": 48495,
+      "sha256": "64b28eca0f97ddd958237a5a5d6aec95444d3ad196b87e3511b5c4fc670a2a1f"
+    }
+  },
+  "execution": {
+    "scope_id": "carrand-northern-connected-group",
+    "phase": "policy-check",
+    "policy": {
+      "path": "ChatGPT/world_model/profiles/carrand_northern_execution_policy_v4.json",
+      "bytes": 1512,
+      "sha256": "a8ccd6e4e8bc99d8d4676a0b22d7eea2ba614f8f7725409fe9909dac406bca1c"
+    },
+    "prerequisites": [
+      {
+        "stage": "certified_pre_growth",
+        "receipt": {
+          "path": "ChatGPT/world_model/evidence/carrand_tile32_growth_v1.json",
+          "bytes": 58762,
+          "sha256": "85be57475f8c481bac31655a367f6a8e4683098f99394b30583dc96f386ea165"
+        },
+        "control": {
+          "path": "ChatGPT/world_model/evidence/carrand_tile32_growth_v1.work/CARRAND_TILE32_PRE_GROWTH_v1.json",
+          "sha256": "32dd0fc9210a820f1eebceaa9234bc204f961079fed12ff182a00a5f71e02d0d",
+          "bytes": 3758
+        }
+      },
+      {
+        "stage": "verified_current_source",
+        "receipt": {
+          "path": "ChatGPT/world_model/evidence/carrand_tile32_context_v1.json",
+          "bytes": 59900,
+          "sha256": "f08ac097bbe8ff30bed8e55ce6ddf29021c23f2e6297198bb1e3694851c64a06"
+        },
+        "control": {
+          "path": "ChatGPT/world_model/evidence/carrand_tile32_context_v1.work/CARRAND_TILE32_CONTEXT_v1.json",
+          "sha256": "ad2c705098926e583486a3c7fce86c08f05fa6905530f4eff946dbf809039a22",
+          "bytes": 3822
+        }
+      },
+      {
+        "stage": "source_geometry_preflight",
+        "receipt": {
+          "path": "ChatGPT/world_model/evidence/carrand_final_driver_tile_preflight_v1.json",
+          "bytes": 60401,
+          "sha256": "1508ac44b4a1839fcaba18f03d41283799c79797e11fa4418094f8b224bec3c5"
+        },
+        "control": {
+          "path": "ChatGPT/world_model/evidence/carrand_final_driver_tile_preflight_v1.work/CARRAND_FINAL_DRIVER_TILE_PREFLIGHT_v1.json",
+          "sha256": "0fe653abb2bb437d180fafe237d0e88b3f15e85fd4c505c4bbbca8f38505fe41",
+          "bytes": 43392
+        }
+      }
+    ]
+  },
+  "worker_module": "grow_carrand_tile32_pilot_v1",
+  "worker_source": {
+    "path": "ChatGPT/model_update_review_20261009/tools/grow_carrand_tile32_pilot_v1.py",
+    "bytes": 5167,
+    "sha256": "9968c99d67798b6518d5cd1b55973c3d882241a3a7178b0aec60f1f518c26485"
+  },
+  "algorithm_signature": "carrand-original-v48-tile32-numerical-pilot-v1"
+}
