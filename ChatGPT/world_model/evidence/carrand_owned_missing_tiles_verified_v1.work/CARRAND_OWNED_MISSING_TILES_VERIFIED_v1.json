@@ -1,0 +1,56 @@
+{
+  "passed": true,
+  "inputs": {
+    "runtime_probe": {
+      "sha256": "e5c34e70f0065a2d90fa878015229dcb69916fdea74ba66a6089e23af1260204",
+      "bytes": 12641,
+      "path": "ChatGPT/world_model/evidence/carrand_runtime_probe_v4.json"
+    },
+    "owner_census": {
+      "path": "ChatGPT/world_model/evidence/carrand_owned_missing_tiles_v1.work/CARRAND_OWNED_MISSING_TILES_v1.json",
+      "sha256": "b8a9ea842692c26d1da0aa8755e4fcc2f13652511411ca0a9c9e50b5fa11a98a",
+      "bytes": 73227
+    },
+    "final_tile_map": {
+      "path": "ChatGPT/world_model/evidence/carrand_final_driver_tile_map_v1.work/CARRAND_FINAL_DRIVER_TILE_MAP_v1.json",
+      "sha256": "18e7b956a57248496f40d2eda46e344ca1c56ea18dff80b3fb51ffffe221615b",
+      "bytes": 73893
+    },
+    "provenance_dependencies": {
+      "path": "ChatGPT/world_model/profiles/carrand_owned_missing_tiles_verified_v1_dependencies.json",
+      "bytes": 50056,
+      "sha256": "41535e6a8f78269e891086b468b2b15bf6440a51ece530fd826515a172448a47"
+    }
+  },
+  "checks": {
+    "exact_group_missing_per_owner": true,
+    "affected_group_growth_lower_bound": true,
+    "affected_groups_subset_of_tile": true,
+    "global_missing_exact": true,
+    "disjoint_uplift_partition": true,
+    "no_owned_missing_type1": true,
+    "no_fixed_missing_growth": true,
+    "previously_verified_tile_witnesses": true
+  },
+  "owner_uplift_categories": {
+    "2": {
+      "tiles": 8,
+      "missing": 2341698
+    },
+    "2+3": {
+      "tiles": 4,
+      "missing": 68142
+    },
+    "3": {
+      "tiles": 55,
+      "missing": 881373
+    },
+    "no_transient_uplift_owned": {
+      "tiles": 33,
+      "missing": 110709
+    }
+  },
+  "type0_cells_may_need_neighbor_upland_background": true,
+  "planning_only": true,
+  "scope": "Independent original-group accounting and previously verified pilot witnesses for disjoint missing-cell inventory."
+}
