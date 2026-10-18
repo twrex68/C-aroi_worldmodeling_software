@@ -17,9 +17,11 @@ def _identity(path):
     return h.hexdigest()
 
 
-def load_pack(manifest,shape,origin=(0,0)):
+def load_pack(manifest,shape,origin=None):
     path=Path(manifest);meta=json.loads(path.read_text(encoding='utf-8'))
-    if meta['schema']!='terrain-source-window-pack-v1' or meta['shape']!=list(shape) or meta['origin_yx']!=list(origin):
+    h,w=meta['shape'];y,x=meta['origin_yx']
+    if (meta['schema']!='terrain-source-window-pack-v1' or h<1 or w<1 or y<0 or x<0
+            or y+h>shape[0] or x+w>shape[1] or (origin is not None and [y,x]!=list(origin))):
         raise ValueError('Source support registration mismatch')
     payload=(path.parent/meta['payload']['path']).resolve()
     if payload.parent!=path.parent.resolve() or _identity(payload)!=meta['payload']['sha256']:
@@ -28,6 +30,7 @@ def load_pack(manifest,shape,origin=(0,0)):
     pack['binding']=meta['binding']
     pack['land_floor_m']=meta['land_floor_m']
     pack['height_cap_m']=meta['height_cap_m']
+    pack['origin_yx']=(y,x)
     return pack
 
 
@@ -38,6 +41,34 @@ def rebase_stage_c(fields,reference,cls,support=None):
     regional datum is not permission to replace a feature with plain height.
     """
     if support is None:return fields,{}
+    local_shape=support['eligible_land'].shape
+    if local_shape!=reference.shape:
+        y,x=support['origin_yx'];h,w=local_shape
+        if y<0 or x<0 or y+h>reference.shape[0] or x+w>reference.shape[1]:
+            raise ValueError('Source window outside field')
+        win=(slice(y,y+h),slice(x,x+w))
+        if 'source_support_active' in fields and np.any(fields['source_support_active'][win]&
+                                                         (support['eligible_land']|support['selected_water'])):
+            raise ValueError('Overlapping source windows')
+        local={key:value[win] for key,value in fields.items() if isinstance(value,np.ndarray) and value.shape==reference.shape}
+        patch,report=_rebase_local(local,reference[win],cls[win],support)
+        out=fields.copy()
+        marker_keys=('source_reference_m','source_plain_datum_m','source_plain_active',
+                     'source_feature_shift_m','source_selected_water','source_support_active')
+        for key,value in patch.items():
+            if key in marker_keys:
+                if key in fields:whole=fields[key].copy()
+                elif key=='source_reference_m':whole=reference.copy()
+                else:whole=np.zeros(reference.shape,dtype=value.dtype)
+                whole[win]=value;out[key]=whole
+            elif not np.array_equal(value,fields[key][win]):
+                whole=fields[key].copy();whole[win]=value;out[key]=whole
+        report['origin_yx']=[y,x]
+        return out,report
+    return _rebase_local(fields,reference,cls,support)
+
+
+def _rebase_local(fields,reference,cls,support):
     shape=reference.shape
     for key in ('target_base_m','baseline_base_m','eligible_land','water_surface_m','selected_water'):
         if support[key].shape!=shape:raise ValueError('Support shape '+key)

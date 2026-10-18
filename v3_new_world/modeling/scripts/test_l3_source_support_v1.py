@@ -79,11 +79,29 @@ class SourceSupportTests(unittest.TestCase):
             manifest.write_text(json.dumps(meta), encoding="utf-8")
             loaded = source.load_pack(manifest, self.shape)
             self.assertEqual(loaded["height_cap_m"], 1000)
+            self.assertEqual(source.load_pack(manifest, (6, 8))["origin_yx"], (0, 0))
+            with self.assertRaises(ValueError):
+                source.load_pack(manifest, (6, 8), origin=(1, 1))
             with self.assertRaises(ValueError):
                 source.load_pack(manifest, (4, 3))
             payload.write_bytes(payload.read_bytes() + b"changed")
             with self.assertRaises(ValueError):
                 source.load_pack(manifest, self.shape)
+
+    def test_sparse_window_carry_and_overlap_rejection(self):
+        full_ref = np.tile(self.ref, (2, 2))
+        full_cls = np.tile(self.cls, (2, 2))
+        full_cls[2:5, 3:7] = self.cls
+        full_fields = {key: np.tile(value, (2, 2)) for key, value in self.fields.items()}
+        support = dict(self.pack, origin_yx=(2, 3))
+        out, report = source.rebase_stage_c(full_fields, full_ref, full_cls, support)
+        self.assertEqual(report["origin_yx"], [2, 3])
+        self.assertEqual(out["z_start"][3, 5], 900)
+        self.assertEqual(out["z_start"][0, 0], 700)
+        self.assertEqual(out["source_reference_m"][0, 0], 700)
+        self.assertEqual(full_fields["z_start"][3, 5], 700)
+        with self.assertRaisesRegex(ValueError, "Overlapping"):
+            source.rebase_stage_c(out, full_ref, full_cls, support)
 
 
 if __name__ == "__main__":

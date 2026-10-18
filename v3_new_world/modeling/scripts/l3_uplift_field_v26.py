@@ -386,7 +386,7 @@ def main():
     ap.add_argument("--family-warp", default=None, help="v23 (D40/F107): warp the family label LOOKUP (the district block-grid fallback, dfam) by a smooth seeded displacement field before the per-family parameters are assigned, so its raster-locked boundary becomes organic; 'AMP_KM[,WAVELENGTH_KM]' (default 25,120; off = v22 bit-exact)")
     ap.add_argument("--family-blend-km", type=float, default=0.0, help="v23 (D40/F107): gaussian-blend (km) the per-cell acc_crit_km2/d_mult/k_mult/z_start fields across family boundaries, off every drawn stamp/protect cell and every designed upland (asserted bit-exact there); 0 = off, v22 bit-exact")
     ap.add_argument("--stamp-base-rise", nargs="?", const="", default=None, help="v25 (R135-1/D47 'option 3', builder_D47V25): every stamp cell (rng_c|lone_c) within radius km of a non-stamp non-water upl_type!=0 cell inherits that neighbour's base-rise (EDT nearest + gaussian smooth), added to zs AND ceiling/lone_target by the SAME applied delta (relief/prominence kept exactly); the ONLY cap is the planetary limit 8,424 m -- R22/range-type/island-contract caps NOT reintroduced; optional SET 'radius=10;smooth=5;margin=100' (margin now a near-cap reporting threshold only; off = v24 = v23 bit-exact)")
-    ap.add_argument("--source-support", default=None, help="Optional registered land/water source support pack; requires downstream carry")
+    ap.add_argument("--source-support", action="append", default=[], help="Optional registered native window support pack; repeat for disjoint windows, requires downstream carry")
     a = ap.parse_args()
     if a.island_contract_plain_pin and not (a.island_contract and a.island_contract_plain_share > 0):
         raise SystemExit("REFUSED v22: --island-contract-plain-pin needs --island-contract and --island-contract-plain-share > 0")
@@ -1812,8 +1812,11 @@ def main():
     source_fields = dict(u_shape=u, k_mult=k, z_start=zs, ceiling=ceiling, family=family,
                         protect=protect, outlets=outlets, glacial=glacial, acc_crit_km2=acc, d_mult=dm, fjord_intensity=fjord_int, lem_extra=lem_extra,
                         upl_type=upl_type, upl_group=upl_group, upl_mean=upl_mean, upl_peak=upl_peak, lone_target=lone_target, pass_col=pass_col, canyon_trunk=canyon_trunk, canyon_base=canyon_base, canyon_h=canyon_h, **extra16)
-    source_support = SOURCE.load_pack(a.source_support, cls.shape) if a.source_support else None
-    source_fields, source_report = SOURCE.rebase_stage_c(source_fields, z_rec, cls, source_support)
+    source_report = []
+    for manifest in a.source_support:
+        source_support = SOURCE.load_pack(manifest, cls.shape)
+        source_fields, report = SOURCE.rebase_stage_c(source_fields, z_rec, cls, source_support)
+        source_report.append(report)
     zs = source_fields["z_start"]
     np.savez_compressed(out / f"{slug}_uplift_field.npz", **source_fields)
     rep = dict(producer=Path(__file__).name, slug=slug, generation=out.name, date=str(date.today()),
