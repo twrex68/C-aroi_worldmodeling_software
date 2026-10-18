@@ -25,7 +25,7 @@ def main():
     proof = read(proof_control['path'])
     assert proof['passed'] and proof['raw_native_returns_verified']
     plan_ref = ref(a.plan)
-    plan = read(plan_ref)
+    plan = read(plan_ref['path'])
     assert plan['passed'] and plan['assembly_admissible']
     assert plan['complete_regions'] == plan['expected_regions'] == 126
     assert plan['completed_owned_cells'] == plan['expected_owned_cells'] == 7098556

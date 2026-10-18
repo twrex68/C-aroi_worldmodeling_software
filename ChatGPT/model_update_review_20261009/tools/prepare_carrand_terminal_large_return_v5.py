@@ -30,8 +30,11 @@ def completed_controller():
     plan = read(plan_ref['path'])
     assert start['controller_pid'] == launch['controller_pid']
     assert start['plan'] == launch['plan'] == plan_ref
-    assert start['prior_stop'] == plan['prior_stop']
-    assert start['prior_last_result'] == plan['prior_last_result']
+    for key in ('prior_launch', 'prior_start', 'prior_release',
+                'prior_last_result', 'interrupted_start', 'incident',
+                'preservation', 'terminal_121', 'terminal_143',
+                'terminal_northern_step101'):
+        assert start[key] == plan[key], key
     assert start['total_remaining_jobs'] == plan['remaining_jobs'] == 497
     assert done['passed'] and done['all_requested_raw_growth_complete']
     assert done['completed_jobs'] == start['total_remaining_jobs']
