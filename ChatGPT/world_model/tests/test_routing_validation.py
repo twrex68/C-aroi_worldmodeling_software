@@ -59,4 +59,3 @@ class RoutingTests(unittest.TestCase):
             self.receiver([],domain=bytes((0,2)))
         with self.assertRaises(ContractError):
             analyze_subgraph({0:7},bytes((1,0)),sea_sentinel=-1,terminal_sentinel=-2,max_nodes=2)
-
