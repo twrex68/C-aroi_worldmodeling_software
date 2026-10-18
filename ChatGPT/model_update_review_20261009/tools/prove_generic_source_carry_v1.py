@@ -90,14 +90,20 @@ def proof():
             br["plain_cells"], br["feature_cells"], br["selected_water_cells"]
         ):
             raise AssertionError(f"{name}: count differs")
-        results.append({"window": name, "shape": list(shape), "plain_cells": br["plain_cells"],
+        results.append({"window": name, "manifest_sha256": sha256(registered),
+                        "shape": list(shape), "plain_cells": br["plain_cells"],
                         "feature_cells": br["feature_cells"], "water_cells": br["selected_water_cells"],
                         "arrays_elementwise_exact": True, "actual_generic_loader": True})
     covered = coverage > 0
-    census = {str(code): {"approved_cells": int(np.count_nonzero(lake_id == code)),
-                          "covered_cells": int(np.count_nonzero((lake_id == code) & covered)),
-                          "missing_cells": int(np.count_nonzero((lake_id == code) & ~covered))}
-              for code in (1, 2, 3, 4, 5, 6)}
+    census = {}
+    for code in (1, 2, 3, 4, 5, 6):
+        member = lake_id == code
+        rows, cols = np.nonzero(member)
+        census[str(code)] = {"approved_cells": int(rows.size),
+                             "covered_cells": int(np.count_nonzero(member & covered)),
+                             "missing_cells": int(np.count_nonzero(member & ~covered)),
+                             "bbox_native_y0_y1_x0_x1": [int(rows.min()+y0), int(rows.max()+y0+1),
+                                                          int(cols.min()+x0), int(cols.max()+x0+1)]}
     return {"schema": "generic-source-carry-window-proof-v2", "windows": results,
             "coverage": {"mask_sha256": sha256(MASK),
                          "crop_bbox_y0_y1_x0_x1": [y0, y1, x0, x1],
