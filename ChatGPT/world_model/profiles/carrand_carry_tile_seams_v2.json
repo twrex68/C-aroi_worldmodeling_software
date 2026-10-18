@@ -1,0 +1,74 @@
+{
+  "worker_api": "profile",
+  "inputs": {
+    "runtime_probe": {
+      "sha256": "e5c34e70f0065a2d90fa878015229dcb69916fdea74ba66a6089e23af1260204",
+      "bytes": 12641,
+      "path": "ChatGPT/world_model/evidence/carrand_runtime_probe_v4.json"
+    },
+    "datum_binding": {
+      "path": "ChatGPT/world_model/profiles/carrand_registered_datum_v1.json",
+      "sha256": "bb3ab5d9902330b223d4a55c3b8868e7b1ab67114ddc36fc3f0d7a91e210dd8e",
+      "bytes": 1371
+    },
+    "terrain": {
+      "path": "ChatGPT/world_model/profiles/carrand_saral_terrain_v17.json",
+      "bytes": 9889,
+      "sha256": "a7cb554ebaee699cce08addb9429ca9220fe01291fddbd7b0494938e0220b03b"
+    },
+    "native_bank_control": {
+      "path": "ChatGPT/world_model/evidence/saral_valley_grade_adoption_v2.work/SARAL_NATIVE_BANK_SOURCE_v6.json",
+      "sha256": "c9a35507880e0e416235eed4071c418e356451f8871ef593ac48c19ab3052c24"
+    },
+    "native_valley_control": {
+      "path": "ChatGPT/world_model/evidence/saral_valley_grade_adoption_v2.work/SARAL_NATIVE_VALLEY_SOURCE_v2.json",
+      "sha256": "c9e79ee2a8fb73a6d6c3a7bd46a80194857979f5dc4e95d2540955334f0cdbe8"
+    },
+    "prior_seams": {
+      "path": "ChatGPT/world_model/evidence/carrand_source_tile_seams_v3.work/CARRAND_SOURCE_TILE_SEAMS_v3.json",
+      "sha256": "996b1b47b451026172e0d9304effeb7d168bc459eedcbe01dcf278195c1b2512",
+      "bytes": 8364
+    },
+    "catalogue102": {
+      "path": "ChatGPT/world_model/evidence/carrand_data_preservation_v102.json",
+      "bytes": 5945276,
+      "sha256": "70e85a2b2f0026a2a78776388a793faad24982a78bb9ee086e864038f3f72e05"
+    },
+    "provenance_dependencies": {
+      "path": "ChatGPT/world_model/profiles/carrand_carry_tile_seams_v2_dependencies.json",
+      "bytes": 46753,
+      "sha256": "5b603713f34f9eb7b35be5d800797b5c193899c17b8875cc736e40f27b89204b"
+    }
+  },
+  "execution": {
+    "scope_id": "carrand-northern-connected-group",
+    "phase": "policy-check",
+    "policy": {
+      "path": "ChatGPT/world_model/profiles/carrand_northern_execution_policy_v4.json",
+      "bytes": 1512,
+      "sha256": "a8ccd6e4e8bc99d8d4676a0b22d7eea2ba614f8f7725409fe9909dac406bca1c"
+    },
+    "prerequisites": [
+      {
+        "stage": "source_tile_seams_v3",
+        "receipt": {
+          "path": "ChatGPT/world_model/evidence/carrand_source_tile_seams_v3.json",
+          "bytes": 56109,
+          "sha256": "d0f27ec702bfa06d109db3aec2595e1d5975b7afe1489a2586ba863931eefdde"
+        },
+        "control": {
+          "path": "ChatGPT/world_model/evidence/carrand_source_tile_seams_v3.work/CARRAND_SOURCE_TILE_SEAMS_v3.json",
+          "sha256": "996b1b47b451026172e0d9304effeb7d168bc459eedcbe01dcf278195c1b2512",
+          "bytes": 8364
+        }
+      }
+    ]
+  },
+  "worker_module": "check_carrand_carry_tile_seams_v2",
+  "worker_source": {
+    "path": "ChatGPT/model_update_review_20261009/tools/check_carrand_carry_tile_seams_v2.py",
+    "bytes": 3428,
+    "sha256": "472e4ac766cf5fa12cf3a260bc14304671b3ac6335619ac423e927b550253d03"
+  },
+  "algorithm_signature": "carrand-carry-tile-seams-v2"
+}
