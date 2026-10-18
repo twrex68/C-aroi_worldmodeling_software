@@ -1,5 +1,7 @@
 # Cëaroi — Master Working Prompt (TTRPG)
 
+The author's active cross-track working protocol is [`CEAROI_OPERATING_LAW.md`](../consulting%20-%20claude/proposed_prompts/CEAROI_OPERATING_LAW.md), adopted 2026-10-18. Read it first; this prompt supplies TTRPG-track specifics.
+
 Standing instructions for every session on the TTRPG track. Read this first, alongside `CEAROI_MASTER_PROMPT_physical.md`, `CEAROI_MASTER_PROMPT_setting-culture.md`, and `CEAROI_GLOSSARY.md`.
 
 ## 0. Scope and inputs

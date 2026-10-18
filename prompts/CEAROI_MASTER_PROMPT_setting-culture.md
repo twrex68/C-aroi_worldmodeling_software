@@ -1,5 +1,7 @@
 # Cëaroi — Master Working Prompt (Setting & Culture, L9+)
 
+The author's active cross-track working protocol is [`CEAROI_OPERATING_LAW.md`](../consulting%20-%20claude/proposed_prompts/CEAROI_OPERATING_LAW.md), adopted 2026-10-18. Read it first; this prompt supplies setting/culture-track specifics.
+
 Standing instructions for every session on the setting & culture track. Read this first, alongside `CEAROI_MASTER_PROMPT_physical.md` (§0 of that document is where this split originates) and `CEAROI_GLOSSARY.md`.
 
 ## 0. Scope and inputs
