@@ -128,11 +128,19 @@ def validate_complete(stage_dir, current_input_hashes: dict, current_code_hashes
     if not isinstance(record, dict):
         return False, ["COMPLETE.json did not parse to an object"]
 
+    if record.get("schema") != SCHEMA_COMPLETE:
+        reasons.append("completion schema missing or unsupported")
+    if not isinstance(record.get("generation_id"), str) or not record["generation_id"]:
+        reasons.append("generation id missing")
+
     if record.get("status") != STATUS_COMPLETE:
         reasons.append(f"status is {record.get('status')!r}, not {STATUS_COMPLETE!r}")
 
     gates = record.get("gates") or {}
-    red = sorted(k for k, v in gates.items() if v is False)
+    if not isinstance(gates, dict) or not gates:
+        reasons.append("no named completion gates")
+        gates = {}
+    red = sorted(k for k, v in gates.items() if v is not True)
     if red:
         reasons.append(f"red gate(s): {red}")
 
@@ -153,6 +161,9 @@ def validate_complete(stage_dir, current_input_hashes: dict, current_code_hashes
             reasons.append(f"code {name!r} hash is stale (changed since COMPLETE.json was written)")
 
     rec_outputs = record.get("output_hashes") or {}
+    if not isinstance(rec_outputs, dict) or not rec_outputs:
+        reasons.append("no named output hashes")
+        rec_outputs = {}
     for name, rec_hash in rec_outputs.items():
         out_path = _resolve_output_path(stage_dir, name)
         if not out_path.exists():
