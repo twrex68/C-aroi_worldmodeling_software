@@ -1,0 +1,66 @@
+{
+  "worker_api": "profile",
+  "inputs": {
+    "runtime_probe": {
+      "sha256": "e5c34e70f0065a2d90fa878015229dcb69916fdea74ba66a6089e23af1260204",
+      "bytes": 12641,
+      "path": "ChatGPT/world_model/evidence/carrand_runtime_probe_v4.json"
+    },
+    "full_native_control": {
+      "path": "ChatGPT/world_model/evidence/carrand_full_native_rollout_verified_v1.work/CARRAND_FULL_NATIVE_ROLLOUT_VERIFIED_v1.json",
+      "sha256": "4f0038b66d8901304dbcfc1a937412d2888fbf756c04bd1e3cff2dfacbe9e73f",
+      "bytes": 155368
+    },
+    "final_domain_control": {
+      "path": "ChatGPT/world_model/evidence/carrand_final_growth_domain_v1.work/CARRAND_FINAL_GROWTH_DOMAIN_v1.json",
+      "bytes": 8331,
+      "sha256": "4799bef2c386e28822cf11e3c839c2c6004eaebdc8bbe2e748ed5e6ec58ec8bc"
+    },
+    "tile24_context": {
+      "path": "ChatGPT/world_model/evidence/carrand_general_owner24_context_v2.work/CARRAND_GENERAL_OWNER_0024_CONTEXT_v2.json",
+      "sha256": "9e0d1eb0e844c6b9a910aa437620dec06042d34ac04917c1084a6269f934489c",
+      "bytes": 44770
+    },
+    "branch_inventory": {
+      "path": "ChatGPT/world_model/evidence/carrand_large_owner_pregrowth_inventory_v2.work/CARRAND_LARGE_OWNER_PREGROWTH_INVENTORY_v2.json",
+      "sha256": "aca670f0e3c4a542a63b9b5d25a8ea9017c221db9437c34251512df67042e40e",
+      "bytes": 5513
+    },
+    "provenance_dependencies": {
+      "path": "ChatGPT/world_model/profiles/carrand_owner24_island_u_v1_dependencies.json",
+      "bytes": 49393,
+      "sha256": "a04400dc65b02860d4dc5c4b87610c4296bc15a2a312386993aaf653abb99458"
+    }
+  },
+  "execution": {
+    "scope_id": "carrand-northern-connected-group",
+    "phase": "policy-check",
+    "policy": {
+      "path": "ChatGPT/world_model/profiles/carrand_northern_execution_policy_v4.json",
+      "bytes": 1512,
+      "sha256": "a8ccd6e4e8bc99d8d4676a0b22d7eea2ba614f8f7725409fe9909dac406bca1c"
+    },
+    "prerequisites": [
+      {
+        "stage": "corrected_buffered_branch_inventory",
+        "receipt": {
+          "path": "ChatGPT/world_model/evidence/carrand_large_owner_pregrowth_inventory_v2.json",
+          "bytes": 60691,
+          "sha256": "8cc0273cfd774dc783fc673d364c7fe114adebb7b77c0f022eb62c3bc8308d31"
+        },
+        "control": {
+          "path": "ChatGPT/world_model/evidence/carrand_large_owner_pregrowth_inventory_v2.work/CARRAND_LARGE_OWNER_PREGROWTH_INVENTORY_v2.json",
+          "sha256": "aca670f0e3c4a542a63b9b5d25a8ea9017c221db9437c34251512df67042e40e",
+          "bytes": 5513
+        }
+      }
+    ]
+  },
+  "worker_module": "measure_carrand_owner24_island_u_v1",
+  "worker_source": {
+    "path": "ChatGPT/model_update_review_20261009/tools/measure_carrand_owner24_island_u_v1.py",
+    "bytes": 4154,
+    "sha256": "7aa4ee4b45c7207b0a02d5245aa1055703809c04ee6444277a78856774f2642d"
+  },
+  "algorithm_signature": "carrand-owner24-original-global-island-u-v1"
+}
