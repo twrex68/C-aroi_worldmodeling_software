@@ -268,8 +268,8 @@ def main():
                 source_water = source_field["source_selected_water"][sw]
                 if np.any(source_water & ~water) or np.any(np.isfinite(source_minimum) & water):
                     raise ValueError("Source water/dry-shore masks disagree with the partition")
-                source_reference = source_field["source_reference_m"][sw]
-                if not np.array_equal(z0[source_water], source_reference[source_water]):
+                source_water_datum = source_field["z_start"][sw]
+                if not np.array_equal(z0[source_water], source_water_datum[source_water]):
                     raise ValueError("Selected-water datum was lost before integrity")
                 if np.any(z0[np.isfinite(source_minimum)] < source_minimum[np.isfinite(source_minimum)]):
                     raise ValueError("Dry-shore minimum was lost before integrity")

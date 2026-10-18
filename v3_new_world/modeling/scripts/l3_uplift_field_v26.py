@@ -1817,6 +1817,8 @@ def main():
         source_support = SOURCE.load_pack(manifest, cls.shape)
         source_fields, report = SOURCE.rebase_stage_c(source_fields, z_rec, cls, source_support)
         source_report.append(report)
+    if source_report:
+        source_fields.pop("source_reference_m", None)  # rebuilt exactly from compact carry markers by consumers
     zs = source_fields["z_start"]
     np.savez_compressed(out / f"{slug}_uplift_field.npz", **source_fields)
     rep = dict(producer=Path(__file__).name, slug=slug, generation=out.name, date=str(date.today()),

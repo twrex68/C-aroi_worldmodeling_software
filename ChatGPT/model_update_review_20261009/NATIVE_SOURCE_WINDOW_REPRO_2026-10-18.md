@@ -51,3 +51,16 @@ $part = '../intermediates/rf1/partition_20260924_v17d_lp'
 ```
 
 Use fresh output directory names on rerun. For the null comparisons, plains v9/v10 both used the retained historical `uplift_field_20260927_v2_lp` with identical seam/glacial inputs, writing `plains_null_v9_replay` and `plains_null_v10_replay`. Integrity v6 used that same historical field with the exact heights passed to v5, writing `integrity_null_v6_replay`. These null inputs isolate code equivalence; their old reference is intentionally inconsistent with the positive carried heights, so their protection-gate state is not a terrain acceptance result. The [checker](tools/prove_downstream_source_carry_v1.py) compares the resulting array/PNG hashes, selected-water elevations and source floor; it regenerates the [metric record](evidence/source_carry_downstream_diff_v1.json) and [plate](evidence/source_carry_downstream_diff_v1.png). The preserved v9/v5 outputs show the failures; v10/v6 retain the corrected positive results. No old array was overwritten.
+
+## Compact marker output proof
+
+The initial carried NPZ stored a second dense `source_reference_m` and exceeded the approved 256 MiB output cap. The source helper now reconstructs that reference from `source_feature_shift_m`, `source_plain_datum_m`, `source_plain_active`, `source_selected_water`, `source_support_active` and the carried `z_start`. Stage C v26 omits the duplicate on its positive path; it leaves the null path unchanged. The existing review-only builder produced `source_carry_window_field_v3` with this same compact serialization, **226,675,124 bytes** versus the dense v2's **315,872,824 bytes**. The builder spent about 45 seconds copying/compressing the full historical field; it did not recompute Stage C.
+
+From the repository root, reproduce the compact field with a fresh destination, then run the checker after bounded driver/plains/integrity replays:
+
+```powershell
+& $py ChatGPT/model_update_review_20261009/tools/build_source_carry_window_example_v1.py --out ChatGPT/model_update_review_20261009/evidence/source_carry_window_field_v3_REPLAY
+& $py ChatGPT/model_update_review_20261009/tools/prove_compact_source_carry_v1.py
+```
+
+The retained compact replays are `driver_source_v44_compact`, `plains_source_v10_compact` and `integrity_source_v6_compact`, using the same commands above with the v3 field and fresh output/work names; the driver kept tag `source_floor_probe`. The [proof JSON](evidence/source_carry_compact_field_proof_v1.json) binds their hashes and the two field hashes. It checks the reconstructed reference against the dense one across **all 62,029,824 LP cells** and compares every saved numerical array and plate for these three stages byte-for-byte. The compact field and outputs remain ignored local data; their paths, sizes and hashes are in the JSON. Full approved support coverage and a real C26 producer run remain open.

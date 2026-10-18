@@ -127,7 +127,22 @@ def _rebase_local(fields,reference,cls,support):
 
 
 def reference_from_field(field,window,fallback):
-    return field['source_reference_m'][window].astype(fallback.dtype) if 'source_reference_m' in field else fallback
+    if 'source_reference_m' in field:
+        return field['source_reference_m'][window].astype(fallback.dtype)
+    if 'source_support_active' not in field:
+        return fallback
+    # The dense reference is reconstructible from the small carry markers.
+    # Keeping it out of the Stage C NPZ saves ~89 MiB compressed on LP.
+    out=fallback.copy()
+    active=field['source_support_active'][window]
+    plain=field['source_plain_active'][window]
+    water=field['source_selected_water'][window]
+    carried=active & ~plain & ~water
+    shift=field['source_feature_shift_m'][window]
+    out[carried]=(out[carried].astype(float)+shift[carried]).astype(out.dtype)
+    out[plain]=field['source_plain_datum_m'][window][plain]
+    out[water]=field['z_start'][window][water]
+    return out
 
 
 def plain_base_from_field(field,window,fallback):

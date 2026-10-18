@@ -60,6 +60,9 @@ class SourceSupportTests(unittest.TestCase):
         window = np.s_[:, :]
         carried = source.reference_from_field(out, window, self.ref)
         self.assertEqual(carried[1, 1], 900)
+        compact = dict(out)
+        compact.pop("source_reference_m")
+        np.testing.assert_array_equal(source.reference_from_field(compact, window, self.ref), carried)
         self.assertEqual(source.feature_shift_from_field(out, window)[1, 1], 200)
         self.assertEqual(source.island_pre_target(np.array([790.]), 0.5, np.array([200.]))[0], 495)
         self.assertEqual(report["plain_cells"], 1)
@@ -106,6 +109,9 @@ class SourceSupportTests(unittest.TestCase):
         self.assertEqual(out["z_start"][3, 5], 900)
         self.assertEqual(out["z_start"][0, 0], 700)
         self.assertEqual(out["source_reference_m"][0, 0], 700)
+        compact = dict(out)
+        compact.pop("source_reference_m")
+        np.testing.assert_array_equal(source.reference_from_field(compact, np.s_[:, :], full_ref), out["source_reference_m"])
         self.assertEqual(full_fields["z_start"][3, 5], 700)
         with self.assertRaisesRegex(ValueError, "Overlapping"):
             source.rebase_stage_c(out, full_ref, full_cls, support)
