@@ -238,6 +238,27 @@ def case_h():
            passed, reasons)
 
 
+def case_i():
+    for label, schema, outputs, gates, needle in (
+        ("schema", "unknown-schema", True, True, "schema"),
+        ("outputs", sc.SCHEMA_COMPLETE, False, True, "output hashes"),
+        ("gates", sc.SCHEMA_COMPLETE, True, False, "completion gates"),
+    ):
+        d = fresh_dir("i_" + label)
+        payload = d / "result.npy"
+        make_npy(payload, 7)
+        sc.write_complete(
+            d, schema=schema, generation_id="gen_i", status="COMPLETE",
+            input_hashes={}, code_hashes={}, parameters={}, seeds=7,
+            output_hashes={"result.npy": sc.sha256_file(payload)} if outputs else {},
+            shapes={}, completed_stages=["stageX"], dependency_bundle={},
+            acceptance_state="REVIEW_PENDING", gates={"output_integrity": True} if gates else {},
+        )
+        ok, reasons = sc.stage_reusable(d)
+        record("i_" + label, "malformed completion cannot be reused",
+               ok is False and any(needle in reason for reason in reasons), reasons)
+
+
 def main():
     t0 = time.perf_counter()
     if SCRATCH.exists():
@@ -252,6 +273,7 @@ def main():
     case_f()
     case_g()
     case_h()
+    case_i()
 
     elapsed = time.perf_counter() - t0
 
