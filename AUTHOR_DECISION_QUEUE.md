@@ -1,16 +1,20 @@
 # Author decision queue
 
-## 24 October 2026 — v48 empty-domain guard precision (OPEN; no further terrain run)
+## 24 October 2026 — v48 empty-domain guard precision (ANSWERED; bounded v49 qualified)
 
 The author selected the earlier option (a), repair empty-domain reporting now. The parent-pinned v48 growth path passed byte-for-byte against v47 on group 53. Its first group-68 run then failed closed because a **new guard** incorrectly compared the driver's float32 working bank heights bit-for-bit with float64 saved physical targets. Read-only evidence: the saved `z_start` and bank target are equal as float64 on all 5,461 bank cells; float32 conversion changes 4,789 cells by at most 0.00003051 m; the working result exactly matches the rounded target. The [failed-run record](ChatGPT/world_model/LP_ZERO_DOMAIN_V48_FAILURE_2026-10-24.md) retains v48 and its cost. No approved Carry value or model equation changed.
 
 **§2.5 correction proposed:** (a, recommended) make a parent-pinned v49 guard that compares bank height in the driver's documented float32 working precision and reports the conversion bound; rerun group 53 for v47/v48/v49 saved-array parity, then group 68 for zero-step bank preservation. (b) hold qualification for later. Option (a) reopens the ~14.6 s failed bank attempt and ~62.5 s growth regression plus independent readback; the shared field, approved Carry and saved v47/v48 growth arrays remain valid. The author has been asked. The consultant's claim that a full LP run *must traverse many channel/plain-only windows* is not established by the current driver: `make_tiles(dom)` generates tiles from growth groups. Empty-domain support remains necessary for this bounded control and any entirely no-growth sheet/window.
 
-## 24 October 2026 — LP bank zero-domain qualification (OPEN; no terrain launch)
+**Author reply, verbatim:** “Repair v49 now (recommended).” The [v49 result](ChatGPT/world_model/LP_ZERO_DOMAIN_V49_RESULT_2026-10-24.md) records parent-pinned repair, byte-identical v47/v48/v49 group-53 arrays, and independently verified group-68 zero-growth completion. The old proposed alternatives above are retained as decision history. Full-duration science, downstream bank fitting and full LP launch are separate open gates.
+
+## 24 October 2026 — LP bank zero-domain qualification (BOUNDED STAGE D RESOLVED; no full-sheet launch)
 
 The [bounded result](ChatGPT/world_model/LP_BOUNDED_REQUAL_RESULT_2026-10-24.md) records a valid verified Carry bank tile with 5,461 active bank cells but zero cells eligible for Stage D growth. The author asked whether the absent growth cells were missing data or caused by the code error. Read-only source/code inspection shows **neither**: this tile has only classes 3 and 12 and no positive uplift; Stage D deliberately grows only uplifted, unprotected classes 4/5/6/11. Its bank design targets already exist in the source. The code error occurs afterward: the driver reported `domain 0 px` and crashed on its empty tile ledger after about 10 s. The wet/island tile completed a five-step smoke with six of seven gates green; its lone summit target remains red. The full-sheet runner remains disabled, and the approved Carry is unchanged.
 
 **Decision under operating law §2.5:** (a, recommended) repair the same driver line to give a provenance-checked no-growth result or explicit inapplicable-window refusal, keep this tile as a source/bank-preservation regression, then test its bank values through later land fitting; (b) defer this correction and keep terrain qualification held. A separately verified positive-growth bank-adjacent tile is optional for a mountain-to-bank transition proof, not needed to explain this tile's zero growth. Option (a) reopens the ~10 s failed bank attempt and a new bounded qualification. The 78.766 s shared field, two saved group-53 smoke results, all 1,920 Carry source tiles and approved four-lake beds remain valid. No new field is needed for the empty-domain regression. No full-sheet compute hours or accepted geography are invalidated. A full LP launch still requires separate OL-2 exhaustion and §3 gates.
+
+**Result:** The author selected the repair-now path; v49 now produces a provenance-checked zero-step result on this bank source window. Later land-fitting preservation and an accepted full-sheet terrain product are still unproved. See the linked v49 result above.
 
 ## 19 October 2026 — verified Carry role at installed Stage C (ANSWERED)
 
