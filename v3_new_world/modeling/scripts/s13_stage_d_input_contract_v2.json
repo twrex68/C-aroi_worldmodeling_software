@@ -1,0 +1,46 @@
+{
+  "schema": "cearoi_s13_stage_d_input_contract_v2",
+  "status": "AUDIT_ONLY",
+  "authority": "Author-selected verified native Carry; code repair only; no producer launch approval",
+  "sources": [
+    "ChatGPT/world_model/CODE_INTEGRATION_RECORD_2026-10-19.md",
+    "CEAROI_S13_HANDOFF_2026-10-06.md",
+    "l3_mountain_lem_v45.py source class and physical-field entry"
+  ],
+  "audited_selector_sha256": {
+    "l3_mountain_lem_v45.py": "48fc0c6bdd5b7947be9a8191f0ca48bceac1770910f645dbf7244f20530721bf",
+    "cearoi_s12_sheet_geom_v2.py": "1468c4c5bc7b60dc4037bf441bf3b5b35498f4775e83ecb68cb72d624cbef4e1",
+    "cearoi_s12_sheet_geom_v1.py": "428d84a05ed5d90c08404b2cac2ef6a164ef9627dd58220ec14a1e4da9a053d8"
+  },
+  "anchors": "dem_anchors_20260924_v1/anchors.json",
+  "native_transform": "c1/refit_drymatched_20260918/{slug}/candidate_transform.json",
+  "polar_fit": "polnaria_20260918_v4/fit2/polnaria_fit.json",
+  "polar_slug": "polnaria",
+  "held_branches": [
+    "--sig-field-as",
+    "--tile-plan-ref",
+    "--tile-plan-splice",
+    "--tile-plan-strict",
+    "--plan-only",
+    "--window"
+  ],
+  "checkpoint_policy": "fresh empty work directory; existing tiles are not accepted as inputs",
+  "field_policy": "hash exact Stage C field/table; require verified_native_import on this branch and the configured original partition",
+  "source_field_requirements": [
+    "source_reference_m",
+    "source_cls",
+    "source_lake_id",
+    "source_water_body_code",
+    "source_water_surface_m",
+    "source_water_bed_m",
+    "source_water_depth_m",
+    "source_water_feature_id",
+    "source_selected_water",
+    "source_water_island",
+    "source_minimum_land_height_m",
+    "source_design_fixed",
+    "source_fixed_bank",
+    "source_design_target_m"
+  ],
+  "world_island_frame_policy": "hold until frame selector is source-audited"
+}

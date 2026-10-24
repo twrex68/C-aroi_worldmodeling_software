@@ -1,0 +1,31 @@
+{
+  "schema": "cearoi_s13_postplains_input_contract_v1",
+  "status": "AUDIT_ONLY",
+  "authority": "R117-R125 and S13 plan H1-H13; 19 October 2026 author direction to continue held runner/gate closure; no producer launch",
+  "sources": [
+    "l3_mountain_interiors_v11.py main/read_basins/endorheic_balance/exempt_mask_balance",
+    "l3_drainage_integrity_v6.py main",
+    "c1_terrain_routing_qa_v4.py main",
+    "cearoi_sheet_geom_v2.py and cearoi_s12_sheet_geom_v1.py path selectors"
+  ],
+  "audited_selector_sha256": {
+    "l3_mountain_interiors_v11.py": "ce707ebb11c78cfe424ec683fec9c9d82ac88fb32303598f9478e2cc50d69de1",
+    "l3_drainage_integrity_v6.py": "c2d3ef49e4cb3f46f69cafdb55fb242852b54c9f8c6ea71279263c5d67547a31",
+    "c1_terrain_routing_qa_v4.py": "d96f81d240560731ed52a8e44789f4adb4684452977c90129e365679b934daeb",
+    "cearoi_sheet_geom_v2.py": "35e28822baa1d68a2bc73c9ac78bf54fc0dac61ded6c170c16bc7c8e8308b7a3",
+    "cearoi_s12_sheet_geom_v1.py": "428d84a05ed5b90c08404b2cac2ef6a164ef9627dd58220ec14a1e4da9a053d8"
+  },
+  "l8_generation_template": "l8_routing_20260924_v16_p2d_{slug}/{slug}_l8.npz",
+  "h13_default": "heights_v13_20260920_v3",
+  "h13_overrides": {
+    "ela_tarem": "heights_v13_20260921_v5",
+    "polnaria": "heights_v13_20260920_v4"
+  },
+  "native_transform": "c1/refit_drymatched_20260918/{slug}/candidate_transform.json",
+  "polar_fit": "polnaria_20260918_v4/fit2/polnaria_fit.json",
+  "polar_slug": "polnaria",
+  "rift_scope_slug": "lp",
+  "held_branches": ["--origin", "--dry", "--h13"],
+  "glob_policy": "the producer's first-match globs must each contain exactly one slug-matched file; absence or multiple matches is a hold",
+  "scientific_gate_status": "no H3/H6/H11 or phase ACCEPTED claim; source identity only"
+}

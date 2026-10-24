@@ -1,0 +1,30 @@
+{
+  "schema": "cearoi_s13_stage_d_input_contract_v1",
+  "status": "AUDIT_ONLY",
+  "authority": "R120-R138; 18 October 2026 author direction to repair the installed runner; no producer launch approval",
+  "sources": [
+    "ChatGPT/world_model/LP_REUSE_CHECK_2026-10-18.md",
+    "CEAROI_S13_HANDOFF_2026-10-06.md",
+    "l3_mountain_lem_v44.py lines 1913-1947, 4211"
+  ],
+  "audited_selector_sha256": {
+    "l3_mountain_lem_v44.py": "00f9600626ea55af37606e927762fea57866a669a5b3cdfce9f2390294fd12e7",
+    "cearoi_s12_sheet_geom_v2.py": "1468c4c5bc7b60dc4037bf441bf3b5b35498f4775e83ecb68cb72d624cbef4e1",
+    "cearoi_s12_sheet_geom_v1.py": "428d84a05ed5b90c08404b2cac2ef6a164ef9627dd58220ec14a1e4da9a053d8"
+  },
+  "anchors": "dem_anchors_20260924_v1/anchors.json",
+  "native_transform": "c1/refit_drymatched_20260918/{slug}/candidate_transform.json",
+  "polar_fit": "polnaria_20260918_v4/fit2/polnaria_fit.json",
+  "polar_slug": "polnaria",
+  "held_branches": [
+    "--sig-field-as",
+    "--tile-plan-ref",
+    "--tile-plan-splice",
+    "--tile-plan-strict",
+    "--plan-only",
+    "--window"
+  ],
+  "checkpoint_policy": "fresh empty work directory; existing tiles are not accepted as inputs",
+  "field_policy": "hash exact Stage C field and table; table partition must equal configured partition",
+  "world_island_frame_policy": "hold until frame selector is source-audited"
+}

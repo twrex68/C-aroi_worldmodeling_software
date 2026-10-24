@@ -1,0 +1,31 @@
+{
+  "schema": "cearoi_s13_plains_input_contract_v1",
+  "status": "AUDIT_ONLY",
+  "authority": "R78, R82, R98-R99, R117-R125; held runner repair only",
+  "sources": [
+    "l3_plains_stage_v10.py lines 655-732",
+    "cearoi_sheet_geom_v2.py path selectors",
+    "cearoi_districts_loader_v2.py terrain contract"
+  ],
+  "audited_selector_sha256": {
+    "l3_plains_stage_v10.py": "83cc6e57eade3e6b1af2a551a4f676b641dd3d4a53b79c2a183d249b0c5c7053",
+    "cearoi_sheet_geom_v2.py": "35e28822baa1d68a2bc73c9ac78bf54fc0dac61ded6c170c16bc7c8e8308b7a3",
+    "cearoi_districts_loader_v2.py": "267f7871dcb4072e3b9af0ac70ea11344919be6aeeae46678555edcf39a16d46"
+  },
+  "h13_default": "heights_v13_20260920_v3",
+  "h13_overrides": {
+    "ela_tarem": "heights_v13_20260921_v5",
+    "polnaria": "heights_v13_20260920_v4"
+  },
+  "district_generation_chain": ["districts_20261001_v11", "districts_20260920_v10", "districts_20260920_v9", "districts_20260920_v8", "districts_20260920_v7"],
+  "district_freeze": "detail_stage_freeze_20260921_v7.json",
+  "district_contracts": "boundary_contracts_20260920_v4.json",
+  "l8_generation_template": "l8_routing_20260924_v16_p2d_{slug}/{slug}_l8.npz",
+  "native_transform": "c1/refit_drymatched_20260918/{slug}/candidate_transform.json",
+  "polar_fit": "polnaria_20260918_v4/fit2/polnaria_fit.json",
+  "polar_slug": "polnaria",
+  "rift_scope_slug": "lp",
+  "rift_h15": "heights_v15_20260921_v1/lp_elev_v15.npy",
+  "held_optional_flags": ["--canyons", "--stamp-canyons", "--plain-erod-bands", "--plain-destripe"],
+  "lake_bed_status": "generic heuristic output; not the approved four-lake physical bed data"
+}

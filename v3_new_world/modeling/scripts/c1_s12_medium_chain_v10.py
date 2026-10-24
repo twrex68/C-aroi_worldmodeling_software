@@ -1,0 +1,486 @@
+"""c1_s12_medium_chain_v10.py — held Stage D source-input closure from v9.
+
+REUSE CHECK: _s12_patchers/make_medium_chain_v6.py and
+ChatGPT/world_model/LP_REUSE_CHECK_2026-10-18.md. The same installed
+parameterized chain is extended; no parallel runner or producer is added.
+
+The producer choices and terrain mathematics are unchanged from v3. A stage is
+reused only through a validated, hash-bound mechanical COMPLETE record. Invalid
+or partial existing output causes a stop; it is never overwritten. The producer
+launch is held until implicit dependencies are audited; once enabled, only one
+tracked attempt is made without nested retries. COMPLETE means structurally verified
+stage artifacts, not scientific/visual terrain acceptance. No sheet run is
+authorized merely by this script's installation.
+
+REUSE CHECK: see _s12_patchers/make_medium_chain_v4.py and
+ChatGPT/world_model/LP_REUSE_CHECK_2026-10-18.md.
+"""
+import argparse, ast, hashlib, importlib.metadata, json, os, subprocess, sys, time
+import cearoi_provenance_v1 as PV
+import s13_complete_v2 as COMPLETE
+import cearoi_districts_loader_v1 as DL
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+RF = "../intermediates/rf1"
+ARGS = json.loads((HERE / "s12_medium_stage_args_v1.json").read_text(encoding="utf-8"))["sheets"]
+FJORD_SHEETS = {"lp", "kethara", "kal_torith", "arisca_ulthwain", "ela_tarem", "maris", "sironia"}
+G5_SET = "rel=24:0;kvar=0;peakfit=1;t=50"
+DISTRICTS = f"{RF}/fjord_districts_20261002_v1/fjord_districts.npz"
+MF = {"ela_tarem": "0.35", "lp": "0.35"}                                   # R124-1; others 0.45
+ALTB_MASK = f"{RF}/alturasia_low_basin_20261003_v1/alturasia_low_basin_mask.npz"   # R124-2 (to be tracked before Alturasia)
+INTERIORS_COMMON = ["--floor-soft-band", "0.03", "--vfloor-pct", "5", "--lake-r12-all", "--lake-r12-delta", "--lake-r12-orig",
+                    "--floor-crest-cap", "0.70", "--stable-seed", "--outlet-to-sea", "--outlet-side-deg", "25",
+                    "--outlet-fill-spill", "--outlet-slope-limit", "30", "--outlet-path-smooth", "8",
+                    "--interior-hill-texture", "100", "--lift-remap", "--pass-open-grade", "0.05", "--pass-flank-min", "0.4",
+                    "--outlet-sanctioned-mtn", "--outlet-mode", "valley", "--outlet-max-notch-m", "1000",
+                    "--outlet-pace-m-per-km", "4", "--outlet-fill-basin-mask", "--fill-texture", "100"]
+AUTH = "R120, R121-R125 (the medium update); audit F104-F120"
+RUN_ENABLED = False  # Stage C input inventory is audit-only; no producer launch or reuse
+
+
+def _digest(obj):
+    return hashlib.sha256(json.dumps(obj, sort_keys=True, default=str).encode("utf-8")).hexdigest()
+
+
+def _flag_values(cmd, flag):
+    """Read one-token path flags; --extra consumes paths until the next flag."""
+    values = []
+    for i, token in enumerate(cmd):
+        if token != flag:
+            continue
+        if flag == "--extra":
+            j = i + 1
+            while j < len(cmd) and not str(cmd[j]).startswith("--"):
+                values.append(cmd[j]); j += 1
+        else:
+            if i + 1 >= len(cmd) or str(cmd[i + 1]).startswith("--"):
+                raise SystemExit(f"STOPPED: {flag} lacks a path")
+            values.append(cmd[i + 1])
+    return values
+
+
+def _one_flag(cmd, flag, required=False):
+    values = _flag_values(cmd, flag)
+    if len(values) > 1 or (required and len(values) != 1):
+        raise SystemExit(f"STOPPED: expected {'one' if required else 'at most one'} {flag} path")
+    return values[0] if values else None
+
+
+def _code_signatures(producer):
+    files = [producer, *PV.local_imports(producer), Path(__file__),
+             Path(COMPLETE.__file__), HERE / "c1_tracked_run_v2.py",
+             HERE / "cearoi_provenance_v1.py"]
+    return {PV.rel(p): PV.sha256(p) for p in files}
+
+
+def _base_input_signatures(cmd):
+    versions = {pkg: importlib.metadata.version(pkg)
+                for pkg in ("numpy", "scipy", "numba", "Pillow")}
+    runtime = {"executable": str(Path(sys.executable).resolve()),
+               "executable_sha256": PV.sha256(Path(sys.executable)),
+               "python": sys.version, "packages": versions}
+    return {"command": _digest(cmd),
+            "stage_args": PV.sha256(HERE / "s12_medium_stage_args_v1.json"),
+            "runtime": _digest(runtime)}
+
+
+def _stage_c_signatures(slug, part, cmd, needs):
+    """Exact external files for the audited default Stage C v26 command branch."""
+    if cmd[0] != "l3_uplift_field_v26.py" or os.environ.get("CEAROI_PROJECT"):
+        raise SystemExit("HOLD: Stage C producer or data-root branch differs from audit")
+    contract_path = HERE / "s13_stage_c_input_contract_v1.json"
+    contract = json.loads(contract_path.read_text(encoding="utf-8"))
+    if contract.get("status") != "AUDIT_ONLY":
+        raise SystemExit("HOLD: Stage C input contract status changed")
+    for name, expected in contract["audited_selector_sha256"].items():
+        if PV.sha256(HERE / name) != expected:
+            raise SystemExit(f"HOLD: audited Stage C selector changed: {name}")
+    if _flag_values(cmd, "--source-support"):
+        raise SystemExit("HOLD: registered support-pack payload closure is not audited")
+    root = (HERE / RF).resolve()
+    producer = (HERE / cmd[0]).resolve()
+    code = _code_signatures(producer)
+    inputs = _base_input_signatures(cmd)
+    inputs[PV.rel(contract_path)] = PV.sha256(contract_path)
+    def add(path):
+        p = Path(path).resolve()
+        if not p.is_file():
+            raise SystemExit(f"STOPPED: Stage C selected input missing: {p}")
+        inputs[PV.rel(p)] = PV.sha256(p)
+    def arg_path(flag, required=False):
+        raw = _one_flag(cmd, flag, required)
+        return (HERE / raw).resolve() if raw is not None else None
+    part_dir = arg_path("--part", True)
+    if part_dir.name != part:
+        raise SystemExit("HOLD: Stage C --part differs from stage configuration")
+    add(part_dir / f"{slug}_partition.npz")
+    add(part_dir / f"{slug}_elev_feathered.npy")
+    add(arg_path("--ruled", True) / "range_types_ruled.json")
+    add(arg_path("--atlas", True) / "range_atlas.json")
+    ranges = arg_path("--ranges") or root / contract["ranges_default"]
+    add(ranges / f"{slug}_ranges.npz")
+    for raw in _flag_values(cmd, "--extra"):
+        add(HERE / raw)
+    for flag in ("--fjord-zone", "--island-contract", "--island-contract-plain-pin"):
+        p = arg_path(flag)
+        if p is not None:
+            add(p)
+    fjord = arg_path("--fjord-regions")
+    if fjord is not None:
+        add(fjord / f"{slug}_fjord_regions.npz")
+    h13 = root / contract["h13_overrides"].get(slug, contract["h13_default"])
+    for suffix in ("elev_v13.npy", "elev_v13_aux.npz", "elev_v13.json"):
+        add(h13 / f"{slug}_{suffix}")
+    add(root / contract["opstruct_generation"] / f"{slug}_struct.npz")
+    add(root / contract["gazetteer"])
+    if slug == contract["polar_slug"]:
+        add(root / contract["polar_fit"])
+    else:
+        add(root / contract["native_transform"].format(slug=slug))
+    if arg_path("--regions") is not None:
+        add(arg_path("--regions"))
+        add(arg_path("--regions-ledger") or root / contract["rough_ledger_default"])
+        locator = ast.parse((HERE / "c1_rough_country_locator_v1.py").read_text(encoding="utf-8"))
+        matches = [n.value for n in locator.body if isinstance(n, ast.Assign)
+                   and any(isinstance(t, ast.Name) and t.id == "PART" for t in n.targets)]
+        if len(matches) != 1 or ast.literal_eval(matches[0]).get(slug) != part:
+            raise SystemExit("HOLD: rough-province partition differs from Stage C partition")
+    selector = []
+    chosen = None
+    for generation in contract["district_generation_chain"]:
+        base = root / generation
+        j = base / f"{slug}_districts.json"
+        z = base / f"{slug}_districts.npz"
+        selector.append((generation, j.is_file(), z.is_file()))
+        if j.is_file() != z.is_file():
+            raise SystemExit(f"HOLD: incomplete district candidate: {generation}/{slug}")
+        if chosen is None and j.is_file():
+            chosen = (j, z)
+    inputs["district_selection"] = _digest(selector)
+    if chosen is None:
+        raise SystemExit(f"STOPPED: no district pair for {slug}")
+    for p in chosen:
+        add(p)
+    add(root / contract["district_freeze"])
+    add(root / contract["district_contracts"])
+    try:
+        DL.load_districts(slug, purpose="terrain")
+    except DL.DistrictContractError as exc:
+        raise SystemExit(f"HOLD: district terrain contract is red: {exc}") from exc
+    return inputs, code
+
+
+def _stage_d_signatures(slug, part, cmd, needs):
+    """Exact external files of v44's fresh full-sheet branch."""
+    if cmd[0] != "l3_mountain_lem_v44.py" or os.environ.get("CEAROI_PROJECT"):
+        raise SystemExit("HOLD: Stage D producer or data-root branch differs from audit")
+    contract_path = HERE / "s13_stage_d_input_contract_v1.json"
+    contract = json.loads(contract_path.read_text(encoding="utf-8"))
+    if contract.get("status") != "AUDIT_ONLY":
+        raise SystemExit("HOLD: Stage D input contract status changed")
+    for name, expected in contract["audited_selector_sha256"].items():
+        if PV.sha256(HERE / name) != expected:
+            raise SystemExit(f"HOLD: audited Stage D selector changed: {name}")
+    for flag in (*contract["held_branches"], "--tile-plan"):
+        if flag in cmd:
+            raise SystemExit(f"HOLD: Stage D branch {flag} is not source-audited")
+    if len(needs) != 1 or not _one_flag(cmd, "--field", True):
+        raise SystemExit("HOLD: Stage D requires one verified Stage C field")
+    field = (HERE / _one_flag(cmd, "--field", True)).resolve()
+    if field != (HERE / needs[0]).resolve():
+        raise SystemExit("HOLD: Stage D field differs from verified predecessor")
+    if _one_flag(cmd, "--work", True) is None:
+        raise SystemExit("HOLD: Stage D requires a fresh work path")
+    root = (HERE / RF).resolve()
+    code = _code_signatures((HERE / cmd[0]).resolve())
+    inputs = _base_input_signatures(cmd)
+    inputs[PV.rel(contract_path)] = PV.sha256(contract_path)
+    def add(path):
+        p = Path(path).resolve()
+        if not p.is_file():
+            raise SystemExit(f"STOPPED: Stage D selected input missing: {p}")
+        inputs[PV.rel(p)] = PV.sha256(p)
+    table_path = field / f"{slug}_uplift_table.json"
+    add(field / f"{slug}_uplift_field.npz")
+    add(table_path)
+    table = json.loads(table_path.read_text(encoding="utf-8"))
+    selected_part = table["inputs"]["partition"]
+    if selected_part != part or Path(selected_part).name != selected_part:
+        raise SystemExit("HOLD: Stage D table partition differs from configured predecessor")
+    add(root / selected_part / f"{slug}_partition.npz")
+    add(root / selected_part / f"{slug}_elev_feathered.npy")
+    region_kinds = _one_flag(cmd, "--region-kinds", True)
+    add(HERE / region_kinds)
+    add(root / contract["anchors"])
+    if slug == contract["polar_slug"]:
+        add(root / contract["polar_fit"])
+    else:
+        add(root / contract["native_transform"].format(slug=slug))
+    return inputs, code
+
+
+def _signatures(name, slug, part, cmd, needs):
+    """Bind exact first-stage inputs; refuse any stage without a checked closure."""
+    if name == "stageC":
+        return _stage_c_signatures(slug, part, cmd, needs)
+    if name == "stageD":
+        return _stage_d_signatures(slug, part, cmd, needs)
+    if name != "fjord_regions":
+        raise SystemExit(f"HOLD: {name} has no source-checked implicit-input contract")
+    if "--districts" not in cmd or "--zone" in cmd or "--extend" in cmd:
+        raise SystemExit("HOLD: fjord source branch differs from audited districts branch")
+    if os.environ.get("CEAROI_PROJECT"):
+        raise SystemExit("HOLD: CEAROI_PROJECT changes the producer's internal data root")
+    producer = (HERE / cmd[0]).resolve()
+    tree = ast.parse(producer.read_text(encoding="utf-8"))
+    part_nodes = [node.value for node in tree.body if isinstance(node, ast.Assign)
+                  and any(isinstance(t, ast.Name) and t.id == "PARTS" for t in node.targets)]
+    if len(part_nodes) != 1:
+        raise SystemExit("HOLD: fjord producer partition selector is not uniquely auditable")
+    selected_part = ast.literal_eval(part_nodes[0]).get(slug, f"partition_20260924_v17d_{slug}")
+    if selected_part != part:
+        raise SystemExit(f"HOLD: stage config partition {part} differs from producer choice {selected_part}")
+    code = _code_signatures(producer)
+    inputs = _base_input_signatures(cmd)
+    paths = list(needs)
+    paths.extend((f"{RF}/{part}/{slug}_partition.npz",
+                  f"{RF}/c1/refit_drymatched_20260918/{slug}/candidate_transform.json"))
+    path_flags = {"--districts", "--part", "--partition", "--ruled", "--atlas",
+                  "--regions", "--region-kinds", "--island-contract", "--fjord-regions",
+                  "--field", "--lem", "--glacial", "--heights", "--h14", "--l8",
+                  "--basin-report", "--exempt-mask", "--fjord-mask", "--sinks",
+                  "--basins", "--v17", "--integrity", "--start", "--final",
+                  "--source-support"}
+    for i, tok in enumerate(cmd[:-1]):
+        if tok in path_flags:
+            val = cmd[i + 1]
+            if val.startswith("--"):
+                raise SystemExit(f"STOPPED: missing path value for {tok}")
+            if tok == "--partition" and "/" not in val and "\\" not in val:
+                val = f"{RF}/{val}"
+            paths.append(val)
+    for raw in sorted(set(paths)):
+        p = (HERE / raw).resolve()
+        if p.is_file():
+            inputs[PV.rel(p)] = PV.sha256(p)
+        elif p.is_dir():
+            record = p / COMPLETE.COMPLETE_NAME
+            if record.exists():
+                ok, reasons = COMPLETE.stage_reusable(p)
+                if not ok:
+                    raise SystemExit(f"STOPPED: invalid dependency completion {p}: {reasons}")
+                inputs[PV.rel(p)] = PV.sha256(record)
+            else:
+                inputs[PV.rel(p)] = _digest(PV.files_of(p))
+        else:
+            raise SystemExit(f"STOPPED: declared input missing {raw}")
+    return inputs, code
+
+
+def _outputs_from_provenance(out_dir, cmd):
+    p = out_dir / "PROVENANCE.json"
+    rec = json.loads(p.read_text(encoding="utf-8"))
+    run = rec.get("run", {})
+    recorded_cmd = run.get("command", [])
+    producer_hash = rec.get("code", {}).get("producer", {}).get("sha256")
+    if (rec.get("schema") != PV.SCHEMA or rec.get("generation") != out_dir.name
+            or run.get("return_code") != 0 or len(run.get("attempts", [])) != 1
+            or len(recorded_cmd) != len(cmd) or Path(recorded_cmd[0]).name != cmd[0]
+            or recorded_cmd[1:] != cmd[1:] or producer_hash != PV.sha256(HERE / cmd[0])):
+        raise SystemExit(f"STOPPED: provenance command/exit mismatch {p}")
+    outputs = {"PROVENANCE.json": PV.sha256(p)}
+    for row in rec.get("outputs", []):
+        artifact = (PV.PROJECT / row["path"]).resolve()
+        try:
+            name = str(artifact.relative_to(out_dir.resolve()))
+        except ValueError:
+            raise SystemExit(f"STOPPED: output outside declared stage: {artifact}")
+        if not artifact.is_file() or PV.sha256(artifact) != row["sha256"]:
+            raise SystemExit(f"STOPPED: missing/changed provenance output: {artifact}")
+        outputs[name] = row["sha256"]
+    if len(outputs) < 2:
+        raise SystemExit(f"STOPPED: no producer output in {out_dir}")
+    return outputs
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("slug"); ap.add_argument("tag"); ap.add_argument("work")
+    ap.add_argument("--stop-after", choices=["D", "integrity"], default=None)
+    ap.add_argument("--dry", action="store_true", help="print the commands, run nothing")
+    ap.add_argument("--upstream-tag", default=None, help="reuse the fjord regions and Stage C field of this tag (so Stage D reuses its grown tiles)")
+    a = ap.parse_args()
+    s, G = a.slug, a.tag
+    if s not in ARGS:
+        raise SystemExit(f"unknown slug {s} (the medium update covers {sorted(ARGS)})")
+    A = ARGS[s]; part = A["partition"]; fj = s in FJORD_SHEETS
+    gen = lambda name: f"{RF}/{name}_{G}_{s}"
+    FR, FLD, LEM, SG, GLA, V17 = (gen("fjord_regions"), gen("uplift_field"), gen("mountain_lem"), gen("seam_grade"),
+                                  gen("glacial"), gen("heights_v17"))
+    if a.upstream_tag and not a.dry:
+        raise SystemExit("--upstream-tag is held until the external generation has a validated complete dependency contract")
+    if a.upstream_tag:                                  # v2: reuse an earlier tag's fjord regions + field (Stage D then reuses its tiles)
+        FR, FLD = f"{RF}/fjord_regions_{a.upstream_tag}_{s}", f"{RF}/uplift_field_{a.upstream_tag}_{s}"
+    SPK, CC = gen("spike_grade"), gen("sea_cliff_collapse")
+    IA, INA, IB, INB, IB2, INT = (gen("interiors_a"), gen("integrity_a"), gen("interiors_b"), gen("integrity_b"),
+                                  gen("interiors_b2"), gen("drainage_integrity"))
+    QA, PL, SITES, PLR, FRV, HCC, SCC = (gen("routing_qa"), gen("plates_v17"), gen("review_sites"), gen("plates_review"),
+                                         gen("plates_fjord_review"), gen("hill_cap_check_v4"), gen("sea_cliff_check_v2"))
+    L8 = f"{RF}/l8_routing_20260924_v16_p2d_{s}"
+    log = []
+    verified_stages = {}
+
+    def step(name, out, why, cmd, needs=()):
+        out_dir = (HERE / out).resolve()
+        print(f"== PLAN {name}: " + " ".join(str(c) for c in cmd)[:1200], flush=True)
+        if a.dry:
+            return True
+        if not RUN_ENABLED:
+            raise SystemExit(f"HOLD before {name}: dependency and completion audit is open; no launch or reuse")
+        for n in needs:
+            dep = (HERE / n).resolve()
+            identity = verified_stages.get(dep)
+            if identity is None:
+                raise SystemExit(f"STOPPED before {name}: dependency {n} has no verified current identity")
+            ok, reasons = COMPLETE.stage_reusable(dep, *identity)
+            if not ok:
+                raise SystemExit(f"STOPPED before {name}: dependency {n} is not accepted: {reasons}")
+        inputs, code = _signatures(name, s, part, cmd, needs)
+        if out_dir.exists():
+            ok, reasons = COMPLETE.stage_reusable(out_dir, inputs, code)
+            if not ok:
+                raise SystemExit(f"STOPPED before {name}: existing output is not reusable: {reasons}; use a fresh tag after diagnosis")
+            verified_stages[out_dir] = (inputs, code)
+            print(f"== SKIP {name} (validated COMPLETE and scientific acceptance)", flush=True)
+            return True
+        if name == "stageD" and "--work" in cmd:
+            work_dir = (HERE / cmd[cmd.index("--work") + 1]).resolve()
+            if work_dir.exists() and any(work_dir.iterdir()):
+                raise SystemExit(f"STOPPED before {name}: work directory is not fresh: {work_dir}")
+        full = [sys.executable, "c1_tracked_run_v2.py", "--retries", "0", "--authority", AUTH,
+                "--why", f"{why} ({s}, {G})", "--"] + [str(c) for c in cmd]
+        print(f"== START {name} {time.strftime('%H:%M:%S')}", flush=True)
+        r = subprocess.run(full, cwd=str(HERE))
+        print(f"== END {name} exit {r.returncode} {time.strftime('%H:%M:%S')}", flush=True)
+        if r.returncode != 0 or not out_dir.is_dir():
+            raise SystemExit(f"STOPPED at {name}: one attempt failed or output missing; retain failed artifacts")
+        outputs = _outputs_from_provenance(out_dir, cmd)
+        inputs_after, code_after = _signatures(name, s, part, cmd, needs)
+        if inputs_after != inputs or code_after != code:
+            raise SystemExit(f"STOPPED at {name}: inputs or code changed during producer execution")
+        COMPLETE.write_complete(out_dir, generation_id=out_dir.name, status="COMPLETE",
+            input_hashes=inputs, code_hashes=code, parameters={"command": cmd}, seeds=None,
+            output_hashes=outputs, shapes={}, completed_stages=[name],
+            dependency_bundle={"scope": "fjord-regions districts branch plus exact native partition, transform, runtime and code closure",
+                               "closed_stage": "fjord_regions"},
+            acceptance_state="REVIEW_PENDING", gates={"tracked_zero_exit": True,
+            "provenance_outputs_exact": True})
+        ok, reasons = COMPLETE.validate_complete(out_dir, inputs, code)
+        if not ok:
+            raise SystemExit(f"STOPPED at {name}: structural completion readback failed: {reasons}")
+        raise SystemExit(f"HOLD after {name}: independent scientific gate and acceptance record pending")
+        return True
+
+    # 0 fjord regions (the author's districts)
+    if fj:
+        ext = ["--axis", "spine"] if s == "kal_torith" else ["--axis", "snap"]
+        if s == "kethara":
+            ext += ["--centre", "terrain"]
+        step("fjord_regions", FR, "fjord regions v5 from the author's districts (R122-1, R125)",
+             ["c1_fjord_regions_v5.py", "--slug", s, "--districts", DISTRICTS, "--taper-km", "150"] + ext + ["--out", FR])
+    # 1 Stage C v23
+    c_args = A["stageC"]["args"] + (["--fjord-regions", FR] if fj else []) + ["--stamp-base-rise"] + \
+        ["--family-warp", "25,120", "--family-blend-km", "12", "--support-taper", "8"]
+    step("stageC", FLD, "Stage C v26: S13 stamp-base-rise plus recorded arguments; source support remains opt-in and held",
+         ["l3_uplift_field_v26.py", "--slug", s] + c_args + ["--out", FLD], needs=([FR] if fj else []))
+    # 2 Stage D v39
+    d_args = list(A["driver"]["args"])
+    if fj and s != "lp" and "--fjord-detail" not in d_args:
+        d_args += ["--fjord-detail", "--fjord-detail-set", G5_SET]
+    d_args += ["--fit-texture-preserve", "--ftp-guard"]   # v3: NO erodibility bands (F124); v40/v41's guard (F123)
+    step("stageD", LEM, "Stage D v44: recorded arguments + texture-preserving fit (+ G5 fjord detail); source carry opt-in",
+         ["l3_mountain_lem_v44.py", "--slug", s, "--field", FLD, "--out", LEM, "--work", f"{a.work}/{s}"] + d_args +
+         ["--tag", f"medium_{s}_{a.upstream_tag or G}"], needs=[FLD])
+    if a.stop_after == "D":
+        print("== STOP after Stage D (as asked)"); return
+    # 3-7
+    step("seam", SG, "seam grade v6 + the plateau-core guard and range apron (R121-3, ADQ-137 a)",
+         ["l3_seam_grade_v7.py", "--slug", s, "--lem", LEM, "--field", FLD] + A["seam"]["args"] +
+         ["--plateau-core-guard", "0.40", "--range-apron", "0.30", "--out", SG], needs=[LEM])
+    step("stageE", GLA, "Stage E v10: S13 receiving-water controls require separate author-approved inputs",
+         ["l3_glacial_v10.py", "--slug", s, "--field", FLD, "--lem", SG] + A["glacial"]["args"] + ["--out", GLA], needs=[SG])
+    step("stageF", V17, "Stage F plains v10: source-aware floor when a registered carried field is supplied",
+         ["l3_plains_stage_v10.py", "--slug", s, "--field", FLD, "--lem", SG, "--glacial", GLA] + A["plains"]["args"] +
+         ["--out", V17], needs=[GLA])
+    # v3: the spike grade and the sea-cliff collapse run after interiors pass B2, before the final integrity pass
+    # 8 interiors v11, three passes with the integrity pass after each
+    i_sheet = ["--partition", f"{RF}/{part}", "--field", FLD, "--mf-thresh", MF.get(s, "0.45")]
+    if fj:
+        i_sheet += ["--fjord-mask", DISTRICTS]
+    if s == "lp":
+        i_sheet += ["--riftlands-l8", L8]
+    if s == "alturasia":
+        i_sheet += ["--exempt-mask", ALTB_MASK]
+    keep = "0" if s == "alturasia" else "1"
+    integ = lambda h, out, why: step(Path(out).name.split("_" + G)[0], out, why,
+                                     ["l3_drainage_integrity_v6.py", "--slug", s, "--heights", h, "--partition", part,
+                                      "--field", FLD, "--out", out], needs=[Path(h).parent.as_posix()])
+    step("interiors_a", IA, "interiors v11 pass A: raised interiors, pass plains, lakes by R12 (R121-2, R123, R124, R117-7)",
+         ["l3_mountain_interiors_v11.py", "--slug", s, "--heights", f"{V17}/{s}_elev_v17.npy"] + i_sheet +
+         INTERIORS_COMMON + ["--interior-floor", "--pass-plains", "--out", IA], needs=[V17])
+    integ(f"{IA}/{s}_elev_interiors.npy", INA, "drainage integrity v5 after interiors pass A")
+    for P_, BR, OUTP, INTO, why in ((IB, INA, IB, INB, "interiors v11 pass B: outlet valleys (R117-9)"),
+                                    (IB2, INB, IB2, INT, "interiors v11 pass B2: the outlet re-pass")):
+        src = f"{IA}/{s}_elev_interiors.npy" if P_ == IB else f"{IB}/{s}_elev_interiors.npy"
+        step(Path(P_).name.split("_" + G)[0], P_, why,
+             ["l3_mountain_interiors_v11.py", "--slug", s, "--heights", src] + i_sheet + INTERIORS_COMMON +
+             ["--basin-outlets", "--basin-report", BR, "--l8", L8, "--keep-endorheic", keep, "--out", P_], needs=[BR])
+        if INTO == INT:
+            # v3: spike grade + the 1,100 m collapse on the B2 surface, then the final integrity pass
+            step("spike", SPK, "isolated spikes graded (R110-1), after interiors",
+                 ["l3_spike_grade_v1.py", "--slug", s, "--heights", f"{P_}/{s}_elev_interiors.npy", "--partition", part,
+                  "--out", SPK, "--min-excess-m", "1100", "--max-cells", "3"], needs=[P_])
+            step("collapse", CC, "the 1,100 m sea-cliff limit (R107-7, R108-1), after interiors",
+                 ["l3_sea_cliff_collapse_v1.py", "--slug", s, "--heights", f"{SPK}/{s}_elev_despiked.npy", "--partition", part,
+                  "--field", FLD, "--out", CC, "--limit-m", "1100", "--talus-deg", "35"], needs=[SPK])
+            integ(f"{CC}/{s}_elev_collapsed.npy", INTO, "drainage integrity v5 after the collapse = THE CANDIDATE")
+        else:
+            integ(f"{P_}/{s}_elev_interiors.npy", INTO, "drainage integrity v5 after " + Path(P_).name.split("_" + G)[0])
+    if a.stop_after == "integrity":
+        print("== STOP after the final integrity pass (as asked)"); return
+    # 9 QA, plates, checks
+    H = f"{INT}/{s}_elev_integrity.npy"
+    step("routingQA", QA, "routing QA v4",
+         ["c1_terrain_routing_qa_v4.py", "--slug", s, "--heights", H, "--partition", part, "--lem", SG, "--field", FLD,
+          "--sinks", f"{INT}/{s}_integrity_sinks.npy", "--basins", f"{INT}/{s}_integrity_basins.npy", "--out", QA], needs=[INT])
+    step("plates", PL, "sheet plates of the medium update's final surface",
+         ["plates_sheet_build_v4.py", "--slug", s, "--v17", V17, "--lem", SG, "--glacial", GLA, "--field", FLD, "--heights", H,
+          "--pub-dir", f"S12_medium_{G}", "--out", PL], needs=[INT])
+    step("review_sites", SITES, "review sites chosen from the medium build",
+         ["c1_review_sites_v1.py", "--slug", s, "--field", FLD, "--v17", V17, "--integrity", INT, "--partition", part,
+          "--out", SITES], needs=[INT])
+    if a.dry or Path(HERE / SITES).exists():
+        crops = []
+        for line in ((HERE / SITES / "crops.txt").read_text(encoding="utf-8").splitlines() if not a.dry else []):
+            if line.strip():
+                crops += ["--crop", line.strip()]
+        step("plates_review", PLR, "review crops of the medium build beside their references",
+             ["plates_review_v2.py", "--slug", s, "--heights", H, "--partition", part, "--out", PLR,
+              "--title", f"{s} MEDIUM UPDATE {G} (final surface): review sites chosen from the build"] + crops)
+    if fj:
+        step("plates_fjord_review", FRV, "R94 fjord review of the medium build",
+             ["plates_fjord_review_v1.py", "--slug", s, "--origin", "0", "0", "--field", FLD, "--regions", FR,
+              "--start", f"{SG}/{s}_lem_start.npy", "--lem", f"{SG}/{s}_lem.npy", "--glacial", f"{GLA}/{s}_glacial.npy",
+              "--final", H, "--partition", part, "--out", FRV,
+              "--title", f"{s} MEDIUM UPDATE {G}: the district fjord upland, seam v6, Stage E, F v9, interiors v11"], needs=[INT])
+    step("hill_cap_check", HCC, "the D27/D28 measure (v4)",
+         ["_s12_patchers/scratch_2026-09-26/hill_cap_check_v4.py", "--slug", s, "--field", FLD, "--partition", part,
+          "--lem", SG, "--integrity", INT, "--out", HCC], needs=[INT])
+    step("sea_cliff_check", SCC, "the 1,100 m sea-cliff gate on the final surface",
+         ["c1_sea_cliff_check_v2.py", "--slug", s, "--heights", H, "--partition", part, "--out", SCC], needs=[INT])
+    print(f"== MEDIUM {s} {G} HELD; every stage requires independent science gates")
+
+
+if __name__ == "__main__":
+    main()
