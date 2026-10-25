@@ -1,5 +1,9 @@
 # Author decision queue
 
+## 25 October 2026 — LP-R04 west-front full-duration window (COMPUTE COMPLETE; READBACK HELD)
+
+The author answered the [Stage D preflight](ChatGPT/world_model/LP_R04_WEST_FRONT_STAGE_D_PREFLIGHT_2026-10-25.md) verbatim: **“Yes, points exhausted for terrain window (Recommended)”**. One installed Stage D v54 run on the verified 128×352 exact-Carry west-front crop finished in 45.398 s with two tile checkpoints and ten green built-in gates. The [interim result](ChatGPT/world_model/LP_R04_WEST_FRONT_STAGE_D_RESULT_2026-10-25.md) records saved hashes and the LP-8 near-ceiling screening signal. The independent checker stopped on its own incorrect expectation that the pass-free route file would be `{}`; Stage D correctly wrote `[]`. It wrote no acceptance report and invalidated no terrain or source. A priced §2.5 request to correct the checker and repeat only that readback is pending. Physical front/reference review and any further facet run remain held.
+
 ## 25 October 2026 — LP-R04 west-front exact-Carry field (COMPLETE; terrain held)
 
 The author answered the [field-only preflight](ChatGPT/world_model/LP_R04_WEST_FRONT_FIELD_PREFLIGHT_2026-10-25.md) verbatim: **“Yes, points exhausted for field build (Recommended)”**. One Stage C v34 review field was built on crop y3328 x4000 h128 w352 from three verified Carry tiles. Its [result](ChatGPT/world_model/LP_R04_WEST_FRONT_FIELD_RESULT_2026-10-25.md) records 88.367 s wall, 250,327,473 bytes below the 256 MiB cap, and final field SHA-256 `9bc2d5ca5402ecdf392c52e8a9c90819287fee89dc46e4d0d7b0d198d783b2e5`. It remains `review_only=true`, `terrain_complete=false`; no Stage D terrain or LP sheet was run.
