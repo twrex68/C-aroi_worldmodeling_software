@@ -1,5 +1,9 @@
 # Author decision queue
 
+## 25 October 2026 — P5 full-duration window diagnostic (PRE-FLIGHT; confirmation pending)
+
+The [written preflight](ChatGPT/world_model/LP_P5_FULL_DURATION_PREFLIGHT_2026-10-25.md) proposes one 320×256 exact-Carry R04/P5 window on Stage D v54, one worker, the unchanged 600-step global clock and two **600-step** group tiles, with a ten-minute stop and saved-file checks. The preceding five-step result and its independent readback are complete; they do not authorize this new run. A read-only route-scale discrepancy was traced to the checker's use of Earth's radius; Cëaroi's approved planetary metric reconciles the saved 80.8 km route and 2.75% steepest step. No source, model, terrain or code changed. The §2.3 question is pending: **“I believe we are at that point”** for this bounded run; are the points exhausted? This does not authorize a whole LP sheet, full Himalayan four-facet plate, runner enablement or GIS release.
+
 ## 25 October 2026 — P5 Stage D bounded prefix and saved-file readback (COMPLETE; diagnostic only)
 
 The [written preflight](ChatGPT/world_model/LP_P5_STAGE_D_PREFIX_PREFLIGHT_2026-10-25.md) fixed one five-step, one-worker Stage D v54 test on the verified P5 Carry field, with the installed 600-step global clock, a ten-minute stop and independent saved-file checks. The author replied verbatim, **“Yes, points exhausted (Recommended).”** This authorized only the bounded run and checks. The [result](ChatGPT/world_model/LP_P5_STAGE_D_PREFIX_RESULT_2026-10-25.md) completed in 49.38 s, with 61,033 owned cells in two tiles, five steps each. Its one source-bound pass clears the stage-local route screen, but the output is explicitly incomplete and the Himalayan relief remains below its Earth reference at this early prefix. No final pass, full LP sheet or GIS release follows.
