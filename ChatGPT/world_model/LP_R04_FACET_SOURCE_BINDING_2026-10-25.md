@@ -28,6 +28,8 @@ These are **source sites**, not accepted terrain. The source range mask and part
 
 The west-front candidate was moved west from `(3296,4096,128,320)` because that earlier locator included 262 class-9 cells from a partial pass corridor. The selected three-tile crop has **zero** class-9 cells, zero protected cells and zero outlet cells; 23,716 class-4/5/6/11 cells are active and unprotected. Its complete source coverage and class counts were checked read-only, with no terrain generated. The [first bounded field preflight](LP_R04_WEST_FRONT_FIELD_PREFLIGHT_2026-10-25.md) limits any next launch to this one source field.
 
+**Field follow-through:** the author confirmed points exhausted for that field-only cycle. Stage C v34 and its independent readback passed on the three-tile crop; see the [result](LP_R04_WEST_FRONT_FIELD_RESULT_2026-10-25.md). It is still a pre-fit source field. Deep/core and eastern hinterland crops remain source candidates only.
+
 **§7 wall-clock spent:** source audit and post-ruling site binding on 25 October; exact start not captured.
 **§7 compute and disk consumed:** subsecond local source-array and tile-payload reads; no terrain compute or new generated arrays.
 **§7 files added:** this one Markdown source-binding record, with a later same-file update.

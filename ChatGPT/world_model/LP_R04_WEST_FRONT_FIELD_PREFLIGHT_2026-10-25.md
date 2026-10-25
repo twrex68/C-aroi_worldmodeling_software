@@ -1,6 +1,6 @@
 # LP-R04 west-front exact-Carry field — bounded preflight, 25 October 2026 MDT
 
-**State: prepared, not launched.** The author resolved R04's review geography: **“West front, east hinterland (Recommended)”**. This preflight covers only a review-only Stage C source field at the west-facing front. It does not start terrain fitting, approve a front landform, or authorize the other two facet fields, the LP sheet or GIS release. A separate Stage D cycle must be gated after field readback.
+**State: authorized and completed on 25 October 2026; see the [result](LP_R04_WEST_FRONT_FIELD_RESULT_2026-10-25.md).** The author resolved R04's review geography: **“West front, east hinterland (Recommended)”**. This preflight covers only a review-only Stage C source field at the west-facing front. It does not start terrain fitting, approve a front landform, or authorize the other two facet fields, the LP sheet or GIS release. A separate Stage D cycle must be gated after field readback.
 
 ## Source, reuse and crop
 
@@ -20,6 +20,8 @@ Exactly three retained Carry tiles cover the crop once each: group 108 `tile_13_
 - **G6:** independently reopen the final NPZ, ZIP members and table; verify output hash, exact native crop registration, unique coverage of all **45,056** crop cells, group/verifier and payload hashes, all selected fields against the three retained payloads, review-only/source-pre-fit/incomplete status, and output bytes below cap. Report wall time, disk and file count. A passing field allows a separately gated terrain test; it cannot certify the front's final shape.
 
 **§2.3 decision boundary:** I believe we are at that point for one review-only, three-tile Stage C west-front field build with the ten-minute stop, 256 MiB cap and independent readback above. Are the points exhausted for this **field-only** cycle? This asks for no terrain run, code change, wider R04 field or LP sheet.
+
+**Author answer, verbatim:** “Yes, points exhausted for field build (Recommended).” The one field was built and independently checked; the checker alias correction and cost are in the result record.
 
 **§7 wall-clock spent:** preflight prepared 25 October; exact start not captured, minutes of read-only source/manifest/code checks.
 **§7 compute and disk consumed:** no new terrain or field producer; existing source payloads read for SHA/coverage only.
