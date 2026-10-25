@@ -1,6 +1,6 @@
 # LP P5 exact-Carry full-duration window — proposed preflight, 25 October 2026 MDT
 
-**Status: proposed; no full-duration P5 run launched.** The author's “Proceed” follows the independently verified [five-step P5 diagnostic](LP_P5_STAGE_D_PREFIX_RESULT_2026-10-25.md). Under the adopted operating law §2.3, this new committed run needs its own explicit confirmation that the questions are exhausted. It is one 320×256-cell R04/P5 window, one worker, the existing 600-step global clock, saved-output checks and a ten-minute review stop. It is **not** the whole LP sheet, a completed Himalayan four-facet plate, final pass acceptance or GIS release.
+**Status: authorized and executed on 25 October 2026; see the [result](LP_P5_FULL_DURATION_RESULT_2026-10-25.md).** The author answered the §2.3 question below verbatim, **“Proceed.”** This authorized one 320×256-cell R04/P5 window, one worker, the existing 600-step global clock, saved-output checks and a ten-minute review stop. It did not authorize the whole LP sheet, a completed Himalayan four-facet plate, final pass acceptance or GIS release.
 
 ## Authority, source and reuse
 

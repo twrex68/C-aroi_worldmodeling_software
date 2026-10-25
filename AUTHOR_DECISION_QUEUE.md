@@ -1,8 +1,8 @@
 # Author decision queue
 
-## 25 October 2026 — P5 full-duration window diagnostic (PRE-FLIGHT; confirmation pending)
+## 25 October 2026 — P5 full-duration window diagnostic (COMPLETE; final terrain review pending)
 
-The [written preflight](ChatGPT/world_model/LP_P5_FULL_DURATION_PREFLIGHT_2026-10-25.md) proposes one 320×256 exact-Carry R04/P5 window on Stage D v54, one worker, the unchanged 600-step global clock and two **600-step** group tiles, with a ten-minute stop and saved-file checks. The preceding five-step result and its independent readback are complete; they do not authorize this new run. A read-only route-scale discrepancy was traced to the checker's use of Earth's radius; Cëaroi's approved planetary metric reconciles the saved 80.8 km route and 2.75% steepest step. No source, model, terrain or code changed. The §2.3 question is pending: **“I believe we are at that point”** for this bounded run; are the points exhausted? This does not authorize a whole LP sheet, full Himalayan four-facet plate, runner enablement or GIS release.
+The author answered the [written §2.3 preflight](ChatGPT/world_model/LP_P5_FULL_DURATION_PREFLIGHT_2026-10-25.md) verbatim: **“Proceed.”** This authorized one 320×256 exact-Carry R04/P5 window on Stage D v54, one worker, the unchanged 600-step global clock, a ten-minute stop and saved-file checks. The [result](ChatGPT/world_model/LP_P5_FULL_DURATION_RESULT_2026-10-25.md) completed in 107.252 s. One tile converged at step 472, the other ran 600; all local gates and independent saved-file identity checks passed. Its source-bound 28-cell route is 72.845 km with a 4.18% steepest step by independent Cëaroi geodesic. Broad Himalayan relief is 1.33× the ETOPO comparison at 15–40 km and 1.55× on the 30 km hull measure; review is open. The first readback's route-list format error cost under a second and invalidated no terrain. This run does not authorize a whole LP sheet, full Himalayan four-facet plate, runner enablement or GIS release.
 
 ## 25 October 2026 — P5 Stage D bounded prefix and saved-file readback (COMPLETE; diagnostic only)
 
