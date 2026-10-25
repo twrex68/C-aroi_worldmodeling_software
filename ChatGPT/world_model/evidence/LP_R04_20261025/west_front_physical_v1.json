@@ -1,0 +1,207 @@
+{
+  "schema": "lp-r04-west-front-physical-v1",
+  "status": "diagnostic_author_review_pending",
+  "inputs": {
+    "sheet": "lp",
+    "generation": "mountain_lem_20261025_lp_r04_wfront_fulltile_v54",
+    "final_sha256": "141529aa5813e5c9f643c328df9d9a4fd3a505c9a110dfd8633e644dfaa76205",
+    "start_sha256": "6c8d5c1324350c453a7e9b45017311848ca23c07a1a61783b6f0c5fbc37f9697",
+    "raw_sha256": "7a55b9c744a9efc0d95ff2ed2f9cf6ab7fb882a46a9943b0fdde3fa13bc58e45",
+    "report_sha256": "5024b61560faf270d705e1938a03aabeff354dec6ebbc08609b8df34389237ea",
+    "ranges_sha256": "b0f9699de29fa4acbe51992a20bccb1acf743b8f7fb07ea2271bac5846a670eb",
+    "etopo_sha256": "1733ab8310f5f0c45d343c4c198c7b0583a9181cbe741cbcb9cbc0695de29946",
+    "readback_sha256": "5a8ac7d8c207efa5be40fcabadaa87a87af981fd04d9779bde74b2ed1bd87212"
+  },
+  "site": {
+    "center_global_yx": [
+      3392,
+      4200
+    ],
+    "center_latlon": [
+      40.11722597533884,
+      68.98313262758876
+    ],
+    "earth_center_latlon": [
+      27.8,
+      85.5
+    ],
+    "footprint_km": [
+      280,
+      280
+    ],
+    "display_step_km": 2.25,
+    "shape": [
+      124,
+      124
+    ],
+    "native_step_km": [
+      2.246173509136839,
+      1.726892810767637
+    ],
+    "model_crop_local_yx_bounds": [
+      2.1726302820411547,
+      125.38216813575264,
+      118.66858523459905,
+      280.74577001397574
+    ],
+    "source_R04_pixels": 9836,
+    "source_R04_touches_edges": {
+      "north": false,
+      "south": true,
+      "west": true,
+      "east": true
+    }
+  },
+  "method": "native Gaussian antialias sigma=0.5*display_step/native_step per axis; linear sample; 5km land/15km edge core; upper half by 30km local relief; F5 DoG band std and 30km grey-closing hull, each divided by own core median 30km relief; identical physical square, palette, illumination",
+  "stages": {
+    "start": {
+      "covered_cells": 15376,
+      "land_cells": 15376,
+      "core_cells": 12100,
+      "relief_core_cells": 6050,
+      "bands_m": {
+        "2-6km": 4.8281195286671785,
+        "6-15km": 14.688982223184716,
+        "15-40km": 39.38901837764939
+      },
+      "hull30_m": 15.841885028547225,
+      "median_relief30_m": 337.9695514731428,
+      "elev_p10_p50_p90_m": [
+        611.9697015419811,
+        1464.527444374951,
+        1814.665177795857
+      ]
+    },
+    "raw": {
+      "covered_cells": 15376,
+      "land_cells": 15376,
+      "core_cells": 12100,
+      "relief_core_cells": 6051,
+      "bands_m": {
+        "2-6km": 137.66797100394103,
+        "6-15km": 448.32639820725245,
+        "15-40km": 742.1387851815819
+      },
+      "hull30_m": 1113.477883138657,
+      "median_relief30_m": 5764.495644101375,
+      "elev_p10_p50_p90_m": [
+        611.9697015419811,
+        3144.72774437192,
+        9291.39000613305
+      ]
+    },
+    "final": {
+      "covered_cells": 15376,
+      "land_cells": 15376,
+      "core_cells": 12100,
+      "relief_core_cells": 6050,
+      "bands_m": {
+        "2-6km": 60.177784336575876,
+        "6-15km": 195.74031806863906,
+        "15-40km": 323.93951830866763
+      },
+      "hull30_m": 480.45417626059793,
+      "median_relief30_m": 2642.419086735808,
+      "elev_p10_p50_p90_m": [
+        611.9697015419811,
+        2161.6458043750104,
+        4883.384360284541
+      ]
+    }
+  },
+  "earth": {
+    "covered_cells": 15376,
+    "land_cells": 15376,
+    "core_cells": 12100,
+    "relief_core_cells": 6052,
+    "bands_m": {
+      "2-6km": 67.4905258824306,
+      "6-15km": 183.07892715426848,
+      "15-40km": 278.24501743289244
+    },
+    "hull30_m": 526.6455886420164,
+    "median_relief30_m": 1615.64368724472,
+    "elev_p10_p50_p90_m": [
+      79.25154056037239,
+      1663.501052421827,
+      5330.655469816604
+    ]
+  },
+  "absolute_ratio": {
+    "2-6km": 0.891647880198865,
+    "6-15km": 1.0691581008867375,
+    "15-40km": 1.164223968131957,
+    "hull30": 0.9122912763771069
+  },
+  "r88_relief_relative_ratio": {
+    "2-6km": 0.5451766815187495,
+    "6-15km": 0.6537110426711492,
+    "15-40km": 0.711836783988329,
+    "hull30": 0.5577985903166718
+  },
+  "r88_nominal_bounds": {
+    "bands": [
+      0.75,
+      1.25
+    ],
+    "hull30": [
+      0.7,
+      1.3
+    ]
+  },
+  "front_gradient_45km_m": {
+    "model_west": 1192.6718064865413,
+    "model_east": 3556.593305481697,
+    "earth_south": 76.10327808404358,
+    "earth_north": 5053.113528623179
+  },
+  "LP8_flag": {
+    "effective_ceiling_within5_share_from_stage_d_report": 0.2015,
+    "field_peak_within5_share_from_stage_d_report": 0.2812,
+    "largest_field_peak_near_component_native_cells": 544,
+    "component_native_bbox_yxyx": [
+      7,
+      73,
+      7,
+      39
+    ],
+    "area_km2_approx": 2110.1220812578267,
+    "closest_crop_edge_km_approx": 12.088249675373458,
+    "component_final_height_m_p10_p50_p90": [
+      330.5187652587891,
+      334.3002014160156,
+      353.3166809082031
+    ],
+    "note": "separate LP-8 screen outside the front square; 20km exterior collar reaches crop edge; not a full-region or physical acceptance"
+  },
+  "plates": {
+    "LP_R04_west_front_model_v1.png": {
+      "role": "superseded: lacked source-R04 outline and coverage count",
+      "sha256": "6aaa8bce889f0b2296899981bdd8cfaa003d49428b58fe2d5b43edec57c85538",
+      "bytes": 673549
+    },
+    "LP_R04_west_front_model_v2.png": {
+      "role": "author-facing model front",
+      "sha256": "440ee3427f2fe11eebfc7561920a774f4be7dc5b33c38af8c22b99c65bdc72c7",
+      "bytes": 691532
+    },
+    "LP_R04_west_front_earth_v1.png": {
+      "role": "rejected: locator longitude label touched coverage caption",
+      "sha256": "6785aed8b1def8e57165bbd1c4a4c5291fe7bbc87df8a81f00dced88ca0020ce",
+      "bytes": 937894
+    },
+    "LP_R04_west_front_earth_v2.png": {
+      "role": "author-facing southern Earth front",
+      "sha256": "68cdfc75e1f1ef7ac8b98c9aeb75bed85af4a4be746b6707df353399b1d89b60",
+      "bytes": 920083
+    }
+  },
+  "limits": [
+    "2-6km lower band edge is below 2.25km display and native N-S support",
+    "R04 source polygon reaches south, west and east square edges",
+    "R88 ratios are one local front subwindow, not whole-R04 acceptance",
+    "Earth gradient points south-to-north; LP gradient west-to-east; maps remain north-up",
+    "accepted P5 ETOPO window does not yet approve this southern subwindow",
+    "no terrain, source or model equation changed"
+  ]
+}
