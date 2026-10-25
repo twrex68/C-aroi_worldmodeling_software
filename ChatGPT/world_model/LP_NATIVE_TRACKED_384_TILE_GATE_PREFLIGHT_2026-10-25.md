@@ -34,6 +34,32 @@ The author selected verbatim **“Integrate existing job owner into held runner 
 
 The next committed **code** cycle requires the author's §2.3 confirmation that its points are exhausted. The later multi-GB 384-tile **run** requires a fresh §2.3 confirmation after the job owner and test limits have passed tiny qualification.
 
+## Bounded code-cycle result — author-confirmed; 384-tile test still held
+
+The author answered verbatim **“Yes, points exhausted (Recommended)”** to the code-cycle §2.3 question. The installed resource command is `ChatGPT/world_model/owned_process_v1.py`, SHA-256 **`935042bd43762e985d1d15d4fd4dc0ec334c7539a92f3fb34171aa505`**. It calls the existing `WindowsJob`, `ExclusiveRunLock` and `directory_usage` without copying their implementations. It requires fresh sibling work/output paths, an explicit project-contained report stem, positive wall/memory/output/free-disk/CPU budgets and an absolute executable; it creates fsynced start and result records, owns the child tree, and records resource state without scientific completion. No cross-tree `sys.path` import was added to S13.
+
+The hash-pinned `_s12_patchers/make_medium_chain_v27.py` produced held `c1_s12_medium_chain_v27.py`, SHA-256 **`5128b6a3bf3adfb5487a442c05f595c9f613567beb7415ec3341d457ae1b3e96`**, from exact v26 SHA-256 `c3c81fdd967ad99e498692a460ce55ae9070b57eb92c67165d4353d9ef3ccb28`. The opt-in native Stage C branch now requires explicit owner budgets and a fresh report path before an eventual launch; the owner command wraps the existing tracked-run v3, which wraps C34. Its native signature includes the maintained `world_model` package sources. **`RUN_ENABLED=False` remains in force.** The v26/v27 ordinary dry plans matched exactly, four lines; the native dry plans matched exactly, two lines. A non-dry native command refused before signatures or source execution at the unchanged hold.
+
+| Small qualification | Saved result |
+|---|---|
+| Tracked success, `owned_fixture_v1` | `WORKER_EXITED`, exit 0 in **1.222 s**; three owned processes, zero active at result; 512 MiB applied private-commit limit, 65,961,984-byte sampled peak. Tracker ledger row `20261025T161023_native_tracker_fixture_20261025_2a453f` has one attempt, both new paths, no modified existing file and the exact retained scratch path. Final `PROVENANCE.json` exists, scratch provenance does not; NPZ SHA equals its table. |
+| Memory refusal, `owned_limit_fixture_v1` | A requested 256 MiB allocation under a **128 MiB** job cap exited 1 in **0.212 s**; `WORKER_FAILURE`, zero active processes, zero output bytes. The kernel-reported peak exceeds the cap, as in the package's prior tests; it is not a successfully allocated-memory measurement. No scientific completion was written. |
+| Process-tree wall stop, `owned_wall_fixture_v1` | Parent plus sleeping child under a **1 s** limit: `TIME_LIMIT`, exit 124 in **1.024 s**; three total processes, zero active at result, zero output bytes. No scientific completion was written. |
+
+The first success-fixture shell invocation computed the project root three levels above `ChatGPT`; it failed with `FileNotFoundError` **before** any job start or artifact. Correcting the invocation to the actual parent produced the passing result without changing owner or runner code. After the tracked fixture, the run ledger's newly appended line had a CRLF ending and Git flagged it as trailing whitespace. An fsynced same-volume replacement changed only that final CRLF to LF after comparing all original bytes; the ledger JSON and prior prefix are unchanged. These are invocation/record-format corrections, not terrain failures.
+
+**G4 count correction and hold.** The written preflight underestimated generated files. Three code files, nine owned start/result/lock files, four success-fixture data/provenance files, one tracker log and one Python cache file are **at least 18 new files**, before any other content-addressed record. The preflight was written and the author confirmed this code cycle, but its count was wrong. No further fixture or import was launched after the count was recognized. All records are retained. This error reopens **zero sheets, zero Carry tiles and zero terrain arrays**; it costs only these small diagnostic artifacts and this correction. The future 384-tile cycle must count owner records, logs, archive/work/final files and cache files explicitly in a revised G4 budget before its separate §2.3 confirmation.
+
+**Remaining:** this proves a tiny tracked command and small resource-limit paths through the existing job owner. It does **not** prove multi-GB tracker hashing, v26/v27's live native branch, an actual same-command restart through that branch, host-event relaunch, full LP peak resources, independent 1,920-tile readback, source acceptance, Stage D or GIS delivery. The original unknown NUL-write cause is still open; a new mismatch or host event would stop the next cycle.
+
+**Code-cycle §7 wall-clock spent:** approximately 16:06–16:13 MDT; measured owned attempts total 2.458 seconds, plus local code/record work; no long producer run.
+
+**Code-cycle §7 compute and disk consumed:** one tiny tracked fixture, one refused memory allocation and one stopped sleeping process tree; 3,892 logical output bytes for the success work/output pair, zero for the limit cases; small immutable reports/logs/cache and no Carry read or terrain compute.
+
+**Code-cycle §7 files added:** at least 18 as counted above; this existing preflight and the decision queue updated, run ledger appended. No cleanup performed.
+
+**Code-cycle §7 product value:** the held LP source path now has an owned, bounded process tree and preserved tracking, reducing one resource and provenance risk before qualifying a reusable full-continent source.
+
 **§7 wall-clock spent:** 15:35–15:37 MDT plus writing and review of this record; no producer execution.
 
 **§7 compute and disk consumed:** read-only code/source-contract inspection, free-resource probes and small documentation only; no new source slab or terrain.
