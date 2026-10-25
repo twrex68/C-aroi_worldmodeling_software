@@ -27,6 +27,11 @@ def main():
     if hashlib.sha256(raw).hexdigest() != EXPECTED:
         raise SystemExit("REFUSED: Stage C v33 differs from pinned parent")
     body = raw.decode("utf-8").replace("\r\n", "\n")
+    body = replace_once(body, "#!/usr/bin/env python3\n",
+        "#!/usr/bin/env python3\n"
+        "# REUSE CHECK: Searched code inventory, generation registry, scripts, and latest handoff.\n"
+        "# Closest: source-support v13 assembles verified Carry tiles; Stage C v33 selects them;\n"
+        "# Stage D v50 guards review windows. This extends Stage C v33's registration only.\n")
     body = replace_once(body,
         '    ap.add_argument("--verified-native-windows", action="append", default=[], help="repeat GROUP:TILE for one shared review-only field; at least two disjoint tiles")',
         '    ap.add_argument("--verified-native-windows", action="append", default=[], help="repeat GROUP:TILE for one shared review-only field; at least two disjoint tiles")\n'

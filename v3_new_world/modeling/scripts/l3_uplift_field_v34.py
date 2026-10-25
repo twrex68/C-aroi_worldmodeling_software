@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# REUSE CHECK: Searched code inventory, generation registry, scripts, and latest handoff.
+# Closest: source-support v13 assembles verified Carry tiles; Stage C v33 selects them;
+# Stage D v50 guards review windows. This extends Stage C v33's registration only.
 """
 l3_uplift_field_v25.py -- v24 with the SAME --stamp-base-rise flag, its CAP SEMANTICS CHANGED
 (builder_D47V25, R135-1/D47 "option 3", AUTHOR_RULINGS_2026-10-05_R135.md; plan r2 Sec 4.1f): the

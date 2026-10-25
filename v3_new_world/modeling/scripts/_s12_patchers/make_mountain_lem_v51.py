@@ -27,6 +27,11 @@ def main():
     if hashlib.sha256(raw).hexdigest() != EXPECTED:
         raise SystemExit("REFUSED: Stage D v50 differs from pinned parent")
     body = raw.decode("utf-8").replace("\r\n", "\n")
+    body = replace_once(body, "#!/usr/bin/env python3\n",
+        "#!/usr/bin/env python3\n"
+        "# REUSE CHECK: Searched code inventory, generation registry, scripts, and latest handoff.\n"
+        "# Closest: Stage D v50 owns exact-window guards; Stage C v33 selects Carry tiles;\n"
+        "# source-support v13 verifies tile bytes. This extends Stage D v50's guard only.\n")
     old = '''    if field_table_guard.get("review_only"):
         single = field_table_guard.get("verified_native_window")'''
     new = '''    if "verified_native_composite_window" in field_table_guard:

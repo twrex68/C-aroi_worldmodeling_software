@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# REUSE CHECK: Searched code inventory, generation registry, scripts, and latest handoff.
+# Closest: Stage D v50 owns exact-window guards; Stage C v33 selects Carry tiles;
+# source-support v13 verifies tile bytes. This extends Stage D v50's guard only.
 """
 v43 (2026-10-06, Sonnet 5 builder; follow-up to the D47/R135 window proof, builder_V25PROOF): the
 `one_summit_per_lone` GATE ONLY becomes R135-aware -- no terrain/array computation changes (z/dom/zs/z_raw and
