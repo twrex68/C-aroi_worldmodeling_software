@@ -1,5 +1,9 @@
 # Author decision queue
 
+## 24 October 2026 — complete-duration Carry lone diagnostic (PROPOSED; OL-2.3 confirmation pending)
+
+The [written preflight](ChatGPT/world_model/LP_H7_FULL_TILE_QUALIFICATION_PREFLIGHT_2026-10-24.md) fixes one exact 192×192 Carry window on Stage D v53 at the installed 600 global/300 actual tile-step clock, one worker, with a ten-minute wall-time review stop. It reuses the verified field and approved Carry, changes no terrain equation or data, and requires independent saved-file H7 and source/checkpoint checks. The v53 five-step prefix supplies the measured cost basis; its red early summit and closed-low diagnostics remain recorded. This proposed run does not launch until the author confirms under operating law §2.3 that its questions are exhausted. No full LP sheet, temporal refinement, repeat, GIS promotion or whole-continent build is included.
+
 ## 24 October 2026 — LP H7 clock reassessment (READ-ONLY; next bounded cycle proposed)
 
 The [source-backed reassessment](ChatGPT/world_model/LP_H7_CLOCK_AND_DIFFUSION_REASSESSMENT_2026-10-24.md) finds that the earlier `--max-steps 5` smoke compressed this lone's 35 Myr type-1 clock into five coupled landscape steps (`T_run=0.5 Myr`, time factor 70, effective D=21 m²/yr at F/R). The actual 600-step setting would use the same 35 Myr type clock over 600 steps (time factor 0.5833, D=0.175 m²/yr at F/R): a 120× smaller coupled step. The trace's R closure after diffusion is valid **for that compressed smoke**, but it does not prove the full-duration model creates the same basin. The saved pre-diffusion surface has 2,801/53,559 active faces at the installed 0.9 critical-slope cap, including 14/544 near R. Erosion v4's existing DT-04 fixture already documents diffusion bed inversion; Stage D v52 does not pass declared `required_connections`, and its local lone gate covers only acted lones. All of this is source and saved-file evidence; no new terrain ran or source changed.
