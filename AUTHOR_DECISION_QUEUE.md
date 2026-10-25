@@ -1,8 +1,8 @@
 # Author decision queue
 
-## 24 October 2026 — complete-duration Carry lone diagnostic (PROPOSED; OL-2.3 confirmation pending)
+## 25 October 2026 — complete-duration Carry lone diagnostic (PRE-STEP FAILURE; §2.5 correction pending)
 
-The [written preflight](ChatGPT/world_model/LP_H7_FULL_TILE_QUALIFICATION_PREFLIGHT_2026-10-24.md) fixes one exact 192×192 Carry window on Stage D v53 at the installed 600 global/300 actual tile-step clock, one worker, with a ten-minute wall-time review stop. It reuses the verified field and approved Carry, changes no terrain equation or data, and requires independent saved-file H7 and source/checkpoint checks. The v53 five-step prefix supplies the measured cost basis; its red early summit and closed-low diagnostics remain recorded. This proposed run does not launch until the author confirms under operating law §2.3 that its questions are exhausted. No full LP sheet, temporal refinement, repeat, GIS promotion or whole-continent build is included.
+The [written preflight](ChatGPT/world_model/LP_H7_FULL_TILE_QUALIFICATION_PREFLIGHT_2026-10-24.md) fixed one exact 192×192 Carry window on Stage D v53 at the installed 600 global/300 actual tile-step clock, one worker, with a ten-minute wall-time review stop. The author replied verbatim, **“Proceed, questions exhausted.”** The first no-trace launch stopped after 33.989 s of setup and before terrain steps: [the retained failure record](ChatGPT/world_model/LP_H7_FULL_TILE_V53_PRESTEP_FAILURE_2026-10-25.md) identifies an inherited `pit_trace_points=None` worker-contract error in v52/v53. No checkpoint, terrain output or report was published. The approved Carry and all prior saved arrays remain valid. Under §2.5, a same-line v54 normalization and one bounded fresh-path rerun are proposed; they are not launched until the author chooses now versus next cycle. No full LP sheet, temporal refinement, GIS promotion or whole-continent build is included.
 
 ## 24 October 2026 — LP H7 clock reassessment (READ-ONLY; next bounded cycle proposed)
 
