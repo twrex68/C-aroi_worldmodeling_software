@@ -1,0 +1,90 @@
+{
+  "schema": "lp-r04-source-fit-scope-v2",
+  "status": "read_only_diagnostic_no_terrain_acceptance",
+  "inputs": {
+    "r04_22tile_source_binding_v1_sha256": "62e2820aae14e863444fc3f368a902c919da6c1b7ce9ac90168d0d4c8ed4a310",
+    "range_prefix_4_sha256": "7fc878c9e6eecc2e6a21dcef6345354750af3cd9bc084c74eb19f4a227c0a73e",
+    "partition_sha256": "6c1a2c01bce5cd41e06374ed5f52843feb4af416e8b450ce0fa4fa474ad10ab1",
+    "stage_c_west_front_bytes_3tiles": 250327473,
+    "stage_c_p5_bytes_6tiles": 252237528,
+    "stage_c_cap_bytes": 268435456
+  },
+  "r04": {
+    "author_polygon_cells": 340671,
+    "carry_class_matches_partition_cells": 340671,
+    "classes": {
+      "4": {"cells": 261551, "start_diff_from_older_base_cells": 112, "max_abs_start_diff_m": 30.141},
+      "6": {"cells": 1678, "start_diff_from_older_base_cells": 0},
+      "7": {"cells": 6, "start_diff_from_older_base_cells": 0},
+      "8": {"cells": 3236, "start_diff_from_older_base_cells": 3236, "max_abs_start_diff_m": 656.147},
+      "9": {"cells": 1603, "start_diff_from_older_base_cells": 0},
+      "11": {"cells": 72441, "start_diff_from_older_base_cells": 72441, "max_abs_start_diff_m": 492.455},
+      "12": {"cells": 156, "start_diff_from_older_base_cells": 156, "max_abs_start_diff_m": 95.909}
+    },
+    "changed_start_total": 75945,
+    "changed_start_on_c29_range_prefix": 112,
+    "changed_start_outside_c29_range_prefix": 75833,
+    "c29_range_prefix_cells": 271729,
+    "c29_range_prefix_inside_author_polygon": 261551,
+    "source_support_active_on_polygon": 0,
+    "nonfinite_ceiling_by_class": {"8": 3236, "9": 1603, "12": 156},
+    "positive_growth_cells_with_nonfinite_ceiling": 0,
+    "class4_components_in_partition": [
+      {"all_class4_cells": 131745, "r04_polygon_overlap": 126881, "bbox_global_ymin_ymax_xmin_xmax": [2825, 3420, 4397, 4741], "touches_test_frame": false},
+      {"all_class4_cells": 139984, "r04_polygon_overlap": 134670, "bbox_global_ymin_ymax_xmin_xmax": [3300, 3810, 3852, 4434], "touches_test_frame": false}
+    ],
+    "component_method": "8-connected components of partition class 4 on global crop y2780:3900, x3670:4900; exact Carry class equals partition on all R04 polygon cells"
+  },
+  "lp8_locator": {
+    "baseline_region_id8_cells": 312470,
+    "bbox_global_ymin_ymax_xmin_xmax": [3259, 4759, 2892, 4043],
+    "verified_tiles_intersecting_baseline_region": 27,
+    "membership_mismatch_on_these_tiles": 0,
+    "current_region_cells_on_these_tiles": 312470,
+    "changed_start_from_older_base_cells": 57279,
+    "source_support_active_cells": 19143,
+    "limit": "Selected tiles were located from the older region mask; equality was checked on those tiles but unselected tiles were not scanned for new region-8 members. This is source scope, not complete LP-8 morphology."
+  },
+  "stage_c_size_screen": {
+    "observed_3tile_bytes": 250327473,
+    "observed_6tile_bytes": 252237528,
+    "observed_difference_bytes": 1910055,
+    "naive_incremental_bytes_per_tile": 636685,
+    "20tile_extrapolated_bytes": 261151118,
+    "21tile_extrapolated_bytes": 261787803,
+    "32tile_extrapolated_bytes": 268791338,
+    "45tile_extrapolated_bytes": 277068243,
+    "limit": "Two windows of different geography do not bound compression, runtime or memory. These are cap-risk screens, not predictions or authorization to raise a limit."
+  },
+  "candidate_contexts": {
+    "method": "Complete target class-4 component bbox plus 24 native cells and the complete P5 authored hull plus 24 native cells; exact verified tiles must cover every crop cell. Halo is code-context planning, not proven drainage/catchment sufficiency.",
+    "northeast_component": {
+      "crop_yxhw": [2801, 4332, 688, 434],
+      "target_component_cells_present_of_total": [131745, 131745],
+      "other_component_cells_present_of_total": [11535, 139984],
+      "class9_pass_cells_present": 1603,
+      "verified_tiles": 20,
+      "verified_payload_bytes": 17297271,
+      "naive_stage_c_size_screen_bytes": 261151118
+    },
+    "southwest_component": {
+      "crop_yxhw": [3224, 3828, 611, 707],
+      "target_component_cells_present_of_total": [139984, 139984],
+      "other_component_cells_present_of_total": [15953, 131745],
+      "class9_pass_cells_present": 1603,
+      "verified_tiles": 21,
+      "verified_payload_bytes": 19656906,
+      "naive_stage_c_size_screen_bytes": 261787803
+    },
+    "combined_components": {
+      "crop_yxhw": [2801, 3828, 1034, 938],
+      "both_components_complete": true,
+      "class9_pass_cells_present": 1603,
+      "verified_tiles": 45,
+      "verified_payload_bytes": 37245627,
+      "naive_stage_c_size_screen_bytes": 277068243,
+      "naive_cap_excess_bytes": 8632787
+    },
+    "verification": "All 45 tiles in the combined rectangle were independently hash-checked by the installed VerifiedNativeSource reader before any Stage C build; the 20- and 21-tile subsets are included."
+  }
+}
