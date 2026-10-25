@@ -1,0 +1,33 @@
+# LP H7 complete-lone saved-stage and engine trace — 24 October 2026 MDT
+
+**Status:** read-only diagnosis on the author-approved exact Carry source and the saved five-step Stage D window. No terrain array, hydrologic routing product, model equation, acceptance threshold or full-duration run changed. The one reviewable [plate](evidence/LP_H7_20261024/exact_carry_focus_five_h7_physical_comparison_v2.png) and its [manifest](evidence/LP_H7_20261024/exact_carry_focus_five_h7_plate_manifest_v1.json) cover every one of the 5,058 source lone cells. The displayed crop is smaller than the full 20 km collar; [H7 v4](evidence/LP_H7_20261024/exact_carry_focus_five_h7_morphology_v4/report.json) measured that collar on the complete 192×192 saved window.
+
+## Verified saved-data finding
+
+The [stage comparison](evidence/LP_H7_20261024/exact_carry_focus_five_h7_stage_change_v1.json) uses the same H7 v4 closed-depression measure and saved Stage D active-domain mask at every stage. The start has no closed footprint cell. The raw five-step result has 192 such cells and a 165.442 m maximum; fitting leaves 236 cells and a 170.483 m maximum. The two-cell ring has an 8.438 m maximum in the start, 69.270 m raw and 63.614 m fitted. The final low points remain closed when the fill boundary expands to the whole saved window, with spill depths 294.898 m (footprint) and 188.028 m (ring). These wider depths are a diagnostic cross-check, not H7 thresholds.
+
+The approved field identifies the summit and footprint low as source class 5, family 1 **Alpine**; the ring low is class 12, family 8 **fjord**. All three have `glacial=false`, water-body code 0, water-feature ID 0, no selected-water flag and no fixed-design flag. The entire 5,058-cell class-5 footprint has zero `glacial=true` cells. `source_minimum_land_height_m` is unconstrained (`-inf`) at both lows. Thus none of the currently bound source flags identifies a designed lake, sanctioned sink or glacial overdeepening at the detected low points. That absence does not prove no natural landform exists; an independent authored or geographic source could still supply one.
+
+The final footprint low at global y1646, x4542 changes 2499.275 → 781.177 → 688.260 m across saved start, raw and fitted arrays. Its approved Carry pre-fit reference height is 1949.080 m, but the source does not fix that height after Stage D. The final ring low at y1658, x4549 changes 1149.632 → 806.007 → 795.130 m; its pre-fit reference is 664.275 m. These are stage lineage measurements, not a claim that Stage D violated a protected Carry value.
+
+## Verified source-code path and limit
+
+The saved report sets `routing_v38="d8"`, five steps and `dt=100000` years. [Stage D v51](../../v3_new_world/modeling/scripts/l3_mountain_lem_v51.py) calls `cearoi_erosion_v7.erode` with `fill_mode='drain'` at line 1167. With D8 routing, [erosion v7](../../v3_new_world/modeling/scripts/cearoi_erosion_v7.py) delegates to [erosion v6](../../v3_new_world/modeling/scripts/cearoi_erosion_v6.py) at lines 312–315. Erosion v6 fills an auxiliary `zf` for receiver and accumulation routing, then modifies the separate `z64` through incision, sediment movement and diffusion at lines 177–205. It returns that modified `z64` at line 264. Therefore `fill_mode='drain'` does not itself certify that the returned terrain is depression-free.
+
+Erosion v6 already computes `new_interior_pits` each step and `new_interior_pits_final` in its `bed_connectivity` report (lines 207–213, 234–254). The installed Stage D `_grow` receives that report, but the tile metadata saved by Stage D at lines 1384–1388 retains step count, timing and geometry rather than these pit metrics. The saved Stage D report's `tile_ledger` consequently has no engine pit count. The saved arrays independently prove new closed lows under H7's measure; they do **not** recover the discarded per-step engine counts or prove which incision/sediment/diffusion suboperator made each low. A future diagnostic can extend the same Stage D report path to retain the already computed metrics, without changing the erosion equation; a model correction still needs its own source-backed design and bounded qualification.
+
+The installed `lone_no_spike_crater_moat` green gate applies its shape predicate only to lones acted upon by the optional prominence fit. This lone's saved `acted=false`, `shape_fail_untouched=1`, `shape_ok_dom=false`; [the focused result](LP_H7_FOCUSED_CARRY_RESULT_2026-10-24.md) records why a green stage-local gate is not H7 acceptance. H7 v4 remains `unresolved` and `not_assessed`; a closed numerical low does not by itself identify an artificial circular crater, encircling moat or legitimate natural basin.
+
+## Next decision and cost
+
+The single author translation question, bound to the plate, is whether this particular Alpine/fjord lone is meant to include an enclosed basin at the marked points. The current sources do not label one. If **no**, the next committed code cycle should preserve the approved Carry and instrument the existing Stage D/erosion report path first, then design a same-line correction against natural and artificial controls. If **yes**, first bind the author source, basin identity and outlet/endorheic semantics; do not automatically erase the form. If **undecided**, keep H7 and the 600-step launch held while seeking independent geology and drainage evidence. The question was sent on 24 October; no answer is assumed here.
+
+For cost: the field is retained and verified, so another exact-window five-step run would reuse its 250,454,163-byte input. Its one-worker Stage D predecessor took 48.6 seconds; report-only instrumentation is expected to reopen roughly that one run plus saved-file checks. This is a measured basis, not a promise for a later numerical repair. No full LP sheet hours, four-lake Carry beds or geographic approvals are invalidated by read-only diagnosis. A model change would reopen its affected bounded run and require the separate OL-2/§3 gates before a 600-step or whole-sheet run.
+
+**§7 wall-clock spent:** approximately 21:09–21:14 MDT for source and code reads, field-point checks and this record.
+
+**§7 compute and disk consumed:** short source reads and about 14 seconds of existing-field member reads; one small Markdown record, no producer or terrain compute.
+
+**§7 files added:** this audit record; the saved arrays, source field, plate and JSON measurements remain unchanged.
+
+**§7 product value:** the author can now see which part of the installed model lacks drainage assurance and decide the terrain's intended form before another LP run is committed.
