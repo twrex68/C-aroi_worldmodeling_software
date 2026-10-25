@@ -1,5 +1,9 @@
 # Author decision queue
 
+## 25 October 2026 — held runner C34 source-only repair (CODE COMPLETE; LAUNCH HELD)
+
+The author replied verbatim **“re[aoir amd cpmtomie”** to the maintainer's question whether to repair the existing runner and continue. In that immediate context I read it as “repair and continue.” The [same-line v25 repair](ChatGPT/world_model/LP_RUNNER_C34_SOURCE_ONLY_REPAIR_2026-10-25.md) selects C34 for verified native source, requires `--stop-after C` on that branch, preserves `RUN_ENABLED=False`, and proves the ordinary v24/v25 dry plans exactly equal. Its dry, non-dry hold and incompatible-option refusal checks passed; no source field or terrain ran. Actual tracked retry, host relaunch, resource limits, independent 50-field acceptance and operating-law §2.3 confirmation still precede a full import.
+
 ## 25 October 2026 — full-native LP source feasibility preflight (AUTHOR ANSWER RECORDED; IMPORT HELD)
 
 The author selected the R04 growth-context reassessment's choice A verbatim: **“Preflight installed full-native import (recommended)”**. The [read-only feasibility preflight](ChatGPT/world_model/LP_FULL_NATIVE_C34_FEASIBILITY_PREFLIGHT_2026-10-25.md) confirms C34's full branch binds the profile-pinned v9 importer/retry, the exact verified Carry contract, and an 11,661,606,912-byte full-sheet raw slab. The measured 384-tile restart supports same-command retained-source rebuild, but full-LP peak resources, automatic host relaunch and independent whole-field acceptance remain unproved. This answer authorizes the preflight only: no full import, erosion or held-runner release. Next: close and present source-only resource/recovery/readback gates, then obtain a separate operating law §2.3 points-exhausted confirmation before a committed import.
