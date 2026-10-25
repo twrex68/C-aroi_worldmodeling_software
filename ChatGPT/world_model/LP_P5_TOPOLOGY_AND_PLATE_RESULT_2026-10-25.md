@@ -1,0 +1,37 @@
+# LP R04/P5 saved-surface topology and physical reference — result, 25 October 2026 MDT
+
+**Status: bounded diagnostic complete; two review plates ready.** The author answered the [written §2.3 preflight](LP_P5_TOPOLOGY_AND_PLATE_PREFLIGHT_2026-10-25.md) **“Points exhausted proceed.”** This cycle read the existing exact-Carry, full-duration Stage D v54 P5 window. It made no terrain, source, GIS, model, producer or runner change and did not launch Stage D. The independent evidence is [`stage_d_full_topology_v1.json`](evidence/LP_P5_20261025/stage_d_full_topology_v1.json), SHA-256 `88b7ae4514a8b8d23d84f01c4cc6514be6c419097e06abba90c2661108efa5d0`.
+
+## Saved-surface route result
+
+The checked generation is `mountain_lem_20261025_lp_p5_fulltile_v54`, global LP y3192 x4304, 320×256 native cells. Its `lp_lem.npy` SHA-256 remains `8560f849d49b81e6d4ed13fe49a93f5305ebc964318c2f723f9a184cfe858599`. The source has 1,603 class-9 pass cells and the saved Stage D frame marks 69 crest cells. The two endpoint positions and crest frame are **producer-selected inputs**; the threshold/connectivity and grade algorithms below are independent saved-surface checks, not independent author placement.
+
+Eight-neighbour connectivity on exact float32 saved heights gives a first crossing at **1,789.940185546875 m** in the 60 km geodesic crest collar. The 2,755-cell connected component stays inside the saved crop. An independently reconstructed 38-cell path crosses 31 source-pass cells and two crest cells. Removing either the source pass or crest disconnects the approaches at that critical elevation; there is no source-pass-free crossing below the ruled `1,754.1 m` lower-bypass level **inside that tested collar**. A separate grade-constrained path at a 1,825.7 m ceiling spans 28 cells and **75.057 km**, with a steepest step of **7.46%** and no crop-edge contact. The producer's smoother 28-cell route remains **72.845 km** with a steepest step of **4.18%** by independent geodesic readback. Both routes are candidates for the author's visual pass judgment.
+
+The 15 and 30 km collars exclude both saved approach endpoints and therefore say **inconclusive**, not “no bypass.” The full-crop first crossing is also 1,789.94 m and stays on the source pass, but its connected region touches a crop edge. No assertion about a bypass beyond this window or the whole Himalayan range follows. The [route plate](../../Review/overlays%20and%20ai%20output/LP_P5_topology_review_20261025/LP_P5_route_topology_v1.png), SHA-256 `071dac8e6a83353524019d37643d4041c7e2aaad4f8d7443798e399074c578cb`, shows the full saved P5 context as a locator beside the crossing detail; source hull, both drawn paths, all 69 crest cells, endpoints, physical scales and graticules are visible and separated. Its one question is whether this reads as the intended traversable Himalayan pass.
+
+## Physical relief reference
+
+Both panels use a **360×280 km** north-up footprint at **2.25 km/display pixel**, fixed 0–6,500 m land palette, identical light and no height exaggeration. The model centre is 40.558°N, 71.937°E; the NOAA ETOPO 2022 Himalayan comparison is centred at 28.5°N, 85.5°E. The P5 native spacing near the centre is 2.246 km north-south × 1.716 km east-west. Both panels have all 19,840 comparison cells, with 8,036 LP and 8,032 Earth cells in their respective relief-core masks. The ETOPO cache SHA-256 is `1733ab8310f5f0c45d343c4c198c7b0583a9181cbe741cbcb9cbc0695de29946`.
+
+| Scale / form | Absolute LP ÷ Earth | R88-style ratio after division by each world's median 30 km relief | Reading |
+|---|---:|---:|---|
+| 2–6 km | 0.91× | 0.63× | Scale-limited: the 2 km lower bound is finer than the display step and P5 north-south native spacing. |
+| 6–15 km | 1.12× | 0.78× | Inside R88's 0.75–1.25 band. |
+| 15–40 km | 1.44× | 1.00× | Inside R88's band after relief normalization. |
+| 30 km hull | 1.36× | 0.94× | Inside R88's 0.70–1.30 hull bound. |
+
+This is an **R88-style local core sample**, not formal acceptance of all LP-R04. The v54 producer's printed 1.33×/1.55× broad-band/hull values use a mountain/domain mask and one 2.0446 km scalar step across an anisotropic LP crop, so the earlier apparent broad-relief-excess inference is withdrawn. The corrected comparison does **not** support a broad-scale model change on this P5 sample. The 2–6 km number cannot certify fine-detail fidelity; it needs finer source support and visual review at the project's 1 km identifiable-feature tier. See [R88-1](../../AUTHOR_RULINGS_2026-09-24_R88.md) for the approved relief-relative reading.
+
+The corrected [relief plate v2](../../Review/overlays%20and%20ai%20output/LP_P5_topology_review_20261025/LP_P5_relief_reference_v2.png), SHA-256 `7319bf04f61c588d57ecb05426d3d1a596823e0df2ae203215eb6cb88ff1edcd`, has an unobscured world locator in the centre gutter, both full panels, physical scales, lat/lon, source names, numerical ratios and exactly one question: whether this P5 core has the intended Himalayan relief character. It was inspected at original size. The first [v1 image](../../Review/overlays%20and%20ai%20output/LP_P5_topology_review_20261025/LP_P5_relief_reference_v1.png), SHA-256 `94ae6e752dc8e8e790b507f07fc66363b870cd04214f8e9acbe182d0ff9bf631`, is retained only as a **rejected layout record** because its locator covered the Earth panel's upper right; it is not a review plate. The author asked what that overlap meant; it was explained as a layout issue, with no effect on source or calculations. The corrected render took seconds and reopened only one 339 KB image.
+
+## Handoff and acceptance boundary
+
+The two plate questions now sit in `AUTHOR_DECISION_QUEUE.md`, bound to these hashes. Their answers can judge this P5 crossing and core relief character; they cannot accept the entire Himalayan exemplar. Next, bind and assess the R04 mountain front, deep mountain and hinterland windows and their physical reference plates; then close other LP target coverage, drainage and hydrology, final shore/fjord/bathymetry, chain recovery and GIS export gates in the [continent readiness handoff](LP_CONTINENT_READINESS_AND_AUDIT_HISTORY_2026-10-24.md). Do not infer a whole-continent launch or GIS release from the green P5 window. No terrain equation, approved Carry cell, or verified source identity was changed in this cycle.
+
+**REUSE CHECK:** the preflight records the code-inventory and source search. This cycle reused the installed `cearoi_diag_render_v3`, `cearoi_metric_v1`, `cearoi_s12_sheet_geom_v3`, cached NOAA ETOPO and saved Stage D arrays. No new producer, route engine, or renderer file was installed. One plate-layout lesson is promoted to `ChatGPT/AGENTS.md`: inspect inset bounds against panel/title regions before publishing comparison plates.
+
+**§7 wall-clock spent:** approximately 12:00–12:10 MDT; the exact start of the saved-data computation was not captured.
+**§7 compute and disk consumed:** saved-array topology ~0.05 s for recorded threshold/grade steps after load, physical metric ~0.024 s, three PNG renders/inspections in seconds; 1.15 MB of PNGs plus ~11 KB evidence JSON and small Markdown edits; zero terrain compute.
+**§7 files added:** one evidence JSON, three PNGs (one rejected, two reviewed), and this result Markdown; the existing preflight and decision queue were updated.
+**§7 product value:** the author can now inspect a verified P5 crossing and physically comparable Himalayan relief at readable scale, with the fine-detail and wider-range limits explicit before any LP sheet spend.

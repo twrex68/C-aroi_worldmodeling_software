@@ -1,6 +1,6 @@
 # LP P5 saved-surface topology and review plates — bounded preflight, 25 October 2026 MDT
 
-**Status: proposed; no topology result or decision plate published.** The author said “Proceed” after the [full-duration P5 result](LP_P5_FULL_DURATION_RESULT_2026-10-25.md) identified independent route topology and a physical-scale plate as next work. This preflight fixes that next cycle under operating law §2.3. It reads the saved 320×256 P5 generation only. It makes no terrain, source, GIS, producer, model or runner change and launches no Stage D work.
+**Status: author confirmed “Points exhausted proceed”; saved-data analysis complete; plate close-out in progress.** The author said “Proceed” after the [full-duration P5 result](LP_P5_FULL_DURATION_RESULT_2026-10-25.md) identified independent route topology and a physical-scale plate as next work. This preflight fixes that next cycle under operating law §2.3. It reads the saved 320×256 P5 generation only. It makes no terrain, source, GIS, producer, model or runner change and launches no Stage D work.
 
 ## Source and reuse
 
@@ -25,6 +25,8 @@ The saved [full-duration report](../../v3_new_world/modeling/intermediates/rf1/m
 - **G6:** inspect both plates at original size; verify scale, graticule, label separation, feature counts and source hashes, and publish only a report that distinguishes independent surface findings from the producer's local gate. A green threshold path alone is not final pass acceptance.
 
 **Decision boundary:** I believe we are at that point for this bounded, saved-data topology and two-plate review cycle. Are the points exhausted for these exact checks and plates? A reply authorizes this diagnostic only; it does not authorize a new terrain run, a P5 terrain correction, full R04 coverage, the LP sheet or GIS release.
+
+**25 October §2.5 amendment:** the first relief plate rendered its small world locator over the Earth panel's upper-right terrain and heading. The model/Earth arrays and measured ratios are intact; the overlap invalidates only that 339 KB review image. The author replied **“Points exhausted proceed”** and, when the overlap was described, asked what it meant; the layout defect was explained. The correction moves the locator into the clear centre gutter and renders a fresh `v2` PNG without overwriting `v1`. This adds **one PNG** to the original two-image file count, for three generated PNGs total, still under the §3-G4 15-file threshold; it costs seconds of saved-data rendering and invalidates zero terrain, Carry, topology, or relief measurements. `v1` is retained as rejected evidence and will not be presented as an accepted plate.
 
 **§7 wall-clock spent:** minutes of read-only code/source inventory; exact start not captured.
 **§7 compute and disk consumed:** no terrain solve; only existing records and small cached metadata reread; this preflight Markdown.
