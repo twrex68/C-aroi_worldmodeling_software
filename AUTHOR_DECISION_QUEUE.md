@@ -1,5 +1,9 @@
 # Author decision queue
 
+## 25 October 2026 — corrected 384-tile native recovery preflight (READ-ONLY; LAUNCH HELD)
+
+After the v27 resource-owner qualification, the author chose verbatim **“Prepare corrected 384-tile preflight (Recommended)”**. The [corrected preflight](ChatGPT/world_model/LP_NATIVE_TRACKED_384_TILE_CORRECTED_PREFLIGHT_2026-10-25.md) prices the two-attempt tracked recovery, places v9 archiving **between** fresh tracker launches, fixes the G4 budget at up to 30 created file paths including transient and owner files, and specifies independent 50-field readback. The old scratch probe needs a small same-line path/retry adaptation before this run, with a separate §2.3 code-cycle decision. No 384-tile import, full LP field or terrain ran; held runner v27 remains disabled.
+
 ## 25 October 2026 — native tracked multi-GB recovery gate (PREFLIGHT; CHOICE OPEN)
 
 The author's “proceed” after the v26 provenance/scratch repair led to the [bounded gate preflight and code-cycle result](ChatGPT/world_model/LP_NATIVE_TRACKED_384_TILE_GATE_PREFLIGHT_2026-10-25.md). The October 19 384-tile v9 restart and October 25 tiny tracked-v3 recovery were separately valid; their combination remains unqualified. The author selected verbatim **“Integrate existing job owner into held runner (Recommended)”**, then confirmed the bounded code cycle with **“Yes, points exhausted (Recommended)”**. The maintained `world_model` Windows job now has an explicit resource command; held S13 runner v27 selects it only for native Stage C, without cross-tree `sys.path` import. Tiny tracked success, memory refusal, process-tree wall stop and v26/v27 dry-plan equality passed. The runner still has `RUN_ENABLED=False`. The G4 file-count estimate was low (at least 18 files); the correction is recorded and further fixtures stopped. No multi-GB test, full LP source import or terrain launch has started. A revised G4 budget and new §2.3 confirmation precede the 384-tile run.
