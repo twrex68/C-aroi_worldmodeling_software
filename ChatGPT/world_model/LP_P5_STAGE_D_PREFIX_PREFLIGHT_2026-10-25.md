@@ -1,6 +1,6 @@
 # LP P5 Himalayan pass: proposed bounded Stage D test, 25 October 2026 MDT
 
-**Status: launch authorized, not yet run at this revision.** The author confirmed points exhausted for the preceding Stage C field build and separately answered this preflight's §2.3 question, **“Yes, points exhausted (Recommended).”** This document fixes one five-step, one-worker diagnostic on the same exact Carry crop. It cannot accept a final pass, terrain sheet, hydrology or GIS layer.
+**Status: bounded run completed; see the [result and readback](LP_P5_STAGE_D_PREFIX_RESULT_2026-10-25.md).** The author confirmed points exhausted for the preceding Stage C field build and separately answered this preflight's §2.3 question, **“Yes, points exhausted (Recommended).”** This document fixes one five-step, one-worker diagnostic on the same exact Carry crop. It cannot accept a final pass, terrain sheet, hydrology or GIS layer.
 
 ## Source, command and reuse
 
