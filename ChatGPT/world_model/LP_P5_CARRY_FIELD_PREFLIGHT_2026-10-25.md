@@ -19,4 +19,8 @@ The native tile plan maps that crop to exactly six disjoint tiles: group 101 `ti
 
 **Decision requested for this limited cycle:** I believe we are at that point for one review-only C34 exact-Carry field build for the six-tile P5 crop, with the 256 MiB output cap, ten-minute review stop and independent readback above. Are the points exhausted for this field build? This does not authorize Stage D, the full sheet, a new terrain equation, a final pass verdict or GIS promotion.
 
+**Author answer, verbatim:** “Yes, points exhausted for the field build.” Recheck G1–G6 immediately before the one authorized launch; retain the exact sources and every failed attempt.
+
+**Completed cycle:** the [result](LP_P5_CARRY_FIELD_RESULT_2026-10-25.md) records the 76.142-second Stage C field, its passing 50-field/six-tile independent readback and the author-approved correction of the first checker's coordinate-frame mistake. The opening “not launched” state above is the preflight state before that answer and run.
+
 **§7 preparation spend:** wall-clock start not captured; minutes of read-only manifest/code/hash inspection and this preflight. Compute and disk: six small source-file SHA reads; no new field or terrain producer. Files added: this preflight only. Product value: the next different mountain/pass case has a source-bound, bounded input contract before any compute.

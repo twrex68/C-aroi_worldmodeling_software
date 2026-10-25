@@ -1,8 +1,10 @@
 # Author decision queue
 
-## 25 October 2026 — P5 exact-Carry review field (POINTS-EXHAUSTED CONFIRMATION PENDING)
+## 25 October 2026 — P5 exact-Carry review field (POINTS EXHAUSTED; field only)
 
-The [bounded preflight](ChatGPT/world_model/LP_P5_CARRY_FIELD_PREFLIGHT_2026-10-25.md) selects the author-associated Himalayan `LP-R04`/`LP-P5` case, proposes a 320×256 native crop covered by six SHA-matched verified Carry tiles, and limits the first cycle to one review-only Stage C v34 field with a 256 MiB output cap, ten-minute stop and independent readback. It does not start Stage D or the full LP sheet. The author has not yet confirmed that the points for **this** committed field build are exhausted under operating law §2.3.
+The [bounded preflight](ChatGPT/world_model/LP_P5_CARRY_FIELD_PREFLIGHT_2026-10-25.md) selects the author-associated Himalayan `LP-R04`/`LP-P5` case, proposes a 320×256 native crop covered by six SHA-matched verified Carry tiles, and limits the first cycle to one review-only Stage C v34 field with a 256 MiB output cap, ten-minute stop and independent readback. It does not start Stage D or the full LP sheet. The author answered verbatim: **“Yes, points exhausted for the field build.”** This confirms only the bounded Stage C cycle; §3 launch checks still apply.
+
+**Result:** [Stage C and independent readback](ChatGPT/world_model/LP_P5_CARRY_FIELD_RESULT_2026-10-25.md) passed: 76.142 s, 252,237,528-byte field under cap, all 81,920 crop cells uniquely owned, 50 fields × six source overlaps exact. The first readback used crop-local indices on the full-grid NPZ and stopped after 24.579 s without an acceptance report. The author answered verbatim, **“Correct and rerun now.”** The corrected 24.410-second readback passed; no source or field was changed. Stage D and pass-route proof remain separately gated.
 
 ## 25 October 2026 — small process basins under 250 km² (AUTHOR RULING; terrain retained)
 
