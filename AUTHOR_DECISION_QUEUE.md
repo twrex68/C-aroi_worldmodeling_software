@@ -1,5 +1,9 @@
 # Author decision queue
 
+## 25 October 2026 — P5 exact-Carry review field (POINTS-EXHAUSTED CONFIRMATION PENDING)
+
+The [bounded preflight](ChatGPT/world_model/LP_P5_CARRY_FIELD_PREFLIGHT_2026-10-25.md) selects the author-associated Himalayan `LP-R04`/`LP-P5` case, proposes a 320×256 native crop covered by six SHA-matched verified Carry tiles, and limits the first cycle to one review-only Stage C v34 field with a 256 MiB output cap, ten-minute stop and independent readback. It does not start Stage D or the full LP sheet. The author has not yet confirmed that the points for **this** committed field build are exhausted under operating law §2.3.
+
 ## 25 October 2026 — small process basins under 250 km² (AUTHOR RULING; terrain retained)
 
 The author said, verbatim: **“if they are small (sub 250km2) basins that naturally occur from the process note them and leave them. if they impact hydrology in a way we want to fix later we can make specfic adjustments.”** The [saved-result inventory](ChatGPT/world_model/LP_SMALL_BASIN_RULING_AND_INVENTORY_2026-10-25.md) finds 37 connected fitted patches in the complete Carry lone and two-cell ring, all under 250 km²; the largest is the **34.016 km² R patch**. A prior 24.3 km² answer counted only its ring portion. The terrain is left unchanged. The numerical H7 depth screen no longer automatically rejects such a basin. Physical naturalness of the radial landform and the effects on required drainage remain to assess: 12 of R's 14 cells intersect the F5 40 km² derived channel mask, which routes on a filled surface. A feature-level hydrology adjustment may be proposed later. No new LP sheet or GIS promotion is released by this ruling alone.
