@@ -7,9 +7,7 @@ import os
 import time
 import zipfile
 from pathlib import Path
-
 import numpy as np
-
 ROOT = Path(__file__).resolve().parents[4]
 PROFILE = ROOT / "ChatGPT/world_model/profiles/lp_verified_native_source_contract_v1.json"
 FIELD = ROOT / "v3_new_world/modeling/intermediates/rf1/uplift_field_20261025_lp_r04_swcomp_crop_v34/lp_uplift_field.npz"
