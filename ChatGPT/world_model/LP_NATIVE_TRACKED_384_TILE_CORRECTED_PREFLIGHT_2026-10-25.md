@@ -77,7 +77,11 @@ This cycle does not exercise the held runner v27's live C34 branch, a true host-
 
 ## Next decision and §7 spend
 
-The next executable work is the **small scratch probe/readback adaptation and tiny contract proof**, followed by a fresh §2.3 question for the two-attempt 384-tile run with these limits and gates. If the diagnostic passes, assess full-native import resources and recovery with the real C34 runner; do not infer full-sheet readiness from the 384-tile receipt.
+The **small scratch probe/readback adaptation and tiny contract proof are complete**. The next executable work is the two-attempt 384-tile run, conditional on a fresh §2.3 question and these limits and gates. If the diagnostic passes, assess full-native import resources and recovery with the real C34 runner; do not infer full-sheet readiness from the 384-tile receipt.
+
+**Post-code readiness, 18:18 MDT:** the bounded adapter [code result](LP_NATIVE_TRACKED_384_ADAPTER_CODE_RESULT_2026-10-25.md) passed its tiny phase and refusal checks, with no source tile payload read. A read-only current-host check found **24,070 MiB available physical memory** and **752,410,681,344 bytes free disk**; these are transient values, not launch measurements. The exact diagnostic output, work and `_0001` recovery paths and both owner report starts remain absent. The tracker code closure would add exactly **two** content-addressed files (new probe and the installed source support), within the budget of four. Python 3.13.9, NumPy 2.5.3, SciPy 1.18.1 and Numba 0.67.0 were checked during the code cycle. Recheck all of these immediately before any actual launch. The code result does not waive G2 if a write anomaly recurs, G3 if retention fails, or G5 after a host event. The earlier NUL-write cause remains unassigned; this bounded write/readback diagnostic is intended to test that failure surface while preserving its inputs.
+
+**I believe we are at that point for the bounded two-attempt 384-tile tracked source-import diagnostic.** A new author confirmation that questions are exhausted is required under §2.3 before the first owned attempt. This is a source-recovery test only; the held full LP producer and all terrain stages remain separate decisions.
 
 **§7 wall-clock spent:** approximately 16:13–16:17 MDT on read-only contracts, resource/path screens and this record; no producer launched.
 
