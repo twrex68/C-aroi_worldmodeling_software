@@ -1,5 +1,9 @@
 # Author decision queue
 
+## 25 October 2026 — bounded 384-tile tracked source recovery (ATTEMPTS FINISHED; READBACK REPAIR CHOICE PENDING)
+
+The author confirmed the [bounded run preflight](ChatGPT/world_model/LP_NATIVE_TRACKED_384_TILE_CORRECTED_PREFLIGHT_2026-10-25.md) verbatim **“Yes, points exhausted (Recommended)”**. The [progress record](ChatGPT/world_model/LP_NATIVE_TRACKED_384_TILE_RUN_PROGRESS_2026-10-25.md) shows the planned first interruption at 360 reads, a v9-retained 2.365 GB slab with matching pre/post hash, and one successful second owned import of 384 tiles/50 fields in 61.144 seconds. Both owner trees stopped; tracker provenance is on final output only. **Independent acceptance remains held:** the checker tried UTF-8 on a Windows log containing a single-byte `ë` and stopped before field checks or receipt. A byte-level ASCII marker check is the narrow proposed repair. Under operating law §2.5, the author has been asked to choose repair now or defer; neither the full LP import nor terrain is authorized by this bounded result.
+
 ## 25 October 2026 — corrected 384-tile native recovery preflight (READ-ONLY; LAUNCH HELD)
 
 After the v27 resource-owner qualification, the author chose verbatim **“Prepare corrected 384-tile preflight (Recommended)”**. The [corrected preflight](ChatGPT/world_model/LP_NATIVE_TRACKED_384_TILE_CORRECTED_PREFLIGHT_2026-10-25.md) prices the two-attempt tracked recovery, places v9 archiving **between** fresh tracker launches, fixes the G4 budget at up to 30 created file paths including transient and owner files, and specifies independent 50-field readback. The old scratch probe needs a small same-line path/retry adaptation before this run, with a separate §2.3 code-cycle decision. No 384-tile import, full LP field or terrain ran; held runner v27 remains disabled.

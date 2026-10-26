@@ -1,0 +1,29 @@
+# Tracked 384-tile native import — run progress, 25 October 2026
+
+**Status: both owned attempts finished; independent readback held after a checker decoding error. No diagnostic acceptance receipt.** The author answered the [corrected preflight](LP_NATIVE_TRACKED_384_TILE_CORRECTED_PREFLIGHT_2026-10-25.md) §2.3 question verbatim **“Yes, points exhausted (Recommended)”** for one deliberately interrupted 384-tile tracked source import, v9 retention, one rebuild and independent readback. This authorization excludes the full 1,920-tile LP import, Stage D and GIS release.
+
+## Final prelaunch and first attempt
+
+Immediately before launch, the pinned profile, v9 source support, tracker v3, Windows job owner and both scratch diagnostic hashes matched the preflight. Python was **3.13.9** with NumPy **2.5.3**, SciPy **1.18.1** and Numba **0.67.0**. Available physical memory was **23,899 MiB** and free disk **751,610,494,976 bytes**. The output, exact scratch sibling, reserved recovery archive and both owner report identities were absent.
+
+The first owned attempt ran the pinned scratch probe through tracked-run v3 with one CPU, 8 GiB private-memory cap, 6 GiB active-output cap, 12 GiB free-disk floor and 600 s wall stop. Owner report `evidence/LP_R04_20261025/native_tracked_384_attempt1.result.json` records **WORKER_FAILURE, exit 1, 27.944 s**, zero active processes and 279,846,912 bytes reported peak job memory. Tracker run `20261025T181924_native_import_restart_probe_20261025_v2_61f93c` recorded exactly one new scratch directory, no modified existing file and no provenance. Its log contains the **planned marker after 360 verified tile reads** and the deliberate exception. There was no final output. The sole scratch file was a **2,365,587,456-byte** `field.bin`, SHA-256 `1530bacd3750faa9d344b1209e061373816ccc9ac88d6795634fe3542b204830`.
+
+After confirming the owned tree had stopped and the failure was the intended one, the installed `l3_source_support_v9.prepare_verified_native_retry` archived that scratch under `_recovery_uplift_field_20261025_native_tracked_384_v1_verified_native_0001`. Its fsynced `RETAINED_ATTEMPT.json` records the exact source profile and producer, `retained_work=true`, `retained_output=false`, `verified_final_table=false`. A separate post-move readback found the slab still **2,365,587,456 bytes** with the same SHA-256; the original output/work paths were fresh. No recovery input was deleted.
+
+## Second attempt and independent-check stop
+
+The second owned attempt used the **same scientific tracker/probe command and limits**, changing only the fresh owner report stem. Owner report `evidence/LP_R04_20261025/native_tracked_384_attempt2.result.json` records **WORKER_EXITED, exit 0, 61.144 s**, zero active processes and 478,724,096 bytes reported peak job memory. Tracker run `20261025T182032_native_import_restart_probe_20261025_v2_e1fb4d` recorded one successful attempt, a new work and final-output directory, **no modified existing file**, final-output `PROVENANCE.json` and the named retained scratch sibling. The producer table reports **384 tiles, 12,582,912 covered cells, 50 fields**, a **2,365,587,456-byte** rebuilt slab and a **189,102,280-byte** NPZ with producer SHA-256 `31b5ec35dde0d50c6f669ed764c5518f35684b31edac1aca30555d72ced05eda`. The table explicitly says `terrain_complete=false`. These are producer/tracker reports pending independent field verification.
+
+The first invocation of `native_import_restart_readback_20261025_v2.py` stopped after about **0.4 s**, before reading NPZ members or writing a receipt. It tried to decode the whole first tracker log as UTF-8; the Windows log contains a single-byte `ë` (`0xEB`) in the project path and raised `UnicodeDecodeError`. Read-only byte inspection confirmed that the expected interruption marker itself is intact ASCII. A narrow checker repair would search for that marker in log bytes, preserving all saved fields and owner/tracker records. This is a **checker defect, not an observed importer, retention or field-data failure**. No field is accepted until primary and delayed independent readback pass.
+
+Under operating law §2.5, the author has been asked whether to repair the checker **now** or defer it. The failed readback reopens only the checker code identity and its subsequent readback, costing seconds plus the full independent scan. **Zero approved sheets, Carry tiles or terrain arrays** are invalidated; both owned attempts and their saved data remain valid. No further terrain/source run is needed for this correction. Hold all promotion until the author answers and the gate passes.
+
+The two-attempt run created approximately **20 planned file-path events** (six owner records, two tracker logs, three raw-slab paths counting the archive move, two manifest names, two NPZ names, two table names, final provenance and two code-store entries), within the written **30-path** budget. Four work/output/archive directories are retained. The independent checker wrote no receipt. The original NUL-write anomaly's cause remains unknown; this bounded write produced an NPZ but independent hash/readback is still pending.
+
+**§7 wall-clock spent:** approximately 18:19–18:24 MDT through this record; owned attempts measured 27.944 s and 61.144 s, with a 0.4 s failed checker call and short read-only inspections.
+
+**§7 compute and disk consumed:** 360 verified tile reads before planned stop and 384 on rebuild; two retained 2,365,587,456-byte slabs, one 189,102,280-byte NPZ, small records/logs; no terrain growth.
+
+**§7 files added:** approximately 20 run file-path events under the 30-path cap plus this progress record; no deletion or overwrite of approved geography.
+
+**§7 product value:** the source-import chain has produced a durable tracked 384-tile recovery artifact under enforced limits; independent scientific acceptance is held at a narrowly identified checker error.
