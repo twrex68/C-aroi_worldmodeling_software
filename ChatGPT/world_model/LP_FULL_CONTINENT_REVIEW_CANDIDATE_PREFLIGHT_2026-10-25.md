@@ -28,6 +28,8 @@ The current source field `uplift_field_20261025_full_native_c34_lp/lp_uplift_fie
 
 **§2.3 decision boundary:** I believe we are at that point for the **same-line runner/recovery code closure, bounded full-LP plan and five-step resource probe, then one conditional 12-hour maximum full-duration LP Stage D review-candidate attempt** under the limits above. The known R04 front and small-patch morphology findings are carried for review by the author's explicit answer. Are the points exhausted for this cycle? If the bounded probes exceed the proposed limits or a new major anomaly appears, stop and re-price rather than launching the full attempt.
 
+**Author answer, verbatim:** **“Yes, points exhausted.”** This releases the conditional code, plan, prefix and one full-duration Stage D candidate cycle above. It does not authorize a changed cap or a mid-run model revision.
+
 **§7 wall-clock spent:** minutes of read-only code/source/history inspection; exact session start not captured.
 **§7 compute and disk consumed:** one approximately two-second read-only full-source class-5 ceiling scan; no new terrain or work output.
 **§7 files added:** this preflight only.

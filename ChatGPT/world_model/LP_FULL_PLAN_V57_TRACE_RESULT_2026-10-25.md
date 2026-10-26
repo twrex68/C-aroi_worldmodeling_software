@@ -1,0 +1,31 @@
+# Full LP local-ceiling trace and reassessment, 25 October 2026 MDT
+
+**Status: the full LP review candidate remains held before tile planning and erosion.** The author directed **“Trace now, then reassess”** after the v56 plan refusal. The same-line, report-only Stage D v57 extension ran once against the exact verified C34 LP source and the unchanged physical settings. No approved Carry tile, source array, terrain array or checkpoint was modified.
+
+## Reuse, run and evidence
+
+**REUSE CHECK:** searched the installed Stage D v56 cone, transient-upland, family-roughness and refusal paths; the C34 source receipt; the v56 failed plan log; and the existing Windows owner/tracker. v57 extends v56's existing refusal block and adds an opt-in diagnostic flag. No second producer or terrain method was built. The v57 patcher is parent-pinned to SHA-256 `59379198413ad1664b56a9ade3d4024f8e72c31e3070e99fa7305dbbf5f88f7e`; generated v57 SHA-256 is `fb51344fdd31bf4e455be58c1b38b0a238aa2c13e533b367d5560f33911c15f7`. Syntax passed. With the flag off, the only executable additions are the inert argument and branch inside the existing refusal; the terrain equations, input arrays and refusal remain those of v56. No full null terrain run was done for this report-only trace.
+
+The first attempt to invoke the owner by file path stopped immediately with a relative-import error, before any owner start record or producer process. The corrected invocation used the existing `world_model.owned_process_v3` package entry. This was a launch-command correction with zero source, plan or terrain invalidation. The owned trace then ran for **178.656 s**, with **17,471,135,744 B** peak job memory below the unchanged **24 GiB** cap and a **15-minute** stop. The expected guard refusal returned worker exit 1; the owner verified zero active processes. There is no tile plan or terrain output. The [start record](evidence/LP_R04_20261025/lp_full_plan_v57_trace_owner.start.json), [owner result](evidence/LP_R04_20261025/lp_full_plan_v57_trace_owner.result.json) and [retained driver log](evidence/LP_R04_20261025/lp_full_plan_v57_trace.log) record the attempt. The original registry log SHA-256 is `3b7e53829a36b6fc80ca19f477d3297d0fa685f8009c6fc6ec446996cdeb3e37`; the retained copy differs only by CRLF-to-LF normalization and has SHA-256 `0611c445bf4ffe82682c6202f75d22a658915328ce4155c4853414838edbdbce`.
+
+## What the trace proves
+
+The existing refusal is reproduced: **934 prepared-start class-5 cells** exceed their local ceiling by more than 0.001 m, across **four connected lone components**. Maximum excess is **73.3745 m** and median **13.3678 m**. Component counts are **13, 693, 89, 139**, summing to 934. The prepared highest cell is among the offending cells in **three of the four** components. The independently verified C34 source has zero such starting excess among 862,505 finite-ceiling class-5 cells. Thus the mismatch is introduced in Stage D preparation before erosion.
+
+The affected cells overlap the v55 cone-change mask at **920/934** and the eligible family-5 roughness mask at only **139/934**. The twelve largest-excess samples are family code 3, in component 168. These are **overlaps, not causal attributions**: the cone-change mask records where the local bound altered a proposed cone, not which later term pushed the final start above the ceiling. The family-5 hypothesis alone is disproved by the 795 offending cells outside that mask. The other eligible family-roughness codes and the transient pre-raise remain candidates. Code inspection shows the local bound is applied to `cone_`, then the producer retains `max(existing_start, bounded_cone)`; it subsequently adds family roughness before the guard. Either a high pre-existing start or a later positive term can therefore reach the guard despite the cone cap.
+
+The trace field named `source_crest.above_ceiling` means that the **source crest coordinate** is in the *prepared-start* bad mask. It is not a test of the source elevation. Its true value on component 237 does not contradict the independent zero-excess C34 source scan. The diagnostic name is ambiguous and must not be used as evidence of a source defect.
+
+## Reassessment and shortest viable route
+
+This is a **real producer preparation inconsistency**, not a resource-cap issue or an acceptable small enclosed basin. It affects actual lone crests, so simply weakening the ceiling guard is not justified by the author's local-summit ruling. A blanket late clamp is also not justified: it could erase intentional roughness and hide which term violated the constraint. The full LP plan, five-step resource probe and full-duration candidate remain held under §3-G2.
+
+The next bounded cycle should record the same four components' heights at three existing points: just before the cone, just after its locally bounded merge, and after each applicable post-cone roughness term. That report-only attribution should preserve v56 terrain math and refusal. Then repair **one proven term** on the same Stage D line, prove the option-off null path and the affected bounded windows, rerun the full-LP plan under the measured 24 GiB limit, and only then run the five-step prefix and conditional full-duration review candidate under the prior preflight. One attribution run costs roughly the measured three-minute plan path; a wrong repair would reopen that bounded qualification and plan, **zero approved source or historical terrain**. The author must choose the repair cycle under §2.3/§2.5 before terrain math changes or another committed run.
+
+**§7 wall-clock spent:** 178.656 s owned trace, plus seconds for the failed launcher and minutes of inspection/documentation; exact session start not captured.
+
+**§7 compute and disk consumed:** plan-only preparation, peak 17.47 GB; one 4,028-byte registry log (4,021-byte normalized evidence copy) and two small owner records retained; no terrain arrays.
+
+**§7 files added:** parent-pinned v57 patcher and generated driver, start/result records, retained log and this result note; no source/GIS product.
+
+**§7 product value:** the full-sheet launch remains safely stopped; the cause has been narrowed to Stage D preparation in four lones, with actual crests affected and the family-5-only explanation eliminated.
