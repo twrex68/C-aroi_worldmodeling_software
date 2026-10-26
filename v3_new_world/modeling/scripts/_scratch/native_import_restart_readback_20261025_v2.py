@@ -218,9 +218,9 @@ def main():
     log_root = ROOT / "v3_new_world/modeling/registry/run_logs"
     first_log = log_root / (a.run_id_1 + "_attempt1.log")
     second_log = log_root / (a.run_id_2 + "_attempt1.log")
-    if (f"EXPECTED INTERRUPTION after {interrupt_after} verified tile reads"
-            not in first_log.read_text(encoding="utf-8")
-            or "EXPECTED INTERRUPTION" in second_log.read_text(encoding="utf-8")):
+    marker = f"EXPECTED INTERRUPTION after {interrupt_after} verified tile reads".encode("ascii")
+    if (marker not in first_log.read_bytes()
+            or b"EXPECTED INTERRUPTION" in second_log.read_bytes()):
         raise ValueError("Intentional first failure or successful rebuild log mismatch")
     manifest = read_json(archive / "RETAINED_ATTEMPT.json")
     retained = archive / "work/field.bin"

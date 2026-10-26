@@ -29,6 +29,8 @@ For the separately gated 384-tile test, the **same** probe command arguments mus
 
 The code is ready for a **separate §2.3 decision** on the two-attempt 384-tile run. The held S13 runner remains `RUN_ENABLED=False`; this scratch qualification does not prove its C34 branch, a host-event relaunch, full 1,920-tile import, Stage D, final LP geography, hydrology or GIS delivery.
 
+**Later bounded-run note:** the checker hash recorded above was the code-cycle result. Its first full readback hit a Windows log encoding error; the author approved a narrow byte-level correction. The final checker identity and passing primary/delayed receipts are recorded in the [independent 384-tile result](LP_NATIVE_TRACKED_384_TILE_READBACK_RESULT_2026-10-25.md). The probe and both saved import attempts remained unchanged.
+
 **§7 wall-clock spent:** approximately 18:08–18:17 MDT; measured tiny phase fixture 0.812 s and independent readback 0.579 s, plus short validation commands. No large producer ran.
 
 **§7 compute and disk consumed:** one 21-byte retained slab and small manifests, receipts, rejection directories and caches; no source tile payload was read or terrain computed.

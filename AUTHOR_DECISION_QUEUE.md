@@ -1,8 +1,10 @@
 # Author decision queue
 
-## 25 October 2026 — bounded 384-tile tracked source recovery (ATTEMPTS FINISHED; READBACK REPAIR CHOICE PENDING)
+## 25 October 2026 — bounded 384-tile tracked source recovery (DIAGNOSTIC PASSED; FULL LP HELD)
 
 The author confirmed the [bounded run preflight](ChatGPT/world_model/LP_NATIVE_TRACKED_384_TILE_CORRECTED_PREFLIGHT_2026-10-25.md) verbatim **“Yes, points exhausted (Recommended)”**. The [progress record](ChatGPT/world_model/LP_NATIVE_TRACKED_384_TILE_RUN_PROGRESS_2026-10-25.md) shows the planned first interruption at 360 reads, a v9-retained 2.365 GB slab with matching pre/post hash, and one successful second owned import of 384 tiles/50 fields in 61.144 seconds. Both owner trees stopped; tracker provenance is on final output only. **Independent acceptance remains held:** the checker tried UTF-8 on a Windows log containing a single-byte `ë` and stopped before field checks or receipt. A byte-level ASCII marker check is the narrow proposed repair. Under operating law §2.5, the author has been asked to choose repair now or defer; neither the full LP import nor terrain is authorized by this bounded result.
+
+**Resolution:** the author answered verbatim **“Repair and read back now (Recommended)”**. The [independent result](ChatGPT/world_model/LP_NATIVE_TRACKED_384_TILE_READBACK_RESULT_2026-10-25.md) records a byte-safe checker correction and passing primary plus delayed receipts: 384 hashed source tiles with complete 12,582,912-cell coverage, all 50 fields matching the pinned direct proof, both slabs and the NPZ stable. This qualifies the **bounded tracked recovery diagnostic only**. The full 1,920-tile LP source, held runner branch, host relaunch, terrain and GIS are separate decisions and remain held.
 
 ## 25 October 2026 — corrected 384-tile native recovery preflight (READ-ONLY; LAUNCH HELD)
 
