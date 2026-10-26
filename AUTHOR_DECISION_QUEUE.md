@@ -6,7 +6,9 @@ After the v27 resource-owner qualification, the author chose verbatim **“Prepa
 
 The preflight's initial diagnostic path mistakenly omitted `intermediates/`. The installed runner and earlier tracked fixture identify `v3_new_world/modeling/intermediates/rf1` as the correct parent; the preflight and recovery call were corrected before any launch. No saved data or approved terrain was affected.
 
-The [bounded scratch-adapter code preflight](ChatGPT/world_model/LP_NATIVE_TRACKED_384_ADAPTER_CODE_PREFLIGHT_2026-10-25.md) specifies two versioned diagnostic files, tiny phase/retry/refusal checks and a 24-created-path G4 budget. Its §2.3 points-exhausted confirmation is pending. This does not authorize the separate 384-tile attempt.
+The [bounded scratch-adapter code preflight](ChatGPT/world_model/LP_NATIVE_TRACKED_384_ADAPTER_CODE_PREFLIGHT_2026-10-25.md) specifies two versioned diagnostic files, tiny phase/retry/refusal checks and a 24-created-path G4 budget. It required a separate §2.3 answer; this did not authorize the 384-tile attempt.
+
+**Code-cycle result:** the author replied verbatim **“proceed”** to the bounded code-cycle question. The [result](ChatGPT/world_model/LP_NATIVE_TRACKED_384_ADAPTER_CODE_RESULT_2026-10-25.md) records two versioned scratch diagnostics, a 21-byte v9 archive/rebuild-phase fixture, tracker occupied-scratch refusal, checker refusal and independent fixture readback. A mid-cycle §1.3 generality defect was disclosed under §2.5; the author replied **“Repair now (Recommended)”**, and the diagnostics now take source identities and bounds as arguments. No approved data was invalidated. The two-attempt 384-tile run still requires a fresh §2.3 confirmation and §3 launch checks.
 
 ## 25 October 2026 — native tracked multi-GB recovery gate (PREFLIGHT; CHOICE OPEN)
 
