@@ -16,6 +16,10 @@ The author pasted the candidate-first directive in this continuation. The pasted
 
 In this repository-attached continuation, direct project Python 3.13.9 ran with NumPy 2.5.3, SciPy 1.18.1 and Numba 0.67.0 under the required execution permission. This resolves the previous interpreter-access block for the environment check. The dry-plan, contract and probe gates remain to be run after the bounded five-file commit.
 
+## Current continuation state — 27 October 16:15 MDT
+
+Commit `27ccab476` contains exactly the five pending files, with the repository guard passing. The ordinary and source-only v32/v33 dry plans are exactly equal; review plans match after only the intended driver-name change. Contract v6 selects the audited v61 hash and excludes v59/v60. Host resource and competing-process checks are green, as detailed in the result record. The next action is the fresh five-step whole-LP probe, subject to its 30-minute stop and independent saved-file readback. No full-duration run or review plate has started.
+
 **§7 wall-clock spent:** initial session began before 14:51 MDT; current continuation began after the author's go, exact start not captured.
 **§7 compute and disk consumed:** no terrain compute; small code/record writes and static checks only.
 **§7 files added:** R148 ruling, three milestone documents, v33 patcher, v33 runner and v6 contract; root queue updated.
