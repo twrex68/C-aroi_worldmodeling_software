@@ -17,7 +17,15 @@ The author asked to fix the Git connection. A targeted permission request for th
 
 The staged repository guard passed and commit `2e18e1f86` recorded the five intended files. The first commit attempt had stopped at the existing pre-commit hook because this sandbox could not execute the repository-local `cearoi.python` path. The same hook passed with Codex's bundled Python, and the repository-local setting was updated to its working Git Bash path. Direct hook execution then passed without a command override. The Git connection is operational in this checkout. The single author go remains pending; no terrain process has started.
 
-**§7 wall-clock spent:** session began before 14:51 MDT; exact start not captured; read-only inspection and record drafting only.
-**§7 compute and disk consumed:** no terrain compute; small text writes and metadata/hash reads only.
-**§7 files added:** R148 ruling, consolidated preflight, this running result, handoff; root queue updated.
-**§7 product value:** bound the two author rulings and prepared the single full-sheet attempt for review; no terrain artifact yet.
+## 27 October — author go; v33 binding built; runtime launch gate stopped
+
+The author answered the consolidated preflight **“go”**. The parent-pinned `make_medium_chain_v33.py` generated exactly one new runner version `c1_s12_medium_chain_v33.py` and contract `s13_stage_d_input_contract_v6.json`. Static diff confirms v33 changes only the review driver binding from v60 to v61 and contract v5 to v6; v6 changes only its schema label and audited selector key/hash. The v61 driver SHA-256 matches `a87fe92a…1c9fa13`; a separate JSON/AST/hash check passed. No terrain file or equation changed.
+
+**G5 launch gate is red.** This projectless Codex task's sandbox denied execution of the project-documented `C:\Users\Zakalwe\AppData\Local\Programs\Python\Python313\python.exe` even after a read grant to its directory. Codex's bundled Python 3.12 runs the patcher and Git guard but lacks SciPy and Numba; the installed v32 runner fails at import before `--help`. Thus the required ordinary/source-only/v32 dry-plan equality and the v6 runtime accept/reject checks could not run. **No five-step probe or full-duration LP process launched.** Do not treat static checks as qualification. At the next attempt, verify the direct Python/NumPy/SciPy/Numba environment, then run the v33 dry plans and v6 accept/reject tests before the exact probe. The second consecutive session without a whole-sheet artifact or G2 terrain stop meets Operating Law §7's stop-and-ask trigger.
+
+The stop-point commit was attempted after the v33 files and this record were written. `git add` again failed to create `.git/index.lock` with `Permission denied`, even after a new exact-path Git metadata write grant. `index.lock` does not exist. The v33 patcher, runner, contract and updated records are therefore **uncommitted**. The two earlier commits remain intact. Do not infer a Git commit or a qualified runner from file existence.
+
+**§7 wall-clock spent:** initial session began before 14:51 MDT; current continuation began after the author's go, exact start not captured; code binding and static checks only.
+**§7 compute and disk consumed:** no terrain compute; three small text files and read-only metadata/hash checks.
+**§7 files added:** R148 ruling, consolidated preflight, this running result, handoff, v33 patcher, v33 runner and v6 contract; root queue updated.
+**§7 product value:** v61 is statically bound on the existing line but uncommitted; no whole-sheet artifact or G2 terrain stop occurred, and runtime qualification remains blocked.
