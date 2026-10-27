@@ -20,6 +20,10 @@ In this repository-attached continuation, direct project Python 3.13.9 ran with 
 
 Commit `27ccab476` contains exactly the five pending files, with the repository guard passing. The ordinary and source-only v32/v33 dry plans are exactly equal; review plans match after only the intended driver-name change. Contract v6 selects the audited v61 hash and excludes v59/v60. Host resource and competing-process checks are green, as detailed in the result record. The next action is the fresh five-step whole-LP probe, subject to its 30-minute stop and independent saved-file readback. No full-duration run or review plate has started.
 
+## Probe go — 27 October after 16:30 MDT
+
+The fresh v61 five-step whole-LP probe and adapted v59 independent checker passed their stated resource, source, coverage, held/protected and ceiling gates. The checker receipt is `ChatGPT/world_model/evidence/LP_R04_20261025/lp_candidatefirst_prefix5_v61_readback.json`; the 153-tile diagnostic output is `rf1/mountain_lem_20261027_lp_candidatefirst_prefix5_v61`. The known lone summit gate is red as allowed by R148-2 and must be marked on plates. Probe wall was 1,205.128 s and peak job memory 27,578,900,480 B. The result record holds exact hashes, paths and limits. Next launch the single fresh full-duration run detached through runner v33 and `owned_process_v3`, with the 18 h stop, four workers, 50-step partials and identical-command recovery. Independently read back before plates. The diagnostic prefix is not the review candidate.
+
 **§7 wall-clock spent:** initial session began before 14:51 MDT; current continuation began after the author's go, exact start not captured.
 **§7 compute and disk consumed:** no terrain compute; small code/record writes and static checks only.
 **§7 files added:** R148 ruling, three milestone documents, v33 patcher, v33 runner and v6 contract; root queue updated.
