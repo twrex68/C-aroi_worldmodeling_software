@@ -13,6 +13,10 @@ Session began before 14:51 MDT; exact start was not captured. This is the single
 
 The author asked to fix the Git connection. A targeted permission request for the existing repository's `.git` metadata paths (`index`, `index.lock`, `objects`, `refs`, `logs`) was granted; `git add` then succeeded. The staged diff contained only the queue update, R148 and the three milestone records. The earlier denial remains recorded as a failed attempt. Commit these records before runner work. The single author go on the preflight is still pending; no terrain process has started.
 
+## 27 October — commit and hook repair complete
+
+The staged repository guard passed and commit `2e18e1f86` recorded the five intended files. The first commit attempt had stopped at the existing pre-commit hook because this sandbox could not execute the repository-local `cearoi.python` path. The same hook passed with Codex's bundled Python, and the repository-local setting was updated to its working Git Bash path. Direct hook execution then passed without a command override. The Git connection is operational in this checkout. The single author go remains pending; no terrain process has started.
+
 **§7 wall-clock spent:** session began before 14:51 MDT; exact start not captured; read-only inspection and record drafting only.
 **§7 compute and disk consumed:** no terrain compute; small text writes and metadata/hash reads only.
 **§7 files added:** R148 ruling, consolidated preflight, this running result, handoff; root queue updated.
