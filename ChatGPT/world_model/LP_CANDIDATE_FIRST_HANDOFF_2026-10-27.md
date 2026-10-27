@@ -28,7 +28,7 @@ The fresh v61 five-step whole-LP probe and adapted v59 independent checker passe
 
 The full-duration attempt is now detached and active. Runner v33 PID 36720 has owner v3 PID 59276, tracked wrapper PID 49860 and driver v61 PID 59624 beneath it. Tag: `20261027_candidatefirst_full_v61`. Output: `v3_new_world/modeling/intermediates/rf1/mountain_lem_20261027_candidatefirst_full_v61_lp`. Work: the sibling `_work_mountain_lem_20261027_candidatefirst_full_v61_lp`. Owner stem: `ChatGPT/world_model/evidence/LP_R04_20261025/lp_candidatefirst_full_v61_owner`; the first start is `_0001.start.json`. Logs: `v3_new_world/modeling/logs/lp_candidatefirst_full_v61.stdout.log` and `.stderr.log`. The saved owner contract has the approved 18 h, four-worker, 32 GiB memory, 24 GiB active-output and 64 GiB free-disk limits. Monitor the owner result and per-tile ledger; do not start a competing producer or alter terrain code. If the host event or a G2 stop occurs, perform the directive's G5/recovery or priced stop path, and record it in the single result. On true producer completion, independently reopen every tile and final array before any plate. No review candidate exists yet.
 
-**§7 wall-clock spent:** initial session began before 14:51 MDT; current continuation began after the author's go, exact start not captured.
-**§7 compute and disk consumed:** no terrain compute; small code/record writes and static checks only.
-**§7 files added:** R148 ruling, three milestone documents, v33 patcher, v33 runner and v6 contract; root queue updated.
-**§7 product value:** v61 binding is statically ready but uncommitted; no terrain artifact or G2 terrain stop yet.
+**§7 wall-clock spent:** repository-attached continuation began by 16:04 MDT; 1 h 27 m through the 17:31 MDT handoff, with the full run continuing detached.
+**§7 compute and disk consumed:** 1,205.128 s five-step probe plus the active full run; probe generation and retained work total 969,919,276 B; no scratch removed.
+**§7 files added:** 164 probe generation/work files, one adapted scratch checker and one readback receipt; full-run owner contract/start and two logs are active; earlier v33/v6 files were committed.
+**§7 product value:** one independently verified 153-tile whole-LP diagnostic prefix and a live full-duration run; no completed whole-sheet review artifact or G2 terrain stop yet.
