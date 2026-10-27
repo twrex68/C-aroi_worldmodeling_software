@@ -1,5 +1,15 @@
 # Author decision queue
 
+## 27 October 2026 — LP candidate wall stop and lone summit review (AUTHOR RESOLVED — R148)
+
+The author answered the consultant diagnostic's two questions verbatim:
+
+> Q1: raise the full Stage D wall stop to 18 h, all other limits unchanged.
+>
+> Q2: (a) report the lone summit gate on the plates and continue to review.
+
+These answers bind the one LP Stage D review-candidate cycle: a full-run wall stop of 64,800 seconds, with the other established limits unchanged; a red `one_summit_per_lone` gate in the known `height_off_local_target_v56` family is counted by lone ID with target and realized heights on the plates and does not by itself stop review. Other new refusals and the stated source, protection, held-cell, ceiling, nonfinite, resource, and recovery failures remain stop conditions. The candidate is not accepted geography, hydrology, or GIS. See `AUTHOR_RULINGS_2026-10-27_R148.md` and the consolidated G4 preflight before launch.
+
 ## 25 October 2026 — full LP plan stops on prepared lone heights (G2; STAGE CAUSE IDENTIFIED, REPAIR CHOICE OPEN)
 
 The author confirmed **“Yes, points exhausted”** for the conditional full LP review-candidate cycle. Same-line runner v30, owner v3 and a review-only input contract were built; ordinary/source-only dry plans stayed exact, a five-step real checkpoint replay matched all four saved arrays, and the input contract passed after author-approved generator-anchor and inherited hash corrections. The first full-sheet **plan-only** attempt stopped after 137.251 s just above its 16 GiB cap; the author chose **“Retry plan at 24 GiB.”** The second stopped after 179.800 s at 17.47 GB, below that cap, with the tracked driver refusal **`REFUSED v55: 934 lone prepared-start cells exceed local ceiling`**. Source `z_start` has zero excess on 862,505 finite-ceiling class-5 cells. No tile plan, erosion or terrain output exists. The [initial failure record](ChatGPT/world_model/LP_FULL_PLAN_FAILURE_AND_REASSESSMENT_2026-10-25.md) raised a family-5 roughness hypothesis. The author then directed **“Trace now, then reassess.”** The [v57 report-only trace](ChatGPT/world_model/LP_FULL_PLAN_V57_TRACE_RESULT_2026-10-25.md) reproduced the 934-cell refusal in 178.656 s: four lone components are affected, including the prepared highest cell in three; 920 offending cells overlap the locally bounded-cone change mask, but only 139 overlap eligible family-5 roughness. The family-5-only explanation was disproved. This is a project-defined producer-stability failure, not a small-basin review issue. The full-sheet launch remains held. The approved Carry and C34 field remain exact.
