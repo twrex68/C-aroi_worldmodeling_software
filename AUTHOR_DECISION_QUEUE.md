@@ -1,5 +1,13 @@
 # Author decision queue
 
+## 28 October 2026 — interrupted LP candidate recovery (AUTHOR RESOLVED — R149)
+
+The author answered the post-restart choice verbatim:
+
+> Repair recovery and resume
+
+This authorizes a narrow same-line runner recovery repair and one resume of the existing LP Stage D review-candidate attempt. The failed owner result remains immutable. The restart evidence and retained checkpoints must pass independent validation; the scientific command, terrain equations, C34 source, worker, memory, output and disk limits stay frozen. The two owner attempts share the original 18-hour wall budget. If those conditions fail, stop and report. See `AUTHOR_RULINGS_2026-10-28_R149.md`.
+
 ## 27 October 2026 — LP candidate wall stop and lone summit review (AUTHOR RESOLVED — R148)
 
 The author answered the consultant diagnostic's two questions verbatim:
