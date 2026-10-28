@@ -44,3 +44,14 @@ The author chose **“Repair recovery and resume”**; R149 and the queue record
 The repair/evidence commit is `04960b2b8`. The one detached resume launched at **08:55:51 MDT**: runner PID 40512 → owner PID 45972 → tracked wrapper PID 38012 → v61 driver PID 18524. The owner `_0002.start.json` confirms `resume_work=true`, the exact scientific command and residual 23,185.440551800013 s wall. Logs are `v3_new_world/modeling/logs/lp_candidatefirst_full_v61_resume_v34.stdout.log` and `.stderr.log`. No `_0002.result.json` or final output existed at launch. Monitor those records and the 153 work files, then perform independent saved-file readback before any plate or acceptance claim.
 
 Pickup check: driver PID 18524 spawned one multiprocessing tile worker, PID 47920, while the 152 complete checkpoints stayed present. The producer has not yet written a new tile-count line or final output. The job remains active. If this chat stops, inspect owner `_0002.result.json` first, then the runner log and saved arrays; do not infer completion from process exit alone.
+
+## Current G2 stop — 28 October, after full saved-file readback
+
+The active-job text above is superseded. Owner `_0002` exited 0 at 10:43 MDT after 6,446.950229 s, bringing the two attempts to 13 h 21 m 1.51 s total, below 18 h. Output `rf1/mountain_lem_20261027_candidatefirst_full_v61_lp` exists with `REVIEW_PENDING`. The independent full readback `ChatGPT/world_model/evidence/LP_R04_20261025/lp_candidatefirst_full_v61_readback.json` passed all 153 tiles, final arrays, provenance, effective protection and held/source checks; 152 retained complete tiles remained bit-exact. The single result record gives exact hashes and numbers.
+
+**G2 stop:** 45 summit failures are within R148's permitted height-off-local-target family, but lone 18 has a different `cluster_tie_off_own_target` failure. Pass complex 16 also lacks route proof (12 of 13 shaped passes proven). These were not waived by R148. No full review plates, new code or terrain rerun have begun. `AUTHOR_DECISION_QUEUE.md` contains a priced choice: recommended review-only plates with both red findings marked at zero additional terrain compute; repair now, reopening one LP Stage D sheet at roughly 11–13 h fresh compute plus qualification; or hold. Await the author's choice. The artifact is not accepted geography, hydrology or GIS.
+
+**§7 wall-clock spent:** continuation after 10:43 MDT; exact start not captured.
+**§7 compute and disk consumed:** resumed owner 6,446.950229 s and 969,948,977 B output; full readback only after it.
+**§7 files added:** same-line full readback script and receipt.
+**§7 product value:** whole-LP surface survives with independent readback and exact new red-gate locations for author judgment.
