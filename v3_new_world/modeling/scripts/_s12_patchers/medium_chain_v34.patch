@@ -1,0 +1,183 @@
+diff --git a/v3_new_world/modeling/scripts/c1_s12_medium_chain_v34.py b/v3_new_world/modeling/scripts/c1_s12_medium_chain_v34.py
+index ff7ea7ea0..a2e28cb3f 100644
+--- a/v3_new_world/modeling/scripts/c1_s12_medium_chain_v34.py
++++ b/v3_new_world/modeling/scripts/c1_s12_medium_chain_v34.py
+@@ -1,4 +1,9 @@
+-"""c1_s12_medium_chain_v33.py — v61 Stage D review candidate.
++"""c1_s12_medium_chain_v34.py — checked R149 recovery of the v61 Stage D review candidate.
++REUSE CHECK: v33 owns the frozen scientific command, source receipt and owner
++contract. Owner v3 already resumes retained work. v34 only verifies the saved
++restart/checkpoint evidence and spends the residual R148 wall budget.
++
++c1_s12_medium_chain_v33.py — v61 Stage D review candidate.
+ REUSE CHECK: v32 owns the held runner; v33 binds only v61 and contract v6.
+ 
+ c1_s12_medium_chain_v32.py — repaired lone-height Stage D review candidate.
+@@ -235,7 +240,76 @@ def _verified_review_source(evidence_raw, field, slug):
+     return PV.sha256(receipt)
+ 
+ 
+-def _review_owner_attempt(report_raw, out_dir, work_dir, command, limits, snapshot):
++def _review_recovery_evidence(raw, contract, start, result, work_dir):
++    """Admit only the recorded restart and unchanged, independently audited work."""
++    import datetime
++    import xml.etree.ElementTree as ET
++    p = (HERE / raw).resolve()
++    if not p.is_relative_to(PV.PROJECT) or not p.is_file() or p.is_symlink():
++        raise SystemExit("HOLD: recovery evidence path invalid")
++    e = json.loads(p.read_text(encoding="utf-8"))
++    if e.get("schema") != "stage-d-review-recovery-evidence-v1" or e.get("author_ruling") != "R149":
++        raise SystemExit("HOLD: recovery evidence schema/ruling invalid")
++    expected = {contract.resolve(), start.resolve(), result.resolve()}
++    seen = set()
++    event = None
++    for item in e.get("files", []):
++        f = (PV.PROJECT / item["path"]).resolve()
++        if (not f.is_relative_to(PV.PROJECT) or not f.is_file() or f.is_symlink()
++                or PV.sha256(f) != item["sha256"] or f in seen):
++            raise SystemExit("HOLD: recovery evidence member changed")
++        seen.add(f)
++        if f.suffix == ".xml":
++            event = f
++    if seen != expected | ({event} if event else set()) or event is None:
++        raise SystemExit("HOLD: recovery evidence members incomplete")
++    ns = {"x": "http://schemas.microsoft.com/win/2004/08/events/event"}
++    root = ET.parse(event).getroot()
++    eid = root.findtext("x:System/x:EventID", namespaces=ns)
++    record = root.findtext("x:System/x:EventRecordID", namespaces=ns)
++    stamp = root.find("x:System/x:TimeCreated", ns).attrib.get("SystemTime", "")
++    data = {n.attrib.get("Name"): n.text for n in root.findall("x:EventData/x:Data", ns)}
++    ended = json.loads(result.read_text(encoding="utf-8"))
++    end_utc = datetime.datetime.fromisoformat(ended["written_utc"])
++    event_utc = datetime.datetime.fromisoformat(stamp.replace("Z", "+00:00"))
++    if (eid != "1074" or record != str(e.get("event_record_id"))
++            or "MoUsoCoreWorker.exe" not in data.get("param1", "")
++            or data.get("param5") != "restart"
++            or abs((end_utc - event_utc).total_seconds()) > 10
++            or ended.get("state") != "WORKER_FAILURE" or ended.get("exit_code") != 1
++            or ended.get("scientific_completion") is not False
++            or ended.get("elapsed_seconds") != e.get("owner_elapsed_seconds")):
++        raise SystemExit("HOLD: host restart does not match failed owner attempt")
++    if (PV.PROJECT / e.get("work", "")).resolve() != work_dir:
++        raise SystemExit("HOLD: retained work path differs")
++    tiles = e.get("tiles", [])
++    names = [t.get("name") for t in tiles]
++    if (len(names) != 153 or len(set(names)) != 153
++            or names != sorted(names)
++            or names.count("tile_0001_part.npz") != 1
++            or "tile_0001.npz" in names
++            or sum(n.endswith("_part.npz") for n in names) != 1):
++        raise SystemExit("HOLD: retained checkpoint manifest invalid")
++    actual = {p.name for p in work_dir.glob("tile_*.npz")}
++    if actual != set(names):
++        raise SystemExit("HOLD: retained checkpoint set changed")
++    for t in tiles:
++        f = work_dir / t["name"]
++        if (not f.is_file() or f.is_symlink() or f.stat().st_size != t["bytes"]
++                or PV.sha256(f) != t["sha256"]):
++            raise SystemExit("HOLD: retained checkpoint changed: " + t["name"])
++    audit = e.get("structural_audit", {})
++    if (audit.get("completed"), audit.get("partial"), audit.get("partial_step"),
++            audit.get("partial_step_limit"), audit.get("missing_complete_tile"),
++            audit.get("complete_checkpoint_binding")) != (
++            152, 1, 250, 300, 1,
++            "535c47ca69c0b30d736881470f89c5ac80b5950c5db6eb675e5f0923be6df864"):
++        raise SystemExit("HOLD: structural checkpoint audit changed")
++    return ended["elapsed_seconds"]
++
++
++def _review_owner_attempt(report_raw, out_dir, work_dir, command, limits, snapshot,
++                          recovery_evidence=None):
+     """One stopped-host retry; retain partial output and exact Stage D work."""
+     base = (HERE / report_raw).resolve()
+     if (not base.is_relative_to(PV.PROJECT) or base.suffix
+@@ -243,14 +317,26 @@ def _review_owner_attempt(report_raw, out_dir, work_dir, command, limits, snapsh
+         raise SystemExit("HOLD: unsafe review owner report base")
+     contract = base.with_name(base.name + ".contract.json")
+     if contract.exists():
+-        if json.loads(contract.read_text(encoding="utf-8")) != snapshot:
+-            raise SystemExit("HOLD: review launch command, inputs, code or limits changed")
++        frozen = json.loads(contract.read_text(encoding="utf-8"))
++        if frozen != snapshot:
++            prior = json.loads(json.dumps(snapshot))
++            current_key = PV.rel(Path(__file__))
++            old_key = PV.rel(HERE / "c1_s12_medium_chain_v33.py")
++            if (not recovery_evidence or current_key not in prior["code"]
++                    or PV.sha256(HERE / "c1_s12_medium_chain_v33.py") !=
++                    "5b4a9c726b52498753d0b510e6124bab4f3efd10966d641e3604cbcccf252219"):
++                raise SystemExit("HOLD: review launch command, inputs, code or limits changed")
++            del prior["code"][current_key]
++            prior["code"][old_key] = "5b4a9c726b52498753d0b510e6124bab4f3efd10966d641e3604cbcccf252219"
++            if frozen != prior:
++                raise SystemExit("HOLD: frozen review contract differs beyond runner version")
+     elif any(base.parent.glob(base.name + "_????.*")):
+         raise SystemExit("HOLD: owner attempts without frozen review contract")
+     else:
+         COMPLETE._atomic_write_json(contract, snapshot)
+     expected_limits = dict(zip(("memory_bytes", "output_bytes", "min_free_bytes",
+                                 "wall_seconds", "cpu_count"), limits))
++    remaining_wall = limits[3]
+     for attempt in (1, 2):
+         stem = base.with_name(f"{base.name}_{attempt:04d}")
+         start = stem.with_name(stem.name + ".start.json")
+@@ -261,10 +347,11 @@ def _review_owner_attempt(report_raw, out_dir, work_dir, command, limits, snapsh
+                 raise SystemExit("HOLD: review work or output exists without owner")
+             if attempt == 2 and (not work_dir.is_dir() or not any(work_dir.iterdir())):
+                 raise SystemExit("HOLD: no retained Stage D checkpoint evidence")
+-            return stem, attempt == 2
++            return stem, attempt == 2, remaining_wall
+         if not start.is_file() or not lock.is_file() or start.is_symlink() or lock.is_symlink():
+             raise SystemExit("HOLD: incomplete or linked review owner records")
+         began = json.loads(start.read_text(encoding="utf-8"))
++        expected_limits["wall_seconds"] = remaining_wall
+         if (began.get("schema") != "owned-process-start-v1"
+                 or began.get("command") != command
+                 or Path(began.get("work", "")).resolve() != work_dir
+@@ -285,9 +372,16 @@ def _review_owner_attempt(report_raw, out_dir, work_dir, command, limits, snapsh
+             raise SystemExit("HOLD: review owner result differs or process remains active")
+         if ended.get("state") == "WORKER_EXITED" and ended.get("exit_code") == 0:
+             raise SystemExit("HOLD: review Stage D completed; independent readback pending")
+-        if (ended.get("state") != "HOST_INTERRUPTED"
+-                or ended.get("reconciled_after_host_event") is not True):
++        if ended.get("state") == "WORKER_FAILURE" and recovery_evidence and attempt == 1:
++            elapsed = _review_recovery_evidence(recovery_evidence, contract, start, result, work_dir)
++        elif (ended.get("state") == "HOST_INTERRUPTED"
++                and ended.get("reconciled_after_host_event") is True):
++            elapsed = ended.get("elapsed_seconds")
++        else:
+             raise SystemExit("HOLD: prior review attempt failed or hit a resource limit")
++        if not isinstance(elapsed, (int, float)) or not 0 < elapsed < remaining_wall - 60:
++            raise SystemExit("HOLD: aggregate review wall exhausted or invalid")
++        remaining_wall -= elapsed
+         if attempt == 2:
+             raise SystemExit("HOLD: one review Stage D host retry exhausted")
+         if out_dir.exists():
+@@ -1035,6 +1129,7 @@ def main():
+     ap.add_argument("--native-job-wall-seconds", type=float)
+     ap.add_argument("--native-job-cpu-count", type=int)
+     ap.add_argument("--native-job-report", default=None)
++    ap.add_argument("--native-review-recovery-evidence", default=None)
+     a = ap.parse_args()
+     s, G = a.slug, a.tag
+     if s not in ARGS:
+@@ -1159,9 +1254,9 @@ def main():
+             snapshot = dict(schema="stage-d-review-launch-contract-v1", inputs=inputs,
+                             code=code, command=full, limits=list(limits),
+                             source_receipt_sha256=source_receipt_hash)
+-            owner_report, resume_review = _review_owner_attempt(
++            owner_report, resume_review, review_wall = _review_owner_attempt(
+                 a.native_job_report, out_dir, (HERE / _one_flag(cmd, "--work", True)).resolve(),
+-                full, limits, snapshot)
++                full, limits, snapshot, a.native_review_recovery_evidence)
+         if out_dir.exists():
+             ok, reasons = COMPLETE.stage_reusable(out_dir, inputs, code)
+             if not ok:
+@@ -1184,7 +1279,7 @@ def main():
+                 "--memory-bytes", str(a.native_job_memory_bytes),
+                 "--output-bytes", str(a.native_job_output_bytes),
+                 "--min-free-bytes", str(a.native_job_min_free_bytes),
+-                "--wall-seconds", str(a.native_job_wall_seconds),
++                "--wall-seconds", str(review_wall),
+                 "--cpu-count", str(a.native_job_cpu_count), "--", *full]
+             r = subprocess.run(owner_cmd, cwd=str(PV.PROJECT / "ChatGPT"))
+         elif native_source:
