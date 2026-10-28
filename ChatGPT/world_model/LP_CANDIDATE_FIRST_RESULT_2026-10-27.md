@@ -69,6 +69,10 @@ Parent-pinned patcher `make_medium_chain_v34.py` (SHA-256 `b0f0e98d44eb69474321a
 
 G5 immediately before the planned resume: Python 3.13.9, NumPy 2.5.3, SciPy 1.18.1, Numba 0.67.0; driver v61 SHA-256 `a87fe92a64aed3252aa8fa616d25a65a7d9b4755816f25de5af539c9f1c9fa13`, C34 source SHA-256 `2f2a5c194f56d9bbb623d5d7ae5618571169d3122373140349560725d2c94c98`; 43,238,064,128 B free physical memory, 693,876,932,608 B free on C:, and zero other Python processes. The original 32 GiB memory, 24 GiB output, 64 GiB free-disk and four-CPU limits remain. This releases one detached same-command resume after a bounded commit of the repair and evidence; result and readback still govern any terrain claim.
 
+## 28 October 08:55 MDT — one R149 resume launched
+
+The qualified v34 repair/evidence is committed as `04960b2b8`. The one resumed runner launched detached at PID 40512; owner v3 PID 45972, tracked wrapper PID 38012 and driver v61 PID 18524 form the live process tree. Fresh runner logs are `v3_new_world/modeling/logs/lp_candidatefirst_full_v61_resume_v34.stdout.log` and `.stderr.log`. Owner start `_0002.start.json` was written 14:55:51.129 UTC, with `resume_work=true`, the exact frozen scientific command, 34,359,738,368 B memory, 25,769,803,776 B output, 68,719,476,736 B free-disk floor, four CPUs, and **23,185.440551800013 s** wall. Attempt `_0001` result and the 153 retained work files remain present. At this checkpoint `_0002.result.json` and the output generation do not exist. This is an active resumed attempt, not a completed review surface. No third automatic attempt is authorized.
+
 **§7 wall-clock spent:** 28 October continuation began before 08:30 MDT; exact start not captured; stop audit recorded through 08:30 MDT.
 **§7 compute and disk consumed:** prior full attempt ran 41,614.559 s and retained 153 work files totaling 223,049,478 B; this continuation used read-only hash, checkpoint and event checks, with no new terrain compute.
 **§7 files added:** none in this continuation; the existing result and handoff were updated, while all failed-run files remain retained.
