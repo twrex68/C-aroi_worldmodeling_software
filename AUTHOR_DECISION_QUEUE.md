@@ -1,8 +1,14 @@
 # Author decision queue
 
-## 28 October 2026 — completed LP Stage D artifact with two new red gates (AUTHOR CHOICE OPEN)
+## 28 October 2026 — completed LP Stage D artifact with two new red gates (AUTHOR RESOLVED — R150)
 
-The resumed whole-LP Stage D producer completed and independent saved-file readback passed across all 153 tile checkpoints and final arrays. The first 152 checkpoints remained bit-exact; tile 1 completed from its retained partial. The artifact remains `REVIEW_PENDING`, with no terrain, hydrology or GIS acceptance. The producer reports 45 lone summit findings in the R148-permitted `height_off_local_target_v56` family, plus **lone 18 `cluster_tie_off_own_target`** (y536,x4555; top 2,969.6 m, recorded height 2,890.5 m, local target 5,053.7 m) outside that exception. Pass complex **16** (bbox y2465–2610,x1998–2138) has no proven route, with a 383.7 m counter-climb; only 12 of 13 shaped passes pass. R148-2 makes the different summit failure a G2 stop. The author must choose the next scope before formal review plates or any repair; see the single LP result and handoff.
+The author answered the priced choice verbatim:
+
+> Review-only plates with both red gates marked (recommended): no terrain recompute; preserves the completed 13 h 21 m artifact for visual judgment.
+
+This releases review-only plates from the independently read-back LP Stage D artifact. Lone 18's `cluster_tie_off_own_target` and pass complex 16's unproven route remain red, conspicuously marked and counted; the 45 R148 height-off-target lones are also identified. No terrain recompute, equation change, acceptance or GIS progression follows from this answer. See `AUTHOR_RULINGS_2026-10-28_R150.md`.
+
+The resumed whole-LP Stage D producer completed and independent saved-file readback passed across all 153 tile checkpoints and final arrays. The first 152 checkpoints remained bit-exact; tile 1 completed from its retained partial. The artifact remains `REVIEW_PENDING`, with no terrain, hydrology or GIS acceptance. The producer reports 45 lone summit findings in the R148-permitted `height_off_local_target_v56` family, plus **lone 18 `cluster_tie_off_own_target`** (y536,x4555; top 2,969.6 m, recorded height 2,890.5 m, local target 5,053.7 m) outside that exception. Pass complex **16** (bbox y2465–2610,x1998–2138) has no proven route, with a 383.7 m counter-climb; only 12 of 13 shaped passes pass. R148-2 made the different summit failure a G2 stop. The author chose review-only plates as recorded above; see the single LP result and handoff.
 
 Recommended **(a) permit review-only plates with both new red gates marked**, using the completed artifact and F80 comparison, with no terrain compute or code change; preserve the findings for the author’s visual judgment. The already spent owner wall is 13 h 21 m; plate preparation and author time remain unmeasured. **(b) repair the two gates now**: reopens the one LP Stage D sheet and its 153-tile result; a fresh full run costs roughly 11–13 h of terrain compute on the measured first attempt, plus qualification and plates. Checkpoint reuse under a changed scientific signature is unproven, so this is a conservative price. **(c) hold the milestone**: zero further compute and no review plates; retain the readable Stage D artifact as a failed candidate.
 
