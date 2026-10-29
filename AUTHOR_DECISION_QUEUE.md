@@ -1,5 +1,11 @@
 # Author decision queue
 
+## 29 October 2026 — next full raised-bed review cycle (PREPARED; GO PENDING)
+
+The author's **“Proceed”** after the tolerance clarification has been executed as saved morphology/hydrology review and same-line runner preparation. Results: sampled depressions mostly improve; no changes on prescribed water/fixed-bank/valley/outlet masks; no justification for a ranking-only shoulder repair. Opt-in runner v35/contract v7 pass unchanged-default dry plans, exact prefix-science comparison, pinned derivative source verification and negative checks. No full growth has launched.
+
+The concrete decision is `ChatGPT/world_model/LP_BED_FULL_REVIEW_PREFLIGHT_2026-10-29.md`: one fresh LP Stage D review candidate on C35/v62, forecast 11–13 h plus checks/plates, 18 h aggregate stop, four workers/32 GiB, 24 GiB new active output, 64 GiB free floor, 1,000 path events, four review plates. It includes independent readback and pass 16 review, not downstream/final terrain acceptance. The old bounded cycle remains charged at 2,150.397 s and 494/500 paths. The asynchronous question requests this one new resource go under Operating Law §2.3/§3-G4/§8; do not reopen settled height/shoulder choices.
+
 ## 29 October 2026 — height tolerance and natural shoulders (AUTHOR RESOLVED — R151)
 
 The author accepts sub-100 m height errors on mountains over 2,000 m and considers higher shoulders insignificant unless they create artificial structures or impede prescribed geography/hydrology. All 30 residual five-step height findings meet this tolerance (tops 4,044.1–7,011.9 m; deficits 1.8–47.3 m). Their original numeric receipts remain preserved. Strict final core ranking is no longer a blocker; do not repair a shoulder solely because it is higher or displaced. The previous stop below is superseded on those grounds. Remaining review concerns are actual artificial form, authored geography/hydrology, pass 16 at full duration and final detail. The bed-rise rule and resource/run boundaries remain unchanged. No further height-rule question is open.

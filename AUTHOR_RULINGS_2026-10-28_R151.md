@@ -55,3 +55,11 @@ This accepts height discrepancies below 100 m for mountains above 2,000 m. It su
 An emergent higher shoulder or displaced crest is not itself a defect. This qualifies the earlier core-dominance preference: preserve the source cores/ridges and their bed rise, but do not force their final ranking merely to eliminate a natural shoulder. A repair is warranted when the form is artificial or conflicts with prescribed geography or hydrology. Relative height or crest displacement alone does not establish either condition. Shape screens are investigation leads, not proof of artificiality; route/receiving-water/bank and authored-feature requirements remain binding.
 
 The bounded source correction and test remain complete. The numerical/strict-hierarchy stop is withdrawn under this clarification; natural form and prescribed geography/hydrology remain the relevant review criteria. This clarification does not itself launch another compute cycle or certify full-duration terrain.
+
+## 29 October continuation
+
+The author then said, verbatim:
+
+> Proceed
+
+The maintainer continued saved-data morphology/hydrology review and prepared the existing runner's next opt-in binding. No new terrain growth was launched. The resulting concrete full-duration cycle and its different resource bounds are presented in `ChatGPT/world_model/LP_BED_FULL_REVIEW_PREFLIGHT_2026-10-29.md`; that specific resource go is pending. This entry records the action taken and does not manufacture acceptance of a full-duration artifact.

@@ -1,0 +1,84 @@
+{
+  "schema": "cearoi_s13_stage_d_input_contract_v7",
+  "status": "REVIEW_CANDIDATE",
+  "authority": "R151 bed-rise repair and subsequent height/shoulder clarification; next full-duration review run requires its separate bounded go",
+  "sources": [
+    "ChatGPT/world_model/LP_FULL_CONTINENT_REVIEW_CANDIDATE_PREFLIGHT_2026-10-25.md",
+    "ChatGPT/world_model/LP_FULL_NATIVE_SOURCE_VERIFIED_RESULT_2026-10-25.md",
+    "ChatGPT/world_model/LP_LONE_LOCAL_CEILING_REPAIR_RESULT_2026-10-25.md",
+    "ChatGPT/world_model/LP_FULL_PLAN_V58_STAGE_ATTRIBUTION_RESULT_2026-10-25.md",
+    "ChatGPT/world_model/LP_LONE_ROUGHNESS_BUDGET_REPAIR_RESULT_2026-10-26.md",
+    "ChatGPT/world_model/LP_BED_RISE_QUALIFICATION_RESULT_2026-10-29.md"
+  ],
+  "audited_selector_sha256": {
+    "cearoi_s12_sheet_geom_v2.py": "1468c4c5bc7b60dc4037bf441bf3b5b35498f4775e83ecb68cb72d624cbef4e1",
+    "cearoi_s12_sheet_geom_v1.py": "428d84a05ed5b90c08404b2cac2ef6a164ef9627dd58220ec14a1e4da9a053d8",
+    "l3_mountain_lem_v62.py": "05aee67b69f48b16c8669918b7bf3d24c2ca6c87be1b549aa8d40f1fe6b485a2"
+  },
+  "required_review_flags": [
+    "--lone-cone-local-ceiling",
+    "--family-rough",
+    "--lone-roughness-budget",
+    "--pass-counter-ramp"
+  ],
+  "forbidden_review_flags": [
+    "--lone-ceiling-review-exception",
+    "--lone-core-target"
+  ],
+  "anchors": "dem_anchors_20260924_v1/anchors.json",
+  "native_transform": "c1/refit_drymatched_20260918/{slug}/candidate_transform.json",
+  "polar_fit": "polnaria_20260918_v4/fit2/polnaria_fit.json",
+  "polar_slug": "polnaria",
+  "held_branches": [
+    "--sig-field-as",
+    "--tile-plan-ref",
+    "--tile-plan-splice",
+    "--tile-plan-strict",
+    "--plan-only",
+    "--window",
+    "--prefix-steps"
+  ],
+  "checkpoint_policy": "same-command retained tile/partial work only after stopped owner and frozen input/code/limit proof",
+  "field_policy": "Exact independently verified source derivative bound below; native source and prior generations remain unchanged; review candidate only",
+  "source_field_requirements": [
+    "source_reference_m",
+    "source_cls",
+    "source_lake_id",
+    "source_water_body_code",
+    "source_water_surface_m",
+    "source_water_bed_m",
+    "source_water_depth_m",
+    "source_water_feature_id",
+    "source_selected_water",
+    "source_water_island",
+    "source_minimum_land_height_m",
+    "source_design_fixed",
+    "source_fixed_bank",
+    "source_design_target_m",
+    "source_stamp_bed_completion_m"
+  ],
+  "world_island_frame_policy": "held until separately source-audited",
+  "verified_derivative_sources": {
+    "lp": {
+      "artifacts": {
+        "ChatGPT/world_model/evidence/LP_R04_20261025/bed_source_c35_readback_20261029.json": "275862d29d3c1c4a8aff522d6053101d3f0989a02e597ab03c2d48e06d971a5a",
+        "v3_new_world/modeling/intermediates/rf1/uplift_field_20261029_bed_completion_c35_lp/lp_uplift_field.npz": "0de6ac955544b6fc5702b98d54f0a47f23febbca79b91fac584a1a21c863016f",
+        "v3_new_world/modeling/intermediates/rf1/uplift_field_20261029_bed_completion_c35_lp/lp_uplift_table.json": "f74dec1077618cd4048aa032b919235037b372c3c5428a7c26a86efc214d765b",
+        "v3_new_world/modeling/intermediates/rf1/uplift_field_20261029_bed_completion_c35_lp/PROVENANCE.json": "dbc9508765a99902e05acaf99417d1cc4426f68d46a89737aa55c470a19b1d5c",
+        "ChatGPT/world_model/profiles/lp_stamp_bed_completion_20261029_v4.json": "2e277dadcf84280cffdcce9cf07a90605fb87a79688717477228bd3d0969a7ad",
+        "v3_new_world/modeling/scripts/l3_uplift_field_v35.py": "af56776427f9f5eae4ba7d0a78b3619f0d266ec2161458d26f65c50d7bbd14cd",
+        "v3_new_world/modeling/scripts/l3_source_support_v14.py": "cdde5ee3a5e856042d7fab06b31fa1f48db97c2ca2019f2d895ede4db01437ad",
+        "v3_new_world/modeling/scripts/_scratch/native_import_restart_readback_20261029_v5.py": "39269f72ef8dc3697dc721a252b6fe42ce0a999f89c793cac096bfe790c16b5b",
+        "ChatGPT/world_model/evidence/LP_R04_20261025/bed_source_c35_20261029_owner.result.json": "378bcbc3976d4db65ade7f96304510ee96aaa09aa5c822ab302c4dea848dc9a2"
+      },
+      "generation": "v3_new_world/modeling/intermediates/rf1/uplift_field_20261029_bed_completion_c35_lp",
+      "receipt": "ChatGPT/world_model/evidence/LP_R04_20261025/bed_source_c35_readback_20261029.json"
+    }
+  },
+  "author_review_disposition": {
+    "height_error_abs_lt_m": 100,
+    "higher_shoulders": "Accept unless artificial or impeding prescribed geography/hydrology",
+    "mountain_height_gt_m": 2000,
+    "raw_producer_findings": "Retain unchanged; independent author disposition is not a retroactive producer gate pass"
+  }
+}
