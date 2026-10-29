@@ -1,6 +1,8 @@
 # Author decision queue
 
-## 29 October 2026 — bounded bed/core-rise qualification (G4 / points-exhausted decision pending)
+## 29 October 2026 — bounded bed/core-rise qualification (AUTHOR RESOLVED — R151)
+
+The author answered **“Points exhausted; proceed”**. The bounded cycle below is authorized under its 60-minute aggregate compute stop and 300-path cap. See `ChatGPT/world_model/LP_BED_RISE_QUALIFICATION_RESULT_2026-10-29.md` for live progress; the question below is historical. No full-duration erosion or downstream release follows from this go.
 
 The physical rule is resolved by the author's R151 clarification below. The saved-native replay shows that all 46 flagged cores received zero inherited bed rise because they lie beyond the source's 10 km activation band. The same missing-interior-rise screen affects 223 of 252 lones, but actual raised-bed applicability still needs qualification; range-wide extrapolation is not selected. No terrain or source arrays changed.
 

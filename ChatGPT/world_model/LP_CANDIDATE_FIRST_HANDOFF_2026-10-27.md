@@ -122,3 +122,7 @@ Wall-clock spent: 29 October approximately 08:23–09:00 MDT plus final record/c
 Compute/disk: successful saved-source probes about 22 s, failed diagnostic attempts unmeasured, owned read-only preparation 117.851 s; small JSON/log evidence, no terrain recompute.
 Files added: one scratch audit, five numerical receipts, failed trace/owner logs and owned start/result; existing trace, ruling, queue, scope and handoff updated.
 Product value: restored the intended physical rule and measured the missing source lift before committing another erosion run.
+
+### 29 October 10:28 MDT — bounded qualification authorized
+
+The author answered **“Points exhausted; proceed”**. The pending-cycle stop above is superseded. Continue the exact bounded preflight, with 3,600 s aggregate compute and 300 new path events, recording progress in `LP_BED_RISE_QUALIFICATION_RESULT_2026-10-29.md`. First persist the actual preparation trace; fix its diagnostic output before invoking the owned module. Do not request this authorization again. Full-duration erosion and downstream stages remain outside the go.

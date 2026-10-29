@@ -89,7 +89,9 @@ The first full-preparation trace used the wrong working directory and failed on 
 
 The small saved-source audit initially asserted lone-target equality outside the lone mask; restricting that assertion to its subject corrected the checker. The wider inventory then exposed isolated components without donors, a fixed crop that omitted a complete feature, and NumPy coordinate serialization. The final inventory excludes inapplicable donor searches, uses complete feature bounds, holds insufficient support, and serializes integer coordinates explicitly. These diagnostic failures changed no source or terrain arrays; no failed run is counted as a passing receipt.
 
-### Next bounded cycle — written preflight, awaiting one go
+### Bounded cycle — written preflight, AUTHOR GO on 29 October
+
+The author answered **“Points exhausted; proceed”**. Execute this bounded cycle under its stated limits; record progress and aggregate compute in `LP_BED_RISE_QUALIFICATION_RESULT_2026-10-29.md`. The decision request below is preserved as history.
 
 **Product:** one verified source/preparation correction and a five-step diagnostic through the installed terrain pipeline, with a small-scope source/terrain diff. This is the qualification needed before committing the roughly 11–13-hour erosion rerun. It does not approve or launch that long run, downstream stages, other sheets, or final terrain.
 

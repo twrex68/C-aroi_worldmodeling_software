@@ -9,7 +9,14 @@ import numpy as np
 import l3_mountain_lem_v62 as D
 sys.dont_write_bytecode = True
 bed_mode = '--bed-rise-only' in sys.argv
+receipt_arg = next((v.split('=',1)[1] for v in sys.argv if v.startswith('--receipt=')), None)
 root = Path(__file__).resolve().parents[2]
+receipt = None
+if receipt_arg is not None:
+    receipt_path = Path(receipt_arg).resolve()
+    assert receipt_path.is_relative_to(root.parents[1])
+    receipt_path.parent.mkdir(parents=True, exist_ok=True)
+    receipt = receipt_path.open('x', encoding='utf-8')
 saved = root / 'intermediates/rf1/mountain_lem_20261027_candidatefirst_full_v61_lp'
 report = json.loads((saved / 'report.json').read_text(encoding='utf-8'))
 ids = {r['lone'] for r in report['lone_summit_list']}
@@ -120,9 +127,14 @@ try:
 except Done:
     sys.settrace(None)
     if bed_mode:
-        print(json.dumps(dict(status='READ_ONLY_PREPARATION_TRACE_NO_GROWTH_NO_ADOPTION',driver_sha256=hashlib.sha256(Path(D.__file__).read_bytes()).hexdigest(),seconds=time.perf_counter()-started,rows=rows)))
+        result = dict(status='READ_ONLY_PREPARATION_TRACE_NO_GROWTH_NO_ADOPTION',driver_sha256=hashlib.sha256(Path(D.__file__).read_bytes()).hexdigest(),seconds=time.perf_counter()-started,rows=rows)
+        if receipt is not None:
+            json.dump(result, receipt, indent=2); receipt.flush(); os.fsync(receipt.fileno())
+        else:
+            print(json.dumps(result))
     else:
         packed=io.BytesIO(); np.savez_compressed(packed,**crops)
         print(json.dumps(dict(baseline_bit_exact=True, driver=Path(D.__file__).name, seconds=time.perf_counter()-started, rows=rows, pass_preview=pass_preview, preview_npz_base64=base64.b64encode(packed.getvalue()).decode('ascii'))))
 finally:
     sys.settrace(None)
+    if receipt is not None: receipt.close()

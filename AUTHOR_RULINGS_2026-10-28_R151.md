@@ -27,3 +27,11 @@ The author, verbatim:
 This resolves the queued height question and corrects the maintainer's fixed-old-core-height interpretation. Preserve the original source cores and ridges, lift them with their locally raised beds, then let erosion/glaciation and the later processes carve the raised terrain. R135's 8,424 m planetary limit remains. The local-height instruction does not freeze a pre-raise summit limit while its bed rises. Effective starts and height constraints must carry the same bed rise, with source and effective fields separately recorded. Do not substitute a finished smooth cone or erase the modeled relief to recover an old absolute summit elevation.
 
 The illustrative 4.8–5.6 km readings are not exact author-set targets. This reply settles the physical rule; same-line implementation, bounded verification, resource preflight and the committed-run decision remain to be completed.
+
+## 29 October bounded qualification go
+
+The author, verbatim:
+
+> Points exhausted; proceed
+
+This authorizes the bounded cycle in the 29 October preflight section of `ChatGPT/world_model/LP_POST_REVIEW_REPAIR_SCOPE_2026-10-28.md`: same-line source/preparation repair, verification, complete-context plan, one five-step diagnostic and bounded review. Aggregate compute stop 60 minutes, maximum 300 new path events, the stated memory/disk limits and all stated scientific stops remain binding. Full-duration erosion and downstream stages remain outside this go. The live result is `ChatGPT/world_model/LP_BED_RISE_QUALIFICATION_RESULT_2026-10-29.md`.
