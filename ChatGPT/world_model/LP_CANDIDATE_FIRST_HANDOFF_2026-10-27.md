@@ -1,5 +1,15 @@
 # LP candidate-first milestone — handoff, 27 October 2026 MDT
 
+## Latest state — 29 October, bounded bed-rise cycle complete
+
+Read `LP_BED_RISE_QUALIFICATION_RESULT_2026-10-29.md` first. The author approved the 500-path correction; the one five-step run completed, with 153 fresh checkpoints independently matched to the assembled raw array. C35/source-support v14's missing-bed correction is independently verified. Full v61/C34/F80 and prior failures remain preserved. The historical sections below retain their original status; they do not override this entry.
+
+Equal five-step summit violations decrease 64 → 30, all remaining reported shortfalls about 1.8–47.3 m. Lones 18/34 clear their recorded summit findings. However, lone 70's original core is still 229.4 m below a shoulder 31.93 km away despite passing the local-height gate; other displaced crests remain. The fourth/final review plate in `Review/overlays and ai output/LP_R151_bed_prefix_20261029/` shows this alongside pass 16, historical full v61, F80 and Norway. All 13 shaped routes pass at five steps; this does not establish full-duration pass survival or detail/morphology acceptance.
+
+Owner `bed_prefix5_v62_20261029_owner` exited 0 after 1,140.332 s, peak 27,619,901,440 B; saved generation `rf1/mountain_lem_20261029_lp_bed_prefix5_v62` and matching `_work_` are diagnostic-only. Readbacks: `evidence/LP_R04_20261025/bed_prefix5_readback_20261029.json` and `bed_prefix_core_audit_20261029.json`. All owner process trees stopped. Total charged cycle compute 2,110.319 s; conservative path events 480/500, four authored plates, about 13.85 GB retained. No second prefix, full growth, downstream run or acceptance is authorized by unused budget.
+
+Next scientific action is a scoped saved-source/prepared/raw/fitted trace of remaining crest competition, especially lones 70, 153 and 234, followed by a concrete bounded preflight for any further committed repair/run. Keep `--lone-core-target` OFF; no late cones, height-gate waiver or production-chain rebinding. The author has already resolved the bed/core/ridge rule; do not reopen it. Original-core hierarchy must be evaluated independently of the existing local-height gate. The same-line source repair is a qualified derivative, not final terrain.
+
 ## State and next action
 
 The author's Q1/Q2 answers are R148 in `AUTHOR_DECISION_QUEUE.md` and `AUTHOR_RULINGS_2026-10-27_R148.md`. The author answered **“go”** to the single G4 preflight `LP_CANDIDATE_FIRST_PREFLIGHT_2026-10-27.md`. The one running record is `LP_CANDIDATE_FIRST_RESULT_2026-10-27.md`. **v33/v6 is statically bound; dry plans, probe, full run, readback, plates and whole-sheet artifact do not exist from this continuation.** The known R04/H7/basin/summit findings travel to review under the stated conditions.
@@ -141,3 +151,7 @@ Wall-clock spent: approximately 10:28–11:14 MDT plus final records/commit.
 Compute/disk: 953.558 s charged; about 12.875 GB source/plan/plate artifacts retained; no new erosion growth.
 Files added: same-line source/Stage C/checker versions and patchers, profiles, diagnostic evidence, three source plates, retained failed drafts and new source/plan generations; explicit path inventory retained.
 Product value: the missing source lift is repaired and independently verified, ready for the bounded morphology test after the file-budget correction.
+
+### 29 October 11:19 MDT — file correction approved; five-step prefix running
+
+The author answered **“Raise to 500; finish the bounded test (recommended)”**. R151 and the top queue record it; the pending stop above is superseded. Local commit `3bea7964b` preserves the source repair and evidence. The prefix launched at 11:19:42 MDT, parent PID 33344, owner stem `evidence/LP_R04_20261025/bed_prefix5_v62_20261029_owner`, output/work `rf1/mountain_lem_20261029_lp_bed_prefix5_v62` and `_work_mountain_lem_20261029_lp_bed_prefix5_v62`. Four workers, 32 GiB, 1,800 s owner limit, 11 GiB prefix output allocation (inside the 24 GiB aggregate), 64 GiB free floor. Charge its result to the existing 953.558 s ledger; no reset. Source/driver/plan hashes were rechecked. Five steps only; counter-ramp on, model-maximum target off. Independent readback and saved-core audit are prepared in `_scratch/stage_d_prefix_readback_20261029.py` and `_scratch/bed_prefix_core_audit_20261029.py`. Monitor completion, then read back before the fourth and last diagnostic plate. No full-duration run is authorized.

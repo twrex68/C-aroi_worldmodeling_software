@@ -1,5 +1,9 @@
 # Author decision queue
 
+## 29 October 2026 — bounded test finished; full terrain remains held
+
+The authorized 500-path cycle is complete. C35 source/readback and all 153 five-step checkpoints validate; summit findings fall 64 → 30 against the old five-step prefix. Lones 18/34 clear the recorded summit finding, but lone 70 still has a shoulder 229.4 m above its original core despite a passing local height gate. Other displaced cores remain. All 13 shaped pass routes pass at five steps; full-duration pass/morphology/detail acceptance is still unproven. See `ChatGPT/world_model/LP_BED_RISE_QUALIFICATION_RESULT_2026-10-29.md` and the fourth comparison plate. Charged compute 35 m 10.3 s of 60 m; conservative path accounting 480/500; four authored plates. No further terrain run is released. The physical rule is resolved; the remaining task is a scoped same-line preparation/fit diagnosis, not another author height-rule choice. The entries below preserve prior decisions and pre-launch state.
+
 ## 29 October 2026 — correct bounded-cycle file budget (AUTHOR RESOLVED — R151)
 
 The author answered **“Raise to 500; finish the bounded test (recommended)”**. The cap is now 500 path events; all other limits and the existing cumulative compute ledger remain unchanged. Execute the remaining bounded five-step test, independent checks and at most one additional plate. The request below is retained as history.
