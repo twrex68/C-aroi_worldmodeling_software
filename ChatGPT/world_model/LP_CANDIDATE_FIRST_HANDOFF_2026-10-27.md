@@ -105,3 +105,20 @@ Wall-clock spent: continuation through approximately 22:40 MDT; earlier start no
 Compute/disk: bounded source/apex probes and rendering only after the recorded traces; no new erosion compute.
 Files added: source-apex probe and retained numerical/image evidence; scope, queue and handoff updated.
 Product value: preserved the user's core-dominance decision while rejecting a detail-destroying repair and isolating the remaining height decision.
+
+### 29 October current stop — original bed/core/ridge rule confirmed; bounded-cycle preflight ready
+
+The author clarified verbatim: **“yes that was the rule, the original cores and ridges rise with raised beds and then are carved by erosion/glaciation/etc.”** R151 and the queue record it. Withdraw the fixed-old-core-height reading; do not ask that physical question again. The new top queue item is only the concrete bounded-cycle G4 / points-exhausted decision. No answer to that new cycle is recorded yet.
+
+Read the complete 29 October scope/preflight section in `LP_POST_REVIEW_REPAIR_SCOPE_2026-10-28.md`. The native source tiles retain exact stamp-rise and carry-shift metadata omitted by the C34 field. Source audits r1–r5 reproduce inherited rise to within 0.000193 m. All 46 red cores had zero old rise; completing the existing spatially local lift changes 68,125 interior cells, with identical start/target increments, no held-cell changes and no cap bind. Example proposed pre-erosion core targets: lone 18 5,051.775 m, lone 34 5,135.225 m, lone 70 5,121.503 m. These are source proposals, not final terrain predictions.
+
+The all-lone screen finds 223 potentially affected components / 564,112 cells; six already covered, 23 untouched. Match the driver's real raised-bed applicability before adopting that scope. A separate class-4 screen is not a selected whole-range lift: four counterfactuals have source support, seven have no inherited rise, ten lack donor support. Never extend a nearby upland through a distant range interior without showing its bed actually rose. The actual original ridge geometry and local-bed rule remain authoritative.
+
+Read-only trace failures are retained. The corrected owned trace ended successfully after 117.851 s at 15.494 GB peak, but its stdout was not inherited by the Windows job, so no numerical bed receipt survived. Do not claim that trace's numbers or repeat a stdout-only owned trace. Open an exclusive diagnostic receipt before enabling the trace's write-denial hook; preserve all attempts. The scratch saved-source audit is under 100 lines and uses the installed hash-checked reader. No producer version, terrain/source array or checkpoint was changed this turn; draft v62 remains unadopted.
+
+The preflight requests one bounded implementation/source/prefix qualification cycle, expected 35–50 minutes compute, 60-minute aggregate cap, at most 300 new paths. It stops before the roughly 11–13-hour full erosion rerun and before downstream stages. Preserve all existing resources. No process is running at this stop.
+
+Wall-clock spent: 29 October approximately 08:23–09:00 MDT plus final record/commit work.
+Compute/disk: successful saved-source probes about 22 s, failed diagnostic attempts unmeasured, owned read-only preparation 117.851 s; small JSON/log evidence, no terrain recompute.
+Files added: one scratch audit, five numerical receipts, failed trace/owner logs and owned start/result; existing trace, ruling, queue, scope and handoff updated.
+Product value: restored the intended physical rule and measured the missing source lift before committing another erosion run.

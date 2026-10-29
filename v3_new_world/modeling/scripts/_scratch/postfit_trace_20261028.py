@@ -8,6 +8,7 @@ from pathlib import Path
 import numpy as np
 import l3_mountain_lem_v62 as D
 sys.dont_write_bytecode = True
+bed_mode = '--bed-rise-only' in sys.argv
 root = Path(__file__).resolve().parents[2]
 saved = root / 'intermediates/rf1/mountain_lem_20261027_candidatefirst_full_v61_lp'
 report = json.loads((saved / 'report.json').read_text(encoding='utf-8'))
@@ -26,6 +27,8 @@ stopline = lineof('g = {}')
 rampbody = textwrap.dedent(source[source.index('            Fl_, reg_ = pass_ramp_floor(r_, route_seeds=seeds62)'):source.index('            p1_, _ = pass_route_proof(z, r_)')])
 final = np.load(saved / 'lp_lem.npy', mmap_mode='r')
 rows, pending, pass_preview, crops = [], {}, [], {}
+bedline = lineof('zsub_ = zs[sll_]')
+bedstop = lineof('plateau_lones = touch.copy()')
 started = time.perf_counter()
 class Done(Exception): pass
 def forbid_write(event, args):
@@ -40,6 +43,29 @@ def trace(frame, event, arg):
     if frame.f_code.co_name == 'lone_fit': loc = dict(frame.f_back.f_locals, **loc)
     if frame.f_code.co_name == 'main' and event == 'line':
         if time.perf_counter() - started > 1200: raise RuntimeError('20 minute trace limit')
+        if bed_mode and frame.f_lineno == bedline:
+            sl, m = loc['sll_'], loc['mm_']; zr = loc['zr_']; bg = loc['bg_']
+            sy, sx = np.unravel_index(np.argmax(np.where(m,zr,-np.inf)),m.shape)
+            shift = loc['source_feature_shift']; shift = np.zeros(m.shape) if shift is None else shift[sl]
+            target = loc['ltgt'][sl]; initial = loc['zs0'][sl]; ceiling = loc['ceil'][sl]
+            # Diagnostic only: original record relief placed on the driver's actual local bed.
+            carried = bg + np.maximum(zr-loc['rb_'],0.)
+            bounded = np.minimum(loc['cone_'],ceiling-1.-loc['rough_budget60'][sl])
+            row = dict(lone=int(loc['li_']),finding=int(loc['li_']) in ids,px=int(m.sum()),
+                source_yx=[int(sl[0].start+sy),int(sl[1].start+sx)],
+                reference_core=float(zr[sy,sx]),reference_edge_median=float(loc['rb_']),
+                core_initial=float(initial[sy,sx]),core_bed=float(bg[sy,sx]),
+                core_target=float(target[sy,sx]),target_minmax=[float(target[m].min()),float(target[m].max())],
+                core_source_carry=float(shift[sy,sx]),carry_minmax=[float(shift[m].min()),float(shift[m].max())],
+                core_old_cone=float(loc['cone_'][sy,sx]),core_bounded_cone=float(bounded[sy,sx]),
+                core_relief_carried=float(carried[sy,sx]),
+                exceeds_current_ceiling_px=int(np.count_nonzero(m & (carried>ceiling))),
+                above_planetary_cap_px=int(np.count_nonzero(m & (carried>8424.))),
+                bbox=[sl[0].start,sl[1].start,sl[0].stop,sl[1].stop])
+            rows.append(row)
+        if bed_mode and frame.f_lineno == bedstop:
+            assert len(rows)>0
+            raise Done()
         if frame.f_lineno == growline:
             assert not loc['todo'], 'Trace refuses any erosion recompute'
         if frame.f_lineno == passline and loc['r_']['id'] == 16:
@@ -93,7 +119,10 @@ try:
         D.main()
 except Done:
     sys.settrace(None)
-    packed=io.BytesIO(); np.savez_compressed(packed,**crops)
-    print(json.dumps(dict(baseline_bit_exact=True, driver=Path(D.__file__).name, seconds=time.perf_counter()-started, rows=rows, pass_preview=pass_preview, preview_npz_base64=base64.b64encode(packed.getvalue()).decode('ascii'))))
+    if bed_mode:
+        print(json.dumps(dict(status='READ_ONLY_PREPARATION_TRACE_NO_GROWTH_NO_ADOPTION',driver_sha256=hashlib.sha256(Path(D.__file__).read_bytes()).hexdigest(),seconds=time.perf_counter()-started,rows=rows)))
+    else:
+        packed=io.BytesIO(); np.savez_compressed(packed,**crops)
+        print(json.dumps(dict(baseline_bit_exact=True, driver=Path(D.__file__).name, seconds=time.perf_counter()-started, rows=rows, pass_preview=pass_preview, preview_npz_base64=base64.b64encode(packed.getvalue()).decode('ascii'))))
 finally:
     sys.settrace(None)

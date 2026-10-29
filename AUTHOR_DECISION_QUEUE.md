@@ -1,6 +1,16 @@
 # Author decision queue
 
-## 28 October 2026 — original-core height after base rise (PENDING; dominance already resolved)
+## 29 October 2026 — bounded bed/core-rise qualification (G4 / points-exhausted decision pending)
+
+The physical rule is resolved by the author's R151 clarification below. The saved-native replay shows that all 46 flagged cores received zero inherited bed rise because they lie beyond the source's 10 km activation band. The same missing-interior-rise screen affects 223 of 252 lones, but actual raised-bed applicability still needs qualification; range-wide extrapolation is not selected. No terrain or source arrays changed.
+
+The concrete equation, retained evidence, failure accounting, stages and priced limits are in the 29 October section of `ChatGPT/world_model/LP_POST_REVIEW_REPAIR_SCOPE_2026-10-28.md`. Proposed cycle: same-line repair, source/effective-field verification, complete-context plan, one five-step prefix and bounded review, then stop before full-duration erosion. Measured basis: source import 735.428 s, prior prefix 1,205.128 s, preparation trace 117.851 s; allow 35–50 minutes compute with a **60-minute aggregate stop**, up to four workers / 32 GiB, 24 GiB new active output, 64 GiB free-disk floor and 300 path events. Code wall time is unmeasured. Preserve C34/F80/v61 and the 153 checkpoints. No new long-run budget is inferred.
+
+**Question:** I believe the physical-rule questions are exhausted for this bounded qualification cycle. Confirm that point and proceed under these limits? This is the OL-2.3 / G4 launch decision; the author is not being asked to repeat the already-confirmed height rule.
+
+## 28–29 October 2026 — original-core height after base rise (AUTHOR RESOLVED — R151 clarification)
+
+**29 October answer, verbatim:** “yes that was the rule, the original cores and ridges rise with raised beds and then are carved by erosion/glaciation/etc.” The pending language below is the historical question. The author confirms the existing R135 sequence: bed and original core/ridge rise together, then physical carving. The maintainer's fixed-old-core-height reading is withdrawn. Record source and effective constraints separately; neither a late smooth-cone replacement nor a blanket component-maximum target follows from this answer. Continue authorized repair preparation and bounded diagnostics; the long run still requires its concrete preflight.
 
 R151's **“Keep original cores dominant (recommended)”** remains binding. This new question concerns their height, not a second choice of summit location. The later source-apex cone trial is visually REJECTED: it restores lone 70 to 2,925.3 m and passes inherited numerical shape screens, but produces a smooth mound and filled collar with unacceptable detail loss. The scope record binds the rejected image and receipt.
 

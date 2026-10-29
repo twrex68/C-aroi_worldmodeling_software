@@ -17,3 +17,13 @@ This accepts the maintainer's stated scope: repair all 46 summit findings and pa
 The original authored/source lone core is the priority when an apparently high shoulder has no independent source massif. A high local ceiling at a footprint edge is not itself an instruction to build a new summit there. Preserve independently evidenced massifs and the R135 planetary cap; prove any terrain correction on complete bounded features before a whole-sheet run. No geography, hydrology or GIS is accepted by these answers.
 
 The measured comparison and the scope question are in `ChatGPT/world_model/LP_POST_REVIEW_REPAIR_SCOPE_2026-10-28.md` and `AUTHOR_DECISION_QUEUE.md`. R148's review exception and R150's review-only plates remain historical rulings; they do not turn the 46 summit findings into accepted terrain.
+
+## 29 October clarification — the existing base-rise rule
+
+The author, verbatim:
+
+> yes that was the rule, the original cores and ridges rise with raised beds and then are carved by erosion/glaciation/etc.
+
+This resolves the queued height question and corrects the maintainer's fixed-old-core-height interpretation. Preserve the original source cores and ridges, lift them with their locally raised beds, then let erosion/glaciation and the later processes carve the raised terrain. R135's 8,424 m planetary limit remains. The local-height instruction does not freeze a pre-raise summit limit while its bed rises. Effective starts and height constraints must carry the same bed rise, with source and effective fields separately recorded. Do not substitute a finished smooth cone or erase the modeled relief to recover an old absolute summit elevation.
+
+The illustrative 4.8–5.6 km readings are not exact author-set targets. This reply settles the physical rule; same-line implementation, bounded verification, resource preflight and the committed-run decision remain to be completed.
