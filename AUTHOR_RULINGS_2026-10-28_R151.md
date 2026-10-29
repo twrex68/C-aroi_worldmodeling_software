@@ -43,3 +43,15 @@ After verified source/plan completion and the maintainer's disclosure that 153 d
 > Raise to 500; finish the bounded test (recommended)
 
 Only the path-event cap changes, from 300 to **500** for this same cycle. The 60-minute cumulative compute stop, already-consumed compute, memory/disk limits, maximum four plates and exclusion of full-duration/downstream terrain remain unchanged. This authorizes finishing the five-step test and checks; no second exhaustion confirmation is needed.
+
+## 29 October acceptance clarification — height tolerance and shoulders
+
+The author, verbatim:
+
+> The heights are within an appropriate erro margin (sub 100m on mountains over 2000m). For the shoulders, it is not a significant issue unless it creates artificial appearing structures or impedes prescribed geography or hydrogy.
+
+This accepts height discrepancies below 100 m for mountains above 2,000 m. It supersedes treating the inherited 1 m local-target tolerance as an acceptance blocker in that class. The 30 saved five-step findings all qualify: reported tops 4,044.1–7,011.9 m and local-target deficits 1.8–47.3 m. Preserve the raw report and its original gate/count; record these as author-accepted numerical deviations, not terrain recomputation or a retroactively green producer receipt. This does not retrospectively accept the old full-v61 kilometre-scale shortfalls, alter protected levels or the planetary cap, or set a tolerance for mountains outside the stated class.
+
+An emergent higher shoulder or displaced crest is not itself a defect. This qualifies the earlier core-dominance preference: preserve the source cores/ridges and their bed rise, but do not force their final ranking merely to eliminate a natural shoulder. A repair is warranted when the form is artificial or conflicts with prescribed geography or hydrology. Relative height or crest displacement alone does not establish either condition. Shape screens are investigation leads, not proof of artificiality; route/receiving-water/bank and authored-feature requirements remain binding.
+
+The bounded source correction and test remain complete. The numerical/strict-hierarchy stop is withdrawn under this clarification; natural form and prescribed geography/hydrology remain the relevant review criteria. This clarification does not itself launch another compute cycle or certify full-duration terrain.
