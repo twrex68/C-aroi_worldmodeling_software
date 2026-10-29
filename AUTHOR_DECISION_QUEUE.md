@@ -1,10 +1,20 @@
 # Author decision queue
 
+## 29 October 2026 — correct bounded-cycle file budget (AUTHOR RESOLVED — R151)
+
+The author answered **“Raise to 500; finish the bounded test (recommended)”**. The cap is now 500 path events; all other limits and the existing cumulative compute ledger remain unchanged. Execute the remaining bounded five-step test, independent checks and at most one additional plate. The request below is retained as history.
+
+The authorized source repair and independent readback have passed. C35 lifts the same 564,112 cells in starts, ceilings and lone targets; all 47 unrelated fields remain byte-identical to C34. The complete-context plan has the same 153 tiles and 11,005,281 owned cells; 50 dependency hashes change and 103 remain equal. No new erosion has run. Evidence and three source plates are in `ChatGPT/world_model/LP_BED_RISE_QUALIFICATION_RESULT_2026-10-29.md`.
+
+**Maintainer preflight error:** the 300-path-event allowance counted approximately 153 checkpoint artifacts but omitted their 153 unique durable temporary paths. The existing driver publishes each checkpoint through a new `.part` path and then its final path (`l3_mountain_lem_v62.py`, `_publish_durable_v50`). Thus the five-step checkpoints alone require **306** path events, before arrays, reports, owner/tracker records and the work already completed. The prefix has NOT launched and the current cap has not been exceeded.
+
+**Requested correction (now approved):** raise only the cycle's file allowance from **300 to 500 path events**, keeping the 3,600-second aggregate compute stop (all attempts included), four-worker/32 GiB prefix limit, 24 GiB active work/output, 64 GiB free-disk floor, at most four review plates and no full-duration/downstream terrain run. The inherited prefix measured 1,205.128 s; its proposed owner stop is at most 1,800 s and also bounded by the residual aggregate. This is Operating Law §8's “changing an author-set resource limit in either direction,” not a reopened physical-rule question. The asynchronous answer above authorizes only this resource correction.
+
 ## 29 October 2026 — bounded bed/core-rise qualification (AUTHOR RESOLVED — R151)
 
 The author answered **“Points exhausted; proceed”**. The bounded cycle below is authorized under its 60-minute aggregate compute stop and 300-path cap. See `ChatGPT/world_model/LP_BED_RISE_QUALIFICATION_RESULT_2026-10-29.md` for live progress; the question below is historical. No full-duration erosion or downstream release follows from this go.
 
-The physical rule is resolved by the author's R151 clarification below. The saved-native replay shows that all 46 flagged cores received zero inherited bed rise because they lie beyond the source's 10 km activation band. The same missing-interior-rise screen affects 223 of 252 lones, but actual raised-bed applicability still needs qualification; range-wide extrapolation is not selected. No terrain or source arrays changed.
+The physical rule is resolved by the author's R151 clarification below. The saved-native replay shows that all 46 flagged cores received zero inherited bed rise because they lie beyond the source's 10 km activation band. The subsequent actual preparation trace and source qualification confirm 223 affected lones. A fresh derivative source now exists; original arrays remain unchanged. Range-wide extrapolation is not selected. See the newer file-budget correction above before any terrain prefix.
 
 The concrete equation, retained evidence, failure accounting, stages and priced limits are in the 29 October section of `ChatGPT/world_model/LP_POST_REVIEW_REPAIR_SCOPE_2026-10-28.md`. Proposed cycle: same-line repair, source/effective-field verification, complete-context plan, one five-step prefix and bounded review, then stop before full-duration erosion. Measured basis: source import 735.428 s, prior prefix 1,205.128 s, preparation trace 117.851 s; allow 35–50 minutes compute with a **60-minute aggregate stop**, up to four workers / 32 GiB, 24 GiB new active output, 64 GiB free-disk floor and 300 path events. Code wall time is unmeasured. Preserve C34/F80/v61 and the 153 checkpoints. No new long-run budget is inferred.
 

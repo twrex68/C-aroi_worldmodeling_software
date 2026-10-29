@@ -112,3 +112,9 @@ Compute and disk consumed: saved-source successful probes about 22 s in total, p
 Files added: one scratch saved-source audit, five successful JSON receipts, retained failed trace/owner logs and owned start/result records; the existing trace and four continuity/decision records were updated. The next cycle's larger file budget is not consumed by this diagnosis.
 Product value: the original bed/core/ridge rule is restored, all 46 red cores' missing source lift is measured, and broader source symptoms are separated from a physically qualified repair before new erosion compute.
 
+### 29 October implementation — file-count erratum before the five-step launch
+
+The author-go cycle has produced an independently verified C35 source derivative and a complete-context v62 plan; see `LP_BED_RISE_QUALIFICATION_RESULT_2026-10-29.md`. Starts, ceilings and targets receive the same lift on 564,112 cells across 223 actual raised-bed lones, with unchanged physical water/banks and range fields. This is source qualification, not final summit or morphology acceptance.
+
+The written 300-path allowance was undercounted: the installed durable writer creates a unique temporary `.part` for each of the 153 checkpoint paths. The checkpoint subtotal is 306 temporary/final path events, not 153. No prefix has launched. The queue requests **500 path events** for this same bounded cycle, with every other limit unchanged and no new full-duration scope. This correction is not implicitly authorized by the prior 300-path go. Complete source verification, plan and three source plates are retained within the existing allowance; the prefix waits for the author's file-limit answer. A subsequent diagnostic comparison must use at most the remaining one plate, or reuse an existing viewing surface without claiming a new rendered artifact.
+

@@ -35,3 +35,11 @@ The author, verbatim:
 > Points exhausted; proceed
 
 This authorizes the bounded cycle in the 29 October preflight section of `ChatGPT/world_model/LP_POST_REVIEW_REPAIR_SCOPE_2026-10-28.md`: same-line source/preparation repair, verification, complete-context plan, one five-step diagnostic and bounded review. Aggregate compute stop 60 minutes, maximum 300 new path events, the stated memory/disk limits and all stated scientific stops remain binding. Full-duration erosion and downstream stages remain outside this go. The live result is `ChatGPT/world_model/LP_BED_RISE_QUALIFICATION_RESULT_2026-10-29.md`.
+
+## 29 October file-budget correction
+
+After verified source/plan completion and the maintainer's disclosure that 153 durable checkpoints require 306 temporary/final path events, the author answered verbatim:
+
+> Raise to 500; finish the bounded test (recommended)
+
+Only the path-event cap changes, from 300 to **500** for this same cycle. The 60-minute cumulative compute stop, already-consumed compute, memory/disk limits, maximum four plates and exclusion of full-duration/downstream terrain remain unchanged. This authorizes finishing the five-step test and checks; no second exhaustion confirmation is needed.

@@ -1,0 +1,1248 @@
+# REUSE CHECK: v14 extends v13 verified import with optional missing-bed lift; see parent-pinned patcher.
+"""Optional registered source-boundary carry and approved sparse physical-lake input.
+
+REUSE CHECK: v1 is retained bit-for-bit before the added approved_lake_cells reader;
+see CODE_INTEGRATION_RECORD_2026-10-19.md for source comparison and scope.
+
+The optional support pack is native registered. Heights are absolute metres;
+feature relief, depths, uplift rates and dimensionless fields are kept separate.
+This interface is not a terrain solver or authority to run the inherited chain.
+"""
+import json
+from pathlib import Path
+import hashlib
+import numpy as np
+
+
+def _identity(path):
+    h=hashlib.sha256()
+    with Path(path).open('rb') as stream:
+        while raw:=stream.read(1048576):h.update(raw)
+    return h.hexdigest()
+
+
+def load_pack(manifest,shape,origin=None):
+    path=Path(manifest);meta=json.loads(path.read_text(encoding='utf-8'))
+    h,w=meta['shape'];y,x=meta['origin_yx']
+    if (meta['schema']!='terrain-source-window-pack-v1' or h<1 or w<1 or y<0 or x<0
+            or y+h>shape[0] or x+w>shape[1] or (origin is not None and [y,x]!=list(origin))):
+        raise ValueError('Source support registration mismatch')
+    payload=(path.parent/meta['payload']['path']).resolve()
+    if payload.parent!=path.parent.resolve() or _identity(payload)!=meta['payload']['sha256']:
+        raise ValueError('Source support payload identity mismatch')
+    with np.load(payload,allow_pickle=False) as a:pack={k:a[k] for k in a.files}
+    pack['binding']=meta['binding']
+    pack['land_floor_m']=meta['land_floor_m']
+    pack['height_cap_m']=meta['height_cap_m']
+    pack['origin_yx']=(y,x)
+    return pack
+
+
+def rebase_stage_c(fields,reference,cls,support=None):
+    """Apply the new datum before D; move all absolute feature targets together.
+
+    The source layer separates feature relief even on class-12 cells. Its
+    regional datum is not permission to replace a feature with plain height.
+    """
+    if support is None:return fields,{}
+    local_shape=support['eligible_land'].shape
+    if local_shape!=reference.shape:
+        y,x=support['origin_yx'];h,w=local_shape
+        if y<0 or x<0 or y+h>reference.shape[0] or x+w>reference.shape[1]:
+            raise ValueError('Source window outside field')
+        win=(slice(y,y+h),slice(x,x+w))
+        if 'source_support_active' in fields and np.any(fields['source_support_active'][win]&
+                                                         (support['eligible_land']|support['selected_water'])):
+            raise ValueError('Overlapping source windows')
+        local={key:value[win] for key,value in fields.items() if isinstance(value,np.ndarray) and value.shape==reference.shape}
+        patch,report=_rebase_local(local,reference[win],cls[win],support)
+        out=fields.copy()
+        marker_keys=('source_reference_m','source_plain_datum_m','source_plain_active',
+                     'source_feature_shift_m','source_selected_water','source_support_active',
+                     'source_minimum_land_height_m')
+        for key,value in patch.items():
+            if key in marker_keys:
+                if key in fields:whole=fields[key].copy()
+                elif key=='source_reference_m':whole=reference.copy()
+                elif key=='source_minimum_land_height_m':whole=np.full(reference.shape,-np.inf,dtype=value.dtype)
+                else:whole=np.zeros(reference.shape,dtype=value.dtype)
+                whole[win]=value;out[key]=whole
+            elif not np.array_equal(value,fields[key][win]):
+                whole=fields[key].copy();whole[win]=value;out[key]=whole
+        report['origin_yx']=[y,x]
+        return out,report
+    return _rebase_local(fields,reference,cls,support)
+
+
+def _rebase_local(fields,reference,cls,support):
+    shape=reference.shape
+    for key in ('target_base_m','baseline_base_m','eligible_land','water_surface_m','selected_water'):
+        if support[key].shape!=shape:raise ValueError('Support shape '+key)
+    allowed=support['eligible_land'];water=support['selected_water']
+    if allowed.dtype!=bool or water.dtype!=bool or np.any(allowed&water):raise ValueError('Exclusive masks required')
+    if np.any(allowed&np.isin(cls,(0,1,2,3))) or not np.isfinite(reference).all():raise ValueError('Land mask/source')
+    target=support['target_base_m'];oldbase=support['baseline_base_m']
+    floor=float(support['land_floor_m'])
+    cap=float(support['height_cap_m'])
+    if not np.isfinite([floor,cap]).all() or cap <= floor:raise ValueError('Land floor/height cap')
+    if not np.isfinite(target[allowed]).all() or not np.isfinite(oldbase[allowed]).all() or np.any(target[allowed]<floor):raise ValueError('Land datum/floor')
+    out={k:v.copy() for k,v in fields.items()}
+    feature=np.isin(cls,(4,5,6))|(fields['upl_type']>0)|fields['lem_extra']
+    # Protection flags remain held, but authored plain datum changes also apply
+    # to protected class-12 ground. Actual feature ownership takes precedence.
+    plain=allowed&(cls==12)&~feature
+    carried=allowed&~plain
+    blend=support.get('blend_weight',np.ones(shape,np.float32))
+    minimum=support.get('minimum_land_height_m',np.full(shape,-np.inf,np.float32))
+    if blend.shape!=shape or minimum.shape!=shape or np.any((blend<0)|(blend>1)) or not np.isfinite(blend).all():raise ValueError('Blend/shore shape or range')
+    shift=np.zeros(shape,np.float64)
+    shift[carried]=blend[carried]*np.maximum(target[carried]-oldbase[carried],0)
+    shift[carried]=np.maximum(shift[carried],minimum[carried]-np.minimum(fields['z_start'][carried],reference[carried]))
+    # R135: cap the realised base and summit rise together, never squash headroom.
+    absolute=['z_start','ceiling']
+    high=np.maximum(fields['z_start'].astype(float),reference.astype(float))
+    finite=np.isfinite(fields['ceiling']);high[finite]=np.maximum(high[finite],fields['ceiling'][finite])
+    for name,domain in (('upl_mean',fields['upl_type']>0),('upl_peak',fields['upl_type']>0),('lone_target',fields['lone_target']>0)):
+        high[domain]=np.maximum(high[domain],fields[name][domain])
+    shift[carried]=np.minimum(shift[carried],np.maximum(cap-high[carried],0))
+    for name in absolute:
+        m=carried&np.isfinite(out[name]);out[name][m]=(out[name][m].astype(float)+shift[m]).astype(out[name].dtype)
+    for name,domain in (('upl_mean',fields['upl_type']>0),('upl_peak',fields['upl_type']>0),('lone_target',fields['lone_target']>0),('canyon_base',fields['canyon_h']>0)):
+        m=carried&domain;out[name][m]=(out[name][m].astype(float)+shift[m]).astype(out[name].dtype)
+    plain_datum=reference.astype(float)+blend*(target-reference.astype(float))
+    plain_datum[plain]=np.maximum(plain_datum[plain],minimum[plain])
+    out['z_start'][plain]=plain_datum[plain]
+    source_reference=reference.copy();source_reference[carried]=(reference[carried].astype(float)+shift[carried]).astype(reference.dtype)
+    source_reference[plain]=plain_datum[plain]
+    if np.any(out['z_start'][allowed]<minimum[allowed]-.002) or np.any(source_reference[allowed]<minimum[allowed]-.002):raise ValueError('Planetary cap incompatible with dry-shore minimum')
+    if not np.isfinite(support['water_surface_m'][water]).all():raise ValueError('Selected water datum')
+    out['z_start'][water]=support['water_surface_m'][water];source_reference[water]=support['water_surface_m'][water]
+    # Marker arrays travel in the field, so consumers cannot silently reload the
+    # original reference. Relative depths and process parameters are untouched.
+    out.update(source_reference_m=source_reference,source_plain_datum_m=plain_datum.astype(np.float32),
+        source_plain_active=plain,source_feature_shift_m=shift.astype(np.float32),
+        source_selected_water=water.copy(),source_support_active=allowed|water,
+        source_minimum_land_height_m=minimum.astype(np.float32))
+    summary=dict(schema='terrain-source-carry-v1',binding=support['binding'],plain_cells=int(plain.sum()),
+        feature_cells=int(carried.sum()),selected_water_cells=int(water.sum()),transition_cells=int(np.count_nonzero(allowed&(blend<1))),
+        feature_rise_range_m=[float(shift[carried].min()),float(shift[carried].max())] if carried.any() else None,
+        global_plain_mean_revalidated=False,terrain_complete=False)
+    return out,summary
+
+
+def reference_from_field(field,window,fallback):
+    if 'source_reference_m' in field:
+        return field['source_reference_m'][window].astype(fallback.dtype)
+    if 'source_support_active' not in field:
+        return fallback
+    # The dense reference is reconstructible from the small carry markers.
+    # Keeping it out of the Stage C NPZ saves ~89 MiB compressed on LP.
+    out=fallback.copy()
+    active=field['source_support_active'][window]
+    plain=field['source_plain_active'][window]
+    water=field['source_selected_water'][window]
+    carried=active & ~plain & ~water
+    shift=field['source_feature_shift_m'][window]
+    out[carried]=(out[carried].astype(float)+shift[carried]).astype(out.dtype)
+    out[plain]=field['source_plain_datum_m'][window][plain]
+    out[water]=field['z_start'][window][water]
+    return out
+
+
+def plain_base_from_field(field,window,fallback):
+    if 'source_plain_active' not in field:return fallback
+    out=fallback.copy();mask=field['source_plain_active'][window]
+    out[mask]=field['source_plain_datum_m'][window][mask]
+    return out
+
+
+def feature_shift_from_field(field,window):
+    return field['source_feature_shift_m'][window] if 'source_feature_shift_m' in field else None
+
+
+def minimum_from_field(field,window):
+    return field['source_minimum_land_height_m'][window] if 'source_minimum_land_height_m' in field else None
+
+
+def enforce_minimum(height,minimum):
+    if minimum is None:return height,{}
+    if minimum.shape!=height.shape or np.isnan(minimum).any() or np.isposinf(minimum).any():raise ValueError('Source minimum registration')
+    low=np.isfinite(minimum)&(height<minimum)
+    report=dict(cells_raised=int(low.sum()),worst_shortfall_m=float(np.max(minimum[low]-height[low])) if low.any() else 0.0)
+    if not low.any():return height,report
+    out=height.copy();out[low]=minimum[low]
+    return out,report
+
+
+def island_pre_target(peak,fraction,shift=None):
+    # A fixed fraction of an absolute peak attenuates a new datum. Apply the
+    # fraction to the original height, then carry the full datum increment.
+    if shift is None:return fraction*peak
+    return fraction*(peak-shift)+shift
+
+
+def feather_comparison_reference(field,window,old_pre,old_reference):
+    if 'source_reference_m' not in field:return old_pre
+    return old_pre.astype(float)+(field['source_reference_m'][window].astype(float)-old_reference.astype(float))
+
+
+def approved_lake_cells(approval_path, project_root, shape):
+    """Read exact approved sparse bed cells; return no terrain modification.
+
+    Feature IDs are in an independent physical namespace. Legacy partition
+    lake IDs must never be used as replacements for these IDs.
+    """
+    root = Path(project_root).resolve()
+    approval_path = Path(approval_path).resolve()
+    if not approval_path.is_relative_to(root):
+        raise ValueError("Approval path lies outside project root")
+    record = json.loads(approval_path.read_text(encoding="utf-8"))
+    rows = record.get("accepted_lakes")
+    if record.get("approved") is not True or not isinstance(rows, list) or not rows:
+        raise ValueError("Approved nonempty physical-lake list required")
+
+    def checked(ref):
+        path = (root / ref["path"]).resolve()
+        if not path.is_relative_to(root) or not path.is_file():
+            raise ValueError("Physical-lake input outside project or missing")
+        if _identity(path) != ref["sha256"]:
+            raise ValueError(f"Physical-lake input hash mismatch: {path}")
+        return path
+
+    for key in ("review", "plate"):
+        if key in record:
+            checked(record[key])
+
+    output = []
+    codes = set()
+    for row in rows:
+        control = json.loads(checked(row["control"]).read_text(encoding="utf-8"))
+        code = int(control["code"])
+        if code <= 0 or code in codes:
+            raise ValueError("Physical lake codes must be distinct positive integers")
+        codes.add(code)
+        surface = float(row["surface_m"])
+        if not np.isfinite(surface) or float(control["surface_m"]) != surface:
+            raise ValueError("Approved and control water levels differ")
+        y0, x0 = map(int, control["origin_native_yx"])
+        h, w = map(int, control["shape"])
+        if h <= 0 or w <= 0 or y0 < 0 or x0 < 0 or y0 + h > shape[0] or x0 + w > shape[1]:
+            raise ValueError("Physical lake lies outside native grid")
+        with np.load(checked(row["payload"]), allow_pickle=False) as payload:
+            yy = np.asarray(payload["cell_y"], np.int64)
+            xx = np.asarray(payload["cell_x"], np.int64)
+            depth = np.asarray(payload["depth_m"], np.float64)
+        if yy.ndim != 1 or yy.shape != xx.shape or yy.shape != depth.shape or yy.size == 0:
+            raise ValueError("Invalid sparse physical-lake payload shape")
+        if np.any(yy < 0) or np.any(yy >= h) or np.any(xx < 0) or np.any(xx >= w):
+            raise ValueError("Physical lake cell outside approved control")
+        if not np.isfinite(depth).all() or np.any(depth <= 0):
+            raise ValueError("Physical lake depth must be finite and positive")
+        flat = (yy + y0) * shape[1] + xx + x0
+        if np.unique(flat).size != flat.size:
+            raise ValueError("Duplicate physical-lake cell")
+        if not np.isclose(float(depth.max()), float(row["maximum_depth_m"]), rtol=0, atol=1e-8):
+            raise ValueError("Physical lake maximum differs from approval")
+        output.append(dict(code=code, flat_index=flat, native_width=int(shape[1]), depth_m=depth, surface_m=surface,
+                           control_sha256=row["control"]["sha256"], payload_sha256=row["payload"]["sha256"]))
+    all_flat = np.concatenate([row["flat_index"] for row in output])
+    if np.unique(all_flat).size != all_flat.size:
+        raise ValueError("Approved physical lakes overlap")
+    return output
+
+
+def align_approved_lakes(rows, height, cls, legacy_lake_id, origin_yx=(0, 0)):
+    """Check final water against approved beds; return sparse physical fields.
+
+    The legacy IDs establish water ownership only. They are not copied into
+    the independent physical feature-ID namespace.
+    """
+    if height.shape != cls.shape or height.shape != legacy_lake_id.shape:
+        raise ValueError("Physical-lake alignment grid mismatch")
+    y0, x0 = map(int, origin_yx)
+    h, w = height.shape
+    if y0 < 0 or x0 < 0 or h <= 0 or w <= 0:
+        raise ValueError("Invalid physical-lake window")
+    local_flat, codes, surfaces, beds, depths = [], [], [], [], []
+    for row in rows:
+        native_flat = row["flat_index"]
+        native_width = row.get("native_width")
+        if native_width is None:
+            raise ValueError("Native grid width missing from approved row")
+        yy, xx = np.divmod(native_flat, native_width)
+        ly, lx = yy - y0, xx - x0
+        if np.any(ly < 0) or np.any(ly >= h) or np.any(lx < 0) or np.any(lx >= w):
+            raise ValueError("Approved physical lake lies outside selected window")
+        flat = ly * w + lx
+        surface = float(row["surface_m"])
+        depth = row["depth_m"]
+        source_water = (cls[ly, lx] == 2) | (legacy_lake_id[ly, lx] > 0)
+        if not np.all(source_water):
+            raise ValueError("Approved physical lake crosses non-lake source cells")
+        if not np.allclose(height[ly, lx], surface, rtol=0, atol=1e-3):
+            raise ValueError("Final water surface differs from approved physical lake")
+        local_flat.append(flat)
+        codes.append(np.full(flat.shape, row["code"], np.int32))
+        surfaces.append(np.full(flat.shape, surface, np.float64))
+        depths.append(depth)
+        beds.append(surface - depth)
+    return dict(flat_index=np.concatenate(local_flat), feature_id=np.concatenate(codes),
+                water_surface_m=np.concatenate(surfaces), bed_elevation_m=np.concatenate(beds),
+                depth_m=np.concatenate(depths))
+
+
+def physical_lake_inventory(physical, area_km2, legacy_lake_id):
+    """Summarize independent physical IDs without claiming routed outlets."""
+    if area_km2.shape != legacy_lake_id.shape:
+        raise ValueError("Physical-lake area and legacy ID grids differ")
+    flat = physical["flat_index"]
+    ids = physical["feature_id"]
+    if (flat.ndim != 1 or np.any(flat < 0) or np.any(flat >= area_km2.size)
+            or np.unique(flat).size != flat.size):
+        raise ValueError("Invalid physical-lake cell indices")
+    a = area_km2.ravel()[flat]
+    if not np.isfinite(a).all() or np.any(a <= 0):
+        raise ValueError("Invalid physical-lake cell areas")
+    rows = []
+    for code in np.unique(ids):
+        sel = ids == code
+        surface = physical["water_surface_m"][sel]
+        bed = physical["bed_elevation_m"][sel]
+        depth = physical["depth_m"][sel]
+        weights = a[sel]
+        if (not np.isfinite(surface).all() or not np.isfinite(bed).all()
+                or not np.isfinite(depth).all() or np.any(depth <= 0)
+                or np.max(np.abs(surface - surface[0])) > 1e-8
+                or not np.allclose(surface - bed, depth, rtol=0, atol=1e-8)):
+            raise ValueError("Invalid physical-lake surface, bed or depth")
+        rows.append(dict(feature_id=int(code), cells=int(sel.sum()),
+            area_km2=float(weights.sum()), surface_m=float(surface[0]),
+            bed_min_m=float(bed.min()), bed_mean_m=float(np.average(bed, weights=weights)),
+            depth_mean_m=float(np.average(depth, weights=weights)),
+            depth_max_m=float(depth.max()), storage_km3=float(np.sum(depth * weights) * 1e-3),
+            legacy_lake_ids=[int(v) for v in np.unique(legacy_lake_id.ravel()[flat[sel]])],
+            routed_outlet_qualified=False))
+    return rows
+
+
+def migrate_water_identities(legacy, kind, feature, regional_code, ledger,
+                             regional_pool_feature_code):
+    """Carry pool IDs separately from flowing-water feature codes.
+
+    Port of the verified native Carry migration rule. ``kind`` uses 1 for
+    water and 2 for a protected water island. Reservations are input data;
+    they are never inferred from feature names or the old partition ID.
+    """
+    if not all(a.shape == legacy.shape for a in (kind, feature, regional_code)):
+        raise ValueError("Water identity registration")
+    lake = legacy.astype(np.int32, copy=True)
+    body = np.zeros(legacy.shape, np.int32)
+    wet = kind == 1
+    replaced = {r["legacy_lake_id"] for row in ledger["named_lakes"]
+                for r in row["source_legacy_ids"]}
+    if np.any(np.isin(legacy, list(replaced)) & ~wet & (kind != 2)):
+        raise ValueError("Original replaced lake has unsupported current cells")
+    lake[wet | (kind == 2)] = 0
+    body[wet] = feature[wet]
+    for row in ledger["named_lakes"]:
+        use = wet & (feature == row["feature_code"])
+        lake[use] = row["reserved_production_lake_id"]
+    regional = wet & (feature == regional_pool_feature_code) & (regional_code > 0)
+    body[regional] = regional_code[regional]
+    for row in ledger["intermediate_basin_reservations"]:
+        use = regional & (regional_code == row["basin_code"])
+        lake[use] = row["reserved_production_lake_id"]
+    return dict(lake_id=lake, water_body_code=body, active=wet | (kind == 2))
+
+
+def attach_physical_water(fields, physical, regional_code, ledger,
+                          regional_pool_feature_code):
+    """Attach source water, bed, depth and IDs without changing terrain math.
+
+    ``physical`` comes from an explicitly bound native source reader. The
+    caller must separately apply island elevation and driver protection rules.
+    Uncalled, the v2 path is byte-identical. This is pre-fit source, not a
+    hydraulic or final-terrain acceptance operation.
+    """
+    legacy = fields["lake_id"]
+    shape = legacy.shape
+    names = ("kind", "feature_id", "solid_m", "water_m", "depth_m")
+    if any(physical[name].shape != shape for name in names) or regional_code.shape != shape:
+        raise ValueError("Physical water window registration")
+    wet = physical["kind"] == 1
+    island = physical["kind"] == 2
+    if (not np.isfinite(physical["water_m"][wet]).all()
+            or not np.isfinite(physical["solid_m"][wet | island]).all()
+            or not np.isfinite(physical["depth_m"][wet]).all()
+            or np.any(physical["depth_m"][wet] < 0)):
+        raise ValueError("Invalid source water surface, bed or depth")
+    ids = migrate_water_identities(legacy, physical["kind"],
+                                   physical["feature_id"], regional_code, ledger,
+                                   regional_pool_feature_code)
+    out = fields.copy()
+    out.update(legacy_lake_id=legacy.copy(), lake_id=ids["lake_id"],
+               water_body_code=ids["water_body_code"],
+               source_water_surface_m=physical["water_m"].copy(),
+               source_water_bed_m=physical["solid_m"].copy(),
+               source_water_depth_m=physical["depth_m"].copy(),
+               source_water_feature_id=physical["feature_id"].copy(),
+               source_water_active=wet.copy(), source_water_island=island.copy())
+    return out
+
+
+class VerifiedNativeSource:
+    """Read selected fields from a hash-bound, independently checked tile set.
+
+    The caller supplies the project root and expected rollout digest. Only one
+    compressed tile's requested fields are materialized at a time. This does
+    not adopt or publish a terrain generation.
+    """
+    def __init__(self, project_root, rollout_path, rollout_sha256):
+        self.root = Path(project_root).resolve()
+        self.rollout_path = Path(rollout_path).resolve()
+        if not self.rollout_path.is_relative_to(self.root):
+            raise ValueError("Native source rollout outside project")
+        if _identity(self.rollout_path) != rollout_sha256:
+            raise ValueError("Native source rollout identity mismatch")
+        self.rollout = json.loads(self.rollout_path.read_text(encoding="utf-8"))
+        if self.rollout.get("passed") is not True or self.rollout.get("full_native_source_tiles_complete") is not True:
+            raise ValueError("Native source rollout not verified complete")
+        self.groups = self.rollout["groups"]
+        if (len(self.groups) == 0 or
+                [g["group_number"] for g in self.groups] != list(range(1, len(self.groups) + 1))):
+            raise ValueError("Native source group numbering")
+        self._group_cache = {}
+
+    def _checked(self, ref):
+        path = (self.root / ref["path"]).resolve()
+        if not path.is_relative_to(self.root) or not path.is_file():
+            raise ValueError("Native source input outside project or missing")
+        if path.stat().st_size != ref["bytes"] or _identity(path) != ref["sha256"]:
+            raise ValueError("Native source input identity mismatch")
+        return path
+
+    def read(self, group_number, tile_id, required_fields):
+        """Return selected arrays and the native bounding box, refusing drift."""
+        if not isinstance(group_number, int) or group_number < 1 or group_number > len(self.groups):
+            raise ValueError("Native source group number")
+        if not required_fields or len(set(required_fields)) != len(required_fields) or "native_bbox" in required_fields:
+            raise ValueError("Explicit unique native source field selection required")
+        if group_number not in self._group_cache:
+            row = self.groups[group_number - 1]
+            verifier = json.loads(self._checked(row["verifier_control"]).read_text(encoding="utf-8"))
+            group = json.loads(self._checked(row["producer_control"]).read_text(encoding="utf-8"))
+            if (verifier.get("passed") is not True or group.get("passed") is not True
+                    or verifier["group_number"] != group_number
+                    or group["group_number"] != group_number
+                    or verifier["inputs"]["group_control"]["sha256"] != row["producer_control"]["sha256"]):
+                raise ValueError("Native source group verification mismatch")
+            tiles = {item["tile_id"]: item for item in group["tiles"]}
+            if len(tiles) != len(group["tiles"]):
+                raise ValueError("Duplicate native source tile ID")
+            self._group_cache[group_number] = tiles
+        try:
+            row = self._group_cache[group_number][tile_id]
+        except KeyError as exc:
+            raise ValueError("Native source tile not in verified group") from exc
+        box = tuple(map(int, row["bbox"]))
+        if box[0] < 0 or box[2] < 0 or box[1] <= box[0] or box[3] <= box[2]:
+            raise ValueError("Invalid native source tile bounds")
+        shape = (box[1] - box[0], box[3] - box[2])
+        if row["cells"] != shape[0] * shape[1]:
+            raise ValueError("Native source tile area mismatch")
+        path = self._checked(row["payload"])
+        with np.load(path, allow_pickle=False) as archive:
+            if len(archive.files) != row["field_count"] + 1 or not set(required_fields).issubset(archive.files):
+                raise ValueError("Native source tile field inventory mismatch")
+            if tuple(map(int, archive["native_bbox"])) != box:
+                raise ValueError("Native source tile registration mismatch")
+            fields = {name: archive[name] for name in required_fields}
+        if any(value.shape != shape or value.dtype == object for value in fields.values()):
+            raise ValueError("Native source tile field shape or dtype mismatch")
+        return fields, box
+
+
+def bind_verified_native_tile(native, names, core_fields):
+    """Expose an exact saved source tile without changing its terrain math.
+
+    ``native`` must come from VerifiedNativeSource.read. ``names`` maps the
+    generic roles below to the saved field names; regional names stay in data.
+    ``core_fields`` names existing Stage C arrays to copy from the same tile.
+    This is a tile-level contract, not a growth run or final terrain result.
+    """
+    roles = (
+        'reference', 'class', 'lake_id', 'legacy_reference', 'legacy_class',
+        'legacy_lake_id', 'plain_datum', 'plain_active', 'feature_shift',
+        'selected_water', 'support_active', 'minimum_land', 'water_body_code',
+        'water_surface', 'water_bed', 'water_depth', 'water_feature_id',
+        'water_island', 'driver_protect', 'driver_outlets',
+    )
+    if not isinstance(names, dict) or set(names) != set(roles):
+        raise ValueError('Exact native role mapping required')
+    if len(set(names.values())) != len(names):
+        raise ValueError('Duplicate native role source')
+    if not core_fields or len(set(core_fields)) != len(core_fields):
+        raise ValueError('Explicit unique Stage C core fields required')
+    if any(k not in native for k in (*names.values(), *core_fields)):
+        raise ValueError('Verified native tile is missing a required field')
+    shape = native[names['reference']].shape
+    if len(shape) != 2 or any(native[k].shape != shape or native[k].dtype == object
+                               for k in (*names.values(), *core_fields)):
+        raise ValueError('Native source field registration')
+
+    get = lambda role: native[names[role]]
+    wet = get('selected_water')
+    island = get('water_island')
+    support = get('support_active')
+    plain = get('plain_active')
+    protect = get('driver_protect')
+    outlets = get('driver_outlets')
+    if any(a.dtype != np.bool_ for a in (wet, island, support, plain, protect, outlets)):
+        raise ValueError('Native source mask dtype')
+    # Fine water islands are separately owned solid cells, outside the datum
+    # support mask in the verified source; wet and plain cells are inside it.
+    if np.any(wet & island) or np.any((wet | plain) & ~support):
+        raise ValueError('Native source mask ownership')
+    if (not np.isfinite(get('reference')).all()
+            or not np.isfinite(get('water_surface')[wet]).all()
+            or not np.isfinite(get('water_bed')[wet | island]).all()
+            or not np.isfinite(get('water_depth')[wet]).all()):
+        raise ValueError('Nonfinite native source height or water')
+    if np.any(np.abs(get('water_surface')[wet] - get('water_bed')[wet]
+                     - get('water_depth')[wet]) > 1e-6):
+        raise ValueError('Native water surface/bed/depth disagree')
+    if (np.any(~protect[wet | island]) or np.any(outlets[island])
+            or np.any(get('class')[island] != 12)
+            or np.any(get('lake_id')[island] != 0)):
+        raise ValueError('Native water or island driver ownership')
+    if np.any(get('lake_id')[~wet & ~island] != get('legacy_lake_id')[~wet & ~island]):
+        raise ValueError('Unrelated lake identity changed')
+
+    out = {key: native[key].copy() for key in core_fields}
+    out.update(
+        source_reference_m=get('reference').copy(),
+        source_cls=get('class').copy(),
+        source_lake_id=get('lake_id').copy(),
+        source_legacy_reference_m=get('legacy_reference').copy(),
+        source_legacy_cls=get('legacy_class').copy(),
+        source_legacy_lake_id=get('legacy_lake_id').copy(),
+        source_plain_datum_m=get('plain_datum').copy(),
+        source_plain_active=plain.copy(),
+        source_feature_shift_m=get('feature_shift').copy(),
+        source_selected_water=wet.copy(),
+        source_support_active=support.copy(),
+        source_minimum_land_height_m=get('minimum_land').copy(),
+        source_water_body_code=get('water_body_code').copy(),
+        source_water_surface_m=get('water_surface').copy(),
+        source_water_bed_m=get('water_bed').copy(),
+        source_water_depth_m=get('water_depth').copy(),
+        source_water_feature_id=get('water_feature_id').copy(),
+        source_water_island=island.copy(),
+        protect=protect.copy(), outlets=outlets.copy(),
+    )
+    # z_start may be rounded to the source's float32 working precision while
+    # the physical surface is retained in float64; retain both exact arrays.
+    if 'z_start' in out and np.any(np.abs(out['z_start'][wet] - out['source_water_surface_m'][wet]) > 1e-4):
+        raise ValueError('Wet start differs from source water surface')
+    return out
+
+
+def attach_verified_land_priority(tile, native, names):
+    """Copy approved pre-fit bank/valley targets and masks exactly.
+
+    The field-name map is data supplied. This does not decide the later
+    continent fit; it prevents its approved source controls from being lost.
+    """
+    roles = ('design_fixed', 'fixed_bank', 'design_target', 'bank_active',
+             'valley_active', 'inner_bank', 'land_target', 'land_shift',
+             'legacy_outlets')
+    if not isinstance(names, dict) or set(names) != set(roles):
+        raise ValueError('Exact native land-priority role mapping required')
+    if len(set(names.values())) != len(names) or any(k not in native for k in names.values()):
+        raise ValueError('Native land-priority source missing or duplicated')
+    shape = tile['source_reference_m'].shape
+    if any(native[k].shape != shape or native[k].dtype == object for k in names.values()):
+        raise ValueError('Native land-priority field registration')
+    get = lambda role: native[names[role]]
+    fixed, bank = get('design_fixed'), get('fixed_bank')
+    active, valley, inner = get('bank_active'), get('valley_active'), get('inner_bank')
+    if any(a.dtype != np.bool_ for a in (fixed, bank, active, valley, inner,
+                                        get('legacy_outlets'))):
+        raise ValueError('Native land-priority mask dtype')
+    if (np.any(bank & ~fixed) or np.any(inner & ~bank)
+            or np.any(bank & ~tile['protect'])
+            or np.any(tile['outlets'][bank])
+            or np.any(inner & ~active)):
+        raise ValueError('Native bank ownership or driver protection')
+    if (not np.array_equal(get('design_target'), tile['z_start'])
+            or not np.isfinite(get('land_target')[active | valley]).all()
+            or not np.isfinite(get('land_shift')[active | valley]).all()):
+        raise ValueError('Native land-priority target/shift')
+    out = tile.copy()
+    out.update(
+        source_design_fixed=fixed.copy(),
+        source_fixed_bank=bank.copy(),
+        source_design_target_m=get('design_target').copy(),
+        source_bank_active=active.copy(),
+        source_valley_active=valley.copy(),
+        source_inner_bank=inner.copy(),
+        source_land_target_m=get('land_target').copy(),
+        source_land_shift_m=get('land_shift').copy(),
+        source_legacy_outlets=get('legacy_outlets').copy(),
+    )
+    return out
+
+
+import os
+import re
+import time
+
+
+def assemble_verified_native_field(reader, contract, partition, legacy_reference,
+                                   work_dir, output_npz, bed_completion=None):
+    """Build one full-sheet Stage C NPZ from hashed tiles, with bounded RAM.
+
+    Caller verifies the contract/partition/reference file hashes and chooses a
+    new output generation. The work directory is retained for recovery/audit;
+    no source tile is changed or deleted. A failed assembly leaves no final
+    NPZ. This is a data import, not a terrain growth or fitting operation.
+    """
+    t0 = time.perf_counter()
+    shape = tuple(contract['native_shape_yx'])
+    if len(shape) != 2 or min(shape) <= 0 or shape[0] * shape[1] != contract['native_cells']:
+        raise ValueError('Native source contract shape')
+    if legacy_reference.shape != shape or partition['cls'].shape != shape or partition['lake_id'].shape != shape:
+        raise ValueError('Legacy source registration')
+    completion = (prepare_stamp_bed_completion(reader, contract, partition, legacy_reference, bed_completion)
+                  if bed_completion is not None else None)
+    work_dir, output_npz = Path(work_dir), Path(output_npz)
+    if work_dir.exists() or output_npz.exists() or output_npz.parent.exists():
+        raise ValueError('New work and output generation paths required')
+    names = contract['native_roles']
+    priority = contract['land_priority_roles']
+    core = contract['core_fields']
+    requested = list(dict.fromkeys((*names.values(), *priority.values(), *core)))
+    work_dir.mkdir(parents=True)
+    coverage = np.zeros(shape, dtype=np.bool_)
+    maps = None
+    schema = None
+    count = 0
+    wet = island = bank = valley = 0
+    for group_number, group_row in enumerate(reader.groups, 1):
+        control = json.loads(reader._checked(group_row['producer_control']).read_text(encoding='utf-8'))
+        for item in control['tiles']:
+            native, box = reader.read(group_number, item['tile_id'], requested)
+            y0, y1, x0, x1 = box
+            if y1 > shape[0] or x1 > shape[1]:
+                raise ValueError('Native tile outside contracted sheet')
+            window = np.s_[y0:y1, x0:x1]
+            if coverage[window].any():
+                raise ValueError('Overlapping native source tiles')
+            if (not np.array_equal(native[names['legacy_reference']], legacy_reference[window])
+                    or not np.array_equal(native[names['legacy_class']], partition['cls'][window])
+                    or not np.array_equal(native[names['legacy_lake_id']], partition['lake_id'][window])):
+                raise ValueError('Native tile differs from contracted legacy source')
+            tile = attach_verified_land_priority(bind_verified_native_tile(native, names, core),
+                                                 native, priority)
+            tile = apply_stamp_bed_completion(tile, box, completion)
+            if maps is None:
+                schema = {key: value.dtype.str for key, value in tile.items()}
+                if any(re.fullmatch(r'[A-Za-z_][A-Za-z0-9_]*', key) is None for key in schema):
+                    raise ValueError('Unsafe native source field key')
+                # One sparse file carries every dense array at aligned offsets.
+                # This bounds RAM without creating one scratch file per field.
+                offsets = {}
+                end = 0
+                for key, value in tile.items():
+                    align = value.dtype.itemsize
+                    end = ((end + align - 1) // align) * align
+                    offsets[key] = end
+                    end += shape[0] * shape[1] * align
+                slab = work_dir / 'field.bin'
+                with slab.open('wb') as stream:
+                    stream.truncate(end)
+                maps = {key: np.memmap(slab, mode='r+', dtype=value.dtype,
+                                       shape=shape, offset=offsets[key])
+                        for key, value in tile.items()}
+            if set(tile) != set(maps) or any(tile[k].dtype.str != schema[k] for k in schema):
+                raise ValueError('Native source tile schema drift')
+            for key, value in tile.items():
+                maps[key][window] = value
+            coverage[window] = True
+            count += 1
+            wet += int(tile['source_selected_water'].sum())
+            island += int(tile['source_water_island'].sum())
+            bank += int(tile['source_bank_active'].sum())
+            valley += int(tile['source_valley_active'].sum())
+    if maps is None or count != contract['rollout']['tiles'] or not coverage.all():
+        raise ValueError('Native source coverage incomplete')
+    for value in maps.values():
+        value.flush()
+    with (work_dir / 'field.bin').open('r+b') as stream:
+        os.fsync(stream.fileno())
+    output_npz.parent.mkdir(parents=True)
+    temporary = work_dir / 'field.tmp.npz'
+    with temporary.open('wb') as stream:
+        np.savez_compressed(stream, **maps)
+        stream.flush()
+        os.fsync(stream.fileno())
+    # Read every member back and compare cryptographic hashes of its raw bytes.
+    # One member is decoded at a time; the 50 arrays are never held in RAM.
+    field_hashes = {}
+    with np.load(temporary, allow_pickle=False) as archive:
+        if set(archive.files) != set(maps):
+            raise ValueError('Written Stage C field inventory')
+        for key, original in maps.items():
+            restored = archive[key]
+            if restored.shape != shape or restored.dtype != original.dtype:
+                raise ValueError('Written Stage C field registration')
+            old_hash = hashlib.sha256(memoryview(original).cast('B')).hexdigest()
+            new_hash = hashlib.sha256(memoryview(restored).cast('B')).hexdigest()
+            if old_hash != new_hash:
+                raise ValueError('Written Stage C field differs from verified tiles')
+            field_hashes[key] = new_hash
+    os.replace(temporary, output_npz)
+    return dict(schema='verified-native-stage-c-import-v1', tiles=count, cells=int(coverage.sum()),
+                **({'bed_completion': completion['report']} if completion is not None else {}),
+                wet_cells=wet, island_cells=island, bank_cells=bank, valley_cells=valley,
+                fields=field_hashes, npz_sha256=_identity(output_npz),
+                npz_bytes=output_npz.stat().st_size,
+                staging_raw_bytes=sum(v.nbytes for v in maps.values()),
+                seconds=round(time.perf_counter() - t0, 3),
+                grown_raw_overlaid=False, whole_fits_complete=False,
+                terrain_complete=False)
+
+
+
+def prepare_verified_native_retry(project_root, work_dir, output_dir,
+                                  field_name, table_name, profile_sha256,
+                                  producer_name):
+    """Archive partial scratch/output, then let the same command restart.
+
+    This is a retained-source restart, not an incremental checkpoint. The
+    bounded host cost and retry policy must be accepted before a full import.
+    No previous attempt is deleted or overwritten.
+    """
+    root = Path(project_root).resolve()
+    work, out = Path(work_dir), Path(output_dir)
+    if (not root.is_dir() or work.is_symlink() or out.is_symlink()
+            or work.parent.resolve() != out.parent.resolve()
+            or not work.parent.resolve().is_relative_to(root)
+            or work.resolve() == out.resolve()
+            or not field_name.endswith('.npz') or '/' in field_name or '\\' in field_name
+            or not table_name.endswith('.json') or '/' in table_name or '\\' in table_name
+            or len(profile_sha256) != 64 or not producer_name.endswith('.py')
+            or '/' in producer_name or '\\' in producer_name):
+        raise ValueError('Native retry paths outside project or unsafe')
+    if work.exists() and not work.is_dir():
+        raise ValueError('Native retry work path is not a directory')
+    if out.exists() and not out.is_dir():
+        raise ValueError('Native retry output path is not a directory')
+    if out.exists() and any((out / name).exists() for name in
+                            ('COMPLETE.json', 'ACCEPTANCE.json', 'MOVED_TO_F.json')):
+        raise ValueError('Native field has a completion or acceptance record')
+    final_table = out.exists() and (out / table_name).is_file()
+    verified_final = False
+    if final_table:
+        try:
+            report = json.loads((out / table_name).read_text(encoding='utf-8'))
+            import_record = report['verified_native_import']
+            field = out / field_name
+            verified_final = (
+                report['producer'] == producer_name
+                and report['generation'] == out.name
+                and report['source_pre_fit'] is True
+                and report['terrain_complete'] is False
+                and report['inputs']['verified_native_profile_sha256'] == profile_sha256
+                and import_record['terrain_complete'] is False
+                and field.is_file() and not field.is_symlink()
+                and _identity(field) == import_record['npz_sha256'])
+        except (KeyError, TypeError, ValueError, OSError, json.JSONDecodeError):
+            verified_final = False
+        if not verified_final:
+            raise ValueError('Native final table or field cannot be verified for retry')
+    if work.exists() and any(p.name not in ('field.bin', 'field.tmp.npz')
+                             or p.is_symlink() or not p.is_file() for p in work.iterdir()):
+        raise ValueError('Native retry work has unrecognised content')
+    allowed_output = {field_name, table_name + '.tmp'}
+    if verified_final:
+        allowed_output.update((table_name, 'PROVENANCE.json', 'COMPLETE.json.tmp'))
+    if out.exists() and any(p.name not in allowed_output
+                            or p.is_symlink() or not p.is_file() for p in out.iterdir()):
+        raise ValueError('Native retry output has unrecognised content')
+
+    prefix = '_recovery_' + out.name + '_verified_native_'
+    prior = sorted(p for p in out.parent.glob(prefix + '[0-9][0-9][0-9][0-9]')
+                   if p.is_dir() and not p.is_symlink())
+    # A crash between the two renames leaves work inside an unfinished archive.
+    # Finish that pair on the next identical invocation before restarting.
+    pending = [p for p in prior if (p / 'work').is_dir()
+               and not (p / 'work').is_symlink()
+               and not (p / 'RETAINED_ATTEMPT.json').exists()]
+    if not work.exists() and pending:
+        archive = pending[-1]
+        if out.exists() and (archive / 'output').exists():
+            raise ValueError('Native retry has another partial output')
+    elif not work.exists() and not out.exists():
+        return None
+    elif work.exists() or verified_final:
+        used = {int(p.name[-4:]) for p in prior}
+        index = next((i for i in range(1, 10000) if i not in used), None)
+        if index is None:
+            raise ValueError('Native retry archive count exhausted')
+        archive = out.parent / f'{prefix}{index:04d}'
+        archive.mkdir()
+    else:
+        raise ValueError('Native retry output exists without recoverable work')
+    if not archive.resolve().is_relative_to(root):
+        raise ValueError('Native retry archive outside project')
+    if work.exists():
+        work.rename(archive / 'work')
+    if out.exists():
+        out.rename(archive / 'output')
+    manifest = archive / 'RETAINED_ATTEMPT.json'
+    temporary = next((archive / f'RETAINED_ATTEMPT.json.tmp.{i:04d}'
+                      for i in range(1, 10000)
+                      if not (archive / f'RETAINED_ATTEMPT.json.tmp.{i:04d}').exists()), None)
+    if temporary is None:
+        raise ValueError('Native retry manifest temp names exhausted')
+    with temporary.open('x', encoding='utf-8') as stream:
+        json.dump(dict(schema='verified-native-retained-attempt-v1',
+                       work=str(work), output=str(out),
+                       restart='rebuild from immutable verified source tiles',
+                       retained_work=(archive / 'work').exists(),
+                       retained_output=(archive / 'output').exists(),
+                       verified_final_table=bool(verified_final),
+                       selected_profile_sha256=profile_sha256,
+                       selected_producer=producer_name), stream, indent=2)
+        stream.flush()
+        os.fsync(stream.fileno())
+    os.replace(temporary, manifest)
+    return archive
+
+
+
+def assemble_verified_native_window_field(reader, contract, partition,
+                                          legacy_reference, base_field_path,
+                                          work_dir, output_npz, group_number,
+                                          tile_id, max_output_bytes):
+    """Make a review-only full-grid NPZ with one exact verified source tile.
+
+    The surrounding ordinary Stage C arrays come from an explicitly hash-bound
+    previous field. Source channels outside the selected tile are placeholders;
+    the associated table MUST restrict a driver to the tile's global bbox.
+    This does not assemble or approve a complete native Stage C generation.
+    """
+    import zipfile
+
+    t0 = time.perf_counter()
+    shape = tuple(contract['native_shape_yx'])
+    if (len(shape) != 2 or shape[0] * shape[1] != contract['native_cells']
+            or legacy_reference.shape != shape
+            or partition['cls'].shape != shape
+            or partition['lake_id'].shape != shape):
+        raise ValueError('Native window shape and legacy registration')
+    names = contract['native_roles']
+    priority = contract['land_priority_roles']
+    core = contract['core_fields']
+    requested = list(dict.fromkeys((*names.values(), *priority.values(), *core)))
+    native, box = reader.read(group_number, tile_id, requested)
+    y0, y1, x0, x1 = box
+    if y1 > shape[0] or x1 > shape[1]:
+        raise ValueError('Verified native window outside sheet')
+    win = np.s_[y0:y1, x0:x1]
+    part_cls = partition['cls']
+    part_lake = partition['lake_id']
+    if (not np.array_equal(native[names['legacy_reference']], legacy_reference[win])
+            or not np.array_equal(native[names['legacy_class']], part_cls[win])
+            or not np.array_equal(native[names['legacy_lake_id']], part_lake[win])):
+        raise ValueError('Verified tile differs from original partition/reference')
+    tile = attach_verified_land_priority(
+        bind_verified_native_tile(native, names, core), native, priority)
+    base_field_path = Path(base_field_path)
+    output_npz = Path(output_npz)
+    work_dir = Path(work_dir)
+    if work_dir.exists() or output_npz.exists() or output_npz.parent.exists():
+        raise ValueError('Fresh window work/output paths required')
+    if not isinstance(max_output_bytes, int) or max_output_bytes <= 0:
+        raise ValueError('Positive window output limit required')
+    with np.load(base_field_path, allow_pickle=False) as base:
+        base_keys = set(base.files)
+        if base_keys != set(core) | {'protect', 'outlets'}:
+            raise ValueError('Base Stage C field inventory differs from source core')
+        if not base_keys.issubset(tile):
+            raise ValueError('Verified tile field inventory')
+        for key in base.files:
+            if (base[key].shape != shape or
+                    not np.can_cast(base[key].dtype, tile[key].dtype, casting='safe')):
+                raise ValueError('Base Stage C field registration: ' + key)
+        work_dir.mkdir(parents=True)
+        temporary = work_dir / 'window_field.tmp.npz'
+        with zipfile.ZipFile(temporary, 'w', compression=zipfile.ZIP_DEFLATED,
+                             compresslevel=6, allowZip64=True) as archive:
+            for key in tile:
+                if key in base_keys:
+                    full = base[key]
+                elif key in ('source_cls', 'source_legacy_cls'):
+                    full = part_cls.copy()
+                elif key in ('source_lake_id', 'source_legacy_lake_id'):
+                    full = part_lake.copy()
+                elif key == 'source_legacy_outlets':
+                    full = base['outlets']
+                elif key == 'source_design_target_m':
+                    # The full-grid review field is invalid outside its one tile.
+                    # Avoid a second dense inherited height array there.
+                    full = np.zeros(shape, dtype=tile[key].dtype)
+                elif key == 'source_minimum_land_height_m':
+                    full = np.full(shape, -np.inf, dtype=tile[key].dtype)
+                else:
+                    full = np.zeros(shape, dtype=tile[key].dtype)
+                if not np.can_cast(full.dtype, tile[key].dtype, casting='safe'):
+                    raise ValueError('Unsafe window field dtype: ' + key)
+                if full.dtype != tile[key].dtype:
+                    full = full.astype(tile[key].dtype)
+                full[win] = tile[key]
+                with archive.open(key + '.npy', 'w', force_zip64=True) as member:
+                    np.save(member, full, allow_pickle=False)
+                if temporary.stat().st_size > max_output_bytes:
+                    raise ValueError('Review window field exceeds output limit')
+                del full
+        if temporary.stat().st_size > max_output_bytes:
+            raise ValueError('Review window field exceeds output limit')
+        with temporary.open('r+b') as stream:
+            stream.flush()
+            os.fsync(stream.fileno())
+    # Check every selected member after the durable write, before publication.
+    member_hashes = {}
+    with np.load(temporary, allow_pickle=False) as written:
+        if set(written.files) != set(tile):
+            raise ValueError('Written review window field inventory')
+        for key, original in tile.items():
+            actual = written[key]
+            if actual.shape != shape or actual.dtype != original.dtype:
+                raise ValueError('Written review window field registration')
+            digest = hashlib.sha256(memoryview(np.ascontiguousarray(actual[win])).cast('B')).hexdigest()
+            expected = hashlib.sha256(memoryview(np.ascontiguousarray(original)).cast('B')).hexdigest()
+            if digest != expected:
+                raise ValueError('Written review window differs from verified source: ' + key)
+            member_hashes[key] = digest
+    output_npz.parent.mkdir(parents=True)
+    os.replace(temporary, output_npz)
+    return dict(schema='verified-native-window-field-v1', group_number=group_number,
+                tile_id=tile_id, native_bbox=list(box),
+                window_yxhw=[y0, x0, y1 - y0, x1 - x0], fields=len(tile),
+                wet_cells=int(tile['source_selected_water'].sum()),
+                island_cells=int(tile['source_water_island'].sum()),
+                bank_cells=int(tile['source_bank_active'].sum()),
+                field_sha256=_identity(output_npz),
+                field_bytes=output_npz.stat().st_size,
+                selected_member_sha256=member_hashes,
+                seconds=round(time.perf_counter() - t0, 3),
+                source_pre_fit=True, terrain_complete=False,
+                valid_only_for_exact_window=True)
+
+
+
+def assemble_verified_native_windows_field(reader, contract, partition,
+                                           legacy_reference, base_field_path,
+                                           work_dir, output_npz, selections,
+                                           max_output_bytes):
+    """Build one review-only full-grid field for disjoint exact Carry tiles.
+
+    v12's single-tile function stays unchanged. This opt-in path amortizes the
+    full-grid context copy across bounded qualification cases. Each allowed
+    driver window and each tile's selected-member hashes remain explicit.
+    """
+    import zipfile
+
+    t0 = time.perf_counter()
+    shape = tuple(contract['native_shape_yx'])
+    if (len(shape) != 2 or shape[0] * shape[1] != contract['native_cells']
+            or legacy_reference.shape != shape
+            or partition['cls'].shape != shape
+            or partition['lake_id'].shape != shape):
+        raise ValueError('Native windows shape and legacy registration')
+    if not isinstance(selections, (list, tuple)) or len(selections) < 2:
+        raise ValueError('At least two selected verified windows required')
+    if not isinstance(max_output_bytes, int) or max_output_bytes <= 0:
+        raise ValueError('Positive window output limit required')
+    base_field_path = Path(base_field_path)
+    output_npz = Path(output_npz)
+    work_dir = Path(work_dir)
+    if work_dir.exists() or output_npz.exists() or output_npz.parent.exists():
+        raise ValueError('Fresh windows work/output paths required')
+
+    names = contract['native_roles']
+    priority = contract['land_priority_roles']
+    core = contract['core_fields']
+    requested = list(dict.fromkeys((*names.values(), *priority.values(), *core)))
+    part_cls = partition['cls']
+    part_lake = partition['lake_id']
+    tiles = []
+    seen = set()
+    for group_number, tile_id in selections:
+        if (group_number, tile_id) in seen:
+            raise ValueError('Duplicate verified native window')
+        seen.add((group_number, tile_id))
+        native, box = reader.read(group_number, tile_id, requested)
+        y0, y1, x0, x1 = box
+        if y0 < 0 or x0 < 0 or y1 > shape[0] or x1 > shape[1]:
+            raise ValueError('Verified native window outside sheet')
+        for prior in tiles:
+            py0, py1, px0, px1 = prior['box']
+            if y0 < py1 and py0 < y1 and x0 < px1 and px0 < x1:
+                raise ValueError('Overlapping verified native windows')
+        win = np.s_[y0:y1, x0:x1]
+        if (not np.array_equal(native[names['legacy_reference']], legacy_reference[win])
+                or not np.array_equal(native[names['legacy_class']], part_cls[win])
+                or not np.array_equal(native[names['legacy_lake_id']], part_lake[win])):
+            raise ValueError('Verified tile differs from original partition/reference')
+        tile = attach_verified_land_priority(
+            bind_verified_native_tile(native, names, core), native, priority)
+        tiles.append(dict(group_number=group_number, tile_id=tile_id,
+                          box=box, win=win, fields=tile))
+    first = tiles[0]['fields']
+    for record in tiles[1:]:
+        if set(record['fields']) != set(first):
+            raise ValueError('Verified tile field inventory differs')
+        for key in first:
+            if record['fields'][key].dtype != first[key].dtype:
+                raise ValueError('Verified tile field dtype differs: ' + key)
+
+    with np.load(base_field_path, allow_pickle=False) as base:
+        base_keys = set(base.files)
+        if base_keys != set(core) | {'protect', 'outlets'}:
+            raise ValueError('Base Stage C field inventory differs from source core')
+        if not base_keys.issubset(first):
+            raise ValueError('Verified tile field inventory')
+        for key in base.files:
+            if (base[key].shape != shape or
+                    not np.can_cast(base[key].dtype, first[key].dtype, casting='safe')):
+                raise ValueError('Base Stage C field registration: ' + key)
+        work_dir.mkdir(parents=True)
+        temporary = work_dir / 'windows_field.tmp.npz'
+        with zipfile.ZipFile(temporary, 'w', compression=zipfile.ZIP_DEFLATED,
+                             compresslevel=6, allowZip64=True) as archive:
+            for key in first:
+                if key in base_keys:
+                    full = base[key]
+                elif key in ('source_cls', 'source_legacy_cls'):
+                    full = part_cls.copy()
+                elif key in ('source_lake_id', 'source_legacy_lake_id'):
+                    full = part_lake.copy()
+                elif key == 'source_legacy_outlets':
+                    full = base['outlets']
+                elif key == 'source_design_target_m':
+                    full = np.zeros(shape, dtype=first[key].dtype)
+                elif key == 'source_minimum_land_height_m':
+                    full = np.full(shape, -np.inf, dtype=first[key].dtype)
+                else:
+                    full = np.zeros(shape, dtype=first[key].dtype)
+                if not np.can_cast(full.dtype, first[key].dtype, casting='safe'):
+                    raise ValueError('Unsafe windows field dtype: ' + key)
+                if full.dtype != first[key].dtype:
+                    full = full.astype(first[key].dtype)
+                for record in tiles:
+                    full[record['win']] = record['fields'][key]
+                with archive.open(key + '.npy', 'w', force_zip64=True) as member:
+                    np.save(member, full, allow_pickle=False)
+                if temporary.stat().st_size > max_output_bytes:
+                    raise ValueError('Review windows field exceeds output limit')
+                del full
+        if temporary.stat().st_size > max_output_bytes:
+            raise ValueError('Review windows field exceeds output limit')
+        with temporary.open('r+b') as stream:
+            stream.flush()
+            os.fsync(stream.fileno())
+
+    for record in tiles:
+        record['member_hashes'] = {}
+    with np.load(temporary, allow_pickle=False) as written:
+        if set(written.files) != set(first):
+            raise ValueError('Written review windows field inventory')
+        for key in first:
+            actual = written[key]
+            if actual.shape != shape or actual.dtype != first[key].dtype:
+                raise ValueError('Written review windows field registration')
+            for record in tiles:
+                original = record['fields'][key]
+                digest = hashlib.sha256(memoryview(np.ascontiguousarray(actual[record['win']])).cast('B')).hexdigest()
+                expected = hashlib.sha256(memoryview(np.ascontiguousarray(original)).cast('B')).hexdigest()
+                if digest != expected:
+                    raise ValueError('Written review window differs from verified source: ' + key)
+                record['member_hashes'][key] = digest
+    output_npz.parent.mkdir(parents=True)
+    os.replace(temporary, output_npz)
+    field_hash = _identity(output_npz)
+    field_bytes = output_npz.stat().st_size
+    windows = []
+    for record in tiles:
+        y0, y1, x0, x1 = record['box']
+        tile = record['fields']
+        windows.append(dict(schema='verified-native-window-field-v1',
+                            group_number=record['group_number'],
+                            tile_id=record['tile_id'], native_bbox=list(record['box']),
+                            window_yxhw=[y0, x0, y1 - y0, x1 - x0],
+                            fields=len(tile),
+                            wet_cells=int(tile['source_selected_water'].sum()),
+                            island_cells=int(tile['source_water_island'].sum()),
+                            bank_cells=int(tile['source_bank_active'].sum()),
+                            field_sha256=field_hash, field_bytes=field_bytes,
+                            selected_member_sha256=record['member_hashes'],
+                            source_pre_fit=True, terrain_complete=False,
+                            valid_only_for_exact_window=True))
+    return dict(schema='verified-native-windows-field-v1',
+                windows=windows, field_sha256=field_hash,
+                field_bytes=field_bytes,
+                seconds=round(time.perf_counter() - t0, 3),
+                source_pre_fit=True, terrain_complete=False,
+                valid_only_for_registered_windows=True)
+
+
+
+def prepare_stamp_bed_completion(reader, contract, partition, legacy_reference, config):
+    """Replay S(x) and complete its omitted interior, in metres before growth.
+
+    Eligibility comes from the real driver's raised-bed preparation trace.
+    The original 10-km band is unchanged. Outside it recorded A(x) must be
+    zero; delta=S-A. Equal increments move starts and local constraints.
+    The donor search and Gaussian support must be provably complete. No
+    range-wide inference, cap interpretation, or bank/water edit is allowed.
+    """
+    from scipy import ndimage as nd
+    root = Path(config['project_root'])
+    def checked(ref):
+        p = (root / ref['path']).resolve()
+        if not p.is_relative_to(root) or _identity(p) != ref['sha256']:
+            raise ValueError('Bed-completion input identity: ' + str(p))
+        return p
+    trace = json.loads(checked(config['trace']).read_text(encoding='utf-8'))
+    plan = json.loads(checked(config['native_plan']).read_text(encoding='utf-8'))
+    geometry = json.loads(checked(config['source_geometry']).read_text(encoding='utf-8'))
+    if (trace['status'] != 'READ_ONLY_PREPARATION_TRACE_NO_GROWTH_NO_ADOPTION'
+            or trace['driver_sha256'] != config['trace_driver']['sha256']):
+        raise ValueError('Unqualified preparation trace')
+    checked(config['trace_driver']); checked(config['source_field'])
+    if config['rollout'] != contract['rollout']:
+        raise ValueError('Bed-completion rollout differs from native source')
+    dy, dx = float(geometry['dy_km']), float(geometry['dx_km'])
+    sigma = 5. / ((dy + dx) / 2.)
+    support = int(4 * sigma + .5)
+    shape = tuple(contract['native_shape_yx'])
+    labels, count = nd.label(partition['cls'] == 5, np.ones((3, 3), bool))
+    objects = nd.find_objects(labels)
+    groups = {t: g['group_number'] for g in plan['groups'] for t in g['tile_ids']}
+    keys = list(dict.fromkeys(('legacy_cls', 'legacy_reference_m', 'legacy_lake_id',
+        'z_start', 'ceiling', 'lone_target', 'upl_type', 'u_shape',
+        'carrand_feature_shift_m', 'saral_native_land_shift_m',
+        'stamp_base_applied_rise_m', 'stamp_base_nominal_rise_m', 'lone_stamp_label',
+        'driver_protect', 'saral_design_fixed', 'saral_fixed_bank',
+        'saral_native_bank_active', 'carrand_selected_water', 'carrand_reference_m', 'cls')))
+    indices, increments, rows, sources = [], [], [], {}
+    ids = [int(r['lone']) for r in trace['rows']]
+    if len(ids) != len(set(ids)) or not ids:
+        raise ValueError('Duplicate or empty bed eligibility')
+    for row in trace['rows']:
+        ident = int(row['lone']); sl = objects[ident - 1]
+        mask0 = labels[sl] == ident
+        full_count = int(mask0.sum())
+        cy, cx = map(int, row['source_yx'])
+        if labels[cy,cx] != ident:
+            raise ValueError('Preparation source core registration changed')
+        for pad in (100, 200):
+            box = (max(0, sl[0].start-pad), min(shape[0], sl[0].stop+pad),
+                   max(0, sl[1].start-pad), min(shape[1], sl[1].stop+pad))
+            h, w = box[1]-box[0], box[3]-box[2]
+            if h*w > 1500000:
+                raise ValueError('Bed-completion context exceeds qualification budget')
+            q = {}; covered = np.zeros((h,w), bool)
+            for item in plan['tiles']:
+                a,b,c,d = item['bbox']
+                y0,y1,x0,x1 = max(a,box[0]),min(b,box[1]),max(c,box[2]),min(d,box[3])
+                if y0>=y1 or x0>=x1: continue
+                native,bounds = reader.read(groups[item['id']], item['id'], keys)
+                if list(bounds) != item['bbox']: raise ValueError('Native plan registration')
+                src = np.s_[y0-a:y1-a,x0-c:x1-c]
+                dst = np.s_[y0-box[0]:y1-box[0],x0-box[2]:x1-box[2]]
+                if covered[dst].any(): raise ValueError('Overlapping context ownership')
+                covered[dst] = True
+                for k,v in native.items():
+                    if k not in q: q[k] = np.empty((h,w), v.dtype)
+                    q[k][dst] = v[src]
+                ref = reader._group_cache[groups[item['id']]][item['id']]['payload']
+                sources[ref['path']] = ref
+            if not covered.all(): raise ValueError('Incomplete verified context')
+            iy,ix = cy-box[0],cx-box[2]
+            mask = q['lone_stamp_label'] == q['lone_stamp_label'][iy,ix]
+            if (mask.sum()!=full_count or mask[[0,-1],:].any() or mask[:,[0,-1]].any()
+                    or not np.array_equal(mask, labels[box[0]:box[1],box[2]:box[3]]==ident)):
+                raise ValueError('Incomplete or changed source stamp')
+            cls = q['legacy_cls']; stamp = np.isin(cls,(4,5))
+            donors = (q['upl_type']!=0)&~stamp&~np.isin(cls,(0,1,2))&(q['legacy_lake_id']==0)
+            if not donors.any(): raise ValueError('Missing donor support')
+            dist,(ny,nx) = nd.distance_transform_edt(~donors,sampling=(dy,dx),return_indices=True)
+            yy,xx = np.indices((h,w))
+            omitted = np.minimum.reduce(((yy+1)*dy,(h-yy)*dy,(xx+1)*dx,(w-xx)*dx))
+            needed = nd.maximum_filter(mask,size=2*support+1,mode='constant')
+            clearance = float((omitted-dist)[needed].min())
+            if clearance>0: break
+        if clearance<=0: raise ValueError('Incomplete donor/Gaussian support')
+        active = mask&~q['driver_protect']&(q['u_shape']>0)&(q['cls']==5)
+        if active.sum()!=row['px']: raise ValueError('Preparation active footprint changed')
+        peak = np.unravel_index(np.argmax(np.where(active,q['carrand_reference_m'],-np.inf)),mask.shape)
+        if peak != (iy,ix): raise ValueError('Native source core differs from preparation trace')
+        original = q['ceiling']-q['carrand_feature_shift_m']-q['saral_native_land_shift_m']
+        rise = np.where(donors,np.maximum(original-q['legacy_reference_m'],0),0)
+        smooth = nd.gaussian_filter(rise[ny,nx],sigma)
+        replay = np.where(stamp&(dist<=10),smooth,0)
+        error = float(np.abs(replay-q['stamp_base_nominal_rise_m'])[mask].max())
+        if error>=.001: raise ValueError('Inherited source rise replay mismatch')
+        if not (mask&(q['stamp_base_applied_rise_m']>0)).any():
+            raise ValueError('Driver bed eligibility lacks inherited source lift')
+        writable = active&~q['saral_design_fixed']
+        far = writable&(dist>10)
+        if np.any(np.abs(q['stamp_base_applied_rise_m'][far])>.001):
+            raise ValueError('Interior lift already applied')
+        delta = np.where(far, np.maximum(smooth-q['stamp_base_applied_rise_m'],0), 0)
+        changed = delta>0
+        held = (q['saral_fixed_bank']|q['saral_native_bank_active']|
+                q['carrand_selected_water']|np.isin(q['cls'],(0,1,2))|(q['u_shape']<=0))
+        if np.any(changed&held): raise ValueError('Bed completion touches water/bank/held domain')
+        if np.any((q['ceiling']+delta)[changed]>8424.):
+            raise ValueError('Planetary cap requires interpretation')
+        if not np.isfinite(delta).all(): raise ValueError('Nonfinite bed completion')
+        gy,gx = np.nonzero(changed)
+        indices.append((gy+box[0])*shape[1]+gx+box[2]); increments.append(delta[changed])
+        rows.append(dict(lone=ident,source_yx=[cy,cx],footprint_cells=int(mask.sum()),
+            active_footprint_cells=int(active.sum()),changed_cells=int(changed.sum()),donor_clearance_km=clearance,
+            replay_error_m=error,core_added_rise_m=float(delta[iy,ix]),
+            core_target_before_m=float(q['lone_target'][iy,ix]),
+            core_target_after_m=float(q['lone_target'][iy,ix]+delta[iy,ix])))
+    index = np.concatenate(indices); delta = np.concatenate(increments)
+    order = np.argsort(index); index,delta=index[order],delta[order]
+    if len(index)>1 and np.any(np.diff(index)<=0): raise ValueError('Duplicate changed cells')
+    return dict(index=index,delta=delta,shape=shape,report=dict(
+        schema='stamp-bed-completion-v1',config=config,rows=rows,
+        changed_cells=len(index),source_tiles=list(sources.values()),
+        source_metric_km=[dy,dx],raw_native_source_retained=True,
+        effective_fields=('z_start','ceiling','lone_target'),
+        terrain_complete=False,range_fields_changed=False))
+
+
+def apply_stamp_bed_completion(tile, box, completion):
+    """Apply sparse, qualified increments inside the existing tile import."""
+    if completion is None: return tile
+    y0,y1,x0,x1 = box; width = completion['shape'][1]
+    index = completion['index']; lo,hi=np.searchsorted(index,[y0*width,y1*width])
+    selected=index[lo:hi]; xs=selected%width; keep=(xs>=x0)&(xs<x1)
+    ys=selected[keep]//width-y0; xs=xs[keep]-x0
+    delta=np.zeros((y1-y0,x1-x0),np.float64)
+    delta[ys,xs]=completion['delta'][lo:hi][keep]
+    out=tile.copy()
+    for key in ('z_start','ceiling','lone_target'):
+        out[key]=tile[key].copy()
+        out[key][ys,xs] += delta[ys,xs]
+        if not np.allclose(out[key][ys,xs]-tile[key][ys,xs],delta[ys,xs],rtol=0,atol=1e-9):
+            raise ValueError('Unequal start/constraint lift after dtype conversion')
+    out['source_stamp_bed_completion_m']=delta
+    return out
