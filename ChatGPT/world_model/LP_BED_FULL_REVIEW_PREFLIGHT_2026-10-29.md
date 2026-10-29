@@ -1,6 +1,6 @@
 # LP raised-bed full-duration review candidate — 29 October 2026
 
-**Prepared and qualified; waiting for the full-run resource go.** This is one Stage D review candidate on the verified C35 source, followed by independent readback and at most four comparison plates. It is not final terrain, downstream/glacial/plains work, another sheet or GIS acceptance. The author's latest “Proceed” has been used to finish saved-data morphology/hydrology review and prepare the existing runner. The earlier 60-minute/500-path qualification explicitly excluded full growth; this preflight requests the next concrete cycle once.
+**APPROVED: the author answered “Approved” on 29 October (R151).** Execute this one Stage D review candidate on the verified C35 source, followed by independent readback and at most four comparison plates. No renewed approval is required inside the stated scope and gates. It is not final terrain, downstream/glacial/plains work, another sheet or GIS acceptance. The earlier 60-minute/500-path qualification remains a separately charged, preserved cycle. The decision request below is retained as history; live execution is recorded in `LP_BED_FULL_REVIEW_RESULT_2026-10-29.md`.
 
 ## Findings that support proceeding
 

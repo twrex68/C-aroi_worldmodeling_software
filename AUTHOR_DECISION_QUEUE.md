@@ -1,6 +1,8 @@
 # Author decision queue
 
-## 29 October 2026 — next full raised-bed review cycle (PREPARED; GO PENDING)
+## 29 October 2026 — next full raised-bed review cycle (APPROVED — R151)
+
+The author answered **“Approved”** to the concrete full-run preflight. Execute the specified Stage D candidate, checks and four plates under its 18 h total/1,000-path limits; no repeated permission question is open. `ChatGPT/world_model/LP_BED_FULL_REVIEW_RESULT_2026-10-29.md` records execution. The preparation entry below is historical.
 
 The author's **“Proceed”** after the tolerance clarification has been executed as saved morphology/hydrology review and same-line runner preparation. Results: sampled depressions mostly improve; no changes on prescribed water/fixed-bank/valley/outlet masks; no justification for a ranking-only shoulder repair. Opt-in runner v35/contract v7 pass unchanged-default dry plans, exact prefix-science comparison, pinned derivative source verification and negative checks. No full growth has launched.
 
