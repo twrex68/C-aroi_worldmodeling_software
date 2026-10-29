@@ -71,3 +71,11 @@ After the concrete preflight and the request for one LP Stage D review run (11â€
 > Approved
 
 This authorizes the complete cycle in `ChatGPT/world_model/LP_BED_FULL_REVIEW_PREFLIGHT_2026-10-29.md`: runner v35, verified C35 source, driver v62 with counter-ramp and without the rejected core-target option; 64,800 s total compute including attempts/checks, 63,000 s aggregate producer-owner ceiling, four workers/32 GiB, 24 GiB new active work/output, 64 GiB free floor, 1,000 new path events and up to four plates. The specified stopped-owner/frozen-input recovery path and independent readback are included. No further confirmation is needed within this scope unless a stated stop condition occurs. This authorizes execution and review, not final terrain/downstream/GIS acceptance. Prior bounded-cycle spend remains preserved separately.
+
+## 29 October completion follow-up authorization
+
+In answer to the separate recurring-follow-up consent question, the author chose verbatim:
+
+> Enable the completion follow-up
+
+This authorizes hourly in-chat checks of the existing run and continuation into the already approved readback/plates. Stay quiet while healthy and unchanged; notify on completion, failure or an actionable issue. Disable the follow-up after delivery or a stop requiring author input. The app created active heartbeat `finish-approved-lp-raised-bed-review`; this does not expand terrain scope or resource limits.

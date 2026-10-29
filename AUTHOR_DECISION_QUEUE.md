@@ -4,7 +4,7 @@
 
 The author answered **“Approved”** to the concrete full-run preflight. Execute the specified Stage D candidate, checks and four plates under its 18 h total/1,000-path limits; no repeated permission question is open. `ChatGPT/world_model/LP_BED_FULL_REVIEW_RESULT_2026-10-29.md` records execution. The preparation entry below is historical.
 
-The run launched **13:55 MDT**, verified owner/command and four active workers. The sole pending question is consent to an hourly in-chat completion follow-up: automatic approval review rejected the recurring automation as outside the bounded-run approval. No automation was created; the terrain run continues. No additional terrain approval is being requested.
+The run launched **13:55 MDT**, verified owner/command and four active workers. The author subsequently chose **“Enable the completion follow-up”**; hourly in-chat heartbeat `finish-approved-lp-raised-bed-review` is now active. It stays quiet on healthy unchanged state and continues the approved readback/plates when ready, then disables itself after delivery or a stop requiring author input. The initial automatic-approval rejection is resolved by explicit consent. No question remains open on this launch/follow-up scope.
 
 The author's **“Proceed”** after the tolerance clarification has been executed as saved morphology/hydrology review and same-line runner preparation. Results: sampled depressions mostly improve; no changes on prescribed water/fixed-bank/valley/outlet masks; no justification for a ranking-only shoulder repair. Opt-in runner v35/contract v7 pass unchanged-default dry plans, exact prefix-science comparison, pinned derivative source verification and negative checks. No full growth has launched.
 

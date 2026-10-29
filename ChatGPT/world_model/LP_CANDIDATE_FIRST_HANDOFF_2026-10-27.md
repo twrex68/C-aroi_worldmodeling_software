@@ -2,6 +2,8 @@
 
 ## Latest state — 29 October, bounded bed-rise cycle complete
 
+**Completion follow-up authorized and active:** the author chose “Enable the completion follow-up.” App heartbeat `finish-approved-lp-raised-bed-review` now checks this existing run hourly and continues into the approved checks/plates when ready; quiet on healthy unchanged state, disable after delivery or a decision-requiring stop. This supersedes the pending automation-consent notes below; it does not change the scientific or resource scope.
+
 **Full-cycle go received:** the author answered **“Approved”** to `LP_BED_FULL_REVIEW_PREFLIGHT_2026-10-29.md`. Execute the qualified runner v35/C35/v62 full Stage D review cycle and its checks/four plates, with the approved 18 h aggregate and other resource limits. Live record: `LP_BED_FULL_REVIEW_RESULT_2026-10-29.md`. Earlier pending-go statements below are historical. No additional permission is needed inside this scope unless a stated stop condition occurs.
 
 **Launch verified:** hidden/detached parent PID 13620 started 13:55:29 MDT; owner `_0001` began 13:55:32 with the frozen 63,000 s/32 GiB/four-CPU contract. At 13:59, the expected 153-tile growth and four active workers were present, no error/result. Read the live result for exact paths and completion checker. Do not relaunch. The hourly completion follow-up was rejected by automatic approval review as an unapproved recurring side effect; separate consent is pending and no automation exists. This automation question does not suspend or invalidate the approved running compute/checks/plates.
