@@ -90,6 +90,30 @@ The priced choice is in `AUTHOR_DECISION_QUEUE.md`: recommended review-only plat
 **§7 files added:** one same-line full readback script and its receipt; no terrain producer, source or runner change in this continuation.
 **§7 product value:** a complete, independently readable whole-LP Stage D surface exists, with two exact red-gate findings held for the author's next decision.
 
+## 28 October — R150 review-only plates delivered for author judgment
+
+The author answered the priced G2 choice verbatim **“Review-only plates with both red gates marked (recommended): no terrain recompute; preserves the completed 13 h 21 m artifact for visual judgment.”** It is recorded in the shared queue and R150 (commit `5f5ec0a37`). No terrain array, source, equation, owner result or checkpoint was changed. REUSE CHECK: `plates_review_v2.py` supplies the fixed 315°/45° lighting, tint, physical-proportion and ETOPO logic; `plates_sheet_build_v3.py` supplies the F80 overview format. Neither lays a saved Stage D array beside F80, Earth, a locator, gate annotations and one question. The 99-line `_scratch/lp_candidate_review_plates_20261028.py` composes those existing rendering functions and reads only the saved arrays and controls. It is not a new renderer framework.
+
+The final set is `Review/overlays and ai output/LP_candidatefirst_review_20261028_r4/`, with **ten** plates and `MANIFEST.json` SHA-256 `1816af229bebf17a00d43757654787ff1da91cd5b1b4b70a9bebce4db20f711a`. Every plate file matches its manifest hash. Coverage was checked before display: the full 7,572×8,192 LP sheet is shown beside F80; the Carrand crop bounds contain all four approved lake payload extents; the R04/P5, north fjord, Riftlands, isolated plain, lone 18 and pass 16 windows are included; catalogue plates 09–10 account for all **46 of 46** summit findings by ID, native location, target and realized height. Physical cell geometry, lat–lon, a 100 km scale, fixed-tint legend, F80 comparison, Earth reference where applicable, one question and **“Review candidate; not accepted geography, hydrology or GIS.”** appear on the final pages. ETOPO crops use the existing resampler; the US and Kansas posters are explicitly marked as own-scale style references.
+
+Visual QA caught and corrected marker placement against padded physical panels; final lone 18 and pass 16 marks align with the rendered terrain. The first partial render stopped on a Windows path longer than 260 characters; it and the later superseded r2/r3 layouts remain unmodified in their original folders. `RETAINED_RENDER_CATALOGUE.json` in r4 lists their files, hashes and reasons (SHA-256 `80ba52c53d947434bd25e1b3261491fa4accf6202755e058bf3514f584bb0198`). No draft or evidence file was deleted.
+
+### Single findings list for the author's review
+
+1. **R150 red — lone 18:** `cluster_tie_off_own_target`, native y536,x4555; target 5,053.7 m, realized top 2,969.6 m. Plate 07 and summit catalogue A mark it red. This is outside R148's height-only exception.
+2. **R150 red — pass complex 16:** only 12 of 13 shaped passes are proven; complex 16 at y2465–2610,x1998–2138 has a 383.7 m route counter-climb. Plate 08 marks it red. The five-step probe had proved 13 of 13.
+3. **R148 yellow — 45 lone summits:** `height_off_local_target_v56`, each identified with target and realized height in plates 09–10. R148 permits review of these findings, not acceptance.
+4. **Known R04 west front and H7 ring lows:** carried from the preflight into plates 02 and 01/04. Their physical interpretation remains open; the plates invite judgment rather than silently closing the findings.
+5. **Known small closed basins and Carrand controls:** basin routing and water budget remain downstream; the four approved lake footprints are covered on plate 03, with no new lake or hydraulic acceptance.
+6. **Visual texture differences:** the candidate's broad smooth areas beside F80 are conspicuous on the overview, Carrand, Riftlands and isolated-plain plates. This is a visual observation for the author to classify, not a new numerical gate or a mid-run correction.
+
+The author receives the full Stage D surface, the independent readback receipt, ten hash-bound plates, the measured 13 h 21 m owner wall and report's 153-row tile ledger. The sole next question is the author's judgment: **advance this LP surface to downstream stages, or name what to change first?** No downstream stage has been launched.
+
+**§7 wall-clock spent:** this plate continuation began after the 10:43 MDT full-run completion; exact agent start was not captured.
+**§7 compute and disk consumed:** no new terrain compute; ten final PNGs total under 6 MB plus three retained draft render sets, the compositor and manifests.
+**§7 files added:** one 99-line scratch compositor; ten final plates, final manifest and retained-render catalogue; superseded drafts retained in place.
+**§7 product value:** the author can now judge one complete, independently read-back LP surface against F80 and Earth references with all red/yellow findings visible.
+
 **§7 wall-clock spent:** 28 October continuation began before 08:30 MDT; exact start not captured; stop audit recorded through 08:30 MDT.
 **§7 compute and disk consumed:** prior full attempt ran 41,614.559 s and retained 153 work files totaling 223,049,478 B; this continuation used read-only hash, checkpoint and event checks, with no new terrain compute.
 **§7 files added:** none in this continuation; the existing result and handoff were updated, while all failed-run files remain retained.

@@ -55,3 +55,14 @@ The active-job text above is superseded. Owner `_0002` exited 0 at 10:43 MDT aft
 **§7 compute and disk consumed:** resumed owner 6,446.950229 s and 969,948,977 B output; full readback only after it.
 **§7 files added:** same-line full readback script and receipt.
 **§7 product value:** whole-LP surface survives with independent readback and exact new red-gate locations for author judgment.
+
+## R150 review package ready — 28 October
+
+The author chose review-only plates with both red gates marked; R150 and the shared queue record the reply verbatim (commit `5f5ec0a37`). This supersedes the G2 hold on *showing* the saved artifact, not the red findings or downstream acceptance gates. The final, visually inspected plate set is `Review/overlays and ai output/LP_candidatefirst_review_20261028_r4/` (`MANIFEST.json` SHA-256 `1816af229bebf17a00d43757654787ff1da91cd5b1b4b70a9bebce4db20f711a`). Ten plates cover whole LP/F80, R04/P5, all four approved Carrand lakes, north fjords, Riftlands, a plain, lone 18, pass 16 and all 46 summit IDs across two catalog pages. Every final image hash matches the manifest. The three superseded render folders remain intact and are inventoried by `RETAINED_RENDER_CATALOGUE.json` in r4.
+
+The single result record contains the findings list, exact red/yellow gates, readback and plate coverage. The author's next question is **“Advance this LP surface to the downstream stages, or name what to change first?”** Do not launch seam, glacial, plains, integrity, QA, fjord carve, hydrology, bathymetry, GIS or other sheets before that review. No geography, hydrology or GIS has been accepted.
+
+**§7 wall-clock spent:** plate continuation after 10:43 MDT; exact start not captured.
+**§7 compute and disk consumed:** no terrain recompute; final plates under 6 MB plus preserved draft renders.
+**§7 files added:** one scratch compositor, ten final plates, manifest and retained-render catalogue.
+**§7 product value:** a complete LP review package is ready for the author's eye with red findings plainly marked.
