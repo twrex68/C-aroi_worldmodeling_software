@@ -85,3 +85,10 @@ Wall-clock: continuing 28 October; exact start not captured.
 Compute/disk: eight short saved-array audits and two plates; no terrain recompute.
 Files added: two scratch scripts, eight audit JSONs, two plates and manifest (13 beyond the prior scope/ruling).
 Product value: core-dominant interpretation is resolved, and the plateau-path diagnostic error is exposed before a repair is adopted.
+
+### R151 actual-fit result and held v62 draft
+Read scope record's bounded post-fit evidence before continuing. v61 baseline is reproduced bit-for-bit from153checkpoints with no growth. V62's local model-core target resolves46height previews; pass16's monotone route seeds resolve its proof with38changed cells. Disabled v62 reproduces v61 exactly. The three bounded preview plates are in LP_R151_postfit_previews_20261028. Lone70 is NOT qualified: the source high point remains a valley in the first proposal. A global source-rescale was rejected for97.37% detail compression. An existing-cone/source-apex alternative passes inherited shape screens but changes4075cells (1725outside its footprint); visual/source review and integration remain. No full v62 run or downstream stage launched. Preserve all drafts and logs. Null-proof trace r5 includes binary preview payload and is retained locally; small r3/r4 logs and the source are committed.
+Wall-clock: work continues through22:10MDT; exact earlier start unmeasured.
+Compute/disk: three successful~4.3minute read-only traces, two interrupted/unretrieved attempts, second-scale crop probes; no erosion recompute.
+Files added: same-line v62 draft/patcher, two scratch analyses, retained logs and three bounded preview plates.
+Product value: pass16 has a measured38cell repair; summit arithmetic is isolated, and the lone70visual failure is caught before adoption.
