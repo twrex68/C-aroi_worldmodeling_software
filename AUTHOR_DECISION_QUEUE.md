@@ -1,5 +1,15 @@
 # Author decision queue
 
+## 28 October 2026 — original-core height after base rise (PENDING; dominance already resolved)
+
+R151's **“Keep original cores dominant (recommended)”** remains binding. This new question concerns their height, not a second choice of summit location. The later source-apex cone trial is visually REJECTED: it restores lone 70 to 2,925.3 m and passes inherited numerical shape screens, but produces a smooth mound and filled collar with unacceptable detail loss. The scope record binds the rejected image and receipt.
+
+R135 allows summits to rise with their bases, whereas the 25 October local-height answer preserves each summit's local base/limit. The inherited base-rise code applies its lift only within a 10 km band of non-stamp upland; a broad stamp can consequently have raised flanks and an unraised interior target. This is a source-backed candidate cause, not yet a qualified replacement formula. Lone 70's existing base-plus-record-relief reading is about 4,824.6 m; its component maximum target is 5,574.4 m. Neither is an adopted target.
+
+**Pending question:** allow the original cores' heights to rise with their raised bases under R135, within 8,424 m (recommended), or keep their current local heights? The recommendation requires qualifying a spatially local base-rise correction and reporting snowline/habitability implications. It does not authorize replacing every local target with its component maximum. Keeping current heights requires a different, still-unqualified morphology solution; the rejected cone is not an acceptable fallback.
+
+Changing prepared growth inputs would reopen affected tiles, including the large north group: conservatively about 11–13 additional hours plus qualification/readback, while preserving the completed 13 h 21 m v61 artifact. This answer would settle the height interpretation only. A written G4 preflight and OL-2.3 points-exhausted decision remain required before that run; no additional compute budget or reset of the original aggregate limit is inferred. The question was presented interactively; no answer is recorded at this stop.
+
 ## 28 October 2026 — LP summit repair and general-detail scope (AUTHOR RESOLVED — R151)
 
 The author directed, verbatim: “lets fix these before final terrain. also is the stage d v61 supposed to be an improvement on f80? or whats the relation? v61 shows better fjord coverage, but far less detail on the general terrain”. “These” refers to lone 18 and the 45 height-only summit findings. The read-only diagnosis and F80 relation are in `ChatGPT/world_model/LP_POST_REVIEW_REPAIR_SCOPE_2026-10-28.md`. The separate pass 16 red gate remains open.

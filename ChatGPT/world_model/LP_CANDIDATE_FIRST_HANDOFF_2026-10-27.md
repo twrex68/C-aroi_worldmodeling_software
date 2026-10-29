@@ -92,3 +92,16 @@ Wall-clock: work continues through22:10MDT; exact earlier start unmeasured.
 Compute/disk: three successful~4.3minute read-only traces, two interrupted/unretrieved attempts, second-scale crop probes; no erosion recompute.
 Files added: same-line v62 draft/patcher, two scratch analyses, retained logs and three bounded preview plates.
 Product value: pass16 has a measured38cell repair; summit arithmetic is isolated, and the lone70visual failure is caught before adoption.
+
+### Current stop — original cores retained; height interpretation pending
+
+The source-apex cone is now **visually REJECTED**, despite passing the inherited numerical shape screens: it makes a smooth mound and filled collar with too little detail. The scope record binds its image, receipt and preserved arrays. Neither this cone nor draft v62 is adopted. Pass 16's bounded 38-cell repair remains useful and unadopted.
+
+Read the new top entry in `AUTHOR_DECISION_QUEUE.md`: the author has already answered core dominance, but a separate height question remains unanswered. R135 permits summits rising with their bases; the later local-height ruling preserves local constraints. The inherited 10 km Stage C base-rise band can raise broad-stamp rims while leaving their core targets unchanged. This is a candidate source mechanism, not a qualified formula; C34 imports native verified fields, so a legacy-only edit would not affect the selected source. Do not silently replace local targets with a component maximum: an exploratory screen would touch 236 components, well beyond the 46 failures.
+
+Recommendation awaiting answer: permit original cores to rise with their local bases within the 8,424 m planetary limit, then qualify the same-line preparation repair, morphology and habitability implications. Lone 70 illustrates approximately 4.8–5.6 km readings versus its current 2.925 km target, not an adopted elevation. A changed preparation reopens the large north growth group and likely costs 11–13 additional hours; the existing 13 h 21 m artifact and all 153 checkpoints remain immutable. This height answer alone is not run approval: prepare G4 cost/dependencies and obtain OL-2.3 exhaustion confirmation before committing growth. No process is running at this stop.
+
+Wall-clock spent: continuation through approximately 22:40 MDT; earlier start not captured.
+Compute/disk: bounded source/apex probes and rendering only after the recorded traces; no new erosion compute.
+Files added: source-apex probe and retained numerical/image evidence; scope, queue and handoff updated.
+Product value: preserved the user's core-dominance decision while rejecting a detail-destroying repair and isolating the remaining height decision.

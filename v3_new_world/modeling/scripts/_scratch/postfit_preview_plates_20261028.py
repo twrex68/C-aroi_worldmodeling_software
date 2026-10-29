@@ -2,7 +2,7 @@
 REUSE CHECK: plates_review_v2 supplies scientific tint/light; sheet_geom supplies
 physical cells; dem_anchors supplies ETOPO resampling. No terrain generation.
 """
-import base64, hashlib, io, json
+import base64, hashlib, io, json, sys
 from pathlib import Path
 import numpy as np
 from scipy import ndimage as nd
@@ -14,7 +14,14 @@ root=Path(__file__).resolve().parents[4]; rf=root/'v3_new_world/modeling/interme
 log=root/'ChatGPT/world_model/evidence/LP_R04_20261025/postfit_trace_20261028_r5.log'
 trace=json.loads(log.read_text(encoding='utf-8-sig')); assert trace['baseline_bit_exact']
 packed=base64.b64decode(trace['preview_npz_base64']); data=np.load(io.BytesIO(packed))
-out=root/'Review/overlays and ai output/LP_R151_postfit_previews_20261028'; assert not out.exists(); out.mkdir()
+core_trial='--source-core-trial' in sys.argv
+if core_trial:
+    packed=(root/'ChatGPT/world_model/evidence/LP_R04_20261025/source_core_preview_20261028.npz').read_bytes(); data=np.load(io.BytesIO(packed))
+    data={k:data[k] for k in data.files}; changed=data['l70_before']!=data['l70_after']; assert not changed[:60].any() and not changed[-60:].any()
+    for k in ('l70_before','l70_after','l70_source'): data[k]=data[k][60:-60]
+    data['l70_box'][0]+=60; data['l70_box'][2]-=60
+    next(r for r in trace['rows'] if r['lone']==70)['fit_target']=2925.279052734375
+out=root/'Review/overlays and ai output'/('LP_R151_source_core_20261028_r2' if core_trial else 'LP_R151_postfit_previews_20261028'); assert not out.exists(); out.mkdir()
 (out/'bounded_previews.npz').write_bytes(packed)
 old=rf/'mountain_lem_20261027_candidatefirst_full_v61_lp'; f80=np.load(rf/'drainage_integrity_20261001_c2_lp/lp_elev_integrity.npy',mmap_mode='r')
 routes=json.loads((old/'pass_routes_v19.json').read_text(encoding='utf-8')); route=next(r for r in routes if r['id']==16)
@@ -24,7 +31,7 @@ with np.load(rf/'etopo2022_windows_20260924_v1/norway_fjords.npz') as a: earth=D
 font=ImageFont.truetype('C:/Windows/Fonts/arial.ttf',21); bold=ImageFont.truetype('C:/Windows/Fonts/arialbd.ttf',28)
 small=ImageFont.truetype('C:/Windows/Fonts/arial.ttf',18); manifest=[]
 colors=['#626D73','#BC2F36','#008466','#734EA6']
-for key in ('l18','l70','p16'):
+for key in (('l70',) if core_trial else ('l18','l70','p16')):
     y0,x0,y1,x1=map(int,data[key+'_box']); ss=(slice(y0,y1),slice(x0,x1)); dy,dx=geo.step_at((y0+y1)/2,(x0+x1)/2)
     lat,lon=[float(np.asarray(v).ravel()[0]) for v in geo.latlon((y0+y1)/2,(x0+x1)/2)]
     arrays=[data[key+'_source'],data[key+'_before'],data[key+'_after'],np.asarray(f80[ss])]
@@ -54,6 +61,7 @@ for key in ('l18','l70','p16'):
             for yy,xx,col in ((sy,sx,'#26DB70'),(cy,cx,'#FFD94A')):
                 xp,yp=ox+xx*dx*kk,oy+yy*dy*kk; d.ellipse((xp-6,yp-6,xp+6,yp+6),outline=col,width=3)
         note=f'Green: source maximum. Yellow: model summit before the final fit. Proposed summit target {row["fit_target"]:.1f} m.'
+        if core_trial: note='Source-apex alternative: summit restored at green marker (2925.3 m); 4075 cells changed, including 1725 outside the footprint; no held cells changed.'
         question='Question: Keep this core placement and terrain shape for the LP refit?'
     else:
         py=np.array(route['y'])-y0; px=np.array(route['x'])-x0
