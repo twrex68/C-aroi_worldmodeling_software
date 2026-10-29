@@ -1,0 +1,31 @@
+# LP post-review repair scope — 28 October 2026
+
+**State:** read-only diagnosis and scope decision; no terrain, source, producer, runner, or checkpoint changed. The author directed repair of lone 18 and the 45 height-only summit findings before final terrain (R151) and identified lower general-terrain detail on the v61 plates. Pass complex 16 remains red. The v61 generation remains `REVIEW_PENDING`.
+
+## Reuse and prior work
+
+**REUSE CHECK:** inspected the code inventory through the current Stage D line, the v55/v56 local-ceiling and height-gate repair, the v60/v61 roughness-budget result, Stage C v25, R135, the v61 report and all ten review plates. The closest assets are (1) Stage C v25's `--stamp-base-rise` source, which correctly raises base and target together under R135 but does not force erosion to attain the target; (2) Stage D v61's existing lone fit/prominence and local-height gate, which must be the same-line repair site; (3) the installed Stage D and downstream chain, which separates growth from seam, glacial, plains and integrity stages. The earlier repairs are valid for the ceiling excess they addressed, but their bounded five-step success did not predict the whole-sheet summit result. No parallel producer or new renderer is warranted.
+
+## Saved-result findings
+
+- All **45** `height_off_local_target_v56` summits are below their assigned local target by 3.1–2,700.8 m (median shortfall 1,626.9 m); 43 are more than 500 m low and 38 more than 1,000 m low. At each reported crest coordinate the C34 source target and local ceiling coincide; none of these 45 targets exceeds its ceiling. The source start there is already a median 2,455.1 m below the target. The saved Stage D start/raw/final at those coordinates shows the gap predates the final fit: median target-minus-start 2,239.3 m; median target-minus-raw 2,348.2 m. These are coordinate samples, not a proof of the responsible operator.
+- The v61 report says **252 of 252** assessed lones pass prominence and **zero** were acted on by the lone-prominence rule. The existing rule may therefore leave a summit far below its local target whenever its *relative* prominence passes. The separate final height gate catches the discrepancy. This is an evidenced contract mismatch, not proof that simply raising 45 points would produce acceptable mountains.
+- Lone 18 is 2,969.6 m at the reported top against a 5,053.7 m local target; its near-top tie spans 23.8 km and at least one tied point is off its own target. That is a distinct shape/height condition. A proposed correction must show a natural massif, no spike/moat/cap pinning, and the R135 planetary ceiling/habitability effects, not merely turn the gate green.
+- Pass complex 16 is still unproven: 383.7 m counter-climb, 12 of 13 shaped passes proven. Summit work must not silently waive it or degrade other pass routes.
+
+## Relation of v61 and F80, and detail screen
+
+F80 `drainage_integrity_20261001_c2_lp` is the older complete C→D→seam→glacial→plains→integrity terrain candidate. It is useful as a visual baseline but predates the definitive C34 Carry, R135/D47 repair, R138 lake raise and authored fjord controls; it cannot become the final LP terrain by acceptance alone. v61 is only a new Stage D output on C34. Its Stage D domain is 11,005,281 of 62,029,824 cells (**17.74%**); other cells are held for later stages. The R133 authored fjord carve and subsequent stages have not run. Better-looking fjord uplands on the plate do not establish final fjord coverage.
+
+As a screening measure, a matched 3-cell Gaussian high-pass standard deviation on the saved crop arrays (metres; v61 Stage D / old F80-line Stage D / F80 final) was: north fjord **240.6 / 183.9 / 237.1** with 65% v61 Stage D domain; Riftlands **59.1 / 62.5 / 63.5** with 0% domain; plain **25.5 / 31.2 / 37.3** with 0.5% domain. This single-scale statistic is not a naturalness or feature-completeness gate. It supports the author's observation that the general-terrain panels look smoother and shows why a Stage D-only plate is not a like-for-like final-detail comparison. The Stage D-active mountains still need equal-scale morphology checks; the full downstream candidate needs an F80/detail and natural-reference review before acceptance.
+
+## Recommended bounded cycle and price
+
+First use the existing producer/patcher line to trace the v61 lone fit and target semantics on complete representative lones, including 18 and one of the >2 km deficits, then create one opt-in same-line correction only after the target-shape rule is resolved. Keep the C34 field, v61 artifact, 153 checkpoints and F80 read-only. Show a small-scope v61-versus-correction-versus-F80 diff with height profiles, prominence, H7/H13, local ceiling and snowline area before any whole-sheet commitment. Include pass 16 as a separate bounded route repair/proof in the same review cycle if the author chooses it. Apply a general-terrain detail check at the stage that actually changes each crop; do not assume that downstream stages restore detail until measured.
+
+**Invalidation cost:** a changed Stage D scientific signature conservatively reopens the one LP Stage D result and its 153 tiles; the measured full run consumed 13 h 21 m over two owner attempts and a fresh run was priced at roughly 11–13 h plus qualification/readback/plates. Reuse of those checkpoints under changed equations is unproven. A bounded candidate failing its shape/detail checks invalidates only that bounded work, not C34, F80, or v61. The downstream chain has not been rebound to C34 and is not included in that compute estimate. G4 and the author's points-exhausted confirmation precede a committed full run.
+
+**§7 wall-clock spent:** read-only diagnosis on 28 October; exact session start not captured.
+**§7 compute and disk consumed:** report/code review, two read-only LP array sampling commands, one source-field sample and matched crop texture measurement; no terrain generation or source write.
+**§7 files added:** this scope record and R151; the shared queue and handoff are updated at the stop point.
+**§7 product value:** the summit contract mismatch and F80/v61 stage difference are measurable before choosing a new terrain equation or spending another whole-sheet run.

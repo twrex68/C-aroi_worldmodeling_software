@@ -1,0 +1,9 @@
+# Author direction R151 (2026-10-28): repair LP summit findings before final terrain
+
+## The author, verbatim
+
+> lets fix these before final terrain. also is the stage d v61 supposed to be an improvement on f80? or whats the relation? v61 shows better fjord coverage, but far less detail on the general terrain
+
+The antecedent of “these” is the immediately preceding discussion of lone 18 and the 45 height-only summit findings. This directs their repair before final terrain and makes the visible general-terrain detail difference an explicit review concern. It does not accept v61, release downstream stages, approve a particular height-shaping formula, or resolve pass complex 16. The latter remains a separate red gate that also needs disposition before final terrain.
+
+The measured comparison and the scope question are in `ChatGPT/world_model/LP_POST_REVIEW_REPAIR_SCOPE_2026-10-28.md` and `AUTHOR_DECISION_QUEUE.md`. R148's review exception and R150's review-only plates remain historical rulings; they do not turn the 46 summit findings into accepted terrain.

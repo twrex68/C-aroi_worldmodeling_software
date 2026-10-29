@@ -66,3 +66,14 @@ The single result record contains the findings list, exact red/yellow gates, rea
 **§7 compute and disk consumed:** no terrain recompute; final plates under 6 MB plus preserved draft renders.
 **§7 files added:** one scratch compositor, ten final plates, manifest and retained-render catalogue.
 **§7 product value:** a complete LP review package is ready for the author's eye with red findings plainly marked.
+
+## R151 post-review repair scope — 28 October
+
+The author directed repair of lone 18 and the 45 height-only summit findings before final terrain, and observed that v61 has better-looking fjord coverage but less general terrain detail than F80. `AUTHOR_RULINGS_2026-10-28_R151.md` records the exact instruction. Read-only comparison established the 45 are all low (median 1,626.9 m), every assessed lone passes prominence and none was acted on by the existing rule. The summit fit and exact-height gate therefore disagree on what to enforce. C34 source summit targets coincide with the local ceiling at the reported crests. The full diagnosis and F80 relation are in `ChatGPT/world_model/LP_POST_REVIEW_REPAIR_SCOPE_2026-10-28.md`.
+
+V61 remains Stage D-only on 17.74% of LP cells; F80 is a completed earlier chain. Matched crops show the north fjord Stage D-active area has at least comparable short-scale relief, while the plain and Riftlands crops are almost entirely outside v61's Stage D domain. The general-detail concern is valid for final review and must be measured after its producing stage. Pass 16 remains a red route gate. The shared queue holds one scope choice: repair all 46 summits and pass 16 with F80-level general detail checked downstream (recommended), or make Stage D itself own F80-level general detail. No new producer version, full terrain compute, or downstream stage has been launched; preserve v61/C34/F80 and the 153 checkpoints.
+
+**§7 wall-clock spent:** read-only diagnosis on 28 October; exact session start not captured.
+**§7 compute and disk consumed:** report/code inspection and bounded saved-array samples only; no terrain generation.
+**§7 files added:** R151 and the post-review scope record; queue and this handoff updated.
+**§7 product value:** concrete summit and texture findings support the next author scope decision before a costly rerun.
