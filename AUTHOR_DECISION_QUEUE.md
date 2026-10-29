@@ -1,12 +1,12 @@
 # Author decision queue
 
-## 28 October 2026 — LP summit repair and general-detail scope (AUTHOR DIRECTION R151; ONE SCOPE ANSWER OPEN)
+## 28 October 2026 — LP summit repair and general-detail scope (AUTHOR RESOLVED — R151)
 
 The author directed, verbatim: “lets fix these before final terrain. also is the stage d v61 supposed to be an improvement on f80? or whats the relation? v61 shows better fjord coverage, but far less detail on the general terrain”. “These” refers to lone 18 and the 45 height-only summit findings. The read-only diagnosis and F80 relation are in `ChatGPT/world_model/LP_POST_REVIEW_REPAIR_SCOPE_2026-10-28.md`. The separate pass 16 red gate remains open.
 
 **Recommended (a):** repair all 46 summit findings and pass 16 on bounded complete features; make F80-level or better general-terrain detail an explicit acceptance check at the relevant downstream stage, while checking Stage D-active mountain/fjord texture now. This avoids judging the 82.26% of the sheet held outside v61's Stage D domain as completed plains/terrain. **(b):** require F80-level general detail already on the Stage D-only surface, expanding the present repair to areas Stage D does not presently own. That would change the operation domain and likely reopen more of the pipeline; its cost cannot be responsibly quoted until the intended stage is specified. Either route retains a small-scope diff and G4/points-exhausted gate before a whole-LP run. A changed Stage D signature conservatively costs a fresh roughly 11–13 h whole LP run plus qualification, readback and plates; the 13 h 21 m v61 artifact remains preserved.
 
-**One scope question:** should the present repair follow (a), including pass 16 and downstream F80-level general-detail acceptance, or (b), requiring F80-level general detail already in Stage D? No full rerun or new terrain code starts on an inferred answer.
+The author answered **“Recommendations accepted”** for (a). After the saved-array audit exposed displaced high shoulders, the author answered **“Keep original cores dominant (recommended)”** on the two marked physical plates. The operational diagnosis is in the scope record: 44/45 original cores already meet their own local target, and only lone 70 remains a genuine core-height miss; the reported highest point often migrates to a lower-source shoulder with a much higher local ceiling. The R151 interpretation is to preserve the original core unless the source shows a distinct massif. Pass 16's ramp skip and general-detail gate remain in scope. The next committed work requires its written G4 preflight and bounded proof; no source or saved v61 artifact is superseded by this answer.
 
 ## 28 October 2026 — completed LP Stage D artifact with two new red gates (AUTHOR RESOLVED — R150)
 

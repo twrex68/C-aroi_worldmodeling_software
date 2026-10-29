@@ -69,7 +69,7 @@ The single result record contains the findings list, exact red/yellow gates, rea
 
 ## R151 post-review repair scope — 28 October
 
-The author directed repair of lone 18 and the 45 height-only summit findings before final terrain, and observed that v61 has better-looking fjord coverage but less general terrain detail than F80. `AUTHOR_RULINGS_2026-10-28_R151.md` records the exact instruction. Read-only comparison established the 45 are all low (median 1,626.9 m), every assessed lone passes prominence and none was acted on by the existing rule. The summit fit and exact-height gate therefore disagree on what to enforce. C34 source summit targets coincide with the local ceiling at the reported crests. The full diagnosis and F80 relation are in `ChatGPT/world_model/LP_POST_REVIEW_REPAIR_SCOPE_2026-10-28.md`.
+The author directed repair of lone 18 and the 45 height-only summit findings before final terrain, and observed that v61 has better-looking fjord coverage but less general terrain detail than F80. `AUTHOR_RULINGS_2026-10-28_R151.md` records the exact instruction. Read-only comparison established the 45 are all low (median 1,626.9 m), every assessed lone passes prominence and none received an extra prominence rebase/cone. Code inspection confirms the ordinary lone fit still ran on all 252 deferred lones. Its maximum relief scale of 5, local target selection and later operations need operand-level diagnosis before a correction is selected. C34 source summit targets coincide with the local ceiling at the reported crests. The full diagnosis and F80 relation are in `ChatGPT/world_model/LP_POST_REVIEW_REPAIR_SCOPE_2026-10-28.md`.
 
 V61 remains Stage D-only on 17.74% of LP cells; F80 is a completed earlier chain. Matched crops show the north fjord Stage D-active area has at least comparable short-scale relief, while the plain and Riftlands crops are almost entirely outside v61's Stage D domain. The general-detail concern is valid for final review and must be measured after its producing stage. Pass 16 remains a red route gate. The shared queue holds one scope choice: repair all 46 summits and pass 16 with F80-level general detail checked downstream (recommended), or make Stage D itself own F80-level general detail. No new producer version, full terrain compute, or downstream stage has been launched; preserve v61/C34/F80 and the 153 checkpoints.
 
@@ -77,3 +77,11 @@ V61 remains Stage D-only on 17.74% of LP cells; F80 is a completed earlier chain
 **§7 compute and disk consumed:** report/code inspection and bounded saved-array samples only; no terrain generation.
 **§7 files added:** R151 and the post-review scope record; queue and this handoff updated.
 **§7 product value:** concrete summit and texture findings support the next author scope decision before a costly rerun.
+
+### R151 scope accepted and core reading resolved
+The author answered Recommendations accepted, then Keep original cores dominant (recommended). Scope: repair 46 summit findings and pass16 before final terrain; require final general detail comparison with F80. The v8 diagnostic corrects an earlier branch misclassification: all 46 affected lones receive plateau treatment through the upland-touch mask, although their own upl_type is zero. The raw scalar v7 replay is unqualified. No terrain producer or checkpoint has changed. Next is read-only actual-fit tracing; full recompute is not authorized by a synthetic replay. R151 and the scope record hold the full evidence.
+
+Wall-clock: continuing 28 October; exact start not captured.
+Compute/disk: eight short saved-array audits and two plates; no terrain recompute.
+Files added: two scratch scripts, eight audit JSONs, two plates and manifest (13 beyond the prior scope/ruling).
+Product value: core-dominant interpretation is resolved, and the plateau-path diagnostic error is exposed before a repair is adopted.
