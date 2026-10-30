@@ -1,5 +1,11 @@
 # LP candidate-first milestone — handoff, 27 October 2026 MDT
 
+## Latest continuation — 30 October, lone 225 diagnostic complete
+
+Author **“continue”** led to three read-only, exit-0 bounded diagnostics; no erosion/downstream run or terrain write. See the new 30 October section of `LP_POST_REVIEW_REPAIR_SCOPE_2026-10-28.md` for receipts, measured findings and the concrete next preflight. The actual v62 replay reproduced the full saved final array bit-for-bit. Lone fitting reduces a descriptive texture statistic only 3.7%; no cone repair was applied. Seam/plains hold the mountain, and glacial v10 has no local ice sources on it or in 35 km context. Automatic downstream carving is therefore unproven. Whole-sheet downstream old-partition bindings also remain unqualified for C35.
+
+All 4,905 lone-225 cells belong to tile 24 (1,047,515 owned cells; baseline growth 44 m 43 s), not the overlapping small tile. Proposed next step is one selective carving trial using existing physics, preserving bed/ridges/family, with complete-context and unchanged-checkpoint-reuse proofs first. **Awaiting author go for the newly priced 90-minute aggregate / 500-path / two-plate cycle.** No further numerical height or shoulder-ranking rule is being requested. Current diagnostic charge 351.892 s including incidental reserve, 14 new durable files, under 30 KiB retained code/evidence; originals intact and no live owners. The prior full-cycle budget stays closed.
+
 ## Author visual feedback — 30 October, after delivery
 
 The author: **“those mostly look fine, the lone 225 needs more carving and variety, presumably their is more stages to complete?”** Recorded verbatim with all four plate hashes in R151. Overall visual response is favorable; lone 225 retains a specific carving/variety request. This is not a new full-run go or a numerical exception ruling. Remaining stages are seam → glacial E → plains F → interiors/outlet/integrity. Stage E excludes lone summit tops, so do not promise it will automatically resolve 225's broad upper form or the 156.318 m shortfall. Preserve this Stage D result and prepare a bounded continuation proof of the requested form before committing more full terrain. No new terrain compute was performed for this response.

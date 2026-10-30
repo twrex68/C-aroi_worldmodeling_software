@@ -1,0 +1,24 @@
+{
+  "schema": "owned-process-start-v1",
+  "job_name": "world-model-5af4d3c72804408199303dc61c724121",
+  "command": [
+    "C:\\Users\\Zakalwe\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "-B",
+    "-c",
+    "import json,os\nfrom pathlib import Path\nimport numpy as np\nimport l3_mountain_lem_v62 as D\nroot=Path.cwd().parents[2];rf=root/'v3_new_world/modeling/intermediates/rf1';ev=root/'ChatGPT/world_model/evidence/LP_R04_20261025'\nout=rf/'mountain_lem_20261029_bed_review_v62_lp'\ndom=np.load(out/'lp_lem_domain.npy',mmap_mode='r');lab,tog,tiles=D.make_tiles(dom,*dom.shape)\nsl=(slice(3714,3786),slice(3691,3785))\nwith np.load(rf/'uplift_field_20261029_bed_completion_c35_lp/lp_uplift_field.npz') as f:\n m=f['source_cls'][sl]==5\n ids,counts=np.unique(tog[lab[sl]][m],return_counts=True)\n fields={}\n for key in ('acc_crit_km2','d_mult','k_mult','upl_type','family'):\n  if key in f.files:\n   v=f[key][sl][m];fields[key]={'min':float(v.min()),'median':float(np.median(v)),'max':float(v.max())}\n report=json.loads((out/'report.json').read_text(encoding='utf-8'))\n rows=[dict(tile=int(i),subject_cells=int(n),bbox=list(tiles[int(i)]['bbox']),ledger=next(r for r in report['tile_ledger'] if r['tile']==int(i))) for i,n in zip(ids,counts)]\n result=dict(status='SAVED_TILE_OWNERSHIP_ONLY',lone=225,subject_cells=int(m.sum()),fields=fields,tiles=rows,limitations='Bounding crop contains one connected lone. Ownership is not a complete catchment or fit-context proof; source fields may be transformed during preparation.')\n with (ev/'lone225_context_20261030.json').open('x',encoding='utf-8') as stream:json.dump(result,stream,indent=2);stream.flush();os.fsync(stream.fileno())"
+  ],
+  "project": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding",
+  "cwd": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\v3_new_world\\modeling\\scripts",
+  "work": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\_work_lone225_context_20261030",
+  "out": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\lone225_context_20261030",
+  "resume_work": false,
+  "limits": {
+    "memory_bytes": 8589934592,
+    "output_bytes": 16777216,
+    "min_free_bytes": 68719476736,
+    "wall_seconds": 180.0,
+    "cpu_count": 1,
+    "poll_seconds": 0.1
+  },
+  "written_utc": "2026-10-30T21:29:39.862727+00:00"
+}

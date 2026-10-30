@@ -96,3 +96,9 @@ Wall-clock spent: brief source inspection and feedback recording on 30 October.
 Compute/disk: read-only code/record inspection; no terrain compute or new arrays.
 Files added: none; ruling, handoff and existing result updated in place.
 Product value: author visual feedback is bound to the reviewed plates and the remaining-stage expectations are explicit.
+
+### 30 October continuation, diagnostic result and next proposed scope
+
+The author then said **“continue”**. Read-only source/ice-input survey, actual installed-producer replay and saved tile-ownership checks completed under bounded owners; no new erosion or downstream terrain was generated. The replay is bit-exact against the saved full v62 final array. Later seam/plains stages hold the mountain and the current glacial selector has zero local source-ice cells within 35 km. The lone fit reduces measured small-scale texture by 3.7%; no replacement cone was applied. More carving is therefore a distinct Stage D preview, not something to promise from later stages.
+
+The explicit proposed single-variant settings, complete-context/reuse checks, measured 44 m 43 s growth-group cost and **90-minute / 500-path / two-plate** cap are in `ChatGPT/world_model/LP_POST_REVIEW_REPAIR_SCOPE_2026-10-28.md`, 30 October section. These are maintainer proposals awaiting the author's new-cycle go under OL-2.3/G4, not adopted author rulings. Preserve all current targets/bed/ridge geography; no shoulder-ranking repair. Diagnostic charge 351.892 s including incidental reserve; 14 new durable files, no terrain arrays or plates. The prior full review remains complete and its follow-up deleted.
