@@ -1,0 +1,65 @@
+"""Four approved full-result plates; extension of lp_candidate_review_plates_20261028.
+REUSE CHECK: inspected that compositor, bed_prefix_plate_20261029, the catalogue,
+plates_review_v2 and sheet_geom. Reuse tint/shade, geometry and ETOPO resampling;
+replace obsolete red labels and ten-plate layout with the approved four plates.
+Scratch compositor only; no terrain writes, new renderer or scientific gate.
+"""
+import hashlib,json,os,time
+from pathlib import Path
+import numpy as np
+from scipy import ndimage as nd
+from PIL import Image,ImageDraw,ImageFont
+import plates_review_v2 as R
+import cearoi_s12_sheet_geom_v1 as SG
+import c1_dem_anchors_v1 as DA
+root=Path(__file__).resolve().parents[4];rf=root/'v3_new_world/modeling/intermediates/rf1';ev=root/'ChatGPT/world_model/evidence/LP_R04_20261025';t=time.perf_counter()
+read=lambda p:json.loads(p.read_text(encoding='utf-8'))
+proof=read(ev/'lp_bed_review_v62_full_readback.json');audit=read(ev/'bed_full_contacts_20261030.json');assert proof['passed']
+out=root/'Review/overlays and ai output/LP_R151_full_review_20261030';assert not out.exists();out.mkdir()
+paths=[rf/'mountain_lem_20261029_bed_review_v62_lp/lp_lem.npy',rf/'mountain_lem_20261027_candidatefirst_full_v61_lp/lp_lem.npy',rf/'drainage_integrity_20261001_c2_lp/lp_elev_integrity.npy'];surfaces=[np.load(p,mmap_mode='r') for p in paths]
+with np.load(rf/'uplift_field_20261029_bed_completion_c35_lp/lp_uplift_field.npz') as f:cls=f['source_cls'];lake=f['source_lake_id'];valley=f['source_valley_active']
+lab,n=nd.label(cls==5,np.ones((3,3),bool));H,W=cls.shape;geo=SG.sheet_geom('lp',H,W);records=[]
+font=ImageFont.truetype('C:/Windows/Fonts/arial.ttf',20);small=ImageFont.truetype('C:/Windows/Fonts/arial.ttf',17);bold=ImageFont.truetype('C:/Windows/Fonts/arialbd.ttf',27)
+thumb=Image.fromarray(np.where(np.isin(cls[::32,::32],(0,1,2))[...,None],np.array([180,210,229]),np.array([110,140,116])).astype('uint8'));thumb=thumb.resize((110,100))
+def text(d,xy,s,f=font,color='#193447'):d.text(xy,s,font=f,fill=color)
+def render(a,water,dy,dx,width,height):
+    k=min(width/(a.shape[1]*dx),height/(a.shape[0]*dy));q=nd.zoom(np.asarray(a,float),(dy*k,dx*k),order=1);wet=nd.zoom(water.astype('uint8'),(dy*k,dx*k),order=0).astype(bool)
+    return Image.fromarray(R.tint_shade(q,wet,1/k,1/k)),k
+def plate(code,title,specs,question,notes):
+    rh=470 if len(specs)>3 else 610;page=Image.new('RGB',(1900,190+rh*len(specs)+150),'#F5F8F9');d=ImageDraw.Draw(page);d.rectangle((0,0,1900,115),fill='#17394D')
+    text(d,(24,18),title,bold,'white');text(d,(24,64),'Stage D review only | north up | fixed 315° / 45° light and height tint | no terrain acceptance',font,'white');coverage=[]
+    for i,(label,box,ident,ref) in enumerate(specs):
+        top=125+i*rh;y0,x0,y1,x1=box;assert 0<=y0<y1<=H and 0<=x0<x1<=W;ss=np.s_[y0:y1,x0:x1];dy,dx=geo.step_at((y0+y1)/2,(x0+x1)/2)
+        lat,lon=[float(np.asarray(v).ravel()[0]) for v in geo.latlon((y0+y1)/2,(x0+x1)/2)];span=((x1-x0)*dx,(y1-y0)*dy)
+        text(d,(24,top),f'{label} | {lat:.2f}°N {lon:.2f}°E | {span[0]:.0f} × {span[1]:.0f} km | cell {dx:.2f} × {dy:.2f} km',bold)
+        arrays=[np.asarray(a[ss]) for a in surfaces];labels=['C35 / v62 — full Stage D','C34 / v61 — prior full Stage D','F80 — complete chain'];wet=np.isin(cls[ss],(0,1,2))|(lake[ss]>0);steps=[(dy,dx)]*3;waters=[wet]*3;earth_info=None
+        if ref:
+            with np.load(rf/'etopo2022_windows_20260924_v1'/f'{ref}.npz') as f:earth=DA.resample(f['z'].astype(float),float(np.mean(f['lat'])),2.)
+            ny,nx=min(earth.shape[0],round(span[1]/2)),min(earth.shape[1],round(span[0]/2));ey,ex=np.array(earth.shape)//2;earth=earth[ey-ny//2:ey+(ny+1)//2,ex-nx//2:ex+(nx+1)//2]
+            arrays=[arrays[0],arrays[2],np.maximum(earth,0)];labels=['C35 / v62 — full Stage D','F80 — complete chain',f'ETOPO 2022: {ref}'];waters=[wet,wet,earth<=0];steps=[(dy,dx),(dy,dx),(2.,2.)];earth_info=dict(reference=ref,span_km=[nx*2,ny*2],same_extent=bool(ny==round(span[1]/2) and nx==round(span[0]/2)))
+        row=next((r for r in audit['rows'] if r['lone']==ident),None);count=int((lab[ss]==ident).sum()) if row else None
+        if row:assert count==row['full_footprint_cells']
+        for j,(a,ww,(ddy,ddx),name) in enumerate(zip(arrays,waters,steps,labels)):
+            xx=150+j*575;pw,ph=550,rh-135;im,k=render(a,ww,ddy,ddx,pw,ph);ox=xx+(pw-im.width)//2;oy=top+66+(ph-im.height)//2;text(d,(xx,top+38),name);page.paste(im,(ox,oy));d.rectangle((xx,top+66,xx+pw,top+66+ph),outline='#A1B0BA')
+            if row:
+                stage=next(s for s in row['stages'] if s['stage']==('fit','old_full','F80')[j]);points=[(*row['source_yx'],'#00E875'),(*stage['top_yx'],'#FFD94A')]
+                for cy,cx,col in points:xp,yp=ox+(cx-x0)*dx*k,oy+(cy-y0)*dy*k;d.ellipse((xp-5,yp-5,xp+5,yp+5),outline=col,width=3)
+                boundary=(lab[ss]==ident)&~nd.binary_erosion(lab[ss]==ident);by,bx=np.where(boundary);pts=list(zip(ox+bx*dx*k,oy+by*dy*k));d.point(pts,fill='#FFB4F1')
+            if ident==-16:
+                ry=np.array(audit['pass16']['y']);rx=np.array(audit['pass16']['x']);assert ((ry>=y0)&(ry<y1)&(rx>=x0)&(rx<x1)).all();d.line(list(zip(ox+(rx-x0)*dx*k,oy+(ry-y0)*dy*k)),fill='#FFD94A',width=3)
+            bar=1000 if span[0]>5000 else 100 if span[0]>350 else 25;d.line((xx,top+rh-55,xx+bar*k,top+rh-55),fill='#193447',width=4);text(d,(xx,top+rh-43),f'{bar} km | '+(f'{a.shape[1]*ddx:.0f} × {a.shape[0]*ddy:.0f} km' if j==2 and ref else 'same LP extent'),small)
+        page.paste(thumb,(24,top+85));d.rectangle((24+x0/W*110,top+85+y0/H*100,24+x1/W*110,top+85+y1/H*100),outline='#D62A30',width=3);text(d,(24,top+192),'LP locator',small)
+        coverage.append(dict(subject=label,bbox=box,subject_cells=count,full_footprint=bool(row),context_lones=int(np.unique(lab[ss][lab[ss]>0]).size),lake_ids=[int(v) for v in np.unique(lake[ss]) if v>0],route_points=len(audit['pass16']['y']) if ident==-16 else None,earth=earth_info))
+    yy=125+rh*len(specs);text(d,(24,yy),notes,small);text(d,(24,yy+30),'Legend: blue = source water; green/brown/white = elevation; pink = lone footprint; green dot = original core; yellow = top or route.',small)
+    text(d,(24,yy+72),'Question: '+question,bold);path=out/f'{code}.png';page.save(path);records.append(dict(path=str(path.relative_to(root)),sha256=hashlib.sha256(path.read_bytes()).hexdigest(),question=question,coverage=coverage))
+plate('01_whole_lp','01  Whole LP — raised-bed result versus retained baselines',[('Entire LP',(0,0,H,W),None,None)],'Which areas need closer visual review?','153/153 tiles verified. All 13 shaped routes proven. 25 height-only findings accepted; two small cluster ties; L225 remains 156.3 m below target.')
+spec=[]
+for ident in (18,34,70,52,102,225):
+    r=next(r for r in audit['rows'] if r['lone']==ident);a,b,c,e=r['bbox'];dy,dx=geo.step_at((a+c)/2,(b+e)/2);py,px=int(np.ceil(35/dy)),int(np.ceil(35/dx));suffix='height gate clear' if ident in (18,34,70) else 'tie error ≤27.1 m' if ident==52 else 'tie error ≤12.5 m' if ident==102 else 'REVIEW: 156.3 m below target'
+    spec.append((f'Lone {ident} — {suffix}',(a-py,b-px,c+py,e+px),ident,None))
+plate('02_lones','02  Complete lone footprints — representative forms and remaining findings',spec,'Do these mountains show artificial forms requiring correction?','Each complete source footprint has at least 35 km context. Higher shoulders alone are allowed. Closed-depth screens do not classify natural versus artificial.')
+plate('03_pass16','03  Pass 16 — route and prescribed water context',[('Broad pass and lake / valley context',(2100,1750,2800,2850),-16,None),('Complete crossing route',(2290,1810,2780,2536),-16,None)],'Does the proven route and its water context look geographically plausible?','Yellow samples the same complete current route on all surfaces. All 13 shaped passes pass; selected water and fixed banks unchanged. Catchment acceptance remains open.')
+plate('04_detail','04  General terrain and fjords — Stage D versus the complete chain',[('Subdued inland terrain',(3300,5300,3500,5500),None,'basin_and_range'),('Northern fjord upland',(700,3550,900,3750),None,'norway_fjords')],'Is the terrain and fjord character suitable to carry into later stages?','Earth panels use the same physical extent when coverage permits, with actual spans shown. Basin-and-Range is texture context, not an imposed LP landform.')
+delta=surfaces[0][valley]-surfaces[1][valley];controls=dict(valley_changed_vs_old_full=int(np.count_nonzero(delta)),valley_max_abs_vs_old_full_m=float(np.max(np.abs(delta))))
+assert len(records)==4
+with (out/'MANIFEST.json').open('x',encoding='utf-8') as f:json.dump(dict(status='REVIEW_PENDING',terrain_accepted=False,plates=records,source_paths=[str(p.relative_to(root)) for p in paths],seconds=time.perf_counter()-t,controls=controls),f,indent=2);f.flush();os.fsync(f.fileno())

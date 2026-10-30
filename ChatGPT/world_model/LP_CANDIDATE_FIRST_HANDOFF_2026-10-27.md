@@ -1,5 +1,20 @@
 # LP candidate-first milestone — handoff, 27 October 2026 MDT
 
+## Latest delivery — 30 October, full raised-bed review complete
+
+**153/153 tiles independently verified; producer/check owners exited 0; four plates delivered; hourly follow-up deleted.** Read the new completion section in `LP_BED_FULL_REVIEW_RESULT_2026-10-29.md` before the historical entries below. Full generation: `rf1/mountain_lem_20261029_bed_review_v62_lp`; no duplicate/recovery run. Producer 45,022.446 s; all-owner aggregate 45,045.003 s plus 60 s conservative incidental charge = 45,105.003 s, inside 18 h. Conservative paths 600/1,000. Prior arrays, failures and checkpoints remain intact.
+
+All 13 shaped passes are proven; pass 16 counter-climb is now zero. Raw summit findings 46→28: 25 accepted height-only rows, two tied-top findings whose complete tied-cell target errors are within R151 (52: ≤27.103 m; 102: ≤12.427 m), and **lone 225: 156.318 m below its 6,094.056 m local target**, outside the accepted tolerance. Preserve the original checker and raw gates; separate saved-array measurements explain the two ties. No ranking-only repair.
+
+Selected water/fixed banks are unchanged. Source-edge outlets match old full v61; the valley differs from old full v61 at six cells by at most 0.000245 m. Complete-feature depression screens persist, with lone 34's fit-amplified low particularly worth visual judgment; no depth-only artificiality claim. No downstream/final terrain accepted or launched. Next author action is review of the four plates and disposition of lone 225 / any identified artificial form. The interim-globe choice in the separate product agreement remains dependent on this author review; this delivery does not select its date/content.
+
+Plates: `Review/overlays and ai output/LP_R151_full_review_20261030/`; manifest contains coverage, source paths and hashes. Evidence: `lp_bed_review_v62_full_readback.json`, `bed_full_contacts_20261030.json`, three bounded owner results in `evidence/LP_R04_20261025/`. Scratch checker/compositor extend the existing line. All four PNGs were visually checked. F80 remains the complete-chain baseline; v62 is Stage D only.
+
+Wall-clock spent: completion review approximately 02:31–02:45 MDT on 30 October.
+Compute/disk: 45,105.003 s conservatively charged; about 974 MB new active artifacts; producer peak 26.13 GiB; about 647 GB free.
+Files added: completion evidence, two scratch extensions, four plates/manifest, shared record updates; at most 600 path events in the whole cycle.
+Product value: concrete LP review delivered with repaired pass and bed rise; final terrain held for author morphology/height disposition.
+
 ## Latest state — 29 October, bounded bed-rise cycle complete
 
 **Completion follow-up authorized and active:** the author chose “Enable the completion follow-up.” App heartbeat `finish-approved-lp-raised-bed-review` now checks this existing run hourly and continues into the approved checks/plates when ready; quiet on healthy unchanged state, disable after delivery or a decision-requiring stop. This supersedes the pending automation-consent notes below; it does not change the scientific or resource scope.

@@ -1,0 +1,279 @@
+{
+  "schema": "stage-d-review-delivery-v1",
+  "status": "REVIEW_DELIVERED_AUTHOR_DISPOSITION_PENDING",
+  "written_utc": "2026-10-30T08:42:52.6332188Z",
+  "owner_results": [
+    "lp_bed_review_v62_owner_0001.result.json",
+    "bed_full_readback_20261030_owner.result.json",
+    "bed_full_contacts_20261030_owner.result.json",
+    "bed_full_plates_20261030_owner.result.json"
+  ],
+  "aggregate_owner_seconds": 45045.00280989999,
+  "incidental_seconds_charged": 60,
+  "total_charged_seconds": 45105.00280989999,
+  "cycle_cap_seconds": 64800,
+  "producer_cap_seconds": 63000,
+  "path_events_conservative_bound": 600,
+  "path_cap": 1000,
+  "path_basis": {
+    "partial_publication_events": 108,
+    "checkpoint_publication_events": 306,
+    "other_paths_including_checks_plates_records_revisions_bound": 164,
+    "final_producer_file_events_bound": 22
+  },
+  "numeric_disposition": {
+    "cluster_ties_within_R151": [
+      52,
+      102
+    ],
+    "checker_receipt_modified": false,
+    "pending_lone": 225,
+    "raw_gate_modified": false,
+    "pending_shortfall_m": 156.31768144776925,
+    "accepted_height_only": 25
+  },
+  "terrain_accepted": false,
+  "downstream_released": false,
+  "automation_id": "finish-approved-lp-raised-bed-review",
+  "automation_deleted": true,
+  "visual_inspection": "All four PNGs opened; complete requested lone footprints, route coverage, labels, scale and reference extents checked. Morphology remains author review.",
+  "plates_manifest": {
+    "status": "REVIEW_PENDING",
+    "terrain_accepted": false,
+    "plates": [
+      {
+        "path": "Review\\overlays and ai output\\LP_R151_full_review_20261030\\01_whole_lp.png",
+        "sha256": "6f05edc1916d5b32907f653a887a97b17eb837896e5b9a938dbebd72201648ee",
+        "question": "Which areas need closer visual review?",
+        "coverage": [
+          {
+            "subject": "Entire LP",
+            "bbox": [
+              0,
+              0,
+              7572,
+              8192
+            ],
+            "subject_cells": null,
+            "full_footprint": false,
+            "context_lones": 252,
+            "lake_ids": [
+              2,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "route_points": null,
+            "earth": null
+          }
+        ]
+      },
+      {
+        "path": "Review\\overlays and ai output\\LP_R151_full_review_20261030\\02_lones.png",
+        "sha256": "1909053aa7322d58a3e0ba483c4a954c9e249e15ad28dec7c278cd4950fd2117",
+        "question": "Do these mountains show artificial forms requiring correction?",
+        "coverage": [
+          {
+            "subject": "Lone 18 — height gate clear",
+            "bbox": [
+              489,
+              4455,
+              564,
+              4630
+            ],
+            "subject_cells": 1792,
+            "full_footprint": true,
+            "context_lones": 1,
+            "lake_ids": [],
+            "route_points": null,
+            "earth": null
+          },
+          {
+            "subject": "Lone 34 — height gate clear",
+            "bbox": [
+              692,
+              4186,
+              763,
+              4335
+            ],
+            "subject_cells": 1210,
+            "full_footprint": true,
+            "context_lones": 1,
+            "lake_ids": [],
+            "route_points": null,
+            "earth": null
+          },
+          {
+            "subject": "Lone 70 — height gate clear",
+            "bbox": [
+              1090,
+              3937,
+              1167,
+              4089
+            ],
+            "subject_cells": 2353,
+            "full_footprint": true,
+            "context_lones": 1,
+            "lake_ids": [],
+            "route_points": null,
+            "earth": null
+          },
+          {
+            "subject": "Lone 52 — tie error ≤27.1 m",
+            "bbox": [
+              850,
+              3931,
+              950,
+              4100
+            ],
+            "subject_cells": 3063,
+            "full_footprint": true,
+            "context_lones": 4,
+            "lake_ids": [],
+            "route_points": null,
+            "earth": null
+          },
+          {
+            "subject": "Lone 102 — tie error ≤12.5 m",
+            "bbox": [
+              1509,
+              5141,
+              1617,
+              5280
+            ],
+            "subject_cells": 3945,
+            "full_footprint": true,
+            "context_lones": 1,
+            "lake_ids": [],
+            "route_points": null,
+            "earth": null
+          },
+          {
+            "subject": "Lone 225 — REVIEW: 156.3 m below target",
+            "bbox": [
+              3698,
+              3671,
+              3802,
+              3805
+            ],
+            "subject_cells": 4905,
+            "full_footprint": true,
+            "context_lones": 1,
+            "lake_ids": [],
+            "route_points": null,
+            "earth": null
+          }
+        ]
+      },
+      {
+        "path": "Review\\overlays and ai output\\LP_R151_full_review_20261030\\03_pass16.png",
+        "sha256": "36b2c129bf0960ff4d8669cd5d0ca6a820d87f6fe02711d463017fb7e104f34a",
+        "question": "Does the proven route and its water context look geographically plausible?",
+        "coverage": [
+          {
+            "subject": "Broad pass and lake / valley context",
+            "bbox": [
+              2100,
+              1750,
+              2800,
+              2850
+            ],
+            "subject_cells": null,
+            "full_footprint": false,
+            "context_lones": 0,
+            "lake_ids": [
+              9
+            ],
+            "route_points": 69,
+            "earth": null
+          },
+          {
+            "subject": "Complete crossing route",
+            "bbox": [
+              2290,
+              1810,
+              2780,
+              2536
+            ],
+            "subject_cells": null,
+            "full_footprint": false,
+            "context_lones": 0,
+            "lake_ids": [
+              9
+            ],
+            "route_points": 69,
+            "earth": null
+          }
+        ]
+      },
+      {
+        "path": "Review\\overlays and ai output\\LP_R151_full_review_20261030\\04_detail.png",
+        "sha256": "cb21b0ce2022aca1dc667248382d67338b04cc8c5f63346a34edbc511e60df32",
+        "question": "Is the terrain and fjord character suitable to carry into later stages?",
+        "coverage": [
+          {
+            "subject": "Subdued inland terrain",
+            "bbox": [
+              3300,
+              5300,
+              3500,
+              5500
+            ],
+            "subject_cells": null,
+            "full_footprint": false,
+            "context_lones": 0,
+            "lake_ids": [],
+            "route_points": null,
+            "earth": {
+              "reference": "basin_and_range",
+              "span_km": [
+                346,
+                450
+              ],
+              "same_extent": true
+            }
+          },
+          {
+            "subject": "Northern fjord upland",
+            "bbox": [
+              700,
+              3550,
+              900,
+              3750
+            ],
+            "subject_cells": null,
+            "full_footprint": false,
+            "context_lones": 4,
+            "lake_ids": [],
+            "route_points": null,
+            "earth": {
+              "reference": "norway_fjords",
+              "span_km": [
+                140,
+                450
+              ],
+              "same_extent": true
+            }
+          }
+        ]
+      }
+    ],
+    "source_paths": [
+      "v3_new_world\\modeling\\intermediates\\rf1\\mountain_lem_20261029_bed_review_v62_lp\\lp_lem.npy",
+      "v3_new_world\\modeling\\intermediates\\rf1\\mountain_lem_20261027_candidatefirst_full_v61_lp\\lp_lem.npy",
+      "v3_new_world\\modeling\\intermediates\\rf1\\drainage_integrity_20261001_c2_lp\\lp_elev_integrity.npy"
+    ],
+    "seconds": 2.623223799993866,
+    "controls": {
+      "valley_changed_vs_old_full": 6,
+      "valley_max_abs_vs_old_full_m": 0.000244140625
+    }
+  }
+}

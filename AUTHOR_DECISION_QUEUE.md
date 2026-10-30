@@ -1,5 +1,13 @@
 # Author decision queue
 
+## 30 October 2026 — full v62 LP review delivered; author disposition pending
+
+The approved full raised-bed cycle is complete: all 153 tiles independently verified, all 13 shaped routes proven (pass 16 counter-climb zero), and four plates in `Review/overlays and ai output/LP_R151_full_review_20261030/`. The completion follow-up was deleted. See `ChatGPT/world_model/LP_BED_FULL_REVIEW_RESULT_2026-10-29.md` for evidence and spend.
+
+**Numeric exception requiring disposition:** lone 225 tops at 5,937.739 m against its own 6,094.057 m local target, **156.318 m low (2.57%)**. This exceeds the accepted sub-100 m R151 tolerance. Preserve it for visual judgment before deciding a local exception versus a separately scoped source/fit investigation; no repair or broader tolerance is assumed. The two raw cluster-tie rows (52/102) have every tied top within 27.103 / 12.427 m of its own target, so their heights already satisfy R151; do not reopen shoulder ranking.
+
+**Visual review:** the six complete lone comparisons include 18/34/70 and 52/102/225. Known closed-low screens remain, including lone 34's 809.8 m fitted local depression (49.0 m raw; 785.3 m in prior full v61); these are not classified as artificial solely from depth. The four plates each carry one question. Recommended next action: judge the displayed forms and lone 225 before committing any repair or downstream terrain cycle. F80's later-stage general detail is still absent from the Stage D result. Existing full-globe/interim decisions below remain intact; interim date/content still waits for this author review.
+
 ## 29 October 2026 — next full raised-bed review cycle (APPROVED — R151)
 
 The author answered **“Approved”** to the concrete full-run preflight. Execute the specified Stage D candidate, checks and four plates under its 18 h total/1,000-path limits; no repeated permission question is open. `ChatGPT/world_model/LP_BED_FULL_REVIEW_RESULT_2026-10-29.md` records execution. The preparation entry below is historical.
