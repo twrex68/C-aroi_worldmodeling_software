@@ -136,7 +136,11 @@ Three receipts in `evidence/LP_R04_20261025/` bind this diagnosis: `stage_d_down
 - Actual lone fitting lowers the top from 6,438.478 to 6,241.386 m. The interior Gaussian-residual texture statistic falls from 156.882 to 151.030 m (3.7%); the final value is 149.792 m. The final top is 5,937.739 m after later constraints. These descriptive statistics are not morphology acceptance thresholds, but do not support blaming a wholesale loss of detail on the lone fit. No post-growth cone/prominence action was applied to lone 225. The existing 156.318 m height discrepancy remains separate from the carving request.
 - Baseline source carving fields on the lone are channel-initiation area 14 km², diffusion multiplier 2.7, erodibility multiplier 1.0. All its cells are owned by **tile 24**, one connected growth group with 1,047,515 owned cells in a 5,071,206-cell bounding box `[2609,5178,2871,4845]` (y0,y1,x0,x1). Its saved 600-step run took **2,682.7 s (44 m 43 s)**. The overlapping small tile 107 owns none of this lone; its 29.1 s runtime cannot price the requested test. Neither a 35 km nor 100 km collar is a demonstrated complete context.
 
-### Concrete next cycle — proposed, awaiting author go
+### Concrete next cycle — author approved 30 October
+
+The author replied **“approved”** to this preflight. Execute within the stated limits and stops; the proposal/decision wording below is retained as the approved scope. Live accounting: `LP_LONE225_CARVE_REVIEW_RESULT_2026-10-30.md`.
+
+**Authorized dependency correction:** actual baseline/candidate planner hashes require tiles **24 and 107**, leaving 151 unchanged. The author answered **“Include tile 107; continue within existing limits (recommended)”**. This supersedes the one-tile stop below for exactly these two tiles. Tile 107 adds a measured 29.1 seconds; no limit or scientific setting changed and no attempt clock resets.
 
 **Product:** one inspectable Stage D carving variant for lone 225, compared with the unchanged full-duration baseline. Preserve the original raised bed/ridges, terrain family, target/ceiling rules and prescribed water. Do not make a shoulder-ranking repair, impose a glacial climate, or promote a final terrain result.
 

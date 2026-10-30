@@ -3,16 +3,17 @@ REUSE CHECK: inspected those scratch audits, the v62 summit gate, source contrac
 and existing plate compositor. Reuse component IDs, fill helper and geometry;
 only read saved surfaces, never modify terrain or reinterpret the raw gates.
 """
-import json,os,time
+import json,os,time,sys
 from pathlib import Path
 import numpy as np
 from scipy import ndimage as nd
 import l3_mountain_lem_v62 as D
 import cearoi_s12_sheet_geom_v1 as SG
 root=Path(__file__).resolve().parents[4];rf=root/'v3_new_world/modeling/intermediates/rf1';ev=root/'ChatGPT/world_model/evidence/LP_R04_20261025';t=time.perf_counter()
-p=rf/'mountain_lem_20261029_bed_review_v62_lp';receipt=ev/'bed_full_contacts_20261030.json';assert not receipt.exists()
+carve='--carve-review' in sys.argv
+p=rf/('mountain_lem_20261030_lone225_carve_v63_lp' if carve else 'mountain_lem_20261029_bed_review_v62_lp');receipt=ev/('lone225_v63_contacts_20261030.json' if carve else 'bed_full_contacts_20261030.json');assert not receipt.exists()
 read=lambda p:json.loads(p.read_text(encoding='utf-8'))
-assert read(ev/'lp_bed_review_v62_full_readback.json')['passed']
+assert read(ev/('lone225_v63_full_readback_20261030.json' if carve else 'lp_bed_review_v62_full_readback.json'))['passed']
 report=read(p/'report.json');prior=read(ev/'bed_prefix_core_audit_20261029.json')
 with np.load(rf/'uplift_field_20261029_bed_completion_c35_lp/lp_uplift_field.npz') as f:
     cls=f['source_cls'];lake=f['source_lake_id'];target=f['lone_target'];prot=f['protect'];source=f['z_start']
@@ -21,7 +22,7 @@ with np.load(p/'pass_frame_v19.npz') as f:released=f['released'];crest=f['crest'
 effective=(prot&~released)|crest;lab,n=nd.label(cls==5,D.S8_);obj=nd.find_objects(lab);geo=SG.sheet_geom('lp',*cls.shape)
 surfaces={k:np.load(p/v,mmap_mode='r') for k,v in [('prepared','lp_lem_start.npy'),('raw','lp_lem_raw.npy'),('fit','lp_lem.npy')]}
 surfaces['source']=source
-surfaces['old_full']=np.load(rf/'mountain_lem_20261027_candidatefirst_full_v61_lp/lp_lem.npy',mmap_mode='r')
+surfaces['old_full']=np.load(rf/('mountain_lem_20261029_bed_review_v62_lp/lp_lem.npy' if carve else 'mountain_lem_20261027_candidatefirst_full_v61_lp/lp_lem.npy'),mmap_mode='r')
 surfaces['F80']=np.load(rf/'drainage_integrity_20261001_c2_lp/lp_elev_integrity.npy',mmap_mode='r')
 controls=[];z=surfaces['fit'];prep=surfaces['prepared'];dom=np.load(p/'lp_lem_domain.npy',mmap_mode='r')
 for name,m in masks.items():
@@ -36,7 +37,8 @@ for ident in (18,34,70,52,102,225):
     top=float(z[s][m].max());near=m&(z[s]>=top-.5);errors=z[s][near].astype(float)-target[s][near];stages=[]
     for name,a in surfaces.items():
         q=np.asarray(a[s]);iy,ix=np.unravel_index(np.argmax(np.where(m,q,-np.inf)),q.shape)
-        stages.append(dict(stage=name,core_m=float(a[sy,sx]),top_m=float(q[iy,ix]),top_yx=[int(s[0].start+iy),int(s[1].start+ix)]))
+        inner=nd.binary_erosion(m,iterations=3);residual=q.astype(float)-nd.gaussian_filter(q.astype(float),2)
+        stages.append(dict(stage=name,core_m=float(a[sy,sx]),top_m=float(q[iy,ix]),top_yx=[int(s[0].start+iy),int(s[1].start+ix)],residual_sigma2_std_m=float(residual[inner].std())))
     depressions=[]
     for collar in (12.,24.):
         py,px=int(np.ceil(collar/dy))+2,int(np.ceil(collar/dx))+2;y0,y1=max(0,s[0].start-py),min(cls.shape[0],s[0].stop+py);x0,x1=max(0,s[1].start-px),min(cls.shape[1],s[1].stop+px)

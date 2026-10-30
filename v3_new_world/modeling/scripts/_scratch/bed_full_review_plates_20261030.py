@@ -4,7 +4,7 @@ plates_review_v2 and sheet_geom. Reuse tint/shade, geometry and ETOPO resampling
 replace obsolete red labels and ten-plate layout with the approved four plates.
 Scratch compositor only; no terrain writes, new renderer or scientific gate.
 """
-import hashlib,json,os,time
+import hashlib,json,os,time,sys
 from pathlib import Path
 import numpy as np
 from scipy import ndimage as nd
@@ -14,9 +14,12 @@ import cearoi_s12_sheet_geom_v1 as SG
 import c1_dem_anchors_v1 as DA
 root=Path(__file__).resolve().parents[4];rf=root/'v3_new_world/modeling/intermediates/rf1';ev=root/'ChatGPT/world_model/evidence/LP_R04_20261025';t=time.perf_counter()
 read=lambda p:json.loads(p.read_text(encoding='utf-8'))
-proof=read(ev/'lp_bed_review_v62_full_readback.json');audit=read(ev/'bed_full_contacts_20261030.json');assert proof['passed']
-out=root/'Review/overlays and ai output/LP_R151_full_review_20261030';assert not out.exists();out.mkdir()
-paths=[rf/'mountain_lem_20261029_bed_review_v62_lp/lp_lem.npy',rf/'mountain_lem_20261027_candidatefirst_full_v61_lp/lp_lem.npy',rf/'drainage_integrity_20261001_c2_lp/lp_elev_integrity.npy'];surfaces=[np.load(p,mmap_mode='r') for p in paths]
+carve='--carve-review' in sys.argv
+proof=read(ev/('lone225_v63_full_readback_20261030.json' if carve else 'lp_bed_review_v62_full_readback.json'));audit=read(ev/'bed_full_contacts_20261030.json');assert proof['passed']
+out=root/'Review/overlays and ai output'/('LP_R151_lone225_carve_20261030' if carve else 'LP_R151_full_review_20261030');assert not out.exists();out.mkdir()
+paths=[rf/'mountain_lem_20261029_bed_review_v62_lp/lp_lem.npy',rf/'mountain_lem_20261027_candidatefirst_full_v61_lp/lp_lem.npy',rf/'drainage_integrity_20261001_c2_lp/lp_elev_integrity.npy']
+if carve:paths[:2]=[rf/'mountain_lem_20261030_lone225_carve_v63_lp/lp_lem.npy',paths[0]]
+surfaces=[np.load(p,mmap_mode='r') for p in paths]
 with np.load(rf/'uplift_field_20261029_bed_completion_c35_lp/lp_uplift_field.npz') as f:cls=f['source_cls'];lake=f['source_lake_id'];valley=f['source_valley_active']
 lab,n=nd.label(cls==5,np.ones((3,3),bool));H,W=cls.shape;geo=SG.sheet_geom('lp',H,W);records=[]
 font=ImageFont.truetype('C:/Windows/Fonts/arial.ttf',20);small=ImageFont.truetype('C:/Windows/Fonts/arial.ttf',17);bold=ImageFont.truetype('C:/Windows/Fonts/arialbd.ttf',27)
@@ -33,6 +36,7 @@ def plate(code,title,specs,question,notes):
         lat,lon=[float(np.asarray(v).ravel()[0]) for v in geo.latlon((y0+y1)/2,(x0+x1)/2)];span=((x1-x0)*dx,(y1-y0)*dy)
         text(d,(24,top),f'{label} | {lat:.2f}°N {lon:.2f}°E | {span[0]:.0f} × {span[1]:.0f} km | cell {dx:.2f} × {dy:.2f} km',bold)
         arrays=[np.asarray(a[ss]) for a in surfaces];labels=['C35 / v62 — full Stage D','C34 / v61 — prior full Stage D','F80 — complete chain'];wet=np.isin(cls[ss],(0,1,2))|(lake[ss]>0);steps=[(dy,dx)]*3;waters=[wet]*3;earth_info=None
+        if carve:labels=['C35 / v63 — carving preview','C35 / v62 — preserved baseline','F80 — complete-chain reference']
         if ref:
             with np.load(rf/'etopo2022_windows_20260924_v1'/f'{ref}.npz') as f:earth=DA.resample(f['z'].astype(float),float(np.mean(f['lat'])),2.)
             ny,nx=min(earth.shape[0],round(span[1]/2)),min(earth.shape[1],round(span[0]/2));ey,ex=np.array(earth.shape)//2;earth=earth[ey-ny//2:ey+(ny+1)//2,ex-nx//2:ex+(nx+1)//2]
@@ -43,6 +47,8 @@ def plate(code,title,specs,question,notes):
             xx=150+j*575;pw,ph=550,rh-135;im,k=render(a,ww,ddy,ddx,pw,ph);ox=xx+(pw-im.width)//2;oy=top+66+(ph-im.height)//2;text(d,(xx,top+38),name);page.paste(im,(ox,oy));d.rectangle((xx,top+66,xx+pw,top+66+ph),outline='#A1B0BA')
             if row:
                 stage=next(s for s in row['stages'] if s['stage']==('fit','old_full','F80')[j]);points=[(*row['source_yx'],'#00E875'),(*stage['top_yx'],'#FFD94A')]
+                if carve:
+                    ty,tx=np.unravel_index(np.argmax(np.where(lab[ss]==ident,a,-np.inf)),a.shape);points=[(*row['source_yx'],'#00E875'),(y0+ty,x0+tx,'#FFD94A')]
                 for cy,cx,col in points:xp,yp=ox+(cx-x0)*dx*k,oy+(cy-y0)*dy*k;d.ellipse((xp-5,yp-5,xp+5,yp+5),outline=col,width=3)
                 boundary=(lab[ss]==ident)&~nd.binary_erosion(lab[ss]==ident);by,bx=np.where(boundary);pts=list(zip(ox+bx*dx*k,oy+by*dy*k));d.point(pts,fill='#FFB4F1')
             if ident==-16:
@@ -52,6 +58,13 @@ def plate(code,title,specs,question,notes):
         coverage.append(dict(subject=label,bbox=box,subject_cells=count,full_footprint=bool(row),context_lones=int(np.unique(lab[ss][lab[ss]>0]).size),lake_ids=[int(v) for v in np.unique(lake[ss]) if v>0],route_points=len(audit['pass16']['y']) if ident==-16 else None,earth=earth_info))
     yy=125+rh*len(specs);text(d,(24,yy),notes,small);text(d,(24,yy+30),'Legend: blue = source water; green/brown/white = elevation; pink = lone footprint; green dot = original core; yellow = top or route.',small)
     text(d,(24,yy+72),'Question: '+question,bold);path=out/f'{code}.png';page.save(path);records.append(dict(path=str(path.relative_to(root)),sha256=hashlib.sha256(path.read_bytes()).hexdigest(),question=question,coverage=coverage))
+if carve:
+    r=next(r for r in audit['rows'] if r['lone']==225);a,b,c,e=r['bbox'];dy,dx=geo.step_at((a+c)/2,(b+e)/2);py,px=int(np.ceil(35/dy)),int(np.ceil(35/dx))
+    plate('01_lone225','01  Lone 225 — one selective carving experiment',[('Complete lone and 35 km context',(a-py,b-px,c+py,e+px),225,None)],'Does the carving preview provide the variety you wanted?','Same raised bed, source ridges, family and height constraints. All 4,905 source cells shown. F80 is a complete-chain form reference.')
+    plate('02_context','02  Carving preview — surrounding geography and complete sheet',[('Connected growth-group extent',(2609,2871,5178,4845),None,None),('Entire LP',(0,0,H,W),None,None)],'Are the neighboring terrain changes acceptable?','Only tiles 24 and 107 recomputed; 151 checkpoints reused exactly. These frames show context, not a new whole-sheet erosion run.')
+    assert len(records)==2
+    with (out/'MANIFEST.json').open('x',encoding='utf-8') as f:json.dump(dict(status='REVIEW_PENDING',terrain_accepted=False,plates=records,source_paths=[str(p.relative_to(root)) for p in paths],seconds=time.perf_counter()-t,checks=proof['carving_comparison']),f,indent=2);f.flush();os.fsync(f.fileno())
+    raise SystemExit(0)
 plate('01_whole_lp','01  Whole LP — raised-bed result versus retained baselines',[('Entire LP',(0,0,H,W),None,None)],'Which areas need closer visual review?','153/153 tiles verified. All 13 shaped routes proven. 25 height-only findings accepted; two small cluster ties; L225 remains 156.3 m below target.')
 spec=[]
 for ident in (18,34,70,52,102,225):
