@@ -108,3 +108,14 @@ The explicit proposed single-variant settings, complete-context/reuse checks, me
 The author replied verbatim **“approved”** to the single-variant preflight. This approves the proposed carving settings and the **90-minute aggregate, 500-path, two-plate, four-worker, 32 GiB memory, 8 GiB new output and 64 GiB free-floor** limits. All preflight stop conditions remain binding, including stopping before growth if dependency qualification requires a tile beyond tile 24. No renewed permission is needed within this approved scope. Live result: `ChatGPT/world_model/LP_LONE225_CARVE_REVIEW_RESULT_2026-10-30.md`.
 
 Dependency qualification found exactly tiles 24 and 107 changed, with 151 unchanged. Tile 107's measured baseline cost is 29.1 seconds. The author explicitly answered **“Include tile 107; continue within existing limits (recommended)”** to the narrow scope correction. Both tiles are now authorized for the same single variant. Every prior attempt stays charged; the 90-minute/500-path/two-plate and other limits are unchanged. No further permission is required for this qualified scope.
+
+### Maintainer delivery record — 30 October, approximately 16:55 MDT (not a new author ruling)
+
+The approved variant and checks completed within scope: aggregate 3,819.821 s / 5,400 s; conservative 490/500 path events; two comparison plates; no downstream or final terrain release. See `ChatGPT/world_model/LP_LONE225_CARVE_REVIEW_RESULT_2026-10-30.md` for full evidence and physical limitations. All 153 checkpoints validate, 151 reused files are byte-exact, all 13 shaped passes remain proven, and selected water/fixed banks/valley controls are unchanged. The stronger carving also lowers the original core by 915.968 m, increases the local closed-depth screen to 334.365 m and changes 934 outside-lone cells by over 100 m. These are review findings, not silently accepted geography. A moved highest point now matches its own local target; no height or shoulder-ranking rule was changed.
+
+Delivered plate identities awaiting author response: `LP_R151_lone225_carve_20261030/01_lone225.png`, SHA-256 `790ad62e36923c2ac7a1dea63e7326156de8e97456f9a5ca93cf5ac09010a094`; `02_context.png`, SHA-256 `0fd6422574272492e1d744463dd7129206e6b2837240bfaa376196a8ad27f3a0`. The previous “approved” and tile-107 reply authorize this experiment; they do not constitute visual acceptance of these newly produced plates. Baseline v62, C35, F80 and prior failures/checkpoints remain preserved.
+
+Wall-clock spent: approximately 15:38–16:55 MDT for the approved cycle and delivery.
+Compute and disk consumed: 63 m 40 s including failed qualifications and incidental reserve; under 1.1 GB active new disk.
+Files added: qualified producer/checkpoint/evidence artifacts and two comparison plates; conservative 490/500 path events.
+Product value: complete-context carving preview and quantified side effects are available for author visual judgment.

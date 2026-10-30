@@ -92,6 +92,9 @@ if carve:
     old=rf/'mountain_lem_20261029_bed_review_v62_lp';oldz=np.load(old/'lp_lem.npy',mmap_mode='r');oldraw=np.load(old/'lp_lem_raw.npy',mmap_mode='r')
     binding=read(root/'ChatGPT/world_model/profiles/lp_lone225_carve_review_20261030.json')
     assert report['tile_plan_v35']['rerolled']==[24,107] and report['tile_plan_v35']['resumed_inputs_same']==151
+    recipe=report['lone_carve_v63']['rows'];assert len(recipe)==1 and recipe[0]['lone']==225 and recipe[0]['complete_cells']==recipe[0]['eligible_cells']==4905
+    assert recipe[0]['effective']['accf']==[7.,7.] and recipe[0]['effective']['dmf']==[.5625,.5625]
+    assert np.allclose(recipe[0]['effective']['km'],np.float32(1.25)*np.float32(25/60),rtol=0,atol=0)
     for row in checks:
         if row['tile'] not in (24,107):assert row['sha256']==binding['checkpoints'][f"tile_{row['tile']:04d}.npz"]
     assert np.array_equal(raw[~allowed],oldraw[~allowed])

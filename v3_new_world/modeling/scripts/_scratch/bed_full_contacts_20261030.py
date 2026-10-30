@@ -11,6 +11,39 @@ import l3_mountain_lem_v62 as D
 import cearoi_s12_sheet_geom_v1 as SG
 root=Path(__file__).resolve().parents[4];rf=root/'v3_new_world/modeling/intermediates/rf1';ev=root/'ChatGPT/world_model/evidence/LP_R04_20261025';t=time.perf_counter()
 carve='--carve-review' in sys.argv
+if '--carve-delta-review' in sys.argv:
+    # Extend the saved-array contact screen to quantify the observed collateral changes.
+    p=rf/'mountain_lem_20261030_lone225_carve_v63_lp';old=rf/'mountain_lem_20261029_bed_review_v62_lp'
+    receipt=ev/'lone225_v63_delta_20261030.json';assert not receipt.exists()
+    proof=json.loads((ev/'lone225_v63_full_readback_20261030.json').read_text(encoding='utf-8'));assert proof['passed']
+    z=np.load(p/'lp_lem.npy',mmap_mode='r');base=np.load(old/'lp_lem.npy',mmap_mode='r');delta=z-base
+    dom=np.load(p/'lp_lem_domain.npy',mmap_mode='r');groups,which,tiles=D.make_tiles(dom,*dom.shape)
+    allowed=np.zeros(dom.shape,bool)
+    for i in (24,107):
+        y0,y1,x0,x1=tiles[i]['bbox'];ss=np.s_[y0:y1,x0:x1];allowed[ss]|=(which[groups[ss]]==i)&(groups[ss]>0)
+    with np.load(rf/'uplift_field_20261029_bed_completion_c35_lp/lp_uplift_field.npz') as f:cls=f['source_cls']
+    lab,_=nd.label(cls==5,D.S8_);subject=lab==225;changed=delta!=0
+    def stats(m):
+        yy,xx=np.where(m&changed);v=delta[yy,xx];a=np.abs(v);result=dict(changed=int(len(v)))
+        if len(v):
+            k=int(np.argmax(a));y,x=int(yy[k]),int(xx[k])
+            result.update(abs_quantiles_m=np.percentile(a,[0,50,90,99,100]).tolist(),range_m=[float(v.min()),float(v.max())],
+                over_m={str(q):int((a>q).sum()) for q in (.001,.1,1,10,100,1000)},
+                max_yx=[y,x],max_before_after_m=[float(base[y,x]),float(z[y,x])],max_class=int(cls[y,x]),max_lone=int(lab[y,x]),
+                bbox=[int(yy.min()),int(xx.min()),int(yy.max()+1),int(xx.max()+1)])
+        return result
+    scopes={'subject':stats(subject),'outside_subject':stats(~subject),'outside_grown_tiles':stats(~allowed)}
+    by_class={str(int(k)):stats((cls==k)&~subject) for k in np.unique(cls[changed&~subject])}
+    lone_rows=[]
+    for ident in np.unique(lab[changed&~subject]):
+        if ident: lone_rows.append(dict(lone=int(ident),**stats(lab==ident)))
+    raw=np.load(p/'lp_lem_raw.npy',mmap_mode='r')-np.load(old/'lp_lem_raw.npy',mmap_mode='r')
+    raw_out=raw[~subject];raw_abs=np.abs(raw_out[raw_out!=0])
+    result=dict(seconds=time.perf_counter()-t,scopes=scopes,classes_outside_subject=by_class,lones_outside_subject=lone_rows,
+        raw_outside_subject=dict(changed=int(len(raw_abs)),over100m=int((raw_abs>100).sum()),max_abs_m=float(raw_abs.max())),
+        limitation='Saved-array differences and local screens, not a catchment or artificiality proof; no terrain mutation.')
+    with receipt.open('x',encoding='utf-8') as f:json.dump(result,f,indent=2);f.flush();os.fsync(f.fileno())
+    raise SystemExit(0)
 p=rf/('mountain_lem_20261030_lone225_carve_v63_lp' if carve else 'mountain_lem_20261029_bed_review_v62_lp');receipt=ev/('lone225_v63_contacts_20261030.json' if carve else 'bed_full_contacts_20261030.json');assert not receipt.exists()
 read=lambda p:json.loads(p.read_text(encoding='utf-8'))
 assert read(ev/('lone225_v63_full_readback_20261030.json' if carve else 'lp_bed_review_v62_full_readback.json'))['passed']
