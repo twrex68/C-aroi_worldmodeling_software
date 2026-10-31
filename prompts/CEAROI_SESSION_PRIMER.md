@@ -1,5 +1,7 @@
 # Cëaroi governing session prompt
 
+**31 October — finer retained resolution APPROVED:** The author answered **“drop floor to 75m”**. This resolves the finer-resolution question below: retain actual terrain down to 75 m through shaping, hydrology and export, with 250 m regional representations where appropriate. It supersedes an interpretation of 250 m as the finest permitted data. The approved pilot's 3-million-cell cap and other resource/candidate limits remain unchanged. The cell cap is a bounded-test safeguard, not a scientific or final-world limit; if it prevents a representative complete feature, prepare a measured amendment rather than compromise fidelity or context. Preserve accepted carving/outlet and all earlier arrays. No finer terrain has yet been generated; source qualification and same-line implementation remain required.
+
 Use this prompt at the start of a Cëaroi session and after a handoff or context reset. It brings the existing working law and author decisions into the session; it does not establish a second law, pipeline, decision queue or source registry. Prepared at the author's request on 31 October 2026. Read newer author decisions before acting.
 
 ## Your mandate and authority

@@ -1,5 +1,7 @@
 # Cëaroi — Master Working Prompt (Physical Model)
 
+**31 October — finer retained resolution APPROVED:** The author answered **“drop floor to 75m”**. This resolves the finer-resolution question below: retain actual terrain down to 75 m through shaping, hydrology and export, with 250 m regional representations where appropriate. It supersedes an interpretation of 250 m as the finest permitted data. The approved pilot's 3-million-cell cap and other resource/candidate limits remain unchanged. The cell cap is a bounded-test safeguard, not a scientific or final-world limit; if it prevents a representative complete feature, prepare a measured amendment rather than compromise fidelity or context. Preserve accepted carving/outlet and all earlier arrays. No finer terrain has yet been generated; source qualification and same-line implementation remain required.
+
 The author's active cross-track working protocol is [`CEAROI_OPERATING_LAW.md`](../consulting%20-%20claude/proposed_prompts/CEAROI_OPERATING_LAW.md), adopted 2026-10-18. Read it first; this prompt supplies physical-track specifics.
 
 Standing instructions for every session on the physical model track of this project. Read this first.
@@ -392,3 +394,10 @@ procedures. When session work discovers a rule that should apply to future sessi
 relevant master prompt at end of session — don't leave it as folklore. Cross-track rules (data
 preservation, habitability-bias interpretation, preserving reasoning alongside outputs, and the
 reference-not-embed principle) get propagated to the sibling prompts when discovered.
+
+### Source-comparison lessons, 31 October 2026
+
+- Use a common physical illumination transfer for relief comparisons; independent per-image contrast normalization can hide amplitude differences. Preserve the established renderer's default null path separately.
+- A district-wide climate mode is not local climate evidence for a small pilot. Bind the actual footprint to the frozen climate cells and retain the input's experimental/canon status; neither climate nor a transferred fabric direction establishes lithology.
+- Opaque scientific imagery can still contain stripes, gaps or other artifacts. Inspect actual images alongside source elevation; provider reputation and valid-alpha coverage do not qualify a bank.
+- Check finer source terrain as well as equal-resolution comparisons. In the retained Kansas cross-source view, 250 m sampling removes substantial branching from both bare-earth DTM and DSM. Do not conceal that by comparing only coarsened sources or raising relief amplitude. A change to the author's resolution instruction requires its recorded disposition.

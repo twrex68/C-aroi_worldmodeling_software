@@ -355,3 +355,107 @@ Read `ChatGPT/world_model/LP_FINE_GIS_REPAIR_PROGRESS_2026-10-31.md`. Recheck th
 - [14: checked source/request](https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage?bbox=-100.84964710767267%2C39.230203696209365%2C-100.15035289232733%2C39.769796303790635&bboxSR=4326&imageSR=4326&size=4096%2C4096&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&adjustAspectRatio=false&f=json) — Actual acquisition request; response retained in fine_gis_raw.zip.
 - [15: checked source/request](https://elevation.nationalmap.gov/arcgis/rest/directories/elevation_output/3DEPElevation_ImageServer/_ags_f9affb77_6019_45a0_8c05_073bb15970df.tif) — Actual public temporary GeoTIFF download URL; preserved bytes/hash, URL may expire.
 - [16: checked source/request](https://elevation.nationalmap.gov/arcgis/rest/directories/elevation_output/3DEPElevation_ImageServer/_ags_91732565_8185_493e_af9e_107920c71a99.tif) — Actual public temporary GeoTIFF download URL; preserved bytes/hash, URL may expire.
+
+## Approved continuation: additional source register and audit instructions
+
+Audit the consolidated source/domain/code record in `ChatGPT/world_model/LP_FINE_GIS_REPAIR_PROGRESS_2026-10-31.md`. Do not promote the 16 discovery locations to a qualified subclass bank. Inspect raw source bytes and saved scientific images; opaque PNG coverage is not cloud/artifact qualification. Check the source-locked Kansas USGS item separately from the older multiresolution mosaic. Confirm that the same place from two providers counts once geographically. Confirm that source-derived fine relief survives downsampling before promising fidelity at 250 m. The finer-retained-resolution question is pending author disposition; no new resolution has been adopted.
+
+Read/opened primary sources this continuation (depth and limitations):
+
+- https://nasa-gibs.github.io/gibs-api-docs/access-basics/ — service/request documentation read.
+- https://nasa-gibs.github.io/gibs-api-docs/python-usage/ — usage lead consulted; existing acquisition line retained.
+- https://gibs.earthdata.nasa.gov/layer-metadata/v1.0/Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual.json — actual metadata retained and parsed; underlying GWELDYR031, 30 m, scientific visualization.
+- https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetCapabilities&VERSION=1.1.1 — actual XML retained and parsed, explicit epoch domain. Web XML rendering limitations did not prevent bounded acquisition.
+- https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi — exact individual GetMap requests are in the raw acquisition manifests, not inferred from this base URL.
+- https://lpdaac.usgs.gov/documents/2085/GWELD_ATBD_V32.pdf — overview/contents reviewed, not full algorithm verification; v3.2 is not the actual GIBS v031 product.
+- https://www.kgs.ku.edu/Publications/Bulletins/99/07_drain.html — regional drainage/erosional and alluvial surface discussion read, not exact-crop lithological certification.
+- https://www.kgs.ku.edu/Physio/osage.html — cuesta and alternating-rock landscape discussion read; exact Kansas crop match unproven.
+- https://ceregeo.github.io/Ceregeo/pages/carta_suelos/ — official academic soil-map landing read; map data not acquired.
+- https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/calcul-altimetrique/ — official IGN altimetry API documentation read (source/accuracy reporting, limits and missing-value semantics). No IGN elevations acquired yet.
+- https://data.geopf.fr/altimetrie/resources/ign_rge_alti_wld — resource identifier from that documentation; not an acquired local DTM.
+- https://data.geopf.fr/altimetrie/1.0/calcul/alti/rest/elevation.json — documented point-elevation endpoint, not executed.
+- https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/query?objectIds=4771&outFields=*&returnGeometry=true&outSR=4326&f=json — actual successful retained catalogue response despite web-view failure. Dataset n39w097, NAVD88, native 1/3 arcsecond. Footprint/date/source fields remain in raw ZIP.
+- https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/13/TIFF/current/n39w097/USGS_13_n39w097.tif — provider source URL from retained item; source-locked service export acquired, not this full direct TIFF.
+
+Opened but retrieval failed or only indexed excerpts available (do not cite as fully read):
+
+- https://www.usgs.gov/faqs/what-projection-horizontal-datum-vertical-datum-and-resolution-a-usgs-digital-elevation-model — indexed excerpt; direct timeout.
+- https://www.usgs.gov/3d-elevation-program/about-3dep-products-services — indexed excerpt; direct timeout.
+- https://geoportal.lneg.pt/download/maps/50k/news/44-A.pdf — indexed geomorphology excerpt; direct retrieval exceeded tool size (17.58 MB).
+- https://www.gub.uy/ministerio-ambiente/sites/ministerio-ambiente/files/documentos/publicaciones/Pan%20Nacional%20de%20Aguas%20%281-79%29.pdf — indexed geological/topographic section; direct timeout.
+- https://www.geoportail-urbanisme.gouv.fr/api/document/82002eff29a87d08d4fec85460bc21e0/download-file/200067130_rapport_1_20161212_C.pdf — indexed Puisaye context; direct 404.
+- https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/query?where=Name%3D%27n33w083%27&outFields=OBJECTID%2CName%2CLowPS%2CVerticalDatum%2CDEM_Type%2CResolution_X%2CResolution_Y%2CURL%2CMetadata&returnGeometry=false&f=pjson — web request unavailable; no Georgia USGS source acquisition.
+
+Additional followed/search leads (not qualified datasets or fully read papers):
+
+- https://viale.gob.ar/wp-content/uploads/2022/03/EsIA-Ampliacion-Red-de-Gas-Natural-Viale-INSU-SERV-SRL.pdf
+- https://ide-fcyt.github.io/IDE-FCyT/pages/carta_de_suelos/
+- https://www.argentina.gob.ar/node/150703
+- https://revista.geologica.org.ar/raga/article/view/1407
+- https://www.lneg.pt/area/geologia-e-recursos-geologicos/geoinformacao/geoportal/
+- https://infoterre.brgm.fr/page/geoservices-ogc
+- https://run.unl.pt/bitstream/10362/11882/1/Santos_2013.pdf
+- https://ferreiradoalentejo.pt/wp-content/uploads/2020/10/VOLUME-II.-O-CONHECIMENTO-BIOF%C3%8DSICO-E-O-ORDENAMENTO-DO-TERRIT%C3%93RIO_DP.pdf
+- https://pubs.usgs.gov/tm/11b9/tm11B9.pdf
+- https://www.data.gouv.fr/datasets/rge-alti-r
+- https://cartes.gouv.fr/aide/fr/partenaires/ign/observations-regulieres-territoire/relief/rge-alti/
+- https://www.data.gouv.fr/dataservices/api-geoplateforme-calcul-altimetrique
+- https://gis.utah.gov/products/sgid/elevation/usgs-3d-elevation-program/
+- https://www.kgs.ku.edu/Publications/KR/kr_geol.html
+- https://geokansas.ku.edu/physiographic-regions
+- https://www.kgs.ku.edu/Publications/OFR/2016/OFR16_01/index.html
+- https://kgs.ku.edu/generalized-physiographic-map-kansas
+- https://infoterre.brgm.fr/rapports/RP-64002-FR.pdf
+- https://sigessn.brgm.fr/spip.php?article323=
+- https://pubs.usgs.gov/wri/1996/4179/report.pdf
+- https://water.usgs.gov/nawqa-only/aq/pa_internal/nacp/hydrogeologicframework.html
+- https://ngmdb.usgs.gov/docs/pamphlets/2416_t.pdf
+- https://ga.water.usgs.gov/www2/projects/coastal/wrir_01_4107.pdf
+
+The exact Copernicus TIFF URLs, GIBS image requests, USGS export requests and returned service hrefs are retained in these manifests beneath `ChatGPT/world_model/evidence/LP_R04_20261025/`: `earth_plains_discovery_20261031/manifest.json`, `earth_plains_discovery_20261031_r2/manifest.json`, `scientific_imagery_20261031/manifest.json` (failed), `scientific_imagery_20261031_r2/manifest.json`, `source_qualification_acquisition_20261031/imagery/manifest.json` and `source_qualification_acquisition_20261031/gis/manifest.json`. Audit them as part of this link register; raw retained metadata is authoritative over mutable endpoint contents.
+
+### Exact retained acquisition request URLs
+
+These requests are retained-byte acquisition provenance, not additional scientific reading. Transient service-download URLs may expire; use the hashed raw archive.
+- https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N26_00_E080_00_DEM/Copernicus_DSM_COG_10_N26_00_E080_00_DEM.tif
+- https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N32_00_W083_00_DEM/Copernicus_DSM_COG_10_N32_00_W083_00_DEM.tif
+- https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N35_00_E108_00_DEM/Copernicus_DSM_COG_10_N35_00_E108_00_DEM.tif
+- https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N38_00_W008_00_DEM/Copernicus_DSM_COG_10_N38_00_W008_00_DEM.tif
+- https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N38_00_W097_00_DEM/Copernicus_DSM_COG_10_N38_00_W097_00_DEM.tif
+- https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N39_00_W101_00_DEM/Copernicus_DSM_COG_10_N39_00_W101_00_DEM.tif
+- https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N40_00_W097_00_DEM/Copernicus_DSM_COG_10_N40_00_W097_00_DEM.tif
+- https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N47_00_E003_00_DEM/Copernicus_DSM_COG_10_N47_00_E003_00_DEM.tif
+- https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N48_00_E002_00_DEM/Copernicus_DSM_COG_10_N48_00_E002_00_DEM.tif
+- https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N52_00_E019_00_DEM/Copernicus_DSM_COG_10_N52_00_E019_00_DEM.tif
+- https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S21_00_W050_00_DEM/Copernicus_DSM_COG_10_S21_00_W050_00_DEM.tif
+- https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S27_00_E027_00_DEM/Copernicus_DSM_COG_10_S27_00_E027_00_DEM.tif
+- https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S33_00_W060_00_DEM/Copernicus_DSM_COG_10_S33_00_W060_00_DEM.tif
+- https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S34_00_W057_00_DEM/Copernicus_DSM_COG_10_S34_00_W057_00_DEM.tif
+- https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S34_00_W061_00_DEM/Copernicus_DSM_COG_10_S34_00_W061_00_DEM.tif
+- https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S35_00_E019_00_DEM/Copernicus_DSM_COG_10_S35_00_E019_00_DEM.tif
+- https://elevation.nationalmap.gov/arcgis/rest/directories/elevation_output/3DEPElevation_ImageServer/_ags_c1d5cdb6_d568_4a70_8097_43ba18ffe882.tif
+- https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer?f=pjson
+- https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage?bbox=-96.84473995885213%2C38.230203696209365%2C-96.15526004114787%2C38.769796303790635&bboxSR=4326&imageSR=4326&size=4096%2C4096&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&adjustAspectRatio=false&f=json&mosaicRule=%7B%22mosaicMethod%22%3A%22esriMosaicLockRaster%22%2C%22lockRasterIds%22%3A%5B4771%5D%2C%22mosaicOperation%22%3A%22MT_FIRST%22%7D
+- https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/query?objectIds=4771&outFields=*&returnGeometry=true&outSR=4326&f=json
+- https://gibs.earthdata.nasa.gov/layer-metadata/v1.0/Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual.json
+- https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi
+- https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetCapabilities&VERSION=1.1.1
+- https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&SRS=EPSG%3A4326&BBOX=-100.61654903589088%2C39.41006789873646%2C-100.38345096410912%2C39.58993210126354&WIDTH=1280&HEIGHT=1280&LAYERS=Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual&STYLES=&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2000-12-01
+- https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&SRS=EPSG%3A4326&BBOX=-49.59601235341012%2C-20.589932101263546%2C-49.40398764658988%2C-20.410067898736454&WIDTH=1280&HEIGHT=1280&LAYERS=Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual&STYLES=&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2000-12-01
+- https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&SRS=EPSG%3A4326&BBOX=-56.6075374746248%2C-33.33993210126354%2C-56.3924625253752%2C-33.16006789873646&WIDTH=1280&HEIGHT=1280&LAYERS=Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual&STYLES=&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2000-12-01
+- https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&SRS=EPSG%3A4326&BBOX=-59.35639555428731%2C-32.38993210126354%2C-59.14360444571269%2C-32.210067898736455&WIDTH=1280&HEIGHT=1280&LAYERS=Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual&STYLES=&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2000-12-01
+- https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&SRS=EPSG%3A4326&BBOX=-60.60784702039976%2C-33.58993210126354%2C-60.39215297960024%2C-33.41006789873646&WIDTH=1280&HEIGHT=1280&LAYERS=Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual&STYLES=&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2000-12-01
+- https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&SRS=EPSG%3A4326&BBOX=-7.914359777863079%2C38.060067898736456%2C-7.685640222136921%2C38.23993210126354&WIDTH=1280&HEIGHT=1280&LAYERS=Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual&STYLES=&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2000-12-01
+- https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&SRS=EPSG%3A4326&BBOX=-82.60663150748093%2C32.41006789873646%2C-82.39336849251907%2C32.58993210126354&WIDTH=1280&HEIGHT=1280&LAYERS=Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual&STYLES=&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2000-12-01
+- https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&SRS=EPSG%3A4326&BBOX=-96.61491331961737%2C38.41006789873646%2C-96.38508668038263%2C38.58993210126354&WIDTH=1280&HEIGHT=1280&LAYERS=Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual&STYLES=&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2000-12-01
+- https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&SRS=EPSG%3A4326&BBOX=-96.61826853724455%2C40.41006789873646%2C-96.38173146275545%2C40.58993210126354&WIDTH=1280&HEIGHT=1280&LAYERS=Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual&STYLES=&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2000-12-01
+- https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&SRS=EPSG%3A4326&BBOX=108.38953397983973%2C35.41006789873646%2C108.61046602016027%2C35.58993210126354&WIDTH=1280&HEIGHT=1280&LAYERS=Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual&STYLES=&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2000-12-01
+- https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&SRS=EPSG%3A4326&BBOX=19.35227036901798%2C52.41006789873646%2C19.64772963098202%2C52.58993210126354&WIDTH=1280&HEIGHT=1280&LAYERS=Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual&STYLES=&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2000-12-01
+- https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&SRS=EPSG%3A4326&BBOX=19.691136318931104%2C-34.38993210126354%2C19.908863681068897%2C-34.210067898736455&WIDTH=1280&HEIGHT=1280&LAYERS=Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual&STYLES=&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2000-12-01
+- https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&SRS=EPSG%3A4326&BBOX=2.3642780255355844%2C48.41006789873646%2C2.6357219744644156%2C48.58993210126354&WIDTH=1280&HEIGHT=1280&LAYERS=Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual&STYLES=&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2000-12-01
+- https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&SRS=EPSG%3A4326&BBOX=27.39950983544474%2C-26.589932101263546%2C27.60049016455526%2C-26.410067898736454&WIDTH=1280&HEIGHT=1280&LAYERS=Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual&STYLES=&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2000-12-01
+- https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&SRS=EPSG%3A4326&BBOX=3.1163738051547534%2C47.61006789873646%2C3.3836261948452466%2C47.789932101263545&WIDTH=1280&HEIGHT=1280&LAYERS=Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual&STYLES=&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2000-12-01
+- https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&SRS=EPSG%3A4326&BBOX=80.39950983544473%2C26.410067898736454%2C80.60049016455527%2C26.589932101263546&WIDTH=1280&HEIGHT=1280&LAYERS=Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual&STYLES=&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2000-12-01
+- https://nasa-gibs.github.io/gibs-api-docs/access-basics/
+- https://registry.opendata.aws/copernicus-dem/
+- https://www.usgs.gov/3d-elevation-program/about-3dep-products-services
