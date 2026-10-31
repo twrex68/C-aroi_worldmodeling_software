@@ -1,5 +1,12 @@
 # Author decision queue
 
+## 30 October 2026, approximately 21:02 MDT — drainage resolved; transition-class disposition
+
+The author approved, verbatim: **“Approved, fix the seam drainage rule and continue the downstream stages within the existing limits, keeping the improved carving and accepted outlet.”** The preceding drainage stop is resolved: seam v12 independently passes, zero target closure/zero new basins; water/banks/pass routes and improved carving preserved. The separate R106-2 per-class transition gate remains red: **range/margin 18.01%, island plateau 15.05%, limit 15%**. No Stage E or later run has started. Full evidence/costs: `ChatGPT/world_model/LP_DOWNSTREAM_RESULT_2026-10-30.md`.
+
+**Decision:** focused correction of these residual joins through the existing seam line while retaining the accepted carving/outlet and source constraints, then qualified downstream continuation (recommended); or explicitly allow a review-only downstream continuation with those two red classes retained for later disposition. The latter is a gate exception, not an automatic consequence of drainage approval. Comparison plate `LP_downstream_seam_v12_20261030/02_transition_screens.png`, SHA `4677741ed242639165d50c05ba99b20060e8c84b3ac559c1fff69c2d14bed2cc`; whole-sheet/carving plate SHA `670546c761983887768180995cd07982d3274eba7923bfec30ddf38fcff466f9`. One whole seam run now measures 4 m 22 s plus checks; no Stage D recompute. Limits unchanged: cumulative 26 min/3 h, 360/500 conservative path events, three/four plates, ~2.132 GB/24 GiB. Remaining work needs an exact path plan before launch. Operating Law §3-G2 and R106-2 require disposition before advancing; no automatic approval rejection occurred.
+
+
 ## 30 October 2026, 19:44 MDT — downstream seam outlet regression STOP
 
 The author approved the downstream cycle, but its first saved seam output re-closes the accepted lone-225 exit by **89.147 m** (91 new basin cells); water/banks/pass routes remain unchanged. Diagnosis: seam's fixed 0.01 m breach step rejects the accepted 0.001831 m descending step on a held cell before reaching the raised exit. No later stage runs. Details, exact support and spend: `ChatGPT/world_model/LP_DOWNSTREAM_RESULT_2026-10-30.md`; plate `Review/overlays and ai output/LP_downstream_seam_stop_20261030/01_etopo_and_depression.png`, SHA `d37584cb391b63a8e28c79dfd35d5b343e2d11769cab7ed6b9e701e88c1312cb`.

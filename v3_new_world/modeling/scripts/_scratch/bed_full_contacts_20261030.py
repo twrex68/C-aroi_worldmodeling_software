@@ -65,6 +65,7 @@ if '--downstream-check' in sys.argv:
     parent_command=contract['producer_command'].copy()
     if Path(parent_command[0]).stem.startswith('l3_seam_grade_'):
         parent_command[0]='l3_seam_grade_v7.py';parent_command.remove('--native-source')
+        if '--input-descent' in parent_command:parent_command.remove('--input-descent')
         i=parent_command.index('--input-heights');del parent_command[i:i+2]
     for key,digest in CHAIN._base_input_signatures(parent_command).items():
         if contract['inputs'].get(key)!=digest:changed_bindings.append(key)

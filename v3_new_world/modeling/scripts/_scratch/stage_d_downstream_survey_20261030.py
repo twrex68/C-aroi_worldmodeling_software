@@ -11,13 +11,79 @@ from scipy import ndimage as nd
 import l3_glacial_v10 as G
 import cearoi_s12_sheet_geom_v1 as SG
 root=Path(__file__).resolve().parents[4];rf=root/'v3_new_world/modeling/intermediates/rf1';ev=root/'ChatGPT/world_model/evidence/LP_R04_20261025';start=time.perf_counter()
-receipt=ev/('native_floor_qualification_20261030/READBACK.json' if '--qualify-native-floor' in sys.argv else 'native_downstream_qualification_20261030/READBACK.json' if '--qualify-native-seam' in sys.argv else 'downstream_native_interfaces_20261030.json' if '--native-interfaces' in sys.argv else 'stage_d_downstream_survey_20261030.json');assert not receipt.exists()
+receipt=ev/('input_descent_qualification_20261030/READBACK.json' if '--qualify-input-descent' in sys.argv else 'native_floor_qualification_20261030/READBACK.json' if '--qualify-native-floor' in sys.argv else 'native_downstream_qualification_20261030/READBACK.json' if '--qualify-native-seam' in sys.argv else 'downstream_native_interfaces_20261030.json' if '--native-interfaces' in sys.argv else 'stage_d_downstream_survey_20261030.json');assert not receipt.exists()
 read=lambda p:json.loads(p.read_text(encoding='utf-8'))
 def sha(p):
     h=hashlib.sha256()
     with p.open('rb') as f:
         for b in iter(lambda:f.read(8*1024*1024),b''):h.update(b)
     return h.hexdigest()
+if '--qualify-input-descent' in sys.argv:
+    if '--receipt-dir' in sys.argv:receipt=Path(sys.argv[sys.argv.index('--receipt-dir')+1])/'READBACK.json'
+    receipt.parent.mkdir(exist_ok=False)
+    sys.stderr=(receipt.parent/'diagnostic.log').open('x',encoding='utf8',buffering=1)
+    import l3_seam_grade_v9 as P
+    import l3_seam_grade_v10 as N
+    if '--repair-producer' in sys.argv:
+        import importlib
+        N=importlib.import_module(sys.argv[sys.argv.index('--repair-producer')+1])
+    import l3_mountain_lem_v62 as D
+    tests=[]
+    for level,nxt in ((548.636962890625,548.635131835938),(100.,100.),(100.,101.),(100.,99.),(100.,99.99999)):
+        legacy=N.input_descent_level(level,nxt,False);active=N.input_descent_level(level,nxt,True)
+        assert legacy==level-.01
+        assert active<level and (active>=nxt if nxt<level else active<nxt)
+        tests.append(dict(level=level,input_next=nxt,legacy=legacy,active=active))
+    box=[3535,3209,5082,4032];y0,x0,y1,x1=box;sw=np.s_[y0:y1,x0:x1]
+    lem=rf/'mountain_lem_20261030_lone225_carve_v63_lp';seam=rf/'seam_grade_20261030_native_downstream_v9_lp'
+    with np.load(rf/'uplift_field_20261029_bed_completion_c35_lp/lp_uplift_field.npz') as f:
+        cls=f['source_cls'][sw];water=np.isin(cls,(0,1,2,3))|(f['source_lake_id'][sw]>0)|f['source_selected_water'][sw]
+        frozen=water|np.isin(cls,(5,7,9))
+        for key in ('protect','outlets','canyon_trunk','source_water_island','source_fixed_bank','source_valley_active'):frozen|=f[key][sw]
+        dom=np.load(lem/'lp_lem_domain.npy',mmap_mode='r')[sw]
+        frozen|=(f['u_shape'][sw]>0)&(np.isin(cls,(4,5,6,11))|f['lem_extra'][sw])&~dom
+        minimum=f['source_minimum_land_height_m'][sw];ceil=f['ceiling'][sw]
+    with np.load(lem/'pass_frame_v19.npz') as f:frozen|=f['crest'][sw]|f['released'][sw]
+    with np.load(lem/'pass_ramp_v24.npz') as f:q=f['fill'][sw];frozen|=np.isfinite(q)&(q!=0)
+    zi=np.array(np.load(rf/'drainage_integrity_20261030_lone225_local_v7_lp/lp_elev_integrity.npy',mmap_mode='r')[sw])
+    zo=np.array(np.load(seam/'lp_lem.npy',mmap_mode='r')[sw]);changed=zo!=zi
+    # The output surface is the effective upper bound of this read-only repair test.
+    # No accepted height may be newly raised by this qualification.
+    ceil=np.maximum(ceil,zo);dy,dx=SG.sheet_geom('lp').mean_step_km()
+    a=zo.copy();b=zo.copy();args=(zi,changed,water,frozen,ceil,dy,dx)
+    ra=P.repair_drainage(a,*args,minimum=minimum);rb=N.repair_drainage(b,*args,minimum=minimum)
+    assert np.array_equal(a,b) and ra==rb
+    q=zo.copy();rows=[]
+    for k in range(8):
+        current=N.repair_drainage(q,zi,q!=zi,water,frozen,ceil,dy,dx,pass_no=k+1,minimum=minimum,input_descent=True)
+        for row in current:row['pass']=k+1
+        rows+=current
+        if sum(row['new_basins'] for row in current)==0:break
+    seeds=water.copy();seeds[[0,-1]]=True;seeds[:,[0,-1]]=True
+    labs,new,filled,_=N._new_basins(zi,q,seeds)
+    blocked=[]
+    fi=N.E5.fill_epsilon(zi.astype(float),seeds,1e-4,np.ones(8),False).reshape(zi.shape)
+    rec=N.d8_receivers(fi,dy,dx).ravel()
+    for j in new:
+        cells=np.flatnonzero(labs.ravel()==j);cur=int(cells[np.argmin(q.ravel()[cells])]);lev=float(q.flat[cur]);initial=cur
+        for counter in range(20000):
+            nxt=int(rec[cur])
+            if nxt<0:break
+            lev=N.input_descent_level(lev,float(zi.flat[nxt]),True)
+            if q.flat[nxt]>lev:
+                if q.flat[nxt]!=zi.flat[nxt] and not frozen.flat[nxt] and zi.flat[nxt]<=lev:pass
+                else:
+                    blocked.append(dict(basin=int(j),cells=len(cells),start_yx=[int(initial//q.shape[1]+y0),int(initial%q.shape[1]+x0)],at_yx=[int(nxt//q.shape[1]+y0),int(nxt%q.shape[1]+x0)],steps=counter,level=lev,input_m=float(zi.flat[nxt]),output_m=float(q.flat[nxt]),frozen=bool(frozen.flat[nxt])));break
+            else:lev=float(q.flat[nxt])
+            cur=nxt
+    depth=D._fill_from_edge(q.astype(float),np.ones(q.shape,bool))-q
+    closure=float(depth[3754-y0,3724-x0])
+    assert np.array_equal(q[frozen],zo[frozen]) and not np.any(q<minimum) and np.isfinite(q).all()
+    result=dict(passed=closure<.01,seconds=time.perf_counter()-start,bbox=box,unit_cases=tests,null_kernel_byte_exact=True,held_exact=True,minimum_preserved=True,
+        accepted_outlet_closure_m=closure,new_basins_after=len(new),changed_cells=int((q!=zo).sum()),repair_rows=rows,blockers=blocked,code_sha256=sha(Path(N.__file__)),producer=Path(N.__file__).name,
+        limitation='In-memory qualification on complete reported seam zone, no terrain published. Full producer and independent readback still required.')
+    with receipt.open('x',encoding='utf8') as stream:json.dump(result,stream,indent=2);stream.flush();os.fsync(stream.fileno())
+    print(json.dumps(result));raise SystemExit(0 if result['passed'] else 1)
 if '--qualify-native-floor' in sys.argv:
     import ast
     import l3_seam_grade_v8 as P

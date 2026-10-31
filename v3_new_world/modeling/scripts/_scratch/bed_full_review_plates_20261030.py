@@ -16,10 +16,11 @@ root=Path(__file__).resolve().parents[4];rf=root/'v3_new_world/modeling/intermed
 read=lambda p:json.loads(p.read_text(encoding='utf-8'))
 breach='--breach-review' in sys.argv
 seam='--seam-review' in sys.argv
+seam_final='--seam-final-review' in sys.argv
 hydro='--carve-hydro-reference' in sys.argv or breach or seam
-carve='--carve-review' in sys.argv or hydro
+carve='--carve-review' in sys.argv or hydro or seam_final
 proof=read(ev/('lone225_v63_full_readback_20261030.json' if carve else 'lp_bed_review_v62_full_readback.json'));audit=read(ev/'bed_full_contacts_20261030.json');assert proof['passed']
-out=root/'Review/overlays and ai output'/('LP_downstream_seam_stop_20261030' if seam else 'LP_R151_lone225_repaired_20261030' if breach else 'LP_R151_lone225_etopo_20261030' if hydro else 'LP_R151_lone225_carve_20261030' if carve else 'LP_R151_full_review_20261030');assert not out.exists();out.mkdir()
+out=root/'Review/overlays and ai output'/('LP_downstream_seam_v12_20261030' if seam_final else 'LP_downstream_seam_stop_20261030' if seam else 'LP_R151_lone225_repaired_20261030' if breach else 'LP_R151_lone225_etopo_20261030' if hydro else 'LP_R151_lone225_carve_20261030' if carve else 'LP_R151_full_review_20261030');assert not out.exists();out.mkdir()
 paths=[rf/'mountain_lem_20261029_bed_review_v62_lp/lp_lem.npy',rf/'mountain_lem_20261027_candidatefirst_full_v61_lp/lp_lem.npy',rf/'drainage_integrity_20261001_c2_lp/lp_elev_integrity.npy']
 if carve:paths[:2]=[rf/'mountain_lem_20261030_lone225_carve_v63_lp/lp_lem.npy',paths[0]]
 if breach:
@@ -27,6 +28,9 @@ if breach:
     paths[:2]=[rf/'drainage_integrity_20261030_lone225_local_v7_lp/lp_elev_integrity.npy',paths[0]]
 if seam:
     paths[:2]=[rf/'seam_grade_20261030_native_downstream_v9_lp/lp_lem.npy',rf/'drainage_integrity_20261030_lone225_local_v7_lp/lp_elev_integrity.npy']
+if seam_final:
+    proof=read(ev/'seam_native_v12_readback_20261030/READBACK.json');assert proof['passed']
+    paths[:2]=[rf/'seam_grade_20261030_native_downstream_v12_lp/lp_lem.npy',rf/'drainage_integrity_20261030_lone225_local_v7_lp/lp_elev_integrity.npy']
 surfaces=[np.load(p,mmap_mode='r') for p in paths]
 with np.load(rf/'uplift_field_20261029_bed_completion_c35_lp/lp_uplift_field.npz') as f:cls=f['source_cls'];lake=f['source_lake_id'];valley=f['source_valley_active']
 lab,n=nd.label(cls==5,np.ones((3,3),bool));H,W=cls.shape;geo=SG.sheet_geom('lp',H,W);records=[]
@@ -38,17 +42,29 @@ def render(a,water,dy,dx,width,height):
     return Image.fromarray(R.tint_shade(q,wet,1/k,1/k)),k
 def plate(code,title,specs,question,notes):
     rh=470 if len(specs)>3 else 610;page=Image.new('RGB',(1900,190+rh*len(specs)+150),'#F5F8F9');d=ImageDraw.Draw(page);d.rectangle((0,0,1900,115),fill='#17394D')
-    text(d,(24,18),title,bold,'white');text(d,(24,64),'Stage D review only | north up | fixed 315° / 45° light and height tint | no terrain acceptance',font,'white');coverage=[]
+    text(d,(24,18),title,bold,'white');text(d,(24,64),'Seam stage only | north up | fixed 315° / 45° light and height tint | later stages not released' if seam_final else 'Stage D review only | north up | fixed 315° / 45° light and height tint | no terrain acceptance',font,'white');coverage=[]
     for i,(label,box,ident,ref) in enumerate(specs):
         top=125+i*rh;y0,x0,y1,x1=box;assert 0<=y0<y1<=H and 0<=x0<x1<=W;ss=np.s_[y0:y1,x0:x1];dy,dx=geo.step_at((y0+y1)/2,(x0+x1)/2)
         lat,lon=[float(np.asarray(v).ravel()[0]) for v in geo.latlon((y0+y1)/2,(x0+x1)/2)];span=((x1-x0)*dx,(y1-y0)*dy)
         text(d,(24,top),f'{label} | {lat:.2f}°N {lon:.2f}°E | {span[0]:.0f} × {span[1]:.0f} km | cell {dx:.2f} × {dy:.2f} km',bold)
         arrays=[np.asarray(a[ss]) for a in surfaces];labels=['C35 / v62 — full Stage D','C34 / v61 — prior full Stage D','F80 — complete chain'];wet=np.isin(cls[ss],(0,1,2))|(lake[ss]>0);steps=[(dy,dx)]*3;waters=[wet]*3;earth_info=None
         if carve:labels=['C35 / v63 — carving preview','C35 / v62 — preserved baseline','F80 — complete-chain reference']
+        if seam_final:labels=['Seam v12 — corrected drainage','Accepted carving + outlet repair','F80 — older complete-chain reference']
         if ref:
-            with np.load(rf/'etopo2022_windows_20260924_v1'/f'{ref}.npz') as f:earth=DA.resample(f['z'].astype(float),float(np.mean(f['lat'])),2.)
+            with np.load(rf/'etopo2022_windows_20260924_v1'/f'{ref}.npz') as f:
+                earth=DA.resample(f['z'].astype(float),float(np.mean(f['lat'])),2.)
+                earth_center=[float(np.mean(f['lat'])),float(np.mean(f['lon']))]
             ny,nx=min(earth.shape[0],round(span[1]/2)),min(earth.shape[1],round(span[0]/2));ey,ex=np.array(earth.shape)//2;earth=earth[ey-ny//2:ey+(ny+1)//2,ex-nx//2:ex+(nx+1)//2]
             arrays=[arrays[0],arrays[2],np.maximum(earth,0)];labels=['C35 / v62 — full Stage D','F80 — complete chain',f'ETOPO 2022: {ref}'];waters=[wet,wet,earth<=0];steps=[(dy,dx),(dy,dx),(2.,2.)];earth_info=dict(reference=ref,span_km=[nx*2,ny*2],same_extent=bool(ny==round(span[1]/2) and nx==round(span[0]/2)))
+            if seam_final:
+                arrays[1]=np.asarray(surfaces[1][ss]);labels=['Seam v12 — after','Accepted input — before',f'ETOPO 2022: {ref}']
+                assert earth_info['same_extent']
+                for jj in (0,1):
+                    sigma=[.5*np.sqrt(max((2./v)**2-1,0)) for v in (dy,dx)]
+                    filtered=nd.gaussian_filter(arrays[jj].astype(float),sigma)
+                    arrays[jj]=nd.zoom(filtered,(ny/filtered.shape[0],nx/filtered.shape[1]),order=1)
+                    waters[jj]=nd.zoom(wet.astype('uint8'),(ny/wet.shape[0],nx/wet.shape[1]),order=0).astype(bool)
+                steps=[(2.,2.)]*3;earth_info['center_lat_lon']=earth_center;earth_info['comparison_grid_km']=2.
         row=next((r for r in audit['rows'] if r['lone']==ident),None);count=int((lab[ss]==ident).sum()) if row else None
         if row:assert count==row['full_footprint_cells']
         for j,(a,ww,(ddy,ddx),name) in enumerate(zip(arrays,waters,steps,labels)):
@@ -62,10 +78,27 @@ def plate(code,title,specs,question,notes):
             if ident==-16:
                 ry=np.array(audit['pass16']['y']);rx=np.array(audit['pass16']['x']);assert ((ry>=y0)&(ry<y1)&(rx>=x0)&(rx<x1)).all();d.line(list(zip(ox+(rx-x0)*dx*k,oy+(ry-y0)*dy*k)),fill='#FFD94A',width=3)
             bar=1000 if span[0]>5000 else 100 if span[0]>350 else 25;d.line((xx,top+rh-55,xx+bar*k,top+rh-55),fill='#193447',width=4);text(d,(xx,top+rh-43),f'{bar} km | '+(f'{a.shape[1]*ddx:.0f} × {a.shape[0]*ddy:.0f} km' if j==2 and ref else 'same LP extent'),small)
+            if seam_final and ref and j==2:text(d,(xx+190,top+rh-43),f'centre {earth_center[0]:.2f}N, {earth_center[1]:.2f}E',small)
         page.paste(thumb,(24,top+85));d.rectangle((24+x0/W*110,top+85+y0/H*100,24+x1/W*110,top+85+y1/H*100),outline='#D62A30',width=3);text(d,(24,top+192),'LP locator',small)
         coverage.append(dict(subject=label,bbox=box,subject_cells=count,full_footprint=bool(row),context_lones=int(np.unique(lab[ss][lab[ss]>0]).size),lake_ids=[int(v) for v in np.unique(lake[ss]) if v>0],route_points=len(audit['pass16']['y']) if ident==-16 else None,earth=earth_info))
     yy=125+rh*len(specs);text(d,(24,yy),notes,small);text(d,(24,yy+30),'Legend: blue = source water; green/brown/white = elevation; pink = lone footprint; green dot = original core; yellow = top or route.',small)
     text(d,(24,yy+72),'Question: '+question,bold);path=out/f'{code}.png';page.save(path);records.append(dict(path=str(path.relative_to(root)),sha256=hashlib.sha256(path.read_bytes()).hexdigest(),question=question,coverage=coverage))
+if seam_final:
+    r=next(r for r in audit['rows'] if r['lone']==225);a,b,c,e=r['bbox'];dy,dx=geo.step_at((a+c)/2,(b+e)/2);py,px=int(np.ceil(35/dy)),int(np.ceil(35/dx))
+    plate('01_saved_seam','01  Saved seam result — complete LP and accepted carving',[
+        ('Entire LP',(0,0,H,W),None,None),('Complete lone 225 + 35 km context',(a-py,b-px,c+py,e+px),225,None)],
+        'Does the corrected seam result retain the carving character you accepted?',
+        'Independent readback: accepted low drains in all three contexts; water, banks and shaped passes exact. F80 is an older full-chain comparison.')
+    plate('02_transition_screens','02  Remaining transition screens — matched ETOPO context',[
+        ('Range unit 381: selected front detail',(4710,3443,4850,3583),None,'colorado_plateau'),
+        ('Range unit 367: selected front detail',(3309,4327,3449,4467),None,'colorado_plateau'),
+        ('Island unit 14: selected plateau-edge context',(2387,3983,2527,4123),None,'colorado_plateau')],
+        'Should these residual transitions be repaired before the downstream stages?',
+        'These are detail crops, not complete units. The whole-sheet class screen remains distinct from a physical diagnosis; no height scaling or gate waiver.')
+    assert len(records)==2
+    with (out/'MANIFEST.json').open('x',encoding='utf8') as f:json.dump(dict(status='SEAM_REVIEW_PENDING',terrain_accepted=False,plates=records,
+        source_paths=[str(p.relative_to(root)) for p in paths],seconds=time.perf_counter()-t,readback=proof['gates']),f,indent=2);f.flush();os.fsync(f.fileno())
+    raise SystemExit(0)
 if hydro:
     # Extend the same saved-surface compositor for the author's ETOPO/hydrology follow-up.
     import l3_mountain_lem_v62 as D
