@@ -1,6 +1,8 @@
 # LP downstream continuation — 30 October 2026
 
-**Direction approved; G4 resource go pending.** The author: “Looks good, proceed with the remaining downstream stages and hydrology checks, keeping the improved carving and using ETOPO comparisons.” This accepts the delivered local carving/outlet repair for continuation. It does not waive the adopted Operating Law §3-G4, which explicitly requires a written preflight and go above 15 new files. The inherited seam output alone contains 19 files. Do not launch a downstream producer before this resource go. No further scientific preference or shoulder-ranking decision is requested.
+**APPROVED.** The author answered **“Approve the bounded downstream cycle”** to the explicit 3 h / 500-path / 32 GiB memory / 24 GiB output / four-CPU / 64 GiB free-floor preflight question. Execute the qualification and conditional downstream sequence below without another permission round inside those limits. Initial charge remains 90 s; previous experiment clocks remain closed. Running record: `LP_DOWNSTREAM_RESULT_2026-10-30.md`.
+
+The prior direction was: “Looks good, proceed with the remaining downstream stages and hydrology checks, keeping the improved carving and using ETOPO comparisons.” This accepts the delivered local carving/outlet repair for continuation. No further scientific preference or shoulder-ranking decision is requested.
 
 ## Exact starting point and reuse
 

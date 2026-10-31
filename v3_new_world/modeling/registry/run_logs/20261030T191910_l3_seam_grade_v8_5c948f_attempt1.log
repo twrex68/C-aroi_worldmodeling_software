@@ -1,0 +1,34 @@
+    7.8s lp: 7572x8192, window [0, 0, 7572, 8192], cells 2.246 x 1.843 km (N-S x E-W), domain 11005281
+    9.2s calibration: T(r) {"plateau_edge": {"2": 336.1, "5": 537.0, "10": 518.3}, "mountain_front": {"2": 471.1, "5": 780.0, "10": 787.8}}; G = 0.0456 (natural 10-90% grade 0.0712); k_T {"plateau_edge": 0.0307, "mountain_front": 0.0202} km/m
+   14.9s classes: island plateau 663130, canyon plateau 0, raised-plateau region 0, plateau stamp 780044, range + margin 2788816, lone 82461, rough-country region 1903615, lone-cluster upland 316786, fjord upland 4167168, island upland (v17) 194270, hill 132041, plain 15495032; contract cells 663130 (plateau core 465457); enclosed range holes 566
+   21.3s frozen 37165430 cells (water/lake/channel 35506461, protect 36291115, outlets 35482810, trunks 0, lone stamps 862505, pass complexes 10511, driver holds 624)
+   54.6s seams: 427324 boundary cells, 211799 owned (valid at 2 km, higher side), 12537 water-facing, 199262 interior (326053 km); extreme 17703 (0.0888); by scale 2 km 0.0401, 5 km 0.0409, 10 km 0.0714
+   56.5s units with interior seams 1539; units to grade 268; graded seam cells 12445, kept sharp 8508
+   58.8s R106-4 water-facing cliffs: 629 seam + 4889 coast cliff cells of 84299 coastal; 432 cliffs, 72 >= 50 km (8318 km), graded 636 km
+   70.7s input drainage: 11.7 s; river cells (>= 1000 km2) 2444978
+  111.4s interior grade: 263 units in 25 clusters; cells changed 285752
+  140.7s interior grade pass 2: {"graded_cells": 12445, "still_extreme": 5483, "clusters": 25, "changed_cells": 273097, "valleys_filled": 35, "valleys_with_river_kept": 36, "valley_fill_cells": 106}
+  141.0s water-facing grade: 8711 cells on 112 clusters
+  141.4s ramps built on 263 units; cells changed 400944 (raised 219061, lowered 181883)
+  172.9s engine transient (20 steps x 100000 yr) on 493 ramp zones, 24 s
+  220.0s drainage repair pass 1: {"new_basins": 2570, "breached": 1119, "filled_basins": 2102, "lowered_px": 1302, "widened_px": 204, "filled_px": 7316, "restored_basins": 16, "restored_px": 387}
+  233.6s drainage repair pass 2: {"new_basins": 4, "breached": 3, "filled_basins": 3, "lowered_px": 5, "widened_px": 0, "filled_px": 25, "restored_basins": 1, "restored_px": 24}
+  243.8s drainage repair pass 3: {"new_basins": 1, "breached": 0, "filled_basins": 1, "lowered_px": 0, "widened_px": 0, "filled_px": 20, "restored_basins": 1, "restored_px": 31}
+  254.1s drainage repair pass 4: {"new_basins": 1, "breached": 0, "filled_basins": 1, "lowered_px": 0, "widened_px": 0, "filled_px": 27, "restored_basins": 1, "restored_px": 55}
+  264.3s drainage repair pass 5: {"new_basins": 1, "breached": 0, "filled_basins": 1, "lowered_px": 0, "widened_px": 0, "filled_px": 31, "restored_basins": 1, "restored_px": 76}
+  274.6s drainage repair pass 6: {"new_basins": 1, "breached": 0, "filled_basins": 1, "lowered_px": 0, "widened_px": 0, "filled_px": 38, "restored_basins": 1, "restored_px": 108}
+  284.8s drainage repair pass 7: {"new_basins": 2, "breached": 1, "filled_basins": 1, "lowered_px": 1, "widened_px": 0, "filled_px": 46, "restored_basins": 1, "restored_px": 182}
+  294.9s drainage repair pass 8: {"new_basins": 1, "breached": 0, "filled_basins": 1, "lowered_px": 0, "widened_px": 0, "filled_px": 60, "restored_basins": 1, "restored_px": 301}
+  304.0s fill test: 1 new closed basins >= 5 cells (largest 91)
+  305.7s lone stamps within 5 km of the grade: 94; prominence fell below 200 m on 0
+Traceback (most recent call last):
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\v3_new_world\modeling\scripts\l3_seam_grade_v8.py", line 2687, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\v3_new_world\modeling\scripts\l3_seam_grade_v8.py", line 2601, in main
+    rep["native_source_gates"] = SOURCE.check_native_downstream(native, z_in, z)
+                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\v3_new_world\modeling\scripts\l3_source_support_v15.py", line 1302, in check_native_downstream
+    if not all(report.values()):raise ValueError('Native downstream invariant: '+str(report))
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Native downstream invariant: {'finite': True, 'held_bit_exact': True, 'minimum_preserved': False, 'cap_preserved': True}

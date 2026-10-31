@@ -11,6 +11,96 @@ import l3_mountain_lem_v62 as D
 import cearoi_s12_sheet_geom_v1 as SG
 root=Path(__file__).resolve().parents[4];rf=root/'v3_new_world/modeling/intermediates/rf1';ev=root/'ChatGPT/world_model/evidence/LP_R04_20261025';t=time.perf_counter()
 carve='--carve-review' in sys.argv
+if '--seam-regression' in sys.argv:
+    # Read-only diagnosis using the installed seam basin and descent functions.
+    import l3_seam_grade_v9 as S
+    out=ev/'seam_regression_20261030';out.mkdir(exist_ok=False)
+    before=np.load(rf/'drainage_integrity_20261030_lone225_local_v7_lp/lp_elev_integrity.npy',mmap_mode='r')
+    after=np.load(rf/'seam_grade_20261030_native_downstream_v9_lp/lp_lem.npy',mmap_mode='r')
+    report=json.loads((rf/'seam_grade_20261030_native_downstream_v9_lp/seam_grade_report.json').read_text())
+    with np.load(rf/'uplift_field_20261029_bed_completion_c35_lp/lp_uplift_field.npz') as f:
+        cls=f['source_cls'];wet=np.isin(cls,(0,1,2))|(f['source_lake_id']>0)|f['source_selected_water']
+        controls={k:f[k] for k in ('protect','outlets','source_fixed_bank','source_valley_active','source_selected_water')}
+    geo=SG.sheet_geom('lp',*cls.shape);rows=[]
+    for label,box in [('complete_subject_context',[3586,3563,3914,3913]),('reported_zone',report['fill_test']['zones_with_new'][0]['bbox'])]:
+        y0,x0,y1,x1=box;ss=np.s_[y0:y1,x0:x1];zi=np.asarray(before[ss],float);zo=np.asarray(after[ss],float)
+        seeds=wet[ss].copy();seeds[[0,-1]]=True;seeds[:,[0,-1]]=True
+        labs,new,filled,dep_in=S._new_basins(zi,zo,seeds);p=(3754-y0,3724-x0)
+        basin_id=int(labs[p]);basin=(labs==basin_id) if basin_id else np.zeros(labs.shape,bool)
+        basins=[]
+        for j in new:
+            m=labs==j
+            if m.sum()<S.FILL_MIN_CELLS:continue
+            yy,xx=np.where(m);iy,ix=np.unravel_index(np.argmax(np.where(m,filled-zo,-1)),m.shape)
+            basins.append(dict(cells=int(m.sum()),bbox=[int(yy.min()+y0),int(xx.min()+x0),int(yy.max()+y0+1),int(xx.max()+x0+1)],max_depth_m=float((filled-zo)[iy,ix]),low_yx=[int(iy+y0),int(ix+x0)]))
+        dy,dx=geo.step_at(3754,3724);fi=S.E5.fill_epsilon(zi,seeds,1e-4,np.ones(8),False).reshape(zi.shape)
+        rec=S.d8_receivers(fi,dy,dx).ravel();cur=np.ravel_multi_index(p,zi.shape);path=[];seen=set()
+        for _ in range(20000):
+            if cur in seen:break
+            seen.add(cur);yy,xx=np.unravel_index(cur,zi.shape);path.append(dict(y=int(yy+y0),x=int(xx+x0),before_m=float(zi[yy,xx]),after_m=float(zo[yy,xx]),class_id=int(cls[yy+y0,xx+x0]),**{k:bool(v[yy+y0,xx+x0]) for k,v in controls.items()}))
+            nxt=int(rec[cur])
+            if nxt<0 or seeds[yy,xx]:break
+            cur=nxt
+        lifted=[r for r in path if r['after_m']>r['before_m']+.01]
+        rows.append(dict(context=label,bbox=box,target_height_before_after=[float(zi[p]),float(zo[p])],target_closure_m=float(filled[p]-zo[p]),target_basin_cells=int(basin.sum()),target_basin_overlaps_old=int((basin&dep_in).sum()),target_is_new_basin=basin_id in new,new_basins=basins,
+            target_basin_contacts={k:int((basin&v[ss]).sum()) for k,v in controls.items()},input_descent_path=path,raised_input_path=lifted))
+    result=dict(rows=rows,source_floor_change=report['native_floor_constraints'],shape_screens={k:{q:v[q] for q in ('extreme_share_before','extreme_share_after')} for k,v in report['per_class'].items() if k in ('range + margin','island plateau')},seconds=time.perf_counter()-t,
+        limitation='Saved-output diagnosis, no terrain changes. Input descent is a filled D8 diagnostic, not final network certification.')
+    with (out/'DIAGNOSIS.json').open('x',encoding='utf8') as stream:json.dump(result,stream,indent=2);stream.flush();os.fsync(stream.fileno())
+    print(json.dumps({**result,'rows':[{k:v for k,v in r.items() if k not in ('input_descent_path','raised_input_path')} for r in rows]}));raise SystemExit(0)
+if '--downstream-check' in sys.argv:
+    # Same saved-array checker, parameterized for a downstream predecessor pair.
+    import argparse,hashlib
+    ap=argparse.ArgumentParser();ap.add_argument('--downstream-check',action='store_true')
+    for name in ('slug','heights','before','field','lem','receipt','contract'):ap.add_argument('--'+name,required=True)
+    ap.add_argument('--subject-bbox',nargs=4,type=int,required=True);ap.add_argument('--subject-point',nargs=2,type=int,required=True)
+    a=ap.parse_args();receipt=Path(a.receipt);assert not receipt.exists()
+    def sha(path):
+        h=hashlib.sha256()
+        with Path(path).open('rb') as stream:
+            for chunk in iter(lambda:stream.read(8*1024*1024),b''):h.update(chunk)
+        return h.hexdigest()
+    contract=json.loads(Path(a.contract).read_text(encoding='utf8'));changed_bindings=[]
+    import c1_s12_medium_chain_v36 as CHAIN
+    parent_command=contract['producer_command'].copy()
+    if Path(parent_command[0]).stem.startswith('l3_seam_grade_'):
+        parent_command[0]='l3_seam_grade_v7.py';parent_command.remove('--native-source')
+        i=parent_command.index('--input-heights');del parent_command[i:i+2]
+    for key,digest in CHAIN._base_input_signatures(parent_command).items():
+        if contract['inputs'].get(key)!=digest:changed_bindings.append(key)
+    for group in ('inputs','code'):
+        for name,digest in contract[group].items():
+            p=root/name
+            if p.is_file() and sha(p)!=digest:changed_bindings.append(name)
+    z=np.load(a.heights,mmap_mode='r');before=np.load(a.before,mmap_mode='r');assert z.shape==before.shape and z.dtype==before.dtype==np.float32
+    with np.load(Path(a.field)/f'{a.slug}_uplift_field.npz') as f:
+        cls=f['source_cls'];minimum=f['source_minimum_land_height_m'];wet=f['source_selected_water'];start=f['z_start']
+        masks={k:f[k] for k in ('protect','outlets','source_fixed_bank','source_valley_active','source_water_island')}
+    gates=dict(inputs_code_unchanged=not changed_bindings,finite=bool(np.isfinite(z).all()),planetary_cap=bool(np.max(z)<=8424.001),
+        dry_minimum=bool(not np.any(z<minimum)),selected_water_exact=bool(np.array_equal(z[wet],start[wet])))
+    controls={k:dict(cells=int(m.sum()),changed=int(np.count_nonzero(z[m]!=before[m]))) for k,m in masks.items()}
+    gates['held_controls_exact']=all(v['changed']==0 for v in controls.values())
+    routes=json.loads((Path(a.lem)/'pass_routes_v19.json').read_text(encoding='utf8'))
+    altered_routes=[r['id'] for r in routes if not np.array_equal(z[r['y'],r['x']],before[r['y'],r['x']])]
+    gates['saved_pass_routes_exact']=not altered_routes
+    local=[]
+    y0,x0,y1,x1=a.subject_bbox;sy,sx=a.subject_point
+    for pad in (48,96,128):
+        assert y0-pad>=0 and x0-pad>=0 and y1+pad<=z.shape[0] and x1+pad<=z.shape[1]
+        ss=np.s_[y0-pad:y1+pad,x0-pad:x1+pad];q=np.asarray(z[ss],float);old=np.asarray(before[ss],float)
+        dep=D._fill_from_edge(q,np.ones(q.shape,bool))-q;olddep=D._fill_from_edge(old,np.ones(old.shape,bool))-old
+        y,x=sy-(y0-pad),sx-(x0-pad)
+        local.append(dict(pad_cells=pad,closure_m=float(dep[y,x]),max_new_deepening_m=float(np.max(dep-olddep))))
+    gates['local_repair_survives']=all(r['closure_m']<.01 for r in local)
+    p=Path(a.heights).parent/'PROVENANCE.json';provenance=json.loads(p.read_text(encoding='utf8'))
+    gates['tracked_zero_exit']=provenance['run']['return_code']==0
+    gates['provenance_outputs_exact']=all(sha(root/r['path'])==r['sha256'] for r in provenance['outputs'])
+    result=dict(passed=all(gates.values()),gates=gates,controls=controls,changed_bindings=changed_bindings,altered_routes=altered_routes,
+        contexts=local,output_sha256=sha(a.heights),before_sha256=sha(a.before),seconds=time.perf_counter()-t,
+        limitation='Independent stage-boundary/source and repaired-local-outlet readback. This is not full prescribed-network certification or final visual acceptance.')
+    receipt.parent.mkdir(parents=True,exist_ok=True)
+    with receipt.open('x',encoding='utf8') as stream:json.dump(result,stream,indent=2);stream.flush();os.fsync(stream.fileno())
+    print(json.dumps(result));raise SystemExit(0 if result['passed'] else 1)
 if '--verify-breach' in sys.argv:
     # Independent full-array readback of the selected integrity result; no terrain edits.
     import hashlib

@@ -1,0 +1,830 @@
+{
+ "schema": "cearoi-provenance-v1",
+ "generation": "seam_grade_20261030_native_downstream_v9_lp",
+ "written": "2026-10-30T19:34:22",
+ "why": {
+  "authority": "R151 approved downstream native-floor qualification 2026-10-30",
+  "reason": "Carry prescribed shore minima through existing seam bounds before drainage; retain failed v8 and accepted input",
+  "requested_by": "author, via the integrator"
+ },
+ "run": {
+  "run_id": "20261030T192858_l3_seam_grade_v9_2c3a96",
+  "command": [
+   "v3_new_world/modeling/scripts/l3_seam_grade_v9.py",
+   "--slug",
+   "lp",
+   "--lem",
+   "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\mountain_lem_20261030_lone225_carve_v63_lp",
+   "--field",
+   "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\uplift_field_20261029_bed_completion_c35_lp",
+   "--part",
+   "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\partition_20260924_v17d_lp",
+   "--apron-frac",
+   "0",
+   "--keep-share",
+   "0.10",
+   "--auto-crops",
+   "3",
+   "--plateau-core-guard",
+   "0.40",
+   "--range-apron",
+   "0.30",
+   "--out",
+   "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\seam_grade_20261030_native_downstream_v9_lp",
+   "--native-source",
+   "--input-heights",
+   "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\drainage_integrity_20261030_lone225_local_v7_lp\\lp_elev_integrity.npy"
+  ],
+  "cwd": "v3_new_world/modeling/scripts",
+  "return_code": 0,
+  "seconds": 320.5,
+  "log": "v3_new_world/modeling/registry/run_logs/20261030T192858_l3_seam_grade_v9_2c3a96_attempt1.log",
+  "attempts": [
+   {
+    "attempt": 1,
+    "return_code": 0,
+    "seconds": 320.5,
+    "log": "v3_new_world/modeling/registry/run_logs/20261030T192858_l3_seam_grade_v9_2c3a96_attempt1.log",
+    "new": [
+     "v3_new_world/modeling/intermediates/rf1/seam_grade_20261030_native_downstream_v9_lp"
+    ],
+    "modified_existing": []
+   }
+  ]
+ },
+ "code": {
+  "producer": {
+   "path": "v3_new_world/modeling/scripts/l3_seam_grade_v9.py",
+   "sha256": "4dd644621aecf850a95549e62c1f99f31bcec7f2ce58fb0159cd63c8b9892da7",
+   "bytes": 194959,
+   "stored": "v3_new_world/modeling/registry/code_store/4d/4dd644621aecf850a95549e62c1f99f31bcec7f2ce58fb0159cd63c8b9892da7.py"
+  },
+  "closure": [
+   {
+    "module": "cearoi_erosion_v4",
+    "path": "v3_new_world/modeling/scripts/cearoi_erosion_v4.py",
+    "sha256": "88ca67f597a9c5cb4a03d09a1c07fc089fe4dc661dfb9fcd46e4cdf4ddc58343",
+    "bytes": 26436,
+    "stored": "v3_new_world/modeling/registry/code_store/88/88ca67f597a9c5cb4a03d09a1c07fc089fe4dc661dfb9fcd46e4cdf4ddc58343.py"
+   },
+   {
+    "module": "cearoi_erosion_v6",
+    "path": "v3_new_world/modeling/scripts/cearoi_erosion_v6.py",
+    "sha256": "95dfa364bd96bc515627f611f47b3bb9ff8e58b03509bfeb7ee62a80b86d5ce1",
+    "bytes": 13462,
+    "stored": "v3_new_world/modeling/registry/code_store/95/95dfa364bd96bc515627f611f47b3bb9ff8e58b03509bfeb7ee62a80b86d5ce1.py"
+   },
+   {
+    "module": "cearoi_metric_v1",
+    "path": "v3_new_world/modeling/scripts/cearoi_metric_v1.py",
+    "sha256": "ecab189e46f2d92b77585d6bc0f0dadc86689edfd3f30b577282882cc975e404",
+    "bytes": 7231,
+    "stored": "v3_new_world/modeling/registry/code_store/ec/ecab189e46f2d92b77585d6bc0f0dadc86689edfd3f30b577282882cc975e404.py"
+   },
+   {
+    "module": "cearoi_native_geom_v1",
+    "path": "v3_new_world/modeling/scripts/cearoi_native_geom_v1.py",
+    "sha256": "657f19fe54774030833d85092aae48abc6c014b76c71e291e37b77a0124e9e32",
+    "bytes": 10343,
+    "stored": "v3_new_world/modeling/registry/code_store/65/657f19fe54774030833d85092aae48abc6c014b76c71e291e37b77a0124e9e32.py"
+   },
+   {
+    "module": "cearoi_noise_v1",
+    "path": "v3_new_world/modeling/scripts/cearoi_noise_v1.py",
+    "sha256": "c68a536c9b8107dde29d5061c5021b717eb93e53432d7e245347ea61379e1161",
+    "bytes": 4212,
+    "stored": "v3_new_world/modeling/registry/code_store/c6/c68a536c9b8107dde29d5061c5021b717eb93e53432d7e245347ea61379e1161.py"
+   },
+   {
+    "module": "cearoi_s12_sheet_geom_v1",
+    "path": "v3_new_world/modeling/scripts/cearoi_s12_sheet_geom_v1.py",
+    "sha256": "428d84a05ed5b90c08404b2cac2ef6a164ef9627dd58220ec14a1e4da9a053d8",
+    "bytes": 10542,
+    "stored": "v3_new_world/modeling/registry/code_store/42/428d84a05ed5b90c08404b2cac2ef6a164ef9627dd58220ec14a1e4da9a053d8.py"
+   },
+   {
+    "module": "cearoi_seeds_v1",
+    "path": "v3_new_world/modeling/scripts/cearoi_seeds_v1.py",
+    "sha256": "6a8b00124b199ecba9ade5e78a48520965e1bc31e566b346b8a271e67653a704",
+    "bytes": 3072,
+    "stored": "v3_new_world/modeling/registry/code_store/6a/6a8b00124b199ecba9ade5e78a48520965e1bc31e566b346b8a271e67653a704.py"
+   },
+   {
+    "module": "l3_source_support_v15",
+    "path": "v3_new_world/modeling/scripts/l3_source_support_v15.py",
+    "sha256": "44e0728b9afa064b3fc799b13d1412363bdc9cfbc3edbe0f4d05340021fd4109",
+    "bytes": 73142,
+    "stored": "v3_new_world/modeling/registry/code_store/44/44e0728b9afa064b3fc799b13d1412363bdc9cfbc3edbe0f4d05340021fd4109.py"
+   }
+  ],
+  "code_store": "v3_new_world/modeling/registry/code_store"
+ },
+ "freeze": null,
+ "inputs": [
+  {
+   "path": "v3_new_world/modeling/intermediates/rf1/mountain_lem_20261030_lone225_carve_v63_lp",
+   "files": [
+    {
+     "path": "v3_new_world/modeling/intermediates/rf1/mountain_lem_20261030_lone225_carve_v63_lp/COMPLETE.json",
+     "sha256": "1c461be423a007234fe36493bad8ce4f5e5b31cbb1683af8b067d265823e4d83",
+     "bytes": 9554
+    },
+    {
+     "path": "v3_new_world/modeling/intermediates/rf1/mountain_lem_20261030_lone225_carve_v63_lp/lp_lem.npy",
+     "sha256": "8e1ee8e457bdf93e22bfff609799660148e954734bac26a0803d2b580017bbd0",
+     "bytes": 248119424
+    },
+    {
+     "path": "v3_new_world/modeling/intermediates/rf1/mountain_lem_20261030_lone225_carve_v63_lp/lp_lem_domain.npy",
+     "sha256": "6d3dd170fb1f85cb0032816c9a9d4506e3108f05bb53904be14227b749217832",
+     "bytes": 62029952
+    },
+    {
+     "path": "v3_new_world/modeling/intermediates/rf1/mountain_lem_20261030_lone225_carve_v63_lp/lp_lem_raw.npy",
+     "sha256": "446148792f45f3d45c09c7f2faadaa16cbdd9ef8d0268598e167b1fc8c4721e0",
+     "bytes": 248119424
+    },
+    {
+     "path": "v3_new_world/modeling/intermediates/rf1/mountain_lem_20261030_lone225_carve_v63_lp/lp_lem_sheet_plate.png",
+     "sha256": "c6bb73da5681956c155c2341e3bd29d8bd52eacdaaad2b967c71717b3c619552",
+     "bytes": 586956
+    },
+    {
+     "path": "v3_new_world/modeling/intermediates/rf1/mountain_lem_20261030_lone225_carve_v63_lp/lp_lem_start.npy",
+     "sha256": "04f04b8aff4ca26ab97df1b62fb45d4606135acb0db346c7dfe2557b79165862",
+     "bytes": 248119424
+    },
+    {
+     "path": "v3_new_world/modeling/intermediates/rf1/mountain_lem_20261030_lone225_carve_v63_lp/pass_frame_v19.npz",
+     "sha256": "c0b58dc57394a7d0086389a8e759ec71c5f83f0518bf6a13cd270d5aae4d45bc",
+     "bytes": 123764
+    },
+    {
+     "path": "v3_new_world/modeling/intermediates/rf1/mountain_lem_20261030_lone225_carve_v63_lp/pass_ramp_v24.npz",
+     "sha256": "017a72e260688f50283114f84e8b5da1f97a524f2c36731d9fb05dd2e91fce9e",
+     "bytes": 242081
+    },
+    {
+     "path": "v3_new_world/modeling/intermediates/rf1/mountain_lem_20261030_lone225_carve_v63_lp/pass_routes_v19.json",
+     "sha256": "74e9246c2ba86088e849bde87c89ef2ba55092c06e74fb9da7a1ec0445789084",
+     "bytes": 8567
+    },
+    {
+     "path": "v3_new_world/modeling/intermediates/rf1/mountain_lem_20261030_lone225_carve_v63_lp/report.json",
+     "sha256": "064774a97c0e97d4de17291d7e1de149fa793a5529ca28f3a9ebeb37f97aed6e",
+     "bytes": 594558
+    }
+   ],
+   "via": "argv (directory)"
+  },
+  {
+   "path": "v3_new_world/modeling/intermediates/rf1/uplift_field_20261029_bed_completion_c35_lp",
+   "files": [
+    {
+     "path": "v3_new_world/modeling/intermediates/rf1/uplift_field_20261029_bed_completion_c35_lp/lp_uplift_field.npz",
+     "sha256": "0de6ac955544b6fc5702b98d54f0a47f23febbca79b91fac584a1a21c863016f",
+     "bytes": 715310660
+    },
+    {
+     "path": "v3_new_world/modeling/intermediates/rf1/uplift_field_20261029_bed_completion_c35_lp/lp_uplift_table.json",
+     "sha256": "f74dec1077618cd4048aa032b919235037b372c3c5428a7c26a86efc214d765b",
+     "bytes": 243318
+    }
+   ],
+   "via": "argv (directory)"
+  },
+  {
+   "path": "v3_new_world/modeling/intermediates/rf1/partition_20260924_v17d_lp",
+   "files": [
+    {
+     "path": "v3_new_world/modeling/intermediates/rf1/partition_20260924_v17d_lp/lp_elev_feathered.npy",
+     "sha256": "3d55d4631f68a0e23b978ec4d480bcf9932f5513f23bac02e96d30570070b9c3",
+     "bytes": 248119424
+    },
+    {
+     "path": "v3_new_world/modeling/intermediates/rf1/partition_20260924_v17d_lp/lp_lake_lobe_plate.png",
+     "sha256": "3ae115cbe48509bc250b997d823c596df7099f75c0bc08be6803e44f72a9a501",
+     "bytes": 1307153
+    },
+    {
+     "path": "v3_new_world/modeling/intermediates/rf1/partition_20260924_v17d_lp/lp_partition.json",
+     "sha256": "e7c413f2077a64ae67e95717e44acbe171bb4481e59b09983927afb761dadde0",
+     "bytes": 4688
+    },
+    {
+     "path": "v3_new_world/modeling/intermediates/rf1/partition_20260924_v17d_lp/lp_partition.npz",
+     "sha256": "6c1a2c01bce5cd41e06374ed5f52843feb4af416e8b450ce0fa4fa474ad10ab1",
+     "bytes": 1244723
+    },
+    {
+     "path": "v3_new_world/modeling/intermediates/rf1/partition_20260924_v17d_lp/report.json",
+     "sha256": "2673449a3066b18a57d2ba1966f2ea829b960c6751585bdb318f332fa959b938",
+     "bytes": 6657
+    }
+   ],
+   "via": "argv (directory)"
+  },
+  {
+   "path": "v3_new_world/modeling/intermediates/rf1/drainage_integrity_20261030_lone225_local_v7_lp/lp_elev_integrity.npy",
+   "sha256": "cfae6f438fc2205a4bf3cea35632a38fd579846a574f50bfea88464f544b46b1",
+   "bytes": 248119424,
+   "via": "argv"
+  }
+ ],
+ "parameters": {
+  "slug": "lp",
+  "lem": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\mountain_lem_20261030_lone225_carve_v63_lp",
+  "field": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\uplift_field_20261029_bed_completion_c35_lp",
+  "part": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\partition_20260924_v17d_lp",
+  "apron-frac": "0",
+  "keep-share": "0.10",
+  "auto-crops": "3",
+  "plateau-core-guard": "0.40",
+  "range-apron": "0.30",
+  "out": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\seam_grade_20261030_native_downstream_v9_lp",
+  "native-source": true,
+  "input-heights": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\drainage_integrity_20261030_lone225_local_v7_lp\\lp_elev_integrity.npy"
+ },
+ "environment": {
+  "python": "3.13.9",
+  "executable": "C:\\Users\\Zakalwe\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "machine": "AMD64",
+  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "PYTHONHASHSEED": null,
+  "thread_env": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1"
+  },
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "numba": "0.67.0",
+  "PIL": "12.3.0",
+  "matplotlib": "3.11.2"
+ },
+ "producer_report": {
+  "report.json": {
+   "producer": "l3_mountain_lem_v63.py",
+   "date": "2026-10-30",
+   "tag": "medium_lp_20261030_lone225_carve_v63",
+   "authority": "ADQ-98 GO; the author 2026-09-25 ('build full sheet ... and all'); R84-2, R85, R90, R91",
+   "params": {
+    "kalp": 0.00125,
+    "u0": 0.0006,
+    "acc_scale": 1.0,
+    "D_alpine": 0.3,
+    "dt": 100000.0,
+    "max_steps": 600,
+    "iso_min": 1.25,
+    "iso_mode": "fine",
+    "family_carve": [],
+    "hill_clip": [
+     0.002,
+     5.0
+    ],
+    "group_px": 4,
+    "buffer_px": 24,
+    "small_px": 192,
+    "bucket_px": 512,
+    "domain_classes": [
+     4,
+     5,
+     6,
+     11
+    ],
+    "held": "everything outside the domain (plains = Stage F)"
+   },
+   "pass_saddles_v19": {
+    "constants": {
+     "tol_frac": 0.02,
+     "tol_min_m": 10.0,
+     "crest_w_cells": 1.0,
+     "grade_min": 0.01,
+     "start_amp": [
+      30.0,
+      0.15
+     ],
+     "u": 1e-06,
+     "gully": [
+      80.0,
+      0.35
+     ],
+     "fit_clip": [
+      0.05,
+      3.0
+     ],
+     "taper_q": 0.3,
+     "climb_w": 20.0,
+     "route_grade_max": 0.25,
+     "use_slope": 0.25,
+     "usable_min": 0.5,
+     "counter": [
+      20.0,
+      0.1
+     ],
+     "side_drop_m": 10.0,
+     "flat": [
+      2.0,
+      0.25
+     ],
+     "min_px": 20,
+     "pad_px": 36,
+     "pocket_max": 1.0,
+     "app_km": [
+      10.0,
+      40.0
+     ],
+     "rim_px": 1,
+     "rim_km": 15.0,
+     "rim_und_m": 60.0,
+     "app_k": 0.1,
+     "foot_km": 15.0,
+     "flat_test": "masked 3x3 on the original polygon (v20)"
+    }
+   },
+   "pass_ramp_v24": {
+    "constants": {
+     "ramp_g": 0.225,
+     "route_grade_max": 0.25
+    }
+   },
+   "lone_prominence_v19": {
+    "constants": {
+     "ring_km": 5.0,
+     "ring_px": 2,
+     "prom_m": 200.0,
+     "prom_slope": 0.15,
+     "tier_caps": {
+      "normal": 3185.0,
+      "moderate": 3800.0,
+      "large": 4300.0,
+      "extreme": 5000.0
+     },
+     "cap_jitter": 1.031,
+     "skirt": [
+      2.0,
+      0.5
+     ],
+     "lower_km": 15.0,
+     "spike": [
+      30.0,
+      0.5
+     ],
+     "crater_m": 5.0,
+     "moat_m": 10.0,
+     "mode": "auto"
+    }
+   },
+   "seam_grade_v3": {
+    "producer": "l3_seam_grade_v9.py",
+    "date": "2026-10-30",
+    "authority": "R106-2 (the seam rule; the integrator's reading, extended to 2/5/10 km by the data)",
+    "inputs": {
+     "lem": "mountain_lem_20261030_lone225_carve_v63_lp",
+     "field": "uplift_field_20261029_bed_completion_c35_lp",
+     "partition": "partition_20260924_v17d_lp"
+    },
+    "seed": 20260918,
+    "seed_keys": {
+     "keep": [
+      "lp",
+      "l3_seam_grade_v3",
+      "keep",
+      "<class>",
+      "<group/region>",
+      "<unit>"
+     ],
+     "front": [
+      "lp",
+      "l3_seam_grade_v3",
+      "front",
+      "<class>",
+      "<group/region>",
+      "<unit>",
+      "<octave>"
+     ],
+     "calibration": [
+      "l3_seam_grade_v3",
+      "calibration",
+      "colorado_plateau"
+     ]
+    },
+    "seeds_schema": "cearoi-seeds-v1",
+    "constants": {
+     "radii_km": [
+      2.0,
+      5.0,
+      10.0
+     ],
+     "half_disc": [
+      4,
+      7
+     ],
+     "min_valid": 0.3,
+     "annulus_km": [
+      1.0,
+      3.0,
+      6.0,
+      10.0,
+      15.0,
+      22.0,
+      30.0
+     ],
+     "annulus_deg": [
+      -60.0,
+      -30.0,
+      0.0,
+      30.0,
+      60.0
+     ],
+     "drop": "top = own-side p90, foot = other-side p20 over the half-annuli",
+     "top_band": 0.15,
+     "water_km": 3.0,
+     "water_probe_km": 1.0,
+     "water_reach_probes_km": [
+      1.0,
+      3.0,
+      6.0,
+      10.0,
+      15.0
+     ],
+     "contract_membership": 0.5,
+     "plateau_kinds": [
+      "raised plateau",
+      "raised plateau / canyonlands",
+      "high plateau canyon and valley"
+     ],
+     "gap_km": 3.0,
+     "top_frac": 0.3333333333333333,
+     "w_var": 0.35,
+     "texture_km": 3.0,
+     "front_km": [
+      30.0,
+      10.0
+     ],
+     "taper_w": 0.2,
+     "smooth_km": 3.0,
+     "w_min_km": 6.13,
+     "w_max_km": 90.0,
+     "ramp_safety": 0.85,
+     "engine": {
+      "kalp": 0.00125,
+      "D": 0.3,
+      "dt": 100000.0,
+      "acc_min_km2": 4.0,
+      "k_clip": [
+       0.5,
+       3.0
+      ],
+      "d_clip": [
+       0.5,
+       2.0
+      ]
+     },
+     "frozen_classes": [
+      "plateau stamp",
+      "lone"
+     ],
+     "front_classes": [
+      "range + margin",
+      "plateau stamp",
+      "lone"
+     ],
+     "fill_min_cells": 5,
+     "fill_depth_m": 0.5,
+     "repair_passes": 8,
+     "restore_ring": 2,
+     "repair_first": "breach",
+     "fill_lift": true,
+     "foot_room": 0.9,
+     "feature_side": "base",
+     "foot_base": false,
+     "base_km": 8.0,
+     "water_grade_cap": 0.15,
+     "carry_km2": 0.0,
+     "carry_slope_m_per_km": 150.0,
+     "carry_hw_km": [
+      2.0,
+      10.0
+     ],
+     "breach_slope_m_per_km": 200.0,
+     "breach_hw_km": [
+      1.5,
+      8.0
+     ],
+     "canyon_w_km": [
+      2.0,
+      6.0
+     ],
+     "canyon_branches": [
+      2,
+      3
+     ],
+     "plateau_near": 0.85,
+     "ramp_fade": 0.15
+    }
+   }
+  },
+  "seam_grade_report.json": {
+   "producer": "l3_seam_grade_v9.py",
+   "date": "2026-10-30",
+   "authority": "R106-2 (the seam rule; the integrator's reading, extended to 2/5/10 km by the data)",
+   "inputs": {
+    "lem": "mountain_lem_20261030_lone225_carve_v63_lp",
+    "field": "uplift_field_20261029_bed_completion_c35_lp",
+    "partition": "partition_20260924_v17d_lp"
+   },
+   "seed": 20260918,
+   "seed_keys": {
+    "keep": [
+     "lp",
+     "l3_seam_grade_v3",
+     "keep",
+     "<class>",
+     "<group/region>",
+     "<unit>"
+    ],
+    "front": [
+     "lp",
+     "l3_seam_grade_v3",
+     "front",
+     "<class>",
+     "<group/region>",
+     "<unit>",
+     "<octave>"
+    ],
+    "calibration": [
+     "l3_seam_grade_v3",
+     "calibration",
+     "colorado_plateau"
+    ]
+   },
+   "seeds_schema": "cearoi-seeds-v1",
+   "constants": {
+    "radii_km": [
+     2.0,
+     5.0,
+     10.0
+    ],
+    "half_disc": [
+     4,
+     7
+    ],
+    "min_valid": 0.3,
+    "annulus_km": [
+     1.0,
+     3.0,
+     6.0,
+     10.0,
+     15.0,
+     22.0,
+     30.0
+    ],
+    "annulus_deg": [
+     -60.0,
+     -30.0,
+     0.0,
+     30.0,
+     60.0
+    ],
+    "drop": "top = own-side p90, foot = other-side p20 over the half-annuli",
+    "top_band": 0.15,
+    "water_km": 3.0,
+    "water_probe_km": 1.0,
+    "water_reach_probes_km": [
+     1.0,
+     3.0,
+     6.0,
+     10.0,
+     15.0
+    ],
+    "contract_membership": 0.5,
+    "plateau_kinds": [
+     "raised plateau",
+     "raised plateau / canyonlands",
+     "high plateau canyon and valley"
+    ],
+    "gap_km": 3.0,
+    "top_frac": 0.3333333333333333,
+    "w_var": 0.35,
+    "texture_km": 3.0,
+    "front_km": [
+     30.0,
+     10.0
+    ],
+    "taper_w": 0.2,
+    "smooth_km": 3.0,
+    "w_min_km": 6.13,
+    "w_max_km": 90.0,
+    "ramp_safety": 0.85,
+    "engine": {
+     "kalp": 0.00125,
+     "D": 0.3,
+     "dt": 100000.0,
+     "acc_min_km2": 4.0,
+     "k_clip": [
+      0.5,
+      3.0
+     ],
+     "d_clip": [
+      0.5,
+      2.0
+     ]
+    },
+    "frozen_classes": [
+     "plateau stamp",
+     "lone"
+    ],
+    "front_classes": [
+     "range + margin",
+     "plateau stamp",
+     "lone"
+    ],
+    "fill_min_cells": 5,
+    "fill_depth_m": 0.5,
+    "repair_passes": 8,
+    "restore_ring": 2,
+    "repair_first": "breach",
+    "fill_lift": true,
+    "foot_room": 0.9,
+    "feature_side": "base",
+    "foot_base": false,
+    "base_km": 8.0,
+    "water_grade_cap": 0.15,
+    "carry_km2": 0.0,
+    "carry_slope_m_per_km": 150.0,
+    "carry_hw_km": [
+     2.0,
+     10.0
+    ],
+    "breach_slope_m_per_km": 200.0,
+    "breach_hw_km": [
+     1.5,
+     8.0
+    ],
+    "canyon_w_km": [
+     2.0,
+     6.0
+    ],
+    "canyon_branches": [
+     2,
+     3
+    ],
+    "plateau_near": 0.85,
+    "ramp_fade": 0.15
+   }
+  }
+ },
+ "seeds": {
+  "seam_grade_v3.seed": 20260918,
+  "seam_grade_v3.seed_keys": {
+   "keep": [
+    "lp",
+    "l3_seam_grade_v3",
+    "keep",
+    "<class>",
+    "<group/region>",
+    "<unit>"
+   ],
+   "front": [
+    "lp",
+    "l3_seam_grade_v3",
+    "front",
+    "<class>",
+    "<group/region>",
+    "<unit>",
+    "<octave>"
+   ],
+   "calibration": [
+    "l3_seam_grade_v3",
+    "calibration",
+    "colorado_plateau"
+   ]
+  },
+  "seam_grade_v3.seeds_schema": "cearoi-seeds-v1",
+  "seed": 20260918,
+  "seed_keys": {
+   "keep": [
+    "lp",
+    "l3_seam_grade_v3",
+    "keep",
+    "<class>",
+    "<group/region>",
+    "<unit>"
+   ],
+   "front": [
+    "lp",
+    "l3_seam_grade_v3",
+    "front",
+    "<class>",
+    "<group/region>",
+    "<unit>",
+    "<octave>"
+   ],
+   "calibration": [
+    "l3_seam_grade_v3",
+    "calibration",
+    "colorado_plateau"
+   ]
+  },
+  "seeds_schema": "cearoi-seeds-v1"
+ },
+ "outputs": [
+  {
+   "path": "v3_new_world/modeling/intermediates/rf1/seam_grade_20261030_native_downstream_v9_lp/lp_lem.npy",
+   "sha256": "23bc14646d7aead6d675136351c06f9010df7c9da759e4ceeeed803bd643f616",
+   "bytes": 248119424
+  },
+  {
+   "path": "v3_new_world/modeling/intermediates/rf1/seam_grade_20261030_native_downstream_v9_lp/lp_lem_domain.npy",
+   "sha256": "10ef059b92cc04ceb9b2483e2bb830909330047cde7395581003ed4dd276184e",
+   "bytes": 62029952
+  },
+  {
+   "path": "v3_new_world/modeling/intermediates/rf1/seam_grade_20261030_native_downstream_v9_lp/lp_lem_raw.npy",
+   "sha256": "446148792f45f3d45c09c7f2faadaa16cbdd9ef8d0268598e167b1fc8c4721e0",
+   "bytes": 248119424
+  },
+  {
+   "path": "v3_new_world/modeling/intermediates/rf1/seam_grade_20261030_native_downstream_v9_lp/lp_lem_start.npy",
+   "sha256": "04f04b8aff4ca26ab97df1b62fb45d4606135acb0db346c7dfe2557b79165862",
+   "bytes": 248119424
+  },
+  {
+   "path": "v3_new_world/modeling/intermediates/rf1/seam_grade_20261030_native_downstream_v9_lp/lp_plateau_width_cap.json",
+   "sha256": "d9e68987e44162d1cae7667c0c1e49a197f0c7166cac83f99b019c3d524fc379",
+   "bytes": 2367
+  },
+  {
+   "path": "v3_new_world/modeling/intermediates/rf1/seam_grade_20261030_native_downstream_v9_lp/lp_seam_ceiling_lift.npz",
+   "sha256": "ea31e4566c29027588d88e2c8c2db21b77782d511b9da22a1c5abeed74533de5",
+   "bytes": 613433
+  },
+  {
+   "path": "v3_new_world/modeling/intermediates/rf1/seam_grade_20261030_native_downstream_v9_lp/lp_seam_cells.npz",
+   "sha256": "d9b08b5f2f5cdf7800f460dbbe0a19c71119c6d14e9e928011758be8c749ca42",
+   "bytes": 3604605
+  },
+  {
+   "path": "v3_new_world/modeling/intermediates/rf1/seam_grade_20261030_native_downstream_v9_lp/lp_seam_grade_auto_patch_canyon_cliff368.png",
+   "sha256": "d1e32ab03e507b87dd218739ad53d543808bf7d53b1056668e312bf39b9a8a55",
+   "bytes": 55481
+  },
+  {
+   "path": "v3_new_world/modeling/intermediates/rf1/seam_grade_20261030_native_downstream_v9_lp/lp_seam_grade_auto_patch_gentle_cliff259.png",
+   "sha256": "1cb8594801701282c7dd5e8b6a379f19c1d567d7fca3b303540736f757ea9ac8",
+   "bytes": 58746
+  },
+  {
+   "path": "v3_new_world/modeling/intermediates/rf1/seam_grade_20261030_native_downstream_v9_lp/lp_seam_grade_auto_range___margin_367.png",
+   "sha256": "9eaa8a3aeeac0983f4263ffc08c8e8dc8f5a71be4f809755829e51e635a5da55",
+   "bytes": 184160
+  },
+  {
+   "path": "v3_new_world/modeling/intermediates/rf1/seam_grade_20261030_native_downstream_v9_lp/lp_seam_grade_auto_range___margin_381.png",
+   "sha256": "64bdbfc5b21fd89a1cdb904d2a4a2d01d15e8a312d960ad25cf1dfa542e3ece2",
+   "bytes": 196685
+  },
+  {
+   "path": "v3_new_world/modeling/intermediates/rf1/seam_grade_20261030_native_downstream_v9_lp/lp_seam_grade_auto_watercliff_590km.png",
+   "sha256": "19c5f9d9bfc16f3a39ded4b5ccd39b1dbff29ce4632f656ba23525d5b1386a30",
+   "bytes": 165649
+  },
+  {
+   "path": "v3_new_world/modeling/intermediates/rf1/seam_grade_20261030_native_downstream_v9_lp/lp_seam_grade_plate.png",
+   "sha256": "c7daf293a8ef202e7da21232a6d1c254f36f3780ae64401761c7d6cb5dfdc437",
+   "bytes": 1241690
+  },
+  {
+   "path": "v3_new_world/modeling/intermediates/rf1/seam_grade_20261030_native_downstream_v9_lp/lp_seam_graded.npy",
+   "sha256": "23bc14646d7aead6d675136351c06f9010df7c9da759e4ceeeed803bd643f616",
+   "bytes": 248119424
+  },
+  {
+   "path": "v3_new_world/modeling/intermediates/rf1/seam_grade_20261030_native_downstream_v9_lp/pass_frame_v19.npz",
+   "sha256": "c0b58dc57394a7d0086389a8e759ec71c5f83f0518bf6a13cd270d5aae4d45bc",
+   "bytes": 123764
+  },
+  {
+   "path": "v3_new_world/modeling/intermediates/rf1/seam_grade_20261030_native_downstream_v9_lp/pass_ramp_v24.npz",
+   "sha256": "017a72e260688f50283114f84e8b5da1f97a524f2c36731d9fb05dd2e91fce9e",
+   "bytes": 242081
+  },
+  {
+   "path": "v3_new_world/modeling/intermediates/rf1/seam_grade_20261030_native_downstream_v9_lp/pass_routes_v19.json",
+   "sha256": "74e9246c2ba86088e849bde87c89ef2ba55092c06e74fb9da7a1ec0445789084",
+   "bytes": 8567
+  },
+  {
+   "path": "v3_new_world/modeling/intermediates/rf1/seam_grade_20261030_native_downstream_v9_lp/report.json",
+   "sha256": "fe714e8c5d88aabf6d264fb5134daeb1fdcd9db29221ad6766ed4c4f2dd087d3",
+   "bytes": 1327352
+  },
+  {
+   "path": "v3_new_world/modeling/intermediates/rf1/seam_grade_20261030_native_downstream_v9_lp/seam_grade_report.json",
+   "sha256": "fcc090a37d3cdc19d403131ba1d8f03b3727facb54ba57470425bbc1dd22cddb",
+   "bytes": 668321
+  }
+ ]
+}

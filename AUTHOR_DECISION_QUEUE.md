@@ -1,5 +1,12 @@
 # Author decision queue
 
+## 30 October 2026, 19:44 MDT — downstream seam outlet regression STOP
+
+The author approved the downstream cycle, but its first saved seam output re-closes the accepted lone-225 exit by **89.147 m** (91 new basin cells); water/banks/pass routes remain unchanged. Diagnosis: seam's fixed 0.01 m breach step rejects the accepted 0.001831 m descending step on a held cell before reaching the raised exit. No later stage runs. Details, exact support and spend: `ChatGPT/world_model/LP_DOWNSTREAM_RESULT_2026-10-30.md`; plate `Review/overlays and ai output/LP_downstream_seam_stop_20261030/01_etopo_and_depression.png`, SHA `d37584cb391b63a8e28c79dfd35d5b343e2d11769cab7ed6b9e701e88c1312cb`.
+
+**Decision:** approve one same-line seam drainage correction preserving the accepted input's actual descent, qualify it and the residual transition screens, then continue the already approved sequence if checks pass (recommended); or retain accepted carving/repair and defer downstream work. No changed budget: 900 s of 3 h and conservatively 240 of 500 paths consumed, one of four plates; repeat seam about 5.5 minutes plus qualification. No Stage D recompute. The prior preflight explicitly requires stopping on this regression, and Operating Law §3-G2 blocks launching past it. This is a concrete repair decision, not a request to reapprove terrain direction.
+
+
 ## 30 October 2026 — full v62 LP review delivered; author disposition pending
 
 The approved full raised-bed cycle is complete: all 153 tiles independently verified, all 13 shaped routes proven (pass 16 counter-climb zero), and four plates in `Review/overlays and ai output/LP_R151_full_review_20261030/`. The completion follow-up was deleted. See `ChatGPT/world_model/LP_BED_FULL_REVIEW_RESULT_2026-10-29.md` for evidence and spend.

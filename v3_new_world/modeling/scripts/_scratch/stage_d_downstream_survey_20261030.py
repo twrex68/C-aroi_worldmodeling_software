@@ -11,13 +11,78 @@ from scipy import ndimage as nd
 import l3_glacial_v10 as G
 import cearoi_s12_sheet_geom_v1 as SG
 root=Path(__file__).resolve().parents[4];rf=root/'v3_new_world/modeling/intermediates/rf1';ev=root/'ChatGPT/world_model/evidence/LP_R04_20261025';start=time.perf_counter()
-receipt=ev/('downstream_native_interfaces_20261030.json' if '--native-interfaces' in sys.argv else 'stage_d_downstream_survey_20261030.json');assert not receipt.exists()
+receipt=ev/('native_floor_qualification_20261030/READBACK.json' if '--qualify-native-floor' in sys.argv else 'native_downstream_qualification_20261030/READBACK.json' if '--qualify-native-seam' in sys.argv else 'downstream_native_interfaces_20261030.json' if '--native-interfaces' in sys.argv else 'stage_d_downstream_survey_20261030.json');assert not receipt.exists()
 read=lambda p:json.loads(p.read_text(encoding='utf-8'))
 def sha(p):
     h=hashlib.sha256()
     with p.open('rb') as f:
         for b in iter(lambda:f.read(8*1024*1024),b''):h.update(b)
     return h.hexdigest()
+if '--qualify-native-floor' in sys.argv:
+    import ast
+    import l3_seam_grade_v8 as P
+    import l3_seam_grade_v9 as N
+    scripts=root/'v3_new_world/modeling/scripts'
+    functions=lambda path:{n.name:ast.dump(n,include_attributes=False) for n in ast.parse(path.read_text(encoding='utf8')).body if isinstance(n,ast.FunctionDef)}
+    old=functions(scripts/'l3_seam_grade_v8.py');new=functions(scripts/'l3_seam_grade_v9.py')
+    assert old.keys()==new.keys() and all(old[k]==new[k] for k in old if k not in ('main','repair_drainage'))
+    with np.load(rf/'uplift_field_20261029_bed_completion_c35_lp/lp_uplift_field.npz') as f:
+        minimum=f['source_minimum_land_height_m'];held=f['protect']|f['outlets']|f['source_fixed_bank']|f['source_valley_active'];cls=f['source_cls'];wet=f['source_selected_water']|(f['source_lake_id']>0)|np.isin(cls,(0,1,2,3));ceil=f['ceiling']
+    candidates=np.isfinite(minimum)&~held&~wet;y,x=map(int,np.argwhere(candidates)[0]);pad=48
+    ss=np.s_[max(0,y-pad):y+pad+1,max(0,x-pad):x+pad+1];base=np.array(np.load(rf/'drainage_integrity_20261030_lone225_local_v7_lp/lp_elev_integrity.npy',mmap_mode='r')[ss]);floor=minimum[ss];frozen=held[ss];water=wet[ss]
+    cy,cx=y-ss[0].start,x-ss[1].start;changed=np.zeros(base.shape,bool);changed[max(0,cy-3):cy+4,max(0,cx-3):cx+4]=True;changed&=~frozen&~water
+    trial=base.copy();trial[changed]+=20;assert changed.any()
+    args=(base,changed,water,frozen,ceil[ss],2.246,1.843)
+    a=trial.copy();b=trial.copy();ra=P.repair_drainage(a,*args);rb=N.repair_drainage(b,*args)
+    assert ra==rb and np.array_equal(a,b)
+    trial[cy,cx]=floor[cy,cx]-10;assert trial[cy,cx]<floor[cy,cx]
+    constrained=np.maximum(trial,floor).astype(np.float32);N.repair_drainage(constrained,*args,minimum=floor)
+    assert not np.any(constrained<floor) and np.array_equal(constrained[frozen],base[frozen])
+    result=dict(passed=True,seconds=time.perf_counter()-start,real_source_center_yx=[y,x],context_shape=list(base.shape),
+        disabled_floor_kernel_byte_exact=True,active_lower_bound_and_held_checks=True,fixture_perturbations_m=[20,-10],
+        other_scientific_functions_ast_exact=True,code_sha256=sha(scripts/'l3_seam_grade_v9.py'),
+        limitation='Perturbed actual shore context exercises the existing kernel; no terrain publication or catchment/morphology claim.')
+    receipt.parent.mkdir()
+    with receipt.open('x',encoding='utf8') as stream:json.dump(result,stream,indent=2);stream.flush();os.fsync(stream.fileno())
+    print(json.dumps(result));raise SystemExit(0)
+if '--qualify-native-seam' in sys.argv:
+    import ast
+    import l3_source_support_v15 as S
+    import l3_seam_grade_v7 as P
+    import l3_seam_grade_v8 as N
+    scripts=root/'v3_new_world/modeling/scripts'
+    functions=lambda path:{n.name:ast.dump(n,include_attributes=False) for n in ast.parse(path.read_text(encoding='utf8')).body if isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef))}
+    old=functions(scripts/'l3_seam_grade_v7.py');new=functions(scripts/'l3_seam_grade_v8.py')
+    assert old.keys()==new.keys() and all(old[k]==new[k] for k in old if k not in ('main','build_units'))
+    oldsource=functions(scripts/'l3_source_support_v14.py');newsource=functions(scripts/'l3_source_support_v15.py')
+    assert all(oldsource[k]==newsource[k] for k in oldsource)
+    field=rf/'uplift_field_20261029_bed_completion_c35_lp/lp_uplift_field.npz';terrain=rf/'drainage_integrity_20261030_lone225_local_v7_lp/lp_elev_integrity.npy'
+    f=np.load(field);z=np.load(terrain,mmap_mode='r');native=S.native_downstream_field(f,np.s_[:,:],z)
+    assert S.check_native_downstream(native,z,z)['held_bit_exact'];cases=[]
+    points=[(3754,3724),tuple(np.argwhere(native['wet']&~(np.isin(native['cls'],(0,1,2,3))|(native['lake']>0)))[0]),tuple(np.argwhere(native['island'])[0])]
+    class Fields(dict):
+        @property
+        def files(self):return list(self)
+    for y,x in points:
+        sl=np.s_[max(0,y-16):y+17,max(0,x-16):x+17];window=Fields({k:f[k][sl] for k in ('upl_type','upl_group','region_id','upl_mean','upl_peak','lem_extra')})
+        c=native['cls'][sl];l=native['lake'][sl];ref=native['reference'][sl];args=(c,l,window,np.s_[:,:],ref,{},lambda _:None)
+        a=P.build_units(*args);b=N.build_units(*args)
+        assert all(np.array_equal(v,w) for v,w in zip(a,b))
+        active=N.build_units(*args,explicit_water=native['water'][sl]);assert not (active[-2]&native['wet'][sl]).any()
+        assert not (active[-1]&native['island'][sl]).any()
+        cases.append(dict(center_yx=[int(y),int(x)],shape=list(c.shape),null_arrays_exact=True,explicit_wet_and_island_ownership=True))
+    # Negative checks must reject changed held pixels and a lowered dry minimum.
+    y,x=np.argwhere(native['wet'])[0];small={k:(v[y:y+1,x:x+1] if isinstance(v,np.ndarray) else v) for k,v in native.items()};before=np.array(z[y:y+1,x:x+1]);after=before+1
+    try:S.check_native_downstream(small,before,after)
+    except ValueError:pass
+    else:raise AssertionError('Changed water accepted')
+    result=dict(passed=True,seconds=time.perf_counter()-start,source_sha256=sha(field),terrain_sha256=sha(terrain),summary=native['summary'],cases=cases,
+        all_inherited_source_functions_ast_exact=True,all_seam_scientific_functions_ast_exact_except_optional_unit_mask=True,changed_water_rejected=True,
+        code={k:sha(scripts/k) for k in ('l3_source_support_v15.py','l3_seam_grade_v8.py')},
+        limitation='Real source-interface and unit-kernel qualification, not full seam execution or catchment proof. Full-sheet seam retains complete global unit/calibration context.')
+    receipt.parent.mkdir()
+    with receipt.open('x',encoding='utf8') as stream:json.dump(result,stream,indent=2);stream.flush();os.fsync(stream.fileno())
+    print(json.dumps(result));raise SystemExit(0)
 if '--native-interfaces' in sys.argv:
     field=rf/'uplift_field_20261029_bed_completion_c35_lp/lp_uplift_field.npz'
     terrain=rf/'drainage_integrity_20261030_lone225_local_v7_lp/lp_elev_integrity.npy'
