@@ -11,6 +11,213 @@ from scipy import ndimage as nd
 import l3_glacial_v10 as G
 import cearoi_s12_sheet_geom_v1 as SG
 root=Path(__file__).resolve().parents[4];rf=root/'v3_new_world/modeling/intermediates/rf1';ev=root/'ChatGPT/world_model/evidence/LP_R04_20261025';start=time.perf_counter()
+if '--diagnose-plains' in sys.argv:
+    import argparse
+    import l3_source_support_v2 as SOURCE
+    ap=argparse.ArgumentParser();ap.add_argument('--diagnose-plains',action='store_true');ap.add_argument('--contract',required=True);ap.add_argument('--receipt-dir',required=True);args=ap.parse_args()
+    cfg=json.loads(Path(args.contract).read_text());row=cfg['stages'][0];cmd=row['command'];out=Path(args.receipt_dir);assert not out.exists()
+    current=np.load(row['height_output'],mmap_mode='r');before=np.load(row['before'],mmap_mode='r');slug=cfg['slug']
+    with np.load(Path(cmd[cmd.index('--field')+1])/f'{slug}_uplift_field.npz') as f:
+        cls=f['source_cls'];wet=f['source_selected_water']|np.isin(cls,(0,1,2))|(f['source_lake_id']>0)
+        reference=SOURCE.reference_from_field(f,np.s_[:,:],np.load(rf/cfg['partition']/f'{slug}_elev_feathered.npy',mmap_mode='r'))
+        controls={k:f[k] for k in ('protect','source_fixed_bank','source_valley_active','source_water_island','outlets')}
+        minimum=f['source_minimum_land_height_m'];source=f['z_start'];ceiling=f['ceiling'];upl=f['upl_type']
+    threshold=np.minimum(reference,0)-.001;bad=~wet&(cls!=10)&(current<threshold);oldbad=~wet&(cls!=10)&(before<threshold)
+    yy,xx=np.where(bad);rows=[]
+    for y,x in zip(yy[:100],xx[:100]):rows.append(dict(y=int(y),x=int(x),cls=int(cls[y,x]),before=float(before[y,x]),after=float(current[y,x]),reference=float(reference[y,x]),source=float(source[y,x]),minimum=float(minimum[y,x]) if np.isfinite(minimum[y,x]) else None,**{k:bool(v[y,x]) for k,v in controls.items()}))
+    stages={}
+    for name,p in [('prepared',rf/'mountain_lem_20261030_lone225_carve_v63_lp/lp_lem_start.npy'),('raw',rf/'mountain_lem_20261030_lone225_carve_v63_lp/lp_lem_raw.npy'),('fitted',rf/'mountain_lem_20261030_lone225_carve_v63_lp/lp_lem.npy'),('accepted',rf/'drainage_integrity_20261030_lone225_local_v7_lp/lp_elev_integrity.npy'),('seam',Path(cmd[cmd.index('--lem')+1])/f'{slug}_lem.npy'),('glacial',Path(row['before']))]:
+        q=np.load(p,mmap_mode='r');bb=~wet&(cls!=10)&(q<threshold)
+        stages[name]=dict(total_bad=int(bb.sum()),same_bad_cells=int((bb&bad).sum()),bad_min_m=float(q[bad].min()),bad_max_m=float(q[bad].max()))
+    below,n=nd.label(current<=0,np.ones((3,3),bool));sea_ids=np.unique(below[np.isin(cls,(0,1))]);sea_ids=sea_ids[sea_ids>0]
+    connected=np.isin(below,sea_ids);components=[]
+    for label in np.unique(below[bad]):
+        sel=bad&(below==label);ys,xs=np.where(sel)
+        components.append(dict(label=int(label),bad_cells=int(sel.sum()),bbox=[int(ys.min()),int(xs.min()),int(ys.max()+1),int(xs.max()+1)],min_m=float(current[sel].min()),subsea_connected_to_marine=bool(label in sea_ids)))
+    with np.load(rf/f'l8_routing_20260924_v16_p2d_{slug}'/f'{slug}_l8.npz') as l8:dest=l8['dest_kind'][bad]
+    domain=np.load(Path(cmd[cmd.index('--lem')+1])/f'{slug}_lem_domain.npy',mmap_mode='r')
+    prepared=np.load(rf/'mountain_lem_20261030_lone225_carve_v63_lp/lp_lem_start.npy',mmap_mode='r')
+    fitted=np.load(rf/'mountain_lem_20261030_lone225_carve_v63_lp/lp_lem.npy',mmap_mode='r')
+    ftp=domain&np.isin(upl,(1,2))&~controls['protect']&~nd.binary_dilation(cls==5,iterations=3)&~np.isin(cls,(7,9))
+    floor=np.minimum(np.minimum(prepared,1.),np.where(np.isfinite(ceiling),ceiling,np.inf))
+    needs_floor=ftp&(fitted<floor);yyf,xxf=np.where(needs_floor)
+    bound_proposal=dict(cells=int(needs_floor.sum()),bbox=[int(yyf.min()),int(xxf.min()),int(yyf.max()+1),int(xxf.max()+1)],
+        max_raise_m=float((floor-fitted)[needs_floor].max()),selected_water_cells=int((wet&needs_floor).sum()),
+        controls={k:int((v&needs_floor).sum()) for k,v in controls.items()},lone225_context_cells=int(needs_floor[3714:3786,3691:3785].sum()),
+        bad_cells_in_fit_scope=int((bad&ftp).sum()),rule='Reapply the existing pre-fit min(prepared_start,1m,finite_ceiling) lower bound after texture-preserving fit; no new level choice, no array written')
+    result=dict(bad_cells=int(bad.sum()),incoming_bad_cells=int(oldbad.sum()),new_bad_cells=int((bad&~oldbad).sum()),changed_bad_cells=int((bad&(current!=before)).sum()),
+        bad_source_ceiling_min_max=[float(ceiling[bad].min()),float(ceiling[bad].max())],bad_domain_cells=int((bad&domain).sum()),bad_at_ceiling=int(np.count_nonzero(current[bad]==ceiling[bad])),
+        bad_l8_destination_kinds={int(k):int(v) for k,v in zip(*np.unique(dest,return_counts=True))},
+        proposed_existing_bound=bound_proposal,
+        origin_stages=stages,subsea_components=components,marine_connected_bad=int((connected&bad).sum()),
+        bad_by_class={int(k):int(v) for k,v in zip(*np.unique(cls[bad],return_counts=True))},examples=rows,seconds=time.perf_counter()-start,
+        provenance_issue='Tracker v2 snapshots top-level generations only; precreated owner bundle hides nested generation. Producer log and ledger retain zero exit; no PROVENANCE was written and no COMPLETE exists.')
+    out.mkdir()
+    with (out/'DIAGNOSIS.json').open('x',encoding='utf8') as f:json.dump(result,f,indent=2);f.flush();os.fsync(f.fileno())
+    print(json.dumps(result));raise SystemExit(0)
+if '--final-native-hydrology' in sys.argv:
+    # Extend existing source survey and actual-height E4 descent checks. Full
+    # sheet support avoids treating a crop boundary as a proved downstream outlet.
+    # Water adjacency is a physical-preservation graph, not a hydraulic solver.
+    import argparse,gc
+    import cearoi_erosion_v4 as E4
+    import s13_complete_v5 as COMPLETE
+    ap=argparse.ArgumentParser();ap.add_argument('--final-native-hydrology',action='store_true')
+    ap.add_argument('--contract',required=True);ap.add_argument('--receipt-dir',required=True)
+    args=ap.parse_args();cfg=json.loads(Path(args.contract).read_text());out=Path(args.receipt_dir);assert not out.exists()
+    def digest(path):
+        h=hashlib.sha256()
+        with Path(path).open('rb') as f:
+            for b in iter(lambda:f.read(8*1024*1024),b''):h.update(b)
+        return h.hexdigest()
+    rows=cfg['stages'];slug=cfg['slug'];heights=Path(next(r for r in rows if r['stage']=='final_integrity')['height_output'])
+    plains=next(r for r in rows if r['stage']=='stageF')
+    predecessor=Path(plains['before']);field=Path(plains['command'][plains['command'].index('--field')+1])/f'{slug}_uplift_field.npz'
+    for group in ('frozen_inputs','frozen_code'):
+        for rel,expected in cfg[group].items():assert digest(root/rel)==expected,(group,rel)
+    for row in rows:
+        folder=Path(row['command'][row['command'].index('--out')+1]);rec=json.loads((folder/'COMPLETE.json').read_text())
+        ok,reasons=COMPLETE.validate_complete(folder,rec['input_hashes'],rec['code_hashes']);assert ok,reasons
+        assert json.loads((folder/'READBACK.json').read_text())['passed']
+    z=np.load(heights,mmap_mode='r');old=np.load(predecessor,mmap_mode='r');H,W=z.shape
+    with np.load(field) as f:
+        cls=f['source_cls'];lake=f['source_lake_id'];wet=f['source_selected_water'];valley=f['source_valley_active'];outlets=f['outlets'];bank=f['source_fixed_bank']
+        water=wet|np.isin(cls,(0,1,2))|(lake>0);ids=f['source_water_feature_id'];physical_surface=f['source_water_surface_m'];bed=f['source_water_bed_m'];depth=f['source_water_depth_m'];working=f['z_start']
+    gates=dict(frozen_inputs_code_exact=True,all_stages_saved_readback=True,source_water_exact=bool(np.array_equal(z[wet],working[wet])),
+        source_valleys_exact=bool(np.array_equal(z[valley],old[valley])),source_outlets_exact=bool(np.array_equal(z[outlets],old[outlets])),
+        source_banks_exact=bool(np.array_equal(z[bank],old[bank])),physical_datum=bool(np.allclose(physical_surface[wet]-bed[wet],depth[wet],atol=1e-8,rtol=0)))
+    # Full native selected-water connected components and every touching feature
+    # pair; independent of filled land routing, with actual float64 water levels.
+    components,n=nd.label(wet,np.ones((3,3),bool));features=[]
+    for code in np.unique(ids[wet]):
+        mask=wet&(ids==code);yy,xx=np.where(mask)
+        features.append(dict(feature_id=int(code),cells=int(mask.sum()),bbox=[int(yy.min()),int(xx.min()),int(yy.max()+1),int(xx.max()+1)],
+            components=np.unique(components[mask]).tolist(),source_lake_ids=np.unique(lake[mask]).tolist(),
+            surface_min_max_m=[float(physical_surface[mask].min()),float(physical_surface[mask].max())],
+            height_unchanged=bool(np.array_equal(z[mask],old[mask]))))
+    graph={}
+    for dy,dx in ((0,1),(1,-1),(1,0),(1,1)):
+        sa=np.s_[max(0,-dy):H-max(0,dy),max(0,-dx):W-max(0,dx)]
+        sb=np.s_[max(0,dy):H-max(0,-dy),max(0,dx):W-max(0,-dx)]
+        m=wet[sa]&wet[sb]&(ids[sa]!=ids[sb]);aa=ids[sa][m];bb=ids[sb][m];delta=physical_surface[sb][m]-physical_surface[sa][m]
+        pairs=np.stack([np.minimum(aa,bb),np.maximum(aa,bb)],axis=1);delta=np.where(aa<=bb,delta,-delta)
+        for pair in np.unique(pairs,axis=0):
+            take=(pairs==pair).all(axis=1);key=tuple(map(int,pair));v=graph.setdefault(key,dict(cells=0,min_delta_m=float('inf'),max_delta_m=-float('inf')))
+            v['cells']+=int(take.sum());v['min_delta_m']=min(v['min_delta_m'],float(delta[take].min()));v['max_delta_m']=max(v['max_delta_m'],float(delta[take].max()))
+    del components,ids,physical_surface,bed,depth,working,bank;gc.collect()
+    geo=SG.sheet_geom(slug,H,W);gm=geo.geom_grid(np.arange(H),np.arange(W));metric=[np.ascontiguousarray(gm[k],np.float32).ravel() for k in ('gyy','gxy','gyx','gxx')];del gm
+    edge=np.zeros(z.shape,bool);edge[[0,-1]]=True;edge[:,[0,-1]]=True;seeds=water|edge
+    # Sanctioned endorheic identity stays separate from accidental raw sinks.
+    basin=np.load(heights.parent/f'{slug}_integrity_basins.npy',mmap_mode='r');sanction=np.isin(basin,(1,2))
+    masks={'prescribed_dry_valley':valley&~water,'prescribed_dry_outlet':outlets&~water,'all_dry_land':~water}
+    terms={};descent=[]
+    for name,height in [('incoming_glacial',old),('final',z)]:
+        recv,dist=E4.steepest_receivers(np.asarray(height,dtype=np.float64).ravel(),seeds,*metric,H,W,False);del dist
+        end=np.where(recv<0,np.arange(H*W,dtype=np.int32),recv);del recv
+        for _ in range(32):
+            nxt=end[end]
+            if np.array_equal(nxt,end):break
+            end=nxt
+        else:raise AssertionError('Raw descent closure failed')
+        classes=np.where(water.ravel()[end],1,np.where(edge.ravel()[end],2,np.where(sanction.ravel()[end],3,4))).astype(np.uint8)
+        terms[name]=classes
+        summaries={}
+        for label,mask in masks.items():
+            counts=np.bincount(classes[mask.ravel()],minlength=5)
+            summaries[label]=dict(cells=int(mask.sum()),water=int(counts[1]),sheet_edge_unproven=int(counts[2]),sanctioned_basin=int(counts[3]),raw_sink_or_flat=int(counts[4]))
+        descent.append(dict(surface=name,groups=summaries));del end,nxt
+    regression=(terms['incoming_glacial']==1)&(terms['final']==4)
+    raw_regression={label:int((regression&mask.ravel()).sum()) for label,mask in masks.items()}
+    # Contextualize the seam's retained existing-basin deepening screen against
+    # the accepted carving, with complete local components and source contacts.
+    import l3_mountain_lem_v62 as D
+    accepted=np.load(cfg['stages'][0]['before'],mmap_mode='r');local_screens=[]
+    y0,x0,y1,x1=cfg['subject_bbox'];ty,tx=cfg['subject_point']
+    for pad in (48,96,128):
+        a,b,c,d=y0-pad,x0-pad,y1+pad,x1+pad;ss=np.s_[a:c,b:d]
+        za=np.asarray(accepted[ss],float);zf=np.asarray(z[ss],float)
+        da=D._fill_from_edge(za,np.ones(za.shape,bool))-za;df=D._fill_from_edge(zf,np.ones(zf.shape,bool))-zf
+        delta=df-da;iy,ix=np.unravel_index(np.argmax(delta),delta.shape)
+        labels,_=nd.label(df>.01,np.ones((3,3),bool));label=int(labels[iy,ix]);component=(labels==label) if label else np.zeros(labels.shape,bool)
+        cy,cx=np.where(component);touch=bool(component[[0,-1]].any() or component[:,[0,-1]].any())
+        local_screens.append(dict(pad_cells=pad,at_yx=[int(a+iy),int(b+ix)],max_extra_closed_depth_m=float(delta[iy,ix]),
+            accepted_closed_depth_m=float(da[iy,ix]),final_closed_depth_m=float(df[iy,ix]),height_change_m=float(zf[iy,ix]-za[iy,ix]),
+            component_cells=int(component.sum()),component_touches_context_edge=touch,
+            component_bbox=[int(a+cy.min()),int(b+cx.min()),int(a+cy.max()+1),int(b+cx.max()+1)] if label else None,
+            source_water_contact_cells=int((component&water[ss]).sum()),source_valley_contact_cells=int((component&valley[ss]).sum()),
+            source_outlet_contact_cells=int((component&outlets[ss]).sum()),accepted_outlet_closure_m=float(df[ty-a,tx-b])))
+    # A raw D8 flat is a screen; positive regressions need contextual tracing and
+    # cannot be renamed a certified hydrologic blockage without that evidence.
+    qa=json.loads((Path(rows[-1]['command'][rows[-1]['command'].index('--out')+1])/'routing_qa.json').read_text())
+    integrity=json.loads((heights.parent/'integrity.json').read_text())
+    result=dict(passed=all(gates.values()),gates=gates,final_sha256=digest(heights),field_sha256=digest(field),
+        selected_water_components=int(n),physical_features=features,physical_adjacency=[dict(features=list(k),**v) for k,v in sorted(graph.items())],
+        raw_full_sheet_descent=descent,new_raw_sink_or_flat_screens=raw_regression,local_existing_basin_screens=local_screens,integrity_residuals=integrity['after'],
+        conditioned_network={k:qa[k] for k in ('conditioning','agreement','long_profiles')},
+        limitation='Physical graph and exact preservation of source water/valleys/outlets; raw D8 flats and sheet edges are unresolved screens. Conditioned connectivity is separate. P3 authored branching and complete lake/river hydraulics are not certified.',seconds=time.perf_counter()-start)
+    out.mkdir()
+    with (out/'READBACK.json').open('x',encoding='utf8') as f:json.dump(result,f,indent=2);f.flush();os.fsync(f.fileno())
+    print(json.dumps({k:v for k,v in result.items() if k not in ('physical_features','physical_adjacency','conditioned_network')}));raise SystemExit(0 if result['passed'] else 1)
+if '--qualify-downstream-consumers' in sys.argv:
+    # Extend the existing interface qualification; no production terrain writes.
+    import ast,importlib,argparse
+    out=Path(sys.argv[sys.argv.index('--receipt-dir')+1]);assert not out.exists();out.mkdir()
+    receipt=out/'READBACK.json';records=[]
+    pairs=[('l3_glacial_v10','l3_glacial_v12'),('l3_plains_stage_v11','l3_plains_stage_v12'),
+           ('l3_mountain_interiors_v11','l3_mountain_interiors_v12'),('l3_drainage_integrity_v7','l3_drainage_integrity_v8'),
+           ('l3_spike_grade_v1','l3_spike_grade_v2'),('l3_sea_cliff_collapse_v1','l3_sea_cliff_collapse_v2'),
+           ('c1_terrain_routing_qa_v4','c1_terrain_routing_qa_v5')]
+    allowed={'main','interior_floor','raise_interior_lakes','pass_plains','basin_outlets','coastal_classes'}
+    for old,new in pairs:
+        ps=[Path(__file__).parents[1]/(s+'.py') for s in (old,new)]
+        trees=[ast.parse(p.read_text(encoding='utf8')) for p in ps]
+        fs=[{n.name:ast.dump(n,include_attributes=False) for n in tr.body if isinstance(n,ast.FunctionDef)} for tr in trees]
+        changed=[n for n in fs[0] if fs[0][n]!=fs[1].get(n)]
+        assert set(changed)<=allowed,(new,changed)
+        records.append(dict(parent=old,producer=new,sha256=hashlib.sha256(ps[1].read_bytes()).hexdigest(),changed_functions=changed,other_functions_ast_identical=True))
+    import l3_mountain_interiors_v11 as IP,l3_mountain_interiors_v12 as IN
+    class Captured(Exception):pass
+    original=argparse.ArgumentParser.parse_args
+    def capture(self,*args,**kwargs):
+        ns=original(self,['--slug','lp','--heights','unused','--partition','unused','--field','unused','--out','unused'])
+        raise Captured(ns)
+    argparse.ArgumentParser.parse_args=capture
+    try:
+        try:IN.main()
+        except Captured as e:args=e.args[0]
+    finally:argparse.ArgumentParser.parse_args=original
+    args.pass_flank_min=0;args.pass_open_grade=.05;args.stable_seed=True
+    shape=(80,80);z=np.full(shape,500.,np.float32);cls=np.full(shape,int(IN.PASS_CLS[0]),np.uint8)
+    mtn=np.zeros(shape,bool);mtn[:,:15]=True;mtn[:,65:]=True;z[mtn]=4500.;cls[mtn]=IN.RANGE
+    land=np.ones(shape,bool);area=np.full(shape,4.)
+    zp,_=IP.pass_plains(z,cls,land,mtn,area,2.,args,{},np.random.default_rng(31))
+    zn,_=IN.pass_plains(z,cls,land,mtn,area,2.,args,{},np.random.default_rng(31))
+    assert np.array_equal(zp,zn) and np.any(zn!=z)
+    args._native_held=np.zeros(shape,bool);args._native_held[40,15:65]=True
+    args._native_minimum=np.full(shape,-np.inf);args._native_minimum[41,40]=550.
+    active,_=IN.pass_plains(z,cls,land,mtn,area,2.,args,{},np.random.default_rng(31))
+    assert np.array_equal(active[args._native_held],z[args._native_held]) and active[41,40]>=550.
+    import l3_sea_cliff_collapse_v1 as CP,l3_sea_cliff_collapse_v2 as CN
+    c=np.full((33,33),12,np.uint8);c[:,0]=0;l=np.zeros(c.shape,np.int32);zz=np.full(c.shape,600.,np.float32);zz[:,0]=0
+    old=CP.coastal_classes(c,l,zz);null=CN.coastal_classes(c,l,zz)
+    assert np.array_equal(old[0],null[0])
+    for k in old[1]:
+        for a,b in zip(old[1][k],null[1][k]):assert (a is None and b is None) or np.array_equal(a,b)
+    wet=np.zeros(c.shape,bool);wet[10:20,16]=True
+    active_classes=CN.coastal_classes(c,l,zz,wet)
+    assert not (active_classes[0]&wet).any() and active_classes[1]['channel'][0].any()
+    import l3_source_support_v15 as NS
+    height=np.load(rf/'drainage_integrity_20261030_lone225_local_v7_lp/lp_elev_integrity.npy',mmap_mode='r')
+    with np.load(rf/'uplift_field_20261029_bed_completion_c35_lp/lp_uplift_field.npz') as f:
+        native=NS.native_downstream_field(f,np.s_[:,:],height)
+        source=NS.check_native_downstream(native,height,height)
+        assert native['summary']['explicit_water_outside_class_pool']==2673
+    result=dict(passed=True,producer_checks=records,pass_null_bit_exact=True,pass_case_changed_cells=int(np.count_nonzero(zn!=z)),
+        pass_held_and_minimum=True,coastal_null_bit_exact=True,explicit_flow_is_channel_not_lake=True,
+        full_source=source,source_summary=native['summary'],seconds=time.perf_counter()-start,
+        limitation='Interface/kernel qualification only; every full saved stage still requires independent source/outlet/provenance readback. No final network or morphology certificate.')
+    with receipt.open('x',encoding='utf8') as f:json.dump(result,f,indent=2);f.flush();os.fsync(f.fileno())
+    print(json.dumps(result));raise SystemExit(0)
 receipt=ev/('input_descent_qualification_20261030/READBACK.json' if '--qualify-input-descent' in sys.argv else 'native_floor_qualification_20261030/READBACK.json' if '--qualify-native-floor' in sys.argv else 'native_downstream_qualification_20261030/READBACK.json' if '--qualify-native-seam' in sys.argv else 'downstream_native_interfaces_20261030.json' if '--native-interfaces' in sys.argv else 'stage_d_downstream_survey_20261030.json');assert not receipt.exists()
 read=lambda p:json.loads(p.read_text(encoding='utf-8'))
 def sha(p):

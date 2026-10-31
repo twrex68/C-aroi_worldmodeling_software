@@ -31,6 +31,7 @@ def main():
         protC = protC | hard''')
     change('    protF = (protC & ~released) | dom | touched','    if native is not None: released &= ~hard\n    protF = (protC & ~released) | dom | touched')
     change('    water = np.isin(cls, (0, 1, 2))\n    say(f"held','    water = np.isin(cls, (0, 1, 2))\n    if native is not None: water |= native["water"]\n    say(f"held')
+    change('        clsF = P["cls"]', '        clsF = F["source_cls"] if native is not None else P["cls"]')
     change('        cls_full = P["cls"]; landF = ~np.isin(cls_full, (0, 1, 2)) & (P["lake_id"] == 0)',
            '        cls_full = F["source_cls"] if native is not None else P["cls"]; landF = ~np.isin(cls_full, (0, 1, 2)) & ((F["source_lake_id"] if native is not None else P["lake_id"]) == 0)\n        if native is not None: landF &= ~F["source_selected_water"]')
     change('        rec_prot = (protC & ~released) & ~cliff','        rec_prot = (protC & ~released) & ~cliff\n        if native is not None: rec_prot |= hard')

@@ -1,5 +1,7 @@
 # LP downstream continuation — 30 October 2026
 
+**Author amendments, 30 October:** the live approvals recorded in R151 and `LP_DOWNSTREAM_RESULT_2026-10-30.md` authorize seam drainage/join corrections, then the measured Stage D post-fit-only existing-floor repair (456 cells, maximum +20.849 m, no new erosion), with affected downstream replay. The path-event cap rose 500 → 650 → **750**. All attempts remain charged; the 10,800-second aggregate, 32 GiB memory, 24 GiB new output, four CPUs, 64 GiB free floor and four-plate limits remain unchanged. These explicit amendments supersede only the corresponding exclusions/limits in the original preflight below. Frozen active command bindings and failures are in the running result.
+
 **APPROVED.** The author answered **“Approve the bounded downstream cycle”** to the explicit 3 h / 500-path / 32 GiB memory / 24 GiB output / four-CPU / 64 GiB free-floor preflight question. Execute the qualification and conditional downstream sequence below without another permission round inside those limits. Initial charge remains 90 s; previous experiment clocks remain closed. Running record: `LP_DOWNSTREAM_RESULT_2026-10-30.md`.
 
 The prior direction was: “Looks good, proceed with the remaining downstream stages and hydrology checks, keeping the improved carving and using ETOPO comparisons.” This accepts the delivered local carving/outlet repair for continuation. No further scientific preference or shoulder-ranking decision is requested.

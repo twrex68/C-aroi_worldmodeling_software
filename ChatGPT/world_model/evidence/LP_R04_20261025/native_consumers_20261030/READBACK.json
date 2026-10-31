@@ -1,0 +1,93 @@
+{
+  "passed": true,
+  "producer_checks": [
+    {
+      "parent": "l3_glacial_v10",
+      "producer": "l3_glacial_v12",
+      "sha256": "aeeac89bde0f0c4f69bec4ef70d4bd8e3f973a6aec84133655ce4c907aa2088b",
+      "changed_functions": [
+        "main"
+      ],
+      "other_functions_ast_identical": true
+    },
+    {
+      "parent": "l3_plains_stage_v11",
+      "producer": "l3_plains_stage_v12",
+      "sha256": "8835f155d1d2edec2c8e8757443c2fc4ab526ca3cca3cfd2d0265820daf1116b",
+      "changed_functions": [
+        "main"
+      ],
+      "other_functions_ast_identical": true
+    },
+    {
+      "parent": "l3_mountain_interiors_v11",
+      "producer": "l3_mountain_interiors_v12",
+      "sha256": "1b441f07b38780ba739e32bccd01a18b6c0ed0160ef0f13c46c08518a7a0c4bd",
+      "changed_functions": [
+        "interior_floor",
+        "raise_interior_lakes",
+        "pass_plains",
+        "basin_outlets",
+        "main"
+      ],
+      "other_functions_ast_identical": true
+    },
+    {
+      "parent": "l3_drainage_integrity_v7",
+      "producer": "l3_drainage_integrity_v8",
+      "sha256": "43f68eeca51a55ecf2d447b3af4bae1b3e81a4f508757385ef0ce02f272588a0",
+      "changed_functions": [
+        "main"
+      ],
+      "other_functions_ast_identical": true
+    },
+    {
+      "parent": "l3_spike_grade_v1",
+      "producer": "l3_spike_grade_v2",
+      "sha256": "65eb00848bf053d276ec5b98330d48b4681cbc6c82df6ae5a6d260ba2c9b12f8",
+      "changed_functions": [
+        "main"
+      ],
+      "other_functions_ast_identical": true
+    },
+    {
+      "parent": "l3_sea_cliff_collapse_v1",
+      "producer": "l3_sea_cliff_collapse_v2",
+      "sha256": "36521f30f76a4e15984b01a6902d0933e569ad541adb02cdf40542e648ab4fdc",
+      "changed_functions": [
+        "coastal_classes",
+        "main"
+      ],
+      "other_functions_ast_identical": true
+    },
+    {
+      "parent": "c1_terrain_routing_qa_v4",
+      "producer": "c1_terrain_routing_qa_v5",
+      "sha256": "f717d8fb612938cc0aa1802b6befc70ee59b777ad42a21acb7b5d757c2c78034",
+      "changed_functions": [
+        "main"
+      ],
+      "other_functions_ast_identical": true
+    }
+  ],
+  "pass_null_bit_exact": true,
+  "pass_case_changed_cells": 4000,
+  "pass_held_and_minimum": true,
+  "coastal_null_bit_exact": true,
+  "explicit_flow_is_channel_not_lake": true,
+  "full_source": {
+    "finite": true,
+    "held_bit_exact": true,
+    "minimum_preserved": true,
+    "cap_preserved": true
+  },
+  "source_summary": {
+    "selected_water_cells": 1371798,
+    "island_cells": 155,
+    "explicit_water_outside_class_pool": 2673,
+    "held_cells": 36292229,
+    "physical_fields_retained_in_source": true
+  },
+  "seconds": 8.122745700005908,
+  "limitation": "Interface/kernel qualification only; every full saved stage still requires independent source/outlet/provenance readback. No final network or morphology certificate."
+}

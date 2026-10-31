@@ -1,0 +1,320 @@
+{
+ "schema": "cearoi-provenance-v1",
+ "generation": "fit_floor_20261030_v64_lp",
+ "written": "2026-10-30T22:34:17",
+ "why": {
+  "authority": "Author approved existing fit-floor repair and 750 total path events, 30 October; R151",
+  "reason": "Approved native downstream review: fit_floor",
+  "requested_by": "author, via the integrator"
+ },
+ "run": {
+  "run_id": "20261030T223359_l3_mountain_lem_v64_5b4828",
+  "command": [
+   "v3_new_world/modeling/scripts/l3_mountain_lem_v64.py",
+   "--repair-fit-floor",
+   "--slug",
+   "lp",
+   "--field",
+   "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\uplift_field_20261029_bed_completion_c35_lp",
+   "--lem",
+   "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\mountain_lem_20261030_lone225_carve_v63_lp",
+   "--input-heights",
+   "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\drainage_integrity_20261030_lone225_local_v7_lp\\lp_elev_integrity.npy",
+   "--out",
+   "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\downstream_review_20261030_fit_floor_lp_r3\\fit_floor_20261030_v64_lp",
+   "--fit-texture-preserve",
+   "env=10;types=1,2",
+   "--ftp-guard",
+   "--expected-repair-cells",
+   "456"
+  ],
+  "cwd": "v3_new_world/modeling/scripts",
+  "return_code": 0,
+  "seconds": 15.2,
+  "log": "v3_new_world/modeling/registry/run_logs/20261030T223359_l3_mountain_lem_v64_5b4828_attempt1.log",
+  "attempts": [
+   {
+    "attempt": 1,
+    "return_code": 0,
+    "seconds": 15.2,
+    "log": "v3_new_world/modeling/registry/run_logs/20261030T223359_l3_mountain_lem_v64_5b4828_attempt1.log",
+    "new": [
+     "v3_new_world/modeling/intermediates/rf1/downstream_review_20261030_fit_floor_lp_r3/fit_floor_20261030_v64_lp"
+    ],
+    "modified_existing": []
+   }
+  ]
+ },
+ "code": {
+  "producer": {
+   "path": "v3_new_world/modeling/scripts/l3_mountain_lem_v64.py",
+   "sha256": "2ffa7a3e7bcb3a9f41589ed5222ba42d5d46f949a9295cd19860aa1288d5bf25",
+   "bytes": 384399,
+   "stored": "v3_new_world/modeling/registry/code_store/2f/2ffa7a3e7bcb3a9f41589ed5222ba42d5d46f949a9295cd19860aa1288d5bf25.py"
+  },
+  "closure": [
+   {
+    "module": "c1_dem_anchors_v1",
+    "path": "v3_new_world/modeling/scripts/c1_dem_anchors_v1.py",
+    "sha256": "310bed564e136fda1c70aad4bf303bf846422e19aed6b88e6f9524baeb29e827",
+    "bytes": 8219,
+    "stored": "v3_new_world/modeling/registry/code_store/31/310bed564e136fda1c70aad4bf303bf846422e19aed6b88e6f9524baeb29e827.py"
+   },
+   {
+    "module": "c1_rough_country_locator_v1",
+    "path": "v3_new_world/modeling/scripts/c1_rough_country_locator_v1.py",
+    "sha256": "d5573341fb19eac8d1b865986b9101b8c52c044b41dd9675e0f70ec74f5dc7a8",
+    "bytes": 41805,
+    "stored": "v3_new_world/modeling/registry/code_store/d5/d5573341fb19eac8d1b865986b9101b8c52c044b41dd9675e0f70ec74f5dc7a8.py"
+   },
+   {
+    "module": "c1_rough_provinces_v1",
+    "path": "v3_new_world/modeling/scripts/c1_rough_provinces_v1.py",
+    "sha256": "76afe33d56629ee233294175f7651fed06b896ace0ca8b5cb9884209b28c6899",
+    "bytes": 4343,
+    "stored": "v3_new_world/modeling/registry/code_store/76/76afe33d56629ee233294175f7651fed06b896ace0ca8b5cb9884209b28c6899.py"
+   },
+   {
+    "module": "c1_rough_regions_v2",
+    "path": "v3_new_world/modeling/scripts/c1_rough_regions_v2.py",
+    "sha256": "ead7c1437aa31d5a430b5844fcbfa0d7dc9ed927be8e7ce9c639be144b17df9b",
+    "bytes": 18929,
+    "stored": "v3_new_world/modeling/registry/code_store/ea/ead7c1437aa31d5a430b5844fcbfa0d7dc9ed927be8e7ce9c639be144b17df9b.py"
+   },
+   {
+    "module": "cearoi_districts_loader_v1",
+    "path": "v3_new_world/modeling/scripts/cearoi_districts_loader_v1.py",
+    "sha256": "d3a623151f04c161f26b34dde0906bd7f627425b04bcad8789dc45e3b1c9c2f7",
+    "bytes": 6574,
+    "stored": "v3_new_world/modeling/registry/code_store/d3/d3a623151f04c161f26b34dde0906bd7f627425b04bcad8789dc45e3b1c9c2f7.py"
+   },
+   {
+    "module": "cearoi_erosion_v4",
+    "path": "v3_new_world/modeling/scripts/cearoi_erosion_v4.py",
+    "sha256": "88ca67f597a9c5cb4a03d09a1c07fc089fe4dc661dfb9fcd46e4cdf4ddc58343",
+    "bytes": 26436,
+    "stored": "v3_new_world/modeling/registry/code_store/88/88ca67f597a9c5cb4a03d09a1c07fc089fe4dc661dfb9fcd46e4cdf4ddc58343.py"
+   },
+   {
+    "module": "cearoi_erosion_v6",
+    "path": "v3_new_world/modeling/scripts/cearoi_erosion_v6.py",
+    "sha256": "95dfa364bd96bc515627f611f47b3bb9ff8e58b03509bfeb7ee62a80b86d5ce1",
+    "bytes": 13462,
+    "stored": "v3_new_world/modeling/registry/code_store/95/95dfa364bd96bc515627f611f47b3bb9ff8e58b03509bfeb7ee62a80b86d5ce1.py"
+   },
+   {
+    "module": "cearoi_erosion_v7",
+    "path": "v3_new_world/modeling/scripts/cearoi_erosion_v7.py",
+    "sha256": "7378a9775ebddc2dea72410d3164f73f49e570eaef1cd172dd2fd3c1211b536b",
+    "bytes": 23313,
+    "stored": "v3_new_world/modeling/registry/code_store/73/7378a9775ebddc2dea72410d3164f73f49e570eaef1cd172dd2fd3c1211b536b.py"
+   },
+   {
+    "module": "cearoi_f5_metrics_v1",
+    "path": "v3_new_world/modeling/scripts/cearoi_f5_metrics_v1.py",
+    "sha256": "850c618e5dd671d4f1a5ecf2137b4854f441d87832ea253ccf5748faf007f6af",
+    "bytes": 5855,
+    "stored": "v3_new_world/modeling/registry/code_store/85/850c618e5dd671d4f1a5ecf2137b4854f441d87832ea253ccf5748faf007f6af.py"
+   },
+   {
+    "module": "cearoi_metric_v1",
+    "path": "v3_new_world/modeling/scripts/cearoi_metric_v1.py",
+    "sha256": "ecab189e46f2d92b77585d6bc0f0dadc86689edfd3f30b577282882cc975e404",
+    "bytes": 7231,
+    "stored": "v3_new_world/modeling/registry/code_store/ec/ecab189e46f2d92b77585d6bc0f0dadc86689edfd3f30b577282882cc975e404.py"
+   },
+   {
+    "module": "cearoi_native_geom_v1",
+    "path": "v3_new_world/modeling/scripts/cearoi_native_geom_v1.py",
+    "sha256": "657f19fe54774030833d85092aae48abc6c014b76c71e291e37b77a0124e9e32",
+    "bytes": 10343,
+    "stored": "v3_new_world/modeling/registry/code_store/65/657f19fe54774030833d85092aae48abc6c014b76c71e291e37b77a0124e9e32.py"
+   },
+   {
+    "module": "cearoi_noise_v1",
+    "path": "v3_new_world/modeling/scripts/cearoi_noise_v1.py",
+    "sha256": "c68a536c9b8107dde29d5061c5021b717eb93e53432d7e245347ea61379e1161",
+    "bytes": 4212,
+    "stored": "v3_new_world/modeling/registry/code_store/c6/c68a536c9b8107dde29d5061c5021b717eb93e53432d7e245347ea61379e1161.py"
+   },
+   {
+    "module": "cearoi_render_v1",
+    "path": "v3_new_world/modeling/scripts/cearoi_render_v1.py",
+    "sha256": "91fb8fdbc45b79c31ba586e26c21d703e0454bc8bdb9ab9c5ce7a20e92259f17",
+    "bytes": 3100,
+    "stored": "v3_new_world/modeling/registry/code_store/91/91fb8fdbc45b79c31ba586e26c21d703e0454bc8bdb9ab9c5ce7a20e92259f17.py"
+   },
+   {
+    "module": "cearoi_s12_sheet_geom_v1",
+    "path": "v3_new_world/modeling/scripts/cearoi_s12_sheet_geom_v1.py",
+    "sha256": "428d84a05ed5b90c08404b2cac2ef6a164ef9627dd58220ec14a1e4da9a053d8",
+    "bytes": 10542,
+    "stored": "v3_new_world/modeling/registry/code_store/42/428d84a05ed5b90c08404b2cac2ef6a164ef9627dd58220ec14a1e4da9a053d8.py"
+   },
+   {
+    "module": "cearoi_s12_sheet_geom_v2",
+    "path": "v3_new_world/modeling/scripts/cearoi_s12_sheet_geom_v2.py",
+    "sha256": "1468c4c5bc7b60dc4037bf441bf3b5b35498f4775e83ecb68cb72d624cbef4e1",
+    "bytes": 5361,
+    "stored": "v3_new_world/modeling/registry/code_store/14/1468c4c5bc7b60dc4037bf441bf3b5b35498f4775e83ecb68cb72d624cbef4e1.py"
+   },
+   {
+    "module": "cearoi_seeds_v1",
+    "path": "v3_new_world/modeling/scripts/cearoi_seeds_v1.py",
+    "sha256": "6a8b00124b199ecba9ade5e78a48520965e1bc31e566b346b8a271e67653a704",
+    "bytes": 3072,
+    "stored": "v3_new_world/modeling/registry/code_store/6a/6a8b00124b199ecba9ade5e78a48520965e1bc31e566b346b8a271e67653a704.py"
+   },
+   {
+    "module": "cearoi_sheet_geom_v2",
+    "path": "v3_new_world/modeling/scripts/cearoi_sheet_geom_v2.py",
+    "sha256": "35e28822baa1d68a2bc73c9ac78bf54fc0dac61ded6c170c16bc7c8e8308b7a3",
+    "bytes": 4044,
+    "stored": "v3_new_world/modeling/registry/code_store/35/35e28822baa1d68a2bc73c9ac78bf54fc0dac61ded6c170c16bc7c8e8308b7a3.py"
+   },
+   {
+    "module": "l3_source_support_v15",
+    "path": "v3_new_world/modeling/scripts/l3_source_support_v15.py",
+    "sha256": "44e0728b9afa064b3fc799b13d1412363bdc9cfbc3edbe0f4d05340021fd4109",
+    "bytes": 73142,
+    "stored": "v3_new_world/modeling/registry/code_store/44/44e0728b9afa064b3fc799b13d1412363bdc9cfbc3edbe0f4d05340021fd4109.py"
+   },
+   {
+    "module": "l3_source_support_v5",
+    "path": "v3_new_world/modeling/scripts/l3_source_support_v5.py",
+    "sha256": "af18965fe128845df550794727247724f256151230b1cdefeb0db1ce016b7771",
+    "bytes": 30432,
+    "stored": "v3_new_world/modeling/registry/code_store/af/af18965fe128845df550794727247724f256151230b1cdefeb0db1ce016b7771.py"
+   }
+  ],
+  "code_store": "v3_new_world/modeling/registry/code_store"
+ },
+ "freeze": null,
+ "inputs": [
+  {
+   "path": "v3_new_world/modeling/intermediates/rf1/uplift_field_20261029_bed_completion_c35_lp",
+   "files": [
+    {
+     "path": "v3_new_world/modeling/intermediates/rf1/uplift_field_20261029_bed_completion_c35_lp/lp_uplift_field.npz",
+     "sha256": "0de6ac955544b6fc5702b98d54f0a47f23febbca79b91fac584a1a21c863016f",
+     "bytes": 715310660
+    },
+    {
+     "path": "v3_new_world/modeling/intermediates/rf1/uplift_field_20261029_bed_completion_c35_lp/lp_uplift_table.json",
+     "sha256": "f74dec1077618cd4048aa032b919235037b372c3c5428a7c26a86efc214d765b",
+     "bytes": 243318
+    }
+   ],
+   "via": "argv (directory)"
+  },
+  {
+   "path": "v3_new_world/modeling/intermediates/rf1/mountain_lem_20261030_lone225_carve_v63_lp",
+   "files": [
+    {
+     "path": "v3_new_world/modeling/intermediates/rf1/mountain_lem_20261030_lone225_carve_v63_lp/COMPLETE.json",
+     "sha256": "1c461be423a007234fe36493bad8ce4f5e5b31cbb1683af8b067d265823e4d83",
+     "bytes": 9554
+    },
+    {
+     "path": "v3_new_world/modeling/intermediates/rf1/mountain_lem_20261030_lone225_carve_v63_lp/lp_lem.npy",
+     "sha256": "8e1ee8e457bdf93e22bfff609799660148e954734bac26a0803d2b580017bbd0",
+     "bytes": 248119424
+    },
+    {
+     "path": "v3_new_world/modeling/intermediates/rf1/mountain_lem_20261030_lone225_carve_v63_lp/lp_lem_domain.npy",
+     "sha256": "6d3dd170fb1f85cb0032816c9a9d4506e3108f05bb53904be14227b749217832",
+     "bytes": 62029952
+    },
+    {
+     "path": "v3_new_world/modeling/intermediates/rf1/mountain_lem_20261030_lone225_carve_v63_lp/lp_lem_raw.npy",
+     "sha256": "446148792f45f3d45c09c7f2faadaa16cbdd9ef8d0268598e167b1fc8c4721e0",
+     "bytes": 248119424
+    },
+    {
+     "path": "v3_new_world/modeling/intermediates/rf1/mountain_lem_20261030_lone225_carve_v63_lp/lp_lem_sheet_plate.png",
+     "sha256": "c6bb73da5681956c155c2341e3bd29d8bd52eacdaaad2b967c71717b3c619552",
+     "bytes": 586956
+    },
+    {
+     "path": "v3_new_world/modeling/intermediates/rf1/mountain_lem_20261030_lone225_carve_v63_lp/lp_lem_start.npy",
+     "sha256": "04f04b8aff4ca26ab97df1b62fb45d4606135acb0db346c7dfe2557b79165862",
+     "bytes": 248119424
+    },
+    {
+     "path": "v3_new_world/modeling/intermediates/rf1/mountain_lem_20261030_lone225_carve_v63_lp/pass_frame_v19.npz",
+     "sha256": "c0b58dc57394a7d0086389a8e759ec71c5f83f0518bf6a13cd270d5aae4d45bc",
+     "bytes": 123764
+    },
+    {
+     "path": "v3_new_world/modeling/intermediates/rf1/mountain_lem_20261030_lone225_carve_v63_lp/pass_ramp_v24.npz",
+     "sha256": "017a72e260688f50283114f84e8b5da1f97a524f2c36731d9fb05dd2e91fce9e",
+     "bytes": 242081
+    },
+    {
+     "path": "v3_new_world/modeling/intermediates/rf1/mountain_lem_20261030_lone225_carve_v63_lp/pass_routes_v19.json",
+     "sha256": "74e9246c2ba86088e849bde87c89ef2ba55092c06e74fb9da7a1ec0445789084",
+     "bytes": 8567
+    },
+    {
+     "path": "v3_new_world/modeling/intermediates/rf1/mountain_lem_20261030_lone225_carve_v63_lp/report.json",
+     "sha256": "064774a97c0e97d4de17291d7e1de149fa793a5529ca28f3a9ebeb37f97aed6e",
+     "bytes": 594558
+    }
+   ],
+   "via": "argv (directory)"
+  },
+  {
+   "path": "v3_new_world/modeling/intermediates/rf1/drainage_integrity_20261030_lone225_local_v7_lp/lp_elev_integrity.npy",
+   "sha256": "cfae6f438fc2205a4bf3cea35632a38fd579846a574f50bfea88464f544b46b1",
+   "bytes": 248119424,
+   "via": "argv"
+  }
+ ],
+ "parameters": {
+  "repair-fit-floor": true,
+  "slug": "lp",
+  "field": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\uplift_field_20261029_bed_completion_c35_lp",
+  "lem": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\mountain_lem_20261030_lone225_carve_v63_lp",
+  "input-heights": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\drainage_integrity_20261030_lone225_local_v7_lp\\lp_elev_integrity.npy",
+  "out": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\downstream_review_20261030_fit_floor_lp_r3\\fit_floor_20261030_v64_lp",
+  "fit-texture-preserve": "env=10;types=1,2",
+  "ftp-guard": true,
+  "expected-repair-cells": "456"
+ },
+ "environment": {
+  "python": "3.13.9",
+  "executable": "C:\\Users\\Zakalwe\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "machine": "AMD64",
+  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "PYTHONHASHSEED": null,
+  "thread_env": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1"
+  },
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "numba": "0.67.0",
+  "PIL": "12.3.0",
+  "matplotlib": "3.11.2"
+ },
+ "producer_report": {
+  "fit_floor_report.json": {
+   "producer": "l3_mountain_lem_v64.py"
+  }
+ },
+ "seeds": {},
+ "outputs": [
+  {
+   "path": "v3_new_world/modeling/intermediates/rf1/downstream_review_20261030_fit_floor_lp_r3/fit_floor_20261030_v64_lp/fit_floor_report.json",
+   "sha256": "6159cb2cddce4df40a65c56f939a853fb70cb9b55ce34a27d79cf49c69b979b5",
+   "bytes": 2845
+  },
+  {
+   "path": "v3_new_world/modeling/intermediates/rf1/downstream_review_20261030_fit_floor_lp_r3/fit_floor_20261030_v64_lp/lp_elev_fit_floor.npy",
+   "sha256": "596a155923492525fd5051501875948abfd751e963997eab6d71a9631d69b686",
+   "bytes": 248119424
+  }
+ ]
+}

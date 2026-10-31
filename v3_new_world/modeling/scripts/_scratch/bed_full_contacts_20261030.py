@@ -52,7 +52,10 @@ if '--downstream-check' in sys.argv:
     # Same saved-array checker, parameterized for a downstream predecessor pair.
     import argparse,hashlib
     ap=argparse.ArgumentParser();ap.add_argument('--downstream-check',action='store_true')
-    for name in ('slug','heights','before','field','lem','receipt','contract'):ap.add_argument('--'+name,required=True)
+    for name in ('slug','heights','before','field','lem','receipt'):ap.add_argument('--'+name,required=True)
+    contracts=ap.add_mutually_exclusive_group(required=True)
+    contracts.add_argument('--contract');contracts.add_argument('--contract-json')
+    ap.add_argument('--generation')
     ap.add_argument('--subject-bbox',nargs=4,type=int,required=True);ap.add_argument('--subject-point',nargs=2,type=int,required=True)
     a=ap.parse_args();receipt=Path(a.receipt);assert not receipt.exists()
     def sha(path):
@@ -60,13 +63,16 @@ if '--downstream-check' in sys.argv:
         with Path(path).open('rb') as stream:
             for chunk in iter(lambda:stream.read(8*1024*1024),b''):h.update(chunk)
         return h.hexdigest()
-    contract=json.loads(Path(a.contract).read_text(encoding='utf8'));changed_bindings=[]
+    contract=json.loads(a.contract_json if a.contract_json else Path(a.contract).read_text(encoding='utf8'));changed_bindings=[]
     import c1_s12_medium_chain_v36 as CHAIN
     parent_command=contract['producer_command'].copy()
-    if Path(parent_command[0]).stem.startswith('l3_seam_grade_'):
+    if not contract.get('stage') and Path(parent_command[0]).stem.startswith('l3_seam_grade_'):
         parent_command[0]='l3_seam_grade_v7.py';parent_command.remove('--native-source')
         if '--input-descent' in parent_command:parent_command.remove('--input-descent')
+        if '--require-joins' in parent_command:parent_command.remove('--require-joins')
         i=parent_command.index('--input-heights');del parent_command[i:i+2]
+    elif not contract.get('stage') and Path(parent_command[0]).stem.startswith('l3_glacial_'):
+        parent_command[0]='l3_glacial_v10.py';parent_command.remove('--native-source')
     for key,digest in CHAIN._base_input_signatures(parent_command).items():
         if contract['inputs'].get(key)!=digest:changed_bindings.append(key)
     for group in ('inputs','code'):
@@ -77,10 +83,65 @@ if '--downstream-check' in sys.argv:
     with np.load(Path(a.field)/f'{a.slug}_uplift_field.npz') as f:
         cls=f['source_cls'];minimum=f['source_minimum_land_height_m'];wet=f['source_selected_water'];start=f['z_start']
         masks={k:f[k] for k in ('protect','outlets','source_fixed_bank','source_valley_active','source_water_island')}
+        lake=f['source_lake_id'];reference=f['source_reference_height_m'] if 'source_reference_height_m' in f else None
     gates=dict(inputs_code_unchanged=not changed_bindings,finite=bool(np.isfinite(z).all()),planetary_cap=bool(np.max(z)<=8424.001),
         dry_minimum=bool(not np.any(z<minimum)),selected_water_exact=bool(np.array_equal(z[wet],start[wet])))
     controls={k:dict(cells=int(m.sum()),changed=int(np.count_nonzero(z[m]!=before[m]))) for k,m in masks.items()}
+    raw_controls={k:dict(v) for k,v in controls.items()};release=np.zeros(z.shape,bool)
+    stage=contract.get('stage');generation=Path(a.generation) if a.generation else Path(a.heights).parent
+    hard=wet|np.isin(cls,(0,1,2,3))|(lake>0)|masks['outlets']|masks['source_fixed_bank']|masks['source_valley_active']|masks['source_water_island']
+    routes=json.loads((Path(a.lem)/'pass_routes_v19.json').read_text(encoding='utf8'))
+    for r in routes:hard[r['y'],r['x']]=True
+    frame=Path(a.lem)/'pass_frame_v19.npz'
+    if frame.exists():
+        with np.load(frame) as f:hard|=f['crest']|f['released']
+    if stage=='fit_floor':
+        with np.load(Path(a.field)/f'{a.slug}_uplift_field.npz') as f:
+            ceiling=f['ceiling'];upl=f['upl_type'];protect=f['protect']
+        prep=np.load(Path(a.lem)/f'{a.slug}_lem_start.npy',mmap_mode='r');domain=np.load(Path(a.lem)/f'{a.slug}_lem_domain.npy',mmap_mode='r')
+        lower=np.minimum(prep,1.);lower=np.where(np.isfinite(ceiling),np.minimum(lower,ceiling),lower).astype(np.float32)
+        eligible=domain&np.isin(upl,(1,2))&~protect&~nd.binary_dilation(cls==5,iterations=3)&~np.isin(cls,(7,9))
+        expected=eligible&(before<lower);actual=z!=before
+        gates['fit_floor_scope_exact']=bool(np.array_equal(expected,actual) and int(actual.sum())==456)
+        gates['fit_floor_values_exact']=bool(np.array_equal(z[actual],lower[actual]))
+        gates['fit_floor_outside_exact']=bool(np.array_equal(z[~actual],before[~actual]))
+    if stage=='stageF':
+        # Independently reconstruct the existing Riftlands/cliff release, not a
+        # blanket exemption for changed protected cells or the producer's list.
+        import cearoi_sheet_geom_v2 as OLDG
+        import l3_source_support_v2 as SOURCE
+        h13=rf/{'polnaria':'heights_v13_20260920_v4','ela_tarem':'heights_v13_20260921_v5'}.get(a.slug,'heights_v13_20260920_v3')
+        with np.load(h13/f'{a.slug}_elev_v13_aux.npz') as aux:cliff=aux['cliff_arcs']
+        if a.slug=='lp':
+            with np.load(OLDG.canyon_path()) as cz:
+                shape=tuple(cz['shape']);canyon=np.unpackbits(cz['canyon'])[:np.prod(shape)].reshape(shape).astype(bool)
+            walls=canyon&~nd.binary_erosion(canyon,iterations=8);del canyon
+            rim=np.load(rf/'heights_v15_20260921_v1/lp_elev_v15.npy',mmap_mode='r')!=np.load(OLDG.elev_path(a.slug),mmap_mode='r')
+            with np.load(Path(a.field)/f'{a.slug}_uplift_field.npz') as f:
+                part=json.loads((Path(a.lem)/'report.json').read_text())['partition']
+                rec=SOURCE.reference_from_field(f,np.s_[:,:],np.load(rf/part/f'{a.slug}_elev_feathered.npy',mmap_mode='r'))
+            gy,gx=np.gradient(rec.astype(float));steep=np.hypot(gy,gx)>160.;del gy,gx,rec
+            crater=np.zeros(z.shape,bool)
+            for c in json.loads(OLDG.elev_path(a.slug).with_suffix('.json').read_text())['craters']:
+                y0,x0,y1,x1=c['window'];crater[max(y0-6,0):max(y1+7,0),max(x0-6,0):max(x1+7,0)]=True
+            release=(cls==10)&masks['protect']&~walls&~rim&~steep&~crater&~hard
+            del walls,rim,steep,crater
+        release=(release|cliff)&masks['protect']&~hard
+        with np.load(generation/f'{a.slug}_physical_lake_beds.npz') as beds,np.load(Path(a.field)/f'{a.slug}_uplift_field.npz') as f:
+            gates['effective_release_matches']=np.array_equal(beds['effective_held_release_flat_index'],np.flatnonzero(release))
+            gates['physical_indices_exact']=np.array_equal(beds['flat_index'],np.flatnonzero(wet))
+            for key,source in [('feature_id','source_water_feature_id'),('water_body_code','source_water_body_code'),('water_surface_m','source_water_surface_m'),('bed_elevation_m','source_water_bed_m'),('depth_m','source_water_depth_m')]:
+                gates['physical_'+key]=bool(np.array_equal(beds[key],f[source][wet]) and beds[key].dtype==f[source].dtype)
+            render=np.load(generation/f'{a.slug}_lake_bed.npy',mmap_mode='r')
+            gates['render_depth_exact']=np.array_equal(render[wet],beds['depth_m'].astype(render.dtype))
+    elif stage and 'integrity' in stage:
+        import l3_drainage_integrity_v6 as INTEGRITY
+        h13=rf/{'polnaria':'heights_v13_20260920_v4','ela_tarem':'heights_v13_20260921_v5'}.get(a.slug,'heights_v13_20260920_v3')
+        with np.load(h13/f'{a.slug}_elev_v13_aux.npz') as aux:bits=aux['protect']&np.uint8(255^INTEGRITY.P_MARGIN)
+        release=((bits&INTEGRITY.P_LAKE)>0)&~hard
+    controls['protect']['changed']=int(np.count_nonzero(z[masks['protect']&~release]!=before[masks['protect']&~release]))
     gates['held_controls_exact']=all(v['changed']==0 for v in controls.values())
+    gates['hard_controls_exact']=bool(np.array_equal(z[hard],before[hard]))
     routes=json.loads((Path(a.lem)/'pass_routes_v19.json').read_text(encoding='utf8'))
     altered_routes=[r['id'] for r in routes if not np.array_equal(z[r['y'],r['x']],before[r['y'],r['x']])]
     gates['saved_pass_routes_exact']=not altered_routes
@@ -93,10 +154,38 @@ if '--downstream-check' in sys.argv:
         y,x=sy-(y0-pad),sx-(x0-pad)
         local.append(dict(pad_cells=pad,closure_m=float(dep[y,x]),max_new_deepening_m=float(np.max(dep-olddep))))
     gates['local_repair_survives']=all(r['closure_m']<.01 for r in local)
-    p=Path(a.heights).parent/'PROVENANCE.json';provenance=json.loads(p.read_text(encoding='utf8'))
+    p=generation/'PROVENANCE.json';provenance=json.loads(p.read_text(encoding='utf8'))
     gates['tracked_zero_exit']=provenance['run']['return_code']==0
     gates['provenance_outputs_exact']=all(sha(root/r['path'])==r['sha256'] for r in provenance['outputs'])
+    reports={'fit_floor':'fit_floor_report.json','seam':'seam_grade_report.json','stageE':'report.json','stageF':f'{a.slug}_heights_v17.json','interiors_a':'interiors_report.json','interiors_b':'interiors_report.json','interiors_b2':'interiors_report.json',
+        'integrity_a':'integrity.json','integrity_b':'integrity.json','final_integrity':'integrity.json','spike':'spike_grade.json','collapse':'collapse.json','routingQA':'routing_qa.json'}
+    if stage in reports:
+        report=json.loads((generation/reports[stage]).read_text(encoding='utf8'))
+        for key,value in report.get('gates',{}).items():
+            if isinstance(value,bool):gates['producer_'+key]=value
+        for key,value in report.get('native_source_gates',report.get('stage',{}).get('native_source_gates',{})).items():
+            if isinstance(value,bool):gates['native_'+key]=value
+        for key in ('locked_bitexact','floors_respected','cut_cap_respected','source_minimum_respected','source_selected_water_bitexact'):
+            if key in report:gates['producer_'+key]=report[key]
+        if stage=='stageF':
+            dom=np.load(Path(a.lem)/f'{a.slug}_lem_domain.npy',mmap_mode='r')
+            touched=np.load(Path(contract['producer_command'][contract['producer_command'].index('--glacial')+1])/f'{a.slug}_glacial_touched.npy',mmap_mode='r')
+            # R96 coastal benches deliberately follow the general held restore.
+            # Independently enforce their existing operation bounds, instead of
+            # incorrectly requiring every mountain-domain coast cell unchanged.
+            sea=np.isin(cls,(0,1));land=~(sea|np.isin(cls,(2,))|(lake>0)|wet)
+            coast=land&nd.binary_dilation(sea,np.ones((3,3),bool),iterations=2)
+            geom=SG.sheet_geom(a.slug,*z.shape);dy,dx=geom.mean_step_km()
+            bodies,n=nd.label(land,np.ones((3,3),bool));sizes=np.bincount(bodies.ravel())*dy*dx
+            main=int(np.argmax(sizes[1:])+1);islands=(bodies>0)&(bodies!=main)&(sizes[bodies]<150000.)
+            allowed=islands&(nd.distance_transform_edt(~coast,sampling=(dy,dx))<10.)&~hard
+            changed_held=(dom|touched)&(z!=before)
+            gates['incoming_mountain_glacial_outside_coastal_benches_exact']=bool(not (changed_held&~allowed).any())
+            gates['coastal_benches_only_raise_to_300m']=bool(np.all(z[changed_held]>=before[changed_held]) and np.all(z[changed_held]<=300.001))
+            subject=np.s_[a.subject_bbox[0]:a.subject_bbox[2],a.subject_bbox[1]:a.subject_bbox[3]];lones=cls[subject]==5
+            gates['accepted_lone_footprint_exact']=bool(np.array_equal(z[subject][lones],before[subject][lones]))
     result=dict(passed=all(gates.values()),gates=gates,controls=controls,changed_bindings=changed_bindings,altered_routes=altered_routes,
+        raw_source_controls=raw_controls,effective_release_cells=int(release.sum()),contract=contract,
         contexts=local,output_sha256=sha(a.heights),before_sha256=sha(a.before),seconds=time.perf_counter()-t,
         limitation='Independent stage-boundary/source and repaired-local-outlet readback. This is not full prescribed-network certification or final visual acceptance.')
     receipt.parent.mkdir(parents=True,exist_ok=True)
