@@ -42,6 +42,7 @@ if downstream:
     qa_row=next(r for r in cfg['stages'] if r['stage']=='routingQA');qa=Path(qa_row['command'][qa_row['command'].index('--out')+1])
     proof=read(final/'READBACK.json');assert proof['passed']
     assert read(qa/'READBACK.json')['passed']
+    residual=read(final/'integrity.json')['after']
     paths[:2]=[final/'lp_elev_integrity.npy',rf/'drainage_integrity_20261030_lone225_local_v7_lp/lp_elev_integrity.npy']
 out.mkdir()
 surfaces=[np.load(p,mmap_mode='r') for p in paths]
@@ -106,7 +107,7 @@ if downstream:
         ('Inland terrain: selected detail',(3300,5300,3440,5440),None,'basin_and_range'),
         ('Northern fjord upland: selected detail',(700,3550,840,3690),None,'norway_fjords')],
         'Does the downstream landscape retain the accepted carving and appropriate terrain variety?',
-        'Saved-source and outlet checks pass. Earth comparisons use a common 2 km grid and matched extent; no height scaling. P3 authored fjords remain separate.')
+        f"Source/outlet preservation passes; {100*residual['unresolved_share_of_land']:.3f}% of land remains in unresolved basin screens. ETOPO: matched 2 km grid, no height scaling. P3 pending.")
     assert len(records)==1
     refs={name:hashlib.sha256((rf/'etopo2022_windows_20260924_v1'/f'{name}.npz').read_bytes()).hexdigest() for name in ('alps','basin_and_range','norway_fjords')}
     with (out/'MANIFEST.json').open('x',encoding='utf8') as f:json.dump(dict(status='DOWNSTREAM_REVIEW_PENDING',terrain_accepted=False,plates=records,reference_sha256=refs,

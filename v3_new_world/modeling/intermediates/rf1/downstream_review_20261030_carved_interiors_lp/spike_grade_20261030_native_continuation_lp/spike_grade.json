@@ -1,0 +1,74 @@
+{
+ "producer": "l3_spike_grade_v1.py",
+ "date": "2026-10-30",
+ "slug": "lp",
+ "authority": "R110-1 (ADQ-159: 'flatten and grade to neighbours'); audit D36",
+ "inputs": {
+  "heights": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\downstream_review_20261030_carved_interiors_lp\\interiors_b2_20261030_native_continuation_lp/lp_elev_interiors.npy",
+  "partition": "partition_20260924_v17d_lp"
+ },
+ "params": {
+  "min_excess_m": 1100.0,
+  "max_cells": 3,
+  "stamp_classes": [
+   4,
+   5
+  ],
+  "report_only": false
+ },
+ "native_source_gates": {
+  "finite": true,
+  "held_bit_exact": true,
+  "minimum_preserved": true,
+  "cap_preserved": true
+ },
+ "spikes_found": 2,
+ "spikes_in_stamps_reported": 0,
+ "spikes_graded": 2,
+ "cells_changed": 2,
+ "gates": {
+  "only_lowering": true,
+  "water_bit_exact": true,
+  "only_spike_cells": true,
+  "no_spike_left_outside_stamps": true
+ },
+ "spikes": [
+  {
+   "y": 1218,
+   "x": 4089,
+   "cells": 1,
+   "top_m": 1796.7,
+   "ring_max_m": 694.6,
+   "ring_mean_m": 593.9,
+   "excess_m": 1102.1,
+   "in_stamp": false,
+   "box": [
+    1216,
+    1221,
+    4087,
+    4092
+   ],
+   "native_held": false,
+   "after_top_m": 593.9
+  },
+  {
+   "y": 1543,
+   "x": 4450,
+   "cells": 1,
+   "top_m": 1932.7,
+   "ring_max_m": 799.4,
+   "ring_mean_m": 700.8,
+   "excess_m": 1133.3,
+   "in_stamp": false,
+   "box": [
+    1541,
+    1546,
+    4448,
+    4453
+   ],
+   "native_held": false,
+   "after_top_m": 700.8
+  }
+ ],
+ "output_sha256": "f1bb5e214753d0c85bf7c27d7366dad559b62ee5060e375da7a0d7f5c1dfaf18"
+}

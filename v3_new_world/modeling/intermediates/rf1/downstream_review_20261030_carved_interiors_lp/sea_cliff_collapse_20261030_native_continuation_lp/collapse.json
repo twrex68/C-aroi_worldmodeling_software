@@ -1,0 +1,266 @@
+{
+ "producer": "l3_sea_cliff_collapse_v2.py",
+ "slug": "lp",
+ "date": "2026-10-30",
+ "authority": "R107-7 (the illiriac sea-cliff limit, 1,100 m); R108-1 (ADQ-151 a: applied as collapse; sea coasts, fjord sides, lake shores)",
+ "heights": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\downstream_review_20261030_carved_interiors_lp\\spike_grade_20261030_native_continuation_lp\\lp_elev_despiked.npy",
+ "heights_sha256": "f1bb5e214753d0c85bf7c27d7366dad559b62ee5060e375da7a0d7f5c1dfaf18",
+ "partition": "partition_20260924_v17d_lp",
+ "geometry": {
+  "kind": "affine",
+  "slug": "lp",
+  "source": "candidate_transform.json",
+  "shape": [
+   7572,
+   8192
+  ],
+  "mean_step_km": [
+   2.24617,
+   1.84299
+  ]
+ },
+ "params": {
+  "limit_m": 1100.0,
+  "talus_deg": 35.0,
+  "tan_talus": 0.700208,
+  "floor_m": 1.0,
+  "gate_tol_m": 0.5,
+  "scope": "collapse",
+  "exempt": [],
+  "box_max": 4096,
+  "cliff_tops": "land cells 8-adjacent to non-exempt water, at the lowest adjacent non-exempt water level",
+  "ceiling": "min over cliff tops c of L_c + limit + tan(talus) * |A_p (c - p)| (d - d_adj = the run from the cliff top; every 8-adjacent cell gets exactly the limit)",
+  "zone": "8-connected land above the talus surface holding a cell the check flags (scope collapse); every such cell (scope all)",
+  "water_levels": "sea and fjord 0 m; lakes and channels their own surface (the cell's height)",
+  "cliff_top_level_min_m": 0.0
+ },
+ "before_check": {
+  "sea": {
+   "cells": 205691,
+   "over_limit": 5923,
+   "over_limit_plus_tol": 5916,
+   "drop_max_m": 2423.3
+  },
+  "fjord": {
+   "cells": 4191,
+   "over_limit": 271,
+   "over_limit_plus_tol": 271,
+   "drop_max_m": 2460.76
+  },
+  "lake": {
+   "cells": 30389,
+   "over_limit": 31,
+   "over_limit_plus_tol": 31,
+   "drop_max_m": 1732.36
+  },
+  "channel": {
+   "cells": 8607,
+   "over_limit": 0,
+   "over_limit_plus_tol": 0,
+   "drop_max_m": 968.47
+  }
+ },
+ "after_check": {
+  "sea": {
+   "cells": 205691,
+   "over_limit": 0,
+   "over_limit_plus_tol": 0,
+   "drop_max_m": 1100.0
+  },
+  "fjord": {
+   "cells": 4191,
+   "over_limit": 0,
+   "over_limit_plus_tol": 0,
+   "drop_max_m": 1100.0
+  },
+  "lake": {
+   "cells": 30389,
+   "over_limit": 0,
+   "over_limit_plus_tol": 0,
+   "drop_max_m": 1100.0
+  },
+  "channel": {
+   "cells": 8607,
+   "over_limit": 0,
+   "over_limit_plus_tol": 0,
+   "drop_max_m": 968.47
+  }
+ },
+ "candidates": 6239464,
+ "above_talus": 7972,
+ "collapse_zones": 1607,
+ "zone_cells": 7943,
+ "lowered": {
+  "cells": 7943,
+  "km2": 11446.07,
+  "lowering_p50_p90_max_m": [
+   212.437,
+   661.114,
+   1360.765
+  ],
+  "volume_km3": 3218.7616,
+  "talus_run_max_km": 1.769,
+  "reach_to_water_max_km": 3.309,
+  "by_class": {
+   "6": 21,
+   "11": 9,
+   "12": 7913
+  }
+ },
+ "per_kind": {
+  "sea": {
+   "exempt": false,
+   "seeds": 5923,
+   "cells_lowered": 7553,
+   "km2_lowered": 10937.38,
+   "lowering_p50_p90_max_m": [
+    211.591,
+    653.867,
+    1323.302
+   ],
+   "talus_run_p50_max_km": [
+    0.0,
+    1.769
+   ],
+   "reach_to_water_p50_max_km": [
+    1.067,
+    3.309
+   ],
+   "volume_km3": 3053.6712
+  },
+  "fjord": {
+   "exempt": false,
+   "seeds": 271,
+   "cells_lowered": 357,
+   "km2_lowered": 441.28,
+   "lowering_p50_p90_max_m": [
+    231.916,
+    882.566,
+    1360.765
+   ],
+   "talus_run_p50_max_km": [
+    0.0,
+    1.644
+   ],
+   "reach_to_water_p50_max_km": [
+    1.068,
+    2.945
+   ],
+   "volume_km3": 147.9119
+  },
+  "lake": {
+   "exempt": false,
+   "seeds": 31,
+   "cells_lowered": 33,
+   "km2_lowered": 67.4,
+   "lowering_p50_p90_max_m": [
+    207.722,
+    570.832,
+    632.355
+   ],
+   "talus_run_p50_max_km": [
+    0.0,
+    0.886
+   ],
+   "reach_to_water_p50_max_km": [
+    0.991,
+    2.656
+   ],
+   "volume_km3": 17.1784
+  },
+  "channel": {
+   "exempt": false,
+   "seeds": 0,
+   "cells_lowered": 0,
+   "km2_lowered": 0.0,
+   "lowering_p50_p90_max_m": null,
+   "talus_run_p50_max_km": null,
+   "reach_to_water_p50_max_km": null,
+   "volume_km3": 0.0
+  }
+ },
+ "lones": {
+  "stamps_touched": 0,
+  "summits_lowered": 0,
+  "rows": []
+ },
+ "range_cells": {
+  "cells_lowered": 0,
+  "km2": 0.0,
+  "lowering_p50_max_m": null
+ },
+ "passes": {
+  "cells_lowered": 0,
+  "lowering_max_m": 0.0,
+  "corridors": {},
+  "field_pass_col_cells_lowered": 0,
+  "field_pass_col_lowering_max_m": 0.0
+ },
+ "floor_held_cells": 0,
+ "zone_cells_cliff_top_level_differs_from_nearest_water": 0,
+ "talus_slope_deg_between_lowered_neighbours": {
+  "pairs": 13009,
+  "p50_p99_max": [
+   0.0,
+   35.0,
+   35.0
+  ]
+ },
+ "native_source_gates": {
+  "finite": true,
+  "held_bit_exact": true,
+  "minimum_preserved": true,
+  "cap_preserved": true
+ },
+ "not_collapsed_above_talus": {
+  "cells": 29,
+  "km2": 43.9,
+  "excess_p50_max_m": [
+   151.4,
+   308.1
+  ]
+ },
+ "depressions": {
+  "windows": 7,
+  "window_cells": 16089088,
+  "new_depressions": 0,
+  "new_cells": 0,
+  "new_km2": 0.0,
+  "new_max_depth_m": 0.0,
+  "removed_depressions": 0,
+  "removed_cells": 0,
+  "deeper_existing": 0,
+  "new_largest": []
+ },
+ "gates": {
+  "after_check_ok": true,
+  "only_lowering": true,
+  "water_bitexact": true,
+  "land_above_water": true,
+  "changed_within_talus_reach": true,
+  "changed_only_in_zones": true,
+  "seeds_all_above_talus": true,
+  "no_box_cap": true,
+  "kernel_vs_numpy_max_abs_m": 0.0,
+  "after_over_limit_strict": {
+   "sea": 0,
+   "fjord": 0,
+   "lake": 0,
+   "channel": 0
+  },
+  "null_copy_identical": null
+ },
+ "outputs": {
+  "elev": "lp_elev_collapsed.npy",
+  "elev_sha256": "41fc2592af7d01b282a386578620d6e6a3e474d5652977480ae486c196308d07",
+  "cells": "lp_collapse_cells.npz"
+ },
+ "log": [
+  "   22.7s lp 7572x8192 (affine); limit 1100 m, talus 35 deg (tan 0.70021); exempt []; cliff-top cells 248,878, lowest level 0.0 m; scope collapse",
+  "   23.4s before (the check's definition): sea 5923/205691 max 2423.3, fjord 271/4191 max 2460.76, lake 31/30389 max 1732.36, channel 0/8607 max 968.47",
+  "   24.3s candidates 6,239,464; above the talus surface 7,972; box-capped 0",
+  "   25.1s collapse zones 1607; zone cells 7,943; lowered 7,943; seeds not above the talus 0; floor-held 0",
+  "   34.0s depressions: new 0 (0 cells, max 0.0 m), removed 0, deeper 0"
+ ],
+ "seconds": 35.5
+}

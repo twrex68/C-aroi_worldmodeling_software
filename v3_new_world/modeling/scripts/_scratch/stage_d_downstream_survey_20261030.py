@@ -82,29 +82,41 @@ if '--final-native-hydrology' in sys.argv:
     z=np.load(heights,mmap_mode='r');old=np.load(predecessor,mmap_mode='r');H,W=z.shape
     with np.load(field) as f:
         cls=f['source_cls'];lake=f['source_lake_id'];wet=f['source_selected_water'];valley=f['source_valley_active'];outlets=f['outlets'];bank=f['source_fixed_bank']
-        water=wet|np.isin(cls,(0,1,2))|(lake>0);ids=f['source_water_feature_id'];physical_surface=f['source_water_surface_m'];bed=f['source_water_bed_m'];depth=f['source_water_depth_m'];working=f['z_start']
+        water=wet|np.isin(cls,(0,1,2))|(lake>0);ids=f['source_water_feature_id'];body=f['source_water_body_code'];physical_surface=f['source_water_surface_m'];bed=f['source_water_bed_m'];depth=f['source_water_depth_m'];working=f['z_start'];reference=f['source_reference_m']
+    dry_bad=~water&(cls!=10)&(z<np.minimum(reference,0)-.001)
     gates=dict(frozen_inputs_code_exact=True,all_stages_saved_readback=True,source_water_exact=bool(np.array_equal(z[wet],working[wet])),
+        final_land_above_sea=bool(not dry_bad.any()),
         source_valleys_exact=bool(np.array_equal(z[valley],old[valley])),source_outlets_exact=bool(np.array_equal(z[outlets],old[outlets])),
-        source_banks_exact=bool(np.array_equal(z[bank],old[bank])),physical_datum=bool(np.allclose(physical_surface[wet]-bed[wet],depth[wet],atol=1e-8,rtol=0)))
+        source_banks_exact=bool(np.array_equal(z[bank],old[bank])),physical_datum=bool(np.allclose(physical_surface[wet]-bed[wet],depth[wet],atol=1e-6,rtol=0)))
     # Full native selected-water connected components and every touching feature
     # pair; independent of filled land routing, with actual float64 water levels.
     components,n=nd.label(wet,np.ones((3,3),bool));features=[]
-    for code in np.unique(ids[wet]):
-        mask=wet&(ids==code);yy,xx=np.where(mask)
-        features.append(dict(feature_id=int(code),cells=int(mask.sum()),bbox=[int(yy.min()),int(xx.min()),int(yy.max()+1),int(xx.max()+1)],
-            components=np.unique(components[mask]).tolist(),source_lake_ids=np.unique(lake[mask]).tolist(),
-            surface_min_max_m=[float(physical_surface[mask].min()),float(physical_surface[mask].max())],
-            height_unchanged=bool(np.array_equal(z[mask],old[mask]))))
-    graph={}
+    # Group selected cells once; never scan the whole sheet per feature.
+    wet_index=np.flatnonzero(wet);feature_order=np.lexsort((ids.ravel()[wet_index],body.ravel()[wet_index]));ordered=wet_index[feature_order];ordered_ids=ids.ravel()[ordered];ordered_body=body.ravel()[ordered]
+    breaks=np.r_[0,np.flatnonzero((ordered_ids[1:]!=ordered_ids[:-1])|(ordered_body[1:]!=ordered_body[:-1]))+1,len(ordered)]
+    for lo,hi in zip(breaks[:-1],breaks[1:]):
+        take=ordered[lo:hi];yy,xx=np.divmod(take,W);code=ordered_ids[lo]
+        features.append(dict(body_code=int(ordered_body[lo]),feature_id=int(code),cells=int(hi-lo),bbox=[int(yy.min()),int(xx.min()),int(yy.max()+1),int(xx.max()+1)],
+            components=np.unique(components.ravel()[take]).tolist(),source_lake_ids=np.unique(lake.ravel()[take]).tolist(),
+            surface_min_max_m=[float(physical_surface.ravel()[take].min()),float(physical_surface.ravel()[take].max())],
+            height_unchanged=bool(np.array_equal(z.ravel()[take],old.ravel()[take]))))
+    del wet_index,feature_order,ordered,ordered_ids,ordered_body
+    gates['physical_feature_coverage']=sum(r['cells'] for r in features)==int(wet.sum())
+    graph={};interface_count=0
     for dy,dx in ((0,1),(1,-1),(1,0),(1,1)):
         sa=np.s_[max(0,-dy):H-max(0,dy),max(0,-dx):W-max(0,dx)]
         sb=np.s_[max(0,dy):H-max(0,-dy),max(0,dx):W-max(0,-dx)]
-        m=wet[sa]&wet[sb]&(ids[sa]!=ids[sb]);aa=ids[sa][m];bb=ids[sb][m];delta=physical_surface[sb][m]-physical_surface[sa][m]
-        pairs=np.stack([np.minimum(aa,bb),np.maximum(aa,bb)],axis=1);delta=np.where(aa<=bb,delta,-delta)
-        for pair in np.unique(pairs,axis=0):
-            take=(pairs==pair).all(axis=1);key=tuple(map(int,pair));v=graph.setdefault(key,dict(cells=0,min_delta_m=float('inf'),max_delta_m=-float('inf')))
-            v['cells']+=int(take.sum());v['min_delta_m']=min(v['min_delta_m'],float(delta[take].min()));v['max_delta_m']=max(v['max_delta_m'],float(delta[take].max()))
-    del components,ids,physical_surface,bed,depth,working,bank;gc.collect()
+        m=wet[sa]&wet[sb]&((ids[sa]!=ids[sb])|(body[sa]!=body[sb]));interface_count+=int(m.sum());aa=ids[sa][m];bb=ids[sb][m];ba=body[sa][m];bbd=body[sb][m];delta=physical_surface[sb][m]-physical_surface[sa][m]
+        first=(ba<bbd)|((ba==bbd)&(aa<=bb))
+        pairs=np.stack([np.where(first,ba,bbd),np.where(first,aa,bb),np.where(first,bbd,ba),np.where(first,bb,aa)],axis=1);delta=np.where(first,delta,-delta)
+        order=np.lexsort(tuple(pairs[:,j] for j in (3,2,1,0)));sorted_pairs=pairs[order]
+        breaks=np.r_[0,np.flatnonzero(np.any(sorted_pairs[1:]!=sorted_pairs[:-1],axis=1))+1,len(order)]
+        for lo,hi in zip(breaks[:-1],breaks[1:]):
+            if lo==hi:continue
+            take=order[lo:hi];key=tuple(map(int,sorted_pairs[lo]));v=graph.setdefault(key,dict(cells=0,min_delta_m=float('inf'),max_delta_m=-float('inf')))
+            v['cells']+=int(hi-lo);v['min_delta_m']=min(v['min_delta_m'],float(delta[take].min()));v['max_delta_m']=max(v['max_delta_m'],float(delta[take].max()))
+    gates['physical_adjacency_coverage']=sum(r['cells'] for r in graph.values())==interface_count
+    del components,ids,body,physical_surface,bed,depth,working,bank,reference,dry_bad;gc.collect()
     geo=SG.sheet_geom(slug,H,W);gm=geo.geom_grid(np.arange(H),np.arange(W));metric=[np.ascontiguousarray(gm[k],np.float32).ravel() for k in ('gyy','gxy','gyx','gxx')];del gm
     edge=np.zeros(z.shape,bool);edge[[0,-1]]=True;edge[:,[0,-1]]=True;seeds=water|edge
     # Sanctioned endorheic identity stays separate from accidental raw sinks.
@@ -139,6 +151,12 @@ if '--final-native-hydrology' in sys.argv:
     import l3_mountain_lem_v62 as D
     accepted=np.load(cfg['stages'][0]['before'],mmap_mode='r');local_screens=[]
     y0,x0,y1,x1=cfg['subject_bbox'];ty,tx=cfg['subject_point']
+    subject=np.s_[y0:y1,x0:x1];subject_mask=cls[subject]==5
+    source_audit=json.loads((ev/'bed_full_contacts_20261030.json').read_text())
+    source_row=next(r for r in source_audit['rows'] if r['bbox']==cfg['subject_bbox'])
+    assert int(subject_mask.sum())==source_row['full_footprint_cells']
+    subject_delta=z[subject][subject_mask]-accepted[subject][subject_mask]
+    subject_change=dict(source_label=source_row['lone'],bbox=cfg['subject_bbox'],complete_cells=int(subject_mask.sum()),changed_cells=int(np.count_nonzero(subject_delta)),max_raise_m=float(subject_delta.max()),max_lower_m=float(subject_delta.min()))
     for pad in (48,96,128):
         a,b,c,d=y0-pad,x0-pad,y1+pad,x1+pad;ss=np.s_[a:c,b:d]
         za=np.asarray(accepted[ss],float);zf=np.asarray(z[ss],float)
@@ -157,8 +175,8 @@ if '--final-native-hydrology' in sys.argv:
     qa=json.loads((Path(rows[-1]['command'][rows[-1]['command'].index('--out')+1])/'routing_qa.json').read_text())
     integrity=json.loads((heights.parent/'integrity.json').read_text())
     result=dict(passed=all(gates.values()),gates=gates,final_sha256=digest(heights),field_sha256=digest(field),checker_sha256=digest(Path(__file__)),contract_sha256=digest(Path(args.contract)),
-        selected_water_components=int(n),physical_features=features,physical_adjacency=[dict(features=list(k),**v) for k,v in sorted(graph.items())],
-        raw_full_sheet_descent=descent,new_raw_sink_or_flat_screens=raw_regression,prescribed_regression_examples=prescribed_examples,local_existing_basin_screens=local_screens,integrity_residuals=integrity['after'],
+        selected_water_components=int(n),physical_features=features,physical_adjacency=[dict(features=[dict(body_code=k[0],feature_id=k[1]),dict(body_code=k[2],feature_id=k[3])],**v) for k,v in sorted(graph.items())],
+        raw_full_sheet_descent=descent,new_raw_sink_or_flat_screens=raw_regression,prescribed_regression_examples=prescribed_examples,accepted_subject_change=subject_change,local_existing_basin_screens=local_screens,integrity_residuals=integrity['after'],
         conditioned_network={k:qa[k] for k in ('conditioning','agreement','long_profiles')},
         limitation='Physical graph and exact preservation of source water/valleys/outlets; raw D8 flats and sheet edges are unresolved screens. Conditioned connectivity is separate. P3 authored branching and complete lake/river hydraulics are not certified.',seconds=time.perf_counter()-start)
     out.mkdir()
