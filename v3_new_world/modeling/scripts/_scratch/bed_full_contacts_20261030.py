@@ -11,6 +11,50 @@ import l3_mountain_lem_v62 as D
 import cearoi_s12_sheet_geom_v1 as SG
 root=Path(__file__).resolve().parents[4];rf=root/'v3_new_world/modeling/intermediates/rf1';ev=root/'ChatGPT/world_model/evidence/LP_R04_20261025';t=time.perf_counter()
 carve='--carve-review' in sys.argv
+if '--verify-breach' in sys.argv:
+    # Independent full-array readback of the selected integrity result; no terrain edits.
+    import hashlib
+    def sha(path):
+        h=hashlib.sha256()
+        with Path(path).open('rb') as f:
+            for b in iter(lambda:f.read(8*1024*1024),b''):h.update(b)
+        return h.hexdigest()
+    out=rf/'drainage_integrity_20261030_lone225_local_v7_lp';receipt=out/'READBACK.json';assert not receipt.exists()
+    previous=rf/'mountain_lem_20261030_lone225_carve_v63_lp';before=np.load(previous/'lp_lem.npy',mmap_mode='r');after=np.load(out/'lp_elev_integrity.npy',mmap_mode='r')
+    report=json.loads((out/'integrity.json').read_text(encoding='utf-8'));provenance=json.loads((out/'PROVENANCE.json').read_text(encoding='utf-8'))
+    assert sha(previous/'lp_lem.npy')=='8e1ee8e457bdf93e22bfff609799660148e954734bac26a0803d2b580017bbd0'
+    assert sha(previous/'lp_lem_raw.npy')=='446148792f45f3d45c09c7f2faadaa16cbdd9ef8d0268598e167b1fc8c4721e0'
+    assert before.shape==after.shape==(7572,8192) and after.dtype==np.float32 and np.isfinite(after).all()
+    for row in provenance['outputs']:
+        assert sha(root/row['path'])==row['sha256']
+    changed=after!=before;yy,xx=np.where(changed);assert len(yy)==report['changed_cells'] and list(zip(yy.tolist(),xx.tolist()))==[tuple(p) for p in report['runs'][0]['points']]
+    with np.load(rf/'uplift_field_20261029_bed_completion_c35_lp/lp_uplift_field.npz') as f:
+        cls=f['source_cls'];controls=f['protect']|f['source_fixed_bank']|f['source_selected_water']|f['source_valley_active']|f['outlets']|np.isin(cls,(0,1,2,3))|(f['source_lake_id']>0)
+        minimum=f['source_minimum_land_height_m'];ceil=f['ceiling'];assert not (controls&changed).any()
+        finite=changed&np.isfinite(minimum);assert (after[finite]>=minimum[finite]).all()
+        finite=changed&np.isfinite(ceil);assert (after[finite]<=np.maximum(before[finite],ceil[finite])+1e-3).all()
+    dom=np.load(previous/'lp_lem_domain.npy',mmap_mode='r');assert not (changed&~dom).any()
+    delta=after[changed].astype(float)-before[changed];cap=np.where(np.isin(cls[changed],(4,5,6,11)),800,150)
+    assert (delta<=200.001).all() and (delta>=-cap-.001).all()
+    local=[]
+    for pad in (48,96,128):
+        ss=np.s_[3714-pad:3786+pad,3691-pad:3785+pad];q=np.asarray(after[ss],float);old=np.asarray(before[ss],float)
+        dep=D._fill_from_edge(q,np.ones(q.shape,bool))-q;olddep=D._fill_from_edge(old,np.ones(old.shape,bool))-old
+        sy,sx=3754-(3714-pad),3724-(3691-pad);assert dep[sy,sx]<.01
+        local.append(dict(pad_cells=pad,closure_m=float(dep[sy,sx]),max_new_deepening_m=float(np.max(dep-olddep))))
+    previous_proof=json.loads((ev/'lone225_v63_full_readback_20261030.json').read_text(encoding='utf-8'))
+    work=rf/'_work_mountain_lem_20261030_lone225_carve_v63_lp'
+    for row in previous_proof['tile_checks']:assert sha(work/f"tile_{row['tile']:04d}.npz")==row['sha256']
+    # All saved pass-route cells remain exactly as on the verified v63 surface.
+    routes=json.loads((previous/'pass_routes_v19.json').read_text(encoding='utf-8'))
+    for route in routes:assert np.array_equal(after[route['y'],route['x']],before[route['y'],route['x']])
+    result=dict(passed=True,status='LOCAL_REPAIR_VERIFIED_REVIEW_PENDING',terrain_accepted=False,output_sha256=sha(out/'lp_elev_integrity.npy'),
+        changed_cells=len(yy),changed_bbox=[int(yy.min()),int(xx.min()),int(yy.max()+1),int(xx.max()+1)],max_cut_m=float(-delta.min()),max_fill_m=float(delta.max()),
+        fills_over150m=int((delta>150).sum()),target_before_after_m=[float(before[3754,3724]),float(after[3754,3724])],
+        all_153_growth_checkpoints_unchanged=True,protected_and_prescribed_controls_unchanged=True,all_saved_pass_routes_unchanged=True,contexts=local,
+        limits='Local closure removed on three complete-feature contexts; not final whole-sheet or catchment acceptance.',seconds=time.perf_counter()-t)
+    with receipt.open('x',encoding='utf-8') as f:json.dump(result,f,indent=2);f.flush();os.fsync(f.fileno())
+    raise SystemExit(0)
 if '--carve-hydro-reference' in sys.argv:
     # REUSE CHECK: extend saved H7 fill/contact screens, E4 receivers and DA ETOPO metrics.
     # No growth or terrain writes. D8 is an unconditioned descent screen, not D-infinity certification.

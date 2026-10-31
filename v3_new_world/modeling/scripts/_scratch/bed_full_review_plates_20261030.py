@@ -14,12 +14,16 @@ import cearoi_s12_sheet_geom_v1 as SG
 import c1_dem_anchors_v1 as DA
 root=Path(__file__).resolve().parents[4];rf=root/'v3_new_world/modeling/intermediates/rf1';ev=root/'ChatGPT/world_model/evidence/LP_R04_20261025';t=time.perf_counter()
 read=lambda p:json.loads(p.read_text(encoding='utf-8'))
-hydro='--carve-hydro-reference' in sys.argv
+breach='--breach-review' in sys.argv
+hydro='--carve-hydro-reference' in sys.argv or breach
 carve='--carve-review' in sys.argv or hydro
 proof=read(ev/('lone225_v63_full_readback_20261030.json' if carve else 'lp_bed_review_v62_full_readback.json'));audit=read(ev/'bed_full_contacts_20261030.json');assert proof['passed']
-out=root/'Review/overlays and ai output'/('LP_R151_lone225_etopo_20261030' if hydro else 'LP_R151_lone225_carve_20261030' if carve else 'LP_R151_full_review_20261030');assert not out.exists();out.mkdir()
+out=root/'Review/overlays and ai output'/('LP_R151_lone225_repaired_20261030' if breach else 'LP_R151_lone225_etopo_20261030' if hydro else 'LP_R151_lone225_carve_20261030' if carve else 'LP_R151_full_review_20261030');assert not out.exists();out.mkdir()
 paths=[rf/'mountain_lem_20261029_bed_review_v62_lp/lp_lem.npy',rf/'mountain_lem_20261027_candidatefirst_full_v61_lp/lp_lem.npy',rf/'drainage_integrity_20261001_c2_lp/lp_elev_integrity.npy']
 if carve:paths[:2]=[rf/'mountain_lem_20261030_lone225_carve_v63_lp/lp_lem.npy',paths[0]]
+if breach:
+    proof=read(rf/'drainage_integrity_20261030_lone225_local_v7_lp/READBACK.json');assert proof['passed']
+    paths[:2]=[rf/'drainage_integrity_20261030_lone225_local_v7_lp/lp_elev_integrity.npy',paths[0]]
 surfaces=[np.load(p,mmap_mode='r') for p in paths]
 with np.load(rf/'uplift_field_20261029_bed_completion_c35_lp/lp_uplift_field.npz') as f:cls=f['source_cls'];lake=f['source_lake_id'];valley=f['source_valley_active']
 lab,n=nd.label(cls==5,np.ones((3,3),bool));H,W=cls.shape;geo=SG.sheet_geom('lp',H,W);records=[]
@@ -69,11 +73,14 @@ if hydro:
         with np.load(rf/'etopo2022_windows_20260924_v1'/f'{name}.npz') as f:q=DA.resample(f['z'],float(np.mean(f['lat'])),2.)
         cy,cx=np.array(q.shape)//2;panels.append((name,q[cy-ny//2:cy+(ny+1)//2,cx-nx//2:cx+(nx+1)//2]))
     page=Image.new('RGB',(2100,1510),'#F5F8F9');d=ImageDraw.Draw(page);d.rectangle((0,0,2100,108),fill='#17394D')
-    text(d,(24,17),'Lone 225 — carving, ETOPO mountain references and the closed low',bold,'white')
+    text(d,(24,17),'Lone 225 — local drainage repair and ETOPO comparison' if breach else 'Lone 225 — carving, ETOPO mountain references and the closed low',bold,'white')
     text(d,(24,59),'Saved surfaces only | north up | common height tint / 315° light | 2 km comparison sampling | review pending',font,'white')
-    names=['Preserved v62','Carving preview v63','ETOPO Himalayan front','ETOPO Alps']
+    names=['Carving v63 before repair','Repaired drainage','ETOPO Himalayan front','ETOPO Alps'] if breach else ['Preserved v62','Carving preview v63','ETOPO Himalayan front','ETOPO Alps']
     for j,((name,q),title) in enumerate(zip(panels,names)):
         xx=24+j*520;text(d,(xx,125),title,bold);im,k=render(q,q<=0,2.,2.,490,430);page.paste(im,(xx,169));metrics=evidence['reference_metrics'][name]
+        if breach and j<2:
+            interior=np.zeros(q.shape,bool);interior[5:-5,5:-5]=True;seeds=np.zeros(q.shape,bool);seeds[[0,-1]]=True;seeds[:,[0,-1]]=True
+            metrics=DA.metrics(q,2.,interior,np.ones(q.shape,bool),seeds);evidence['reference_metrics'][name]=metrics
         text(d,(xx,610),f"6–15 km relief band: {metrics['band_rms_m']['6-15km']:.1f} m",small)
         text(d,(xx,637),f"15–40 km relief band: {metrics['band_rms_m']['15-40km']:.1f} m",small)
         text(d,(xx,664),f"Network spacing screen: {metrics['valley_spacing_km']:.2f} km",small)
@@ -82,24 +89,25 @@ if hydro:
             la,lo=evidence['reference_inputs'][name]['center_lat_lon'];text(d,(xx,694),f'Centre {la:.2f}°N, {lo:.2f}°E',small)
         else:text(d,(xx,694),'LP 35.73°N, 63.30°E; whole lone + context',small)
     low=next(r for r in evidence['local_depressions'] if r['stage']=='v63' and r['pad_cells']==48);ly,lx=low['deepest_yx'];pad=15;crop=np.s_[ly-pad:ly+pad+1,lx-pad:lx+pad+1];dy,dx=geo.step_at(ly,lx)
-    text(d,(24,742),'Deepest new closed low — same location through raw growth and fitting (detail crop, not the whole lone)',bold)
+    text(d,(24,742),'Reopened outlet — same location in raw erosion, repaired terrain and before repair (detail crop)' if breach else 'Deepest new closed low — same location through raw growth and fitting (detail crop, not the whole lone)',bold)
     raw=np.load(rf/'mountain_lem_20261030_lone225_carve_v63_lp/lp_lem_raw.npy',mmap_mode='r');detail=[]
-    for j,(name,a) in enumerate([('Raw v63',raw),('Fitted v63',surfaces[0]),('Preserved v62',surfaces[1])]):
+    for j,(name,a) in enumerate([('Raw v63',raw),('Repaired' if breach else 'Fitted v63',surfaces[0]),('Before repair' if breach else 'Preserved v62',surfaces[1])]):
         xx=24+j*520;q=np.asarray(a[crop],float);im,k=render(q,np.zeros(q.shape,bool),dy,dx,490,345);page.paste(im,(xx,820));xp,yp=xx+pad*dx*k,820+pad*dy*k
         d.ellipse((xp-6,yp-6,xp+6,yp+6),outline='#FF006E',width=3);text(d,(xx,790),name,font)
         dep=D._fill_from_edge(q,np.ones(q.shape,bool))-q;detail.append(dict(stage=name,at_yx=[ly,lx],height_m=float(q[pad,pad]),closed_depth_m=float(dep[pad,pad])))
         text(d,(xx,1180),f'At pink marker: {q[pad,pad]:.1f} m; closure {dep[pad,pad]:.1f} m',small)
         d.line((xx,1220,xx+10*k,1220),fill='#193447',width=4);text(d,(xx+10*k+8,1208),'10 km',small)
     page.paste(thumb,(1630,830));d.rectangle((1630+x0/W*110,830+y0/H*100,1630+x1/W*110,830+y1/H*100),outline='#D62A30',width=3)
-    for i,line in enumerate(['LP locator; red = comparison extent','Deepest basin: 4 cells / 16.48 km²','Floor 540 m; spill 875 m','No prescribed water/bank/valley contact','Source point [3754, 3724]']):text(d,(1600,955+i*34),line,small)
+    sidebar=['LP locator; red = comparison extent',f"Only {proof['changed_cells']} terrain cells changed",'Closure 334.4 m → 0 m; floor +8.4 m','Water, banks, passes and other terrain exact','Source point [3754, 3724]'] if breach else ['LP locator; red = comparison extent','Deepest basin: 4 cells / 16.48 km²','Floor 540 m; spill 875 m','No prescribed water/bank/valley contact','Source point [3754, 3724]']
+    for i,line in enumerate(sidebar):text(d,(1600,955+i*34),line,small)
     text(d,(24,1280),f'Every top panel: {nx*2} × {ny*2} km. Earth is resampled from the existing NOAA ETOPO 2022 crops; elevations are not scaled.',font)
     text(d,(24,1314),'Reference metrics describe the whole matched rectangle, not an isolated Earth massif. Filled-network connectivity is not a hydrology acceptance gate.',font)
-    text(d,(24,1348),'Pink circle = new deepest low at the same position in each lower panel. A fitting-induced closure is a mechanism finding, not a geological classification.',font)
-    text(d,(24,1402),'Question: does the revised mountain have the branching and valley character you want beside these Earth references?',bold)
+    text(d,(24,1348),'Pink circle = repaired low. Carving and all 153 growth checkpoints retained. Local outlet continuity verified; full downstream hydrology still pending.' if breach else 'Pink circle = new deepest low at the same position in each lower panel. A fitting-induced closure is a mechanism finding, not a geological classification.',font)
+    text(d,(24,1402),'Question: does the repaired valley preserve the carving character you approved?' if breach else 'Question: does the revised mountain have the branching and valley character you want beside these Earth references?',bold)
     target=out/'01_etopo_and_depression.png';page.save(target)
     with (out/'MANIFEST.json').open('x',encoding='utf-8') as f:json.dump(dict(plate=str(target.relative_to(root)),sha256=hashlib.sha256(target.read_bytes()).hexdigest(),
         seconds=time.perf_counter()-t,whole_lone_cells=int((lab[ss]==225).sum()),reference_inputs=evidence['reference_inputs'],reference_shape=[ny,nx],reference_step_km=2.,
-        detail=detail,status='REVIEW_PENDING',terrain_accepted=False,notes=evidence['comparison_limit']),f,indent=2);f.flush();os.fsync(f.fileno())
+        detail=detail,metrics=evidence['reference_metrics'],status='REVIEW_PENDING',terrain_accepted=False,notes=evidence['comparison_limit']),f,indent=2);f.flush();os.fsync(f.fileno())
     raise SystemExit(0)
 if carve:
     r=next(r for r in audit['rows'] if r['lone']==225);a,b,c,e=r['bbox'];dy,dx=geo.step_at((a+c)/2,(b+e)/2);py,px=int(np.ceil(35/dy)),int(np.ceil(35/dx))
