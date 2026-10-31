@@ -110,7 +110,8 @@ if '--final-native-hydrology' in sys.argv:
     # Sanctioned endorheic identity stays separate from accidental raw sinks.
     basin=np.load(heights.parent/f'{slug}_integrity_basins.npy',mmap_mode='r');sanction=np.isin(basin,(1,2))
     masks={'prescribed_dry_valley':valley&~water,'prescribed_dry_outlet':outlets&~water,'all_dry_land':~water}
-    terms={};descent=[]
+    terms={};descent=[];prescribed_endpoints={}
+    prescribed_flat=np.flatnonzero((masks['prescribed_dry_valley']|masks['prescribed_dry_outlet']).ravel())
     for name,height in [('incoming_glacial',old),('final',z)]:
         recv,dist=E4.steepest_receivers(np.asarray(height,dtype=np.float64).ravel(),seeds,*metric,H,W,False);del dist
         end=np.where(recv<0,np.arange(H*W,dtype=np.int32),recv);del recv
@@ -119,15 +120,20 @@ if '--final-native-hydrology' in sys.argv:
             if np.array_equal(nxt,end):break
             end=nxt
         else:raise AssertionError('Raw descent closure failed')
-        classes=np.where(water.ravel()[end],1,np.where(edge.ravel()[end],2,np.where(sanction.ravel()[end],3,4))).astype(np.uint8)
+        classes=np.where(water.ravel()[end],1,np.where(edge.ravel()[end],2,np.where(sanction.ravel()[end],3,np.where(basin.ravel()[end]==3,5,4)))).astype(np.uint8)
+        prescribed_endpoints[name]=end[prescribed_flat].copy()
         terms[name]=classes
         summaries={}
         for label,mask in masks.items():
-            counts=np.bincount(classes[mask.ravel()],minlength=5)
-            summaries[label]=dict(cells=int(mask.sum()),water=int(counts[1]),sheet_edge_unproven=int(counts[2]),sanctioned_basin=int(counts[3]),raw_sink_or_flat=int(counts[4]))
+            counts=np.bincount(classes[mask.ravel()],minlength=6)
+            summaries[label]=dict(cells=int(mask.sum()),water=int(counts[1]),sheet_edge_unproven=int(counts[2]),sanctioned_basin=int(counts[3]),raw_sink_or_flat=int(counts[4]),final_integrity_unresolved_basin=int(counts[5]))
         descent.append(dict(surface=name,groups=summaries));del end,nxt
-    regression=(terms['incoming_glacial']==1)&(terms['final']==4)
+    regression=(terms['incoming_glacial']==1)&(terms['final']>=4)
     raw_regression={label:int((regression&mask.ravel()).sum()) for label,mask in masks.items()}
+    prescribed_examples=[]
+    for j in np.flatnonzero(regression[prescribed_flat])[:40]:
+        p=int(prescribed_flat[j]);end=int(prescribed_endpoints['final'][j]);oldend=int(prescribed_endpoints['incoming_glacial'][j])
+        prescribed_examples.append(dict(source_yx=list(map(int,divmod(p,W))),incoming_terminal_yx=list(map(int,divmod(oldend,W))),final_terminal_yx=list(map(int,divmod(end,W))),final_integrity_basin_code=int(basin.ravel()[end])))
     # Contextualize the seam's retained existing-basin deepening screen against
     # the accepted carving, with complete local components and source contacts.
     import l3_mountain_lem_v62 as D
@@ -150,9 +156,9 @@ if '--final-native-hydrology' in sys.argv:
     # cannot be renamed a certified hydrologic blockage without that evidence.
     qa=json.loads((Path(rows[-1]['command'][rows[-1]['command'].index('--out')+1])/'routing_qa.json').read_text())
     integrity=json.loads((heights.parent/'integrity.json').read_text())
-    result=dict(passed=all(gates.values()),gates=gates,final_sha256=digest(heights),field_sha256=digest(field),
+    result=dict(passed=all(gates.values()),gates=gates,final_sha256=digest(heights),field_sha256=digest(field),checker_sha256=digest(Path(__file__)),contract_sha256=digest(Path(args.contract)),
         selected_water_components=int(n),physical_features=features,physical_adjacency=[dict(features=list(k),**v) for k,v in sorted(graph.items())],
-        raw_full_sheet_descent=descent,new_raw_sink_or_flat_screens=raw_regression,local_existing_basin_screens=local_screens,integrity_residuals=integrity['after'],
+        raw_full_sheet_descent=descent,new_raw_sink_or_flat_screens=raw_regression,prescribed_regression_examples=prescribed_examples,local_existing_basin_screens=local_screens,integrity_residuals=integrity['after'],
         conditioned_network={k:qa[k] for k in ('conditioning','agreement','long_profiles')},
         limitation='Physical graph and exact preservation of source water/valleys/outlets; raw D8 flats and sheet edges are unresolved screens. Conditioned connectivity is separate. P3 authored branching and complete lake/river hydraulics are not certified.',seconds=time.perf_counter()-start)
     out.mkdir()

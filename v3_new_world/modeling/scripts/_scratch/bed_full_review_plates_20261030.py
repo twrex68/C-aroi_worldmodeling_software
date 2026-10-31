@@ -18,10 +18,14 @@ breach='--breach-review' in sys.argv
 seam='--seam-review' in sys.argv
 seam_final='--seam-final-review' in sys.argv
 downstream='--downstream-final-review' in sys.argv
+if downstream:
+    import argparse
+    ap=argparse.ArgumentParser();ap.add_argument('--downstream-final-review',action='store_true');ap.add_argument('--contract',required=True);ap.add_argument('--out',required=True)
+    args=ap.parse_args()
 hydro='--carve-hydro-reference' in sys.argv or breach or seam
 carve='--carve-review' in sys.argv or hydro or seam_final or downstream
 proof=read(ev/('lone225_v63_full_readback_20261030.json' if carve else 'lp_bed_review_v62_full_readback.json'));audit=read(ev/'bed_full_contacts_20261030.json');assert proof['passed']
-out=root/'Review/overlays and ai output'/('LP_downstream_final_20261030' if downstream else 'LP_downstream_seam_v12_20261030' if seam_final else 'LP_downstream_seam_stop_20261030' if seam else 'LP_R151_lone225_repaired_20261030' if breach else 'LP_R151_lone225_etopo_20261030' if hydro else 'LP_R151_lone225_carve_20261030' if carve else 'LP_R151_full_review_20261030');assert not out.exists()
+out=Path(args.out).resolve() if downstream else root/'Review/overlays and ai output'/('LP_downstream_seam_v12_20261030' if seam_final else 'LP_downstream_seam_stop_20261030' if seam else 'LP_R151_lone225_repaired_20261030' if breach else 'LP_R151_lone225_etopo_20261030' if hydro else 'LP_R151_lone225_carve_20261030' if carve else 'LP_R151_full_review_20261030');assert not out.exists()
 paths=[rf/'mountain_lem_20261029_bed_review_v62_lp/lp_lem.npy',rf/'mountain_lem_20261027_candidatefirst_full_v61_lp/lp_lem.npy',rf/'drainage_integrity_20261001_c2_lp/lp_elev_integrity.npy']
 if carve:paths[:2]=[rf/'mountain_lem_20261030_lone225_carve_v63_lp/lp_lem.npy',paths[0]]
 if breach:
@@ -33,9 +37,7 @@ if seam_final:
     proof=read(ev/'seam_native_v12_readback_20261030/READBACK.json');assert proof['passed']
     paths[:2]=[rf/'seam_grade_20261030_native_downstream_v12_lp/lp_lem.npy',rf/'drainage_integrity_20261030_lone225_local_v7_lp/lp_elev_integrity.npy']
 if downstream:
-    import argparse
-    ap=argparse.ArgumentParser();ap.add_argument('--downstream-final-review',action='store_true');ap.add_argument('--contract',required=True)
-    args=ap.parse_args();cfg=read(Path(args.contract));bundle=Path(cfg['output_root'])
+    cfg=read(Path(args.contract));bundle=Path(cfg['output_root'])
     final_row=next(r for r in cfg['stages'] if r['stage']=='final_integrity');final=Path(final_row['height_output']).parent
     qa_row=next(r for r in cfg['stages'] if r['stage']=='routingQA');qa=Path(qa_row['command'][qa_row['command'].index('--out')+1])
     proof=read(final/'READBACK.json');assert proof['passed']
@@ -108,7 +110,7 @@ if downstream:
     assert len(records)==1
     refs={name:hashlib.sha256((rf/'etopo2022_windows_20260924_v1'/f'{name}.npz').read_bytes()).hexdigest() for name in ('alps','basin_and_range','norway_fjords')}
     with (out/'MANIFEST.json').open('x',encoding='utf8') as f:json.dump(dict(status='DOWNSTREAM_REVIEW_PENDING',terrain_accepted=False,plates=records,reference_sha256=refs,
-        source_paths=[str(p.relative_to(root)) for p in paths],source_sha256=[hashlib.sha256(p.read_bytes()).hexdigest() for p in paths],seconds=time.perf_counter()-t,readback=proof['gates']),f,indent=2);f.flush();os.fsync(f.fileno())
+        source_paths=[str(p.relative_to(root)) for p in paths],source_sha256=[hashlib.sha256(p.read_bytes()).hexdigest() for p in paths],renderer_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),contract_sha256=hashlib.sha256(Path(args.contract).read_bytes()).hexdigest(),seconds=time.perf_counter()-t,readback=proof['gates']),f,indent=2);f.flush();os.fsync(f.fileno())
     raise SystemExit(0)
 if seam_final:
     r=next(r for r in audit['rows'] if r['lone']==225);a,b,c,e=r['bbox'];dy,dx=geo.step_at((a+c)/2,(b+e)/2);py,px=int(np.ceil(35/dy)),int(np.ceil(35/dx))

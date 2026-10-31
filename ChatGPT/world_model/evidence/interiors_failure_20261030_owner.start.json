@@ -1,0 +1,27 @@
+{
+  "schema": "owned-process-start-v1",
+  "job_name": "world-model-8018ec3d76bc4b6089957bb6e9afc906",
+  "command": [
+    "C:\\Users\\Zakalwe\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "-B",
+    "-c",
+    "import sys,json,time,os,hashlib\nfrom pathlib import Path\nimport numpy as np\nfrom scipy import ndimage as nd\nimport l3_mountain_lem_v62 as D\nroot=Path(sys.argv[1]);cfg=json.loads(Path(sys.argv[2]).read_text());out=Path(sys.argv[3]);t=time.perf_counter()\nr=next(x for x in cfg['stages'] if x['stage']=='interiors_a');before=np.load(r['before'],mmap_mode='r');after=np.load(r['height_output'],mmap_mode='r');field=Path(r['command'][r['command'].index('--field')+1])/'lp_uplift_field.npz'\na,b,c,d=cfg['subject_bbox'];ty,tx=cfg['subject_point'];ss=np.s_[a-128:c+128,b-128:d+128];origin=(a-128,b-128)\nwith np.load(field) as f:\n cls=f['source_cls'];protect=f['protect'];minimum=f['source_minimum_land_height_m'];wet=f['source_selected_water'];zsource=f['z_start']\nlab,n=nd.label(cls==5,np.ones((3,3),bool));subject=lab==225;delta=after[subject]-before[subject]\nq0=np.asarray(before[ss],float);q1=np.asarray(after[ss],float);dep=D._fill_from_edge(q1,np.ones(q1.shape,bool))-q1\nlabels,_=nd.label(dep>.01,np.ones(dep.shape,bool));iy,ix=ty-origin[0],tx-origin[1];mask=labels==labels[iy,ix];yy,xx=np.where(mask);dd=q1-q0\nrepair=root/'v3_new_world/modeling/intermediates/rf1/drainage_integrity_20261030_lone225_local_v7_lp';cut=np.load(repair/'lp_integrity_cut.npy',mmap_mode='r');fill=np.load(repair/'lp_integrity_fill.npy',mmap_mode='r');changed=(cut!=0)|(fill!=0)\nres=dict(before_path=r['before'],after_path=r['height_output'],target_yx=[ty,tx],before_height_m=float(before[ty,tx]),after_height_m=float(after[ty,tx]),target_closure_m=float(dep[iy,ix]),source_target_height_m=float(zsource[ty,tx]),target_protected=bool(protect[ty,tx]),\n lone_cells=int(subject.sum()),lone_changed_cells=int(np.count_nonzero(delta)),lone_max_raise_m=float(delta.max()),lone_max_lower_m=float(delta.min()),\n accepted_repair_cells=int(changed.sum()),accepted_repair_cells_changed=int(np.count_nonzero(after[changed]!=before[changed])),accepted_repair_max_raise_m=float((after[changed]-before[changed]).max()),\n closed_component=dict(cells=int(mask.sum()),bbox=[int(origin[0]+yy.min()),int(origin[1]+xx.min()),int(origin[0]+yy.max()+1),int(origin[1]+xx.max()+1)],touches_context_edge=bool(mask[[0,-1]].any() or mask[:,[0,-1]].any()),max_depth_m=float(dep[mask].max()),source_water_cells=int((wet[ss]&mask).sum()),protected_cells=int((protect[ss]&mask).sum())),\n local_changes=dict(changed_cells=int(np.count_nonzero(dd)),max_raise_m=float(dd.max()),max_lower_m=float(dd.min())),seconds=time.perf_counter()-t,\n limitation='Saved-array attribution screen; 128-cell context is not proof of complete interior-operation support. No terrain changed.')\nout.mkdir()\nwith (out/'DIAGNOSIS.json').open('x',encoding='utf8') as f:json.dump(res,f,indent=2);f.flush();os.fsync(f.fileno())\nprint(json.dumps(res))",
+    "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding",
+    "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding/ChatGPT/world_model/evidence/LP_R04_20261025/downstream_fit_floor_20261030_r5.contract.json",
+    "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding/ChatGPT/world_model/evidence/LP_R04_20261025/interiors_failure_20261030"
+  ],
+  "project": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding",
+  "cwd": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\v3_new_world\\modeling\\scripts",
+  "work": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\_work_interiors_failure_20261030",
+  "out": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\interiors_failure_20261030",
+  "resume_work": false,
+  "limits": {
+    "memory_bytes": 34359738368,
+    "output_bytes": 1073741824,
+    "min_free_bytes": 68719476736,
+    "wall_seconds": 120.0,
+    "cpu_count": 4,
+    "poll_seconds": 0.1
+  },
+  "written_utc": "2026-10-31T04:58:14.163654+00:00"
+}

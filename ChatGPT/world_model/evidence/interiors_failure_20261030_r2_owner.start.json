@@ -1,0 +1,27 @@
+{
+  "schema": "owned-process-start-v1",
+  "job_name": "world-model-2b0c7cdbb65c4ad0862c7ce4928b2045",
+  "command": [
+    "C:\\Users\\Zakalwe\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "-B",
+    "-c",
+    "import json,sys,traceback\nfrom pathlib import Path\nroot=Path(sys.argv[1]);work=root/'ChatGPT/world_model/evidence/LP_R04_20261025/_work_interiors_failure_20261030_r2';work.mkdir()\ncode=json.loads((root/'ChatGPT/world_model/evidence/interiors_failure_20261030_owner.start.json').read_text())['command'][3]\nold=\"repair=root/'v3_new_world/modeling/intermediates/rf1/drainage_integrity_20261030_lone225_local_v7_lp';cut=np.load(repair/'lp_integrity_cut.npy',mmap_mode='r');fill=np.load(repair/'lp_integrity_fill.npy',mmap_mode='r');changed=(cut!=0)|(fill!=0)\"\nnew=\"repair=root/'v3_new_world/modeling/intermediates/rf1/drainage_integrity_20261030_lone225_local_v7_lp';accepted=np.load(repair/'lp_elev_integrity.npy',mmap_mode='r');original=np.load(root/'v3_new_world/modeling/intermediates/rf1/mountain_lem_20261030_lone225_carve_v63_lp/lp_lem.npy',mmap_mode='r');changed=accepted!=original;assert changed.sum()==56\"\nassert code.count(old)==1;code=code.replace(old,new)\nwith (work/'analysis.log').open('x',encoding='utf8',buffering=1) as log:\n sys.stdout=log;sys.stderr=log\n try:exec(compile(code,'saved-array-diagnosis','exec'))\n except BaseException:traceback.print_exc(file=log);raise",
+    "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding",
+    "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding/ChatGPT/world_model/evidence/LP_R04_20261025/downstream_fit_floor_20261030_r5.contract.json",
+    "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding/ChatGPT/world_model/evidence/LP_R04_20261025/interiors_failure_20261030_r2"
+  ],
+  "project": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding",
+  "cwd": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\v3_new_world\\modeling\\scripts",
+  "work": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\_work_interiors_failure_20261030_r2",
+  "out": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\interiors_failure_20261030_r2",
+  "resume_work": false,
+  "limits": {
+    "memory_bytes": 34359738368,
+    "output_bytes": 1073741824,
+    "min_free_bytes": 68719476736,
+    "wall_seconds": 120.0,
+    "cpu_count": 4,
+    "poll_seconds": 0.1
+  },
+  "written_utc": "2026-10-31T04:58:55.393111+00:00"
+}
