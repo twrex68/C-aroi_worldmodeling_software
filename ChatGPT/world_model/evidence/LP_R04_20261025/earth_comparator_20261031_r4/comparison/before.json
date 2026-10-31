@@ -1,0 +1,1381 @@
+{
+  "schema": "earth-comparison-readback-v2",
+  "phase": "before",
+  "scope": "discovery-readback-only",
+  "task_sha256": "801268bde3e3ef1b77665da04e9447c811cf116feca300a6cb3a70402becbc7f",
+  "source_hashes": {
+    "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\earth_plains_discovery_20261031\\earth_reference_raw.zip": "e5dd444202db99be02b608c0ac5ad44cbe8c4032c7eac0c0777c8504c9f459f8",
+    "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\downstream_detail_baseline_20261031_lp\\heights_v17_20261031_native_continuation_lp\\lp_elev_v17.npy": "27baf2035a48cef3f2ece01a4529b487900a3d34c5a2d6d8832fa37fadad0c69",
+    "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\downstream_detail_baseline_20261031_lp\\heights_v17_20261031_native_continuation_lp\\detail_samples.npz": "6fd5dcb74c49101da95d4db11ab7d1d7dc399bb5f5050bbf6e5b1aa148440bee"
+  },
+  "code_hashes": {
+    "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\scripts\\c1_dem_anchors_v3.py": "c3d0f4c50f057ee91a3077f89eea27e7683b95a64276ee621dea21edfb98eecd",
+    "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\scripts\\cearoi_erosion_v4.py": "88ca67f597a9c5cb4a03d09a1c07fc089fe4dc661dfb9fcd46e4cdf4ddc58343",
+    "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\scripts\\cearoi_erosion_v6.py": "95dfa364bd96bc515627f611f47b3bb9ff8e58b03509bfeb7ee62a80b86d5ce1",
+    "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\scripts\\cearoi_f5_metrics_v1.py": "850c618e5dd671d4f1a5ecf2137b4854f441d87832ea253ccf5748faf007f6af",
+    "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\scripts\\cearoi_f5_metrics_v3.py": "78965e781152b7cd3145ce1b61fbc04ad1e01b5b5ced9eb518fe62a31d5aef10",
+    "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\scripts\\cearoi_metric_v1.py": "ecab189e46f2d92b77585d6bc0f0dadc86689edfd3f30b577282882cc975e404",
+    "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\scripts\\cearoi_native_geom_v1.py": "657f19fe54774030833d85092aae48abc6c014b76c71e291e37b77a0124e9e32",
+    "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\scripts\\cearoi_provenance_v1.py": "b9cc0b1d932b16cc8bc9c6a5ac06d5caf20f68f922d8fa682b9f7d0f2c248b19",
+    "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\scripts\\cearoi_render_v1.py": "91fb8fdbc45b79c31ba586e26c21d703e0454bc8bdb9ab9c5ce7a20e92259f17",
+    "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\scripts\\cearoi_s12_sheet_geom_v1.py": "428d84a05ed5b90c08404b2cac2ef6a164ef9627dd58220ec14a1e4da9a053d8"
+  },
+  "records": [
+    {
+      "id": "kansas_east",
+      "source": {
+        "id": "kansas_east",
+        "format": "copernicus_point_tiff_zip",
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\earth_plains_discovery_20261031\\earth_reference_raw.zip",
+        "sha256": "e5dd444202db99be02b608c0ac5ad44cbe8c4032c7eac0c0777c8504c9f459f8",
+        "member": "kansas_east.tif",
+        "member_sha256": "d63c75b657ede294dd05879d49a6f8af7c5ca2a458908f634a3d43354f21e3a5",
+        "centre_wgs84": [
+          38.5,
+          -96.5
+        ],
+        "candidate_subclasses": [
+          "plains/humid_dissected",
+          "hills_roughlands/rounded_dendritic"
+        ],
+        "source_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N38_00_W097_00_DEM/Copernicus_DSM_COG_10_N38_00_W097_00_DEM.tif",
+        "vertical_datum": "EGM2008 per Copernicus product; not independently tied to local surveys"
+      },
+      "geometry": {
+        "kind": "Earth WGS84 point samples",
+        "native_spacing_km_at_centre": [
+          0.0308875,
+          0.024172809444778932
+        ],
+        "source_shape": [
+          3600,
+          3600
+        ],
+        "sample_centre_bounds_wgs84": [
+          -97.0,
+          38.000277777777775,
+          -96.00027777777778,
+          39.0
+        ],
+        "point_registration": true,
+        "raster_bounds_are_not_cell_footprints": true,
+        "native_vertical_datum": "EGM2008 per Copernicus product; not independently tied to local surveys",
+        "vertical_datum_verified_from_source": false,
+        "centre_latlon": [
+          38.5,
+          -96.5
+        ],
+        "support_km": [
+          50.0,
+          50.0
+        ],
+        "spacing_km": [
+          2.5,
+          2.5
+        ],
+        "sampled_centre_bounds": [
+          -96.77291913409127,
+          38.286411259499076,
+          -96.22708086590873,
+          38.713588740500924
+        ],
+        "local_east_scale_relative_error_min_max": [
+          -0.0029721887718363593,
+          0.002958292095525117
+        ]
+      },
+      "metrics": {
+        "shape": [
+          20,
+          20
+        ],
+        "spacing_km": [
+          2.5,
+          2.5
+        ],
+        "core_cells": 64,
+        "collar_km": 15.0,
+        "slope_deg_p10_p50_p90": [
+          0.19441916569185247,
+          0.2896823226791376,
+          0.4032976825286752
+        ],
+        "laplacian_1km_m_per_km2_p10_p50_p90": null,
+        "local_relief_10km_m_p10_p50_p90": [
+          46.052390421457446,
+          63.82472825859375,
+          70.0167886113752
+        ],
+        "gaussian_quarter_wavelength_band_rms_m": {
+          "6-15km": 4.96414484751389
+        },
+        "raw_network_by_geometric_area_km2": {
+          "0.25": {
+            "resolved": false,
+            "reason": "threshold below single cell area"
+          },
+          "1.0": {
+            "resolved": false,
+            "reason": "threshold below single cell area"
+          },
+          "4.0": {
+            "resolved": false,
+            "reason": "threshold below single cell area"
+          },
+          "16.0": {
+            "resolved": true,
+            "edge_length_km": 32.67766967773437,
+            "density_km_per_km2": 0.08169417419433593,
+            "junctions_with_two_core_channel_donors": 2,
+            "channel_core_cells": 19
+          },
+          "40.0": {
+            "resolved": true,
+            "edge_length_km": 5.0,
+            "density_km_per_km2": 0.0125,
+            "junctions_with_two_core_channel_donors": 0,
+            "channel_core_cells": 5
+          }
+        },
+        "raw_nonboundary_terminal_core_cells": 0,
+        "network_context": "CENSORED at raster edges; no fill, no flat routing, no prescribed-outlet proof",
+        "morphology_accepted": false
+      }
+    },
+    {
+      "id": "kansas_west",
+      "source": {
+        "id": "kansas_west",
+        "format": "copernicus_point_tiff_zip",
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\earth_plains_discovery_20261031\\earth_reference_raw.zip",
+        "sha256": "e5dd444202db99be02b608c0ac5ad44cbe8c4032c7eac0c0777c8504c9f459f8",
+        "member": "kansas_west.tif",
+        "member_sha256": "9d452e3b3c6a208dc19b0e8041ce8aac0c31f08fcc3eafbb9adf7c1bb7f54023",
+        "centre_wgs84": [
+          39.5,
+          -100.5
+        ],
+        "candidate_subclasses": [
+          "plains/dry_dissected"
+        ],
+        "source_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N39_00_W101_00_DEM/Copernicus_DSM_COG_10_N39_00_W101_00_DEM.tif",
+        "vertical_datum": "EGM2008 per Copernicus product; not independently tied to local surveys"
+      },
+      "geometry": {
+        "kind": "Earth WGS84 point samples",
+        "native_spacing_km_at_centre": [
+          0.0308875,
+          0.0238335543193882
+        ],
+        "source_shape": [
+          3600,
+          3600
+        ],
+        "sample_centre_bounds_wgs84": [
+          -101.0,
+          39.000277777777775,
+          -100.00027777777778,
+          40.0
+        ],
+        "point_registration": true,
+        "raster_bounds_are_not_cell_footprints": true,
+        "native_vertical_datum": "EGM2008 per Copernicus product; not independently tied to local surveys",
+        "vertical_datum_verified_from_source": false,
+        "centre_latlon": [
+          39.5,
+          -100.5
+        ],
+        "support_km": [
+          50.0,
+          50.0
+        ],
+        "spacing_km": [
+          2.5,
+          2.5
+        ],
+        "sampled_centre_bounds": [
+          -100.77680396024085,
+          39.286411259499076,
+          -100.22319603975915,
+          39.713588740500924
+        ],
+        "local_east_scale_relative_error_min_max": [
+          -0.003079924464780559,
+          0.0030660277884693166
+        ]
+      },
+      "metrics": {
+        "shape": [
+          20,
+          20
+        ],
+        "spacing_km": [
+          2.5,
+          2.5
+        ],
+        "core_cells": 64,
+        "collar_km": 15.0,
+        "slope_deg_p10_p50_p90": [
+          0.12550553664755215,
+          0.19128433515502485,
+          0.25165017310872795
+        ],
+        "laplacian_1km_m_per_km2_p10_p50_p90": null,
+        "local_relief_10km_m_p10_p50_p90": [
+          35.367678738440006,
+          42.3106562610601,
+          47.99684761687956
+        ],
+        "gaussian_quarter_wavelength_band_rms_m": {
+          "6-15km": 3.6152098637851506
+        },
+        "raw_network_by_geometric_area_km2": {
+          "0.25": {
+            "resolved": false,
+            "reason": "threshold below single cell area"
+          },
+          "1.0": {
+            "resolved": false,
+            "reason": "threshold below single cell area"
+          },
+          "4.0": {
+            "resolved": false,
+            "reason": "threshold below single cell area"
+          },
+          "16.0": {
+            "resolved": true,
+            "edge_length_km": 45.17766967773437,
+            "density_km_per_km2": 0.11294417419433593,
+            "junctions_with_two_core_channel_donors": 4,
+            "channel_core_cells": 19
+          },
+          "40.0": {
+            "resolved": true,
+            "edge_length_km": 27.07106787109375,
+            "density_km_per_km2": 0.06767766967773438,
+            "junctions_with_two_core_channel_donors": 0,
+            "channel_core_cells": 13
+          }
+        },
+        "raw_nonboundary_terminal_core_cells": 0,
+        "network_context": "CENSORED at raster edges; no fill, no flat routing, no prescribed-outlet proof",
+        "morphology_accepted": false
+      }
+    },
+    {
+      "id": "georgia_plain",
+      "source": {
+        "id": "georgia_plain",
+        "format": "copernicus_point_tiff_zip",
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\earth_plains_discovery_20261031\\earth_reference_raw.zip",
+        "sha256": "e5dd444202db99be02b608c0ac5ad44cbe8c4032c7eac0c0777c8504c9f459f8",
+        "member": "georgia_plain.tif",
+        "member_sha256": "9aeea31f71d9d4d2b68edffbf149adea4e89ef34c38cfb77cb2d997102abef49",
+        "centre_wgs84": [
+          32.5,
+          -82.5
+        ],
+        "candidate_subclasses": [
+          "plains/humid_dissected",
+          "plains/coastal"
+        ],
+        "source_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N32_00_W083_00_DEM/Copernicus_DSM_COG_10_N32_00_W083_00_DEM.tif",
+        "vertical_datum": "EGM2008 per Copernicus product; not independently tied to local surveys"
+      },
+      "geometry": {
+        "kind": "Earth WGS84 point samples",
+        "native_spacing_km_at_centre": [
+          0.0308875,
+          0.026050253282545507
+        ],
+        "source_shape": [
+          3600,
+          3600
+        ],
+        "sample_centre_bounds_wgs84": [
+          -83.0,
+          32.000277777777775,
+          -82.00027777777778,
+          33.0
+        ],
+        "point_registration": true,
+        "raster_bounds_are_not_cell_footprints": true,
+        "native_vertical_datum": "EGM2008 per Copernicus product; not independently tied to local surveys",
+        "vertical_datum_verified_from_source": false,
+        "centre_latlon": [
+          32.5,
+          -82.5
+        ],
+        "support_km": [
+          50.0,
+          50.0
+        ],
+        "spacing_km": [
+          2.5,
+          2.5
+        ],
+        "sampled_centre_bounds": [
+          -82.7532498302672,
+          32.286411259499076,
+          -82.2467501697328,
+          32.713588740500924
+        ],
+        "local_east_scale_relative_error_min_max": [
+          -0.0023818304082982023,
+          0.002367933731987071
+        ]
+      },
+      "metrics": {
+        "shape": [
+          20,
+          20
+        ],
+        "spacing_km": [
+          2.5,
+          2.5
+        ],
+        "core_cells": 64,
+        "collar_km": 15.0,
+        "slope_deg_p10_p50_p90": [
+          0.05663459318033395,
+          0.12191731711618638,
+          0.22523146824482707
+        ],
+        "laplacian_1km_m_per_km2_p10_p50_p90": null,
+        "local_relief_10km_m_p10_p50_p90": [
+          23.29996451405951,
+          25.75564501737628,
+          30.90828440228161
+        ],
+        "gaussian_quarter_wavelength_band_rms_m": {
+          "6-15km": 3.030810631985197
+        },
+        "raw_network_by_geometric_area_km2": {
+          "0.25": {
+            "resolved": false,
+            "reason": "threshold below single cell area"
+          },
+          "1.0": {
+            "resolved": false,
+            "reason": "threshold below single cell area"
+          },
+          "4.0": {
+            "resolved": false,
+            "reason": "threshold below single cell area"
+          },
+          "16.0": {
+            "resolved": true,
+            "edge_length_km": 50.17766967773437,
+            "density_km_per_km2": 0.12544417419433593,
+            "junctions_with_two_core_channel_donors": 5,
+            "channel_core_cells": 23
+          },
+          "40.0": {
+            "resolved": true,
+            "edge_length_km": 31.6421357421875,
+            "density_km_per_km2": 0.07910533935546875,
+            "junctions_with_two_core_channel_donors": 2,
+            "channel_core_cells": 14
+          }
+        },
+        "raw_nonboundary_terminal_core_cells": 3,
+        "network_context": "CENSORED at raster edges; no fill, no flat routing, no prescribed-outlet proof",
+        "morphology_accepted": false
+      }
+    },
+    {
+      "id": "pampa_ondulada",
+      "source": {
+        "id": "pampa_ondulada",
+        "format": "copernicus_point_tiff_zip",
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\earth_plains_discovery_20261031\\earth_reference_raw.zip",
+        "sha256": "e5dd444202db99be02b608c0ac5ad44cbe8c4032c7eac0c0777c8504c9f459f8",
+        "member": "pampa_ondulada.tif",
+        "member_sha256": "23b05d9809768507f900c8aa8ed7c3f81141b37fff51212edeee3749b70ee0ed",
+        "centre_wgs84": [
+          -33.5,
+          -60.5
+        ],
+        "candidate_subclasses": [
+          "plains/rolling_loess",
+          "plains/alluvial"
+        ],
+        "source_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S34_00_W061_00_DEM/Copernicus_DSM_COG_10_S34_00_W061_00_DEM.tif",
+        "vertical_datum": "EGM2008 per Copernicus product; not independently tied to local surveys"
+      },
+      "geometry": {
+        "kind": "Earth WGS84 point samples",
+        "native_spacing_km_at_centre": [
+          0.0308875,
+          0.025756648329099657
+        ],
+        "source_shape": [
+          3600,
+          3600
+        ],
+        "sample_centre_bounds_wgs84": [
+          -61.0,
+          -33.999722222222225,
+          -60.000277777777775,
+          -33.0
+        ],
+        "point_registration": true,
+        "raster_bounds_are_not_cell_footprints": true,
+        "native_vertical_datum": "EGM2008 per Copernicus product; not independently tied to local surveys",
+        "vertical_datum_verified_from_source": false,
+        "centre_latlon": [
+          -33.5,
+          -60.5
+        ],
+        "support_km": [
+          50.0,
+          50.0
+        ],
+        "spacing_km": [
+          2.5,
+          2.5
+        ],
+        "sampled_centre_bounds": [
+          -60.756136673449426,
+          -33.713588740500924,
+          -60.243863326550574,
+          -33.286411259499076
+        ],
+        "local_east_scale_relative_error_min_max": [
+          -0.0024743373350576414,
+          0.00246044065874651
+        ]
+      },
+      "metrics": {
+        "shape": [
+          20,
+          20
+        ],
+        "spacing_km": [
+          2.5,
+          2.5
+        ],
+        "core_cells": 64,
+        "collar_km": 15.0,
+        "slope_deg_p10_p50_p90": [
+          0.043330453116659576,
+          0.08348883289258106,
+          0.15104338040727122
+        ],
+        "laplacian_1km_m_per_km2_p10_p50_p90": null,
+        "local_relief_10km_m_p10_p50_p90": [
+          13.794289683278237,
+          18.72250607994619,
+          25.22227877503523
+        ],
+        "gaussian_quarter_wavelength_band_rms_m": {
+          "6-15km": 2.412009746894342
+        },
+        "raw_network_by_geometric_area_km2": {
+          "0.25": {
+            "resolved": false,
+            "reason": "threshold below single cell area"
+          },
+          "1.0": {
+            "resolved": false,
+            "reason": "threshold below single cell area"
+          },
+          "4.0": {
+            "resolved": false,
+            "reason": "threshold below single cell area"
+          },
+          "16.0": {
+            "resolved": true,
+            "edge_length_km": 50.784271484375,
+            "density_km_per_km2": 0.1269606787109375,
+            "junctions_with_two_core_channel_donors": 4,
+            "channel_core_cells": 20
+          },
+          "40.0": {
+            "resolved": true,
+            "edge_length_km": 21.6421357421875,
+            "density_km_per_km2": 0.05410533935546875,
+            "junctions_with_two_core_channel_donors": 1,
+            "channel_core_cells": 10
+          }
+        },
+        "raw_nonboundary_terminal_core_cells": 1,
+        "network_context": "CENSORED at raster edges; no fill, no flat routing, no prescribed-outlet proof",
+        "morphology_accepted": false
+      }
+    },
+    {
+      "id": "brazil_interior",
+      "source": {
+        "id": "brazil_interior",
+        "format": "copernicus_point_tiff_zip",
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\earth_plains_discovery_20261031\\earth_reference_raw.zip",
+        "sha256": "e5dd444202db99be02b608c0ac5ad44cbe8c4032c7eac0c0777c8504c9f459f8",
+        "member": "brazil_interior.tif",
+        "member_sha256": "7a0b3dd0edc12967462a06e7eb3a0942df860014a1662a499f0c0edb94f2f9b7",
+        "centre_wgs84": [
+          -20.5,
+          -49.5
+        ],
+        "candidate_subclasses": [
+          "plains/humid_dissected",
+          "hills_roughlands/rounded_dendritic"
+        ],
+        "source_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S21_00_W050_00_DEM/Copernicus_DSM_COG_10_S21_00_W050_00_DEM.tif",
+        "vertical_datum": "EGM2008 per Copernicus product; not independently tied to local surveys"
+      },
+      "geometry": {
+        "kind": "Earth WGS84 point samples",
+        "native_spacing_km_at_centre": [
+          0.0308875,
+          0.028931462245409878
+        ],
+        "source_shape": [
+          3600,
+          3600
+        ],
+        "sample_centre_bounds_wgs84": [
+          -50.0,
+          -20.99972222222222,
+          -49.000277777777775,
+          -20.0
+        ],
+        "point_registration": true,
+        "raster_bounds_are_not_cell_footprints": true,
+        "native_vertical_datum": "EGM2008 per Copernicus product; not independently tied to local surveys",
+        "vertical_datum_verified_from_source": false,
+        "centre_latlon": [
+          -20.5,
+          -49.5
+        ],
+        "support_km": [
+          50.0,
+          50.0
+        ],
+        "spacing_km": [
+          2.5,
+          2.5
+        ],
+        "sampled_centre_bounds": [
+          -49.72802933934903,
+          -20.71358874050092,
+          -49.27197066065097,
+          -20.28641125949908
+        ],
+        "local_east_scale_relative_error_min_max": [
+          -0.0014007224259366957,
+          0.0013868257496256753
+        ]
+      },
+      "metrics": {
+        "shape": [
+          20,
+          20
+        ],
+        "spacing_km": [
+          2.5,
+          2.5
+        ],
+        "core_cells": 64,
+        "collar_km": 15.0,
+        "slope_deg_p10_p50_p90": [
+          0.1329057532737219,
+          0.31143129270037123,
+          0.4928887390377727
+        ],
+        "laplacian_1km_m_per_km2_p10_p50_p90": null,
+        "local_relief_10km_m_p10_p50_p90": [
+          43.479173152392846,
+          64.944902949261,
+          75.27282807865569
+        ],
+        "gaussian_quarter_wavelength_band_rms_m": {
+          "6-15km": 5.7592433823241445
+        },
+        "raw_network_by_geometric_area_km2": {
+          "0.25": {
+            "resolved": false,
+            "reason": "threshold below single cell area"
+          },
+          "1.0": {
+            "resolved": false,
+            "reason": "threshold below single cell area"
+          },
+          "4.0": {
+            "resolved": false,
+            "reason": "threshold below single cell area"
+          },
+          "16.0": {
+            "resolved": true,
+            "edge_length_km": 83.03300903320313,
+            "density_km_per_km2": 0.20758252258300783,
+            "junctions_with_two_core_channel_donors": 5,
+            "channel_core_cells": 30
+          },
+          "40.0": {
+            "resolved": true,
+            "edge_length_km": 49.31980541992188,
+            "density_km_per_km2": 0.12329951354980469,
+            "junctions_with_two_core_channel_donors": 5,
+            "channel_core_cells": 18
+          }
+        },
+        "raw_nonboundary_terminal_core_cells": 1,
+        "network_context": "CENSORED at raster edges; no fill, no flat routing, no prescribed-outlet proof",
+        "morphology_accepted": false
+      }
+    },
+    {
+      "id": "paris_basin",
+      "source": {
+        "id": "paris_basin",
+        "format": "copernicus_point_tiff_zip",
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\earth_plains_discovery_20261031\\earth_reference_raw.zip",
+        "sha256": "e5dd444202db99be02b608c0ac5ad44cbe8c4032c7eac0c0777c8504c9f459f8",
+        "member": "paris_basin.tif",
+        "member_sha256": "1a79b2992645954ac7d7a5ab5e0b0ee5c53a124a74e13b5dcdf01f41b96fe25a",
+        "centre_wgs84": [
+          48.5,
+          2.5
+        ],
+        "candidate_subclasses": [
+          "plains/humid_dissected",
+          "plateaus/sedimentary_dissected"
+        ],
+        "source_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N48_00_E002_00_DEM/Copernicus_DSM_COG_10_N48_00_E002_00_DEM.tif",
+        "vertical_datum": "EGM2008 per Copernicus product; not independently tied to local surveys"
+      },
+      "geometry": {
+        "kind": "Earth WGS84 point samples",
+        "native_spacing_km_at_centre": [
+          0.0308875,
+          0.02046667673926359
+        ],
+        "source_shape": [
+          3600,
+          3600
+        ],
+        "sample_centre_bounds_wgs84": [
+          2.0,
+          48.000277777777775,
+          2.999722222222222,
+          49.0
+        ],
+        "point_registration": true,
+        "raster_bounds_are_not_cell_footprints": true,
+        "native_vertical_datum": "EGM2008 per Copernicus product; not independently tied to local surveys",
+        "vertical_datum_verified_from_source": false,
+        "centre_latlon": [
+          48.5,
+          2.5
+        ],
+        "support_km": [
+          50.0,
+          50.0
+        ],
+        "spacing_km": [
+          2.5,
+          2.5
+        ],
+        "sampled_centre_bounds": [
+          2.1776603106470134,
+          48.286411259499076,
+          2.8223396893529866,
+          48.713588740500924
+        ],
+        "local_east_scale_relative_error_min_max": [
+          -0.0042204802471023095,
+          0.004206583570791178
+        ]
+      },
+      "metrics": {
+        "shape": [
+          20,
+          20
+        ],
+        "spacing_km": [
+          2.5,
+          2.5
+        ],
+        "core_cells": 64,
+        "collar_km": 15.0,
+        "slope_deg_p10_p50_p90": [
+          0.09536401205304795,
+          0.19402035632113568,
+          0.5774616613217625
+        ],
+        "laplacian_1km_m_per_km2_p10_p50_p90": null,
+        "local_relief_10km_m_p10_p50_p90": [
+          27.972317987009475,
+          55.61533599334394,
+          68.08875370568292
+        ],
+        "gaussian_quarter_wavelength_band_rms_m": {
+          "6-15km": 6.976541517099764
+        },
+        "raw_network_by_geometric_area_km2": {
+          "0.25": {
+            "resolved": false,
+            "reason": "threshold below single cell area"
+          },
+          "1.0": {
+            "resolved": false,
+            "reason": "threshold below single cell area"
+          },
+          "4.0": {
+            "resolved": false,
+            "reason": "threshold below single cell area"
+          },
+          "16.0": {
+            "resolved": true,
+            "edge_length_km": 39.1421357421875,
+            "density_km_per_km2": 0.09785533935546875,
+            "junctions_with_two_core_channel_donors": 4,
+            "channel_core_cells": 18
+          },
+          "40.0": {
+            "resolved": true,
+            "edge_length_km": 3.535533935546875,
+            "density_km_per_km2": 0.008838834838867188,
+            "junctions_with_two_core_channel_donors": 0,
+            "channel_core_cells": 5
+          }
+        },
+        "raw_nonboundary_terminal_core_cells": 4,
+        "network_context": "CENSORED at raster edges; no fill, no flat routing, no prescribed-outlet proof",
+        "morphology_accepted": false
+      }
+    },
+    {
+      "id": "polish_lowland",
+      "source": {
+        "id": "polish_lowland",
+        "format": "copernicus_point_tiff_zip",
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\earth_plains_discovery_20261031\\earth_reference_raw.zip",
+        "sha256": "e5dd444202db99be02b608c0ac5ad44cbe8c4032c7eac0c0777c8504c9f459f8",
+        "member": "polish_lowland.tif",
+        "member_sha256": "c2ad0ffe4be741e9c32f45aab952656a2ecc74053fe6c2daa129cde6314558da",
+        "centre_wgs84": [
+          52.5,
+          19.5
+        ],
+        "candidate_subclasses": [
+          "plains/till_plain",
+          "plains/alluvial"
+        ],
+        "source_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N52_00_E019_00_DEM/Copernicus_DSM_COG_10_N52_00_E019_00_DEM.tif",
+        "vertical_datum": "EGM2008 per Copernicus product; not independently tied to local surveys"
+      },
+      "geometry": {
+        "kind": "Earth WGS84 point samples",
+        "native_spacing_km_at_centre": [
+          0.0308875,
+          0.02820467795776029
+        ],
+        "source_shape": [
+          3600,
+          2400
+        ],
+        "sample_centre_bounds_wgs84": [
+          19.0,
+          52.000277777777775,
+          19.999583333333334,
+          53.0
+        ],
+        "point_registration": true,
+        "raster_bounds_are_not_cell_footprints": true,
+        "native_vertical_datum": "EGM2008 per Copernicus product; not independently tied to local surveys",
+        "vertical_datum_verified_from_source": false,
+        "centre_latlon": [
+          52.5,
+          19.5
+        ],
+        "support_km": [
+          50.0,
+          50.0
+        ],
+        "spacing_km": [
+          2.5,
+          2.5
+        ],
+        "sampled_centre_bounds": [
+          19.1491421264177,
+          52.286411259499076,
+          19.8508578735823,
+          52.713588740500924
+        ],
+        "local_east_scale_relative_error_min_max": [
+          -0.0048651355142333985,
+          0.004851238837922489
+        ]
+      },
+      "metrics": {
+        "shape": [
+          20,
+          20
+        ],
+        "spacing_km": [
+          2.5,
+          2.5
+        ],
+        "core_cells": 64,
+        "collar_km": 15.0,
+        "slope_deg_p10_p50_p90": [
+          0.04874911671198072,
+          0.18418438555447533,
+          0.32081222501716306
+        ],
+        "laplacian_1km_m_per_km2_p10_p50_p90": null,
+        "local_relief_10km_m_p10_p50_p90": [
+          23.917502789622294,
+          35.288520467798605,
+          46.55104789539472
+        ],
+        "gaussian_quarter_wavelength_band_rms_m": {
+          "6-15km": 4.331856269319583
+        },
+        "raw_network_by_geometric_area_km2": {
+          "0.25": {
+            "resolved": false,
+            "reason": "threshold below single cell area"
+          },
+          "1.0": {
+            "resolved": false,
+            "reason": "threshold below single cell area"
+          },
+          "4.0": {
+            "resolved": false,
+            "reason": "threshold below single cell area"
+          },
+          "16.0": {
+            "resolved": true,
+            "edge_length_km": 42.67766967773437,
+            "density_km_per_km2": 0.10669417419433593,
+            "junctions_with_two_core_channel_donors": 4,
+            "channel_core_cells": 19
+          },
+          "40.0": {
+            "resolved": true,
+            "edge_length_km": 23.106601806640626,
+            "density_km_per_km2": 0.05776650451660156,
+            "junctions_with_two_core_channel_donors": 1,
+            "channel_core_cells": 12
+          }
+        },
+        "raw_nonboundary_terminal_core_cells": 1,
+        "network_context": "CENSORED at raster edges; no fill, no flat routing, no prescribed-outlet proof",
+        "morphology_accepted": false
+      }
+    },
+    {
+      "id": "ganges_plain",
+      "source": {
+        "id": "ganges_plain",
+        "format": "copernicus_point_tiff_zip",
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\earth_plains_discovery_20261031\\earth_reference_raw.zip",
+        "sha256": "e5dd444202db99be02b608c0ac5ad44cbe8c4032c7eac0c0777c8504c9f459f8",
+        "member": "ganges_plain.tif",
+        "member_sha256": "bc1332a8679e7e27ddf2dcc10b4ef05de38994662b6f795635775c5548a602b9",
+        "centre_wgs84": [
+          26.5,
+          80.5
+        ],
+        "candidate_subclasses": [
+          "plains/alluvial"
+        ],
+        "source_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N26_00_E080_00_DEM/Copernicus_DSM_COG_10_N26_00_E080_00_DEM.tif",
+        "vertical_datum": "EGM2008 per Copernicus product; not independently tied to local surveys"
+      },
+      "geometry": {
+        "kind": "Earth WGS84 point samples",
+        "native_spacing_km_at_centre": [
+          0.0308875,
+          0.02764228509398255
+        ],
+        "source_shape": [
+          3600,
+          3600
+        ],
+        "sample_centre_bounds_wgs84": [
+          80.0,
+          26.00027777777778,
+          80.99972222222222,
+          27.0
+        ],
+        "point_registration": true,
+        "raster_bounds_are_not_cell_footprints": true,
+        "native_vertical_datum": "EGM2008 per Copernicus product; not independently tied to local surveys",
+        "vertical_datum_verified_from_source": false,
+        "centre_latlon": [
+          26.5,
+          80.5
+        ],
+        "support_km": [
+          50.0,
+          50.0
+        ],
+        "spacing_km": [
+          2.5,
+          2.5
+        ],
+        "sampled_centre_bounds": [
+          80.26133585918126,
+          26.28641125949908,
+          80.73866414081874,
+          26.71358874050092
+        ],
+        "local_east_scale_relative_error_min_max": [
+          -0.0018655698973666368,
+          0.0018516732210553943
+        ]
+      },
+      "metrics": {
+        "shape": [
+          20,
+          20
+        ],
+        "spacing_km": [
+          2.5,
+          2.5
+        ],
+        "core_cells": 64,
+        "collar_km": 15.0,
+        "slope_deg_p10_p50_p90": [
+          0.012357654879380807,
+          0.02680799197843095,
+          0.14795326493603272
+        ],
+        "laplacian_1km_m_per_km2_p10_p50_p90": null,
+        "local_relief_10km_m_p10_p50_p90": [
+          3.114545474158429,
+          13.1459668690363,
+          14.782604843659591
+        ],
+        "gaussian_quarter_wavelength_band_rms_m": {
+          "6-15km": 1.7795345793370643
+        },
+        "raw_network_by_geometric_area_km2": {
+          "0.25": {
+            "resolved": false,
+            "reason": "threshold below single cell area"
+          },
+          "1.0": {
+            "resolved": false,
+            "reason": "threshold below single cell area"
+          },
+          "4.0": {
+            "resolved": false,
+            "reason": "threshold below single cell area"
+          },
+          "16.0": {
+            "resolved": true,
+            "edge_length_km": 37.67766967773437,
+            "density_km_per_km2": 0.09419417419433593,
+            "junctions_with_two_core_channel_donors": 3,
+            "channel_core_cells": 20
+          },
+          "40.0": {
+            "resolved": true,
+            "edge_length_km": 15.606601806640626,
+            "density_km_per_km2": 0.03901650451660157,
+            "junctions_with_two_core_channel_donors": 0,
+            "channel_core_cells": 7
+          }
+        },
+        "raw_nonboundary_terminal_core_cells": 0,
+        "network_context": "CENSORED at raster edges; no fill, no flat routing, no prescribed-outlet proof",
+        "morphology_accepted": false
+      }
+    },
+    {
+      "id": "loess_tableland",
+      "source": {
+        "id": "loess_tableland",
+        "format": "copernicus_point_tiff_zip",
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\earth_plains_discovery_20261031\\earth_reference_raw.zip",
+        "sha256": "e5dd444202db99be02b608c0ac5ad44cbe8c4032c7eac0c0777c8504c9f459f8",
+        "member": "loess_tableland.tif",
+        "member_sha256": "5d493d430f20497ae430627734e8e325f8ebcaa9f750697baaaba10b03641680",
+        "centre_wgs84": [
+          35.5,
+          108.5
+        ],
+        "candidate_subclasses": [
+          "plains/rolling_loess",
+          "hills_roughlands/loess_gullies"
+        ],
+        "source_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N35_00_E108_00_DEM/Copernicus_DSM_COG_10_N35_00_E108_00_DEM.tif",
+        "vertical_datum": "EGM2008 per Copernicus product; not independently tied to local surveys"
+      },
+      "geometry": {
+        "kind": "Earth WGS84 point samples",
+        "native_spacing_km_at_centre": [
+          0.0308875,
+          0.02514599307323081
+        ],
+        "source_shape": [
+          3600,
+          3600
+        ],
+        "sample_centre_bounds_wgs84": [
+          108.0,
+          35.000277777777775,
+          108.99972222222222,
+          36.0
+        ],
+        "point_registration": true,
+        "raster_bounds_are_not_cell_footprints": true,
+        "native_vertical_datum": "EGM2008 per Copernicus product; not independently tied to local surveys",
+        "vertical_datum_verified_from_source": false,
+        "centre_latlon": [
+          35.5,
+          108.5
+        ],
+        "support_km": [
+          50.0,
+          50.0
+        ],
+        "spacing_km": [
+          2.5,
+          2.5
+        ],
+        "sampled_centre_bounds": [
+          108.23764320211933,
+          35.286411259499076,
+          108.76235679788067,
+          35.713588740500924
+        ],
+        "local_east_scale_relative_error_min_max": [
+          -0.0026659751707038826,
+          0.00265207849439264
+        ]
+      },
+      "metrics": {
+        "shape": [
+          20,
+          20
+        ],
+        "spacing_km": [
+          2.5,
+          2.5
+        ],
+        "core_cells": 64,
+        "collar_km": 15.0,
+        "slope_deg_p10_p50_p90": [
+          0.6351755113368012,
+          1.0599130912559422,
+          1.512075245093319
+        ],
+        "laplacian_1km_m_per_km2_p10_p50_p90": null,
+        "local_relief_10km_m_p10_p50_p90": [
+          175.9232036860283,
+          208.06120104120532,
+          256.9266818673236
+        ],
+        "gaussian_quarter_wavelength_band_rms_m": {
+          "6-15km": 19.80190180915174
+        },
+        "raw_network_by_geometric_area_km2": {
+          "0.25": {
+            "resolved": false,
+            "reason": "threshold below single cell area"
+          },
+          "1.0": {
+            "resolved": false,
+            "reason": "threshold below single cell area"
+          },
+          "4.0": {
+            "resolved": false,
+            "reason": "threshold below single cell area"
+          },
+          "16.0": {
+            "resolved": true,
+            "edge_length_km": 46.21320361328125,
+            "density_km_per_km2": 0.11553300903320313,
+            "junctions_with_two_core_channel_donors": 4,
+            "channel_core_cells": 20
+          },
+          "40.0": {
+            "resolved": true,
+            "edge_length_km": 15.606601806640626,
+            "density_km_per_km2": 0.03901650451660157,
+            "junctions_with_two_core_channel_donors": 1,
+            "channel_core_cells": 6
+          }
+        },
+        "raw_nonboundary_terminal_core_cells": 0,
+        "network_context": "CENSORED at raster edges; no fill, no flat routing, no prescribed-outlet proof",
+        "morphology_accepted": false
+      }
+    },
+    {
+      "id": "highveld",
+      "source": {
+        "id": "highveld",
+        "format": "copernicus_point_tiff_zip",
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\earth_plains_discovery_20261031\\earth_reference_raw.zip",
+        "sha256": "e5dd444202db99be02b608c0ac5ad44cbe8c4032c7eac0c0777c8504c9f459f8",
+        "member": "highveld.tif",
+        "member_sha256": "b29e01f6695cf036ba88eb6c669332c3cebc8b24d0667bb47ea7fb0c1edf4a36",
+        "centre_wgs84": [
+          -26.5,
+          27.5
+        ],
+        "candidate_subclasses": [
+          "plains/humid_dissected",
+          "hills_roughlands/rounded_dendritic"
+        ],
+        "source_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S27_00_E027_00_DEM/Copernicus_DSM_COG_10_S27_00_E027_00_DEM.tif",
+        "vertical_datum": "EGM2008 per Copernicus product; not independently tied to local surveys"
+      },
+      "geometry": {
+        "kind": "Earth WGS84 point samples",
+        "native_spacing_km_at_centre": [
+          0.0308875,
+          0.02764228509398255
+        ],
+        "source_shape": [
+          3600,
+          3600
+        ],
+        "sample_centre_bounds_wgs84": [
+          27.0,
+          -26.99972222222222,
+          27.99972222222222,
+          -26.0
+        ],
+        "point_registration": true,
+        "raster_bounds_are_not_cell_footprints": true,
+        "native_vertical_datum": "EGM2008 per Copernicus product; not independently tied to local surveys",
+        "vertical_datum_verified_from_source": false,
+        "centre_latlon": [
+          -26.5,
+          27.5
+        ],
+        "support_km": [
+          50.0,
+          50.0
+        ],
+        "spacing_km": [
+          2.5,
+          2.5
+        ],
+        "sampled_centre_bounds": [
+          27.26133585918125,
+          -26.71358874050092,
+          27.73866414081875,
+          -26.28641125949908
+        ],
+        "local_east_scale_relative_error_min_max": [
+          -0.0018655698973666368,
+          0.0018516732210553943
+        ]
+      },
+      "metrics": {
+        "shape": [
+          20,
+          20
+        ],
+        "spacing_km": [
+          2.5,
+          2.5
+        ],
+        "core_cells": 64,
+        "collar_km": 15.0,
+        "slope_deg_p10_p50_p90": [
+          0.31378844822084884,
+          0.7074807917543313,
+          1.4616311508599713
+        ],
+        "laplacian_1km_m_per_km2_p10_p50_p90": null,
+        "local_relief_10km_m_p10_p50_p90": [
+          91.67691838856899,
+          154.31946777883354,
+          226.67289680043223
+        ],
+        "gaussian_quarter_wavelength_band_rms_m": {
+          "6-15km": 20.17184205046822
+        },
+        "raw_network_by_geometric_area_km2": {
+          "0.25": {
+            "resolved": false,
+            "reason": "threshold below single cell area"
+          },
+          "1.0": {
+            "resolved": false,
+            "reason": "threshold below single cell area"
+          },
+          "4.0": {
+            "resolved": false,
+            "reason": "threshold below single cell area"
+          },
+          "16.0": {
+            "resolved": true,
+            "edge_length_km": 57.67766967773437,
+            "density_km_per_km2": 0.14419417419433592,
+            "junctions_with_two_core_channel_donors": 6,
+            "channel_core_cells": 24
+          },
+          "40.0": {
+            "resolved": true,
+            "edge_length_km": 16.035533935546876,
+            "density_km_per_km2": 0.04008883483886719,
+            "junctions_with_two_core_channel_donors": 1,
+            "channel_core_cells": 7
+          }
+        },
+        "raw_nonboundary_terminal_core_cells": 0,
+        "network_context": "CENSORED at raster edges; no fill, no flat routing, no prescribed-outlet proof",
+        "morphology_accepted": false
+      }
+    },
+    {
+      "id": "LP_saved_baseline_UNAPPROVED",
+      "source": {
+        "id": "LP_saved_baseline_UNAPPROVED",
+        "format": "cearoi_native_npy",
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\downstream_detail_baseline_20261031_lp\\heights_v17_20261031_native_continuation_lp\\lp_elev_v17.npy",
+        "slug": "lp",
+        "centre_yx": [
+          3403.0,
+          5395.0
+        ],
+        "geometry_sha256": "c1a587a302b455bed745782a77c9c60e351343d1ccc171893a08de6f600ecf7d",
+        "expected_partition_class": 12,
+        "expected_district": 6,
+        "class_inventory": {
+          "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\downstream_detail_baseline_20261031_lp\\heights_v17_20261031_native_continuation_lp\\detail_samples.npz",
+          "sha256": "6fd5dcb74c49101da95d4db11ab7d1d7dc399bb5f5050bbf6e5b1aa148440bee",
+          "prefix": "plain_inset__",
+          "origin_yx": [
+            3310,
+            5310
+          ]
+        },
+        "sha256": "27baf2035a48cef3f2ece01a4529b487900a3d34c5a2d6d8832fa37fadad0c69"
+      },
+      "geometry": {
+        "kind": "Cearoi registered affine native array",
+        "source_shape": [
+          7572,
+          8192
+        ],
+        "native_spacing_km_at_centre": [
+          2.246173509136839,
+          1.7303080723831845
+        ],
+        "source_centre_yx": [
+          3403.0,
+          5395.0
+        ],
+        "geometry_sha256": "c1a587a302b455bed745782a77c9c60e351343d1ccc171893a08de6f600ecf7d",
+        "sampling": "linear diagnostic view at near-native spacing; no new detail",
+        "class_inventory": {
+          "sha256": "6fd5dcb74c49101da95d4db11ab7d1d7dc399bb5f5050bbf6e5b1aa148440bee",
+          "expected_partition_class": 12,
+          "expected_district": 6,
+          "core_cells": 64,
+          "eligible_core_cells": 64,
+          "eligible_view_fraction": 1.0,
+          "held_view_fraction": 0.0,
+          "partition_counts": {
+            "12": 400
+          }
+        },
+        "centre_latlon": [
+          39.98255612597483,
+          83.69137735761834
+        ],
+        "support_km": [
+          50.0,
+          50.0
+        ],
+        "spacing_km": [
+          2.5,
+          2.5
+        ],
+        "sampled_centre_bounds": [
+          83.5224371116134,
+          39.85310733392572,
+          83.86031760362327,
+          40.11200491802394
+        ],
+        "local_east_scale_relative_error_min_max": [
+          -0.0018971629620131436,
+          0.001892058493199622
+        ]
+      },
+      "metrics": {
+        "shape": [
+          20,
+          20
+        ],
+        "spacing_km": [
+          2.5,
+          2.5
+        ],
+        "core_cells": 64,
+        "collar_km": 15.0,
+        "slope_deg_p10_p50_p90": [
+          0.3997910311596917,
+          0.5165525817124333,
+          0.6377508141693643
+        ],
+        "laplacian_1km_m_per_km2_p10_p50_p90": null,
+        "local_relief_10km_m_p10_p50_p90": [
+          87.20426178987793,
+          101.79631207200336,
+          119.86330383832626
+        ],
+        "gaussian_quarter_wavelength_band_rms_m": {
+          "6-15km": 4.517586337615271
+        },
+        "raw_network_by_geometric_area_km2": {
+          "0.25": {
+            "resolved": false,
+            "reason": "threshold below single cell area"
+          },
+          "1.0": {
+            "resolved": false,
+            "reason": "threshold below single cell area"
+          },
+          "4.0": {
+            "resolved": false,
+            "reason": "threshold below single cell area"
+          },
+          "16.0": {
+            "resolved": true,
+            "edge_length_km": 108.71320361328125,
+            "density_km_per_km2": 0.2717830090332031,
+            "junctions_with_two_core_channel_donors": 1,
+            "channel_core_cells": 52
+          },
+          "40.0": {
+            "resolved": true,
+            "edge_length_km": 47.07106787109375,
+            "density_km_per_km2": 0.11767766967773438,
+            "junctions_with_two_core_channel_donors": 0,
+            "channel_core_cells": 25
+          }
+        },
+        "raw_nonboundary_terminal_core_cells": 0,
+        "network_context": "CENSORED at raster edges; no fill, no flat routing, no prescribed-outlet proof",
+        "morphology_accepted": false
+      }
+    }
+  ],
+  "calculation_completed": true,
+  "shaping_admitted": false,
+  "status": "DISCOVERY_COMPARISON_ONLY_NOT_MORPHOLOGY_ACCEPTANCE",
+  "limitations": [
+    "Mixed candidate subclasses, not 6\u201312 qualified examples per subclass.",
+    "DSM land cover, scientific imagery and geological qualification remain outstanding.",
+    "Raw D8 has unresolved flats and truncated boundary catchments.",
+    "Local metric frame distortion is reported; no global projection assumed.",
+    "No donor structures are yet consumed by the shaping calculation."
+  ],
+  "comparison_image": {
+    "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\earth_comparator_20261031_r4\\comparison\\before.png",
+    "sha256": "81aaec76ac8231c4d4573e52db5f10aba2afafa62d7619c2037987e779a03955"
+  }
+}

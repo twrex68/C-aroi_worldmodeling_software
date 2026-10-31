@@ -1,0 +1,49 @@
+{
+  "purpose": "fine-gis-discovery-not-terrain",
+  "max_download_bytes": 536870912,
+  "assets": [
+    {
+      "id": "kansas_east_3dep",
+      "provider": "USGS",
+      "lineage_id": "USGS_3DEP_bare_earth",
+      "source_documentation": "https://www.usgs.gov/3d-elevation-program/about-3dep-products-services",
+      "license": "USGS public-domain data; retain service credits and local source metadata",
+      "centre_wgs84": [
+        38.5,
+        -96.5
+      ],
+      "bbox_wgs84": [
+        -96.84473995885213,
+        38.230203696209365,
+        -96.15526004114787,
+        38.769796303790635
+      ],
+      "service_url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer?f=pjson",
+      "catalog_query_url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/query?where=Category%3D1&geometry=-96.84473995885213%2C38.230203696209365%2C-96.15526004114787%2C38.769796303790635&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=Name%2CMinPS%2CMaxPS%2CLowPS%2CHighPS%2CProductName&returnGeometry=false&f=json",
+      "export_url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage?bbox=-96.84473995885213%2C38.230203696209365%2C-96.15526004114787%2C38.769796303790635&bboxSR=4326&imageSR=4326&size=4096%2C4096&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&adjustAspectRatio=false&f=json",
+      "role": "candidate bare-earth fine GIS source; not yet qualified subclass evidence"
+    },
+    {
+      "id": "kansas_west_3dep",
+      "provider": "USGS",
+      "lineage_id": "USGS_3DEP_bare_earth",
+      "source_documentation": "https://www.usgs.gov/3d-elevation-program/about-3dep-products-services",
+      "license": "USGS public-domain data; retain service credits and local source metadata",
+      "centre_wgs84": [
+        39.5,
+        -100.5
+      ],
+      "bbox_wgs84": [
+        -100.84964710767267,
+        39.230203696209365,
+        -100.15035289232733,
+        39.769796303790635
+      ],
+      "service_url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer?f=pjson",
+      "catalog_query_url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/query?where=Category%3D1&geometry=-100.84964710767267%2C39.230203696209365%2C-100.15035289232733%2C39.769796303790635&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=Name%2CMinPS%2CMaxPS%2CLowPS%2CHighPS%2CProductName&returnGeometry=false&f=json",
+      "export_url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage?bbox=-100.84964710767267%2C39.230203696209365%2C-100.15035289232733%2C39.769796303790635&bboxSR=4326&imageSR=4326&size=4096%2C4096&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&adjustAspectRatio=false&f=json",
+      "role": "candidate bare-earth fine GIS source; not yet qualified subclass evidence"
+    }
+  ],
+  "author_instruction": "Remove expectations around etopo, use fine Gis data from various sources instead."
+}
