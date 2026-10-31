@@ -1,0 +1,32 @@
+{
+  "schema": "owned-process-start-v1",
+  "job_name": "world-model-48ca3fadbb974a3db2451193ad9b8ee1",
+  "command": [
+    "C:/Users/Zakalwe/AppData/Local/Programs/Python/Python313/python.exe",
+    "-B",
+    "-c",
+    "from pathlib import Path\nimport sys,os,json,time,contextlib\nwork,out,source,field,cache=map(Path,sys.argv[1:6]);slug=sys.argv[6];cy,cx=map(int,sys.argv[7:9])\nwork.mkdir();out.mkdir();os.environ['NUMBA_CACHE_DIR']=str(cache)\nwith (work/'launch.log').open('x',encoding='utf-8',buffering=1) as log,contextlib.redirect_stdout(log),contextlib.redirect_stderr(log):\n    started=time.perf_counter()\n    import numpy as np\n    from numba import njit\n    import cearoi_erosion_v4 as E\n    import cearoi_route_v3 as R\n    import cearoi_s12_sheet_geom_v1 as S\n    import cearoi_provenance_v1 as PV\n    z=np.load(source,mmap_mode='r',allow_pickle=False);h,w=z.shape\n    assert z.dtype==np.float32 and np.isfinite(z).all() and 0<=cy<h and 0<=cx<w\n    hashes={str(p):PV.sha256(p) for p in (source,field)}\n    with np.load(field,allow_pickle=False) as f:seeds=f['outlets'].astype(bool)\n    assert seeds.shape==z.shape\n    geom=S.sheet_geom(slug,h,w);hashes[str(Path(geom.source))]=PV.sha256(Path(geom.source))\n    frame=geom.geom_grid(np.arange(h,dtype=float),np.arange(w,dtype=float))\n    args=[np.ascontiguousarray(frame[k],dtype=np.float32).ravel() for k in ('gyy','gxy','gyx','gxx')]\n    print('source and physical geometry bound',time.perf_counter()-started,flush=True)\n    recv,dist=E.steepest_receivers(np.asarray(z,dtype=np.float64).ravel(),seeds.ravel(),*args,h,w,False)\n    print('raw receivers',time.perf_counter()-started,flush=True)\n    order,acyclic=njit(cache=False)(R.kahn_order.py_func)(recv,np.ones(z.size,bool))\n    assert acyclic\n    dest=njit(cache=False)(R.destinations.py_func)(order,recv,seeds.ravel())\n    centre=cy*w+cx;terminal=int(dest[centre]);assert terminal>=0\n    terminal_y,terminal_x=divmod(terminal,w)\n    basin=(dest==terminal).reshape(h,w);yy,xx=np.nonzero(basin)\n    y0,y1,x0,x1=int(yy.min()),int(yy.max())+1,int(xx.min()),int(xx.max())+1\n    area=float(frame['area_km2'][basin].sum());bbox_area=float(frame['area_km2'][y0:y1,x0:x1].sum())\n    path=[];p=centre\n    while True:\n        py,px=divmod(p,w);path.append([py,px,float(z[py,px])])\n        if recv[p]<0:break\n        assert z.ravel()[recv[p]]<z.ravel()[p]\n        p=int(recv[p])\n    assert p==terminal\n    inventory={}\n    with np.load(field,allow_pickle=False) as f:\n        for key in ('source_cls','protect','source_selected_water','source_water_body_code','source_water_feature_id'):\n            arr=f[key];values,counts=np.unique(arr[basin],return_counts=True)\n            inventory[key]={'counts':{str(v):int(c) for v,c in zip(values.tolist(),counts.tolist())},'terminal':arr[terminal_y,terminal_x].item()}\n    edge=bool(basin[0].any() or basin[-1].any() or basin[:,0].any() or basin[:,-1].any())\n    result={'status':'RAW_FULL_FRAME_CONTEXT_SCREEN_ONLY','centre_yx':[cy,cx],'source_shape':[h,w],\n            'terminal_yx':[terminal_y,terminal_x],'terminal_is_declared_outlet':bool(seeds[terminal_y,terminal_x]),\n            'raw_catchment_cells':int(basin.sum()),'raw_catchment_area_km2':area,'bbox_y0_y1_x0_x1':[y0,y1,x0,x1],\n            'bbox_area_km2':bbox_area,'bbox_area_equivalent_250m_cells':bbox_area/.0625,\n            'touches_source_frame':edge,'raw_receivers_acyclic':True,'downhill_path':path,\n            'source_inventory':inventory,'source_hashes':hashes,'seconds':time.perf_counter()-started,\n            'limitations':['Raw strict descent does not resolve flats, internal pits or author-intended receiving links.',\n                'A raw terminal catchment is not an approved pilot or a geomorphological basin classification.',\n                'Area-equivalent size excludes halo, projected rectangular allocation and downstream receiving support.'],\n            'code_hashes':{str(Path(m.__file__).resolve()):PV.sha256(Path(m.__file__)) for m in (E,R,S)}}\n    for name,digest in hashes.items():assert PV.sha256(Path(name))==digest\n    with (out/'CONTEXT.json').open('x',encoding='utf-8') as f:\n        json.dump(result,f,indent=2);f.flush();os.fsync(f.fileno())\n    print(json.dumps({k:result[k] for k in ('raw_catchment_cells','raw_catchment_area_km2','terminal_yx','terminal_is_declared_outlet','seconds')}),flush=True)",
+    "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\_w_ctx1",
+    "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\raw_drainage_context_20261031",
+    "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\downstream_detail_baseline_20261031_lp\\glacial_20261031_spill_routes_lp\\lp_glacial.npy",
+    "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\uplift_field_20261029_bed_completion_c35_lp\\lp_uplift_field.npz",
+    "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\_w_ec4\\nc",
+    "lp",
+    "3403",
+    "5395"
+  ],
+  "project": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding",
+  "cwd": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\v3_new_world\\modeling\\scripts",
+  "work": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\_w_ctx1",
+  "out": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\raw_drainage_context_20261031",
+  "resume_work": false,
+  "limits": {
+    "memory_bytes": 34359738368,
+    "output_bytes": 268435456,
+    "min_free_bytes": 68719476736,
+    "wall_seconds": 110.0,
+    "cpu_count": 4,
+    "poll_seconds": 0.1
+  },
+  "written_utc": "2026-10-31T18:22:20.736019+00:00"
+}

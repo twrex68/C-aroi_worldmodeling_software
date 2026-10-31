@@ -1,0 +1,597 @@
+{
+  "status": "READ_ONLY_COMPARATOR_QUALIFIED_NOT_TERRAIN_READY",
+  "checks": [
+    {
+      "case": "frozen-parent deterministic regeneration",
+      "passed": true
+    },
+    {
+      "case": "existing F5 null arithmetic exact",
+      "passed": true
+    },
+    {
+      "case": "analytic physical plane and swapped anisotropic axes",
+      "passed": true
+    },
+    {
+      "case": "raw Area and Point TIFFs recover identical analytic physical plane; correct half-cell registration",
+      "passed": true
+    },
+    {
+      "case": "contradictory Area declaration",
+      "held": true,
+      "reason": "COMPARISON HOLD: raster registration conflicts with source declaration"
+    },
+    {
+      "case": "Area cannot masquerade as legacy Point",
+      "held": true,
+      "reason": "COMPARISON HOLD: raster registration conflicts with source declaration"
+    },
+    {
+      "case": "unsupported transform matrix",
+      "held": true,
+      "reason": "COMPARISON HOLD: matrix transform requires separate qualification"
+    },
+    {
+      "case": "missing GeoKey registration",
+      "held": true,
+      "reason": "COMPARISON HOLD: malformed GeoKey directory"
+    },
+    {
+      "case": "actual retained Point-source sampled arrays bit-exact against parent",
+      "passed": true
+    },
+    {
+      "case": "two actual Area exports match independently computed bbox/sample-centre bounds",
+      "passed": true
+    },
+    {
+      "case": "real CLI pending before after -> resumed saved comparison; no terrain COMPLETE",
+      "passed": true
+    },
+    {
+      "case": "idempotent readback of exact completed comparisons",
+      "passed": true
+    },
+    {
+      "case": "legacy scientific launch still refused before compute",
+      "passed": true
+    },
+    {
+      "case": "coarse model cannot masquerade as 250 m evidence",
+      "held": true,
+      "reason": "COMPARISON HOLD: native coarse terrain cannot be a 250 m fidelity comparator"
+    },
+    {
+      "case": "protected rift floor cannot masquerade as editable plain",
+      "held": true,
+      "reason": "COMPARISON HOLD: comparison core includes wrong class or protected/water cells"
+    },
+    {
+      "case": "subcell drainage and curvature marked unresolved",
+      "passed": true
+    },
+    {
+      "case": "wrong retained ZIP member digest",
+      "held": true,
+      "reason": "COMPARISON HOLD: changed DEM member"
+    },
+    {
+      "case": "out-of-footprint Earth sample",
+      "held": true,
+      "reason": "COMPARISON HOLD: incomplete antialias support"
+    },
+    {
+      "case": "relabelling discovery does not qualify a shaping bank",
+      "held": true,
+      "reason": "qualified shaping workflow remains held"
+    },
+    {
+      "case": "omitted terrain refused on saved readback",
+      "held": true,
+      "reason": "comparison omitted or substituted source"
+    }
+  ],
+  "seconds": 65.30277149999893,
+  "config_sha256": "cfe70865abec1332656bf8b500090d68cd2e95f733c2f2157825af77e470481b",
+  "physical_support_km": 50,
+  "fine_and_coarse_earth_measurements": {
+    "kansas_east": {
+      "slope_p90_250m": 1.9308177950030232,
+      "slope_p90_2500m": 0.4032976825286752,
+      "raw_network_40km2_250m": {
+        "resolved": true,
+        "edge_length_km": 0.0,
+        "density_km_per_km2": 0.0,
+        "junctions_with_two_core_channel_donors": 0,
+        "channel_core_cells": 0
+      },
+      "raw_network_40km2_2500m": {
+        "resolved": true,
+        "edge_length_km": 5.0,
+        "density_km_per_km2": 0.0125,
+        "junctions_with_two_core_channel_donors": 0,
+        "channel_core_cells": 5
+      }
+    },
+    "kansas_west": {
+      "slope_p90_250m": 1.2003684856503192,
+      "slope_p90_2500m": 0.25165017310872795,
+      "raw_network_40km2_250m": {
+        "resolved": true,
+        "edge_length_km": 0.0,
+        "density_km_per_km2": 0.0,
+        "junctions_with_two_core_channel_donors": 0,
+        "channel_core_cells": 0
+      },
+      "raw_network_40km2_2500m": {
+        "resolved": true,
+        "edge_length_km": 27.07106787109375,
+        "density_km_per_km2": 0.06767766967773438,
+        "junctions_with_two_core_channel_donors": 0,
+        "channel_core_cells": 13
+      }
+    },
+    "georgia_plain": {
+      "slope_p90_250m": 1.5011755867860959,
+      "slope_p90_2500m": 0.22523146824482707,
+      "raw_network_40km2_250m": {
+        "resolved": true,
+        "edge_length_km": 0.0,
+        "density_km_per_km2": 0.0,
+        "junctions_with_two_core_channel_donors": 0,
+        "channel_core_cells": 0
+      },
+      "raw_network_40km2_2500m": {
+        "resolved": true,
+        "edge_length_km": 31.6421357421875,
+        "density_km_per_km2": 0.07910533935546875,
+        "junctions_with_two_core_channel_donors": 2,
+        "channel_core_cells": 14
+      }
+    },
+    "pampa_ondulada": {
+      "slope_p90_250m": 0.5871846639498524,
+      "slope_p90_2500m": 0.15104338040727122,
+      "raw_network_40km2_250m": {
+        "resolved": true,
+        "edge_length_km": 12.717514709472656,
+        "density_km_per_km2": 0.03179378677368164,
+        "junctions_with_two_core_channel_donors": 1,
+        "channel_core_cells": 47
+      },
+      "raw_network_40km2_2500m": {
+        "resolved": true,
+        "edge_length_km": 21.6421357421875,
+        "density_km_per_km2": 0.05410533935546875,
+        "junctions_with_two_core_channel_donors": 1,
+        "channel_core_cells": 10
+      }
+    },
+    "brazil_interior": {
+      "slope_p90_250m": 2.793400058486474,
+      "slope_p90_2500m": 0.4928887390377727,
+      "raw_network_40km2_250m": {
+        "resolved": true,
+        "edge_length_km": 0.0,
+        "density_km_per_km2": 0.0,
+        "junctions_with_two_core_channel_donors": 0,
+        "channel_core_cells": 0
+      },
+      "raw_network_40km2_2500m": {
+        "resolved": true,
+        "edge_length_km": 49.31980541992188,
+        "density_km_per_km2": 0.12329951354980469,
+        "junctions_with_two_core_channel_donors": 5,
+        "channel_core_cells": 18
+      }
+    },
+    "paris_basin": {
+      "slope_p90_250m": 3.352043066650666,
+      "slope_p90_2500m": 0.5774616613217625,
+      "raw_network_40km2_250m": {
+        "resolved": true,
+        "edge_length_km": 0.0,
+        "density_km_per_km2": 0.0,
+        "junctions_with_two_core_channel_donors": 0,
+        "channel_core_cells": 0
+      },
+      "raw_network_40km2_2500m": {
+        "resolved": true,
+        "edge_length_km": 3.535533935546875,
+        "density_km_per_km2": 0.008838834838867188,
+        "junctions_with_two_core_channel_donors": 0,
+        "channel_core_cells": 5
+      }
+    },
+    "polish_lowland": {
+      "slope_p90_250m": 1.7541677502623403,
+      "slope_p90_2500m": 0.32081222501716306,
+      "raw_network_40km2_250m": {
+        "resolved": true,
+        "edge_length_km": 0.0,
+        "density_km_per_km2": 0.0,
+        "junctions_with_two_core_channel_donors": 0,
+        "channel_core_cells": 0
+      },
+      "raw_network_40km2_2500m": {
+        "resolved": true,
+        "edge_length_km": 23.106601806640626,
+        "density_km_per_km2": 0.05776650451660156,
+        "junctions_with_two_core_channel_donors": 1,
+        "channel_core_cells": 12
+      }
+    },
+    "ganges_plain": {
+      "slope_p90_250m": 0.37624490828640844,
+      "slope_p90_2500m": 0.14795326493603272,
+      "raw_network_40km2_250m": {
+        "resolved": true,
+        "edge_length_km": 0.0,
+        "density_km_per_km2": 0.0,
+        "junctions_with_two_core_channel_donors": 0,
+        "channel_core_cells": 0
+      },
+      "raw_network_40km2_2500m": {
+        "resolved": true,
+        "edge_length_km": 15.606601806640626,
+        "density_km_per_km2": 0.03901650451660157,
+        "junctions_with_two_core_channel_donors": 0,
+        "channel_core_cells": 7
+      }
+    },
+    "loess_tableland": {
+      "slope_p90_250m": 11.52368550061689,
+      "slope_p90_2500m": 1.512075245093319,
+      "raw_network_40km2_250m": {
+        "resolved": true,
+        "edge_length_km": 0.0,
+        "density_km_per_km2": 0.0,
+        "junctions_with_two_core_channel_donors": 0,
+        "channel_core_cells": 0
+      },
+      "raw_network_40km2_2500m": {
+        "resolved": true,
+        "edge_length_km": 15.606601806640626,
+        "density_km_per_km2": 0.03901650451660157,
+        "junctions_with_two_core_channel_donors": 1,
+        "channel_core_cells": 6
+      }
+    },
+    "highveld": {
+      "slope_p90_250m": 4.3048262298481434,
+      "slope_p90_2500m": 1.4616311508599713,
+      "raw_network_40km2_250m": {
+        "resolved": true,
+        "edge_length_km": 18.381728332519533,
+        "density_km_per_km2": 0.04595432083129883,
+        "junctions_with_two_core_channel_donors": 0,
+        "channel_core_cells": 65
+      },
+      "raw_network_40km2_2500m": {
+        "resolved": true,
+        "edge_length_km": 16.035533935546876,
+        "density_km_per_km2": 0.04008883483886719,
+        "junctions_with_two_core_channel_donors": 1,
+        "channel_core_cells": 7
+      }
+    },
+    "kansas_east_3dep": {
+      "slope_p90_250m": 1.96249395888601,
+      "slope_p90_2500m": 0.40883835931526563,
+      "raw_network_40km2_250m": {
+        "resolved": true,
+        "edge_length_km": 7.9319806518554685,
+        "density_km_per_km2": 0.019829951629638673,
+        "junctions_with_two_core_channel_donors": 0,
+        "channel_core_cells": 32
+      },
+      "raw_network_40km2_2500m": {
+        "resolved": true,
+        "edge_length_km": 5.0,
+        "density_km_per_km2": 0.0125,
+        "junctions_with_two_core_channel_donors": 0,
+        "channel_core_cells": 5
+      }
+    },
+    "kansas_west_3dep": {
+      "slope_p90_250m": 1.2083493508908638,
+      "slope_p90_2500m": 0.25254712492867004,
+      "raw_network_40km2_250m": {
+        "resolved": true,
+        "edge_length_km": 0.0,
+        "density_km_per_km2": 0.0,
+        "junctions_with_two_core_channel_donors": 0,
+        "channel_core_cells": 0
+      },
+      "raw_network_40km2_2500m": {
+        "resolved": true,
+        "edge_length_km": 27.07106787109375,
+        "density_km_per_km2": 0.06767766967773438,
+        "junctions_with_two_core_channel_donors": 0,
+        "channel_core_cells": 13
+      }
+    }
+  },
+  "model_before": {
+    "id": "LP_saved_baseline_UNAPPROVED",
+    "source": {
+      "id": "LP_saved_baseline_UNAPPROVED",
+      "format": "cearoi_native_npy",
+      "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\downstream_detail_baseline_20261031_lp\\heights_v17_20261031_native_continuation_lp\\lp_elev_v17.npy",
+      "slug": "lp",
+      "centre_yx": [
+        3403.0,
+        5395.0
+      ],
+      "geometry_sha256": "c1a587a302b455bed745782a77c9c60e351343d1ccc171893a08de6f600ecf7d",
+      "expected_partition_class": 12,
+      "expected_district": 6,
+      "class_inventory": {
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\downstream_detail_baseline_20261031_lp\\heights_v17_20261031_native_continuation_lp\\detail_samples.npz",
+        "sha256": "6fd5dcb74c49101da95d4db11ab7d1d7dc399bb5f5050bbf6e5b1aa148440bee",
+        "prefix": "plain_inset__",
+        "origin_yx": [
+          3310,
+          5310
+        ]
+      },
+      "sha256": "27baf2035a48cef3f2ece01a4529b487900a3d34c5a2d6d8832fa37fadad0c69"
+    },
+    "geometry": {
+      "kind": "Cearoi registered affine native array",
+      "source_shape": [
+        7572,
+        8192
+      ],
+      "native_spacing_km_at_centre": [
+        2.246173509136839,
+        1.7303080723831845
+      ],
+      "source_centre_yx": [
+        3403.0,
+        5395.0
+      ],
+      "geometry_sha256": "c1a587a302b455bed745782a77c9c60e351343d1ccc171893a08de6f600ecf7d",
+      "sampling": "linear diagnostic view at near-native spacing; no new detail",
+      "class_inventory": {
+        "sha256": "6fd5dcb74c49101da95d4db11ab7d1d7dc399bb5f5050bbf6e5b1aa148440bee",
+        "expected_partition_class": 12,
+        "expected_district": 6,
+        "core_cells": 64,
+        "eligible_core_cells": 64,
+        "eligible_view_fraction": 1.0,
+        "held_view_fraction": 0.0,
+        "partition_counts": {
+          "12": 400
+        }
+      },
+      "centre_latlon": [
+        39.98255612597483,
+        83.69137735761834
+      ],
+      "support_km": [
+        50.0,
+        50.0
+      ],
+      "spacing_km": [
+        2.5,
+        2.5
+      ],
+      "sampled_centre_bounds": [
+        83.5224371116134,
+        39.85310733392572,
+        83.86031760362327,
+        40.11200491802394
+      ],
+      "local_east_scale_relative_error_min_max": [
+        -0.0018971629620131436,
+        0.001892058493199622
+      ]
+    },
+    "metrics": {
+      "shape": [
+        20,
+        20
+      ],
+      "spacing_km": [
+        2.5,
+        2.5
+      ],
+      "core_cells": 64,
+      "collar_km": 15.0,
+      "slope_deg_p10_p50_p90": [
+        0.3997910311596917,
+        0.5165525817124333,
+        0.6377508141693643
+      ],
+      "laplacian_1km_m_per_km2_p10_p50_p90": null,
+      "local_relief_10km_m_p10_p50_p90": [
+        87.20426178987793,
+        101.79631207200336,
+        119.86330383832626
+      ],
+      "gaussian_quarter_wavelength_band_rms_m": {
+        "6-15km": 4.517586337615271
+      },
+      "raw_network_by_geometric_area_km2": {
+        "0.25": {
+          "resolved": false,
+          "reason": "threshold below single cell area"
+        },
+        "1.0": {
+          "resolved": false,
+          "reason": "threshold below single cell area"
+        },
+        "4.0": {
+          "resolved": false,
+          "reason": "threshold below single cell area"
+        },
+        "16.0": {
+          "resolved": true,
+          "edge_length_km": 108.71320361328125,
+          "density_km_per_km2": 0.2717830090332031,
+          "junctions_with_two_core_channel_donors": 1,
+          "channel_core_cells": 52
+        },
+        "40.0": {
+          "resolved": true,
+          "edge_length_km": 47.07106787109375,
+          "density_km_per_km2": 0.11767766967773438,
+          "junctions_with_two_core_channel_donors": 0,
+          "channel_core_cells": 25
+        }
+      },
+      "raw_nonboundary_terminal_core_cells": 0,
+      "network_context": "CENSORED at raster edges; no fill, no flat routing, no prescribed-outlet proof",
+      "morphology_accepted": false
+    }
+  },
+  "model_after": {
+    "id": "LP_saved_pilot_UNAPPROVED",
+    "source": {
+      "id": "LP_saved_pilot_UNAPPROVED",
+      "format": "cearoi_native_npy",
+      "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\downstream_detail_pilot_20261031_lp\\heights_v17_20261031_native_continuation_lp\\lp_elev_v17.npy",
+      "slug": "lp",
+      "centre_yx": [
+        3403.0,
+        5395.0
+      ],
+      "geometry_sha256": "c1a587a302b455bed745782a77c9c60e351343d1ccc171893a08de6f600ecf7d",
+      "expected_partition_class": 12,
+      "expected_district": 6,
+      "class_inventory": {
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\downstream_detail_pilot_20261031_lp\\heights_v17_20261031_native_continuation_lp\\detail_samples.npz",
+        "sha256": "0c639d01497fef0725c0d65871a2f6e757f7a89c804e6fd419c75a930ff8f83e",
+        "prefix": "plain_inset__",
+        "origin_yx": [
+          3310,
+          5310
+        ]
+      },
+      "sha256": "e296e9dd0d47642b345be769376932b40c9d4e67c52fb381fb022d8894edce66"
+    },
+    "geometry": {
+      "kind": "Cearoi registered affine native array",
+      "source_shape": [
+        7572,
+        8192
+      ],
+      "native_spacing_km_at_centre": [
+        2.246173509136839,
+        1.7303080723831845
+      ],
+      "source_centre_yx": [
+        3403.0,
+        5395.0
+      ],
+      "geometry_sha256": "c1a587a302b455bed745782a77c9c60e351343d1ccc171893a08de6f600ecf7d",
+      "sampling": "linear diagnostic view at near-native spacing; no new detail",
+      "class_inventory": {
+        "sha256": "0c639d01497fef0725c0d65871a2f6e757f7a89c804e6fd419c75a930ff8f83e",
+        "expected_partition_class": 12,
+        "expected_district": 6,
+        "core_cells": 64,
+        "eligible_core_cells": 64,
+        "eligible_view_fraction": 1.0,
+        "held_view_fraction": 0.0,
+        "partition_counts": {
+          "12": 400
+        }
+      },
+      "centre_latlon": [
+        39.98255612597483,
+        83.69137735761834
+      ],
+      "support_km": [
+        50.0,
+        50.0
+      ],
+      "spacing_km": [
+        2.5,
+        2.5
+      ],
+      "sampled_centre_bounds": [
+        83.5224371116134,
+        39.85310733392572,
+        83.86031760362327,
+        40.11200491802394
+      ],
+      "local_east_scale_relative_error_min_max": [
+        -0.0018971629620131436,
+        0.001892058493199622
+      ]
+    },
+    "metrics": {
+      "shape": [
+        20,
+        20
+      ],
+      "spacing_km": [
+        2.5,
+        2.5
+      ],
+      "core_cells": 64,
+      "collar_km": 15.0,
+      "slope_deg_p10_p50_p90": [
+        0.4030440205119904,
+        0.5313980094892529,
+        0.8068577368734787
+      ],
+      "laplacian_1km_m_per_km2_p10_p50_p90": null,
+      "local_relief_10km_m_p10_p50_p90": [
+        87.13518484702875,
+        118.88244780388598,
+        146.8914527700966
+      ],
+      "gaussian_quarter_wavelength_band_rms_m": {
+        "6-15km": 7.183362127745015
+      },
+      "raw_network_by_geometric_area_km2": {
+        "0.25": {
+          "resolved": false,
+          "reason": "threshold below single cell area"
+        },
+        "1.0": {
+          "resolved": false,
+          "reason": "threshold below single cell area"
+        },
+        "4.0": {
+          "resolved": false,
+          "reason": "threshold below single cell area"
+        },
+        "16.0": {
+          "resolved": true,
+          "edge_length_km": 100.35533935546874,
+          "density_km_per_km2": 0.25088834838867186,
+          "junctions_with_two_core_channel_donors": 2,
+          "channel_core_cells": 45
+        },
+        "40.0": {
+          "resolved": true,
+          "edge_length_km": 42.07106787109375,
+          "density_km_per_km2": 0.10517766967773438,
+          "junctions_with_two_core_channel_donors": 0,
+          "channel_core_cells": 21
+        }
+      },
+      "raw_nonboundary_terminal_core_cells": 0,
+      "network_context": "CENSORED at raster edges; no fill, no flat routing, no prescribed-outlet proof",
+      "morphology_accepted": false
+    }
+  },
+  "code_sha256": {
+    "c1_dem_anchors_v4.py": "1338c618b9fbbfab9a984918367b0a84b20687f11522dbf45ee4783bdc588da6",
+    "s13_complete_v9.py": "4f5066fefffadf120cdc31dd2263866c468af8e04b297c9f2b6473d63f780955",
+    "c1_s12_medium_chain_v47.py": "c1ab7c86507eb3f6b70cc835cab83c354354b133b36abf7e1f34ff8e1d0b940c",
+    "_scratch/earth_comparator_check_20261031_v2.py": "90e60f1799e3cc6d9a15bbf50b0c2646fb8fdacc74c21de53a008b18758e16f9"
+  },
+  "remaining": [
+    "qualified banks and scientific imagery",
+    "semantic footprint/taxonomy",
+    "producer -> comparator -> terrain COMPLETE integration",
+    "legacy/direct tracker admission",
+    "Earth-seeded 250 m terrain and full-domain hydrology"
+  ]
+}
