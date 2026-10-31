@@ -1,5 +1,8 @@
 # CËAROI OPERATING LAW — the master working prompt core
 
+**2026-10-31 author resolution decision — actual 250 m terrain/map data:** The author changes fine map resolution from 2 km to 250 m and approves increased compute and file size. Retain fine terrain through shaping, hydrology, downstream stages, assembly and GIS/viewer export; an enlarged coarse raster or display-only detail layer does not satisfy this decision. Earth-seeded morphology remains a separate requirement: use 6–12 varied qualified references per affected subclass, with no exact copies. Preserve accepted carving/outlet and historical arrays. Use measured complete-tile costs and explicit enlarged compute/storage envelopes before broad execution; keep existing memory, CPU, free-disk and path-event safeguards unless separately changed. The comparison-image cap increase to 18 is approved. Current implementation status and audit dispositions: `ChatGPT/world_model/LP_EARTH_AUDIT_RESPONSE_2026-10-31.md`.
+
+
 **Status:** proposed draft OL-1 (Claude, advisory, 2026-10-18), structured per the author's four decisions of this date. Installation is the author's/maintainer's act. Once installed: AGENTS.md (top), both workspace prompts, and every track prompt point here; track prompts keep only track specifics.
 
 **This law binds every AI agent working on this project — any vendor, any model, any session.** Precedence: (1) the author's live instructions, (2) this law, (3) track prompts and reference docs, (4) any agent's own plans, doctrines, or preferences. A violation is a defect: record it, undo it, and do not build on it. When any rule conflicts with finishing faster, the rule wins.
