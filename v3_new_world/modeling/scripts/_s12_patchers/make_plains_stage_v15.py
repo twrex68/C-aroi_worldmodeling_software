@@ -6,7 +6,7 @@ import ast,hashlib,os
 from pathlib import Path
 def main():
  here=Path(__file__).resolve().parents[1];p=here/'l3_plains_stage_v14.py'
- assert hashlib.sha256(p.read_bytes()).hexdigest()=='57976ee612885df9bcd eff60f7a84494b1103f442e9b9b3600e3e5bc57bf0f2e'.replace(' ','')
+ assert hashlib.sha256(p.read_bytes()).hexdigest()=='57976ee612885df9bcdeff60f7a84494b1103f442e9b9b3600e3e5bc57bf0f2e'
  parent=p.read_text(encoding='utf8');body=parent;edits=[]
  def change(old,new):
   nonlocal body
