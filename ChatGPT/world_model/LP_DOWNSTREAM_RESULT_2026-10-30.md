@@ -1,5 +1,18 @@
 # LP downstream continuation — running record, 30 October 2026
 
+## 31 October — Earth seeded repair plan prepared
+
+The author directed “continue with repair plan.” The concrete proposal is `LP_EARTH_SEEDED_REPAIR_PLAN_2026-10-31.md`: qualify distinct 6–12-example banks for at most four actual affected subclasses, repair the installed Stage F/reference/completion line, and produce one complete-domain 250 m review tile with retained network data. One diagnosed retry only; no new Stage D, smooth-baseline continuation, whole-sheet downstream replay or final release. Accepted carving/outlet and existing coarse arrays remain preserved. The fine pilot must prove its own receiving-water connectivity and source interfaces; unchanged coarse arrays alone are insufficient.
+
+Read-only Earth resolution diagnosis completed in 5.370 s, peak job memory 314,056,704 B, output 523,790 B, zero active processes. All ten DEM hashes rechecked. Eastern Kansas 6–15 km band RMS changes 7.25→6.41 m from 250 m to 2 km, while its 90th-percentile slope falls 1.80→0.50 degrees; Brazil 9.48→8.21 m and 2.84→0.64 degrees. The inspected image demonstrates missing tributary/interfluve structure despite similar broad-band relief. LP's 5.38 m value lies inside the heterogeneous Earth discovery range and cannot be judged by the old Appalachian amplitude target. The diagnostic is not subclass acceptance or an exactly registered final comparison. Its source/metric limitations and approximate crop framing are in the plan. Image counted as the sixth comparison image.
+
+The proposal requests only one numerical cap change: comparison images 7→18 (six existing plus up to twelve new, including bank comparisons and separate author views). Proposed additional maxima are 3,600 owned seconds, 200 path events and 8 GiB within existing total limits. Conservative current charge is 10,800 s / 2,800 s follow-on / 975 paths / below 16 GiB / six images. At the plan maximum this is 14,400/18,000 s, 6,400/7,200 s, 1,175/1,200 paths and below 24/40 GiB. Memory/four CPUs/64 GiB free floor unchanged. It requires author approval under Operating Law §3-G4 (>15 new files), §8 (cap change), and exhaustion confirmation for the bounded pilot. No proposed implementation or terrain run has launched; no automatic approval rejection.
+
+Wall-clock spent: 31 October repair-plan continuation; exact start unmeasured.
+Compute and disk consumed: 5.370 s owned diagnosis, 523,790 B output; current conservative totals above retain all previous attempts.
+Files added: one scratch analysis, owner start/result/log, diagnostic JSON/image and the plan, plus transient lock; existing handoff/bibliography updated.
+Product value: measured Earth structure/resolution evidence now informs a concrete fine-terrain repair instead of another scalar-depth pilot.
+
 ## 31 October — author rejected baseline continuation; reference update and audit prompt
 
 The author's subsequent direction supersedes the 00:51 request below: **do not advance the smooth baseline or the rejected pilot**. All terrain families require high-fidelity Earth seeds/influence and final comparison, with **6–12 varied examples per specific subclass**, independent subclass banks, no exact copies and measured regional diversity. All existing terrain and accepted lone-225 carving/outlet remain preserved. No terrain run or downstream release occurred in this investigation.

@@ -293,3 +293,34 @@ The following additional links appeared in the research search responses. They a
 - D101: [NSDI | About — Federal Geographic Data Committee](https://www.fgdc.gov/nsdi/nsdi_about) — search lead only.
 - D102: [DoS Geospatial Data Strategy - Signed](https://2021-2025.state.gov/wp-content/uploads/2021/09/DoS-Geospatial-Data-Strategy_Digital-Version_Accessible-9162021-with-Signature-page_Accessible-9222021.pdf) — search lead only.
 - D103: [Temas de datos fundamentales](https://architecture.arcgis.com/es/pdf/technical-papers/evolving-sdi.pdf) — search lead only.
+
+## Repair plan continuation sources and audit extension
+
+Also audit `ChatGPT/world_model/LP_EARTH_SEEDED_REPAIR_PLAN_2026-10-31.md` and its resolution diagnosis. These are a proposed mechanism and measured read-only evidence, not a repaired terrain result. Test the fine/coarse interface, survival of fine detail into eventual downstream products, exact domain/support selection and actual pre/post evidence production.
+
+- [Zhou and colleagues Terrain Synthesis from Digital Elevation Models](https://www.howardzzh.com/research/terrain/doc/terrain_TVCG2007_lowres.pdf): relevant introduction/method outline read. Feature-aware DEM synthesis is a design lead; the paper explicitly does not establish geological accuracy, and direct patch copying conflicts with the author's rule.
+- [Génevaux and colleagues hydrology-based terrain PDF](https://cs.purdue.edu/homes/bbenes/papers/Genevaux13ToG.pdf): located, then full-text fetch timed out. Search abstract is not proof that an equation is suitable.
+- [USGS Iwahashi–Pike topographic classification summary](https://www.usgs.gov/publications/automated-classifications-topography-dems-unsupervised-nested-means-algorithm-and-a): official summary read. Slope, convexity and texture can inform classification; unsupervised categories require empirical interpretation.
+- The Copernicus layout documentation and both Kansas Geological Survey sources already listed above were reopened and their relevant sections read for the resolution/process plan.
+
+Additional search leads returned during this continuation (not opened unless explicitly identified above):
+- [Terrain generation using procedural models based on hydrology](https://www.cs.purdue.edu/cgvlab/www/resources/papers/Genevaux-ACM_Trans_Graph-2013-Terrain_Generation_Using_Procedural_Models_Based_on_Hydrology.pdf) — search lead only.
+- [Terrain Generation Using Procedural Models Based on Hydrology (Publication) | CGVLab](https://www.cs.purdue.edu/cgvlab/www/publications/Genevaux13ToG/) — search lead only.
+- [Terrain Generation Using Procedural Models Based on Hydrology | Adrien Peytavie](https://perso.liris.cnrs.fr/apeytavi/website/publication/hal-01339224/) — search lead only.
+- [Terrain Synthesis from Digital Elevation Models | OpenAlex](https://openalex.org/works/W2110610472) — search lead only.
+- [(PDF) Terrain generation using procedural models based on hydrology](https://www.researchgate.net/publication/248703095_Terrain_Generation_Using_Procedural_Models_Based_on_Hydrology) — search lead only.
+- [Terrain synthesis from digital elevation models - Illinois Experts](https://experts.illinois.edu/en/publications/terrain-synthesis-from-digital-elevation-models/) — search lead only.
+- [dblp: Jean-David Génevaux](https://dblp.org/pid/12/8414.html) — search lead only.
+- [Eric Galin](https://perso.liris.cnrs.fr/eric.galin/articles.html) — search lead only.
+- [Bibliographies: 'Procedural Terrain Generation' – Grafiati](https://www.grafiati.com/en/literature-selections/procedural-terrain-generation/) — search lead only.
+- [GitHub - bmelaiths/terrainHydrology: Terrain Generation inspired by the 2013 paper Terrain Generation Using Procedural Models Based on Hydrology · GitHub](https://github.com/bmelaiths/terrainHydrology) — search lead only.
+- [SIGGRAPH 2013 - Terrain Generation using Procedural Models based on Hydrology - YouTube](https://www.youtube.com/watch?v=JCsj0v-wmIM) — search lead only.
+- [Scale issues in digital terrain analysis and terrain modeling](https://www.dlyj.ac.cn/EN/abstract/article/1000-0585/8504) — search lead only.
+- [A Practical Terrain Generation Method Using Sketch Map and Simple Parameters](https://www.jstage.jst.go.jp/article/transinf/E96.D/8/E96.D_1836/_article) — search lead only.
+- [Integrating hydrology-based map generation in a voxel engine](https://www.reddit.com/r/proceduralgeneration/comments/hw29md) — search lead only.
+- [SIGGRAPH 2013 procedural terrain generation based on hydrology](https://www.reddit.com/r/proceduralgeneration/comments/1ck9zwp) — search lead only.
+- [Génération procédurale](https://fr.wikipedia.org/wiki/G%C3%A9n%C3%A9ration_proc%C3%A9durale) — search lead only.
+- [An Automatic Digital Terrain Generation Technique for Terrestrial Sensing and Virtual Reality Applications](https://arxiv.org/abs/1910.04944) — search lead only.
+- [A step towards procedural terrain generation with GANs](https://arxiv.org/abs/1707.03383) — search lead only.
+- [Getting Started in Procedural-Generation](https://www.reddit.com/r/proceduralgeneration/comments/drc96v) — search lead only.
+- [Procedural noise function for terrains with coherent hydrology](https://www.reddit.com/r/proceduralgeneration/comments/ymwadh/procedural_noise_function_for_terrains_with/) — search lead only.
