@@ -11,6 +11,77 @@ import l3_mountain_lem_v62 as D
 import cearoi_s12_sheet_geom_v1 as SG
 root=Path(__file__).resolve().parents[4];rf=root/'v3_new_world/modeling/intermediates/rf1';ev=root/'ChatGPT/world_model/evidence/LP_R04_20261025';t=time.perf_counter()
 carve='--carve-review' in sys.argv
+if '--carve-hydro-reference' in sys.argv:
+    # REUSE CHECK: extend saved H7 fill/contact screens, E4 receivers and DA ETOPO metrics.
+    # No growth or terrain writes. D8 is an unconditioned descent screen, not D-infinity certification.
+    import hashlib
+    import cearoi_erosion_v4 as E4
+    import c1_dem_anchors_v1 as DA
+    receipt=ev/'lone225_hydro_etopo_20261030.json';assert not receipt.exists()
+    p=rf/'mountain_lem_20261030_lone225_carve_v63_lp';old=rf/'mountain_lem_20261029_bed_review_v62_lp'
+    with np.load(rf/'uplift_field_20261029_bed_completion_c35_lp/lp_uplift_field.npz') as f:
+        cls=f['source_cls'];lake=f['source_lake_id'];valley=f['source_valley_active'];bank=f['source_fixed_bank'];source=f['z_start'];outlet=f['outlets'];selected=f['source_selected_water']
+    lab,_=nd.label(cls==5,D.S8_);geo=SG.sheet_geom('lp',*cls.shape);subject=lab==225
+    arrays={'source':source,'prepared':np.load(p/'lp_lem_start.npy',mmap_mode='r'),'raw':np.load(p/'lp_lem_raw.npy',mmap_mode='r'),
+        'v63':np.load(p/'lp_lem.npy',mmap_mode='r'),'v62':np.load(old/'lp_lem.npy',mmap_mode='r')}
+    controls={'selected_water':selected,'water_class_or_lake':np.isin(cls,(0,1,2))|(lake>0),'fixed_bank':bank,'valley':valley,'outlets':outlet}
+    local=[]
+    for pad in (16,48):
+        box=[3714-pad,3691-pad,3786+pad,3785+pad];y0,x0,y1,x1=box;ss=np.s_[y0:y1,x0:x1];m=subject[ss]
+        for name,a in arrays.items():
+            q=np.asarray(a[ss],float);fill=D._fill_from_edge(q,np.ones(q.shape,bool));dep=fill-q
+            iy,ix=np.unravel_index(np.argmax(np.where(m,dep,-1)),q.shape);regions,_=nd.label(dep>.001,D.S8_);basin=regions==regions[iy,ix] if dep[iy,ix]>.001 else np.zeros(q.shape,bool)
+            rim=nd.binary_dilation(basin,D.S8_)&~basin;low_rim=np.unravel_index(np.argmin(np.where(rim,q,np.inf)),q.shape) if rim.any() else (iy,ix)
+            area=geo.geom_grid(np.arange(y0,y1),np.arange(x0,x1))['area_km2']
+            local.append(dict(stage=name,pad_cells=pad,bbox=box,deepest_yx=[y0+int(iy),x0+int(ix)],height_m=float(q[iy,ix]),depth_m=float(dep[iy,ix]),
+                spill_m=float(fill[iy,ix]),basin_cells=int(basin.sum()),basin_area_km2=float(area[basin].sum()),basin_edge=bool(basin[[0,-1]].any() or basin[:,[0,-1]].any()),
+                rim_min_yx=[y0+int(low_rim[0]),x0+int(low_rim[1])],rim_min_m=float(q[low_rim]),source_class=int(cls[y0+iy,x0+ix]),
+                basin_contacts={k:int((basin&v[ss]).sum()) for k,v in controls.items()},deepest_values={k:float(v[y0+iy,x0+ix]) for k,v in arrays.items()},
+                source_boundary_distance_cells=float(nd.distance_transform_edt(m)[iy,ix])))
+    # All changed cells fit inside this complete connected growth-tile rectangle.
+    y0,y1,x0,x1=2609,5178,2871,4845;ss=np.s_[y0:y1,x0:x1];shape=(y1-y0,x1-x0);N=int(np.prod(shape))
+    water=controls['water_class_or_lake'][ss];edge=np.zeros(shape,bool);edge[[0,-1]]=True;edge[:,[0,-1]]=True;seeds=water|edge
+    geo_frame=geo.geom_grid(np.arange(y0,y1),np.arange(x0,x1));gm=[np.ascontiguousarray(geo_frame[k],np.float32).ravel() for k in ('gyy','gxy','gyx','gxx')]
+    terms={};descent=[];mask_control=(valley[ss]|outlet[ss])&~water;changed=np.abs(arrays['v63'][ss]-arrays['v62'][ss])>100
+    for name in ('v62','v63'):
+        q=np.asarray(arrays[name][ss],np.float64);recv,_=E4.steepest_receivers(q.ravel(),seeds,*gm,*shape,False)
+        end=np.where(recv<0,np.arange(N,dtype=np.int32),recv)
+        for iteration in range(24):
+            nxt=end[end]
+            if np.array_equal(nxt,end):break
+            end=nxt
+        else:raise AssertionError('Descent pointer closure did not converge')
+        terms[name]=end
+        summaries={}
+        for label,mask in [('valley_or_outlet',mask_control),('changed_over100m',changed),('lone225',subject[ss])]:
+            ends=end[mask.ravel()];w=water.ravel()[ends];e=edge.ravel()[ends]&~w
+            summaries[label]=dict(cells=int(mask.sum()),water=int(w.sum()),edge_unknown=int(e.sum()),internal_flat_or_pit=int((~w&~e).sum()))
+        descent.append(dict(stage=name,summary=summaries))
+    a,b=terms['v62'],terms['v63'];changed_end=a!=b;wa,wb=water.ravel()[a],water.ravel()[b];ea,eb=edge.ravel()[a],edge.ravel()[b]
+    routing=dict(bbox=[y0,x0,y1,x1],stages=descent,controls_changed_terminal_cell=int((changed_end&mask_control.ravel()).sum()),
+        controls_water_to_internal=int((mask_control.ravel()&wa&~wb&~eb).sum()),controls_internal_to_water=int((mask_control.ravel()&~wa&~ea&wb).sum()),
+        controls_changed_lake_id=int((mask_control.ravel()&wa&wb&(lake[ss].ravel()[a]!=lake[ss].ravel()[b])).sum()),
+        limitation='Unconditioned metric-aware D8 descent screen; flats stop, boundary terminals unresolved; not a proof of all D-infinity catchments or final river routing.')
+    # Equal 2 km sampling/extent, using the existing anti-aliased ETOPO resampler and metrics.
+    box=[3698,3671,3802,3805];y0,x0,y1,x1=box;ss=np.s_[y0:y1,x0:x1];dy,dx=geo.step_at((y0+y1)/2,(x0+x1)/2);step=2.
+    common_shape=tuple(int(round(v)) for v in ((y1-y0)*dy/step,(x1-x0)*dx/step));earthroot=rf/'etopo2022_windows_20260924_v1';manifest=json.loads((earthroot/'manifest.json').read_text())
+    samples={k:nd.zoom(np.asarray(arrays[k][ss],float),(common_shape[0]/(y1-y0),common_shape[1]/(x1-x0)),order=1) for k in ('v62','v63')};bindings={}
+    for name in ('himalaya_front','alps'):
+        path=earthroot/(name+'.npz');digest=hashlib.sha256(path.read_bytes()).hexdigest();assert digest==manifest['windows'][name]['sha256']
+        with np.load(path) as f:q=DA.resample(f['z'],float(np.mean(f['lat'])),step);center=[float(np.mean(f['lat'])),float(np.mean(f['lon']))]
+        ny,nx=common_shape;cy,cx=np.array(q.shape)//2;assert q.shape[0]>=ny and q.shape[1]>=nx
+        samples[name]=q[cy-ny//2:cy+(ny+1)//2,cx-nx//2:cx+(nx+1)//2];bindings[name]=dict(path=str(path.relative_to(root)),sha256=digest,center_lat_lon=center)
+    metrics={}
+    for name,q in samples.items():
+        interior=np.zeros(q.shape,bool);interior[5:-5,5:-5]=True;seeds=np.zeros(q.shape,bool);seeds[[0,-1]]=True;seeds[:,[0,-1]]=True
+        result=DA.metrics(q,step,interior,np.ones(q.shape,bool),seeds);dep=D._fill_from_edge(q,np.ones(q.shape,bool))-q
+        result.update(max_closed_depth_m=float(dep[interior].max()),closed_over5m_cells=int((interior&(dep>5)).sum()),height_p10_p50_p90_m=np.percentile(q[interior],[10,50,90]).tolist())
+        metrics[name]=result
+    result=dict(seconds=time.perf_counter()-t,local_depressions=local,routing=routing,reference_metrics=metrics,reference_inputs=bindings,reference_bbox=box,
+        reference_step_km=step,reference_shape=common_shape,reference_extent_km=[common_shape[1]*step,common_shape[0]*step],source_manifest=str((earthroot/'manifest.json').relative_to(root)),
+        comparison_limit='Equal physical extent and 2 km grid; central pre-existing reference windows, no height scaling. Approximate axis-aligned local sheet geometry. Reference landscapes are context, not whole-lone geological analogues or acceptance thresholds.',terrain_accepted=False)
+    with receipt.open('x',encoding='utf-8') as f:json.dump(result,f,indent=2);f.flush();os.fsync(f.fileno())
+    raise SystemExit(0)
 if '--carve-delta-review' in sys.argv:
     # Extend the saved-array contact screen to quantify the observed collateral changes.
     p=rf/'mountain_lem_20261030_lone225_carve_v63_lp';old=rf/'mountain_lem_20261029_bed_review_v62_lp'

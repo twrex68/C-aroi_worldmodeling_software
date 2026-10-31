@@ -119,3 +119,15 @@ Wall-clock spent: approximately 15:38–16:55 MDT for the approved cycle and del
 Compute and disk consumed: 63 m 40 s including failed qualifications and incidental reserve; under 1.1 GB active new disk.
 Files added: qualified producer/checkpoint/evidence artifacts and two comparison plates; conservative 490/500 path events.
 Product value: complete-context carving preview and quantified side effects are available for author visual judgment.
+
+### Author follow-up — 30 October, ETOPO-guided carving and hydrology assessment
+
+The author, verbatim:
+
+> The carving looks better. Are the deeper depression and neighboring changes actually artificial or a problem for the prescribed hydrology? also use comparisons to etopo data to carve features
+
+This responds to the v63 carving/context plates bound above (`790ad62e…a094`, `0fd64225…f3a0`). Record favorable carving feedback and the explicit instruction to **use ETOPO comparisons to guide feature carving**. Do not interpret it as accepting unidentified hydrology conflicts or authoring a new endorheic lake. Further terrain compute still follows the existing bounded preflight rules; no automatic second variant follows from this read-only assessment.
+
+Maintainer follow-up, separately from author rulings: at `[3754,3724]` the raw carved surface drains locally; fitting/constraints introduce a 334.365 m closed low occupying four cells (16.479 km²), with no source water/bank/valley/outlet contact. This is a specific model-induced drainage closure to resolve before final terrain, not a depth-only geological classification. No prescribed-hydrology harm is demonstrated by current contacts, but complete routing remains unproven. Matched 2 km / 246×234 km comparisons against the existing verified Himalayan and Alpine ETOPO crops show v63 medium-scale relief/spacing near the references, with more regular broad forms still apparent. Keep those scale/morphology comparisons in future carving choices.
+
+New plate delivered for this assessment: `LP_R151_lone225_etopo_20261030/01_etopo_and_depression.png`, SHA-256 `44437a2ea632080ac919221e20edae662fab3de484e43173b5f9e8f37b5d1beb`; not yet author-reviewed. Full receipts and limitations are in the carving result's author-follow-up section. Read-only work only; no new terrain or final acceptance.
