@@ -4,20 +4,46 @@ CODE_INTEGRATION_RECORD_2026-10-19 and bed_full_contacts. Reuse installed
 component/geometry/ice-source definitions; pilot seam8/glacial15 are uninstalled
 reference candidates and cannot be imported as a second pipeline.
 """
-import hashlib,json,os,time
+import hashlib,json,os,time,sys
 from pathlib import Path
 import numpy as np
 from scipy import ndimage as nd
 import l3_glacial_v10 as G
 import cearoi_s12_sheet_geom_v1 as SG
 root=Path(__file__).resolve().parents[4];rf=root/'v3_new_world/modeling/intermediates/rf1';ev=root/'ChatGPT/world_model/evidence/LP_R04_20261025';start=time.perf_counter()
-receipt=ev/'stage_d_downstream_survey_20261030.json';assert not receipt.exists()
+receipt=ev/('downstream_native_interfaces_20261030.json' if '--native-interfaces' in sys.argv else 'stage_d_downstream_survey_20261030.json');assert not receipt.exists()
 read=lambda p:json.loads(p.read_text(encoding='utf-8'))
 def sha(p):
     h=hashlib.sha256()
     with p.open('rb') as f:
         for b in iter(lambda:f.read(8*1024*1024),b''):h.update(b)
     return h.hexdigest()
+if '--native-interfaces' in sys.argv:
+    field=rf/'uplift_field_20261029_bed_completion_c35_lp/lp_uplift_field.npz'
+    terrain=rf/'drainage_integrity_20261030_lone225_local_v7_lp/lp_elev_integrity.npy'
+    partition=rf/'partition_20260924_v17d_lp/lp_partition.npz'
+    with np.load(field) as f:
+        cls=f['source_cls'];lake=f['source_lake_id'];wet=f['source_selected_water'];minimum=f['source_minimum_land_height_m']
+        prot=f['protect'];outlets=f['outlets'];island=f['source_water_island'];body=f['source_water_body_code'];zs=f['z_start']
+    with np.load(partition) as p:oldcls=p['cls'];oldlake=p['lake_id']
+    legacy_predicate=np.isin(cls,(0,1,2))|(lake>0);missing=wet&~legacy_predicate;physical=legacy_predicate|wet
+    z=np.load(terrain,mmap_mode='r')
+    hist=lambda a:{str(k):int(n) for k,n in zip(*np.unique(a,return_counts=True))}
+    checks=dict(selected_water_exact=bool(np.array_equal(z[wet],zs[wet])),minimum_violations=int((z<minimum).sum()),
+        physical_water_minimum_overlap=int((physical&np.isfinite(minimum)).sum()),physical_water_island_overlap=int((physical&island).sum()),
+        unmatched_selected_held=bool(prot[missing].all()),unmatched_selected_outlets=int(outlets[missing].sum()))
+    assert checks['selected_water_exact'] and checks['minimum_violations']==0 and checks['physical_water_minimum_overlap']==0 and checks['physical_water_island_overlap']==0
+    costs=[]
+    for name in ('seam_grade_20260929_r1_lp','glacial_20260929_r1_lp','heights_v17_20260929_r1_lp','drainage_integrity_20260929_r1_lp','routing_qa_20261001_c2_lp','interiors_a_20261003_m2_ela_tarem','interiors_b_20261003_m2_ela_tarem','interiors_b2_20261003_m2_ela_tarem'):
+        d=rf/name;pv=read(d/'PROVENANCE.json');files=[p for p in d.iterdir() if p.is_file()]
+        costs.append(dict(generation=name,seconds=pv['run']['seconds'],files=len(files),bytes=sum(p.stat().st_size for p in files)))
+    result=dict(status='INTERFACE_AUDIT_ONLY_NOT_ROUTING',source_sha256=sha(field),terrain_sha256=sha(terrain),partition_sha256=sha(partition),
+        class_changes=int((cls!=oldcls).sum()),lake_id_changes=int((lake!=oldlake).sum()),lake_membership_changes=int(((lake>0)!=(oldlake>0)).sum()),
+        selected_water_cells=int(wet.sum()),selected_water_missing_from_old_predicate=int(missing.sum()),unmatched_classes=hist(cls[missing]),unmatched_body_codes=hist(body[missing]),
+        checks=checks,measured_prior_costs=costs,seconds=time.perf_counter()-start,
+        limitations='Read-only source interface and prior-cost audit. Explicit selected water includes flowing water; lake IDs alone are not a wet mask. No downstream generation, route proof, or new terrain approval.')
+    with receipt.open('x',encoding='utf-8') as f:json.dump(result,f,indent=2);f.flush();os.fsync(f.fileno())
+    print(json.dumps(result));raise SystemExit(0)
 out=rf/'mountain_lem_20261029_bed_review_v62_lp';report=read(out/'report.json');audit=read(ev/'bed_full_contacts_20261030.json');row=next(r for r in audit['rows'] if r['lone']==225)
 field=rf/'uplift_field_20261029_bed_completion_c35_lp/lp_uplift_field.npz'
 with np.load(field) as f:cls=f['source_cls'];fam=f['family'];prot=f['protect'];minimum=f['source_minimum_land_height_m'];lake=f['source_lake_id']

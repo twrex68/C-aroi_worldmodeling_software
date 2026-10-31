@@ -1,5 +1,7 @@
 # Lone 225 carving preview — 30 October 2026
 
+**Superseding author decision:** the repaired carving/outlet plate is accepted for continuation: “Looks good, proceed with the remaining downstream stages and hydrology checks, keeping the improved carving and using ETOPO comparisons.” Bound plate `b71092c4575fceb85c050e311cecd208068788e289a20fb6cb20b21a2dc6091e`; selected terrain `cfae6f438fc2205a4bf3cea35632a38fd579846a574f50bfea88464f544b46b1`. The earlier review-pending labels below are historical. Continue from the local repair with preserved Stage D metadata/checkpoints, not a new erosion run. `LP_DOWNSTREAM_PREFLIGHT_2026-10-30.md` and the latest handoff record source-interface findings and the newly priced cycle awaiting §3-G4 resource go; no downstream producer is active.
+
 Author go: **“approved”** to the 30 October preflight in `LP_POST_REVIEW_REPAIR_SCOPE_2026-10-28.md`, recorded in R151, subsequently expanded to dependency tile 107 under unchanged limits. Status: **DELIVERED — REVIEW PENDING**. Producer ran **16:00:04–16:47:18 MDT**; all independent checks and two comparison plates completed. Limits: 5,400 s aggregate compute, 500 path events, two plates, four workers, 32 GiB owned memory, 8 GiB new active output, 64 GiB free floor. The completed prior review cycle remains separately charged and preserved.
 
 ## Delivery and assessment — 30 October, approximately 16:55 MDT
