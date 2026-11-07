@@ -47,7 +47,8 @@ def build(root):
              "l3_mountain_interiors_v14.py", "l3_plains_stage_v95.py",
              "l3_plains_stage_v125.py", "l3_plains_stage_v126.py", "l3_source_support_v26.py",
              "l3_drainage_integrity_v14.py", "cearoi_erosion_v7.py", "cearoi_route_v4.py",
-             "cearoi_f5_metrics_v4.py", "c1_dem_anchors_v8.py", "cearoi_districts_loader_v2.py"]
+             "cearoi_f5_metrics_v4.py", "c1_dem_anchors_v8.py", "cearoi_districts_loader_v2.py",
+             "l3_spike_grade_v1.py", "l3_sea_cliff_collapse_v1.py", "c1_terrain_routing_qa_v4.py"]
     code = set()
     for name in roots:
         path = scripts / name
@@ -87,10 +88,13 @@ def build(root):
         ("uplift", "l3_uplift_field_v34.py", "legacy_producer_fine_integration_pending"),
         ("mountain_carve", "l3_mountain_lem_v63.py", "accepted_carving_line_fine_integration_pending"),
         ("seams", "l3_seam_grade_v15.py", "existing_repair_candidate_fine_connected_join_pending"),
-        ("interiors", "l3_mountain_interiors_v14.py", "existing_carved_domain_ownership_fine_integration_pending"),
         ("glacial", "l3_glacial_v12.py", "existing_native_floor_candidate_fine_subclass_calibration_pending"),
         ("plains_fit", "l3_plains_stage_v126.py", "optional_api_qualified_not_runner_adopted"),
+        ("interiors", "l3_mountain_interiors_v14.py", "reuse_A_B_B2_with_integrity_between_passes_fine_ownership_pending"),
+        ("spikes", "l3_spike_grade_v1.py", "legacy_feature_rules_fine_footprint_qualification_pending"),
+        ("sea_cliff", "l3_sea_cliff_collapse_v1.py", "authored_1100m_limit_fine_talus_and_drainage_pending"),
         ("drainage", "l3_drainage_integrity_v14.py", "numerical_checks_exist_full_fine_lifecycle_pending"),
+        ("routing_qa", "c1_terrain_routing_qa_v4.py", "reuse_existing_QA_with_fine_interface_checks_pending"),
         ("comparison", "c1_dem_anchors_v8.py", "fine_metrics_and_coverage_integration_pending"),
         ("gis_export", "run_pilot_v3.py", "reuse_exact_export_adapter_fine_production_qualification_pending")]:
         candidate = gis / name if ident == "gis_export" else scripts / name

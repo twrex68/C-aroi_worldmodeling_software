@@ -2,7 +2,6 @@
 from copy import deepcopy
 import json
 from pathlib import Path
-import tempfile
 import unittest
 
 from world_model.contracts import ContractError

@@ -1661,19 +1661,10 @@
       "state": "existing_repair_candidate_fine_connected_join_pending"
     },
     {
-      "id": "interiors",
-      "candidate_path": "v3_new_world/modeling/scripts/l3_mountain_interiors_v14.py",
-      "depends_on": [
-        "seams"
-      ],
-      "retained_spacing_m": 25,
-      "state": "existing_carved_domain_ownership_fine_integration_pending"
-    },
-    {
       "id": "glacial",
       "candidate_path": "v3_new_world/modeling/scripts/l3_glacial_v12.py",
       "depends_on": [
-        "interiors"
+        "seams"
       ],
       "retained_spacing_m": 25,
       "state": "existing_native_floor_candidate_fine_subclass_calibration_pending"
@@ -1688,19 +1679,55 @@
       "state": "optional_api_qualified_not_runner_adopted"
     },
     {
+      "id": "interiors",
+      "candidate_path": "v3_new_world/modeling/scripts/l3_mountain_interiors_v14.py",
+      "depends_on": [
+        "plains_fit"
+      ],
+      "retained_spacing_m": 25,
+      "state": "reuse_A_B_B2_with_integrity_between_passes_fine_ownership_pending"
+    },
+    {
+      "id": "spikes",
+      "candidate_path": "v3_new_world/modeling/scripts/l3_spike_grade_v1.py",
+      "depends_on": [
+        "interiors"
+      ],
+      "retained_spacing_m": 25,
+      "state": "legacy_feature_rules_fine_footprint_qualification_pending"
+    },
+    {
+      "id": "sea_cliff",
+      "candidate_path": "v3_new_world/modeling/scripts/l3_sea_cliff_collapse_v1.py",
+      "depends_on": [
+        "spikes"
+      ],
+      "retained_spacing_m": 25,
+      "state": "authored_1100m_limit_fine_talus_and_drainage_pending"
+    },
+    {
       "id": "drainage",
       "candidate_path": "v3_new_world/modeling/scripts/l3_drainage_integrity_v14.py",
       "depends_on": [
-        "plains_fit"
+        "sea_cliff"
       ],
       "retained_spacing_m": 25,
       "state": "numerical_checks_exist_full_fine_lifecycle_pending"
     },
     {
+      "id": "routing_qa",
+      "candidate_path": "v3_new_world/modeling/scripts/c1_terrain_routing_qa_v4.py",
+      "depends_on": [
+        "drainage"
+      ],
+      "retained_spacing_m": 25,
+      "state": "reuse_existing_QA_with_fine_interface_checks_pending"
+    },
+    {
       "id": "comparison",
       "candidate_path": "v3_new_world/modeling/scripts/c1_dem_anchors_v8.py",
       "depends_on": [
-        "drainage"
+        "routing_qa"
       ],
       "retained_spacing_m": 25,
       "state": "fine_metrics_and_coverage_integration_pending"
@@ -1761,6 +1788,10 @@
       "sha256": "9a9ba64dc884e9b033a02510c8d4e1d7e110c72474213558eb1fdbac28a204df"
     },
     {
+      "path": "v3_new_world/modeling/scripts/c1_terrain_routing_qa_v4.py",
+      "sha256": "d96f81d240560731ed52a8e44789f4adb4684452977c90129e365679b934daeb"
+    },
+    {
       "path": "v3_new_world/modeling/scripts/cearoi_carve_families_v2.py",
       "sha256": "19a4745ea5e50856fa9a4391cda3911295d2ff38ed7f4088711506e76dd107a9"
     },
@@ -1803,6 +1834,10 @@
     {
       "path": "v3_new_world/modeling/scripts/cearoi_f5_metrics_v4.py",
       "sha256": "0bca15167d21f2c75cc6d847c7d9b352b99601e839a032b4952cb88f99125869"
+    },
+    {
+      "path": "v3_new_world/modeling/scripts/cearoi_hydro_v2.py",
+      "sha256": "453d214849ba53793a57f22c8eecaae3c6bb79afd9bf4869f4fcb620a1869433"
     },
     {
       "path": "v3_new_world/modeling/scripts/cearoi_metric_v1.py",
@@ -1913,6 +1948,10 @@
       "sha256": "10786da3bbf430efa05645ef3c8677b18743bbe447c20ec9b32e034974e1c50c"
     },
     {
+      "path": "v3_new_world/modeling/scripts/l3_sea_cliff_collapse_v1.py",
+      "sha256": "7f441245794c42ae1fd23205c13437ba4fad3c2e70a7325c21ec844140b48d66"
+    },
+    {
       "path": "v3_new_world/modeling/scripts/l3_seam_grade_v12.py",
       "sha256": "d98e7555cb59343d8169d8198410943d80006ee024bf6f31346be8c981f388e8"
     },
@@ -1967,6 +2006,10 @@
     {
       "path": "v3_new_world/modeling/scripts/l3_source_support_v9.py",
       "sha256": "e8c59136ea965703993195273a5f8583dacd82016811139c12e549c61e900207"
+    },
+    {
+      "path": "v3_new_world/modeling/scripts/l3_spike_grade_v1.py",
+      "sha256": "767ac2706c5e06321cf7c1d4926af1489c409029993f55691e6ad973553e0254"
     },
     {
       "path": "v3_new_world/modeling/scripts/l3_uplift_field_v34.py",
