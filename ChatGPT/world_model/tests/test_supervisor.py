@@ -289,8 +289,12 @@ class SupervisorTests(unittest.TestCase):
             for handle in witnesses:
                 api.CloseHandle(handle)
 
-    def test_directory_entries_and_bad_limits_are_bounded(self):
+    def test_file_counts_are_audit_only_and_bad_byte_limits_refused(self):
         with self.assertRaises(ContractError):
             JobLimits(memory_bytes=True, output_bytes=1, wall_seconds=1)
-        with self.assertRaises(ContractError):
-            directory_usage(self.roots["assets"], max_files=1)
+        assets = self.roots["assets"]
+        for index in range(4097):
+            (assets / f"sample_{index}.bin").write_bytes(b"x")
+        expected = sum(p.stat().st_size for p in assets.iterdir())
+        self.assertEqual(directory_usage(assets, max_files=1), expected)
+        self.assertEqual(directory_usage(assets, max_files=4096), expected)

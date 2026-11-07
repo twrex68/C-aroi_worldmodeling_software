@@ -30,7 +30,7 @@ class JobLimits:
     max_attempts: int = 3
     poll_seconds: float = 0.05
     min_free_bytes: int = 1024 * 1024
-    max_files: int = 4096
+    max_files: int = 4096  # Historical receipt field; no file-count execution cap.
 
     def __post_init__(self):
         for key in ("memory_bytes", "output_bytes", "process_limit", "cpu_count", "max_attempts", "min_free_bytes", "max_files"):
@@ -68,15 +68,17 @@ def verify_dependencies(expected: StageContract, bindings: dict, roots: dict) ->
 
 
 def directory_usage(root: Path, *, max_files: int) -> int:
-    """Logical file bytes, bounded entries, no symlink/junction traversal."""
+    """Logical bytes without following links; file counts do not stop work.
+
+    The author retired file/path caps on 1 November 2026. Keep max_files in
+    the call/receipt schema for compatibility, but enforce actual byte and
+    free-disk limits in the supervisor. Link/type checks remain mandatory.
+    """
     positive_int(max_files, "max_files")
-    pending, total, count = [Path(root)], 0, 0
+    pending, total = [Path(root)], 0
     while pending:
         with os.scandir(pending.pop()) as entries:
             for entry in entries:
-                count += 1
-                if count > max_files:
-                    raise ContractError("Work-root entry budget exceeded")
                 try:
                     info = entry.stat(follow_symlinks=False)
                 except FileNotFoundError:
