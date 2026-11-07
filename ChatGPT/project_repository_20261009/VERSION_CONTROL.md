@@ -1,15 +1,15 @@
-# Local Git workflow
+# Project Git and GitHub workflow
 
-The repository root is [Cëaroi Worldbuilding](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/README.md>). It uses `main`, the author-supplied local commit identity, Git LFS for selected controls, and repository-local hooks. No remote was added. GitHub is optional and can be configured later.
+The repository root is [Cëaroi Worldbuilding](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/README.md>). It uses `main`, the author-supplied local commit identity, Git LFS for selected controls, and repository-local hooks. On 7 November the author directed all future work to [twrex68/C-aroi_worldmodeling_software](https://github.com/twrex68/C-aroi_worldmodeling_software), with staged commits, diff review, reusable tests and push-based CI. Preserve local and remote history; never force-push over work.
 
 Ordinary file blobs retain their existing bytes through `* -text` in `.gitattributes` and local `core.autocrlf=false`. This protects historical provenance hashes from automatic line-ending changes. Preserve this policy when cloning onto another machine.
 
 From Git Bash in the project folder:
 
 ```sh
-git status --short
+git status --short --untracked-files=no
 git log --oneline --decorate -8
-git switch -c work/describe-the-change
+git switch -c codex/describe-the-change
 # Make and verify one focused change.
 git diff
 git add path/to/the/changed-file
@@ -21,7 +21,7 @@ Use descriptive task branches and small coherent commits. Record relevant ruling
 
 ```sh
 git switch main
-git merge --ff-only work/describe-the-change
+git merge --ff-only codex/describe-the-change
 git lfs ls-files
 git lfs fsck
 ```
@@ -53,4 +53,4 @@ Review and commit the changed catalogue with the corresponding source/control up
 
 The initial baseline tag is named `repository-baseline-2026-10-09`. It denotes preserved source state, not an accepted scientific release. Use separate future release tags only after their model acceptance dossier is complete.
 
-Git LFS objects initially exist only on this machine. A future remote must support LFS or be paired with a separately verified LFS store; a source-only push or Git bundle does not transfer the full assets. Connecting or publishing a remote is a later explicit action.
+Git LFS objects must accompany published controls through the configured LFS remote; a source-only Git bundle does not contain them. Retain the LFS pre-push hook and verify transfer. Large local terrain arrays and GIS banks remain separately managed, hash-bound assets; their absence in a code checkout is not scientific qualification. Run [the reusable test suite](../world_model/TESTING.md), inspect the staged diff and check GitHub Actions before merging completed work. If `main` is already checked out in an existing worktree, inspect and fast-forward that worktree; do not reset it or create another checkout merely to avoid the integration.
