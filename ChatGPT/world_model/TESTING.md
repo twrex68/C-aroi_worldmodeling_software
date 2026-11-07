@@ -1,0 +1,46 @@
+# Reusable tests and GitHub checks
+
+The suite exercises existing production contracts and installed numerical kernels using small deterministic fixtures. It runs on every GitHub **push**, **pull request**, and manual workflow dispatch on Windows and Linux with Python 3.13. Reports retain failures, errors, skips, test hashes and elapsed time for 14 days. CI is code verification, not approval of terrain, reference banks or a production launch.
+
+## Run from the repository root
+
+Git Bash, with the approved Python environment already installed:
+
+```bash
+export PYTHONPATH="$PWD/ChatGPT;$PWD/v3_new_world/modeling/scripts"
+export PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMBA_NUM_THREADS=1
+python -B -m world_model.production_readiness ChatGPT/world_model/profiles/lp_production_manifest_v1.json
+python -B ChatGPT/world_model/tools/run_contract_tests_v4.py --report test-results/local-001.json
+```
+
+The semicolon above is for Windows Python in Git Bash; use a colon on Linux/macOS. Choose a fresh report name for each attempt; failed records are not overwritten. Use `--suite contracts` or `--suite terrain` for focused diagnosis. Run the complete suite before integration/push. The CI dependency file pins the versions verified in the current local environment and official PyPI; it installs only on the disposable CI runners. Local installation still follows author approval rules.
+
+To read back retained project evidence locally, add `--verify-local-assets` to the manifest command. Large terrain/GIS arrays are not downloaded in CI. `--require-ready` must currently fail: the manifest deliberately records unresolved scientific production gates. A valid planning document must not masquerade as a production-ready terrain system.
+
+## Coverage and limits
+
+| Risk / technique | Reusable coverage |
+|---|---|
+| Unit and contract checks | Existing geometry, units, cell areas, graph routing, water balances, identity and typed stage/completion contracts |
+| Boundary values / equivalence partitions | Valid and invalid sizes, types, masks, reference counts 5/6/12/13, retired file caps, time allocations, path traversal, finite observations and zero/negative weights |
+| Independent numerical oracle | F126 small fit compared with a separately assembled dense least-squares problem; water storage compared with an independent scalar root and mass balance |
+| Regression / metamorphic checks | F125→F126 null behavior remains exact; zero observation weight is exact; a constant datum shift preserves relief; accepted fixed values survive conflicting guidance |
+| Component integration | Actual fitter→raw routing→durable checkpoint/reload on a manufactured 25 m slope; two overlapping slope tiles agree at their interface |
+| Recovery / failure / resource checks | Existing checkpoint corruption/publication/recovery tests, owner stop and child-process lifecycle, memory/disk/CPU guards, symlink refusal and rejection of stale dependencies; file counts no longer stop work |
+| Cross-platform compatibility | Same mathematical/contract suite on Linux and Windows; Windows Job Object tests execute on Windows and report platform skips elsewhere |
+| Manifest integrity | Code and evidence hashes, explicit source-bank bindings, dependency order, actual 25 m requirement, no inferred launch approval, no passed gates without evidence |
+| Scientific system and acceptance tests | **Still require actual LP work units**, all positive drainage branches, complete receiving banks, authored geography, multi-scale district morphology, 6–12 qualified GIS/imagery references per affected subclass, no recognizable copying, actual export readback and author visual review |
+
+The shared-slope fixture proves a narrow interface invariant; it does not prove arbitrary regional stitching. The suite does not test full terrain runtime, all subclass calibration, physical realism, source licensing/quality or absence of recognizable repeated landforms. Those remain explicit production gates in the integration plan. There is no invented overall “realism percentage.” An assertion that simply repeats a producer's own reported success is not an independent oracle.
+
+## Maintaining the checks
+
+For a diagnosed production defect, add the smallest reproducible fixture to the existing suite, state the physical/contract invariant, demonstrate the failure when practical, repair the existing producer, and preserve a default-path comparison. Avoid tests that merely mirror implementation. When a pinned producer intentionally changes, review its scientific diff and update the manifest identity in the same commit; do not regenerate hashes blindly to silence CI.
+
+Review `git diff --check`, staged diff and repository content guard before each staged commit. Commit code/tests together when they form one repair; keep scientific proposals and actual author approvals distinct. Use the canonical GitHub repository for future work. Do not merge failing checks or promote a candidate from green CI alone. No workflow can substitute for author field review.
+
+## Requested reading and implementation references
+
+The author's three testing references informed the test organization: [GeeksforGeeks—types of software testing](https://www.geeksforgeeks.org/software-testing/types-software-testing/) distinguishes functional/nonfunctional and test levels; [GeeksforGeeks—testing techniques](https://www.geeksforgeeks.org/software-testing/software-testing-techniques/) informs boundary/partition and black-/white-box coverage; [freeCodeCamp—types of software testing](https://www.freecodecamp.org/news/types-of-software-testing/) informs the balance of focused tests, integration and acceptance. Their categories are applied to concrete terrain risks above, not treated as a requirement to create every possible test label.
+
+Workflow mechanics follow primary documentation: [GitHub—building and testing Python](https://docs.github.com/en/actions/tutorials/build-and-test-code/python) and [GitHub—workflow triggers](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow). The workflow grants read-only repository access, performs no terrain run or external GIS fetch, and exposes skipped tests in its reports.

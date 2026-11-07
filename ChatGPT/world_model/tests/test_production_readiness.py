@@ -1,0 +1,96 @@
+"""Requirement/boundary/state tests for production readiness, without local GIS."""
+from copy import deepcopy
+import json
+from pathlib import Path
+import tempfile
+import unittest
+
+from world_model.contracts import ContractError
+from world_model.production_readiness import audit_manifest, project_path, validate_manifest
+
+ROOT = Path(__file__).resolve().parents[3]
+MANIFEST = ROOT / "ChatGPT/world_model/profiles/lp_production_manifest_v1.json"
+
+
+class ProductionReadinessTests(unittest.TestCase):
+    def setUp(self):
+        self.doc = json.loads(MANIFEST.read_text(encoding="utf-8"))
+
+    def test_actual_inventory_is_valid_but_not_production_acceptance(self):
+        report = audit_manifest(self.doc, ROOT)
+        self.assertTrue(report["manifest_valid"])
+        self.assertFalse(report["production_ready"])
+        self.assertFalse(report["production_authorized"])
+        self.assertFalse(report["local_assets_verified"])
+        self.assertEqual(report["district_count"], 105)
+        self.assertIn("fine_stage_integration", report["blockers"])
+
+    def test_resolution_regression_and_unearned_release_refused(self):
+        for field, value in (("land_spacing_m", 250), ("land_spacing_m", True),
+                             ("state", "qualified"), ("production_authorized", True)):
+            with self.subTest(field=field, value=value):
+                changed = deepcopy(self.doc); changed[field] = value
+                with self.assertRaises(ContractError):
+                    validate_manifest(changed)
+
+    def test_bank_reference_count_boundaries_and_duplicates(self):
+        original = self.doc["reference_banks"][0]["examples"]
+        for count, accepted in ((5, False), (6, True), (12, True), (13, False)):
+            changed = deepcopy(self.doc)
+            changed["reference_banks"][0]["examples"] = [dict(original[0], id=f"synthetic-{i}") for i in range(count)]
+            if accepted:
+                validate_manifest(changed)  # Schema only; distinct names do not qualify GIS.
+            else:
+                with self.assertRaises(ContractError): validate_manifest(changed)
+        self.doc["reference_banks"][0]["examples"][1]["id"] = original[0]["id"]
+        with self.assertRaises(ContractError): validate_manifest(self.doc)
+
+    def test_absent_evidence_and_unbound_subclasses_cannot_pass(self):
+        self.doc["gates"][0]["status"] = "passed"
+        with self.assertRaises(ContractError): validate_manifest(self.doc)
+        self.doc["gates"][0]["status"] = "open"
+        self.doc["districts"][0]["subclass_status"] = "verified"
+        with self.assertRaises(ContractError): validate_manifest(self.doc)
+
+    def test_dependency_cycle_and_missing_stage_code_refused(self):
+        self.doc["stages"][0]["depends_on"] = [self.doc["stages"][-1]["id"]]
+        with self.assertRaises(ContractError): validate_manifest(self.doc)
+        self.doc["stages"][0]["depends_on"] = []
+        self.doc["stages"][0]["candidate_path"] = "missing.py"
+        with self.assertRaises(ContractError): validate_manifest(self.doc)
+
+    def test_retired_file_cap_and_overallocated_time_refused(self):
+        self.doc["integration_proposal"]["limits"]["file_count_cap"] = 3000
+        with self.assertRaises(ContractError): validate_manifest(self.doc)
+        self.doc["integration_proposal"]["limits"]["file_count_cap"] = None
+        self.doc["integration_proposal"]["phases"][0]["owned_seconds"] = 28801
+        with self.assertRaises(ContractError): validate_manifest(self.doc)
+
+    def test_changed_code_identity_is_not_silently_accepted(self):
+        self.doc["code"][0]["sha256"] = "0" * 64
+        with self.assertRaisesRegex(ContractError, "Changed bound file"):
+            audit_manifest(self.doc, ROOT)
+
+    def test_unsafe_paths_refused_without_opening_them(self):
+        for path in ("../outside", "/outside", "C:/outside", "a\\outside", ""):
+            with self.subTest(path=path), self.assertRaises(ContractError):
+                project_path(ROOT, path)
+        self.doc["local_assets"][0]["path"] = "../outside"
+        with self.assertRaises(ContractError): audit_manifest(self.doc, ROOT)
+
+    def test_missing_bound_evidence_does_not_turn_into_skipped_success(self):
+        self.doc["gates"][0].update(status="passed", evidence=[{"path": "nonexistent-science-proof.json", "sha256": "0"*64}])
+        with self.assertRaisesRegex(ContractError, "Missing bound file"):
+            audit_manifest(self.doc, ROOT)
+
+    def test_verified_binding_requires_readable_matching_evidence(self):
+        row = self.doc['districts'][0]
+        row.update(subclass_status='verified', bank_ids=['rolling_dendritic_plains'],
+                   binding_evidence=[{'path': 'missing-binding.json', 'sha256': '0'*64}])
+        with self.assertRaisesRegex(ContractError, 'Missing bound file'):
+            audit_manifest(self.doc, ROOT)
+
+    def test_numerical_boundary_cannot_be_promoted_to_author_constraint(self):
+        self.doc['preservation']['numerical_boundaries_fixed'] = True
+        with self.assertRaises(ContractError):
+            validate_manifest(self.doc)
