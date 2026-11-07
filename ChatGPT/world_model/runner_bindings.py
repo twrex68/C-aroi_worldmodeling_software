@@ -1,7 +1,7 @@
-"""Static runner-binding extraction: which producer file each runner stage executes, and under which flags.
+"""Static runner-binding observations, never an execution/admission proof.
 
 The runner is parsed with ``ast`` only. It is never imported or executed, so the extraction cannot launch
-model work or trip a runner's production hold. The result records executable selection evidence; it is not
+model work or trip a runner's production hold. The result records literal selection evidence; it is not
 integration, scientific validation or acceptance.
 
 Recognised forms (the medium-chain runner family):
@@ -9,7 +9,10 @@ Recognised forms (the medium-chain runner family):
   element is a ``*.py`` literal, a name bound to a conditional chain of literals, or a conditional chain itself;
 - other command lists whose first element resolves to ``*.py`` literals (for example a fine-review branch);
 - module-level ``if __name__ == "__main__" ...: hold()`` guards whose function only raises ``SystemExit``.
-Enclosing ``if``/``else`` tests are recorded as the conditions under which each option is selected.
+Enclosing ``if``/``else`` tests and ordinary branch reassignments retain their conditions.
+Other lists are observations, not proven launches. Dynamic expressions, loops/try assignments,
+call reachability, wrapper/contract identity and import side effects are not execution proofs.
+Unsupported selections are explicitly unresolved; a missing observation is not proof of absence.
 
 REUSE CHECK: the manifest compiler (tools/build_production_manifest_v1.py) records candidate paths but not
 runner bindings; the 9 Oct inventory records argparse flags only. No existing tool extracts stage bindings.
@@ -17,26 +20,50 @@ runner bindings; the 9 Oct inventory records argparse flags only. No existing to
 from __future__ import annotations
 
 import ast
+import copy
 import hashlib
 from pathlib import Path, PurePosixPath
 
-SCHEMA = 'runner-bindings-v1'
+SCHEMA = 'runner-bindings-v2'
 
 
 def _is_py(value):
     return isinstance(value, str) and value.endswith('.py')
 
 
-def _alternatives(node, assigned, conditions=()):
+def _alternatives(node, assigned, conditions=(), seen=frozenset()):
     """Yield (producer, conditions) for a literal, a conditional chain, or a name bound to either."""
     if isinstance(node, ast.Constant) and _is_py(node.value):
         yield node.value, list(conditions)
     elif isinstance(node, ast.IfExp):
         test = ast.unparse(node.test)
-        yield from _alternatives(node.body, assigned, (*conditions, test))
-        yield from _alternatives(node.orelse, assigned, (*conditions, f'not ({test})'))
-    elif isinstance(node, ast.Name) and node.id in assigned:
-        yield from _alternatives(assigned[node.id], assigned, conditions)
+        yield from _alternatives(node.body, assigned, (*conditions, test), seen)
+        yield from _alternatives(node.orelse, assigned, (*conditions, f'not ({test})'), seen)
+    elif isinstance(node, ast.Name) and node.id in assigned and node.id not in seen:
+        yield from _alternatives(assigned[node.id], assigned, conditions, seen | {node.id})
+    else:
+        yield None, list(conditions)
+
+
+def _selection(first, assigned):
+    alternatives = list(_alternatives(first, assigned))
+    return dict(options=[dict(producer=p, when=c) for p, c in alternatives if p is not None],
+                unresolved=[dict(expression=ast.unparse(first), when=c) for p, c in alternatives if p is None])
+
+
+def _snapshot(value, assigned):
+    """Capture aliases at assignment time, so a later reassignment cannot rewrite earlier values."""
+    class Names(ast.NodeTransformer):
+        def visit_Name(self, node):
+            return copy.deepcopy(assigned.get(node.id, node))
+
+        def visit_IfExp(self, node):
+            # Conditions remain source expressions; only selected values are captured.
+            return ast.IfExp(node.test, self.visit(node.body), self.visit(node.orelse))
+
+        def visit_Attribute(self, node):
+            return node
+    return Names().visit(copy.deepcopy(value))
 
 
 def _first_element(node):
@@ -51,12 +78,14 @@ def _first_element(node):
 class _Walker:
     def __init__(self):
         self.stages, self.commands, self.holds = [], [], []
+        self.launch_sites = []
         self._in_step = set()
 
     def walk(self, body, function, conditions, assigned):
         assigned = dict(assigned)
         for stmt in body:
             self.stmt(stmt, function, conditions, assigned)
+        return assigned
 
     def stmt(self, node, function, conditions, assigned):
         if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
@@ -64,32 +93,39 @@ class _Walker:
             return
         if isinstance(node, ast.If):
             test = ast.unparse(node.test)
-            self.walk(node.body, function, [*conditions, test], assigned)
-            self.walk(node.orelse, function, [*conditions, f'not ({test})'], assigned)
+            yes = self.walk(node.body, function, [*conditions, test], assigned)
+            no = self.walk(node.orelse, function, [*conditions, f'not ({test})'], assigned)
+            for name in yes.keys() | no.keys():
+                left, right = yes.get(name, ast.Constant(None)), no.get(name, ast.Constant(None))
+                assigned[name] = left if ast.dump(left) == ast.dump(right) else ast.IfExp(node.test, left, right)
             return
         if isinstance(node, (ast.For, ast.While, ast.With, ast.Try)):
             for field in ('body', 'orelse', 'finalbody'):
                 self.walk(getattr(node, field, []) or [], function, conditions, assigned)
             for handler in getattr(node, 'handlers', []) or []:
                 self.walk(handler.body, function, conditions, assigned)
+            # No loop/exception data-flow proof: never retain a stale unconditional value.
+            for child in ast.walk(node):
+                if isinstance(child, ast.Name) and isinstance(child.ctx, ast.Store):
+                    assigned[child.id] = ast.Constant(None)
         if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name):
             name, value = node.targets[0].id, node.value
             if isinstance(value, ast.Lambda):
                 self.expr(value.body, f'{function}.{name}<lambda>', conditions, assigned)
                 return
-            assigned[name] = value
+            assigned[name] = _snapshot(value, assigned)
         if not isinstance(node, (ast.For, ast.While, ast.With, ast.Try)):
             self.expr(node, function, conditions, assigned)
 
     def expr(self, node, function, conditions, assigned):
         for sub in ast.walk(node):
             if isinstance(sub, ast.Call) and isinstance(sub.func, ast.Name) and sub.func.id == 'step' and len(sub.args) >= 4:
-                options = [dict(producer=p, when=c) for p, c in _alternatives(_first_element(sub.args[3]) or ast.Constant(None), assigned)]
+                selection = _selection(_first_element(sub.args[3]) or ast.Constant(None), assigned)
                 label = sub.args[0]
                 stage = label.value if isinstance(label, ast.Constant) else 'dynamic:' + ast.unparse(label)
                 why = sub.args[2].value if isinstance(sub.args[2], ast.Constant) else ast.unparse(sub.args[2])
                 self.stages.append(dict(stage=stage, line=sub.lineno, function=function, conditions=list(conditions),
-                                        options=options, why=why))
+                                        **selection, why=why))
                 self._in_step.add(id(sub.args[3]))
                 for inner in ast.walk(sub.args[3]):
                     self._in_step.add(id(inner))
@@ -98,10 +134,16 @@ class _Walker:
                 first = _first_element(sub)
                 if first is None:
                     continue
-                options = [dict(producer=p, when=c) for p, c in _alternatives(first, assigned)]
-                if options and (len(options) > 1 or isinstance(first, ast.IfExp)):
-                    self.commands.append(dict(line=sub.lineno, function=function, conditions=list(conditions), options=options))
+                selection = _selection(first, assigned)
+                if selection['options']:
+                    self.commands.append(dict(line=sub.lineno, function=function, conditions=list(conditions),
+                                              kind='list_observation_not_proven_launch', **selection))
                     self._in_step.add(id(sub))
+            if isinstance(sub, ast.Call) and ast.unparse(sub.func) in ('subprocess.run', 'subprocess.Popen',
+                                                                      'subprocess.call', 'subprocess.check_call'):
+                self.launch_sites.append(dict(line=sub.lineno, function=function, conditions=list(conditions),
+                    expression=ast.unparse(sub.args[0]) if sub.args else '<keyword/unknown command>',
+                    status='unresolved_wrapper_and_reachability'))
 
 
 def _holds(tree):
@@ -134,6 +176,8 @@ def extract_bindings(source, name='runner.py'):
                        {o['producer'] for c in walker.commands for o in c['options']})
     return dict(schema=SCHEMA, runner=name, sha256=hashlib.sha256(raw).hexdigest(), holds=_holds(tree),
                 stages=walker.stages, other_commands=walker.commands, producers=producers,
+                launch_sites=walker.launch_sites,
+                unresolved_metadata=['tracked_run_version', 'contract_file', 'reachability', 'import_safety'],
                 meaning='Static selection evidence only; not integration, validation or acceptance.')
 
 
@@ -142,12 +186,40 @@ def extract_file(path):
     return extract_bindings(path.read_bytes(), path.name)
 
 
-def compare_manifest(bindings, manifest):
-    """Compare each manifest stage's candidate producer with the producers the runner can actually execute."""
-    executable = set(bindings['producers'])
+def compare_manifest(bindings, manifest, *, producer_root=None, stage_map=None):
+    """Compare exact stage/path observations, with explicit aliases and command-directory binding.
+
+    None means unresolved; False means no match in the resolved observations, never non-executability.
+    These records cannot establish integration, even with a match and no detected hold.
+    """
+    def identity(path):
+        path = PurePosixPath(path.replace('\\', '/'))
+        if path.is_absolute() or '..' in path.parts or ':' in str(path) or str(path) == '.':
+            raise ValueError('Producer identities must be nonempty repository-relative paths')
+        return path.as_posix()
+
+    stage_map = stage_map or {}
+    root = identity(producer_root) if producer_root is not None else None
     rows = []
     for stage in manifest.get('stages', []):
-        candidate = PurePosixPath(stage.get('candidate_path', '')).name
-        rows.append(dict(stage=stage.get('id'), candidate=candidate, state=stage.get('state'),
-                         runner_can_execute_candidate=candidate in executable))
+        candidate = identity(stage['candidate_path'])
+        aliases = stage_map.get(stage['id'], [stage['id']])
+        if isinstance(aliases, str):
+            raise ValueError('Stage aliases must be a list, not a string')
+        selections = [s for s in bindings['stages'] if s['stage'] in aliases]
+        observations = []
+        for selection in selections:
+            for option in selection['options']:
+                path = identity(option['producer'])
+                observations.append(dict(path=identity(f'{root}/{path}') if root else None,
+                    producer=path, stage=selection['stage'], function=selection['function'],
+                    conditions=selection['conditions'] + option['when']))
+        matches = [o for o in observations if o['path'] == candidate]
+        unresolved = root is None or not selections or any(s['unresolved'] for s in selections)
+        observed = True if matches else None if unresolved else False
+        rows.append(dict(stage=stage['id'], candidate=candidate, state=stage.get('state'),
+                         candidate_observed=observed,
+                         status='observed_static_match' if matches else 'unresolved' if unresolved else 'no_static_match',
+                         observations=observations, unresolved=unresolved, holds=bindings['holds'],
+                         integration_proven=False))
     return rows

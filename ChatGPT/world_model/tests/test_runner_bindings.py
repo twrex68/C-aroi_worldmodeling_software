@@ -1,4 +1,4 @@
-"""Static runner bindings: the extractor reports what the selected runner actually executes, without running it."""
+"""Static selection regressions; no runner is imported or executed."""
 import json
 from pathlib import Path
 import unittest
@@ -59,14 +59,21 @@ class RunnerV59BindingTests(unittest.TestCase):
                          ['l3_plains_stage_v95.py', 'l3_plains_stage_v94.py', 'l3_plains_stage_v93.py',
                           'l3_plains_stage_v78.py', 'l3_plains_stage_v75.py', 'l3_plains_stage_v58.py'])
 
-    def test_manifest_candidates_not_executed_are_visible(self):
-        rows = {r['stage']: r for r in compare_manifest(self.doc, json.loads(MANIFEST.read_text(encoding='utf-8')))}
-        for stage in ('seams', 'glacial', 'plains_fit', 'interiors', 'drainage'):
+    def test_manifest_candidates_compare_only_explicit_stage_bindings(self):
+        aliases = dict(uplift=['stageC'], mountain_carve=['stageD'], seams=['seam'], glacial=['stageE'],
+                       plains_fit=['stageF'], interiors=['interiors_a'], spikes=['spike'],
+                       sea_cliff=['collapse'], routing_qa=['routingQA'])
+        rows = {r['stage']: r for r in compare_manifest(self.doc, json.loads(MANIFEST.read_text(encoding='utf-8')),
+                producer_root='v3_new_world/modeling/scripts', stage_map=aliases)}
+        for stage in ('seams', 'glacial', 'plains_fit', 'interiors'):
             with self.subTest(stage=stage):
-                self.assertFalse(rows[stage]['runner_can_execute_candidate'])
+                self.assertIs(rows[stage]['candidate_observed'], False)
         for stage in ('uplift', 'mountain_carve', 'spikes', 'sea_cliff', 'routing_qa'):
             with self.subTest(stage=stage):
-                self.assertTrue(rows[stage]['runner_can_execute_candidate'])
+                self.assertIs(rows[stage]['candidate_observed'], True)
+                self.assertFalse(rows[stage]['integration_proven'])
+                self.assertTrue(rows[stage]['holds'])
+        self.assertIsNone(rows['drainage']['candidate_observed'])  # dynamic stage name is not a proven binding
 
     def test_extraction_records_runner_identity(self):
         import hashlib
@@ -74,6 +81,75 @@ class RunnerV59BindingTests(unittest.TestCase):
 
 
 class SyntheticRunnerTests(unittest.TestCase):
+    def test_alias_captures_value_before_reassignment(self):
+        doc = extract_bindings("driver='old.py'\nalias=driver\ndriver='new.py'\nstep('D','o','w',[alias])")
+        self.assertEqual(options(doc, 'D'), ['old.py'])
+
+    def test_loop_assignment_and_dynamic_launch_are_explicitly_unresolved(self):
+        doc = extract_bindings("driver='old.py'\nfor x in values:\n    driver=x\nstep('D','o','w',[driver])\nsubprocess.run(cfg['command'])")
+        self.assertEqual(options(doc, 'D'), [])
+        self.assertTrue(doc['stages'][0]['unresolved'])
+        self.assertEqual(len(doc['launch_sites']), 1)
+        self.assertEqual(doc['launch_sites'][0]['status'], 'unresolved_wrapper_and_reachability')
+
+    def test_incidental_lists_do_not_establish_stage_binding(self):
+        doc = extract_bindings("reference_files=['plain.py']")
+        row = compare_manifest(doc, {'stages': [{'id': 'D', 'candidate_path': 'scripts/plain.py'}]},
+                               producer_root='scripts')[0]
+        self.assertIsNone(row['candidate_observed'])
+        self.assertEqual(doc['other_commands'][0]['kind'], 'list_observation_not_proven_launch')
+
+    def test_unbound_directory_and_unsafe_paths_cannot_match(self):
+        doc = extract_bindings("step('D','o','w',['plain.py'])")
+        manifest = {'stages': [{'id': 'D', 'candidate_path': 'scripts/plain.py'}]}
+        self.assertIsNone(compare_manifest(doc, manifest)[0]['candidate_observed'])
+        for bad in ('../scripts', '/absolute', 'C:/absolute'):
+            with self.subTest(root=bad), self.assertRaises(ValueError):
+                compare_manifest(doc, manifest, producer_root=bad)
+
+    def test_manifest_comparison_requires_stage_and_full_path(self):
+        doc = extract_bindings('step("C", "o", "w", ["plain.py"])')
+        manifest = {'stages': [
+            {'id': 'F', 'candidate_path': 'scripts/plain.py'},
+            {'id': 'C', 'candidate_path': 'different/plain.py'},
+            {'id': 'uplift', 'candidate_path': 'scripts/plain.py'},
+        ]}
+        rows = compare_manifest(doc, manifest, producer_root='scripts', stage_map={'uplift': ['C']})
+        self.assertEqual([r['candidate_observed'] for r in rows], [None, False, True])
+        self.assertTrue(all('runner_can_execute_candidate' not in r for r in rows))
+        self.assertEqual(rows[0]['status'], 'unresolved')
+
+    def test_fixed_fine_command_survives_real_runner_mutation(self):
+        source = RUNNER.read_text(encoding='utf-8-sig')
+        start = source.index("command=['l3_plains_stage_v95.py'")
+        end = source.index(",'--fine-review'", start)
+        source = source[:start] + "command=['l3_plains_stage_v126.py'" + source[end:]
+        fine = [c for c in extract_bindings(source)['other_commands'] if c['function'] == '_fine_plains_review']
+        self.assertEqual([o['producer'] for c in fine for o in c['options']], ['l3_plains_stage_v126.py'])
+
+    def test_branch_reassignment_preserves_both_selections(self):
+        doc = extract_bindings('''
+def main(a):
+    driver = 'old.py'
+    if a.new:
+        driver = 'new.py'
+    step('D', 'out', 'why', [driver])
+''')
+        self.assertEqual([(o['producer'], o['when']) for o in doc['stages'][0]['options']],
+                         [('new.py', ['a.new']), ('old.py', ['not (a.new)'])])
+
+    def test_partial_dynamic_selection_is_unresolved_not_absent(self):
+        doc = extract_bindings('''
+driver = 'known.py'
+if flag:
+    driver = config['producer']
+step('D', 'out', 'why', [driver])
+''')
+        row = compare_manifest(doc, {'stages': [{'id': 'D', 'candidate_path': 'scripts/new.py'}]},
+                               producer_root='scripts')[0]
+        self.assertIsNone(row['candidate_observed'])
+        self.assertEqual(row['status'], 'unresolved')
+
     SOURCE = '''
 def hold():
     raise SystemExit("HOLD: not qualified")
