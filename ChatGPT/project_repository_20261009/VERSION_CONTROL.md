@@ -1,6 +1,6 @@
 # Project Git and GitHub workflow
 
-The repository root is [Cëaroi Worldbuilding](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/README.md>). It uses `main`, the author-supplied local commit identity, Git LFS for selected controls, and repository-local hooks. On 7 November the author directed all future work to [twrex68/C-aroi_worldmodeling_software](https://github.com/twrex68/C-aroi_worldmodeling_software), with staged commits, diff review, reusable tests and push-based CI. Preserve local and remote history; never force-push over work.
+The repository root is [Cëaroi Worldbuilding](<../../README.md>). It uses `main`, the author-supplied local commit identity, Git LFS for selected controls, and repository-local hooks. On 7 November the author directed all future work to [twrex68/C-aroi_worldmodeling_software](https://github.com/twrex68/C-aroi_worldmodeling_software), with staged commits, diff review, reusable tests and push-based CI. Preserve local and remote history; never force-push over work.
 
 Ordinary file blobs retain their existing bytes through `* -text` in `.gitattributes` and local `core.autocrlf=false`. This protects historical provenance hashes from automatic line-ending changes. Preserve this policy when cloning onto another machine.
 
