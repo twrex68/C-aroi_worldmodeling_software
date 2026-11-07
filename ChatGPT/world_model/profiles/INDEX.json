@@ -1,0 +1,35 @@
+{
+  "schema": "profiles-index-v1",
+  "created": "2026-11-07",
+  "purpose": "Classify every file in profiles/ so world configuration can be told apart from pilot contracts and run records. Classification only: no file is moved, renamed or re-hashed, and no approval status changes.",
+  "matching": "Each file name is tested against the rules in order with fnmatch; the first matching rule classifies it. INDEX.json and INDEX.md are excluded.",
+  "conventions_for_new_files": {
+    "world_profile": "profiles/worlds/<world_id>/",
+    "pilot_run_record": "evidence/<run_or_pilot>/ (not profiles/)",
+    "existing_files": "stay at their current paths; tools and hash-pinned records reference them"
+  },
+  "categories": {
+    "world_profile": "World definition consumed by world_model check-world and producers.",
+    "world_policy": "World- or host-level policy, reference and resolution records.",
+    "production_manifest": "Machine-readable production readiness inventory; validated in CI. Not terrain acceptance.",
+    "pilot_system_contract": "Versioned pilot configuration contract (author decisions, lakes, connectors, sources) written by pilot record tools and read by later tools.",
+    "pilot_run_record": "Bounded-run contracts, preservation records, dependency lists and verification records produced during the Carrand, Saral and LP pilots. Historical evidence; keep immutable."
+  },
+  "rules": [
+    {"pattern": "example_world_v*.json", "category": "world_profile", "world": "example-moon"},
+    {"pattern": "cearoi_v*.json", "category": "world_profile", "world": "cearoi"},
+    {"pattern": "cearoi_policy_v*.json", "category": "world_policy", "world": "cearoi"},
+    {"pattern": "cearoi_registration_reference_v*.json", "category": "world_policy", "world": "cearoi"},
+    {"pattern": "cearoi_legacy_resolutions_v*.json", "category": "world_policy", "world": "cearoi"},
+    {"pattern": "bounded_host_policy_v*.json", "category": "world_policy", "world": "host"},
+    {"pattern": "numerical_recovery_policy_v*.json", "category": "world_policy", "world": "host"},
+    {"pattern": "lp_production_manifest_v*.json", "category": "production_manifest", "world": "cearoi"},
+    {"pattern": "carrand_system_contract_v*.json", "category": "pilot_system_contract", "world": "cearoi", "pilot": "carrand"},
+    {"pattern": "lp_verified_native_source_contract_v*.json", "category": "pilot_system_contract", "world": "cearoi", "pilot": "lp"},
+    {"pattern": "carrand_*", "category": "pilot_run_record", "world": "cearoi", "pilot": "carrand"},
+    {"pattern": "saral_*", "category": "pilot_run_record", "world": "cearoi", "pilot": "saral"},
+    {"pattern": "lp_stamp_bed_completion_*", "category": "pilot_run_record", "world": "cearoi", "pilot": "lp"},
+    {"pattern": "lp_lone225_carve_review_*", "category": "pilot_run_record", "world": "cearoi", "pilot": "lp"},
+    {"pattern": "kal_ushar_historical_payload_audit_*", "category": "pilot_run_record", "world": "cearoi", "pilot": "kal_ushar"}
+  ]
+}
