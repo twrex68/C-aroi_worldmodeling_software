@@ -2,7 +2,7 @@
 
 These interfaces version metadata and completion, not governing physical equations. They make missing inputs and invalid reuse explicit before numerical stages are migrated. Validation failures raise `ContractError` at construction/read boundaries; completion validation returns structured refusal reasons.
 
-The [current registration/numerical guide](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/REGISTRATION_AND_NUMERICS.md>) additionally specifies `NativeRegistrationChain`, `FittedSouthPolarGrid`, budgeted primitive payload slices and the small `DischargeVolume` worker. Its complete numerical recovery proof applies to that operator only; inherited terrain/climate consumers remain unmigrated.
+The [current registration/numerical guide](<REGISTRATION_AND_NUMERICS.md>) additionally specifies `NativeRegistrationChain`, `FittedSouthPolarGrid`, budgeted primitive payload slices and the small `DischargeVolume` worker. Its complete numerical recovery proof applies to that operator only; inherited terrain/climate consumers remain unmigrated.
 
 ## Module responsibilities
 
@@ -45,7 +45,7 @@ Positive/finite metadata validation does not establish support for arbitrary pla
 
 `GridSpec` requires a world ID, grid ID, `(rows, columns)` tuple, coordinate-adapter ID, registration-asset ID and an explicit `center` or `corner` convention. No map shape or Earth metric is built into the class. The registration adapter must prove centers, bounds, vector orientation and metrics; the metadata class cannot do that proof.
 
-`FieldSpec` requires a field/grid identity, physical quantity, units, datum when applicable, mask-asset identity and primitive numeric dtype. `validate_header` refuses wrong grid ID, shape or dtype; it never reshapes, casts or resamples implicitly. The separate seasonal/indexed extension and implemented scalar coordinate subset are documented with equations, limits and tests in the [field/geometry guide](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/GEOMETRY_AND_FIELDS.md>). Vector/hierarchical fields still need subsequent schemas.
+`FieldSpec` requires a field/grid identity, physical quantity, units, datum when applicable, mask-asset identity and primitive numeric dtype. `validate_header` refuses wrong grid ID, shape or dtype; it never reshapes, casts or resamples implicitly. The separate seasonal/indexed extension and implemented scalar coordinate subset are documented with equations, limits and tests in the [field/geometry guide](<GEOMETRY_AND_FIELDS.md>). Vector/hierarchical fields still need subsequent schemas.
 
 `ArrayHeader` records immutable member identity, shape, primitive dtype, storage order and calculated payload bytes. Numeric fields refuse Python objects. The local archive inspector also permits fixed-width string arrays used as legacy metadata; it reads their headers only. Structured/object/complex and other unsupported dtypes are refused. NPY versions 1.0/2.0/3.0 are recognized, with a 64 KiB header limit and at most eight dimensions. NPZ inspection allows at most 512 unique flat NPY members, checks declared lengths and aggregate decompressed payload against the caller's explicit cap, and never extracts files.
 
@@ -88,7 +88,7 @@ Publication first validates, writes/fsyncs private temporary metadata, then crea
 
 ## Migration and documentation requirements
 
-The [run-control guide](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/RUN_CONTROL.md>) specifies journal schemas, module calls, resource scope, attempt semantics and evidence. `supervisor-dependencies-v1` saves the contract plus root-relative file identities; immutable `stage-attempt-start-v1` records actual argv/limits and unique job ownership; `stage-supervision-v1` records outcomes and accounting. Checkpoint blobs are bounded raw bytes; `checkpoint-commit-v1` records sequence, signature, previous commit, blob identity and caller state. The `cearoi-legacy-bindings-v1` report labels verified immediate reads while explicitly refusing a full-closure claim.
+The [run-control guide](<RUN_CONTROL.md>) specifies journal schemas, module calls, resource scope, attempt semantics and evidence. `supervisor-dependencies-v1` saves the contract plus root-relative file identities; immutable `stage-attempt-start-v1` records actual argv/limits and unique job ownership; `stage-supervision-v1` records outcomes and accounting. Checkpoint blobs are bounded raw bytes; `checkpoint-commit-v1` records sequence, signature, previous commit, blob identity and caller state. The `cearoi-legacy-bindings-v1` report labels verified immediate reads while explicitly refusing a full-closure claim.
 
 Retain historical numerical producers. Introduce compatibility adapters that accept world/catalogue/stage contracts, extract one responsibility at a time, and compare promised null paths and intended repairs against independent fixtures. Numerical code must not import the Cëaroi catalogue builder, infer an input from the newest filename, or obtain a planetary value from an embedded constant. Keep existing R73 numerical-generation provenance and source closure until its equivalent is independently verified.
 

@@ -1,8 +1,10 @@
 # Scientific models and current terrain pipeline
 
+> **Historical state, 9 October 2026.** The runner and producer versions below were current on that date and are kept as a record. For the chain as it stands now, read the [LP production integration plan](<../world_model/LP_PRODUCTION_INTEGRATION_PLAN_2026-11-07.md>) and the [production manifest](<../world_model/profiles/lp_production_manifest_v1.json>). In the manifest, `candidate_path` names a candidate producer, not the version the runner executes. The [runner-binding extractor](<../world_model/tools/runner_bindings_v1.py>) reports which versions the runner selects. (Banner added 7 November 2026.)
+
 The project uses numerical and procedural models, not a trained machine-learning model with one weights file. Reproducing an output requires its code closure, input generations, physical constants, seeds, parameters, environment and accepted authority. Git records the source and selected controls; the existing R73 provenance records describe generations.
 
-This is a navigation/status guide as of 9 October 2026, not a new author ruling or a new production freeze. The [full source catalogue](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/project_repository_20261009/catalog/code_inventory.csv>) supplies hashes and CLI flags, and the [generation pointers](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/project_repository_20261009/catalog/generation_provenance_paths.csv>) locate saved provenance.
+This is a navigation/status guide as of 9 October 2026, not a new author ruling or a new production freeze. The [full source catalogue](<catalog/code_inventory.csv>) supplies hashes and CLI flags, and the [generation pointers](<catalog/generation_provenance_paths.csv>) locate saved provenance.
 
 | Layer or family | Purpose and implementation | Governing/status record |
 |---|---|---|
@@ -19,7 +21,7 @@ This is a navigation/status guide as of 9 October 2026, not a new author ruling 
 | L8 hydrology | Water balance, lake balance, drainage graphs, accumulation/discharge and continent routing | All indexed S13 basins have design dispositions; rebuilt physical outlets remain |
 | L9/final physical delivery | Storm/seasonal susceptibility and comfort diagnostics, GIS layers, map styles and globe/overlays | Finish line remains downstream of accepted physical layers; biomes and biological/cultural authorship belong to L10+ |
 
-The actual climate loader `cearoi_climate_loader_v1.py` points to `climate_stage_freeze_20260922_v16.json`; experiments can explicitly choose another freeze. Preserve that distinction. The September 15 goals document's old L8 status is historical. Use the [S10 completion record](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/CEAROI_S10_COMPLETE_RECORD_2026-09-23.md>) and later rulings for subsequent work.
+The actual climate loader `cearoi_climate_loader_v1.py` points to `climate_stage_freeze_20260922_v16.json`; experiments can explicitly choose another freeze. Preserve that distinction. The September 15 goals document's old L8 status is historical. Use the [S10 completion record](<../../CEAROI_S10_COMPLETE_RECORD_2026-09-23.md>) and later rulings for subsequent work.
 
 The intended terrain sequence is field → LEM → seam → glacial → plains → interiors/constraints → final conditioning/QA, with fjord opening, marine work and assembly ordered by the effective plan. Exact stage order and representation must be reconciled before a production run; this repository setup does not implement that integration.
 
@@ -37,8 +39,8 @@ The intended terrain sequence is field → LEM → seam → glacial → plains �
 | `c1_terrain_routing_qa_v4.py`, `c1_s13_moat_check_v1.py` | QA tools available | Final numerical or visual acceptance merely from installation |
 | `cearoi_provenance_v1.py`, `c1_tracked_run_v2.py` | R73 source/input/output provenance infrastructure | A semantically correct result just because provenance is present |
 
-Known blockers are described in the [execution assessment](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/project_execution_assessment_20261009/ASSESSMENT.md>): bed/water handoff, domain restore, locality/junction validation and production-chain integration. Preserve withdrawn erodibility bands as historical code, with withdrawal explicit. Do not use the baseline Git tag as a model release.
+Known blockers are described in the [execution assessment](<../project_execution_assessment_20261009/ASSESSMENT.md>): bed/water handoff, domain restore, locality/junction validation and production-chain integration. Preserve withdrawn erodibility bands as historical code, with withdrawal explicit. Do not use the baseline Git tag as a model release.
 
-Implementation has advanced in the [portable foundation](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/README.md>): typed contracts, byte-verified references, strict completion and checkpoint/Windows supervision have bounded evidence. A read-only audit binds 184 immediate/implicit terrain/mask/historical-hydrology references, including exact cold relocations. Legacy numerical operators and the medium runner remain unmigrated. The [current handoff](<C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding/ChatGPT/world_model/HANDOFF_RUN_CONTROL.md>) records remaining closure, runtime diagnosis and actual model/app/reboot proof.
+Implementation has advanced in the [portable foundation](<../world_model/README.md>): typed contracts, byte-verified references, strict completion and checkpoint/Windows supervision have bounded evidence. A read-only audit binds 184 immediate/implicit terrain/mask/historical-hydrology references, including exact cold relocations. Legacy numerical operators and the medium runner remain unmigrated. The [current handoff](<../world_model/HANDOFF_RUN_CONTROL.md>) records remaining closure, runtime diagnosis and actual model/app/reboot proof.
 
 States used going forward: **historical**, **installed**, **staged control**, **previewed**, **integrated**, **numerically verified**, **visually accepted**, **superseded/withdrawn**. These are separate claims. Every model promotion should name its Git commit, R73 generation IDs, actual acceptance files and author sign-off where required.
