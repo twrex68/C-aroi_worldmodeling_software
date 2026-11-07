@@ -120,7 +120,34 @@ def static_info(path, digest, cache):
     return info
 
 
-def main():
+def configure(argv=None):
+    """Optional dated snapshots. With no arguments the original catalogue paths are used unchanged."""
+    import argparse
+    global PROJECT, CATALOG, LOCAL
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, help="project root to scan (default: the checkout containing this tool)")
+    parser.add_argument("--out", type=Path, help="new catalogue directory; must not already contain files. "
+                        "The asset inventory goes to <out>/.local/ (Git-ignored).")
+    args = parser.parse_args(argv)
+    if args.root is not None:
+        PROJECT = args.root.resolve()
+        if not (PROJECT / "ChatGPT/project_repository_20261009").is_dir():
+            parser.error(f"--root does not look like the project root: {PROJECT}")
+    if args.out is not None:
+        out = args.out.resolve()
+        if out.exists() and any(out.iterdir()):
+            parser.error(f"--out already contains files; choose a new snapshot directory: {out}")
+        CATALOG, LOCAL = out, out / ".local"
+    return CATALOG
+
+
+def main(argv=None):
+    configure(argv)
+    skip_prefixes = {"ChatGPT/project_repository_20261009/catalog/"}
+    try:
+        skip_prefixes.add(CATALOG.resolve().relative_to(PROJECT.resolve()).as_posix() + "/")
+    except ValueError:
+        pass  # output outside the scanned root
     CATALOG.mkdir(parents=True, exist_ok=True)
     LOCAL.mkdir(parents=True, exist_ok=True)
     scanned_at = datetime.now(timezone.utc).isoformat()
@@ -132,7 +159,7 @@ def main():
     counts = Counter()
     for path, stat in walk(PROJECT):
         rel = path.relative_to(PROJECT).as_posix()
-        if rel.startswith("ChatGPT/project_repository_20261009/catalog/"):
+        if any(rel.startswith(prefix) for prefix in skip_prefixes):
             continue
         top = rel.split("/")[0] if "/" in rel else "(root files)"
         totals[top][0] += 1
