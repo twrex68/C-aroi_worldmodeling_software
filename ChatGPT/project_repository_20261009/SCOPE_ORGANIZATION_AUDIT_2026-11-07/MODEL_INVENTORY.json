@@ -1,0 +1,825 @@
+{
+ "schema": "scope-audit-model-inventory-v1",
+ "audit": "2026-11-07",
+ "head": "1417a4112e9fb34ba1f524584f19a0af49bab5ee",
+ "method": "executable selection from runner v59 source lines and loader constants; version counts from inventory/version_families.csv",
+ "families": [
+  {
+   "id": "runner",
+   "layer": "orchestration",
+   "purpose": "Medium chain: stage DAG, tracked runs, provenance, plates; fine-review branch",
+   "toolkit_or_cearoi": "cearoi",
+   "family": "c1_s12_medium_chain",
+   "versions": {
+    "versions_on_disk": 59,
+    "min_v": "1",
+    "max_v": "59",
+    "untracked_versions": []
+   },
+   "selected_executable": "c1_s12_medium_chain_v59.py (general path HOLD; --compare-saved, --fine-review only)",
+   "candidates_not_wired": [],
+   "selection_evidence": "manifest runner_gap.entry; v59:69-80 hold",
+   "status": {
+    "implemented": true,
+    "tested": "manifest hash in CI; no execution test",
+    "scientifically_validated": false,
+    "author_accepted": false,
+    "released": false
+   },
+   "location": "git tracked",
+   "cearoi_specific_embedding": "sheet slugs, districts, absolute project root via cearoi_provenance PROJECT",
+   "limitations": "Hold message says 250 m (superseded by 25 m)",
+   "notes": "",
+   "status_note": "implemented/tested/validated/accepted kept distinct; released=False for all"
+  },
+  {
+   "id": "source_support",
+   "layer": "L3 controls/sources",
+   "purpose": "Earth-bank source support, authored-grid controls, retained 25 m",
+   "toolkit_or_cearoi": "toolkit mechanism / cearoi config",
+   "family": "l3_source_support",
+   "versions": {
+    "versions_on_disk": 27,
+    "min_v": "1",
+    "max_v": "27",
+    "untracked_versions": []
+   },
+   "selected_executable": "l3_source_support_v26.py (manifest stage controls)",
+   "candidates_not_wired": [],
+   "selection_evidence": "manifest stages[controls]",
+   "status": {
+    "implemented": true,
+    "tested": "partial",
+    "scientifically_validated": "plains bank only",
+    "author_accepted": "plains sources accepted",
+    "released": false
+   },
+   "location": "git tracked",
+   "cearoi_specific_embedding": "LP feature IDs",
+   "limitations": "1 of required subclass banks",
+   "notes": "",
+   "status_note": "implemented/tested/validated/accepted kept distinct; released=False for all"
+  },
+  {
+   "id": "uplift",
+   "layer": "L3 Stage C",
+   "purpose": "Uplift field by family/region/island contract",
+   "toolkit_or_cearoi": "cearoi-tuned",
+   "family": "l3_uplift_field",
+   "versions": {
+    "versions_on_disk": 35,
+    "min_v": "1",
+    "max_v": "35",
+    "untracked_versions": []
+   },
+   "selected_executable": "l3_uplift_field_v34.py (native source) | v26 (legacy) by flag",
+   "candidates_not_wired": [],
+   "selection_evidence": "runner c1_s12_medium_chain_v59.py:1476-1480",
+   "status": {
+    "implemented": true,
+    "tested": "regressions recorded",
+    "scientifically_validated": "partial",
+    "author_accepted": "historical sheets",
+    "released": false
+   },
+   "location": "git tracked",
+   "cearoi_specific_embedding": "regions file, R-ruling constants",
+   "limitations": "fine 25 m integration pending",
+   "notes": "",
+   "status_note": "implemented/tested/validated/accepted kept distinct; released=False for all"
+  },
+  {
+   "id": "mountain_lem",
+   "layer": "L3 Stage D",
+   "purpose": "Uplift-to-envelope landscape evolution driver (stream power, ceilings, passes, lones)",
+   "toolkit_or_cearoi": "core operator, cearoi-tuned",
+   "family": "l3_mountain_lem",
+   "versions": {
+    "versions_on_disk": 63,
+    "min_v": "1",
+    "max_v": "64",
+    "untracked_versions": []
+   },
+   "selected_executable": "v63 if --lone-carve-review; v62 bed-completion; v61 native review; v45 verified native; else v44",
+   "candidates_not_wired": [],
+   "selection_evidence": "runner c1_s12_medium_chain_v59.py:1488-1492",
+   "status": {
+    "implemented": true,
+    "tested": "kernel tests",
+    "scientifically_validated": "pilot windows",
+    "author_accepted": "accepted carving line (specific)",
+    "released": false
+   },
+   "location": "git tracked",
+   "cearoi_specific_embedding": "type tables, regions, contracts s13_stage_d_input_contract_v7/v8.json",
+   "limitations": "flag cascade; physical timestep calibration pending",
+   "notes": "",
+   "status_note": "implemented/tested/validated/accepted kept distinct; released=False for all"
+  },
+  {
+   "id": "seam",
+   "layer": "L3",
+   "purpose": "Plateau/cliff seam grading (R106)",
+   "toolkit_or_cearoi": "core operator",
+   "family": "l3_seam_grade",
+   "versions": {
+    "versions_on_disk": 15,
+    "min_v": "1",
+    "max_v": "15",
+    "untracked_versions": []
+   },
+   "selected_executable": "l3_seam_grade_v7.py",
+   "candidates_not_wired": [
+    "l3_seam_grade_v15.py (manifest candidate)",
+    "v12"
+   ],
+   "selection_evidence": "runner c1_s12_medium_chain_v59.py:1511 vs manifest stages[seams]",
+   "status": {
+    "implemented": true,
+    "tested": "partial",
+    "scientifically_validated": "no",
+    "author_accepted": "no",
+    "released": false
+   },
+   "location": "git tracked",
+   "cearoi_specific_embedding": "R106 constants",
+   "limitations": "binding mismatch F01",
+   "notes": "",
+   "status_note": "implemented/tested/validated/accepted kept distinct; released=False for all"
+  },
+  {
+   "id": "glacial",
+   "layer": "L3 Stage E",
+   "purpose": "Glacial/fjord trough carving, receiving-water datum",
+   "toolkit_or_cearoi": "core operator",
+   "family": "l3_glacial",
+   "versions": {
+    "versions_on_disk": 11,
+    "min_v": "1",
+    "max_v": "12",
+    "untracked_versions": []
+   },
+   "selected_executable": "l3_glacial_v10.py",
+   "candidates_not_wired": [
+    "l3_glacial_v12.py"
+   ],
+   "selection_evidence": "runner c1_s12_medium_chain_v59.py:1514",
+   "status": {
+    "implemented": true,
+    "tested": "partial",
+    "scientifically_validated": "Norway calibration (historical)",
+    "author_accepted": "historical",
+    "released": false
+   },
+   "location": "git tracked",
+   "cearoi_specific_embedding": "fjord districts",
+   "limitations": "binding mismatch F01",
+   "notes": "",
+   "status_note": "implemented/tested/validated/accepted kept distinct; released=False for all"
+  },
+  {
+   "id": "plains",
+   "layer": "L3 Stage F",
+   "purpose": "Plains, fans, meanders, deltas, lake beds; later gradient/soft-profile fitter (F125/F126)",
+   "toolkit_or_cearoi": "core operator",
+   "family": "l3_plains_stage",
+   "versions": {
+    "versions_on_disk": 126,
+    "min_v": "1",
+    "max_v": "126",
+    "untracked_versions": []
+   },
+   "selected_executable": "main path v11; --fine-review cascade v58/v75/v78/v93/v94/v95",
+   "candidates_not_wired": [
+    "l3_plains_stage_v125.py",
+    "l3_plains_stage_v126.py (F126 soft profile, opt-in API)"
+   ],
+   "selection_evidence": "runner c1_s12_medium_chain_v59.py:1518,1756; repair plan 7 Nov",
+   "status": {
+    "implemented": true,
+    "tested": "F125->F126 null bit-exact; oracle",
+    "scientifically_validated": "plains pilot",
+    "author_accepted": "fitted detail / profile detail accepted (specific fields)",
+    "released": false
+   },
+   "location": "git tracked",
+   "cearoi_specific_embedding": "pilot profiles",
+   "limitations": "126 versions + 99 patchers; weights unselected",
+   "notes": "",
+   "status_note": "implemented/tested/validated/accepted kept distinct; released=False for all"
+  },
+  {
+   "id": "interiors",
+   "layer": "L3",
+   "purpose": "Mountain interiors (medium update)",
+   "toolkit_or_cearoi": "cearoi-tuned",
+   "family": "l3_mountain_interiors",
+   "versions": {
+    "versions_on_disk": 13,
+    "min_v": "2",
+    "max_v": "14",
+    "untracked_versions": []
+   },
+   "selected_executable": "l3_mountain_interiors_v11.py",
+   "candidates_not_wired": [
+    "v14"
+   ],
+   "selection_evidence": "runner c1_s12_medium_chain_v59.py:1534",
+   "status": {
+    "implemented": true,
+    "tested": "partial",
+    "scientifically_validated": "no",
+    "author_accepted": "historical",
+    "released": false
+   },
+   "location": "git tracked",
+   "cearoi_specific_embedding": "districts",
+   "limitations": "binding mismatch F01",
+   "notes": "",
+   "status_note": "implemented/tested/validated/accepted kept distinct; released=False for all"
+  },
+  {
+   "id": "spike_grade",
+   "layer": "L3",
+   "purpose": "Isolated spike grading (R110)",
+   "toolkit_or_cearoi": "core",
+   "family": "l3_spike_grade",
+   "versions": {
+    "versions_on_disk": 2,
+    "min_v": "1",
+    "max_v": "2",
+    "untracked_versions": []
+   },
+   "selected_executable": "l3_spike_grade_v1.py",
+   "candidates_not_wired": [],
+   "selection_evidence": "runner c1_s12_medium_chain_v59.py:1547",
+   "status": {
+    "implemented": true,
+    "tested": "partial",
+    "scientifically_validated": "no",
+    "author_accepted": "historical rule",
+    "released": false
+   },
+   "location": "git tracked",
+   "cearoi_specific_embedding": "R110",
+   "limitations": "",
+   "notes": "",
+   "status_note": "implemented/tested/validated/accepted kept distinct; released=False for all"
+  },
+  {
+   "id": "sea_cliff",
+   "layer": "L3",
+   "purpose": "1,100 m sea-cliff collapse (world constant)",
+   "toolkit_or_cearoi": "cearoi constant in operator",
+   "family": "l3_sea_cliff_collapse",
+   "versions": {
+    "versions_on_disk": 2,
+    "min_v": "1",
+    "max_v": "2",
+    "untracked_versions": []
+   },
+   "selected_executable": "l3_sea_cliff_collapse_v1.py",
+   "candidates_not_wired": [],
+   "selection_evidence": "runner c1_s12_medium_chain_v59.py:1550",
+   "status": {
+    "implemented": true,
+    "tested": "checker c1_sea_cliff_check_v2",
+    "scientifically_validated": "no",
+    "author_accepted": "R107 rule",
+    "released": false
+   },
+   "location": "git tracked",
+   "cearoi_specific_embedding": "1100 m limit hard-coded rule",
+   "limitations": "should be world config",
+   "notes": "",
+   "status_note": "implemented/tested/validated/accepted kept distinct; released=False for all"
+  },
+  {
+   "id": "drainage_integrity",
+   "layer": "L3/L8",
+   "purpose": "Hybrid breach-fill drainage conditioning",
+   "toolkit_or_cearoi": "core operator",
+   "family": "l3_drainage_integrity",
+   "versions": {
+    "versions_on_disk": 14,
+    "min_v": "1",
+    "max_v": "14",
+    "untracked_versions": []
+   },
+   "selected_executable": "l3_drainage_integrity_v6.py",
+   "candidates_not_wired": [
+    "v9",
+    "v11",
+    "v12",
+    "v14 (manifest)"
+   ],
+   "selection_evidence": "runner c1_s12_medium_chain_v59.py:1531",
+   "status": {
+    "implemented": true,
+    "tested": "tests in scripts",
+    "scientifically_validated": "partial",
+    "author_accepted": "historical sheets",
+    "released": false
+   },
+   "location": "git tracked",
+   "cearoi_specific_embedding": "sanctioned basins list",
+   "limitations": "best candidate for first second-world extraction",
+   "notes": "",
+   "status_note": "implemented/tested/validated/accepted kept distinct; released=False for all"
+  },
+  {
+   "id": "routing_qa",
+   "layer": "QA",
+   "purpose": "Terrain routing QA",
+   "toolkit_or_cearoi": "core",
+   "family": "c1_terrain_routing_qa",
+   "versions": {
+    "versions_on_disk": 5,
+    "min_v": "1",
+    "max_v": "5",
+    "untracked_versions": []
+   },
+   "selected_executable": "c1_terrain_routing_qa_v4.py",
+   "candidates_not_wired": [],
+   "selection_evidence": "runner c1_s12_medium_chain_v59.py:1560",
+   "status": {
+    "implemented": true,
+    "tested": "n/a",
+    "scientifically_validated": "n/a",
+    "author_accepted": "n/a",
+    "released": false
+   },
+   "location": "git tracked",
+   "cearoi_specific_embedding": "gates per rulings",
+   "limitations": "",
+   "notes": "",
+   "status_note": "implemented/tested/validated/accepted kept distinct; released=False for all"
+  },
+  {
+   "id": "dem_anchors",
+   "layer": "comparison",
+   "purpose": "Earth DEM anchors / fine metrics",
+   "toolkit_or_cearoi": "toolkit",
+   "family": "c1_dem_anchors",
+   "versions": {
+    "versions_on_disk": 8,
+    "min_v": "1",
+    "max_v": "8",
+    "untracked_versions": []
+   },
+   "selected_executable": "not runner-bound; manifest comparison v8",
+   "candidates_not_wired": [
+    "v8"
+   ],
+   "selection_evidence": "manifest stages[comparison]",
+   "status": {
+    "implemented": true,
+    "tested": "partial",
+    "scientifically_validated": "partial",
+    "author_accepted": "n/a",
+    "released": false
+   },
+   "location": "git tracked",
+   "cearoi_specific_embedding": "ETOPO-era anchors historical",
+   "limitations": "ETOPO has no acceptance role (31 Oct)",
+   "notes": "",
+   "status_note": "implemented/tested/validated/accepted kept distinct; released=False for all"
+  },
+  {
+   "id": "world_model_core",
+   "layer": "toolkit core",
+   "purpose": "Contracts, fields, geometry, cell areas, registration, routing validation, water budget, lake area/storage, discharge, payload, provenance, completion, checkpoint, supervisor, owned process, Windows job, production readiness",
+   "toolkit_or_cearoi": "toolkit",
+   "family": null,
+   "versions": null,
+   "selected_executable": "package world_model (ChatGPT/world_model/*.py)",
+   "candidates_not_wired": [],
+   "selection_evidence": "CI workflow; TESTING.md",
+   "status": {
+    "implemented": true,
+    "tested": "CI 181 Windows; 165+16 skip Linux (run 42407092586, local record); 181/181 re-run in exported HEAD 2026-11-07",
+    "scientifically_validated": "oracle-level",
+    "author_accepted": "n/a",
+    "released": false
+   },
+   "location": "git tracked",
+   "cearoi_specific_embedding": "none in core; Cëaroi via profiles",
+   "limitations": "second-world workflow unproven",
+   "notes": "",
+   "status_note": "implemented/tested/validated/accepted kept distinct; released=False for all"
+  },
+  {
+   "id": "l4_ocean_thermal",
+   "layer": "L4",
+   "purpose": "Stommel/Godfrey ocean, EBM, air2d, ocean-EBM coupling, snow-albedo",
+   "toolkit_or_cearoi": "core",
+   "family": "c1_l4_ocean_repointed",
+   "versions": {
+    "versions_on_disk": 7,
+    "min_v": "1",
+    "max_v": "7",
+    "untracked_versions": []
+   },
+   "selected_executable": "via climate freeze v16 (cearoi_climate_loader_v1.py:61)",
+   "candidates_not_wired": [],
+   "selection_evidence": "loader FREEZE constant",
+   "status": {
+    "implemented": true,
+    "tested": "null checks",
+    "scientifically_validated": "R71-2 baseline (old geography)",
+    "author_accepted": "R71-2",
+    "released": false
+   },
+   "location": "git tracked",
+   "cearoi_specific_embedding": "star/greenhouse constants",
+   "limitations": "must recompute on new geography",
+   "notes": "",
+   "status_note": "implemented/tested/validated/accepted kept distinct; released=False for all"
+  },
+  {
+   "id": "l5_winds",
+   "layer": "L5",
+   "purpose": "Wind belts/seasonal lag",
+   "toolkit_or_cearoi": "core",
+   "family": "c1_l5_winds",
+   "versions": {
+    "versions_on_disk": 10,
+    "min_v": "1",
+    "max_v": "10",
+    "untracked_versions": []
+   },
+   "selected_executable": "freeze v16 selection",
+   "candidates_not_wired": [],
+   "selection_evidence": "loader",
+   "status": {
+    "implemented": true,
+    "tested": "null checks",
+    "scientifically_validated": "old geography",
+    "author_accepted": "R71-2",
+    "released": false
+   },
+   "location": "git tracked",
+   "cearoi_specific_embedding": "",
+   "limitations": "16-phase output not implemented",
+   "notes": "",
+   "status_note": "implemented/tested/validated/accepted kept distinct; released=False for all"
+  },
+  {
+   "id": "l6_precip",
+   "layer": "L6",
+   "purpose": "Precipitation/aridity",
+   "toolkit_or_cearoi": "core",
+   "family": "c1_l6_precip",
+   "versions": {
+    "versions_on_disk": 8,
+    "min_v": "1",
+    "max_v": "10",
+    "untracked_versions": []
+   },
+   "selected_executable": "freeze v16 selection",
+   "candidates_not_wired": [],
+   "selection_evidence": "loader",
+   "status": {
+    "implemented": true,
+    "tested": "partial",
+    "scientifically_validated": "old geography",
+    "author_accepted": "R71-2",
+    "released": false
+   },
+   "location": "git tracked",
+   "cearoi_specific_embedding": "",
+   "limitations": "16-phase output not implemented",
+   "notes": "",
+   "status_note": "implemented/tested/validated/accepted kept distinct; released=False for all"
+  },
+  {
+   "id": "l7_koppen",
+   "layer": "L7",
+   "purpose": "Köppen classification",
+   "toolkit_or_cearoi": "core",
+   "family": "c1_l7_koppen",
+   "versions": {
+    "versions_on_disk": 3,
+    "min_v": "1",
+    "max_v": "3",
+    "untracked_versions": []
+   },
+   "selected_executable": "freeze v16 selection",
+   "candidates_not_wired": [],
+   "selection_evidence": "loader",
+   "status": {
+    "implemented": true,
+    "tested": "band fractions",
+    "scientifically_validated": "old geography",
+    "author_accepted": "R71-2",
+    "released": false
+   },
+   "location": "git tracked",
+   "cearoi_specific_embedding": "",
+   "limitations": "",
+   "notes": "",
+   "status_note": "implemented/tested/validated/accepted kept distinct; released=False for all"
+  },
+  {
+   "id": "l8_hydrology",
+   "layer": "L8",
+   "purpose": "Continent routing, water/lake balance",
+   "toolkit_or_cearoi": "core",
+   "family": "c1_l8_route_sheet",
+   "versions": {
+    "versions_on_disk": 16,
+    "min_v": "1",
+    "max_v": "16",
+    "untracked_versions": []
+   },
+   "selected_executable": "c1_l8_route_sheet_v16 (historical rollouts via .ps1)",
+   "candidates_not_wired": [],
+   "selection_evidence": "L8 rollout scripts",
+   "status": {
+    "implemented": true,
+    "tested": "partial",
+    "scientifically_validated": "historical geography",
+    "author_accepted": "historical",
+    "released": false
+   },
+   "location": "git tracked",
+   "cearoi_specific_embedding": "sheet rollouts per continent",
+   "limitations": "rebuild on new terrain",
+   "notes": "",
+   "status_note": "implemented/tested/validated/accepted kept distinct; released=False for all"
+  },
+  {
+   "id": "l9_hazards",
+   "layer": "L9",
+   "purpose": "Storm/convection/monsoon regions",
+   "toolkit_or_cearoi": "core (planned)",
+   "family": null,
+   "versions": null,
+   "selected_executable": "none (charter: historical only)",
+   "candidates_not_wired": [],
+   "selection_evidence": "charter",
+   "status": {
+    "implemented": false,
+    "tested": false,
+    "scientifically_validated": false,
+    "author_accepted": false,
+    "released": false
+   },
+   "location": "n/a",
+   "cearoi_specific_embedding": "",
+   "limitations": "calibration contract ADQ-56 first",
+   "notes": "",
+   "status_note": "implemented/tested/validated/accepted kept distinct; released=False for all"
+  },
+  {
+   "id": "bathymetry",
+   "layer": "marine",
+   "purpose": "Stage B bathymetry, gates, trenches, reefs",
+   "toolkit_or_cearoi": "core",
+   "family": "c1_bathymetry_stageb",
+   "versions": {
+    "versions_on_disk": 7,
+    "min_v": "1",
+    "max_v": "7",
+    "untracked_versions": []
+   },
+   "selected_executable": "v7 historical",
+   "candidates_not_wired": [],
+   "selection_evidence": "file family",
+   "status": {
+    "implemented": true,
+    "tested": "gates",
+    "scientifically_validated": "partial",
+    "author_accepted": "R114-R116 rules",
+    "released": false
+   },
+   "location": "git tracked",
+   "cearoi_specific_embedding": "ruled trenches",
+   "limitations": "spacing plan pending; rebuild on new land",
+   "notes": "",
+   "status_note": "implemented/tested/validated/accepted kept distinct; released=False for all"
+  },
+  {
+   "id": "stitch",
+   "layer": "assembly",
+   "purpose": "World stitch, Stage H/I",
+   "toolkit_or_cearoi": "core",
+   "family": "c1_world_stitch",
+   "versions": {
+    "versions_on_disk": 2,
+    "min_v": "1",
+    "max_v": "2",
+    "untracked_versions": []
+   },
+   "selected_executable": "b1 base stitch (historical)",
+   "candidates_not_wired": [],
+   "selection_evidence": "charter registration",
+   "status": {
+    "implemented": true,
+    "tested": "rechecks",
+    "scientifically_validated": "n/a",
+    "author_accepted": "historical",
+    "released": false
+   },
+   "location": "git tracked",
+   "cearoi_specific_embedding": "sheet list",
+   "limitations": "final stitch depends on rebuilt terrain",
+   "notes": "",
+   "status_note": "implemented/tested/validated/accepted kept distinct; released=False for all"
+  },
+  {
+   "id": "gis_export",
+   "layer": "delivery",
+   "purpose": "Lossless raster conversion, CRS adapter, ArcGIS readback/render validation",
+   "toolkit_or_cearoi": "toolkit",
+   "family": "run_pilot",
+   "versions": {
+    "versions_on_disk": 2,
+    "min_v": "2",
+    "max_v": "3",
+    "untracked_versions": []
+   },
+   "selected_executable": "run_pilot_v3.py + crs_adapter_v2.py + verify_pilot_v3.py",
+   "candidates_not_wired": [],
+   "selection_evidence": "manifest stages[gis_export]",
+   "status": {
+    "implemented": true,
+    "tested": "99-raster ArcGIS readback (pilot)",
+    "scientifically_validated": "n/a",
+    "author_accepted": "no",
+    "released": false
+   },
+   "location": "git tracked; .venv ignored",
+   "cearoi_specific_embedding": "custom sphere WKT",
+   "limitations": "no GeoPackage/persistent-ID producer; not production-qualified at 25 m",
+   "notes": "",
+   "status_note": "implemented/tested/validated/accepted kept distinct; released=False for all"
+  },
+  {
+   "id": "globe_viewer",
+   "layer": "delivery",
+   "purpose": "Offline interactive globe",
+   "toolkit_or_cearoi": "toolkit",
+   "family": null,
+   "versions": null,
+   "selected_executable": "none",
+   "candidates_not_wired": [],
+   "selection_evidence": "no HTML/JS globe code in tree",
+   "status": {
+    "implemented": false,
+    "tested": false,
+    "scientifically_validated": false,
+    "author_accepted": false,
+    "released": false
+   },
+   "location": "n/a",
+   "cearoi_specific_embedding": "",
+   "limitations": "charter defines acceptance",
+   "notes": "",
+   "status_note": "implemented/tested/validated/accepted kept distinct; released=False for all"
+  },
+  {
+   "id": "provenance",
+   "layer": "infrastructure",
+   "purpose": "R73 provenance, tracked runs, generation registry",
+   "toolkit_or_cearoi": "toolkit",
+   "family": "c1_tracked_run",
+   "versions": {
+    "versions_on_disk": 4,
+    "min_v": "1",
+    "max_v": "4",
+    "untracked_versions": []
+   },
+   "selected_executable": "c1_tracked_run_v2/v3/v4 by stage (runner)",
+   "candidates_not_wired": [],
+   "selection_evidence": "runner c1_s12_medium_chain_v59.py:1309,1644,1703",
+   "status": {
+    "implemented": true,
+    "tested": "yes",
+    "scientifically_validated": "n/a",
+    "author_accepted": "n/a",
+    "released": false
+   },
+   "location": "git tracked; code_store partly untracked",
+   "cearoi_specific_embedding": "PROJECT from __file__",
+   "limitations": "path-sensitive identities",
+   "notes": "",
+   "status_note": "implemented/tested/validated/accepted kept distinct; released=False for all"
+  },
+  {
+   "id": "carrand_owner_tools",
+   "layer": "pilot tooling",
+   "purpose": "Carrand pilot owner/preservation/progress tools",
+   "toolkit_or_cearoi": "cearoi",
+   "family": "audit_carrand_preservation",
+   "versions": {
+    "versions_on_disk": 28,
+    "min_v": "1",
+    "max_v": "28",
+    "untracked_versions": []
+   },
+   "selected_executable": "not runner-bound",
+   "candidates_not_wired": [],
+   "selection_evidence": "tool family",
+   "status": {
+    "implemented": true,
+    "tested": "per-run",
+    "scientifically_validated": "n/a",
+    "author_accepted": "n/a",
+    "released": false
+   },
+   "location": "mostly tracked; 6 postpass tools untracked",
+   "cearoi_specific_embedding": "absolute paths in 60 tools",
+   "limitations": "historical pilot; evidence references some untracked tools",
+   "notes": "",
+   "status_note": "implemented/tested/validated/accepted kept distinct; released=False for all"
+  },
+  {
+   "id": "scratch_probes",
+   "layer": "diagnostics",
+   "purpose": "Earth source inspection, branch placement, fit qualification probes (Oct 31–Nov 7)",
+   "toolkit_or_cearoi": "cearoi",
+   "family": "earth_source_inspection_20261031",
+   "versions": {
+    "versions_on_disk": 62,
+    "min_v": "2",
+    "max_v": "63",
+    "untracked_versions": [
+     "earth_source_inspection_20261031_v4.py",
+     "earth_source_inspection_20261031_v5.py",
+     "earth_source_inspection_20261031_v6.py",
+     "earth_source_inspection_20261031_v7.py",
+     "earth_source_inspection_20261031_v8.py",
+     "earth_source_inspection_20261031_v9.py",
+     "earth_source_inspection_20261031_v10.py",
+     "earth_source_inspection_20261031_v11.py",
+     "earth_source_inspection_20261031_v12.py",
+     "earth_source_inspection_20261031_v13.py",
+     "earth_source_inspection_20261031_v14.py",
+     "earth_source_inspection_20261031_v15.py",
+     "earth_source_inspection_20261031_v16.py",
+     "earth_source_inspection_20261031_v17.py",
+     "earth_source_inspection_20261031_v18.py",
+     "earth_source_inspection_20261031_v19.py",
+     "earth_source_inspection_20261031_v20.py",
+     "earth_source_inspection_20261031_v21.py",
+     "earth_source_inspection_20261031_v22.py",
+     "earth_source_inspection_20261031_v23.py",
+     "earth_source_inspection_20261031_v24.py",
+     "earth_source_inspection_20261031_v25.py",
+     "earth_source_inspection_20261031_v26.py",
+     "earth_source_inspection_20261031_v27.py",
+     "earth_source_inspection_20261031_v28.py",
+     "earth_source_inspection_20261031_v29.py",
+     "earth_source_inspection_20261031_v30.py",
+     "earth_source_inspection_20261031_v31.py",
+     "earth_source_inspection_20261031_v32.py",
+     "earth_source_inspection_20261031_v33.py"
+    ]
+   },
+   "selected_executable": "not runner-bound",
+   "candidates_not_wired": [],
+   "selection_evidence": "evidence references",
+   "status": {
+    "implemented": true,
+    "tested": "n/a",
+    "scientifically_validated": "n/a",
+    "author_accepted": "n/a",
+    "released": false
+   },
+   "location": "537 untracked, 92 tracked",
+   "cearoi_specific_embedding": "yes",
+   "limitations": "some named by saved evidence (F02)",
+   "notes": "",
+   "status_note": "implemented/tested/validated/accepted kept distinct; released=False for all"
+  },
+  {
+   "id": "legacy_cascade",
+   "layer": "historical",
+   "purpose": "Earlier physical cascade (modeling/cearoi_model), Claude outputs, archives",
+   "toolkit_or_cearoi": "historical",
+   "family": "sst_overturning",
+   "versions": {
+    "versions_on_disk": 7,
+    "min_v": "14",
+    "max_v": "20",
+    "untracked_versions": []
+   },
+   "selected_executable": "none",
+   "candidates_not_wired": [],
+   "selection_evidence": "README: historical evidence",
+   "status": {
+    "implemented": true,
+    "tested": "historical",
+    "scientifically_validated": "historical",
+    "author_accepted": "historical",
+    "released": false
+   },
+   "location": "git tracked source",
+   "cearoi_specific_embedding": "yes",
+   "limitations": "reuse only with recorded status",
+   "notes": "",
+   "status_note": "implemented/tested/validated/accepted kept distinct; released=False for all"
+  }
+ ]
+}
