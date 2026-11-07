@@ -5,7 +5,7 @@ This folder holds two different kinds of file:
 - a small number of **world and policy configurations**;
 - several thousand **pilot contracts and run records** produced during the Carrand, Saral and LP pilots.
 
-[INDEX.json](INDEX.json) classifies every file by name pattern. `tests/test_profiles_index.py` fails if any file is left unclassified.
+[INDEX.json](INDEX.json) classifies every file by its recursive, POSIX relative path. `tests/test_profiles_index.py` fails if any file is left unclassified, including nested files. Only the root `INDEX.json` and `INDEX.md` are excluded.
 
 The index is classification only. No file has been moved, and no approval status changes. Tools and hash-pinned records reference the existing paths, so existing files stay where they are.
 
@@ -19,6 +19,6 @@ The index is classification only. No file has been moved, and no approval status
 
 Conventions for **new** files (7 November 2026):
 
-- Put new world definitions under `profiles/worlds/<world_id>/`.
+- Put new world definitions at `profiles/worlds/<world_id>/world_v<version>.json` and policies at `profiles/worlds/<world_id>/policy_v<version>.json`.
 - Write new run records under `evidence/<run>/`, not here.
 - When a new family is added here, add a rule to `INDEX.json` in the same commit.

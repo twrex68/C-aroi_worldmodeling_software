@@ -2,9 +2,11 @@
   "schema": "profiles-index-v1",
   "created": "2026-11-07",
   "purpose": "Classify every file in profiles/ so world configuration can be told apart from pilot contracts and run records. Classification only: no file is moved, renamed or re-hashed, and no approval status changes.",
-  "matching": "Each file name is tested against the rules in order with fnmatch; the first matching rule classifies it. INDEX.json and INDEX.md are excluded.",
+  "matching": "Each recursive POSIX relative file path is tested against the rules in order with fnmatch; the first matching rule classifies it. Only the exact excluded_paths are excluded.",
+  "excluded_paths": ["INDEX.json", "INDEX.md"],
   "conventions_for_new_files": {
-    "world_profile": "profiles/worlds/<world_id>/",
+    "world_profile": "profiles/worlds/<world_id>/world_v<version>.json",
+    "world_policy": "profiles/worlds/<world_id>/policy_v<version>.json",
     "pilot_run_record": "evidence/<run_or_pilot>/ (not profiles/)",
     "existing_files": "stay at their current paths; tools and hash-pinned records reference them"
   },
@@ -16,6 +18,8 @@
     "pilot_run_record": "Bounded-run contracts, preservation records, dependency lists and verification records produced during the Carrand, Saral and LP pilots. Historical evidence; keep immutable."
   },
   "rules": [
+    {"pattern": "worlds/*/world_v*.json", "category": "world_profile"},
+    {"pattern": "worlds/*/policy_v*.json", "category": "world_policy"},
     {"pattern": "example_world_v*.json", "category": "world_profile", "world": "example-moon"},
     {"pattern": "cearoi_v*.json", "category": "world_profile", "world": "cearoi"},
     {"pattern": "cearoi_policy_v*.json", "category": "world_policy", "world": "cearoi"},

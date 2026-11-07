@@ -2,6 +2,7 @@
 import fnmatch
 import json
 import unittest
+import tempfile
 from pathlib import Path
 
 PROFILES = Path(__file__).resolve().parents[1] / 'profiles'
@@ -19,7 +20,8 @@ class ProfilesIndexTest(unittest.TestCase):
         self.index = json.loads((PROFILES / 'INDEX.json').read_text(encoding='utf-8'))
 
     def test_every_profile_file_is_classified(self):
-        names = [p.name for p in PROFILES.iterdir() if p.is_file() and p.name not in ('INDEX.json', 'INDEX.md')]
+        names = [p.relative_to(PROFILES).as_posix() for p in PROFILES.rglob('*') if p.is_file()
+                 and p.relative_to(PROFILES).as_posix() not in self.index['excluded_paths']]
         result = classify(names, self.index['rules'])
         unclassified = sorted(n for n, c in result.items() if c is None)
         self.assertEqual(unclassified, [], 'add a rule to profiles/INDEX.json for these files')
@@ -44,6 +46,26 @@ class ProfilesIndexTest(unittest.TestCase):
 
     def test_unknown_name_is_reported_unclassified(self):
         self.assertIsNone(classify(['new_world_v1.json'], self.index['rules'])['new_world_v1.json'])
+
+    def test_nested_unclassified_profile_fails_actual_coverage_check(self):
+        global PROFILES
+        original = PROFILES
+        with tempfile.TemporaryDirectory() as folder:
+            try:
+                PROFILES = Path(folder)
+                nested = PROFILES / 'worlds/new_world/unclassified.json'
+                nested.parent.mkdir(parents=True)
+                nested.write_text('{}', encoding='utf-8')
+                with self.assertRaisesRegex(AssertionError, 'worlds/new_world/unclassified.json'):
+                    self.test_every_profile_file_is_classified()
+            finally:
+                PROFILES = original
+
+    def test_nested_world_definition_has_explicit_classification(self):
+        names = ['worlds/new_world/world_v1.json', 'worlds/new_world/policy_v1.json',
+                 'worlds/new_world/unclassified.json']
+        self.assertEqual(classify(names, self.index['rules']), dict(zip(names,
+                         ['world_profile', 'world_policy', None])))
 
 
 if __name__ == '__main__':
