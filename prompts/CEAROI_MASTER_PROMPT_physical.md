@@ -17,6 +17,8 @@
 
 The author's active cross-track working protocol is [`CEAROI_OPERATING_LAW.md`](../consulting%20-%20claude/proposed_prompts/CEAROI_OPERATING_LAW.md), adopted 2026-10-18. Read it first; this prompt supplies physical-track specifics.
 
+
+
 Standing instructions for every session on the physical model track of this project. Read this first.
 
 > **Reference-not-embed principle.** This prompt is the *source of the rules*. It never hardcodes

@@ -19,6 +19,8 @@
 
 **2026-10-18 author instruction — active master working law:** Use [`consulting - claude/proposed_prompts/CEAROI_OPERATING_LAW.md`](consulting%20-%20claude/proposed_prompts/CEAROI_OPERATING_LAW.md) for all work going forward. Its source file retains its advisory draft label, but the author's live instruction adopts it as the working protocol. Author rulings and live instructions remain authoritative. Preserve existing approved geography, arrays, failures, provenance and review gates. Current Carrand pipeline choice is in `AUTHOR_DECISION_QUEUE.md`; do not continue the bespoke owner-tool sequence as though that choice had been made.
 
+
+
 **2026-10-09 repository and maintainer update:** the author chose to continue work in Codex and requested a local Git repository, code/model documentation and organization. Codex is the primary maintainer for this continuation; this supersedes the older workspace-only restriction for work explicitly authorized by the author. Preserve all terrain rulings, installation approval, data-retention, provenance and visual-sign-off requirements. Start repository navigation at `README.md` and `ChatGPT/project_repository_20261009/`. Local commits and the baseline tag preserve inherited state; they do not approve terrain. No remote publication is authorized by repository setup.
 
 **START HERE, in order:**

@@ -1,3 +1,5 @@
+**7 November — LP production integration:** [bounded plan](LP_PRODUCTION_INTEGRATION_PLAN_2026-11-07.md), [manifest](profiles/lp_production_manifest_v1.json), and [current reusable tests/CI](TESTING.md). Earlier Carrand milestones below are historical; no terrain release follows from repository integration.
+
 # Maintained world-model foundation
 
 **Carrand status, 18 October 2026:** [work completed, findings, failures and next steps](CARRAND_STATUS_AND_NEXT_WORK_2026-10-18.md). Its current-state figures supersede the older live-controller status paragraphs below; the numbered audit and immutable receipts remain the detailed record.
