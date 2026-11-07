@@ -28,3 +28,5 @@ The author selected Codex as the primary maintainer on 9 October. Preserve the e
 Existing paths are preserved because model code, provenance and documents refer to them. New documentation organizes the corpus by purpose and state. Source under historical output and archive trees is included in Git; large arrays, image libraries and scratch data remain managed assets. Seven current authored fjord controls and the author's regional spreadsheet use local Git LFS.
 
 The inherited production chain still needs the integration and acceptance work described in the assessment. Repository setup runs no terrain, ocean, climate or hydrology model and promotes no output to canon.
+
+The original GitHub project description and GNU AGPL v3 license are preserved through the repository-history merge. See [LICENSE](LICENSE).
