@@ -3268,3 +3268,6 @@ Readiness means: one parameterized, recoverable chain can build representative L
 ### 7 November — production manifest, reusable tests and GitHub integration
 
 Author requests the LP production manifest and one bounded integration plan, reusable code saved/merged in the named GitHub repository, staged commits, reviewed diffs, tests and push CI. GitHub authentication is confirmed. The prepared plan is LP_PRODUCTION_INTEGRATION_PLAN_2026-11-07.md; machine-readable coverage is profiles/lp_production_manifest_v1.json (105 legacy district instances,12 classes; all scientific gates still open). TESTING.md records reusable tests and their limits. Eight remaining owned hours, eight further terrain attempts and twelve further layouts are PROPOSED, not approved. Existing execution/resource ledger remains authoritative; no terrain launched and no field approval inferred. Preserve prior sources, arrays, accepted detail/carving/outlet and failure records. Earth-gap reconstruction remains stopped.
+
+
+Production integration delivery: LP_PRODUCTION_INTEGRATION_VALIDATION_2026-11-07.md records staged commits,96verified identities and clean Windows/Linux CI run42407092586. Windows181/181;Linux165executed+16explicitplatformskips. New-cycle approval remains pending; no terrain launch. Current plan and TESTING.md govern continuation.

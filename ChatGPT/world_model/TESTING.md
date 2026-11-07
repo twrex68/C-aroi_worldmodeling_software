@@ -7,13 +7,13 @@ The suite exercises existing production contracts and installed numerical kernel
 Git Bash, with the approved Python environment already installed:
 
 ```bash
-export PYTHONPATH="$PWD/ChatGPT;$PWD/v3_new_world/modeling/scripts"
+export PYTHONPATH="$(pwd -W)/ChatGPT;$(pwd -W)/v3_new_world/modeling/scripts"
 export PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMBA_NUM_THREADS=1
 python -B -m world_model.production_readiness ChatGPT/world_model/profiles/lp_production_manifest_v1.json
 python -B ChatGPT/world_model/tools/run_contract_tests_v4.py --report test-results/local-001.json
 ```
 
-The semicolon above is for Windows Python in Git Bash; use a colon on Linux/macOS. Choose a fresh report name for each attempt; failed records are not overwritten. Use `--suite contracts` or `--suite terrain` for focused diagnosis. Run the complete suite before integration/push. The CI dependency file pins the versions verified in the current local environment and official PyPI; it installs only on the disposable CI runners. Local installation still follows author approval rules.
+The command above uses Git Bash's Windows-form working directory for Windows Python. On Linux/macOS, use `$PWD` instead of `$(pwd -W)` and a colon instead of the semicolon. Choose a fresh report name for each attempt; failed records are not overwritten. Use `--suite contracts` or `--suite terrain` for focused diagnosis. Run the complete suite before integration/push. The CI dependency file pins the versions verified in the current local environment and official PyPI; it installs only on the disposable CI runners. Local installation still follows author approval rules.
 
 To read back retained project evidence locally, add `--verify-local-assets` to the manifest command. Large terrain/GIS arrays are not downloaded in CI. `--require-ready` must currently fail: the manifest deliberately records unresolved scientific production gates. A valid planning document must not masquerade as a production-ready terrain system.
 
