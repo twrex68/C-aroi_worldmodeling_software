@@ -33,7 +33,10 @@ class SupervisorTests(unittest.TestCase):
         assets.mkdir()
         self.input = assets / "input.json"
         self.configuration = {"chunks": 12, "seed": 7, "qa_passed": True}
-        self.limits = JobLimits(memory_bytes=128 * 1024 * 1024, output_bytes=2 * 1024 * 1024, wall_seconds=5)
+        # The shared wall limit only bounds a hung fixture; it is not under test here. Twelve fsynced checkpoint
+        # commits exceeded 5 s on a slow hosted Windows runner (PR #1, run 42414545220, phase commit_flushed:
+        # TIME_LIMIT). Timeout behaviour is tested separately with an explicit 1.2 s limit.
+        self.limits = JobLimits(memory_bytes=128 * 1024 * 1024, output_bytes=2 * 1024 * 1024, wall_seconds=30)
         write_new_json(self.input, self.configuration)
         for name in ("policy", "geometry", "controls"):
             write_new_json(assets / f"{name}.json", {"schema": "synthetic-fixture-v1", "kind": name})
