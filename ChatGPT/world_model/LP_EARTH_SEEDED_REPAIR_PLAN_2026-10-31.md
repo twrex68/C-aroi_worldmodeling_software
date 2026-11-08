@@ -3271,3 +3271,7 @@ Author requests the LP production manifest and one bounded integration plan, reu
 
 
 Production integration delivery: LP_PRODUCTION_INTEGRATION_VALIDATION_2026-11-07.md records staged commits,96verified identities and clean Windows/Linux CI run42407092586. Windows181/181;Linux165executed+16explicitplatformskips. New-cycle approval remains pending; no terrain launch. Current plan and TESTING.md govern continuation.
+
+## 2026-11-08 producer-version status note (record only, no decision)
+
+Files newer than the manifest v1 candidates exist and are already tracked: l3_uplift_field_v35.py (run 2026-10-29, attempt log 20261029T104927, bed-repair line) and l3_mountain_lem_v64.py (the producer named by downstream_fit_floor_20261030_r5.contract.json, the preserved fit-floor repair). Manifest v1 pins uplift v34 and mountain_lem v63 (state accepted_carving_line_fine_integration_pending); this record names neither driver version. l3_mountain_lem_v42.py is absent from the on-disk sequence (v41 then v43); no reference to a v42 was found. Open reconciliation item for manifest v2 / chain integration: state whether the carve candidate is v63 or v64, from the fit-floor approval record, before any production binding. No automatic largest-version switch; nothing in this note changes approvals or launches anything.
