@@ -459,3 +459,500 @@ These requests are retained-byte acquisition provenance, not additional scientif
 - https://nasa-gibs.github.io/gibs-api-docs/access-basics/
 - https://registry.opendata.aws/copernicus-dem/
 - https://www.usgs.gov/3d-elevation-program/about-3dep-products-services
+
+## 75 m / larger-domain continuation: consulted sources
+
+The author approved the 8-million-cell pilot amendment and then allowed up to 10 million if needed. Reaudit the actual saved fine-source adapter v17: maximum physical cardinal spacing across latitude, no lost native basin cells, conservative categorical ownership, unknown exterior, unchanged parent functions and saved-array readback. It prepares a coarse-derived baseline; it does not create fine detail, validate a solver halo, or close reference-bank gates. Do not confuse a prepared support payload with final 75 m terrain. Reuse the already approved project GIS environment rather than installing or reimplementing projection support.
+
+Sources read:
+
+- https://www.kgs.ku.edu/Publications/OFR/2012/OFR12_6/index.html — regional Flint Hills geology/ecoregion summary and cited source identification read. A regional account does not by itself locate a crop in a mapped formation.
+- https://home.nps.gov/articles/000/flint-hills-geology.htm — geology/land-use descriptions read. Differential erosion of layered rock creates benches and varied valley profiles; Kansas is not a justification for flat generic plains. No Cëaroi limestone assignment follows automatically.
+- https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2022JF006609 — abstract, introduction and study-area/method sections read. Field study of lithology-dependent hillslope transport; not a numerical calibration for this pilot, and block-scale processes are not explicitly resolved at 75 m. No Earth transport coefficient adopted.
+- https://catalogodatos.gub.uy/dataset/ide-ortoimagen-mdt-de-cobertura-nacional/resource/e33f0906-3b82-4a98-ad83-c9862eb5e86e — official national 2.5 m terrain product page read and retained; coverage 2017–2018. CRS84 refers to the index until TIFF headers are checked.
+- https://catalogodatos.gub.uy/dataset/cd4b81ab-3943-4bc5-8075-bb1fab4bef9c/resource/e33f0906-3b82-4a98-ad83-c9862eb5e86e/download/mdt_nacional_grilla.geojson — actual 6,597-feature index retained. Selected TIFF URLs and exact source features are in `national_gis_tiles_20261031.catalog.json`; count geographic examples, not tiles.
+- https://www.gub.uy/infraestructura-datos-espaciales/geoservicios — official service directory read.
+- https://www.gub.uy/infraestructura-datos-espaciales/geoservicios-ide — followed redirect to https://www.gub.uy/infraestructura-datos-espaciales/geoservicios-ide-uruguay ; official WMS/WFS listing read. A rendered elevation WMS is not raw terrain data.
+- https://visualizador.ide.uy/geonetwork/srv/spa/catalog.search — metadata landing followed; dynamic page did not expose a full dataset record. Do not claim metadata review from this page alone.
+- https://www.gub.uy/agencia-gobierno-electronico-sociedad-informacion-conocimiento/sites/agencia-gobierno-electronico-sociedad-informacion-conocimiento/files/documentos/publicaciones/licencia_de_datos_abiertos_0.pdf — one-page open-data licence read and retained: source/provider/licence attribution and identification of modifications required.
+
+Relevant indexed leads not fully read or acquired in this increment:
+
+- https://www.govinfo.gov/content/pkg/GOVPUB-I29-PURL-LPS89274/pdf/GOVPUB-I29-PURL-LPS89274.pdf
+- https://store.usgs.gov/assets/MOD/StoreFiles/Ecoregion/21635_ne_ks_back.pdf
+- https://www.kgs.ku.edu/Publications/OFR/2016/OFR16_01/index.html
+- https://www.kgs.ku.edu/Publications/KR/kr_geol.html
+- https://kgs.ku.edu/kansas-springs
+- https://storymaps.arcgis.com/stories/82ce9392d2a84f4ba0f1caaac2e4ce26
+- https://www.kansasacademyscience.org/files/sympos96/aber/aber.html
+- https://academic.oup.com/book/51102/chapter-abstract/421885893
+- https://www.kgs.ku.edu/Publications/Bulletins/ED5/
+- https://www.gub.uy/ministerio-vivienda-ordenamiento-territorial/sites/ministerio-vivienda-ordenamiento-territorial/files/2023-12/Informe%20ambiental%20estrat%C3%A9gico.pdf
+- https://visualizador.ide.uy/descargas/datos/Documentos_IDE/Proyecto_de_produccion_y_control_de_informacion_geografica/Informe_de_Metacalidad_RU08.pdf — urban report, not national delivery-02 datum proof.
+- https://www.gub.uy/infraestructura-datos-espaciales/comunicacion/noticias/ide-comienza-disponibilizar-modelos-digitales-terreno-superficie-uruguay
+- https://www.gub.uy/ministerio-ganaderia-agricultura-pesca/tramites-y-servicios/servicios/modelo-digital-terreno — a different older contour-derived 30 m product, not the acquired 2.5 m national photogrammetric product.
+- https://www.idee.es/segun-tema-inspire — Spanish national terrain WCS lead.
+- https://www.colibri.udelar.edu.uy/jspui/bitstream/20.500.12008/36953/1/MV23.pdf — academic usage/source-access lead.
+- https://repository.tudelft.nl/file/File_a71be49b-c02a-42cc-931d-1f5253b127c7 — DeltaDTM native-source table lead.
+- https://doi.org/10.5194/ESSD-17-1835-2025 — indexed FABDEM lineage description only; historical ETOPO source has no required role here. FABDEM is derived from Copernicus and cannot count as a fully independent elevation acquisition lineage.
+
+### 31 October recovery-source follow-up
+
+Read official national production/quality report, general production sections and delivery-03 quality scope: https://visualizador.ide.uy/static/html/metacalidad/RN03_IIC.pdf . It supports national production method/datum context, not delivery-02 measured accuracy. The national resource page was reopened: https://catalogodatos.gub.uy/dataset/ide-ortoimagen-mdt-de-cobertura-nacional/resource/e33f0906-3b82-4a98-ad83-c9862eb5e86e . Exact-source API attempts failed: https://visualizador.ide.uy/geonetwork/srv/api/records/7f44a30c-9321-9647-9f71-d70ed0b9674a and https://visualizador.ide.uy/geonetwork/srv/api/records/7f44a30c-9321-9647-9f71-d70ed0b9674a/formatters/xml ; delivery-02 report attempt failed: https://visualizador.ide.uy/static/html/metacalidad/RN02_IIC.pdf . These failures do not waive the qualification gap.
+
+Search-result metadata leads (not our acquired tiles; do not substitute their individual quality claims):
+- https://visualizador.ide.uy/geonetwork/srv/api/records/c0f552cd-8602-7e4c-88cc-976a354c5b45
+- https://visualizador.ide.uy/geonetwork/srv/api/records/c2fd1d93-88d5-a545-9c55-b91865ffb31c
+- https://visualizador.ide.uy/geonetwork/srv/api/records/6d31b2fa-6c93-2244-9c76-2850f2cfa8a0
+- https://visualizador.ide.uy/geonetwork/srv/resources/registries/vocabularies/Productos%20y%20remesas/concepts/MDTCN_2019
+- https://visualizador.ide.uy/geonetwork/srv/search?topicCat=elevation
+- https://visualizador.ide.uy/geonetwork/srv/api/records/a2685ce5-4455-3f4f-b609-a63603c55972
+- https://visualizador.ide.uy/geonetwork/srv/api/records/7ee66591-824d-444a-9875-5bb05ebe4fba
+
+Actual 25-tile acquisition URLs (one geographic example; source index and hashes in the frozen catalogue):
+- https://visualizador.ide.uy/descargas/datos/CN_Remesa_02/01_MDT/02_MDT_GeoTIFF_Resolucion_250cm/K21A1_MDT_Remesa_02.tif
+- https://visualizador.ide.uy/descargas/datos/CN_Remesa_02/01_MDT/02_MDT_GeoTIFF_Resolucion_250cm/K21A2_MDT_Remesa_02.tif
+- https://visualizador.ide.uy/descargas/datos/CN_Remesa_02/01_MDT/02_MDT_GeoTIFF_Resolucion_250cm/K21A3_MDT_Remesa_02.tif
+- https://visualizador.ide.uy/descargas/datos/CN_Remesa_02/01_MDT/02_MDT_GeoTIFF_Resolucion_250cm/L20D3_MDT_Remesa_02.tif
+- https://visualizador.ide.uy/descargas/datos/CN_Remesa_02/01_MDT/02_MDT_GeoTIFF_Resolucion_250cm/L20D2_MDT_Remesa_02.tif
+- https://visualizador.ide.uy/descargas/datos/CN_Remesa_02/01_MDT/02_MDT_GeoTIFF_Resolucion_250cm/L20D5_MDT_Remesa_02.tif
+- https://visualizador.ide.uy/descargas/datos/CN_Remesa_02/01_MDT/02_MDT_GeoTIFF_Resolucion_250cm/K20A1_MDT_Remesa_02.tif
+- https://visualizador.ide.uy/descargas/datos/CN_Remesa_02/01_MDT/02_MDT_GeoTIFF_Resolucion_250cm/K20A3_MDT_Remesa_02.tif
+- https://visualizador.ide.uy/descargas/datos/CN_Remesa_02/01_MDT/02_MDT_GeoTIFF_Resolucion_250cm/K20A2_MDT_Remesa_02.tif
+- https://visualizador.ide.uy/descargas/datos/CN_Remesa_02/01_MDT/02_MDT_GeoTIFF_Resolucion_250cm/K20A5_MDT_Remesa_02.tif
+- https://visualizador.ide.uy/descargas/datos/CN_Remesa_02/01_MDT/02_MDT_GeoTIFF_Resolucion_250cm/K20A4_MDT_Remesa_02.tif
+- https://visualizador.ide.uy/descargas/datos/CN_Remesa_02/01_MDT/02_MDT_GeoTIFF_Resolucion_250cm/K20A6_MDT_Remesa_02.tif
+- https://visualizador.ide.uy/descargas/datos/CN_Remesa_02/01_MDT/02_MDT_GeoTIFF_Resolucion_250cm/L20B3_MDT_Remesa_02.tif
+- https://visualizador.ide.uy/descargas/datos/CN_Remesa_02/01_MDT/02_MDT_GeoTIFF_Resolucion_250cm/L20D6_MDT_Remesa_02.tif
+- https://visualizador.ide.uy/descargas/datos/CN_Remesa_02/01_MDT/02_MDT_GeoTIFF_Resolucion_250cm/L21B2_MDT_Remesa_02.tif
+- https://visualizador.ide.uy/descargas/datos/CN_Remesa_02/01_MDT/02_MDT_GeoTIFF_Resolucion_250cm/L21B3_MDT_Remesa_02.tif
+- https://visualizador.ide.uy/descargas/datos/CN_Remesa_02/01_MDT/02_MDT_GeoTIFF_Resolucion_250cm/L20B2_MDT_Remesa_02.tif
+- https://visualizador.ide.uy/descargas/datos/CN_Remesa_02/01_MDT/02_MDT_GeoTIFF_Resolucion_250cm/L20B6_MDT_Remesa_02.tif
+- https://visualizador.ide.uy/descargas/datos/CN_Remesa_02/01_MDT/02_MDT_GeoTIFF_Resolucion_250cm/L20B5_MDT_Remesa_02.tif
+- https://visualizador.ide.uy/descargas/datos/CN_Remesa_02/01_MDT/02_MDT_GeoTIFF_Resolucion_250cm/K20C6_MDT_Remesa_02.tif
+- https://visualizador.ide.uy/descargas/datos/CN_Remesa_02/01_MDT/02_MDT_GeoTIFF_Resolucion_250cm/K20C5_MDT_Remesa_02.tif
+- https://visualizador.ide.uy/descargas/datos/CN_Remesa_02/01_MDT/02_MDT_GeoTIFF_Resolucion_250cm/K20C4_MDT_Remesa_02.tif
+- https://visualizador.ide.uy/descargas/datos/CN_Remesa_02/01_MDT/02_MDT_GeoTIFF_Resolucion_250cm/K20C3_MDT_Remesa_02.tif
+- https://visualizador.ide.uy/descargas/datos/CN_Remesa_02/01_MDT/02_MDT_GeoTIFF_Resolucion_250cm/K20C2_MDT_Remesa_02.tif
+- https://visualizador.ide.uy/descargas/datos/CN_Remesa_02/01_MDT/02_MDT_GeoTIFF_Resolucion_250cm/K20C1_MDT_Remesa_02.tif
+
+### 31 October continuation — projected data, source separation and service diagnostics
+
+Audit the continuation against the author's selected rolling, dendritically dissected plains target, retained 75 m data and no-exact-copy rule. The latest approved limits are 2,000 path events and 22 generated comparison layouts; all earlier failures count. Examine saved sources and actual masks, not documentary flags. Compare bare-earth versus surface-model structure before admitting a seed. Do not treat 128 delivery tiles as 128 geographic examples. Verify native/fine drainage closure: the saved 75 m interpolation does not reproduce the native single-cut basin. No six-member bank or new terrain has been certified by these readbacks.
+
+Primary technical material read/used for the projected-source repair:
+- https://rasterio.readthedocs.io/en/stable/topics/virtual-warping.html
+- https://gdal.org/en/stable/development/rfc/rfc33_gtiff_pixelispoint.html
+
+Official source descriptions and API material read in this continuation; catalogue availability is not local data qualification:
+- https://www.dgterritorio.gov.pt/atividades/cartografia/cartografia-topografica/modelos-digitais
+- https://www.dgterritorio.gov.pt/descarregamento-de-dados-lidar-de-portugal-continental
+- https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/calcul-altimetrique/
+- https://www.data.gouv.fr/datasets/referentiel-a-grande-echelle-rge
+- https://www.data.gouv.fr/datasets/rge-alti-r
+- https://cartes.gouv.fr/aide/fr/partenaires/ign/observations-regulieres-territoire/relief/rge-alti/
+- https://www.dgterritorio.gov.pt/loja/cartografia
+- https://www.dgterritorio.gov.pt/produtos/Cartografia/mdt_continente.htm
+- https://www.data.gouv.fr/dataservices/api-geoplateforme-calcul-altimetrique
+- https://smos.dgterritorio.gov.pt/index.php/cartografia-de-base
+- https://www.ign.es/web/ign/portal/ide-area-nodo-ide-ign
+- https://www.ign.es/web/es/ign/portal/ide-area-nodo-ide-ign
+- https://api-coverages.idee.es/collections
+- https://api-coverages.idee.es/collections?f=json
+- https://api-coverages.idee.es/collections?f=html
+- https://api-coverages.idee.es/collections/EL.ElevationGridCoverage_25830_5_PB?f=json
+- https://api-coverages.idee.es/collections/EL.ElevationGridCoverage_25830_5_PB/schema?f=json
+- https://api-coverages.idee.es/openapi?f=json
+- https://api-coverages.idee.es/openapi?f=html
+- https://blog-idee.blogspot.com/2024/08/servicio-ogc-api-de-coberturas-ogc-api.html
+- https://educativo.ign.es/atlas-didactico/relieve-eso/las_unidades_interiores_de_la_meseta.html
+- https://educativo.ign.es/atlas-didactico/relieve-bach/las_unidades_interiores_de_la_meseta.html
+- https://educativo.ign.es/atlas-didactico/relieve-bach/las_depresiones_exteriores.html
+
+Access limitations: the Portugal portal requires account registration; no account, plugin or installation was made. France's altitude point API is not a justification for millions of point requests. Spain's WCS request failed TLS verification (verification was not disabled). Web extraction could not read OpenAPI/schema MIME types, so exact JSON was acquired through the existing owner. Two bbox requests and a 20 km native-subset request failed HTTP 500; the retained diagnostic response says the maximum native width is 2,500 m. Native 2 km subset succeeds. Preserve these distinctions when auditing the source catalogue.
+- https://cdd.dgterritorio.gov.pt/dgt-fe/catalogos/colecoes — JavaScript shell only.
+- https://data.geopf.fr/altimetrie/resources/ign_rge_alti_wld — failed web retrieval.
+- https://servicios.idee.es/wcs-inspire/mdt — TLS failure on acquisition request.
+- https://centrodedescargas.cnig.es/CentroDescargas/modelo-digital-terreno-mdt05-primera-cobertura — failed web retrieval.
+- https://www.ign.es/web/resources/docs/IGNCnig/ANE/Capitulos/03_3_Geomorfologia_2020_20230606.pdf — search excerpt; full web retrieval exceeded tool size. Do not claim the PDF was read.
+
+Additional search leads/relevant linked material checked for discovery, not adopted scientific evidence unless separately noted:
+- https://www.sig-gr.eu/dam-assets/sig-gr/convention-change-donnes/20250619-convention-annexes-vereinbarung-anhaenge.pdf
+- https://demo-cis2.02pre.eea.europa.eu/data/900/
+- https://www.ign.fr/publications-de-l-ign/institut/Publications/pa_ign_2026.pdf
+- https://data.geopf.fr/annexes/gpu/documents/DU_244500419/386998c5680cbdab37356c05b0365df2/244500419_PPRi_Loing_20240711.pdf
+- https://www.dgterritorio.gov.pt/sites/default/files/ficheiros-cartografia/NormasEspecificacoesTecnicasCartTopV2.0.pdf
+- https://geoservices.ign.fr/sites/default/files/2025-01/Cosia_Documentation_Technique_IGN_2023.pdf
+- https://data.geopf.fr/annexes/ressources/documentation/Documentation_experimentation_France_RELIEF_2025.pdf
+- https://fr.wikipedia.org/wiki/RGE_ALTI
+- https://plugins.qgis.org/plugins/dgt_cdd_downloader/ — registration requirement checked; not installed.
+- https://www.dgterritorio.gov.pt/sites/default/files/ficheiros-artigos/Apresentacoes/2025/5-Webinar_LiDAR_15jul2025.pdf
+- https://github.com/qgispt/dgtcd_downer — README checked; not cloned or installed.
+- https://gisplugins.dev/plugins/dgt_cdd_downloader
+- https://plugins.qgis.org/plugins/tags/dgt/
+- https://plugins.qgis.org/plugins/tags/download/?page=1
+- https://plugins.qgis.org/plugins/tags/download/?sort=created_on
+- https://plugins.qgis.org/plugins/tags/download/?sort=author
+- https://plugins.qgis.org/plugins/dgt_cdd_downloader/version/0.2.1/
+- https://plugins.qgis.org/plugins/tags/download/?sort=average_vote
+- https://www.nsloureiro.pt/_files/ugd/fe2549_39f4ace61dd646c795116a38803d2a9e.pdf
+- https://hub.qgis.org/screenshots/1/
+- https://qgis.org/project/overview/screenshots/
+- https://ogcapi.ogc.org/coverages/overview.html
+- https://github.com/opengeospatial/ogcapi-coverages/blob/master/ogcapi-ogc-org-coverages-overview.md
+- https://www.dgterritorio.gov.pt/jiide2023/pdfs/Apresentacoes/02-ESW_Apresentacao_JIIDE2023.pdf
+- https://educativo.ign.es/atlas-didactico/relieve-eso/las_depresiones_exteriores.html
+- https://datos.gob.es/es/catalogo/e0dat0002-api-de-acceso-y-descarga-de-coberturas-api-coverages-del-sistema-cartografico-nacional-de-espana
+- https://api-coverages.idee.es/conformance?f=html
+- https://api-processes.idee.es/processes/simplifiedStatistics?f=html
+- https://github.com/opengeospatial/ogcapi-coverages
+- https://api-coverages.idee.es/?f=html
+- https://www.ign.es/resources/acercaDe/libDigPub/Libro-IDE-2020.pdf
+- https://www.ign.es/web/resources/acercaDe/libDigPub/MICE_Evol_Imagen_Carto_Esp_2025.pdf
+- https://www.ign.es/resources/docs/IGNCnig/Bibliografia_indices_Espana_Mapas.pdf
+- https://www.ign.es/resources/IGR/Hidrografia/IGN_especificaciones_IGR-HI.pdf
+
+FABDEM discovery leads only: not downloaded/adopted, licence/use limitations unresolved for this project, and its Copernicus derivation is not an independent elevation-acquisition lineage. Do not treat a mirror's licence wording or search excerpt as a legal conclusion.
+- https://huggingface.co/buckets/links-ads/fabdem
+- https://huggingface.co/buckets/links-ads/fabdem?direction=desc
+- https://huggingface.co/buckets/links-ads/fabdem?sort=uploadedAt
+- https://huggingface.co/buckets/links-ads/fabdem/tree/README.md?code=true
+- https://hydrological.org/?dataset=fabdem
+- https://data.bris.ac.uk/datasets/s5hqmjcdj8yo2ibzi9b4ew3sn/
+- https://www.fathom.global/insight/fabdem-download/
+- https://serapeum-org.github.io/earthlens/develop/reference/fabdem/fabdem/
+- https://huggingface.co/datasets/links-ads/fabdem-v12/blob/main/README.md
+- https://foss4g.tistory.com/2132
+- https://research-information.bris.ac.uk/en/datasets/fabdem-2/
+- https://www.hydrological.org/datasets/fabdem/
+- https://data.bris.ac.uk/datasets/s5hqmjcdj8yo2ibzi9b4ew3sn/FABDEM-V1-2%20Changelog.pdf
+- https://www.cnr.it/sites/default/files/public/media/attivita/editoria/collana_cnr_proceedings/GEOMORPHOMETRY2025.pdf
+- https://commons.un-spider.org/sites/default/files/RP_FLEXTH_S1S2.pptx.pdf
+- https://hess.copernicus.org/preprints/hess-2024-175/hess-2024-175-ATC2.pdf
+- https://visioterra.fr/telechargement/A003_VISIOTERRA_COMMUNICATION/HYP-106-VtWeb-E_Comparison_of_FABDEM_releases_1.0_vs_1.2.pdf
+
+Exact query/export/subset URLs, including failed attempts, are preserved in the hash-bound catalogues under `ChatGPT/world_model/evidence/LP_R04_20261025/`: `additional_dtm_metadata_20261031*.catalog.json`, `additional_bare_earth_20261031.catalog.json`, `coverage_contract_20261031.catalog.json`, `campina_dtm_20261031*.catalog.json`, and the four `campina_*_tiles_20261031_p*.catalog.json` files. The diagnostic owner start/result/DIAGNOSIS records preserve the two native probe URLs and HTTP responses. These are part of this audit's reference register, not separate unlinked source lists. Request presence does not certify a successful download; read each manifest.
+
+## Spanish source qualification follow-through, 31 October
+
+Audit the saved national-source readback, named-year imagery, source inspector v6 and F5 v4 against the following additional references and the author's 75 m / rolling-dendritic / no-exact-copy instructions. Preserve distinctions between full read, retained raw metadata, search lead and failed access. Source readbacks are not qualified six-example banks. Assess eligibility masks, human works, mixed landforms, vertical/horizontal datum, source dates, effective resolution, measured filter support and the unresolved coarse/fine hydrological interface. No new terrain or final acceptance has occurred.
+
+Read/used during source qualification:
+
+- https://pnoa.ign.es/pnoa-lidar/primera-cobertura
+- https://pnoa.ign.es/resources/archivos/EspTec/2014_Especificaciones_VL.pdf
+- https://pnoa.ign.es/resources/archivos/EspTec/2015_Especificaciones_VL_Andalucia.pdf
+- https://pnoa.ign.es/web/portal/pnoa-lidar/modelo-digital-del-terreno
+- https://pyproj4.github.io/pyproj/stable/api/crs/crs.html#pyproj.crs.CRS.equals
+- https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf — raw acquired licence.
+- https://api-coverages.idee.es/collections/EL.ElevationGridCoverage_25830_5_PB — collection and source request lineage; actual TIFFs report EPSG:3042, retained without relabelling.
+
+Exact WMS GetCapabilities and named-layer GetMap URLs are in `ChatGPT/world_model/evidence/LP_R04_20261025/source_context_metadata_20261031.catalog.json` and `national_orthophoto_context_20261031.catalog.json`; raw capabilities/metadata/licence and successful source images are retained in their manifest-bound archives (imagery completion in `_r2`). Treat these exact parameterized URLs as part of this register. Named PNOA2013/PNOA2016 layers have no TIME dimension; do not invent one. Raw delivery/request bounds and all failed/partial acquisition requests remain in the previously registered tile catalogues and owner records.
+
+Failed retrievals, not read evidence:
+
+- https://pnoa.ign.es/web/portal/pnoa-lidar/modelos-digitales-elevaciones
+- https://pnoa.ign.es/modelos-digitales-de-elevaciones
+- https://www.ign.es/web/ign/portal/avisolegal
+
+Search leads encountered; no full reading or local source certification is asserted:
+
+- https://pnoa.ign.es/pnoa-lidar/especificaciones-tecnicas
+- https://pnoa.ign.es/web/portal/pnoa-lidar/productos-a-descarga
+- https://pnoa.ign.es/pnoa-lidar/estado-del-proyecto
+- https://pnoa.ign.es/pnoa-lidar/presentacion
+- https://pnoa.ign.es/web/portal/pnoa-imagen/visualizadores-y-servicios-web
+- https://pnoa.ign.es/pnoa-lidar/productos-a-descarga
+- https://pnoa.ign.es/pnoa-imagen/visualizadores-y-servicios-web
+- https://pnoa.ign.es/pnoa-lidar/segunda-cobertura
+- https://pnoa.ign.es/pnoa-lidar/visualizadores-y-servicios-web
+- https://pnoa.ign.es/resources/archivos/convenio/Andalucia/240910-PNOA-SPC-IMA-0082-IGN_Ed_1_1_Esp_Tec_Vuelo.pdf
+- https://pnoa.ign.es/
+- https://pnoa.ign.es/pnoa-imagen/estado-de-los-vuelos
+- https://datos-geodesia.ign.es/geoide/Licencia_License/Licencia_License.pdf
+- https://www.ign.es/web/resources/docs/IGNCnig/folletos/TripticoRecursosEducativosIGN.PDF
+- https://www.ign.es/web/eu/politica-datos
+- https://educativo.ign.es/atlas-didactico/recursos/Manual_Ayuda_AtlasDidactico_IGN.pdf
+- https://www.ign.es/web/resources/docs/IGNCnig/ANE/Capitulos/01_Representacion_cartografica_del_conocimiento_geografico_2025.pdf
+- https://www.ign.es/web/es/ign/portal/info-aviso-legal
+- https://www.ign.es/web/guia-didactica-de-uso-web-educa-ign
+- https://www.ign.es/web/ign/portal/guia-didactica-de-uso-web-educa-ign
+- https://educativo.ign.es/atlas-didactico/glosario_completo/_crditos_y_aviso_legal_.html
+- https://educativo.ign.es/atlas-didactico/agua-eso/_crditos_y_aviso_legal_.html
+- https://educativo.ign.es/atlas-didactico/vegetacion-eso/_crditos_y_aviso_legal_.html
+- https://contenido.ign.es/web/catalogo-cartoteca/resources/html/023387.html
+- https://www.ign.es/web/ca/ign/portal/publicacion-del-tesauro-del-ane
+- https://educativo.ign.es/atlas-didactico/clima-eso/_crditos_y_aviso_legal_.html
+- https://educativo.ign.es/atlas-didactico/servicios-infraestructuras-bach/_crditos_y_aviso_legal_.html
+
+A further long IGN news-result URL was surfaced in the source-search tool history but is not recoverable from this compacted record; do not claim this addendum reconstructs that exact URL or that the page was read. Its search lead remains unverified. PROJ's runtime warning also referenced https://proj.org/faq.html#what-is-the-best-format-for-describing-coordinate-reference-systems — warning reference only, not a read source. Existing author links and all earlier registered source paths remain applicable.
+
+## 31 October continuation — drainage-interface literature and reuse audit
+
+Audit the current repair against the source-status distinctions below as well as all author instructions in this prompt. No new coupled flow model has been adopted. Do not claim that the source count, a conserved total, or a nearest-cell connection proves correct flow geometry. Current local evidence is the final milestone in `ChatGPT/world_model/LP_EARTH_SEEDED_REPAIR_PLAN_2026-10-31.md`.
+
+Primary material opened and read in relevant part:
+
+- https://hydrology.usu.edu/dtarb/dinf.pdf — Tarboton 1997; abstract/background and facet-method equations through (1)–(5) inspected. Relevant to D8 directional bias and the existing erosion-v7 option; not a proof of a coarse/fine interface. The existing engine was inspected, not adopted for this repair.
+- https://www.mssanz.org.au/modsim09/F4/tarboton_F4.pdf — Tarboton et al. 2009; terrain flow data model and flow-algebra sections inspected, including conservation of outgoing proportions, non-circulation and area accumulation. These are necessary invariants, not sufficient spatial coupling validation.
+- https://hess.copernicus.org/articles/11/1243/2007/hess-11-1243-2007.pdf — Banninger 2007; introduction, mesh topology/cross-section derivation, flow calculation, test descriptions and the returned conclusions excerpt inspected. The paper cautions against naive centre-to-centre routing on irregular meshes. Its triangular-cell moisture model is not installed, and no equivalent validation is claimed for a proposed nested raster.
+
+Failed access; full method not read or adopted:
+
+- https://perso.liris.cnrs.fr/eric.galin/Articles/2013-river-networks.pdf — repeated web fetch timeout. Search abstract is a lead only.
+- https://hpcg.purdue.edu/papers/Genevaux13Sigg.pdf — inaccessible through the web tool.
+- http://hpcg.purdue.edu/papers/Genevaux13Sigg.pdf — alternate HTTP search lead, not fetched.
+
+Other search results/links encountered during this continuation and the immediately preceding design search; no full reading, authority endorsement or algorithm adoption is asserted:
+
+- https://doi.org/10.1145/2461912.2461996
+- https://perso.liris.cnrs.fr/apeytavi/website/publication/hal-01339224/
+- https://hydrology.usu.edu/dtarb/96wr03137.pdf
+- https://hydrology.usu.edu/taudem/taudem5/help/DInfinityFlowDirections.html
+- https://digitalcommons.usu.edu/cee_facpub/3212/
+- https://digitalcommons.usu.edu/cee_facpub/2927/
+- https://hydrology.usu.edu/taudem/taudem4.0/index.html
+- https://csdms.colorado.edu/wiki/Reference%3AReference-000463
+- https://www.mendeley.com/catalogue/057ff870-47a4-3fa5-b856-df85940f3e53/
+- https://www.ian-ko.com/ET_Surface/ETSUG_WEB/ets/ETG_FlowDirectionDinf.htm
+- https://www.scribd.com/document/1070363365/1997-New-Method-Determination-Flow-Directions-Upslope-Areas-Grid-Digital-Elevation-Models-Tarboton
+- https://www.scribd.com/document/720102027/Water-Resources-Research-1997-Tarboton-A-new-method-for-the-determination-of-flow-directions-and-upslope-areas-in-1
+- https://onlinelibrary.wiley.com/doi/10.1111/cgf.70389
+- https://citeseerx.ist.psu.edu/document?doi=085de744d77617d2c4731c0a7a6e3f6741c14eb9&repid=rep1&type=pdf
+- https://en.wikipedia.org/wiki/Watershed_delineation
+- https://arxiv.org/abs/2201.02369
+- https://arxiv.org/abs/2009.08014
+- https://arxiv.org/abs/2304.09626
+- https://arxiv.org/abs/2308.16725
+- https://www.reddit.com/r/proceduralgeneration/comments/hw29md
+- https://www.reddit.com/r/proceduralgeneration/comments/g4hbib
+- https://www.reddit.com/r/gamedev/comments/g4jl99
+- https://www.redblobgames.com/x/1723-procedural-river-growing/
+- https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2003WR001989
+- https://hess.copernicus.org/articles/11/1243/2007/hess-11-1243-2007.html
+- https://doi.org/doi%3A10.1080/13658816.2017.1358365 — search engine's returned URL retained verbatim; canonical DOI not verified here.
+- https://onlinelibrary.wiley.com/doi/10.1029/2006WR005128/full
+- https://www.mdpi.com/2073-4441/12/12/3516
+- https://www.tandfonline.com/doi/abs/10.1080/13658810210149425
+- https://irrigate.whu.edu.cn/CN/Y2011/V0/I4/36
+- https://www.sciencedirect.com/science/article/pii/S0022169404004482
+- https://ascelibrary.org/doi/10.1061/%28ASCE%290733-9429%282008%29134%3A11%281603%29
+- https://www.iahr.org/library/infor?pid=5684
+- https://doi.org/10.1002/jgrf.20127
+- https://onlinelibrary.wiley.com/doi/10.1029/2008WR007536/full
+- https://citeseerx.ist.psu.edu/document?doi=f1666bf131b9dd4df813165f723a774564965d59&repid=rep1&type=pdf
+- https://www.ittc.ku.edu/~jsv/Papers/ACH01.terraflow.pdf
+- https://core.ac.uk/download/pdf/29824688.pdf
+- https://johnwilson.usc.edu/wp-content/uploads/2016/09/chp3A10.10072F978-3-540-77800-4_12.pdf
+- https://cs.au.dk/~gerth/advising/thesis/svend-christian-svendsen.pdf
+- https://www.nature.com/articles/s41598-018-24122-7.pdf
+- https://arxiv.org/abs/2606.12800
+- https://arxiv.org/abs/1211.1857
+- https://arxiv.org/abs/1511.04463
+
+Local reuse checked: installed E4 receivers/metric kernels; erosion-v7's existing D-infinity water/incision/sediment option; route-v3 graph order and destinations; source-support-v17 fine preparation; anchors-v8; source-inspector-v6; metrics-v4; the source/routing catalogues, actual owner commands and current handoffs. The method/physical-quantity searches for multiresolution coupling did not identify a qualified existing nested interface. The current extension remains inspector-v7 plus read-only diagnostics. A full-size coupled solver, the source-conditioned Stage F recipe and final terrain are not delivered by these checks.
+
+## 31 October continuation: feature-aware Earth-height adaptation
+
+Primary research actually opened: [Zhou et al. project page](https://www.howardzzh.com/research/terrain/) and [2007 paper](https://www.howardzzh.com/research/terrain/doc/terrain_TVCG2007_lowres.pdf), introduction, feature extraction, matching/deformation, merging and limitations. It supports feature-aware DEM adaptation as a visual synthesis method, not geological or hydrological validity. The new Stage F numerical kernel uses paired feature controls and inverse thin-plate interpolation; it does not implement or claim the paper's complete matcher, graph cuts, seam removal or empirical cost weights. Terrain launch remains held.
+
+Attempted full-paper retrieval failed: https://perso.liris.cnrs.fr/eguerin/download/eg2016.pdf (timeout). Do not claim that paper's method was read/adopted.
+
+Additional search-returned leads (not read or adopted; preserve provenance rather than treating snippets as science):
+
+- https://citeseerx.ist.psu.edu/document?doi=39a718aa9674d52d54c58bc39782c57186abefc6&repid=rep1&type=pdf
+- https://cs.purdue.edu/homes/bbenes/papers/Guerin17ToG.pdf
+- https://onlinelibrary.wiley.com/doi/pdf/10.1111/cgf.12821
+- https://graphics.cs.yale.edu/sites/default/files/edge-based_procedural_textures.pdf
+- https://www.scribd.com/document/830844000/Terrain-Synthesis-from-Digital-Elevation-Models
+- https://www.dlyj.ac.cn/EN/abstract/article/1000-0585/8504
+- https://diglib.eg.org/items/8692c6af-d645-424e-be86-a25aab0b1400
+- https://www.usgs.gov/publications/automated-classifications-topography-dems-unsupervised-nested-means-algorithm-and-a
+- https://www.scitepress.org/PublishedPapers/2006/13572/pdf/index.html
+- https://perso.liris.cnrs.fr/apeytavi/website/publication/hal-01258986/
+- https://www.cs.purdue.edu/cgvlab/www/publications/guerin2017interactive/
+- https://digital.library.unt.edu/ark:/67531/metadc622793/
+- https://www.researchgate.net/publication/320345887_Interactive_Example-Based_Terrain_Authoring_with_Conditional_Generative_Adversarial_Networks
+- https://pdfcoffee.com/advances-in-digital-terrain-analysis-pdf-free.html
+- https://en.wikipedia.org/wiki/Digital_elevation_model
+- https://arxiv.org/abs/1111.1651
+- https://arxiv.org/abs/1909.07685
+- https://en.wikipedia.org/wiki/Watershed_delineation
+- https://en.wikipedia.org/wiki/Shuttle_Radar_Topography_Mission
+- https://en.wikipedia.org/wiki/Geomorphometry
+- https://arxiv.org/abs/2304.09626
+
+### 31 October continuation: recovered primary hydrology-generation paper
+
+Original Purdue `https://cs.purdue.edu/homes/bbenes/papers/Genevaux13ToG.pdf` again timed out. The primary laboratory mirror was successfully read: https://www.cs.purdue.edu/cgvlab/www/resources/papers/Genevaux-ACM_Trans_Graph-2013-Terrain_Generation_Using_Procedural_Models_Based_on_Hydrology.pdf . Read the introductory scope, network/crest generation, junctions, terrain primitives and blending sections (1–7); no claim that its arbitrary controls or empirical Earth flow law are suitable for Cëaroi. It reinforces the need to bind terrain to a coherent network and receiving elevations. Its procedural framework and parameters are not installed or adopted. This reading does not certify the source-datum helper as a physical erosion solver.
+
+The search returned these additional leads; their full contents were NOT read or adopted in this continuation:
+- https://doi.org/10.1145/2461912.2461996
+- https://www.cs.purdue.edu/cgvlab/www/publications/Genevaux13ToG/
+- https://citeseerx.ist.psu.edu/document?doi=c2a8cb060c5270aec2204dbcfa84a0c809f1d373&repid=rep1&type=pdf
+- https://m.sheaf.less.rest/DMTA8Y
+- https://perso.liris.cnrs.fr/apeytavi/website/publication/hal-01339224/
+- https://www.researchgate.net/publication/248703095_Terrain_Generation_Using_Procedural_Models_Based_on_Hydrology
+- https://arches.liris.cnrs.fr/publications/page/8/
+- https://perso.liris.cnrs.fr/eguerin/new/recherche/publications/
+- https://fliphtml5.com/lmcl/zgiv/Terrain_Generation_Using_Procedural_Models_Based_on_Hydrology/
+- https://scispace.com/papers/terrain-generation-using-procedural-models-based-on-31thbsx1j8
+- https://github.com/bmelaiths/terrainHydrology
+- https://cgvlab.github.io/cgvlab/www/team/bedrich-benes/
+- https://perso.liris.cnrs.fr/apeytavi/website/categories/terrain/
+- https://www.reddit.com/r/proceduralgeneration/comments/hw29md
+- https://fr.wikipedia.org/wiki/G%C3%A9n%C3%A9ration_proc%C3%A9durale
+- https://www.reddit.com/r/proceduralgeneration/comments/drc96v
+- https://www.reddit.com/r/proceduralgeneration/comments/y21cov
+- https://www.reddit.com/r/proceduralgeneration/comments/1dhksiz
+- https://www.reddit.com/r/proceduralgeneration/comments/1ck9zwp
+- https://arxiv.org/abs/2210.14496
+- https://www.reddit.com/r/gamedev/comments/g4jl99
+- https://www.reddit.com/r/proceduralgeneration/comments/ymwadh
+- https://www.reddit.com/r/proceduralgeneration/comments/g4hbib
+
+### 31 October continuation — mesh-interpolation primary documentation
+
+- https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.Delaunay.html — inspected triangulation/simplex, coplanar and Qhull behavior as an alternative. No Delaunay-based terrain interpolator was adopted.
+- https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.LinearNDInterpolator.html — inspected piecewise-linear interpolation and convex-hull behavior as an alternative. The approved stored source mappings were preserved; Stage F v21 validates their explicit triangular grid instead.
+
+Audit the update against these sources and the author's complete source/fidelity instructions above. Distinguish the finite stored-map embedding proof from continuous TPS injectivity, complete geomorphic feature transport, source naturalness, hydrology and final visual acceptance. The latter are not established by a successful interpolation-library call.
+
+### Source-join implementation sources read, 31 October continuation
+
+- https://www.howardzzh.com/research/terrain/doc/terrain_TVCG2007_lowres.pdf — re-read §V-B and Appendix B. Gradient-domain fitting informs the join; its zero-slope seam is not adopted as a drainage rule. Its stated visual-synthesis scope does not certify geological fidelity.
+- https://docs.scipy.org/doc/scipy/reference/generated/scipy.sparse.linalg.cg.html — current solver interface/SPD and convergence conditions.
+- https://web.stanford.edu/~boyd/papers/pdf/admm_distr_stats.pdf — §§3.1, 3.3 (scaled splitting and primal/dual stopping conditions), not the entire monograph. Used for explicit convex downhill constraints; not a physical erosion law.
+- https://docs.scipy.org/doc/scipy/reference/generated/scipy.sparse.linalg.splu.html — factor/solve reuse and sparse ordering; actual cost/memory still requires measured host qualification.
+
+Audit all join updates against the author's fidelity rules, actual connected features, prescribed geography/hydrology and unchanged approvals. Check both saved morphology and downhill/interface evidence. Do not substitute low spectral error, solver convergence, an approved source-method picture or source-atlas edge outlets for a qualified Cëaroi terrain artifact.
+
+### Complete transport and interface sources read, 31 October continuation
+
+- https://matplotlib.org/stable/api/tri_api.html — explicit supplied triangle connectivity, TriFinder validity/lookup and piecewise-linear interpolation. The implementation uses the already checked stored map, not automatic Delaunay or a continuous TPS inverse. Audit complete source-cell and receiving-cell support separately from point inclusion.
+- https://docs.scipy.org/doc/scipy/reference/generated/scipy.sparse.csgraph.dijkstra.html — nonnegative sparse costs, one explicit source index, predecessors, directionality and tie/version limitations. The static proposal-derived excavation-volume proxy is documented in `modeling/derivations/earth_feature_adaptation_v1.md`; it is not attributed to SciPy as a physical geomorphology model.
+
+Audit Stage F v25-v27 against these sources and all author instructions. Verify actual proposal sensitivity, complete retained source membership, true fixed receiving continuations versus re-entry, all fixed inflows and the independent full-grid raw transfer. Numerical feasibility on the baseline is not Earth-bank qualification, real source placement, novelty, full hydrology or terrain acceptance. Preserve the failed v26 record and its narrow unchanged-NaN comparison correction.
+
+### Coupled-solver diagnosis and prepared dependency, 31 October
+
+- https://web.stanford.edu/~boyd/papers/pdf/admm_distr_stats.pdf — §3.4.1 was read for residual-balanced penalty changes and required scaled-dual rescaling. V28's numerical opt-in still failed the coupled fixture; do not call the heuristic a convergence guarantee.
+- https://ergo-code.github.io/HiGHS/dev/options/definitions/ — active-set QP/nullspace options. Installed SciPy's private HiGHS 1.12.0 was inspected locally; its nullspace limit is 4,000. This is a limitation to assess, not a benchmark proving universal unsuitability.
+- https://osqp.org/docs/solver/index.html — sparse quadratic form, ADMM systems and residuals; considered, not installed/adopted.
+- https://pypi.org/project/osqp/ — package/release metadata; considered, not installed.
+- https://clarabel.org/stable/ — sparse quadratic/conic interior-point formulation and scope.
+- https://clarabel.org/stable/python/getting_started_py/ — exact inequality/slack signs, upper-triangular quadratic data, solver construction and full versus reduced-accuracy statuses.
+- https://clarabel.org/stable/api_settings/ — precision, thread/time/iteration limits, direct solver and refinement settings. Actual runtime/full-grid qualification is still pending.
+- https://pypi.org/project/clarabel/ and https://pypi.org/pypi/clarabel/json — Clarabel 0.11.1 official Windows ABI3 wheel and metadata.
+- https://pypi.org/pypi/cffi/json and https://pypi.org/pypi/pycparser/json — required dependency versions/wheels; installed environment had neither.
+- https://files.pythonhosted.org/packages/41/e6/4eee3062088c221e5a18b054e51c69f616e0bb0dc1b0a1a5e0fe90dfa18e/clarabel-0.11.1-cp39-abi3-win_amd64.whl
+- https://files.pythonhosted.org/packages/60/a6/8b149b2c3f2e11aaa1618ef64500b45f50f22c57a977a4dff1aff1f91042/cffi-2.1.1-cp313-cp313-win_amd64.whl
+- https://files.pythonhosted.org/packages/b6/ae/315bbeee126a769cbde43cf4908acb4b40408d8bf8bbf334dd7368d8dadf/pycparser-3.12-py3-none-any.whl
+
+The three proposed wheels were read in memory for metadata/file inventory and checked against published SHA256s; nothing was installed, extracted or executed. Audit v29's exact P/q/-C/-lower conversion, unchanged default path, explicit user consent under R119-2, resource accounting including user-site paths, and independent unscaled KKT/downhill checks. A capture-only conversion test cannot establish actual library behavior, convergence, full-grid resources, morphology or final acceptance.
+
+31 October repair sources checked: Barnes et al., Priority-Flood, https://arxiv.org/abs/1511.04463 ; Cordonnier, Bovy & Braun (2019), https://esurf.copernicus.org/articles/7/549/2019/ (sections 2.1–2.3.1 and limitations). Audit source-branch preservation and distinguish connectivity-only rerouting from physical carving; do not certify terrain by filled/graph drainage alone. Scientific source claims do not waive Cëaroi geography, reference fidelity or visual sign-off.
+
+### 2 November receiving-profile audit addendum (latest)
+
+Audit the accepted alignment separately from the rejected F82/F83 numerical
+cut profile. The alignment acceptance survives; it does not approve 44.694 km
+of epsilon-grade channel. F84 blocks the unqualified terrain solve; no physical
+erosion attempt has used that profile. Compare longitudinal geometry, branching
+and lateral terrain against all six GIS examples, not only a positive descent
+certificate. Do not impose one universal slope or concavity from these sources.
+
+- https://esurf.copernicus.org/articles/7/549/2019/ — abstract/introduction
+  re-read; distinguishes graph enforcement from physical correction.
+- https://esurf.copernicus.org/articles/6/505/2018/ — abstract/introduction read,
+  including slope–area relation and uncertainty in channel concavity. No
+  exponent calibrated or adopted from this reading.
+- https://www.usgs.gov/publications/longitudinal-slope-characteristics-rivers-midcontinent-and-atlantic-east-gulf-slopes
+  — official abstract read; several real longitudinal-profile forms, including
+  constant-slope segments. Constant slope alone is not a universal defect.
+- https://pubs.usgs.gov/publication/70207261 — direct retrieval failed (403);
+  alternate official abstract above succeeded, full article not read.
+- https://www.sciencedirect.com/science/article/pii/S0169555X15001567 — search
+  abstract lead about extracting profiles from unfilled DEMs; direct retrieval
+  failed (403). Do not claim its algorithm was read or implemented.
+- https://www.usgs.gov/3d-hydrography-program/3dhp-elevation-derived-hydrography-specifications
+  — prior retrieval result was truncated before inspection; not reviewed evidence.
+
+Measured GIS courses use original heights on routing-conditioned traces; all
+six longer paths are footprint-censored. Keep that limitation and original
+source DTM/DSM, datum, cover and imagery qualifications visible. Do not present
+conditioned heights as Earth truth, or treat those courses as complete surveyed
+watersheds. Exact local measurements and hashes are in
+`holistic_profile_scale_check_20261102/READBACK.json` under the current LP evidence.
+
+### 1 November placement-admission reading and findings (continued)
+
+- https://www.howardzzh.com/research/terrain/doc/terrain_TVCG2007_lowres.pdf — §§III–IV read for curvilinear features, branch/path control points, neighbour matching and tree-ordered placement. The paper explicitly excludes geological accuracy. Do not adopt its copying or arbitrary weighting parameters as author rulings.
+- https://cs.purdue.edu/homes/bbenes/papers/Genevaux13ToG.pdf — successful retrieval of abstract/introduction supersedes the earlier timeout note for that limited reading. No detailed physical equation or complete framework was adopted.
+- https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.RBFInterpolator.html — formulation, exact interpolation, rank/degree and scale behavior.
+- https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html — initial-value formulation, high-accuracy DOP853, error controls and solver-success limitations.
+
+Audit F v34–v39 against all author instructions: exact cell-footprint sampling and whole-feature geometry do not certify naturalness, source-to-target adaptation, useful variety or final hydrology. The v35 map audit exposed near-identical repeated valleys despite unique nonaffine control records. V38 direct multi-landmark maps mostly fold; v39 avoids many folds but can exceed eligible source bounds or stretch source information beyond the output scale. Both are unadmitted diagnostics. Verify the retained failures, numerical-versus-geological-time distinction, source-map effective resolution and actual multiscale morphology. Reject attempts to pass by stronger warps, changed correlation thresholds, a cosmetic high-resolution grid or unchanged source scenes with unique names. The next proposed correction must meet the author's no-exact-copy rule through connected branch recomposition and actual target geography, with new-field review and the existing resource limits preserved.
+
+### 2 November numerical-solver reading for the unchanged GIS-gradient fit
+- https://pypi.org/project/pyamg/ — official release/distribution listing; selected exact 5.3.0 CPython 3.13 Windows64 wheel.
+- https://pypi.org/pypi/pyamg/5.3.0/json — exact release metadata and wheel URL/size/SHA, retained locally in amg_adapter_preflight_20261102/pypi_metadata.json.
+- https://pyamg.readthedocs.io/en/latest/generated/pyamg.aggregation.html
+- https://pyamg.readthedocs.io/en/latest/_modules/pyamg/aggregation/aggregation.html
+- https://pyamg.readthedocs.io/en/latest/generated/pyamg.multilevel.html
+- https://github.com/pyamg/pyamg/blob/main/pyamg/multilevel.py
+The latter latest/main documentation is discovery material, not a version pin; the saved 5.3.0 wheel source was inspected for the actual supported API and metadata. This is numerical preconditioning of the same equations, not a new geomorphological model. The project already used this approach in modeling/scripts/05_l4_stommel_v12_amg.py. No package is installed yet, and capture-only adapter tests do not qualify actual convergence, memory, runtime, physical terrain or source fidelity. Audit those separately, preserving original GIS and every author constraint.
+
+2 November local-repair continuation: reread https://esurf.copernicus.org/articles/7/549/2019/ abstract/introduction and routing-versus-physical-enforcement discussion. Apply it only to routing structure, not as a physical valley-width prescription. The existing local hybrid diagnostic is withheld from fine-terrain acceptance. Its source-code kilometre-cell width assumption is invalid at25m; new raw cross-sections retain6approved GIS examples, actual imagery and original elevations. Review those before using them to guide lateral adaptation. No new erosion coefficient, universal profile or fill-height rule is taken from this reading.
+
+### 5 November — wider fine-GIS source-variety repair
+- https://www.usgs.gov/3d-elevation-program/about-3dep-products-services — direct retrieval initially timed out; official search description inspected. 3DEP source identity, not a local accuracy certificate.
+- https://catalogodatos.gub.uy/dataset/ide-ortoimagen-mdt-de-cobertura-nacional — official description read: 2017–2018 photogrammetry and national2.5mDTM delivery grid. Cached Uruguay context retained; no broader native mosaic adopted.
+- https://pnoa.ign.es/modelos-digitales-elevaciones — retrieval inaccessible; do not cite as read technical evidence.
+- https://centrodedescargas.cnig.es/CentroDescargas/modelo-digital-terreno-mdt05-primera-cobertura — official description inspected for ground-terrain5m lineage.
+- https://api-coverages.idee.es/collections?f=html — official coverage collection description inspected. Existing Spanish data use savedEPSG:3042GeoTIFF identifiers with EPSG:25830request bounds; do not substitute metadata identifiers without inspecting actual raster CRS.
+- https://www.idee.es/csw-codsi-idee/srv/api/records/spaignMDT05 — official catalogue description inspected for MDT05 lineage.
+Exact service/query/export/imagery URLs, frozen layers/epochs and byte hashes are retained in source_variety_acquisition_20261105_r2 and_r3 catalogues/manifests. Three source-locked USGS4096²exports completed; Spanish outer requests returnedHTTP500, preserved as failures. No unavailable data is certified or silently replaced. Original references remain intact.
+
+Audit against the author contract: F103's default/null path is exact, and exposure accounting is correct, but frequency balancing still produces repeated landforms. Do not confuse a count fix, greater source area, unique offsets/rotations or close detail statistics with novel natural organization. The new proposed US footprints need author art-direction review and selected-window engineered-feature screening; actual adaptation and final reference comparisons remain mandatory. The local25mreadback compares the broader grids with the existing18kmcontext (maximum difference0.08741m); it establishes sample consistency, not native survey accuracy. No physical erosion or target generation was performed in this repair batch. All nine owners and failures remain counted. Exact candidate masks and viewed proposal are in source_variety_proposal_20261105; they are not yet adopted.
+### 6 November — source water-surface attribution and qualification references
+
+Official pages checked during the source-method drainage diagnosis:
+
+- https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer — service metadata and local locked raster metadata; acquired Nebraska2022-07-23image, native catalogue0.6m. Export spacing is not native accuracy; imagery and DEM epochs differ.
+- https://giscat.ne.gov/Image/rest/services/NAIP2020WM/ImageServer/info/iteminfo — Nebraska2020alternative metadata inspected, not acquired.
+- https://3dhp.nationalmap.gov/arcgis/rest/services/usgs_3dhp_all/MapServer — mixed EDH/legacyNHDcoverage and service provenance.
+- https://3dhp.nationalmap.gov/arcgis/rest/services/usgs_3dhp_all/MapServer/60 — waterbody types and fields; exact-ID paged GeoJSON acquisitions retained. Initial webJSONrequest failed; durable acquisition subsequently retained exact metadata.
+- https://www.usgs.gov/faqs/what-are-urls-imagery-services-national-map-and-are-they-cached-or-dynamic — official service guidance/search description checked.
+- https://www.usgs.gov/3d-hydrography-program/access-3dhp-data-products — official access description checked.
+- https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer — legacy service description checked.
+- https://www.usgs.gov/media/images/3dhp-web-feature-service — official service description checked.
+- https://www.usgs.gov/ngp-standards-and-specifications/3d-hydrography-program-3dhpall-waterbody — official waterbody product description checked.
+
+Audit the update against the author instructions and these sources: water-surface elevations must not be treated as observed river/lake beds or dry-valley gradients. The mapped-water exclusion does not certify dam/road-free surrounding terrain, shoreline precision, currentness or other countries. Original GIS, scientific imagery, exact source geometry, source identities and accepted Cëaroi carving/outlet must remain preserved. Do not solve source contamination by shrinking connected landforms to tiny fragments, setting unknown gradients to zero, or claiming an inferred bed was measured. Distinguish geographic support from valid observations and qualify any inferred terrain against withheld known-ground morphology, full reference comparisons, drainage and novelty. F107/F108 are source admission/control-flow repairs only, not proof that the remaining terrain method is production-ready.
+
+Exact image-query/raster-lock/export URLs, acquisition records and hashes are in LP evidence/source_reach_imagery_20261106; official waterbody queries, raw GeoJSON/archive hashes and registered25mflags are in source_water_inventory_20261106. The author accepted the source-quality exclusion plate and exact flags; source_dryland_capacity_20261106 records the resulting complete-landform selection limitation. Prior accepted reference and budget approvals remain valid.
+
+
+### 6 November — held-out gap reconstruction is not qualified
+The six author-approved dry-ground cases, unknown-water exclusions and hidden-truth separation are retained in source_gap_screen_20261106. Boundary-height matching and its single contact-gradient/integer-registration correction both fail to establish connected source morphology. Full known-hidden stencils show donor guidance is already too low in relief in several cases; the fit increases donor gradient RMS, so attributing all loss to solver smoothing is wrong. In Kansas four new raw minima lie on unchanged ground beside the edit, despite no new minima inside it. Audit the entire dependency/contact collar, not just modified cells. A shifted Earth course is not automatically a failed adaptation; distinguish changed paths from newly blocked observed inflows, and distinguish finite-window edges from authored production outlets. Detailed evidence: LP_EARTH_SEEDED_REPAIR_PLAN_2026-10-31.md final6November sections and evidence/LP_R04_20261025/source_gap_final_diagnosis_20261106 plus source_gap_contacts_20261106. No reconstruction is admitted; no new erosion or accepted-terrain change. Next proposed qualification binds branch/section compatibility before residual minimization, with author direction required after the completed one-candidate/one-correction pair.
+
+### 6 November — official detailed-imagery recovery references and audit checks
+Audit exact bounds, CRS/axis order, dated source metadata and spatial image variation against the retained source_gap_imagery_20261106{,_r2,_r3}, source_gap_image_protocol_20261106 and source_gap_screen_20261106/IMAGERY.json receipts. Five valid aerial downloads were reused. Uruguay's advertised CRS84 request returned a constant-color image; the old whole-RGB variance test wrongly passed inter-channel differences. Inspector52 now checks spatial variance per channel. WMS1.1.1 EPSG4326 lon/lat and1.3 latitude-first test requests returned identical usable imagery; full2048image is retained. Do not claim the service-export spacing as native accuracy or an unrelated tile's date as the test tile's date. Rejected images, failures and receipts remain preserved.
+
+- https://www.gub.uy/infraestructura-datos-espaciales/servicio-geoportal — official service discovery; search description checked.
+- https://catalogodatos.gub.uy/dataset/ide-ortoimagen-mdt-de-cobertura-nacional — national catalogue discovery; search description checked.
+- https://www.gub.uy/infraestructura-datos-espaciales/geoservicios-ideuy — retrieval unavailable; not claimed read.
+- https://visualizador.ide.uy/geonetwork/srv/api/records/bc36d09e-f81a-8341-93e9-a2a88399054a — official metadata read: national32cm2017–18programme, not proof of local acquisition day for the test window.
+- https://mapas.ide.uy/geoservicios/WMS/WMS_Uruguay_IDEuy_Ortofotos — official gateway/catalogue link; actual GetMap query returned capabilities.
+- https://mapas.ide.uy/geoserver-raster/ortofotos/ows — retained capabilities advertise this endpoint; the tested CRS84 map was spatially blank.
+- https://mapas.ide.uy/geoserver-raster/ortofotos/wms — working exact-site EPSG4326 requests; parameters and raw imagery retained.
+- https://sig.rocha.gub.uy/metadatos/?gid=23 and https://sig.rocha.gub.uy/metadatos/?gid=24 — official municipal source/service metadata checked.
+- https://mapas.ide.uy/geoserver-raster/gwc/service/wmts — official catalogue link, retrieval400; not used for acquisition.
+
+### 6 November — connected-donor admission lesson
+The held-out source-gap matcher uses only the other five reviewed test crops. It is not a search of the entire approved wider GIS bank. Three donor routes with compatible endpoint heights can coexist with unresolved surrounding contacts and section relief discrepancies exceeding an order of magnitude. Independent source_gap_match_readback_20261106 rejects these before fitting. Do not describe its partial numerical feasibility as morphological admission, force it through the gradient solver, or generalize a rigid finite-crop failure to all Earth reference data or holistic Cëaroi production. Distinguish test-geometry locks from authored obligations. Guidance acceptance remains intact; no reconstructed terrain was generated in this continuation. Next proposals must use complete observed landforms, explicit missing-observation support and appropriate subclass/section organization before numerical residual minimization.
+
+### 6 November — author stopped Earth-gap reconstruction; production applicability gate
+
+Earth-gap reconstruction and connected matching are closed by author instruction; preserve their evidence and costs, but do not resume them as a production prerequisite. Carry forward water/unknown-observation exclusion, compatible branch/section selection and drainage checks across both sides of edits. Use the already approved larger GIS banks for actual Cëaroi landform selection and holistic receiving-terrain adaptation. Artificial hole boundaries, frozen Earth context and exact hidden Earth heights are not authored Cëaroi obligations. Every further technical test must identify the actual target decision or defect it resolves; do not refine the synthetic benchmark for its own sake. Unknown water-covered beds remain unknown, not terrain guidance. The canonical LP repair plan's final production-focused section governs the new sequence, proposed review allowance and unresolved actual-support/author-feature gates. Existing caps remain unchanged until an explicit amendment is approved.

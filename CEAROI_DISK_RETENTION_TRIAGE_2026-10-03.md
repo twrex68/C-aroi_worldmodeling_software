@@ -1,3 +1,4 @@
+**1 November 2026 — current retention authority:** Apply Operating Law §7's author-approved 50-GB audit and verified routine consolidation/discard protocol. The inventory and move/delete proposals below are historical, not a fresh authorization to execute stale paths or move data to another drive. Refresh dependencies, sizes and live-process status before acting. Duplicate removal now requires full content-hash verification, not the historical spot-check proposal. No deletion or move was performed by this policy update.
 # Cëaroi — disk retention triage (2026-10-03)
 
 The integrator (session ce718594), at the author's request: *"document what is necessary in terms of files, data,

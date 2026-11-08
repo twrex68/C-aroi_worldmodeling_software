@@ -164,3 +164,9 @@ Author, verbatim: “Retire that. The operating lines should be protecting memor
 | Audit fan-out, Oct 12 | One uncapped multi-agent workflow consumed a full usage window | G4 |
 | ce718594 | Session crash with no handoff; days of reconstruction | §7 |
 
+
+---
+
+## §STYLE-1 - Em dash prohibition (author instruction, 2026-11-07)
+
+Em dashes (the U+2014 character) are prohibited in ALL output of this project, in every session and every agent: wiki articles, briefs, rulings, reference docs, prompts, code comments, chat conversation, everything. Use commas, colons, semicolons, parentheses, or a plain spaced hyphen ( - ) instead. The wiki articles folder was swept clean of em dashes on 2026-11-07; do not reintroduce them. En dashes in numeric ranges (e.g. 1,058-1,038 BP may be written with a hyphen) should also default to plain hyphens in new text.

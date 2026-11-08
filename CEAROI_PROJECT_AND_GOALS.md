@@ -1,5 +1,7 @@
 # Cëaroi — What This Project Is, and What It Is For
 
+**29 October 2026 author scope update:** The author ratified the [finished-globe product charter](ChatGPT/world_model/GLOBE_FINISHED_PRODUCT_CHARTER_2026-10-29.md). For that release, **L9 is hazards and biomes come later** (`AUTHOR_DECISION_QUEUE.md`, 29 October full-globe scope). The September L9-biomes wording below is preserved as the historical project statement; it no longer defines this release boundary. The author requires precipitation, launch storms and winds on the **16 model phases** in the final offline browser globe.
+
 **Written 2026-09-15.** This is the orienting document. Read it before the technical ones; it
 says what the work is in service of, where it stops, and what standard it is held to.
 

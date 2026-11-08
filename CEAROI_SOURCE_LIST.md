@@ -92,3 +92,15 @@ does not cover the question).
 4. When a source contradicts canon, that is an §3b/R47 event: tabulate old
    vs new, say what moves, and ask. Do not edit canon on the strength of a
    citation alone.
+
+## D. River-profile method review — 7 November 2026, bounded qualification complete
+
+This entry records relevant external work; it changes no author ruling or terrain method. The concrete comparison proposal and access limitations are in the final section of `ChatGPT/world_model/LP_EARTH_SEEDED_REPAIR_PLAN_2026-10-31.md`.
+
+- [Schwanghart & Scherler (2017), Bumps in river profiles](https://esurf.copernicus.org/articles/5/821/2017/esurf-5-821-2017.html): longitudinal-profile conditioning and uncertainty, not a global terrain-smoothing rule.
+- [Authors' CRS implementation](https://github.com/wschwanghart/topotoolbox/blob/master/%40STREAMobj/crs.m): quantile/curvature objective, downstream constraints, confluence and specified-break handling. Reviewed only; not installed or ported.
+- [Authors' tolerance discussion](https://topotoolbox.wordpress.com/2019/03/04/which-tolerance-should-i-choose-when-using-knickpointfinder/): distinguish water-surface behaviour from real bed undulations; do not classify every raw uphill step as an error.
+
+Author approved qualification on7November. Full publisher XML/text now retained in `ChatGPT/world_model/evidence/LP_R04_20261025/river_profile_source_read_20261107` (including AppendixA1/A3/A4 and limitations). F124 independently expresses published equations in the installed Clarabel solver; no TopoToolbox code copied or installed. Mathematical checks and independent saved readback pass. Strict-order direct-bed adoption is blocked by long shelves; original GIS and accepted terrain unchanged. Derivation: `v3_new_world/modeling/derivations/river_profile_qualification_20261107.md`; actual six-source/receiving comparison and causal diagnosis are linked in the canonical LP plan.
+
+7November connected-bank/water qualification: [Barnes, Callaghan & Wickert2021](https://esurf.copernicus.org/articles/9/105/2021/) reread for below-sill storage, connectivity and merging; previously identified3November. No Fill-Spill-Merge implementation adopted. Existing route3 equation extended opt-in as route4 for explicitly connected stage-storage geometry; no actual depression hierarchy/pond accepted. F125 separates curvature stencils touching confluences after F124 introduced trunk ripples; full saved source identity/default/objective verified. See canonical LP plan and derivations/transient_pool_qualification_20261107.md.
