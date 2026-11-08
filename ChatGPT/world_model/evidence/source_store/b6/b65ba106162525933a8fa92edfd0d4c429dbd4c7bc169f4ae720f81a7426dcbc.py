@@ -1,0 +1,40 @@
+"""Bind one candidate to the generic type-3 owner source exporter."""
+from prepare_carrand_region143_context_v3 import P,E,T,read,ref,passed
+from carrand_durable_metadata_v1 import save
+from launch_carrand_scoped_worker_v5 import validate_policy
+
+
+def main():
+    stem='carrand_type3_owner25_context_v1'
+    module='export_carrand_type3_owner_context_v1'
+    mapping,mapping_receipt=passed('carrand_final_driver_tile_map_v1')
+    source,source_receipt=passed('carrand_full_native_rollout_verified_v1')
+    census,census_receipt=passed('carrand_owned_missing_tiles_v1')
+    base=read(P+'carrand_final_driver_tile_map_v1.json')
+    deps=read(base['inputs']['provenance_dependencies']['path'])
+    sources={row['path']:row for row in deps['sources']}
+    for name in (module,'prepare_carrand_type3_owner25_context_v1'):
+        sources[T+name+'.py']=ref(T+name+'.py')
+    deps['sources']=[sources[name] for name in sorted(sources)]
+    save(P+stem+'_dependencies.json',deps)
+    cfg=dict(worker_api='profile',selection=dict(tile_id=25,group_ids=[199]),inputs=dict(
+        runtime_probe=base['inputs']['runtime_probe'],
+        full_native_control=source['result']['control'],
+        final_tile_map=mapping['result']['control'],
+        final_domain_control=base['inputs']['final_domain_control'],
+        raw_control=base['inputs']['raw_control'],
+        owner_census=census['result']['control'],
+        provenance_dependencies=ref(P+stem+'_dependencies.json')),
+        execution=dict(scope_id=base['execution']['scope_id'],phase='policy-check',
+                       policy=base['execution']['policy'],prerequisites=[
+                           dict(stage='verified_native_source',receipt=source_receipt,control=source['result']['control']),
+                           dict(stage='original_tile_map',receipt=mapping_receipt,control=mapping['result']['control']),
+                           dict(stage='disjoint_owner_census',receipt=census_receipt,control=census['result']['control'])]),
+        worker_module=module,worker_source=ref(T+module+'.py'),
+        algorithm_signature='carrand-generic-type3-owner-context-v1')
+    validate_policy(cfg)
+    save(P+stem+'.json',cfg)
+    print(dict(report=E+stem+'.json'))
+
+
+if __name__=='__main__':main()
