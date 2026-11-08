@@ -1,0 +1,56 @@
+"""Reuse the established stopped-owner/retention reconciliation.
+REUSE CHECK: close_production_receiving_arrangement and repair25 ledger;
+all failures and completed samples count, with no changed resource caps.
+"""
+from pathlib import Path
+import json,hashlib,datetime,shutil
+root=Path(__file__).resolve().parents[4];ev=root/'ChatGPT/world_model/evidence/LP_R04_20261025';s=root/'v3_new_world/modeling/scripts';out=ev/'production_receiving_observations_20261107';ip=out/'RETENTION.json';assert not ip.exists()
+read=lambda p:json.loads(Path(p).read_text(encoding='utf-8-sig'))
+def sha(p):
+ with Path(p).open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+def save(p,j):Path(p).write_text(json.dumps(j,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
+lp=ev/'repair25_approved_cycle_20261101.json';rp=root/'v3_new_world/modeling/registry/RESOURCE_RETENTION_STATE.json';j=read(lp);ret=read(rp)
+assert len(j['owners'])==284 and j['candidate_attempts_used']==6 and j['layout_baseline']+j['new_layouts']==85
+paths=('prompts/CEAROI_SESSION_PRIMER.md','CEAROI_CURRENT_STATE_MANIFEST.md','AUTHOR_DECISION_QUEUE.md','ChatGPT/world_model/LP_CANDIDATE_FIRST_HANDOFF_2026-10-27.md','ChatGPT/world_model/LP_FINE_GIS_REPAIR_PROGRESS_2026-10-31.md')
+for index,path in enumerate([lp,rp]+[root/p for p in paths]):shutil.copy2(path,out/('before_close_%d_'%index+path.name))
+names=['production_receiving_sampling_20261107','production_receiving_support_diagnosis_20261107','production_receiving_edge_coverage_20261107','production_receiving_observations_20261107','production_receiving_profile_qualification_20261107','production_receiving_relief_audit_20261107'];owners=[];files=set()
+for name in names:
+ p=root/'ChatGPT/world_model/evidence'/f'{name}_owner.result.json';r=read(p);start=read(p.with_name(name+'_owner.start.json'));assert r['accounting']['active_processes']==0 and all(Path(x['result'])!=p for x in j['owners'])
+ row=dict(result=str(p),seconds=r['elapsed_seconds'],state=r['state'],active_processes=0,peak_memory_bytes=r['accounting']['reported_peak_job_memory_bytes']);owners.append(row);j['owners'].append(row);j['new_owned_seconds']+=r['elapsed_seconds']
+ for suffix in ('.start.json','.result.json','.lock'):files.add(p.with_name(name+'_owner'+suffix))
+ for key in ('work','out'):files.update(q for q in Path(start[key]).rglob('*') if q.is_file())
+ files.add(s/'_scratch'/(name+'.py'))
+for row in j['owners']:assert read(row['result'])['accounting']['active_processes']==0
+for name in ('l3_plains_stage_v123.py','_s12_patchers/make_plains_stage_v123.py','_scratch/close_production_receiving_qualification_20261107.py'):files.add(s/name)
+files.add(ev/'production_receiving_arrangement_readback_20261107/before_author_acceptance_ledger.json')
+prior=set()
+for path in j['new_payload_inventories']:
+ if Path(path).is_file():prior.update(str(Path(r['path']).resolve()) for r in read(path).get('files',[]))
+assert not any(str(p.resolve()) in prior for p in files)
+observation=read(out/'READBACK.json');assert sha(out/'target_guidance.npz')==observation['payload_sha256'];assert observation['all_target_nodes_connected_to_authored_anchor_by_measured_edges']
+profilepath=ev/'production_receiving_profile_qualification_20261107/READBACK.json';profile=read(profilepath);reliefpath=ev/'production_receiving_relief_audit_20261107/READBACK.json';relief=read(reliefpath)
+accepted=j['profile_repair_review'];assert sha(root/accepted['surface'])==accepted['surface_sha256'];assert sha(ev/'production_connected_fit_20261107/fitted.npz')=='8c7a77ce12e51c8995958afd32b0eee9d9dfc25fd5bd066cf42e795e3279301d'
+n=j['production_focused_plan_20261106'];c=n['connected_adaptation'];assert c['receiving_correction']['review']['approved'] and c['fitted_detail_review']['approved']
+status='OBSERVATION_AND_GRAPH_QUALIFIED_PROFILE_METHOD_DECISION_PENDING';j['status']=status;j['active_owner_report']=None
+j['new_execution_seconds_charged']=j['new_owned_seconds']+j['unowned_failed_launch_seconds'];j['new_execution_seconds_remaining']=j['new_owned_seconds_cap']-j['new_execution_seconds_charged']
+p=j['production_receiving_plan'];a=p['proposed_completion_allowance'];a['used_seconds']=j['new_execution_seconds_charged']-a['execution_baseline_seconds'];a['remaining_seconds']=j['new_execution_seconds_remaining'];used=sum(x['seconds'] for x in owners)
+n['status']=status;n['charged_seconds_this_cycle']+=used;n['execution_remaining_seconds']=j['new_execution_seconds_remaining'];c['status']=status;c['receiving_correction']['status']=status
+c['receiving_correction']['qualification']=dict(observation_report=str(out/'READBACK.json'),observation_payload_sha256=observation['payload_sha256'],known_centres=213656,unobserved_edges=8,unknown_edges_zero_weight_not_flat=True,all_original_valid_observations_exact=True,combined_geometry_report=str(profilepath),combined_geometry_sha256=sha(profilepath),raw_receiving_relief_report=str(reliefpath),maximum_local_adverse_rise_m=relief['maximum_local_adverse_rise_m'],summed_uphill_motion_not_cut_depth_m=relief['summed_uphill_motion_m'],terrain_attempts_added=0,source_data_reconstructed=False)
+c['receiving_correction']['profile_method_decision']=dict(status='PENDING_AUTHOR_DIRECTION',recommendation='Qualify a robust source-informed longitudinal-guide option within the existing F producer and installed solver, comparing the existing profile method before using the final terrain retry.',basis='Operating Law OL-1.1 newly discovered relevant prior work',proposed_seconds_within_existing_allowance=600,proposed_output_bytes=134217728,proposed_layouts_within_existing_cap=2,no_new_installation=True,no_new_erosion=True,no_extra_terrain_attempt=True,reference='https://esurf.copernicus.org/articles/5/821/2017/esurf-5-821-2017.html',implementation='https://github.com/wschwanghart/topotoolbox/blob/master/%40STREAMobj/crs.m',adopted=False)
+j['field_review_pending']=False;j['pending_decision']='Adopt newly reviewed robust river-profile prior work for bounded qualification only under OL-1.1; arrangement/detail/source/resource approvals remain intact.'
+p['status']=status;p['pending_decision']=j['pending_decision'];p['variety_repair']['status']=status;p['next_action']='Wait for author direction on reviewed profile method. If approved, qualify within existing F line/solver and the proposed600s/128MiB/two-layout internal allocation; obtain full equations or explicitly bound implementation derivation. Do not reconstruct Earth gaps, assume raw bed bumps are errors, flatten whole landscapes, impose source endpoints as authored, or spend final terrain retry before profile/bank/receiving-continuation gates.'
+q=out/'QUALIFICATION.json';save(q,dict(status=status,owners=owners,all_owners_stopped=len(j['owners']),accepted_fit_and_pilot_unchanged=True,original_failed_sampling_preserved=True,samples_reused_without_resampling=True,remaining_seconds=j['new_execution_seconds_remaining'],layouts_used=85,terrain_attempts_used=6));files.add(q)
+assert all(p.is_file() for p in files)
+rows=[dict(path=str(p),bytes=p.stat().st_size,sha256=sha(p)) for p in sorted(files)];payload=sum(r['bytes'] for r in rows);now=datetime.datetime.now(datetime.timezone.utc).isoformat();inv=dict(schema='scoped-new-payload-inventory-v1',written_utc=now,files=rows,payload_bytes_excluding_inventory=payload,inventory_bytes=0,new_payload_bytes=payload,new_file_count=len(rows)+1,excluded='Existing accepted data and document/ledger rewrites; new snapshots, failures, sampled arrays, proofs and scripts counted.')
+for _ in range(8):
+ save(ip,inv);size=ip.stat().st_size
+ if size==inv['inventory_bytes']:break
+ inv['inventory_bytes']=size;inv['new_payload_bytes']=payload+size
+assert ip.stat().st_size==inv['inventory_bytes'];j['new_cycle_payload_bytes']+=inv['new_payload_bytes'];j['new_payload_inventories'].append(str(ip));a['used_new_payload_bytes']=j['new_cycle_payload_bytes']-a['output_baseline_bytes'];assert a['used_new_payload_bytes']<=a['additional_output_bytes'];n['additional_output_remaining_bytes']=a['additional_output_bytes']-a['used_new_payload_bytes'];j['written_utc']=now;p['current_retention_sha256']=sha(ip);p['current_qualification']=str(q);save(lp,j)
+ret['new_payload_bytes_since_audit']+=inv['new_payload_bytes'];free=shutil.disk_usage(root).free;assert free>=j['min_free_bytes'];ret['current_free_disk_bytes']=free;ret['written_utc']=now;ret['reconciled_run_records'].append(dict(inventory=str(ip),sha256=sha(ip),new_payload_bytes=inv['new_payload_bytes'],new_file_count=inv['new_file_count'],written_utc=now));save(rp,ret)
+pointer=f'**7 November — ARRANGEMENT ACCEPTED; OBSERVATIONS/GEOMETRY QUALIFIED; PROFILE-METHOD DIRECTION PENDING.** All prior arrangement/detail/source/support approvals remain. F123 reuses saved25m means:213,656known centres,8explicitly unobserved zero-weight slopes,alltarget nodes anchored through measured edges; default exact and disconnected graphs refused. No Earth-source reconstruction or dropped target cells. Combined upstream/receiving topology passes. Raw receiving local adverse rise max1.432m;37.040m is SUMMED uphill motion,not cut depth. Robust longitudinal-profile prior work reviewed,notadopted; bounded600s/128MiB/two-existing-layout qualification proposal awaits OL-1.1 author direction. This is not another arrangement/source/budget question. Accepted fit/pilot/carving/outlet unchanged, no terrain/erosion. All{len(j["owners"])}owners stopped; balance{j["new_execution_seconds_remaining"]:.3f}s,85/90layouts,6/7attempts. Canonical plan/repair25ledger govern; earlier statuses historical.'
+for rel in paths:
+ path=root/rel;t=path.read_text(encoding='utf-8-sig');assert t.startswith('**7 November — RECEIVING ARRANGEMENT AUTHOR ACCEPTED;');path.write_text(pointer+'\n'+t.split('\n',1)[1],encoding='utf-8')
+summary=dict(owners=len(j['owners']),seconds_this_close=used,remaining_seconds=j['new_execution_seconds_remaining'],new_bytes=inv['new_payload_bytes'],new_files=inv['new_file_count'],remaining_additional_output_bytes=n['additional_output_remaining_bytes'],since_audit_bytes=ret['new_payload_bytes_since_audit'],free_disk_bytes=free)
+with (root/'ChatGPT/world_model/LP_EARTH_SEEDED_REPAIR_PLAN_2026-10-31.md').open('a',encoding='utf-8') as f:f.write('\n### 7 November — qualification close\nAll six new owners stopped; original sampler admission failure preserved and completed samples reused without resampling. F123 known-centre/observed-edge connectivity and default/analytical/refusal checks pass; combined geometry/profile diagnosis complete. No target terrain,layout or erosion added. Accepted fit/pilot hashes exact. Pending decision is newly reviewed longitudinal-profile-method adoption for bounded qualification,not a repeat of arrangement/source/budget approval.\nClose checkpoint: '+json.dumps(summary)+'.\nInteractive wall-clock time not continuously metered; all owned checks/failures charged. New payload inventory includes snapshots and scripts; no deletions or50GBaudit trigger. Product value: repaired source-stencil handling without invented Earth data and isolated the actual profile design issue before wasting the last terrain retry. Complete banks,onward receiving terrain,drainage and final recognizable-source novelty remain unqualified.\n')
+print(json.dumps(summary,indent=2))

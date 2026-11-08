@@ -1,0 +1,783 @@
+# REUSE CHECK v13: connected branch source/field/imagery review; see patcher.
+# REUSE CHECK v12: retained-source repetition audit; see patcher.
+# REUSE CHECK v11: matched cell sampling in existing inspector; see patcher.
+# REUSE CHECK v10: coupled fit review using unchanged existing renderer; see patcher.
+# REUSE CHECK v9: saved source-join review only; see make_earth_source_inspection_v9.py.
+"""Read-only matched scientific-source inspection, not shaping or acceptance.
+
+REUSE CHECK: anchors v4 supplies checked raw GeoTIFF registration, hashes,
+antialiasing and metric coordinates. Render v2 extends the installed renderer
+with a shared shade transfer. Existing source contacts demonstrate the scratch
+inspection pattern; this script is never imported by a producer. It does not
+invent a new GIS reader, drainage kernel, bank or terrain recipe.
+All terrain subclasses need 6-12 separately qualified geographic examples;
+these discovery images expose mismatches and are not qualification receipts.
+"""
+import argparse,hashlib,io,json,sys,zipfile
+from pathlib import Path
+import numpy as np
+from PIL import Image,ImageDraw,ImageFont
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+import c1_dem_anchors_v7 as A
+import cearoi_render_v1 as OLD
+import cearoi_render_v2 as RD
+
+
+def inspect_retained_views():
+    ap=argparse.ArgumentParser()
+    for key in ('retained-views','prior-views','out'):ap.add_argument('--'+key,required=True)
+    args=ap.parse_args();source=Path(args.retained_views);prior=Path(args.prior_views);dest=Path(args.out);dest.mkdir()
+    digest=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+    receipt=json.loads((source/'READBACK.json').read_text());old=json.loads((prior/'READBACK.json').read_text())
+    assert digest(source/'views.npz')==receipt['payload_sha256'] and digest(prior/'views.npz')==old['payload_sha256']
+    font=ImageFont.truetype('C:/Windows/Fonts/arial.ttf',24);small=ImageFont.truetype('C:/Windows/Fonts/arial.ttf',19)
+    page=Image.new('RGB',(1840,1390),'white');draw=ImageDraw.Draw(page)
+    draw.text((20,10),'Earth source qualification: Uruguay | 33.2500 S, 56.5000 W | 18 x 18 km | north up',font=font,fill='black')
+    draw.text((20,45),'Same physical views; light 315/45 deg; vertical x2; shared shade [0,1]; fixed elevation colours',font=small,fill='black')
+    draw.text((20,75),'Fine DTM reference inspection; source bank admission and Cearoi terrain remain pending',font=small,fill='black')
+    changes=[]
+    with np.load(source/'views.npz',allow_pickle=False) as arrays,np.load(prior/'views.npz',allow_pickle=False) as earlier:
+        for row,label in enumerate(('national_dtm','copernicus_dsm')):
+            y=115+row*615
+            draw.text((20,y),('National 2.5 m bare-earth DTM' if row==0 else 'Copernicus ~30 m surface model'),font=font,fill='black')
+            for col,step in enumerate((.03125,.075,.25)):
+                key=label+'_'+str(step);z=arrays[key];view=next(v for v in receipt['views'] if v['key']==key)
+                assert view['geometry']['support_km']==[18.,18.] and view['geometry']['spacing_km']==[step,step]
+                image=Image.fromarray(RD.render(z,step,exag=2.,shade_transfer=(0.,1.)))
+                page.paste(image.resize((576,576),Image.Resampling.NEAREST),(20+col*610,y+32))
+                draw.text((25+col*610,y+38),f'{step*1000:g} m',font=font,fill='black',stroke_width=1,stroke_fill='white')
+                delta=z.astype(float)-earlier[key];changes.append(dict(key=key,max_abs_m=float(np.max(np.abs(delta))),p95_abs_m=float(np.percentile(np.abs(delta),95))))
+    draw.line((20,1360,180,1360),fill='black',width=4);draw.text((190,1349),'5 km | No vertical datum conversion; no vegetation removal applied to DSM',font=small,fill='black')
+    path=dest/'source_detail_comparison.png';page.save(path)
+    result=dict(source_receipt_sha256=digest(source/'READBACK.json'),prior_receipt_sha256=digest(prior/'READBACK.json'),image_sha256=digest(path),changes=changes,qualified_bank=False,renderer_sha256=digest(RD.__file__),script_sha256=digest(__file__))
+    (dest/'INSPECTION.json').write_text(json.dumps(result,indent=2),encoding='utf-8')
+
+
+
+def inspect_source_pairs():
+    ap=argparse.ArgumentParser()
+    for key in ('source-pairs','out'):ap.add_argument('--'+key,required=True)
+    args=ap.parse_args();source=Path(args.source_pairs);dest=Path(args.out);dest.mkdir()
+    digest=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+    receipt=json.loads((source/'READBACK.json').read_text())
+    assert digest(source/'views.npz')==receipt['payload_sha256']
+    rows=receipt['sources'];assert 1<=len(rows)<=4
+    font=ImageFont.truetype('C:/Windows/Fonts/arial.ttf',23)
+    small=ImageFont.truetype('C:/Windows/Fonts/arial.ttf',19)
+    page=Image.new('RGB',(1840,155+len(rows)*650),'white');draw=ImageDraw.Draw(page)
+    draw.text((20,10),'Fine GIS source inspection | each view 18 x 18 km | north up | not terrain acceptance',font=font,fill='black')
+    draw.text((20,43),'Light 315/45 deg; vertical x2; shared shade [0,1]; fixed elevation colours',font=small,fill='black')
+    for col,label in enumerate(('USGS bare earth / 31.25 m','USGS bare earth / 75 m','Copernicus surface / 31.25 m')):
+        draw.text((20+col*610,77),label,font=font,fill='black')
+    with np.load(source/'views.npz',allow_pickle=False) as arrays:
+        for i,row in enumerate(rows):
+            y=115+i*650;lat,lon=row['dtm']['centre_wgs84'];ident=row['id']
+            draw.text((20,y),f'{ident} | {lat:.4f}, {lon:.4f} | {row["native_catalogue"]["title"]}',font=small,fill='black')
+            for col,(kind,step) in enumerate((('dtm',.03125),('dtm',.075),('dsm',.03125))):
+                key=ident+'_'+kind+'_'+str(step);z=arrays[key]
+                view=next(v for v in receipt['views'] if v['key']==key)
+                assert view['geometry']['support_km']==[18.,18.]
+                assert view['geometry']['spacing_km']==[step,step]
+                tile=Image.fromarray(RD.render(z,step,exag=2.,shade_transfer=(0.,1.)))
+                page.paste(tile.resize((576,576),Image.Resampling.NEAREST),(20+col*610,y+30))
+            draw.line((20,y+622,180,y+622),fill='black',width=4)
+            draw.text((190,y+610),'5 km | DTM NAVD88 / DSM EGM2008; no datum conversion',font=small,fill='black')
+    path=dest/'source_pairs.png';page.save(path)
+    result=dict(status='SOURCE_INSPECTION_NOT_BANK_ADMISSION',source_receipt_sha256=digest(source/'READBACK.json'),image_sha256=digest(path),geographies=[r['id'] for r in rows],renderer_sha256=digest(RD.__file__),script_sha256=digest(__file__))
+    (dest/'INSPECTION.json').write_text(json.dumps(result,indent=2),encoding='utf-8')
+
+
+
+def inspect_source_context():
+    # REUSE: saved-view v5, render v2, and the already qualified Rasterio warp.
+    # Orthophotos inform source suitability; they are not elevation seeds.
+    import rasterio
+    from rasterio.transform import from_bounds, Affine
+    from rasterio.warp import reproject, Resampling
+    ap=argparse.ArgumentParser()
+    for key in ('source-context','imagery','out'):ap.add_argument('--'+key,required=True)
+    args=ap.parse_args();source=Path(args.source_context);photos=Path(args.imagery);dest=Path(args.out);dest.mkdir()
+    digest=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+    receipt=json.loads((source/'READBACK.json').read_text());imeta=json.loads((photos/'manifest.json').read_text())
+    assert digest(source/'views.npz')==receipt['payload_sha256']
+    assert imeta['download_complete'] and digest(photos/'raw_gis_assets.zip')==imeta['archive_sha256']
+    rows=receipt['groups'];assert 1<=len(rows)<=4
+    font=ImageFont.truetype('C:/Windows/Fonts/arial.ttf',23);small=ImageFont.truetype('C:/Windows/Fonts/arial.ttf',19)
+    page=Image.new('RGB',(1840,150+len(rows)*630),'white');draw=ImageDraw.Draw(page)
+    draw.text((20,10),'Fine GIS source inspection | matched 17.25 x 17.25 km | north up | NOT terrain acceptance',font=font,fill='black')
+    draw.text((20,43),'5 m DTM source; light 315/45 deg; vertical x2; fixed colours and shade [0,1]; orthophoto unrecoloured',font=small,fill='black')
+    for col,label in enumerate(('Bare earth / 31.25 m view','Bare earth / 75 m view','IGN / PNOA scientific orthophoto')):
+        draw.text((20+col*610,77),label,font=font,fill='black')
+    checks=[]
+    with np.load(source/'views.npz',allow_pickle=False) as arrays,zipfile.ZipFile(photos/'raw_gis_assets.zip') as bundle:
+        for i,row in enumerate(rows):
+            ident=row['id'];ir=next(v for v in imeta['assets'] if v['id']==ident)
+            raw=bundle.read(ir['member']);assert hashlib.sha256(raw).hexdigest()==ir['sha256']
+            with Image.open(io.BytesIO(raw)) as im:
+                assert im.format=='PNG' and im.size==(2048,2048);rgba=np.asarray(im.convert('RGBA'))
+            geo=next(v for v in receipt['views'] if v['key']==ident+'_0.03125')['geometry']
+            target=Affine(*geo['target_transform'][:6])*Affine.translation(12,12)
+            projected=np.zeros((4,552,552),np.uint8)
+            for band in range(4):
+                reproject(rgba[:,:,band],projected[band],src_transform=from_bounds(*ir['bbox_wgs84'],2048,2048),src_crs='EPSG:4326',dst_transform=target,dst_crs=geo['target_crs_wkt'],resampling=Resampling.average)
+            assert np.all(projected[3]==255),'orthophoto coverage incomplete'
+            assert np.std(projected[:3])>5,'blank scientific imagery'
+            y=115+i*630;lat,lon=row['source']['centre_wgs84']
+            draw.text((20,y),f'{ident} | {lat:.4f}, {lon:.4f} | PNOA first-cycle terrain / imagery {ir["layer"]}',font=small,fill='black')
+            for col,step,cut in ((0,.03125,12),(1,.075,5)):
+                z=arrays[ident+'_'+str(step)][cut:-cut,cut:-cut]
+                assert np.allclose(np.array(z.shape)*step,17.25)
+                tile=Image.fromarray(RD.render(z,step,exag=2.,shade_transfer=(0.,1.)))
+                page.paste(tile.resize((552,552),Image.Resampling.NEAREST),(20+col*610,y+30))
+            page.paste(Image.fromarray(projected[:3].transpose(1,2,0)),(1240,y+30))
+            draw.line((20,y+600,180,y+600),fill='black',width=4)
+            draw.text((190,y+588),'5 km | Orthophoto reprojected to exact DEM display grid; native/source metadata retained',font=small,fill='black')
+            checks.append(dict(id=ident,imagery=ir,full_opaque_coverage=True,display_transform=list(target),display_extent_km=17.25,terrain_source_sha256=row['source']['sha256']))
+    path=dest/'source_context.png';page.save(path)
+    result=dict(status='SOURCE_INSPECTION_NOT_BANK_ADMISSION',checks=checks,source_receipt_sha256=digest(source/'READBACK.json'),imagery_manifest_sha256=digest(photos/'manifest.json'),image_sha256=digest(path),script_sha256=digest(__file__),renderer_sha256=digest(RD.__file__))
+    (dest/'INSPECTION.json').write_text(json.dumps(result,indent=2),encoding='utf-8')
+
+
+def inspect_eligibility():
+    # ALL terrain subclasses need 6-12 varied high-fidelity GIS/image examples.
+    # Boxes select morphological support only; no source or terrain is admitted
+    # by a count, a checked flag, or this diagnostic's numerical completion.
+    import os
+    from rasterio.transform import from_bounds, Affine
+    from rasterio.warp import reproject, Resampling
+    from scipy.ndimage import binary_erosion
+    ap=argparse.ArgumentParser()
+    ap.add_argument('--eligibility',required=True);ap.add_argument('--out',required=True)
+    a=ap.parse_args();cp=Path(a.eligibility);cfg=json.loads(cp.read_text(encoding='utf-8-sig'))
+    dest=Path(a.out);dest.mkdir();digest=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+    assert len(cfg['references'])==6 and len({r['id'] for r in cfg['references']})==6
+    font=ImageFont.truetype('C:/Windows/Fonts/arial.ttf',22);small=ImageFont.truetype('C:/Windows/Fonts/arial.ttf',18)
+    arrays={};records=[];images=[];checked=set()
+    for i,row in enumerate(cfg['references']):
+        folder=Path(row['views']);rp=folder/'READBACK.json';receipt=json.loads(rp.read_text());payload=folder/'views.npz'
+        if payload not in checked:assert digest(payload)==receipt['payload_sha256'];checked.add(payload)
+        view=next(v for v in receipt['views'] if v['key']==row['key']);geo=view['geometry']
+        assert geo['support_km']==[18.,18.] and geo['spacing_km']==[.075,.075]
+        with np.load(payload,allow_pickle=False) as d:z=d[row['key']]
+        assert z.shape==(240,240) and np.isfinite(z).all()
+        t=Affine(*geo['target_transform'][:6]);yy,xx=np.mgrid[:240,:240];x=(t.c+(xx+.5)*t.a)/1000;y=(t.f+(yy+.5)*t.e)/1000
+        mask=np.zeros(z.shape,bool)
+        for x0,y0,x1,y1 in row['include_boxes_km']:mask|=(x>=x0)&(x<x1)&(y>=y0)&(y<y1)
+        for x0,y0,x1,y1 in row.get('exclude_boxes_km',[]):mask&=~((x>=x0)&(x<x1)&(y>=y0)&(y<y1))
+        assert mask.sum()>=6400 and not np.any(mask[[0,-1]]) and not np.any(mask[:,[0,-1]])
+        ip=Path(row['imagery']);im=json.loads((ip/'manifest.json').read_text());ir=next(v for v in im['assets'] if v['id']==row['imagery_id'])
+        archive=ip/row['imagery_archive'];assert digest(archive)==im['archive_sha256']
+        assert np.allclose(ir.get('centre_wgs84',geo['centre_latlon']),geo['centre_latlon'])
+        with zipfile.ZipFile(archive) as bundle:raw=bundle.read(ir['member'])
+        assert hashlib.sha256(raw).hexdigest()==ir['sha256']
+        with Image.open(io.BytesIO(raw)) as pic:rgba=np.asarray(pic.convert('RGBA'))
+        projected=np.zeros((4,240,240),np.uint8)
+        for b in range(4):reproject(rgba[:,:,b],projected[b],src_transform=from_bounds(*ir['bbox_wgs84'],rgba.shape[1],rgba.shape[0]),src_crs='EPSG:4326',dst_transform=t,dst_crs=geo['target_crs_wkt'],resampling=Resampling.average)
+        assert np.all(projected[3][mask]==255),'Selected source imagery has missing coverage'
+        gy,gx=np.gradient(z.astype(float),75.);slope=np.degrees(np.arctan(np.hypot(gx,gy)))
+        arrays[row['id']+'_height_m']=z;arrays[row['id']+'_eligible']=mask;arrays[row['id']+'_imagery_rgb']=projected[:3].transpose(1,2,0)
+        if i%2==0:
+            page=Image.new('RGB',(1840,1450),'white');draw=ImageDraw.Draw(page)
+            draw.text((20,10),'Spatial source eligibility review | 18 x 18 km | north up | source evidence, NOT terrain acceptance',font=font,fill='black')
+            draw.text((20,42),'75 m DTM; light 315/45 degrees; vertical x2; fixed colours/shade [0,1]; magenta = selected area',font=small,fill='black')
+            draw.text((20,70),'Review question: does each marked area show rolling, dendritically dissected plains?',font=small,fill='black')
+        top=105+(i%2)*650;lat,lon=geo['centre_latlon']
+        draw.text((20,top),f'{row["id"]} | {lat:.4f}, {lon:.4f} | {row["include_boxes_km"]} km E/N of centre',font=small,fill='black')
+        rendered=RD.render(z,.075,exag=2.,shade_transfer=(0.,1.));boundary=mask&~binary_erosion(mask,np.ones((3,3),bool))
+        marked=rendered.copy();marked[~mask]=(marked[~mask]*.35+255*.65).astype(np.uint8);marked[boundary]=[230,0,150]
+        photo=projected[:3].transpose(1,2,0).copy();photo[boundary]=[230,0,150]
+        for col,img in enumerate((rendered,marked,photo)):page.paste(Image.fromarray(img).resize((576,576),Image.Resampling.NEAREST),(20+610*col,top+30))
+        draw.line((20,top+620,180,top+620),fill='black',width=4);draw.text((190,top+608),'5 km | '+row['imagery_note'],font=small,fill='black')
+        records.append(dict(spec=row,geometry=geo,imagery=ir,view_receipt_sha256=digest(rp),payload_sha256=digest(payload),selected_cells=int(mask.sum()),selected_area_km2=float(mask.sum()*.075**2),height_percentiles_m=np.percentile(z[mask],[0,5,50,95,100]).tolist(),slope_percentiles_deg=np.percentile(slope[mask],[5,50,95]).tolist(),status='SPATIAL_ELIGIBILITY_REVIEW_PENDING',limitations=row['limitations']))
+        if i%2==1:
+            path=dest/f'eligibility_{i//2+1}.png';page.save(path);images.append(dict(path=str(path),sha256=digest(path)))
+    payload=dest/'source_masks.npz'
+    with payload.open('xb') as f:np.savez_compressed(f,**arrays);f.flush();os.fsync(f.fileno())
+    result=dict(status='SOURCE_SELECTION_EVIDENCE_NOT_SHAPING_ADMISSION',references=records,images=images,config_sha256=digest(cp),payload_sha256=digest(payload),script_sha256=digest(__file__),renderer_sha256=digest(RD.__file__),qualified_bank=False)
+    with (dest/'INSPECTION.json').open('x',encoding='utf-8') as f:json.dump(result,f,indent=2);f.flush();os.fsync(f.fileno())
+
+
+
+def inspect_adaptation():
+    """Actual approved fine-GIS inputs, one branch-centred extraction each.
+
+    This is an intermediate source-method check. ALL terrain families require
+    6-12 qualified varied examples before shaping and saved-output comparisons.
+    No reference is relabelled a final terrain or a novelty-qualified seed.
+    """
+    import os,time
+    from scipy import ndimage
+    import l3_plains_stage_v19 as F
+    import cearoi_f5_metrics_v4 as M
+    ap=argparse.ArgumentParser();ap.add_argument('--adaptation',required=True);ap.add_argument('--out',required=True)
+    args=ap.parse_args();cfg_path=Path(args.adaptation);cfg=json.loads(cfg_path.read_text(encoding='utf-8-sig'))
+    out=Path(args.out);out.mkdir();started=time.perf_counter()
+    digest=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+    inspection=Path(cfg['inspection']);structure=Path(cfg['structures'])
+    assert digest(inspection)==cfg['inspection_sha256'] and digest(structure)==cfg['structures_sha256']
+    ins=json.loads(inspection.read_text());inventory=json.loads(structure.read_text())
+    assert digest(inspection.parent/'source_masks.npz')==ins['payload_sha256']
+    assert digest(structure.parent/'structures.npz')==inventory['payload_sha256']
+    assert len(ins['references'])==6 and cfg['approval_text']=='Approve these six reference selections'
+    for plate in cfg['approved_plates']:assert digest(plate['path'])==plate['sha256']
+    records=[];arrays={};plots=[]
+    with np.load(inspection.parent/'source_masks.npz') as masks, np.load(structure.parent/'structures.npz') as graphs:
+        for ref in ins['references']:
+            ident=ref['spec']['id'];views=Path(ref['spec']['views']);receipt=json.loads((views/'READBACK.json').read_text())
+            assert digest(views/'READBACK.json')==ref['view_receipt_sha256']
+            assert digest(views/'views.npz')==receipt['payload_sha256']
+            finekey=ref['spec']['key'].replace('_0.075','_0.03125')
+            with np.load(views/'views.npz') as d:z=np.asarray(d[finekey],dtype=np.float64)
+            assert z.shape==(576,576) and np.isfinite(z).all()
+            # Both retained views cover the same 18 km AEQD frame. Pixel centres
+            # are reconstructed from the saved registration, never half-shifted.
+            origin=np.array([-9000.+31.25/2,9000.-31.25/2])
+            yy,xx=np.indices(z.shape);east=origin[0]+xx*31.25;north=origin[1]-yy*31.25
+            boxes=ref['spec']['include_boxes_km'];assert len(boxes)==1 and not ref['spec']['exclude_boxes_km']
+            e0,n0,e1,n1=np.array(boxes[0])*1000
+            eligible=(east>=e0)&(east<e1)&(north>=n0)&(north<n1)
+            assert eligible.sum()==192**2
+            centre=np.array([(e0+e1)/2,(n0+n1)/2])
+            rcv=graphs[ident+'_receivers'];labels=graphs[ident+'_complete_tributary_labels']
+            degree=np.bincount(rcv[rcv>=0],minlength=rcv.size).reshape(labels.shape)
+            candidates=(labels>0)&(degree>=2)&masks[ident+'_eligible']
+            cy,cx=np.nonzero(candidates);assert len(cy)>0
+            coordinates=np.column_stack((-9000+(cx+.5)*75,9000-(cy+.5)*75))
+            index=int(np.argmin(np.sum((coordinates-centre)**2,axis=1)))
+            junction=coordinates[index];label=int(labels[cy[index],cx[index]])
+            # Align one actual branching junction with the extraction centre.
+            # This geometric normalization is NOT a novel-world assignment.
+            # Hold the corners fixed, so the test changes geometry without
+            # importing another region's geology or a random texture field.
+            corners=np.array([[e0+150,n1-150],[e1-150,n1-150],
+                              [e1-150,n0+150],[e0+150,n0+150]])
+            sc=np.vstack((corners,junction))-origin;tc=np.vstack((corners,centre))-origin
+            iy,ix=np.indices((72,72));xy=np.stack((e0+300+(ix+.5)*75,n1-300-(iy+.5)*75),axis=-1)-origin
+            base=np.full((72,72),float(np.mean(z[eligible])),np.float64)
+            relative,mapped,report=F.adapt_earth_feature(z,31.25,eligible,sc,tc,xy,base)
+            # Separate geometry adaptation from the proposed plane replacement:
+            # add back the fitted source plane for the geometry-only control.
+            plane=np.asarray(report['source_plane_coefficients'])
+            adapted=relative-base+mapped[...,0]*plane[0]+mapped[...,1]*plane[1]+plane[2]
+            original=ndimage.map_coordinates(z,[-xy[...,1]/31.25,xy[...,0]/31.25],order=1,mode='constant',cval=np.nan,prefilter=False)
+            assert np.isfinite(original).all()
+            core=np.ones((72,72),bool);core[:16]=False;core[-16:]=False;core[:,:16]=False;core[:,-16:]=False
+            # Radius=16 samples is the full truncate=4 sigma=4 stencil of the
+            # 1.2 km quarter-wavelength band. No 10 km statistic on a 5.4 km crop.
+            metrics={}
+            for key,height in (('original',original),('geometry_only',adapted),('plane_replaced',relative)):
+                band=M.band_rms(height,.075,((.3,1.2),),core)
+                gy,gx=np.gradient(height,75.);slope=np.degrees(np.arctan(np.hypot(gy,gx)))
+                metrics[key]=dict(supported_band_rms_m=band,slope_deg_p10_p50_p90=np.percentile(slope[core],[10,50,90]).tolist())
+                arrays[ident+'_'+key]=height.astype(np.float32)
+            arrays[ident+'_mapped_source_xy_m']=mapped
+            rec=dict(id=ident,centre_latlon=ref['geometry']['centre_latlon'],source_key=finekey,
+                source_payload_sha256=digest(views/'views.npz'),source_receipt_sha256=digest(views/'READBACK.json'),
+                source_member_hashes=ref['geometry']['source_members'],imagery=ref['imagery'],
+                eligible_box_km=boxes[0],comparison_extent_km=[5.4,5.4],sample_spacing_m=75.,
+                source_view_spacing_m=31.25,branch_yx=[int(cy[index]),int(cx[index])],
+                branch_label=label,complete_branch_cells=int(np.sum(labels==label)),
+                junction_shift_m=float(np.linalg.norm(junction-centre)),source_controls_m=sc.tolist(),
+                target_controls_m=tc.tolist(),adapter=report,metrics=metrics,
+                limitations=['Raw source trees are topological, not surveyed channels.',
+                             'Branch normalization is not a Cëaroi placement or a final no-copy proof.',
+                             'Point-sampled transformed views are diagnostic; final antialiasing is not qualified.',
+                             'Global/subcell warp injectivity and full feature joins remain open.',
+                             'Plane-replaced control isolates the proposed datum/tilt operation; no target bed is adopted.'])
+            records.append(rec);plots.append((ident,original,adapted,relative,rec))
+    payload=out/'adapted_sources.npz'
+    with payload.open('xb') as f:np.savez_compressed(f,**arrays);f.flush();os.fsync(f.fileno())
+    with np.load(payload) as d:
+        for key,a in arrays.items():assert np.array_equal(d[key],a)
+    # One contingency layout, six rows with complete matched 5.4 km test views.
+    font=ImageFont.truetype('C:/Windows/Fonts/arial.ttf',23);small=ImageFont.truetype('C:/Windows/Fonts/arial.ttf',18)
+    page=Image.new('RGB',(1870,4200),'white');draw=ImageDraw.Draw(page)
+    draw.text((20,12),'Actual GIS source-adaptation check | intermediate evidence, NOT a Cëaroi terrain candidate',font=font,fill='black')
+    draw.text((20,47),'Each panel 5.4 x 5.4 km; 75 m samples; N up; light 315/45; vertical x2; shared shade [0,1]',font=small,fill='black')
+    draw.text((20,77),'Question: does the adapted source retain the branching and small-scale variety required for the pilot?',font=small,fill='black')
+    for col,title in enumerate(('Actual reference','Junction-centred geometry','Same geometry; source tilt removed')):
+        draw.text((20+620*col,113),title,font=small,fill='black')
+    for i,(ident,original,adapted,relative,rec) in enumerate(plots):
+        top=150+i*670;lat,lon=rec['centre_latlon']
+        draw.text((20,top),f'{ident} | source frame centre {lat:.4f}, {lon:.4f} | branch shift {rec["junction_shift_m"]:.1f} m',font=font,fill='black')
+        for col,a in enumerate((original,adapted,relative)):
+            rgb=RD.render(a,.075,exag=2.,shade_transfer=(0.,1.))
+            page.paste(Image.fromarray(rgb).resize((576,576),Image.Resampling.NEAREST),(20+620*col,top+34))
+            rms=next(iter(rec['metrics'][('original','geometry_only','plane_replaced')[col]]['supported_band_rms_m'].values()))
+            draw.text((20+620*col,top+615),f'0.3-1.2 km supported band RMS: {rms:.3f} m',font=small,fill='black')
+        draw.line((20,top+651,127,top+651),fill='black',width=4)
+        draw.text((139,top+640),'1 km | Geometry-only and plane-replaced results remain reference tests; no target heights set.',font=small,fill='black')
+    plate=out/'adaptation_review.png';page.save(plate)
+    record=dict(status='ACTUAL_SOURCE_METHOD_REVIEW_NOT_TERRAIN_ADMISSION',references=records,
+        config_sha256=digest(cfg_path),payload_sha256=digest(payload),plate_sha256=digest(plate),
+        inspector_sha256=digest(__file__),adapter_sha256=digest(F.__file__),metrics_sha256=digest(M.__file__),
+        renderer_sha256=digest(RD.__file__),seconds=time.perf_counter()-started,terrain_attempts=0,
+        qualified_bank=False,author_review='pending',retained_frame='source reference coordinates only')
+    with (out/'READBACK.json').open('x',encoding='utf-8') as f:json.dump(record,f,indent=2);f.flush();os.fsync(f.fileno())
+    print(json.dumps(dict(references=len(records),seconds=record['seconds'],plate=str(plate))),flush=True)
+
+
+
+
+def inspect_join_review():
+    """Read exact saved source-only join; no terrain acceptance is inferred."""
+    import os
+    from numba import njit
+    import cearoi_erosion_v4 as E
+    ap=argparse.ArgumentParser()
+    for key in ('join-review','source-atlas','out'):ap.add_argument('--'+key,required=True)
+    a=ap.parse_args();src=Path(a.join_review);atlas=Path(a.source_atlas);out=Path(a.out);out.mkdir()
+    sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+    r=json.loads((src/'READBACK.json').read_text());before=json.loads((atlas/'READBACK.json').read_text())
+    assert sha(src/'downhill_join.npz')==r['payload_sha256'] and sha(atlas/'joined_sources.npz')==before['payload_sha256']
+    with np.load(src/'downhill_join.npz') as d:
+        unconstrained=d['unconstrained'];constrained=d['constrained'];edges=d['edges'];drops=d['minimum_drops'];held=d['held'];witness=d['witness']
+    with np.load(atlas/'joined_sources.npz') as d:original=d['source_atlas']
+    actual=constrained.ravel()[edges[:,0]]-constrained.ravel()[edges[:,1]]
+    assert np.all(actual>0) and np.all(actual>=drops-1e-7) and np.array_equal(constrained[held],original[held])
+    # Independent local downhill-existence test: no production routing import.
+    interior=constrained[1:-1,1:-1];lower=np.zeros(interior.shape,bool)
+    for dy in (-1,0,1):
+        for dx in (-1,0,1):
+            if dy or dx:lower|=constrained[1+dy:constrained.shape[0]-1+dy,1+dx:constrained.shape[1]-1+dx]<interior
+    assert lower.all()
+    # A raw local terminal may be a flat rather than a physical depression.
+    # Quantify zero-epsilon fill depths; do not call every flat a new basin.
+    fill=njit(cache=False)(E.fill_epsilon.py_func);seeds=np.zeros(original.shape,bool);seeds[[0,-1]]=True;seeds[:,[0,-1]]=True
+    depths={}
+    for label,z in (('source_atlas',original),('unconstrained',unconstrained),('constrained',constrained)):
+        depth=fill(z,seeds,0.,np.ones(8),False).reshape(z.shape)-z
+        depths[label]=dict(max_fill_m=float(depth.max()),positive_fill_cells=int(np.sum(depth>1e-9)),fill_volume_m3=float(depth.sum()*75**2),scope='Censored artificial source-atlas frame; not surveyed basins.')
+    page=Image.new('RGB',(1870,4710),'white');draw=ImageDraw.Draw(page)
+    font=ImageFont.truetype('C:/Windows/Fonts/arial.ttf',22);small=ImageFont.truetype('C:/Windows/Fonts/arial.ttf',18)
+    draw.text((20,12),'Source-join method review | six approved GIS adaptations | NOT a Cëaroi layout or candidate',font=font,fill='black')
+    draw.text((20,45),'75 m samples; north up; light 315/45; vertical x2; common shade [0,1]; common +300 m display offset only',font=small,fill='black')
+    titles=('Approved adapted inputs (deliberate seams)','Gradient join: drainage NOT protected','Join with explicit downhill constraints')
+    fields=(original,unconstrained,constrained)
+    for col,(label,z) in enumerate(zip(titles,fields)):
+        left=20+620*col;draw.text((left,82),label,font=small,fill='black')
+        rgb=RD.render(z+300.,.075,exag=2.,shade_transfer=(0.,1.));page.paste(Image.fromarray(rgb).resize((576,384),Image.Resampling.NEAREST),(left,112))
+        draw.text((left,503),'Full engineering atlas: 16.2 x 10.8 km',font=small,fill='black')
+    draw.text((20,539),'Right: zero interior raw terminals; every supplied path descends. This is not full hydrological/fidelity acceptance.',font=small,fill='black')
+    draw.text((20,569),'Below: each panel is the same 5.4 x 5.4 km source footprint. Detail metrics are descriptive, not approval thresholds.',font=small,fill='black')
+    for k,row in enumerate(r['references']):
+        top=615+k*675;yy=(k//3)*72;xx=(k%3)*72
+        draw.text((20,top),row['id'].replace('_',' '),font=font,fill='black')
+        for col,z in enumerate(fields):
+            left=20+620*col;rgb=RD.render(z+300.,.075,exag=2.,shade_transfer=(0.,1.))[yy:yy+72,xx:xx+72]
+            page.paste(Image.fromarray(rgb).resize((576,576),Image.Resampling.NEAREST),(left,top+32))
+            value=next(iter(row['source' if col==0 else 'joined'].values())) if col!=1 else next(iter(before['references'][k]['join_band_after'].values()))
+            draw.text((left,top+615),f'0.3-1.2 km supported band RMS: {value:.3f} m',font=small,fill='black')
+        draw.line((20,top+653,127,top+653),fill='black',width=4);draw.text((140,top+642),'1 km | identical physical/rendering scale across this row',font=small,fill='black')
+    plate=out/'join_review.png';page.save(plate)
+    record=dict(status='SOURCE_JOIN_REVIEW_NOT_TERRAIN',plate_sha256=sha(plate),join_receipt_sha256=sha(src/'READBACK.json'),source_receipt_sha256=sha(atlas/'READBACK.json'),
+        inspector_sha256=sha(__file__),renderer_sha256=sha(RD.__file__),independent_checks=dict(positive_supplied_drops=True,minimum_drop_m=float(actual.min()),held_datum_exact=True,every_interior_cell_has_lower_neighbour=True),zero_epsilon_fill=depths,
+        layout_count=1,terrain_attempts=0,author_review='pending',limitations=['Numerical source-only atlas, not a proposed geographic arrangement.','Complete source feature transport, source attribution, novelty and full Cëaroi transfer remain separate gates.'])
+    with (out/'READBACK.json').open('x',encoding='utf-8') as f:json.dump(record,f,indent=2);f.flush();os.fsync(f.fileno())
+    print(json.dumps(dict(plate=str(plate),checks=record['independent_checks'],fill=depths)),flush=True)
+
+
+
+
+def inspect_coupled_review():
+    import os
+    import l3_source_support_v19 as support
+    ap=argparse.ArgumentParser()
+    for key in ('coupled-review','prior-fit','source-atlas','adaptation-info','out'):ap.add_argument('--'+key,required=True)
+    a=ap.parse_args();new=Path(a.coupled_review);old=Path(a.prior_fit);src=Path(a.source_atlas);out=Path(a.out);out.mkdir()
+    sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+    receipts={};fields={}
+    for key,path,payload in [('repair',new,'source_guided_fit.npz'),('prior',old,'source_guided_fit.npz'),('source',src,'joined_sources.npz')]:
+        r=json.loads((path/'READBACK.json').read_text());assert sha(path/payload)==r['payload_sha256'];receipts[key]=r
+        with np.load(path/payload) as d:fields[key]=d['source_atlas' if key=='source' else 'fitted']
+    with np.load(new/'source_guided_fit.npz') as d:base=d['base'];edges=d['edges'];drops=d['drops']
+    free=np.zeros(base.shape,bool);free[3:-3,3:-3]=True;valid=np.ones(base.shape,bool)
+    metric={k:np.full(base.shape,v,np.float32) for k,v in dict(gyy=.075,gxy=0,gyx=0,gxx=.075).items()}
+    transfer=support.verify_drainage_transfer(base,fields['repair'],valid,free,metric)
+    actual=fields['repair'].ravel()[edges[:,0]]-fields['repair'].ravel()[edges[:,1]]
+    assert (actual>0).all() and np.all(actual>=drops-1e-7)
+    info=json.loads(Path(a.adaptation_info).read_text())['references'];assert len(info)==6
+    page=Image.new('RGB',(1870,4710),'white');draw=ImageDraw.Draw(page)
+    font=ImageFont.truetype('C:/Windows/Fonts/arial.ttf',22);small=ImageFont.truetype('C:/Windows/Fonts/arial.ttf',18)
+    draw.text((20,12),'Drainage-fit repair | all six approved source adaptations | engineering fixture, NOT Cëaroi terrain',font=font,fill='black')
+    draw.text((20,45),'75 m; north up; light 315/45; vertical x2; shade [0,1]. Each whole atlas mean shifted to 300 m for display only.',font=small,fill='black')
+    titles=('Approved adapted GIS inputs','Prior excavation-cost routing fit','Repaired source-branch-preserving fit')
+    keys=('source','prior','repair');images={}
+    for col,key in enumerate(keys):
+        z=fields[key];images[key]=RD.render(z-z.mean()+300.,.075,exag=2.,shade_transfer=(0.,1.))
+        left=20+620*col;draw.text((left,82),titles[col],font=small,fill='black')
+        page.paste(Image.fromarray(images[key]).resize((576,384),Image.Resampling.NEAREST),(left,112))
+        for k in range(6):
+            yy,xx=divmod(k,3);draw.rectangle((left+xx*192,112+yy*192,left+(xx+1)*192-1,112+(yy+1)*192-1),outline='#28673c',width=2)
+            draw.text((left+xx*192+5,117+yy*192),str(k+1),font=small,fill='black')
+        draw.text((left,503),'Locator atlas: 16.2 x 10.8 km; inset numbers below',font=small,fill='black')
+    draw.text((20,539),'Question: does the right-hand column preserve the source branching and terrain variety?',font=small,fill='black')
+    draw.text((20,569),'The two fitted fields preserve every fixed-boundary receiver and terminal. Source inputs contain deliberate seams.',font=small,fill='black')
+    records=[]
+    for i,ref in enumerate(info):
+        row,col=divmod(i,3);yy=row*72;xx=col*72;top=615+i*675;lat,lon=ref['centre_latlon'];ident=ref['id']
+        assert receipts['repair']['comparisons'][i]['id']==ident
+        draw.text((20,top),f'{i+1}. {ident.replace("_"," ")} | source context centre {lat:.4f}, {lon:.4f} | each inset 5.4 x 5.4 km',font=font,fill='black')
+        values=[]
+        for j,key in enumerate(keys):
+            left=20+j*620;rgb=images[key][yy:yy+72,xx:xx+72];assert rgb.shape==(72,72,3)
+            page.paste(Image.fromarray(rgb).resize((576,576),Image.Resampling.NEAREST),(left,top+32))
+            data=receipts['prior' if key=='prior' else 'repair']['comparisons'][i]['supported_0p3_to_1p2_km_band_rms_m']
+            value=data['source' if key=='source' else 'fitted']['0.3-1.2km'];values.append(value)
+            draw.text((left,top+615),f'Supported 0.3-1.2 km band RMS: {value:.3f} m',font=small,fill='black')
+        records.append(dict(id=ident,rms_source_prior_repair_m=values))
+        draw.line((20,top+653,127,top+653),fill='black',width=4);draw.text((140,top+642),'1 km | same physical and display scale; no local contrast normalization',font=small,fill='black')
+    plate=out/'coupled_repair_review.png';page.save(plate)
+    record=dict(status='COUPLED_REPAIR_VISUAL_REVIEW_NOT_TERRAIN',plate_sha256=sha(plate),references=records,
+        compared_sources=6,rendered_insets=18,independent_transfer=transfer,minimum_actual_drop_m=float(actual.min()),
+        input_receipt_hashes={k:sha(p/'READBACK.json') for k,p in [('repair',new),('prior',old),('source',src)]},
+        inspector_sha256=sha(__file__),renderer_sha256=sha(RD.__file__),layout_count=1,author_review='pending',terrain_attempts=0,
+        limitations=['Artificial engineering arrangement and fixed bed, not Cëaroi placement.','Branch preservation is not no-copy, naturalness or final terrain acceptance.','Metrics are descriptive, not a percentage acceptance threshold.'])
+    with (out/'READBACK.json').open('x',encoding='utf-8') as f:json.dump(record,f,indent=2);f.flush();os.fsync(f.fileno())
+    print(json.dumps(record),flush=True)
+
+
+
+def inspect_sampling_review():
+    import os
+    ap=argparse.ArgumentParser()
+    for key in ('sampling-review','eligibility','adaptation-info','out'):ap.add_argument('--'+key,required=True)
+    a=ap.parse_args();source=Path(a.sampling_review);out=Path(a.out);out.mkdir()
+    sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+    r=json.loads((source/'READBACK.json').read_text());assert sha(source/'sampled_sources.npz')==r['payload_sha256']
+    ins=json.loads(Path(a.eligibility).read_text());context=Path(a.eligibility).parent/'source_masks.npz'
+    assert sha(context)==ins['payload_sha256']
+    info=json.loads(Path(a.adaptation_info).read_text())['references'];assert len(info)==len(r['references'])==6
+    page=Image.new('RGB',(1860,4400),'white');draw=ImageDraw.Draw(page)
+    font=ImageFont.truetype('C:/Windows/Fonts/arial.ttf',22);small=ImageFont.truetype('C:/Windows/Fonts/arial.ttf',18)
+    draw.text((20,12),'75 m footprint sampling | same six approved source selections | NOT Cëaroi placement or final terrain',font=font,fill='black')
+    draw.text((20,45),'North up; light 315/45; vertical x2; shade [0,1]; one shared datum shift per row, no contrast normalization.',font=small,fill='black')
+    draw.text((20,76),'Question: does the right-hand column retain the branching and terrain variety for placement?',font=small,fill='black')
+    titles=('Earth source: matched cell-area mean','Approved adaptation: point samples','Same adaptation: 75 m cell-area mean')
+    for col,title in enumerate(titles):draw.text((20+615*col,114),title,font=small,fill='black')
+    with np.load(source/'sampled_sources.npz') as d,np.load(context) as ctx:
+        for i,(ref,report) in enumerate(zip(info,r['references'])):
+            ident=ref['id'];assert ident==report['id'];top=155+i*700;lat,lon=ref['centre_latlon']
+            draw.text((20,top),f'{i+1}. {ident.replace("_"," ")} | context centre {lat:.4f}, {lon:.4f} | insets 5.25 x 5.25 km',font=font,fill='black')
+            shift=300.-float(d[ident+'_original_point'].mean())
+            for col,key in enumerate(('original_mean','adapted_point','adapted_mean')):
+                z=d[ident+'_'+key];assert z.shape==(70,70) and np.isfinite(z).all()
+                rgb=RD.render(z+shift,.075,exag=2.,shade_transfer=(0.,1.))
+                page.paste(Image.fromarray(rgb).resize((560,560),Image.Resampling.NEAREST),(20+615*col,top+33))
+                metric=report['metrics'][key]['0.3-1.2km']
+                draw.text((20+615*col,top+600),f'Supported 0.3-1.2 km band RMS {metric:.3f} m',font=small,fill='black')
+            # 18-km locator in a dedicated gutter below each image row.
+            z=ctx[ident+'_height_m'];rgb=RD.render(z+shift,.075,exag=2.,shade_transfer=(0.,1.))
+            thumb=Image.fromarray(rgb).resize((60,60),Image.Resampling.NEAREST);mark=ImageDraw.Draw(thumb)
+            e0,n0,e1,n1=np.asarray(ref['eligible_box_km'])*1000
+            box=((e0+375+9000)/300,(9000-(n1-375))/300,(e1-375+9000)/300,(9000-(n0+375))/300)
+            mark.rectangle(box,outline='#ef00aa',width=1);page.paste(thumb,(20,top+630))
+            draw.text((95,top+635),'18 km locator; magenta = retained footprint',font=small,fill='black')
+            draw.line((650,top+651,757,top+651),fill='black',width=4)
+            draw.text((770,top+638),'1 km on each inset | all three columns use the same physical and display scale',font=small,fill='black')
+    plate=out/'sampling_review.png';page.save(plate)
+    record=dict(status='SAMPLING_FIELD_REVIEW_PENDING',plate_sha256=sha(plate),compared_sources=6,rendered_insets=18,
+        source_receipt_sha256=sha(source/'READBACK.json'),inspector_sha256=sha(__file__),renderer_sha256=sha(RD.__file__),
+        layout_count=1,terrain_attempts=0,limitations=['Source sampling only; actual placement, naturalness, novelty and drainage remain separate.'])
+    with (out/'READBACK.json').open('x',encoding='utf-8') as f:json.dump(record,f,indent=2);f.flush();os.fsync(f.fileno())
+    print(json.dumps(record),flush=True)
+
+
+def inspect_placement_repetition():
+    import os,itertools
+    ap=argparse.ArgumentParser()
+    for key in ('placement-review','sampled','out'):ap.add_argument('--'+key,required=True)
+    a=ap.parse_args();folder=Path(a.placement_review);sampled=Path(a.sampled);out=Path(a.out);out.mkdir()
+    sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+    plan=json.loads((folder/'PLACEMENT.json').read_text());receipt=json.loads((sampled/'READBACK.json').read_text())
+    assert sha(folder/'PLACEMENT.json')==receipt['source_manifest_sha256']
+    arrays=[];reports=[];count=0
+    for chunk in receipt['chunks']:
+        p=Path(chunk['record_path']);assert sha(p)==chunk['record_sha256'];r=json.loads(p.read_text())
+        assert r['start']==count;count=r['stop'];payload=Path(r['payload_path']);assert sha(payload)==r['payload_sha256']
+        with np.load(payload) as d:arrays.extend(d['means'])
+        reports.extend(r['placements'])
+    arrays=np.asarray(arrays);assert len(arrays)==len(plan['placements'])==count
+    groups={};pairs=[]
+    for i,p in enumerate(plan['placements']):
+        if p['full_owned_block']:groups.setdefault(p['primary_template'],[]).append(i)
+    for template,indices in groups.items():
+        for i,j in itertools.combinations(indices,2):
+            x=arrays[i]-arrays[i].mean();best=None
+            for turns in range(4):
+                y=np.rot90(arrays[j],turns);y=y-y.mean()
+                corr=float(np.sum(x*y)/np.sqrt(np.sum(x*x)*np.sum(y*y)))
+                if best is None or corr>best['correlation']:
+                    best=dict(first=i+1,second=j+1,rotation_for_comparison=turns,correlation=corr,
+                        difference_rms_m=float(np.sqrt(np.mean((x-y)**2))),source_relief_rms_m=float(np.sqrt(np.mean(x*x))),
+                        reference_id=plan['placements'][i]['reference_id'],template=template)
+            pairs.append(best)
+    refs=list(plan['source_template_counts']);selected=[max((p for p in pairs if p['reference_id']==ident),key=lambda p:p['correlation']) for ident in refs]
+    page=Image.new('RGB',(1540,2600),'white');draw=ImageDraw.Draw(page)
+    font=ImageFont.truetype('C:/Windows/Fonts/arial.ttf',21);small=ImageFont.truetype('C:/Windows/Fonts/arial.ttf',17)
+    draw.text((20,12),'Placement admission audit | highest rotation-aligned repeated-neighbourhood pair per source',font=font,fill='black')
+    draw.text((20,44),'Saved source inputs only; NOT joined Cëaroi terrain. Datum shifted to 300 m; relief unchanged.',font=small,fill='black')
+    draw.text((20,72),'Same physical scale/light 315/45, vertical x2, shade [0,1]. Right patch rotated for comparison.',font=small,fill='black')
+    for row,pair in enumerate(selected):
+        top=110+row*410;i=pair['first']-1;j=pair['second']-1
+        draw.text((20,top),pair['reference_id'].replace('_',' '),font=font,fill='black')
+        for col,(idx,turns) in enumerate(((i,0),(j,pair['rotation_for_comparison']))):
+            z=np.rot90(arrays[idx],turns);rgb=RD.render(z-z.mean()+300.,.075,exag=2.,shade_transfer=(0.,1.))
+            page.paste(Image.fromarray(rgb).resize((340,340),Image.Resampling.NEAREST),(20+col*390,top+30))
+            draw.text((20+col*390,top+374),f'Placement {idx+1}, rotation {turns*90} deg',font=small,fill='black')
+        one=plan['placements'][i];two=plan['placements'][j]
+        draw.text((815,top+40),f'Height correlation: {pair["correlation"]:.6f}',font=font,fill='black')
+        draw.text((815,top+75),f'Datum-removed difference RMS: {pair["difference_rms_m"]:.3f} m',font=small,fill='black')
+        draw.text((815,top+105),f'Patch relief RMS: {pair["source_relief_rms_m"]:.3f} m',font=small,fill='black')
+        draw.text((815,top+140),'Same primary feature; distinct nonaffine controls.',font=small,fill='black')
+        draw.text((815,top+175),f'First target rows/columns: {one["bbox_yxyx"]}',font=small,fill='black')
+        draw.text((815,top+205),f'Second target rows/columns: {two["bbox_yxyx"]}',font=small,fill='black')
+        draw.text((815,top+240),'Both target blocks wholly editable.',font=small,fill='black')
+        draw.text((815,top+270),'Display uses 75 m nominal; target E-W is 73.6–75 m.',font=small,fill='black')
+        draw.line((815,top+330,928,top+330),fill='black',width=4)
+        draw.text((940,top+317),'1 km nominal; source patches about 3 km across',font=small,fill='black')
+    plate=out/'placement_repetition.png';page.save(plate)
+    record=dict(status='PLACEMENT_REPETITION_AUDIT_NOT_ADMISSION',source_manifest_sha256=sha(folder/'PLACEMENT.json'),
+        sampled_receipt_sha256=sha(sampled/'READBACK.json'),pairs=pairs,selected=selected,
+        pair_count=len(pairs),correlation_percentiles=dict(zip(('p50','p90','p95','p99','max'),map(float,np.percentile([p['correlation'] for p in pairs],[50,90,95,99,100])))),
+        plate_sha256=sha(plate),inspector_sha256=sha(__file__),renderer_sha256=sha(RD.__file__),layout_count=1,
+        limitations=['Audit targets within-template repetition; cross-template overlaps still require assessment.',
+            'Correlation is descriptive, not an invented acceptance cutoff.','No target height, hydrology or morphology pass.'])
+    with (out/'READBACK.json').open('x',encoding='utf-8') as f:json.dump(record,f,indent=2);f.flush();os.fsync(f.fileno())
+    print(json.dumps({k:v for k,v in record.items() if k not in ('pairs','selected')}),flush=True)
+
+
+def inspect_branch_review():
+    import os
+    from scipy import ndimage
+    ap=argparse.ArgumentParser()
+    for key in ('branch-review','out'):ap.add_argument('--'+key,required=True)
+    ap.add_argument('--composition');ap.add_argument('--fit-readback')
+    a=ap.parse_args();ev=Path(a.branch_review);out=Path(a.out);out.mkdir()
+    sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+    src=Path(a.composition) if a.composition else ev/'branch_composition_20261101_v3';check=Path(a.fit_readback) if a.fit_readback else ev/'branch_fit_readback_20261101'
+    receipt=json.loads((check/'READBACK.json').read_text());comp=json.loads((src/'COMPOSITION.json').read_text())
+    assert sha(receipt['fit_path'])==receipt['fit_sha256'] and sha(check/'comparisons.npz')==receipt['comparison_sha256']
+    eligibility=json.loads((ev/'source_eligibility_20261031/INSPECTION.json').read_text());assert sha(ev/'source_eligibility_20261031/source_masks.npz')==eligibility['payload_sha256']
+    refs={r['id']:r for r in json.loads((ev/'source_adaptation_20261031/READBACK.json').read_text())['references']}
+    with np.load(receipt['fit_path']) as d:z=d['fitted'];valid=d['valid']
+    with np.load(src/'branch_input.npz') as d:field={k:d[k] for k in d.files}
+    page=Image.new('RGB',(1840,3960),'white');draw=ImageDraw.Draw(page)
+    font=ImageFont.truetype('C:/Windows/Fonts/arial.ttf',23);small=ImageFont.truetype('C:/Windows/Fonts/arial.ttf',18)
+    draw.text((20,12),'Connected branch recomposition | six accepted GIS sources | source-method test, NOT Cëaroi terrain',font=font,fill='black')
+    draw.text((20,48),'All terrain panels: 75 m/cell, 6 display pixels/cell; light 315/45, vertical x2, fixed shade [0,1].',font=small,fill='black')
+    draw.text((20,76),'Datum shifted only for colour comparison; no relief amplification or image contrast normalization.',font=small,fill='black')
+    nearest=ndimage.distance_transform_edt(~valid,return_distances=False,return_indices=True);full=z[tuple(nearest)]
+    rgb=RD.render(full+300.-float(z[valid].mean()),.075,exag=2.,shade_transfer=(0.,1.));rgb[~valid]=(240,240,240)
+    page.paste(Image.fromarray(rgb).resize((z.shape[1]*6,z.shape[0]*6),Image.Resampling.NEAREST),(20,116))
+    origin=field['origin_yx'];palette=['#c2185b','#0066cc','#aa6600','#00a090','#8822bb','#bb3333']
+    for u,col in zip(comp['units'],palette):
+        yy,xx=np.array(u['receiving_yx_global'])-origin;px=20+(xx+.5)*6;py=116+(yy+.5)*6
+        draw.ellipse((px-7,py-7,px+7,py+7),outline=col,width=2);draw.text((px+8,py-14),str(u['unit_id']),font=small,fill=col)
+    draw.text((985,125),f'Whole connected field: {z.shape[1]*.075:.2f} x {z.shape[0]*.075:.2f} km',font=font,fill='black')
+    draw.text((985,165),'Numbers identify new receiving connections.',font=small,fill='black')
+    for i,u in enumerate(comp['units']):draw.text((985,205+32*i),str(u['unit_id'])+'. '+u['reference_id'].replace('_',' '),font=small,fill=palette[i])
+    for j,line in enumerate((f'{receipt["valid_cells"]:,} valid cells; every cell reaches the test outlet.',f'{receipt["prescribed_edges"]:,} prescribed source edges descend.',f'{receipt["actual_receiver_matches"]:,} retain their original steepest receiver.','Open context: no Cëaroi fixed-boundary proof here.','Magenta outlines below = complete selected source unit.','Source/output crops use source orientation for comparison.','Outside each outline is context, including other donors.')):
+        draw.text((985,425+j*28),line,font=small,fill='black')
+    draw.line((985,645,1065,645),fill='black',width=4);draw.text((1080,632),'1 km at every terrain panel',font=small,fill='black')
+    with np.load(check/'comparisons.npz') as arrays,np.load(ev/'source_eligibility_20261031/source_masks.npz') as ctx:
+        for i,(u,metrics) in enumerate(zip(comp['units'],receipt['comparisons'])):
+            ident=u['reference_id'];ref=refs[ident];top=720+i*530;source=arrays[ident+'_source'];adapted=arrays[ident+'_output'];selected=arrays[ident+'_selected'];usable=np.isfinite(adapted)
+            lat,lon=ref['centre_latlon'];draw.text((20,top),f'{i+1}. {ident.replace("_"," ")} | Earth context {lat:.4f}, {lon:.4f} | each inset 5.25 x 5.25 km',font=font,fill='black')
+            for col,title in enumerate(('Earth source at 75 m','Recomposed field at source location','Scientific imagery of source')):draw.text((20+460*col,top+32),title,font=small,fill='black')
+            edge=selected&~ndimage.binary_erosion(selected)
+            for col,terrain in enumerate((source,adapted)):
+                ok=np.isfinite(terrain);nearest=ndimage.distance_transform_edt(~ok,return_distances=False,return_indices=True);display=terrain[tuple(nearest)]
+                # Each panel is datum-centred; gradients and relief are unchanged.
+                rgb=RD.render(display+300.-float(terrain[selected&ok].mean()),.075,exag=2.,shade_transfer=(0.,1.));rgb[~ok]=(240,240,240);rgb[edge]=(239,0,170)
+                page.paste(Image.fromarray(rgb).resize((420,420),Image.Resampling.NEAREST),(20+460*col,top+60))
+            e0,n0,e1,n1=np.array(ref['eligible_box_km']);box=((e0+.375+9)/.075,(9-(n1-.375))/.075,(e1-.375+9)/.075,(9-(n0+.375))/.075)
+            image=Image.fromarray(ctx[ident+'_imagery_rgb']).crop(box).resize((420,420),Image.Resampling.LANCZOS)
+            mark=ImageDraw.Draw(image)
+            for sy,sx in np.argwhere(edge):mark.rectangle((sx*6,sy*6,sx*6+5,sy*6+5),fill='#ef00aa')
+            page.paste(image,(940,top+60))
+            bands=metrics['band_rms_m'];change=100*(bands['output']['0.3-1.2km']/bands['source']['0.3-1.2km']-1) if bands else float('nan')
+            notes=[f'Complete unit: {metrics["source_cells"]} cells',f'Supported detail change: {change:+.1f}%',f'Band support: {metrics["supported_band_cells"]} cells',f'Height correlation: {metrics["source_height_correlation"]:.3f}','Correlation is NOT a pass/fail rule.','Cultivation/minor works remain','visible in the source imagery.','No source lithology assigned','to Cëaroi by this comparison.']
+            for j,line in enumerate(notes):draw.text((1400,top+75+j*31),line,font=small,fill='black')
+            draw.text((20,top+490),'0.3–1.2 km band uses full filter support; outlines show complete source branches, not political/geological boundaries.',font=small,fill='black')
+    plate=out/'branch_review.png';page.save(plate)
+    record=dict(status='CONNECTED_BRANCH_COMPARISON_PENDING_INSPECTION',plate_sha256=sha(plate),input_readback_sha256=sha(check/'READBACK.json'),inspector_sha256=sha(__file__),renderer_sha256=sha(RD.__file__),layout_count=1,terrain_attempts=0)
+    with (out/'READBACK.json').open('x',encoding='utf-8') as f:json.dump(record,f,indent=2);f.flush();os.fsync(f.fileno())
+    print(json.dumps(record),flush=True)
+
+
+
+
+def inspect_fine_pilot_review():
+    import os
+    from scipy import ndimage
+    import l3_plains_stage_v54 as F
+    import l3_source_support_v19 as S
+    import cearoi_s12_sheet_geom_v3 as G
+    import cearoi_metric_v1 as M
+    import cearoi_f5_metrics_v1 as FM
+    ap=argparse.ArgumentParser();ap.add_argument('--fine-pilot-review',required=True);ap.add_argument('--phase',choices=['before','after'],required=True);ap.add_argument('--out',required=True);a=ap.parse_args()
+    cfg=json.loads(Path(a.fine_pilot_review).read_text(encoding='utf-8'));out=Path(a.out);out.mkdir();ev=Path(cfg['evidence_root'])
+    sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+    with np.load(cfg['source']) as d:base=d['baseline_m'].astype(float);valid=d['valid'];protected=d['source_protected']
+    with np.load(cfg['guard']) as d:free=d['allowed']
+    terrain=Path(cfg['output'])/'terrain_75m.npz' if a.phase=='after' else Path(cfg['source'])
+    with np.load(terrain) as d:z=d['height_m'].astype(float) if a.phase=='after' else d['baseline_m'].astype(float)
+    q=json.loads(Path(cfg['qualification']).read_text());geom=G.sheet_geom('lp',frame=q['frame']);h,w=z.shape
+    checks={}
+    if a.phase=='after':
+        report=json.loads((Path(cfg['output'])/'report.json').read_text());assert sha(terrain)==report['payload_sha256']
+        metric=geom.geom_grid(np.arange(h,dtype=float),np.arange(w,dtype=float))
+        checks['transfer']=S.verify_drainage_transfer(base,z,valid,free,metric)
+        assert np.isfinite(z[valid]).all() and np.array_equal(z[protected],base[protected],equal_nan=True) and np.all(z[free]>=1.)
+        with np.load(cfg['witness']) as d:
+            e=d['edges'];drop=z.ravel()[e[:,0]]-z.ravel()[e[:,1]];assert np.all(drop>0) and np.all(drop>=d['drops']-1e-7)
+        checks.update(held_and_accepted_geography_exact=True,all_prescribed_edges_descend=True,standing_land_floor=True,retained_grid_shape=list(z.shape),minimum_prescribed_drop_m=float(drop.min()))
+    eligibility=json.loads((ev/'source_eligibility_20261031/INSPECTION.json').read_text());refs=json.loads((ev/'source_adaptation_20261031/READBACK.json').read_text())['references']
+    assert sha(ev/'source_eligibility_20261031/source_masks.npz')==eligibility['payload_sha256']
+    source_path=ev/'earth_sampling_20261101/sampled_sources.npz';assert sha(source_path)==cfg['inputs'][str(source_path)]
+    anchors=json.loads((ev/'feature_placement_support_20261031_r2/READBACK.json').read_text())['separated_raw_junction_anchors']
+    page=Image.new('RGB',(1840,3980),'white');draw=ImageDraw.Draw(page);font=ImageFont.truetype('C:/Windows/Fonts/arial.ttf',23);small=ImageFont.truetype('C:/Windows/Fonts/arial.ttf',18)
+    draw.text((20,12),'LP 75 m rolling-plains pilot | '+a.phase.upper()+' | six approved GIS references',font=font,fill='black')
+    draw.text((20,48),'Matched inset support 5.10 x 5.10 km, 75 m area means; light 315/45, vertical x2, shared shade [0,1].',font=small,fill='black')
+    draw.text((20,78),'Earth datums shifted to 300 m for colour only. Target retains actual heights. No relief or contrast amplification.',font=small,fill='black')
+    overview=np.where(valid,z,300.)[::5,::5];rgb=RD.render(overview,.375,exag=2.,shade_transfer=(0.,1.));rgb[~valid[::5,::5]]=(240,240,240)
+    page.paste(Image.fromarray(rgb),(20,115));scale=1/5
+    for i,anchor in enumerate(anchors[:6]):
+        yy,xx=anchor['yx'];px=20+xx*scale;py=115+yy*scale;draw.rectangle((px-7,py-7,px+7,py+7),outline='#e000aa',width=2);draw.text((px+9,py-12),str(i+1),font=small,fill='#b00080')
+    for i,line in enumerate(('Whole retained frame; north up.','Numbered inset locations are fixed before fitting.','No best-looking crop selection after the solve.','Immutable terrain/outlet remain outside edits.','Overview is decimated for display only.','Inset comparisons use the actual physical metric.','Final morphology and novelty need visual review.')):draw.text((560,135+i*35),line,font=small,fill='black')
+    comparisons=[];arrays={};bands=[(.3,.6),(.6,1.2)];mask=np.zeros((68,68),bool);mask[16:-16,16:-16]=True
+    metric_small={k:np.full((68,68),value,np.float32) for k,value in dict(gyy=.075,gxy=0,gyx=0,gxx=.075).items()}
+    def measures(field):
+        raw=S.raw_drainage_transfer(field,np.ones(field.shape,bool),metric_small);r=raw['receivers'].ravel();counts=np.bincount(r[r>=0],minlength=field.size).reshape(field.shape)
+        return dict(band_rms_m=FM.band_rms(field,.075,bands,mask),relief_p95_minus_p05_m=float(np.percentile(field[mask],95)-np.percentile(field[mask],5)),raw_d8_junctions_in_core=int(np.sum(mask&(counts>=2))),interior_raw_terminals=int(np.sum(mask&(raw['receivers']<0))),topology_scope='Raw D8 on finite comparison crop; boundary inflows unknown; not perennial or prescribed rivers.')
+    with np.load(source_path) as sources,np.load(ev/'source_eligibility_20261031/source_masks.npz') as images:
+        for i,(ref,anchor) in enumerate(zip(refs,anchors)):
+            ident=ref['id'];y,x=anchor['yx'];src=sources[ident+'_original_mean'];assert src.shape==(70,70)
+            yy,xx=np.indices((70,70));physical=np.stack((xx*75.,-yy*75.),axis=-1)
+            earth,_=F.sample_earth_cell_means(src,75.,np.ones(src.shape,bool),physical,physical)
+            sy=y-42;sx=x-42;local=z[sy:y+43,sx:x+43];support=free[sy:y+43,sx:x+43];assert support.all()
+            lat,_=geom.latlon(y+yy-34.5,np.zeros_like(yy));dx=1000*M.ew_km_per_deg(lat)*q['frame']['dlon_deg'];dy=1000*M.KM_PER_DEG*q['frame']['dlat_deg']
+            mapped=np.stack(((42+(xx-34.5)*75/dx)*75,-(42+(yy-34.5)*75/dy)*75),axis=-1)
+            target,sampling=F.sample_earth_cell_means(local,75.,support,physical,mapped)
+            m=dict(id=ident,anchor_yx=[y,x],earth=measures(earth),target=measures(target),sampling=sampling,support_km=[5.1,5.1],spacing_m=75.,morphology_accepted=False)
+            comparisons.append(m);arrays[ident+'_earth']=earth;arrays[ident+'_target']=target
+            top=810+i*520;draw.text((20,top),f'{i+1}. '+ident.replace('_',' ')+' | Earth GIS / '+a.phase+' Cëaroi / scientific imagery',font=font,fill='black')
+            for col,field in enumerate((earth,target)):
+                display=field+300.-float(field.mean()) if col==0 else field
+                panel=Image.fromarray(RD.render(display,.075,exag=2.,shade_transfer=(0.,1.))).resize((408,408),Image.Resampling.NEAREST);page.paste(panel,(20+450*col,top+42))
+            e0,n0,e1,n1=ref['eligible_box_km'];box=((e0+.45+9)/.075,(9-(n1-.45))/.075,(e1-.45+9)/.075,(9-(n0+.45))/.075)
+            image=Image.fromarray(images[ident+'_imagery_rgb']).crop(box).resize((408,408),Image.Resampling.LANCZOS);page.paste(image,(920,top+42))
+            lines=['Band RMS (Earth / target):']+[f'{k}: {v:.3f} / {m["target"]["band_rms_m"][k]:.3f} m' for k,v in m['earth']['band_rms_m'].items()]+[f'Raw core junctions: {m["earth"]["raw_d8_junctions_in_core"]} / {m["target"]["raw_d8_junctions_in_core"]}','Metrics describe; they do not accept.','Source cultivation/minor works remain.','No donor geology assigned to Cëaroi.']
+            for j,line in enumerate(lines):draw.text((1370,top+70+j*30),line,font=small,fill='black')
+            draw.line((20,top+474,180,top+474),fill='black',width=4);draw.text((190,top+462),'2 km | same physical scale and fixed lighting in all terrain insets',font=small,fill='black')
+    plate=out/'comparison.png';page.save(plate)
+    with (out/'comparison_samples.npz').open('xb') as stream:np.savez_compressed(stream,**arrays);stream.flush();os.fsync(stream.fileno())
+    receipt=dict(status='MATCHED_FINE_COMPARISON_PENDING_VISUAL_REVIEW',phase=a.phase,terrain_path=str(terrain),terrain_sha256=sha(terrain),plate_sha256=sha(plate),samples_sha256=sha(out/'comparison_samples.npz'),comparisons=comparisons,checks=checks,layout_count=1,visual_reviewed=False,inspector_sha256=sha(__file__),renderer_sha256=sha(RD.__file__))
+    with (out/'READBACK.json').open('x',encoding='utf-8') as stream:json.dump(receipt,stream,indent=2);stream.flush();os.fsync(stream.fileno())
+    print(json.dumps(dict(status=receipt['status'],phase=a.phase,checks=checks)),flush=True)
+
+if '--fine-pilot-review' in sys.argv:
+    inspect_fine_pilot_review()
+    raise SystemExit(0)
+
+if '--branch-review' in sys.argv:
+    inspect_branch_review()
+    raise SystemExit(0)
+
+if '--placement-review' in sys.argv:
+    inspect_placement_repetition()
+    raise SystemExit(0)
+
+if '--sampling-review' in sys.argv:
+    inspect_sampling_review()
+    raise SystemExit(0)
+
+if '--coupled-review' in sys.argv:
+    inspect_coupled_review()
+    raise SystemExit(0)
+
+if '--join-review' in sys.argv:
+    inspect_join_review()
+    raise SystemExit(0)
+
+if '--adaptation' in sys.argv:
+    inspect_adaptation()
+    raise SystemExit(0)
+
+if '--eligibility' in sys.argv:
+    inspect_eligibility()
+    raise SystemExit(0)
+
+if '--source-context' in sys.argv:
+    inspect_source_context()
+    raise SystemExit(0)
+
+if '--source-pairs' in sys.argv:
+    inspect_source_pairs()
+    raise SystemExit(0)
+
+if '--retained-views' in sys.argv:
+    inspect_retained_views()
+    raise SystemExit(0)
+
+ap=argparse.ArgumentParser()
+for k in ('sources','imagery','work','out'):ap.add_argument('--'+k,required=True)
+a=ap.parse_args();work=Path(a.work);out=Path(a.out);work.mkdir();out.mkdir()
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+try:
+    task=json.loads(Path(a.sources).read_text(encoding='utf-8'))
+    ip=Path(a.imagery);imeta=json.loads((ip/'manifest.json').read_text(encoding='utf-8'))
+    archive=ip/'scientific_imagery_raw.zip'
+    assert imeta['download_complete'] and sha(archive)==imeta['archive_sha256']
+    assets={r['id']:r for r in imeta['assets']};cache={};records=[];pages=[]
+    # Same optional-null rendering and shared transfer on known fields.
+    yy,xx=np.mgrid[:20,:30];test=xx*15.+yy**2
+    assert np.array_equal(OLD.render(test,.25),RD.render(test,.25))
+    flat=RD.hillshade01(np.zeros((20,30)),.25,shade_transfer=(0.,1.))
+    assert np.allclose(flat,np.sqrt(.5))
+    font=ImageFont.truetype('C:/Windows/Fonts/arial.ttf',23)
+    small=ImageFont.truetype('C:/Windows/Fonts/arial.ttf',19)
+    sources=task['references']
+    assert 1<=len(sources)<=12
+    assert all(r.get('imagery_id',r['id']) in assets for r in sources)
+    with zipfile.ZipFile(archive) as bundle:
+        for i,row in enumerate(sources):
+            ir=assets[row.get('imagery_id',row['id'])];raw=bundle.read(ir['member'])
+            assert hashlib.sha256(raw).hexdigest()==ir['sha256']
+            assert row.get('imagery_linked_dem_sha256',row['member_sha256'])==ir['linked_dem_member_sha256']
+            assert row['centre_wgs84']==ir['centre_wgs84']
+            image=Image.open(io.BytesIO(raw)).convert('RGB')
+            zf,gf=A.source_grid(row,20.,.03125,cache,collar_km=0.)
+            zc,gc=A.source_grid(row,20.,.25,cache,collar_km=0.)
+            assert zf.shape==(640,640) and zc.shape==(80,80)
+            if i%4==0:
+                page=Image.new('RGB',(2020,125+4*720),'white');d=ImageDraw.Draw(page)
+                d.text((20,8),'Earth source discovery: same 20 x 20 km windows; north up; NOT a qualified terrain bank',font=font,fill='black')
+                d.text((20,40),'DEM: fixed elevation colours, light 315/45 degrees, vertical x2, shared shade [0,1]; no local contrast normalization',font=small,fill='black')
+                for j,label in enumerate(('Named DEM / 31.25 m sampling','Same DEM / 250 m sampling','NASA Landsat WELD / 30 m source')):
+                    d.text((20+j*665,78),label,font=font,fill='black')
+                pages.append(page)
+            y=125+(i%4)*720;lat,lon=row['centre_wgs84']
+            d.text((20,y),f'{row.get("display_label",row["id"])} | centre {lat:.4f}, {lon:.4f} | elevation range {zf.min():.1f} to {zf.max():.1f} m | imagery {ir["time"]}',font=small,fill='black')
+            for j,z in enumerate((zf,zc)):
+                step=(.03125,.25)[j]
+                tile=Image.fromarray(RD.render(z,step,exag=2.,shade_transfer=(0.,1.)))
+                page.paste(tile.resize((640,640),Image.Resampling.NEAREST),(20+j*665,y+32))
+            page.paste(image.resize((640,640),Image.Resampling.LANCZOS),(1350,y+32))
+            d.line((20,y+689,180,y+689),fill='black',width=4);d.text((190,y+677),'5 km',font=small,fill='black')
+            records.append({'id':row['id'],'source':row,'imagery':ir,'geometry_fine':gf,'geometry_250m':gc,'range_m':[float(zf.min()),float(zf.max())]})
+            print(row['id'],flush=True)
+    outputs=[]
+    for i,page in enumerate(pages):
+        count=min(4,len(sources)-4*i)
+        page=page.crop((0,0,page.width,125+720*count))
+        target=out/f'source_inspection_{i+1}.png';page.save(target)
+        outputs.append({'path':str(target),'sha256':sha(target)})
+    result={'status':'DISCOVERY_INSPECTION_ONLY','qualified_bank':False,'distinct_geographic_examples':len(set(tuple(r['centre_wgs84']) for r in sources)),'null_render_equal':True,'fixed_flat_verified':True,
+            'sources':records,'images':outputs,'script_sha256':sha(__file__),'imagery_manifest_sha256':sha(ip/'manifest.json')}
+    (out/'INSPECTION.json').write_text(json.dumps(result,indent=2),encoding='utf-8')
+except BaseException:
+    import traceback
+    with (work/'launch.log').open('a',encoding='utf-8') as f:traceback.print_exc(file=f)
+    raise
