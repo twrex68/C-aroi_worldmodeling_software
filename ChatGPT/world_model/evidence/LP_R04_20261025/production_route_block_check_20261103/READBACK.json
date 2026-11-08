@@ -1,0 +1,43 @@
+{
+  "status": "PARTITION_INVARIANCE_PASS_NOT_PRODUCTION_RELEASE",
+  "surface_sha256": "1644165aa58da12e9289c5fb40226859197ed895327528bb4c14af93d1c94a15",
+  "inherited_functions_ast_exact": 10,
+  "monolithic_seconds": 3.429278499999782,
+  "partitions": [
+    {
+      "block_shape": [
+        512,
+        2636
+      ],
+      "blocks": 6,
+      "cells_checked": 7581136,
+      "max_read_block_cells": 1354904,
+      "positive_dinf_cross_block_edges": 17422,
+      "exact_d8_and_all_six_dinf_arrays": true,
+      "seconds": 2.636715500000264
+    },
+    {
+      "block_shape": [
+        384,
+        640
+      ],
+      "blocks": 40,
+      "cells_checked": 7581136,
+      "max_read_block_cells": 247812,
+      "positive_dinf_cross_block_edges": 40564,
+      "exact_d8_and_all_six_dinf_arrays": true,
+      "seconds": 2.61086159999968
+    }
+  ],
+  "invalid_partition_refused": true,
+  "code_sha256": "ae6ac128d616b51fcad05c74a8ebe0b9f25f0e0d6c07ad1f74bdce5c1d019d36",
+  "terrain_attempts": 0,
+  "physical_steps": 0,
+  "layouts": 0,
+  "limitations": [
+    "Global graphs/metric and saved terrain were still resident for independent comparison. This does not prove bounded-memory global routing or an external-memory solver.",
+    "Numerical one-cell read support only; no claim of sufficient bank/process support.",
+    "Not wired into the production runner; bank/profile admission remains red on this saved context.",
+    "Timings include compilation and route computation, not source qualification, terrain fitting, global accumulation or full-pipeline runtime."
+  ]
+}

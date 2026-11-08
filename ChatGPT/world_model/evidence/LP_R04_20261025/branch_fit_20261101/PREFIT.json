@@ -1,0 +1,72 @@
+{
+  "checks": [
+    "default_witness_exact",
+    "complete_prescribed_subtree",
+    "duplicate_refused",
+    "held_source_refused",
+    "nonadjacent_refused",
+    "cycle_refused"
+  ],
+  "unconstrained": {
+    "status": "SOURCE_GRADIENT_FIT_NOT_TERRAIN_ADMISSION",
+    "free_cells": 12868,
+    "edges": 25487,
+    "iterations": 751,
+    "residual_l2": 3.894063516645754e-08,
+    "residual_limit": 3.931948542415601e-08,
+    "edge_error_energy_before": 149082.78993102792,
+    "edge_error_energy_after": 6029.176443363728,
+    "maximum_correction_m": 67.39772141490015,
+    "held_values_exact": true,
+    "limitations": [
+      "No physical erosion or material law.",
+      "No feature assignment, channel or outlet invented.",
+      "Harmonic interior changes can alter slope and drainage; saved checks remain required.",
+      "No bank, morphology, no-copy or full terrain admission."
+    ]
+  },
+  "witness": {
+    "status": "SOURCE_GUIDED_FEASIBLE_WITNESS_NOT_TERRAIN",
+    "free_cells": 12868,
+    "edges": 12868,
+    "fixed_incoming_edges": 0,
+    "immutable_receiving_pairs": 8,
+    "excluded_reentry_pairs": 0,
+    "chosen_receiving_pair": [
+      7294,
+      7447
+    ],
+    "receiving_height_m": 100.0,
+    "fixed_inflow_min_headroom_m": null,
+    "max_tree_depth": 222,
+    "numerical_epsilon_m": 0.0001,
+    "minimum_actual_drop_m": 0.00010000000000331966,
+    "minimum_constraint_drop_m": 5e-05,
+    "suggested_constraint_tolerance_m": 1e-07,
+    "changed_free_receivers": 11111,
+    "cost_units": null,
+    "limitations": [
+      "Only numerical basin-spill connectivity is inferred; no lake removal, erosion history or terrain acceptance is established.",
+      "Witness heights are numerical feasibility evidence, not final terrain.",
+      "Final fitted raw terminal transfer, geography, novelty and all reference comparisons remain required."
+    ],
+    "prescribed_branches": {
+      "nodes": 2159,
+      "receiving_pair": [
+        7294,
+        7447
+      ],
+      "preservation": "All supplied source-unit nodes/cuts retained; other proposal-tree paths attach to this closed rooted subtree."
+    },
+    "routing_method": "source_descent_with_basin_spill_path_reversal",
+    "basin_connections": {
+      "source_basins": 142,
+      "changed_raw_receivers": 445,
+      "spill_links": 141,
+      "preserved_raw_receivers": 12423,
+      "minimum_spill_m": 96.24417364089916,
+      "maximum_spill_m": 162.18471761787717
+    }
+  },
+  "source_sha256": "10531c19a45f5db4ce0ee30e35cc0b57c3449cdf0038543f1e65f77c1fa07899"
+}

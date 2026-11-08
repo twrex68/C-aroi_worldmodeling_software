@@ -1,0 +1,67 @@
+{
+  "status": "GUIDED_PROFILE_QUALIFICATION_NOT_TERRAIN",
+  "payload_sha256": "83b731c57a2b1b7c9f4af1890bc740f81d90affdd4cd2e8cf74014d6a5748327",
+  "source_sha256": "7be3ff4c6b5a24a2bf67c3e1175b5172bc9fa4118e2c9f5d8be837c03a4a6879",
+  "producer_sha256": "ae938000c13d2cb3306d8df491961045a275449359b9f8632695fdbfb2d2c89d",
+  "fit": {
+    "status": "SOFT_REFERENCE_PROFILE_NOT_TERRAIN",
+    "fit": {
+      "status": "DOWNHILL_CONSTRAINTS_NUMERICALLY_SATISFIED",
+      "edges": 221570,
+      "quadratic_solver": "clarabel_0.11.1_qdldl",
+      "iterations": 19,
+      "max_violation_m": 0.0,
+      "stationarity_max": 1.0715905827627236e-11,
+      "negative_multiplier_max": 0.0,
+      "complementarity_gap": 1.0537713862100012e-06,
+      "complementarity_limit": 0.0008139608214803054,
+      "objective": -8138.608214803055,
+      "tolerance_m": 1e-07,
+      "internal_scaled_tolerance": 5.766544186477816e-10,
+      "solve_seconds": 3.5940071,
+      "solver_binary_sha256": "4687781daff4828f8a34fedc446e9f7cea10aa578868d55b780097afeea2c9ff",
+      "limitation": "Numerical fit only; actual saved drainage and reference fidelity remain independent gates."
+    },
+    "objective": "Area-weighted height change plus measured-course-support-weighted slope residual; only numerical descent is a hard lower bound",
+    "uniform_objective_scale": 1418026.8510191657,
+    "reference_ids": [
+      "nebraska_loess",
+      "kansas_west",
+      "georgia_plain",
+      "uruguay_lomadas",
+      "campina_cordoba",
+      "campina_guadalete"
+    ],
+    "guide_grade_m_per_km_range": [
+      0.7421291451839652,
+      3.1695786396674435
+    ],
+    "guide_support_length_m_range": [
+      10348.16816367811,
+      18012.33538137495
+    ],
+    "limitations": [
+      "Length weighting is a numerical support choice, not a geological law or a calibrated basin-area scaling.",
+      "No source mean is a hard slope floor; real profile forms and full 25-m landform fidelity require independent comparison."
+    ]
+  },
+  "numerical_grade_share": 0.0007130929277429255,
+  "longest_numeric_grade_run_km": 2.119329619882722,
+  "grade_percentiles_m_per_km": [
+    0.0010000048725634138,
+    2.766627441276416,
+    5.487745045743829,
+    9.438550727953364,
+    20.365914416850487
+  ],
+  "maximum_cut_m": 128.38394764165298,
+  "maximum_raise_m": 106.48300209084618,
+  "guide_mean_extension_max_pixels": 2.8284271247461903,
+  "guidance": "Source-owner course mean slopes and observed lengths; exponential downstream blend over measured source-course length avoids tile-edge jumps in the soft objective. Not terrain smoothing.",
+  "layouts": 0,
+  "terrain_attempts": 0,
+  "limitations": [
+    "Only numerical profile checked; full surface/source fidelity and actual hydrology pending.",
+    "Source lengths weight numerical support, not a physical calibration or guaranteed full-basin transfer."
+  ]
+}

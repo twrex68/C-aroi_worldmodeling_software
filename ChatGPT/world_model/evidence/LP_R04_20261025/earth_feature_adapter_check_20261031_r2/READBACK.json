@@ -1,0 +1,96 @@
+{
+  "status": "ENGINEERING_CHECKS_NOT_TERRAIN_ADMISSION",
+  "checks": [
+    {
+      "name": "nonaffine_source_consumption",
+      "result": "pass"
+    },
+    {
+      "name": "deterministic_replay",
+      "result": "pass"
+    },
+    {
+      "name": "affine_source_datum_removed_without_amplitude_noise",
+      "result": "pass"
+    },
+    {
+      "name": "actual_source_relief_drives_result",
+      "result": "pass"
+    },
+    {
+      "name": "affine_copy",
+      "result": "refused",
+      "reason": "Affine-only relocation is not structural adaptation"
+    },
+    {
+      "name": "unapproved_source_footprint",
+      "result": "refused",
+      "reason": "Feature transform touches an unapproved source sample"
+    },
+    {
+      "name": "outside_acquired_support",
+      "result": "refused",
+      "reason": "Feature transform exceeds acquired source support"
+    },
+    {
+      "name": "folded_mapping",
+      "result": "refused",
+      "reason": "Folded or degenerate mapped feature cells"
+    },
+    {
+      "name": "duplicate_control",
+      "result": "refused",
+      "reason": "Duplicate feature control"
+    },
+    {
+      "name": "collinear_controls",
+      "result": "refused",
+      "reason": "Collinear feature controls"
+    },
+    {
+      "name": "legacy_prerelief_bit_exact",
+      "result": "pass"
+    },
+    {
+      "name": "production_launch_still_held",
+      "result": "refused",
+      "reason": "EARTH REFERENCE HOLD: qualified subclass banks, source-conditioned 250 m shaping and production lifecycle remain pending"
+    }
+  ],
+  "example_report": {
+    "status": "ADAPTED_FEATURE_NOT_TERRAIN_ADMISSION",
+    "source_step_m": 25.0,
+    "source_plane_coefficients": [
+      0.011782097218869372,
+      -0.01601386360741136,
+      100.2326097964252
+    ],
+    "control_error_m": 4.547473508864641e-13,
+    "nonaffine_control_residual_m": 32.0,
+    "local_mapping_singular_values_min_max": [
+      0.9364290143357539,
+      1.0635709856642461
+    ],
+    "effective_source_spacing_m_min_max": [
+      23.505718317791846,
+      26.6971650998378
+    ],
+    "relative_height_m_min_max": [
+      -8.035141400668977,
+      8.00027685028968
+    ],
+    "exact_copy_test": "affine-only transforms refused; recognizable-copy and repetition checks still required",
+    "limitations": [
+      "Sampled positive cells do not prove global/subcell TPS injectivity.",
+      "No natural-origin certification of every source pixel.",
+      "No joins, erosion, hydrological conditioning or external support claimed.",
+      "No empirical amplitude renormalization or artificial roughness added."
+    ]
+  },
+  "parent_sha256": "e87c7826ade246570e86cb856086d66f793b9530566a994246868fc980bb83a4",
+  "producer_sha256": "dd8b205d9f306ebb975841100ffc6541ff694e62eb855a2a52772043b35ade41",
+  "script_sha256": "db17e600b81a56e2dcc58e8d007c754def36d5693326457535cebb25b87029a9",
+  "payload_sha256": "d7a44e1ee6e93a2307ceb7b85ec8610e7361326411ec1a64dc96a49669fc07a9",
+  "seconds": 0.2068918000004487,
+  "terrain_attempts": 0
+}

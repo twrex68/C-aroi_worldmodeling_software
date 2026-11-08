@@ -1,0 +1,76 @@
+{
+  "status": "GUARDED_LOCAL_RESULT_NOT_TERRAIN",
+  "source_inputs_sha256": "c897860b508f75b3f9a9d59d8a99c10c34bb7c3b19c9ab633ec8023bac3ffa40",
+  "default_fixture_bit_exact": true,
+  "guard_edges": 1505,
+  "free_cells": 75810,
+  "proof": {
+    "status": "GUARDED_FOREST_FEASIBLE_NOT_TERRAIN",
+    "guard_edges": 1505,
+    "fixed_headroom_m": 0.08991922865948254,
+    "worst_fixed_node": 90436,
+    "maximum_free_path_edges": 752,
+    "numerical_epsilon_m": 2.9814067857918614e-05
+  },
+  "layouts": 0,
+  "terrain_attempts": 0,
+  "payload_sha256": "af0c08d77e6955a2a83bffbd349f604356a354af7bfe681dfad7c4c0b8792ed2",
+  "fit": {
+    "status": "SOURCE_GRADIENT_FIT_NOT_TERRAIN_ADMISSION",
+    "free_cells": 75810,
+    "edges": 216628,
+    "iterations": 0,
+    "edge_error_energy_before": 79632.89954910899,
+    "edge_error_energy_after": 40741.46241766984,
+    "maximum_correction_m": 15.80421101334936,
+    "held_values_exact": true,
+    "limitations": [
+      "No physical erosion or material law.",
+      "No feature assignment, channel or outlet invented.",
+      "Harmonic interior changes can alter slope and drainage; saved checks remain required.",
+      "No bank, morphology, no-copy or full terrain admission."
+    ],
+    "downhill_constraints": {
+      "status": "DOWNHILL_CONSTRAINTS_NUMERICALLY_SATISFIED",
+      "edges": 77494,
+      "quadratic_solver": "clarabel_0.11.1_qdldl",
+      "iterations": 26,
+      "max_violation_m": 1.9317880628477724e-14,
+      "stationarity_max": 4.7563651205551755e-11,
+      "negative_multiplier_max": 0.0,
+      "complementarity_gap": 4.673354016684547e-07,
+      "complementarity_limit": 0.0019446718565719588,
+      "objective": -19445.718565719588,
+      "tolerance_m": 1e-07,
+      "internal_scaled_tolerance": 1.5224341902134185e-10,
+      "solve_seconds": 5.5376256999999995,
+      "solver_binary_sha256": "4687781daff4828f8a34fedc446e9f7cea10aa578868d55b780097afeea2c9ff",
+      "limitation": "Numerical fit only; actual saved drainage and reference fidelity remain independent gates.",
+      "constraint_generation": true,
+      "constraint_rounds": [
+        {
+          "round": 1,
+          "active_edges": 77494,
+          "status": "Solved",
+          "iterations": 26,
+          "solve_seconds": 5.5376256999999995,
+          "primal_residual": 6.5639640606399196e-15,
+          "dual_residual": 1.1796278959831614e-13,
+          "new_violations": 0
+        }
+      ],
+      "total_backend_seconds": 5.648462500015739,
+      "minimum_actual_drop_m": 1.4907033801137004e-05
+    },
+    "unconstrained_screen_skipped": true,
+    "initial_normal_residual_l2": 509.4627394934419
+  },
+  "analysis_cells": 607694,
+  "analysis_at_anchor": 607694,
+  "remaining_terminals": 1,
+  "maximum_local_change_m": 15.804211013349345,
+  "fit_inputs_sha256": "e31aebb692a829e889b7aef49cf23aacecc4fde1ac344fa4fa1452f3249af0f1",
+  "limitations": [
+    "Full context and source-guided bank-shape checks remain; other diagnostic narrow cuts are unchanged."
+  ]
+}

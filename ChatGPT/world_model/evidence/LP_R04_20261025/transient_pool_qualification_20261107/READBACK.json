@@ -1,0 +1,127 @@
+{
+  "status": "TRANSIENT_STORAGE_EQUATIONS_PASS_ACTUAL_ROUTING_UNQUALIFIED",
+  "empty_pool_no_false_overflow": true,
+  "below_sill_capacity_m3": 1000.0,
+  "unmet_dry_loss_m3": 100.0,
+  "independent_scalar_root_error_m3": 0.0,
+  "legacy_null_exact": true,
+  "steady_outflow_parity": true,
+  "substep_sensitivity": {
+    "24": {
+      "outflow_m3": [
+        0.0,
+        184.3359500449079,
+        388.54933527548627,
+        110.69175296679992
+      ],
+      "end_storage_m3": 1116.4229617128126,
+      "mass_error_m3": 2.9558577807620168e-12
+    },
+    "48": {
+      "outflow_m3": [
+        0.0,
+        178.16800800142585,
+        396.1006429845606,
+        110.50010294112687
+      ],
+      "end_storage_m3": 1115.2312460729,
+      "mass_error_m3": 6.366462912410498e-12
+    },
+    "96": {
+      "outflow_m3": [
+        0.0,
+        175.05500504401382,
+        399.9497326697551,
+        110.37648569315688
+      ],
+      "end_storage_m3": 1114.6187765930986,
+      "mass_error_m3": 1.0686562745831907e-11
+    }
+  },
+  "geometry_and_bank_overrun_refused": true,
+  "climate_inputs_verified": [
+    {
+      "name": "air2d",
+      "producer": "c1_l4_air2d_v4.py",
+      "version": "20260922_v4_r69_sth",
+      "status": "approved",
+      "authority": "R69-4",
+      "coordinates": {
+        "frame": "full sphere",
+        "grid": [
+          656,
+          1312
+        ],
+        "lat_range": [
+          -90,
+          90
+        ]
+      },
+      "phase_times": {
+        "n_phases": 16,
+        "phase_length_Ed": 38.75,
+        "year_Ed": 620.0,
+        "origin": "perihelion",
+        "basis": "R51-2"
+      },
+      "units": {
+        "T_surface_phases": "C surface air, lapse applied on land",
+        "rec_ocean_phases": "C zonal EBM ocean column",
+        "rec_land_phases": "C zonal land column",
+        "lapse_land": "K removed over land",
+        "elev": "m"
+      },
+      "notes": "C_land 6.0e7 (Earth-benchmarked); lambda_air 10 m/s / 900 km",
+      "path": "v3_new_world/modeling/intermediates/rf1/l4_air2d_20260922_v4_r69_sth/air2d_v1.npz",
+      "sha256": "32e80e090ce07fb51764e6250867b4f22ecf9c777343b5de1d361ce1fb26dcd8",
+      "bytes": 53523372,
+      "freeze_id": "climate_stage_freeze_20260922_v16",
+      "freeze_sha256": "ecab3e8bee8f00e8b2e6d27d32062be7b29bcbb46a0feb022e75bea7ca91e279"
+    },
+    {
+      "name": "precip",
+      "producer": "c1_l6_precip_v8.py",
+      "version": "20260922_v8_sth",
+      "status": "approved",
+      "authority": "R71-2a",
+      "coordinates": {
+        "frame": "full sphere",
+        "grid": [
+          656,
+          1312
+        ],
+        "lat_range": [
+          -90,
+          90
+        ]
+      },
+      "phase_times": {
+        "n_phases": 16,
+        "phase_length_Ed": 38.75,
+        "origin": "perihelion",
+        "basis": "R51-2"
+      },
+      "units": {
+        "P_rate_phases": "mm per 360 Earth days (Koppen basis, Earth-analog RATE)",
+        "P_cearoi_year": "mm per 620-Ed year",
+        "f_lake": "freshwater fraction"
+      },
+      "notes": "F07 rescale REMOVED; storm track 1/2 ITCZ; lagged circulation; slopes 100 km; smoothed monsoon reference; land rate 775 mm / 360 Ed (Earth ~789)",
+      "path": "v3_new_world/modeling/intermediates/rf1/l6_precip_20260922_v8_sth/l6_precip_v1.npz",
+      "sha256": "73c925506f853d2b673fbf046637cc31d72aaabffaad04a94051b5b09d3cd926",
+      "bytes": 94810079,
+      "freeze_id": "climate_stage_freeze_20260922_v16",
+      "freeze_sha256": "ecab3e8bee8f00e8b2e6d27d32062be7b29bcbb46a0feb022e75bea7ca91e279"
+    }
+  ],
+  "producer_sha256": "d05a9d7f9693858ad1457385dc8ae3635e980891d9606536454a03d312df98dd",
+  "actual_catchment_forcing_bound": false,
+  "actual_terrain_routed": false,
+  "terrain_attempts": 0,
+  "layouts": 0,
+  "limitations": [
+    "Synthetic isolated-pool tests, not prediction or acceptance of C\u00ebaroi ponds.",
+    "Actual connected basin hierarchy, complete banks, inflow/evaporation and receiving destinations still required.",
+    "Approved frozen forcing is available, but historical pass2 discharge is experiment data and uses old terrain."
+  ]
+}

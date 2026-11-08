@@ -1,0 +1,65 @@
+{
+  "status": "FULL_VALID_FRAME_CONSTRAINED_ALLOCATION_QUALIFIED_NOT_TERRAIN",
+  "frame_cells": 47434332,
+  "free_cells": 4194304,
+  "all_frame_cells_valid": true,
+  "elapsed_seconds": 290.5169736000007,
+  "fit": {
+    "status": "SOURCE_GRADIENT_FIT_NOT_TERRAIN_ADMISSION",
+    "free_cells": 4194304,
+    "edges": 94854631,
+    "iterations": 0,
+    "unconstrained_screen_skipped": true,
+    "edge_error_energy_before": 0.0,
+    "edge_error_energy_after": 276.698911668712,
+    "maximum_correction_m": 0.048465739466171644,
+    "held_values_exact": true,
+    "downhill_constraints": {
+      "status": "DOWNHILL_CONSTRAINTS_NUMERICALLY_SATISFIED",
+      "edges": 4194304,
+      "quadratic_solver": "clarabel_0.11.1_faer",
+      "iterations": 11,
+      "max_violation_m": 0.0,
+      "stationarity_max": 3.4416913763379853e-15,
+      "negative_multiplier_max": 0.0,
+      "complementarity_gap": 1.039664368108343e-06,
+      "complementarity_limit": 1.3934945583435693e-05,
+      "objective": 138.34945583435695,
+      "tolerance_m": 1e-07,
+      "internal_scaled_tolerance": 9.379981369443663e-09,
+      "solve_seconds": 282.7504984,
+      "solver_binary_sha256": "4687781daff4828f8a34fedc446e9f7cea10aa578868d55b780097afeea2c9ff",
+      "limitation": "Numerical fit only; actual saved drainage and reference fidelity remain independent gates.",
+      "constraint_generation": true,
+      "constraint_rounds": [
+        {
+          "round": 1,
+          "active_edges": 4194304,
+          "status": "Solved",
+          "iterations": 11,
+          "solve_seconds": 282.7504984,
+          "primal_residual": 4.359333632442147e-15,
+          "dual_residual": 1.183264071533009e-14,
+          "new_violations": 0
+        }
+      ],
+      "total_backend_seconds": 285.35183099999995,
+      "minimum_actual_drop_m": 0.0010000000010421672
+    },
+    "allocation": "direct incident-edge CSR; no global endpoint/COO edge lists",
+    "limitations": [
+      "Same constrained gradient objective, not a new geomorphology model.",
+      "Actual saved drainage, banks, morphology and no-copy remain independent gates."
+    ]
+  },
+  "maximum_violation_m": -1.0421672205773724e-12,
+  "held_exact": true,
+  "layouts": 0,
+  "terrain_attempts": 0,
+  "producer_sha256": "7f25dd142bbf3361ffdde5498e7de41858df4449170af4090f8b4a955a1e8178",
+  "limitations": [
+    "4.19M analytic adjustable cells; not the actual 12.46M parent fit.",
+    "Full held-frame edge support is retained; no bank/context cells omitted to reduce allocation.",
+    "Actual topology, morphology, profile/bank coverage and all-positive-Dinf checks remain gates."
+  ]
+}

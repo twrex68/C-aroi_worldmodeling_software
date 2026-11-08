@@ -1,0 +1,182 @@
+{
+  "status": "MICRODEPRESSION_COMPARISON_NOT_POND_ACCEPTANCE",
+  "source_sha256": "27ea3ead1c00088bc039969b9bd533ddda6c38f7c75d86b92204771c90a7cb80",
+  "references": [
+    {
+      "id": "nebraska_loess",
+      "eligible_cells": 230400,
+      "eligible_area_km2": 144.0,
+      "eligible_depressed_cells": 6149,
+      "eligible_max_depth_m": 2.72686767578125,
+      "complete_depression_components": 1026,
+      "component_max_depth_percentiles_m": [
+        0.000335693359375,
+        0.19171142578125,
+        1.3605575561523438,
+        2.72686767578125
+      ],
+      "components_max_depth_at_most_pilot_max": 634,
+      "component_area_percentiles_m2": [
+        625.0,
+        1250.0,
+        10000.0,
+        381875.0
+      ],
+      "component_volume_m3": 1864367.2561645508
+    },
+    {
+      "id": "kansas_west",
+      "eligible_cells": 230400,
+      "eligible_area_km2": 144.0,
+      "eligible_depressed_cells": 4060,
+      "eligible_max_depth_m": 5.7080078125,
+      "complete_depression_components": 998,
+      "component_max_depth_percentiles_m": [
+        0.00018310546875,
+        0.089080810546875,
+        0.5406524658203125,
+        5.7080078125
+      ],
+      "components_max_depth_at_most_pilot_max": 874,
+      "component_area_percentiles_m2": [
+        625.0,
+        625.0,
+        7500.0,
+        373125.0
+      ],
+      "component_volume_m3": 908502.311706543
+    },
+    {
+      "id": "georgia_plain",
+      "eligible_cells": 230400,
+      "eligible_area_km2": 144.0,
+      "eligible_depressed_cells": 9868,
+      "eligible_max_depth_m": 3.3091888427734375,
+      "complete_depression_components": 1578,
+      "component_max_depth_percentiles_m": [
+        1.52587890625e-05,
+        0.03246879577636719,
+        0.4501407623291006,
+        3.3091888427734375
+      ],
+      "components_max_depth_at_most_pilot_max": 1459,
+      "component_area_percentiles_m2": [
+        625.0,
+        1250.0,
+        13750.0,
+        360000.0
+      ],
+      "component_volume_m3": 1273743.5817718506
+    },
+    {
+      "id": "uruguay_lomadas",
+      "eligible_cells": 230400,
+      "eligible_area_km2": 144.0,
+      "eligible_depressed_cells": 3417,
+      "eligible_max_depth_m": 1.7639236450195312,
+      "complete_depression_components": 775,
+      "component_max_depth_percentiles_m": [
+        7.62939453125e-06,
+        0.0754547119140625,
+        0.49886322021484353,
+        1.7639236450195312
+      ],
+      "components_max_depth_at_most_pilot_max": 675,
+      "component_area_percentiles_m2": [
+        625.0,
+        625.0,
+        9562.49999999997,
+        243750.0
+      ],
+      "component_volume_m3": 288510.4990005493
+    },
+    {
+      "id": "campina_cordoba",
+      "eligible_cells": 230400,
+      "eligible_area_km2": 144.0,
+      "eligible_depressed_cells": 3667,
+      "eligible_max_depth_m": 14.081817626953125,
+      "complete_depression_components": 741,
+      "component_max_depth_percentiles_m": [
+        1.52587890625e-05,
+        0.112030029296875,
+        0.7676544189453125,
+        14.081817626953125
+      ],
+      "components_max_depth_at_most_pilot_max": 601,
+      "component_area_percentiles_m2": [
+        625.0,
+        625.0,
+        8750.0,
+        278750.0
+      ],
+      "component_volume_m3": 3498015.375137329
+    },
+    {
+      "id": "campina_guadalete",
+      "eligible_cells": 57600,
+      "eligible_area_km2": 36.0,
+      "eligible_depressed_cells": 443,
+      "eligible_max_depth_m": 3.9753684997558594,
+      "complete_depression_components": 149,
+      "component_max_depth_percentiles_m": [
+        3.814697265625e-06,
+        0.07587432861328125,
+        0.4612457275390622,
+        3.9753684997558594
+      ],
+      "components_max_depth_at_most_pilot_max": 134,
+      "component_area_percentiles_m2": [
+        625.0,
+        625.0,
+        4749.999999999996,
+        41875.0
+      ],
+      "component_volume_m3": 209911.048412323
+    }
+  ],
+  "pilot": {
+    "eligible_cells": 321088,
+    "eligible_area_km2": 200.68,
+    "eligible_depressed_cells": 634,
+    "eligible_max_depth_m": 0.313174174403116,
+    "complete_depression_components": 266,
+    "component_max_depth_percentiles_m": [
+      1.1789669542849879e-05,
+      0.021670246227699863,
+      0.14739669314161574,
+      0.313174174403116
+    ],
+    "components_max_depth_at_most_pilot_max": 266,
+    "component_area_percentiles_m2": [
+      625.0,
+      625.0,
+      4218.75,
+      17500.0
+    ],
+    "component_volume_m3": 24353.025095202058
+  },
+  "method": "Priority-flood spill elevations with zero epsilon; no synthetic grade contribution. Complete eight-connected positive-depth components only; crop-crossing components censored.",
+  "limitations": [
+    "GIS depressions mix real terrain, structures, land cover, interpolation and errors; these measurements do not classify them as natural ponds.",
+    "The pilot depressions are newly created by model diffusion; source overlap does not prove that process or geography is correct.",
+    "No runoff/infiltration/evaporation or water surface was solved. A strict dry-bed graph failure is not itself a quantified hydraulic obstruction.",
+    "No numeric tolerance or frozen terrain gate changed; no candidate or water feature adopted."
+  ],
+  "primary_sources": [
+    {
+      "url": "https://www.usgs.gov/ngp-standards-and-specifications/elevation-derived-hydrography-data-acquisition-specifications-15",
+      "finding": "Distinguishes hydroconditioned surfaces, true sinks, monotonic network enforcement and minimal alteration; do not apply its lidar numeric thresholds blindly to25m samples."
+    },
+    {
+      "url": "https://esurf.copernicus.org/articles/9/105/2021/",
+      "finding": "Fill-Spill-Merge models water storage/overflow separately from eliminating terrain depressions; sufficient water and connectivity are required, not presumed."
+    },
+    {
+      "url": "https://www.usgs.gov/publications/assessment-and-validation-depressions-digital-elevation-models-multiple-elevation-data",
+      "finding": "USGS notes difficulty separating artificial and real DEM depressions; field/source validation needed."
+    }
+  ],
+  "layouts": 0,
+  "terrain_attempts": 0
+}

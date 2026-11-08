@@ -1,0 +1,228 @@
+{
+  "causal": {
+    "prior_tree": {
+      "edges": 29190,
+      "uphill_edges": 7000,
+      "uphill_m_p50_p90_max": [
+        1.1737458383126764,
+        5.203461097324252,
+        22.873109526007482
+      ]
+    },
+    "repaired_tree": {
+      "edges": 29190,
+      "uphill_edges": 5277,
+      "uphill_m_p50_p90_max": [
+        0.8963098691054938,
+        3.9978782236207953,
+        21.661437785451483
+      ]
+    }
+  },
+  "status": "COUPLED_SOURCE_WITNESS_FIT_CHECK_PASS_NOT_TERRAIN",
+  "checks": [
+    "fixed_penalty_array_and_report_exact",
+    "clarabel_independent_constrained_optimum",
+    "default_witness_arrays_and_report_exact"
+  ],
+  "payload_sha256": "ff86bb7528ceb101baa3e4ba35cfafa103e7e0fbc8600c35506d3bde86516da1",
+  "source_sha256": "4c503e786689240ab354587ca069dd73a5ce9e8cfa7ac3f63ad928d7ba68b687",
+  "source_receipt_sha256": "f4ee92f60b2532be13339b6bd84582769c628017088f17da1520ad46331b5191",
+  "producer_sha256": "aeea2a3acc47eae5cae66ede08cb4fa2a1dca3276a26694ee83a8e49bdec30cd",
+  "script_sha256": "1b9c9a5367956aece8151116aaa02664f0062538c6c97b7e215b37bcd1a3f3e4",
+  "unconstrained": {
+    "status": "SOURCE_GRADIENT_FIT_NOT_TERRAIN_ADMISSION",
+    "free_cells": 28980,
+    "edges": 61848,
+    "iterations": 651,
+    "residual_l2": 7.414447611377878e-08,
+    "residual_limit": 7.85799543288036e-08,
+    "edge_error_energy_before": 517127.93176273117,
+    "edge_error_energy_after": 62788.131900478504,
+    "maximum_correction_m": 47.19511455692997,
+    "held_values_exact": true,
+    "limitations": [
+      "No physical erosion or material law.",
+      "No feature assignment, channel or outlet invented.",
+      "Harmonic interior changes can alter slope and drainage; saved checks remain required.",
+      "No bank, morphology, no-copy or full terrain admission."
+    ]
+  },
+  "witness": {
+    "status": "SOURCE_GUIDED_FEASIBLE_WITNESS_NOT_TERRAIN",
+    "free_cells": 28980,
+    "edges": 29190,
+    "fixed_incoming_edges": 210,
+    "immutable_receiving_pairs": 1456,
+    "excluded_reentry_pairs": 628,
+    "chosen_receiving_pair": [
+      30347,
+      30564
+    ],
+    "receiving_height_m": 100.2,
+    "fixed_inflow_min_headroom_m": 13.899999999999991,
+    "max_tree_depth": 263,
+    "numerical_epsilon_m": 0.0001,
+    "minimum_actual_drop_m": 0.00010000000000331966,
+    "minimum_constraint_drop_m": 5e-05,
+    "suggested_constraint_tolerance_m": 1e-07,
+    "changed_free_receivers": 22453,
+    "cost_units": null,
+    "limitations": [
+      "Priority-flood connectivity is a numerical routing witness, not physical erosion or final filled terrain.",
+      "Witness heights are numerical feasibility evidence, not final terrain.",
+      "Final fitted raw terminal transfer, geography, novelty and all reference comparisons remain required."
+    ],
+    "routing_method": "priority_flood_then_physical_steepest",
+    "connectivity_only_fill_cells": 13247,
+    "connectivity_only_max_fill_m": 46.00801455693007
+  },
+  "fit": {
+    "status": "SOURCE_GRADIENT_FIT_NOT_TERRAIN_ADMISSION",
+    "free_cells": 28980,
+    "edges": 61848,
+    "iterations": 651,
+    "edge_error_energy_before": 517127.93176273117,
+    "edge_error_energy_after": 164565.7597777907,
+    "maximum_correction_m": 58.207937446878134,
+    "held_values_exact": true,
+    "limitations": [
+      "No physical erosion or material law.",
+      "No feature assignment, channel or outlet invented.",
+      "Harmonic interior changes can alter slope and drainage; saved checks remain required.",
+      "No bank, morphology, no-copy or full terrain admission."
+    ],
+    "downhill_constraints": {
+      "status": "DOWNHILL_CONSTRAINTS_NUMERICALLY_SATISFIED",
+      "edges": 29190,
+      "quadratic_solver": "clarabel_0.11.1_qdldl",
+      "iterations": 23,
+      "max_violation_m": 0.0,
+      "stationarity_max": 2.15585771456972e-10,
+      "negative_multiplier_max": 0.0,
+      "complementarity_gap": 1.9335200675599704e-06,
+      "complementarity_limit": 0.017628208599247262,
+      "objective": -176281.08599247262,
+      "tolerance_m": 1e-07,
+      "internal_scaled_tolerance": 2.481881800833683e-10,
+      "solve_seconds": 1.1064952,
+      "solver_binary_sha256": "4687781daff4828f8a34fedc446e9f7cea10aa578868d55b780097afeea2c9ff",
+      "limitation": "Numerical fit only; actual saved drainage and reference fidelity remain independent gates.",
+      "minimum_actual_drop_m": 5.000000005850325e-05
+    },
+    "unconstrained_normal_residual_l2": 7.414447611377878e-08,
+    "unconstrained_normal_residual_limit": 7.85799543288036e-08
+  },
+  "independent_saved_transfer": {
+    "status": "EXACT_DISCRETE_TRANSFER_PRESERVED",
+    "valid_cells": 31104,
+    "compared_terminal_indicators": 31104,
+    "boundary_inflow_samples": 716,
+    "changed_height_cells": 28980,
+    "changed_internal_receivers": 23852,
+    "terminal_changes": 0,
+    "boundary_receiver_changes": 0,
+    "scope": "D8 terminal discharge for arbitrary unchanged local runoff and boundary forcing",
+    "exclusions": [
+      "external hydraulic coupling",
+      "travel time",
+      "sediment transport",
+      "internal discharge equality",
+      "receiving-water approval",
+      "terrain fidelity"
+    ]
+  },
+  "comparisons": [
+    {
+      "id": "nebraska_loess",
+      "supported_0p3_to_1p2_km_band_rms_m": {
+        "source": {
+          "0.3-1.2km": 3.0723212830857145
+        },
+        "proposal": {
+          "0.3-1.2km": 3.072266038305292
+        },
+        "fitted": {
+          "0.3-1.2km": 2.8061705226796967
+        }
+      }
+    },
+    {
+      "id": "kansas_west",
+      "supported_0p3_to_1p2_km_band_rms_m": {
+        "source": {
+          "0.3-1.2km": 2.27888255830022
+        },
+        "proposal": {
+          "0.3-1.2km": 2.2789108755902556
+        },
+        "fitted": {
+          "0.3-1.2km": 2.2362063176857028
+        }
+      }
+    },
+    {
+      "id": "georgia_plain",
+      "supported_0p3_to_1p2_km_band_rms_m": {
+        "source": {
+          "0.3-1.2km": 2.481265992600069
+        },
+        "proposal": {
+          "0.3-1.2km": 2.4812738634518277
+        },
+        "fitted": {
+          "0.3-1.2km": 2.4364499569590645
+        }
+      }
+    },
+    {
+      "id": "uruguay_lomadas",
+      "supported_0p3_to_1p2_km_band_rms_m": {
+        "source": {
+          "0.3-1.2km": 3.3461084431296793
+        },
+        "proposal": {
+          "0.3-1.2km": 3.346063793327659
+        },
+        "fitted": {
+          "0.3-1.2km": 3.1536992995156368
+        }
+      }
+    },
+    {
+      "id": "campina_cordoba",
+      "supported_0p3_to_1p2_km_band_rms_m": {
+        "source": {
+          "0.3-1.2km": 5.598007971666845
+        },
+        "proposal": {
+          "0.3-1.2km": 5.598070419135213
+        },
+        "fitted": {
+          "0.3-1.2km": 4.389799618764026
+        }
+      }
+    },
+    {
+      "id": "campina_guadalete",
+      "supported_0p3_to_1p2_km_band_rms_m": {
+        "source": {
+          "0.3-1.2km": 4.679499936780925
+        },
+        "proposal": {
+          "0.3-1.2km": 4.679562642750745
+        },
+        "fitted": {
+          "0.3-1.2km": 3.853934916827696
+        }
+      }
+    }
+  ],
+  "seconds": 5.057224299991503,
+  "terrain_attempts": 0,
+  "limitations": [
+    "Synthetic fixed receiving bed, not actual Cearoi placement or grade.",
+    "Band statistics are descriptive, not morphology or novelty acceptance.",
+    "No new picture or final source-bank qualification."
+  ]
+}

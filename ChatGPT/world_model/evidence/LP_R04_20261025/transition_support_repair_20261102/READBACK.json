@@ -1,0 +1,160 @@
+{
+  "status": "APPROVED_SUPPORT_QUALIFIED_REVIEW_PENDING",
+  "frame": {
+    "H": 3325,
+    "W": 2984,
+    "lat_n": 40.25801718149212,
+    "lon_w": 83.45136834319527,
+    "dlat_deg": 0.00013626188636748593,
+    "dlon_deg": 0.00017737161411501243,
+    "max_cardinal_step_km": 0.025,
+    "cell_budget": 10000000,
+    "source_bounds_yxyx": [
+      3381,
+      3418,
+      5376,
+      5419
+    ],
+    "role": "PREPARED_SOURCE_SUPPORT_NOT_FINE_TERRAIN"
+  },
+  "added_cells": 8992,
+  "total_mutable": 372902,
+  "null_exact": true,
+  "all_touched_native_class_district_match": true,
+  "accepted_baseline_sha256": "9bc350c8590dc0400f0e8660d3aca8e480818bdf848cb9516601f2561bfd6c9a",
+  "support_sha256": "ade20fc6f67d6f6a51a02347587bb3aaf01f59bbb53992ca04ca8b011a34164b",
+  "guard_sha256": "af3f29f3abfe3ce24e554405ba1108a8addd74780a552073caa818b3dd92848f",
+  "producer_sha256": "cc2cf4c098f6b55109b5581250edb48ac38ae12e71eb15be85eeaf8ba37c5471",
+  "prior_support_sha256": "23c28bca8e3e9c02b5ec707a3a8037591704c94d0d18de0a968c378e48d6ef74",
+  "groups": [
+    {
+      "component": 1,
+      "cells": 2475,
+      "new_cells": 123,
+      "terminal": 0,
+      "minimum_same_terminal_fixed_neighbor_m": 587.273193359375,
+      "receiver_yx": [
+        807,
+        901
+      ]
+    },
+    {
+      "component": 2,
+      "cells": 370195,
+      "new_cells": 8637,
+      "terminal": 9921799,
+      "minimum_same_terminal_fixed_neighbor_m": 307.5880432128906,
+      "receiver_yx": [
+        3235,
+        2846
+      ]
+    },
+    {
+      "component": 3,
+      "cells": 76,
+      "new_cells": 76,
+      "terminal": 0,
+      "minimum_same_terminal_fixed_neighbor_m": 586.4962158203125,
+      "receiver_yx": [
+        987,
+        831
+      ]
+    },
+    {
+      "component": 4,
+      "cells": 79,
+      "new_cells": 79,
+      "terminal": 9921799,
+      "minimum_same_terminal_fixed_neighbor_m": 584.8706239368333,
+      "receiver_yx": [
+        1052,
+        833
+      ]
+    },
+    {
+      "component": 5,
+      "cells": 77,
+      "new_cells": 77,
+      "terminal": 0,
+      "minimum_same_terminal_fixed_neighbor_m": 585.6504516601562,
+      "receiver_yx": [
+        1077,
+        762
+      ]
+    }
+  ],
+  "guard": {
+    "status": "ALL_BASELINE_TERMINALS_RETAINED_NOT_ADMISSION",
+    "groups": [
+      {
+        "terminal": 0,
+        "original_cells": 2636,
+        "allowed_cells": 2628,
+        "components": 3
+      },
+      {
+        "terminal": 9921799,
+        "original_cells": 370282,
+        "allowed_cells": 370274,
+        "components": 2
+      }
+    ],
+    "original_editable_cells": 372918,
+    "allowed_cells": 372902,
+    "held_interface_cells": 16,
+    "stencil_radius_cells": 1,
+    "limitations": [
+      "Fixed-neighbour dominance and per-cell terminal verification remain mandatory after fitting.",
+      "Context-edge identities do not assign receiving-water names or alter native geography."
+    ]
+  },
+  "geometry": {
+    "status": "PREPARED_SOURCE_SUPPORT_NOT_SHAPING_ADMISSION",
+    "frame": {
+      "H": 3325,
+      "W": 2984,
+      "lat_n": 40.25801718149212,
+      "lon_w": 83.45136834319527,
+      "dlat_deg": 0.00013626188636748593,
+      "dlon_deg": 0.00017737161411501243,
+      "max_cardinal_step_km": 0.025,
+      "cell_budget": 10000000,
+      "source_bounds_yxyx": [
+        3381,
+        3418,
+        5376,
+        5419
+      ],
+      "role": "PREPARED_SOURCE_SUPPORT_NOT_FINE_TERRAIN"
+    },
+    "complete_native_basin_cells": 125,
+    "represented_native_basin_cells": 125,
+    "fine_counts": {
+      "valid": 9921800,
+      "basin_touch": 783553,
+      "editable": 783553,
+      "held": 9138247,
+      "source_protected": 0,
+      "water": 0
+    },
+    "cardinal_step_km_min_max": [
+      0.024834507576258658,
+      0.025000000000407682
+    ],
+    "roundtrip_error_degrees": 5.115907697472721e-12,
+    "baseline_below_floor_cells": 0,
+    "source_basin_touches_frame": false,
+    "retained_array_bytes": 138905200,
+    "limitations": [
+      "interpolated coarse baseline has no new physical detail",
+      "fine routing and receiving interface unproven",
+      "conservative ownership at native-cell boundaries",
+      "comparison collar is not a solver-support proof"
+    ],
+    "basin_ownership": "touch",
+    "limitation": "Only native basin containment relaxed; all intersected class/district/water/protection checks retained. Caller scope and fine topology still required."
+  },
+  "terrain_attempts": 0,
+  "layouts": 0,
+  "limitation": "No terrain height altered. Receiving heights are diagnostic bounds; source valley cuts and datum alignment still need qualification before placement."
+}

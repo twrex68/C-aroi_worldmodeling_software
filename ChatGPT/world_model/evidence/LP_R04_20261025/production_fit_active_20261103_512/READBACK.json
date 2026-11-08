@@ -1,0 +1,104 @@
+{
+  "shape": [
+    512,
+    512
+  ],
+  "cells": 262144,
+  "free_cells": 260100,
+  "constraint_edges": 260100,
+  "source": "analytic numerical fixture; not terrain",
+  "producer_sha256": "10786da3bbf430efa05645ef3c8677b18743bbe447c20ec9b32e034974e1c50c",
+  "initial_violations": 70984,
+  "spacing_has_no_geographic_meaning": true,
+  "reference_all_row_max_difference_m": 2.2638179532075142e-06,
+  "status": "NUMERICAL_SCALING_PASS_NOT_TERRAIN",
+  "elapsed_seconds": 55.04384899999968,
+  "fit": {
+    "status": "SOURCE_GRADIENT_FIT_NOT_TERRAIN_ADMISSION",
+    "free_cells": 260100,
+    "edges": 523264,
+    "iterations": 0,
+    "edge_error_energy_before": 0.0,
+    "edge_error_energy_after": 18.164649959660814,
+    "maximum_correction_m": 0.08749526235236894,
+    "held_values_exact": true,
+    "limitations": [
+      "No physical erosion or material law.",
+      "No feature assignment, channel or outlet invented.",
+      "Harmonic interior changes can alter slope and drainage; saved checks remain required.",
+      "No bank, morphology, no-copy or full terrain admission."
+    ],
+    "downhill_constraints": {
+      "status": "DOWNHILL_CONSTRAINTS_NUMERICALLY_SATISFIED",
+      "edges": 260100,
+      "quadratic_solver": "clarabel_0.11.1_qdldl",
+      "iterations": 11,
+      "max_violation_m": 0.0,
+      "stationarity_max": 2.914335439641036e-16,
+      "negative_multiplier_max": 0.0,
+      "complementarity_gap": 1.1423052411624544e-08,
+      "complementarity_limit": 1.0082324979830459e-06,
+      "objective": 9.08232497983046,
+      "tolerance_m": 1e-07,
+      "internal_scaled_tolerance": 9.04578131438896e-09,
+      "solve_seconds": 12.6951112,
+      "solver_binary_sha256": "4687781daff4828f8a34fedc446e9f7cea10aa578868d55b780097afeea2c9ff",
+      "limitation": "Numerical fit only; actual saved drainage and reference fidelity remain independent gates.",
+      "constraint_generation": true,
+      "constraint_rounds": [
+        {
+          "round": 1,
+          "active_edges": 70983,
+          "status": "Solved",
+          "iterations": 10,
+          "solve_seconds": 13.8013499,
+          "primal_residual": 1.0616731853869511e-16,
+          "dual_residual": 2.377223597807722e-16,
+          "new_violations": 19518
+        },
+        {
+          "round": 2,
+          "active_edges": 90501,
+          "status": "Solved",
+          "iterations": 11,
+          "solve_seconds": 13.5809876,
+          "primal_residual": 9.733504154927815e-17,
+          "dual_residual": 2.3311488005451977e-16,
+          "new_violations": 1724
+        },
+        {
+          "round": 3,
+          "active_edges": 92225,
+          "status": "Solved",
+          "iterations": 11,
+          "solve_seconds": 13.7115857,
+          "primal_residual": 9.805912435803578e-17,
+          "dual_residual": 2.2304583120558354e-16,
+          "new_violations": 21
+        },
+        {
+          "round": 4,
+          "active_edges": 92246,
+          "status": "Solved",
+          "iterations": 11,
+          "solve_seconds": 12.6951112,
+          "primal_residual": 9.746892503846681e-17,
+          "dual_residual": 2.243247565501563e-16,
+          "new_violations": 0
+        }
+      ],
+      "total_backend_seconds": 54.849088400000255,
+      "minimum_actual_drop_m": 0.00100000000009004
+    },
+    "unconstrained_normal_residual_l2": 0.0,
+    "unconstrained_normal_residual_limit": 1e-09
+  },
+  "maximum_violation_m": -9.003995465883818e-14,
+  "held_exact": true,
+  "layouts": 0,
+  "terrain_attempts": 0,
+  "limitations": [
+    "2D Laplacian plus forest constraints exercise sparse factorization but do not predict a particular terrain active set.",
+    "No geographical joins, bank coverage, source fidelity or 39M-cell solve is certified."
+  ]
+}

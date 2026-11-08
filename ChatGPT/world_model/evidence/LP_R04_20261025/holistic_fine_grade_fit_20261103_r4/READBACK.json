@@ -1,0 +1,100 @@
+{
+  "status": "COUPLED_GRADE_REQUIRES_ACTUAL_READBACK",
+  "default_fixture_bit_exact": true,
+  "required_drop_fixture_pass": true,
+  "source_surface_sha256": "f217b8755cafa3a552e50fe2a5e0647664e7a42740462df85d12f90de87484d5",
+  "bbox_yxyx": [
+    753,
+    1707,
+    853,
+    2178
+  ],
+  "free_cells": 621621,
+  "guided_flat_edges": 2675,
+  "guard_edges": 0,
+  "proof": {
+    "status": "PRESCRIBED_FOREST_FEASIBLE_NOT_TERRAIN",
+    "fixed_headroom_m": 0.0008248880508858747,
+    "worst_fixed_node": 996399,
+    "maximum_free_path_edges": 1971,
+    "free_cells": 621621,
+    "terrain_attempts": 0,
+    "required_edge_drops_preserved": true,
+    "numerical_epsilon_m": 1.0452205409096232e-07,
+    "minimum_actual_drop_m": 1.0452208698552568e-07,
+    "minimum_constraint_drop_m": 5.226102704548116e-08,
+    "edges": 622709,
+    "limitations": [
+      "Witness is a bounded numerical feasibility certificate, not terrain.",
+      "Raw final terminal transfer and source fidelity remain independent requirements."
+    ]
+  },
+  "guide_m_per_m": {
+    "nebraska_loess": 0.0014710778920916322,
+    "kansas_west": 0.0016096798470677791,
+    "georgia_plain": 0.00045157488574794363,
+    "uruguay_lomadas": 0.0007421291451839652,
+    "campina_cordoba": 0.0025997640367799208,
+    "campina_guadalete": 0.00353813258309014
+  },
+  "layouts": 0,
+  "terrain_attempts": 0,
+  "inputs_sha256": "cd1c1a93f40ee4c5e93f5dac9e4daae7921ee2b371eea144bf6524e72ebec6d9",
+  "payload_sha256": "987d3ee79157d7d1a0563ceae16fa391baf143c55815b59148a0297395abebd5",
+  "fit": {
+    "status": "SOURCE_GRADIENT_FIT_NOT_TERRAIN_ADMISSION",
+    "free_cells": 621621,
+    "edges": 2525821,
+    "iterations": 0,
+    "edge_error_energy_before": 0.0,
+    "edge_error_energy_after": 160.59516307241657,
+    "maximum_correction_m": 3.654083031127188,
+    "held_values_exact": true,
+    "limitations": [
+      "No physical erosion or material law.",
+      "No feature assignment, channel or outlet invented.",
+      "Harmonic interior changes can alter slope and drainage; saved checks remain required.",
+      "No bank, morphology, no-copy or full terrain admission."
+    ],
+    "downhill_constraints": {
+      "status": "DOWNHILL_CONSTRAINTS_NUMERICALLY_SATISFIED",
+      "edges": 622709,
+      "quadratic_solver": "clarabel_0.11.1_qdldl",
+      "iterations": 30,
+      "max_violation_m": 4.3021142204224816e-16,
+      "stationarity_max": 4.1499789715793156e-13,
+      "negative_multiplier_max": 0.0,
+      "complementarity_gap": 1.4341777074001253e-09,
+      "complementarity_limit": 1.0621737768489925e-06,
+      "objective": 80.29758153620789,
+      "tolerance_m": 1.306525676137029e-08,
+      "internal_scaled_tolerance": 4.2460760809360164e-11,
+      "solve_seconds": 125.2096607,
+      "solver_binary_sha256": "4687781daff4828f8a34fedc446e9f7cea10aa578868d55b780097afeea2c9ff",
+      "limitation": "Numerical fit only; actual saved drainage and reference fidelity remain independent gates.",
+      "constraint_generation": true,
+      "constraint_rounds": [
+        {
+          "round": 1,
+          "active_edges": 622709,
+          "status": "Solved",
+          "iterations": 30,
+          "solve_seconds": 125.2096607,
+          "primal_residual": 1.5687030011837372e-16,
+          "dual_residual": 3.071289624184379e-15,
+          "new_violations": 0
+        }
+      ],
+      "total_backend_seconds": 126.16059390001465,
+      "minimum_actual_drop_m": 5.2260929805925116e-08
+    },
+    "unconstrained_screen_skipped": true,
+    "initial_normal_residual_l2": 0.0
+  },
+  "maximum_change_m": 3.654083031127243,
+  "limitations": [
+    "Means guide diagnosed artificial initial reaches only; physical bank/profile/source comparisons remain required.",
+    "Receiving-only downstream reaches outside local support are not certified.",
+    "Drainage and complete upstream context must be rechecked on the changed surface."
+  ]
+}

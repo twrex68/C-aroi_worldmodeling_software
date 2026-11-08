@@ -1,0 +1,96 @@
+{
+  "status": "LOCAL_PORT_FIT_REQUIRES_INDEPENDENT_READBACK",
+  "source_sha256": "fe2ed9b725cb386ddbb3350792927ee2f70914bcb19c442d184424e3cfb238ec",
+  "diagnostic_sha256": "d32384fc30e65af6e150f0dcc8e792ad9236a29d561a11e585a14951efffc381",
+  "section_sha256": "ddcec34da17668bf1cd73c4ccd0309f2c8f8f197aecbbf0dec787b9b1277f0b8",
+  "search_support_m": 2000.0,
+  "free_cells": 75810,
+  "ports": 825,
+  "tree": {
+    "source_basins": 303,
+    "changed_raw_receivers": 959,
+    "spill_links": 302,
+    "preserved_raw_receivers": 74851,
+    "minimum_spill_m": 678.0854262137789,
+    "maximum_spill_m": 785.3202128863456,
+    "selected_exit_edges": 217,
+    "eligible_exit_edges": 825
+  },
+  "proof": {
+    "status": "PRESCRIBED_FOREST_FEASIBLE_NOT_TERRAIN",
+    "fixed_headroom_m": 0.25733087421394885,
+    "worst_fixed_node": 1711932,
+    "maximum_free_path_edges": 752,
+    "free_cells": 75810,
+    "terrain_attempts": 0,
+    "numerical_epsilon_m": 8.532190789587163e-05,
+    "minimum_actual_drop_m": 8.532190793175687e-05,
+    "minimum_constraint_drop_m": 4.266095394793582e-05,
+    "edges": 76136,
+    "limitations": [
+      "Witness is a bounded numerical feasibility certificate, not terrain.",
+      "Raw final terminal transfer and source fidelity remain independent requirements."
+    ]
+  },
+  "layouts": 0,
+  "terrain_attempts": 0,
+  "payload_sha256": "c9d3513c51b8bad1e08c865067e2540814c0caed775f4d00aa6b76461ccfee03",
+  "fit": {
+    "status": "SOURCE_GRADIENT_FIT_NOT_TERRAIN_ADMISSION",
+    "free_cells": 75810,
+    "edges": 216628,
+    "iterations": 0,
+    "edge_error_energy_before": 79632.89954910899,
+    "edge_error_energy_after": 34509.886329529894,
+    "maximum_correction_m": 15.371432738174674,
+    "held_values_exact": true,
+    "limitations": [
+      "No physical erosion or material law.",
+      "No feature assignment, channel or outlet invented.",
+      "Harmonic interior changes can alter slope and drainage; saved checks remain required.",
+      "No bank, morphology, no-copy or full terrain admission."
+    ],
+    "downhill_constraints": {
+      "status": "DOWNHILL_CONSTRAINTS_NUMERICALLY_SATISFIED",
+      "edges": 76136,
+      "quadratic_solver": "clarabel_0.11.1_qdldl",
+      "iterations": 23,
+      "max_violation_m": 0.0,
+      "stationarity_max": 1.3042887839101285e-10,
+      "negative_multiplier_max": 0.0,
+      "complementarity_gap": 1.0186486863682923e-06,
+      "complementarity_limit": 0.002256250660978953,
+      "objective": -22561.506609789532,
+      "tolerance_m": 1e-07,
+      "internal_scaled_tolerance": 1.5224341902134185e-10,
+      "solve_seconds": 4.7074014,
+      "solver_binary_sha256": "4687781daff4828f8a34fedc446e9f7cea10aa578868d55b780097afeea2c9ff",
+      "limitation": "Numerical fit only; actual saved drainage and reference fidelity remain independent gates.",
+      "constraint_generation": true,
+      "constraint_rounds": [
+        {
+          "round": 1,
+          "active_edges": 76136,
+          "status": "Solved",
+          "iterations": 23,
+          "solve_seconds": 4.7074014,
+          "primal_residual": 3.8761953982674794e-15,
+          "dual_residual": 3.1306077758818364e-13,
+          "new_violations": 0
+        }
+      ],
+      "total_backend_seconds": 4.81227629998466,
+      "minimum_actual_drop_m": 4.2660953909035015e-05
+    },
+    "unconstrained_screen_skipped": true,
+    "initial_normal_residual_l2": 509.4627394934419
+  },
+  "analysis_cells": 607694,
+  "raw_analysis_at_anchor": 603010,
+  "bad_analysis_at_anchor": 1092,
+  "maximum_correction_m": 15.37143273817469,
+  "limitations": [
+    "Outside local support retains the unqualified narrow-breach diagnostic.",
+    "No acceptance from a prescribed downhill graph; full saved-field and lateral checks remain."
+  ]
+}

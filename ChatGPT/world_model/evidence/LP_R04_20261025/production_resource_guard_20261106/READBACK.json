@@ -1,0 +1,2375 @@
+{
+  "status": "PASS",
+  "tests": [
+    "test_file_counts_are_audit_only_and_bad_byte_limits_refused",
+    "test_kernel_memory_limit_applies_to_root_and_child",
+    "test_below_limit_allocation_succeeds_and_does_not_fake_model_completion",
+    "test_wall_timeout_terminates_every_owned_process",
+    "test_disk_and_process_caps_stop_owned_workers",
+    "test_persistent_attempt_cap_and_exclusive_launch_lock"
+  ],
+  "run": 6,
+  "failures": [],
+  "errors": [],
+  "observations": [
+    {
+      "case": "world_model.tests.test_supervisor.SupervisorTests.test_kernel_memory_limit_applies_to_root_and_child",
+      "mode": "memory",
+      "fault": null,
+      "result": {
+        "schema": "stage-supervision-v1",
+        "_meta": "Windows pilot mechanics; no machine-reboot acceptance",
+        "attempt": 1,
+        "state": "WORKER_FAILURE",
+        "reason": "Owned worker exit code 75",
+        "pid": 72700,
+        "exit_code": 75,
+        "dependency_signature": "ee3d4643e8973a45ee8fc220e95643de2b9bebcb30c8979a15335ce5b6fb7253",
+        "elapsed_seconds": 0.2628067000041483,
+        "logical_work_bytes": 11029,
+        "accounting": {
+          "active_processes": 0,
+          "total_processes": 2,
+          "reported_peak_job_memory_bytes": 293253120,
+          "sampled_peak_private_bytes": 24248320,
+          "applied_memory_limit_bytes": 134217728,
+          "applied_limit_flags": 9784,
+          "applied_affinity_mask": 3,
+          "cpu_seconds": 0.15625,
+          "io_read_bytes": 2025466,
+          "io_write_bytes": 54
+        },
+        "completion": null,
+        "reboot_verified": false
+      },
+      "limits": {
+        "memory_bytes": 134217728,
+        "output_bytes": 2097152,
+        "wall_seconds": 5,
+        "process_limit": 4,
+        "cpu_count": 2,
+        "max_attempts": 3,
+        "poll_seconds": 0.05,
+        "min_free_bytes": 1048576,
+        "max_files": 4096
+      },
+      "stage_contract": {
+        "_meta": "Synthetic supervisor mechanics only",
+        "dependencies": {
+          "code": {
+            "runtime.python-exe": "08a64dc73ac3e3776b49f0097c6306bdb9c8f7990a037065213324d328467bf5",
+            "runtime.python313-dll": "c9f98606d0d06f4e8ae75ae385021e58b57c90d4fd325c0313c8c42abe1ebf63",
+            "source.0": "8d0d2a036b9fa465ca8d86127c058ff2a1c760fef5b1d505053263b6f9387b50",
+            "source.1": "9cd193baf69054313d17d27fbc060b694522e9e078eb8adde0fa04111735c4ac",
+            "source.10": "1bc74a0064446786831adb835abf8a895edbd176c568c823c31c8efbb029b89b",
+            "source.11": "19b5aedb48de736346dc4eeae97449fb7b439714dc082f6e2032b4a6c88258cf",
+            "source.12": "6f7a6040d69bde38b84da6306cd87ef567e4d3ac00619e95e7ed64c54339a693",
+            "source.13": "4dbb0218b69b1739f73b41c64b7ce3ee5dc126fdeb512b6701a425a8477749a5",
+            "source.14": "9c14128dbb92cc2cc2e96926289f025371e539df1dbe1f85bf7ca07f982eae3b",
+            "source.15": "935042bd43762e985d1d15d4fd4d0c94d32cfef105fe8acd01b3fb34171aa505",
+            "source.16": "84079dcf35267c8c3528f366016207c5e14532717889583a9ed99856545e6bd8",
+            "source.17": "2ed833eb2bcbe3d9fb2cfd783015024018502bbb576d2e3812e3c688bcdc71b8",
+            "source.18": "b8cb2ec3ab6026dfb9f8d7bcb4f0c532b45df99566c75c5ab7275cda8bd6de06",
+            "source.19": "0aafabe9c47a40d5ec84f8de28e7a9ae16ad182a4145fef0d648873c2861c9ab",
+            "source.2": "c66dfeeaf9401a55c59342896886232156b14266571a23f0f9ad917a7d0530a4",
+            "source.20": "1cfe1b4eedf6c2accfd9fc6f6bc1d971a6a2ad32bf460bbf1048678e0f8fc5ad",
+            "source.21": "e93b51dbc4d13f1b2a320e5b691b94f30961167e02248c146b5af11d307ab592",
+            "source.22": "0d58fd5bbc9bab96d1fbe0ba08e5ea66a32f69fad576fe36fba0a84ea90fbeed",
+            "source.23": "ad71ddb4cd08c469d52d7fad9f298ce1cb49d26facae0d8e01ae3bc6de6a67e0",
+            "source.24": "73c33c610221b1fec0341136e7f230f5fbf35d081ff544427660fe56deaffe48",
+            "source.25": "671e65e35d2085a2a238fb64ab5fb53fdd870a574f5305238e33bd91c06477a4",
+            "source.26": "844293e3d7fbf66eea0f62c145c16b6ee919d70804ad0819e0482b4d613cb496",
+            "source.27": "d948f30a257351a5a3b8e8655a134c7539a92f3b10464b43da5bd238bc380292",
+            "source.28": "8e088af9196601b50d3b84e123cd65d18a251c58347542e51c5a2c2db64979be",
+            "source.29": "ff8d7768ba257f73bf6b890c136c057d5b56ba9aea14c7f8d80cdbf23d5918f1",
+            "source.3": "cdf5832075499c963f58f4a073f179ddc2207a846757e1cbecb4a5e495f47e34",
+            "source.4": "dcc3c1ba1b421eee5a2b959a368b54d007032b40fd500632e9f9cb3ca6ce5fc5",
+            "source.5": "aede0cfba7df987b7be69b70f7a0f4b9162cfe539cc26cbb7abd7876baae785b",
+            "source.6": "29b46decb3b8da10acd65ea21cd31de152d79f2d6955fad20f17e1557e5bc39e",
+            "source.7": "ca5e792d925a7fed3739ea19190f8bb69acc66438ca35dff7ecccf180ae82af5",
+            "source.8": "f5a97aae1a54415c8528fa63ebe78018242458f62b46fc107d4d4bc770f153c2",
+            "source.9": "0241b855853ab3d3a4e2a010c281de6b4bb5673912519d5238f3859d5fca9928"
+          },
+          "configuration": {
+            "fixture.policy": "471e7df30df279afba2bbdb43ac8c17ce6e40c67ed403c940d06294bdfa725a8"
+          },
+          "controls": {
+            "fixture.controls": "c0c764745e01afc870d1025be68eca06c630ce8219f5ec34fa198f6bf49783fe"
+          },
+          "environment": {
+            "platform": "Windows-11-10.0.26200-SP0",
+            "python": "3.13.9 (tags/v3.13.9:8183fa5, Oct 14 2025, 14:09:13) [MSC v.1944 64 bit (AMD64)]"
+          },
+          "geometry": {
+            "fixture.geometry": "0126cd2463a4a0bca8ec4e330072f5b836113f112a71d4ec89769cb6d4e7d332"
+          },
+          "inputs": {
+            "fixture.input": "09b838d1627493e154520fcef274b5819bf0f3ba9b0ef8d2bfe7cc7a23772117"
+          },
+          "parameters": {
+            "chunks": 12
+          },
+          "seeds": {
+            "worker": 7
+          }
+        },
+        "expected_array_headers": {},
+        "expected_outputs": [
+          "result.json",
+          "qa.json"
+        ],
+        "generation_id": "fixture-v1",
+        "release_id": "fixture-release-v1",
+        "required_gates": [
+          "fixture_correct"
+        ],
+        "schema": "stage-contract-v1",
+        "stage_id": "chunked-worker",
+        "world_id": "supervisor-fixture"
+      },
+      "dependency_bindings": {
+        "inputs": {
+          "fixture.input": {
+            "root": "assets",
+            "path": "input.json"
+          }
+        },
+        "code": {
+          "source.0": {
+            "root": "code",
+            "path": "world_model/__init__.py"
+          },
+          "source.1": {
+            "root": "code",
+            "path": "world_model/__main__.py"
+          },
+          "source.2": {
+            "root": "code",
+            "path": "world_model/catalog.py"
+          },
+          "source.3": {
+            "root": "code",
+            "path": "world_model/cell_area.py"
+          },
+          "source.4": {
+            "root": "code",
+            "path": "world_model/checkpoint.py"
+          },
+          "source.5": {
+            "root": "code",
+            "path": "world_model/completion.py"
+          },
+          "source.6": {
+            "root": "code",
+            "path": "world_model/contracts.py"
+          },
+          "source.7": {
+            "root": "code",
+            "path": "world_model/discharge.py"
+          },
+          "source.8": {
+            "root": "code",
+            "path": "world_model/fields.py"
+          },
+          "source.9": {
+            "root": "code",
+            "path": "world_model/geometry.py"
+          },
+          "source.10": {
+            "root": "code",
+            "path": "world_model/lake_area.py"
+          },
+          "source.11": {
+            "root": "code",
+            "path": "world_model/lake_storage.py"
+          },
+          "source.12": {
+            "root": "code",
+            "path": "world_model/legacy_identity.py"
+          },
+          "source.13": {
+            "root": "code",
+            "path": "world_model/make_owned_process_v2.py"
+          },
+          "source.14": {
+            "root": "code",
+            "path": "world_model/make_owned_process_v3.py"
+          },
+          "source.15": {
+            "root": "code",
+            "path": "world_model/owned_process_v1.py"
+          },
+          "source.16": {
+            "root": "code",
+            "path": "world_model/owned_process_v2.py"
+          },
+          "source.17": {
+            "root": "code",
+            "path": "world_model/owned_process_v3.py"
+          },
+          "source.18": {
+            "root": "code",
+            "path": "world_model/payload.py"
+          },
+          "source.19": {
+            "root": "code",
+            "path": "world_model/provenance.py"
+          },
+          "source.20": {
+            "root": "code",
+            "path": "world_model/receiver_cycles.py"
+          },
+          "source.21": {
+            "root": "code",
+            "path": "world_model/registration.py"
+          },
+          "source.22": {
+            "root": "code",
+            "path": "world_model/routing_validation.py"
+          },
+          "source.23": {
+            "root": "code",
+            "path": "world_model/safe_io.py"
+          },
+          "source.24": {
+            "root": "code",
+            "path": "world_model/stream_payload.py"
+          },
+          "source.25": {
+            "root": "code",
+            "path": "world_model/supervisor.py"
+          },
+          "source.26": {
+            "root": "code",
+            "path": "world_model/water_budget.py"
+          },
+          "source.27": {
+            "root": "code",
+            "path": "world_model/windows_job.py"
+          },
+          "source.28": {
+            "root": "code",
+            "path": "world_model/tools/checkpoint_worker_v1.py"
+          },
+          "source.29": {
+            "root": "code",
+            "path": "world_model/tools/run_supervisor_fixture_v1.py"
+          },
+          "runtime.python-exe": {
+            "root": "runtime",
+            "path": "python.exe"
+          },
+          "runtime.python313-dll": {
+            "root": "runtime",
+            "path": "python313.dll"
+          }
+        },
+        "configuration": {
+          "fixture.policy": {
+            "root": "assets",
+            "path": "policy.json"
+          }
+        },
+        "geometry": {
+          "fixture.geometry": {
+            "root": "assets",
+            "path": "geometry.json"
+          }
+        },
+        "controls": {
+          "fixture.controls": {
+            "root": "assets",
+            "path": "controls.json"
+          }
+        }
+      },
+      "synthetic_inputs": {
+        "controls.json": {
+          "sha256": "c0c764745e01afc870d1025be68eca06c630ce8219f5ec34fa198f6bf49783fe",
+          "bytes": 61,
+          "content": "{\n  \"schema\": \"synthetic-fixture-v1\",\n  \"kind\": \"controls\"\n}\n"
+        },
+        "geometry.json": {
+          "sha256": "0126cd2463a4a0bca8ec4e330072f5b836113f112a71d4ec89769cb6d4e7d332",
+          "bytes": 61,
+          "content": "{\n  \"schema\": \"synthetic-fixture-v1\",\n  \"kind\": \"geometry\"\n}\n"
+        },
+        "input.json": {
+          "sha256": "09b838d1627493e154520fcef274b5819bf0f3ba9b0ef8d2bfe7cc7a23772117",
+          "bytes": 53,
+          "content": "{\n  \"chunks\": 12,\n  \"seed\": 7,\n  \"qa_passed\": true\n}\n"
+        },
+        "policy.json": {
+          "sha256": "471e7df30df279afba2bbdb43ac8c17ce6e40c67ed403c940d06294bdfa725a8",
+          "bytes": 59,
+          "content": "{\n  \"schema\": \"synthetic-fixture-v1\",\n  \"kind\": \"policy\"\n}\n"
+        }
+      },
+      "worker_diagnostic.json": "{\"kind\":\"memory_refused\",\"requested_bytes\":268435456}\n"
+    },
+    {
+      "case": "world_model.tests.test_supervisor.SupervisorTests.test_kernel_memory_limit_applies_to_root_and_child",
+      "mode": "child-memory",
+      "fault": null,
+      "result": {
+        "schema": "stage-supervision-v1",
+        "_meta": "Windows pilot mechanics; no machine-reboot acceptance",
+        "attempt": 1,
+        "state": "WORKER_FAILURE",
+        "reason": "Owned worker exit code 75",
+        "pid": 56852,
+        "exit_code": 75,
+        "dependency_signature": "ee3d4643e8973a45ee8fc220e95643de2b9bebcb30c8979a15335ce5b6fb7253",
+        "elapsed_seconds": 0.46490320000157226,
+        "logical_work_bytes": 11041,
+        "accounting": {
+          "active_processes": 0,
+          "total_processes": 4,
+          "reported_peak_job_memory_bytes": 318021632,
+          "sampled_peak_private_bytes": 46206976,
+          "applied_memory_limit_bytes": 134217728,
+          "applied_limit_flags": 9784,
+          "applied_affinity_mask": 3,
+          "cpu_seconds": 0.34375,
+          "io_read_bytes": 4050878,
+          "io_write_bytes": 54
+        },
+        "completion": null,
+        "reboot_verified": false
+      },
+      "limits": {
+        "memory_bytes": 134217728,
+        "output_bytes": 2097152,
+        "wall_seconds": 5,
+        "process_limit": 4,
+        "cpu_count": 2,
+        "max_attempts": 3,
+        "poll_seconds": 0.05,
+        "min_free_bytes": 1048576,
+        "max_files": 4096
+      },
+      "stage_contract": {
+        "_meta": "Synthetic supervisor mechanics only",
+        "dependencies": {
+          "code": {
+            "runtime.python-exe": "08a64dc73ac3e3776b49f0097c6306bdb9c8f7990a037065213324d328467bf5",
+            "runtime.python313-dll": "c9f98606d0d06f4e8ae75ae385021e58b57c90d4fd325c0313c8c42abe1ebf63",
+            "source.0": "8d0d2a036b9fa465ca8d86127c058ff2a1c760fef5b1d505053263b6f9387b50",
+            "source.1": "9cd193baf69054313d17d27fbc060b694522e9e078eb8adde0fa04111735c4ac",
+            "source.10": "1bc74a0064446786831adb835abf8a895edbd176c568c823c31c8efbb029b89b",
+            "source.11": "19b5aedb48de736346dc4eeae97449fb7b439714dc082f6e2032b4a6c88258cf",
+            "source.12": "6f7a6040d69bde38b84da6306cd87ef567e4d3ac00619e95e7ed64c54339a693",
+            "source.13": "4dbb0218b69b1739f73b41c64b7ce3ee5dc126fdeb512b6701a425a8477749a5",
+            "source.14": "9c14128dbb92cc2cc2e96926289f025371e539df1dbe1f85bf7ca07f982eae3b",
+            "source.15": "935042bd43762e985d1d15d4fd4d0c94d32cfef105fe8acd01b3fb34171aa505",
+            "source.16": "84079dcf35267c8c3528f366016207c5e14532717889583a9ed99856545e6bd8",
+            "source.17": "2ed833eb2bcbe3d9fb2cfd783015024018502bbb576d2e3812e3c688bcdc71b8",
+            "source.18": "b8cb2ec3ab6026dfb9f8d7bcb4f0c532b45df99566c75c5ab7275cda8bd6de06",
+            "source.19": "0aafabe9c47a40d5ec84f8de28e7a9ae16ad182a4145fef0d648873c2861c9ab",
+            "source.2": "c66dfeeaf9401a55c59342896886232156b14266571a23f0f9ad917a7d0530a4",
+            "source.20": "1cfe1b4eedf6c2accfd9fc6f6bc1d971a6a2ad32bf460bbf1048678e0f8fc5ad",
+            "source.21": "e93b51dbc4d13f1b2a320e5b691b94f30961167e02248c146b5af11d307ab592",
+            "source.22": "0d58fd5bbc9bab96d1fbe0ba08e5ea66a32f69fad576fe36fba0a84ea90fbeed",
+            "source.23": "ad71ddb4cd08c469d52d7fad9f298ce1cb49d26facae0d8e01ae3bc6de6a67e0",
+            "source.24": "73c33c610221b1fec0341136e7f230f5fbf35d081ff544427660fe56deaffe48",
+            "source.25": "671e65e35d2085a2a238fb64ab5fb53fdd870a574f5305238e33bd91c06477a4",
+            "source.26": "844293e3d7fbf66eea0f62c145c16b6ee919d70804ad0819e0482b4d613cb496",
+            "source.27": "d948f30a257351a5a3b8e8655a134c7539a92f3b10464b43da5bd238bc380292",
+            "source.28": "8e088af9196601b50d3b84e123cd65d18a251c58347542e51c5a2c2db64979be",
+            "source.29": "ff8d7768ba257f73bf6b890c136c057d5b56ba9aea14c7f8d80cdbf23d5918f1",
+            "source.3": "cdf5832075499c963f58f4a073f179ddc2207a846757e1cbecb4a5e495f47e34",
+            "source.4": "dcc3c1ba1b421eee5a2b959a368b54d007032b40fd500632e9f9cb3ca6ce5fc5",
+            "source.5": "aede0cfba7df987b7be69b70f7a0f4b9162cfe539cc26cbb7abd7876baae785b",
+            "source.6": "29b46decb3b8da10acd65ea21cd31de152d79f2d6955fad20f17e1557e5bc39e",
+            "source.7": "ca5e792d925a7fed3739ea19190f8bb69acc66438ca35dff7ecccf180ae82af5",
+            "source.8": "f5a97aae1a54415c8528fa63ebe78018242458f62b46fc107d4d4bc770f153c2",
+            "source.9": "0241b855853ab3d3a4e2a010c281de6b4bb5673912519d5238f3859d5fca9928"
+          },
+          "configuration": {
+            "fixture.policy": "471e7df30df279afba2bbdb43ac8c17ce6e40c67ed403c940d06294bdfa725a8"
+          },
+          "controls": {
+            "fixture.controls": "c0c764745e01afc870d1025be68eca06c630ce8219f5ec34fa198f6bf49783fe"
+          },
+          "environment": {
+            "platform": "Windows-11-10.0.26200-SP0",
+            "python": "3.13.9 (tags/v3.13.9:8183fa5, Oct 14 2025, 14:09:13) [MSC v.1944 64 bit (AMD64)]"
+          },
+          "geometry": {
+            "fixture.geometry": "0126cd2463a4a0bca8ec4e330072f5b836113f112a71d4ec89769cb6d4e7d332"
+          },
+          "inputs": {
+            "fixture.input": "09b838d1627493e154520fcef274b5819bf0f3ba9b0ef8d2bfe7cc7a23772117"
+          },
+          "parameters": {
+            "chunks": 12
+          },
+          "seeds": {
+            "worker": 7
+          }
+        },
+        "expected_array_headers": {},
+        "expected_outputs": [
+          "result.json",
+          "qa.json"
+        ],
+        "generation_id": "fixture-v1",
+        "release_id": "fixture-release-v1",
+        "required_gates": [
+          "fixture_correct"
+        ],
+        "schema": "stage-contract-v1",
+        "stage_id": "chunked-worker",
+        "world_id": "supervisor-fixture"
+      },
+      "dependency_bindings": {
+        "inputs": {
+          "fixture.input": {
+            "root": "assets",
+            "path": "input.json"
+          }
+        },
+        "code": {
+          "source.0": {
+            "root": "code",
+            "path": "world_model/__init__.py"
+          },
+          "source.1": {
+            "root": "code",
+            "path": "world_model/__main__.py"
+          },
+          "source.2": {
+            "root": "code",
+            "path": "world_model/catalog.py"
+          },
+          "source.3": {
+            "root": "code",
+            "path": "world_model/cell_area.py"
+          },
+          "source.4": {
+            "root": "code",
+            "path": "world_model/checkpoint.py"
+          },
+          "source.5": {
+            "root": "code",
+            "path": "world_model/completion.py"
+          },
+          "source.6": {
+            "root": "code",
+            "path": "world_model/contracts.py"
+          },
+          "source.7": {
+            "root": "code",
+            "path": "world_model/discharge.py"
+          },
+          "source.8": {
+            "root": "code",
+            "path": "world_model/fields.py"
+          },
+          "source.9": {
+            "root": "code",
+            "path": "world_model/geometry.py"
+          },
+          "source.10": {
+            "root": "code",
+            "path": "world_model/lake_area.py"
+          },
+          "source.11": {
+            "root": "code",
+            "path": "world_model/lake_storage.py"
+          },
+          "source.12": {
+            "root": "code",
+            "path": "world_model/legacy_identity.py"
+          },
+          "source.13": {
+            "root": "code",
+            "path": "world_model/make_owned_process_v2.py"
+          },
+          "source.14": {
+            "root": "code",
+            "path": "world_model/make_owned_process_v3.py"
+          },
+          "source.15": {
+            "root": "code",
+            "path": "world_model/owned_process_v1.py"
+          },
+          "source.16": {
+            "root": "code",
+            "path": "world_model/owned_process_v2.py"
+          },
+          "source.17": {
+            "root": "code",
+            "path": "world_model/owned_process_v3.py"
+          },
+          "source.18": {
+            "root": "code",
+            "path": "world_model/payload.py"
+          },
+          "source.19": {
+            "root": "code",
+            "path": "world_model/provenance.py"
+          },
+          "source.20": {
+            "root": "code",
+            "path": "world_model/receiver_cycles.py"
+          },
+          "source.21": {
+            "root": "code",
+            "path": "world_model/registration.py"
+          },
+          "source.22": {
+            "root": "code",
+            "path": "world_model/routing_validation.py"
+          },
+          "source.23": {
+            "root": "code",
+            "path": "world_model/safe_io.py"
+          },
+          "source.24": {
+            "root": "code",
+            "path": "world_model/stream_payload.py"
+          },
+          "source.25": {
+            "root": "code",
+            "path": "world_model/supervisor.py"
+          },
+          "source.26": {
+            "root": "code",
+            "path": "world_model/water_budget.py"
+          },
+          "source.27": {
+            "root": "code",
+            "path": "world_model/windows_job.py"
+          },
+          "source.28": {
+            "root": "code",
+            "path": "world_model/tools/checkpoint_worker_v1.py"
+          },
+          "source.29": {
+            "root": "code",
+            "path": "world_model/tools/run_supervisor_fixture_v1.py"
+          },
+          "runtime.python-exe": {
+            "root": "runtime",
+            "path": "python.exe"
+          },
+          "runtime.python313-dll": {
+            "root": "runtime",
+            "path": "python313.dll"
+          }
+        },
+        "configuration": {
+          "fixture.policy": {
+            "root": "assets",
+            "path": "policy.json"
+          }
+        },
+        "geometry": {
+          "fixture.geometry": {
+            "root": "assets",
+            "path": "geometry.json"
+          }
+        },
+        "controls": {
+          "fixture.controls": {
+            "root": "assets",
+            "path": "controls.json"
+          }
+        }
+      },
+      "synthetic_inputs": {
+        "controls.json": {
+          "sha256": "c0c764745e01afc870d1025be68eca06c630ce8219f5ec34fa198f6bf49783fe",
+          "bytes": 61,
+          "content": "{\n  \"schema\": \"synthetic-fixture-v1\",\n  \"kind\": \"controls\"\n}\n"
+        },
+        "geometry.json": {
+          "sha256": "0126cd2463a4a0bca8ec4e330072f5b836113f112a71d4ec89769cb6d4e7d332",
+          "bytes": 61,
+          "content": "{\n  \"schema\": \"synthetic-fixture-v1\",\n  \"kind\": \"geometry\"\n}\n"
+        },
+        "input.json": {
+          "sha256": "09b838d1627493e154520fcef274b5819bf0f3ba9b0ef8d2bfe7cc7a23772117",
+          "bytes": 53,
+          "content": "{\n  \"chunks\": 12,\n  \"seed\": 7,\n  \"qa_passed\": true\n}\n"
+        },
+        "policy.json": {
+          "sha256": "471e7df30df279afba2bbdb43ac8c17ce6e40c67ed403c940d06294bdfa725a8",
+          "bytes": 59,
+          "content": "{\n  \"schema\": \"synthetic-fixture-v1\",\n  \"kind\": \"policy\"\n}\n"
+        }
+      },
+      "worker_diagnostic.json": "{\"kind\":\"memory_refused\",\"requested_bytes\":268435456}\n"
+    },
+    {
+      "case": "world_model.tests.test_supervisor.SupervisorTests.test_below_limit_allocation_succeeds_and_does_not_fake_model_completion",
+      "mode": "memory-allowed",
+      "fault": null,
+      "result": {
+        "schema": "stage-supervision-v1",
+        "_meta": "Windows pilot mechanics; no machine-reboot acceptance",
+        "attempt": 1,
+        "state": "VALIDATION_FAILURE",
+        "reason": "[Errno 2] No such file or directory: 'C:\\\\Users\\\\Zakalwe\\\\Documents\\\\Claude\\\\Projects\\\\C\u00ebaroi Worldbuilding\\\\ChatGPT\\\\world_model\\\\evidence\\\\LP_R04_20261025\\\\_w_prg_20261106\\\\fixture_63495306da6b458c9c38bbe46b45a00e\\\\memory-allowed\\\\artifacts\\\\result.json'",
+        "pid": 23832,
+        "exit_code": 0,
+        "dependency_signature": "ee3d4643e8973a45ee8fc220e95643de2b9bebcb30c8979a15335ce5b6fb7253",
+        "elapsed_seconds": 0.6334035000036238,
+        "logical_work_bytes": 11044,
+        "accounting": {
+          "active_processes": 0,
+          "total_processes": 2,
+          "reported_peak_job_memory_bytes": 91918336,
+          "sampled_peak_private_bytes": 91877376,
+          "applied_memory_limit_bytes": 134217728,
+          "applied_limit_flags": 9784,
+          "applied_affinity_mask": 3,
+          "cpu_seconds": 0.171875,
+          "io_read_bytes": 2025465,
+          "io_write_bytes": 53
+        },
+        "completion": null,
+        "reboot_verified": false
+      },
+      "limits": {
+        "memory_bytes": 134217728,
+        "output_bytes": 2097152,
+        "wall_seconds": 5,
+        "process_limit": 4,
+        "cpu_count": 2,
+        "max_attempts": 3,
+        "poll_seconds": 0.05,
+        "min_free_bytes": 1048576,
+        "max_files": 4096
+      },
+      "stage_contract": {
+        "_meta": "Synthetic supervisor mechanics only",
+        "dependencies": {
+          "code": {
+            "runtime.python-exe": "08a64dc73ac3e3776b49f0097c6306bdb9c8f7990a037065213324d328467bf5",
+            "runtime.python313-dll": "c9f98606d0d06f4e8ae75ae385021e58b57c90d4fd325c0313c8c42abe1ebf63",
+            "source.0": "8d0d2a036b9fa465ca8d86127c058ff2a1c760fef5b1d505053263b6f9387b50",
+            "source.1": "9cd193baf69054313d17d27fbc060b694522e9e078eb8adde0fa04111735c4ac",
+            "source.10": "1bc74a0064446786831adb835abf8a895edbd176c568c823c31c8efbb029b89b",
+            "source.11": "19b5aedb48de736346dc4eeae97449fb7b439714dc082f6e2032b4a6c88258cf",
+            "source.12": "6f7a6040d69bde38b84da6306cd87ef567e4d3ac00619e95e7ed64c54339a693",
+            "source.13": "4dbb0218b69b1739f73b41c64b7ce3ee5dc126fdeb512b6701a425a8477749a5",
+            "source.14": "9c14128dbb92cc2cc2e96926289f025371e539df1dbe1f85bf7ca07f982eae3b",
+            "source.15": "935042bd43762e985d1d15d4fd4d0c94d32cfef105fe8acd01b3fb34171aa505",
+            "source.16": "84079dcf35267c8c3528f366016207c5e14532717889583a9ed99856545e6bd8",
+            "source.17": "2ed833eb2bcbe3d9fb2cfd783015024018502bbb576d2e3812e3c688bcdc71b8",
+            "source.18": "b8cb2ec3ab6026dfb9f8d7bcb4f0c532b45df99566c75c5ab7275cda8bd6de06",
+            "source.19": "0aafabe9c47a40d5ec84f8de28e7a9ae16ad182a4145fef0d648873c2861c9ab",
+            "source.2": "c66dfeeaf9401a55c59342896886232156b14266571a23f0f9ad917a7d0530a4",
+            "source.20": "1cfe1b4eedf6c2accfd9fc6f6bc1d971a6a2ad32bf460bbf1048678e0f8fc5ad",
+            "source.21": "e93b51dbc4d13f1b2a320e5b691b94f30961167e02248c146b5af11d307ab592",
+            "source.22": "0d58fd5bbc9bab96d1fbe0ba08e5ea66a32f69fad576fe36fba0a84ea90fbeed",
+            "source.23": "ad71ddb4cd08c469d52d7fad9f298ce1cb49d26facae0d8e01ae3bc6de6a67e0",
+            "source.24": "73c33c610221b1fec0341136e7f230f5fbf35d081ff544427660fe56deaffe48",
+            "source.25": "671e65e35d2085a2a238fb64ab5fb53fdd870a574f5305238e33bd91c06477a4",
+            "source.26": "844293e3d7fbf66eea0f62c145c16b6ee919d70804ad0819e0482b4d613cb496",
+            "source.27": "d948f30a257351a5a3b8e8655a134c7539a92f3b10464b43da5bd238bc380292",
+            "source.28": "8e088af9196601b50d3b84e123cd65d18a251c58347542e51c5a2c2db64979be",
+            "source.29": "ff8d7768ba257f73bf6b890c136c057d5b56ba9aea14c7f8d80cdbf23d5918f1",
+            "source.3": "cdf5832075499c963f58f4a073f179ddc2207a846757e1cbecb4a5e495f47e34",
+            "source.4": "dcc3c1ba1b421eee5a2b959a368b54d007032b40fd500632e9f9cb3ca6ce5fc5",
+            "source.5": "aede0cfba7df987b7be69b70f7a0f4b9162cfe539cc26cbb7abd7876baae785b",
+            "source.6": "29b46decb3b8da10acd65ea21cd31de152d79f2d6955fad20f17e1557e5bc39e",
+            "source.7": "ca5e792d925a7fed3739ea19190f8bb69acc66438ca35dff7ecccf180ae82af5",
+            "source.8": "f5a97aae1a54415c8528fa63ebe78018242458f62b46fc107d4d4bc770f153c2",
+            "source.9": "0241b855853ab3d3a4e2a010c281de6b4bb5673912519d5238f3859d5fca9928"
+          },
+          "configuration": {
+            "fixture.policy": "471e7df30df279afba2bbdb43ac8c17ce6e40c67ed403c940d06294bdfa725a8"
+          },
+          "controls": {
+            "fixture.controls": "c0c764745e01afc870d1025be68eca06c630ce8219f5ec34fa198f6bf49783fe"
+          },
+          "environment": {
+            "platform": "Windows-11-10.0.26200-SP0",
+            "python": "3.13.9 (tags/v3.13.9:8183fa5, Oct 14 2025, 14:09:13) [MSC v.1944 64 bit (AMD64)]"
+          },
+          "geometry": {
+            "fixture.geometry": "0126cd2463a4a0bca8ec4e330072f5b836113f112a71d4ec89769cb6d4e7d332"
+          },
+          "inputs": {
+            "fixture.input": "09b838d1627493e154520fcef274b5819bf0f3ba9b0ef8d2bfe7cc7a23772117"
+          },
+          "parameters": {
+            "chunks": 12
+          },
+          "seeds": {
+            "worker": 7
+          }
+        },
+        "expected_array_headers": {},
+        "expected_outputs": [
+          "result.json",
+          "qa.json"
+        ],
+        "generation_id": "fixture-v1",
+        "release_id": "fixture-release-v1",
+        "required_gates": [
+          "fixture_correct"
+        ],
+        "schema": "stage-contract-v1",
+        "stage_id": "chunked-worker",
+        "world_id": "supervisor-fixture"
+      },
+      "dependency_bindings": {
+        "inputs": {
+          "fixture.input": {
+            "root": "assets",
+            "path": "input.json"
+          }
+        },
+        "code": {
+          "source.0": {
+            "root": "code",
+            "path": "world_model/__init__.py"
+          },
+          "source.1": {
+            "root": "code",
+            "path": "world_model/__main__.py"
+          },
+          "source.2": {
+            "root": "code",
+            "path": "world_model/catalog.py"
+          },
+          "source.3": {
+            "root": "code",
+            "path": "world_model/cell_area.py"
+          },
+          "source.4": {
+            "root": "code",
+            "path": "world_model/checkpoint.py"
+          },
+          "source.5": {
+            "root": "code",
+            "path": "world_model/completion.py"
+          },
+          "source.6": {
+            "root": "code",
+            "path": "world_model/contracts.py"
+          },
+          "source.7": {
+            "root": "code",
+            "path": "world_model/discharge.py"
+          },
+          "source.8": {
+            "root": "code",
+            "path": "world_model/fields.py"
+          },
+          "source.9": {
+            "root": "code",
+            "path": "world_model/geometry.py"
+          },
+          "source.10": {
+            "root": "code",
+            "path": "world_model/lake_area.py"
+          },
+          "source.11": {
+            "root": "code",
+            "path": "world_model/lake_storage.py"
+          },
+          "source.12": {
+            "root": "code",
+            "path": "world_model/legacy_identity.py"
+          },
+          "source.13": {
+            "root": "code",
+            "path": "world_model/make_owned_process_v2.py"
+          },
+          "source.14": {
+            "root": "code",
+            "path": "world_model/make_owned_process_v3.py"
+          },
+          "source.15": {
+            "root": "code",
+            "path": "world_model/owned_process_v1.py"
+          },
+          "source.16": {
+            "root": "code",
+            "path": "world_model/owned_process_v2.py"
+          },
+          "source.17": {
+            "root": "code",
+            "path": "world_model/owned_process_v3.py"
+          },
+          "source.18": {
+            "root": "code",
+            "path": "world_model/payload.py"
+          },
+          "source.19": {
+            "root": "code",
+            "path": "world_model/provenance.py"
+          },
+          "source.20": {
+            "root": "code",
+            "path": "world_model/receiver_cycles.py"
+          },
+          "source.21": {
+            "root": "code",
+            "path": "world_model/registration.py"
+          },
+          "source.22": {
+            "root": "code",
+            "path": "world_model/routing_validation.py"
+          },
+          "source.23": {
+            "root": "code",
+            "path": "world_model/safe_io.py"
+          },
+          "source.24": {
+            "root": "code",
+            "path": "world_model/stream_payload.py"
+          },
+          "source.25": {
+            "root": "code",
+            "path": "world_model/supervisor.py"
+          },
+          "source.26": {
+            "root": "code",
+            "path": "world_model/water_budget.py"
+          },
+          "source.27": {
+            "root": "code",
+            "path": "world_model/windows_job.py"
+          },
+          "source.28": {
+            "root": "code",
+            "path": "world_model/tools/checkpoint_worker_v1.py"
+          },
+          "source.29": {
+            "root": "code",
+            "path": "world_model/tools/run_supervisor_fixture_v1.py"
+          },
+          "runtime.python-exe": {
+            "root": "runtime",
+            "path": "python.exe"
+          },
+          "runtime.python313-dll": {
+            "root": "runtime",
+            "path": "python313.dll"
+          }
+        },
+        "configuration": {
+          "fixture.policy": {
+            "root": "assets",
+            "path": "policy.json"
+          }
+        },
+        "geometry": {
+          "fixture.geometry": {
+            "root": "assets",
+            "path": "geometry.json"
+          }
+        },
+        "controls": {
+          "fixture.controls": {
+            "root": "assets",
+            "path": "controls.json"
+          }
+        }
+      },
+      "synthetic_inputs": {
+        "controls.json": {
+          "sha256": "c0c764745e01afc870d1025be68eca06c630ce8219f5ec34fa198f6bf49783fe",
+          "bytes": 61,
+          "content": "{\n  \"schema\": \"synthetic-fixture-v1\",\n  \"kind\": \"controls\"\n}\n"
+        },
+        "geometry.json": {
+          "sha256": "0126cd2463a4a0bca8ec4e330072f5b836113f112a71d4ec89769cb6d4e7d332",
+          "bytes": 61,
+          "content": "{\n  \"schema\": \"synthetic-fixture-v1\",\n  \"kind\": \"geometry\"\n}\n"
+        },
+        "input.json": {
+          "sha256": "09b838d1627493e154520fcef274b5819bf0f3ba9b0ef8d2bfe7cc7a23772117",
+          "bytes": 53,
+          "content": "{\n  \"chunks\": 12,\n  \"seed\": 7,\n  \"qa_passed\": true\n}\n"
+        },
+        "policy.json": {
+          "sha256": "471e7df30df279afba2bbdb43ac8c17ce6e40c67ed403c940d06294bdfa725a8",
+          "bytes": 59,
+          "content": "{\n  \"schema\": \"synthetic-fixture-v1\",\n  \"kind\": \"policy\"\n}\n"
+        }
+      },
+      "worker_diagnostic.json": "{\"allocated_bytes\":67108864,\"kind\":\"memory_allowed\"}\n"
+    },
+    {
+      "case": "world_model.tests.test_supervisor.SupervisorTests.test_wall_timeout_terminates_every_owned_process",
+      "mode": "tree",
+      "fault": null,
+      "result": {
+        "schema": "stage-supervision-v1",
+        "_meta": "Windows pilot mechanics; no machine-reboot acceptance",
+        "attempt": 1,
+        "state": "TIME_LIMIT",
+        "reason": "Wall-clock budget exceeded",
+        "pid": 79520,
+        "exit_code": 124,
+        "dependency_signature": "ee3d4643e8973a45ee8fc220e95643de2b9bebcb30c8979a15335ce5b6fb7253",
+        "elapsed_seconds": 1.2507456000021193,
+        "logical_work_bytes": 11022,
+        "accounting": {
+          "active_processes": 0,
+          "total_processes": 4,
+          "reported_peak_job_memory_bytes": 49528832,
+          "sampled_peak_private_bytes": 49528832,
+          "applied_memory_limit_bytes": 134217728,
+          "applied_limit_flags": 9784,
+          "applied_affinity_mask": 3,
+          "cpu_seconds": 0.28125,
+          "io_read_bytes": 4050870,
+          "io_write_bytes": 46
+        },
+        "completion": null,
+        "reboot_verified": false
+      },
+      "limits": {
+        "memory_bytes": 134217728,
+        "output_bytes": 2097152,
+        "wall_seconds": 1.2,
+        "process_limit": 4,
+        "cpu_count": 2,
+        "max_attempts": 3,
+        "poll_seconds": 0.05,
+        "min_free_bytes": 1048576,
+        "max_files": 4096
+      },
+      "stage_contract": {
+        "_meta": "Synthetic supervisor mechanics only",
+        "dependencies": {
+          "code": {
+            "runtime.python-exe": "08a64dc73ac3e3776b49f0097c6306bdb9c8f7990a037065213324d328467bf5",
+            "runtime.python313-dll": "c9f98606d0d06f4e8ae75ae385021e58b57c90d4fd325c0313c8c42abe1ebf63",
+            "source.0": "8d0d2a036b9fa465ca8d86127c058ff2a1c760fef5b1d505053263b6f9387b50",
+            "source.1": "9cd193baf69054313d17d27fbc060b694522e9e078eb8adde0fa04111735c4ac",
+            "source.10": "1bc74a0064446786831adb835abf8a895edbd176c568c823c31c8efbb029b89b",
+            "source.11": "19b5aedb48de736346dc4eeae97449fb7b439714dc082f6e2032b4a6c88258cf",
+            "source.12": "6f7a6040d69bde38b84da6306cd87ef567e4d3ac00619e95e7ed64c54339a693",
+            "source.13": "4dbb0218b69b1739f73b41c64b7ce3ee5dc126fdeb512b6701a425a8477749a5",
+            "source.14": "9c14128dbb92cc2cc2e96926289f025371e539df1dbe1f85bf7ca07f982eae3b",
+            "source.15": "935042bd43762e985d1d15d4fd4d0c94d32cfef105fe8acd01b3fb34171aa505",
+            "source.16": "84079dcf35267c8c3528f366016207c5e14532717889583a9ed99856545e6bd8",
+            "source.17": "2ed833eb2bcbe3d9fb2cfd783015024018502bbb576d2e3812e3c688bcdc71b8",
+            "source.18": "b8cb2ec3ab6026dfb9f8d7bcb4f0c532b45df99566c75c5ab7275cda8bd6de06",
+            "source.19": "0aafabe9c47a40d5ec84f8de28e7a9ae16ad182a4145fef0d648873c2861c9ab",
+            "source.2": "c66dfeeaf9401a55c59342896886232156b14266571a23f0f9ad917a7d0530a4",
+            "source.20": "1cfe1b4eedf6c2accfd9fc6f6bc1d971a6a2ad32bf460bbf1048678e0f8fc5ad",
+            "source.21": "e93b51dbc4d13f1b2a320e5b691b94f30961167e02248c146b5af11d307ab592",
+            "source.22": "0d58fd5bbc9bab96d1fbe0ba08e5ea66a32f69fad576fe36fba0a84ea90fbeed",
+            "source.23": "ad71ddb4cd08c469d52d7fad9f298ce1cb49d26facae0d8e01ae3bc6de6a67e0",
+            "source.24": "73c33c610221b1fec0341136e7f230f5fbf35d081ff544427660fe56deaffe48",
+            "source.25": "671e65e35d2085a2a238fb64ab5fb53fdd870a574f5305238e33bd91c06477a4",
+            "source.26": "844293e3d7fbf66eea0f62c145c16b6ee919d70804ad0819e0482b4d613cb496",
+            "source.27": "d948f30a257351a5a3b8e8655a134c7539a92f3b10464b43da5bd238bc380292",
+            "source.28": "8e088af9196601b50d3b84e123cd65d18a251c58347542e51c5a2c2db64979be",
+            "source.29": "ff8d7768ba257f73bf6b890c136c057d5b56ba9aea14c7f8d80cdbf23d5918f1",
+            "source.3": "cdf5832075499c963f58f4a073f179ddc2207a846757e1cbecb4a5e495f47e34",
+            "source.4": "dcc3c1ba1b421eee5a2b959a368b54d007032b40fd500632e9f9cb3ca6ce5fc5",
+            "source.5": "aede0cfba7df987b7be69b70f7a0f4b9162cfe539cc26cbb7abd7876baae785b",
+            "source.6": "29b46decb3b8da10acd65ea21cd31de152d79f2d6955fad20f17e1557e5bc39e",
+            "source.7": "ca5e792d925a7fed3739ea19190f8bb69acc66438ca35dff7ecccf180ae82af5",
+            "source.8": "f5a97aae1a54415c8528fa63ebe78018242458f62b46fc107d4d4bc770f153c2",
+            "source.9": "0241b855853ab3d3a4e2a010c281de6b4bb5673912519d5238f3859d5fca9928"
+          },
+          "configuration": {
+            "fixture.policy": "471e7df30df279afba2bbdb43ac8c17ce6e40c67ed403c940d06294bdfa725a8"
+          },
+          "controls": {
+            "fixture.controls": "c0c764745e01afc870d1025be68eca06c630ce8219f5ec34fa198f6bf49783fe"
+          },
+          "environment": {
+            "platform": "Windows-11-10.0.26200-SP0",
+            "python": "3.13.9 (tags/v3.13.9:8183fa5, Oct 14 2025, 14:09:13) [MSC v.1944 64 bit (AMD64)]"
+          },
+          "geometry": {
+            "fixture.geometry": "0126cd2463a4a0bca8ec4e330072f5b836113f112a71d4ec89769cb6d4e7d332"
+          },
+          "inputs": {
+            "fixture.input": "09b838d1627493e154520fcef274b5819bf0f3ba9b0ef8d2bfe7cc7a23772117"
+          },
+          "parameters": {
+            "chunks": 12
+          },
+          "seeds": {
+            "worker": 7
+          }
+        },
+        "expected_array_headers": {},
+        "expected_outputs": [
+          "result.json",
+          "qa.json"
+        ],
+        "generation_id": "fixture-v1",
+        "release_id": "fixture-release-v1",
+        "required_gates": [
+          "fixture_correct"
+        ],
+        "schema": "stage-contract-v1",
+        "stage_id": "chunked-worker",
+        "world_id": "supervisor-fixture"
+      },
+      "dependency_bindings": {
+        "inputs": {
+          "fixture.input": {
+            "root": "assets",
+            "path": "input.json"
+          }
+        },
+        "code": {
+          "source.0": {
+            "root": "code",
+            "path": "world_model/__init__.py"
+          },
+          "source.1": {
+            "root": "code",
+            "path": "world_model/__main__.py"
+          },
+          "source.2": {
+            "root": "code",
+            "path": "world_model/catalog.py"
+          },
+          "source.3": {
+            "root": "code",
+            "path": "world_model/cell_area.py"
+          },
+          "source.4": {
+            "root": "code",
+            "path": "world_model/checkpoint.py"
+          },
+          "source.5": {
+            "root": "code",
+            "path": "world_model/completion.py"
+          },
+          "source.6": {
+            "root": "code",
+            "path": "world_model/contracts.py"
+          },
+          "source.7": {
+            "root": "code",
+            "path": "world_model/discharge.py"
+          },
+          "source.8": {
+            "root": "code",
+            "path": "world_model/fields.py"
+          },
+          "source.9": {
+            "root": "code",
+            "path": "world_model/geometry.py"
+          },
+          "source.10": {
+            "root": "code",
+            "path": "world_model/lake_area.py"
+          },
+          "source.11": {
+            "root": "code",
+            "path": "world_model/lake_storage.py"
+          },
+          "source.12": {
+            "root": "code",
+            "path": "world_model/legacy_identity.py"
+          },
+          "source.13": {
+            "root": "code",
+            "path": "world_model/make_owned_process_v2.py"
+          },
+          "source.14": {
+            "root": "code",
+            "path": "world_model/make_owned_process_v3.py"
+          },
+          "source.15": {
+            "root": "code",
+            "path": "world_model/owned_process_v1.py"
+          },
+          "source.16": {
+            "root": "code",
+            "path": "world_model/owned_process_v2.py"
+          },
+          "source.17": {
+            "root": "code",
+            "path": "world_model/owned_process_v3.py"
+          },
+          "source.18": {
+            "root": "code",
+            "path": "world_model/payload.py"
+          },
+          "source.19": {
+            "root": "code",
+            "path": "world_model/provenance.py"
+          },
+          "source.20": {
+            "root": "code",
+            "path": "world_model/receiver_cycles.py"
+          },
+          "source.21": {
+            "root": "code",
+            "path": "world_model/registration.py"
+          },
+          "source.22": {
+            "root": "code",
+            "path": "world_model/routing_validation.py"
+          },
+          "source.23": {
+            "root": "code",
+            "path": "world_model/safe_io.py"
+          },
+          "source.24": {
+            "root": "code",
+            "path": "world_model/stream_payload.py"
+          },
+          "source.25": {
+            "root": "code",
+            "path": "world_model/supervisor.py"
+          },
+          "source.26": {
+            "root": "code",
+            "path": "world_model/water_budget.py"
+          },
+          "source.27": {
+            "root": "code",
+            "path": "world_model/windows_job.py"
+          },
+          "source.28": {
+            "root": "code",
+            "path": "world_model/tools/checkpoint_worker_v1.py"
+          },
+          "source.29": {
+            "root": "code",
+            "path": "world_model/tools/run_supervisor_fixture_v1.py"
+          },
+          "runtime.python-exe": {
+            "root": "runtime",
+            "path": "python.exe"
+          },
+          "runtime.python313-dll": {
+            "root": "runtime",
+            "path": "python313.dll"
+          }
+        },
+        "configuration": {
+          "fixture.policy": {
+            "root": "assets",
+            "path": "policy.json"
+          }
+        },
+        "geometry": {
+          "fixture.geometry": {
+            "root": "assets",
+            "path": "geometry.json"
+          }
+        },
+        "controls": {
+          "fixture.controls": {
+            "root": "assets",
+            "path": "controls.json"
+          }
+        }
+      },
+      "synthetic_inputs": {
+        "controls.json": {
+          "sha256": "c0c764745e01afc870d1025be68eca06c630ce8219f5ec34fa198f6bf49783fe",
+          "bytes": 61,
+          "content": "{\n  \"schema\": \"synthetic-fixture-v1\",\n  \"kind\": \"controls\"\n}\n"
+        },
+        "geometry.json": {
+          "sha256": "0126cd2463a4a0bca8ec4e330072f5b836113f112a71d4ec89769cb6d4e7d332",
+          "bytes": 61,
+          "content": "{\n  \"schema\": \"synthetic-fixture-v1\",\n  \"kind\": \"geometry\"\n}\n"
+        },
+        "input.json": {
+          "sha256": "09b838d1627493e154520fcef274b5819bf0f3ba9b0ef8d2bfe7cc7a23772117",
+          "bytes": 53,
+          "content": "{\n  \"chunks\": 12,\n  \"seed\": 7,\n  \"qa_passed\": true\n}\n"
+        },
+        "policy.json": {
+          "sha256": "471e7df30df279afba2bbdb43ac8c17ce6e40c67ed403c940d06294bdfa725a8",
+          "bytes": 59,
+          "content": "{\n  \"schema\": \"synthetic-fixture-v1\",\n  \"kind\": \"policy\"\n}\n"
+        }
+      }
+    },
+    {
+      "case": "world_model.tests.test_supervisor.SupervisorTests.test_disk_and_process_caps_stop_owned_workers",
+      "mode": "disk",
+      "fault": null,
+      "result": {
+        "schema": "stage-supervision-v1",
+        "_meta": "Windows pilot mechanics; no machine-reboot acceptance",
+        "attempt": 1,
+        "state": "DISK_LIMIT",
+        "reason": "Polling output/free-disk budget exceeded",
+        "pid": 13876,
+        "exit_code": 124,
+        "dependency_signature": "ee3d4643e8973a45ee8fc220e95643de2b9bebcb30c8979a15335ce5b6fb7253",
+        "elapsed_seconds": 0.267172700005176,
+        "logical_work_bytes": 404185,
+        "accounting": {
+          "active_processes": 0,
+          "total_processes": 2,
+          "reported_peak_job_memory_bytes": 24236032,
+          "sampled_peak_private_bytes": 24236032,
+          "applied_memory_limit_bytes": 134217728,
+          "applied_limit_flags": 9784,
+          "applied_affinity_mask": 3,
+          "cpu_seconds": 0.15625,
+          "io_read_bytes": 2287556,
+          "io_write_bytes": 262144
+        },
+        "completion": null,
+        "reboot_verified": false
+      },
+      "limits": {
+        "memory_bytes": 134217728,
+        "output_bytes": 65536,
+        "wall_seconds": 5,
+        "process_limit": 4,
+        "cpu_count": 2,
+        "max_attempts": 3,
+        "poll_seconds": 0.05,
+        "min_free_bytes": 1048576,
+        "max_files": 4096
+      },
+      "stage_contract": {
+        "_meta": "Synthetic supervisor mechanics only",
+        "dependencies": {
+          "code": {
+            "runtime.python-exe": "08a64dc73ac3e3776b49f0097c6306bdb9c8f7990a037065213324d328467bf5",
+            "runtime.python313-dll": "c9f98606d0d06f4e8ae75ae385021e58b57c90d4fd325c0313c8c42abe1ebf63",
+            "source.0": "8d0d2a036b9fa465ca8d86127c058ff2a1c760fef5b1d505053263b6f9387b50",
+            "source.1": "9cd193baf69054313d17d27fbc060b694522e9e078eb8adde0fa04111735c4ac",
+            "source.10": "1bc74a0064446786831adb835abf8a895edbd176c568c823c31c8efbb029b89b",
+            "source.11": "19b5aedb48de736346dc4eeae97449fb7b439714dc082f6e2032b4a6c88258cf",
+            "source.12": "6f7a6040d69bde38b84da6306cd87ef567e4d3ac00619e95e7ed64c54339a693",
+            "source.13": "4dbb0218b69b1739f73b41c64b7ce3ee5dc126fdeb512b6701a425a8477749a5",
+            "source.14": "9c14128dbb92cc2cc2e96926289f025371e539df1dbe1f85bf7ca07f982eae3b",
+            "source.15": "935042bd43762e985d1d15d4fd4d0c94d32cfef105fe8acd01b3fb34171aa505",
+            "source.16": "84079dcf35267c8c3528f366016207c5e14532717889583a9ed99856545e6bd8",
+            "source.17": "2ed833eb2bcbe3d9fb2cfd783015024018502bbb576d2e3812e3c688bcdc71b8",
+            "source.18": "b8cb2ec3ab6026dfb9f8d7bcb4f0c532b45df99566c75c5ab7275cda8bd6de06",
+            "source.19": "0aafabe9c47a40d5ec84f8de28e7a9ae16ad182a4145fef0d648873c2861c9ab",
+            "source.2": "c66dfeeaf9401a55c59342896886232156b14266571a23f0f9ad917a7d0530a4",
+            "source.20": "1cfe1b4eedf6c2accfd9fc6f6bc1d971a6a2ad32bf460bbf1048678e0f8fc5ad",
+            "source.21": "e93b51dbc4d13f1b2a320e5b691b94f30961167e02248c146b5af11d307ab592",
+            "source.22": "0d58fd5bbc9bab96d1fbe0ba08e5ea66a32f69fad576fe36fba0a84ea90fbeed",
+            "source.23": "ad71ddb4cd08c469d52d7fad9f298ce1cb49d26facae0d8e01ae3bc6de6a67e0",
+            "source.24": "73c33c610221b1fec0341136e7f230f5fbf35d081ff544427660fe56deaffe48",
+            "source.25": "671e65e35d2085a2a238fb64ab5fb53fdd870a574f5305238e33bd91c06477a4",
+            "source.26": "844293e3d7fbf66eea0f62c145c16b6ee919d70804ad0819e0482b4d613cb496",
+            "source.27": "d948f30a257351a5a3b8e8655a134c7539a92f3b10464b43da5bd238bc380292",
+            "source.28": "8e088af9196601b50d3b84e123cd65d18a251c58347542e51c5a2c2db64979be",
+            "source.29": "ff8d7768ba257f73bf6b890c136c057d5b56ba9aea14c7f8d80cdbf23d5918f1",
+            "source.3": "cdf5832075499c963f58f4a073f179ddc2207a846757e1cbecb4a5e495f47e34",
+            "source.4": "dcc3c1ba1b421eee5a2b959a368b54d007032b40fd500632e9f9cb3ca6ce5fc5",
+            "source.5": "aede0cfba7df987b7be69b70f7a0f4b9162cfe539cc26cbb7abd7876baae785b",
+            "source.6": "29b46decb3b8da10acd65ea21cd31de152d79f2d6955fad20f17e1557e5bc39e",
+            "source.7": "ca5e792d925a7fed3739ea19190f8bb69acc66438ca35dff7ecccf180ae82af5",
+            "source.8": "f5a97aae1a54415c8528fa63ebe78018242458f62b46fc107d4d4bc770f153c2",
+            "source.9": "0241b855853ab3d3a4e2a010c281de6b4bb5673912519d5238f3859d5fca9928"
+          },
+          "configuration": {
+            "fixture.policy": "471e7df30df279afba2bbdb43ac8c17ce6e40c67ed403c940d06294bdfa725a8"
+          },
+          "controls": {
+            "fixture.controls": "c0c764745e01afc870d1025be68eca06c630ce8219f5ec34fa198f6bf49783fe"
+          },
+          "environment": {
+            "platform": "Windows-11-10.0.26200-SP0",
+            "python": "3.13.9 (tags/v3.13.9:8183fa5, Oct 14 2025, 14:09:13) [MSC v.1944 64 bit (AMD64)]"
+          },
+          "geometry": {
+            "fixture.geometry": "0126cd2463a4a0bca8ec4e330072f5b836113f112a71d4ec89769cb6d4e7d332"
+          },
+          "inputs": {
+            "fixture.input": "09b838d1627493e154520fcef274b5819bf0f3ba9b0ef8d2bfe7cc7a23772117"
+          },
+          "parameters": {
+            "chunks": 12
+          },
+          "seeds": {
+            "worker": 7
+          }
+        },
+        "expected_array_headers": {},
+        "expected_outputs": [
+          "result.json",
+          "qa.json"
+        ],
+        "generation_id": "fixture-v1",
+        "release_id": "fixture-release-v1",
+        "required_gates": [
+          "fixture_correct"
+        ],
+        "schema": "stage-contract-v1",
+        "stage_id": "chunked-worker",
+        "world_id": "supervisor-fixture"
+      },
+      "dependency_bindings": {
+        "inputs": {
+          "fixture.input": {
+            "root": "assets",
+            "path": "input.json"
+          }
+        },
+        "code": {
+          "source.0": {
+            "root": "code",
+            "path": "world_model/__init__.py"
+          },
+          "source.1": {
+            "root": "code",
+            "path": "world_model/__main__.py"
+          },
+          "source.2": {
+            "root": "code",
+            "path": "world_model/catalog.py"
+          },
+          "source.3": {
+            "root": "code",
+            "path": "world_model/cell_area.py"
+          },
+          "source.4": {
+            "root": "code",
+            "path": "world_model/checkpoint.py"
+          },
+          "source.5": {
+            "root": "code",
+            "path": "world_model/completion.py"
+          },
+          "source.6": {
+            "root": "code",
+            "path": "world_model/contracts.py"
+          },
+          "source.7": {
+            "root": "code",
+            "path": "world_model/discharge.py"
+          },
+          "source.8": {
+            "root": "code",
+            "path": "world_model/fields.py"
+          },
+          "source.9": {
+            "root": "code",
+            "path": "world_model/geometry.py"
+          },
+          "source.10": {
+            "root": "code",
+            "path": "world_model/lake_area.py"
+          },
+          "source.11": {
+            "root": "code",
+            "path": "world_model/lake_storage.py"
+          },
+          "source.12": {
+            "root": "code",
+            "path": "world_model/legacy_identity.py"
+          },
+          "source.13": {
+            "root": "code",
+            "path": "world_model/make_owned_process_v2.py"
+          },
+          "source.14": {
+            "root": "code",
+            "path": "world_model/make_owned_process_v3.py"
+          },
+          "source.15": {
+            "root": "code",
+            "path": "world_model/owned_process_v1.py"
+          },
+          "source.16": {
+            "root": "code",
+            "path": "world_model/owned_process_v2.py"
+          },
+          "source.17": {
+            "root": "code",
+            "path": "world_model/owned_process_v3.py"
+          },
+          "source.18": {
+            "root": "code",
+            "path": "world_model/payload.py"
+          },
+          "source.19": {
+            "root": "code",
+            "path": "world_model/provenance.py"
+          },
+          "source.20": {
+            "root": "code",
+            "path": "world_model/receiver_cycles.py"
+          },
+          "source.21": {
+            "root": "code",
+            "path": "world_model/registration.py"
+          },
+          "source.22": {
+            "root": "code",
+            "path": "world_model/routing_validation.py"
+          },
+          "source.23": {
+            "root": "code",
+            "path": "world_model/safe_io.py"
+          },
+          "source.24": {
+            "root": "code",
+            "path": "world_model/stream_payload.py"
+          },
+          "source.25": {
+            "root": "code",
+            "path": "world_model/supervisor.py"
+          },
+          "source.26": {
+            "root": "code",
+            "path": "world_model/water_budget.py"
+          },
+          "source.27": {
+            "root": "code",
+            "path": "world_model/windows_job.py"
+          },
+          "source.28": {
+            "root": "code",
+            "path": "world_model/tools/checkpoint_worker_v1.py"
+          },
+          "source.29": {
+            "root": "code",
+            "path": "world_model/tools/run_supervisor_fixture_v1.py"
+          },
+          "runtime.python-exe": {
+            "root": "runtime",
+            "path": "python.exe"
+          },
+          "runtime.python313-dll": {
+            "root": "runtime",
+            "path": "python313.dll"
+          }
+        },
+        "configuration": {
+          "fixture.policy": {
+            "root": "assets",
+            "path": "policy.json"
+          }
+        },
+        "geometry": {
+          "fixture.geometry": {
+            "root": "assets",
+            "path": "geometry.json"
+          }
+        },
+        "controls": {
+          "fixture.controls": {
+            "root": "assets",
+            "path": "controls.json"
+          }
+        }
+      },
+      "synthetic_inputs": {
+        "controls.json": {
+          "sha256": "c0c764745e01afc870d1025be68eca06c630ce8219f5ec34fa198f6bf49783fe",
+          "bytes": 61,
+          "content": "{\n  \"schema\": \"synthetic-fixture-v1\",\n  \"kind\": \"controls\"\n}\n"
+        },
+        "geometry.json": {
+          "sha256": "0126cd2463a4a0bca8ec4e330072f5b836113f112a71d4ec89769cb6d4e7d332",
+          "bytes": 61,
+          "content": "{\n  \"schema\": \"synthetic-fixture-v1\",\n  \"kind\": \"geometry\"\n}\n"
+        },
+        "input.json": {
+          "sha256": "09b838d1627493e154520fcef274b5819bf0f3ba9b0ef8d2bfe7cc7a23772117",
+          "bytes": 53,
+          "content": "{\n  \"chunks\": 12,\n  \"seed\": 7,\n  \"qa_passed\": true\n}\n"
+        },
+        "policy.json": {
+          "sha256": "471e7df30df279afba2bbdb43ac8c17ce6e40c67ed403c940d06294bdfa725a8",
+          "bytes": 59,
+          "content": "{\n  \"schema\": \"synthetic-fixture-v1\",\n  \"kind\": \"policy\"\n}\n"
+        }
+      }
+    },
+    {
+      "case": "world_model.tests.test_supervisor.SupervisorTests.test_disk_and_process_caps_stop_owned_workers",
+      "mode": "tree",
+      "fault": null,
+      "result": {
+        "schema": "stage-supervision-v1",
+        "_meta": "Windows pilot mechanics; no machine-reboot acceptance",
+        "attempt": 1,
+        "state": "WORKER_FAILURE",
+        "reason": "Owned worker exit code 65",
+        "pid": 65028,
+        "exit_code": 65,
+        "dependency_signature": "ee3d4643e8973a45ee8fc220e95643de2b9bebcb30c8979a15335ce5b6fb7253",
+        "elapsed_seconds": 0.2600575000033132,
+        "logical_work_bytes": 12672,
+        "accounting": {
+          "active_processes": 0,
+          "total_processes": 2,
+          "reported_peak_job_memory_bytes": 24502272,
+          "sampled_peak_private_bytes": 24502272,
+          "applied_memory_limit_bytes": 134217728,
+          "applied_limit_flags": 9784,
+          "applied_affinity_mask": 3,
+          "cpu_seconds": 0.15625,
+          "io_read_bytes": 2124454,
+          "io_write_bytes": 1694
+        },
+        "completion": null,
+        "reboot_verified": false
+      },
+      "limits": {
+        "memory_bytes": 134217728,
+        "output_bytes": 2097152,
+        "wall_seconds": 5,
+        "process_limit": 1,
+        "cpu_count": 2,
+        "max_attempts": 3,
+        "poll_seconds": 0.05,
+        "min_free_bytes": 1048576,
+        "max_files": 4096
+      },
+      "stage_contract": {
+        "_meta": "Synthetic supervisor mechanics only",
+        "dependencies": {
+          "code": {
+            "runtime.python-exe": "08a64dc73ac3e3776b49f0097c6306bdb9c8f7990a037065213324d328467bf5",
+            "runtime.python313-dll": "c9f98606d0d06f4e8ae75ae385021e58b57c90d4fd325c0313c8c42abe1ebf63",
+            "source.0": "8d0d2a036b9fa465ca8d86127c058ff2a1c760fef5b1d505053263b6f9387b50",
+            "source.1": "9cd193baf69054313d17d27fbc060b694522e9e078eb8adde0fa04111735c4ac",
+            "source.10": "1bc74a0064446786831adb835abf8a895edbd176c568c823c31c8efbb029b89b",
+            "source.11": "19b5aedb48de736346dc4eeae97449fb7b439714dc082f6e2032b4a6c88258cf",
+            "source.12": "6f7a6040d69bde38b84da6306cd87ef567e4d3ac00619e95e7ed64c54339a693",
+            "source.13": "4dbb0218b69b1739f73b41c64b7ce3ee5dc126fdeb512b6701a425a8477749a5",
+            "source.14": "9c14128dbb92cc2cc2e96926289f025371e539df1dbe1f85bf7ca07f982eae3b",
+            "source.15": "935042bd43762e985d1d15d4fd4d0c94d32cfef105fe8acd01b3fb34171aa505",
+            "source.16": "84079dcf35267c8c3528f366016207c5e14532717889583a9ed99856545e6bd8",
+            "source.17": "2ed833eb2bcbe3d9fb2cfd783015024018502bbb576d2e3812e3c688bcdc71b8",
+            "source.18": "b8cb2ec3ab6026dfb9f8d7bcb4f0c532b45df99566c75c5ab7275cda8bd6de06",
+            "source.19": "0aafabe9c47a40d5ec84f8de28e7a9ae16ad182a4145fef0d648873c2861c9ab",
+            "source.2": "c66dfeeaf9401a55c59342896886232156b14266571a23f0f9ad917a7d0530a4",
+            "source.20": "1cfe1b4eedf6c2accfd9fc6f6bc1d971a6a2ad32bf460bbf1048678e0f8fc5ad",
+            "source.21": "e93b51dbc4d13f1b2a320e5b691b94f30961167e02248c146b5af11d307ab592",
+            "source.22": "0d58fd5bbc9bab96d1fbe0ba08e5ea66a32f69fad576fe36fba0a84ea90fbeed",
+            "source.23": "ad71ddb4cd08c469d52d7fad9f298ce1cb49d26facae0d8e01ae3bc6de6a67e0",
+            "source.24": "73c33c610221b1fec0341136e7f230f5fbf35d081ff544427660fe56deaffe48",
+            "source.25": "671e65e35d2085a2a238fb64ab5fb53fdd870a574f5305238e33bd91c06477a4",
+            "source.26": "844293e3d7fbf66eea0f62c145c16b6ee919d70804ad0819e0482b4d613cb496",
+            "source.27": "d948f30a257351a5a3b8e8655a134c7539a92f3b10464b43da5bd238bc380292",
+            "source.28": "8e088af9196601b50d3b84e123cd65d18a251c58347542e51c5a2c2db64979be",
+            "source.29": "ff8d7768ba257f73bf6b890c136c057d5b56ba9aea14c7f8d80cdbf23d5918f1",
+            "source.3": "cdf5832075499c963f58f4a073f179ddc2207a846757e1cbecb4a5e495f47e34",
+            "source.4": "dcc3c1ba1b421eee5a2b959a368b54d007032b40fd500632e9f9cb3ca6ce5fc5",
+            "source.5": "aede0cfba7df987b7be69b70f7a0f4b9162cfe539cc26cbb7abd7876baae785b",
+            "source.6": "29b46decb3b8da10acd65ea21cd31de152d79f2d6955fad20f17e1557e5bc39e",
+            "source.7": "ca5e792d925a7fed3739ea19190f8bb69acc66438ca35dff7ecccf180ae82af5",
+            "source.8": "f5a97aae1a54415c8528fa63ebe78018242458f62b46fc107d4d4bc770f153c2",
+            "source.9": "0241b855853ab3d3a4e2a010c281de6b4bb5673912519d5238f3859d5fca9928"
+          },
+          "configuration": {
+            "fixture.policy": "471e7df30df279afba2bbdb43ac8c17ce6e40c67ed403c940d06294bdfa725a8"
+          },
+          "controls": {
+            "fixture.controls": "c0c764745e01afc870d1025be68eca06c630ce8219f5ec34fa198f6bf49783fe"
+          },
+          "environment": {
+            "platform": "Windows-11-10.0.26200-SP0",
+            "python": "3.13.9 (tags/v3.13.9:8183fa5, Oct 14 2025, 14:09:13) [MSC v.1944 64 bit (AMD64)]"
+          },
+          "geometry": {
+            "fixture.geometry": "0126cd2463a4a0bca8ec4e330072f5b836113f112a71d4ec89769cb6d4e7d332"
+          },
+          "inputs": {
+            "fixture.input": "09b838d1627493e154520fcef274b5819bf0f3ba9b0ef8d2bfe7cc7a23772117"
+          },
+          "parameters": {
+            "chunks": 12
+          },
+          "seeds": {
+            "worker": 7
+          }
+        },
+        "expected_array_headers": {},
+        "expected_outputs": [
+          "result.json",
+          "qa.json"
+        ],
+        "generation_id": "fixture-v1",
+        "release_id": "fixture-release-v1",
+        "required_gates": [
+          "fixture_correct"
+        ],
+        "schema": "stage-contract-v1",
+        "stage_id": "chunked-worker",
+        "world_id": "supervisor-fixture"
+      },
+      "dependency_bindings": {
+        "inputs": {
+          "fixture.input": {
+            "root": "assets",
+            "path": "input.json"
+          }
+        },
+        "code": {
+          "source.0": {
+            "root": "code",
+            "path": "world_model/__init__.py"
+          },
+          "source.1": {
+            "root": "code",
+            "path": "world_model/__main__.py"
+          },
+          "source.2": {
+            "root": "code",
+            "path": "world_model/catalog.py"
+          },
+          "source.3": {
+            "root": "code",
+            "path": "world_model/cell_area.py"
+          },
+          "source.4": {
+            "root": "code",
+            "path": "world_model/checkpoint.py"
+          },
+          "source.5": {
+            "root": "code",
+            "path": "world_model/completion.py"
+          },
+          "source.6": {
+            "root": "code",
+            "path": "world_model/contracts.py"
+          },
+          "source.7": {
+            "root": "code",
+            "path": "world_model/discharge.py"
+          },
+          "source.8": {
+            "root": "code",
+            "path": "world_model/fields.py"
+          },
+          "source.9": {
+            "root": "code",
+            "path": "world_model/geometry.py"
+          },
+          "source.10": {
+            "root": "code",
+            "path": "world_model/lake_area.py"
+          },
+          "source.11": {
+            "root": "code",
+            "path": "world_model/lake_storage.py"
+          },
+          "source.12": {
+            "root": "code",
+            "path": "world_model/legacy_identity.py"
+          },
+          "source.13": {
+            "root": "code",
+            "path": "world_model/make_owned_process_v2.py"
+          },
+          "source.14": {
+            "root": "code",
+            "path": "world_model/make_owned_process_v3.py"
+          },
+          "source.15": {
+            "root": "code",
+            "path": "world_model/owned_process_v1.py"
+          },
+          "source.16": {
+            "root": "code",
+            "path": "world_model/owned_process_v2.py"
+          },
+          "source.17": {
+            "root": "code",
+            "path": "world_model/owned_process_v3.py"
+          },
+          "source.18": {
+            "root": "code",
+            "path": "world_model/payload.py"
+          },
+          "source.19": {
+            "root": "code",
+            "path": "world_model/provenance.py"
+          },
+          "source.20": {
+            "root": "code",
+            "path": "world_model/receiver_cycles.py"
+          },
+          "source.21": {
+            "root": "code",
+            "path": "world_model/registration.py"
+          },
+          "source.22": {
+            "root": "code",
+            "path": "world_model/routing_validation.py"
+          },
+          "source.23": {
+            "root": "code",
+            "path": "world_model/safe_io.py"
+          },
+          "source.24": {
+            "root": "code",
+            "path": "world_model/stream_payload.py"
+          },
+          "source.25": {
+            "root": "code",
+            "path": "world_model/supervisor.py"
+          },
+          "source.26": {
+            "root": "code",
+            "path": "world_model/water_budget.py"
+          },
+          "source.27": {
+            "root": "code",
+            "path": "world_model/windows_job.py"
+          },
+          "source.28": {
+            "root": "code",
+            "path": "world_model/tools/checkpoint_worker_v1.py"
+          },
+          "source.29": {
+            "root": "code",
+            "path": "world_model/tools/run_supervisor_fixture_v1.py"
+          },
+          "runtime.python-exe": {
+            "root": "runtime",
+            "path": "python.exe"
+          },
+          "runtime.python313-dll": {
+            "root": "runtime",
+            "path": "python313.dll"
+          }
+        },
+        "configuration": {
+          "fixture.policy": {
+            "root": "assets",
+            "path": "policy.json"
+          }
+        },
+        "geometry": {
+          "fixture.geometry": {
+            "root": "assets",
+            "path": "geometry.json"
+          }
+        },
+        "controls": {
+          "fixture.controls": {
+            "root": "assets",
+            "path": "controls.json"
+          }
+        }
+      },
+      "synthetic_inputs": {
+        "controls.json": {
+          "sha256": "c0c764745e01afc870d1025be68eca06c630ce8219f5ec34fa198f6bf49783fe",
+          "bytes": 61,
+          "content": "{\n  \"schema\": \"synthetic-fixture-v1\",\n  \"kind\": \"controls\"\n}\n"
+        },
+        "geometry.json": {
+          "sha256": "0126cd2463a4a0bca8ec4e330072f5b836113f112a71d4ec89769cb6d4e7d332",
+          "bytes": 61,
+          "content": "{\n  \"schema\": \"synthetic-fixture-v1\",\n  \"kind\": \"geometry\"\n}\n"
+        },
+        "input.json": {
+          "sha256": "09b838d1627493e154520fcef274b5819bf0f3ba9b0ef8d2bfe7cc7a23772117",
+          "bytes": 53,
+          "content": "{\n  \"chunks\": 12,\n  \"seed\": 7,\n  \"qa_passed\": true\n}\n"
+        },
+        "policy.json": {
+          "sha256": "471e7df30df279afba2bbdb43ac8c17ce6e40c67ed403c940d06294bdfa725a8",
+          "bytes": 59,
+          "content": "{\n  \"schema\": \"synthetic-fixture-v1\",\n  \"kind\": \"policy\"\n}\n"
+        }
+      },
+      "worker_error.txt": "Traceback (most recent call last):\n  File \"C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\tools\\checkpoint_worker_v1.py\", line 105, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\tools\\checkpoint_worker_v1.py\", line 45, in main\n    child = subprocess.Popen(command, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,\n                             creationflags=subprocess.CREATE_NO_WINDOW)\n  File \"C:\\Users\\Zakalwe\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\subprocess.py\", line 1039, in __init__\n    self._execute_child(args, executable, preexec_fn, close_fds,\n    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                        pass_fds, cwd, env,\n                        ^^^^^^^^^^^^^^^^^^^\n    ...<5 lines>...\n                        gid, gids, uid, umask,\n                        ^^^^^^^^^^^^^^^^^^^^^^\n                        start_new_session, process_group)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\Zakalwe\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\subprocess.py\", line 1554, in _execute_child\n    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,\n                       ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^\n                             # no special security\n                             ^^^^^^^^^^^^^^^^^^^^^\n    ...<4 lines>...\n                             cwd,\n                             ^^^^\n                             startupinfo)\n                             ^^^^^^^^^^^^\nOSError: [WinError 1816] Not enough quota is available to process this command\n"
+    },
+    {
+      "case": "world_model.tests.test_supervisor.SupervisorTests.test_persistent_attempt_cap_and_exclusive_launch_lock",
+      "mode": "tree",
+      "fault": null,
+      "result": {
+        "schema": "stage-supervision-v1",
+        "_meta": "Windows pilot mechanics; no machine-reboot acceptance",
+        "attempt": 1,
+        "state": "CANCELLED",
+        "reason": "Explicit caller cancellation",
+        "pid": 71912,
+        "exit_code": 124,
+        "dependency_signature": "ee3d4643e8973a45ee8fc220e95643de2b9bebcb30c8979a15335ce5b6fb7253",
+        "elapsed_seconds": 0.006606599999940954,
+        "logical_work_bytes": 10978,
+        "accounting": {
+          "active_processes": 0,
+          "total_processes": 1,
+          "reported_peak_job_memory_bytes": 393216,
+          "sampled_peak_private_bytes": 385024,
+          "applied_memory_limit_bytes": 134217728,
+          "applied_limit_flags": 9784,
+          "applied_affinity_mask": 3,
+          "cpu_seconds": 0.0,
+          "io_read_bytes": 0,
+          "io_write_bytes": 0
+        },
+        "completion": null,
+        "reboot_verified": false
+      },
+      "limits": {
+        "memory_bytes": 134217728,
+        "output_bytes": 2097152,
+        "wall_seconds": 5,
+        "process_limit": 4,
+        "cpu_count": 2,
+        "max_attempts": 2,
+        "poll_seconds": 0.05,
+        "min_free_bytes": 1048576,
+        "max_files": 4096
+      },
+      "stage_contract": {
+        "_meta": "Synthetic supervisor mechanics only",
+        "dependencies": {
+          "code": {
+            "runtime.python-exe": "08a64dc73ac3e3776b49f0097c6306bdb9c8f7990a037065213324d328467bf5",
+            "runtime.python313-dll": "c9f98606d0d06f4e8ae75ae385021e58b57c90d4fd325c0313c8c42abe1ebf63",
+            "source.0": "8d0d2a036b9fa465ca8d86127c058ff2a1c760fef5b1d505053263b6f9387b50",
+            "source.1": "9cd193baf69054313d17d27fbc060b694522e9e078eb8adde0fa04111735c4ac",
+            "source.10": "1bc74a0064446786831adb835abf8a895edbd176c568c823c31c8efbb029b89b",
+            "source.11": "19b5aedb48de736346dc4eeae97449fb7b439714dc082f6e2032b4a6c88258cf",
+            "source.12": "6f7a6040d69bde38b84da6306cd87ef567e4d3ac00619e95e7ed64c54339a693",
+            "source.13": "4dbb0218b69b1739f73b41c64b7ce3ee5dc126fdeb512b6701a425a8477749a5",
+            "source.14": "9c14128dbb92cc2cc2e96926289f025371e539df1dbe1f85bf7ca07f982eae3b",
+            "source.15": "935042bd43762e985d1d15d4fd4d0c94d32cfef105fe8acd01b3fb34171aa505",
+            "source.16": "84079dcf35267c8c3528f366016207c5e14532717889583a9ed99856545e6bd8",
+            "source.17": "2ed833eb2bcbe3d9fb2cfd783015024018502bbb576d2e3812e3c688bcdc71b8",
+            "source.18": "b8cb2ec3ab6026dfb9f8d7bcb4f0c532b45df99566c75c5ab7275cda8bd6de06",
+            "source.19": "0aafabe9c47a40d5ec84f8de28e7a9ae16ad182a4145fef0d648873c2861c9ab",
+            "source.2": "c66dfeeaf9401a55c59342896886232156b14266571a23f0f9ad917a7d0530a4",
+            "source.20": "1cfe1b4eedf6c2accfd9fc6f6bc1d971a6a2ad32bf460bbf1048678e0f8fc5ad",
+            "source.21": "e93b51dbc4d13f1b2a320e5b691b94f30961167e02248c146b5af11d307ab592",
+            "source.22": "0d58fd5bbc9bab96d1fbe0ba08e5ea66a32f69fad576fe36fba0a84ea90fbeed",
+            "source.23": "ad71ddb4cd08c469d52d7fad9f298ce1cb49d26facae0d8e01ae3bc6de6a67e0",
+            "source.24": "73c33c610221b1fec0341136e7f230f5fbf35d081ff544427660fe56deaffe48",
+            "source.25": "671e65e35d2085a2a238fb64ab5fb53fdd870a574f5305238e33bd91c06477a4",
+            "source.26": "844293e3d7fbf66eea0f62c145c16b6ee919d70804ad0819e0482b4d613cb496",
+            "source.27": "d948f30a257351a5a3b8e8655a134c7539a92f3b10464b43da5bd238bc380292",
+            "source.28": "8e088af9196601b50d3b84e123cd65d18a251c58347542e51c5a2c2db64979be",
+            "source.29": "ff8d7768ba257f73bf6b890c136c057d5b56ba9aea14c7f8d80cdbf23d5918f1",
+            "source.3": "cdf5832075499c963f58f4a073f179ddc2207a846757e1cbecb4a5e495f47e34",
+            "source.4": "dcc3c1ba1b421eee5a2b959a368b54d007032b40fd500632e9f9cb3ca6ce5fc5",
+            "source.5": "aede0cfba7df987b7be69b70f7a0f4b9162cfe539cc26cbb7abd7876baae785b",
+            "source.6": "29b46decb3b8da10acd65ea21cd31de152d79f2d6955fad20f17e1557e5bc39e",
+            "source.7": "ca5e792d925a7fed3739ea19190f8bb69acc66438ca35dff7ecccf180ae82af5",
+            "source.8": "f5a97aae1a54415c8528fa63ebe78018242458f62b46fc107d4d4bc770f153c2",
+            "source.9": "0241b855853ab3d3a4e2a010c281de6b4bb5673912519d5238f3859d5fca9928"
+          },
+          "configuration": {
+            "fixture.policy": "471e7df30df279afba2bbdb43ac8c17ce6e40c67ed403c940d06294bdfa725a8"
+          },
+          "controls": {
+            "fixture.controls": "c0c764745e01afc870d1025be68eca06c630ce8219f5ec34fa198f6bf49783fe"
+          },
+          "environment": {
+            "platform": "Windows-11-10.0.26200-SP0",
+            "python": "3.13.9 (tags/v3.13.9:8183fa5, Oct 14 2025, 14:09:13) [MSC v.1944 64 bit (AMD64)]"
+          },
+          "geometry": {
+            "fixture.geometry": "0126cd2463a4a0bca8ec4e330072f5b836113f112a71d4ec89769cb6d4e7d332"
+          },
+          "inputs": {
+            "fixture.input": "09b838d1627493e154520fcef274b5819bf0f3ba9b0ef8d2bfe7cc7a23772117"
+          },
+          "parameters": {
+            "chunks": 12
+          },
+          "seeds": {
+            "worker": 7
+          }
+        },
+        "expected_array_headers": {},
+        "expected_outputs": [
+          "result.json",
+          "qa.json"
+        ],
+        "generation_id": "fixture-v1",
+        "release_id": "fixture-release-v1",
+        "required_gates": [
+          "fixture_correct"
+        ],
+        "schema": "stage-contract-v1",
+        "stage_id": "chunked-worker",
+        "world_id": "supervisor-fixture"
+      },
+      "dependency_bindings": {
+        "inputs": {
+          "fixture.input": {
+            "root": "assets",
+            "path": "input.json"
+          }
+        },
+        "code": {
+          "source.0": {
+            "root": "code",
+            "path": "world_model/__init__.py"
+          },
+          "source.1": {
+            "root": "code",
+            "path": "world_model/__main__.py"
+          },
+          "source.2": {
+            "root": "code",
+            "path": "world_model/catalog.py"
+          },
+          "source.3": {
+            "root": "code",
+            "path": "world_model/cell_area.py"
+          },
+          "source.4": {
+            "root": "code",
+            "path": "world_model/checkpoint.py"
+          },
+          "source.5": {
+            "root": "code",
+            "path": "world_model/completion.py"
+          },
+          "source.6": {
+            "root": "code",
+            "path": "world_model/contracts.py"
+          },
+          "source.7": {
+            "root": "code",
+            "path": "world_model/discharge.py"
+          },
+          "source.8": {
+            "root": "code",
+            "path": "world_model/fields.py"
+          },
+          "source.9": {
+            "root": "code",
+            "path": "world_model/geometry.py"
+          },
+          "source.10": {
+            "root": "code",
+            "path": "world_model/lake_area.py"
+          },
+          "source.11": {
+            "root": "code",
+            "path": "world_model/lake_storage.py"
+          },
+          "source.12": {
+            "root": "code",
+            "path": "world_model/legacy_identity.py"
+          },
+          "source.13": {
+            "root": "code",
+            "path": "world_model/make_owned_process_v2.py"
+          },
+          "source.14": {
+            "root": "code",
+            "path": "world_model/make_owned_process_v3.py"
+          },
+          "source.15": {
+            "root": "code",
+            "path": "world_model/owned_process_v1.py"
+          },
+          "source.16": {
+            "root": "code",
+            "path": "world_model/owned_process_v2.py"
+          },
+          "source.17": {
+            "root": "code",
+            "path": "world_model/owned_process_v3.py"
+          },
+          "source.18": {
+            "root": "code",
+            "path": "world_model/payload.py"
+          },
+          "source.19": {
+            "root": "code",
+            "path": "world_model/provenance.py"
+          },
+          "source.20": {
+            "root": "code",
+            "path": "world_model/receiver_cycles.py"
+          },
+          "source.21": {
+            "root": "code",
+            "path": "world_model/registration.py"
+          },
+          "source.22": {
+            "root": "code",
+            "path": "world_model/routing_validation.py"
+          },
+          "source.23": {
+            "root": "code",
+            "path": "world_model/safe_io.py"
+          },
+          "source.24": {
+            "root": "code",
+            "path": "world_model/stream_payload.py"
+          },
+          "source.25": {
+            "root": "code",
+            "path": "world_model/supervisor.py"
+          },
+          "source.26": {
+            "root": "code",
+            "path": "world_model/water_budget.py"
+          },
+          "source.27": {
+            "root": "code",
+            "path": "world_model/windows_job.py"
+          },
+          "source.28": {
+            "root": "code",
+            "path": "world_model/tools/checkpoint_worker_v1.py"
+          },
+          "source.29": {
+            "root": "code",
+            "path": "world_model/tools/run_supervisor_fixture_v1.py"
+          },
+          "runtime.python-exe": {
+            "root": "runtime",
+            "path": "python.exe"
+          },
+          "runtime.python313-dll": {
+            "root": "runtime",
+            "path": "python313.dll"
+          }
+        },
+        "configuration": {
+          "fixture.policy": {
+            "root": "assets",
+            "path": "policy.json"
+          }
+        },
+        "geometry": {
+          "fixture.geometry": {
+            "root": "assets",
+            "path": "geometry.json"
+          }
+        },
+        "controls": {
+          "fixture.controls": {
+            "root": "assets",
+            "path": "controls.json"
+          }
+        }
+      },
+      "synthetic_inputs": {
+        "controls.json": {
+          "sha256": "c0c764745e01afc870d1025be68eca06c630ce8219f5ec34fa198f6bf49783fe",
+          "bytes": 61,
+          "content": "{\n  \"schema\": \"synthetic-fixture-v1\",\n  \"kind\": \"controls\"\n}\n"
+        },
+        "geometry.json": {
+          "sha256": "0126cd2463a4a0bca8ec4e330072f5b836113f112a71d4ec89769cb6d4e7d332",
+          "bytes": 61,
+          "content": "{\n  \"schema\": \"synthetic-fixture-v1\",\n  \"kind\": \"geometry\"\n}\n"
+        },
+        "input.json": {
+          "sha256": "09b838d1627493e154520fcef274b5819bf0f3ba9b0ef8d2bfe7cc7a23772117",
+          "bytes": 53,
+          "content": "{\n  \"chunks\": 12,\n  \"seed\": 7,\n  \"qa_passed\": true\n}\n"
+        },
+        "policy.json": {
+          "sha256": "471e7df30df279afba2bbdb43ac8c17ce6e40c67ed403c940d06294bdfa725a8",
+          "bytes": 59,
+          "content": "{\n  \"schema\": \"synthetic-fixture-v1\",\n  \"kind\": \"policy\"\n}\n"
+        }
+      }
+    },
+    {
+      "case": "world_model.tests.test_supervisor.SupervisorTests.test_persistent_attempt_cap_and_exclusive_launch_lock",
+      "mode": "tree",
+      "fault": null,
+      "result": {
+        "schema": "stage-supervision-v1",
+        "_meta": "Windows pilot mechanics; no machine-reboot acceptance",
+        "attempt": 2,
+        "state": "CANCELLED",
+        "reason": "Explicit caller cancellation",
+        "pid": 5612,
+        "exit_code": 124,
+        "dependency_signature": "ee3d4643e8973a45ee8fc220e95643de2b9bebcb30c8979a15335ce5b6fb7253",
+        "elapsed_seconds": 0.008089199996902607,
+        "logical_work_bytes": 12777,
+        "accounting": {
+          "active_processes": 0,
+          "total_processes": 1,
+          "reported_peak_job_memory_bytes": 454656,
+          "sampled_peak_private_bytes": 380928,
+          "applied_memory_limit_bytes": 134217728,
+          "applied_limit_flags": 9784,
+          "applied_affinity_mask": 3,
+          "cpu_seconds": 0.0,
+          "io_read_bytes": 0,
+          "io_write_bytes": 0
+        },
+        "completion": null,
+        "reboot_verified": false
+      },
+      "limits": {
+        "memory_bytes": 134217728,
+        "output_bytes": 2097152,
+        "wall_seconds": 5,
+        "process_limit": 4,
+        "cpu_count": 2,
+        "max_attempts": 2,
+        "poll_seconds": 0.05,
+        "min_free_bytes": 1048576,
+        "max_files": 4096
+      },
+      "stage_contract": {
+        "_meta": "Synthetic supervisor mechanics only",
+        "dependencies": {
+          "code": {
+            "runtime.python-exe": "08a64dc73ac3e3776b49f0097c6306bdb9c8f7990a037065213324d328467bf5",
+            "runtime.python313-dll": "c9f98606d0d06f4e8ae75ae385021e58b57c90d4fd325c0313c8c42abe1ebf63",
+            "source.0": "8d0d2a036b9fa465ca8d86127c058ff2a1c760fef5b1d505053263b6f9387b50",
+            "source.1": "9cd193baf69054313d17d27fbc060b694522e9e078eb8adde0fa04111735c4ac",
+            "source.10": "1bc74a0064446786831adb835abf8a895edbd176c568c823c31c8efbb029b89b",
+            "source.11": "19b5aedb48de736346dc4eeae97449fb7b439714dc082f6e2032b4a6c88258cf",
+            "source.12": "6f7a6040d69bde38b84da6306cd87ef567e4d3ac00619e95e7ed64c54339a693",
+            "source.13": "4dbb0218b69b1739f73b41c64b7ce3ee5dc126fdeb512b6701a425a8477749a5",
+            "source.14": "9c14128dbb92cc2cc2e96926289f025371e539df1dbe1f85bf7ca07f982eae3b",
+            "source.15": "935042bd43762e985d1d15d4fd4d0c94d32cfef105fe8acd01b3fb34171aa505",
+            "source.16": "84079dcf35267c8c3528f366016207c5e14532717889583a9ed99856545e6bd8",
+            "source.17": "2ed833eb2bcbe3d9fb2cfd783015024018502bbb576d2e3812e3c688bcdc71b8",
+            "source.18": "b8cb2ec3ab6026dfb9f8d7bcb4f0c532b45df99566c75c5ab7275cda8bd6de06",
+            "source.19": "0aafabe9c47a40d5ec84f8de28e7a9ae16ad182a4145fef0d648873c2861c9ab",
+            "source.2": "c66dfeeaf9401a55c59342896886232156b14266571a23f0f9ad917a7d0530a4",
+            "source.20": "1cfe1b4eedf6c2accfd9fc6f6bc1d971a6a2ad32bf460bbf1048678e0f8fc5ad",
+            "source.21": "e93b51dbc4d13f1b2a320e5b691b94f30961167e02248c146b5af11d307ab592",
+            "source.22": "0d58fd5bbc9bab96d1fbe0ba08e5ea66a32f69fad576fe36fba0a84ea90fbeed",
+            "source.23": "ad71ddb4cd08c469d52d7fad9f298ce1cb49d26facae0d8e01ae3bc6de6a67e0",
+            "source.24": "73c33c610221b1fec0341136e7f230f5fbf35d081ff544427660fe56deaffe48",
+            "source.25": "671e65e35d2085a2a238fb64ab5fb53fdd870a574f5305238e33bd91c06477a4",
+            "source.26": "844293e3d7fbf66eea0f62c145c16b6ee919d70804ad0819e0482b4d613cb496",
+            "source.27": "d948f30a257351a5a3b8e8655a134c7539a92f3b10464b43da5bd238bc380292",
+            "source.28": "8e088af9196601b50d3b84e123cd65d18a251c58347542e51c5a2c2db64979be",
+            "source.29": "ff8d7768ba257f73bf6b890c136c057d5b56ba9aea14c7f8d80cdbf23d5918f1",
+            "source.3": "cdf5832075499c963f58f4a073f179ddc2207a846757e1cbecb4a5e495f47e34",
+            "source.4": "dcc3c1ba1b421eee5a2b959a368b54d007032b40fd500632e9f9cb3ca6ce5fc5",
+            "source.5": "aede0cfba7df987b7be69b70f7a0f4b9162cfe539cc26cbb7abd7876baae785b",
+            "source.6": "29b46decb3b8da10acd65ea21cd31de152d79f2d6955fad20f17e1557e5bc39e",
+            "source.7": "ca5e792d925a7fed3739ea19190f8bb69acc66438ca35dff7ecccf180ae82af5",
+            "source.8": "f5a97aae1a54415c8528fa63ebe78018242458f62b46fc107d4d4bc770f153c2",
+            "source.9": "0241b855853ab3d3a4e2a010c281de6b4bb5673912519d5238f3859d5fca9928"
+          },
+          "configuration": {
+            "fixture.policy": "471e7df30df279afba2bbdb43ac8c17ce6e40c67ed403c940d06294bdfa725a8"
+          },
+          "controls": {
+            "fixture.controls": "c0c764745e01afc870d1025be68eca06c630ce8219f5ec34fa198f6bf49783fe"
+          },
+          "environment": {
+            "platform": "Windows-11-10.0.26200-SP0",
+            "python": "3.13.9 (tags/v3.13.9:8183fa5, Oct 14 2025, 14:09:13) [MSC v.1944 64 bit (AMD64)]"
+          },
+          "geometry": {
+            "fixture.geometry": "0126cd2463a4a0bca8ec4e330072f5b836113f112a71d4ec89769cb6d4e7d332"
+          },
+          "inputs": {
+            "fixture.input": "09b838d1627493e154520fcef274b5819bf0f3ba9b0ef8d2bfe7cc7a23772117"
+          },
+          "parameters": {
+            "chunks": 12
+          },
+          "seeds": {
+            "worker": 7
+          }
+        },
+        "expected_array_headers": {},
+        "expected_outputs": [
+          "result.json",
+          "qa.json"
+        ],
+        "generation_id": "fixture-v1",
+        "release_id": "fixture-release-v1",
+        "required_gates": [
+          "fixture_correct"
+        ],
+        "schema": "stage-contract-v1",
+        "stage_id": "chunked-worker",
+        "world_id": "supervisor-fixture"
+      },
+      "dependency_bindings": {
+        "inputs": {
+          "fixture.input": {
+            "root": "assets",
+            "path": "input.json"
+          }
+        },
+        "code": {
+          "source.0": {
+            "root": "code",
+            "path": "world_model/__init__.py"
+          },
+          "source.1": {
+            "root": "code",
+            "path": "world_model/__main__.py"
+          },
+          "source.2": {
+            "root": "code",
+            "path": "world_model/catalog.py"
+          },
+          "source.3": {
+            "root": "code",
+            "path": "world_model/cell_area.py"
+          },
+          "source.4": {
+            "root": "code",
+            "path": "world_model/checkpoint.py"
+          },
+          "source.5": {
+            "root": "code",
+            "path": "world_model/completion.py"
+          },
+          "source.6": {
+            "root": "code",
+            "path": "world_model/contracts.py"
+          },
+          "source.7": {
+            "root": "code",
+            "path": "world_model/discharge.py"
+          },
+          "source.8": {
+            "root": "code",
+            "path": "world_model/fields.py"
+          },
+          "source.9": {
+            "root": "code",
+            "path": "world_model/geometry.py"
+          },
+          "source.10": {
+            "root": "code",
+            "path": "world_model/lake_area.py"
+          },
+          "source.11": {
+            "root": "code",
+            "path": "world_model/lake_storage.py"
+          },
+          "source.12": {
+            "root": "code",
+            "path": "world_model/legacy_identity.py"
+          },
+          "source.13": {
+            "root": "code",
+            "path": "world_model/make_owned_process_v2.py"
+          },
+          "source.14": {
+            "root": "code",
+            "path": "world_model/make_owned_process_v3.py"
+          },
+          "source.15": {
+            "root": "code",
+            "path": "world_model/owned_process_v1.py"
+          },
+          "source.16": {
+            "root": "code",
+            "path": "world_model/owned_process_v2.py"
+          },
+          "source.17": {
+            "root": "code",
+            "path": "world_model/owned_process_v3.py"
+          },
+          "source.18": {
+            "root": "code",
+            "path": "world_model/payload.py"
+          },
+          "source.19": {
+            "root": "code",
+            "path": "world_model/provenance.py"
+          },
+          "source.20": {
+            "root": "code",
+            "path": "world_model/receiver_cycles.py"
+          },
+          "source.21": {
+            "root": "code",
+            "path": "world_model/registration.py"
+          },
+          "source.22": {
+            "root": "code",
+            "path": "world_model/routing_validation.py"
+          },
+          "source.23": {
+            "root": "code",
+            "path": "world_model/safe_io.py"
+          },
+          "source.24": {
+            "root": "code",
+            "path": "world_model/stream_payload.py"
+          },
+          "source.25": {
+            "root": "code",
+            "path": "world_model/supervisor.py"
+          },
+          "source.26": {
+            "root": "code",
+            "path": "world_model/water_budget.py"
+          },
+          "source.27": {
+            "root": "code",
+            "path": "world_model/windows_job.py"
+          },
+          "source.28": {
+            "root": "code",
+            "path": "world_model/tools/checkpoint_worker_v1.py"
+          },
+          "source.29": {
+            "root": "code",
+            "path": "world_model/tools/run_supervisor_fixture_v1.py"
+          },
+          "runtime.python-exe": {
+            "root": "runtime",
+            "path": "python.exe"
+          },
+          "runtime.python313-dll": {
+            "root": "runtime",
+            "path": "python313.dll"
+          }
+        },
+        "configuration": {
+          "fixture.policy": {
+            "root": "assets",
+            "path": "policy.json"
+          }
+        },
+        "geometry": {
+          "fixture.geometry": {
+            "root": "assets",
+            "path": "geometry.json"
+          }
+        },
+        "controls": {
+          "fixture.controls": {
+            "root": "assets",
+            "path": "controls.json"
+          }
+        }
+      },
+      "synthetic_inputs": {
+        "controls.json": {
+          "sha256": "c0c764745e01afc870d1025be68eca06c630ce8219f5ec34fa198f6bf49783fe",
+          "bytes": 61,
+          "content": "{\n  \"schema\": \"synthetic-fixture-v1\",\n  \"kind\": \"controls\"\n}\n"
+        },
+        "geometry.json": {
+          "sha256": "0126cd2463a4a0bca8ec4e330072f5b836113f112a71d4ec89769cb6d4e7d332",
+          "bytes": 61,
+          "content": "{\n  \"schema\": \"synthetic-fixture-v1\",\n  \"kind\": \"geometry\"\n}\n"
+        },
+        "input.json": {
+          "sha256": "09b838d1627493e154520fcef274b5819bf0f3ba9b0ef8d2bfe7cc7a23772117",
+          "bytes": 53,
+          "content": "{\n  \"chunks\": 12,\n  \"seed\": 7,\n  \"qa_passed\": true\n}\n"
+        },
+        "policy.json": {
+          "sha256": "471e7df30df279afba2bbdb43ac8c17ce6e40c67ed403c940d06294bdfa725a8",
+          "bytes": 59,
+          "content": "{\n  \"schema\": \"synthetic-fixture-v1\",\n  \"kind\": \"policy\"\n}\n"
+        }
+      }
+    }
+  ],
+  "retained_fixture_root": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\_w_prg_20261106",
+  "terrain_attempts": 0,
+  "layouts": 0
+}

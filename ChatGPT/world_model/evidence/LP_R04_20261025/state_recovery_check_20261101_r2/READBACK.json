@@ -1,0 +1,176 @@
+{
+  "status": "EXACT_WORKING_SET_RECOVERY_QUALIFIED_NO_TARGET_RUN",
+  "default_bitexact": true,
+  "resumed_bitexact": true,
+  "constructed_rounds": [
+    [
+      1,
+      398
+    ],
+    [
+      2,
+      668
+    ],
+    [
+      3,
+      807
+    ],
+    [
+      4,
+      852
+    ],
+    [
+      5,
+      856
+    ]
+  ],
+  "expected_rounds": [
+    [
+      1,
+      398
+    ],
+    [
+      2,
+      668
+    ],
+    [
+      3,
+      807
+    ],
+    [
+      4,
+      852
+    ],
+    [
+      5,
+      856
+    ]
+  ],
+  "interruptions": 2,
+  "no_repeated_rounds": true,
+  "completed_checkpoint_without_solve": true,
+  "refusals": [
+    {
+      "case": "lost_rows",
+      "error": "Saved state lost or invented working rows"
+    },
+    {
+      "case": "bad_hash",
+      "error": "Saved state problem identity mismatch"
+    },
+    {
+      "case": "bad_clock",
+      "error": "Saved state history/time malformed"
+    },
+    {
+      "case": "bad_vector",
+      "error": "Saved state vector malformed"
+    },
+    {
+      "case": "changed_input",
+      "error": "Saved state problem identity mismatch"
+    },
+    {
+      "case": "expired_budget",
+      "error": "Constraint-generation total time limit"
+    },
+    {
+      "case": "iterate_seed",
+      "error": "Exact state requires constraint generation without guessed iterate seed"
+    }
+  ],
+  "final_certificate": {
+    "status": "DOWNHILL_CONSTRAINTS_NUMERICALLY_SATISFIED",
+    "edges": 13387,
+    "quadratic_solver": "clarabel_0.11.1_qdldl",
+    "iterations": 12,
+    "max_violation_m": 0.0,
+    "stationarity_max": 2.176800961706249e-10,
+    "negative_multiplier_max": 0.0,
+    "complementarity_gap": 7.049023093471564e-06,
+    "complementarity_limit": 0.007439530586902806,
+    "objective": -74394.30586902806,
+    "tolerance_m": 1e-07,
+    "internal_scaled_tolerance": 2.566658019116328e-10,
+    "solve_seconds": 0.1626191,
+    "solver_binary_sha256": "4687781daff4828f8a34fedc446e9f7cea10aa578868d55b780097afeea2c9ff",
+    "limitation": "Numerical fit only; actual saved drainage and reference fidelity remain independent gates.",
+    "constraint_generation": true,
+    "constraint_rounds": [
+      {
+        "round": 1,
+        "active_edges": 398,
+        "status": "Solved",
+        "iterations": 10,
+        "solve_seconds": 0.1507837,
+        "primal_residual": 3.859133450724057e-14,
+        "dual_residual": 2.348247277510603e-11,
+        "new_violations": 270
+      },
+      {
+        "round": 2,
+        "active_edges": 668,
+        "status": "Solved",
+        "iterations": 12,
+        "solve_seconds": 0.1382038,
+        "primal_residual": 2.3786994661019968e-16,
+        "dual_residual": 1.4132413178865756e-13,
+        "new_violations": 139
+      },
+      {
+        "round": 3,
+        "active_edges": 807,
+        "status": "Solved",
+        "iterations": 12,
+        "solve_seconds": 0.1541799,
+        "primal_residual": 6.831737328077336e-16,
+        "dual_residual": 4.081727024405886e-13,
+        "new_violations": 45
+      },
+      {
+        "round": 4,
+        "active_edges": 852,
+        "status": "Solved",
+        "iterations": 12,
+        "solve_seconds": 0.1632433,
+        "primal_residual": 6.322311776322203e-16,
+        "dual_residual": 3.727606557166089e-13,
+        "new_violations": 4
+      },
+      {
+        "round": 5,
+        "active_edges": 856,
+        "status": "Solved",
+        "iterations": 12,
+        "solve_seconds": 0.1626191,
+        "primal_residual": 6.047916638475603e-16,
+        "dual_residual": 3.561208737626619e-13,
+        "new_violations": 0
+      }
+    ],
+    "total_backend_seconds": 0.8096806999965338,
+    "minimum_actual_drop_m": 5.000018050793642e-05
+  },
+  "checkpoint_elapsed_seconds": [
+    0.15902189999178518,
+    0.3041244999913033
+  ],
+  "io": {
+    "variables": 1377869,
+    "constraints": 1381471,
+    "bytes": 14759685,
+    "write_seconds": 1.7234077000030084,
+    "read_seconds": 0.11634750000666827,
+    "exact_readback": true,
+    "not_resume_state": true
+  },
+  "producer_sha256": "5d60d3643151322707e13c0b1e050236d170ad2f3e0849f8aff64166de337b30",
+  "checker_sha256": "7f9ddcda4a8515a11498cc8e919c1a9ec30753d361eeb4273eb9528f18c6778d",
+  "seconds": 6.2212895000120625,
+  "actual_terrain_attempts": 0,
+  "limitations": [
+    "Old failed generations lack selected-row snapshots and cannot be restored by this repair.",
+    "Resume restores constraint discovery, not the native factorization or unfinished interior-point iteration.",
+    "Unconstrained matrix setup is recomputed; full-terrain runtime and fidelity remain unproven."
+  ]
+}

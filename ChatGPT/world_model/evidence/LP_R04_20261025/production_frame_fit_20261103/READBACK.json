@@ -1,0 +1,77 @@
+{
+  "status": "LARGE_FRAME_NUMERICAL_FIT_PASS_NOT_TERRAIN",
+  "shape": [
+    7997,
+    5394
+  ],
+  "frame_cells": 43135818,
+  "free_box": [
+    2462,
+    5534,
+    1161,
+    4233
+  ],
+  "free_cells": 9437184,
+  "analytic_formula": "witness=100-0.01*(row+col); base adds0.1*sin(local_col/3)*sin(local_row/4) on free box",
+  "producer_sha256": "479c87b033d6eb1f4a27669652cc1cb4074e88fcfd265c9f85c5182013e4c552",
+  "terrain_attempts": 0,
+  "layouts": 0,
+  "geography_qualified": false,
+  "elapsed_seconds": 815.1266151,
+  "fit": {
+    "status": "SOURCE_GRADIENT_FIT_NOT_TERRAIN_ADMISSION",
+    "free_cells": 9437184,
+    "edges": 18892804,
+    "iterations": 0,
+    "edge_error_energy_before": 0.0,
+    "edge_error_energy_after": 625.6059063688438,
+    "maximum_correction_m": 0.08425416889860379,
+    "held_values_exact": true,
+    "limitations": [
+      "No physical erosion or material law.",
+      "No feature assignment, channel or outlet invented.",
+      "Harmonic interior changes can alter slope and drainage; saved checks remain required.",
+      "No bank, morphology, no-copy or full terrain admission."
+    ],
+    "downhill_constraints": {
+      "status": "DOWNHILL_CONSTRAINTS_NUMERICALLY_SATISFIED",
+      "edges": 9437184,
+      "quadratic_solver": "clarabel_0.11.1_faer",
+      "iterations": 12,
+      "max_violation_m": 0.0,
+      "stationarity_max": 6.807748809123382e-14,
+      "negative_multiplier_max": 0.0,
+      "complementarity_gap": 2.341515042127236e-07,
+      "complementarity_limit": 3.138029531844155e-05,
+      "objective": 312.8029531844155,
+      "tolerance_m": 1e-07,
+      "internal_scaled_tolerance": 9.07231755859504e-09,
+      "solve_seconds": 797.0164678,
+      "solver_binary_sha256": "4687781daff4828f8a34fedc446e9f7cea10aa578868d55b780097afeea2c9ff",
+      "limitation": "Numerical fit only; actual saved drainage and reference fidelity remain independent gates.",
+      "constraint_generation": true,
+      "constraint_rounds": [
+        {
+          "round": 1,
+          "active_edges": 9437184,
+          "status": "Solved",
+          "iterations": 12,
+          "solve_seconds": 797.0164678,
+          "primal_residual": 1.1521729373881572e-16,
+          "dual_residual": 9.583415716678723e-14,
+          "new_violations": 0
+        }
+      ],
+      "total_backend_seconds": 808.0032778000004,
+      "minimum_actual_drop_m": 0.0010000000000616183
+    },
+    "unconstrained_screen_skipped": true,
+    "initial_normal_residual_l2": 0.0
+  },
+  "held_exact": true,
+  "maximum_violation_m": -6.161824522843418e-14,
+  "limitations": [
+    "Real target topology, bank extent, conditioning and source fidelity still require separate qualification.",
+    "Frame size matches the parent planning rectangle; the square9.44Mfree domain is an analytic storage/factorization fixture. Its valid mask is not a proposed geographic mask."
+  ]
+}

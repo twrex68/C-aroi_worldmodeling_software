@@ -1,0 +1,52 @@
+{
+  "unit_id": 3,
+  "reference_id": "uruguay_lomadas",
+  "sampling": {
+    "status": "OBSERVED_FOOTPRINT_GUIDANCE_NOT_TERRAIN",
+    "method": "unchanged exact integral on conservatively complete observed stencils",
+    "observed_cells": 139732,
+    "unavailable_cells": 119098,
+    "source_step_m": 25.0,
+    "retained_map_slice": [
+      1,
+      -1,
+      1,
+      -1
+    ],
+    "target_cell_area_m2_min_max": [
+      618.3646302463646,
+      618.8078718718771
+    ],
+    "embedding": {
+      "status": "STORED_GRID_MESH_EMBEDDING_CHECK_PASS",
+      "target": {
+        "triangles": 519816,
+        "boundary_vertices": 2158,
+        "nonadjacent_boundary_pairs_tested": 0,
+        "boundary_certificate": "strictly ordered disjoint row strips; all stored triangle signs checked"
+      },
+      "source": {
+        "triangles": 519816,
+        "boundary_vertices": 2158,
+        "nonadjacent_boundary_pairs_tested": 0,
+        "boundary_certificate": "strictly ordered disjoint row strips; all stored triangle signs checked"
+      },
+      "interpolation": "upper-left/lower-right diagonal, linear within each stored triangle",
+      "exclusions": [
+        "unsampled continuous TPS",
+        "drainage continuity",
+        "feature coverage",
+        "naturalness",
+        "novelty"
+      ]
+    },
+    "limitations": [
+      "Unobserved outputs are NaN; no Earth bed reconstruction or filling.",
+      "Complete C\u00ebaroi source/gradient coverage and connected-landform qualification remain required.",
+      "The conservative stencil may censor additional cells near oblique exclusions.",
+      "Observation validity does not certify naturalness, bank coverage, novelty or final fidelity."
+    ]
+  },
+  "supported_derivative_cells": 130439,
+  "payload_sha256": "5036bc91c8b78cdb929f657d8b5b01245ac414adad63f5585b17a9ab6349f2fb"
+}

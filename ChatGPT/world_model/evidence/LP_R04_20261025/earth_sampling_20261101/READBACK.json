@@ -1,0 +1,461 @@
+{
+  "status": "SAMPLING_ENGINEERING_PASS_NOT_TERRAIN_OR_VISUAL_ACCEPTANCE",
+  "checks": [
+    {
+      "name": "constant",
+      "maximum_error_m": 0.0
+    },
+    {
+      "name": "plane",
+      "maximum_error_m": 3.552713678800501e-15
+    },
+    {
+      "name": "bilinear",
+      "maximum_error_m": 1.1368683772161603e-13
+    },
+    {
+      "name": "checkerboard",
+      "maximum_error_m": 1.6653345369377348e-15
+    },
+    {
+      "name": "unapproved_interpolation_footprint",
+      "result": "refused",
+      "reason": "Cell footprint touches unapproved source sample"
+    },
+    {
+      "name": "outside_source_support",
+      "result": "refused",
+      "reason": "Cell footprint exceeds acquired source support"
+    },
+    {
+      "name": "missing_map_collar",
+      "result": "refused",
+      "reason": "A complete one-sample target map collar is required"
+    },
+    {
+      "name": "declared_sampling_resource_guard",
+      "result": "refused",
+      "reason": "Sampling resource cell bound exceeded"
+    },
+    {
+      "name": "all_six_parent_adapter_arrays_and_reports_bit_exact",
+      "result": "pass"
+    }
+  ],
+  "references": [
+    {
+      "id": "nebraska_loess",
+      "source_payload_sha256": "236f0a2afdcc032b294610ff017582913f9375289fb4c12e1a34cb1ee752c3a0",
+      "source_key": "nebraska_loess_dtm_0.03125",
+      "footprint_km": [
+        5.25,
+        5.25
+      ],
+      "cell_spacing_m": 75.0,
+      "sampling": {
+        "status": "FOOTPRINT_SAMPLING_NOT_TERRAIN_ACCEPTANCE",
+        "method": "exact piecewise-bilinear source integral through checked UL-to-LR PL map",
+        "source_step_m": 31.25,
+        "retained_map_slice": [
+          1,
+          -1,
+          1,
+          -1
+        ],
+        "target_cell_area_m2_min_max": [
+          5625.0,
+          5625.0
+        ],
+        "embedding": {
+          "status": "STORED_GRID_MESH_EMBEDDING_CHECK_PASS",
+          "target": {
+            "triangles": 10082,
+            "boundary_vertices": 284,
+            "nonadjacent_boundary_pairs_tested": 0
+          },
+          "source": {
+            "triangles": 10082,
+            "boundary_vertices": 284,
+            "nonadjacent_boundary_pairs_tested": 0
+          },
+          "interpolation": "upper-left/lower-right diagonal, linear within each stored triangle",
+          "exclusions": [
+            "unsampled continuous TPS",
+            "drainage continuity",
+            "feature coverage",
+            "naturalness",
+            "novelty"
+          ]
+        },
+        "limitations": [
+          "Cell-area low-pass is not a perfect Nyquist filter.",
+          "New source/target drainage must be checked on retained cell means.",
+          "Source naturalness and effective native accuracy are separate gates."
+        ]
+      },
+      "metrics": {
+        "original_point": {
+          "0.3-1.2km": 3.0327335645452806
+        },
+        "original_mean": {
+          "0.3-1.2km": 3.000668529062129
+        },
+        "adapted_point": {
+          "0.3-1.2km": 3.090500647272717
+        },
+        "adapted_mean": {
+          "0.3-1.2km": 3.0546185968330866
+        }
+      },
+      "point_to_mean_rms_m": 0.26801653901622186,
+      "maximum_point_to_mean_m": 1.9850393718111832,
+      "status": "SAMPLING_MEASURED_VISUAL_REVIEW_PENDING"
+    },
+    {
+      "id": "kansas_west",
+      "source_payload_sha256": "236f0a2afdcc032b294610ff017582913f9375289fb4c12e1a34cb1ee752c3a0",
+      "source_key": "kansas_west_dtm_0.03125",
+      "footprint_km": [
+        5.25,
+        5.25
+      ],
+      "cell_spacing_m": 75.0,
+      "sampling": {
+        "status": "FOOTPRINT_SAMPLING_NOT_TERRAIN_ACCEPTANCE",
+        "method": "exact piecewise-bilinear source integral through checked UL-to-LR PL map",
+        "source_step_m": 31.25,
+        "retained_map_slice": [
+          1,
+          -1,
+          1,
+          -1
+        ],
+        "target_cell_area_m2_min_max": [
+          5625.0,
+          5625.0
+        ],
+        "embedding": {
+          "status": "STORED_GRID_MESH_EMBEDDING_CHECK_PASS",
+          "target": {
+            "triangles": 10082,
+            "boundary_vertices": 284,
+            "nonadjacent_boundary_pairs_tested": 0
+          },
+          "source": {
+            "triangles": 10082,
+            "boundary_vertices": 284,
+            "nonadjacent_boundary_pairs_tested": 0
+          },
+          "interpolation": "upper-left/lower-right diagonal, linear within each stored triangle",
+          "exclusions": [
+            "unsampled continuous TPS",
+            "drainage continuity",
+            "feature coverage",
+            "naturalness",
+            "novelty"
+          ]
+        },
+        "limitations": [
+          "Cell-area low-pass is not a perfect Nyquist filter.",
+          "New source/target drainage must be checked on retained cell means.",
+          "Source naturalness and effective native accuracy are separate gates."
+        ]
+      },
+      "metrics": {
+        "original_point": {
+          "0.3-1.2km": 2.2635036194199065
+        },
+        "original_mean": {
+          "0.3-1.2km": 2.2245296077765784
+        },
+        "adapted_point": {
+          "0.3-1.2km": 2.309600822744107
+        },
+        "adapted_mean": {
+          "0.3-1.2km": 2.274493101777334
+        }
+      },
+      "point_to_mean_rms_m": 0.203203620392618,
+      "maximum_point_to_mean_m": 1.2901665241001865,
+      "status": "SAMPLING_MEASURED_VISUAL_REVIEW_PENDING"
+    },
+    {
+      "id": "georgia_plain",
+      "source_payload_sha256": "236f0a2afdcc032b294610ff017582913f9375289fb4c12e1a34cb1ee752c3a0",
+      "source_key": "georgia_plain_dtm_0.03125",
+      "footprint_km": [
+        5.25,
+        5.25
+      ],
+      "cell_spacing_m": 75.0,
+      "sampling": {
+        "status": "FOOTPRINT_SAMPLING_NOT_TERRAIN_ACCEPTANCE",
+        "method": "exact piecewise-bilinear source integral through checked UL-to-LR PL map",
+        "source_step_m": 31.25,
+        "retained_map_slice": [
+          1,
+          -1,
+          1,
+          -1
+        ],
+        "target_cell_area_m2_min_max": [
+          5625.0,
+          5625.0
+        ],
+        "embedding": {
+          "status": "STORED_GRID_MESH_EMBEDDING_CHECK_PASS",
+          "target": {
+            "triangles": 10082,
+            "boundary_vertices": 284,
+            "nonadjacent_boundary_pairs_tested": 0
+          },
+          "source": {
+            "triangles": 10082,
+            "boundary_vertices": 284,
+            "nonadjacent_boundary_pairs_tested": 0
+          },
+          "interpolation": "upper-left/lower-right diagonal, linear within each stored triangle",
+          "exclusions": [
+            "unsampled continuous TPS",
+            "drainage continuity",
+            "feature coverage",
+            "naturalness",
+            "novelty"
+          ]
+        },
+        "limitations": [
+          "Cell-area low-pass is not a perfect Nyquist filter.",
+          "New source/target drainage must be checked on retained cell means.",
+          "Source naturalness and effective native accuracy are separate gates."
+        ]
+      },
+      "metrics": {
+        "original_point": {
+          "0.3-1.2km": 2.4966308974392297
+        },
+        "original_mean": {
+          "0.3-1.2km": 2.4610052058448284
+        },
+        "adapted_point": {
+          "0.3-1.2km": 2.497776600498164
+        },
+        "adapted_mean": {
+          "0.3-1.2km": 2.4614638560588915
+        }
+      },
+      "point_to_mean_rms_m": 0.20746594855170994,
+      "maximum_point_to_mean_m": 1.258351126892876,
+      "status": "SAMPLING_MEASURED_VISUAL_REVIEW_PENDING"
+    },
+    {
+      "id": "uruguay_lomadas",
+      "source_payload_sha256": "e45671616644d4d20f76fa6e829917b550f0c70ca04e76743b64138003e92489",
+      "source_key": "national_dtm_0.03125",
+      "footprint_km": [
+        5.25,
+        5.25
+      ],
+      "cell_spacing_m": 75.0,
+      "sampling": {
+        "status": "FOOTPRINT_SAMPLING_NOT_TERRAIN_ACCEPTANCE",
+        "method": "exact piecewise-bilinear source integral through checked UL-to-LR PL map",
+        "source_step_m": 31.25,
+        "retained_map_slice": [
+          1,
+          -1,
+          1,
+          -1
+        ],
+        "target_cell_area_m2_min_max": [
+          5625.0,
+          5625.0
+        ],
+        "embedding": {
+          "status": "STORED_GRID_MESH_EMBEDDING_CHECK_PASS",
+          "target": {
+            "triangles": 10082,
+            "boundary_vertices": 284,
+            "nonadjacent_boundary_pairs_tested": 0
+          },
+          "source": {
+            "triangles": 10082,
+            "boundary_vertices": 284,
+            "nonadjacent_boundary_pairs_tested": 0
+          },
+          "interpolation": "upper-left/lower-right diagonal, linear within each stored triangle",
+          "exclusions": [
+            "unsampled continuous TPS",
+            "drainage continuity",
+            "feature coverage",
+            "naturalness",
+            "novelty"
+          ]
+        },
+        "limitations": [
+          "Cell-area low-pass is not a perfect Nyquist filter.",
+          "New source/target drainage must be checked on retained cell means.",
+          "Source naturalness and effective native accuracy are separate gates."
+        ]
+      },
+      "metrics": {
+        "original_point": {
+          "0.3-1.2km": 3.431828332443919
+        },
+        "original_mean": {
+          "0.3-1.2km": 3.393724704978077
+        },
+        "adapted_point": {
+          "0.3-1.2km": 3.4245091652579336
+        },
+        "adapted_mean": {
+          "0.3-1.2km": 3.3866816157527904
+        }
+      },
+      "point_to_mean_rms_m": 0.1596446234462443,
+      "maximum_point_to_mean_m": 1.1066007706245387,
+      "status": "SAMPLING_MEASURED_VISUAL_REVIEW_PENDING"
+    },
+    {
+      "id": "campina_cordoba",
+      "source_payload_sha256": "bd89c4175695799da763bc0ba20f0e8412748aa20e5bfc0e4e925921dadca570",
+      "source_key": "campina_cordoba_0.03125",
+      "footprint_km": [
+        5.25,
+        5.25
+      ],
+      "cell_spacing_m": 75.0,
+      "sampling": {
+        "status": "FOOTPRINT_SAMPLING_NOT_TERRAIN_ACCEPTANCE",
+        "method": "exact piecewise-bilinear source integral through checked UL-to-LR PL map",
+        "source_step_m": 31.25,
+        "retained_map_slice": [
+          1,
+          -1,
+          1,
+          -1
+        ],
+        "target_cell_area_m2_min_max": [
+          5625.0,
+          5625.0
+        ],
+        "embedding": {
+          "status": "STORED_GRID_MESH_EMBEDDING_CHECK_PASS",
+          "target": {
+            "triangles": 10082,
+            "boundary_vertices": 284,
+            "nonadjacent_boundary_pairs_tested": 0
+          },
+          "source": {
+            "triangles": 10082,
+            "boundary_vertices": 284,
+            "nonadjacent_boundary_pairs_tested": 0
+          },
+          "interpolation": "upper-left/lower-right diagonal, linear within each stored triangle",
+          "exclusions": [
+            "unsampled continuous TPS",
+            "drainage continuity",
+            "feature coverage",
+            "naturalness",
+            "novelty"
+          ]
+        },
+        "limitations": [
+          "Cell-area low-pass is not a perfect Nyquist filter.",
+          "New source/target drainage must be checked on retained cell means.",
+          "Source naturalness and effective native accuracy are separate gates."
+        ]
+      },
+      "metrics": {
+        "original_point": {
+          "0.3-1.2km": 5.518116083633193
+        },
+        "original_mean": {
+          "0.3-1.2km": 5.457326920257417
+        },
+        "adapted_point": {
+          "0.3-1.2km": 5.50280864915187
+        },
+        "adapted_mean": {
+          "0.3-1.2km": 5.44010751170363
+        }
+      },
+      "point_to_mean_rms_m": 0.3825716861160671,
+      "maximum_point_to_mean_m": 2.2215443008563227,
+      "status": "SAMPLING_MEASURED_VISUAL_REVIEW_PENDING"
+    },
+    {
+      "id": "campina_guadalete",
+      "source_payload_sha256": "bd89c4175695799da763bc0ba20f0e8412748aa20e5bfc0e4e925921dadca570",
+      "source_key": "campina_guadalete_0.03125",
+      "footprint_km": [
+        5.25,
+        5.25
+      ],
+      "cell_spacing_m": 75.0,
+      "sampling": {
+        "status": "FOOTPRINT_SAMPLING_NOT_TERRAIN_ACCEPTANCE",
+        "method": "exact piecewise-bilinear source integral through checked UL-to-LR PL map",
+        "source_step_m": 31.25,
+        "retained_map_slice": [
+          1,
+          -1,
+          1,
+          -1
+        ],
+        "target_cell_area_m2_min_max": [
+          5625.0,
+          5625.0
+        ],
+        "embedding": {
+          "status": "STORED_GRID_MESH_EMBEDDING_CHECK_PASS",
+          "target": {
+            "triangles": 10082,
+            "boundary_vertices": 284,
+            "nonadjacent_boundary_pairs_tested": 0
+          },
+          "source": {
+            "triangles": 10082,
+            "boundary_vertices": 284,
+            "nonadjacent_boundary_pairs_tested": 0
+          },
+          "interpolation": "upper-left/lower-right diagonal, linear within each stored triangle",
+          "exclusions": [
+            "unsampled continuous TPS",
+            "drainage continuity",
+            "feature coverage",
+            "naturalness",
+            "novelty"
+          ]
+        },
+        "limitations": [
+          "Cell-area low-pass is not a perfect Nyquist filter.",
+          "New source/target drainage must be checked on retained cell means.",
+          "Source naturalness and effective native accuracy are separate gates."
+        ]
+      },
+      "metrics": {
+        "original_point": {
+          "0.3-1.2km": 4.600054070340619
+        },
+        "original_mean": {
+          "0.3-1.2km": 4.5402304258073265
+        },
+        "adapted_point": {
+          "0.3-1.2km": 4.533236914353004
+        },
+        "adapted_mean": {
+          "0.3-1.2km": 4.472463201437192
+        }
+      },
+      "point_to_mean_rms_m": 0.33077483456763257,
+      "maximum_point_to_mean_m": 3.396705501369496,
+      "status": "SAMPLING_MEASURED_VISUAL_REVIEW_PENDING"
+    }
+  ],
+  "producer_sha256": "e1169b2564becc6b015f017d41f6bd3d6e47811ac9d868af877e48bea1f1d70d",
+  "script_sha256": "21ddb9f995ce06d3464c415d56f44be8f06ebbdbc1bd2bc9bd4ac224a223344b",
+  "payload_sha256": "85f463653c568cc12cedf4154b235c131a349145d34c195e51c68713a885c22c",
+  "prior_adaptation_sha256": "75d69be04e192efb8e5a311a3fe6b5137ede6c12268fc7da40940d3940c537bf",
+  "seconds": 8.538105800005724,
+  "terrain_attempts": 0
+}

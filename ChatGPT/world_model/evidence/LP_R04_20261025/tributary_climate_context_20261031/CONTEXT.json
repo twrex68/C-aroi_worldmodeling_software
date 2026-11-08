@@ -1,0 +1,121 @@
+{
+  "status": "READ_ONLY_EXPERIMENTAL_CLIMATE_NOT_CANON",
+  "geography": {
+    "lat_bounds": [
+      39.16229431621223,
+      40.239653111124305
+    ],
+    "lon_bounds": [
+      83.51906319341715,
+      84.45448294193787
+    ]
+  },
+  "native_cell_koppen_counts": {
+    "Dsa": 1785,
+    "Dfa": 193
+  },
+  "P_mm_per_360_Earth_days_range": [
+    710.9497680664062,
+    751.2020263671875
+  ],
+  "P_mm_per_360_Earth_days_mean": 738.8252563476562,
+  "climate_cells": 11,
+  "koppen_input": {
+    "name": "koppen",
+    "producer": "EXPERIMENT (R66-6)",
+    "version": "20260922_v3_p2c",
+    "status": "experiment",
+    "authority": "R66-6: D08 ridge experiment (author: finish the physics)",
+    "coordinates": {
+      "frame": "full sphere",
+      "grid": [
+        656,
+        1312
+      ],
+      "lat_range": [
+        -90,
+        90
+      ]
+    },
+    "units": {
+      "code": "int class id (see legend JSON)",
+      "T_windows": "C",
+      "P30_windows": "mm per 30 Ed"
+    },
+    "notes": "EXPERIMENT input - never for production; see derivation 35",
+    "path": "v3_new_world/modeling/intermediates/rf1/l7_koppen_20260922_v3_p2c/l7_koppen_v1.npz",
+    "sha256": "85a4d9d9c18fd2dc2ad3fbdbc8bfd3f30ec6747a6ea9962de07d81d7903aa752",
+    "bytes": 113536855,
+    "freeze_id": "climate_stage_freeze_20260924_exp_p2c_f7",
+    "freeze_sha256": "9c2ae8fae8e387b4cd3aff02728d21342d25abac09974424112e5f2a12c6575c"
+  },
+  "precip_input": {
+    "name": "precip",
+    "producer": "EXPERIMENT (R66-6)",
+    "version": "20260924_v10_p2c",
+    "status": "experiment",
+    "authority": "R66-6: D08 ridge experiment (author: finish the physics)",
+    "coordinates": {
+      "frame": "full sphere",
+      "grid": [
+        656,
+        1312
+      ],
+      "lat_range": [
+        -90,
+        90
+      ]
+    },
+    "phase_times": {
+      "n_phases": 16,
+      "phase_length_Ed": 38.75,
+      "origin": "perihelion",
+      "basis": "R51-2"
+    },
+    "units": {
+      "P_rate_phases": "mm per 360 Earth days (Koppen basis, Earth-analog RATE)",
+      "P_cearoi_year": "mm per 620-Ed year",
+      "f_lake": "freshwater fraction"
+    },
+    "notes": "EXPERIMENT input - never for production; see derivation 35",
+    "path": "v3_new_world/modeling/intermediates/rf1/l6_precip_20260924_v10_p2c/l6_precip_v1.npz",
+    "sha256": "c82cec6964ad750166ada92fc7a8e779e92f6f28211813ad650c670a8ab2652c",
+    "bytes": 96871448,
+    "freeze_id": "climate_stage_freeze_20260924_exp_p2c_f7",
+    "freeze_sha256": "9c2ae8fae8e387b4cd3aff02728d21342d25abac09974424112e5f2a12c6575c"
+  },
+  "old_district_targets": [
+    {
+      "sheet": "lp",
+      "instance": 24,
+      "label": "LP-I024",
+      "record_id": "LP-E024",
+      "class_code": 6,
+      "class_id": "D09",
+      "family": "plain_dry",
+      "family_geology": "plain_humid",
+      "references": [
+        "R23",
+        "R36"
+      ],
+      "character": "quiet veining, scarps as province edges, wide shallow washes",
+      "koppen_mode": "BSk",
+      "koppen_share": 0.32,
+      "koppen_group": "B",
+      "P_annual_mm_360Ed": 498.0,
+      "density_factor": 0.6,
+      "glacial_share": 0.0,
+      "blocks": 184,
+      "recipe": {
+        "depth_m": 30,
+        "prerelief_m": 40,
+        "fabric_m": 10,
+        "ridge_m": 0,
+        "meander": true
+      },
+      "ASK": null
+    }
+  ],
+  "target_sha256": "c4ece88c965c74973ebb8a07b7fd3fcb32e1f333f4eaf3803afd35f7b38b4c60",
+  "tributary_sha256": "20adc32dc6ed20bca1e788fb40ab030b4e1f345a8654ac8773baa9f6b937d65e"
+}

@@ -1,0 +1,152 @@
+{
+  "checks": [
+    "default_witness_exact",
+    "complete_prescribed_subtree",
+    "duplicate_refused",
+    "held_source_refused",
+    "nonadjacent_refused",
+    "cycle_refused",
+    "prescribed_branch_conditioned_before_context_tree"
+  ],
+  "witness": {
+    "status": "SOURCE_GUIDED_FEASIBLE_WITNESS_NOT_TERRAIN",
+    "free_cells": 12868,
+    "edges": 12868,
+    "fixed_incoming_edges": 0,
+    "immutable_receiving_pairs": 8,
+    "excluded_reentry_pairs": 0,
+    "chosen_receiving_pair": [
+      7294,
+      7447
+    ],
+    "receiving_height_m": 100.0,
+    "fixed_inflow_min_headroom_m": null,
+    "max_tree_depth": 202,
+    "numerical_epsilon_m": 0.0001,
+    "minimum_actual_drop_m": 0.00010000000000331966,
+    "minimum_constraint_drop_m": 5e-05,
+    "suggested_constraint_tolerance_m": 1e-07,
+    "changed_free_receivers": 11079,
+    "cost_units": null,
+    "limitations": [
+      "Only numerical basin-spill connectivity is inferred; no lake removal, erosion history or terrain acceptance is established.",
+      "Witness heights are numerical feasibility evidence, not final terrain.",
+      "Final fitted raw terminal transfer, geography, novelty and all reference comparisons remain required."
+    ],
+    "prescribed_branches": {
+      "nodes": 2159,
+      "receiving_pair": [
+        7294,
+        7447
+      ],
+      "preservation": "All supplied source-unit nodes/cuts retained; other proposal-tree paths attach to this closed rooted subtree."
+    },
+    "routing_method": "source_descent_with_basin_spill_path_reversal",
+    "basin_connections": {
+      "source_basins": 122,
+      "changed_raw_receivers": 406,
+      "spill_links": 121,
+      "preserved_raw_receivers": 12462,
+      "minimum_spill_m": 100.0000500005961,
+      "maximum_spill_m": 165.09585397475485
+    }
+  },
+  "unconstrained": {
+    "status": "SOURCE_GRADIENT_FIT_NOT_TERRAIN_ADMISSION",
+    "free_cells": 12868,
+    "edges": 25487,
+    "iterations": 751,
+    "residual_l2": 3.894063516645754e-08,
+    "residual_limit": 3.931948542415601e-08,
+    "edge_error_energy_before": 149082.78993102792,
+    "edge_error_energy_after": 6029.176443363728,
+    "maximum_correction_m": 67.39772141490015,
+    "held_values_exact": true,
+    "limitations": [
+      "No physical erosion or material law.",
+      "No feature assignment, channel or outlet invented.",
+      "Harmonic interior changes can alter slope and drainage; saved checks remain required.",
+      "No bank, morphology, no-copy or full terrain admission."
+    ]
+  },
+  "conditioning": {
+    "status": "SOURCE_GRADIENT_FIT_NOT_TERRAIN_ADMISSION",
+    "free_cells": 12868,
+    "edges": 25487,
+    "iterations": 751,
+    "edge_error_energy_before": 149082.78993102792,
+    "edge_error_energy_after": 6288.67183883412,
+    "maximum_correction_m": 71.29147660715357,
+    "held_values_exact": true,
+    "limitations": [
+      "No physical erosion or material law.",
+      "No feature assignment, channel or outlet invented.",
+      "Harmonic interior changes can alter slope and drainage; saved checks remain required.",
+      "No bank, morphology, no-copy or full terrain admission."
+    ],
+    "downhill_constraints": {
+      "status": "DOWNHILL_CONSTRAINTS_NUMERICALLY_SATISFIED",
+      "edges": 2159,
+      "quadratic_solver": "clarabel_0.11.1_qdldl",
+      "iterations": 11,
+      "max_violation_m": 0.0,
+      "stationarity_max": 5.243117051634272e-11,
+      "negative_multiplier_max": 0.0,
+      "complementarity_gap": 1.1805648552628748e-06,
+      "complementarity_limit": 0.007139805904609692,
+      "objective": -71397.05904609693,
+      "tolerance_m": 1e-07,
+      "internal_scaled_tolerance": 2.566658019116329e-10,
+      "solve_seconds": 0.0896289,
+      "solver_binary_sha256": "4687781daff4828f8a34fedc446e9f7cea10aa578868d55b780097afeea2c9ff",
+      "limitation": "Numerical fit only; actual saved drainage and reference fidelity remain independent gates.",
+      "constraint_generation": true,
+      "constraint_rounds": [
+        {
+          "round": 1,
+          "active_edges": 99,
+          "status": "Solved",
+          "iterations": 10,
+          "solve_seconds": 0.0901529,
+          "primal_residual": 7.644433675262827e-16,
+          "dual_residual": 5.286156832109429e-13,
+          "new_violations": 43
+        },
+        {
+          "round": 2,
+          "active_edges": 142,
+          "status": "Solved",
+          "iterations": 11,
+          "solve_seconds": 0.0882955,
+          "primal_residual": 1.0496554859228131e-16,
+          "dual_residual": 6.523661673458158e-14,
+          "new_violations": 7
+        },
+        {
+          "round": 3,
+          "active_edges": 149,
+          "status": "Solved",
+          "iterations": 11,
+          "solve_seconds": 0.0908454,
+          "primal_residual": 1.2451938082054872e-16,
+          "dual_residual": 7.555834889550078e-14,
+          "new_violations": 3
+        },
+        {
+          "round": 4,
+          "active_edges": 152,
+          "status": "Solved",
+          "iterations": 11,
+          "solve_seconds": 0.0896289,
+          "primal_residual": 1.163407657064843e-16,
+          "dual_residual": 6.990615385316575e-14,
+          "new_violations": 0
+        }
+      ],
+      "total_backend_seconds": 0.3808216000034008,
+      "minimum_actual_drop_m": 5.0000193269283955e-05
+    },
+    "unconstrained_normal_residual_l2": 3.894063516645754e-08,
+    "unconstrained_normal_residual_limit": 3.931948542415601e-08
+  }
+}

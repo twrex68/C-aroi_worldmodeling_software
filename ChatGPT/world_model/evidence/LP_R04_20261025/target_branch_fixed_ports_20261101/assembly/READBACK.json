@@ -1,0 +1,44 @@
+{
+  "status": "TARGET_SOURCE_GRADIENT_INPUT_NOT_TERRAIN",
+  "free_cells": 1377869,
+  "source_unit_cells": 748112,
+  "supported_cells": 1079491,
+  "unsupported_cells": 298378,
+  "maximum_context_distance_cells": 81.39410298049853,
+  "held_crossings_unchanged": true,
+  "alignment": "Source cell means retained under index-aligned quarter rotations/translations; target metric checked independently.",
+  "limitations": [
+    "Regionally varying context ownership is a numerical gradient join, not geology.",
+    "Source texture datum offsets are not adopted terrain heights.",
+    "Full fitted drainage, class morphology and source/placement novelty remain gates."
+  ],
+  "payload_sha256": "877f1ffc29992bf8f6c408b2022c5a4e3ef560fb433a36aaf0984dbc43edf370",
+  "placement_sha256": "4aec8b6be4698a4555efd0035d4a7ef7d4e5875d41fcb398eb5e210a9bac57d1",
+  "manifest_sha256": "81cc5dbf413a145cb3ce77478ce7afc7102c112aee1b2062d33c63971f958d9d",
+  "producer_sha256": "e771c538481bfb02c48fa4750427ab83d8fa8d9393d40241be6f7326523eb7ce",
+  "script_sha256": "0f343835121dbbe331e7ecc6b3e2442a0773aac3367e73896ff1c70cd4c9fd30",
+  "checks": [
+    "saved_arrays_exact",
+    "complete_unit_context_ownership_exact",
+    "every_context_sample_matches_source_and_datum",
+    "no_held_ownership",
+    "held_crossing_differences_exact"
+  ],
+  "per_reference_context_cells": {
+    "nebraska_loess": 183420,
+    "kansas_west": 182336,
+    "georgia_plain": 175020,
+    "uruguay_lomadas": 177646,
+    "campina_cordoba": 190212,
+    "campina_guadalete": 170857
+  },
+  "context_cells_per_unit_percentiles": [
+    16.0,
+    18.0,
+    26.0,
+    107.0,
+    1902.0
+  ],
+  "seconds": 7.837402399993152,
+  "terrain_attempts": 0
+}

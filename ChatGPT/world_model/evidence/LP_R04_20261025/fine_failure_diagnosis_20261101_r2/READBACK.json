@@ -1,0 +1,277 @@
+{
+  "status": "FAILURE_CAUSE_DIAGNOSTICS_NO_TERRAIN",
+  "profile_sha256": "ae19900a2e277cec899ced96019879aec97435ae059f93f7c60fd0344c0e3bc3",
+  "script_sha256": "48dbdd7cf030262753c5810763c5dfa17ad361960dc3882935d1fa16a16118d1",
+  "inputs": {
+    "source": {
+      "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\fine_source_support_20261031\\fine_source_support.npz",
+      "sha256": "6b846657a89b73d9d56312935c4d7e78a901503ce2f5189f0c6114cb222e850c"
+    },
+    "guard": {
+      "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\fine_transfer_check_20261031\\transfer_guard.npz",
+      "sha256": "1e68c7c6a595c39f34b94cfd8a62e4eefa51c7467861fabd6bc65d3004115832"
+    },
+    "assembly": {
+      "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\target_branch_height_order_20261101_r2\\assembly\\source_context.npz",
+      "sha256": "663744865747e867b85b23a94eac467ddcde15d4ef3d72b5d15ad90d85e2b02a"
+    },
+    "witness": {
+      "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\target_branch_height_order_20261101_r2\\witness\\witness.npz",
+      "sha256": "2d62f6673e9bc67e92a202ed59ef1c382d10d90ce61e67b7e82863b92a4de7a1"
+    }
+  },
+  "source_bed_compatibility": {
+    "internal_unit_edges": 1139329,
+    "source_only_nondescending": 0,
+    "baseline_uphill_internal_edges": 572245,
+    "source_plus_bed_conflicting_edges": 3713,
+    "source_plus_bed_conflicting_drop_m": {
+      "count": 3713,
+      "minimum": -1.0976272614465898,
+      "p05": -0.5349863344694427,
+      "median": -0.1576807612842117,
+      "p95": -0.007363695833396386,
+      "maximum": -8.007581033098177e-05
+    },
+    "source_drop_m": {
+      "count": 1139329,
+      "minimum": 0.0001254632738039163,
+      "p05": 0.495819953464796,
+      "median": 2.8230662727190534,
+      "p95": 9.614037525322672,
+      "maximum": 25.872050427529615
+    },
+    "baseline_drop_m": {
+      "count": 1139329,
+      "minimum": -1.112640380859375,
+      "p05": -0.266876220703125,
+      "median": -0.000274658203125,
+      "p95": 0.462890625,
+      "maximum": 1.114013671875
+    },
+    "note": "Exact endpoint differences within each complete source unit; adding the regional bed can reverse its original downhill direction. No diagonal interpolation is used."
+  },
+  "checkpoints": [
+    {
+      "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\lp_rolling_gis_75m_20261101_candidate1\\solver_return_05.npz",
+      "sha256": "a4386ac5fbc48258d57a6902364ee777aa12d1594eaf44f333ccc94773ca1f2c",
+      "correction_m": {
+        "count": 1377869,
+        "minimum": -397.5302130727703,
+        "p05": -234.14291095441178,
+        "median": -4.945828816896439,
+        "p95": 10.824105683548794,
+        "maximum": 41.90897391844413
+      },
+      "violations": 153308,
+      "near_active_feasible": 0,
+      "minimum_valid_height_m": -186.5098876953125,
+      "grouped": {
+        "internal_source_unit": {
+          "edges": 1139329,
+          "violations": 137621,
+          "slack_m": {
+            "count": 1139329,
+            "minimum": -49.99892315761847,
+            "p05": -0.7050157052268649,
+            "median": 1.3785263891023423,
+            "p95": 6.020535321526096,
+            "maximum": 27.24194519392966
+          }
+        },
+        "source_unit_exit": {
+          "edges": 37011,
+          "violations": 7798,
+          "slack_m": {
+            "count": 37011,
+            "minimum": -33.7225568594632,
+            "p05": -1.2507552711485914,
+            "median": 0.1177571845448373,
+            "p95": 2.103551362698707,
+            "maximum": 9.59619622635264
+          }
+        },
+        "unowned_context": {
+          "edges": 201529,
+          "violations": 7552,
+          "slack_m": {
+            "count": 201529,
+            "minimum": -50.80226922411069,
+            "p05": 0.042674123631889334,
+            "median": 0.6622613808765099,
+            "p95": 4.522362413940943,
+            "maximum": 44.16833104712247
+          }
+        },
+        "fixed_inflow": {
+          "edges": 3602,
+          "violations": 337,
+          "slack_m": {
+            "count": 3602,
+            "minimum": -2.6670469507563723,
+            "p05": -0.30670406975472925,
+            "median": 0.29452186799963176,
+            "p95": 2.64728509144026,
+            "maximum": 7.437699162144861
+          }
+        }
+      },
+      "gradient_diagnostics": {
+        "east": {
+          "edges": 904181,
+          "source_increment_rms_m": 3.1647622190714384,
+          "iterate_increment_rms_m": 2.1192222395292966,
+          "increment_error_rms_m": 2.0164402393744387,
+          "full_objective_edge_error_rms_m": 2.0164402393744387
+        },
+        "south": {
+          "edges": 882799,
+          "source_increment_rms_m": 3.0578755152970336,
+          "iterate_increment_rms_m": 2.129015584389525,
+          "increment_error_rms_m": 1.857874065452723,
+          "full_objective_edge_error_rms_m": 1.857874065452723
+        }
+      },
+      "not_terrain": true
+    },
+    {
+      "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\lp_rolling_gis_75m_20261101_retry1\\solver_return_05.npz",
+      "sha256": "45739dcba7e7ea81bfce934e6446b2a8a9f6e1595054696a276c72dd3f0e1620",
+      "correction_m": {
+        "count": 1377869,
+        "minimum": -2042.8240241587002,
+        "p05": -1659.127066187301,
+        "median": -576.560714511489,
+        "p95": -29.688982397957986,
+        "maximum": 225.95417873650288
+      },
+      "violations": 256133,
+      "near_active_feasible": 0,
+      "minimum_valid_height_m": -1738.656482654794,
+      "grouped": {
+        "internal_source_unit": {
+          "edges": 1139329,
+          "violations": 217154,
+          "slack_m": {
+            "count": 1139329,
+            "minimum": -153.97654493420956,
+            "p05": -8.02206303608076,
+            "median": 6.419846878876877,
+            "p95": 13.660871971268191,
+            "maximum": 215.76635560215502
+          }
+        },
+        "source_unit_exit": {
+          "edges": 37011,
+          "violations": 4602,
+          "slack_m": {
+            "count": 37011,
+            "minimum": -88.01114458529028,
+            "p05": -4.963916577060135,
+            "median": 10.299735671122875,
+            "p95": 11.200978314569369,
+            "maximum": 66.56771729556326
+          }
+        },
+        "unowned_context": {
+          "edges": 201529,
+          "violations": 34058,
+          "slack_m": {
+            "count": 201529,
+            "minimum": -76.37246951541695,
+            "p05": -6.019072064612436,
+            "median": 9.873951794413836,
+            "p95": 11.282187418382946,
+            "maximum": 106.23852374620944
+          }
+        },
+        "fixed_inflow": {
+          "edges": 3602,
+          "violations": 319,
+          "slack_m": {
+            "count": 3602,
+            "minimum": -38.842221792014385,
+            "p05": -1.5341915165823705,
+            "median": 10.58369187516871,
+            "p95": 16.628287295923542,
+            "maximum": 117.7426129266228
+          }
+        }
+      },
+      "gradient_diagnostics": {
+        "east": {
+          "edges": 904181,
+          "source_increment_rms_m": 3.1647622190714384,
+          "iterate_increment_rms_m": 7.817805649372064,
+          "increment_error_rms_m": 7.579274771274282,
+          "full_objective_edge_error_rms_m": 7.579274771274282
+        },
+        "south": {
+          "edges": 882799,
+          "source_increment_rms_m": 3.0578755152970336,
+          "iterate_increment_rms_m": 7.264073870778389,
+          "increment_error_rms_m": 7.2549752175796876,
+          "full_objective_edge_error_rms_m": 7.2549752175796876
+        }
+      },
+      "not_terrain": true
+    }
+  ],
+  "solver_history": [
+    {
+      "round": 1,
+      "active_edges": 306176,
+      "status": "Solved",
+      "iterations": 16,
+      "solve_seconds": 181.4936727,
+      "primal_residual": 7.641803891796661e-17,
+      "dual_residual": 3.3222071041857656e-14,
+      "new_violations": 28852
+    },
+    {
+      "round": 2,
+      "active_edges": 335028,
+      "status": "Solved",
+      "iterations": 16,
+      "solve_seconds": 196.5548107,
+      "primal_residual": 2.0181822978040565e-15,
+      "dual_residual": 7.430786243562507e-13,
+      "new_violations": 10387
+    },
+    {
+      "round": 3,
+      "active_edges": 345415,
+      "status": "Solved",
+      "iterations": 19,
+      "solve_seconds": 224.7173668,
+      "primal_residual": 6.871301262517344e-17,
+      "dual_residual": 3.81732120331235e-14,
+      "new_violations": 34155
+    },
+    {
+      "round": 4,
+      "active_edges": 379570,
+      "status": "Solved",
+      "iterations": 20,
+      "solve_seconds": 228.1853393,
+      "primal_residual": 3.6347751389038095e-16,
+      "dual_residual": 8.779081946143485e-14,
+      "new_violations": 43435
+    },
+    {
+      "round": 5,
+      "active_edges": 423005,
+      "status": "MaxTime",
+      "iterations": 2,
+      "solve_seconds": 36.7537738,
+      "primal_residual": 0.017410281919236107,
+      "dual_residual": 0.8570705244524502
+    }
+  ],
+  "seconds": 2.159414399997331,
+  "limitations": [
+    "Partial iterates cannot establish final fidelity, stationarity or hydrologic acceptance.",
+    "Source/bed conflicts diagnose objective-versus-order tension; they do not make the certified feasible inequalities mathematically inconsistent.",
+    "No extra solve, terrain candidate, relaxed constraint or new layout."
+  ]
+}

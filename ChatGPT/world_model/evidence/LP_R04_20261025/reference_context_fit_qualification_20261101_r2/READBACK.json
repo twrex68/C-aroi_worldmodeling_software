@@ -1,0 +1,514 @@
+{
+  "status": "ACTUAL_PLACEMENT_CONDITIONAL_FIT_NOT_PILOT",
+  "forest": {
+    "status": "PRESCRIBED_FOREST_FEASIBLE_NOT_TERRAIN",
+    "fixed_headroom_m": 2.166473388671875,
+    "worst_fixed_node": 6799517,
+    "maximum_free_path_edges": 6369,
+    "free_cells": 1377869,
+    "terrain_attempts": 0,
+    "required_edge_drops_preserved": true,
+    "numerical_epsilon_m": 8.50130822740494e-05,
+    "minimum_actual_drop_m": 8.501308229824645e-05,
+    "minimum_constraint_drop_m": 4.25065411370247e-05,
+    "edges": 1381471,
+    "limitations": [
+      "Witness is a bounded numerical feasibility certificate, not terrain.",
+      "Raw final terminal transfer and source fidelity remain independent requirements."
+    ]
+  },
+  "source_routing": {
+    "status": "SOURCE_GUIDED_FEASIBLE_WITNESS_NOT_TERRAIN",
+    "free_cells": 1377869,
+    "edges": 1381471,
+    "fixed_incoming_edges": 3602,
+    "immutable_receiving_pairs": 4289,
+    "excluded_reentry_pairs": 21925,
+    "chosen_receiving_pair": [
+      6797200,
+      6799517
+    ],
+    "receiving_height_m": 298.73779296875,
+    "fixed_inflow_min_headroom_m": 2.166473388671875,
+    "max_tree_depth": 6368,
+    "numerical_epsilon_m": 8.502642812683968e-05,
+    "minimum_actual_drop_m": 8.502642810981342e-05,
+    "minimum_constraint_drop_m": 4.251321405490671e-05,
+    "suggested_constraint_tolerance_m": 1e-07,
+    "changed_free_receivers": 1194447,
+    "cost_units": null,
+    "limitations": [
+      "Only numerical basin-spill connectivity is inferred; no lake removal, erosion history or terrain acceptance is established.",
+      "Witness heights are numerical feasibility evidence, not final terrain.",
+      "Final fitted raw terminal transfer, geography, novelty and all reference comparisons remain required."
+    ],
+    "routing_method": "source_descent_with_basin_spill_path_reversal",
+    "basin_connections": {
+      "source_basins": 11959,
+      "changed_raw_receivers": 40224,
+      "spill_links": 11958,
+      "preserved_raw_receivers": 1337645,
+      "minimum_spill_m": 299.10727905796637,
+      "maximum_spill_m": 1019.7997949726218
+    }
+  },
+  "all_terminal_ids_exact": true,
+  "all_held_receivers_exact": true,
+  "windows": [
+    {
+      "anchor_yx": [
+        836,
+        526
+      ],
+      "bounds_yxyx": [
+        786,
+        887,
+        476,
+        577
+      ],
+      "fit": {
+        "status": "SOURCE_GRADIENT_FIT_NOT_TERRAIN_ADMISSION",
+        "free_cells": 9801,
+        "edges": 20200,
+        "iterations": 0,
+        "edge_error_energy_before": 542219.4833201893,
+        "edge_error_energy_after": 40743.260017187225,
+        "maximum_correction_m": 67.96167125075739,
+        "held_values_exact": true,
+        "limitations": [
+          "No physical erosion or material law.",
+          "No feature assignment, channel or outlet invented.",
+          "Harmonic interior changes can alter slope and drainage; saved checks remain required.",
+          "No bank, morphology, no-copy or full terrain admission."
+        ],
+        "downhill_constraints": {
+          "status": "DOWNHILL_CONSTRAINTS_NUMERICALLY_SATISFIED",
+          "edges": 9918,
+          "quadratic_solver": "clarabel_0.11.1_qdldl",
+          "iterations": 16,
+          "max_violation_m": 0.0,
+          "stationarity_max": 2.052735759150437e-11,
+          "negative_multiplier_max": 0.0,
+          "complementarity_gap": 1.3616688688814155e-06,
+          "complementarity_limit": 0.025073911165150127,
+          "objective": -250738.1116515013,
+          "tolerance_m": 1e-07,
+          "internal_scaled_tolerance": 9.867435739509616e-11,
+          "solve_seconds": 0.1794191,
+          "solver_binary_sha256": "4687781daff4828f8a34fedc446e9f7cea10aa578868d55b780097afeea2c9ff",
+          "limitation": "Numerical fit only; actual saved drainage and reference fidelity remain independent gates.",
+          "constraint_generation": true,
+          "constraint_rounds": [
+            {
+              "round": 1,
+              "active_edges": 9918,
+              "status": "Solved",
+              "iterations": 16,
+              "solve_seconds": 0.1794191,
+              "primal_residual": 5.871464682358286e-16,
+              "dual_residual": 1.1018085171302539e-13,
+              "new_violations": 0
+            }
+          ],
+          "total_backend_seconds": 0.18809540002257563,
+          "minimum_actual_drop_m": 4.250654222914818e-05
+        },
+        "unconstrained_screen_skipped": true,
+        "initial_normal_residual_l2": 738.2268511350335
+      },
+      "held_exact": true,
+      "no_interior_raw_terminals": true,
+      "scope": "Actual placed source field with boundary heights from global feasibility witness; conditional method test, not production catchment or final routing acceptance."
+    },
+    {
+      "anchor_yx": [
+        966,
+        696
+      ],
+      "bounds_yxyx": [
+        916,
+        1017,
+        646,
+        747
+      ],
+      "fit": {
+        "status": "SOURCE_GRADIENT_FIT_NOT_TERRAIN_ADMISSION",
+        "free_cells": 9801,
+        "edges": 20200,
+        "iterations": 0,
+        "edge_error_energy_before": 1607664.0854863278,
+        "edge_error_energy_after": 320545.6058115179,
+        "maximum_correction_m": 188.94717379542075,
+        "held_values_exact": true,
+        "limitations": [
+          "No physical erosion or material law.",
+          "No feature assignment, channel or outlet invented.",
+          "Harmonic interior changes can alter slope and drainage; saved checks remain required.",
+          "No bank, morphology, no-copy or full terrain admission."
+        ],
+        "downhill_constraints": {
+          "status": "DOWNHILL_CONSTRAINTS_NUMERICALLY_SATISFIED",
+          "edges": 9941,
+          "quadratic_solver": "clarabel_0.11.1_qdldl",
+          "iterations": 25,
+          "max_violation_m": 0.0,
+          "stationarity_max": 2.23180410438529e-10,
+          "negative_multiplier_max": 0.0,
+          "complementarity_gap": 5.926002664940511e-07,
+          "complementarity_limit": 0.06435602398374048,
+          "objective": -643559.2398374048,
+          "tolerance_m": 1e-07,
+          "internal_scaled_tolerance": 4.94748005039507e-11,
+          "solve_seconds": 0.2203681,
+          "solver_binary_sha256": "4687781daff4828f8a34fedc446e9f7cea10aa578868d55b780097afeea2c9ff",
+          "limitation": "Numerical fit only; actual saved drainage and reference fidelity remain independent gates.",
+          "constraint_generation": true,
+          "constraint_rounds": [
+            {
+              "round": 1,
+              "active_edges": 9941,
+              "status": "Solved",
+              "iterations": 25,
+              "solve_seconds": 0.2203681,
+              "primal_residual": 2.8720982726965106e-16,
+              "dual_residual": 1.2101440917468565e-13,
+              "new_violations": 0
+            }
+          ],
+          "total_backend_seconds": 0.2278535999939777,
+          "minimum_actual_drop_m": 4.250654114912322e-05
+        },
+        "unconstrained_screen_skipped": true,
+        "initial_normal_residual_l2": 1243.179159582049
+      },
+      "held_exact": true,
+      "no_interior_raw_terminals": true,
+      "scope": "Actual placed source field with boundary heights from global feasibility witness; conditional method test, not production catchment or final routing acceptance."
+    },
+    {
+      "anchor_yx": [
+        623,
+        504
+      ],
+      "bounds_yxyx": [
+        573,
+        674,
+        454,
+        555
+      ],
+      "fit": {
+        "status": "SOURCE_GRADIENT_FIT_NOT_TERRAIN_ADMISSION",
+        "free_cells": 9801,
+        "edges": 20200,
+        "iterations": 0,
+        "edge_error_energy_before": 6429391.320621274,
+        "edge_error_energy_after": 1231178.6252544648,
+        "maximum_correction_m": 345.2979778850722,
+        "held_values_exact": true,
+        "limitations": [
+          "No physical erosion or material law.",
+          "No feature assignment, channel or outlet invented.",
+          "Harmonic interior changes can alter slope and drainage; saved checks remain required.",
+          "No bank, morphology, no-copy or full terrain admission."
+        ],
+        "downhill_constraints": {
+          "status": "DOWNHILL_CONSTRAINTS_NUMERICALLY_SATISFIED",
+          "edges": 9925,
+          "quadratic_solver": "clarabel_0.11.1_qdldl",
+          "iterations": 22,
+          "max_violation_m": 0.0,
+          "stationarity_max": 1.0488855833141672e-09,
+          "negative_multiplier_max": 0.0,
+          "complementarity_gap": 7.447168759005396e-06,
+          "complementarity_limit": 0.25991073476834015,
+          "objective": -2599106.347683402,
+          "tolerance_m": 1e-07,
+          "internal_scaled_tolerance": 2.6675119697220362e-11,
+          "solve_seconds": 0.1941338,
+          "solver_binary_sha256": "4687781daff4828f8a34fedc446e9f7cea10aa578868d55b780097afeea2c9ff",
+          "limitation": "Numerical fit only; actual saved drainage and reference fidelity remain independent gates.",
+          "constraint_generation": true,
+          "constraint_rounds": [
+            {
+              "round": 1,
+              "active_edges": 9925,
+              "status": "Solved",
+              "iterations": 22,
+              "solve_seconds": 0.1941338,
+              "primal_residual": 3.363261506575476e-16,
+              "dual_residual": 1.7725122219792383e-13,
+              "new_violations": 0
+            }
+          ],
+          "total_backend_seconds": 0.20020160000422038,
+          "minimum_actual_drop_m": 4.2506541490183736e-05
+        },
+        "unconstrained_screen_skipped": true,
+        "initial_normal_residual_l2": 2478.2809460439753
+      },
+      "held_exact": true,
+      "no_interior_raw_terminals": true,
+      "scope": "Actual placed source field with boundary heights from global feasibility witness; conditional method test, not production catchment or final routing acceptance."
+    },
+    {
+      "anchor_yx": [
+        1693,
+        1385
+      ],
+      "bounds_yxyx": [
+        1643,
+        1744,
+        1335,
+        1436
+      ],
+      "fit": {
+        "status": "SOURCE_GRADIENT_FIT_NOT_TERRAIN_ADMISSION",
+        "free_cells": 9801,
+        "edges": 20200,
+        "iterations": 0,
+        "edge_error_energy_before": 759860.553290194,
+        "edge_error_energy_after": 77531.00681651599,
+        "maximum_correction_m": 75.3403897769393,
+        "held_values_exact": true,
+        "limitations": [
+          "No physical erosion or material law.",
+          "No feature assignment, channel or outlet invented.",
+          "Harmonic interior changes can alter slope and drainage; saved checks remain required.",
+          "No bank, morphology, no-copy or full terrain admission."
+        ],
+        "downhill_constraints": {
+          "status": "DOWNHILL_CONSTRAINTS_NUMERICALLY_SATISFIED",
+          "edges": 9965,
+          "quadratic_solver": "clarabel_0.11.1_qdldl",
+          "iterations": 18,
+          "max_violation_m": 0.0,
+          "stationarity_max": 3.9442509263028225e-10,
+          "negative_multiplier_max": 0.0,
+          "complementarity_gap": 1.1839943691329353e-05,
+          "complementarity_limit": 0.034116577323683915,
+          "objective": -341164.77323683916,
+          "tolerance_m": 1e-07,
+          "internal_scaled_tolerance": 7.503368828073023e-11,
+          "solve_seconds": 0.1746145,
+          "solver_binary_sha256": "4687781daff4828f8a34fedc446e9f7cea10aa578868d55b780097afeea2c9ff",
+          "limitation": "Numerical fit only; actual saved drainage and reference fidelity remain independent gates.",
+          "constraint_generation": true,
+          "constraint_rounds": [
+            {
+              "round": 1,
+              "active_edges": 9965,
+              "status": "Solved",
+              "iterations": 18,
+              "solve_seconds": 0.1746145,
+              "primal_residual": 4.5614341679265545e-15,
+              "dual_residual": 4.601372096000038e-13,
+              "new_violations": 0
+            }
+          ],
+          "total_backend_seconds": 0.18072830000892282,
+          "minimum_actual_drop_m": 4.250654416182442e-05
+        },
+        "unconstrained_screen_skipped": true,
+        "initial_normal_residual_l2": 870.4881380033488
+      },
+      "held_exact": true,
+      "no_interior_raw_terminals": true,
+      "scope": "Actual placed source field with boundary heights from global feasibility witness; conditional method test, not production catchment or final routing acceptance."
+    },
+    {
+      "anchor_yx": [
+        1432,
+        1322
+      ],
+      "bounds_yxyx": [
+        1382,
+        1483,
+        1272,
+        1373
+      ],
+      "fit": {
+        "status": "SOURCE_GRADIENT_FIT_NOT_TERRAIN_ADMISSION",
+        "free_cells": 9801,
+        "edges": 20200,
+        "iterations": 0,
+        "edge_error_energy_before": 5030474.352472049,
+        "edge_error_energy_after": 947791.5361276811,
+        "maximum_correction_m": 328.0050478867706,
+        "held_values_exact": true,
+        "limitations": [
+          "No physical erosion or material law.",
+          "No feature assignment, channel or outlet invented.",
+          "Harmonic interior changes can alter slope and drainage; saved checks remain required.",
+          "No bank, morphology, no-copy or full terrain admission."
+        ],
+        "downhill_constraints": {
+          "status": "DOWNHILL_CONSTRAINTS_NUMERICALLY_SATISFIED",
+          "edges": 9930,
+          "quadratic_solver": "clarabel_0.11.1_qdldl",
+          "iterations": 23,
+          "max_violation_m": 0.0,
+          "stationarity_max": 5.093651706368843e-09,
+          "negative_multiplier_max": 0.0,
+          "complementarity_gap": 6.739240167804402e-06,
+          "complementarity_limit": 0.20413424081721865,
+          "objective": -2041341.4081721865,
+          "tolerance_m": 1e-07,
+          "internal_scaled_tolerance": 1.515700665795273e-11,
+          "solve_seconds": 0.2052448,
+          "solver_binary_sha256": "4687781daff4828f8a34fedc446e9f7cea10aa578868d55b780097afeea2c9ff",
+          "limitation": "Numerical fit only; actual saved drainage and reference fidelity remain independent gates.",
+          "constraint_generation": true,
+          "constraint_rounds": [
+            {
+              "round": 1,
+              "active_edges": 9930,
+              "status": "Solved",
+              "iterations": 23,
+              "solve_seconds": 0.2052448,
+              "primal_residual": 1.0843044585348068e-16,
+              "dual_residual": 6.765455677337931e-13,
+              "new_violations": 0
+            }
+          ],
+          "total_backend_seconds": 0.21140400000149384,
+          "minimum_actual_drop_m": 4.250654143334032e-05
+        },
+        "unconstrained_screen_skipped": true,
+        "initial_normal_residual_l2": 2256.2782656413324
+      },
+      "held_exact": true,
+      "no_interior_raw_terminals": true,
+      "scope": "Actual placed source field with boundary heights from global feasibility witness; conditional method test, not production catchment or final routing acceptance."
+    },
+    {
+      "anchor_yx": [
+        1961,
+        1739
+      ],
+      "bounds_yxyx": [
+        1911,
+        2012,
+        1689,
+        1790
+      ],
+      "fit": {
+        "status": "SOURCE_GRADIENT_FIT_NOT_TERRAIN_ADMISSION",
+        "free_cells": 9801,
+        "edges": 20200,
+        "iterations": 0,
+        "edge_error_energy_before": 661304.5505750489,
+        "edge_error_energy_after": 54578.6569503111,
+        "maximum_correction_m": 71.11426566718139,
+        "held_values_exact": true,
+        "limitations": [
+          "No physical erosion or material law.",
+          "No feature assignment, channel or outlet invented.",
+          "Harmonic interior changes can alter slope and drainage; saved checks remain required.",
+          "No bank, morphology, no-copy or full terrain admission."
+        ],
+        "downhill_constraints": {
+          "status": "DOWNHILL_CONSTRAINTS_NUMERICALLY_SATISFIED",
+          "edges": 9924,
+          "quadratic_solver": "clarabel_0.11.1_qdldl",
+          "iterations": 22,
+          "max_violation_m": 0.0,
+          "stationarity_max": 7.155165349104209e-12,
+          "negative_multiplier_max": 0.0,
+          "complementarity_gap": 7.767379662426684e-06,
+          "complementarity_limit": 0.030336394681236962,
+          "objective": -303362.9468123696,
+          "tolerance_m": 1e-07,
+          "internal_scaled_tolerance": 7.954290022977058e-11,
+          "solve_seconds": 0.1953467,
+          "solver_binary_sha256": "4687781daff4828f8a34fedc446e9f7cea10aa578868d55b780097afeea2c9ff",
+          "limitation": "Numerical fit only; actual saved drainage and reference fidelity remain independent gates.",
+          "constraint_generation": true,
+          "constraint_rounds": [
+            {
+              "round": 1,
+              "active_edges": 9924,
+              "status": "Solved",
+              "iterations": 22,
+              "solve_seconds": 0.1953467,
+              "primal_residual": 3.1590537394765436e-16,
+              "dual_residual": 2.0415969541009896e-14,
+              "new_violations": 0
+            }
+          ],
+          "total_backend_seconds": 0.20109170000068843,
+          "minimum_actual_drop_m": 4.250654268389553e-05
+        },
+        "unconstrained_screen_skipped": true,
+        "initial_normal_residual_l2": 819.5810527073492
+      },
+      "held_exact": true,
+      "no_interior_raw_terminals": true,
+      "scope": "Actual placed source field with boundary heights from global feasibility witness; conditional method test, not production catchment or final routing acceptance."
+    }
+  ],
+  "source_gradient_comparisons": [
+    {
+      "id": "nebraska_loess",
+      "within_unit_edges": 6680,
+      "source_difference_rms_m": 2.3271628497363226,
+      "output_increment_rms_m": 2.1756410554586263,
+      "retained_rms_ratio": 0.9348899049781306,
+      "error_rms_m": 0.6759006840661379
+    },
+    {
+      "id": "kansas_west",
+      "within_unit_edges": 5298,
+      "source_difference_rms_m": 1.4840105795481504,
+      "output_increment_rms_m": 1.9710644471096581,
+      "retained_rms_ratio": 1.3282010750285926,
+      "error_rms_m": 1.5655872912481517
+    },
+    {
+      "id": "georgia_plain",
+      "within_unit_edges": 6252,
+      "source_difference_rms_m": 1.9787688534456231,
+      "output_increment_rms_m": 3.3253264469436976,
+      "retained_rms_ratio": 1.6805027232732708,
+      "error_rms_m": 2.852217727255351
+    },
+    {
+      "id": "uruguay_lomadas",
+      "within_unit_edges": 8212,
+      "source_difference_rms_m": 2.286048638142575,
+      "output_increment_rms_m": 2.2812549189028695,
+      "retained_rms_ratio": 0.997903054572102,
+      "error_rms_m": 1.2256276240652408
+    },
+    {
+      "id": "campina_cordoba",
+      "within_unit_edges": 7256,
+      "source_difference_rms_m": 3.857699465035113,
+      "output_increment_rms_m": 3.849835263799123,
+      "retained_rms_ratio": 0.9979614271906695,
+      "error_rms_m": 2.826347288760424
+    },
+    {
+      "id": "campina_guadalete",
+      "within_unit_edges": 6217,
+      "source_difference_rms_m": 3.165164431066222,
+      "output_increment_rms_m": 3.084771536205224,
+      "retained_rms_ratio": 0.9746007208750552,
+      "error_rms_m": 0.7299857924978136
+    }
+  ],
+  "unit_cell_percentiles": [
+    16.0,
+    33.0,
+    359.0,
+    750.0,
+    750.0
+  ],
+  "context_crossing_squares": 233462,
+  "curl_rms_m": 2.903395750250578,
+  "payload_sha256": "c3b712a7e0aefb2a1d31b983138dcbbfa3dd45c00a71b00bbe5751712e491035",
+  "witness_sha256": "935dacbf4c11195a0bc00cd4d6ea718627e6e6b4921d7f80bb3d7d466de9439f",
+  "producer_sha256": "1867bcde352f4810709f7b72a59f1cc83e3afa37b80b06b1265ce8b88b29236a",
+  "placement_sha256": "9766e0eef2e1c1102574b5af4cfcd700e5ad961fc0d4b3ad80c1eee510b6f70c",
+  "seconds": 16.926759299996775,
+  "terrain_attempts": 0
+}

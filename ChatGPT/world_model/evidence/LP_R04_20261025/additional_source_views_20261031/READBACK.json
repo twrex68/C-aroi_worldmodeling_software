@@ -1,0 +1,2457 @@
+{
+  "status": "SOURCE_READBACK_NOT_BANK_ADMISSION",
+  "sources": [
+    {
+      "id": "nebraska_loess",
+      "dtm": {
+        "id": "nebraska_loess_dtm",
+        "format": "gdal_average_geotiff_zip",
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\additional_bare_earth_20261031\\fine_gis_raw.zip",
+        "sha256": "2ce8e4d768227d08565aba801da767c61b23462ed88ce96f0a0d9c857f9134b5",
+        "centre_wgs84": [
+          40.5,
+          -96.5
+        ],
+        "members": [
+          {
+            "member": "nebraska_3dep_locked10m.tif",
+            "sha256": "684bc6afef330c8b366000b294322df7b175d8899c661260e68e68f148cfb6ae",
+            "crs": "EPSG:4326",
+            "registration": "Area"
+          }
+        ],
+        "vertical_datum": "North American Vertical Datum of 1988 (NAVD 88)"
+      },
+      "dsm": {
+        "member": "nebraska_loess.tif",
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025/earth_plains_discovery_20261031_r2/earth_reference_raw.zip",
+        "sha256": "31196d4e99ca65c75a02e329d1ab136217fa04a0de4fa872f6abe6b2900b38e9",
+        "source_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N40_00_W097_00_DEM/Copernicus_DSM_COG_10_N40_00_W097_00_DEM.tif",
+        "format": "gdal_average_geotiff_zip",
+        "candidate_subclasses": [
+          "plains/rolling_loess",
+          "plains/humid_dissected"
+        ],
+        "id": "nebraska_loess_dsm",
+        "centre_wgs84": [
+          40.5,
+          -96.5
+        ],
+        "member_sha256": "5fdaba6942e9aa1d91d88f4d0c2ed48f08375e73f430e1644dabb9c369d251ab",
+        "vertical_datum": "EGM2008 per provider; relative-landform inspection only",
+        "members": [
+          {
+            "member": "nebraska_loess.tif",
+            "sha256": "5fdaba6942e9aa1d91d88f4d0c2ed48f08375e73f430e1644dabb9c369d251ab",
+            "crs": "EPSG:4326",
+            "registration": "Point"
+          }
+        ]
+      },
+      "native_catalogue": {
+        "OBJECTID": 5520,
+        "Name": "n41w097",
+        "MinPS": 0,
+        "MaxPS": 27,
+        "LowPS": 10.307360350155633,
+        "HighPS": 16,
+        "Category": 1,
+        "Tag": "Dataset",
+        "GroupName": "",
+        "ProductName": "USGS_3DEP",
+        "CenterX": -10742331.76190887,
+        "CenterY": 4939143.617249318,
+        "ZOrder": null,
+        "Shape_Length": 516010.6200999964,
+        "Shape_Area": 16333350878.92034,
+        "Dataset_ID": "usgs",
+        "Best": 22645,
+        "DEM_Type": 1,
+        "Source": "USGS",
+        "VerticalDatum": "North American Vertical Datum of 1988 (NAVD 88)",
+        "AcquisitionDate": 1702944000000,
+        "URL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/13/TIFF/current/n41w097/USGS_13_n41w097.tif",
+        "Metadata": "D:\\USGS_3DEP\\data\\13\\n41w097\\USGS_13_n41w097.xml",
+        "pubdate": 20260326,
+        "title": "USGS 1/3 Arc Second n41w097 20260325",
+        "Resolution_X": "9.25925927753796E-05",
+        "Resolution_Y": -9.259259269220167e-05,
+        "Cdate": null,
+        "StartDate": 20100101,
+        "EndDate": "20231219"
+      },
+      "header": {
+        "shape": [
+          2048,
+          2048
+        ],
+        "crs": "EPSG:4326",
+        "registration": "Area",
+        "transform": [
+          0.00011549661840283554,
+          0.0,
+          -96.6182685372445,
+          0.0,
+          -8.782431764013665e-05,
+          40.5899321012635,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "units": [
+          null
+        ],
+        "nodata": null
+      },
+      "imagery": {
+        "id": "nebraska_loess",
+        "centre_wgs84": [
+          40.5,
+          -96.5
+        ],
+        "bbox_wgs84": [
+          -96.61826853724455,
+          40.41006789873646,
+          -96.38173146275545,
+          40.58993210126354
+        ],
+        "size": [
+          1280,
+          1280
+        ],
+        "layer": "Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual",
+        "time": "2000-12-01",
+        "provider": "NASA GIBS / Landsat WELD",
+        "underlying_product": "GWELDYR v031 annual 30 m",
+        "documentation": "https://nasa-gibs.github.io/gibs-api-docs/access-basics/",
+        "role": "scientific land-cover/channel/landform context; not an elevation field or cloud-mask qualification",
+        "service_url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi",
+        "metadata_url": "https://gibs.earthdata.nasa.gov/layer-metadata/v1.0/Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual.json",
+        "capabilities_url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetCapabilities&VERSION=1.1.1",
+        "linked_dem_member_sha256": "5fdaba6942e9aa1d91d88f4d0c2ed48f08375e73f430e1644dabb9c369d251ab",
+        "qualified_bank": false,
+        "metadata_url_evidence": {
+          "member": "uruguay_lomadas_metadata_url.raw",
+          "sha256": "801538b086e7d7896ce4b4efc1f3ea68107b36f66e9e070de81c89a2f75eff47"
+        },
+        "capabilities_url_evidence": {
+          "member": "uruguay_lomadas_capabilities_url.raw",
+          "sha256": "b5c4f29c5199c6fcfcb45aa0e5baf12a8e07f37954217189594c694a0d94e44f"
+        },
+        "layer_metadata": {
+          "Name": "Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual",
+          "Title": "Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual",
+          "Dimension": null,
+          "Extent": "1983-12-01/1985-12-01/P1Y,1988-12-01/1990-12-01/P1Y,1998-12-01/2000-12-01/P1Y"
+        },
+        "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&SRS=EPSG%3A4326&BBOX=-96.61826853724455%2C40.41006789873646%2C-96.38173146275545%2C40.58993210126354&WIDTH=1280&HEIGHT=1280&LAYERS=Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual&STYLES=&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2000-12-01",
+        "member": "nebraska_loess.png",
+        "sha256": "4e60840e9cb45f8a7e53d8858cc73eb04a712640cf12d7112e0e307e75d1d854",
+        "bytes": 1599878,
+        "mode": "RGBA",
+        "shape": [
+          1280,
+          1280,
+          4
+        ],
+        "valid_fraction": 1.0,
+        "pixel_rgb_std": [
+          25.267375564418778,
+          17.699837166997206,
+          19.62036939268575
+        ],
+        "seconds": 0.8344486999994842
+      },
+      "dsm_minus_dtm_relative_m": [
+        -4.6147308349609375,
+        -0.863388671875,
+        -0.5696884155273437,
+        0.0,
+        3.083134460449217,
+        7.898616333007827,
+        16.645462036132812
+      ],
+      "difference_limitations": "Median offset removed for relative morphology only; not a vertical datum transformation or bare-earth accuracy test."
+    },
+    {
+      "id": "kansas_west",
+      "dtm": {
+        "id": "kansas_west_dtm",
+        "format": "gdal_average_geotiff_zip",
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\additional_bare_earth_20261031\\fine_gis_raw.zip",
+        "sha256": "2ce8e4d768227d08565aba801da767c61b23462ed88ce96f0a0d9c857f9134b5",
+        "centre_wgs84": [
+          39.5,
+          -100.5
+        ],
+        "members": [
+          {
+            "member": "kansas_west_3dep_locked10m.tif",
+            "sha256": "c32389b2629e098ef85e6a6dc9a56b834e338f37bf4b9c35de681a4febc768f7",
+            "crs": "EPSG:4326",
+            "registration": "Area"
+          }
+        ],
+        "vertical_datum": "North American Vertical Datum of 1988 (NAVD 88)"
+      },
+      "dsm": {
+        "id": "kansas_west_dsm",
+        "format": "gdal_average_geotiff_zip",
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\earth_plains_discovery_20261031\\earth_reference_raw.zip",
+        "sha256": "e5dd444202db99be02b608c0ac5ad44cbe8c4032c7eac0c0777c8504c9f459f8",
+        "member": "kansas_west.tif",
+        "member_sha256": "9d452e3b3c6a208dc19b0e8041ce8aac0c31f08fcc3eafbb9adf7c1bb7f54023",
+        "centre_wgs84": [
+          39.5,
+          -100.5
+        ],
+        "candidate_subclasses": [
+          "plains/dry_dissected"
+        ],
+        "source_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N39_00_W101_00_DEM/Copernicus_DSM_COG_10_N39_00_W101_00_DEM.tif",
+        "vertical_datum": "EGM2008 per Copernicus product; not independently tied to local surveys",
+        "members": [
+          {
+            "member": "kansas_west.tif",
+            "sha256": "9d452e3b3c6a208dc19b0e8041ce8aac0c31f08fcc3eafbb9adf7c1bb7f54023",
+            "crs": "EPSG:4326",
+            "registration": "Point"
+          }
+        ]
+      },
+      "native_catalogue": {
+        "OBJECTID": 4692,
+        "Name": "n40w101",
+        "MinPS": 0,
+        "MaxPS": 27,
+        "LowPS": 10.307360350155633,
+        "HighPS": 16,
+        "Category": 1,
+        "Tag": "Dataset",
+        "GroupName": "",
+        "ProductName": "USGS_3DEP",
+        "CenterX": -11187609.827148065,
+        "CenterY": 4793808.467539616,
+        "ZOrder": null,
+        "Shape_Length": 511748.5244000043,
+        "Shape_Area": 16095860008.208168,
+        "Dataset_ID": "usgs",
+        "Best": 22645,
+        "DEM_Type": 1,
+        "Source": "USGS",
+        "VerticalDatum": "North American Vertical Datum of 1988 (NAVD 88)",
+        "AcquisitionDate": 1702944000000,
+        "URL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/13/TIFF/current/n40w101/USGS_13_n40w101.tif",
+        "Metadata": "D:\\USGS_3DEP\\data\\13\\n40w101\\USGS_13_n40w101.xml",
+        "pubdate": 20260326,
+        "title": "USGS 1/3 Arc Second n40w101 20260325",
+        "Resolution_X": "9.25925927753796E-05",
+        "Resolution_Y": -9.259259269220167e-05,
+        "Cdate": null,
+        "StartDate": 20151221,
+        "EndDate": "20231219"
+      },
+      "header": {
+        "shape": [
+          2048,
+          2048
+        ],
+        "crs": "EPSG:4326",
+        "registration": "Area",
+        "transform": [
+          0.00011381741786230248,
+          0.0,
+          -100.616549035891,
+          0.0,
+          -8.782431764013665e-05,
+          39.5899321012635,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "units": [
+          null
+        ],
+        "nodata": null
+      },
+      "imagery": {
+        "id": "kansas_west",
+        "centre_wgs84": [
+          39.5,
+          -100.5
+        ],
+        "bbox_wgs84": [
+          -100.61654903589088,
+          39.41006789873646,
+          -100.38345096410912,
+          39.58993210126354
+        ],
+        "size": [
+          1280,
+          1280
+        ],
+        "layer": "Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual",
+        "time": "2000-12-01",
+        "provider": "NASA GIBS / Landsat WELD",
+        "underlying_product": "GWELDYR v031 annual 30 m",
+        "documentation": "https://nasa-gibs.github.io/gibs-api-docs/access-basics/",
+        "role": "scientific land-cover/channel/landform context; not an elevation field or cloud-mask qualification",
+        "service_url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi",
+        "metadata_url": "https://gibs.earthdata.nasa.gov/layer-metadata/v1.0/Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual.json",
+        "capabilities_url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetCapabilities&VERSION=1.1.1",
+        "linked_dem_member_sha256": "9d452e3b3c6a208dc19b0e8041ce8aac0c31f08fcc3eafbb9adf7c1bb7f54023",
+        "qualified_bank": false,
+        "metadata_url_evidence": {
+          "member": "kansas_east_metadata_url.raw",
+          "sha256": "801538b086e7d7896ce4b4efc1f3ea68107b36f66e9e070de81c89a2f75eff47"
+        },
+        "capabilities_url_evidence": {
+          "member": "kansas_east_capabilities_url.raw",
+          "sha256": "09b34c0da852aaff84ba7965d20a275fdc5e5c1a8e7b6d88867e026e8fbc0f90"
+        },
+        "layer_metadata": {
+          "Name": "Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual",
+          "Title": "Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual",
+          "Dimension": null,
+          "Extent": "1983-12-01/1985-12-01/P1Y,1988-12-01/1990-12-01/P1Y,1998-12-01/2000-12-01/P1Y"
+        },
+        "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&SRS=EPSG%3A4326&BBOX=-100.61654903589088%2C39.41006789873646%2C-100.38345096410912%2C39.58993210126354&WIDTH=1280&HEIGHT=1280&LAYERS=Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual&STYLES=&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2000-12-01",
+        "member": "kansas_west.png",
+        "sha256": "6d525479d2c31260da334880d36e68786f20a08ab5e4704fc1985b6e32835e6a",
+        "bytes": 1583518,
+        "mode": "RGBA",
+        "shape": [
+          1280,
+          1280,
+          4
+        ],
+        "valid_fraction": 1.0,
+        "pixel_rgb_std": [
+          38.230867381304236,
+          25.53693048201613,
+          29.910998146114604
+        ],
+        "seconds": 0.7713523999991594
+      },
+      "dsm_minus_dtm_relative_m": [
+        -1.294189453125,
+        -0.401368408203125,
+        -0.27191162109375,
+        0.0,
+        0.42749328613281223,
+        0.9859014892578126,
+        5.0618896484375
+      ],
+      "difference_limitations": "Median offset removed for relative morphology only; not a vertical datum transformation or bare-earth accuracy test."
+    },
+    {
+      "id": "georgia_plain",
+      "dtm": {
+        "id": "georgia_plain_dtm",
+        "format": "gdal_average_geotiff_zip",
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\additional_bare_earth_20261031\\fine_gis_raw.zip",
+        "sha256": "2ce8e4d768227d08565aba801da767c61b23462ed88ce96f0a0d9c857f9134b5",
+        "centre_wgs84": [
+          32.5,
+          -82.5
+        ],
+        "members": [
+          {
+            "member": "georgia_3dep_locked10m.tif",
+            "sha256": "fbc35cbf8349130a322127bccae1d446d7ee8fbdf9a106b33b97e30e359333ca",
+            "crs": "EPSG:4326",
+            "registration": "Area"
+          }
+        ],
+        "vertical_datum": "North American Vertical Datum of 1988 (NAVD 88)"
+      },
+      "dsm": {
+        "id": "georgia_plain_dsm",
+        "format": "gdal_average_geotiff_zip",
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\earth_plains_discovery_20261031\\earth_reference_raw.zip",
+        "sha256": "e5dd444202db99be02b608c0ac5ad44cbe8c4032c7eac0c0777c8504c9f459f8",
+        "member": "georgia_plain.tif",
+        "member_sha256": "9aeea31f71d9d4d2b68edffbf149adea4e89ef34c38cfb77cb2d997102abef49",
+        "centre_wgs84": [
+          32.5,
+          -82.5
+        ],
+        "candidate_subclasses": [
+          "plains/humid_dissected",
+          "plains/coastal"
+        ],
+        "source_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N32_00_W083_00_DEM/Copernicus_DSM_COG_10_N32_00_W083_00_DEM.tif",
+        "vertical_datum": "EGM2008 per Copernicus product; not independently tied to local surveys",
+        "members": [
+          {
+            "member": "georgia_plain.tif",
+            "sha256": "9aeea31f71d9d4d2b68edffbf149adea4e89ef34c38cfb77cb2d997102abef49",
+            "crs": "EPSG:4326",
+            "registration": "Point"
+          }
+        ]
+      },
+      "native_catalogue": {
+        "OBJECTID": 5203,
+        "Name": "n33w083",
+        "MinPS": 0,
+        "MaxPS": 27,
+        "LowPS": 10.307360350155633,
+        "HighPS": 16,
+        "Category": 1,
+        "Tag": "Dataset",
+        "GroupName": "",
+        "ProductName": "USGS_3DEP",
+        "CenterX": -9183858.39035289,
+        "CenterY": 3829308.525323839,
+        "ZOrder": null,
+        "Shape_Length": 487166.5093000085,
+        "Shape_Area": 14726110796.584099,
+        "Dataset_ID": "usgs",
+        "Best": 63440,
+        "DEM_Type": 1,
+        "Source": "USGS",
+        "VerticalDatum": "North American Vertical Datum of 1988 (NAVD 88)",
+        "AcquisitionDate": 1556064000000,
+        "URL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/13/TIFF/current/n33w083/USGS_13_n33w083.tif",
+        "Metadata": "D:\\USGS_3DEP\\data\\13\\n33w083\\USGS_13_n33w083.xml",
+        "pubdate": 20220725,
+        "title": "USGS 1/3 Arc Second n33w083 20220725",
+        "Resolution_X": "9.25925927753743E-05",
+        "Resolution_Y": -9.259259269220298e-05,
+        "Cdate": null,
+        "StartDate": 20181127,
+        "EndDate": "20190424"
+      },
+      "header": {
+        "shape": [
+          2048,
+          2048
+        ],
+        "crs": "EPSG:4326",
+        "registration": "Area",
+        "transform": [
+          0.00010413233152431478,
+          0.0,
+          -82.6066315074809,
+          0.0,
+          -8.782431764013665e-05,
+          32.5899321012635,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "units": [
+          null
+        ],
+        "nodata": null
+      },
+      "imagery": {
+        "id": "georgia_plain",
+        "centre_wgs84": [
+          32.5,
+          -82.5
+        ],
+        "bbox_wgs84": [
+          -82.60663150748093,
+          32.41006789873646,
+          -82.39336849251907,
+          32.58993210126354
+        ],
+        "size": [
+          1280,
+          1280
+        ],
+        "layer": "Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual",
+        "time": "2000-12-01",
+        "provider": "NASA GIBS / Landsat WELD",
+        "underlying_product": "GWELDYR v031 annual 30 m",
+        "documentation": "https://nasa-gibs.github.io/gibs-api-docs/access-basics/",
+        "role": "scientific land-cover/channel/landform context; not an elevation field or cloud-mask qualification",
+        "service_url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi",
+        "metadata_url": "https://gibs.earthdata.nasa.gov/layer-metadata/v1.0/Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual.json",
+        "capabilities_url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetCapabilities&VERSION=1.1.1",
+        "linked_dem_member_sha256": "9aeea31f71d9d4d2b68edffbf149adea4e89ef34c38cfb77cb2d997102abef49",
+        "qualified_bank": false,
+        "metadata_url_evidence": {
+          "member": "kansas_east_metadata_url.raw",
+          "sha256": "801538b086e7d7896ce4b4efc1f3ea68107b36f66e9e070de81c89a2f75eff47"
+        },
+        "capabilities_url_evidence": {
+          "member": "kansas_east_capabilities_url.raw",
+          "sha256": "09b34c0da852aaff84ba7965d20a275fdc5e5c1a8e7b6d88867e026e8fbc0f90"
+        },
+        "layer_metadata": {
+          "Name": "Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual",
+          "Title": "Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual",
+          "Dimension": null,
+          "Extent": "1983-12-01/1985-12-01/P1Y,1988-12-01/1990-12-01/P1Y,1998-12-01/2000-12-01/P1Y"
+        },
+        "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&SRS=EPSG%3A4326&BBOX=-82.60663150748093%2C32.41006789873646%2C-82.39336849251907%2C32.58993210126354&WIDTH=1280&HEIGHT=1280&LAYERS=Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual&STYLES=&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2000-12-01",
+        "member": "georgia_plain.png",
+        "sha256": "bf698a093065e59be0a87971f6ebef1ba6ae0c550bb4d8f08da6499031ecbc91",
+        "bytes": 1592806,
+        "mode": "RGBA",
+        "shape": [
+          1280,
+          1280,
+          4
+        ],
+        "valid_fraction": 1.0,
+        "pixel_rgb_std": [
+          35.38720592819359,
+          24.87259260554312,
+          29.6379027981607
+        ],
+        "seconds": 0.7271686999956728
+      },
+      "dsm_minus_dtm_relative_m": [
+        -8.562992095947266,
+        -6.433358993530273,
+        -6.196129989624024,
+        0.0,
+        10.892205429077142,
+        14.519157180786136,
+        21.471694946289062
+      ],
+      "difference_limitations": "Median offset removed for relative morphology only; not a vertical datum transformation or bare-earth accuracy test."
+    }
+  ],
+  "views": [
+    {
+      "key": "nebraska_loess_dtm_0.03125",
+      "source": {
+        "id": "nebraska_loess_dtm",
+        "format": "gdal_average_geotiff_zip",
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\additional_bare_earth_20261031\\fine_gis_raw.zip",
+        "sha256": "2ce8e4d768227d08565aba801da767c61b23462ed88ce96f0a0d9c857f9134b5",
+        "centre_wgs84": [
+          40.5,
+          -96.5
+        ],
+        "members": [
+          {
+            "member": "nebraska_3dep_locked10m.tif",
+            "sha256": "684bc6afef330c8b366000b294322df7b175d8899c661260e68e68f148cfb6ae",
+            "crs": "EPSG:4326",
+            "registration": "Area"
+          }
+        ],
+        "vertical_datum": "North American Vertical Datum of 1988 (NAVD 88)"
+      },
+      "geometry": {
+        "kind": "Earth diagnostic GDAL average-warp",
+        "centre_latlon": [
+          40.5,
+          -96.5
+        ],
+        "support_km": [
+          18.0,
+          18.0
+        ],
+        "spacing_km": [
+          0.03125,
+          0.03125
+        ],
+        "target_crs_wkt": "PROJCRS[\"unknown\",BASEGEOGCRS[\"unknown\",DATUM[\"World Geodetic System 1984\",ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1]],ID[\"EPSG\",6326]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8901]]],CONVERSION[\"unknown\",METHOD[\"Azimuthal Equidistant\",ID[\"EPSG\",1125]],PARAMETER[\"Latitude of natural origin\",40.5,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8801]],PARAMETER[\"Longitude of natural origin\",-96.5,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8802]],PARAMETER[\"False easting\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8806]],PARAMETER[\"False northing\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8807]]],CS[Cartesian,2],AXIS[\"(E)\",east,ORDER[1],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]],AXIS[\"(N)\",north,ORDER[2],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]]]",
+        "target_transform": [
+          31.25,
+          0.0,
+          -9000.0,
+          0.0,
+          -31.25,
+          9000.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "sampled_centre_bounds": [
+          -96.60611561328805,
+          40.419042858890656,
+          -96.39388438671195,
+          40.58090748850304
+        ],
+        "actual_cardinal_steps_m": [
+          31.249989650492232,
+          31.25000000431812
+        ],
+        "source_members": [
+          {
+            "member": "nebraska_3dep_locked10m.tif",
+            "sha256": "684bc6afef330c8b366000b294322df7b175d8899c661260e68e68f148cfb6ae",
+            "crs": "EPSG:4326",
+            "registration": "Area",
+            "transform": [
+              0.00011549661840283554,
+              0.0,
+              -96.6182685372445,
+              0.0,
+              -8.782431764013665e-05,
+              40.5899321012635,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "shape": [
+              2048,
+              2048
+            ],
+            "native_sample_steps_m": [
+              9.790390035818682,
+              9.75238595563033
+            ],
+            "nodata": null,
+            "covered_output_cells": 331776
+          }
+        ],
+        "overlap_cells": 0,
+        "overlap_disagreement_m": {
+          "max": 0.0,
+          "p95": 0.0
+        },
+        "sampling": "GDAL average; first valid member in frozen order; nodata excluded; no added Point offset",
+        "rasterio_version": "1.5.2",
+        "gdal_version": "3.12.2",
+        "native_vertical_datum": "North American Vertical Datum of 1988 (NAVD 88)",
+        "vertical_datum_verified_from_source": false,
+        "native_accuracy_qualified": false,
+        "source_spacing_is_not_native_accuracy": true,
+        "limitations": [
+          "Warped averages at source edges may have partial support; overlaps require review.",
+          "This average filter is not the legacy Gaussian sampler; only same-method comparisons are matched."
+        ]
+      }
+    },
+    {
+      "key": "nebraska_loess_dtm_0.075",
+      "source": {
+        "id": "nebraska_loess_dtm",
+        "format": "gdal_average_geotiff_zip",
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\additional_bare_earth_20261031\\fine_gis_raw.zip",
+        "sha256": "2ce8e4d768227d08565aba801da767c61b23462ed88ce96f0a0d9c857f9134b5",
+        "centre_wgs84": [
+          40.5,
+          -96.5
+        ],
+        "members": [
+          {
+            "member": "nebraska_3dep_locked10m.tif",
+            "sha256": "684bc6afef330c8b366000b294322df7b175d8899c661260e68e68f148cfb6ae",
+            "crs": "EPSG:4326",
+            "registration": "Area"
+          }
+        ],
+        "vertical_datum": "North American Vertical Datum of 1988 (NAVD 88)"
+      },
+      "geometry": {
+        "kind": "Earth diagnostic GDAL average-warp",
+        "centre_latlon": [
+          40.5,
+          -96.5
+        ],
+        "support_km": [
+          18.0,
+          18.0
+        ],
+        "spacing_km": [
+          0.075,
+          0.075
+        ],
+        "target_crs_wkt": "PROJCRS[\"unknown\",BASEGEOGCRS[\"unknown\",DATUM[\"World Geodetic System 1984\",ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1]],ID[\"EPSG\",6326]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8901]]],CONVERSION[\"unknown\",METHOD[\"Azimuthal Equidistant\",ID[\"EPSG\",1125]],PARAMETER[\"Latitude of natural origin\",40.5,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8801]],PARAMETER[\"Longitude of natural origin\",-96.5,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8802]],PARAMETER[\"False easting\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8806]],PARAMETER[\"False northing\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8807]]],CS[Cartesian,2],AXIS[\"(E)\",east,ORDER[1],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]],AXIS[\"(N)\",north,ORDER[2],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]]]",
+        "target_transform": [
+          75.0,
+          0.0,
+          -9000.0,
+          0.0,
+          -75.0,
+          9000.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "sampled_centre_bounds": [
+          -96.6058569347326,
+          40.41924009094387,
+          -96.3941430652674,
+          40.580710497036236
+        ],
+        "actual_cardinal_steps_m": [
+          74.9999752885005,
+          75.00000000280798
+        ],
+        "source_members": [
+          {
+            "member": "nebraska_3dep_locked10m.tif",
+            "sha256": "684bc6afef330c8b366000b294322df7b175d8899c661260e68e68f148cfb6ae",
+            "crs": "EPSG:4326",
+            "registration": "Area",
+            "transform": [
+              0.00011549661840283554,
+              0.0,
+              -96.6182685372445,
+              0.0,
+              -8.782431764013665e-05,
+              40.5899321012635,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "shape": [
+              2048,
+              2048
+            ],
+            "native_sample_steps_m": [
+              9.790390035818682,
+              9.75238595563033
+            ],
+            "nodata": null,
+            "covered_output_cells": 57600
+          }
+        ],
+        "overlap_cells": 0,
+        "overlap_disagreement_m": {
+          "max": 0.0,
+          "p95": 0.0
+        },
+        "sampling": "GDAL average; first valid member in frozen order; nodata excluded; no added Point offset",
+        "rasterio_version": "1.5.2",
+        "gdal_version": "3.12.2",
+        "native_vertical_datum": "North American Vertical Datum of 1988 (NAVD 88)",
+        "vertical_datum_verified_from_source": false,
+        "native_accuracy_qualified": false,
+        "source_spacing_is_not_native_accuracy": true,
+        "limitations": [
+          "Warped averages at source edges may have partial support; overlaps require review.",
+          "This average filter is not the legacy Gaussian sampler; only same-method comparisons are matched."
+        ]
+      }
+    },
+    {
+      "key": "nebraska_loess_dtm_0.25",
+      "source": {
+        "id": "nebraska_loess_dtm",
+        "format": "gdal_average_geotiff_zip",
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\additional_bare_earth_20261031\\fine_gis_raw.zip",
+        "sha256": "2ce8e4d768227d08565aba801da767c61b23462ed88ce96f0a0d9c857f9134b5",
+        "centre_wgs84": [
+          40.5,
+          -96.5
+        ],
+        "members": [
+          {
+            "member": "nebraska_3dep_locked10m.tif",
+            "sha256": "684bc6afef330c8b366000b294322df7b175d8899c661260e68e68f148cfb6ae",
+            "crs": "EPSG:4326",
+            "registration": "Area"
+          }
+        ],
+        "vertical_datum": "North American Vertical Datum of 1988 (NAVD 88)"
+      },
+      "geometry": {
+        "kind": "Earth diagnostic GDAL average-warp",
+        "centre_latlon": [
+          40.5,
+          -96.5
+        ],
+        "support_km": [
+          18.0,
+          18.0
+        ],
+        "spacing_km": [
+          0.25,
+          0.25
+        ],
+        "target_crs_wkt": "PROJCRS[\"unknown\",BASEGEOGCRS[\"unknown\",DATUM[\"World Geodetic System 1984\",ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1]],ID[\"EPSG\",6326]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8901]]],CONVERSION[\"unknown\",METHOD[\"Azimuthal Equidistant\",ID[\"EPSG\",1125]],PARAMETER[\"Latitude of natural origin\",40.5,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8801]],PARAMETER[\"Longitude of natural origin\",-96.5,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8802]],PARAMETER[\"False easting\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8806]],PARAMETER[\"False northing\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8807]]],CS[Cartesian,2],AXIS[\"(E)\",east,ORDER[1],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]],AXIS[\"(N)\",north,ORDER[2],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]]]",
+        "target_transform": [
+          250.0,
+          0.0,
+          -9000.0,
+          0.0,
+          -250.0,
+          9000.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "sampled_centre_bounds": [
+          -96.60482223566859,
+          40.420029013357016,
+          -96.39517776433141,
+          40.57992252532958
+        ],
+        "actual_cardinal_steps_m": [
+          249.99991923728888,
+          249.99999998670773
+        ],
+        "source_members": [
+          {
+            "member": "nebraska_3dep_locked10m.tif",
+            "sha256": "684bc6afef330c8b366000b294322df7b175d8899c661260e68e68f148cfb6ae",
+            "crs": "EPSG:4326",
+            "registration": "Area",
+            "transform": [
+              0.00011549661840283554,
+              0.0,
+              -96.6182685372445,
+              0.0,
+              -8.782431764013665e-05,
+              40.5899321012635,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "shape": [
+              2048,
+              2048
+            ],
+            "native_sample_steps_m": [
+              9.790390035818682,
+              9.75238595563033
+            ],
+            "nodata": null,
+            "covered_output_cells": 5184
+          }
+        ],
+        "overlap_cells": 0,
+        "overlap_disagreement_m": {
+          "max": 0.0,
+          "p95": 0.0
+        },
+        "sampling": "GDAL average; first valid member in frozen order; nodata excluded; no added Point offset",
+        "rasterio_version": "1.5.2",
+        "gdal_version": "3.12.2",
+        "native_vertical_datum": "North American Vertical Datum of 1988 (NAVD 88)",
+        "vertical_datum_verified_from_source": false,
+        "native_accuracy_qualified": false,
+        "source_spacing_is_not_native_accuracy": true,
+        "limitations": [
+          "Warped averages at source edges may have partial support; overlaps require review.",
+          "This average filter is not the legacy Gaussian sampler; only same-method comparisons are matched."
+        ]
+      }
+    },
+    {
+      "key": "nebraska_loess_dsm_0.03125",
+      "source": {
+        "member": "nebraska_loess.tif",
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025/earth_plains_discovery_20261031_r2/earth_reference_raw.zip",
+        "sha256": "31196d4e99ca65c75a02e329d1ab136217fa04a0de4fa872f6abe6b2900b38e9",
+        "source_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N40_00_W097_00_DEM/Copernicus_DSM_COG_10_N40_00_W097_00_DEM.tif",
+        "format": "gdal_average_geotiff_zip",
+        "candidate_subclasses": [
+          "plains/rolling_loess",
+          "plains/humid_dissected"
+        ],
+        "id": "nebraska_loess_dsm",
+        "centre_wgs84": [
+          40.5,
+          -96.5
+        ],
+        "member_sha256": "5fdaba6942e9aa1d91d88f4d0c2ed48f08375e73f430e1644dabb9c369d251ab",
+        "vertical_datum": "EGM2008 per provider; relative-landform inspection only",
+        "members": [
+          {
+            "member": "nebraska_loess.tif",
+            "sha256": "5fdaba6942e9aa1d91d88f4d0c2ed48f08375e73f430e1644dabb9c369d251ab",
+            "crs": "EPSG:4326",
+            "registration": "Point"
+          }
+        ]
+      },
+      "geometry": {
+        "kind": "Earth diagnostic GDAL average-warp",
+        "centre_latlon": [
+          40.5,
+          -96.5
+        ],
+        "support_km": [
+          18.0,
+          18.0
+        ],
+        "spacing_km": [
+          0.03125,
+          0.03125
+        ],
+        "target_crs_wkt": "PROJCRS[\"unknown\",BASEGEOGCRS[\"unknown\",DATUM[\"World Geodetic System 1984\",ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1]],ID[\"EPSG\",6326]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8901]]],CONVERSION[\"unknown\",METHOD[\"Azimuthal Equidistant\",ID[\"EPSG\",1125]],PARAMETER[\"Latitude of natural origin\",40.5,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8801]],PARAMETER[\"Longitude of natural origin\",-96.5,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8802]],PARAMETER[\"False easting\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8806]],PARAMETER[\"False northing\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8807]]],CS[Cartesian,2],AXIS[\"(E)\",east,ORDER[1],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]],AXIS[\"(N)\",north,ORDER[2],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]]]",
+        "target_transform": [
+          31.25,
+          0.0,
+          -9000.0,
+          0.0,
+          -31.25,
+          9000.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "sampled_centre_bounds": [
+          -96.60611561328805,
+          40.419042858890656,
+          -96.39388438671195,
+          40.58090748850304
+        ],
+        "actual_cardinal_steps_m": [
+          31.249989650492232,
+          31.25000000431812
+        ],
+        "source_members": [
+          {
+            "member": "nebraska_loess.tif",
+            "sha256": "5fdaba6942e9aa1d91d88f4d0c2ed48f08375e73f430e1644dabb9c369d251ab",
+            "crs": "EPSG:4326",
+            "registration": "Point",
+            "transform": [
+              0.0002777777777777778,
+              0.0,
+              -97.00013888888888,
+              0.0,
+              -0.0002777777777777778,
+              41.00013888888889,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "shape": [
+              3600,
+              3600
+            ],
+            "native_sample_steps_m": [
+              23.546552416204634,
+              30.845626724143138
+            ],
+            "nodata": null,
+            "covered_output_cells": 331776
+          }
+        ],
+        "overlap_cells": 0,
+        "overlap_disagreement_m": {
+          "max": 0.0,
+          "p95": 0.0
+        },
+        "sampling": "GDAL average; first valid member in frozen order; nodata excluded; no added Point offset",
+        "rasterio_version": "1.5.2",
+        "gdal_version": "3.12.2",
+        "native_vertical_datum": "EGM2008 per provider; relative-landform inspection only",
+        "vertical_datum_verified_from_source": false,
+        "native_accuracy_qualified": false,
+        "source_spacing_is_not_native_accuracy": true,
+        "limitations": [
+          "Warped averages at source edges may have partial support; overlaps require review.",
+          "This average filter is not the legacy Gaussian sampler; only same-method comparisons are matched."
+        ]
+      }
+    },
+    {
+      "key": "nebraska_loess_dsm_0.075",
+      "source": {
+        "member": "nebraska_loess.tif",
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025/earth_plains_discovery_20261031_r2/earth_reference_raw.zip",
+        "sha256": "31196d4e99ca65c75a02e329d1ab136217fa04a0de4fa872f6abe6b2900b38e9",
+        "source_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N40_00_W097_00_DEM/Copernicus_DSM_COG_10_N40_00_W097_00_DEM.tif",
+        "format": "gdal_average_geotiff_zip",
+        "candidate_subclasses": [
+          "plains/rolling_loess",
+          "plains/humid_dissected"
+        ],
+        "id": "nebraska_loess_dsm",
+        "centre_wgs84": [
+          40.5,
+          -96.5
+        ],
+        "member_sha256": "5fdaba6942e9aa1d91d88f4d0c2ed48f08375e73f430e1644dabb9c369d251ab",
+        "vertical_datum": "EGM2008 per provider; relative-landform inspection only",
+        "members": [
+          {
+            "member": "nebraska_loess.tif",
+            "sha256": "5fdaba6942e9aa1d91d88f4d0c2ed48f08375e73f430e1644dabb9c369d251ab",
+            "crs": "EPSG:4326",
+            "registration": "Point"
+          }
+        ]
+      },
+      "geometry": {
+        "kind": "Earth diagnostic GDAL average-warp",
+        "centre_latlon": [
+          40.5,
+          -96.5
+        ],
+        "support_km": [
+          18.0,
+          18.0
+        ],
+        "spacing_km": [
+          0.075,
+          0.075
+        ],
+        "target_crs_wkt": "PROJCRS[\"unknown\",BASEGEOGCRS[\"unknown\",DATUM[\"World Geodetic System 1984\",ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1]],ID[\"EPSG\",6326]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8901]]],CONVERSION[\"unknown\",METHOD[\"Azimuthal Equidistant\",ID[\"EPSG\",1125]],PARAMETER[\"Latitude of natural origin\",40.5,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8801]],PARAMETER[\"Longitude of natural origin\",-96.5,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8802]],PARAMETER[\"False easting\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8806]],PARAMETER[\"False northing\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8807]]],CS[Cartesian,2],AXIS[\"(E)\",east,ORDER[1],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]],AXIS[\"(N)\",north,ORDER[2],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]]]",
+        "target_transform": [
+          75.0,
+          0.0,
+          -9000.0,
+          0.0,
+          -75.0,
+          9000.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "sampled_centre_bounds": [
+          -96.6058569347326,
+          40.41924009094387,
+          -96.3941430652674,
+          40.580710497036236
+        ],
+        "actual_cardinal_steps_m": [
+          74.9999752885005,
+          75.00000000280798
+        ],
+        "source_members": [
+          {
+            "member": "nebraska_loess.tif",
+            "sha256": "5fdaba6942e9aa1d91d88f4d0c2ed48f08375e73f430e1644dabb9c369d251ab",
+            "crs": "EPSG:4326",
+            "registration": "Point",
+            "transform": [
+              0.0002777777777777778,
+              0.0,
+              -97.00013888888888,
+              0.0,
+              -0.0002777777777777778,
+              41.00013888888889,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "shape": [
+              3600,
+              3600
+            ],
+            "native_sample_steps_m": [
+              23.546552416204634,
+              30.845626724143138
+            ],
+            "nodata": null,
+            "covered_output_cells": 57600
+          }
+        ],
+        "overlap_cells": 0,
+        "overlap_disagreement_m": {
+          "max": 0.0,
+          "p95": 0.0
+        },
+        "sampling": "GDAL average; first valid member in frozen order; nodata excluded; no added Point offset",
+        "rasterio_version": "1.5.2",
+        "gdal_version": "3.12.2",
+        "native_vertical_datum": "EGM2008 per provider; relative-landform inspection only",
+        "vertical_datum_verified_from_source": false,
+        "native_accuracy_qualified": false,
+        "source_spacing_is_not_native_accuracy": true,
+        "limitations": [
+          "Warped averages at source edges may have partial support; overlaps require review.",
+          "This average filter is not the legacy Gaussian sampler; only same-method comparisons are matched."
+        ]
+      }
+    },
+    {
+      "key": "nebraska_loess_dsm_0.25",
+      "source": {
+        "member": "nebraska_loess.tif",
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025/earth_plains_discovery_20261031_r2/earth_reference_raw.zip",
+        "sha256": "31196d4e99ca65c75a02e329d1ab136217fa04a0de4fa872f6abe6b2900b38e9",
+        "source_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N40_00_W097_00_DEM/Copernicus_DSM_COG_10_N40_00_W097_00_DEM.tif",
+        "format": "gdal_average_geotiff_zip",
+        "candidate_subclasses": [
+          "plains/rolling_loess",
+          "plains/humid_dissected"
+        ],
+        "id": "nebraska_loess_dsm",
+        "centre_wgs84": [
+          40.5,
+          -96.5
+        ],
+        "member_sha256": "5fdaba6942e9aa1d91d88f4d0c2ed48f08375e73f430e1644dabb9c369d251ab",
+        "vertical_datum": "EGM2008 per provider; relative-landform inspection only",
+        "members": [
+          {
+            "member": "nebraska_loess.tif",
+            "sha256": "5fdaba6942e9aa1d91d88f4d0c2ed48f08375e73f430e1644dabb9c369d251ab",
+            "crs": "EPSG:4326",
+            "registration": "Point"
+          }
+        ]
+      },
+      "geometry": {
+        "kind": "Earth diagnostic GDAL average-warp",
+        "centre_latlon": [
+          40.5,
+          -96.5
+        ],
+        "support_km": [
+          18.0,
+          18.0
+        ],
+        "spacing_km": [
+          0.25,
+          0.25
+        ],
+        "target_crs_wkt": "PROJCRS[\"unknown\",BASEGEOGCRS[\"unknown\",DATUM[\"World Geodetic System 1984\",ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1]],ID[\"EPSG\",6326]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8901]]],CONVERSION[\"unknown\",METHOD[\"Azimuthal Equidistant\",ID[\"EPSG\",1125]],PARAMETER[\"Latitude of natural origin\",40.5,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8801]],PARAMETER[\"Longitude of natural origin\",-96.5,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8802]],PARAMETER[\"False easting\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8806]],PARAMETER[\"False northing\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8807]]],CS[Cartesian,2],AXIS[\"(E)\",east,ORDER[1],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]],AXIS[\"(N)\",north,ORDER[2],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]]]",
+        "target_transform": [
+          250.0,
+          0.0,
+          -9000.0,
+          0.0,
+          -250.0,
+          9000.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "sampled_centre_bounds": [
+          -96.60482223566859,
+          40.420029013357016,
+          -96.39517776433141,
+          40.57992252532958
+        ],
+        "actual_cardinal_steps_m": [
+          249.99991923728888,
+          249.99999998670773
+        ],
+        "source_members": [
+          {
+            "member": "nebraska_loess.tif",
+            "sha256": "5fdaba6942e9aa1d91d88f4d0c2ed48f08375e73f430e1644dabb9c369d251ab",
+            "crs": "EPSG:4326",
+            "registration": "Point",
+            "transform": [
+              0.0002777777777777778,
+              0.0,
+              -97.00013888888888,
+              0.0,
+              -0.0002777777777777778,
+              41.00013888888889,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "shape": [
+              3600,
+              3600
+            ],
+            "native_sample_steps_m": [
+              23.546552416204634,
+              30.845626724143138
+            ],
+            "nodata": null,
+            "covered_output_cells": 5184
+          }
+        ],
+        "overlap_cells": 0,
+        "overlap_disagreement_m": {
+          "max": 0.0,
+          "p95": 0.0
+        },
+        "sampling": "GDAL average; first valid member in frozen order; nodata excluded; no added Point offset",
+        "rasterio_version": "1.5.2",
+        "gdal_version": "3.12.2",
+        "native_vertical_datum": "EGM2008 per provider; relative-landform inspection only",
+        "vertical_datum_verified_from_source": false,
+        "native_accuracy_qualified": false,
+        "source_spacing_is_not_native_accuracy": true,
+        "limitations": [
+          "Warped averages at source edges may have partial support; overlaps require review.",
+          "This average filter is not the legacy Gaussian sampler; only same-method comparisons are matched."
+        ]
+      }
+    },
+    {
+      "key": "kansas_west_dtm_0.03125",
+      "source": {
+        "id": "kansas_west_dtm",
+        "format": "gdal_average_geotiff_zip",
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\additional_bare_earth_20261031\\fine_gis_raw.zip",
+        "sha256": "2ce8e4d768227d08565aba801da767c61b23462ed88ce96f0a0d9c857f9134b5",
+        "centre_wgs84": [
+          39.5,
+          -100.5
+        ],
+        "members": [
+          {
+            "member": "kansas_west_3dep_locked10m.tif",
+            "sha256": "c32389b2629e098ef85e6a6dc9a56b834e338f37bf4b9c35de681a4febc768f7",
+            "crs": "EPSG:4326",
+            "registration": "Area"
+          }
+        ],
+        "vertical_datum": "North American Vertical Datum of 1988 (NAVD 88)"
+      },
+      "geometry": {
+        "kind": "Earth diagnostic GDAL average-warp",
+        "centre_latlon": [
+          39.5,
+          -100.5
+        ],
+        "support_km": [
+          18.0,
+          18.0
+        ],
+        "spacing_km": [
+          0.03125,
+          0.03125
+        ],
+        "target_crs_wkt": "PROJCRS[\"unknown\",BASEGEOGCRS[\"unknown\",DATUM[\"World Geodetic System 1984\",ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1]],ID[\"EPSG\",6326]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8901]]],CONVERSION[\"unknown\",METHOD[\"Azimuthal Equidistant\",ID[\"EPSG\",1125]],PARAMETER[\"Latitude of natural origin\",39.5,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8801]],PARAMETER[\"Longitude of natural origin\",-100.5,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8802]],PARAMETER[\"False easting\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8806]],PARAMETER[\"False northing\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8807]]],CS[Cartesian,2],AXIS[\"(E)\",east,ORDER[1],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]],AXIS[\"(N)\",north,ORDER[2],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]]]",
+        "target_transform": [
+          31.25,
+          0.0,
+          -9000.0,
+          0.0,
+          -31.25,
+          9000.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "sampled_centre_bounds": [
+          -100.60457446551635,
+          39.41903053643929,
+          -100.39542553448366,
+          39.58092149547792
+        ],
+        "actual_cardinal_steps_m": [
+          31.249989649184727,
+          31.250000003691348
+        ],
+        "source_members": [
+          {
+            "member": "kansas_west_3dep_locked10m.tif",
+            "sha256": "c32389b2629e098ef85e6a6dc9a56b834e338f37bf4b9c35de681a4febc768f7",
+            "crs": "EPSG:4326",
+            "registration": "Area",
+            "transform": [
+              0.00011381741786230248,
+              0.0,
+              -100.616549035891,
+              0.0,
+              -8.782431764013665e-05,
+              39.5899321012635,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "shape": [
+              2048,
+              2048
+            ],
+            "native_sample_steps_m": [
+              9.789825258438269,
+              9.750698296800486
+            ],
+            "nodata": null,
+            "covered_output_cells": 331776
+          }
+        ],
+        "overlap_cells": 0,
+        "overlap_disagreement_m": {
+          "max": 0.0,
+          "p95": 0.0
+        },
+        "sampling": "GDAL average; first valid member in frozen order; nodata excluded; no added Point offset",
+        "rasterio_version": "1.5.2",
+        "gdal_version": "3.12.2",
+        "native_vertical_datum": "North American Vertical Datum of 1988 (NAVD 88)",
+        "vertical_datum_verified_from_source": false,
+        "native_accuracy_qualified": false,
+        "source_spacing_is_not_native_accuracy": true,
+        "limitations": [
+          "Warped averages at source edges may have partial support; overlaps require review.",
+          "This average filter is not the legacy Gaussian sampler; only same-method comparisons are matched."
+        ]
+      }
+    },
+    {
+      "key": "kansas_west_dtm_0.075",
+      "source": {
+        "id": "kansas_west_dtm",
+        "format": "gdal_average_geotiff_zip",
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\additional_bare_earth_20261031\\fine_gis_raw.zip",
+        "sha256": "2ce8e4d768227d08565aba801da767c61b23462ed88ce96f0a0d9c857f9134b5",
+        "centre_wgs84": [
+          39.5,
+          -100.5
+        ],
+        "members": [
+          {
+            "member": "kansas_west_3dep_locked10m.tif",
+            "sha256": "c32389b2629e098ef85e6a6dc9a56b834e338f37bf4b9c35de681a4febc768f7",
+            "crs": "EPSG:4326",
+            "registration": "Area"
+          }
+        ],
+        "vertical_datum": "North American Vertical Datum of 1988 (NAVD 88)"
+      },
+      "geometry": {
+        "kind": "Earth diagnostic GDAL average-warp",
+        "centre_latlon": [
+          39.5,
+          -100.5
+        ],
+        "support_km": [
+          18.0,
+          18.0
+        ],
+        "spacing_km": [
+          0.075,
+          0.075
+        ],
+        "target_crs_wkt": "PROJCRS[\"unknown\",BASEGEOGCRS[\"unknown\",DATUM[\"World Geodetic System 1984\",ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1]],ID[\"EPSG\",6326]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8901]]],CONVERSION[\"unknown\",METHOD[\"Azimuthal Equidistant\",ID[\"EPSG\",1125]],PARAMETER[\"Latitude of natural origin\",39.5,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8801]],PARAMETER[\"Longitude of natural origin\",-100.5,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8802]],PARAMETER[\"False easting\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8806]],PARAMETER[\"False northing\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8807]]],CS[Cartesian,2],AXIS[\"(E)\",east,ORDER[1],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]],AXIS[\"(N)\",north,ORDER[2],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]]]",
+        "target_transform": [
+          75.0,
+          0.0,
+          -9000.0,
+          0.0,
+          -75.0,
+          9000.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "sampled_centre_bounds": [
+          -100.60431955444263,
+          39.41922779442112,
+          -100.39568044555739,
+          39.5807244699234
+        ],
+        "actual_cardinal_steps_m": [
+          74.99997528298017,
+          75.0000000025046
+        ],
+        "source_members": [
+          {
+            "member": "kansas_west_3dep_locked10m.tif",
+            "sha256": "c32389b2629e098ef85e6a6dc9a56b834e338f37bf4b9c35de681a4febc768f7",
+            "crs": "EPSG:4326",
+            "registration": "Area",
+            "transform": [
+              0.00011381741786230248,
+              0.0,
+              -100.616549035891,
+              0.0,
+              -8.782431764013665e-05,
+              39.5899321012635,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "shape": [
+              2048,
+              2048
+            ],
+            "native_sample_steps_m": [
+              9.789825258438269,
+              9.750698296800486
+            ],
+            "nodata": null,
+            "covered_output_cells": 57600
+          }
+        ],
+        "overlap_cells": 0,
+        "overlap_disagreement_m": {
+          "max": 0.0,
+          "p95": 0.0
+        },
+        "sampling": "GDAL average; first valid member in frozen order; nodata excluded; no added Point offset",
+        "rasterio_version": "1.5.2",
+        "gdal_version": "3.12.2",
+        "native_vertical_datum": "North American Vertical Datum of 1988 (NAVD 88)",
+        "vertical_datum_verified_from_source": false,
+        "native_accuracy_qualified": false,
+        "source_spacing_is_not_native_accuracy": true,
+        "limitations": [
+          "Warped averages at source edges may have partial support; overlaps require review.",
+          "This average filter is not the legacy Gaussian sampler; only same-method comparisons are matched."
+        ]
+      }
+    },
+    {
+      "key": "kansas_west_dtm_0.25",
+      "source": {
+        "id": "kansas_west_dtm",
+        "format": "gdal_average_geotiff_zip",
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\additional_bare_earth_20261031\\fine_gis_raw.zip",
+        "sha256": "2ce8e4d768227d08565aba801da767c61b23462ed88ce96f0a0d9c857f9134b5",
+        "centre_wgs84": [
+          39.5,
+          -100.5
+        ],
+        "members": [
+          {
+            "member": "kansas_west_3dep_locked10m.tif",
+            "sha256": "c32389b2629e098ef85e6a6dc9a56b834e338f37bf4b9c35de681a4febc768f7",
+            "crs": "EPSG:4326",
+            "registration": "Area"
+          }
+        ],
+        "vertical_datum": "North American Vertical Datum of 1988 (NAVD 88)"
+      },
+      "geometry": {
+        "kind": "Earth diagnostic GDAL average-warp",
+        "centre_latlon": [
+          39.5,
+          -100.5
+        ],
+        "support_km": [
+          18.0,
+          18.0
+        ],
+        "spacing_km": [
+          0.25,
+          0.25
+        ],
+        "target_crs_wkt": "PROJCRS[\"unknown\",BASEGEOGCRS[\"unknown\",DATUM[\"World Geodetic System 1984\",ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1]],ID[\"EPSG\",6326]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8901]]],CONVERSION[\"unknown\",METHOD[\"Azimuthal Equidistant\",ID[\"EPSG\",1125]],PARAMETER[\"Latitude of natural origin\",39.5,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8801]],PARAMETER[\"Longitude of natural origin\",-100.5,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8802]],PARAMETER[\"False easting\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8806]],PARAMETER[\"False northing\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8807]]],CS[Cartesian,2],AXIS[\"(E)\",east,ORDER[1],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]],AXIS[\"(N)\",north,ORDER[2],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]]]",
+        "target_transform": [
+          250.0,
+          0.0,
+          -9000.0,
+          0.0,
+          -250.0,
+          9000.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "sampled_centre_bounds": [
+          -100.60329992456636,
+          39.420016820747136,
+          -100.39670007543366,
+          39.579936362066114
+        ],
+        "actual_cardinal_steps_m": [
+          249.99991921854604,
+          249.9999999866889
+        ],
+        "source_members": [
+          {
+            "member": "kansas_west_3dep_locked10m.tif",
+            "sha256": "c32389b2629e098ef85e6a6dc9a56b834e338f37bf4b9c35de681a4febc768f7",
+            "crs": "EPSG:4326",
+            "registration": "Area",
+            "transform": [
+              0.00011381741786230248,
+              0.0,
+              -100.616549035891,
+              0.0,
+              -8.782431764013665e-05,
+              39.5899321012635,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "shape": [
+              2048,
+              2048
+            ],
+            "native_sample_steps_m": [
+              9.789825258438269,
+              9.750698296800486
+            ],
+            "nodata": null,
+            "covered_output_cells": 5184
+          }
+        ],
+        "overlap_cells": 0,
+        "overlap_disagreement_m": {
+          "max": 0.0,
+          "p95": 0.0
+        },
+        "sampling": "GDAL average; first valid member in frozen order; nodata excluded; no added Point offset",
+        "rasterio_version": "1.5.2",
+        "gdal_version": "3.12.2",
+        "native_vertical_datum": "North American Vertical Datum of 1988 (NAVD 88)",
+        "vertical_datum_verified_from_source": false,
+        "native_accuracy_qualified": false,
+        "source_spacing_is_not_native_accuracy": true,
+        "limitations": [
+          "Warped averages at source edges may have partial support; overlaps require review.",
+          "This average filter is not the legacy Gaussian sampler; only same-method comparisons are matched."
+        ]
+      }
+    },
+    {
+      "key": "kansas_west_dsm_0.03125",
+      "source": {
+        "id": "kansas_west_dsm",
+        "format": "gdal_average_geotiff_zip",
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\earth_plains_discovery_20261031\\earth_reference_raw.zip",
+        "sha256": "e5dd444202db99be02b608c0ac5ad44cbe8c4032c7eac0c0777c8504c9f459f8",
+        "member": "kansas_west.tif",
+        "member_sha256": "9d452e3b3c6a208dc19b0e8041ce8aac0c31f08fcc3eafbb9adf7c1bb7f54023",
+        "centre_wgs84": [
+          39.5,
+          -100.5
+        ],
+        "candidate_subclasses": [
+          "plains/dry_dissected"
+        ],
+        "source_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N39_00_W101_00_DEM/Copernicus_DSM_COG_10_N39_00_W101_00_DEM.tif",
+        "vertical_datum": "EGM2008 per Copernicus product; not independently tied to local surveys",
+        "members": [
+          {
+            "member": "kansas_west.tif",
+            "sha256": "9d452e3b3c6a208dc19b0e8041ce8aac0c31f08fcc3eafbb9adf7c1bb7f54023",
+            "crs": "EPSG:4326",
+            "registration": "Point"
+          }
+        ]
+      },
+      "geometry": {
+        "kind": "Earth diagnostic GDAL average-warp",
+        "centre_latlon": [
+          39.5,
+          -100.5
+        ],
+        "support_km": [
+          18.0,
+          18.0
+        ],
+        "spacing_km": [
+          0.03125,
+          0.03125
+        ],
+        "target_crs_wkt": "PROJCRS[\"unknown\",BASEGEOGCRS[\"unknown\",DATUM[\"World Geodetic System 1984\",ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1]],ID[\"EPSG\",6326]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8901]]],CONVERSION[\"unknown\",METHOD[\"Azimuthal Equidistant\",ID[\"EPSG\",1125]],PARAMETER[\"Latitude of natural origin\",39.5,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8801]],PARAMETER[\"Longitude of natural origin\",-100.5,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8802]],PARAMETER[\"False easting\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8806]],PARAMETER[\"False northing\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8807]]],CS[Cartesian,2],AXIS[\"(E)\",east,ORDER[1],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]],AXIS[\"(N)\",north,ORDER[2],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]]]",
+        "target_transform": [
+          31.25,
+          0.0,
+          -9000.0,
+          0.0,
+          -31.25,
+          9000.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "sampled_centre_bounds": [
+          -100.60457446551635,
+          39.41903053643929,
+          -100.39542553448366,
+          39.58092149547792
+        ],
+        "actual_cardinal_steps_m": [
+          31.249989649184727,
+          31.250000003691348
+        ],
+        "source_members": [
+          {
+            "member": "kansas_west.tif",
+            "sha256": "9d452e3b3c6a208dc19b0e8041ce8aac0c31f08fcc3eafbb9adf7c1bb7f54023",
+            "crs": "EPSG:4326",
+            "registration": "Point",
+            "transform": [
+              0.0002777777777777778,
+              0.0,
+              -101.00013888888888,
+              0.0,
+              -0.0002777777777777778,
+              40.00013888888889,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "shape": [
+              3600,
+              3600
+            ],
+            "native_sample_steps_m": [
+              23.89256885069337,
+              30.84028886162638
+            ],
+            "nodata": null,
+            "covered_output_cells": 331776
+          }
+        ],
+        "overlap_cells": 0,
+        "overlap_disagreement_m": {
+          "max": 0.0,
+          "p95": 0.0
+        },
+        "sampling": "GDAL average; first valid member in frozen order; nodata excluded; no added Point offset",
+        "rasterio_version": "1.5.2",
+        "gdal_version": "3.12.2",
+        "native_vertical_datum": "EGM2008 per Copernicus product; not independently tied to local surveys",
+        "vertical_datum_verified_from_source": false,
+        "native_accuracy_qualified": false,
+        "source_spacing_is_not_native_accuracy": true,
+        "limitations": [
+          "Warped averages at source edges may have partial support; overlaps require review.",
+          "This average filter is not the legacy Gaussian sampler; only same-method comparisons are matched."
+        ]
+      }
+    },
+    {
+      "key": "kansas_west_dsm_0.075",
+      "source": {
+        "id": "kansas_west_dsm",
+        "format": "gdal_average_geotiff_zip",
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\earth_plains_discovery_20261031\\earth_reference_raw.zip",
+        "sha256": "e5dd444202db99be02b608c0ac5ad44cbe8c4032c7eac0c0777c8504c9f459f8",
+        "member": "kansas_west.tif",
+        "member_sha256": "9d452e3b3c6a208dc19b0e8041ce8aac0c31f08fcc3eafbb9adf7c1bb7f54023",
+        "centre_wgs84": [
+          39.5,
+          -100.5
+        ],
+        "candidate_subclasses": [
+          "plains/dry_dissected"
+        ],
+        "source_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N39_00_W101_00_DEM/Copernicus_DSM_COG_10_N39_00_W101_00_DEM.tif",
+        "vertical_datum": "EGM2008 per Copernicus product; not independently tied to local surveys",
+        "members": [
+          {
+            "member": "kansas_west.tif",
+            "sha256": "9d452e3b3c6a208dc19b0e8041ce8aac0c31f08fcc3eafbb9adf7c1bb7f54023",
+            "crs": "EPSG:4326",
+            "registration": "Point"
+          }
+        ]
+      },
+      "geometry": {
+        "kind": "Earth diagnostic GDAL average-warp",
+        "centre_latlon": [
+          39.5,
+          -100.5
+        ],
+        "support_km": [
+          18.0,
+          18.0
+        ],
+        "spacing_km": [
+          0.075,
+          0.075
+        ],
+        "target_crs_wkt": "PROJCRS[\"unknown\",BASEGEOGCRS[\"unknown\",DATUM[\"World Geodetic System 1984\",ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1]],ID[\"EPSG\",6326]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8901]]],CONVERSION[\"unknown\",METHOD[\"Azimuthal Equidistant\",ID[\"EPSG\",1125]],PARAMETER[\"Latitude of natural origin\",39.5,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8801]],PARAMETER[\"Longitude of natural origin\",-100.5,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8802]],PARAMETER[\"False easting\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8806]],PARAMETER[\"False northing\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8807]]],CS[Cartesian,2],AXIS[\"(E)\",east,ORDER[1],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]],AXIS[\"(N)\",north,ORDER[2],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]]]",
+        "target_transform": [
+          75.0,
+          0.0,
+          -9000.0,
+          0.0,
+          -75.0,
+          9000.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "sampled_centre_bounds": [
+          -100.60431955444263,
+          39.41922779442112,
+          -100.39568044555739,
+          39.5807244699234
+        ],
+        "actual_cardinal_steps_m": [
+          74.99997528298017,
+          75.0000000025046
+        ],
+        "source_members": [
+          {
+            "member": "kansas_west.tif",
+            "sha256": "9d452e3b3c6a208dc19b0e8041ce8aac0c31f08fcc3eafbb9adf7c1bb7f54023",
+            "crs": "EPSG:4326",
+            "registration": "Point",
+            "transform": [
+              0.0002777777777777778,
+              0.0,
+              -101.00013888888888,
+              0.0,
+              -0.0002777777777777778,
+              40.00013888888889,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "shape": [
+              3600,
+              3600
+            ],
+            "native_sample_steps_m": [
+              23.89256885069337,
+              30.84028886162638
+            ],
+            "nodata": null,
+            "covered_output_cells": 57600
+          }
+        ],
+        "overlap_cells": 0,
+        "overlap_disagreement_m": {
+          "max": 0.0,
+          "p95": 0.0
+        },
+        "sampling": "GDAL average; first valid member in frozen order; nodata excluded; no added Point offset",
+        "rasterio_version": "1.5.2",
+        "gdal_version": "3.12.2",
+        "native_vertical_datum": "EGM2008 per Copernicus product; not independently tied to local surveys",
+        "vertical_datum_verified_from_source": false,
+        "native_accuracy_qualified": false,
+        "source_spacing_is_not_native_accuracy": true,
+        "limitations": [
+          "Warped averages at source edges may have partial support; overlaps require review.",
+          "This average filter is not the legacy Gaussian sampler; only same-method comparisons are matched."
+        ]
+      }
+    },
+    {
+      "key": "kansas_west_dsm_0.25",
+      "source": {
+        "id": "kansas_west_dsm",
+        "format": "gdal_average_geotiff_zip",
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\earth_plains_discovery_20261031\\earth_reference_raw.zip",
+        "sha256": "e5dd444202db99be02b608c0ac5ad44cbe8c4032c7eac0c0777c8504c9f459f8",
+        "member": "kansas_west.tif",
+        "member_sha256": "9d452e3b3c6a208dc19b0e8041ce8aac0c31f08fcc3eafbb9adf7c1bb7f54023",
+        "centre_wgs84": [
+          39.5,
+          -100.5
+        ],
+        "candidate_subclasses": [
+          "plains/dry_dissected"
+        ],
+        "source_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N39_00_W101_00_DEM/Copernicus_DSM_COG_10_N39_00_W101_00_DEM.tif",
+        "vertical_datum": "EGM2008 per Copernicus product; not independently tied to local surveys",
+        "members": [
+          {
+            "member": "kansas_west.tif",
+            "sha256": "9d452e3b3c6a208dc19b0e8041ce8aac0c31f08fcc3eafbb9adf7c1bb7f54023",
+            "crs": "EPSG:4326",
+            "registration": "Point"
+          }
+        ]
+      },
+      "geometry": {
+        "kind": "Earth diagnostic GDAL average-warp",
+        "centre_latlon": [
+          39.5,
+          -100.5
+        ],
+        "support_km": [
+          18.0,
+          18.0
+        ],
+        "spacing_km": [
+          0.25,
+          0.25
+        ],
+        "target_crs_wkt": "PROJCRS[\"unknown\",BASEGEOGCRS[\"unknown\",DATUM[\"World Geodetic System 1984\",ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1]],ID[\"EPSG\",6326]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8901]]],CONVERSION[\"unknown\",METHOD[\"Azimuthal Equidistant\",ID[\"EPSG\",1125]],PARAMETER[\"Latitude of natural origin\",39.5,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8801]],PARAMETER[\"Longitude of natural origin\",-100.5,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8802]],PARAMETER[\"False easting\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8806]],PARAMETER[\"False northing\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8807]]],CS[Cartesian,2],AXIS[\"(E)\",east,ORDER[1],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]],AXIS[\"(N)\",north,ORDER[2],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]]]",
+        "target_transform": [
+          250.0,
+          0.0,
+          -9000.0,
+          0.0,
+          -250.0,
+          9000.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "sampled_centre_bounds": [
+          -100.60329992456636,
+          39.420016820747136,
+          -100.39670007543366,
+          39.579936362066114
+        ],
+        "actual_cardinal_steps_m": [
+          249.99991921854604,
+          249.9999999866889
+        ],
+        "source_members": [
+          {
+            "member": "kansas_west.tif",
+            "sha256": "9d452e3b3c6a208dc19b0e8041ce8aac0c31f08fcc3eafbb9adf7c1bb7f54023",
+            "crs": "EPSG:4326",
+            "registration": "Point",
+            "transform": [
+              0.0002777777777777778,
+              0.0,
+              -101.00013888888888,
+              0.0,
+              -0.0002777777777777778,
+              40.00013888888889,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "shape": [
+              3600,
+              3600
+            ],
+            "native_sample_steps_m": [
+              23.89256885069337,
+              30.84028886162638
+            ],
+            "nodata": null,
+            "covered_output_cells": 5184
+          }
+        ],
+        "overlap_cells": 0,
+        "overlap_disagreement_m": {
+          "max": 0.0,
+          "p95": 0.0
+        },
+        "sampling": "GDAL average; first valid member in frozen order; nodata excluded; no added Point offset",
+        "rasterio_version": "1.5.2",
+        "gdal_version": "3.12.2",
+        "native_vertical_datum": "EGM2008 per Copernicus product; not independently tied to local surveys",
+        "vertical_datum_verified_from_source": false,
+        "native_accuracy_qualified": false,
+        "source_spacing_is_not_native_accuracy": true,
+        "limitations": [
+          "Warped averages at source edges may have partial support; overlaps require review.",
+          "This average filter is not the legacy Gaussian sampler; only same-method comparisons are matched."
+        ]
+      }
+    },
+    {
+      "key": "georgia_plain_dtm_0.03125",
+      "source": {
+        "id": "georgia_plain_dtm",
+        "format": "gdal_average_geotiff_zip",
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\additional_bare_earth_20261031\\fine_gis_raw.zip",
+        "sha256": "2ce8e4d768227d08565aba801da767c61b23462ed88ce96f0a0d9c857f9134b5",
+        "centre_wgs84": [
+          32.5,
+          -82.5
+        ],
+        "members": [
+          {
+            "member": "georgia_3dep_locked10m.tif",
+            "sha256": "fbc35cbf8349130a322127bccae1d446d7ee8fbdf9a106b33b97e30e359333ca",
+            "crs": "EPSG:4326",
+            "registration": "Area"
+          }
+        ],
+        "vertical_datum": "North American Vertical Datum of 1988 (NAVD 88)"
+      },
+      "geometry": {
+        "kind": "Earth diagnostic GDAL average-warp",
+        "centre_latlon": [
+          32.5,
+          -82.5
+        ],
+        "support_km": [
+          18.0,
+          18.0
+        ],
+        "spacing_km": [
+          0.03125,
+          0.03125
+        ],
+        "target_crs_wkt": "PROJCRS[\"unknown\",BASEGEOGCRS[\"unknown\",DATUM[\"World Geodetic System 1984\",ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1]],ID[\"EPSG\",6326]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8901]]],CONVERSION[\"unknown\",METHOD[\"Azimuthal Equidistant\",ID[\"EPSG\",1125]],PARAMETER[\"Latitude of natural origin\",32.5,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8801]],PARAMETER[\"Longitude of natural origin\",-82.5,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8802]],PARAMETER[\"False easting\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8806]],PARAMETER[\"False northing\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8807]]],CS[Cartesian,2],AXIS[\"(E)\",east,ORDER[1],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]],AXIS[\"(N)\",north,ORDER[2],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]]]",
+        "target_transform": [
+          31.25,
+          0.0,
+          -9000.0,
+          0.0,
+          -31.25,
+          9000.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "sampled_centre_bounds": [
+          -82.5956879174295,
+          32.41894670325763,
+          -82.40431208257048,
+          32.581015994375115
+        ],
+        "actual_cardinal_steps_m": [
+          31.24998963325282,
+          31.25000000445747
+        ],
+        "source_members": [
+          {
+            "member": "georgia_3dep_locked10m.tif",
+            "sha256": "fbc35cbf8349130a322127bccae1d446d7ee8fbdf9a106b33b97e30e359333ca",
+            "crs": "EPSG:4326",
+            "registration": "Area",
+            "transform": [
+              0.00010413233152431478,
+              0.0,
+              -82.6066315074809,
+              0.0,
+              -8.782431764013665e-05,
+              32.5899321012635,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "shape": [
+              2048,
+              2048
+            ],
+            "native_sample_steps_m": [
+              9.786019154167345,
+              9.73933004586039
+            ],
+            "nodata": null,
+            "covered_output_cells": 331776
+          }
+        ],
+        "overlap_cells": 0,
+        "overlap_disagreement_m": {
+          "max": 0.0,
+          "p95": 0.0
+        },
+        "sampling": "GDAL average; first valid member in frozen order; nodata excluded; no added Point offset",
+        "rasterio_version": "1.5.2",
+        "gdal_version": "3.12.2",
+        "native_vertical_datum": "North American Vertical Datum of 1988 (NAVD 88)",
+        "vertical_datum_verified_from_source": false,
+        "native_accuracy_qualified": false,
+        "source_spacing_is_not_native_accuracy": true,
+        "limitations": [
+          "Warped averages at source edges may have partial support; overlaps require review.",
+          "This average filter is not the legacy Gaussian sampler; only same-method comparisons are matched."
+        ]
+      }
+    },
+    {
+      "key": "georgia_plain_dtm_0.075",
+      "source": {
+        "id": "georgia_plain_dtm",
+        "format": "gdal_average_geotiff_zip",
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\additional_bare_earth_20261031\\fine_gis_raw.zip",
+        "sha256": "2ce8e4d768227d08565aba801da767c61b23462ed88ce96f0a0d9c857f9134b5",
+        "centre_wgs84": [
+          32.5,
+          -82.5
+        ],
+        "members": [
+          {
+            "member": "georgia_3dep_locked10m.tif",
+            "sha256": "fbc35cbf8349130a322127bccae1d446d7ee8fbdf9a106b33b97e30e359333ca",
+            "crs": "EPSG:4326",
+            "registration": "Area"
+          }
+        ],
+        "vertical_datum": "North American Vertical Datum of 1988 (NAVD 88)"
+      },
+      "geometry": {
+        "kind": "Earth diagnostic GDAL average-warp",
+        "centre_latlon": [
+          32.5,
+          -82.5
+        ],
+        "support_km": [
+          18.0,
+          18.0
+        ],
+        "spacing_km": [
+          0.075,
+          0.075
+        ],
+        "target_crs_wkt": "PROJCRS[\"unknown\",BASEGEOGCRS[\"unknown\",DATUM[\"World Geodetic System 1984\",ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1]],ID[\"EPSG\",6326]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8901]]],CONVERSION[\"unknown\",METHOD[\"Azimuthal Equidistant\",ID[\"EPSG\",1125]],PARAMETER[\"Latitude of natural origin\",32.5,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8801]],PARAMETER[\"Longitude of natural origin\",-82.5,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8802]],PARAMETER[\"False easting\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8806]],PARAMETER[\"False northing\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8807]]],CS[Cartesian,2],AXIS[\"(E)\",east,ORDER[1],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]],AXIS[\"(N)\",north,ORDER[2],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]]]",
+        "target_transform": [
+          75.0,
+          0.0,
+          -9000.0,
+          0.0,
+          -75.0,
+          9000.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "sampled_centre_bounds": [
+          -82.59545472941988,
+          32.419144139604455,
+          -82.4045452705801,
+          32.58081873878669
+        ],
+        "actual_cardinal_steps_m": [
+          74.99997524410648,
+          75.00000000258723
+        ],
+        "source_members": [
+          {
+            "member": "georgia_3dep_locked10m.tif",
+            "sha256": "fbc35cbf8349130a322127bccae1d446d7ee8fbdf9a106b33b97e30e359333ca",
+            "crs": "EPSG:4326",
+            "registration": "Area",
+            "transform": [
+              0.00010413233152431478,
+              0.0,
+              -82.6066315074809,
+              0.0,
+              -8.782431764013665e-05,
+              32.5899321012635,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "shape": [
+              2048,
+              2048
+            ],
+            "native_sample_steps_m": [
+              9.786019154167345,
+              9.73933004586039
+            ],
+            "nodata": null,
+            "covered_output_cells": 57600
+          }
+        ],
+        "overlap_cells": 0,
+        "overlap_disagreement_m": {
+          "max": 0.0,
+          "p95": 0.0
+        },
+        "sampling": "GDAL average; first valid member in frozen order; nodata excluded; no added Point offset",
+        "rasterio_version": "1.5.2",
+        "gdal_version": "3.12.2",
+        "native_vertical_datum": "North American Vertical Datum of 1988 (NAVD 88)",
+        "vertical_datum_verified_from_source": false,
+        "native_accuracy_qualified": false,
+        "source_spacing_is_not_native_accuracy": true,
+        "limitations": [
+          "Warped averages at source edges may have partial support; overlaps require review.",
+          "This average filter is not the legacy Gaussian sampler; only same-method comparisons are matched."
+        ]
+      }
+    },
+    {
+      "key": "georgia_plain_dtm_0.25",
+      "source": {
+        "id": "georgia_plain_dtm",
+        "format": "gdal_average_geotiff_zip",
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\additional_bare_earth_20261031\\fine_gis_raw.zip",
+        "sha256": "2ce8e4d768227d08565aba801da767c61b23462ed88ce96f0a0d9c857f9134b5",
+        "centre_wgs84": [
+          32.5,
+          -82.5
+        ],
+        "members": [
+          {
+            "member": "georgia_3dep_locked10m.tif",
+            "sha256": "fbc35cbf8349130a322127bccae1d446d7ee8fbdf9a106b33b97e30e359333ca",
+            "crs": "EPSG:4326",
+            "registration": "Area"
+          }
+        ],
+        "vertical_datum": "North American Vertical Datum of 1988 (NAVD 88)"
+      },
+      "geometry": {
+        "kind": "Earth diagnostic GDAL average-warp",
+        "centre_latlon": [
+          32.5,
+          -82.5
+        ],
+        "support_km": [
+          18.0,
+          18.0
+        ],
+        "spacing_km": [
+          0.25,
+          0.25
+        ],
+        "target_crs_wkt": "PROJCRS[\"unknown\",BASEGEOGCRS[\"unknown\",DATUM[\"World Geodetic System 1984\",ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1]],ID[\"EPSG\",6326]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8901]]],CONVERSION[\"unknown\",METHOD[\"Azimuthal Equidistant\",ID[\"EPSG\",1125]],PARAMETER[\"Latitude of natural origin\",32.5,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8801]],PARAMETER[\"Longitude of natural origin\",-82.5,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8802]],PARAMETER[\"False easting\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8806]],PARAMETER[\"False northing\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8807]]],CS[Cartesian,2],AXIS[\"(E)\",east,ORDER[1],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]],AXIS[\"(N)\",north,ORDER[2],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]]]",
+        "target_transform": [
+          250.0,
+          0.0,
+          -9000.0,
+          0.0,
+          -250.0,
+          9000.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "sampled_centre_bounds": [
+          -82.59452198758407,
+          32.4199338806449,
+          -82.40547801241591,
+          32.58002971205828
+        ],
+        "actual_cardinal_steps_m": [
+          249.99991909214003,
+          249.9999999863102
+        ],
+        "source_members": [
+          {
+            "member": "georgia_3dep_locked10m.tif",
+            "sha256": "fbc35cbf8349130a322127bccae1d446d7ee8fbdf9a106b33b97e30e359333ca",
+            "crs": "EPSG:4326",
+            "registration": "Area",
+            "transform": [
+              0.00010413233152431478,
+              0.0,
+              -82.6066315074809,
+              0.0,
+              -8.782431764013665e-05,
+              32.5899321012635,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "shape": [
+              2048,
+              2048
+            ],
+            "native_sample_steps_m": [
+              9.786019154167345,
+              9.73933004586039
+            ],
+            "nodata": null,
+            "covered_output_cells": 5184
+          }
+        ],
+        "overlap_cells": 0,
+        "overlap_disagreement_m": {
+          "max": 0.0,
+          "p95": 0.0
+        },
+        "sampling": "GDAL average; first valid member in frozen order; nodata excluded; no added Point offset",
+        "rasterio_version": "1.5.2",
+        "gdal_version": "3.12.2",
+        "native_vertical_datum": "North American Vertical Datum of 1988 (NAVD 88)",
+        "vertical_datum_verified_from_source": false,
+        "native_accuracy_qualified": false,
+        "source_spacing_is_not_native_accuracy": true,
+        "limitations": [
+          "Warped averages at source edges may have partial support; overlaps require review.",
+          "This average filter is not the legacy Gaussian sampler; only same-method comparisons are matched."
+        ]
+      }
+    },
+    {
+      "key": "georgia_plain_dsm_0.03125",
+      "source": {
+        "id": "georgia_plain_dsm",
+        "format": "gdal_average_geotiff_zip",
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\earth_plains_discovery_20261031\\earth_reference_raw.zip",
+        "sha256": "e5dd444202db99be02b608c0ac5ad44cbe8c4032c7eac0c0777c8504c9f459f8",
+        "member": "georgia_plain.tif",
+        "member_sha256": "9aeea31f71d9d4d2b68edffbf149adea4e89ef34c38cfb77cb2d997102abef49",
+        "centre_wgs84": [
+          32.5,
+          -82.5
+        ],
+        "candidate_subclasses": [
+          "plains/humid_dissected",
+          "plains/coastal"
+        ],
+        "source_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N32_00_W083_00_DEM/Copernicus_DSM_COG_10_N32_00_W083_00_DEM.tif",
+        "vertical_datum": "EGM2008 per Copernicus product; not independently tied to local surveys",
+        "members": [
+          {
+            "member": "georgia_plain.tif",
+            "sha256": "9aeea31f71d9d4d2b68edffbf149adea4e89ef34c38cfb77cb2d997102abef49",
+            "crs": "EPSG:4326",
+            "registration": "Point"
+          }
+        ]
+      },
+      "geometry": {
+        "kind": "Earth diagnostic GDAL average-warp",
+        "centre_latlon": [
+          32.5,
+          -82.5
+        ],
+        "support_km": [
+          18.0,
+          18.0
+        ],
+        "spacing_km": [
+          0.03125,
+          0.03125
+        ],
+        "target_crs_wkt": "PROJCRS[\"unknown\",BASEGEOGCRS[\"unknown\",DATUM[\"World Geodetic System 1984\",ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1]],ID[\"EPSG\",6326]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8901]]],CONVERSION[\"unknown\",METHOD[\"Azimuthal Equidistant\",ID[\"EPSG\",1125]],PARAMETER[\"Latitude of natural origin\",32.5,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8801]],PARAMETER[\"Longitude of natural origin\",-82.5,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8802]],PARAMETER[\"False easting\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8806]],PARAMETER[\"False northing\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8807]]],CS[Cartesian,2],AXIS[\"(E)\",east,ORDER[1],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]],AXIS[\"(N)\",north,ORDER[2],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]]]",
+        "target_transform": [
+          31.25,
+          0.0,
+          -9000.0,
+          0.0,
+          -31.25,
+          9000.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "sampled_centre_bounds": [
+          -82.5956879174295,
+          32.41894670325763,
+          -82.40431208257048,
+          32.581015994375115
+        ],
+        "actual_cardinal_steps_m": [
+          31.24998963325282,
+          31.25000000445747
+        ],
+        "source_members": [
+          {
+            "member": "georgia_plain.tif",
+            "sha256": "9aeea31f71d9d4d2b68edffbf149adea4e89ef34c38cfb77cb2d997102abef49",
+            "crs": "EPSG:4326",
+            "registration": "Point",
+            "transform": [
+              0.0002777777777777778,
+              0.0,
+              -83.00013888888888,
+              0.0,
+              -0.0002777777777777778,
+              33.00013888888889,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "shape": [
+              3600,
+              3600
+            ],
+            "native_sample_steps_m": [
+              26.104615503609313,
+              30.80433243168968
+            ],
+            "nodata": null,
+            "covered_output_cells": 331776
+          }
+        ],
+        "overlap_cells": 0,
+        "overlap_disagreement_m": {
+          "max": 0.0,
+          "p95": 0.0
+        },
+        "sampling": "GDAL average; first valid member in frozen order; nodata excluded; no added Point offset",
+        "rasterio_version": "1.5.2",
+        "gdal_version": "3.12.2",
+        "native_vertical_datum": "EGM2008 per Copernicus product; not independently tied to local surveys",
+        "vertical_datum_verified_from_source": false,
+        "native_accuracy_qualified": false,
+        "source_spacing_is_not_native_accuracy": true,
+        "limitations": [
+          "Warped averages at source edges may have partial support; overlaps require review.",
+          "This average filter is not the legacy Gaussian sampler; only same-method comparisons are matched."
+        ]
+      }
+    },
+    {
+      "key": "georgia_plain_dsm_0.075",
+      "source": {
+        "id": "georgia_plain_dsm",
+        "format": "gdal_average_geotiff_zip",
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\earth_plains_discovery_20261031\\earth_reference_raw.zip",
+        "sha256": "e5dd444202db99be02b608c0ac5ad44cbe8c4032c7eac0c0777c8504c9f459f8",
+        "member": "georgia_plain.tif",
+        "member_sha256": "9aeea31f71d9d4d2b68edffbf149adea4e89ef34c38cfb77cb2d997102abef49",
+        "centre_wgs84": [
+          32.5,
+          -82.5
+        ],
+        "candidate_subclasses": [
+          "plains/humid_dissected",
+          "plains/coastal"
+        ],
+        "source_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N32_00_W083_00_DEM/Copernicus_DSM_COG_10_N32_00_W083_00_DEM.tif",
+        "vertical_datum": "EGM2008 per Copernicus product; not independently tied to local surveys",
+        "members": [
+          {
+            "member": "georgia_plain.tif",
+            "sha256": "9aeea31f71d9d4d2b68edffbf149adea4e89ef34c38cfb77cb2d997102abef49",
+            "crs": "EPSG:4326",
+            "registration": "Point"
+          }
+        ]
+      },
+      "geometry": {
+        "kind": "Earth diagnostic GDAL average-warp",
+        "centre_latlon": [
+          32.5,
+          -82.5
+        ],
+        "support_km": [
+          18.0,
+          18.0
+        ],
+        "spacing_km": [
+          0.075,
+          0.075
+        ],
+        "target_crs_wkt": "PROJCRS[\"unknown\",BASEGEOGCRS[\"unknown\",DATUM[\"World Geodetic System 1984\",ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1]],ID[\"EPSG\",6326]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8901]]],CONVERSION[\"unknown\",METHOD[\"Azimuthal Equidistant\",ID[\"EPSG\",1125]],PARAMETER[\"Latitude of natural origin\",32.5,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8801]],PARAMETER[\"Longitude of natural origin\",-82.5,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8802]],PARAMETER[\"False easting\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8806]],PARAMETER[\"False northing\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8807]]],CS[Cartesian,2],AXIS[\"(E)\",east,ORDER[1],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]],AXIS[\"(N)\",north,ORDER[2],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]]]",
+        "target_transform": [
+          75.0,
+          0.0,
+          -9000.0,
+          0.0,
+          -75.0,
+          9000.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "sampled_centre_bounds": [
+          -82.59545472941988,
+          32.419144139604455,
+          -82.4045452705801,
+          32.58081873878669
+        ],
+        "actual_cardinal_steps_m": [
+          74.99997524410648,
+          75.00000000258723
+        ],
+        "source_members": [
+          {
+            "member": "georgia_plain.tif",
+            "sha256": "9aeea31f71d9d4d2b68edffbf149adea4e89ef34c38cfb77cb2d997102abef49",
+            "crs": "EPSG:4326",
+            "registration": "Point",
+            "transform": [
+              0.0002777777777777778,
+              0.0,
+              -83.00013888888888,
+              0.0,
+              -0.0002777777777777778,
+              33.00013888888889,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "shape": [
+              3600,
+              3600
+            ],
+            "native_sample_steps_m": [
+              26.104615503609313,
+              30.80433243168968
+            ],
+            "nodata": null,
+            "covered_output_cells": 57600
+          }
+        ],
+        "overlap_cells": 0,
+        "overlap_disagreement_m": {
+          "max": 0.0,
+          "p95": 0.0
+        },
+        "sampling": "GDAL average; first valid member in frozen order; nodata excluded; no added Point offset",
+        "rasterio_version": "1.5.2",
+        "gdal_version": "3.12.2",
+        "native_vertical_datum": "EGM2008 per Copernicus product; not independently tied to local surveys",
+        "vertical_datum_verified_from_source": false,
+        "native_accuracy_qualified": false,
+        "source_spacing_is_not_native_accuracy": true,
+        "limitations": [
+          "Warped averages at source edges may have partial support; overlaps require review.",
+          "This average filter is not the legacy Gaussian sampler; only same-method comparisons are matched."
+        ]
+      }
+    },
+    {
+      "key": "georgia_plain_dsm_0.25",
+      "source": {
+        "id": "georgia_plain_dsm",
+        "format": "gdal_average_geotiff_zip",
+        "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\earth_plains_discovery_20261031\\earth_reference_raw.zip",
+        "sha256": "e5dd444202db99be02b608c0ac5ad44cbe8c4032c7eac0c0777c8504c9f459f8",
+        "member": "georgia_plain.tif",
+        "member_sha256": "9aeea31f71d9d4d2b68edffbf149adea4e89ef34c38cfb77cb2d997102abef49",
+        "centre_wgs84": [
+          32.5,
+          -82.5
+        ],
+        "candidate_subclasses": [
+          "plains/humid_dissected",
+          "plains/coastal"
+        ],
+        "source_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N32_00_W083_00_DEM/Copernicus_DSM_COG_10_N32_00_W083_00_DEM.tif",
+        "vertical_datum": "EGM2008 per Copernicus product; not independently tied to local surveys",
+        "members": [
+          {
+            "member": "georgia_plain.tif",
+            "sha256": "9aeea31f71d9d4d2b68edffbf149adea4e89ef34c38cfb77cb2d997102abef49",
+            "crs": "EPSG:4326",
+            "registration": "Point"
+          }
+        ]
+      },
+      "geometry": {
+        "kind": "Earth diagnostic GDAL average-warp",
+        "centre_latlon": [
+          32.5,
+          -82.5
+        ],
+        "support_km": [
+          18.0,
+          18.0
+        ],
+        "spacing_km": [
+          0.25,
+          0.25
+        ],
+        "target_crs_wkt": "PROJCRS[\"unknown\",BASEGEOGCRS[\"unknown\",DATUM[\"World Geodetic System 1984\",ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1]],ID[\"EPSG\",6326]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8901]]],CONVERSION[\"unknown\",METHOD[\"Azimuthal Equidistant\",ID[\"EPSG\",1125]],PARAMETER[\"Latitude of natural origin\",32.5,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8801]],PARAMETER[\"Longitude of natural origin\",-82.5,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8802]],PARAMETER[\"False easting\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8806]],PARAMETER[\"False northing\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8807]]],CS[Cartesian,2],AXIS[\"(E)\",east,ORDER[1],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]],AXIS[\"(N)\",north,ORDER[2],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]]]",
+        "target_transform": [
+          250.0,
+          0.0,
+          -9000.0,
+          0.0,
+          -250.0,
+          9000.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "sampled_centre_bounds": [
+          -82.59452198758407,
+          32.4199338806449,
+          -82.40547801241591,
+          32.58002971205828
+        ],
+        "actual_cardinal_steps_m": [
+          249.99991909214003,
+          249.9999999863102
+        ],
+        "source_members": [
+          {
+            "member": "georgia_plain.tif",
+            "sha256": "9aeea31f71d9d4d2b68edffbf149adea4e89ef34c38cfb77cb2d997102abef49",
+            "crs": "EPSG:4326",
+            "registration": "Point",
+            "transform": [
+              0.0002777777777777778,
+              0.0,
+              -83.00013888888888,
+              0.0,
+              -0.0002777777777777778,
+              33.00013888888889,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "shape": [
+              3600,
+              3600
+            ],
+            "native_sample_steps_m": [
+              26.104615503609313,
+              30.80433243168968
+            ],
+            "nodata": null,
+            "covered_output_cells": 5184
+          }
+        ],
+        "overlap_cells": 0,
+        "overlap_disagreement_m": {
+          "max": 0.0,
+          "p95": 0.0
+        },
+        "sampling": "GDAL average; first valid member in frozen order; nodata excluded; no added Point offset",
+        "rasterio_version": "1.5.2",
+        "gdal_version": "3.12.2",
+        "native_vertical_datum": "EGM2008 per Copernicus product; not independently tied to local surveys",
+        "vertical_datum_verified_from_source": false,
+        "native_accuracy_qualified": false,
+        "source_spacing_is_not_native_accuracy": true,
+        "limitations": [
+          "Warped averages at source edges may have partial support; overlaps require review.",
+          "This average filter is not the legacy Gaussian sampler; only same-method comparisons are matched."
+        ]
+      }
+    }
+  ],
+  "payload_sha256": "236f0a2afdcc032b294610ff017582913f9375289fb4c12e1a34cb1ee752c3a0",
+  "comparator_sha256": "a9e51b056ea120cc70389e962b232c0a8b2b899877004dbf8b3bf8fb55638647",
+  "qualified_bank": false
+}

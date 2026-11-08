@@ -1,0 +1,137 @@
+{
+  "status": "DISK_GRAPH_AND_GLOBAL_ACCUMULATION_PASS_NOT_FULL_PRODUCTION",
+  "shape": [
+    2876,
+    2636
+  ],
+  "cells": 7581136,
+  "blocks": 40,
+  "accepted_surface_sha256": "1644165aa58da12e9289c5fb40226859197ed895327528bb4c14af93d1c94a15",
+  "graph_seconds": 4.06003310000051,
+  "sort_seconds": 0.5606236000003264,
+  "mapped_accumulation_seconds": 0.39597090000097523,
+  "resident_accumulation_seconds": 0.3155447999997705,
+  "exact_resident_comparison": true,
+  "total_area_km2": 4724.652395979598,
+  "terminal_area_km2": 4724.652395979595,
+  "durable_arrays": {
+    "acc.npy": {
+      "bytes": 60649216,
+      "sha256": "32866ebe03a1aa7bcc1eaa5f7baedddf22c77ca4ac6627a7c291342667ebc74c"
+    },
+    "area.npy": {
+      "bytes": 60649216,
+      "sha256": "339c0d9bc9f17dc54d8f2c2b4c7daeca566f841994333dca9376734744181c91"
+    },
+    "d8.npy": {
+      "bytes": 30324672,
+      "sha256": "17260ccac0d1ae02ac06175b66a94cad8f963509762c899de47ef9f2b6872361"
+    },
+    "r1.npy": {
+      "bytes": 30324672,
+      "sha256": "c61b95ca8dfb9510873f1df3ef9200b98e00ff81831518a01d1b34655e459d1c"
+    },
+    "r2.npy": {
+      "bytes": 30324672,
+      "sha256": "ff78e2b685f4a26185f1dafc05e72170d23a03914eb9f22578a48f2a3fbb1b51"
+    },
+    "w1.npy": {
+      "bytes": 60649216,
+      "sha256": "bf3ddb357ca71013654ba9e70860268d77da945002c1da75a8da4e4506204005"
+    },
+    "w2.npy": {
+      "bytes": 60649216,
+      "sha256": "9cf78737ac13e84faf30259f76a0163289fa8bb5455fc8b350b83ec79a35e0f2"
+    }
+  },
+  "resident_sort_index_bytes": 60649088,
+  "layouts": 0,
+  "terrain_attempts": 0,
+  "expanded_grid_registration": [
+    {
+      "id": "raw_ocean_catchment",
+      "proposed_dlon": 0.00016486590025637855,
+      "accepted_dlon": 0.00017746636646784236,
+      "same_x_spacing": false
+    },
+    {
+      "id": "first_shared_receiving_catchment",
+      "proposed_dlon": 0.00017590835757416785,
+      "accepted_dlon": 0.00017746636646784236,
+      "same_x_spacing": false
+    },
+    {
+      "id": "parent_tributary",
+      "proposed_dlon": 0.0001757245956545639,
+      "accepted_dlon": 0.00017746636646784236,
+      "same_x_spacing": false
+    }
+  ],
+  "protected_full_raw_route_neighbors": [
+    {
+      "native_yx": [
+        3870,
+        5507
+      ],
+      "legacy_bits": 0,
+      "outlet": true,
+      "district": 6,
+      "instance": 24
+    },
+    {
+      "native_yx": [
+        3870,
+        5508
+      ],
+      "legacy_bits": 0,
+      "outlet": true,
+      "district": 6,
+      "instance": 24
+    },
+    {
+      "native_yx": [
+        3870,
+        5509
+      ],
+      "legacy_bits": 0,
+      "outlet": true,
+      "district": 6,
+      "instance": 24
+    },
+    {
+      "native_yx": [
+        3871,
+        5507
+      ],
+      "legacy_bits": 0,
+      "outlet": true,
+      "district": 6,
+      "instance": 24
+    },
+    {
+      "native_yx": [
+        3871,
+        5508
+      ],
+      "legacy_bits": 0,
+      "outlet": true,
+      "district": 6,
+      "instance": 24
+    },
+    {
+      "native_yx": [
+        3871,
+        5509
+      ],
+      "legacy_bits": 0,
+      "outlet": true,
+      "district": 6,
+      "instance": 24
+    }
+  ],
+  "limitations": [
+    "Height and sort index remain resident; OS can cache mapped pages. This is not proof of constant resident memory.",
+    "Graph partition invariance was independently proved earlier; this check adds durable storage and exact global accumulation.",
+    "No natural bank/profile completeness, larger extent, full solver or chain release certified."
+  ]
+}

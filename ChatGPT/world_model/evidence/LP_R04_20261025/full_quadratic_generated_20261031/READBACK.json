@@ -1,0 +1,118 @@
+{
+  "status": "FULL_NUMERICAL_QP_READBACK_PASS_NOT_TERRAIN",
+  "source_sha256": "6b846657a89b73d9d56312935c4d7e78a901503ce2f5189f0c6114cb222e850c",
+  "guard_sha256": "1e68c7c6a595c39f34b94cfd8a62e4eefa51c7467861fabd6bc65d3004115832",
+  "producer_sha256": "e20b389b3dd9d9ec9dd101f50358ce6f0627dce144f655c12bd0766b3ea28581",
+  "script_sha256": "55b9306bdc796720e2ea073e86e650370ab22bb6907a3d75f2841821b6de7c81",
+  "shape": [
+    3205,
+    2316
+  ],
+  "free_cells": 1377869,
+  "edges": 1381471,
+  "fixture": {
+    "leaf": 665288,
+    "witness_raise_m": 1.0,
+    "extra_drop_m": 0.5,
+    "original_drop_m": 0.07049560546875
+  },
+  "rendered_v31_witness_exact_under_v32": true,
+  "terrain_attempts": 0,
+  "solver_time_limit_seconds": 300,
+  "fit": {
+    "status": "SOURCE_GRADIENT_FIT_NOT_TERRAIN_ADMISSION",
+    "free_cells": 1377869,
+    "edges": 14537803,
+    "iterations": 0,
+    "edge_error_energy_before": 0.0,
+    "edge_error_energy_after": 0.45231566339073404,
+    "maximum_correction_m": 0.2852241078655114,
+    "held_values_exact": true,
+    "limitations": [
+      "No physical erosion or material law.",
+      "No feature assignment, channel or outlet invented.",
+      "Harmonic interior changes can alter slope and drainage; saved checks remain required.",
+      "No bank, morphology, no-copy or full terrain admission."
+    ],
+    "downhill_constraints": {
+      "status": "DOWNHILL_CONSTRAINTS_NUMERICALLY_SATISFIED",
+      "edges": 1381471,
+      "quadratic_solver": "clarabel_0.11.1_qdldl",
+      "iterations": 9,
+      "max_violation_m": 0.0,
+      "stationarity_max": 8.81239525796218e-15,
+      "negative_multiplier_max": 0.0,
+      "complementarity_gap": 1.2778167300085207e-10,
+      "complementarity_limit": 1.2261578316954823e-07,
+      "objective": 0.22615783169548226,
+      "tolerance_m": 1e-07,
+      "internal_scaled_tolerance": 4.7304502594079135e-09,
+      "solve_seconds": 72.5054939,
+      "solver_binary_sha256": "4687781daff4828f8a34fedc446e9f7cea10aa578868d55b780097afeea2c9ff",
+      "limitation": "Numerical fit only; actual saved drainage and reference fidelity remain independent gates.",
+      "constraint_generation": true,
+      "constraint_rounds": [
+        {
+          "round": 1,
+          "active_edges": 1,
+          "status": "Solved",
+          "iterations": 6,
+          "solve_seconds": 52.0719372,
+          "primal_residual": 7.092779235436547e-13,
+          "dual_residual": 1.666478810288505e-12,
+          "new_violations": 1
+        },
+        {
+          "round": 2,
+          "active_edges": 2,
+          "status": "Solved",
+          "iterations": 7,
+          "solve_seconds": 57.643096,
+          "primal_residual": 5.705627130415274e-15,
+          "dual_residual": 5.4502037293767674e-14,
+          "new_violations": 1
+        },
+        {
+          "round": 3,
+          "active_edges": 3,
+          "status": "Solved",
+          "iterations": 9,
+          "solve_seconds": 72.5054939,
+          "primal_residual": 1.192238410446052e-15,
+          "dual_residual": 1.072478228683457e-14,
+          "new_violations": 0
+        }
+      ],
+      "total_backend_seconds": 185.39211909999722,
+      "minimum_actual_drop_m": 5.000012879463611e-05
+    },
+    "unconstrained_normal_residual_l2": 0.0,
+    "unconstrained_normal_residual_limit": 1e-09
+  },
+  "raw_transfer": {
+    "status": "EXACT_DISCRETE_TRANSFER_PRESERVED",
+    "valid_cells": 7271634,
+    "compared_terminal_indicators": 7271634,
+    "boundary_inflow_samples": 10926,
+    "changed_height_cells": 1359220,
+    "changed_internal_receivers": 77,
+    "terminal_changes": 0,
+    "boundary_receiver_changes": 0,
+    "scope": "D8 terminal discharge for arbitrary unchanged local runoff and boundary forcing",
+    "exclusions": [
+      "external hydraulic coupling",
+      "travel time",
+      "sediment transport",
+      "internal discharge equality",
+      "receiving-water approval",
+      "terrain fidelity"
+    ]
+  },
+  "payload_sha256": "1f1356928e1e18bf6c0faf11d1649db7733ccee26262ef4b8a7c9b8f517df31f",
+  "seconds": 197.49906620000547,
+  "limitations": [
+    "Engineering baseline-plus-one-leaf fixture, not source placement or terrain admission.",
+    "Source-conditioned full-pilot numerical convergence and graph cost can differ.",
+    "No naturalness, morphology or no-copy proof."
+  ]
+}

@@ -1,0 +1,210 @@
+{
+  "status": "CONNECTED_BRANCH_FIT_CHECK_PASS_NOT_TERRAIN",
+  "checks": [
+    "default_witness_exact",
+    "complete_prescribed_subtree",
+    "duplicate_refused",
+    "held_source_refused",
+    "nonadjacent_refused",
+    "cycle_refused"
+  ],
+  "payload_sha256": "c975d456175229844866c51c646dcbce29389d2f6af6402c95f6effc0529be31",
+  "source_sha256": "38e92fe031ee3d5e852701b8855c6f1e597ea87f37943bacc53045a119aedee2",
+  "producer_sha256": "59f8fbc1ff8def12eed68b48021366037defc4ba7fc3930339e0d1c07ac6373f",
+  "script_sha256": "b46c078f393912ab92de80aca55733c03b150c7ae46977c0f21a9ee40ba7abe2",
+  "fit": {
+    "status": "SOURCE_GRADIENT_FIT_NOT_TERRAIN_ADMISSION",
+    "free_cells": 13387,
+    "edges": 26522,
+    "iterations": 768,
+    "edge_error_energy_before": 156692.0606309303,
+    "edge_error_energy_after": 7903.448892874201,
+    "maximum_correction_m": 66.31348257719141,
+    "held_values_exact": true,
+    "limitations": [
+      "No physical erosion or material law.",
+      "No feature assignment, channel or outlet invented.",
+      "Harmonic interior changes can alter slope and drainage; saved checks remain required.",
+      "No bank, morphology, no-copy or full terrain admission."
+    ],
+    "downhill_constraints": {
+      "status": "DOWNHILL_CONSTRAINTS_NUMERICALLY_SATISFIED",
+      "edges": 13387,
+      "quadratic_solver": "clarabel_0.11.1_qdldl",
+      "iterations": 12,
+      "max_violation_m": 0.0,
+      "stationarity_max": 2.176800961706249e-10,
+      "negative_multiplier_max": 0.0,
+      "complementarity_gap": 7.049023093471564e-06,
+      "complementarity_limit": 0.007439530586902806,
+      "objective": -74394.30586902806,
+      "tolerance_m": 1e-07,
+      "internal_scaled_tolerance": 2.566658019116328e-10,
+      "solve_seconds": 0.1173734,
+      "solver_binary_sha256": "4687781daff4828f8a34fedc446e9f7cea10aa578868d55b780097afeea2c9ff",
+      "limitation": "Numerical fit only; actual saved drainage and reference fidelity remain independent gates.",
+      "constraint_generation": true,
+      "constraint_rounds": [
+        {
+          "round": 1,
+          "active_edges": 398,
+          "status": "Solved",
+          "iterations": 10,
+          "solve_seconds": 0.1080754,
+          "primal_residual": 3.859133450724057e-14,
+          "dual_residual": 2.348247277510603e-11,
+          "new_violations": 270
+        },
+        {
+          "round": 2,
+          "active_edges": 668,
+          "status": "Solved",
+          "iterations": 12,
+          "solve_seconds": 0.1154956,
+          "primal_residual": 2.3786994661019968e-16,
+          "dual_residual": 1.4132413178865756e-13,
+          "new_violations": 139
+        },
+        {
+          "round": 3,
+          "active_edges": 807,
+          "status": "Solved",
+          "iterations": 12,
+          "solve_seconds": 0.1201464,
+          "primal_residual": 6.831737328077336e-16,
+          "dual_residual": 4.081727024405886e-13,
+          "new_violations": 45
+        },
+        {
+          "round": 4,
+          "active_edges": 852,
+          "status": "Solved",
+          "iterations": 12,
+          "solve_seconds": 0.1170556,
+          "primal_residual": 6.322311776322203e-16,
+          "dual_residual": 3.727606557166089e-13,
+          "new_violations": 4
+        },
+        {
+          "round": 5,
+          "active_edges": 856,
+          "status": "Solved",
+          "iterations": 12,
+          "solve_seconds": 0.1173734,
+          "primal_residual": 6.047916638475603e-16,
+          "dual_residual": 3.561208737626619e-13,
+          "new_violations": 0
+        }
+      ],
+      "total_backend_seconds": 0.6082741999998689,
+      "minimum_actual_drop_m": 5.000018050793642e-05
+    },
+    "unconstrained_normal_residual_l2": 3.808447104677447e-08,
+    "unconstrained_normal_residual_limit": 3.9764116916622364e-08
+  },
+  "witness": {
+    "status": "SOURCE_GUIDED_FEASIBLE_WITNESS_NOT_TERRAIN",
+    "free_cells": 13387,
+    "edges": 13387,
+    "fixed_incoming_edges": 0,
+    "immutable_receiving_pairs": 8,
+    "excluded_reentry_pairs": 0,
+    "chosen_receiving_pair": [
+      8526,
+      8679
+    ],
+    "receiving_height_m": 100.0,
+    "fixed_inflow_min_headroom_m": null,
+    "max_tree_depth": 179,
+    "numerical_epsilon_m": 0.0001,
+    "minimum_actual_drop_m": 0.00010000000000331966,
+    "minimum_constraint_drop_m": 5e-05,
+    "suggested_constraint_tolerance_m": 1e-07,
+    "changed_free_receivers": 11437,
+    "cost_units": null,
+    "limitations": [
+      "Only numerical basin-spill connectivity is inferred; no lake removal, erosion history or terrain acceptance is established.",
+      "Witness heights are numerical feasibility evidence, not final terrain.",
+      "Final fitted raw terminal transfer, geography, novelty and all reference comparisons remain required."
+    ],
+    "prescribed_branches": {
+      "nodes": 2159,
+      "receiving_pair": [
+        8526,
+        8679
+      ],
+      "preservation": "All supplied source-unit nodes/cuts retained; other proposal-tree paths attach to this closed rooted subtree."
+    },
+    "routing_method": "source_descent_with_basin_spill_path_reversal",
+    "basin_connections": {
+      "source_basins": 146,
+      "changed_raw_receivers": 399,
+      "spill_links": 145,
+      "preserved_raw_receivers": 12988,
+      "minimum_spill_m": 97.04853369914244,
+      "maximum_spill_m": 163.59945093778038
+    }
+  },
+  "transfer": {
+    "scope": "Open-context source method; production fixed-boundary gate remains required"
+  },
+  "comparisons": [
+    {
+      "id": "campina_guadalete",
+      "cells": 2170,
+      "source_gradient_rms_m": 3.160305098005855,
+      "output_gradient_rms_m": 3.0307973579492002,
+      "gradient_error_rms_m": 0.6089242519672714,
+      "source_height_correlation": 0.8561098841177015
+    },
+    {
+      "id": "uruguay_lomadas",
+      "cells": 3065,
+      "source_gradient_rms_m": 1.9506124734633263,
+      "output_gradient_rms_m": 1.8999000481672763,
+      "gradient_error_rms_m": 0.5556884781301237,
+      "source_height_correlation": 0.862486692368595
+    },
+    {
+      "id": "campina_cordoba",
+      "cells": 1888,
+      "source_gradient_rms_m": 3.6234357393247167,
+      "output_gradient_rms_m": 3.5645014499911296,
+      "gradient_error_rms_m": 0.4372134335204645,
+      "source_height_correlation": 0.9717090925746404
+    },
+    {
+      "id": "nebraska_loess",
+      "cells": 2091,
+      "source_gradient_rms_m": 2.2116302745904792,
+      "output_gradient_rms_m": 2.117567647961842,
+      "gradient_error_rms_m": 0.580184616337957,
+      "source_height_correlation": 0.8936934546997415
+    },
+    {
+      "id": "georgia_plain",
+      "cells": 2555,
+      "source_gradient_rms_m": 1.8856855614884787,
+      "output_gradient_rms_m": 1.8496853440149068,
+      "gradient_error_rms_m": 0.3650306252435201,
+      "source_height_correlation": 0.8772100154679721
+    },
+    {
+      "id": "kansas_west",
+      "cells": 1618,
+      "source_gradient_rms_m": 1.2309888925643298,
+      "output_gradient_rms_m": 1.1646969104499463,
+      "gradient_error_rms_m": 0.4378798370506556,
+      "source_height_correlation": 0.9507371367293785
+    }
+  ],
+  "prescribed_edges": 2159,
+  "actual_receiver_matches": 1895,
+  "seconds": 2.934439200005727,
+  "terrain_attempts": 0,
+  "limitations": [
+    "Only receiving datum fixed; C\u00ebaroi boundary obligations are not exercised.",
+    "Every prescribed branch edge descends; raw steepest receivers may differ.",
+    "Reference correlation and gradient RMS are diagnostics, not fidelity or no-copy acceptance."
+  ]
+}

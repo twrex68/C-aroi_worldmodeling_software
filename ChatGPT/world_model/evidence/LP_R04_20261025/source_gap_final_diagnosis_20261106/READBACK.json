@@ -1,0 +1,581 @@
+{
+  "status": "RECONSTRUCTION_METHOD_NOT_QUALIFIED_AFTER_ONE_CORRECTION",
+  "references": [
+    {
+      "id": "nebraska_loess",
+      "payload": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\source_gap_reconstruction_20261106_r2\\nebraska_loess_candidate.npz",
+      "payload_sha256": "e058a3be0c64573db42f1058844f019636a48df6fbea076967653aa4301c3901",
+      "truth_sha256": "946235bed3538481ad7c54923219ebd48516b2b2cc862df1e5998d295ab593ed",
+      "known_hidden_cells": 706,
+      "unknown_hidden_cells": 0,
+      "other_unknown_cells": 0,
+      "observed_exact": true,
+      "target_truth_excluded": true,
+      "guidance": {
+        "reference_id": "kansas_west",
+        "quarter_turn": 2,
+        "source_shift_yx": [
+          -30,
+          9
+        ],
+        "eligible": true,
+        "datum_offset_m": -427.5361250102713,
+        "boundary_height_mse_m2": 5.262887994800386,
+        "contact_gradient_mse_m2": 0.2369215339422226,
+        "registration_positions_tested": 3481,
+        "source_payload_sha256": "fa3f04f740499a38c1a4572a16d75c1254381d73843c0e2a6dfc5d7742623fc2"
+      },
+      "height_rmse_m": 1.0829199973828771,
+      "height_mean_error_m": 0.22088338258066748,
+      "height_max_abs_error_m": 3.583319854030833,
+      "source_hidden_relief_p95_p05_m": 7.172248840332031,
+      "candidate_hidden_relief_p95_p05_m": 6.412726483438632,
+      "gradient_support_cells": 706,
+      "source_gradient_rms": 0.01732461526989937,
+      "candidate_gradient_rms": 0.015004182554165562,
+      "gradient_error_rms": 0.014449163202322446,
+      "bands": [
+        {
+          "wavelength_m": [
+            150,
+            300
+          ],
+          "known_ground_supported_hidden_centres": 705,
+          "support_entirely_inside_gap_cells": 0,
+          "source_std_m": 0.3265273869037628,
+          "candidate_std_m": 0.3547351940421894,
+          "correlation": 0.6265298552332531,
+          "warning": "Neighbourhoods may include fixed surrounding ground; not an isolated gap-only band proof."
+        },
+        {
+          "wavelength_m": [
+            300,
+            600
+          ],
+          "known_ground_supported_hidden_centres": 612,
+          "support_entirely_inside_gap_cells": 0,
+          "source_std_m": 0.541949450969696,
+          "candidate_std_m": 0.5332818055247929,
+          "correlation": 0.7550509184760938,
+          "warning": "Neighbourhoods may include fixed surrounding ground; not an isolated gap-only band proof."
+        },
+        {
+          "wavelength_m": [
+            600,
+            1200
+          ],
+          "known_ground_supported_hidden_centres": 221,
+          "support_entirely_inside_gap_cells": 0,
+          "source_std_m": 0.6903449892997742,
+          "candidate_std_m": 0.42000389959829026,
+          "correlation": 0.9673337849345176,
+          "warning": "Neighbourhoods may include fixed surrounding ground; not an isolated gap-only band proof."
+        }
+      ],
+      "source_raw_gap_pits": 5,
+      "candidate_raw_gap_pits": 1,
+      "new_raw_gap_pit_locations": 1,
+      "measured_course_links_tested": 7,
+      "source_course_uphill_links": 0,
+      "candidate_course_uphill_links": 1,
+      "maximum_course_uphill_step_m": 0.5488629954026578,
+      "drainage_scope": "Raw finite crop, water/unknown terrain excluded in both cases. New pits/course mismatches are diagnostics, not proof of full catchment connectivity.",
+      "causal_diagnosis": {
+        "fully_hidden_known_gradient_cells": 400,
+        "measured_gradient_rms": 0.01657925918698311,
+        "selected_donor_gradient_rms": 0.013574176467955112,
+        "fitted_gradient_rms": 0.014592105620009604,
+        "donor_to_measured_gradient_ratio": 0.8187444514175048,
+        "fitted_to_measured_gradient_ratio": 0.8801421978773526,
+        "fitted_to_donor_gradient_ratio": 1.0749901221969187,
+        "source_incoming_contact_cells": 116,
+        "incoming_contacts_ending_at_new_interior_pits": 85,
+        "incoming_contacts_with_changed_crop_terminal": 94,
+        "incoming_contacts_ending_on_unknown_water_boundary": 0,
+        "warning": "Contact cells are not independent rivers. Changed endpoints are not automatically wrong; newly blocked observed inflows and lost morphology matter. Finite-window endpoints do not certify production outlets."
+      }
+    },
+    {
+      "id": "kansas_west",
+      "payload": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\source_gap_reconstruction_20261106_r2\\kansas_west_candidate.npz",
+      "payload_sha256": "919cbd354dddbac46d427877262ff837fc59ce20cef3d3b238ee274019273a6e",
+      "truth_sha256": "fa3f04f740499a38c1a4572a16d75c1254381d73843c0e2a6dfc5d7742623fc2",
+      "known_hidden_cells": 706,
+      "unknown_hidden_cells": 0,
+      "other_unknown_cells": 0,
+      "observed_exact": true,
+      "target_truth_excluded": true,
+      "guidance": {
+        "reference_id": "nebraska_loess",
+        "quarter_turn": 2,
+        "source_shift_yx": [
+          -18,
+          -28
+        ],
+        "eligible": true,
+        "datum_offset_m": 425.7983313501846,
+        "boundary_height_mse_m2": 4.486284567513564,
+        "contact_gradient_mse_m2": 0.10564344376325607,
+        "registration_positions_tested": 3481,
+        "source_payload_sha256": "946235bed3538481ad7c54923219ebd48516b2b2cc862df1e5998d295ab593ed"
+      },
+      "height_rmse_m": 0.9574589503824692,
+      "height_mean_error_m": -0.30964420428223405,
+      "height_max_abs_error_m": 2.6261393602793532,
+      "source_hidden_relief_p95_p05_m": 6.880401611328125,
+      "candidate_hidden_relief_p95_p05_m": 6.247715818880465,
+      "gradient_support_cells": 706,
+      "source_gradient_rms": 0.012906412594020367,
+      "candidate_gradient_rms": 0.00964193353778197,
+      "gradient_error_rms": 0.009629571002625226,
+      "bands": [
+        {
+          "wavelength_m": [
+            150,
+            300
+          ],
+          "known_ground_supported_hidden_centres": 706,
+          "support_entirely_inside_gap_cells": 0,
+          "source_std_m": 0.32193341851234436,
+          "candidate_std_m": 0.20230827355514516,
+          "correlation": 0.691271561153975,
+          "warning": "Neighbourhoods may include fixed surrounding ground; not an isolated gap-only band proof."
+        },
+        {
+          "wavelength_m": [
+            300,
+            600
+          ],
+          "known_ground_supported_hidden_centres": 706,
+          "support_entirely_inside_gap_cells": 0,
+          "source_std_m": 0.6281349062919617,
+          "candidate_std_m": 0.40615020276806096,
+          "correlation": 0.9122970375344542,
+          "warning": "Neighbourhoods may include fixed surrounding ground; not an isolated gap-only band proof."
+        },
+        {
+          "wavelength_m": [
+            600,
+            1200
+          ],
+          "known_ground_supported_hidden_centres": 58,
+          "support_entirely_inside_gap_cells": 0,
+          "source_std_m": 0.20203647017478943,
+          "candidate_std_m": 0.17506255189478978,
+          "correlation": 0.9936516143467208,
+          "warning": "Neighbourhoods may include fixed surrounding ground; not an isolated gap-only band proof."
+        }
+      ],
+      "source_raw_gap_pits": 0,
+      "candidate_raw_gap_pits": 0,
+      "new_raw_gap_pit_locations": 0,
+      "measured_course_links_tested": 18,
+      "source_course_uphill_links": 0,
+      "candidate_course_uphill_links": 6,
+      "maximum_course_uphill_step_m": 0.419612588291443,
+      "drainage_scope": "Raw finite crop, water/unknown terrain excluded in both cases. New pits/course mismatches are diagnostics, not proof of full catchment connectivity.",
+      "causal_diagnosis": {
+        "fully_hidden_known_gradient_cells": 400,
+        "measured_gradient_rms": 0.012719686143100262,
+        "selected_donor_gradient_rms": 0.006643666420131922,
+        "fitted_gradient_rms": 0.007794012838939342,
+        "donor_to_measured_gradient_ratio": 0.5223137069098006,
+        "fitted_to_measured_gradient_ratio": 0.612751977623848,
+        "fitted_to_donor_gradient_ratio": 1.1731493344279886,
+        "source_incoming_contact_cells": 79,
+        "incoming_contacts_ending_at_new_interior_pits": 31,
+        "incoming_contacts_with_changed_crop_terminal": 36,
+        "incoming_contacts_ending_on_unknown_water_boundary": 0,
+        "warning": "Contact cells are not independent rivers. Changed endpoints are not automatically wrong; newly blocked observed inflows and lost morphology matter. Finite-window endpoints do not certify production outlets."
+      }
+    },
+    {
+      "id": "georgia_plain",
+      "payload": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\source_gap_reconstruction_20261106_r2\\georgia_plain_candidate.npz",
+      "payload_sha256": "b739ecaabedb629ad964ccdded2fb61905f3261ff66a1ef7fd43ef21e1b3d410",
+      "truth_sha256": "bd2e8017e3ce025ab8a864bfd2fb69c07932f4d057ec0df5f3cb5f287fffc25d",
+      "known_hidden_cells": 706,
+      "unknown_hidden_cells": 0,
+      "other_unknown_cells": 0,
+      "observed_exact": true,
+      "target_truth_excluded": true,
+      "guidance": {
+        "reference_id": "kansas_west",
+        "quarter_turn": 0,
+        "source_shift_yx": [
+          3,
+          -12
+        ],
+        "eligible": true,
+        "datum_offset_m": -810.8738811949696,
+        "boundary_height_mse_m2": 22.834074404703582,
+        "contact_gradient_mse_m2": 0.2676197290420532,
+        "registration_positions_tested": 3481,
+        "source_payload_sha256": "fa3f04f740499a38c1a4572a16d75c1254381d73843c0e2a6dfc5d7742623fc2"
+      },
+      "height_rmse_m": 1.479858609006272,
+      "height_mean_error_m": -0.524276989738928,
+      "height_max_abs_error_m": 3.6850794134504667,
+      "source_hidden_relief_p95_p05_m": 8.655680656433105,
+      "candidate_hidden_relief_p95_p05_m": 9.434567082394281,
+      "gradient_support_cells": 706,
+      "source_gradient_rms": 0.02212097868323326,
+      "candidate_gradient_rms": 0.01619799865110556,
+      "gradient_error_rms": 0.01669778670812759,
+      "bands": [
+        {
+          "wavelength_m": [
+            150,
+            300
+          ],
+          "known_ground_supported_hidden_centres": 706,
+          "support_entirely_inside_gap_cells": 0,
+          "source_std_m": 0.4150869846343994,
+          "candidate_std_m": 0.28182139527714595,
+          "correlation": 0.6423639302292062,
+          "warning": "Neighbourhoods may include fixed surrounding ground; not an isolated gap-only band proof."
+        },
+        {
+          "wavelength_m": [
+            300,
+            600
+          ],
+          "known_ground_supported_hidden_centres": 706,
+          "support_entirely_inside_gap_cells": 0,
+          "source_std_m": 0.5968277454376221,
+          "candidate_std_m": 0.5354330445808863,
+          "correlation": 0.7046505980777745,
+          "warning": "Neighbourhoods may include fixed surrounding ground; not an isolated gap-only band proof."
+        },
+        {
+          "wavelength_m": [
+            600,
+            1200
+          ],
+          "known_ground_supported_hidden_centres": 58,
+          "support_entirely_inside_gap_cells": 0,
+          "source_std_m": 0.189687117934227,
+          "candidate_std_m": 0.2292631174339085,
+          "correlation": 0.9386194836337923,
+          "warning": "Neighbourhoods may include fixed surrounding ground; not an isolated gap-only band proof."
+        }
+      ],
+      "source_raw_gap_pits": 4,
+      "candidate_raw_gap_pits": 3,
+      "new_raw_gap_pit_locations": 3,
+      "measured_course_links_tested": 20,
+      "source_course_uphill_links": 0,
+      "candidate_course_uphill_links": 6,
+      "maximum_course_uphill_step_m": 0.3214045785821824,
+      "drainage_scope": "Raw finite crop, water/unknown terrain excluded in both cases. New pits/course mismatches are diagnostics, not proof of full catchment connectivity.",
+      "causal_diagnosis": {
+        "fully_hidden_known_gradient_cells": 400,
+        "measured_gradient_rms": 0.02147536538541317,
+        "selected_donor_gradient_rms": 0.011652061715722084,
+        "fitted_gradient_rms": 0.014096439685492505,
+        "donor_to_measured_gradient_ratio": 0.5425780426365447,
+        "fitted_to_measured_gradient_ratio": 0.656400458502434,
+        "fitted_to_donor_gradient_ratio": 1.209780726313201,
+        "source_incoming_contact_cells": 101,
+        "incoming_contacts_ending_at_new_interior_pits": 53,
+        "incoming_contacts_with_changed_crop_terminal": 65,
+        "incoming_contacts_ending_on_unknown_water_boundary": 0,
+        "warning": "Contact cells are not independent rivers. Changed endpoints are not automatically wrong; newly blocked observed inflows and lost morphology matter. Finite-window endpoints do not certify production outlets."
+      }
+    },
+    {
+      "id": "uruguay_lomadas",
+      "payload": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\source_gap_reconstruction_20261106_r2\\uruguay_lomadas_candidate.npz",
+      "payload_sha256": "914e2d3cbb3cf0e7be45af07a5828bce75120d05e7e665985643e4a35b29f457",
+      "truth_sha256": "da46d6d65675666668818feb8d30fdc76e01e93b7726796f89a26318375ff658",
+      "known_hidden_cells": 603,
+      "unknown_hidden_cells": 103,
+      "other_unknown_cells": 1029,
+      "observed_exact": true,
+      "target_truth_excluded": true,
+      "guidance": {
+        "reference_id": "kansas_west",
+        "quarter_turn": 2,
+        "source_shift_yx": [
+          -7,
+          11
+        ],
+        "eligible": true,
+        "datum_offset_m": -777.94646916369,
+        "boundary_height_mse_m2": 35.17365382368981,
+        "contact_gradient_mse_m2": 0.632289707660675,
+        "registration_positions_tested": 132,
+        "source_payload_sha256": "fa3f04f740499a38c1a4572a16d75c1254381d73843c0e2a6dfc5d7742623fc2"
+      },
+      "height_rmse_m": 1.3317960998056517,
+      "height_mean_error_m": 0.5205841813795936,
+      "height_max_abs_error_m": 4.3584803716778,
+      "source_hidden_relief_p95_p05_m": 13.052648162841791,
+      "candidate_hidden_relief_p95_p05_m": 12.836795566791153,
+      "gradient_support_cells": 535,
+      "source_gradient_rms": 0.02692284993827343,
+      "candidate_gradient_rms": 0.02099852423766126,
+      "gradient_error_rms": 0.016583783699385065,
+      "bands": [
+        {
+          "wavelength_m": [
+            150,
+            300
+          ],
+          "known_ground_supported_hidden_centres": 41,
+          "support_entirely_inside_gap_cells": 0,
+          "source_std_m": 0.6933251023292542,
+          "candidate_std_m": 0.6125802092781099,
+          "correlation": 0.9972129588351464,
+          "warning": "Neighbourhoods may include fixed surrounding ground; not an isolated gap-only band proof."
+        },
+        {
+          "wavelength_m": [
+            300,
+            600
+          ],
+          "known_ground_supported_hidden_centres": 0,
+          "support_entirely_inside_gap_cells": 0,
+          "source_std_m": null,
+          "candidate_std_m": null,
+          "correlation": null,
+          "warning": "Neighbourhoods may include fixed surrounding ground; not an isolated gap-only band proof."
+        },
+        {
+          "wavelength_m": [
+            600,
+            1200
+          ],
+          "known_ground_supported_hidden_centres": 0,
+          "support_entirely_inside_gap_cells": 0,
+          "source_std_m": null,
+          "candidate_std_m": null,
+          "correlation": null,
+          "warning": "Neighbourhoods may include fixed surrounding ground; not an isolated gap-only band proof."
+        }
+      ],
+      "source_raw_gap_pits": 0,
+      "candidate_raw_gap_pits": 1,
+      "new_raw_gap_pit_locations": 1,
+      "measured_course_links_tested": 14,
+      "source_course_uphill_links": 0,
+      "candidate_course_uphill_links": 1,
+      "maximum_course_uphill_step_m": 0.09595602020623062,
+      "drainage_scope": "Raw finite crop, water/unknown terrain excluded in both cases. New pits/course mismatches are diagnostics, not proof of full catchment connectivity.",
+      "causal_diagnosis": {
+        "fully_hidden_known_gradient_cells": 262,
+        "measured_gradient_rms": 0.028349634259939194,
+        "selected_donor_gradient_rms": 0.010969647206366062,
+        "fitted_gradient_rms": 0.019194185448023048,
+        "donor_to_measured_gradient_ratio": 0.3869414012817529,
+        "fitted_to_measured_gradient_ratio": 0.677052312986849,
+        "fitted_to_donor_gradient_ratio": 1.7497541248987483,
+        "source_incoming_contact_cells": 119,
+        "incoming_contacts_ending_at_new_interior_pits": 59,
+        "incoming_contacts_with_changed_crop_terminal": 61,
+        "incoming_contacts_ending_on_unknown_water_boundary": 60,
+        "warning": "Contact cells are not independent rivers. Changed endpoints are not automatically wrong; newly blocked observed inflows and lost morphology matter. Finite-window endpoints do not certify production outlets."
+      }
+    },
+    {
+      "id": "campina_cordoba",
+      "payload": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\source_gap_reconstruction_20261106_r2\\campina_cordoba_candidate.npz",
+      "payload_sha256": "f6df4aa6b724eaa51ffe06537e18980b9fb4710e35803b4964a3e85174119fa1",
+      "truth_sha256": "a0cb1cf175e31ad4ef6e3821bc5006ad4bf85f8976ae24af385f51e58b4da2a5",
+      "known_hidden_cells": 706,
+      "unknown_hidden_cells": 0,
+      "other_unknown_cells": 0,
+      "observed_exact": true,
+      "target_truth_excluded": true,
+      "guidance": {
+        "reference_id": "campina_guadalete",
+        "quarter_turn": 0,
+        "source_shift_yx": [
+          -29,
+          -22
+        ],
+        "eligible": true,
+        "datum_offset_m": 179.1868977592987,
+        "boundary_height_mse_m2": 438.1735385414683,
+        "contact_gradient_mse_m2": 6.020564079284668,
+        "registration_positions_tested": 3481,
+        "source_payload_sha256": "e45a8987757cbd7b51cd199f3bf21c27e088147933747275884c521aaa4eebc9"
+      },
+      "height_rmse_m": 3.6927814718472565,
+      "height_mean_error_m": 1.4591375901711388,
+      "height_max_abs_error_m": 11.096996257990611,
+      "source_hidden_relief_p95_p05_m": 72.76820755004883,
+      "candidate_hidden_relief_p95_p05_m": 68.30784673013136,
+      "gradient_support_cells": 706,
+      "source_gradient_rms": 0.09266486018896103,
+      "candidate_gradient_rms": 0.07872381140293479,
+      "gradient_error_rms": 0.05166040388626875,
+      "bands": [
+        {
+          "wavelength_m": [
+            150,
+            300
+          ],
+          "known_ground_supported_hidden_centres": 706,
+          "support_entirely_inside_gap_cells": 0,
+          "source_std_m": 1.7472763061523438,
+          "candidate_std_m": 1.368185058278588,
+          "correlation": 0.84363033010261,
+          "warning": "Neighbourhoods may include fixed surrounding ground; not an isolated gap-only band proof."
+        },
+        {
+          "wavelength_m": [
+            300,
+            600
+          ],
+          "known_ground_supported_hidden_centres": 706,
+          "support_entirely_inside_gap_cells": 0,
+          "source_std_m": 3.352151393890381,
+          "candidate_std_m": 2.93338360852432,
+          "correlation": 0.9620048430120366,
+          "warning": "Neighbourhoods may include fixed surrounding ground; not an isolated gap-only band proof."
+        },
+        {
+          "wavelength_m": [
+            600,
+            1200
+          ],
+          "known_ground_supported_hidden_centres": 58,
+          "support_entirely_inside_gap_cells": 0,
+          "source_std_m": 1.1673747301101685,
+          "candidate_std_m": 1.2019678318981453,
+          "correlation": 0.9902889629439944,
+          "warning": "Neighbourhoods may include fixed surrounding ground; not an isolated gap-only band proof."
+        }
+      ],
+      "source_raw_gap_pits": 0,
+      "candidate_raw_gap_pits": 0,
+      "new_raw_gap_pit_locations": 0,
+      "measured_course_links_tested": 17,
+      "source_course_uphill_links": 0,
+      "candidate_course_uphill_links": 4,
+      "maximum_course_uphill_step_m": 3.127622169560084,
+      "drainage_scope": "Raw finite crop, water/unknown terrain excluded in both cases. New pits/course mismatches are diagnostics, not proof of full catchment connectivity.",
+      "causal_diagnosis": {
+        "fully_hidden_known_gradient_cells": 400,
+        "measured_gradient_rms": 0.08670136332511902,
+        "selected_donor_gradient_rms": 0.04299258068203926,
+        "fitted_gradient_rms": 0.06803208555332524,
+        "donor_to_measured_gradient_ratio": 0.49586971915104244,
+        "fitted_to_measured_gradient_ratio": 0.7846714624107307,
+        "fitted_to_donor_gradient_ratio": 1.5824145579087456,
+        "source_incoming_contact_cells": 89,
+        "incoming_contacts_ending_at_new_interior_pits": 50,
+        "incoming_contacts_with_changed_crop_terminal": 50,
+        "incoming_contacts_ending_on_unknown_water_boundary": 0,
+        "warning": "Contact cells are not independent rivers. Changed endpoints are not automatically wrong; newly blocked observed inflows and lost morphology matter. Finite-window endpoints do not certify production outlets."
+      }
+    },
+    {
+      "id": "campina_guadalete",
+      "payload": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\source_gap_reconstruction_20261106_r2\\campina_guadalete_candidate.npz",
+      "payload_sha256": "4919f676f0cff3eec282bba0c0c0615b72e4768a2ac2fbeeedade7d2c7a72ed6",
+      "truth_sha256": "e45a8987757cbd7b51cd199f3bf21c27e088147933747275884c521aaa4eebc9",
+      "known_hidden_cells": 706,
+      "unknown_hidden_cells": 0,
+      "other_unknown_cells": 0,
+      "observed_exact": true,
+      "target_truth_excluded": true,
+      "guidance": {
+        "reference_id": "nebraska_loess",
+        "quarter_turn": 0,
+        "source_shift_yx": [
+          3,
+          17
+        ],
+        "eligible": true,
+        "datum_offset_m": -361.31967543321133,
+        "boundary_height_mse_m2": 167.43416125163844,
+        "contact_gradient_mse_m2": 2.935922622680664,
+        "registration_positions_tested": 3481,
+        "source_payload_sha256": "946235bed3538481ad7c54923219ebd48516b2b2cc862df1e5998d295ab593ed"
+      },
+      "height_rmse_m": 3.976274051230258,
+      "height_mean_error_m": 0.07868589304449328,
+      "height_max_abs_error_m": 12.29092195458044,
+      "source_hidden_relief_p95_p05_m": 41.81258678436279,
+      "candidate_hidden_relief_p95_p05_m": 36.66524644739544,
+      "gradient_support_cells": 706,
+      "source_gradient_rms": 0.07491513341665268,
+      "candidate_gradient_rms": 0.05165667876716475,
+      "gradient_error_rms": 0.05059465131197842,
+      "bands": [
+        {
+          "wavelength_m": [
+            150,
+            300
+          ],
+          "known_ground_supported_hidden_centres": 706,
+          "support_entirely_inside_gap_cells": 0,
+          "source_std_m": 1.968087911605835,
+          "candidate_std_m": 1.063646308467328,
+          "correlation": 0.773540132237362,
+          "warning": "Neighbourhoods may include fixed surrounding ground; not an isolated gap-only band proof."
+        },
+        {
+          "wavelength_m": [
+            300,
+            600
+          ],
+          "known_ground_supported_hidden_centres": 706,
+          "support_entirely_inside_gap_cells": 0,
+          "source_std_m": 3.2232916355133057,
+          "candidate_std_m": 2.4404952922764496,
+          "correlation": 0.904646249542899,
+          "warning": "Neighbourhoods may include fixed surrounding ground; not an isolated gap-only band proof."
+        },
+        {
+          "wavelength_m": [
+            600,
+            1200
+          ],
+          "known_ground_supported_hidden_centres": 58,
+          "support_entirely_inside_gap_cells": 0,
+          "source_std_m": 2.980988025665283,
+          "candidate_std_m": 2.9293247517899133,
+          "correlation": 0.9993849683486301,
+          "warning": "Neighbourhoods may include fixed surrounding ground; not an isolated gap-only band proof."
+        }
+      ],
+      "source_raw_gap_pits": 0,
+      "candidate_raw_gap_pits": 0,
+      "new_raw_gap_pit_locations": 0,
+      "measured_course_links_tested": 32,
+      "source_course_uphill_links": 0,
+      "candidate_course_uphill_links": 4,
+      "maximum_course_uphill_step_m": 1.7050031933688956,
+      "drainage_scope": "Raw finite crop, water/unknown terrain excluded in both cases. New pits/course mismatches are diagnostics, not proof of full catchment connectivity.",
+      "causal_diagnosis": {
+        "fully_hidden_known_gradient_cells": 400,
+        "measured_gradient_rms": 0.07634773850440979,
+        "selected_donor_gradient_rms": 0.015337387099862099,
+        "fitted_gradient_rms": 0.04303179719856858,
+        "donor_to_measured_gradient_ratio": 0.20088855806745634,
+        "fitted_to_measured_gradient_ratio": 0.5636289697838672,
+        "fitted_to_donor_gradient_ratio": 2.8056798018063644,
+        "source_incoming_contact_cells": 98,
+        "incoming_contacts_ending_at_new_interior_pits": 54,
+        "incoming_contacts_with_changed_crop_terminal": 57,
+        "incoming_contacts_ending_on_unknown_water_boundary": 0,
+        "warning": "Contact cells are not independent rivers. Changed endpoints are not automatically wrong; newly blocked observed inflows and lost morphology matter. Finite-window endpoints do not certify production outlets."
+      }
+    }
+  ],
+  "physical_steps": 0,
+  "terrain_attempts": 0,
+  "layouts": 0,
+  "limitations": [
+    "Hidden truth used only after candidate selection and reconstruction finished.",
+    "Exact Earth recovery is not expected; displaced valleys still require natural connected drainage and subclass morphology.",
+    "Known ground alone is scored. Unknown water-covered terrain is never ground truth.",
+    "No all-landscape fidelity average; all error/relief statistics concern the hidden known-ground subset."
+  ],
+  "method_revisions_used": 1,
+  "method_adopted": false,
+  "new_terrain_attempts": 0
+}

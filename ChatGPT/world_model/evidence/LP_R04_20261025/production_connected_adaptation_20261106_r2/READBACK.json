@@ -1,0 +1,84 @@
+{
+  "status": "ACTUAL_TARGET_CONNECTED_PROPOSAL_REQUIRES_CONTEXT_AND_VISUAL_QUALIFICATION",
+  "graph_sha256": "35d4a0df80d171c120a33769e1232329ab5041ece1c85533fc103801b4d3b3ae",
+  "field_sha256": "3ea7308cf70d33191b05081d2de14d1500906f1f758b40dc6c280ecf365756e8",
+  "target_registration_sha256": "25fca6ec28e5ae102c763feae7b32dd0195878c1b00789febc98934b23db9c18",
+  "field": {
+    "status": "BRANCH_SOURCE_GRADIENTS_NOT_TARGET_TERRAIN",
+    "shape": [
+      521,
+      500
+    ],
+    "valid_cells": 193688,
+    "observed_contexts": true,
+    "unsupported_context_cells": 376,
+    "context_complete": false,
+    "unknown_source_cells_infilled": 0,
+    "complete_source_nodes": 50606,
+    "context_rule": "nearest retained footprint inside approved source support, excluding removed tributary ownership; unchanged output extent",
+    "seam_rule": "mean of the two adjacent source differences; exact within-source differences",
+    "spacing_m": 25.0,
+    "deformation": false,
+    "amplitude_scale": 1.0,
+    "limitations": [
+      "Context ownership is a numerical join partition, not a geological boundary.",
+      "Unfitted seed has datum jumps; it is not a terrain output."
+    ]
+  },
+  "references": [
+    {
+      "id": "kansas_west",
+      "known_owned_cells": 23196,
+      "known_context_cells_outside_old_pool": 223,
+      "source_geometry_and_height_differences_unchanged": true
+    },
+    {
+      "id": "campina_guadalete",
+      "known_owned_cells": 40044,
+      "known_context_cells_outside_old_pool": 25546,
+      "source_geometry_and_height_differences_unchanged": true
+    },
+    {
+      "id": "uruguay_lomadas",
+      "known_owned_cells": 55257,
+      "known_context_cells_outside_old_pool": 29,
+      "source_geometry_and_height_differences_unchanged": true
+    },
+    {
+      "id": "campina_cordoba",
+      "known_owned_cells": 35403,
+      "known_context_cells_outside_old_pool": 5244,
+      "source_geometry_and_height_differences_unchanged": true
+    },
+    {
+      "id": "georgia_plain",
+      "known_owned_cells": 18524,
+      "known_context_cells_outside_old_pool": 3165,
+      "source_geometry_and_height_differences_unchanged": true
+    },
+    {
+      "id": "nebraska_loess",
+      "known_owned_cells": 21264,
+      "known_context_cells_outside_old_pool": 0,
+      "source_geometry_and_height_differences_unchanged": true
+    }
+  ],
+  "source_replacements": 5,
+  "all_proposed_nodes_reach_local_receiving_cut": true,
+  "actual_control_and_accepted_pilot_unchanged": true,
+  "target_bbox_yxyx": [
+    2924,
+    3451,
+    1996,
+    2507
+  ],
+  "elapsed_seconds": 9.184494000000996,
+  "terrain_attempts": 0,
+  "layouts": 0,
+  "limitations": [
+    "Raw source observations with datum jumps, not integrated terrain.",
+    "Source graph is a proposal, not authored hydrology or proof of physical drainage.",
+    "Missing source observations stay unavailable; source water elevations never shape dry land.",
+    "Context, natural joins, actual drainage, broad-bank detail and regional repetition remain gates."
+  ]
+}

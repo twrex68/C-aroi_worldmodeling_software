@@ -1,0 +1,166 @@
+{
+  "status": "PASS_CONSTRAINED_SOURCE_JOIN_NOT_TERRAIN",
+  "checks": [
+    {
+      "name": "independent_constrained_optimum_and_default_exact",
+      "result": "pass",
+      "report": {
+        "status": "SOURCE_GRADIENT_FIT_NOT_TERRAIN_ADMISSION",
+        "free_cells": 15,
+        "edges": 31,
+        "iterations": 15,
+        "edge_error_energy_before": 136.0,
+        "edge_error_energy_after": 73.59999969445721,
+        "maximum_correction_m": 2.4000002200049657,
+        "held_values_exact": true,
+        "limitations": [
+          "No physical erosion or material law.",
+          "No feature assignment, channel or outlet invented.",
+          "Harmonic interior changes can alter slope and drainage; saved checks remain required.",
+          "No bank, morphology, no-copy or full terrain admission."
+        ],
+        "downhill_constraints": {
+          "status": "DOWNHILL_CONSTRAINTS_NUMERICALLY_SATISFIED",
+          "iterations": 181,
+          "cg_iterations": 1280,
+          "edges": 15,
+          "primal_max_m": 9.791740818165806e-08,
+          "dual_max": 0.0,
+          "max_violation_m": 9.791740818165806e-08,
+          "stationarity_max": 1.0717426945916486e-10,
+          "tolerance_m": 1e-07,
+          "rho": 1.0,
+          "source": "explicit caller edges and feasible held-height-compatible witness",
+          "limitation": "Not actual steepest-flow destination, hydrology or morphology acceptance.",
+          "minimum_actual_drop_m": 0.19999990208259177
+        },
+        "unconstrained_normal_residual_l2": 2.999493061176445e-14,
+        "unconstrained_normal_residual_limit": 1e-09
+      }
+    },
+    {
+      "name": "infeasible_witness",
+      "result": "refused",
+      "reason": "Infeasible supplied downhill witness"
+    },
+    {
+      "name": "nonadjacent_edge",
+      "result": "refused",
+      "reason": "Downhill edge is not a D8 neighbour"
+    },
+    {
+      "name": "all_held_constraints_not_silently_ignored",
+      "result": "refused",
+      "reason": "All-held constrained join: verify unchanged field directly"
+    },
+    {
+      "name": "nonconvergence",
+      "result": "refused",
+      "reason": "Downhill constrained fit did not converge: (1.2646818645797888, 0.0, 1)"
+    }
+  ],
+  "join": {
+    "status": "SOURCE_GRADIENT_FIT_NOT_TERRAIN_ADMISSION",
+    "free_cells": 31103,
+    "edges": 61848,
+    "iterations": 1118,
+    "edge_error_energy_before": 327875.7353001231,
+    "edge_error_energy_after": 21382.576275846168,
+    "maximum_correction_m": 50.08212185601574,
+    "held_values_exact": true,
+    "limitations": [
+      "No physical erosion or material law.",
+      "No feature assignment, channel or outlet invented.",
+      "Harmonic interior changes can alter slope and drainage; saved checks remain required.",
+      "No bank, morphology, no-copy or full terrain admission."
+    ],
+    "downhill_constraints": {
+      "status": "DOWNHILL_CONSTRAINTS_NUMERICALLY_SATISFIED",
+      "iterations": 530,
+      "cg_iterations": 0,
+      "edges": 30388,
+      "primal_max_m": 9.85141901388431e-08,
+      "dual_max": 7.62022211997504e-09,
+      "max_violation_m": 9.85141901388431e-08,
+      "stationarity_max": 7.62022211997504e-09,
+      "tolerance_m": 1e-07,
+      "rho": 1.0,
+      "source": "explicit caller edges and feasible held-height-compatible witness",
+      "limitation": "Not actual steepest-flow destination, hydrology or morphology acceptance.",
+      "linear_solver": "single_reused_SuperLU_factorization",
+      "factor_nonzeros": 1721568,
+      "factor_array_bytes": 20907648,
+      "minimum_actual_drop_m": 4.990148580930054e-05
+    },
+    "unconstrained_normal_residual_l2": 7.727636205280043e-08,
+    "unconstrained_normal_residual_limit": 8.190785306857447e-08,
+    "prior_cg_max_difference_m": 5.820199078243604e-08
+  },
+  "references": [
+    {
+      "id": "nebraska_loess",
+      "source": {
+        "0.3-1.2km": 3.0723212830857145
+      },
+      "joined": {
+        "0.3-1.2km": 3.078107174621442
+      }
+    },
+    {
+      "id": "kansas_west",
+      "source": {
+        "0.3-1.2km": 2.27888255830022
+      },
+      "joined": {
+        "0.3-1.2km": 2.241122085214745
+      }
+    },
+    {
+      "id": "georgia_plain",
+      "source": {
+        "0.3-1.2km": 2.481265992600069
+      },
+      "joined": {
+        "0.3-1.2km": 2.481818707519461
+      }
+    },
+    {
+      "id": "uruguay_lomadas",
+      "source": {
+        "0.3-1.2km": 3.3461084431296793
+      },
+      "joined": {
+        "0.3-1.2km": 3.3454119538621163
+      }
+    },
+    {
+      "id": "campina_cordoba",
+      "source": {
+        "0.3-1.2km": 5.598007971666845
+      },
+      "joined": {
+        "0.3-1.2km": 5.594594130424923
+      }
+    },
+    {
+      "id": "campina_guadalete",
+      "source": {
+        "0.3-1.2km": 4.679499936780925
+      },
+      "joined": {
+        "0.3-1.2km": 4.677179144707604
+      }
+    }
+  ],
+  "interior_terminals_before": 410,
+  "interior_terminals_after": 0,
+  "payload_sha256": "a4bb381c282e1f4f9d272fdd305f3bf8bf7de10a13c70f86064dfd253d5ddf43",
+  "source_receipt_sha256": "f4ee92f60b2532be13339b6bd84582769c628017088f17da1520ad46331b5191",
+  "producer_sha256": "a7df41c08cdb94d4a92b6cdd4e9cdc622f0f26ce85013804ac34b62f6cffc248",
+  "script_sha256": "916a2de0711e29ab12c112e59649bfb7458052dd57759407ef12eab04af63d9b",
+  "terrain_attempts": 0,
+  "limitations": [
+    "Priority-flood witness belongs only to a source-atlas fixture, not C\u00ebaroi routing.",
+    "Actual full feature correspondence, bank/reuse qualification and full-grid transfer remain open."
+  ]
+}

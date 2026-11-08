@@ -1,0 +1,95 @@
+{
+  "status": "DISCRETE_TRANSFER_CHECKS_PASS_NOT_SHAPING_ADMISSION",
+  "checks": [
+    {
+      "name": "identity_on_anisotropic_metric",
+      "result": "pass"
+    },
+    {
+      "name": "nonzero_internal_edit_preserves_transfer",
+      "result": "pass"
+    },
+    {
+      "name": "new_pit",
+      "result": "refused",
+      "reason": "Changed terminal transfer for 27 samples"
+    },
+    {
+      "name": "immutable_context_change",
+      "result": "refused",
+      "reason": "Changed immutable source or context"
+    },
+    {
+      "name": "editable_boundary_stencil",
+      "result": "refused",
+      "reason": "Editable cells touch the boundary receiver stencil"
+    },
+    {
+      "name": "degenerate_metric",
+      "result": "refused",
+      "reason": "Degenerate transfer geometry"
+    },
+    {
+      "name": "internal_pit_as_external_outlet",
+      "result": "refused",
+      "reason": "Retained continuation must start at a censored boundary, not an internal pit"
+    },
+    {
+      "name": "independent_walk_and_nonuniform_weighted_accumulation",
+      "result": "pass"
+    },
+    {
+      "name": "aggregate_count_counterexample",
+      "result": "pass"
+    },
+    {
+      "name": "full_saved_guard_readback",
+      "result": "pass"
+    }
+  ],
+  "guard": {
+    "status": "DISCRETE_TRANSFER_GUARD_NOT_EXTERNAL_COUPLING",
+    "original_editable_cells": 1380548,
+    "allowed_cells": 1377869,
+    "held_other_terminal_cells": 2236,
+    "held_stencil_cells": 443,
+    "full_valid_cells": 7271634,
+    "boundary_samples": 10926,
+    "retained_terminal": 7385710,
+    "stencil_radius_cells": 1,
+    "limitations": [
+      "No water identity assigned to any terminal.",
+      "External continuation and shaping support require independent evidence.",
+      "Does not provide upstream area for an erosion or sediment solver."
+    ]
+  },
+  "null": {
+    "status": "EXACT_DISCRETE_TRANSFER_PRESERVED",
+    "valid_cells": 7271634,
+    "compared_terminal_indicators": 7271634,
+    "boundary_inflow_samples": 10926,
+    "changed_height_cells": 0,
+    "changed_internal_receivers": 0,
+    "terminal_changes": 0,
+    "boundary_receiver_changes": 0,
+    "scope": "D8 terminal discharge for arbitrary unchanged local runoff and boundary forcing",
+    "exclusions": [
+      "external hydraulic coupling",
+      "travel time",
+      "sediment transport",
+      "internal discharge equality",
+      "receiving-water approval",
+      "terrain fidelity"
+    ]
+  },
+  "source_sha256": "6b846657a89b73d9d56312935c4d7e78a901503ce2f5189f0c6114cb222e850c",
+  "qualification_sha256": "7350111c51e179885b95afc1f8ca5f902fe0353a754cc4e8ec8c951ddd827e37",
+  "payload_sha256": "1e68c7c6a595c39f34b94cfd8a62e4eefa51c7467861fabd6bc65d3004115832",
+  "adapter_sha256": "3e1f4890f40cc4f7012ed10020336c547c6d6a0784da5413a49254fd16f618c6",
+  "script_sha256": "1d496d8c93c1045454140a3d5067ce5b5176f1111175af84e1b8e86d9385042b",
+  "seconds": 6.414860999997472,
+  "limitations": [
+    "No candidate executed.",
+    "External physical coupling and morphology support are not proven by this graph check."
+  ]
+}

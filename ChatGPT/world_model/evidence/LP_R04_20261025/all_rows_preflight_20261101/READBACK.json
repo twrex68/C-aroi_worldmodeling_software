@@ -1,0 +1,82 @@
+{
+  "status": "ALL_ROWS_PREPARED_NO_TARGET_SOLVE",
+  "fixture": {
+    "default_exact": true,
+    "all_rows_certificate": {
+      "status": "DOWNHILL_CONSTRAINTS_NUMERICALLY_SATISFIED",
+      "edges": 13387,
+      "quadratic_solver": "clarabel_0.11.1_qdldl",
+      "iterations": 15,
+      "max_violation_m": 0.0,
+      "stationarity_max": 3.597122599785507e-12,
+      "negative_multiplier_max": 0.0,
+      "complementarity_gap": 8.28027194016007e-06,
+      "complementarity_limit": 0.0074395305871848665,
+      "objective": -74394.30587184867,
+      "tolerance_m": 1e-07,
+      "internal_scaled_tolerance": 2.566658019116328e-10,
+      "solve_seconds": 0.3065178,
+      "solver_binary_sha256": "4687781daff4828f8a34fedc446e9f7cea10aa578868d55b780097afeea2c9ff",
+      "limitation": "Numerical fit only; actual saved drainage and reference fidelity remain independent gates.",
+      "constraint_generation": true,
+      "constraint_rounds": [
+        {
+          "round": 1,
+          "active_edges": 13387,
+          "status": "Solved",
+          "iterations": 15,
+          "solve_seconds": 0.3065178,
+          "primal_residual": 2.9030568387024293e-16,
+          "dual_residual": 2.176658988576685e-14,
+          "new_violations": 0
+        }
+      ],
+      "total_backend_seconds": 0.3161402999976417,
+      "minimum_actual_drop_m": 5.000001158350642e-05
+    },
+    "maximum_solution_difference_m": 1.1058444457034966e-05,
+    "objective_energy_difference": -5.6414037317154e-06,
+    "screen_iterations": 0,
+    "completed_resume_exact": true
+  },
+  "actual_setup": {
+    "variables": 1377869,
+    "constraints": 1381471,
+    "quadratic_nonzeros": 4129143,
+    "constraint_nonzeros": 2757284,
+    "constructor_seconds": 4.771990499997628,
+    "requested_threads": 4,
+    "linear_solver": "qdldl",
+    "all_setup_seconds": 7.773883100002422
+  },
+  "producer_sha256": "4cbe925eb97ada892d0cecf69b4ccecfa1b6e1f4412d18701178008fe7945b22",
+  "checker_sha256": "573e01bcb63296cd3e24bb36e3845e9f1c3cb02f7fc0a8525e8f7e3a8fdd9402",
+  "inputs": {
+    "source": {
+      "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\fine_source_support_20261031\\fine_source_support.npz",
+      "sha256": "6b846657a89b73d9d56312935c4d7e78a901503ce2f5189f0c6114cb222e850c"
+    },
+    "guard": {
+      "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\fine_transfer_check_20261031\\transfer_guard.npz",
+      "sha256": "1e68c7c6a595c39f34b94cfd8a62e4eefa51c7467861fabd6bc65d3004115832"
+    },
+    "assembly": {
+      "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\target_branch_height_order_20261101_r2\\assembly\\source_context.npz",
+      "sha256": "663744865747e867b85b23a94eac467ddcde15d4ef3d72b5d15ad90d85e2b02a"
+    },
+    "witness": {
+      "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\target_branch_height_order_20261101_r2\\witness\\witness.npz",
+      "sha256": "2d62f6673e9bc67e92a202ed59ef1c382d10d90ce61e67b7e82863b92a4de7a1"
+    },
+    "qualification": {
+      "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\fine_source_support_20261031\\QUALIFICATION.json",
+      "sha256": "7350111c51e179885b95afc1f8ca5f902fe0353a754cc4e8ec8c951ddd827e37"
+    }
+  },
+  "seconds": 10.254378999990877,
+  "actual_terrain_attempts": 0,
+  "limitations": [
+    "Actual native construction proves setup and memory coverage, not numerical convergence time.",
+    "One full QP avoids subset rediscovery but actual fine-terrain fidelity remains untested."
+  ]
+}
