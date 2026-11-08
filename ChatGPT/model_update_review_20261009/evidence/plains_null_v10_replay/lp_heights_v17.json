@@ -1,0 +1,693 @@
+{
+ "producer": "l3_plains_stage_v10.py",
+ "slug": "lp",
+ "generation": "plains_null_v10_replay",
+ "date": "2026-10-18",
+ "authority": "ADQ-98 GO; the author 2026-09-25 ('build full sheet, include plains uplifts, cliffs, carving, and all'); ADQ-55 B 3, ADQ-70/71/72/73 (R85); R82-3/4; architecture \u00a7F",
+ "inputs": {
+  "field": "uplift_field_20260927_v2_lp",
+  "lem": "seam_source_v7_floor",
+  "glacial": "glacial_source_v10_floor",
+  "partition": "partition_20260924_v17d_lp",
+  "v13": "heights_v13_20260920_v3",
+  "l8": "l8_routing_20260924_v16_p2d_lp",
+  "districts": "loader chain (terrain)"
+ },
+ "params": {
+  "prerelief_floor": "intermontane recipe (v2)",
+  "prerelief_floored_px": 0,
+  "a": 1.0,
+  "B": 3.0,
+  "conserve_tolerance_m": 25.0,
+  "scales": [
+   [
+    "coarse",
+    4000.0,
+    0.55,
+    1.0
+   ],
+   [
+    "mid",
+    400.0,
+    0.3,
+    0.5
+   ],
+   [
+    "fine",
+    40.0,
+    0.15,
+    0.25
+   ]
+  ],
+  "rift_floor": {
+   "depth": 40.0,
+   "prerelief": 14.0,
+   "width": 8.0,
+   "floor_frac": 0.5,
+   "fabric": 8.0,
+   "ridge": 0.0
+  },
+  "extra_depth_cap": {
+   "8": 120.0,
+   "9": 120.0,
+   "7": 0.0
+  },
+  "extra_prerelief": {
+   "11": 1.0
+  },
+  "delta_q_m3s": 5000.0,
+  "delta_slope_m_per_km": 0.12,
+  "families": "cearoi_carve_families_v2",
+  "seeds": [
+   "lp",
+   "stageF_v1"
+  ],
+  "retired": "micro scale, S1 fabric, S5 ridge (architecture \u00a7F)"
+ },
+ "window": [
+  3181,
+  3374,
+  128,
+  128
+ ],
+ "held_px": 15357,
+ "from_v13_px": 1027,
+ "released_rift_floor_px": 0,
+ "stage": {
+  "amplitude_a": 1.0,
+  "plains_B": 3.0,
+  "plains_variety_R98": {
+   "px": 1027,
+   "amp_by_district": {
+    "6": 90.0,
+    "7": 40.0,
+    "12": 120.0,
+    "13": 60.0,
+    "15": 12.0,
+    "14": 70.0,
+    "3": 100.0,
+    "16": 120.0,
+    "5": 150.0,
+    "4": 40.0,
+    "9": 60.0
+   },
+   "default_amp": 80.0,
+   "coast_fade_km": 40.0,
+   "foot_fade_km": 25.0,
+   "v_p1_p50_p99": [
+    -28.2,
+    0.1,
+    13.3
+   ]
+  },
+  "antecedent_carve_v4": {
+   "channel_px": 18,
+   "cells_lowered": 6,
+   "acc_km2": 1000.0,
+   "max_cut_m": 350.0,
+   "spread_bound_v6": {
+    "bounded_px": 49
+   },
+   "cut_m_p50_p99_max": [
+    0.3,
+    3.9,
+    4.4
+   ]
+  },
+  "prerelief_max_m": 26.5,
+  "fans": 0,
+  "dissection": [
+   {
+    "scale": "coarse",
+    "acc0_km2": 4000.0,
+    "channel_px": 0,
+    "max_cut_m": 0.0
+   },
+   {
+    "scale": "mid",
+    "acc0_km2": 400.0,
+    "channel_px": 58,
+    "max_cut_m": 17.7
+   },
+   {
+    "scale": "fine",
+    "acc0_km2": 40.0,
+    "channel_px": 172,
+    "max_cut_m": 8.9
+   }
+  ],
+  "meander_reaches": 0,
+  "sinuosity_meandered_p50": null,
+  "sinuosity_d8_p50": null,
+  "oxbows": 0,
+  "block64_mean_dz_max_before_conservation_m": 345.2,
+  "super_rivers_R97": {
+   "chosen": [
+    {
+     "mouth_yx": [
+      1558,
+      4564
+     ],
+     "q_m3s": 149846,
+     "l8_length_km": 4757,
+     "in_window": false
+    },
+    {
+     "mouth_yx": [
+      1221,
+      3092
+     ],
+     "q_m3s": 24234,
+     "l8_length_km": 1433,
+     "in_window": false
+    },
+    {
+     "mouth_yx": [
+      1379,
+      2000
+     ],
+     "q_m3s": 19890,
+     "l8_length_km": 1726,
+     "in_window": false
+    },
+    {
+     "mouth_yx": [
+      1578,
+      4634
+     ],
+     "q_m3s": 16295,
+     "l8_length_km": 2816,
+     "in_window": false
+    },
+    {
+     "mouth_yx": [
+      953,
+      896
+     ],
+     "q_m3s": 15767,
+     "l8_length_km": 2045,
+     "in_window": false
+    },
+    {
+     "mouth_yx": [
+      2187,
+      1534
+     ],
+     "q_m3s": 15762,
+     "l8_length_km": 1543,
+     "in_window": false
+    },
+    {
+     "mouth_yx": [
+      1537,
+      5113
+     ],
+     "q_m3s": 14359,
+     "l8_length_km": 2105,
+     "in_window": false
+    },
+    {
+     "mouth_yx": [
+      1431,
+      5783
+     ],
+     "q_m3s": 12955,
+     "l8_length_km": 1337,
+     "in_window": false
+    },
+    {
+     "mouth_yx": [
+      3525,
+      1493
+     ],
+     "q_m3s": 12916,
+     "l8_length_km": 3789,
+     "in_window": false
+    },
+    {
+     "mouth_yx": [
+      1550,
+      6733
+     ],
+     "q_m3s": 12529,
+     "l8_length_km": 1387,
+     "in_window": false
+    },
+    {
+     "mouth_yx": [
+      1551,
+      6727
+     ],
+     "q_m3s": 12523,
+     "l8_length_km": 1373,
+     "in_window": false
+    },
+    {
+     "mouth_yx": [
+      1425,
+      5785
+     ],
+     "q_m3s": 11710,
+     "l8_length_km": 967,
+     "in_window": false
+    },
+    {
+     "mouth_yx": [
+      5361,
+      4914
+     ],
+     "q_m3s": 11659,
+     "l8_length_km": 1055,
+     "in_window": false
+    },
+    {
+     "mouth_yx": [
+      1439,
+      5750
+     ],
+     "q_m3s": 11222,
+     "l8_length_km": 2183,
+     "in_window": false
+    },
+    {
+     "mouth_yx": [
+      1590,
+      4597
+     ],
+     "q_m3s": 11094,
+     "l8_length_km": 1509,
+     "in_window": false
+    },
+    {
+     "mouth_yx": [
+      1217,
+      3108
+     ],
+     "q_m3s": 10827,
+     "l8_length_km": 2416,
+     "in_window": false
+    },
+    {
+     "mouth_yx": [
+      6217,
+      3693
+     ],
+     "q_m3s": 10730,
+     "l8_length_km": 801,
+     "in_window": false
+    },
+    {
+     "mouth_yx": [
+      5802,
+      3297
+     ],
+     "q_m3s": 10540,
+     "l8_length_km": 1159,
+     "in_window": false
+    },
+    {
+     "mouth_yx": [
+      5930,
+      3422
+     ],
+     "q_m3s": 10215,
+     "l8_length_km": 808,
+     "in_window": false
+    },
+    {
+     "mouth_yx": [
+      5426,
+      5691
+     ],
+     "q_m3s": 10012,
+     "l8_length_km": 894,
+     "in_window": false
+    },
+    {
+     "mouth_yx": [
+      1504,
+      5188
+     ],
+     "q_m3s": 9875,
+     "l8_length_km": 824,
+     "in_window": false
+    },
+    {
+     "mouth_yx": [
+      1445,
+      5736
+     ],
+     "q_m3s": 9746,
+     "l8_length_km": 1791,
+     "in_window": false
+    },
+    {
+     "mouth_yx": [
+      5571,
+      5940
+     ],
+     "q_m3s": 9730,
+     "l8_length_km": 879,
+     "in_window": false
+    },
+    {
+     "mouth_yx": [
+      5324,
+      5708
+     ],
+     "q_m3s": 9687,
+     "l8_length_km": 1047,
+     "in_window": false
+    },
+    {
+     "mouth_yx": [
+      6017,
+      5752
+     ],
+     "q_m3s": 9217,
+     "l8_length_km": 921,
+     "in_window": false
+    },
+    {
+     "mouth_yx": [
+      1524,
+      5161
+     ],
+     "q_m3s": 9094,
+     "l8_length_km": 1788,
+     "in_window": false
+    },
+    {
+     "mouth_yx": [
+      4623,
+      4111
+     ],
+     "q_m3s": 8949,
+     "l8_length_km": 4984,
+     "in_window": false
+    },
+    {
+     "mouth_yx": [
+      4025,
+      1873
+     ],
+     "q_m3s": 8526,
+     "l8_length_km": 2640,
+     "in_window": false
+    },
+    {
+     "mouth_yx": [
+      1387,
+      6669
+     ],
+     "q_m3s": 7648,
+     "l8_length_km": 874,
+     "in_window": false
+    },
+    {
+     "mouth_yx": [
+      1839,
+      515
+     ],
+     "q_m3s": 7136,
+     "l8_length_km": 873,
+     "in_window": false
+    },
+    {
+     "mouth_yx": [
+      1686,
+      6782
+     ],
+     "q_m3s": 6611,
+     "l8_length_km": 1464,
+     "in_window": false
+    },
+    {
+     "mouth_yx": [
+      3088,
+      6422
+     ],
+     "q_m3s": 6360,
+     "l8_length_km": 2241,
+     "in_window": false
+    },
+    {
+     "mouth_yx": [
+      2305,
+      1542
+     ],
+     "q_m3s": 6350,
+     "l8_length_km": 818,
+     "in_window": false
+    },
+    {
+     "mouth_yx": [
+      6190,
+      3795
+     ],
+     "q_m3s": 6233,
+     "l8_length_km": 1105,
+     "in_window": false
+    },
+    {
+     "mouth_yx": [
+      5797,
+      5124
+     ],
+     "q_m3s": 5911,
+     "l8_length_km": 848,
+     "in_window": false
+    },
+    {
+     "mouth_yx": [
+      5889,
+      3371
+     ],
+     "q_m3s": 5806,
+     "l8_length_km": 815,
+     "in_window": false
+    },
+    {
+     "mouth_yx": [
+      1329,
+      2103
+     ],
+     "q_m3s": 5362,
+     "l8_length_km": 1151,
+     "in_window": false
+    },
+    {
+     "mouth_yx": [
+      3903,
+      5484
+     ],
+     "q_m3s": 5293,
+     "l8_length_km": 2602,
+     "in_window": false
+    },
+    {
+     "mouth_yx": [
+      1208,
+      1686
+     ],
+     "q_m3s": 5240,
+     "l8_length_km": 1201,
+     "in_window": false
+    },
+    {
+     "mouth_yx": [
+      2123,
+      1501
+     ],
+     "q_m3s": 5234,
+     "l8_length_km": 1065,
+     "in_window": false
+    },
+    {
+     "mouth_yx": [
+      901,
+      1676
+     ],
+     "q_m3s": 5218,
+     "l8_length_km": 1090,
+     "in_window": false
+    }
+   ],
+   "candidates": [
+    {
+     "mouth_yx": [
+      1558,
+      4564
+     ],
+     "q_m3s": 149846,
+     "l8_length_km": 4757
+    },
+    {
+     "mouth_yx": [
+      1221,
+      3092
+     ],
+     "q_m3s": 24234,
+     "l8_length_km": 1433
+    },
+    {
+     "mouth_yx": [
+      1379,
+      2000
+     ],
+     "q_m3s": 19890,
+     "l8_length_km": 1726
+    },
+    {
+     "mouth_yx": [
+      1578,
+      4634
+     ],
+     "q_m3s": 16295,
+     "l8_length_km": 2816
+    },
+    {
+     "mouth_yx": [
+      953,
+      896
+     ],
+     "q_m3s": 15767,
+     "l8_length_km": 2045
+    },
+    {
+     "mouth_yx": [
+      2187,
+      1534
+     ],
+     "q_m3s": 15762,
+     "l8_length_km": 1543
+    },
+    {
+     "mouth_yx": [
+      1537,
+      5113
+     ],
+     "q_m3s": 14359,
+     "l8_length_km": 2105
+    },
+    {
+     "mouth_yx": [
+      5770,
+      5125
+     ],
+     "q_m3s": 14035,
+     "l8_length_km": 765
+    },
+    {
+     "mouth_yx": [
+      1431,
+      5783
+     ],
+     "q_m3s": 12955,
+     "l8_length_km": 1337
+    },
+    {
+     "mouth_yx": [
+      3525,
+      1493
+     ],
+     "q_m3s": 12916,
+     "l8_length_km": 3789
+    },
+    {
+     "mouth_yx": [
+      1550,
+      6733
+     ],
+     "q_m3s": 12529,
+     "l8_length_km": 1387
+    },
+    {
+     "mouth_yx": [
+      1551,
+      6727
+     ],
+     "q_m3s": 12523,
+     "l8_length_km": 1373
+    }
+   ]
+  },
+  "deltas": [],
+  "cliffs_R96": {
+   "island": {
+    "coast_px": 0,
+    "coast_km": 0.0,
+    "existing_share": 0.0,
+    "existing_share_by_length": 0.0,
+    "target_share": 0.2,
+    "added_px": 0
+   },
+   "mainland": {
+    "coast_px": 0,
+    "coast_km": 0.0,
+    "existing_share": 0.0,
+    "existing_share_by_length": 0.0,
+    "target_share": 0.0,
+    "added_px": 0
+   },
+   "only_raising": true,
+   "record_protection_untouched": true
+  },
+  "lake_beds": {
+   "bodies": 1,
+   "kinds": {
+    "terminal": 0,
+    "valley": 0,
+    "open": 1
+   },
+   "max_depth_m": 167.2
+  },
+  "network_40km2": {
+   "channel_cells": 771,
+   "channel_density_per_1e3km2": 12.47,
+   "junctions": 72,
+   "outlet_connected_frac": 1.0
+  },
+  "plains_band_relief_m": null,
+  "block64_mean_change_vs_record_m": {
+   "plains_only_absmax": 451.5,
+   "plains_only_p99": 415.6,
+   "all_land_min": 29.5,
+   "all_land_max": 429.2
+  },
+  "plains_dz_vs_record_m": {
+   "max_lift": 530.6,
+   "max_cut": -180.2
+  },
+  "cliffs_R23_3": {
+   "cliff_px": 0,
+   "coast_px": 0,
+   "coastline_share": 0.0,
+   "drop_m": null
+  }
+ },
+ "gates": {
+  "protected_bitexact": true,
+  "record_protection_bitexact": false,
+  "chan_bed_bitexact": true,
+  "cliffs_bitexact": true,
+  "no_nan": true,
+  "land_above_sea": true,
+  "outlet_connected": true
+ },
+ "all_green": false,
+ "log": [
+  "      1s held 15357 px (mountain stage 3485, glacial 0); rift floor released 0",
+  "      2s plains variety: 1027 px, V p1/p50/p99 [-28.2, 0.1, 13.3]",
+  "      2s antecedent carve: 6 channel cells lowered through the variety rises",
+  "      2s pre-relief max 26.5 m",
+  "      2s dissection coarse: 0 channel px, max cut 0.0 m",
+  "      2s dissection mid: 58 channel px, max cut 17.7 m",
+  "      2s dissection fine: 172 channel px, max cut 8.9 m",
+  "      2s meanders: 0 reaches, sinuosity p50 None",
+  "      8s deltas: 0",
+  "      8s cliff pass: {'island': {'coast_px': 0, 'coast_km': 0.0, 'existing_share': 0.0, 'existing_share_by_length': 0.0, 'target_share': 0.2, 'added_px': 0}, 'mainland': {'coast_px': 0, 'coast_km': 0.0, 'existing_share': 0.0, 'existing_share_by_length': 0.0, 'target_share': 0.0, 'added_px': 0}, 'only_raising': True, 'record_protection_untouched': True}"
+ ],
+ "seconds": 7.9,
+ "meander_reach_list": []
+}

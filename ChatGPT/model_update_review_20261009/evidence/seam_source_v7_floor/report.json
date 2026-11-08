@@ -1,0 +1,1135 @@
+{
+ "producer": "l3_mountain_lem_v44.py",
+ "slug": "lp",
+ "generation": "driver_source_v44_floor",
+ "date": "2026-10-18",
+ "tag": "source_floor_probe",
+ "authority": "ADQ-98 GO; the author 2026-09-25 ('build full sheet ... and all'); R84-2, R85, R90, R91",
+ "field": "source_carry_window_field_v2",
+ "partition": "partition_20260924_v17d_lp",
+ "window": [
+  3181,
+  3374,
+  128,
+  128
+ ],
+ "step_km": 2.0446,
+ "params": {
+  "kalp": 0.00125,
+  "u0": 0.0006,
+  "acc_scale": 1.0,
+  "D_alpine": 0.3,
+  "dt": 100000.0,
+  "max_steps": 5,
+  "iso_min": 1.25,
+  "iso_mode": "fine",
+  "family_carve": [],
+  "hill_clip": [
+   0.002,
+   5.0
+  ],
+  "group_px": 4,
+  "buffer_px": 24,
+  "small_px": 192,
+  "bucket_px": 512,
+  "domain_classes": [
+   4,
+   5,
+   6,
+   11
+  ],
+  "held": "everything outside the domain (plains = Stage F)"
+ },
+ "domain_px": 3485,
+ "groups": 2,
+ "tiles": 1,
+ "steps": {
+  "p50": 5.0,
+  "max": 5,
+  "capped": 1
+ },
+ "seconds": {
+  "grow": 32.4,
+  "total": 32.4
+ },
+ "rescale": [],
+ "margin_rescale": null,
+ "hill_rescale": {
+  "n": 1,
+  "p10": 1.215,
+  "p50": 1.215,
+  "p90": 1.215
+ },
+ "at_ceiling": [],
+ "lone_summit_violations": 0,
+ "lone_summit_list": [],
+ "network": {
+  "channel_cells": 821,
+  "channel_density_per_1e3km2": 13.28,
+  "junctions": 65,
+  "outlet_connected_frac": 1.0
+ },
+ "family_bands_vs_earth": {},
+ "anchor_scale_km": 2.0,
+ "margin_hill_bands": {},
+ "block64_mean_change_m": {
+  "p50": null,
+  "min": null
+ },
+ "range_mean_m": null,
+ "hill_at_cap_share": 0.2642,
+ "plateau_hill_ceiling_v16": null,
+ "plateau_hill_base_fit_v18": null,
+ "pass_saddles_v19": null,
+ "lone_prominence_v19": null,
+ "soft_ceiling_v13": {
+  "6": {
+   "px": 110,
+   "in_band": 2,
+   "band_m_p50": 56.3,
+   "over_before": 0
+  }
+ },
+ "uplands_v10": {
+  "lone_cluster": {
+   "px": 3368,
+   "groups": 1,
+   "rel_err_p50": 0.0007,
+   "rel_err_p95": 0.0007,
+   "cells_over_peak": 0,
+   "scale_p10_p50_p90": [
+    0.114,
+    0.114,
+    0.114
+   ]
+  }
+ },
+ "upland_transient_v12": {
+  "mode": "transient",
+  "T_myr": {
+   "1": 35.0,
+   "2": 8.0,
+   "3": 4.0,
+   "4": 25.0
+  },
+  "T_run_myr": 0.5,
+  "fjord_ramp_km": [
+   4.0,
+   40.0,
+   0.2
+  ],
+  "fjord_noise": [
+   [
+    25.0,
+    0.25
+   ],
+   [
+    8.0,
+    0.012
+   ]
+  ],
+  "u_frac": 0.06,
+  "q0": {
+   "1": 0.95,
+   "2": 0.75
+  },
+  "qa": 0.5,
+  "island_pre": 0.85,
+  "lones_on_plateau": 0,
+  "hills_on_plateau": 0,
+  "pass_col_px": 0,
+  "pass_col_frac": 0.9,
+  "lone_cluster": {
+   "px": 3368,
+   "record_mean": 699.3,
+   "precarve_mean": 724.9,
+   "target_mean": 719.2,
+   "precarve_p99": 813.7,
+   "target_peak_p99": 819.9,
+   "time_factor": 16.0
+  }
+ },
+ "upland_carve_v12": {
+  "carved_m": {
+   "p50": 0.0,
+   "p90": 0.0,
+   "p99": 46.1,
+   "max": 72.9
+  },
+  "share_gt_100m": 0.0,
+  "share_gt_500m": 0.0,
+  "share_gt_1000m": 0.0,
+  "mean_start": 724.9,
+  "mean_lem": 872.9,
+  "mean_final": 718.7
+ },
+ "canyon_plateaus_v12": null,
+ "family_roughness_v12": {},
+ "parallel_v11": {
+  "workers": 1,
+  "pool_breaks": 0
+ },
+ "lone_secondary_tops_lowered": 0,
+ "plateau_lone_lowered_v23": 0,
+ "upland_u_headroom_v21": {
+  "enabled": false
+ },
+ "upland_peak_fit_v21": {
+  "enabled": false,
+  "final": {
+   "lone_cluster": {
+    "px": 3368,
+    "within5_field_peak": 0.421,
+    "within5_ceiling": 0.4204,
+    "mean_rel_err": 0.0007,
+    "e99": 0.994
+   },
+   "regions": {
+    "px": 3368,
+    "within5_field_peak": 0.421,
+    "within5_ceiling": 0.4204,
+    "mean_rel_err": 0.0007,
+    "e99": 0.994
+   },
+   "region_hills": {
+    "px": 420,
+    "within5_field_peak": 0.3357,
+    "within5_ceiling": 0.3333,
+    "mean_rel_err": 0.0052,
+    "e99": 0.984
+   },
+   "groups": [
+    {
+     "group": 40007,
+     "px": 3368,
+     "within5_field_peak": 0.421,
+     "within5_ceiling": 0.4204,
+     "mean_rel_err": 0.0007,
+     "e99": 0.994
+    }
+   ]
+  }
+ },
+ "upland_fit_v30": {
+  "scale_max": 3.0,
+  "mode": "symmetric",
+  "groups": [
+   {
+    "group": 40007,
+    "px": 3368,
+    "r_g": 0.114,
+    "fallback": false
+   }
+  ]
+ },
+ "routing_v38": "d8",
+ "gates": {
+  "source_minimum_respected": true,
+  "protection_bit_exact": true,
+  "held_bit_exact": true,
+  "ceiling_zero_exceedance": true,
+  "at_ceiling_share_lt_5pct": true,
+  "one_summit_per_lone": true,
+  "outlet_connected": true
+ },
+ "all_green": true,
+ "tile_ledger": [
+  {
+   "tile": 0,
+   "bbox": [
+    3197,
+    3309,
+    3374,
+    3471
+   ],
+   "groups": 2,
+   "own_px": 3485,
+   "tile_px": 10864,
+   "steps": 5,
+   "stopped_at": null,
+   "sig": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\model_update_review_20261009\\evidence\\source_carry_window_field_v2|0.00125|0.0006|0.3|1.0|100000.0|5|1.25|3181,3374|fine|[]|upl:transient::0:",
+   "no_stop": true,
+   "iso_factor": 1.335,
+   "iso_mode": "fine",
+   "resampled": true,
+   "seconds": 0.6,
+   "warm_step": 0.052,
+   "pid": 3508
+  }
+ ],
+ "source_shore_minimum": {
+  "cells_raised": 1,
+  "worst_shortfall_m": 0.2828369140625
+ },
+ "seam_grade_v3": {
+  "producer": "l3_seam_grade_v7.py",
+  "version": "l3_seam_grade_v3",
+  "slug": "lp",
+  "date": "2026-10-18",
+  "authority": "R106-2 (the seam rule; the integrator's reading, extended to 2/5/10 km by the data)",
+  "inputs": {
+   "lem": "driver_source_v44_floor",
+   "field": "source_carry_window_field_v2",
+   "partition": "partition_20260924_v17d_lp"
+  },
+  "seed": 20260918,
+  "seed_keys": {
+   "keep": [
+    "lp",
+    "l3_seam_grade_v3",
+    "keep",
+    "<class>",
+    "<group/region>",
+    "<unit>"
+   ],
+   "front": [
+    "lp",
+    "l3_seam_grade_v3",
+    "front",
+    "<class>",
+    "<group/region>",
+    "<unit>",
+    "<octave>"
+   ],
+   "calibration": [
+    "l3_seam_grade_v3",
+    "calibration",
+    "colorado_plateau"
+   ]
+  },
+  "seeds_schema": "cearoi-seeds-v1",
+  "dry": false,
+  "keep_share": 0.1,
+  "engine_steps": 20,
+  "apron_frac": 0.3,
+  "cell_km": [
+   2.2462,
+   1.843
+  ],
+  "calibration": {
+   "T_m": {
+    "plateau_edge": {
+     "2": 336.1,
+     "5": 537.0,
+     "10": 518.3
+    },
+    "mountain_front": {
+     "2": 471.1,
+     "5": 780.0,
+     "10": 787.8
+    }
+   },
+   "G": 0.0456,
+   "G_natural_10_90": 0.0712,
+   "k_T_km_per_m": {
+    "plateau_edge": 0.030749504602149567,
+    "mountain_front": 0.020230348102683572
+   },
+   "windows": {
+    "colorado_plateau": {
+     "set": "plateau_edge",
+     "cell_km": [
+      2.246,
+      1.843
+     ],
+     "resampled": true,
+     "edge_cells": 1199,
+     "step_2km_p50_p75_p90_p95": [
+      204.7,
+      253.7,
+      314.6,
+      352.3
+     ],
+     "step_5km_p50_p75_p90_p95": [
+      347.8,
+      441.4,
+      554.3,
+      626.1
+     ],
+     "step_10km_p50_p75_p90_p95": [
+      332.9,
+      455.8,
+      598.6,
+      682.6
+     ]
+    },
+    "norway_fjords": {
+     "set": "plateau_edge",
+     "cell_km": [
+      2.246,
+      1.843
+     ],
+     "resampled": true,
+     "edge_cells": 2720,
+     "step_2km_p50_p75_p90_p95": [
+      221.5,
+      282.3,
+      363.9,
+      422.2
+     ],
+     "step_5km_p50_p75_p90_p95": [
+      313.8,
+      409.1,
+      518.2,
+      587.8
+     ],
+     "step_10km_p50_p75_p90_p95": [
+      202.2,
+      304.7,
+      403.3,
+      469.9
+     ]
+    },
+    "alps": {
+     "set": "mountain_front",
+     "cell_km": [
+      2.246,
+      1.843
+     ],
+     "resampled": true,
+     "edge_cells": 10431,
+     "step_2km_p50_p75_p90_p95": [
+      298.6,
+      390.4,
+      479.5,
+      533.5
+     ],
+     "step_5km_p50_p75_p90_p95": [
+      434.1,
+      605.3,
+      780.1,
+      886.0
+     ],
+     "step_10km_p50_p75_p90_p95": [
+      326.4,
+      508.4,
+      696.5,
+      809.3
+     ]
+    },
+    "andes_central": {
+     "set": "mountain_front",
+     "cell_km": [
+      2.246,
+      1.843
+     ],
+     "resampled": true,
+     "edge_cells": 7600,
+     "step_2km_p50_p75_p90_p95": [
+      294.3,
+      387.2,
+      484.0,
+      540.6
+     ],
+     "step_5km_p50_p75_p90_p95": [
+      478.3,
+      653.2,
+      837.8,
+      939.0
+     ],
+     "step_10km_p50_p75_p90_p95": [
+      444.4,
+      694.2,
+      932.2,
+      1069.4
+     ]
+    },
+    "himalaya_front": {
+     "set": "mountain_front",
+     "cell_km": [
+      2.246,
+      1.843
+     ],
+     "resampled": true,
+     "edge_cells": 13869,
+     "step_2km_p50_p75_p90_p95": [
+      264.9,
+      368.6,
+      501.7,
+      594.1
+     ],
+     "step_5km_p50_p75_p90_p95": [
+      431.1,
+      606.2,
+      851.9,
+      1020.0
+     ],
+     "step_10km_p50_p75_p90_p95": [
+      391.0,
+      608.8,
+      889.4,
+      1102.7
+     ]
+    },
+    "southern_alps_nz": {
+     "set": "mountain_front",
+     "cell_km": [
+      2.246,
+      1.843
+     ],
+     "resampled": true,
+     "edge_cells": 4439,
+     "step_2km_p50_p75_p90_p95": [
+      261.5,
+      336.1,
+      421.1,
+      470.5
+     ],
+     "step_5km_p50_p75_p90_p95": [
+      378.2,
+      516.8,
+      659.9,
+      734.7
+     ],
+     "step_10km_p50_p75_p90_p95": [
+      289.7,
+      454.8,
+      617.1,
+      711.4
+     ]
+    }
+   },
+   "grade": {
+    "profiles": 545,
+    "natural_grade_10_90_p25_p50_p75": [
+     0.0505,
+     0.0712,
+     0.1017
+    ],
+    "drop_m_p50": 534.2,
+    "width_10_90_km_p50": 9.0
+   },
+   "rule": "T(r) = the equal-weight pooled p90 of the half-disc step (r = 2, 5, 10 km) on natural escarpment cells (2 km step ridges >= 150 m, no water) -- plateau_edge: colorado_plateau, norway_fjords (the top level beyond the edge); mountain_front: alps, andes_central, himalaya_front, southern_alps_nz -- at the sheet's cell size where coarser than ETOPO 30\"; G = 0.6408 x the Colorado Plateau escarpments' median 10-90% grade (drop >= 300 m); ramp width w = max(D / G, k_T x D)"
+  },
+  "constants": {
+   "radii_km": [
+    2.0,
+    5.0,
+    10.0
+   ],
+   "half_disc": [
+    4,
+    7
+   ],
+   "min_valid": 0.3,
+   "annulus_km": [
+    1.0,
+    3.0,
+    6.0,
+    10.0,
+    15.0,
+    22.0,
+    30.0
+   ],
+   "annulus_deg": [
+    -60.0,
+    -30.0,
+    0.0,
+    30.0,
+    60.0
+   ],
+   "drop": "top = own-side p90, foot = other-side p20 over the half-annuli",
+   "top_band": 0.15,
+   "water_km": 3.0,
+   "water_probe_km": 1.0,
+   "water_reach_probes_km": [
+    1.0,
+    3.0,
+    6.0,
+    10.0,
+    15.0
+   ],
+   "contract_membership": 0.5,
+   "plateau_kinds": [
+    "raised plateau",
+    "raised plateau / canyonlands",
+    "high plateau canyon and valley"
+   ],
+   "gap_km": 3.0,
+   "top_frac": 0.3333333333333333,
+   "w_var": 0.35,
+   "texture_km": 3.0,
+   "front_km": [
+    30.0,
+    10.0
+   ],
+   "taper_w": 0.2,
+   "smooth_km": 3.0,
+   "w_min_km": 6.13,
+   "w_max_km": 90.0,
+   "ramp_safety": 0.85,
+   "engine": {
+    "kalp": 0.00125,
+    "D": 0.3,
+    "dt": 100000.0,
+    "acc_min_km2": 4.0,
+    "k_clip": [
+     0.5,
+     3.0
+    ],
+    "d_clip": [
+     0.5,
+     2.0
+    ]
+   },
+   "frozen_classes": [
+    "plateau stamp",
+    "lone"
+   ],
+   "front_classes": [
+    "range + margin",
+    "plateau stamp",
+    "lone"
+   ],
+   "fill_min_cells": 5,
+   "fill_depth_m": 0.5,
+   "repair_passes": 8,
+   "restore_ring": 2,
+   "repair_first": "breach",
+   "fill_lift": true,
+   "foot_room": 0.9,
+   "feature_side": "base",
+   "foot_base": false,
+   "base_km": 8.0,
+   "water_grade_cap": 0.15,
+   "carry_km2": 0.0,
+   "carry_slope_m_per_km": 150.0,
+   "carry_hw_km": [
+    2.0,
+    10.0
+   ],
+   "breach_slope_m_per_km": 200.0,
+   "breach_hw_km": [
+    1.5,
+    8.0
+   ],
+   "canyon_w_km": [
+    2.0,
+    6.0
+   ],
+   "canyon_branches": [
+    2,
+    3
+   ],
+   "plateau_near": 0.85,
+   "ramp_fade": 0.15
+  },
+  "sheet": {
+   "interior_seam_km": 86.0,
+   "water_facing_km": 202.3,
+   "water_facing_3km_only_km": 36.1,
+   "interior_seam_km_under_3km_rule": 252.3,
+   "extreme_share_before_under_3km_rule": 0.0,
+   "extreme_share_before": 0.0,
+   "extreme_share_after": 0.0,
+   "extreme_share_before_graded_classes": 0.0,
+   "extreme_share_after_graded_classes": 0.0,
+   "measured_only_classes": [
+    "plateau stamp",
+    "lone"
+   ],
+   "kept_sharp_share": 0.0,
+   "cells_changed": 0,
+   "cells_raised": 0,
+   "cells_lowered": 0,
+   "cells_changed_outside_stage_d_domain": 0,
+   "change_m_min_max": [
+    0.0,
+    0.0
+   ],
+   "change_m_abs_p50_p90": [
+    0.0,
+    0.0
+   ]
+  },
+  "foot_room": {
+   "rule": "v2: where water (or an R99 canyon trunk) lies straight out of a graded seam closer than its ramp's outward reach, the ramp narrows to w <= foot_room x the room / (1 + W_VAR) (its foot ends on land ~0.8 of the way to the coast; no new sea cliff); min w = w_min",
+   "foot_room": 0.9,
+   "limited_seam_cells": 0,
+   "graded_seam_cells": 0,
+   "per_unit": []
+  },
+  "ramp_placement": {
+   "rule": "v3: per graded seam cell the ramp stands in place (v2: a = w/3) where its outward reach fits FOOT_ROOM x min(room to water, distance to the first river); else it shifts inward by the shortfall (a/w = 1 + fade - FOOT_ROOM x min / ((1 + W_VAR) w), at most shift_max), the width (the grade) kept; narrowed only where the water is still within reach at shift_max. A river = an input channel draining >= river_km2 that does not flow outward (cos < 0.5: along the foot or toward it) -- the ramp would dam it",
+   "river_km2": 1000.0,
+   "river_cos": 0.5,
+   "shift_max": 0.8,
+   "foot_room": 0.9,
+   "graded_seam_km": 0.0,
+   "km_in_place": 0.0,
+   "km_shifted_room": 0.0,
+   "km_shifted_river": 0.0,
+   "km_narrowed": 0.0,
+   "shift_km_p50_p90_max": null,
+   "valley_fill": {
+    "rule": "at a VALLEY SEAM (straight out, within the v2 ramp's outward part, the land rises again >= 0.5 x the drop above the foot: an upland across the valley) a feature-side valley within the v2 band (w/3) that the full ramp would raise >= 50 m above its base-limited target is filled (v1) only when no river (>= river_km2) runs in it or on its rim; deeper than the band the feature side is only lowered",
+    "valley_seam_km": 0.0,
+    "valley_seam_cells": 0,
+    "valleys_filled": 0,
+    "valleys_with_river_kept": 0,
+    "cells_filled": 0
+   },
+   "per_unit": [],
+   "stretches": [],
+   "n_stretches": 0
+  },
+  "per_class": {
+   "raised-plateau region": {
+    "calibration": "plateau_edge",
+    "frozen": false,
+    "measured_only": false,
+    "seam_km": 159.2,
+    "interior_seam_km": 18.3,
+    "water_facing_km": 140.9,
+    "extreme_share_before": 0.0,
+    "extreme_share_after": 0.0,
+    "extreme_share_before_by_scale": {
+     "2km": 0.0,
+     "5km": 0.0,
+     "10km": 0.0
+    },
+    "kept_sharp_share": 0.0,
+    "graded_share": 0.0,
+    "kept_stretches": 0,
+    "units_graded": 0,
+    "step_2km_m_p50_p90_max_before": [
+     3.8,
+     11.9,
+     15.0
+    ],
+    "step_10km_m_p50_p90_before": [
+     -8.6,
+     21.2
+    ],
+    "scan_step_m_p50_p90_by_scale_before": {
+     "2km": [
+      3.6,
+      11.0
+     ],
+     "5km": [
+      1.8,
+      15.3
+     ],
+     "10km": [
+      9.5,
+      16.3
+     ]
+    },
+    "scan_step_m_p50_p90_by_scale_after": {
+     "2km": [
+      3.6,
+      11.0
+     ],
+     "5km": [
+      1.8,
+      15.3
+     ],
+     "10km": [
+      9.5,
+      16.3
+     ]
+    },
+    "cells_changed_in_class": 0,
+    "residual_after_by_cause": {
+     "kept_sharp": 0.0,
+     "graded_narrowed_no_room": 0.0,
+     "graded_shifted_room": 0.0,
+     "graded_shifted_river": 0.0,
+     "graded_in_place": 0.0,
+     "not_graded": 0.0
+    },
+    "graded_placement_share": {
+     "in_place": 0.0,
+     "shifted_room": 0.0,
+     "shifted_river": 0.0,
+     "narrowed": 0.0
+    }
+   },
+   "range + margin": {
+    "calibration": "mountain_front",
+    "frozen": false,
+    "measured_only": false,
+    "seam_km": 10.6,
+    "interior_seam_km": 4.0,
+    "water_facing_km": 6.6,
+    "extreme_share_before": 0.0,
+    "extreme_share_after": 0.0,
+    "extreme_share_before_by_scale": {
+     "2km": 0.0,
+     "5km": 0.0,
+     "10km": 0.0
+    },
+    "kept_sharp_share": 0.0,
+    "graded_share": 0.0,
+    "kept_stretches": 0,
+    "units_graded": 0,
+    "step_2km_m_p50_p90_max_before": [
+     16.8,
+     29.7,
+     32.9
+    ],
+    "step_10km_m_p50_p90_before": null,
+    "scan_step_m_p50_p90_by_scale_before": {
+     "2km": [
+      27.4,
+      30.6
+     ],
+     "5km": [
+      28.8,
+      30.1
+     ],
+     "10km": [
+      17.3,
+      19.2
+     ]
+    },
+    "scan_step_m_p50_p90_by_scale_after": {
+     "2km": [
+      27.4,
+      30.6
+     ],
+     "5km": [
+      28.8,
+      30.1
+     ],
+     "10km": [
+      17.3,
+      19.2
+     ]
+    },
+    "cells_changed_in_class": 0,
+    "residual_after_by_cause": {
+     "kept_sharp": 0.0,
+     "graded_narrowed_no_room": 0.0,
+     "graded_shifted_room": 0.0,
+     "graded_shifted_river": 0.0,
+     "graded_in_place": 0.0,
+     "not_graded": 0.0
+    },
+    "graded_placement_share": {
+     "in_place": 0.0,
+     "shifted_room": 0.0,
+     "shifted_river": 0.0,
+     "narrowed": 0.0
+    }
+   },
+   "hill": {
+    "calibration": "plateau_edge",
+    "frozen": false,
+    "measured_only": false,
+    "seam_km": 42.9,
+    "interior_seam_km": 8.3,
+    "water_facing_km": 34.7,
+    "extreme_share_before": 0.0,
+    "extreme_share_after": 0.0,
+    "extreme_share_before_by_scale": {
+     "2km": 0.0,
+     "5km": 0.0,
+     "10km": 0.0
+    },
+    "kept_sharp_share": 0.0,
+    "graded_share": 0.0,
+    "kept_stretches": 0,
+    "units_graded": 0,
+    "step_2km_m_p50_p90_max_before": [
+     5.3,
+     11.7,
+     14.4
+    ],
+    "step_10km_m_p50_p90_before": [
+     -7.1,
+     -5.9
+    ],
+    "scan_step_m_p50_p90_by_scale_before": {
+     "2km": [
+      5.6,
+      11.6
+     ],
+     "5km": [
+      7.0,
+      11.2
+     ],
+     "10km": [
+      9.2,
+      13.0
+     ]
+    },
+    "scan_step_m_p50_p90_by_scale_after": {
+     "2km": [
+      5.6,
+      11.6
+     ],
+     "5km": [
+      7.0,
+      11.2
+     ],
+     "10km": [
+      9.2,
+      13.0
+     ]
+    },
+    "cells_changed_in_class": 0,
+    "residual_after_by_cause": {
+     "kept_sharp": 0.0,
+     "graded_narrowed_no_room": 0.0,
+     "graded_shifted_room": 0.0,
+     "graded_shifted_river": 0.0,
+     "graded_in_place": 0.0,
+     "not_graded": 0.0
+    },
+    "graded_placement_share": {
+     "in_place": 0.0,
+     "shifted_room": 0.0,
+     "shifted_river": 0.0,
+     "narrowed": 0.0
+    }
+   },
+   "plain": {
+    "calibration": "plateau_edge",
+    "frozen": false,
+    "measured_only": false,
+    "seam_km": 75.6,
+    "interior_seam_km": 55.4,
+    "water_facing_km": 20.2,
+    "extreme_share_before": 0.0,
+    "extreme_share_after": 0.0,
+    "extreme_share_before_by_scale": {
+     "2km": 0.0,
+     "5km": 0.0,
+     "10km": 0.0
+    },
+    "kept_sharp_share": 0.0,
+    "graded_share": 0.0,
+    "kept_stretches": 0,
+    "units_graded": 0,
+    "step_2km_m_p50_p90_max_before": [
+     15.5,
+     46.7,
+     48.8
+    ],
+    "step_10km_m_p50_p90_before": [
+     28.4,
+     37.0
+    ],
+    "scan_step_m_p50_p90_by_scale_before": {
+     "2km": [
+      23.1,
+      46.3
+     ],
+     "5km": [
+      26.3,
+      44.3
+     ],
+     "10km": [
+      22.2,
+      39.4
+     ]
+    },
+    "scan_step_m_p50_p90_by_scale_after": {
+     "2km": [
+      23.1,
+      46.3
+     ],
+     "5km": [
+      26.3,
+      44.3
+     ],
+     "10km": [
+      22.2,
+      39.4
+     ]
+    },
+    "cells_changed_in_class": 0,
+    "residual_after_by_cause": {
+     "kept_sharp": 0.0,
+     "graded_narrowed_no_room": 0.0,
+     "graded_shifted_room": 0.0,
+     "graded_shifted_river": 0.0,
+     "graded_in_place": 0.0,
+     "not_graded": 0.0
+    },
+    "graded_placement_share": {
+     "in_place": 0.0,
+     "shifted_room": 0.0,
+     "shifted_river": 0.0,
+     "narrowed": 0.0
+    }
+   }
+  },
+  "measured_not_graded": {},
+  "not_graded_below_keep": {
+   "raised-plateau region": {
+    "extreme_share_before": 0.0,
+    "extreme_share_after": 0.0
+   },
+   "range + margin": {
+    "extreme_share_before": 0.0,
+    "extreme_share_after": 0.0
+   },
+   "hill": {
+    "extreme_share_before": 0.0,
+    "extreme_share_after": 0.0
+   },
+   "plain": {
+    "extreme_share_before": 0.0,
+    "extreme_share_after": 0.0
+   }
+  },
+  "ramps": [],
+  "clusters": [],
+  "grade_pass2": null,
+  "engine": [],
+  "authored_cliff_cells_skipped": null,
+  "water_facing_R106_4": {
+   "rule": "R106-4: a water-facing cliff (a feature edge dropping to the sea or a lake: a water-facing seam whose step is extreme, or a coast whose inland step to the water level is extreme; fjord water, channels, mountain stamps and fjord uplands excluded) of 50-250 km continuous length takes 5% graded, 250 km or more 10%, as seeded contiguous patches alternating CANYON (a graded valley 2-6 km wide through the cliff, its floor at the natural grade, a dendritic head; the mouth width counts) and GENTLE (a cut-back grade down to the water at the natural grade, w = D / G_nat)",
+   "g_natural": 0.0712,
+   "patch_forms": {
+    "canyon": 0,
+    "gentle": 0
+   },
+   "patches": [],
+   "shares": [
+    [
+     50.0,
+     0.05
+    ],
+    [
+     250.0,
+     0.1
+    ]
+   ],
+   "seam_cliff_cells": 0,
+   "coast_cliff_cells": 0,
+   "coastal_cells_checked": 105,
+   "cliffs_all": 0,
+   "cliffs_ge_50km": 0,
+   "cliff_km_under_50": 0.0,
+   "cliffs": [],
+   "graded_km": 0,
+   "grade": [],
+   "cells_changed": 0
+  },
+  "lone_stamps_near_grade": {
+   "count": 0,
+   "prominence_fell_below_min": 0,
+   "failures": [],
+   "ring_km": 5.0,
+   "min_prominence_m": 200.0,
+   "prominence_change_m_min_p50": null
+  },
+  "drainage_repair": {
+   "zones": 0,
+   "passes": 0,
+   "new_basins": 0,
+   "breached": 0,
+   "filled_basins": 0,
+   "lowered_px": 0,
+   "widened_px": 0,
+   "filled_px": 0,
+   "restored_basins": 0,
+   "restored_px": 0
+  },
+  "fill_test": {
+   "new_closed_basins": 0,
+   "largest_new_px": 0,
+   "zones": 0,
+   "zones_with_new": []
+  },
+  "ceiling_lift": {
+   "rule": "v2: a cell the grade raises above its field ceiling lifts the ceiling to its new height (the foot rises to the ramp; no cut-back); lift = max(0, z - max(field ceiling, input))",
+   "cells": 0,
+   "lift_m_p50_p90_max": null,
+   "per_graded_unit": []
+  },
+  "island_plateau_cover": {
+   "rule": "per contract island: the share of the island's land (the land components holding its contract cells) at >= 0.85 x the contract level, before / after; R100-3 target 30-60%",
+   "islands": []
+  },
+  "change_split": {
+   "interior_ramps": {
+    "cells": 0
+   },
+   "water_patches": {
+    "cells": 0
+   },
+   "repair_or_engine_only": {
+    "cells": 0
+   }
+  },
+  "largest_changes": [],
+  "units_top": [
+   {
+    "unit": 8,
+    "cls": "plain",
+    "sub": 0,
+    "name": null,
+    "interior_seam_km": 35.5,
+    "extreme_share_before": 0.0,
+    "extreme_share_after": 0.0,
+    "kept_sharp_share": 0.0,
+    "kept_stretches": null,
+    "graded": false,
+    "ramp_w_km_p10_p50_p90": null,
+    "drop_m_p10_p50_p90": null,
+    "changed_cells": 0,
+    "centre_yx": [
+     49,
+     15
+    ]
+   }
+  ],
+  "gates": {
+   "extreme_share_sheet_le_0p15": true,
+   "extreme_share_per_class_le_0p15": {},
+   "frozen_bit_exact": true,
+   "protection_bit_exact": true,
+   "water_lake_channel_bit_exact": true,
+   "ceiling_zero_exceedance_changed": true,
+   "field_ceiling_exceeded_only_on_lifted_cells": true,
+   "drainage_no_new_closed_basin": true,
+   "land_above_sea_changed": true,
+   "lone_prominence_kept": true,
+   "dry_or_null_bit_exact": true,
+   "extreme_share_graded_classes_le_0p15": true,
+   "graded_classes": []
+  },
+  "seconds": 4.5,
+  "log": [
+   "    0.2s lp: 128x128, window [3181, 3374, 128, 128], cells 2.246 x 1.843 km (N-S x E-W), domain 3485",
+   "    1.4s calibration: T(r) {\"plateau_edge\": {\"2\": 336.1, \"5\": 537.0, \"10\": 518.3}, \"mountain_front\": {\"2\": 471.1, \"5\": 780.0, \"10\": 787.8}}; G = 0.0456 (natural 10-90% grade 0.0712); k_T {\"plateau_edge\": 0.0307, \"mountain_front\": 0.0202} km/m",
+   "    1.9s classes: island plateau 0, canyon plateau 0, raised-plateau region 3368, plateau stamp 0, range + margin 7, lone 0, rough-country region 0, lone-cluster upland 0, fjord upland 0, island upland (v17) 0, hill 346, plain 1436; contract cells 0 (plateau core 0); enclosed range holes 7",
+   "    3.7s frozen 11872 cells (water/lake/channel 11227, protect 11872, outlets 11227, trunks 0, lone stamps 0, pass complexes 0, driver holds 0)",
+   "    3.8s seams: 375 boundary cells, 177 owned (valid at 2 km, higher side), 126 water-facing, 51 interior (86 km); extreme 0 (0.0000); by scale 2 km 0.0000, 5 km 0.0000, 10 km 0.0000",
+   "    3.8s units with interior seams 8; units to grade 0; graded seam cells 0, kept sharp 0",
+   "    3.8s fill test: 0 new closed basins >= 5 cells (largest 0)",
+   "    3.8s lone stamps within 5 km of the grade: 0; prominence fell below 200 m on 0"
+  ],
+  "stamp_upland_seam_v7": null,
+  "dropin": {
+   "written": [
+    "lp_seam_graded.npy",
+    "lp_lem.npy (= the graded surface)",
+    "lp_lem_domain.npy (the Stage D domain + 0 changed cells outside it)",
+    "report.json (the Stage D report verbatim + seam_grade_v3 + seam_grade_source_lem)",
+    "lp_seam_ceiling_lift.npz (the per-cell ceiling lifts)",
+    "lp_seam_cells.npz (the per-seam-cell table)",
+    "seam_grade_report.json"
+   ],
+   "passed_unchanged": [
+    {
+     "file": "lp_lem_start.npy",
+     "mode": "copy"
+    },
+    {
+     "file": "lp_lem_raw.npy",
+     "mode": "copy"
+    }
+   ],
+   "driver_held_gate_on_new_domain": true
+  },
+  "plates": [
+   "lp_seam_grade_plate.png"
+  ]
+ },
+ "seam_grade_source_lem": "driver_source_v44_floor"
+}
