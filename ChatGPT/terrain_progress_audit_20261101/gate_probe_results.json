@@ -1,0 +1,43 @@
+{
+  "scope": "Synthetic gate behavior only; no real bank/terrain admission",
+  "seconds": 0.2860524999850895,
+  "producer_sha256": "8d35d0bf57ec4b056ee45e19f7815bf01ce70bf9db2089ba5b9dfcd9978433e6",
+  "results": [
+    {
+      "case": "positive synthetic fixture with JSON as imagery and boolean reviews",
+      "admitted": true
+    },
+    {
+      "case": "five references",
+      "admitted": false,
+      "reason": "EARTH REFERENCE HOLD: plains/rolling_dendritic requires 6\u201312 Earth examples"
+    },
+    {
+      "case": "thirteen references",
+      "admitted": false,
+      "reason": "EARTH REFERENCE HOLD: plains/rolling_dendritic requires 6\u201312 Earth examples"
+    },
+    {
+      "case": "inadequate declared 500 km effective resolution",
+      "admitted": true
+    },
+    {
+      "case": "unresolved incompatible datum string",
+      "admitted": true
+    },
+    {
+      "case": "boolean-only empty metrics refused",
+      "admitted": false,
+      "reason": "EARTH REFERENCE HOLD: metrics, topology and visual inspection are all required"
+    },
+    {
+      "case": "truthy nonmeasurement metrics admitted",
+      "admitted": true
+    },
+    {
+      "case": "wrong command binding",
+      "admitted": false,
+      "reason": "EARTH REFERENCE HOLD: comparison belongs to another command"
+    }
+  ]
+}
