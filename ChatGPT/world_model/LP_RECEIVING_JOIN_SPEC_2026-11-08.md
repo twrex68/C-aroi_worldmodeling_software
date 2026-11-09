@@ -1,0 +1,22 @@
+# Receiving join execution spec, 8 November 2026 (unit 1, LP-E024)
+
+The recorded next production action ("Prepare a connected Cëaroi receiving join using approved dry contexts; F126 can carry accepted profile evidence softly") is executed as three assembly steps plus the diagnosed retry, all from already-qualified pieces. Facts below were re-verified against the saved payloads today; nothing here reopens an accepted decision.
+
+## Verified facts the design rests on
+
+- The accepted receiving-aware arrangement (`production_receiving_arrangement_20261107`, field sha `7b63eb0e…c9a2`) carries the same payload interface as the attempt-6 sampling source (observed_guidance / branch_graph / target_registration; identical keys), over window [2915, 3275, 1835, 2548] with 37,788 graph nodes and the receiving context included. Author-accepted twice (7 Nov verbatim "Accept arrangement; continue qualification"; reconfirmed 8 Nov "Yes, continue").
+- The accepted soft profile (`connected_soft_profile_20261107_r2`, payload `1763ce56…95d8`) is already in Cëaroi datum: receiving course node 0 equals the anchor 308.0863 m and descends 18.63 m over 11,440 m (394 nodes, indices flat in the same window). The author accepted its detail ("Accept profile detail; continue qualification").
+- The receiving bank sections (`connected_bank_water_inventory_20261107`, 394 x 241 at 25 m offsets) are in RAW source datum; kansas_west's shift is -477.286 m (section 0 centre 785.37 - 477.29 = the anchor, verified). Wet centres are not ground observations; water masks still apply on consumption.
+- Attempt 6's diagnosed causes: unit conductances everywhere and no course constraints (`join_earth_gradients(..., ones, ones)` in the fit script), producing 809 reversed sampled course edges and 452 sub-anchor nodes. The fitted DETAIL is author-accepted; the drainage is red.
+- `l3_plains_stage_v126.join_earth_gradients` (the manifest candidate, sha `60d8afd6…5851`) accepts everything the repair needs: `drainage_edges` + `minimum_drop_m` + `drainage_witness_m` (course inequality constraints, all-rows mode qualified 1 Nov), `profile_guide_m` + `profile_weight` (soft carry, equations qualified 7 Nov, refusals proven), per-edge conductances, `observed_edges_only`. Its own docstring requires the explicit weights to be qualified with banks/detail on the actual unit.
+
+## Steps
+
+1. **Sampling v2** (`receiving_join_sampling_20261108.py`, this session): the attempt-6 sampling script re-pointed at the accepted receiving-aware arrangement, sampler pinned to the same v120 identity (`c520b806…97d6`) used for attempt 6. Output: target guidance over the arrangement window with the receiving context registered. Gates: arrangement review approved + reconfirmed, allowance replacement active, unsupported_cells 0, all source nodes supported, anchor supported. About 35 s owned (measured 7 Nov basis).
+2. **Course constraints v2**: rebuild the course feasibility payload (edges, minimum drops, witness) on the new window with the existing r2 method, now including the receiving course nodes; the soft guide's descent supplies the witness there. About seconds owned.
+3. **Profile raster**: receiving_soft_m mapped to window cells as `profile_guide_m`; `profile_weight` positive on the 394 known course nodes, zero beyond `known_end_index` (the unobserved continuation stays soft; the 18.63 m placeholder is never frozen) and zero outside known support.
+4. **Weight qualification, then the diagnosed retry (attempt 7)**: fit the window with v126 using unit conductances (the accepted-detail behavior), the course constraints, and the soft profile at a small set of candidate profile weights on a subwindow first; select by zero reversed sampled course edges, zero sub-anchor course nodes, and preserved off-course texture against the accepted fitted detail; then the full-window constrained fit as attempt 7 of the approved 8. Independent readback (terminals, spills, course fidelity, anchor exact) and the layout for the author's field review follow before anything builds on it.
+
+## What this does not do
+
+No physical erosion, no Earth-gap reconstruction, no water routing adoption (transient-storage equations stay qualified-not-adopted), no bank containment claim (complete_receiving_banks_qualified stays false until the resulting bed passes its own checks), no touching the accepted pilot, carving or outlet, and no release: attempt 7's output is unreleased evidence for the author's review like attempt 6, with its defects reported as found.
