@@ -153,6 +153,23 @@ class ChainSliceFixtureTests(unittest.TestCase):
             self.assertEqual(sha_file(root / 'chained' / 'fitted.npz'), fitted_sha)
             rb = json.loads((root / 'chained' / 'READBACK.json').read_text(encoding='utf-8'))
             self.assertIs(rb['regression_match'], True)
+            # Chain-scope interruption recovery: a partial output (stale lock,
+            # orphan tmp, no READBACK) refuses without resume and recovers with
+            # it, reproducing the same identity with a clean final state.
+            partial = root / 'recovered'
+            partial.mkdir()
+            (partial / '.receiving_join_lock').write_text('{"pid": 0}', encoding='utf-8')
+            (partial / 'fitted.npz.tmp').write_bytes(b'interrupted before rename')
+            refused = run_chain(['--receiving-join-slice', str(root / 'chain_profile.json'),
+                                 '--out', str(partial)])
+            self.assertNotEqual(refused.returncode, 0)
+            self.assertIn('not empty', refused.stdout + refused.stderr)
+            resumed = run_chain(['--receiving-join-slice', str(root / 'chain_profile.json'),
+                                 '--out', str(partial), '--resume'])
+            self.assertEqual(resumed.returncode, 0, resumed.stdout + resumed.stderr)
+            self.assertEqual(sha_file(partial / 'fitted.npz'), fitted_sha)
+            self.assertEqual(list(partial.glob('*.tmp')), [])
+            self.assertFalse((partial / '.receiving_join_lock').exists())
 
 
 if __name__ == '__main__':
