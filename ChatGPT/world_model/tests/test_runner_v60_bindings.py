@@ -167,6 +167,21 @@ class ManifestV2BindingTests(unittest.TestCase):
                           coverage["blocked"]), (105, 1, 104))
         self.assertFalse(self.doc["production_authorized"])
 
+    def test_the_approved_allowance_carries_its_recorded_authority(self):
+        proposal = self.doc["integration_proposal"]
+        self.assertEqual(proposal["limits"]["status"], "approved_by_author")
+        self.assertEqual(proposal["approval"]["verbatim"], "Yes, approved")
+        self.assertEqual(proposal["approval"]["date"], "2026-11-08")
+        self.assertEqual(proposal["limits"]["owned_seconds"], 28800)
+        self.assertEqual(proposal["limits"]["terrain_attempts"], 8)
+        self.assertEqual(proposal["limits"]["comparison_layouts"], 12)
+
+    def test_an_approved_status_without_authority_is_refused(self):
+        doc = json.loads(MANIFEST_V2.read_text(encoding="utf-8"))
+        del doc["integration_proposal"]["approval"]
+        with self.assertRaises(ContractError):
+            audit_manifest(doc, ROOT)
+
     def test_a_changed_runner_identity_is_refused(self):
         doc = json.loads(MANIFEST_V2.read_text(encoding="utf-8"))
         doc["runner_binding"]["runner_sha256"] = "0" * 64

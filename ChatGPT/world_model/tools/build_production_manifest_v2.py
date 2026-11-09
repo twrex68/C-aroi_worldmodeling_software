@@ -146,6 +146,20 @@ def main():
         ],
     }
 
+    # 8 November author approval of the proposed execution allowance (Operating Law
+    # section 8). The approval changes resource accounting only: gates, bank scope,
+    # authored-feature decisions and terrain acceptance are untouched by it.
+    doc["integration_proposal"]["limits"]["status"] = "approved_by_author"
+    doc["integration_proposal"]["approval"] = {
+        "date": "2026-11-08",
+        "verbatim": "Yes, approved",
+        "question": "Approve the proposed 8 h / 8-attempt / 12-layout integration allowance now?",
+        "recorded_in": "ChatGPT/world_model/LP_EARTH_SEEDED_REPAIR_PLAN_2026-10-31.md "
+                       "(8 November, allowance approval entry)",
+        "scope": "replaces the remaining time/attempt/layout allocations; prior usage retained; "
+                 "no gate, bank scope or terrain acceptance is approved by it",
+    }
+
     doc["coverage"] = {
         "pass": "ChatGPT/world_model/LP_COVERAGE_BINDING_2026-11-08.md",
         "matrix": {"path": COVERAGE_MATRIX, "sha256": COVERAGE_MATRIX_SHA256, "local_only": True},

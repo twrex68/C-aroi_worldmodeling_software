@@ -152,7 +152,13 @@ def validate_manifest(doc: dict) -> None:
         _require(doc["coverage"]["mapped_instances"] == len(doc["districts"]),
                  "Coverage count disagrees with the district inventory")
     limits = doc["integration_proposal"]["limits"]
-    _require(limits["status"] == "proposed_not_approved", "New numerical allowance is not approved")
+    _require(limits["status"] in {"proposed_not_approved", "approved_by_author"},
+             "Unknown allowance status")
+    if limits["status"] == "approved_by_author":
+        approval = doc["integration_proposal"].get("approval", {})
+        for field in ("date", "verbatim", "recorded_in"):
+            _require(isinstance(approval.get(field), str) and bool(approval[field]),
+                     "Approved allowance needs its recorded authority: " + field)
     for name in ("owned_seconds", "new_output_bytes", "memory_bytes", "cpu_count", "min_free_bytes",
                  "total_frame_cells", "terrain_attempts", "comparison_layouts"):
         _require(type(limits[name]) is int and limits[name] > 0, "Positive integer limit: " + name)
