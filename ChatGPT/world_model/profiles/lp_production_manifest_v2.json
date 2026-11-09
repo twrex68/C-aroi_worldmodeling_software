@@ -1680,12 +1680,12 @@
     },
     {
       "id": "plains_fit",
-      "candidate_path": "v3_new_world/modeling/scripts/l3_plains_stage_v126.py",
+      "candidate_path": "v3_new_world/modeling/scripts/l3_plains_stage_v127.py",
       "depends_on": [
         "glacial"
       ],
       "retained_spacing_m": 25,
-      "state": "runner_observes_v126; the v127 typed profile slice is supported and identity-pinned in code and runner_gap; stage adoption requires a runner successor binding in the same commit"
+      "state": "typed_profile_slice_supported_and_runner_bound; window proofs for the bound chain route and the full lifecycle remain pending"
     },
     {
       "id": "interiors",
@@ -2043,6 +2043,10 @@
     {
       "path": "v3_new_world/modeling/scripts/l3_plains_stage_v127.py",
       "sha256": "c72e8d34e3f64c395293d4a831f321556bfa76e282f1f543a26d1f8d398b8116"
+    },
+    {
+      "path": "v3_new_world/modeling/scripts/c1_s12_medium_chain_v61.py",
+      "sha256": "16c8aa76a70159541b834abfef99bc35a7f984c8714bb59ca52e9e8de69abcb0"
     }
   ],
   "local_assets": [
@@ -2234,12 +2238,12 @@
     }
   ],
   "runner_gap": {
-    "entry": "v3_new_world/modeling/scripts/c1_s12_medium_chain_v59.py",
+    "entry": "v3_new_world/modeling/scripts/c1_s12_medium_chain_v61.py",
     "general_production": "EARTH_WORKFLOW_HOLD",
     "fine_production_selected_fitter": "l3_plains_stage_v95.py",
     "later_fitter": "l3_plains_stage_v126.py",
     "automatic_latest_version_switch_allowed": false,
-    "supported_slice_fitter": "l3_plains_stage_v127.py (--receiving-join-profile, typed identity-checked profile; every other route holds)",
+    "supported_slice_fitter": "l3_plains_stage_v127.py (--receiving-join-profile, typed identity-checked profile; bound as the opt-in plains_fit candidate in runner v61; every other route holds)",
     "slice_profile": "ChatGPT/world_model/profiles/worlds/lp/receiving_join_unit1_v1.json"
   },
   "integration_proposal": {
@@ -2322,8 +2326,8 @@
     "immutability": "v1 is retained unchanged as the 7 November planning record"
   },
   "runner_binding": {
-    "runner_path": "v3_new_world/modeling/scripts/c1_s12_medium_chain_v60.py",
-    "runner_sha256": "d4f9247b58d2d6ad1358cfb1837b806575dc6d996400ac7f7323d1e43ad51751",
+    "runner_path": "v3_new_world/modeling/scripts/c1_s12_medium_chain_v61.py",
+    "runner_sha256": "16c8aa76a70159541b834abfef99bc35a7f984c8714bb59ca52e9e8de69abcb0",
     "extraction_schema": "runner-bindings-v3",
     "producer_root": "v3_new_world/modeling/scripts",
     "stage_aliases": {
@@ -2363,7 +2367,8 @@
       "gis_export": ""
     },
     "null_path": "no --bind flag preserves runner v59's selections; the hold wording is the one specified unconditional change (it reads land_spacing_m from this manifest)",
-    "meaning": "static selection and pinned-identity verification only; per-swap window proofs are pending integration work; no launch, qualification or acceptance authority"
+    "meaning": "static selection and pinned-identity verification only; per-swap window proofs are pending integration work; no launch, qualification or acceptance authority",
+    "v61_note": "v61 = v60 with the three opt-in plains_fit literals moved to l3_plains_stage_v127.py (patcher make_medium_chain_v61); the no-bind null path still presents runner v59 selections"
   },
   "environment_lock": {
     "source": {
