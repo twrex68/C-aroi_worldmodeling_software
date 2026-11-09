@@ -6,6 +6,7 @@ import unittest
 
 from world_model.contracts import ContractError
 from world_model.production_readiness import audit_manifest, project_path, validate_manifest
+from world_model.safe_io import file_identity
 
 ROOT = Path(__file__).resolve().parents[3]
 MANIFEST = ROOT / "ChatGPT/world_model/profiles/lp_production_manifest_v1.json"
@@ -23,6 +24,28 @@ class ProductionReadinessTests(unittest.TestCase):
         self.assertFalse(report["local_assets_verified"])
         self.assertEqual(report["district_count"], 105)
         self.assertIn("fine_stage_integration", report["blockers"])
+
+    def test_correct_hashes_and_self_declared_passes_never_prove_science(self):
+        # The planning manifest is real JSON with a correct hash, not measured
+        # terrain or author acceptance evidence. Reusing it must not prove readiness.
+        proof = dict(path=MANIFEST.relative_to(ROOT).as_posix(), sha256=file_identity(MANIFEST)['sha256'])
+        self.doc['state'] = 'qualified'
+        for gate in self.doc['gates']:
+            gate.update(status='passed', evidence=[proof])
+        for district in self.doc['districts']:
+            district.update(subclass_status='verified', bank_ids=[self.doc['reference_banks'][0]['id']],
+                            binding_evidence=[proof])
+        report = audit_manifest(self.doc, ROOT)
+        self.assertFalse(report['production_ready'])
+        self.assertIn('scientific_evidence_semantics_unverified', report['blockers'])
+        self.assertEqual(report['evidence_validation'], 'identity_only')
+
+    def test_truthy_evidence_is_not_a_bound_evidence_record(self):
+        for evidence in ({'measured': True}, [True], [{'path': 'fake.json', 'sha256': True}]):
+            with self.subTest(evidence=evidence):
+                self.doc['gates'][0].update(status='passed', evidence=evidence)
+                with self.assertRaisesRegex(ContractError, 'Bound evidence'):
+                    validate_manifest(self.doc)
 
     def test_resolution_regression_and_unearned_release_refused(self):
         for field, value in (("land_spacing_m", 250), ("land_spacing_m", True),

@@ -44,6 +44,17 @@ def _unique(rows, key):
     return set(values)
 
 
+def _bound_evidence(records):
+    """Validate identity records only, never infer scientific truth from their presence."""
+    _require(isinstance(records, list) and bool(records), 'Bound evidence must be a nonempty list')
+    for record in records:
+        _require(isinstance(record, dict), 'Bound evidence must contain records')
+        _require(isinstance(record.get('path'), str) and bool(record['path']), 'Bound evidence path required')
+        digest = record.get('sha256')
+        _require(isinstance(digest, str) and bool(re.fullmatch(r'[0-9a-f]{64}', digest)),
+                 'Bound evidence SHA-256 required')
+
+
 def validate_manifest(doc: dict) -> None:
     """Validate an explicit plan. Valid does NOT mean production-ready."""
     _require(doc.get("schema") == SCHEMA, "Manifest schema")
@@ -72,6 +83,7 @@ def validate_manifest(doc: dict) -> None:
         _require(set(row["bank_ids"]) <= banks, "Unknown bank binding")
         if row["subclass_status"] == "verified":
             _require(bool(row["bank_ids"]) and bool(row.get("binding_evidence")), "Verified subclass needs evidence")
+            _bound_evidence(row['binding_evidence'])
     code_paths = _unique(doc["code"], "path")
     for row in doc["code"]:
         _require(bool(re.fullmatch(r"[0-9a-f]{64}", row["sha256"])), "Code identity")
@@ -80,6 +92,7 @@ def validate_manifest(doc: dict) -> None:
         _require(gate["status"] in {"open", "passed"}, "Gate state")
         if gate["status"] == "passed":
             _require(bool(gate.get("evidence")), "Passed gate needs bound evidence")
+            _bound_evidence(gate['evidence'])
     stages = _unique(doc["stages"], "id")
     done = set()
     for stage in doc["stages"]:
@@ -127,7 +140,13 @@ def audit_manifest(doc: dict, root: Path, *, verify_local_assets=False) -> dict:
     unbound = [d["id"] for d in doc["districts"] if d["subclass_status"] != "verified"]
     if unbound:
         blockers.append("unverified_district_subclass_bindings")
-    return {"manifest_valid": True, "production_ready": not blockers and doc["state"] == "qualified",
+    # The v1 planning reader verifies identity, not measured inspector schemas or
+    # author dispositions. Even correctly hashed arbitrary JSON must not certify
+    # science. Lift this only with qualified semantic validation in the existing
+    # production integration path, not another self-declared manifest boolean.
+    blockers.append('scientific_evidence_semantics_unverified')
+    return {"manifest_valid": True, "production_ready": False,
+            "evidence_validation": "identity_only",
             "production_authorized": False, "checked_file_identities": checked,
             "local_assets_verified": verify_local_assets, "district_count": len(doc["districts"]),
             "unverified_districts": unbound, "blockers": blockers,

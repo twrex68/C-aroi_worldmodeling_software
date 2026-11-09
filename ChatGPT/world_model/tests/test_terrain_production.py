@@ -98,6 +98,35 @@ class TerrainProductionTests(unittest.TestCase):
             outputs.append(fitted)
         np.testing.assert_array_equal(outputs[0][:,-1],outputs[1][:,0])
 
+    def test_nonintegrable_context_join_cannot_be_preserved_by_a_converged_fit(self):
+        # Audit D1: incompatible edge targets force a compromise. Numerical
+        # convergence cannot certify preservation of the source landforms.
+        gx = np.diff(self.truth, axis=1); gy = np.diff(self.truth, axis=0)
+        gx[2, 3] += 2.0
+        circulation = gx[:-1] + gy[:, 1:] - gx[1:] - gy[:, :-1]
+        self.assertAlmostEqual(np.max(abs(circulation)), 2.0)
+        fitted, _ = terrain.join_earth_gradients(self.base, self.valid, self.held,
+            gx, gy, np.ones(gx.shape), np.ones(gy.shape))
+        fx, fy = np.diff(fitted, axis=1), np.diff(fitted, axis=0)
+        np.testing.assert_allclose(fx[:-1] + fy[:, 1:] - fx[1:] - fy[:, :-1], 0., atol=1e-12)
+        self.assertGreater(np.linalg.norm(fx-gx) + np.linalg.norm(fy-gy), .1)
+        np.testing.assert_array_equal(fitted[self.held], self.base[self.held])
+
+    def test_held_height_and_downhill_edge_do_not_preserve_terminal(self):
+        # Audit D2: an editable receiver stays downhill, but loses to a steeper
+        # fixed competitor. Exercise the real raw routing, not a graph mock.
+        before = np.zeros((3, 3)); before[1] = [0., 10., 1.]
+        valid = np.zeros((3, 3), bool); valid[1] = True
+        after = before.copy(); after[1, 0] = 9.
+        metric = {k: np.full(before.shape, v) for k, v in
+                  dict(gyy=.025, gxy=0., gyx=0., gxx=.025).items()}
+        old = support.raw_drainage_transfer(before, valid, metric)
+        new = support.raw_drainage_transfer(after, valid, metric)
+        self.assertEqual(after[1, 1], before[1, 1])
+        self.assertGreater(after[1, 1], after[1, 0])
+        self.assertEqual(old['terminals'][1, 1], 3)
+        self.assertEqual(new['terminals'][1, 1], 5)
+
     def test_water_mass_and_independent_implicit_root(self):
         levels=np.array([0.,1.,2.,4.]);volumes=levels*1000
         values,_=water.qualify_transient_level_pool(levels,volumes,np.array([1800.]),np.array([1000.]),
