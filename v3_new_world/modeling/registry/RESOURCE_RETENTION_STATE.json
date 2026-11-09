@@ -6,11 +6,11 @@
   "audit_interval_bytes": 50000000000,
   "unit": "decimal GB",
   "accounting_start_utc": "2026-11-01T19:57:58.1496547Z",
-  "new_payload_bytes_since_audit": 10284259339.0,
+  "new_payload_bytes_since_audit": 10287106980.0,
   "byte_accounting_status": "Scoped batch reconciled by exact path/hash inventory; unchanged inputs and existing-document rewrites excluded. Inventory own payload included once. No historical disk audit claimed.",
   "last_audit_utc": null,
   "last_audit_record": null,
-  "current_free_disk_bytes": 615340339200,
+  "current_free_disk_bytes": 609645424640,
   "current_resource_limits": {
     "memory_bytes": 34359738368,
     "cpu_count": 4,
@@ -435,12 +435,19 @@
       "new_payload_bytes": 1918427,
       "new_file_count": 32,
       "written_utc": "2026-11-07T11:42:47.585999-07:00"
+    },
+    {
+      "inventory": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\attempt7_checks_close_20261109\\RETENTION.json",
+      "sha256": "5d50cbbeea7def29bb66c2332e09b454e79e8a6821dcc576b8036061626b9ddb",
+      "new_payload_bytes": 2847641,
+      "new_file_count": 35,
+      "written_utc": "2026-11-09T15:53:06.445176+00:00"
     }
   ],
   "update_requirement": "Reconcile new payload bytes at job/batch close using inventories/manifests and actual owner outputs; audit at 50 GB or earlier for disk headroom",
   "cleanup_performed_at_initialization": false,
   "background_scheduler_installed": false,
-  "written_utc": "2026-11-07T11:42:47.585999-07:00",
+  "written_utc": "2026-11-09T15:53:06.445176+00:00",
   "pending_repository_reconciliation": {
     "record": "ChatGPT/world_model/LP_PRODUCTION_INTEGRATION_VALIDATION_2026-11-07.md",
     "checkout_materialization_upper_bound_bytes": 1953657479,
@@ -450,54 +457,54 @@
     "next_action": "Reconcile development checkout and cache bytes before the next large production preflight; no file-count stop and no cleanup of active evidence."
   },
   "development_preservation_20261108": {
-  "record": "ChatGPT/project_repository_20261009/DEVELOPMENT_CLEANUP_2026-11-08.json",
-  "written_utc": "2026-11-09T01:11:01.881098+00:00",
-  "measured_new_payload_bytes": 220575,
-  "measured_paths": [
-    {
-      "path": "ChatGPT/project_repository_20261009/DEVELOPMENT_CLEANUP_2026-11-08.json",
-      "bytes": 114069
-    },
-    {
-      "path": "ChatGPT/project_repository_20261009/DEVELOPMENT_PRESERVATION_2026-11-08.json",
-      "bytes": 17128
-    },
-    {
-      "path": "ChatGPT/project_repository_20261009/DEVELOPMENT_PRESERVATION_2026-11-08.md",
-      "bytes": 5385
-    },
-    {
-      "path": "ChatGPT/world_model/.local/close_preservation_20261108.py",
-      "bytes": 2939
-    },
-    {
-      "path": "ChatGPT/world_model/.local/preservation_20261108_readiness.json",
-      "bytes": 2440
-    },
-    {
-      "path": "ChatGPT/world_model/.local/preservation_20261108_tests.log",
-      "bytes": 35374
-    },
-    {
-      "path": "ChatGPT/world_model/.local/preservation_20261108_verification.json",
-      "bytes": 181
-    },
-    {
-      "path": "ChatGPT/world_model/.local/preservation_inventory_20261108.py",
-      "bytes": 2629
-    },
-    {
-      "path": "ChatGPT/world_model/.local/verify_preservation_20261108.py",
-      "bytes": 1445
-    },
-    {
-      "path": "test-results/local-preservation-20261108-01.json",
-      "bytes": 38985
-    }
-  ],
-  "reclaimed_payload_bytes": 18897084,
-  "audit_baseline_reset": false,
-  "old_selected_payload_recharged": false,
-  "pending": "Git objects, integration-worktree materialization and subsequent CI delivery receipts remain outside this measured charge; reconcile before large production preflight."
-}
+    "record": "ChatGPT/project_repository_20261009/DEVELOPMENT_CLEANUP_2026-11-08.json",
+    "written_utc": "2026-11-09T01:11:01.881098+00:00",
+    "measured_new_payload_bytes": 220575,
+    "measured_paths": [
+      {
+        "path": "ChatGPT/project_repository_20261009/DEVELOPMENT_CLEANUP_2026-11-08.json",
+        "bytes": 114069
+      },
+      {
+        "path": "ChatGPT/project_repository_20261009/DEVELOPMENT_PRESERVATION_2026-11-08.json",
+        "bytes": 17128
+      },
+      {
+        "path": "ChatGPT/project_repository_20261009/DEVELOPMENT_PRESERVATION_2026-11-08.md",
+        "bytes": 5385
+      },
+      {
+        "path": "ChatGPT/world_model/.local/close_preservation_20261108.py",
+        "bytes": 2939
+      },
+      {
+        "path": "ChatGPT/world_model/.local/preservation_20261108_readiness.json",
+        "bytes": 2440
+      },
+      {
+        "path": "ChatGPT/world_model/.local/preservation_20261108_tests.log",
+        "bytes": 35374
+      },
+      {
+        "path": "ChatGPT/world_model/.local/preservation_20261108_verification.json",
+        "bytes": 181
+      },
+      {
+        "path": "ChatGPT/world_model/.local/preservation_inventory_20261108.py",
+        "bytes": 2629
+      },
+      {
+        "path": "ChatGPT/world_model/.local/verify_preservation_20261108.py",
+        "bytes": 1445
+      },
+      {
+        "path": "test-results/local-preservation-20261108-01.json",
+        "bytes": 38985
+      }
+    ],
+    "reclaimed_payload_bytes": 18897084,
+    "audit_baseline_reset": false,
+    "old_selected_payload_recharged": false,
+    "pending": "Git objects, integration-worktree materialization and subsequent CI delivery receipts remain outside this measured charge; reconcile before large production preflight."
+  }
 }
