@@ -55,14 +55,10 @@ class RunnerV61BindingTests(unittest.TestCase):
         self.assertIn("EARTH_WORKFLOW_HOLD", message)
         self.assertIn("retained 25 m", message)
 
-    def test_manifest_v2_binds_v61_by_identity(self):
+    def test_manifest_v2_pins_the_v127_stage_candidate(self):
+        # The live runner identity binding is asserted by the current runner's
+        # own test module; here only the adopted stage pin is load-bearing.
         doc = json.loads(MANIFEST_V2.read_text(encoding="utf-8"))
-        binding = doc["runner_binding"]
-        self.assertEqual(binding["runner_path"],
-                         "v3_new_world/modeling/scripts/c1_s12_medium_chain_v61.py")
-        with V61.open("rb") as f:
-            self.assertEqual(binding["runner_sha256"],
-                             hashlib.file_digest(f, "sha256").hexdigest())
         stages = {stage["id"]: stage for stage in doc["stages"]}
         self.assertEqual(stages["plains_fit"]["candidate_path"],
                          "v3_new_world/modeling/scripts/l3_plains_stage_v127.py")
