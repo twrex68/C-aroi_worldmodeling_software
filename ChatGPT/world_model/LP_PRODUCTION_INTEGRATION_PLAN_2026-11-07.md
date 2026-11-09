@@ -1,5 +1,13 @@
 # LP production integration — one bounded plan
 
+## 8 November audit incorporation
+
+The [terrain audit response](LP_TERRAIN_AUDIT_RESPONSE_2026-11-08.md) maps the 1 November findings to current production obligations. Its historical F61/75 m next run and cutoff budgets are superseded, not renewed. Keep the original audit and rejected terrain as evidence.
+
+Before production qualification, trace source organization through placement, assembly and saved fit; check incompatible guidance and detail loss, actual routing competition at shared boundaries, complete receiving support, source-specific metadata and actual inspector/visual evidence. Correct file hashes and self-declared passes establish identity only. The v1 planning checker now explicitly blocks scientific readiness until those semantics are qualified in the existing integration path. Four regression tests preserve these distinctions without a new terrain attempt.
+
+Also reconcile the 8 November canonical version note: uplift v35 and mountain driver v64 exist in the preserved bed/fit-floor repair lineage, while v1 pins v34/v63. Follow recorded approvals and provenance before changing selected versions. All existing approvals and the pending numerical allowance below remain unchanged.
+
 Status: prepared for author review; **no new terrain cycle or numerical allowance is approved by this document**. The author requested production readiness, staged Git commits and push-based CI. Code integration, tests and repository publication are authorized now. Earth-gap reconstruction and perfection of the temporary receiving course remain stopped.
 
 The product is a tested, recoverable route through the existing production chain for actual retained **25 m** Lishan/Palantine terrain. This is not a new runner and not a full LP carve. Preserve the accepted references, district-level detail, carving, physical outlet, authored features and prescribed drainage. Preserve the accepted pilot as immutable evidence; production uses one consistent grid rather than embedding its exact cells.
