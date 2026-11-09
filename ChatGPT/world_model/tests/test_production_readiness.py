@@ -30,6 +30,9 @@ class ProductionReadinessTests(unittest.TestCase):
         # terrain or author acceptance evidence. Reusing it must not prove readiness.
         proof = dict(path=MANIFEST.relative_to(ROOT).as_posix(), sha256=file_identity(MANIFEST)['sha256'])
         self.doc['state'] = 'qualified'
+        # Extend the bank scope explicitly so the document is structurally
+        # consistent; structural consistency still must not buy readiness.
+        self.doc['reference_banks'][0]['district_ids'] = [d['id'] for d in self.doc['districts']]
         for gate in self.doc['gates']:
             gate.update(status='passed', evidence=[proof])
         for district in self.doc['districts']:
@@ -106,7 +109,8 @@ class ProductionReadinessTests(unittest.TestCase):
             audit_manifest(self.doc, ROOT)
 
     def test_verified_binding_requires_readable_matching_evidence(self):
-        row = self.doc['districts'][0]
+        declared = self.doc['reference_banks'][0]['district_ids'][0]
+        row = next(d for d in self.doc['districts'] if d['id'] == declared)
         row.update(subclass_status='verified', bank_ids=['rolling_dendritic_plains'],
                    binding_evidence=[{'path': 'missing-binding.json', 'sha256': '0'*64}])
         with self.assertRaisesRegex(ContractError, 'Missing bound file'):
@@ -116,3 +120,34 @@ class ProductionReadinessTests(unittest.TestCase):
         self.doc['preservation']['numerical_boundaries_fixed'] = True
         with self.assertRaises(ContractError):
             validate_manifest(self.doc)
+
+    def test_bank_asset_must_match_the_checked_local_inventory(self):
+        # 8 Nov review finding 1: a bank asset detached from the canonical
+        # inventory is refused even when large local data is not read.
+        for change in ({'path': 'nonexistent-bank-source.npz', 'sha256': '0' * 64},
+                       {'sha256': '0' * 64}):
+            with self.subTest(change=change):
+                changed = deepcopy(self.doc)
+                changed['reference_banks'][0]['examples'][0]['assets'][0].update(change)
+                with self.assertRaisesRegex(ContractError, 'Bank asset'):
+                    validate_manifest(changed)
+        duplicated = deepcopy(self.doc)
+        duplicated['local_assets'].append(dict(duplicated['local_assets'][0]))
+        with self.assertRaisesRegex(ContractError, 'Duplicate path'):
+            validate_manifest(duplicated)
+        validate_manifest(self.doc)  # the real inventory still validates unchanged
+
+    def test_cited_bank_must_declare_the_district(self):
+        # 8 Nov review finding 2: a valid bank name does not imply that the
+        # bank's declared scope covers this district.
+        bank = self.doc['reference_banks'][0]
+        row = self.doc['districts'][0]
+        self.assertNotIn(row['id'], bank['district_ids'])
+        evidence = [dict(self.doc['reused_evidence']['soft_profile_join_qualification_20261107'])]
+        for status in ('verified', 'partially_bound'):
+            with self.subTest(status=status):
+                changed = deepcopy(self.doc)
+                changed['districts'][0].update(subclass_status=status, bank_ids=[bank['id']],
+                                               binding_evidence=evidence)
+                with self.assertRaisesRegex(ContractError, 'does not declare'):
+                    validate_manifest(changed)

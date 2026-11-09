@@ -75,12 +75,27 @@ def validate_manifest(doc: dict) -> None:
         _require(row["class_id"] in doc["legacy_classes"], "Unknown legacy class")
         _require(row["subclass_status"] in {"needs_binding", "partially_bound", "verified"}, "Subclass state")
     banks = _unique(doc["reference_banks"], "id")
+    # local_assets is the single canonical identity inventory; every bank
+    # example asset must be one of its records, so an edited bank mapping
+    # cannot point at data the inventory does not carry.
+    _unique(doc["local_assets"], "path")
+    local_identity = {row["path"]: row["sha256"] for row in doc["local_assets"]}
+    bank_scope = {}
     for bank in doc["reference_banks"]:
         examples = _unique(bank["examples"], "id")
         _require(6 <= len(examples) <= 12, "Each subclass needs 6–12 distinct examples")
         _require(set(bank["district_ids"]) <= ids, "Bank district not in inventory")
+        bank_scope[bank["id"]] = set(bank["district_ids"])
+        for example in bank["examples"]:
+            _bound_evidence(example["assets"])
+            for asset in example["assets"]:
+                _require(local_identity.get(asset["path"]) == asset["sha256"],
+                         "Bank asset disagrees with the checked local inventory: " + asset["path"])
     for row in doc["districts"]:
         _require(set(row["bank_ids"]) <= banks, "Unknown bank binding")
+        for bank_id in row["bank_ids"]:
+            _require(row["id"] in bank_scope[bank_id],
+                     "Cited bank does not declare this district: " + row["id"])
         if row["subclass_status"] == "verified":
             _require(bool(row["bank_ids"]) and bool(row.get("binding_evidence")), "Verified subclass needs evidence")
             _bound_evidence(row['binding_evidence'])
