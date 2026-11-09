@@ -1,0 +1,37 @@
+{
+ "schema": "swap-null-proof-v1",
+ "baseline": {
+  "generation": "v3_new_world\\modeling\\intermediates\\rf1\\downstream_review_20261030_carved_interiors_lp\\interiors_a_20261030_native_continuation_lp",
+  "producer": "l3_mountain_interiors_v13.py",
+  "seconds": 99.2
+ },
+ "candidate": {
+  "producer": "l3_mountain_interiors_v14.py",
+  "sha256": "86cf3ae779a473be029ed1ae10344adbc8e2e9d94440af3cf51eda9056f460d0",
+  "generation": "v3_new_world\\modeling\\intermediates\\rf1\\swap_null_interiors_v14_20261108_lp"
+ },
+ "run": {
+  "return_code": 0,
+  "elapsed_seconds": 102.04,
+  "owner_report": "ChatGPT\\world_model\\evidence\\swap_null_proofs_20261108\\interiors_v13_to_v14_owner"
+ },
+ "gate": "every .npy/.npz output bit-exact against the verified baseline hashes",
+ "files": {
+  "interiors_report.json": {
+   "status": "different",
+   "gated": false
+  },
+  "lp_elev_interiors.npy": {
+   "status": "bit_exact",
+   "gated": true
+  },
+  "lp_interiors_aux.npz": {
+   "status": "bit_exact",
+   "gated": true
+  }
+ },
+ "extra_files": [],
+ "gated_failures": [],
+ "passed": true,
+ "meaning": "null-path preservation evidence only; not scientific qualification, terrain acceptance or launch authority"
+}

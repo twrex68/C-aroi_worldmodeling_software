@@ -1,0 +1,435 @@
+{
+ "schema": "cearoi-provenance-v1",
+ "generation": "swap_null_interiors_v14_20261108_lp",
+ "written": "2026-11-08T21:12:04",
+ "why": {
+  "authority": "Author allowance approval 2026-11-08 (verbatim 'Yes, approved'); LP_VERSION_RECONCILIATION_2026-11-08.md null-path qualification",
+  "reason": "Null-path swap proof: l3_mountain_interiors_v14.py on the verified interiors_a_20261030_native_continuation_lp command; bit-exact array gate",
+  "requested_by": "author, via the integrator"
+ },
+ "run": {
+  "run_id": "20261108T211022_l3_mountain_interiors_v14_6809a1",
+  "command": [
+   "v3_new_world/modeling/scripts/l3_mountain_interiors_v14.py",
+   "--slug",
+   "lp",
+   "--heights",
+   "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\downstream_review_20261030_fit_floor_lp_r3\\heights_v17_20261030_native_continuation_lp/lp_elev_v17.npy",
+   "--partition",
+   "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\partition_20260924_v17d_lp",
+   "--field",
+   "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\uplift_field_20261029_bed_completion_c35_lp",
+   "--mf-thresh",
+   "0.35",
+   "--fjord-mask",
+   "../intermediates/rf1/fjord_districts_20261002_v1/fjord_districts.npz",
+   "--riftlands-l8",
+   "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\l8_routing_20260924_v16_p2d_lp",
+   "--floor-soft-band",
+   "0.03",
+   "--vfloor-pct",
+   "5",
+   "--lake-r12-all",
+   "--lake-r12-delta",
+   "--lake-r12-orig",
+   "--floor-crest-cap",
+   "0.70",
+   "--stable-seed",
+   "--outlet-to-sea",
+   "--outlet-side-deg",
+   "25",
+   "--outlet-fill-spill",
+   "--outlet-slope-limit",
+   "30",
+   "--outlet-path-smooth",
+   "8",
+   "--interior-hill-texture",
+   "100",
+   "--lift-remap",
+   "--pass-open-grade",
+   "0.05",
+   "--pass-flank-min",
+   "0.4",
+   "--outlet-sanctioned-mtn",
+   "--outlet-mode",
+   "valley",
+   "--outlet-max-notch-m",
+   "1000",
+   "--outlet-pace-m-per-km",
+   "4",
+   "--outlet-fill-basin-mask",
+   "--fill-texture",
+   "100",
+   "--native-source",
+   "--lem",
+   "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\downstream_review_20261030_fit_floor_lp_r3\\seam_grade_20261030_fit_floor_lp",
+   "--interior-floor",
+   "--pass-plains",
+   "--out",
+   "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\swap_null_interiors_v14_20261108_lp",
+   "--preserve-carved-domain"
+  ],
+  "cwd": "v3_new_world/modeling/scripts",
+  "return_code": 0,
+  "seconds": 98.0,
+  "log": "v3_new_world/modeling/registry/run_logs/20261108T211022_l3_mountain_interiors_v14_6809a1_attempt1.log",
+  "attempts": [
+   {
+    "attempt": 1,
+    "return_code": 0,
+    "seconds": 98.0,
+    "log": "v3_new_world/modeling/registry/run_logs/20261108T211022_l3_mountain_interiors_v14_6809a1_attempt1.log",
+    "new": [
+     "v3_new_world/modeling/intermediates/rf1/swap_null_interiors_v14_20261108_lp"
+    ],
+    "modified_existing": []
+   }
+  ]
+ },
+ "code": {
+  "producer": {
+   "path": "v3_new_world/modeling/scripts/l3_mountain_interiors_v14.py",
+   "sha256": "86cf3ae779a473be029ed1ae10344adbc8e2e9d94440af3cf51eda9056f460d0",
+   "bytes": 148196,
+   "stored": "v3_new_world/modeling/registry/code_store/86/86cf3ae779a473be029ed1ae10344adbc8e2e9d94440af3cf51eda9056f460d0.py"
+  },
+  "closure": [
+   {
+    "module": "cearoi_erosion_v4",
+    "path": "v3_new_world/modeling/scripts/cearoi_erosion_v4.py",
+    "sha256": "88ca67f597a9c5cb4a03d09a1c07fc089fe4dc661dfb9fcd46e4cdf4ddc58343",
+    "bytes": 26436,
+    "stored": "v3_new_world/modeling/registry/code_store/88/88ca67f597a9c5cb4a03d09a1c07fc089fe4dc661dfb9fcd46e4cdf4ddc58343.py"
+   },
+   {
+    "module": "cearoi_erosion_v6",
+    "path": "v3_new_world/modeling/scripts/cearoi_erosion_v6.py",
+    "sha256": "95dfa364bd96bc515627f611f47b3bb9ff8e58b03509bfeb7ee62a80b86d5ce1",
+    "bytes": 13462,
+    "stored": "v3_new_world/modeling/registry/code_store/95/95dfa364bd96bc515627f611f47b3bb9ff8e58b03509bfeb7ee62a80b86d5ce1.py"
+   },
+   {
+    "module": "cearoi_metric_v1",
+    "path": "v3_new_world/modeling/scripts/cearoi_metric_v1.py",
+    "sha256": "ecab189e46f2d92b77585d6bc0f0dadc86689edfd3f30b577282882cc975e404",
+    "bytes": 7231,
+    "stored": "v3_new_world/modeling/registry/code_store/ec/ecab189e46f2d92b77585d6bc0f0dadc86689edfd3f30b577282882cc975e404.py"
+   },
+   {
+    "module": "cearoi_native_geom_v1",
+    "path": "v3_new_world/modeling/scripts/cearoi_native_geom_v1.py",
+    "sha256": "657f19fe54774030833d85092aae48abc6c014b76c71e291e37b77a0124e9e32",
+    "bytes": 10343,
+    "stored": "v3_new_world/modeling/registry/code_store/65/657f19fe54774030833d85092aae48abc6c014b76c71e291e37b77a0124e9e32.py"
+   },
+   {
+    "module": "cearoi_s12_sheet_geom_v1",
+    "path": "v3_new_world/modeling/scripts/cearoi_s12_sheet_geom_v1.py",
+    "sha256": "428d84a05ed5b90c08404b2cac2ef6a164ef9627dd58220ec14a1e4da9a053d8",
+    "bytes": 10542,
+    "stored": "v3_new_world/modeling/registry/code_store/42/428d84a05ed5b90c08404b2cac2ef6a164ef9627dd58220ec14a1e4da9a053d8.py"
+   },
+   {
+    "module": "cearoi_s12_sheet_geom_v2",
+    "path": "v3_new_world/modeling/scripts/cearoi_s12_sheet_geom_v2.py",
+    "sha256": "1468c4c5bc7b60dc4037bf441bf3b5b35498f4775e83ecb68cb72d624cbef4e1",
+    "bytes": 5361,
+    "stored": "v3_new_world/modeling/registry/code_store/14/1468c4c5bc7b60dc4037bf441bf3b5b35498f4775e83ecb68cb72d624cbef4e1.py"
+   },
+   {
+    "module": "cearoi_s12_sheet_geom_v3",
+    "path": "v3_new_world/modeling/scripts/cearoi_s12_sheet_geom_v3.py",
+    "sha256": "7c83f99f3fa407919934a91bafad93a11b19c2428bd950f765f306793308bc32",
+    "bytes": 6130,
+    "stored": "v3_new_world/modeling/registry/code_store/7c/7c83f99f3fa407919934a91bafad93a11b19c2428bd950f765f306793308bc32.py"
+   },
+   {
+    "module": "cearoi_sheet_geom_v2",
+    "path": "v3_new_world/modeling/scripts/cearoi_sheet_geom_v2.py",
+    "sha256": "35e28822baa1d68a2bc73c9ac78bf54fc0dac61ded6c170c16bc7c8e8308b7a3",
+    "bytes": 4044,
+    "stored": "v3_new_world/modeling/registry/code_store/35/35e28822baa1d68a2bc73c9ac78bf54fc0dac61ded6c170c16bc7c8e8308b7a3.py"
+   },
+   {
+    "module": "l3_source_support_v16",
+    "path": "v3_new_world/modeling/scripts/l3_source_support_v16.py",
+    "sha256": "509478a6a1e5266c3b6c3be72d5adc90b7f647853816a8b6e9843de13225e98a",
+    "bytes": 75809,
+    "stored": "v3_new_world/modeling/registry/code_store/50/509478a6a1e5266c3b6c3be72d5adc90b7f647853816a8b6e9843de13225e98a.py"
+   }
+  ],
+  "code_store": "v3_new_world/modeling/registry/code_store"
+ },
+ "freeze": null,
+ "inputs": [
+  {
+   "path": "v3_new_world/modeling/intermediates/rf1/downstream_review_20261030_fit_floor_lp_r3/heights_v17_20261030_native_continuation_lp/lp_elev_v17.npy",
+   "sha256": "15c15e9c553fcdfcf37b452898611628f2c23a6633fadb55cc2757cc529ae29d",
+   "bytes": 248119424,
+   "via": "argv"
+  },
+  {
+   "path": "v3_new_world/modeling/intermediates/rf1/partition_20260924_v17d_lp",
+   "files": [
+    {
+     "path": "v3_new_world/modeling/intermediates/rf1/partition_20260924_v17d_lp/lp_elev_feathered.npy",
+     "sha256": "3d55d4631f68a0e23b978ec4d480bcf9932f5513f23bac02e96d30570070b9c3",
+     "bytes": 248119424
+    },
+    {
+     "path": "v3_new_world/modeling/intermediates/rf1/partition_20260924_v17d_lp/lp_lake_lobe_plate.png",
+     "sha256": "3ae115cbe48509bc250b997d823c596df7099f75c0bc08be6803e44f72a9a501",
+     "bytes": 1307153
+    },
+    {
+     "path": "v3_new_world/modeling/intermediates/rf1/partition_20260924_v17d_lp/lp_partition.json",
+     "sha256": "e7c413f2077a64ae67e95717e44acbe171bb4481e59b09983927afb761dadde0",
+     "bytes": 4688
+    },
+    {
+     "path": "v3_new_world/modeling/intermediates/rf1/partition_20260924_v17d_lp/lp_partition.npz",
+     "sha256": "6c1a2c01bce5cd41e06374ed5f52843feb4af416e8b450ce0fa4fa474ad10ab1",
+     "bytes": 1244723
+    },
+    {
+     "path": "v3_new_world/modeling/intermediates/rf1/partition_20260924_v17d_lp/report.json",
+     "sha256": "2673449a3066b18a57d2ba1966f2ea829b960c6751585bdb318f332fa959b938",
+     "bytes": 6657
+    }
+   ],
+   "via": "argv (directory)"
+  },
+  {
+   "path": "v3_new_world/modeling/intermediates/rf1/uplift_field_20261029_bed_completion_c35_lp",
+   "files": [
+    {
+     "path": "v3_new_world/modeling/intermediates/rf1/uplift_field_20261029_bed_completion_c35_lp/lp_uplift_field.npz",
+     "sha256": "0de6ac955544b6fc5702b98d54f0a47f23febbca79b91fac584a1a21c863016f",
+     "bytes": 715310660
+    },
+    {
+     "path": "v3_new_world/modeling/intermediates/rf1/uplift_field_20261029_bed_completion_c35_lp/lp_uplift_table.json",
+     "sha256": "f74dec1077618cd4048aa032b919235037b372c3c5428a7c26a86efc214d765b",
+     "bytes": 243318
+    }
+   ],
+   "via": "argv (directory)"
+  },
+  {
+   "path": "v3_new_world/modeling/intermediates/rf1/fjord_districts_20261002_v1/fjord_districts.npz",
+   "sha256": "8e5e2e3a5721a8027445e8001c1f74bd37f4af9b7bf14a46a55d5e0e7da91736",
+   "bytes": 599293,
+   "via": "argv"
+  },
+  {
+   "path": "v3_new_world/modeling/intermediates/rf1/l8_routing_20260924_v16_p2d_lp",
+   "files": [
+    {
+     "path": "v3_new_world/modeling/intermediates/rf1/l8_routing_20260924_v16_p2d_lp/lp_l8.npz",
+     "sha256": "6350492c902245bd2c2a49e3b1d1759dbbc209d6f1a7c082e1cd9fe2553e3db2",
+     "bytes": 771152085
+    },
+    {
+     "path": "v3_new_world/modeling/intermediates/rf1/l8_routing_20260924_v16_p2d_lp/lp_l8_report.json",
+     "sha256": "d2bd6178a6331cf5017afd75a7e7ca454a4996e74b56af4baa0a6c9f37d09ff2",
+     "bytes": 15674
+    },
+    {
+     "path": "v3_new_world/modeling/intermediates/rf1/l8_routing_20260924_v16_p2d_lp/lp_run.log",
+     "sha256": "53cfaac7bf97535e152968aff5475c92407049925702fdadebc052b9d1292ba9",
+     "bytes": 3974
+    }
+   ],
+   "via": "argv (directory)"
+  },
+  {
+   "path": "v3_new_world/modeling/intermediates/rf1/downstream_review_20261030_fit_floor_lp_r3/seam_grade_20261030_fit_floor_lp",
+   "files": [
+    {
+     "path": "v3_new_world/modeling/intermediates/rf1/downstream_review_20261030_fit_floor_lp_r3/seam_grade_20261030_fit_floor_lp/COMPLETE.json",
+     "sha256": "e8910705291ba0735ba969e9a9019df6cfc6928d88b99fbc1a95d56faef84361",
+     "bytes": 13483
+    },
+    {
+     "path": "v3_new_world/modeling/intermediates/rf1/downstream_review_20261030_fit_floor_lp_r3/seam_grade_20261030_fit_floor_lp/lp_lem.npy",
+     "sha256": "3eb654715eb3d118b7c10f8c6ec9cfdf31fcaba318cafa80b5f94adf2b09c11e",
+     "bytes": 248119424
+    },
+    {
+     "path": "v3_new_world/modeling/intermediates/rf1/downstream_review_20261030_fit_floor_lp_r3/seam_grade_20261030_fit_floor_lp/lp_lem_domain.npy",
+     "sha256": "f807e61de531c221ecf4f0043921e5ccda2cf5f986ea2f191b1d81f1de19e7b7",
+     "bytes": 62029952
+    },
+    {
+     "path": "v3_new_world/modeling/intermediates/rf1/downstream_review_20261030_fit_floor_lp_r3/seam_grade_20261030_fit_floor_lp/lp_lem_raw.npy",
+     "sha256": "446148792f45f3d45c09c7f2faadaa16cbdd9ef8d0268598e167b1fc8c4721e0",
+     "bytes": 248119424
+    },
+    {
+     "path": "v3_new_world/modeling/intermediates/rf1/downstream_review_20261030_fit_floor_lp_r3/seam_grade_20261030_fit_floor_lp/lp_lem_start.npy",
+     "sha256": "04f04b8aff4ca26ab97df1b62fb45d4606135acb0db346c7dfe2557b79165862",
+     "bytes": 248119424
+    },
+    {
+     "path": "v3_new_world/modeling/intermediates/rf1/downstream_review_20261030_fit_floor_lp_r3/seam_grade_20261030_fit_floor_lp/lp_plateau_width_cap.json",
+     "sha256": "834739545645a05ab04e574dbcdbe2a3482182bc517e2c80841a75f10c40e94b",
+     "bytes": 2369
+    },
+    {
+     "path": "v3_new_world/modeling/intermediates/rf1/downstream_review_20261030_fit_floor_lp_r3/seam_grade_20261030_fit_floor_lp/lp_seam_ceiling_lift.npz",
+     "sha256": "e66886e80c046e7cd42d07583c089a047d8961f375234d99a6c83e9cbcd924c4",
+     "bytes": 682209
+    },
+    {
+     "path": "v3_new_world/modeling/intermediates/rf1/downstream_review_20261030_fit_floor_lp_r3/seam_grade_20261030_fit_floor_lp/lp_seam_cells.npz",
+     "sha256": "c5c83d06ef96d1adc176b1fe915d678f6ef19a60fa68330f83362e67437307b4",
+     "bytes": 3718713
+    },
+    {
+     "path": "v3_new_world/modeling/intermediates/rf1/downstream_review_20261030_fit_floor_lp_r3/seam_grade_20261030_fit_floor_lp/lp_seam_grade_plate.png",
+     "sha256": "df180b71a90a9e3a63a4662f2cb30b59d4955722fef8b6ea229e58a78e19bf51",
+     "bytes": 1263029
+    },
+    {
+     "path": "v3_new_world/modeling/intermediates/rf1/downstream_review_20261030_fit_floor_lp_r3/seam_grade_20261030_fit_floor_lp/lp_seam_graded.npy",
+     "sha256": "3eb654715eb3d118b7c10f8c6ec9cfdf31fcaba318cafa80b5f94adf2b09c11e",
+     "bytes": 248119424
+    },
+    {
+     "path": "v3_new_world/modeling/intermediates/rf1/downstream_review_20261030_fit_floor_lp_r3/seam_grade_20261030_fit_floor_lp/pass_frame_v19.npz",
+     "sha256": "c0b58dc57394a7d0086389a8e759ec71c5f83f0518bf6a13cd270d5aae4d45bc",
+     "bytes": 123764
+    },
+    {
+     "path": "v3_new_world/modeling/intermediates/rf1/downstream_review_20261030_fit_floor_lp_r3/seam_grade_20261030_fit_floor_lp/pass_ramp_v24.npz",
+     "sha256": "017a72e260688f50283114f84e8b5da1f97a524f2c36731d9fb05dd2e91fce9e",
+     "bytes": 242081
+    },
+    {
+     "path": "v3_new_world/modeling/intermediates/rf1/downstream_review_20261030_fit_floor_lp_r3/seam_grade_20261030_fit_floor_lp/pass_routes_v19.json",
+     "sha256": "74e9246c2ba86088e849bde87c89ef2ba55092c06e74fb9da7a1ec0445789084",
+     "bytes": 8567
+    },
+    {
+     "path": "v3_new_world/modeling/intermediates/rf1/downstream_review_20261030_fit_floor_lp_r3/seam_grade_20261030_fit_floor_lp/READBACK.json",
+     "sha256": "51fe34ccbebf10f0ec02d515a9ecc3b1b576779e8ec44704af06639cec7f754f",
+     "bytes": 13041
+    },
+    {
+     "path": "v3_new_world/modeling/intermediates/rf1/downstream_review_20261030_fit_floor_lp_r3/seam_grade_20261030_fit_floor_lp/report.json",
+     "sha256": "61424f35e619b3bb4b4bbe2781aa1be11969d6304a6e35fc21644df62d2cce3a",
+     "bytes": 1400643
+    },
+    {
+     "path": "v3_new_world/modeling/intermediates/rf1/downstream_review_20261030_fit_floor_lp_r3/seam_grade_20261030_fit_floor_lp/seam_grade_report.json",
+     "sha256": "12bece192ae003487470cb2c3e3be5b730a9709235333a78b9b53112dcff4877",
+     "bytes": 736686
+    }
+   ],
+   "via": "argv (directory)"
+  }
+ ],
+ "parameters": {
+  "slug": "lp",
+  "heights": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\downstream_review_20261030_fit_floor_lp_r3\\heights_v17_20261030_native_continuation_lp/lp_elev_v17.npy",
+  "partition": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\partition_20260924_v17d_lp",
+  "field": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\uplift_field_20261029_bed_completion_c35_lp",
+  "mf-thresh": "0.35",
+  "fjord-mask": "../intermediates/rf1/fjord_districts_20261002_v1/fjord_districts.npz",
+  "riftlands-l8": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\l8_routing_20260924_v16_p2d_lp",
+  "floor-soft-band": "0.03",
+  "vfloor-pct": "5",
+  "lake-r12-all": true,
+  "lake-r12-delta": true,
+  "lake-r12-orig": true,
+  "floor-crest-cap": "0.70",
+  "stable-seed": true,
+  "outlet-to-sea": true,
+  "outlet-side-deg": "25",
+  "outlet-fill-spill": true,
+  "outlet-slope-limit": "30",
+  "outlet-path-smooth": "8",
+  "interior-hill-texture": "100",
+  "lift-remap": true,
+  "pass-open-grade": "0.05",
+  "pass-flank-min": "0.4",
+  "outlet-sanctioned-mtn": true,
+  "outlet-mode": "valley",
+  "outlet-max-notch-m": "1000",
+  "outlet-pace-m-per-km": "4",
+  "outlet-fill-basin-mask": true,
+  "fill-texture": "100",
+  "native-source": true,
+  "lem": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\downstream_review_20261030_fit_floor_lp_r3\\seam_grade_20261030_fit_floor_lp",
+  "interior-floor": true,
+  "pass-plains": true,
+  "out": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\v3_new_world\\modeling\\intermediates\\rf1\\swap_null_interiors_v14_20261108_lp",
+  "preserve-carved-domain": true
+ },
+ "environment": {
+  "python": "3.13.9",
+  "executable": "C:\\Users\\Zakalwe\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "machine": "AMD64",
+  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "PYTHONHASHSEED": null,
+  "thread_env": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1",
+   "NUMBA_NUM_THREADS": "1"
+  },
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "numba": "0.67.0",
+  "PIL": "12.3.0",
+  "matplotlib": "3.11.2"
+ },
+ "producer_report": {
+  "interiors_report.json": {
+   "params": {
+    "mf_thresh": 0.35,
+    "mf_radius_km": 30.0,
+    "floor_lo": 1250.0,
+    "floor_hi": 3000.0,
+    "ridge_lo": 3000.0,
+    "ridge_hi": 4500.0,
+    "ridge_pct": 90.0,
+    "ridge_dilate_km": 40.0,
+    "blend_km": 20.0,
+    "basin_min_km2": 1000.0,
+    "outlet_w_km": 4.0,
+    "keep_endorheic": 1,
+    "lake_r12_drop": 35.0,
+    "outlet_mode": "valley",
+    "outlet_max_notch_m": 1000.0,
+    "pass_flank_min": 0.4,
+    "outlet_fill_basin_mask": true,
+    "fill_texture": 100.0
+   },
+   "interior_hill_texture": {
+    "seed": 934796325
+   }
+  }
+ },
+ "seeds": {
+  "interior_hill_texture.seed": 934796325
+ },
+ "outputs": [
+  {
+   "path": "v3_new_world/modeling/intermediates/rf1/swap_null_interiors_v14_20261108_lp/interiors_report.json",
+   "sha256": "23196df67c7b3e0bdf9a34602a4a45cb23154f9cbac6f4238ffe952e12dfc4cd",
+   "bytes": 17002
+  },
+  {
+   "path": "v3_new_world/modeling/intermediates/rf1/swap_null_interiors_v14_20261108_lp/lp_elev_interiors.npy",
+   "sha256": "35a0c05226242dd250e7d77ec3bd2c74378c9a3cbc5c4cf82f318d208601401d",
+   "bytes": 248119424
+  },
+  {
+   "path": "v3_new_world/modeling/intermediates/rf1/swap_null_interiors_v14_20261108_lp/lp_interiors_aux.npz",
+   "sha256": "3faac83b67dda0c0c372f96d2ec7de381d5e165277073dc2341e5a579c1eea66",
+   "bytes": 916650
+  }
+ ]
+}
