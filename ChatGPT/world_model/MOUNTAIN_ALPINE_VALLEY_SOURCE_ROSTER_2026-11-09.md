@@ -40,6 +40,8 @@ Per-composition-unit sizing (9 Nov ruling). Valleys are long and narrow; each fo
 
 ## Explicit gaps
 
+Update, 9 November: under the author's confidence-weighted DSM ruling, gap-fill candidates and fallbacks for this category are proposed in `DSM_GAP_FILL_SUPPLEMENT_2026-11-09.md` (awaiting approval); the gaps below stand until it is approved.
+
 - **South America, Asia, Africa:** no open bare-earth lineage for alpine valleys (Andean and Himalayan valleys belong to those families' banks).
 - **Japan:** Kurobe and Azusa valleys are forested; GSI mountain products are not bare earth, so no Japanese member is proposed.
 - High-risk members: matukituki, bow_valley. If both fail the bank keeps 7 areas (the floor) across Europe and North America only; the four-region floor (counting Alps, Pyrenees-Scandinavia, the North American Rockies and Alaska as orogenic regions) is then met but Oceania is lost.

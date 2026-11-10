@@ -42,6 +42,8 @@ Per-composition-unit sizing (9 Nov ruling). Ten areas at +-20 km give about 16,0
 
 ## Explicit gaps
 
+Update, 9 November: under the author's confidence-weighted DSM ruling, gap-fill candidates and fallbacks for this category are proposed in `DSM_GAP_FILL_SUPPLEMENT_2026-11-09.md` (awaiting approval); the gaps below stand until it is approved.
+
 - **South America:** Patagonian steppe and Argentine high plains: no open bare-earth lineage (national MDE-Ar is not lidar DTM).
 - **Asia and the Middle East:** Anatolian plateau, Iranian plateau, Mongolian steppe: no open fine DTM. Under the 9 Nov ruling, sparse steppe is not "unvegetated rock and ice", so DSMs stay excluded.
 - **Africa:** Highveld, Karoo and the Atlas high plateaus: no open fine DTM (NGI standards route only).

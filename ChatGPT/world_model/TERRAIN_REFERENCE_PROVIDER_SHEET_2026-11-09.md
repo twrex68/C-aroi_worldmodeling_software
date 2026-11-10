@@ -37,8 +37,8 @@ Status words: **proven** = reached and delivered in a project run; **reachable**
 | LMI | Landmaelingar Islands IslandsDEM | ArcticDEM-derived stereo DSM, edited | 2 m | ISN2016 / national heights (to confirm) | open (to confirm) | DSM: admitted only under the 9 Nov above-treeline ruling (Iceland is largely treeless). |
 | ARCTICDEM | Polar Geospatial Center ArcticDEM mosaic | stereo DSM | 2 m | polar stereographic / WGS84 ellipsoidal heights (geoid conversion required) | PGC terms, attribution | DSM: admitted only over unvegetated rock and ice under the 9 Nov ruling; per-example vegetation mask and void/blunder audit. |
 | HMA8 | NASA NSIDC HMA_DEM8m_MOS v1 | stereo DSM mosaics of glacier and snow areas | 8 m | WGS84 | openly shared, Earthdata Login | web-checked; Himalayan family; 8 m is finer than the 25 m retained target but must pass effective-support checks. |
-| DEMNAS | Indonesia BIG DEMNAS national DEM | fused surface model (IfSAR, TerraSAR-X, ALOS PALSAR, mass points) | about 8 m (0.27 arc-second) | WGS84 / EGM2008 | Indonesian government terms (to confirm); registration download | unverified; admitted ONLY for tropical huge and large islands under the 9 Nov "tropical dsm plus analogue build" ruling, with canopy correction and DSM labels. |
-| TANDEMX | DLR TanDEM-X DEM 12 m | X-band InSAR surface model | 12 m | WGS84 / ellipsoidal | science licence by DLR proposal | high: proposal approval required; same tropical-only admission. |
+| DEMNAS | Indonesia BIG DEMNAS national DEM | fused surface model (IfSAR, TerraSAR-X, ALOS PALSAR, mass points) | about 8 m (0.27 arc-second) | WGS84 / EGM2008 | Indonesian government terms (to confirm); registration download | unverified; admitted with per-cell confidence tiers under the 9 Nov confidence-weighted DSM ruling (first used for the tropical huge and large islands), canopy-corrected and DSM-labelled. |
+| TANDEMX | DLR TanDEM-X DEM 12 m | X-band InSAR surface model | 12 m | WGS84 / ellipsoidal | science licence by DLR proposal | high: proposal approval required; the main gap-fill route under the 9 Nov confidence-weighted DSM ruling (global coverage). |
 | GLO30 | Copernicus DEM GLO-30 | surface model | about 30 m | WGS84 / EGM2008 | Copernicus licence | discovery context (31 Oct) and coarse island-organization records only (huge-T, large-T); never fine texture. |
 | HYOGO | Hyogo prefecture open lidar (full-prefecture point cloud, DEM, DSM) | bare-earth lidar DTM | 0.5 m / 1 m | JGD2011 / T.P. | CC BY (web-checked for the 1 m DEM; confirm for 0.5 m) | web-checked; geospatial.jp CKAN dataset 2010-2018-hyogo-geo-dem. Japan must-include route (Honshu, Awaji). |
 | SHIZUOKA | VIRTUAL SHIZUOKA airborne lidar point cloud (Shizuoka prefecture) | classified point cloud; DTM gridded from ground class | 16+ pts/m2 | JGD2011 / T.P. | CC BY 4.0 | web-checked; full prefecture by fiscal 2023, AWS open-data mirror. Japan must-include route (Izu peninsula). |
@@ -51,6 +51,17 @@ Status words: **proven** = reached and delivered in a project run; **reachable**
 | MASE | Italy national geoportal lidar (environment ministry) | lidar DTM | 1-2 m | to confirm | download restricted, WMS view | high risk; propose only as a reserve. |
 | BBDGM | Brandenburg LGB DGM1 | bare-earth lidar DTM | 1 m | ETRS89 UTM33 / DHHN2016 | dl-de licence (to confirm) | reserve only (A2). |
 | IEGSI | Geological Survey Ireland / national open lidar | lidar DTM, coastal and partial | to confirm | ITM / Malin Head | to confirm | high risk; provider identity to confirm. |
+
+## Confidence inputs for DSM-route examples (9 Nov confidence-weighted ruling)
+
+| Code | Product | Use | Licence |
+|---|---|---|---|
+| WORLDCOVER | ESA WorldCover 10 m land cover | vegetation tier per cell | CC BY 4.0 |
+| ETHCH | ETH Global Canopy Height 10 m (Lang et al. 2023) | canopy-height bias correction and its uncertainty | CC BY 4.0 |
+| METACH | Meta/WRI global canopy height 1 m | finer canopy correction where it covers | CC BY 4.0 |
+| GEDI | NASA GEDI L2A footprints | independent ground and canopy checks | open |
+
+Scheme: `TOPOGRAPHIC_CONFIDENCE_WEIGHTING_2026-11-09.md`.
 
 ## Scientific imagery (every example)
 

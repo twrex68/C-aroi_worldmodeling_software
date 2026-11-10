@@ -72,7 +72,8 @@ A strict size x latitude x formation matrix has 72 cells; most cannot reach 7 qu
 | Bank structure | **Size x latitude** (recommended option): 12 banks, formation per example, formation sub-banks wherever 7+ qualified examples exist. |
 | Tropical huge and large, Madagascar included | Verbatim: **"tropical dsm plus analogue build to provide largest cross set of data for generation"**. Both routes: fine tropical surface models (Indonesia DEMNAS about 8 m; DLR TanDEM-X 12 m by science proposal), canopy-corrected and DSM-labelled, PLUS analogue inputs from the qualified temperate, polar and tropical medium/small banks. This extends the 9 Nov rock-and-ice DSM exception to tropical huge and large islands only. GLO-30 is used for coarse island-organization records only, flagged. |
 | Islets | **Fold into small** (recommended option). |
-| Low Arctic tundra under the DSM ruling | **Yes, tundra counts** as unvegetated (recommended option); shrub tundra and forest stay excluded by mask. |
+| Low Arctic tundra under the DSM ruling | **Yes, tundra counts** as unvegetated (recommended option). |
+| Vegetated DSMs generally (later the same day) | Verbatim: "for target terrain that is desirable due to geographic variation, accept fine grain satellite/photogrammetric that has vegetative cover, but mark the exact topographic confidence by the amount (so tundra gives close to bare rock, jungle has a higher variance), it is still useful data to use and include as long as its confidence is marked appropriately and thus its influence weighted against better sources." Superseding the mask-out of shrub and forest: vegetated cells are kept with confidence tiers (`TOPOGRAPHIC_CONFIDENCE_WEIGHTING_2026-11-09.md`); island additions are in `DSM_GAP_FILL_SUPPLEMENT_2026-11-09.md`. |
 
 ## 8. Rosters
 

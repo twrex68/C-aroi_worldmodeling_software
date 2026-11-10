@@ -19,6 +19,8 @@ Root files (AGENTS.md, the decision queue, the manifest) are integrator-only. Th
 
 **1c. Island instructions and answers (later the same session):** verbatim, "Ensure there is an island class roster of terrain for huge, large, medium and small islands, divided based on latitude and formation type, again with 7-15 examples in each" and "vancouver island, england, scotland, new zealand, hawaii, madagascar, iceland, and greenland are must includes in the list". Answers: banks per size x latitude band with formation per example (sub-banks where 7+ exist); tropical huge and large islands fed by "tropical dsm plus analogue build to provide largest cross set of data for generation" (verbatim); islets fold into the small class; low Arctic tundra counts as unvegetated under the DSM ruling. Then, verbatim: "include japanese islands in must include." Detail: `ISLAND_TERRAIN_CLASS_FRAMEWORK_2026-11-09.md`.
 
+**1d. Confidence-weighted DSM ruling (later the same session), verbatim:** "for target terrain that is desirable due to geographic variation, accept fine grain satellite/photogrammetric that has vegetative cover, but mark the exact topographic confidence by the amount (so tundra gives close to bare rock, jungle has a higher variance), it is still useful data to use and include as long as its confidence is marked appropriately and thus its influence weighted against better sources." Effect: generalizes the rock-and-ice and tropical-island DSM rulings; fine (25 m or finer) satellite or photogrammetric surface models with vegetation are admissible where they add geographic variation, with per-cell confidence tiers by vegetation amount and inverse-variance weighting against better sources. Scheme: `TOPOGRAPHIC_CONFIDENCE_WEIGHTING_2026-11-09.md` (proposed implementation); gap-fill candidates: `DSM_GAP_FILL_SUPPLEMENT_2026-11-09.md` (awaiting approval).
+
 Why the sizing question arose: the largest LP instances are far larger than any 7-15 bank (D09 LP-E023 9,027,743 km2, D15 LP-E041 2,843,247 km2, D01 LP-E002 2,726,693 km2, measured from `districts_20260920_v9/lp_districts.json`), while a 15-area bank at 40 x 40 km holds about 24,000 km2. The brief's section 4.3 wording ("exceed the largest single district instance") is read through this ruling as "the largest single composition unit".
 
 ## 2. Status of every type's split
@@ -88,6 +90,7 @@ Approval state: the ten plains, fjord and alpine rosters were **APPROVED by the 
 | Islands large (T / M / P) | `ISLANDS_LARGE_SOURCE_ROSTER_2026-11-09.md` | 10 DSM + analogue set / 13 / 10 |
 | Islands medium (T / M / P) | `ISLANDS_MEDIUM_SOURCE_ROSTER_2026-11-09.md` | 8 / 10 / 8 |
 | Islands small incl. islets (T / M / P) | `ISLANDS_SMALL_SOURCE_ROSTER_2026-11-09.md` | 11 / 15 / 11 |
+| DSM gap-fill supplement (all of the above) | `DSM_GAP_FILL_SUPPLEMENT_2026-11-09.md` | 18 additions, awaiting approval |
 
 Shared provider facts: `TERRAIN_REFERENCE_PROVIDER_SHEET_2026-11-09.md`. The alpine rosters depend on the alpine row of the pairing table; if the author re-pairs, they are re-cut, not discarded.
 

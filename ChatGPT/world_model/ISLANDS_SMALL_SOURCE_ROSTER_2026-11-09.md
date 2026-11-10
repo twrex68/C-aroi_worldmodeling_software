@@ -73,6 +73,8 @@ Spread: 11 islands in six regions (Scotland, the Norwegian coast, the North Atla
 
 ## Explicit gaps (all small banks)
 
+Update, 9 November: under the author's confidence-weighted DSM ruling, gap-fill candidates and fallbacks for this category are proposed in `DSM_GAP_FILL_SUPPLEMENT_2026-11-09.md` (awaiting approval); the gaps below stand until it is approved.
+
 - Tropical atolls and reef islands (Pacific and Indian Ocean): no open fine DTM known beyond a few US territories; atolls are near-flat and need survey-grade data.
 - Madeira and the Azores (Portugal): open fine lidar not confirmed.
 - Faroe Islands: provider not identified (register candidate).

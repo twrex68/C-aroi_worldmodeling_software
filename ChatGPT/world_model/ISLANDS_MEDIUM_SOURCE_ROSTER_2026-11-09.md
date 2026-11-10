@@ -57,6 +57,8 @@ Spread: 8 islands in six regions (Alaska, the British Isles, the Baltic, Greenla
 
 ## Explicit gaps (all medium banks)
 
+Update, 9 November: under the author's confidence-weighted DSM ruling, gap-fill candidates and fallbacks for this category are proposed in `DSM_GAP_FILL_SUPPLEMENT_2026-11-09.md` (awaiting approval); the gaps below stand until it is approved.
+
 - Tropical medium islands of Melanesia, the Philippines, Indonesia and the Caribbean beyond Puerto Rico (Jamaica, Trinidad, Viti Levu, Espiritu Santo, Bali): no open fine bare-earth source.
 - Atolls and large carbonate platforms (Andros, Bahamas): no open fine DTM known; the CARB formation is thin in the tropical bank.
 - Temperate gaps: Crete, Cyprus, Sicily-scale Mediterranean islands below 20,000 km2 without open lidar; Chiloe.

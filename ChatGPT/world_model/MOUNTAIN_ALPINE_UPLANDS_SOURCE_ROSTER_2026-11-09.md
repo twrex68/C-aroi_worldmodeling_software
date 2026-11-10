@@ -38,6 +38,8 @@ Per-composition-unit sizing (9 Nov ruling). Eight areas at +-20 km (1,600 km2) g
 
 ## Explicit gaps
 
+Update, 9 November: under the author's confidence-weighted DSM ruling, gap-fill candidates and fallbacks for this category are proposed in `DSM_GAP_FILL_SUPPLEMENT_2026-11-09.md` (awaiting approval); the gaps below stand until it is approved.
+
 - **Asia:** Japanese alpine foothills are forested and GSI mountain products are not bare earth: no member. Himalayan foothills belong to the Himalayan family.
 - **South America and Africa:** no open bare-earth lineage.
 

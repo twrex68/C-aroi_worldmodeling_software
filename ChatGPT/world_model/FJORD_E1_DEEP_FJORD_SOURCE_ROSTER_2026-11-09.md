@@ -48,6 +48,8 @@ Reserve: 12, tysfjord, Tysfjord granite fjord, Nordland, 68.10 N 16.25 E, KARTV 
 
 ## Explicit gaps
 
+Update, 9 November: under the author's confidence-weighted DSM ruling, gap-fill candidates and fallbacks for this category are proposed in `DSM_GAP_FILL_SUPPLEMENT_2026-11-09.md` (awaiting approval); the gaps below stand until it is approved.
+
 - **Chile and Patagonia:** Chilean fjords have no open bare-earth lidar; their temperate rainforest also excludes DSM use under the 9 Nov ruling (rock and ice only). Gap.
 - **Antarctic Peninsula:** REMA 2 m DSM over rock and ice would be admissible under the ruling, but Antarctic fjord coasts are almost wholly ice-covered; deferred, recorded here.
 - **Kamchatka and the Russian Pacific:** ArcticDEM covers parts north of about 60 N; not yet proposed.

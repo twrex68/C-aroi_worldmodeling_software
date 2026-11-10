@@ -44,6 +44,8 @@ Reserve: 11, tondermarsk, Tonder marsh, Denmark, 54.95 N 8.80 E, Danish Agency f
 
 ## Explicit gaps
 
+Update, 9 November: under the author's confidence-weighted DSM ruling, gap-fill candidates and fallbacks for this category are proposed in `DSM_GAP_FILL_SUPPLEMENT_2026-11-09.md` (awaiting approval); the gaps below stand until it is approved.
+
 - **Africa:** Niger delta margins, Mozambique coastal plain: no open fine DTM.
 - **South and Southeast Asia:** Bengal and Mekong coastal plains: no open fine DTM (and largely delta, type G).
 - **South America beyond Uruguay:** Brazilian and Argentine coastal plains: no open bare-earth lineage known.
