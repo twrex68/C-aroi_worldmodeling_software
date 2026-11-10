@@ -1,0 +1,22 @@
+{
+  "roster_approval": {
+    "author_reply_verbatim": "approved",
+    "date": "2026-11-09",
+    "recorded_utc": "2026-11-10T03:02:22.552044+00:00",
+    "roster": "ChatGPT/world_model/LP_E024_GLOBAL_SOURCE_ROSTER_2026-11-09.md",
+    "roster_sha256": "4278796b73326edd23bdae6aa12307602d0669fb5e5f720514c5f01698045d12",
+    "scope": "Releases discovery and acquisition for the 13-area LP-E024 category bank (trio widened to +-25 km; anchors expansion attempts; seven global candidates) under the standing resource envelope. Per-source qualification, exclusion-cut masks and the confirm-plate round still precede any composition; failures retained; candidates replaceable keeping at least 7 areas."
+  },
+  "adjacency_law": {
+    "author_instruction_verbatim": "when building modules it should be noted what kind of other terrains these districts naturally border, that way when net new terrain is being generated the generation will call modules from terrain classes and districts that naturally occur. the overall software should accept as a parameter how much, if any, deviation from natural terrain relations should occur. EG you should be able to dictate that 10% of the time it is acceptable to border terrain classes and districts that dont have an earth corollary.",
+    "date": "2026-11-09",
+    "recorded_at": "AGENTS.md head entry",
+    "implementation_requirements": [
+      "Each district-category module records its natural-border set: the terrain classes and district categories its Earth example areas adjoin, captured during per-example qualification from the wider acquired context and imagery.",
+      "Net-new terrain generation selects neighboring modules from the natural-border sets of the modules already placed.",
+      "The generation configuration carries an explicit natural-adjacency deviation fraction (default 0.0; e.g. 0.10 permits one border in ten without an Earth corollary), a typed world/profile parameter, never a hardcoded constant.",
+      "Authored geography remains fixed and overrides adjacency selection; the law governs net-new generated fill.",
+      "The LP-E024 qualification round starts capturing border context now so the first module carries its natural-border set from the outset."
+    ]
+  }
+}
