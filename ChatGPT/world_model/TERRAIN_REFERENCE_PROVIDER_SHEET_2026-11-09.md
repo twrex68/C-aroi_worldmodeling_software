@@ -38,7 +38,12 @@ Status words: **proven** = reached and delivered in a project run; **reachable**
 | ARCTICDEM | Polar Geospatial Center ArcticDEM mosaic | stereo DSM | 2 m | polar stereographic / WGS84 ellipsoidal heights (geoid conversion required) | PGC terms, attribution | DSM: admitted only over unvegetated rock and ice under the 9 Nov ruling; per-example vegetation mask and void/blunder audit. |
 | HMA8 | NASA NSIDC HMA_DEM8m_MOS v1 | stereo DSM mosaics of glacier and snow areas | 8 m | WGS84 | openly shared, Earthdata Login | web-checked; Himalayan family; 8 m is finer than the 25 m retained target but must pass effective-support checks. |
 | DEMNAS | Indonesia BIG DEMNAS national DEM | fused surface model (IfSAR, TerraSAR-X, ALOS PALSAR, mass points) | about 8 m (0.27 arc-second) | WGS84 / EGM2008 | Indonesian government terms (to confirm); registration download | unverified; admitted with per-cell confidence tiers under the 9 Nov confidence-weighted DSM ruling (first used for the tropical huge and large islands), canopy-corrected and DSM-labelled. |
-| TANDEMX | DLR TanDEM-X DEM 12 m | X-band InSAR surface model | 12 m | WGS84 / ellipsoidal | science licence by DLR proposal | high: proposal approval required; the main gap-fill route under the 9 Nov confidence-weighted DSM ruling (global coverage). |
+| TANDEMX | DLR TanDEM-X DEM 12 m | X-band InSAR surface model | 12 m | WGS84 / ellipsoidal | science licence by DLR proposal | **WITHDRAWN 9 Nov** (author: DLR approves only two 250,000 km2 collections; a personal project is unlikely to qualify). Replaced per `TANDEMX_REPLACEMENT_SOURCING_2026-11-09.md`. |
+| EARTHDEM | Polar Geospatial Center EarthDEM, public subset | stereo DSM strips | 2 m | WGS84 / ellipsoidal | CC BY 4.0 (public strips on the AWS open-data registry); the full set is US-government-funded users only | web-checked; 60 N to 60 S excluding Alaska, Greenland, Kamchatka; only part is public, so coverage is checked per footprint. The main gap-fill route. |
+| HAITIDTM | Haiti national lidar DTM (World Bank 2014-2016), via OpenTopography | bare-earth lidar DTM | 1.5 m | to confirm | open (to confirm; source HaitiData.org) | web-checked; about 29,239 km2, essentially all of Haiti. |
+| LIPAD | Philippines DREAM / Phil-LiDAR LiPAD portal | lidar DTM and DSM | 1 m | to confirm | request-based licence (credit required) | web-checked; river basins across the Philippines; personal access to confirm. |
+| SPOT5HRS | SPOT-5 HRS stereo via CNES SPOT World Heritage, DSM built by the project | stereo DSM | about 10-20 m | WGS84 | free non-commercial; derived DEMs must contain no imagery | raw stereo availability not confirmed; needs a stereo-pipeline install (author approval required). |
+| FABDEM | FABDEM (forest- and building-removed Copernicus GLO-30) | approximate bare-earth correction of a 30 m DSM | about 30 m | WGS84 / EGM2008 | CC BY-NC-SA 4.0 | organization records only unless the author rules otherwise; not fine grain. |
 | GLO30 | Copernicus DEM GLO-30 | surface model | about 30 m | WGS84 / EGM2008 | Copernicus licence | discovery context (31 Oct) and coarse island-organization records only (huge-T, large-T); never fine texture. |
 | HYOGO | Hyogo prefecture open lidar (full-prefecture point cloud, DEM, DSM) | bare-earth lidar DTM | 0.5 m / 1 m | JGD2011 / T.P. | CC BY (web-checked for the 1 m DEM; confirm for 0.5 m) | web-checked; geospatial.jp CKAN dataset 2010-2018-hyogo-geo-dem. Japan must-include route (Honshu, Awaji). |
 | SHIZUOKA | VIRTUAL SHIZUOKA airborne lidar point cloud (Shizuoka prefecture) | classified point cloud; DTM gridded from ground class | 16+ pts/m2 | JGD2011 / T.P. | CC BY 4.0 | web-checked; full prefecture by fiscal 2023, AWS open-data mirror. Japan must-include route (Izu peninsula). |
@@ -50,7 +55,7 @@ Status words: **proven** = reached and delivered in a project run; **reachable**
 | SAGIS | Land Salzburg DGM | bare-earth lidar DTM | 1 m (to confirm) | to confirm | open status to confirm | unverified; high risk. |
 | MASE | Italy national geoportal lidar (environment ministry) | lidar DTM | 1-2 m | to confirm | download restricted, WMS view | high risk; propose only as a reserve. |
 | BBDGM | Brandenburg LGB DGM1 | bare-earth lidar DTM | 1 m | ETRS89 UTM33 / DHHN2016 | dl-de licence (to confirm) | reserve only (A2). |
-| IEGSI | Geological Survey Ireland / national open lidar | lidar DTM, coastal and partial | to confirm | ITM / Malin Head | to confirm | high risk; provider identity to confirm. |
+| IEOPEN | Geological Survey Ireland, Open Topographic Lidar Data (data.gov.ie) | lidar DTM | about 1-2 m (to confirm) | ITM / Malin Head | open (to confirm) | web-checked provider; coverage partial. |
 
 ## Confidence inputs for DSM-route examples (9 Nov confidence-weighted ruling)
 
@@ -78,6 +83,7 @@ Sentinel-2 L2A (10 m, Copernicus open licence) as primary and Landsat Collection
 - Tirol DGM: https://tirol.gv.at/sicherheit/geoinformation/geodaten-tiris/laserscandaten
 - LidarBC: https://www2.gov.bc.ca/gov/content/data/geographic-data-services/topographic-data/lidarbc
 - Alaska IfSAR: https://catalog.data.gov/dataset/5-meter-alaska-digital-elevation-models-dems-usgs-national-map-3dep-downloadable-data-coll ; https://www.nauticalcharts.noaa.gov/hsrp/meetings/juneau-2018/amec-materials/usgs-ifsar-interferometric-synthetic-aperture-radar.docx
+- TanDEM-X replacements (EarthDEM, Haiti, LiPAD, Ireland, SPOT World Heritage): see `TANDEMX_REPLACEMENT_SOURCING_2026-11-09.md`, section 6.
 - GSI 5 m product codes: https://www.gsi.go.jp/common/000254433.pdf
 - Hyogo open lidar: https://zenn.dev/boiledorange73/articles/0028-qgis-hyogo1mdem ; https://www.geospatial.jp/ckan/dataset/2010-2018-hyogo-geo-dem
 - VIRTUAL SHIZUOKA: https://registry.opendata.aws/virtual_shizuoka/ ; https://www.pref.shizuoka.jp/machizukuri/1049255/1052183.html

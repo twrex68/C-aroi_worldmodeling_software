@@ -28,7 +28,7 @@ Each DSM-route example carries, on the same grid as its elevations: a land-cover
 | T6 | closed tropical forest (jungle) | 25-50 m | subtract canopy height estimate | about 8-15 m residual |
 | X | urban, built-up, water | n/a | masked (human works rule; water masks) | excluded |
 
-sigma_total for a cell = sqrt(sigma_product^2 + sigma_cover^2 + sigma_correction^2). Product sigmas are taken from each product's own validation (for example TanDEM-X about 2-4 m relative on moderate slopes, ArcticDEM about 1-2 m relative, IfSAR about 3 m at 90 percent on gentle slopes) and stored per example, never assumed silently.
+sigma_total for a cell = sqrt(sigma_product^2 + sigma_cover^2 + sigma_correction^2). Product sigmas are taken from each product's own validation (for example EarthDEM and ArcticDEM strips about 1-2 m relative after co-registration, SPOT-5 HRS about 10 m at 90 percent, IfSAR about 3 m at 90 percent on gentle slopes) and stored per example, never assumed silently.
 
 Per-example summary marks (for rosters and plates): the area share of each tier, the area-weighted mean sigma_total, and a one-letter grade (A: at least 80 percent T0-T2; B: at least 60 percent T0-T3; C: otherwise, with T5-T6 share stated).
 
@@ -45,7 +45,8 @@ Proposed cover and height inputs (register delta): ESA WorldCover 10 m (land-cov
 
 | Route | Support | Coverage | Access | Notes |
 |---|---|---|---|---|
-| TANDEMX (DLR TanDEM-X DEM 12 m) | 12 m | global land | science licence by DLR proposal | the single route that fills most continental gaps (South America, Africa, Asia, Patagonia, Chile); one proposal unlocks most supplement candidates, so it is a single point of failure |
+| EARTHDEM (public subset) | 2 m strips | patchy public coverage 60 N to 60 S | CC BY 4.0 | the main gap-fill route since TanDEM-X was withdrawn on 9 November (`TANDEMX_REPLACEMENT_SOURCING_2026-11-09.md`); coverage checked per footprint |
+| SPOT5HRS (self-built, if approved) | about 10-20 m | near-global archive | free non-commercial | needs a stereo-pipeline install; raw stereo availability to confirm |
 | ARCTICDEM / REMA | 2 m | Arctic / Antarctic | open, attribution | T1-T3 mostly |
 | HMA8 (NASA High Mountain Asia) | 8 m | High Mountain Asia glacier and snow zones | open, Earthdata Login | T1-T2 |
 | DEMNAS (Indonesia) | about 8 m | Indonesia | registration | T3-T6 |

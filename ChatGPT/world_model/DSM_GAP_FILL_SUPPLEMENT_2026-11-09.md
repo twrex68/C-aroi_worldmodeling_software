@@ -2,7 +2,7 @@
 
 **Status: APPROVED by the author on 9 November 2026** ("Approve both": the island rosters and the DSM gap-fill supplement). This releases discovery and acquisition attempts under the standing envelope; it is not qualification or terrain acceptance, and every per-source gate still runs before an area joins the qualified bank. Each addition now belongs to its category bank as a DSM-route member. The weighting formula in `TOPOGRAPHIC_CONFIDENCE_WEIGHTING_2026-11-09.md` remains a proposed implementation for the author's check before any pooled statistic is computed. These are additions made possible by the author's 9 November confidence-weighted DSM ruling (`TOPOGRAPHIC_CONFIDENCE_WEIGHTING_2026-11-09.md`): vegetated fine satellite or photogrammetric surface models accepted for geographic variation, with confidence marked by vegetation amount and influence weighted against better sources. They fill the continental gaps each roster recorded. The approved plains, fjord and alpine rosters are unchanged; on approval, each addition joins its category bank as a DSM-route member with its tier marks. Every bank stays within 7-15.
 
-Expected tiers (T1 bare to T6 jungle) and grades (A/B/C) are proposal-time estimates from known land cover; the discovery round measures them per cell. Unless stated, the source is TANDEMX (DLR TanDEM-X 12 m, WGS84 ellipsoidal heights, science licence by proposal). Nearly every addition depends on that one proposal; this is flagged as the supplement's main risk.
+Expected tiers (T1 bare to T6 jungle) and grades (A/B/C) are proposal-time estimates from known land cover; the discovery round measures them per cell. TanDEM-X was withdrawn on 9 November (the author: DLR approves only two 250,000 km2 collections and a personal project is unlikely to qualify). Unless stated, each addition now follows the source search order in `TANDEMX_REPLACEMENT_SOURCING_2026-11-09.md`: an open local DTM where one exists, then EarthDEM public 2 m strips, then regional stereo products, then a self-built SPOT-5 stereo DSM if the author approves the install, else a FABDEM organization record. Public-strip coverage per footprint is now the supplement's main risk.
 
 ## Plains
 
@@ -31,7 +31,7 @@ Resulting counts: A2 12, A3 14, A4 12, A5 10. Regions gained: Africa in A2, A3 a
 | E2 low fjard | chonos_archipelago | Chonos archipelago (S. America, Chile) | 45.30 S 74.00 W | 20 km | T4-T5 forest and bog / C | first Southern Hemisphere skerry archipelago | E1 channels; F1; SEA |
 | E3 backland | lago_buenos_aires_meseta | Meseta del Lago Buenos Aires (S. America, Argentina) | 46.80 S 71.20 W | 25 km | T1-T2 basalt and steppe / A | Southern Hemisphere glaciated plateau above a glacial trough lake | E1-like troughs; H glacial lake; A3 steppe |
 
-Resulting counts: E1 13, E2 11, E3 11. The Southern Hemisphere gap recorded in all three fjord rosters is closed (subject to TanDEM-X access).
+Resulting counts: E1 13, E2 11, E3 11. The Southern Hemisphere gap recorded in all three fjord rosters is closed (subject to EarthDEM public-strip coverage).
 
 ## Alpine
 
@@ -58,14 +58,14 @@ Status changes for island members already listed: every Japanese GSI-route membe
 
 ## Fallbacks for high-risk approved members
 
-If an approved lidar member fails discovery, a TanDEM-X (or GSI photogrammetric) window on the same footprint may replace it as a marked DSM member rather than dropping it: fiordland_dusky (T5), knight_inlet (T1/T5), wapta_rockies (T1-T4), arthurs_pass (T1-T5), matukituki (T2-T4), bow_valley (T3-T5), vancouver_strathcona (T4-T5). Using a fallback needs no new footprint approval, only a record in the qualification note.
+If an approved lidar member fails discovery, an EarthDEM public-strip (or GSI photogrammetric) window on the same footprint may replace it as a marked DSM member rather than dropping it: fiordland_dusky (T5), knight_inlet (T1/T5), wapta_rockies (T1-T4), arthurs_pass (T1-T5), matukituki (T2-T4), bow_valley (T3-T5), vancouver_strathcona (T4-T5). Using a fallback needs no new footprint approval, only a record in the qualification note.
 
 ## Register delta
 
-TANDEMX (now the main gap-fill route), ESA WorldCover, ETH Global Canopy Height 10 m, Meta/WRI 1 m canopy height, GEDI L2A.
+EARTHDEM (public subset, the main gap-fill route), HAITIDTM, LIPAD, IEOPEN, SPOT5HRS (only if the install is approved), FABDEM (organization records), ESA WorldCover, ETH Global Canopy Height 10 m, Meta/WRI 1 m canopy height, GEDI L2A.
 
 ## Order of execution on approval
 
-1. Prepare and submit the DLR TanDEM-X 12 m science proposal (the production session or the author); nothing in this supplement except kiso_uplands and the GSI status changes proceeds without it.
+1. Discovery: list the EarthDEM public strips (and LiPAD, Haiti DTM and HMA8 coverage) over every footprint, record which members have a fine route, and present any footprint moves for re-approval (`TANDEMX_REPLACEMENT_SOURCING_2026-11-09.md`).
 2. Acquire cover and canopy-height layers for each footprint and build the tier and sigma grids before any statistic is taken.
 3. Qualify each member with its marks and report its effective weight beside every pooled statistic.

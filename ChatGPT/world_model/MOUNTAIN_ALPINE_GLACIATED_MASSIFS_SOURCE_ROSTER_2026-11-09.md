@@ -46,7 +46,7 @@ Per-composition-unit sizing (9 Nov ruling). Eleven areas at +-25 km (2,500 km2) 
 
 ## Explicit gaps
 
-Update, 9 November: under the author's confidence-weighted DSM ruling, gap-fill candidates and fallbacks for this category are proposed in `DSM_GAP_FILL_SUPPLEMENT_2026-11-09.md` (approved 9 November); the gaps below are filled by those additions where TanDEM-X or GSI access succeeds, and stand otherwise.
+Update, 9 November: under the author's confidence-weighted DSM ruling, gap-fill candidates and fallbacks for this category are proposed in `DSM_GAP_FILL_SUPPLEMENT_2026-11-09.md` (approved 9 November); the gaps below are filled by those additions where EarthDEM public strips, GSI or another route in `TANDEMX_REPLACEMENT_SOURCING_2026-11-09.md` succeeds, and stand otherwise.
 
 - **South America:** Andean glaciated massifs (Cordillera Blanca and others) have no open fine DTM, and no open fine stereo DSM covering them is known to this session; they belong to the Andean family anyway.
 - **Asia:** Himalayan, Karakoram, Tian Shan and Caucasus massifs belong to the Himalayan and collision families; HMA 8 m covers the Himalayan glacier zones for that family's bank.

@@ -18,7 +18,7 @@ Per-composition-unit sizing (9 Nov ruling). Ten areas at +-20 km (1,600 km2) giv
 | 2 | bohuslan | Bohuslan fjard and skerry coast (Europe, Sweden) | 58.35 N 11.35 E | 20 km | LMSE grid 1+ | DTM lidar | 1 m | SWEREF 99 TM / RH 2000 | CONFLICTING (open vs paid): confirm first | moderate-high: licence |
 | 3 | turku_archipelago | Turku (Archipelago Sea) inner archipelago (Europe, Finland) | 60.20 N 21.90 E | 20 km | NLSFI 2 m DEM | DTM lidar | 2 m | ETRS-TM35FIN / N2000 | CC BY 4.0 | low-moderate: new provider |
 | 4 | south_harris | South Harris "Bays" knock-and-lochan coast (Europe, Scotland) | 57.85 N 6.80 W | 15 km | SCOT | DTM lidar | 0.5-1 m | BNG / ODN | OGL v3 | moderate-high: coverage partial |
-| 5 | connemara | Connemara lowland coast (Europe, Ireland) | 53.40 N 9.85 W | 15 km | IEGSI (to identify) | DTM lidar | to confirm | ITM / Malin Head | to confirm | high: provider identity and coverage |
+| 5 | connemara | Connemara lowland coast (Europe, Ireland) | 53.40 N 9.85 W | 15 km | IEOPEN (GSI Ireland open lidar, data.gov.ie) | DTM lidar | about 1-2 m | ITM / Malin Head | open (to confirm) | moderate-high: coverage partial |
 | 6 | blue_hill_bay | Blue Hill Bay and the Maine fjard islands (N. America) | 44.35 N 68.50 W | 20 km | US3DEP-L | DTM lidar | 1 m | NAD83 UTM19 / NAVD88 | public domain | low |
 | 7 | ns_eastern_shore | Nova Scotia Eastern Shore (N. America) | 44.80 N 62.80 W | 20 km | NSLIDAR / HRDEM lidar | DTM lidar | 1 m | NAD83(CSRS) / CGVD2013 | open (to confirm) | moderate |
 | 8 | georgian_bay | Thirty Thousand Islands shield coast, Georgian Bay (N. America, lacustrine) | 45.35 N 80.20 W | 20 km | ONTLIDAR / HRDEM lidar | DTM lidar | 0.5-1 m | NAD83(CSRS) / CGVD2013 | OGL Ontario (to confirm) | moderate |
@@ -42,7 +42,7 @@ Per-composition-unit sizing (9 Nov ruling). Ten areas at +-20 km (1,600 km2) giv
 
 ## Explicit gaps
 
-Update, 9 November: under the author's confidence-weighted DSM ruling, gap-fill candidates and fallbacks for this category are proposed in `DSM_GAP_FILL_SUPPLEMENT_2026-11-09.md` (approved 9 November); the gaps below are filled by those additions where TanDEM-X or GSI access succeeds, and stand otherwise.
+Update, 9 November: under the author's confidence-weighted DSM ruling, gap-fill candidates and fallbacks for this category are proposed in `DSM_GAP_FILL_SUPPLEMENT_2026-11-09.md` (approved 9 November); the gaps below are filled by those additions where EarthDEM public strips, GSI or another route in `TANDEMX_REPLACEMENT_SOURCING_2026-11-09.md` succeeds, and stand otherwise.
 
 - **Southern Hemisphere:** Chilean archipelagos (Chonos, Chiloe margins), Tierra del Fuego and the Kerguelen are bare-earth gaps; Chilean coasts are vegetated, so the 9 Nov DSM exception does not apply. NZ and Australia have no glacially scoured low coasts of this type (natural scarcity). E2 is therefore Northern-Hemisphere only; recorded, not skipped.
 - **Russia and Arctic Canada:** low skerry coasts exist (White Sea, Canadian Arctic Archipelago) and are ArcticDEM-covered; not proposed yet because the lidar members already meet the floor.
@@ -57,8 +57,8 @@ Spread achieved: five regions (Scandinavia, the British Isles, NE North America,
 
 ## Register delta
 
-LMSE, NLSFI, SCOT, IEGSI, NSLIDAR, ONTLIDAR, NPI (provider sheet).
+LMSE, NLSFI, SCOT, IEOPEN, NSLIDAR, ONTLIDAR, NPI (provider sheet).
 
 ## Order of execution on approval
 
-Low-risk US and Norway areas first; the Lantmateriet licence confirmation before any Swedish request; Ireland only after the provider is identified.
+Low-risk US and Norway areas first; the Lantmateriet licence confirmation before any Swedish request; Ireland after its open-lidar tile coverage is checked.

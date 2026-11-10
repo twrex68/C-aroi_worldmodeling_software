@@ -40,7 +40,7 @@ Reserve: 9, laramie_basin, Laramie Plains, Wyoming, 41.40 N 105.75 W, US3DEP-L (
 
 ## Explicit gaps
 
-Update, 9 November: under the author's confidence-weighted DSM ruling, gap-fill candidates and fallbacks for this category are proposed in `DSM_GAP_FILL_SUPPLEMENT_2026-11-09.md` (approved 9 November); the gaps below are filled by those additions where TanDEM-X or GSI access succeeds, and stand otherwise.
+Update, 9 November: under the author's confidence-weighted DSM ruling, gap-fill candidates and fallbacks for this category are proposed in `DSM_GAP_FILL_SUPPLEMENT_2026-11-09.md` (approved 9 November); the gaps below are filled by those additions where EarthDEM public strips, GSI or another route in `TANDEMX_REPLACEMENT_SOURCING_2026-11-09.md` succeeds, and stand otherwise.
 
 - **South America:** the Andean altiplano and puna basins: no open fine DTM. These are sparsely vegetated, but no open fine stereo DSM covering them is known, so even the 9 Nov above-treeline ruling has no source to admit.
 - **Asia:** Tibetan and Central Asian intermontane basins (the HMA 8 m mosaics cover glacier and snow zones, not basin floors): gap.

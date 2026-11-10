@@ -57,7 +57,7 @@ Spread: 8 islands in six regions (Alaska, the British Isles, the Baltic, Greenla
 
 ## Explicit gaps (all medium banks)
 
-Update, 9 November: under the author's confidence-weighted DSM ruling, gap-fill candidates and fallbacks for this category are proposed in `DSM_GAP_FILL_SUPPLEMENT_2026-11-09.md` (approved 9 November); the gaps below are filled by those additions where TanDEM-X or GSI access succeeds, and stand otherwise.
+Update, 9 November: under the author's confidence-weighted DSM ruling, gap-fill candidates and fallbacks for this category are proposed in `DSM_GAP_FILL_SUPPLEMENT_2026-11-09.md` (approved 9 November); the gaps below are filled by those additions where EarthDEM public strips, GSI or another route in `TANDEMX_REPLACEMENT_SOURCING_2026-11-09.md` succeeds, and stand otherwise.
 
 - Tropical medium islands of Melanesia, the Philippines, Indonesia and the Caribbean beyond Puerto Rico (Jamaica, Trinidad, Viti Levu, Espiritu Santo, Bali): no open fine bare-earth source.
 - Atolls and large carbonate platforms (Andros, Bahamas): no open fine DTM known; the CARB formation is thin in the tropical bank.
