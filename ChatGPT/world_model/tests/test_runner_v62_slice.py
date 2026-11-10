@@ -4,7 +4,7 @@ profile route; the null path, selections and hold are v61's unchanged, and
 the chain-invoked fixture reproduces the direct CLI result bit for bit.
 No launch authority."""
 import hashlib
-import importlib.util
+import clarabel
 import json
 import os
 from pathlib import Path
@@ -22,9 +22,6 @@ SCRIPTS = ROOT / "v3_new_world/modeling/scripts"
 V61 = SCRIPTS / "c1_s12_medium_chain_v61.py"
 V62 = SCRIPTS / "c1_s12_medium_chain_v62.py"
 MANIFEST_V2 = ROOT / "ChatGPT/world_model/profiles/lp_production_manifest_v2.json"
-
-HAVE_CLARABEL = importlib.util.find_spec('clarabel') is not None
-
 
 def run_chain(args, timeout=600):
     env = dict(os.environ)
@@ -120,7 +117,6 @@ class ChainSliceGateTests(unittest.TestCase):
             scratch.unlink()
 
 
-@unittest.skipUnless(HAVE_CLARABEL, 'clarabel 0.11.1 not installed on this interpreter')
 class ChainSliceFixtureTests(unittest.TestCase):
     def test_chain_route_matches_the_direct_cli_bit_for_bit(self):
         with tempfile.TemporaryDirectory() as folder:

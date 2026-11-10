@@ -4,18 +4,26 @@ The suite exercises existing production contracts and installed numerical kernel
 
 ## Run from the repository root
 
-Git Bash, with the approved Python environment already installed:
+PowerShell, with the approved project environment already installed:
 
-```bash
-export PYTHONPATH="$(pwd -W)/ChatGPT;$(pwd -W)/v3_new_world/modeling/scripts"
-export PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMBA_NUM_THREADS=1
-python -B -m world_model.production_readiness ChatGPT/world_model/profiles/lp_production_manifest_v2.json
-python -B ChatGPT/world_model/tools/run_contract_tests_v4.py --report test-results/local-001.json
+```powershell
+$modelPython = (Resolve-Path 'ChatGPT/world_model/.venv/Scripts/python.exe').Path
+$env:PYTHONPATH = (Join-Path $PWD 'ChatGPT') + ';' + (Join-Path $PWD 'v3_new_world/modeling/scripts')
+$env:PYTHONDONTWRITEBYTECODE = '1'
+$env:OPENBLAS_NUM_THREADS = $env:OMP_NUM_THREADS = $env:MKL_NUM_THREADS = $env:NUMBA_NUM_THREADS = '1'
+& $modelPython -B -m world_model.production_readiness ChatGPT/world_model/profiles/lp_production_manifest_v2.json
+& $modelPython -B ChatGPT/world_model/tools/run_contract_tests_v5.py --report test-results/local-001.json
 ```
 
 Manifest v2 (8 November) carries the reconciled producer pins, the fit_floor stage, the runner v60 binding block, the environment lock and the coverage summary; validating it also statically extracts runner v60 and requires every stage's candidate to be observed, with the production hold intact. v1 remains the immutable 7 November planning record and still validates with the same command. A reported binding match is static selection evidence, never integration, qualification or launch authority; the per-swap window proofs belong to the pending integration allowance.
 
-The command above uses Git Bash's Windows-form working directory for Windows Python. On Linux/macOS, use `$PWD` instead of `$(pwd -W)` and a colon instead of the semicolon. Choose a fresh report name for each attempt; failed records are not overwritten. Use `--suite contracts` or `--suite terrain` for focused diagnosis. Run the complete suite before integration/push. The CI dependency file pins the versions verified in the current local environment and official PyPI; it installs only on the disposable CI runners. Local installation still follows author approval rules.
+On Linux/macOS, use `ChatGPT/world_model/.venv/bin/python` and a colon-separated `PYTHONPATH`. Choose a fresh report name for each attempt; failed records are not overwritten. Use `--suite contracts` or `--suite terrain` for focused diagnosis. Run the complete suite before integration/push.
+
+Version 5 imports Clarabel before discovery in every environment and for every suite. A missing module or broken binary import writes `passed: false`, records the dependency error and exits 1. The two solver test modules also require an actual import, so direct unittest discovery cannot silently skip them. Legitimate platform-specific skips remain visible in the report. Version 4 is retained as the historical entry point; new local and CI runs use v5.
+
+The author approved moving the solver into a project-local environment on 10 November. `ChatGPT/world_model/.venv` is an isolated Python 3.13 environment with user-site and system-site packages excluded. Clarabel 0.11.1, cffi 2.1.1 and pycparser 3.12 came from the same retained, hash-verified wheels; numerical dependencies match `requirements-ci.txt`. All nine package imports resolve inside the project environment. This removes dependence on the repeatedly missing Windows Roaming user-site directory; its deletion cause remains unknown. The separate GIS pilot environment continues to serve rasterio/pyproj work.
+
+For a fresh approved setup, use standard `python -m venv ChatGPT/world_model/.venv`, then its interpreter with `-m pip install -r ChatGPT/world_model/requirements-local.txt`. Existing environments should be reused. Local setup is distinct from the disposable CI environment; the requirements files do not qualify every historical producer or authorize terrain execution.
 
 To read back retained project evidence locally, add `--verify-local-assets` to the manifest command. Large terrain/GIS arrays are not downloaded in CI. `--require-ready` must currently fail: the manifest deliberately records unresolved scientific production gates. A valid planning document must not masquerade as a production-ready terrain system.
 

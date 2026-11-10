@@ -51,11 +51,14 @@ class SupervisorTests(unittest.TestCase):
             key = f"source.{index}"
             self.bindings["code"][key] = {"root": "code", "path": path.relative_to(PACKAGE.parent).as_posix()}
             dependencies["code"][key] = file_identity(path)["sha256"]
-        runtime_dll = Path(sys.executable).with_name(
-            f"python{sys.version_info.major}{sys.version_info.minor}.dll")
+        # A standard Windows venv keeps its launcher in Scripts, while the
+        # interpreter DLL remains in the base installation. Bind both files.
+        runtime_dll = Path(sys.base_prefix) / f"python{sys.version_info.major}{sys.version_info.minor}.dll"
+        self.roots["runtime-dll"] = runtime_dll.parent
         for path in (Path(sys.executable), runtime_dll):
             key = "runtime." + path.name.replace(".", "-")
-            self.bindings["code"][key] = {"root": "runtime", "path": path.name}
+            root_key = "runtime-dll" if path == runtime_dll else "runtime"
+            self.bindings["code"][key] = {"root": root_key, "path": path.name}
             dependencies["code"][key] = file_identity(path)["sha256"]
         dependencies.update(parameters={"chunks": 12}, seeds={"worker": 7}, environment={"python": sys.version, "platform": platform.platform()})
         self.document = {"schema": "stage-contract-v1", "_meta": "Synthetic supervisor mechanics only",

@@ -56,7 +56,7 @@ jobs:
       - name: Verify the immutable v1 planning manifest (not terrain acceptance)
         run: python -B -m world_model.production_readiness ChatGPT/world_model/profiles/lp_production_manifest_v1.json
       - name: Run reusable tests
-        run: python -B ChatGPT/world_model/tools/run_contract_tests_v4.py --report test-results/contracts.json
+        run: python -B ChatGPT/world_model/tools/run_contract_tests_v5.py --report test-results/contracts.json
       - name: Retain failures, skips and timing
         if: always()
         uses: actions/upload-artifact@v4

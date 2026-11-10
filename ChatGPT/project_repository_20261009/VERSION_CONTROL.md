@@ -36,7 +36,7 @@ Hook configuration is local and is not copied automatically by Git. After restor
 git lfs install --local
 git config --local core.autocrlf false
 git config --local core.longpaths true
-git config --local cearoi.python 'C:/Users/Zakalwe/AppData/Local/Programs/Python/Python313/python.exe'
+git config --local cearoi.python "$(pwd -W)/ChatGPT/world_model/.venv/Scripts/python.exe"
 git config --local core.hooksPath .githooks
 ```
 
