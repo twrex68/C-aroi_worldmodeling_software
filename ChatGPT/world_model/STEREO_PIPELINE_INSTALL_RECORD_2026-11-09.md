@@ -1,6 +1,6 @@
 # Stereo pipeline install record, 9 November 2026
 
-Install authorized by the author on 9 November ("Approve install"; R119-2 boundary). Runbook: `STEREO_PIPELINE_INSTALL_RUNBOOK_2026-11-09.md`. The root decision queue is integrator-only; the integrating session should add a one-line entry pointing here.
+Install authorized by the author on 9 November ("Approve install"; R119-2 boundary). Runbook: `STEREO_PIPELINE_INSTALL_RUNBOOK_2026-11-09.md`. The integrator recorded this install in the root decision queue and AGENTS.md on 9 November.
 
 ## What was installed
 
@@ -33,3 +33,7 @@ Install authorized by the author on 9 November ("Approve install"; R119-2 bounda
 ## Not done here
 
 No SPOT-5 data has been downloaded and no DSM has been built; that is production work after discovery, following the runbook's per-footprint procedure.
+
+## Integration readback, 9 November 2026
+
+The registered WSL distribution is `Ubuntu-24.04`. An initial read-only check against `Ubuntu` returned `Wsl/Service/WSL_E_DISTRO_NOT_FOUND`; listing distributions resolved the name without changing WSL. A fresh archive SHA-256 equals the digest above; installed `stereo --version` reports 3.7.0 / 4d34ce366. Retained apparent sizes from `du -sb`: installation 2,272,514,650 bytes; archive directory 649,011,566 bytes. These are conservatively charged to retention, including directory/symlink overhead. This integration did not rerun the deleted synthetic smoke test or run real imagery. Its original functional results remain reported evidence, not an independent replay. Original smoke-test timing and deleted output sizes remain unmeasured. Receipt: `evidence/stereo_install_integration_20261109.json`.
