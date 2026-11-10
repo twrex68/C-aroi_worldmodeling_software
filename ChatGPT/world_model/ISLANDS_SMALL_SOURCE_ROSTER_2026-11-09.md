@@ -71,6 +71,50 @@ Spread: 15 islands in nine regions (the British Isles, the Canaries, the Mediter
 
 Spread: 11 islands in six regions (Scotland, the Norwegian coast, the North Atlantic volcanic, Svalbard waters, Alaska, the Baltic). heimaey is islet-sized and counts because islets are folded into the small class (author, 9 November).. Formation: CONT 7, HS 3, ACC 1. A **small-P CONT sub-bank** is possible with exactly 7 (arran, shetland, orkney, senja, vestvagoy, bornholm, bjornoya), proposed only if bjornoya qualifies.
 
+## Window sizes (added 10 November)
+
+Each small-island example is the whole island inside its window. Proposal-time core half-width = 0.6 x sqrt(island area), rounded up to 5 km, minimum 5 km, maximum 25 km; the border-context window is 1.3 x that. Discovery replaces these with the measured island bounding box plus the 30 percent border. Added after the 10 November review of PR 9 (finding 8), which found no stated window sizes for small islands.
+
+| bank | id | area km2 | core half-width | border window |
+|---|---|---|---|---|
+| small-T | maui | 1,883 | +-25 km | +-32.5 km |
+| small-T | kauai | 1,430 | +-25 km | +-32.5 km |
+| small-T | molokai | 673 | +-20 km | +-26 km |
+| small-T | tutuila | 142 | +-10 km | +-13 km |
+| small-T | mayotte | 374 | +-15 km | +-19.5 km |
+| small-T | martinique | 1,128 | +-25 km | +-32.5 km |
+| small-T | basse_terre | 848 | +-20 km | +-26 km |
+| small-T | marie_galante | 158 | +-10 km | +-13 km |
+| small-T | guam | 544 | +-15 km | +-19.5 km |
+| small-T | st_croix | 214 | +-10 km | +-13 km |
+| small-T | hinchinbrook | 393 | +-15 km | +-19.5 km |
+| small-M | isle_of_wight | 380 | +-15 km | +-19.5 km |
+| small-M | anglesey | 714 | +-20 km | +-26 km |
+| small-M | la_palma | 708 | +-20 km | +-26 km |
+| small-M | gran_canaria | 1,560 | +-25 km | +-32.5 km |
+| small-M | lord_howe | 15 | +-5 km | +-6.5 km |
+| small-M | menorca | 694 | +-20 km | +-26 km |
+| small-M | marthas_vineyard | 248 | +-10 km | +-13 km |
+| small-M | santa_cruz_ca | 250 | +-10 km | +-13 km |
+| small-M | stewart_island | 1,746 | +-25 km | +-32.5 km |
+| small-M | great_barrier | 285 | +-15 km | +-19.5 km |
+| small-M | ile_d_oleron | 174 | +-10 km | +-13 km |
+| small-M | awaji_island | 592 | +-15 km | +-19.5 km |
+| small-M | sado | 855 | +-20 km | +-26 km |
+| small-M | yakushima | 504 | +-15 km | +-19.5 km |
+| small-M | okinawa_main | 1,207 | +-25 km | +-32.5 km |
+| small-P | mull | 875 | +-20 km | +-26 km |
+| small-P | arran | 432 | +-15 km | +-19.5 km |
+| small-P | shetland_mainland | 969 | +-20 km | +-26 km |
+| small-P | orkney_mainland | 523 | +-15 km | +-19.5 km |
+| small-P | jan_mayen | 377 | +-15 km | +-19.5 km |
+| small-P | heimaey | 13 | +-5 km | +-6.5 km |
+| small-P | senja | 1,586 | +-25 km | +-32.5 km |
+| small-P | vestvagoy | 411 | +-15 km | +-19.5 km |
+| small-P | afognak | 1,809 | +-25 km | +-32.5 km |
+| small-P | bornholm | 588 | +-15 km | +-19.5 km |
+| small-P | bjornoya | 178 | +-10 km | +-13 km |
+
 ## Explicit gaps (all small banks)
 
 Update, 9 November: under the author's confidence-weighted DSM ruling, gap-fill candidates and fallbacks for this category are proposed in `DSM_GAP_FILL_SUPPLEMENT_2026-11-09.md` (approved 9 November); the gaps below are filled by those additions where EarthDEM public strips, GSI or another route in `TANDEMX_REPLACEMENT_SOURCING_2026-11-09.md` succeeds, and stand otherwise.

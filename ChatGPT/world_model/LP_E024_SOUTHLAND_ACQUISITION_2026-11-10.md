@@ -43,3 +43,5 @@ Evidence lives under `ChatGPT/world_model/evidence/LP_R04_20261025/`:
 Eight owner receipts total 101.342245 seconds, with no live children after closure. Peak recorded job memory was 1,199,570,944 bytes. Resource closure, test results and the next provider are recorded in the current handoff. Original payloads, the derived lossless repack and both 25 m grids are retained locally; Git carries the source recipes, metadata and receipts.
 
 Next provider: the approved NSW rolling-slopes candidate through ELVIS, with coverage checked before any footprint-specific acquisition. The Southland source remains in the qualification queue.
+
+**10 November review follow-up:** a fit check against the qualified A1 references found only 13 of 100 five-kilometre blocks in this view inside the A1 envelope (73 rougher); evidence and options, including re-centring on the Southland Plains, are in `LP_E024_SOUTHLAND_FIT_CHECK_2026-11-10.md`.
