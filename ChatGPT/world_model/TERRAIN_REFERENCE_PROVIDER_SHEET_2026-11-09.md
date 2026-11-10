@@ -40,6 +40,8 @@ Status words: **proven** = reached and delivered in a project run; **reachable**
 | DEMNAS | Indonesia BIG DEMNAS national DEM | fused surface model (IfSAR, TerraSAR-X, ALOS PALSAR, mass points) | about 8 m (0.27 arc-second) | WGS84 / EGM2008 | Indonesian government terms (to confirm); registration download | unverified; admitted ONLY for tropical huge and large islands under the 9 Nov "tropical dsm plus analogue build" ruling, with canopy correction and DSM labels. |
 | TANDEMX | DLR TanDEM-X DEM 12 m | X-band InSAR surface model | 12 m | WGS84 / ellipsoidal | science licence by DLR proposal | high: proposal approval required; same tropical-only admission. |
 | GLO30 | Copernicus DEM GLO-30 | surface model | about 30 m | WGS84 / EGM2008 | Copernicus licence | discovery context (31 Oct) and coarse island-organization records only (huge-T, large-T); never fine texture. |
+| HYOGO | Hyogo prefecture open lidar (full-prefecture point cloud, DEM, DSM) | bare-earth lidar DTM | 0.5 m / 1 m | JGD2011 / T.P. | CC BY (web-checked for the 1 m DEM; confirm for 0.5 m) | web-checked; geospatial.jp CKAN dataset 2010-2018-hyogo-geo-dem. Japan must-include route (Honshu, Awaji). |
+| SHIZUOKA | VIRTUAL SHIZUOKA airborne lidar point cloud (Shizuoka prefecture) | classified point cloud; DTM gridded from ground class | 16+ pts/m2 | JGD2011 / T.P. | CC BY 4.0 | web-checked; full prefecture by fiscal 2023, AWS open-data mirror. Japan must-include route (Izu peninsula). |
 | LIDARBC | GeoBC LidarBC open lidar portal | bare-earth lidar DTM | about 1 m (to confirm) | to confirm (NAD83(CSRS) / CGVD2013 expected) | OGL-BC | web-checked licence; coverage of remote coastal inlets not confirmed. |
 | NSLIDAR | Nova Scotia provincial lidar (also within HRDEM) | bare-earth lidar DTM | 1 m | NAD83(CSRS) / CGVD2013 | open (to confirm) | unverified. |
 | ONTLIDAR | Ontario GEOHub lidar DTM | bare-earth lidar DTM | 0.5-1 m | NAD83(CSRS) / CGVD2013 | OGL Ontario (to confirm) | unverified. |
@@ -66,3 +68,5 @@ Sentinel-2 L2A (10 m, Copernicus open licence) as primary and Landsat Collection
 - LidarBC: https://www2.gov.bc.ca/gov/content/data/geographic-data-services/topographic-data/lidarbc
 - Alaska IfSAR: https://catalog.data.gov/dataset/5-meter-alaska-digital-elevation-models-dems-usgs-national-map-3dep-downloadable-data-coll ; https://www.nauticalcharts.noaa.gov/hsrp/meetings/juneau-2018/amec-materials/usgs-ifsar-interferometric-synthetic-aperture-radar.docx
 - GSI 5 m product codes: https://www.gsi.go.jp/common/000254433.pdf
+- Hyogo open lidar: https://zenn.dev/boiledorange73/articles/0028-qgis-hyogo1mdem ; https://www.geospatial.jp/ckan/dataset/2010-2018-hyogo-geo-dem
+- VIRTUAL SHIZUOKA: https://registry.opendata.aws/virtual_shizuoka/ ; https://www.pref.shizuoka.jp/machizukuri/1049255/1052183.html

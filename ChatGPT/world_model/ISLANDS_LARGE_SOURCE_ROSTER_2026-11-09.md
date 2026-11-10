@@ -8,7 +8,7 @@ Cëaroi demand: 130 large islands (61 tropical, 31 temperate, 38 polar). The inv
 
 Islands large enough for full internal drainage hierarchies and several terrain types, but small enough that the coast controls organization: interior uplands or plateaus with radial or coast-ward drainage, coastal lowlands and fans, and a strong windward-leeward or tectonic asymmetry. Examples are fine windows plus a per-island organization record.
 
-## Bank large-M (temperate): 12 windows on 7 islands
+## Bank large-M (temperate): 13 windows on 8 islands
 
 | # | id | island | formation | centre (approx) | window | provider / lineage | DTM/DSM | native | CRS / datum | licence | risk | natural-border set |
 |---|----|--------|-----------|------------------|--------|--------------------|---------|--------|-------------|---------|------|--------------------|
@@ -23,9 +23,10 @@ Islands large enough for full internal drainage hierarchies and several terrain 
 | 9 | tasmania_northwest | Tasmania | CONT (dissected basalt and sediment uplands) | 41.10 S 145.50 E | +-20 km | ELVIS | DTM lidar | 1 m | GDA2020 MGA55 / AHD (Tas) | CC BY 4.0 | moderate | A1 rolling; F1 coast; M-APP-UP |
 | 10 | newfoundland_long_range | Newfoundland | ACC (Appalachian, glaciated plateau) | 50.50 N 57.00 W | +-25 km | HRDEM lidar tiles | DTM lidar | 1-2 m | NAD83(CSRS) / CGVD2013 | OGL Canada | high: coverage not confirmed | E3 plateau with troughs; E1 western ponds (landlocked fjords); H lakes |
 | 11 | ireland_wicklow | Ireland | CONT (granite upland) | 53.05 N 6.35 W | +-20 km | IEGSI (to identify) | DTM lidar | to confirm | ITM / Malin Head | to confirm | high | M-APP-UP glaciated uplands; A2 lowland; SEA |
-| 12 | hokkaido_daisetsuzan | Hokkaido | ARC (volcanic massif) | 43.75 N 142.95 E | +-25 km | GSI | above-treeline photogrammetry only (9 Nov ruling) | 5-10 m | JGD2011 / T.P. | GSI terms | high | J volcanic cones; M-ALP-GM; A2 Tokachi plain |
+| 12 | hokkaido_daisetsuzan | **Hokkaido, Japan (must-include)** | ARC (volcanic massif) | 43.75 N 142.95 E | +-25 km | GSI | above-treeline photogrammetry only (9 Nov ruling) | 5-10 m | JGD2011 / T.P. | GSI terms | high | J volcanic cones; M-ALP-GM; A2 Tokachi plain |
+| 13 | kyushu_kirishima | **Kyushu, Japan (must-include)** | ARC (volcanic group on an ignimbrite plateau) | 31.90 N 130.85 E | +-25 km | GSI (DEM5A where laser-surveyed; above-treeline photogrammetry under the 9 Nov ruling) | DTM laser where present | 5 m | JGD2011 / T.P. | GSI terms | high: forested; only laser tiles qualify | J stratovolcano group and crater lakes; C2 ignimbrite gorges; A5 basins |
 
-Spread: 7 islands in four regions (NE Pacific, SW Pacific, North Atlantic, NW Pacific). Formation pooled: ACC/COL 7, ARC 3, CONT 4 (Tasmania, Ireland). No single formation reaches 7 distinct islands; sub-banks would be windows on two or three islands only. New Zealand carries 5 windows (2 North Island, 3 South Island) as a must-include and because it spans arc and collision forms.
+Spread: 8 islands in four regions (NE Pacific, SW Pacific, North Atlantic, NW Pacific). Formation pooled: ACC/COL 7, ARC 4, CONT 4 (Tasmania, Ireland). Japan is a must-include (author, 9 November); both Japanese windows depend on GSI laser tiles, so if they fail, the Hokkaido and Kyushu prefectural lidar programmes are the next route to search. No single formation reaches 7 distinct islands; sub-banks would be windows on two or three islands only. New Zealand carries 5 windows (2 North Island, 3 South Island) as a must-include and because it spans arc and collision forms.
 
 ## Bank large-P (subpolar and polar): 10 windows on 8 islands
 

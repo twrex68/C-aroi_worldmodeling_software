@@ -26,7 +26,7 @@ Islands small enough that the whole island is one example: one structural elemen
 
 Spread: 11 islands in six regions (Hawaii, Polynesia/Samoa, the Indian Ocean, the Caribbean, Micronesia, NE Australia). Formation: HS 5, ARC 2 (3 with Guam), CARB 2 (3 with Guam), ACC 1, CONT 1. A **small-T HS formation sub-bank** reaches 7 if Oahu (1,545 km2, urban areas excluded) and Lanai (364 km2) are added (both US3DEP-L); proposed as the first formation sub-bank.
 
-## Bank small-M (temperate): 13 islands
+## Bank small-M (temperate): 15 islands
 
 | # | id | island | formation | area km2 | centre (approx) | provider / lineage | DTM/DSM | native | CRS / datum | licence | risk | natural-border set |
 |---|----|--------|-----------|---------|------------------|--------------------|---------|--------|-------------|---------|------|--------------------|
@@ -34,17 +34,24 @@ Spread: 11 islands in six regions (Hawaii, Polynesia/Samoa, the Indian Ocean, th
 | 2 | anglesey | Anglesey, Wales | CONT (planated old basement) | 714 | 53.28 N 4.35 W | WALES | DTM lidar | 1 m | BNG / ODN | OGL v3 | moderate: new provider | A2 low plateau; F1 rocky coast; F3 dunes |
 | 3 | la_palma | La Palma | HS (caldera and rift ridge) | 708 | 28.70 N 17.85 W | PNOA (Canarias) | DTM lidar | 2-5 m | REGCAN95 UTM28 / Canary local | CC BY 4.0 | moderate | J caldera and rift; C2 barrancos; F2 cliffs |
 | 4 | gran_canaria | Gran Canaria | HS (eroded shield, deep barrancos) | 1,560 | 27.95 N 15.60 W | PNOA (Canarias) | DTM lidar | 2-5 m | as above | CC BY 4.0 | moderate | C2 radial barrancos; F3 dune field; J |
-| 5 | lanzarote | Lanzarote | HS (lava fields, cones, old massifs) | 846 | 29.05 N 13.65 W | PNOA (Canarias) | DTM lidar | 2-5 m | as above | CC BY 4.0 | moderate | J young lava fields; F2 cliffs; A3-like dry plains |
-| 6 | lord_howe | Lord Howe Island (islet, 14.6 km2) | HS (eroded shield remnant) | 15 | 31.55 S 159.08 E | ELVIS (NSW) | DTM lidar | 1 m | GDA2020 / AHD (to confirm) | CC BY 4.0 | moderate | REEF southernmost coral reef; F2 peaks to sea; SEA |
-| 7 | menorca | Menorca | ACC/CARB (Palaeozoic north, Miocene limestone south) | 694 | 39.95 N 4.10 E | PNOA | DTM lidar | 2-5 m | ETRS89 UTM31 / Alicante (Baleares) | CC BY 4.0 | moderate | C2 limestone gorges; F1 rocky coast; A2 |
-| 8 | marthas_vineyard | Martha's Vineyard | DEP (moraine and outwash) | 248 | 41.40 N 70.60 W | US3DEP-L | DTM lidar | 1 m | NAD83 UTM19 / NAVD88 | public domain | low | K1 moraine; K2 outwash; F3 barrier ponds |
-| 9 | santa_cruz_ca | Santa Cruz Island, California | ACC (fault-bounded ranges) | 250 | 34.00 N 119.75 W | US3DEP-L | DTM lidar | 1 m | NAD83 UTM11 / NAVD88 | public domain | low | M-COL-UP; F2 cliffs; SEA |
-| 10 | stewart_island | **Stewart Island / Rakiura, New Zealand (must-include)** | CONT (granite) | 1,746 | 46.95 S 167.95 E | LINZ (Stewart Island lidar) | DTM lidar | 1 m | NZTM2000 / NZVD2016 | CC BY 4.0 | low-moderate | E2-like drowned inlets; F1; H bogs |
-| 11 | great_barrier | Great Barrier Island, New Zealand | ARC (Miocene volcanic) | 285 | 36.20 S 175.40 E | LINZ | DTM lidar | 1 m | NZTM2000 / NZVD2016 | CC BY 4.0 | low-moderate | M-COL-UP rugged volcanic hills; F3 dunes; F1 |
-| 12 | belle_ile | Belle-Ile-en-Mer | CONT (schist plateau) | 84 (islet) | 47.33 N 3.18 W | IGNFR | DTM lidar | 0.5-1 m | Lambert-93 / NGF-IGN69 | Etalab 2.0 | low-moderate | F2 cliffs; C2 short incised valleys; SEA |
-| 13 | ile_d_oleron | Ile d'Oleron | DEP (sand and marsh) | 174 | 45.90 N 1.30 W | IGNFR | DTM lidar | 0.5-1 m | Lambert-93 / NGF-IGN69 | Etalab 2.0 | low-moderate | F3 dunes; A4 marsh; G estuary |
+| 5 | lord_howe | Lord Howe Island (islet, 14.6 km2) | HS (eroded shield remnant) | 15 | 31.55 S 159.08 E | ELVIS (NSW) | DTM lidar | 1 m | GDA2020 / AHD (to confirm) | CC BY 4.0 | moderate | REEF southernmost coral reef; F2 peaks to sea; SEA |
+| 6 | menorca | Menorca | ACC/CARB (Palaeozoic north, Miocene limestone south) | 694 | 39.95 N 4.10 E | PNOA | DTM lidar | 2-5 m | ETRS89 UTM31 / Alicante (Baleares) | CC BY 4.0 | moderate | C2 limestone gorges; F1 rocky coast; A2 |
+| 7 | marthas_vineyard | Martha's Vineyard | DEP (moraine and outwash) | 248 | 41.40 N 70.60 W | US3DEP-L | DTM lidar | 1 m | NAD83 UTM19 / NAVD88 | public domain | low | K1 moraine; K2 outwash; F3 barrier ponds |
+| 8 | santa_cruz_ca | Santa Cruz Island, California | ACC (fault-bounded ranges) | 250 | 34.00 N 119.75 W | US3DEP-L | DTM lidar | 1 m | NAD83 UTM11 / NAVD88 | public domain | low | M-COL-UP; F2 cliffs; SEA |
+| 9 | stewart_island | **Stewart Island / Rakiura, New Zealand (must-include)** | CONT (granite) | 1,746 | 46.95 S 167.95 E | LINZ (Stewart Island lidar) | DTM lidar | 1 m | NZTM2000 / NZVD2016 | CC BY 4.0 | low-moderate | E2-like drowned inlets; F1; H bogs |
+| 10 | great_barrier | Great Barrier Island, New Zealand | ARC (Miocene volcanic) | 285 | 36.20 S 175.40 E | LINZ | DTM lidar | 1 m | NZTM2000 / NZVD2016 | CC BY 4.0 | low-moderate | M-COL-UP rugged volcanic hills; F3 dunes; F1 |
+| 11 | ile_d_oleron | Ile d'Oleron | DEP (sand and marsh) | 174 | 45.90 N 1.30 W | IGNFR | DTM lidar | 0.5-1 m | Lambert-93 / NGF-IGN69 | Etalab 2.0 | low-moderate | F3 dunes; A4 marsh; G estuary |
+| 12 | awaji_island | **Awaji Island, Japan (must-include)** | ACC/CONT (granite horst, active faults) | 592 | 34.40 N 134.85 E | HYOGO (prefectural open lidar DEM) | DTM lidar | 0.5-1 m | JGD2011 / T.P. | CC BY | low-moderate | M-APP-UP granite uplands; G short rivers; F1 coast; SEA |
+| 13 | sado | Sado Island, Japan | ARC/ACC (two ranges and a central plain) | 855 | 38.05 N 138.40 E | GSI (DEM5A where laser-surveyed) | DTM laser where present | 5 m | JGD2011 / T.P. | GSI terms | high: forested ranges | M-COL-UP ranges; A2 Kuninaka plain; F2 cliffs |
+| 14 | yakushima | Yakushima, Japan | CONT (granite pluton, very high relief) | 504 | 30.35 N 130.50 E | GSI (DEM5A where laser-surveyed) | DTM laser where present | 5 m | JGD2011 / T.P. | GSI terms | high: forested | M-ALP-UP-like granite peaks; C2 gorges; F1 coast |
+| 15 | okinawa_main | Okinawa Island, Japan | CARB/ACC (raised limestone south, accreted north) | 1,207 | 26.50 N 127.95 E | GSI (DEM5A where laser-surveyed) | DTM laser where present | 5 m | JGD2011 / T.P. | GSI terms | high: product codes; urban south excluded | CARB limestone terraces; M-COL-UP Yanbaru hills; REEF fringing |
 
-Spread: 13 islands in eight regions (the British Isles, the Canaries, the Mediterranean, NE North America, California, the Tasman Sea, New Zealand, Atlantic France). lord_howe and belle_ile are islet-sized (under 100 km2); they count toward this bank because the author folded islets into the small class on 9 November.. Formation pooled (HS 4, CONT 4, ACC 2, ARC 1, DEP 2). A **small-M HS sub-bank** reaches 7 with La Gomera, El Hierro (PNOA) and Norfolk Island (ELVIS) added.
+Reserve: lanzarote and belle_ile (moved out to keep the bank at 15 when the Japanese must-includes were added on 9 November):
+
+- lanzarote: Lanzarote, HS (lava fields, cones, old massifs), 846 km2, 29.05 N 13.65 W, PNOA (Canarias) 2-5 m DTM lidar, REGCAN95 UTM28, CC BY 4.0.
+- belle_ile: Belle-Ile-en-Mer, CONT (schist plateau), 84 km2 (islet), 47.33 N 3.18 W, IGNFR 0.5-1 m DTM lidar, Lambert-93 / NGF-IGN69, Etalab 2.0.
+
+Spread: 15 islands in nine regions (the British Isles, the Canaries, the Mediterranean, NE North America, California, the Tasman Sea, New Zealand, Atlantic France, Japan). lord_howe is islet-sized (under 100 km2) and counts because the author folded islets into the small class on 9 November. Japan is a must-include (author, 9 November): awaji_island has open prefectural lidar; sado, yakushima and okinawa_main qualify only on GSI laser tiles.. Formation pooled (HS 4, CONT 4, ACC 2, ARC 1, DEP 2). A **small-M HS sub-bank** reaches 7 with lanzarote (reserve), La Gomera, El Hierro (PNOA) and Norfolk Island (ELVIS) added.
 
 ## Bank small-P (subpolar and polar): 11 islands
 
@@ -70,7 +77,7 @@ Spread: 11 islands in six regions (Scotland, the Norwegian coast, the North Atla
 - Madeira and the Azores (Portugal): open fine lidar not confirmed.
 - Faroe Islands: provider not identified (register candidate).
 - Southern Ocean islands (Kerguelen, South Georgia): gap.
-- Japanese small islands (Sado, Yakushima): GSI mountain products are not bare earth; omitted.
+- Japanese small islands: added as must-includes (Awaji, Sado, Yakushima, Okinawa); only Awaji has an open bare-earth lidar route confirmed (Hyogo), the rest depend on GSI laser tiles.
 
 ## Cross-category flags
 
@@ -81,4 +88,4 @@ Spread: 11 islands in six regions (Scotland, the Norwegian coast, the North Atla
 
 ## Register delta
 
-WALES, DKDHM (Denmark, Dataforsyningen), LMI, NPI, SCOT, KARTV (already in), IGNFR overseas departments (already in, overseas datums to confirm).
+HYOGO, WALES, DKDHM (Denmark, Dataforsyningen), LMI, NPI, SCOT, KARTV (already in), IGNFR overseas departments (already in, overseas datums to confirm).

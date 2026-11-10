@@ -6,6 +6,7 @@
 
 1. "Ensure there is an island class roster of terrain for huge, large, medium and small islands, divided based on latitude and formation type, again with 7-15 examples in each"
 2. "vancouver island, england, scotland, new zealand, hawaii, madagascar, iceland, and greenland are must includes in the list"
+3. "include japanese islands in must include."
 
 These sit under the 9 November examples law (7-15 distinct, globally distributed Earth areas per category, each category its own module) and the adjacency law (natural-border sets), and alongside the existing island conventions: the inventory size bins and plateau contract (R100, R101-2 confirmed), the mid-mountain islands (R101-3), the hotspot and arc registry (R41, R42-2, R45) and the reef rules (R116).
 
@@ -62,7 +63,7 @@ A strict size x latitude x formation matrix has 72 cells; most cannot reach 7 qu
 
 - **Huge-tropical and large-tropical have no qualified open bare-earth source.** Madagascar (a must-include), New Guinea, Borneo, Sumatra, Luzon, Java, Sulawesi, Cuba, Hispaniola and Sri Lanka all lack open fine bare-earth DTMs. The author's ruling (section 7) feeds them by a tropical DSM route plus an analogue build.
 - **Polar island banks are DSM-heavy** (ArcticDEM, IslandsDEM, NPI photogrammetry) under the 9 November rock-and-ice ruling, with low tundra confirmed as unvegetated (section 7).
-- **Temperate huge has only two Earth islands** (Great Britain, Honshu); its bank is windows on those two, with Honshu at high risk (GSI mountain products are not bare earth).
+- **Temperate huge has only two Earth islands** (Great Britain, Honshu); its bank is windows on those two. Japan is a must-include: GSI mountain products are mostly photogrammetric or contour-derived (not bare earth in forest), so the Japanese members lead with the open prefectural lidar of Hyogo and Shizuoka, with GSI DEM5A tiles where laser-surveyed.
 
 ## 7. Author's answers, 9 November (this session)
 
@@ -77,9 +78,9 @@ A strict size x latitude x formation matrix has 72 cells; most cannot reach 7 qu
 
 | Roster | Banks | Examples (core) | Must-includes placed |
 |---|---|---|---|
-| `ISLANDS_HUGE_SOURCE_ROSTER_2026-11-09.md` | huge-T, huge-M, huge-P | 9 DSM windows + analogue set / 8 / 9 | Greenland, England, Scotland, Madagascar |
-| `ISLANDS_LARGE_SOURCE_ROSTER_2026-11-09.md` | large-T, large-M, large-P | 10 DSM windows + analogue set / 12 / 10 | Vancouver Island, New Zealand (North and South), Iceland |
-| `ISLANDS_MEDIUM_SOURCE_ROSTER_2026-11-09.md` | medium-T, medium-M, medium-P | 8 / 10 / 8 | Hawaii (Island of Hawaii) |
-| `ISLANDS_SMALL_SOURCE_ROSTER_2026-11-09.md` | small-T, small-M, small-P | 11 / 13 / 11 | Hawaii (Maui, Kauai, Molokai), England (Isle of Wight), Scotland (Mull, Arran, Shetland, Orkney), New Zealand (Stewart, Great Barrier) |
+| `ISLANDS_HUGE_SOURCE_ROSTER_2026-11-09.md` | huge-T, huge-M, huge-P | 9 DSM windows + analogue set / 10 / 9 | Greenland, England, Scotland, Madagascar, Japan (Honshu) |
+| `ISLANDS_LARGE_SOURCE_ROSTER_2026-11-09.md` | large-T, large-M, large-P | 10 DSM windows + analogue set / 13 / 10 | Vancouver Island, New Zealand (North and South), Iceland, Japan (Hokkaido, Kyushu) |
+| `ISLANDS_MEDIUM_SOURCE_ROSTER_2026-11-09.md` | medium-T, medium-M, medium-P | 8 / 10 / 8 | Hawaii (Island of Hawaii), Japan (Shikoku) |
+| `ISLANDS_SMALL_SOURCE_ROSTER_2026-11-09.md` | small-T, small-M, small-P | 11 / 15 / 11 | Japan (Awaji, Sado, Yakushima, Okinawa), Hawaii (Maui, Kauai, Molokai), England (Isle of Wight), Scotland (Mull, Arran, Shetland, Orkney), New Zealand (Stewart, Great Barrier) |
 
 Providers: `TERRAIN_REFERENCE_PROVIDER_SHEET_2026-11-09.md` (plus the island deltas listed in each roster). Border codes: `TERRAIN_CATEGORY_SPLITS_2026-11-09.md`, section 6, with **REEF** (fringing or barrier reef, R116) and **SHELF** added for islands.

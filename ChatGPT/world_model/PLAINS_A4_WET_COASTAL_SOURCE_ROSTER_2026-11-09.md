@@ -1,6 +1,6 @@
 # A4 wet coastal plains: global source roster, 9 November 2026
 
-**Status: AWAITING AUTHOR APPROVAL.** Category A4 of the author's own plains split ("wet coastal plains", 9 November law; `TERRAIN_CATEGORY_SPLITS_2026-11-09.md`). Approval authorizes discovery and acquisition attempts only; every per-source gate runs before any area joins the qualified bank. Template: `LP_E024_GLOBAL_SOURCE_ROSTER_2026-11-09.md`; providers: `TERRAIN_REFERENCE_PROVIDER_SHEET_2026-11-09.md`; border codes: splits record section 6.
+**Status: APPROVED by the author on 9 November 2026** ("Approve all", answering the approval question for the plains, fjord and alpine rosters). This releases discovery and acquisition attempts under the standing envelope; it is not qualification or terrain acceptance, and every per-source gate below still runs before an area joins the qualified bank. Category A4 of the author's own plains split ("wet coastal plains", 9 November law; `TERRAIN_CATEGORY_SPLITS_2026-11-09.md`). Approval authorizes discovery and acquisition attempts only; every per-source gate runs before any area joins the qualified bank. Template: `LP_E024_GLOBAL_SOURCE_ROSTER_2026-11-09.md`; providers: `TERRAIN_REFERENCE_PROVIDER_SHEET_2026-11-09.md`; border codes: splits record section 6.
 
 ## Signature
 

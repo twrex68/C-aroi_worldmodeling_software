@@ -24,7 +24,7 @@ Continental-scale islands: interior organization indistinguishable from continen
 
 Spread: 4 islands, two regions (Greenland, the Canadian Arctic Archipelago); the polar band admits nothing else of this size. All DSM under the 9 Nov ruling (vegetation mask, void and blunder audit, geoid conversion record, DSM labels). Formation: all CONT, so no formation sub-bank is possible.
 
-## Bank huge-M (temperate): 8 windows on 2 islands
+## Bank huge-M (temperate): 10 windows on 2 islands
 
 | # | id | island | formation | centre (approx) | window | provider / lineage | DTM/DSM | native | CRS / datum | licence | risk | natural-border set |
 |---|----|--------|-----------|------------------|--------|--------------------|---------|--------|-------------|---------|------|--------------------|
@@ -34,10 +34,12 @@ Spread: 4 islands, two regions (Greenland, the Canadian Arctic Archipelago); the
 | 4 | scotland_assynt | Great Britain, **Scotland (must-include)** | CONT (Lewisian gneiss, Torridonian outliers) | 58.15 N 5.05 W | +-20 km | SCOT | DTM lidar | 0.5-1 m | BNG / ODN | OGL v3 | moderate-high: coverage partial | E2 knock-and-lochan coast; E1 sea lochs; M-APP-UP inselberg peaks |
 | 5 | scotland_southern_uplands | Great Britain, Scotland | ACC/CONT (accreted Lower Palaeozoic) | 55.40 N 3.20 W | +-20 km | SCOT | DTM lidar | 0.5-1 m | BNG / ODN | OGL v3 | moderate-high | M-APP-UP rounded uplands; G Tweed valley; A2 |
 | 6 | wales_rhinogydd | Great Britain, Wales | CONT (Cambrian dome) | 52.85 N 3.95 W | +-20 km | WALES (DataMapWales lidar) | DTM lidar | 1 m | BNG / ODN | OGL v3 | moderate: new provider | M-APP-UP Snowdonia; F3 estuaries; SEA |
-| 7 | honshu_sanriku | Honshu | ARC (forearc uplands, ria coast) | 39.40 N 141.90 E | +-20 km | GSI (DEM5A where laser-surveyed) | DTM laser where present | 5 m | JGD2011 / T.P. | GSI terms | high: forested; only laser tiles qualify | F1 ria coast; M-APP-UP Kitakami uplands; SEA |
+| 7 | honshu_sanriku | **Honshu, Japan (must-include)** | ARC (forearc uplands, ria coast) | 39.40 N 141.90 E | +-20 km | GSI (DEM5A where laser-surveyed) | DTM laser where present | 5 m | JGD2011 / T.P. | GSI terms | high: forested; only laser tiles qualify | F1 ria coast; M-APP-UP Kitakami uplands; SEA |
 | 8 | honshu_boso | Honshu | ARC/ACC (forearc hills) | 35.20 N 140.10 E | +-20 km | GSI (DEM5A where present) | DTM laser where present | 5 m | JGD2011 / T.P. | GSI terms | high | A1 dissected hills; F2 cliffs; SEA |
+| 9 | honshu_izu_peninsula | Honshu | ARC (Izu arc collision, volcanic peninsula) | 34.90 N 138.95 E | +-20 km | SHIZUOKA (VIRTUAL SHIZUOKA airborne lidar point cloud, ground class) | DTM from classified ground points | 16+ pts/m2, gridded 1 m | JGD2011 / T.P. | CC BY 4.0 | low-moderate: DTM gridding from points | J volcanoes and calderas; F2 sea cliffs; G short rivers; SEA |
+| 10 | honshu_hyogo_tamba | Honshu | ACC (Tamba belt uplands of the Chugoku mountains) | 35.25 N 134.75 E | +-20 km | HYOGO (Hyogo prefecture open lidar DEM) | DTM lidar | 0.5-1 m | JGD2011 / T.P. | CC BY | low-moderate | M-APP-UP old rounded uplands; A5 small intermontane basins; G valleys |
 
-Spread: 2 islands (the only temperate huge islands on Earth), five regions within them. Formation pooled (CONT 5 or 6, ARC 2, ACC 1). If both Honshu windows fail, the bank keeps 6 Great Britain windows, below the 7 floor; a seventh GB window (Midland Valley of Scotland, 55.95 N 3.80 W, SCOT) is held as reserve.
+Spread: 2 islands (the only temperate huge islands on Earth), seven regions within them. Formation pooled (CONT 5, ARC 3, ACC 2). Japan is a must-include (author, 9 November): the two prefectural-lidar windows are the reliable Honshu members; the two GSI windows qualify only on laser-surveyed tiles. Reserve: Midland Valley of Scotland, 55.95 N 3.80 W, SCOT.
 
 ## Bank huge-T (tropical): 9 DSM windows on 4 islands, plus the analogue set
 
@@ -79,4 +81,4 @@ Spread (route 1): four islands, three regions (the Indian Ocean, the Sunda shelf
 
 ## Register delta
 
-WALES (DataMapWales lidar, Welsh Government, OGL v3), ARCTICDEM, SCOT, DEMNAS (Indonesia BIG), TANDEMX (DLR 12 m, science proposal), GLO30 (organization records only).
+WALES (DataMapWales lidar, Welsh Government, OGL v3), HYOGO, SHIZUOKA, ARCTICDEM, SCOT, DEMNAS (Indonesia BIG), TANDEMX (DLR 12 m, science proposal), GLO30 (organization records only).

@@ -36,7 +36,7 @@ Spread: 6 islands in five regions (Hawaii, the Caribbean, the Indian Ocean, Mela
 | 7 | anticosti | Anticosti Island | CARB (tilted limestone platform) | 7,943 | 49.45 N 63.00 W | QCLIDAR (Quebec provincial lidar) | DTM lidar | 1 m | NAD83(CSRS) / CGVD2013 | CC BY 4.0 (to confirm) | moderate: new provider | C2 limestone canyons; F2 cliffs; H bogs |
 | 8 | kangaroo_island | Kangaroo Island | CONT (lateritic plateau) | 4,405 | 35.80 S 137.25 E | ELVIS (South Australia) | DTM lidar | 1-2 m | GDA2020 MGA53 / AHD | CC BY 4.0 | moderate | C1 plateau edge; F2 cliffs; F3 dunes |
 | 9 | haida_gwaii_graham | Graham Island, Haida Gwaii | ACC (accreted, lowland and ranges) | 6,361 | 53.60 N 132.40 W | LIDARBC | DTM lidar | 1 m | NAD83(CSRS) / CGVD2013 | OGL-BC | high: coverage not confirmed | A4 boggy lowland; M-COL-UP west-coast ranges; F3 |
-| 10 | shikoku_interior | Shikoku | ARC/ACC (Shikoku mountains) | 18,800 | 33.75 N 133.50 E | GSI | photogrammetric / laser where present | 5 m | JGD2011 / T.P. | GSI terms | high: forested | M-COL-UP; G deep valleys; SEA |
+| 10 | shikoku_interior | **Shikoku, Japan (must-include)** | ARC/ACC (Shikoku mountains) | 18,800 | 33.75 N 133.50 E | GSI | photogrammetric / laser where present | 5 m | JGD2011 / T.P. | GSI terms | high: forested | M-COL-UP; G deep valleys; SEA |
 
 Spread: 10 islands in six regions (Mediterranean, the Atlantic Canaries, NE North America, the NE Pacific, southern Australia, Japan). Formation pooled (ACC 4, HS 1, DEP 1, CONT 2, CARB 1, ARC 1).
 

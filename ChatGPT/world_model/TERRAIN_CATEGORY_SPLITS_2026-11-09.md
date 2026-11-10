@@ -17,7 +17,7 @@ Root files (AGENTS.md, the decision queue, the manifest) are integrator-only. Th
 | Andean, Himalayan and other bare-earth gaps | **Fine DSM above treeline** | Fine stereo surface models are admitted ONLY over unvegetated rock and ice (NASA High Mountain Asia 8 m, ArcticDEM and REMA 2 m and comparable), with vegetation masks and per-example DSM qualification. Bare earth stays required everywhere else. This is an explicit, bounded exception to brief section 5's "no DSM substituted where bare earth is required". |
 | Bank sizing against district instances | **Per composition unit** | As in LP-E024: a category bank must comfortably exceed the largest single composition unit it serves, single use per source within a unit; reuse across units is permitted through gradient adaptation (never transplantation). |
 
-**1c. Island instructions and answers (later the same session):** verbatim, "Ensure there is an island class roster of terrain for huge, large, medium and small islands, divided based on latitude and formation type, again with 7-15 examples in each" and "vancouver island, england, scotland, new zealand, hawaii, madagascar, iceland, and greenland are must includes in the list". Answers: banks per size x latitude band with formation per example (sub-banks where 7+ exist); tropical huge and large islands fed by "tropical dsm plus analogue build to provide largest cross set of data for generation" (verbatim); islets fold into the small class; low Arctic tundra counts as unvegetated under the DSM ruling. Detail: `ISLAND_TERRAIN_CLASS_FRAMEWORK_2026-11-09.md`.
+**1c. Island instructions and answers (later the same session):** verbatim, "Ensure there is an island class roster of terrain for huge, large, medium and small islands, divided based on latitude and formation type, again with 7-15 examples in each" and "vancouver island, england, scotland, new zealand, hawaii, madagascar, iceland, and greenland are must includes in the list". Answers: banks per size x latitude band with formation per example (sub-banks where 7+ exist); tropical huge and large islands fed by "tropical dsm plus analogue build to provide largest cross set of data for generation" (verbatim); islets fold into the small class; low Arctic tundra counts as unvegetated under the DSM ruling. Then, verbatim: "include japanese islands in must include." Detail: `ISLAND_TERRAIN_CLASS_FRAMEWORK_2026-11-09.md`.
 
 Why the sizing question arose: the largest LP instances are far larger than any 7-15 bank (D09 LP-E023 9,027,743 km2, D15 LP-E041 2,843,247 km2, D01 LP-E002 2,726,693 km2, measured from `districts_20260920_v9/lp_districts.json`), while a 15-area bank at 40 x 40 km holds about 24,000 km2. The brief's section 4.3 wording ("exceed the largest single district instance") is read through this ruling as "the largest single composition unit".
 
@@ -67,7 +67,9 @@ Legacy-class mapping (for the coverage matrix, proposed): D01 maps to alpine and
 
 Which of the 15 D15 instances takes which category is a per-instance determination for the author; this record assigns none.
 
-## 5. Rosters produced against these splits (all AWAITING author approval)
+## 5. Rosters produced against these splits
+
+Approval state: the ten plains, fjord and alpine rosters were **APPROVED by the author on 9 November** ("Approve all"), releasing discovery and acquisition attempts under the standing envelope; the alpine approval accepts the alpine row of the pairing table only. The four island rosters remain AWAITING approval.
 
 | Category | Roster file | Areas (core + reserve) |
 |---|---|---|
@@ -82,10 +84,10 @@ Which of the 15 D15 instances takes which category is a per-instance determinati
 | Alpine x mountain valley | `MOUNTAIN_ALPINE_VALLEY_SOURCE_ROSTER_2026-11-09.md` | 9 |
 | Alpine x uplands | `MOUNTAIN_ALPINE_UPLANDS_SOURCE_ROSTER_2026-11-09.md` | 8 |
 
-| Islands huge (T / M / P) | `ISLANDS_HUGE_SOURCE_ROSTER_2026-11-09.md` | 9 DSM + analogue set / 8 / 9 |
-| Islands large (T / M / P) | `ISLANDS_LARGE_SOURCE_ROSTER_2026-11-09.md` | 10 DSM + analogue set / 12 / 10 |
+| Islands huge (T / M / P) | `ISLANDS_HUGE_SOURCE_ROSTER_2026-11-09.md` | 9 DSM + analogue set / 10 / 9 |
+| Islands large (T / M / P) | `ISLANDS_LARGE_SOURCE_ROSTER_2026-11-09.md` | 10 DSM + analogue set / 13 / 10 |
 | Islands medium (T / M / P) | `ISLANDS_MEDIUM_SOURCE_ROSTER_2026-11-09.md` | 8 / 10 / 8 |
-| Islands small incl. islets (T / M / P) | `ISLANDS_SMALL_SOURCE_ROSTER_2026-11-09.md` | 11 / 13 / 11 |
+| Islands small incl. islets (T / M / P) | `ISLANDS_SMALL_SOURCE_ROSTER_2026-11-09.md` | 11 / 15 / 11 |
 
 Shared provider facts: `TERRAIN_REFERENCE_PROVIDER_SHEET_2026-11-09.md`. The alpine rosters depend on the alpine row of the pairing table; if the author re-pairs, they are re-cut, not discarded.
 
