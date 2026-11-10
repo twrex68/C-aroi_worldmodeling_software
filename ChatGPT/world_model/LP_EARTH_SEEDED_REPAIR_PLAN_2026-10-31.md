@@ -3459,3 +3459,13 @@ Wall-clock spent: 876.9 s from 2026-11-10 14:44:00 UTC through this close (2026-
 Compute and disk consumed: 101.342245 s owned, 33.38 s engineering suite, peak job memory 1,199,570,944 bytes; 356468338 new retained bytes; free disk 591527944192 bytes.
 Files added: 87 inventoried files, including metadata, original and derived payloads, receipts, scripts, test report and before-close snapshots; no file-count cap.
 Product value: a fifth large LP-E024 reference view is available for qualification, adding Oceania coverage while retaining source fidelity evidence, failed attempts and all author holds.
+
+## 10 November 2026: required solver repair and fixed-source coverage result
+
+**10 November - solver absence now fails; NSW coverage gap recorded.** Project-local numerical environment verified, 270 tests pass without skips with user-site unavailable. Fixed NSW view contains NoData; no 25 m grids or eligibility produced. Records: ChatGPT/world_model/SOLVER_ENVIRONMENT_REPAIR_2026-11-10.md and LP_E024_NSW_SOURCE_ROUND_2026-11-10.md. Owners 375; remaining 25205.72 s; attempts 7/14, layouts 93/101; output remaining 18568430411 bytes. Exclusion masks remain HELD. Next provider: IGN France.
+
+Nine owners, including three failures, consumed 59.914493 s; the pre-owner sandbox failure adds 0.3067216 s. All children closed. The original source, failed readback and diagnostic are preserved. Required-import regressions pass; the final full suite took 48.805851 s. Both manifests validate with production readiness false.
+Wall-clock spent: 1273.0 s from 2026-11-10T18:21:28+00:00 through 2026-11-10T18:42:40.980036+00:00; Git/CI follow.
+Compute and disk consumed: 60.221214 s charged; peak job memory 784404480 bytes; 753656055 newly retained bytes, 589560655872 free bytes. Pip temporary deletions were not individually measured. Engineering tests remain separate from owned terrain time.
+Files added: 4668 inventoried files, including the isolated environment, wheels, original source, records, scripts and snapshots; no file-count cap.
+Product value: solver tests cannot silently disappear from a green suite, and NSW insufficient coverage is explicit before bank admission. Existing accepted geography, source arrays, producer pins, terrain attempts and layout counts remain preserved.
