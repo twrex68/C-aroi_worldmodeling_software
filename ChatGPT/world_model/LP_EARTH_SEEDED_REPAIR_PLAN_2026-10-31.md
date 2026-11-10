@@ -3449,3 +3449,13 @@ Wall-clock spent: integration through this close on 9 November; session start wa
 Compute and disk consumed: 1.817069 s owned restore; 27.48 s first suite and 34.80 s final suite (engineering checks); 2926269685 newly accounted bytes, including prior ASP install/archive; free disk 594573275136 bytes.
 Files added: 22 imported assembly documents plus 80 inventoried restore, verification and close files (including user-site package files; no file-count cap).
 Product value: approved reference-bank decisions are available to the production track, its installed stereo route is bound to evidence, and the supported local solver tests execute again; qualification and author holds remain intact.
+
+## 10 November 2026: Southland source acquisition and readback
+
+**10 November - Southland source acquired and read back at 25 m.** The fixed LP-E024 NZ candidate now has a 50 km view and a 53 km support grid, both reloaded exactly. Original 8 m delivery from locked 3 m LiDAR overviews and a native 1 m centre sample are retained. Qualification is pending; exclusion masks remain HELD. Record: ChatGPT/world_model/LP_E024_SOUTHLAND_ACQUISITION_2026-11-10.md. Owners 366; remaining 25265.94 s; attempts 7/14, layouts 93/101; output remaining 19322086466 bytes. Next provider: ELVIS NSW rolling slopes.
+
+Existing raw-GIS downloader and GDAL source sampler reused. Eight owner attempts, including the output-parent failure, two strict CRS-check failures and the oversized-member guard failure, are retained and charged. Final readback verifies explicit projection/datum parameters and coordinate transforms using original WKT, lossless row-window tiling, finite 53 km support and exact saved float32 arrays. No core producer changed. Native sample comparison RMS 0.050712 m is local evidence only. Scientific imagery and morphology remain pending. All 266 tests pass without skips in 33.38 s; manifest valid (75 identities), production_ready false.
+Wall-clock spent: 876.9 s from 2026-11-10 14:44:00 UTC through this close (2026-11-10T14:58:36.925146+00:00); Git/CI follow.
+Compute and disk consumed: 101.342245 s owned, 33.38 s engineering suite, peak job memory 1,199,570,944 bytes; 356468338 new retained bytes; free disk 591527944192 bytes.
+Files added: 87 inventoried files, including metadata, original and derived payloads, receipts, scripts, test report and before-close snapshots; no file-count cap.
+Product value: a fifth large LP-E024 reference view is available for qualification, adding Oceania coverage while retaining source fidelity evidence, failed attempts and all author holds.
