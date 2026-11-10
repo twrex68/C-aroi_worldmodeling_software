@@ -1,0 +1,103 @@
+{
+  "status": "UNIT1_PRECONDITIONS_P2_P5_SAVED_NOT_ACCEPTANCE",
+  "plan": "ChatGPT/world_model/LP_UNIT1_COMPLETE_SUPPORT_PLAN_2026-11-09.md",
+  "p2": {
+    "check": "P2_named_receiving_water",
+    "path_record": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\holistic_receiving_qualification_20261102\\READBACK.json",
+    "path_record_sha256": "e7dc28bae201a078caf98332589a8b18d7f1a76271f071e5cf9d7d957b28428a",
+    "path_samples": 457,
+    "maximum_sample_rise_m": -0.1458740234375,
+    "outlet_native_yx": [
+      3414.0,
+      5411.0
+    ],
+    "outlet_height_m": 308.1680908203125,
+    "outlet_lat_lon": [
+      39.84788627661082,
+      83.88830783099112
+    ],
+    "terminal_native_yx": [
+      3870.0,
+      5508.0
+    ],
+    "terminal_height_m": 0.0,
+    "terminal_lat_lon": [
+      34.265208884793715,
+      85.0821988258136
+    ],
+    "reading": "The prescribed receiving course reaches sea level on the LP east coast. That shore lies in the KUNIS SEA accepted footprint region: the authored Kunis closures (P1d/P1e, three yellow cuts at longitudes 75-100 E and latitudes 7 N to -31 S) bound this water far south of the terminal, and the Libera marks (P1c) sit at longitudes 8-32 E, on the far side of the continent.",
+    "named_water_reading": "W-SEA-KUNIS (Kunis Sea)",
+    "author_confirmation_requested": true,
+    "registrations": {
+      "p1e_sha256": "f7c36df32b3cbc26331a4bef5748ad4fce846de6f965da7899d05b92d9e7752e",
+      "p1c_sha256": "50f615f651d7ad0ad5481a4a80361652318e0fdf4ceb8308f1678178faa1a3b1"
+    },
+    "limitation": "The footprints are accepted source-image interpretations, not snapped native-shore polygons; the naming is a reading for the author, not an acceptance."
+  },
+  "p3": {
+    "check": "P3_ta019_carrand_falls_mask",
+    "control": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\Review\\overlays and ai output\\S13_compositions\\control_LPF-b1_full.json",
+    "control_sha256": "6bcdb052972b936a12403a0f3b3a2dacb491945c5eab5b37a11b45eba255794c",
+    "falls_native_bbox": {
+      "y0": 1543.648,
+      "y1": 1596.09,
+      "x0": 4585.3859999999995,
+      "x1": 4625.726
+    },
+    "falls_lat_range": [
+      62.10403771818593,
+      62.746070103672054
+    ],
+    "falls_lon": [
+      73.72652309079142,
+      74.22303404678254
+    ],
+    "unit_frame_lat_range": [
+      39.131582589409994,
+      40.27032203504249
+    ],
+    "unit_frame_lon_range": [
+      83.4882435442139,
+      84.48530774134103
+    ],
+    "overlap": false,
+    "nearest_separation_km": 4179.625037199834,
+    "verdict": "The R138 falls / Carrand raise site lies over 20 degrees of latitude from the unit frame; the unit cannot touch the raise area. The r138_raise_mask_native.npy frame question (TA-019) therefore does not gate THIS unit; it stays open for any future Carrand-area work."
+  },
+  "p4": {
+    "check": "P4_riftlands_rim",
+    "record": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\production_geography_review_20261103\\READBACK.json",
+    "record_sha256": "cadbefe78103a19a0d0a1b9aab6b9e21d5c9941c33bf0d39fa8fe4ef4c87f84b",
+    "rim_native_bbox": [
+      3318,
+      3364,
+      5400,
+      5465
+    ],
+    "rim_cells": 1168,
+    "rim_protect_flag": true,
+    "frame_native_bounds": [
+      3380,
+      3473,
+      5379,
+      5460
+    ],
+    "disjoint": true,
+    "verdict": "The 1,168-cell protected rim component (native rows 3318-3364) lies wholly north of the frame native extent (rows 3380-3473); the unit writes nothing there."
+  },
+  "p5": {
+    "check": "P5_host_checkpoint",
+    "clarabel": "0.11.1 import-verified",
+    "free_disk_bytes": 610065096704,
+    "free_floor_bytes": 68719476736,
+    "git_head": "129526278c419a9655b9aa2599d8dc5536678b53",
+    "verdict": "Host ready; the 9 Nov user-site loss is restored and verified."
+  },
+  "p1_status": "P1 (unit-scale course constraints) runs as its own owned step next; it was never part of this read-only evidence pass.",
+  "terrain_attempts": 0,
+  "layouts": 0,
+  "limitations": [
+    "P2 names the receiving water as a reading for the author; footprint snapping and marine decisions stay open.",
+    "All checks are read-only record and geometry evidence; no terrain, charge-free verdicts do not replace the scientific gates."
+  ]
+}

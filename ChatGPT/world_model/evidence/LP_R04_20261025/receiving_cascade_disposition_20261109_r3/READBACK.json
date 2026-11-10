@@ -1,0 +1,51 @@
+{
+  "status": "CONNECTED_CASCADE_DISPOSITION_R3_NOT_ACCEPTANCE",
+  "fit_sha256": "02e819419b86caad7d6c95c260283fc82a65ce50deb54a1292ae3e63cd31e2b7",
+  "transient_kernel_sha256": "d05a9d7f9693858ad1457385dc8ae3635e980891d9606536454a03d312df98dd",
+  "fixtures": 76,
+  "components": 464,
+  "topological": 464,
+  "cyclic": [],
+  "no_exit": [],
+  "seed_mode": "border_and_unowned",
+  "flood_depth_match": "priority-flood water level reproduces the saved spill-depth field on all labeled cells within 1e-6 m",
+  "classes_after_cascade": {
+    "seasonal": 228,
+    "perennial_spilling": 228,
+    "perennial_closed": 8
+  },
+  "unresolved": [],
+  "component_57_dependents": [
+    70
+  ],
+  "edge_direct_annual_m3": 874933.2629749558,
+  "edge_via_pools_annual_m3": 0.0,
+  "edge_total_annual_m3": 874933.2629749558,
+  "unowned_outflow_annual_m3": 7426120.942502329,
+  "delivered_to_unresolved_annual_m3": 0.0,
+  "solved_system_in_m3": 265749776.64994097,
+  "solved_system_out_m3": 265749776.64992365,
+  "solved_system_residual_m3": 1.7315149307250977e-05,
+  "residual_note": "inflow + unmet evaporative demand = outflow + periodic dS per solve; the system residual aggregates multi-pool composition bookkeeping (wet-start refill deductions) and periodic carryover, and is reported, not hidden. Every transfer is delivered exactly once by construction and verified by the fixtures.",
+  "external_obligations": {
+    "upstream_course_entry": {
+      "node": 0,
+      "local_yx": [
+        230,
+        477
+      ],
+      "distance_to_window_edge_cells": 129
+    },
+    "boundary_catchment_components": [],
+    "open_downstream_footprint": "bank nodes 389-393; the recorded not-an-outlet end; onward receiving water identity beyond the window is unproven",
+    "external_inflow": "No inflow from outside the window is represented; the authored course carries real upstream water whose magnitude needs upstream support. This is a failure of admission for whole-unit acceptance, stated, not zero-filled."
+  },
+  "terrain_attempts": 0,
+  "layouts": 0,
+  "limitations": [
+    "One-pass topological propagation at annual periodicity: upstream overflow phases from the final periodic year are delivered downstream in the same phase; storage initial conditions are not co-cycled across components.",
+    "Component 57 stays budget-bounded; water delivered toward it is recorded as delivered-to-unresolved, and its own overflow is an explicit unknown for its dependents.",
+    "All prior hierarchy and single-pool approximations (wet-start merged regime, 2 m column extensions, saddle-contact widths, 1.7 weir coefficient) carry over.",
+    "Disposition evidence only; pond, lake and drainage acceptance stay with the author and the scientific gates."
+  ]
+}

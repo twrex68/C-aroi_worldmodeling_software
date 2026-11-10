@@ -51,7 +51,9 @@ jobs:
           with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as stream:
               stream.write('PYTHONPATH=' + paths + '\n')
               stream.write('NUMBA_CACHE_DIR=' + str(Path(os.environ['RUNNER_TEMP']) / 'numba-cache') + '\n')
-      - name: Verify pinned production manifest (not terrain acceptance)
+      - name: Verify pinned production manifest v2 with its runner binding (not terrain acceptance)
+        run: python -B -m world_model.production_readiness ChatGPT/world_model/profiles/lp_production_manifest_v2.json
+      - name: Verify the immutable v1 planning manifest (not terrain acceptance)
         run: python -B -m world_model.production_readiness ChatGPT/world_model/profiles/lp_production_manifest_v1.json
       - name: Run reusable tests
         run: python -B ChatGPT/world_model/tools/run_contract_tests_v4.py --report test-results/contracts.json

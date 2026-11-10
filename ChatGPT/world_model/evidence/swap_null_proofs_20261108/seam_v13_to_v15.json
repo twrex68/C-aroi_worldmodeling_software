@@ -1,0 +1,81 @@
+{
+ "schema": "swap-null-proof-v1",
+ "baseline": {
+  "generation": "v3_new_world\\modeling\\intermediates\\rf1\\downstream_review_20261030_fit_floor_lp_r3\\seam_grade_20261030_fit_floor_lp",
+  "producer": "l3_seam_grade_v13.py",
+  "seconds": 330.0
+ },
+ "candidate": {
+  "producer": "l3_seam_grade_v15.py",
+  "sha256": "5b012db3900822d2492038e969f399621932bd3556742db0a2d0ce23b42ba058",
+  "generation": "v3_new_world\\modeling\\intermediates\\rf1\\swap_null_seam_v15_20261108_lp"
+ },
+ "run": {
+  "return_code": 0,
+  "elapsed_seconds": 280.87,
+  "owner_report": "ChatGPT\\world_model\\evidence\\swap_null_proofs_20261108\\seam_v13_to_v15_owner"
+ },
+ "gate": "every .npy/.npz output bit-exact against the verified baseline hashes",
+ "files": {
+  "lp_lem.npy": {
+   "status": "bit_exact",
+   "gated": true
+  },
+  "lp_lem_domain.npy": {
+   "status": "bit_exact",
+   "gated": true
+  },
+  "lp_lem_raw.npy": {
+   "status": "bit_exact",
+   "gated": true
+  },
+  "lp_lem_start.npy": {
+   "status": "bit_exact",
+   "gated": true
+  },
+  "lp_plateau_width_cap.json": {
+   "status": "bit_exact",
+   "gated": false
+  },
+  "lp_seam_ceiling_lift.npz": {
+   "status": "bit_exact",
+   "gated": true
+  },
+  "lp_seam_cells.npz": {
+   "status": "bit_exact",
+   "gated": true
+  },
+  "lp_seam_grade_plate.png": {
+   "status": "bit_exact",
+   "gated": false
+  },
+  "lp_seam_graded.npy": {
+   "status": "bit_exact",
+   "gated": true
+  },
+  "pass_frame_v19.npz": {
+   "status": "bit_exact",
+   "gated": true
+  },
+  "pass_ramp_v24.npz": {
+   "status": "bit_exact",
+   "gated": true
+  },
+  "pass_routes_v19.json": {
+   "status": "bit_exact",
+   "gated": false
+  },
+  "report.json": {
+   "status": "different",
+   "gated": false
+  },
+  "seam_grade_report.json": {
+   "status": "different",
+   "gated": false
+  }
+ },
+ "extra_files": [],
+ "gated_failures": [],
+ "passed": true,
+ "meaning": "null-path preservation evidence only; not scientific qualification, terrain acceptance or launch authority"
+}

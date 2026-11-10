@@ -188,6 +188,29 @@ def main(a):
         doc = extract_bindings('raise RuntimeError("executed")\nstep("S", "o", "w", ["s_v1.py"])\n')
         self.assertEqual(doc['producers'], ['s_v1.py'])
 
+    def test_a_repository_relative_stage_root_resolves_a_slashed_producer(self):
+        doc = extract_bindings("step('X', 'o', 'w', ['pkg/tools/run.py'])")
+        manifest = {'stages': [{'id': 'X', 'candidate_path': 'pkg/tools/run.py'}]}
+        row = compare_manifest(doc, manifest, producer_root='scripts', stage_roots={'X': ''})[0]
+        self.assertIs(row['candidate_observed'], True)
+        without = compare_manifest(doc, manifest, producer_root='scripts')[0]
+        self.assertIs(without['candidate_observed'], False)
+
+    def test_a_declaration_resolves_only_a_stage_with_no_step(self):
+        source = ("PRODUCTION_STAGE_DECLARATIONS = {'lib': 'support.py', 'run': 'other.py'}\n"
+                  "step('run', 'o', 'w', ['real.py'])\n")
+        doc = extract_bindings(source)
+        manifest = {'stages': [{'id': 'lib', 'candidate_path': 'scripts/support.py'},
+                               {'id': 'run', 'candidate_path': 'scripts/other.py'}]}
+        rows = {row['stage']: row for row in compare_manifest(doc, manifest, producer_root='scripts')}
+        self.assertEqual(rows['lib']['status'], 'declared_static_match')
+        self.assertIs(rows['lib']['candidate_observed'], True)
+        self.assertEqual(rows['run']['status'], 'no_static_match')
+
+    def test_a_dynamic_declaration_is_not_recorded(self):
+        doc = extract_bindings("PRODUCTION_STAGE_DECLARATIONS = {'lib': picked}\n")
+        self.assertEqual(doc['declarations'], {})
+
 
 if __name__ == '__main__':
     unittest.main()

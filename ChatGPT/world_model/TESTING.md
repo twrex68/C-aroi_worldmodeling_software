@@ -9,9 +9,11 @@ Git Bash, with the approved Python environment already installed:
 ```bash
 export PYTHONPATH="$(pwd -W)/ChatGPT;$(pwd -W)/v3_new_world/modeling/scripts"
 export PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMBA_NUM_THREADS=1
-python -B -m world_model.production_readiness ChatGPT/world_model/profiles/lp_production_manifest_v1.json
+python -B -m world_model.production_readiness ChatGPT/world_model/profiles/lp_production_manifest_v2.json
 python -B ChatGPT/world_model/tools/run_contract_tests_v4.py --report test-results/local-001.json
 ```
+
+Manifest v2 (8 November) carries the reconciled producer pins, the fit_floor stage, the runner v60 binding block, the environment lock and the coverage summary; validating it also statically extracts runner v60 and requires every stage's candidate to be observed, with the production hold intact. v1 remains the immutable 7 November planning record and still validates with the same command. A reported binding match is static selection evidence, never integration, qualification or launch authority; the per-swap window proofs belong to the pending integration allowance.
 
 The command above uses Git Bash's Windows-form working directory for Windows Python. On Linux/macOS, use `$PWD` instead of `$(pwd -W)` and a colon instead of the semicolon. Choose a fresh report name for each attempt; failed records are not overwritten. Use `--suite contracts` or `--suite terrain` for focused diagnosis. Run the complete suite before integration/push. The CI dependency file pins the versions verified in the current local environment and official PyPI; it installs only on the disposable CI runners. Local installation still follows author approval rules.
 
