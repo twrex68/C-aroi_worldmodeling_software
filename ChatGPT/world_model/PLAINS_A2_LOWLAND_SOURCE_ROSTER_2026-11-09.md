@@ -42,7 +42,7 @@ Reserve (promoted only if a core area fails discovery): 10, brandenburg_barnim, 
 
 ## Explicit gaps (recorded, not skipped)
 
-Update, 9 November: under the author's confidence-weighted DSM ruling, gap-fill candidates and fallbacks for this category are proposed in `DSM_GAP_FILL_SUPPLEMENT_2026-11-09.md` (awaiting approval); the gaps below stand until it is approved.
+Update, 9 November: under the author's confidence-weighted DSM ruling, gap-fill candidates and fallbacks for this category are proposed in `DSM_GAP_FILL_SUPPLEMENT_2026-11-09.md` (approved 9 November); the gaps below are filled by those additions where TanDEM-X or GSI access succeeds, and stand otherwise.
 
 - **Africa:** no open bare-earth lidar or DTM lineage known for African lowland plains (continental products are surface models; GLO-30 is discovery only).
 - **Eastern European and Central Asian steppe lowlands:** no open fine DTM known.

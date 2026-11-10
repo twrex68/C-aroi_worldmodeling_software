@@ -1,6 +1,6 @@
 # Large islands (20,000-200,000 km2): global source roster, 9 November 2026
 
-**Status: AWAITING AUTHOR APPROVAL**, on the proposed structure in `ISLAND_TERRAIN_CLASS_FRAMEWORK_2026-11-09.md`. Approval authorizes discovery and acquisition attempts only; every per-source gate runs first. Providers: `TERRAIN_REFERENCE_PROVIDER_SHEET_2026-11-09.md`; border codes: splits record section 6 plus REEF and SHELF.
+**Status: APPROVED by the author on 9 November 2026** ("Approve both": the island rosters and the DSM gap-fill supplement). This releases discovery and acquisition attempts under the standing envelope; it is not qualification or terrain acceptance, and every per-source gate still runs before an area joins the qualified bank. Built on the structure confirmed in `ISLAND_TERRAIN_CLASS_FRAMEWORK_2026-11-09.md`. Approval authorizes discovery and acquisition attempts only; every per-source gate runs first. Providers: `TERRAIN_REFERENCE_PROVIDER_SHEET_2026-11-09.md`; border codes: splits record section 6 plus REEF and SHELF.
 
 Cëaroi demand: 130 large islands (61 tropical, 31 temperate, 38 polar). The inventory's plateau contract applies to Cëaroi (majority at the 2,000 m class, 30-60 percent plateau cover, 10/40/50 busy/medium/low; R100, R101-2), and the R101-3 "mid mountain islands" (Odar Set and the arc exceptions) run rougher and higher than average: their modules should weight the rugged examples below (South Island, Vancouver Island, Iceland's Troll peninsula).
 

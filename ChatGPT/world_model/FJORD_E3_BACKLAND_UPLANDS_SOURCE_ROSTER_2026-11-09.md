@@ -44,7 +44,7 @@ Reserve: 11, padjelanta, Padjelanta plateau, Swedish Lapland, 67.30 N 16.60 E, L
 
 ## Explicit gaps
 
-Update, 9 November: under the author's confidence-weighted DSM ruling, gap-fill candidates and fallbacks for this category are proposed in `DSM_GAP_FILL_SUPPLEMENT_2026-11-09.md` (awaiting approval); the gaps below stand until it is approved.
+Update, 9 November: under the author's confidence-weighted DSM ruling, gap-fill candidates and fallbacks for this category are proposed in `DSM_GAP_FILL_SUPPLEMENT_2026-11-09.md` (approved 9 November); the gaps below are filled by those additions where TanDEM-X or GSI access succeeds, and stand otherwise.
 
 - **South America:** Patagonian and Chilean fjord backlands: no open bare-earth lineage; forested lower slopes exclude the DSM exception; the unvegetated high plateaus have no open fine stereo DSM known.
 - **Russia and Greenland interiors:** ArcticDEM-covered and admissible, but Greenland's backland is mostly ice sheet; not proposed until the lidar and Svalbard members are tested.

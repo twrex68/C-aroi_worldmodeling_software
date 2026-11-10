@@ -71,7 +71,7 @@ Which of the 15 D15 instances takes which category is a per-instance determinati
 
 ## 5. Rosters produced against these splits
 
-Approval state: the ten plains, fjord and alpine rosters were **APPROVED by the author on 9 November** ("Approve all"), releasing discovery and acquisition attempts under the standing envelope; the alpine approval accepts the alpine row of the pairing table only. The four island rosters remain AWAITING approval.
+Approval state: the ten plains, fjord and alpine rosters were **APPROVED by the author on 9 November** ("Approve all"), releasing discovery and acquisition attempts under the standing envelope; the alpine approval accepts the alpine row of the pairing table only. The four island rosters and the DSM gap-fill supplement were then **APPROVED** ("Approve both"). Every roster in this table is now approved for discovery and acquisition attempts; the confidence weighting formula and the mountain pairing rows other than alpine remain proposals.
 
 | Category | Roster file | Areas (core + reserve) |
 |---|---|---|
@@ -90,7 +90,7 @@ Approval state: the ten plains, fjord and alpine rosters were **APPROVED by the 
 | Islands large (T / M / P) | `ISLANDS_LARGE_SOURCE_ROSTER_2026-11-09.md` | 10 DSM + analogue set / 13 / 10 |
 | Islands medium (T / M / P) | `ISLANDS_MEDIUM_SOURCE_ROSTER_2026-11-09.md` | 8 / 10 / 8 |
 | Islands small incl. islets (T / M / P) | `ISLANDS_SMALL_SOURCE_ROSTER_2026-11-09.md` | 11 / 15 / 11 |
-| DSM gap-fill supplement (all of the above) | `DSM_GAP_FILL_SUPPLEMENT_2026-11-09.md` | 18 additions, awaiting approval |
+| DSM gap-fill supplement (all of the above) | `DSM_GAP_FILL_SUPPLEMENT_2026-11-09.md` | 18 additions, approved |
 
 Shared provider facts: `TERRAIN_REFERENCE_PROVIDER_SHEET_2026-11-09.md`. The alpine rosters depend on the alpine row of the pairing table; if the author re-pairs, they are re-cut, not discarded.
 

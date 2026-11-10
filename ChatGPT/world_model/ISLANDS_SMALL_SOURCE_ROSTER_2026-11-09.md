@@ -1,6 +1,6 @@
 # Small islands (100-2,000 km2): global source roster, 9 November 2026
 
-**Status: AWAITING AUTHOR APPROVAL**, on the proposed structure in `ISLAND_TERRAIN_CLASS_FRAMEWORK_2026-11-09.md`. Approval authorizes discovery and acquisition attempts only; every per-source gate runs first. Providers: `TERRAIN_REFERENCE_PROVIDER_SHEET_2026-11-09.md`; border codes: splits record section 6 plus REEF and SHELF.
+**Status: APPROVED by the author on 9 November 2026** ("Approve both": the island rosters and the DSM gap-fill supplement). This releases discovery and acquisition attempts under the standing envelope; it is not qualification or terrain acceptance, and every per-source gate still runs before an area joins the qualified bank. Built on the structure confirmed in `ISLAND_TERRAIN_CLASS_FRAMEWORK_2026-11-09.md`. Approval authorizes discovery and acquisition attempts only; every per-source gate runs first. Providers: `TERRAIN_REFERENCE_PROVIDER_SHEET_2026-11-09.md`; border codes: splits record section 6 plus REEF and SHELF.
 
 Cëaroi demand: 90 small islands (10 tropical, 36 temperate, 44 polar) plus, if the author folds them in, 590 islets (122 / 263 / 205). The plateau contract's small class is 500 m (R100, R101-2).
 
@@ -73,7 +73,7 @@ Spread: 11 islands in six regions (Scotland, the Norwegian coast, the North Atla
 
 ## Explicit gaps (all small banks)
 
-Update, 9 November: under the author's confidence-weighted DSM ruling, gap-fill candidates and fallbacks for this category are proposed in `DSM_GAP_FILL_SUPPLEMENT_2026-11-09.md` (awaiting approval); the gaps below stand until it is approved.
+Update, 9 November: under the author's confidence-weighted DSM ruling, gap-fill candidates and fallbacks for this category are proposed in `DSM_GAP_FILL_SUPPLEMENT_2026-11-09.md` (approved 9 November); the gaps below are filled by those additions where TanDEM-X or GSI access succeeds, and stand otherwise.
 
 - Tropical atolls and reef islands (Pacific and Indian Ocean): no open fine DTM known beyond a few US territories; atolls are near-flat and need survey-grade data.
 - Madeira and the Azores (Portugal): open fine lidar not confirmed.

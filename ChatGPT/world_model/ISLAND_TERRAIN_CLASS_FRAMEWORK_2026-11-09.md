@@ -1,6 +1,6 @@
 # Island terrain class framework, 9 November 2026
 
-**Status: STRUCTURE CONFIRMED by the author on 9 November (section 7); the four size-class rosters built on it are AWAITING APPROVAL.** This document sets out how the author's island instruction is applied, the Cëaroi demand it serves, and the author's answers. It approves no roster or acquisition.
+**Status: STRUCTURE CONFIRMED by the author on 9 November (section 7); the four size-class rosters built on it were APPROVED by the author on 9 November ("Approve both").** This document sets out how the author's island instruction is applied, the Cëaroi demand it serves, and the author's answers. It approves no roster or acquisition.
 
 ## 1. Author instructions (9 November, this session, verbatim)
 

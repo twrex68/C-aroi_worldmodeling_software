@@ -40,7 +40,7 @@ Per-composition-unit sizing (9 Nov ruling). Valleys are long and narrow; each fo
 
 ## Explicit gaps
 
-Update, 9 November: under the author's confidence-weighted DSM ruling, gap-fill candidates and fallbacks for this category are proposed in `DSM_GAP_FILL_SUPPLEMENT_2026-11-09.md` (awaiting approval); the gaps below stand until it is approved.
+Update, 9 November: under the author's confidence-weighted DSM ruling, gap-fill candidates and fallbacks for this category are proposed in `DSM_GAP_FILL_SUPPLEMENT_2026-11-09.md` (approved 9 November); the gaps below are filled by those additions where TanDEM-X or GSI access succeeds, and stand otherwise.
 
 - **South America, Asia, Africa:** no open bare-earth lineage for alpine valleys (Andean and Himalayan valleys belong to those families' banks).
 - **Japan:** Kurobe and Azusa valleys are forested; GSI mountain products are not bare earth, so no Japanese member is proposed.

@@ -42,7 +42,7 @@ Per-composition-unit sizing (9 Nov ruling). Ten areas at +-20 km (1,600 km2) giv
 
 ## Explicit gaps
 
-Update, 9 November: under the author's confidence-weighted DSM ruling, gap-fill candidates and fallbacks for this category are proposed in `DSM_GAP_FILL_SUPPLEMENT_2026-11-09.md` (awaiting approval); the gaps below stand until it is approved.
+Update, 9 November: under the author's confidence-weighted DSM ruling, gap-fill candidates and fallbacks for this category are proposed in `DSM_GAP_FILL_SUPPLEMENT_2026-11-09.md` (approved 9 November); the gaps below are filled by those additions where TanDEM-X or GSI access succeeds, and stand otherwise.
 
 - **Southern Hemisphere:** Chilean archipelagos (Chonos, Chiloe margins), Tierra del Fuego and the Kerguelen are bare-earth gaps; Chilean coasts are vegetated, so the 9 Nov DSM exception does not apply. NZ and Australia have no glacially scoured low coasts of this type (natural scarcity). E2 is therefore Northern-Hemisphere only; recorded, not skipped.
 - **Russia and Arctic Canada:** low skerry coasts exist (White Sea, Canadian Arctic Archipelago) and are ArcticDEM-covered; not proposed yet because the lidar members already meet the floor.
