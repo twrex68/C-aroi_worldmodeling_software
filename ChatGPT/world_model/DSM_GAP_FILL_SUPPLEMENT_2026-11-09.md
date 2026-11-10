@@ -1,6 +1,6 @@
 # DSM gap-fill supplement to the 9 November rosters
 
-**Status: APPROVED by the author on 9 November 2026** ("Approve both": the island rosters and the DSM gap-fill supplement). This releases discovery and acquisition attempts under the standing envelope; it is not qualification or terrain acceptance, and every per-source gate still runs before an area joins the qualified bank. Each addition now belongs to its category bank as a DSM-route member. The weighting formula in `TOPOGRAPHIC_CONFIDENCE_WEIGHTING_2026-11-09.md` remains a proposed implementation for the author's check before any pooled statistic is computed. These are additions made possible by the author's 9 November confidence-weighted DSM ruling (`TOPOGRAPHIC_CONFIDENCE_WEIGHTING_2026-11-09.md`): vegetated fine satellite or photogrammetric surface models accepted for geographic variation, with confidence marked by vegetation amount and influence weighted against better sources. They fill the continental gaps each roster recorded. The approved plains, fjord and alpine rosters are unchanged; on approval, each addition joins its category bank as a DSM-route member with its tier marks. Every bank stays within 7-15.
+**Status: APPROVED by the author on 9 November 2026** ("Approve both": the island rosters and the DSM gap-fill supplement). This releases discovery and acquisition attempts under the standing envelope; it is not qualification or terrain acceptance, and every per-source gate still runs before an area joins the qualified bank. Each addition now belongs to its category bank as a DSM-route member. The weighting formula in `TOPOGRAPHIC_CONFIDENCE_WEIGHTING_2026-11-09.md` remains a proposed implementation for the author's check before any pooled statistic is computed. These are additions made possible by the author's 9 November confidence-weighted DSM ruling (`TOPOGRAPHIC_CONFIDENCE_WEIGHTING_2026-11-09.md`): vegetated fine satellite or photogrammetric surface models accepted for geographic variation, with confidence marked by vegetation amount and influence weighted against better sources. They fill the continental gaps each roster recorded. The approved plains, fjord and alpine core rosters are preserved; the approved additions join their category banks as DSM-route candidates, with qualification still required. Every bank stays within 7-15.
 
 Expected tiers (T1 bare to T6 jungle) and grades (A/B/C) are proposal-time estimates from known land cover; the discovery round measures them per cell. TanDEM-X was withdrawn on 9 November (the author: DLR approves only two 250,000 km2 collections and a personal project is unlikely to qualify). Unless stated, each addition now follows the source search order in `TANDEMX_REPLACEMENT_SOURCING_2026-11-09.md`: an open local DTM where one exists, then EarthDEM public 2 m strips, then regional stereo products, then a self-built SPOT-5 stereo DSM (install approved 9 November), else a FABDEM organization record. Public-strip coverage per footprint is now the supplement's main risk.
 
@@ -31,7 +31,7 @@ Resulting counts: A2 12, A3 14, A4 12, A5 10. Regions gained: Africa in A2, A3 a
 | E2 low fjard | chonos_archipelago | Chonos archipelago (S. America, Chile) | 45.30 S 74.00 W | 20 km | T4-T5 forest and bog / C | first Southern Hemisphere skerry archipelago | E1 channels; F1; SEA |
 | E3 backland | lago_buenos_aires_meseta | Meseta del Lago Buenos Aires (S. America, Argentina) | 46.80 S 71.20 W | 25 km | T1-T2 basalt and steppe / A | Southern Hemisphere glaciated plateau above a glacial trough lake | E1-like troughs; H glacial lake; A3 steppe |
 
-Resulting counts: E1 13, E2 11, E3 11. The Southern Hemisphere gap recorded in all three fjord rosters is closed (subject to EarthDEM public-strip coverage).
+Resulting counts: E1 13, E2 11, E3 11. Southern Hemisphere candidates are now listed in all three fjord rosters; the qualified coverage gap remains open until acquisition and qualification succeed.
 
 ## Alpine
 
@@ -41,7 +41,7 @@ Resulting counts: E1 13, E2 11, E3 11. The Southern Hemisphere gap recorded in a
 
 Status change for an approved member: tateyama_hida (alpine glaciated massifs) is now admissible on GSI photogrammetric products with confidence marks (T1-T2 above treeline, T5 below), so its risk drops from high to moderate. Resulting counts: alpine glaciated massifs 11 (unchanged), alpine valley 9 (unchanged), alpine uplands 9.
 
-## Islands (the island rosters await approval; these are additions to them)
+## Islands (rosters and these additions approved 9 November)
 
 | Bank | id | island | formation | centre (approx) | expected tiers / grade | why it adds variety |
 |---|---|---|---|---|---|---|

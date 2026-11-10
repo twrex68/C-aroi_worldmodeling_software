@@ -59,7 +59,7 @@ Counts are unchanged: no member is removed. What changes is risk: every EarthDEM
 
 ## 5. Decisions for the author
 
-1. **APPROVED 9 November ("Approve install"):** installing an open-source stereo pipeline; Ames Stereo Pipeline in WSL2 was chosen and raw SPOT-5 HRS level 1A stereo was confirmed free (runbook: `STEREO_PIPELINE_INSTALL_RUNBOOK_2026-11-09.md`). The original question was whether to approve installing an open-source stereo pipeline (Ames Stereo Pipeline or MicMac) so the project can build its own DSMs from free SPOT-5 HRS stereo where EarthDEM has no public strips. It is the only near-global fine route left, it is compute-heavy, and it depends on the SPOT World Heritage archive offering raw stereo pairs (not yet confirmed).
+1. **APPROVED 9 November ("Approve install"):** installing an open-source stereo pipeline; Ames Stereo Pipeline in WSL2 was chosen and raw SPOT-5 HRS level 1A stereo was confirmed free (runbook: `STEREO_PIPELINE_INSTALL_RUNBOOK_2026-11-09.md`). The original question was whether to approve installing an open-source stereo pipeline (Ames Stereo Pipeline or MicMac) so the project can build its own DSMs from free SPOT-5 HRS stereo where EarthDEM has no public strips. It is the only near-global fine route left, it is compute-heavy, and raw level 1A HRS availability was subsequently confirmed in the install runbook; actual pair acquisition and stereo qualification remain outstanding.
 2. Whether 30 m FABDEM may carry fine-texture weight (with a resolution confidence mark) for the hardest gaps, or stays organization-only as proposed.
 3. Re-approval of the two footprint changes above (Haiti in place of the Dominican Republic; Philippine footprints moving onto LiPAD coverage), when discovery shows exact coverage.
 

@@ -1,3 +1,5 @@
+**9 November integration clarification:** provider rows below retain proposal-time source descriptions. The later vegetation-aware DSM ruling supersedes any rock/ice-only eligibility wording: vegetated fine DSM candidates can add geographic variety with confidence marked and influence weighted against better sources. Numerical tiers and weighting remain proposed; no provider or footprint is qualified by this sheet.
+
 # Terrain reference provider sheet, 9 November 2026
 
 Shared per-provider facts for every category roster dated 9 November (`*_SOURCE_ROSTER_2026-11-09.md`). Rosters cite providers by the codes below and repeat the datum, resolution and licence per example; this sheet holds the lineage, access and verification detail once. It is a proposal-time record: every value marked "to confirm" is checked in the discovery round (provider metadata, native support, datum, land cover; owner-run, failures retained) before any area joins a qualified bank.
