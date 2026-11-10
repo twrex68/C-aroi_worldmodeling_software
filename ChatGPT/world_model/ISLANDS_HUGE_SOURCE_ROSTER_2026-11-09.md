@@ -59,7 +59,7 @@ The author ruled on 9 November (verbatim): "tropical dsm plus analogue build to 
 | 8 | sumatra_barisan | Sumatra | ARC (Barisan arc and fault valleys) | 1.00 S 100.90 E | +-25 km | DEMNAS | fused DSM, forest and farmland | about 8 m | WGS84 / EGM2008 | as above | moderate | J stratovolcanoes; M-AND-MV Sumatran-fault valleys; H caldera lake margins |
 | 9 | sumatra_riau_lowland | Sumatra | CONT (peat and alluvial coastal plain) | 1.00 N 102.00 E | +-25 km | DEMNAS | fused DSM, forest and plantation | about 8 m | WGS84 / EGM2008 | as above | moderate: plantation canopy | A4 peat plain; G tidal rivers; SEA |
 
-DSM procedure for this bank (proposed): canopy-height correction using an independent canopy product (for example GEDI or a published canopy-height map), with the correction and its uncertainty stored per cell; DSM and route labels on every statistic; void and blunder audit; ellipsoid or EGM2008 to local conversion recorded. Madagascar's fine route now depends on EarthDEM public-strip coverage, or a self-built SPOT-5 DSM if the author approves the install (TanDEM-X was withdrawn on 9 November; `TANDEMX_REPLACEMENT_SOURCING_2026-11-09.md`); until one is confirmed Madagascar enters only through the organization record below.
+DSM procedure for this bank (proposed): canopy-height correction using an independent canopy product (for example GEDI or a published canopy-height map), with the correction and its uncertainty stored per cell; DSM and route labels on every statistic; void and blunder audit; ellipsoid or EGM2008 to local conversion recorded. Madagascar's fine route now depends on EarthDEM public-strip coverage, or a self-built SPOT-5 DSM (install approved 9 November) (TanDEM-X was withdrawn on 9 November; `TANDEMX_REPLACEMENT_SOURCING_2026-11-09.md`); until one is confirmed Madagascar enters only through the organization record below.
 
 **Island-organization records (coarse support, all four islands):** hypsometry, coast-to-interior profile, drainage radiality and plateau share from FABDEM (forest- and building-removed Copernicus, about 30 m), with GLO-30 as fallback. This uses these 30 m products only at coarse organization scale, consistent with its 31 October "discovery context" status, never as fine texture; flagged for the author.
 
@@ -81,4 +81,4 @@ Spread (route 1): four islands, three regions (the Indian Ocean, the Sunda shelf
 
 ## Register delta
 
-WALES (DataMapWales lidar, Welsh Government, OGL v3), HYOGO, SHIZUOKA, ARCTICDEM, SCOT, DEMNAS (Indonesia BIG), EARTHDEM (public subset), SPOT5HRS (only if the install is approved), FABDEM and GLO30 (organization records only).
+WALES (DataMapWales lidar, Welsh Government, OGL v3), HYOGO, SHIZUOKA, ARCTICDEM, SCOT, DEMNAS (Indonesia BIG), EARTHDEM (public subset), SPOT5HRS (install approved), FABDEM and GLO30 (organization records only).

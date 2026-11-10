@@ -62,7 +62,7 @@ Fed by both routes per the author's 9 November ruling ("tropical dsm plus analog
 | 9 | new_britain | New Britain | ARC (active arc and limestone) | 5.50 S 151.00 E | +-25 km | EARTHDEM (fallback SPOT5HRS) | DSM, rainforest | 1-2 m | as above | as above | high: coverage to confirm | J caldera volcanoes; CARB karst; REEF |
 | 10 | hainan_wuzhi | Hainan | CONT (granite uplands) | 18.90 N 109.60 E | +-25 km | EARTHDEM (fallback SPOT5HRS) | DSM, forest | 1-2 m | as above | as above | high: coverage to confirm | M-APP-UP; A2 coastal plain; REEF |
 
-Analogue set (not counted, listed for the cross set): island organization from large-M (New Zealand, Vancouver Island, Tasmania) and large-P; tropical surface texture from medium-T and small-T; reef-coast forms from the small tropical islands. Spread (DSM route): ten islands in six regions (the Sunda arc, the Philippines, the Caribbean, South Asia, Melanesia, South China). Formation pooled (ARC 5, ACC 4, CONT 2, with CARB margins on 2). TanDEM-X was withdrawn on 9 November; routes now follow `TANDEMX_REPLACEMENT_SOURCING_2026-11-09.md`: three DEMNAS windows, one Haiti bare-earth lidar window, two LiPAD-or-EarthDEM windows and four EarthDEM windows. Members without public strips fall to a self-built SPOT-5 DSM (if the install is approved) or to organization records only, and the author is told if fine-route members drop below 7.
+Analogue set (not counted, listed for the cross set): island organization from large-M (New Zealand, Vancouver Island, Tasmania) and large-P; tropical surface texture from medium-T and small-T; reef-coast forms from the small tropical islands. Spread (DSM route): ten islands in six regions (the Sunda arc, the Philippines, the Caribbean, South Asia, Melanesia, South China). Formation pooled (ARC 5, ACC 4, CONT 2, with CARB margins on 2). TanDEM-X was withdrawn on 9 November; routes now follow `TANDEMX_REPLACEMENT_SOURCING_2026-11-09.md`: three DEMNAS windows, one Haiti bare-earth lidar window, two LiPAD-or-EarthDEM windows and four EarthDEM windows. Members without public strips fall to a self-built SPOT-5 DSM (install approved) or to organization records only, and the author is told if fine-route members drop below 7.
 
 ## Cross-category flags
 
@@ -73,4 +73,4 @@ Analogue set (not counted, listed for the cross set): island organization from l
 
 ## Register delta
 
-LIDARBC, IEOPEN, LMI, NPI, ARCTICDEM, DEMNAS, HAITIDTM, LIPAD, EARTHDEM, SPOT5HRS (if approved), FABDEM and GLO30 (organization records only) (provider sheet).
+LIDARBC, IEOPEN, LMI, NPI, ARCTICDEM, DEMNAS, HAITIDTM, LIPAD, EARTHDEM, SPOT5HRS (install approved), FABDEM and GLO30 (organization records only) (provider sheet).

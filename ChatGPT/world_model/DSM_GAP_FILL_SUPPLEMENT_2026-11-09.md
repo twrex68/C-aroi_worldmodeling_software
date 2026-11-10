@@ -2,7 +2,7 @@
 
 **Status: APPROVED by the author on 9 November 2026** ("Approve both": the island rosters and the DSM gap-fill supplement). This releases discovery and acquisition attempts under the standing envelope; it is not qualification or terrain acceptance, and every per-source gate still runs before an area joins the qualified bank. Each addition now belongs to its category bank as a DSM-route member. The weighting formula in `TOPOGRAPHIC_CONFIDENCE_WEIGHTING_2026-11-09.md` remains a proposed implementation for the author's check before any pooled statistic is computed. These are additions made possible by the author's 9 November confidence-weighted DSM ruling (`TOPOGRAPHIC_CONFIDENCE_WEIGHTING_2026-11-09.md`): vegetated fine satellite or photogrammetric surface models accepted for geographic variation, with confidence marked by vegetation amount and influence weighted against better sources. They fill the continental gaps each roster recorded. The approved plains, fjord and alpine rosters are unchanged; on approval, each addition joins its category bank as a DSM-route member with its tier marks. Every bank stays within 7-15.
 
-Expected tiers (T1 bare to T6 jungle) and grades (A/B/C) are proposal-time estimates from known land cover; the discovery round measures them per cell. TanDEM-X was withdrawn on 9 November (the author: DLR approves only two 250,000 km2 collections and a personal project is unlikely to qualify). Unless stated, each addition now follows the source search order in `TANDEMX_REPLACEMENT_SOURCING_2026-11-09.md`: an open local DTM where one exists, then EarthDEM public 2 m strips, then regional stereo products, then a self-built SPOT-5 stereo DSM if the author approves the install, else a FABDEM organization record. Public-strip coverage per footprint is now the supplement's main risk.
+Expected tiers (T1 bare to T6 jungle) and grades (A/B/C) are proposal-time estimates from known land cover; the discovery round measures them per cell. TanDEM-X was withdrawn on 9 November (the author: DLR approves only two 250,000 km2 collections and a personal project is unlikely to qualify). Unless stated, each addition now follows the source search order in `TANDEMX_REPLACEMENT_SOURCING_2026-11-09.md`: an open local DTM where one exists, then EarthDEM public 2 m strips, then regional stereo products, then a self-built SPOT-5 stereo DSM (install approved 9 November), else a FABDEM organization record. Public-strip coverage per footprint is now the supplement's main risk.
 
 ## Plains
 
@@ -62,7 +62,7 @@ If an approved lidar member fails discovery, an EarthDEM public-strip (or GSI ph
 
 ## Register delta
 
-EARTHDEM (public subset, the main gap-fill route), HAITIDTM, LIPAD, IEOPEN, SPOT5HRS (only if the install is approved), FABDEM (organization records), ESA WorldCover, ETH Global Canopy Height 10 m, Meta/WRI 1 m canopy height, GEDI L2A.
+EARTHDEM (public subset, the main gap-fill route), HAITIDTM, LIPAD, IEOPEN, SPOT5HRS (install approved), FABDEM (organization records), ESA WorldCover, ETH Global Canopy Height 10 m, Meta/WRI 1 m canopy height, GEDI L2A.
 
 ## Order of execution on approval
 

@@ -46,7 +46,7 @@ Proposed cover and height inputs (register delta): ESA WorldCover 10 m (land-cov
 | Route | Support | Coverage | Access | Notes |
 |---|---|---|---|---|
 | EARTHDEM (public subset) | 2 m strips | patchy public coverage 60 N to 60 S | CC BY 4.0 | the main gap-fill route since TanDEM-X was withdrawn on 9 November (`TANDEMX_REPLACEMENT_SOURCING_2026-11-09.md`); coverage checked per footprint |
-| SPOT5HRS (self-built, if approved) | about 10-20 m | near-global archive | free non-commercial | needs a stereo-pipeline install; raw stereo availability to confirm |
+| SPOT5HRS (self-built; install approved) | about 10-20 m | near-global archive | free non-commercial | install approved 9 Nov (`STEREO_PIPELINE_INSTALL_RUNBOOK_2026-11-09.md`); raw level 1A stereo confirmed free |
 | ARCTICDEM / REMA | 2 m | Arctic / Antarctic | open, attribution | T1-T3 mostly |
 | HMA8 (NASA High Mountain Asia) | 8 m | High Mountain Asia glacier and snow zones | open, Earthdata Login | T1-T2 |
 | DEMNAS (Indonesia) | about 8 m | Indonesia | registration | T3-T6 |

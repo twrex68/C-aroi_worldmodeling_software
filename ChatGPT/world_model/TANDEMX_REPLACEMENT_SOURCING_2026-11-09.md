@@ -17,14 +17,14 @@ TanDEM-X 12 m is therefore withdrawn as a planned route everywhere it appeared (
 | LIPAD | Philippines DREAM / Phil-LiDAR LiPAD portal | lidar DTM and DSM | 1 m | river basins and floodplains across the Philippines (upland coverage partial) | request through the portal; licence requires credit and restricts ownership claims; personal access to confirm | bare-earth route for Luzon and Mindanao where flown |
 | IEOPEN | Ireland Open Topographic Lidar Data (Geological Survey Ireland, data.gov.ie) | lidar DTM | about 1-2 m | partial national coverage | open (licence to confirm) | resolves the earlier "IEGSI (to identify)" provider for Connemara and Wicklow |
 | HMA8, ARCTICDEM, REMA, DEMNAS, GSI | as in the provider sheet | stereo or national | 2-8 m | regional | open or registration | unchanged |
-| SPOT5HRS | SPOT-5 HRS stereo imagery through the CNES SPOT World Heritage programme, with a self-built stereo DSM | stereo DSM produced by the project | about 10-20 m (published HRS accuracy about 10 m at 90 percent on slopes under 20 percent) | near-global archive 2002-2015 | free for non-commercial use; derived DEMs must contain no imagery; whether raw stereo pairs are offered is NOT confirmed | needs a stereo pipeline install (for example Ames Stereo Pipeline or MicMac), which requires the author's install approval |
+| SPOT5HRS | SPOT-5 HRS stereo imagery through the CNES SPOT World Heritage programme, with a self-built stereo DSM | stereo DSM produced by the project | about 10-20 m (published HRS accuracy about 10 m at 90 percent on slopes under 20 percent) | near-global archive 2002-2015 | free for non-commercial use; derived DEMs must contain no imagery; raw level 1A HRS stereo confirmed free (GEODES collection MUSCATE_Spirit_SPOT5_1A) | install approved 9 November: Ames Stereo Pipeline in WSL2 (`STEREO_PIPELINE_INSTALL_RUNBOOK_2026-11-09.md`) |
 | FABDEM / GLO30 | FABDEM (forest- and building-removed Copernicus 30 m) and Copernicus GLO-30 | 30 m global; FABDEM is an approximate bare-earth correction | about 30 m | global | FABDEM CC BY-NC-SA 4.0 (non-commercial; fits a personal project), GLO-30 Copernicus licence | coarser than the 25 m retained target, so NOT "fine grain"; usable only for coarse organization records unless the author rules otherwise |
 
 There is no single open global replacement: EarthDEM's public subset is patchy, and everything else is regional.
 
 ## 3. Search order per DSM-route member
 
-For each member: (1) an open bare-earth lidar or photogrammetric DTM in that place (HAITIDTM, LIPAD, IEOPEN, INEGI, GSI, national portals); (2) EarthDEM public strips covering the footprint; (3) a regional stereo DSM (HMA8, DEMNAS, ArcticDEM, REMA); (4) a self-built SPOT-5 HRS DSM, only if the author approves the install; (5) otherwise the member enters through a coarse organization record only (FABDEM preferred over GLO-30 because it removes canopy and buildings) and is flagged as not meeting the fine-texture bar.
+For each member: (1) an open bare-earth lidar or photogrammetric DTM in that place (HAITIDTM, LIPAD, IEOPEN, INEGI, GSI, national portals); (2) EarthDEM public strips covering the footprint; (3) a regional stereo DSM (HMA8, DEMNAS, ArcticDEM, REMA); (4) a self-built SPOT-5 HRS DSM, only (install approved 9 November); (5) otherwise the member enters through a coarse organization record only (FABDEM preferred over GLO-30 because it removes canopy and buildings) and is flagged as not meeting the fine-texture bar.
 
 **Footprint flexibility (proposed):** where EarthDEM public strips exist near but not on an approved footprint, the footprint may move within the same landscape to where strips exist. Any move is recorded with its distance and presented for re-approval before acquisition.
 
@@ -55,11 +55,11 @@ For each member: (1) an open bare-earth lidar or photogrammetric DTM in that pla
 | sri_lanka_highlands, new_britain, hainan_wuzhi | large-T | EARTHDEM | SPOT5HRS, FABDEM | |
 | Fallbacks for high-risk lidar members (fiordland_dusky, knight_inlet, wapta_rockies, arthurs_pass, matukituki, bow_valley, vancouver_strathcona) | various | EARTHDEM on the same footprint (all lie between 60 N and 60 S) | SPOT5HRS | replaces the TanDEM-X fallback |
 
-Counts are unchanged: no member is removed. What changes is risk: every EarthDEM-route member is now "coverage to confirm", and members without public strips fall to SPOT-5 (if approved) or to organization-only use.
+Counts are unchanged: no member is removed. What changes is risk: every EarthDEM-route member is now "coverage to confirm", and members without public strips fall to SPOT-5 (install approved) or to organization-only use.
 
 ## 5. Decisions for the author
 
-1. Whether to approve installing an open-source stereo pipeline (Ames Stereo Pipeline or MicMac) so the project can build its own DSMs from free SPOT-5 HRS stereo where EarthDEM has no public strips. It is the only near-global fine route left, it is compute-heavy, and it depends on the SPOT World Heritage archive offering raw stereo pairs (not yet confirmed).
+1. **APPROVED 9 November ("Approve install"):** installing an open-source stereo pipeline; Ames Stereo Pipeline in WSL2 was chosen and raw SPOT-5 HRS level 1A stereo was confirmed free (runbook: `STEREO_PIPELINE_INSTALL_RUNBOOK_2026-11-09.md`). The original question was whether to approve installing an open-source stereo pipeline (Ames Stereo Pipeline or MicMac) so the project can build its own DSMs from free SPOT-5 HRS stereo where EarthDEM has no public strips. It is the only near-global fine route left, it is compute-heavy, and it depends on the SPOT World Heritage archive offering raw stereo pairs (not yet confirmed).
 2. Whether 30 m FABDEM may carry fine-texture weight (with a resolution confidence mark) for the hardest gaps, or stays organization-only as proposed.
 3. Re-approval of the two footprint changes above (Haiti in place of the Dominican Republic; Philippine footprints moving onto LiPAD coverage), when discovery shows exact coverage.
 
