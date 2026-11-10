@@ -1,0 +1,99 @@
+# CEAROI LP PRODUCTION HANDOFF, 2026-11-09 (evening)
+
+**Purpose.** The complete catch-up and continuation plan for the Lishan/Palantine (LP) high-detail production track, written at the author's request at the end of the 9 November session. Read this first, then `AGENTS.md` (the dated head entries carry the governing laws verbatim), then the documents this handoff names as they become relevant. Author rulings and live instructions always win over this document.
+
+**Style law:** no em dashes (U+2014) anywhere, in any output.
+
+---
+
+## 1. The standing task
+
+From the 8 November coding master prompt (author's words): "Continue necessary work to get to producing the lishan and palantine test plate with associated libera sea, kunis sea, and the shelfs off the remainder of the continent. Authorized scope: find shortest viable path to the high detail production run... Done means: software ready for this run that generates the level of detail necessary while observing authored work. Out of scope: redefine authored geography or features, rabbit holes unnecessary for the projects ultimate goals as outlined in the GH readme."
+
+Canonical repository: https://github.com/twrex68/C-aroi_worldmodeling_software. Working branch `claude/readiness-scope-validation-20261108`, PR #7 against `main`, CI green through commit `11f8c4710`. Green CI is code verification, never terrain acceptance. Project root: `C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding` (non-ASCII ë; always quote the path).
+
+The first-build target is the author's boundary map `Review/Cearoi reference images/first build target boundaries 2026-11-09.webp` (local only, Review/ is gitignored; sha256 `0b01380787125490d8d538dbfe7feb3724d5ad6360fe447d55510778b633b772`, pinned in the records). Its registration (`first_build_target_registration_20261109`, IoU 0.944) put the LP terminal receiving water in the PALAN SEA region, not Kunis; the ledger carries the correction (`p2_receiving_water_corrected_20261109`).
+
+## 2. The governing laws (9 November, plus the standing ones)
+
+Recorded verbatim at the head of `AGENTS.md`; in force for all continuation work:
+
+1. **Examples law:** each terrain type learns from 7 to 15 areas from different examples around the globe.
+2. **District-category law:** each terrain type subdivides into district categories, and EACH category gets its own 7-15 varied examples and its own generation module, invoked where that district occurs.
+3. **Adjacency law:** each module records the natural-border set of terrains its Earth examples adjoin; net-new generation selects neighbors from those sets; the configuration carries an explicit deviation fraction (default 0) for borders without an Earth corollary. Authored geography stays fixed and overrides adjacency selection.
+
+Standing: retained 25 m land through every stage (1 Nov); fine multi-source GIS as seed and standard, no ETOPO role (31 Oct); the 2 Nov joining/fitting rule (authored features fixed, fitting methods open, show the author overlaps before touching identified features); the 1 Nov resource law (no cumulative file caps; audit at each 50 GB of new payloads); EARTH_WORKFLOW_HOLD and every gate/guard stay as they are; no production runs or installs without author approval; every attempt is charged, including failures.
+
+## 3. What is proven and installed (do not redo)
+
+- **The supported production slice:** `l3_plains_stage_v127` (sha256 `c72e8d34e3f64c395293d4a831f321556bfa76e282f1f543a26d1f8d398b8116`) with the typed `receiving-join-slice-profile-v1` (unknown-key refusal, sha-pinned inputs, atomic publish, lock plus explicit `--resume`); runner v62 (`c1_s12_medium_chain_v62`, sha `d0a6bb8a...`) binds it behind manifest-pin verification; the accepted payload (sha `02e81941...`) reproduced bit-exactly via direct CLI, the chain, and kill/resume. 266 tests green in CI.
+- **Unit-1 lifecycle:** preconditions, sequencing records and the complete-support plan (`ChatGPT/world_model/LP_UNIT1_COMPLETE_SUPPORT_PLAN_2026-11-09.md`, author approved). The honest order: bank expansion, then acquisition/qualification, then basin arrangement, then receiving-aware sampling, then P1 course constraints, then the gated candidate fit (attempt 1 of the 7 remaining, 3,600 s / 32 GiB gates).
+- **GIS export line:** the receiving-join GIS export with pyproj CRS equality (ignore_axis_order, exact sphere radii 10,512,070 m) and a TIFF readback.
+- **Manifest:** `lp_production_manifest_v2.json` (v1 immutable) carries the v127 pin, the runner binding, and the 8 Nov reconciliation; the readiness validator refuses unobserved candidates.
+
+## 4. LP-E024 bank state (rolling dendritic plains, the first category)
+
+The roster (`ChatGPT/world_model/LP_E024_GLOBAL_SOURCE_ROSTER_2026-11-09.md`, 13 areas) is APPROVED; discovery and acquisition run under the standing envelope. Progress:
+
+| Area | State | Grid at 25 m (50 km view) |
+|---|---|---|
+| nebraska_loess | widened 54 km acquired; readback green | overlap RMS 0.039 m vs approved context, texture ratio 0.9958, ring relief 149.6 m |
+| kansas_west | same | RMS 0.029 m, ratio 0.9955, ring relief 195.2 m |
+| georgia_plain | same | RMS 0.028 m, ratio 0.9963, ring relief 86.9 m |
+| iowa_till | NEW: acquired round 3 (54 km) and read back clean | relief range 138.2 m, texture slope RMS 0.0767 (trio: 0.043-0.056; iowa is the most dissected, as a till plain should be) |
+
+The 13.18 m/px export support is empirically validated (99.6 percent texture retention on the trio overlap); acceptability stays with the qualification review. Sampler: `c1_dem_anchors_v9` (patcher `make_dem_anchors_v9.py`; only the `_grid` capacity constant 3,000,000 to 13,000,000 cells; v8-legal requests bit-identical). The readback line runs under the GIS pilot venv (`ChatGPT/gis_conversion_pilot_20261002_v1/.venv/Scripts/python.exe`, which has rasterio/pyproj; the main Python313 does not).
+
+Discovery round 1 plus the iowa lesson: the USGS ImageServer IGNORES a bbox parameter when objectIds is set, so each area's export must lock that area's own raster IDs from a geometry-envelope catalogue query (no objectIds). Iowa's catalogue also holds 2008 ned19 1/9-arc-second (3.4 m) tiles and the 2020 Iowa LiDAR 1 m DTM projects `IA_SouthCentral_2020_D20` / `IA_WesternIA_2020_D21` over the whole bbox: recorded bare-earth candidates for qualification preference, not acquired. Provider probes: LINZ (NZ), ELVIS (AU), IGN France, England EA all REACHABLE; the Polish GUGiK WCS capabilities call and the Japan GSI landing FAILED (retained; each needs its own protocol round). An acquisition footprint must be at least 54 km (the 50 km qualification view plus the 1.5 km collar; round 2's 40 km tripped the sampler's COMPARISON HOLD, which is the guard working).
+
+**Next qualification step for this category (HELD):** the exclusion-cut mask round ending in author confirm plates. The author answered "Not yet" on 9 November evening; do not run it until the author says go. Layouts stand at 93 of 101; spend none without need.
+
+## 5. The reference assembly track (separate session)
+
+`ChatGPT/world_model/TERRAIN_REFERENCE_ASSEMBLY_BRIEF_2026-11-09.md` is the author-requested instruction set: 12 terrain types, proposed district-category splits, demand tallies from the 105-instance LP inventory (quiet veined plains 44, fjord coasts 15, alpine 11 lead), provider families with explicit gaps, the seven sampling instructions and the prohibitions. Each type's category split goes to the author for confirmation BEFORE its rosters are built; rosters follow the LP-E024 template and are approved batch by batch.
+
+The author started that session ("Assemble terrain reference banks from the 9 Nov brief", branch `claude/mystifying-mendeleev-db5cd0`, PR #9). With the author's in-session approval it went beyond the brief's documents-only scope and installed Ames Stereo Pipeline 3.7.0 in WSL2 Ubuntu (checksum-verified, functional test green, record in PR #9); the stereo step itself is untested until a real SPOT-5 pair is downloaded, which is production work. Coordinate with that session rather than duplicating its rosters; the living reference register is the Google Doc fileId `1O8O5Lqu1HDhhRYF4iR6n4nOtc8lP4601ff8SH-ZaBGg` (read via the Drive connector; plain web fetch returns 401; dated snapshot at `ChatGPT/world_model/evidence/source_register_snapshot_20261109/register_cearoi_references.md`).
+
+## 6. Resource and ledger state (at this handoff)
+
+Ledger: `ChatGPT/world_model/evidence/LP_R04_20261025/repair25_approved_cycle_20261101.json` (read utf-8-sig; save indent=2, ensure_ascii=False, trailing newline). Status `IOWA_GRID_READBACK_RECORDED`; owners 357; the AUTHORITATIVE clock is `production_focused_plan_20261106.allowance_replacement_20261108.close_20261109`: **25,369.10 s owned remaining**; terrain attempts **7 of 14 used**; comparison layouts **93 of 101**; new-output bytes remaining 22,604,824,489. Retention: `v3_new_world/modeling/registry/RESOURCE_RETENTION_STATE.json`, 13.45 GB of new payloads since the last audit (threshold 50 GB), free disk 599.7 GB (floor 64 GiB).
+
+Every execution block closes with a close script in `v3_new_world/modeling/scripts/_scratch/` that: asserts the prior owner count and status; snapshots before-close copies; appends each owner receipt row (assert active_processes 0 and not already present); charges seconds to both clocks; writes a self-sizing RETENTION.json inventory (new files only, prior inventories excluded); prepends a dated pointer to the four pointer documents (`CEAROI_CURRENT_STATE_MANIFEST.md`, `AUTHOR_DECISION_QUEUE.md`, `ChatGPT/world_model/LP_CANDIDATE_FIRST_HANDOFF_2026-10-27.md`, `ChatGPT/world_model/LP_FINE_GIS_REPAIR_PROGRESS_2026-10-31.md`, detecting each file's line terminator); and appends the dated work-record entry to `ChatGPT/world_model/LP_EARTH_SEEDED_REPAIR_PLAN_2026-10-31.md` in binary append with LF only, asserting exactly 498 CRLF line endings before and after. Charge every attempt, including failures; failed receipts are retained, and launches that die before the owner starts are charged to `unowned_failed_launch_seconds`.
+
+## 7. Open author decisions (do not act without the author)
+
+1. **LP-E024 exclusion-mask round** with confirm plates: author said "Not yet" (9 Nov evening).
+2. **Category-split confirmations** for the 12 types in the assembly brief, batch by batch (the assembly session presents them).
+3. **Marine decisions:** bathymetry spacing (coarser than 25 m, spacing to be selected in its own plan) and the Libera/Kunis/Palan shore polygon snapping for the test plate.
+4. **COMPLETE semantics** (audit TA-007) remain open.
+5. **Any Opus work:** ask first (R118); Sonnet agents via the pinned `.claude/agents/` definitions.
+
+## 8. Continuation plan, in order
+
+1. **(Held)** The LP-E024 exclusion-mask round with author confirm plates, on the author's go. Inputs are in place: four US grids read back, round-1 imagery reused for iowa, eligibility imagery manifests at 9 km half-extent.
+2. **Foreign candidate acquisitions** for LP-E024, one provider round each, failures retained, candidates replaceable while the bank keeps at least 7 areas: LINZ NZ first (lowest risk), then ELVIS AU, IGN France, England EA. GUGiK (Poland) and GSI (Japan) each need a protocol round before data. Every area: geometry-envelope catalogue query, area-locked raster or dataset IDs, at least a 54 km footprint, fresh metadata before the payload fetch (staged hrefs expire), datum and licence recorded.
+3. **Qualification review** of the full bank (DSM/DTM qualification, imagery screening, no-copy variety check), then the confirm plates.
+4. **Basin arrangement** for unit 1 (the cascade disposition r3 and pool hierarchy are the inputs), then **receiving-aware sampling**, then **P1 course constraints**.
+5. **The gated candidate fit:** attempt 1 of the 7 remaining, under the 3,600 s / 32 GiB gates, through the typed profile and runner v62 only. Nothing bespoke.
+6. **Module and adjacency software:** the district-category module registry and the natural-border deviation parameter (default 0) enter the generation configuration when the first two or three category banks are approved; design against the adjacency law entry in `AGENTS.md`.
+7. **Marine:** after the author's spacing and shore decisions, the Libera/Kunis/Palan shelf work for the test plate.
+
+## 9. Conventions and pitfalls (learned the hard way; follow exactly)
+
+- **Owner CLI:** `python -B -m world_model.owned_process_v3` with `--project --cwd --work --out --report` ALL ABSOLUTE Windows paths, the executable after `--` absolute too; work and out must be fresh siblings the owner creates (mkdir only their parent); report stems always fresh (`_r2`, `_r3`, ...); launch from PowerShell, not Git Bash (POSIX-style PYTHONPATH broke module resolution). Thread env vars set to 1. Runs that may exceed 1.5 h launch detached.
+- **Interpreters:** main Python313 has numpy/scipy/numba/PIL/clarabel; the GIS pilot venv has rasterio/pyproj/PIL/scipy. Anything reading GeoTIFFs runs under the pilot venv.
+- **Downloader:** `c1_etopo_windows_v6.py --raw-gis-catalog` (purpose raw-gis-discovery; per-asset cap at most 700 times 2^20 bytes; https only). One campaign per provider so an individual failure is retained without killing the round.
+- **Version selection** from the manifest and approvals, never the largest suffix. Never edit a script a chain is running. Large payloads (npz, zip, TIFF) stay local; JSON/text evidence, manifests, catalog configs and receipts are committed. `test-results/` and `Review/` are gitignored.
+- **Commits** end with the Claude attribution line; PR bodies end with the generated-with line; full contract suite green before any push; transient host segfaults (i9-14900F) retry once with a bit-exact check.
+- The ImageServer objectIds trap, the 54 km footprint floor, and the per-area raster-ID lock (section 4) apply to every future USGS neighborhood.
+
+## 10. Reading order for a fresh session
+
+1. This handoff.
+2. `AGENTS.md` head entries (the laws, verbatim).
+3. `ChatGPT/world_model/LP_UNIT1_COMPLETE_SUPPORT_PLAN_2026-11-09.md` (the approved unit-1 plan).
+4. `ChatGPT/world_model/TERRAIN_REFERENCE_ASSEMBLY_BRIEF_2026-11-09.md` (the reference law in practice).
+5. `ChatGPT/world_model/LP_E024_GLOBAL_SOURCE_ROSTER_2026-11-09.md` (the approved roster and template).
+6. The ledger and `RESOURCE_RETENTION_STATE.json` for live numbers (never trust remembered ones).
+7. `ChatGPT/world_model/LP_PRODUCTION_INTEGRATION_PLAN_2026-11-07.md` and `ChatGPT/world_model/TESTING.md` (the integration plan and test contract).
+8. The dated 9 November work-record entries at the end of `ChatGPT/world_model/LP_EARTH_SEEDED_REPAIR_PLAN_2026-10-31.md` for the full day's chain of evidence.
