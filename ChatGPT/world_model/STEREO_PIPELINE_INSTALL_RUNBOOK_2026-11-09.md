@@ -1,6 +1,6 @@
 # Stereo pipeline install runbook (SPOT-5 HRS route), 9 November 2026
 
-**Status: install APPROVED by the author on 9 November** ("Approve install", answering "Approve installing a stereo pipeline to build DSMs from free SPOT-5 imagery?"). Nothing has been installed yet. This runbook is the exact procedure; step 1 is the author's own, because it creates a Linux user account and password.
+**Status: install APPROVED by the author on 9 November** ("Approve install", answering "Approve installing a stereo pipeline to build DSMs from free SPOT-5 imagery?"). **INSTALLED the same day:** ASP 3.7.0 from the official checksum-verified Linux build (not conda), no sudo used; see `STEREO_PIPELINE_INSTALL_RECORD_2026-11-09.md` for what was installed, the deviations from section 3 below, and the verification. Step 1 (Ubuntu with the author's own account) was done by the author.
 
 ## 1. Why this route and what was checked (9 November)
 
