@@ -45,3 +45,7 @@ Explicit gap, recorded rather than silently skipped: Africa currently offers no 
 4. Then the recorded unit-1 order: basin arrangement, receiving-aware sampling, course constraints, the gated candidate fit.
 
 Nothing here is terrain, admission or acceptance; the roster bounds discovery and acquisition attempts only, inside the standing resource envelope.
+
+## 10 November acquisition checkpoint
+
+**10 November - Southland source acquired and read back at 25 m.** The fixed LP-E024 NZ candidate now has a 50 km view and a 53 km support grid, both reloaded exactly. Original 8 m delivery from locked 3 m LiDAR overviews and a native 1 m centre sample are retained. Qualification is pending; exclusion masks remain HELD. Record: ChatGPT/world_model/LP_E024_SOUTHLAND_ACQUISITION_2026-11-10.md. Owners 366; remaining 25265.94 s; attempts 7/14, layouts 93/101; output remaining 19322086466 bytes. Next provider: ELVIS NSW rolling slopes.
