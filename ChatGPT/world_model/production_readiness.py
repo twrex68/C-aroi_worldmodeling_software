@@ -116,8 +116,49 @@ def validate_manifest(doc: dict) -> None:
         _require(stage["retained_spacing_m"] == 25, "Stage loses retained land resolution")
         done.add(stage["id"])
     _require(done == stages, "Missing stages")
+    if "runner_binding" in doc:
+        binding = doc["runner_binding"]
+        _require(binding.get("runner_path") in code_paths, "Runner binding code is not pinned")
+        _require(any(row["path"] == binding["runner_path"] and row["sha256"] == binding.get("runner_sha256")
+                     for row in doc["code"]), "Runner binding identity disagrees with the code inventory")
+        aliases = binding.get("stage_aliases", {})
+        _require(isinstance(aliases, dict), "Stage aliases must be a mapping")
+        for stage_id, names in aliases.items():
+            _require(stage_id in stages, "Alias for unknown stage: " + str(stage_id))
+            _require(isinstance(names, list) and bool(names)
+                     and all(isinstance(n, str) and bool(n) for n in names),
+                     "Stage aliases must be nonempty string lists")
+        for stage_id, root_value in binding.get("stage_command_roots", {}).items():
+            _require(stage_id in stages, "Command root for unknown stage: " + str(stage_id))
+            _require(isinstance(root_value, str), "Command root must be a string")
+    if "environment_lock" in doc:
+        lock = doc["environment_lock"]
+        _bound_evidence([lock["source"]])
+        _require(isinstance(lock.get("python"), str) and bool(lock["python"]),
+                 "Environment lock needs a Python version")
+        packages = lock.get("packages")
+        _require(isinstance(packages, dict) and bool(packages)
+                 and all(isinstance(v, str) and bool(v) for v in packages.values()),
+                 "Environment lock needs package versions")
+    if "accepted_lineage" in doc:
+        for record in doc["accepted_lineage"]["records"]:
+            hashes = [record[key] for key in ("sha256", "producer_sha256") if key in record]
+            _require(bool(hashes), "Accepted lineage record needs an identity")
+            for digest in hashes:
+                _require(isinstance(digest, str) and bool(re.fullmatch(r"[0-9a-f]{64}", digest)),
+                         "Accepted lineage identity")
+    if "coverage" in doc:
+        _bound_evidence([doc["coverage"]["matrix"]])
+        _require(doc["coverage"]["mapped_instances"] == len(doc["districts"]),
+                 "Coverage count disagrees with the district inventory")
     limits = doc["integration_proposal"]["limits"]
-    _require(limits["status"] == "proposed_not_approved", "New numerical allowance is not approved")
+    _require(limits["status"] in {"proposed_not_approved", "approved_by_author"},
+             "Unknown allowance status")
+    if limits["status"] == "approved_by_author":
+        approval = doc["integration_proposal"].get("approval", {})
+        for field in ("date", "verbatim", "recorded_in"):
+            _require(isinstance(approval.get(field), str) and bool(approval[field]),
+                     "Approved allowance needs its recorded authority: " + field)
     for name in ("owned_seconds", "new_output_bytes", "memory_bytes", "cpu_count", "min_free_bytes",
                  "total_frame_cells", "terrain_attempts", "comparison_layouts"):
         _require(type(limits[name]) is int and limits[name] > 0, "Positive integer limit: " + name)
@@ -132,8 +173,32 @@ def validate_manifest(doc: dict) -> None:
         _require(all(d["subclass_status"] == "verified" for d in doc["districts"]), "Qualified state has unbound subclasses")
 
 
+def _audit_runner_binding(doc: dict, root: Path):
+    """Statically verify the stored runner binding; selection evidence, never launch authority."""
+    from .runner_bindings import compare_manifest, extract_file
+    binding = doc["runner_binding"]
+    runner = project_path(root, binding["runner_path"])
+    _require(runner.is_file(), "Missing runner: " + binding["runner_path"])
+    extraction = extract_file(runner)
+    _require(extraction["sha256"] == binding["runner_sha256"],
+             "Runner identity changed: " + binding["runner_path"])
+    _require(bool(extraction["holds"]), "Runner binding lost the production hold")
+    rows = compare_manifest(extraction, doc, producer_root=binding.get("producer_root"),
+                            stage_map=binding.get("stage_aliases"),
+                            stage_roots=binding.get("stage_command_roots"))
+    unresolved = [row["stage"] for row in rows if row["unresolved"]]
+    _require(not unresolved, "Runner binding unresolved stages: " + ", ".join(unresolved))
+    unmatched = [row["stage"] for row in rows if row["candidate_observed"] is not True]
+    _require(not unmatched, "Runner binding does not observe candidates: " + ", ".join(unmatched))
+    return {"runner": binding["runner_path"], "stages_observed": len(rows),
+            "declared_stages": [row["stage"] for row in rows if row["status"] == "declared_static_match"],
+            "holds": [hold["message"] for hold in extraction["holds"]],
+            "meaning": "static selection evidence only; not integration, qualification or launch authority"}
+
+
 def audit_manifest(doc: dict, root: Path, *, verify_local_assets=False) -> dict:
     validate_manifest(doc)
+    binding_report = _audit_runner_binding(doc, root) if "runner_binding" in doc else None
     checked = 0
     records = list(doc["code"])
     for gate in doc["gates"]:
@@ -162,6 +227,7 @@ def audit_manifest(doc: dict, root: Path, *, verify_local_assets=False) -> dict:
     blockers.append('scientific_evidence_semantics_unverified')
     return {"manifest_valid": True, "production_ready": False,
             "evidence_validation": "identity_only",
+            "runner_binding": binding_report,
             "production_authorized": False, "checked_file_identities": checked,
             "local_assets_verified": verify_local_assets, "district_count": len(doc["districts"]),
             "unverified_districts": unbound, "blockers": blockers,

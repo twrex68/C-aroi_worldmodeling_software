@@ -1,0 +1,34 @@
+{
+  "schema": "receiving-join-slice-profile-v1",
+  "world": "lp",
+  "notes": "The attempt-7 r5 receiving-join case as a typed supported slice (audit task 2 / TA-016). Inputs are the saved, identity-pinned 8 Nov artifacts; the expected identity is the author-detail-accepted r5 fitted payload, so a replay must reproduce it bit for bit. Saved-slice evidence only: no bank admission, drainage, morphology or terrain acceptance, and the general Earth-reference hold stays on every other producer route.",
+  "inputs": {
+    "guidance": {
+      "path": "ChatGPT/world_model/evidence/LP_R04_20261025/receiving_join_sampling_20261108_r2/target_guidance.npz",
+      "sha256": "31de717637f4b8d0d8ade6bec760cdc7adeb64b61b06d8985e6adcac3ab18b6f"
+    },
+    "constraints": {
+      "path": "ChatGPT/world_model/evidence/LP_R04_20261025/receiving_join_constraints_20261108_r2/constraint_proof.npz",
+      "sha256": "4f99d26e198079fc05e52ab7882dd97bbe1dceaedf3ef2c4781cfc5c6b5e4f42"
+    },
+    "soft_profile": {
+      "path": "ChatGPT/world_model/evidence/LP_R04_20261025/connected_soft_profile_20261107_r2/profile_guidance.npz",
+      "sha256": "1763ce56ec27a07ad87f7fe5d4e63ba90d13dc8659d498869d64eb68ea3a95d8",
+      "course_path": "ChatGPT/world_model/evidence/LP_R04_20261025/connected_bank_water_inventory_20261107/receiving_bank_observations.npz",
+      "course_sha256": "df370bb0b3101d230151270cbbc052753bd00c6150ea9c82930bb953dc3d67bc"
+    }
+  },
+  "window_yxyx": [2915, 3275, 1835, 2548],
+  "anchor_yx": [230, 477],
+  "anchor_height_m": 308.0863342285156,
+  "fit": {
+    "profile_weight": 1.0,
+    "constraint_tol_m": "derived_quarter_min_drop",
+    "quadratic_solver": "clarabel",
+    "constraint_generation": true,
+    "solver_time_limit_s": 1800.0
+  },
+  "expected": {
+    "fitted_sha256": "02e819419b86caad7d6c95c260283fc82a65ce50deb54a1292ae3e63cd31e2b7"
+  }
+}

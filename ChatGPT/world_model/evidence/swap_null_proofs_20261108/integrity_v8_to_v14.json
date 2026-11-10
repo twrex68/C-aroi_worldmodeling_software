@@ -1,0 +1,49 @@
+{
+ "schema": "swap-null-proof-v1",
+ "baseline": {
+  "generation": "v3_new_world\\modeling\\intermediates\\rf1\\downstream_review_20261030_carved_interiors_lp\\drainage_integrity_20261030_native_continuation_lp",
+  "producer": "l3_drainage_integrity_v8.py",
+  "seconds": 118.9
+ },
+ "candidate": {
+  "producer": "l3_drainage_integrity_v14.py",
+  "sha256": "9649ccc50735d52b1ce37a85e51413e1154937260f6f69b0dd9cc344ce95fabe",
+  "generation": "v3_new_world\\modeling\\intermediates\\rf1\\swap_null_integrity_v14_20261108_lp"
+ },
+ "run": {
+  "return_code": 0,
+  "elapsed_seconds": 105.02,
+  "owner_report": "ChatGPT\\world_model\\evidence\\swap_null_proofs_20261108\\integrity_v8_to_v14_owner"
+ },
+ "gate": "every .npy/.npz output bit-exact against the verified baseline hashes",
+ "files": {
+  "integrity.json": {
+   "status": "different",
+   "gated": false
+  },
+  "lp_elev_integrity.npy": {
+   "status": "bit_exact",
+   "gated": true
+  },
+  "lp_integrity_basins.npy": {
+   "status": "bit_exact",
+   "gated": true
+  },
+  "lp_integrity_cut.npy": {
+   "status": "bit_exact",
+   "gated": true
+  },
+  "lp_integrity_fill.npy": {
+   "status": "bit_exact",
+   "gated": true
+  },
+  "lp_integrity_sinks.npy": {
+   "status": "bit_exact",
+   "gated": true
+  }
+ },
+ "extra_files": [],
+ "gated_failures": [],
+ "passed": true,
+ "meaning": "null-path preservation evidence only; not scientific qualification, terrain acceptance or launch authority"
+}
