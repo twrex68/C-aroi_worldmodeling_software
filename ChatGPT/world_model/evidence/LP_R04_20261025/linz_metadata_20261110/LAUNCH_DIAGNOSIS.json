@@ -1,0 +1,12 @@
+{
+  "status": "FAILED_BEFORE_ACQUISITION",
+  "owner_receipt": "ChatGPT/world_model/evidence/linz_metadata_20261110_owner.result.json",
+  "elapsed_seconds": 0.3116453000038746,
+  "observed": "exit 1; zero logical output bytes; no metadata manifest; child stderr not captured",
+  "cause": "Direct downloader was given out/metadata, but its parent out did not exist. owned_process_v3 validates and observes work/out paths; it does not create them. c1_etopo_windows_v6 calls out.mkdir() without parents.",
+  "evidence": [
+    "owned_process_v3.py _owned_path and main",
+    "c1_etopo_windows_v6.py acquire_raw_gis out.mkdir()"
+  ],
+  "correction": "Use the owner's fresh out path directly as the downloader destination. Preserve the first receipt; no provider request or scientific qualification claimed."
+}

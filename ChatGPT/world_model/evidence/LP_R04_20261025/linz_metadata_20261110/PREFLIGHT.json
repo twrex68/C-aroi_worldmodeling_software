@@ -1,0 +1,33 @@
+{
+  "schema": "bounded-source-round-preflight-v1",
+  "date": "2026-11-10",
+  "step": "LP production plan source-bank coverage, LP-E024 foreign candidate acquisition",
+  "authority": "LP-E024 13-area roster approved 9 November; user continue 10 November",
+  "reference_id": "nz_southland_downs",
+  "centre_latlon": [
+    -46.1,
+    168.6
+  ],
+  "reuse": [
+    "c1_etopo_windows_v6.py --raw-gis-catalog",
+    "world_model.owned_process_v3",
+    "c1_dem_anchors_v9.source_grid"
+  ],
+  "cost_basis": "9 November foreign landing probes completed inside the retained 38.07 s combined qualification/discovery block; per-request timeout is 30 s. No bulk transfer cost is assumed.",
+  "metadata_round": {
+    "wall_bound_s": 240,
+    "download_cap_bytes": 20971520,
+    "output_bound_bytes": 134217728
+  },
+  "acquisition_condition": "Fresh provider geometry query and source-locked IDs or dataset identity, at least 54 km support covering the 50 km view plus 1.5 km collar, numerical elevation not rendered RGB, licence and datum recorded, planned peaks within remaining output allowance.",
+  "limits": {
+    "memory_bytes": 34359738368,
+    "cpu_count": 4,
+    "min_free_bytes": 68719476736
+  },
+  "remaining_owned_seconds": 25367.28,
+  "remaining_output_bytes": 19678554804,
+  "mask_round": "HELD",
+  "terrain_attempts": 0,
+  "layouts": 0
+}
