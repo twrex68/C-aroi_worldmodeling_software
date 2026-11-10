@@ -1,0 +1,43 @@
+# LP-E024 global source roster, 9 November 2026
+
+The author's 9 November instruction (recorded at the head of AGENTS.md, verbatim): each terrain type learns from a minimum of 7 and up to 15 areas from different examples around the globe. This roster applies it to the first production subclass, LP-E024's rolling, dendritically dissected plains without caprock, and supersedes the same-day options A and C, which widened only the existing neighborhoods and did not satisfy the global floor. It proposes a 13-area bank: the six existing references preserved (three widened for coverage) plus seven new candidate areas across five more regions of the globe. Approving this roster authorizes discovery and acquisition attempts only; every per-source gate (bare-earth lineage, native/effective support, datum, land cover, imagery, variety, no-copy) runs before any area joins the qualified bank, and any candidate may fail and be replaced.
+
+## Coverage arithmetic
+
+Unit-1 editable basin: 7,774 km2. Single-use-per-source composition needs the bank comfortably above that. This roster's gross: the widened trio 3 x 2,500 km2 plus the three existing anchors (~324 km2) plus seven new areas at about +-15 km (~900 km2) each: roughly 14,100 km2 gross before exclusion cuts, giving selection slack and variety headroom.
+
+## The roster
+
+Existing, preserved (widen the trio to +-25 km; anchors unchanged until their providers cooperate):
+
+| # | id | region | centre | provider / lineage | note |
+|---|----|--------|--------|--------------------|------|
+| 1 | nebraska_loess | US Great Plains (N. America) | 40.50 N 96.50 W | USGS 3DEP bare earth, NAVD88 | qualified; widen to +-25 km |
+| 2 | kansas_west | US dissected High Plains | 39.50 N 100.50 W | USGS 3DEP, NAVD88 | qualified; widen to +-25 km |
+| 3 | georgia_plain | US coastal-plain dissection | 32.50 N 82.50 W | USGS 3DEP, NAVD88 | qualified; widen to +-25 km |
+| 4 | uruguay_lomadas | Uruguay lomadas (S. America) | 33.25 S 56.50 W | national MDT, EGM2008 | delivery quality pending; expansion attempt |
+| 5 | campina_cordoba | Andalusian campina (Europe) | 37.55 N 4.85 W | IGN MDT05, EGM2008-REDNAP | prior outer requests failed HTTP 500; retry bounded |
+| 6 | campina_guadalete | Guadalete campina (Europe) | 36.80 N 6.00 W | IGN MDT05 | as above |
+
+New candidates (each subject to the full discovery, acquisition and qualification gates; order is priority, not commitment):
+
+| # | id | region | centre (approx) | provider / lineage | access risk |
+|---|----|--------|------------------|--------------------|-------------|
+| 7 | iowa_till | southern Iowa dissected till plain (N. America) | 41.0 N 94.2 W | USGS 3DEP bare earth, NAVD88 | low: proven endpoints |
+| 8 | nz_southland_downs | Southland/Otago rolling downlands (Oceania) | 46.1 S 168.6 E | LINZ 1 m LiDAR DEM, NZVD2016, open licence | low-moderate: new provider workflow |
+| 9 | nsw_rolling_slopes | NSW central-west rolling country (Australia) | 34.3 S 148.3 E | Geoscience Australia ELVIS LiDAR DEM, AHD | moderate: patchwork coverage; pick a covered tile set |
+| 10 | caux_picardy | Pays de Caux / Picardy dissected chalk plain (Europe, France) | 49.7 N 0.8 E | IGN RGE ALTI 1 m, NGF-IGN69, open | low-moderate |
+| 11 | devon_rolling | mid-Devon rolling dissected country (Europe, UK) | 50.8 N 3.8 W | Environment Agency 1 m LiDAR composite, ODN | low-moderate |
+| 12 | poland_till | north-Polish dissected till plain (Europe) | 53.0 N 19.5 E | GUGiK ISOK 1 m LiDAR, PL-KRON86/EVRF | moderate: service protocol |
+| 13 | hokkaido_rolling | Hokkaido rolling farmland hills (Asia, Japan) | 43.3 N 142.5 E | GSI DEM5A (LiDAR-derived bare earth), JGD2011 | moderate: registration/download workflow |
+
+Explicit gap, recorded rather than silently skipped: Africa currently offers no open bare-earth LiDAR/DTM lineage this subclass can qualify (continental products are surface models; GLO-30 was already ruled a discovery lineage, not qualification material). If one surfaces, it joins a later round; the 7-15 band is met without it.
+
+## Order of execution on approval
+
+1. Discovery/metadata round for the seven candidates (the 31 Oct pattern: provider metadata, native support, datum, land cover; owner-run, failures retained). Candidates that fail discovery are replaced or dropped, keeping at least 7 total areas.
+2. Acquisition: the widened trio on proven endpoints; anchors' expansion attempts; qualified candidates' footprints. All payloads charged against the output allowance; failed requests retained.
+3. Per-source qualification and exclusion-cut masks, with the confirm plate round to the author before any composition.
+4. Then the recorded unit-1 order: basin arrangement, receiving-aware sampling, course constraints, the gated candidate fit.
+
+Nothing here is terrain, admission or acceptance; the roster bounds discovery and acquisition attempts only, inside the standing resource envelope.
