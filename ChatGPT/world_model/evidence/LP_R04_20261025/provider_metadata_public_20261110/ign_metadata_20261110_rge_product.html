@@ -1,0 +1,2020 @@
+<!DOCTYPE html>
+<html lang="fr" data-fr-scheme="system" dir="ltr">
+    <head>
+        <meta charset="utf-8">
+        <meta name="format-detection" content="telephone=no,date=no,address=no,email=no,url=no">
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+        <meta name="description" content="Modèle Numérique de Terrain (MNT) au pas de 1m et 5m décrivant la forme et l’altitude normale du sol. Ancien Referentiel altimétrique">
+        <meta name="theme-color" content="#000091">
+        <link rel="apple-touch-icon" href="/aide/favicon/apple-touch-icon.png">
+        <!-- 180×180 -->
+        <link rel="icon" href="/aide/favicon/favicon.svg" type="image/svg+xml">
+        <link rel="shortcut icon" href="/aide/favicon/favicon.ico" type="image/x-icon">
+        <!-- 32×32 -->
+        <link rel="manifest" href="/aide/favicon/manifest.webmanifest" crossorigin="use-credentials">
+        <link rel="alternate" href="/aide/feed/feed.xml" type="application/atom+xml" title="cartes.gouv.fr">
+        <link rel="alternate" href="/aide/feed/feed.json" type="application/json" title="cartes.gouv.fr">
+        <link rel="stylesheet" href="/aide/css/dsfr.min.css">
+        <link rel="stylesheet" href="/aide/css/utility/utility.min.css"><style>/* Defaults */
+:root {
+    --block-spacing: 1.5rem;
+    --font-family-monospace: Consolas, "Courier New", monospace;
+}
+
+/* Global stylesheet */
+/* https://www.a11yproject.com/posts/how-to-hide-content/ */
+.visually-hidden {
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    height: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+}
+
+table {
+    margin: 1em 0;
+}
+
+table td,
+table th {
+    padding-right: 1em;
+}
+
+pre,
+code {
+    font-family: var(--font-family-monospace);
+    overflow-wrap: break-word;
+}
+
+:not(pre) > code {
+    background-color: var(--background-contrast-grey);
+    border-radius: 0.25rem;
+    padding: 0.1em 0.35em;
+    font-size: 0.9em;
+}
+
+a > code {
+    position: relative;
+    bottom: 1px;
+    padding-bottom: 0;
+}
+
+pre[class*="language-"] {
+    margin-bottom: 1.5em !important;
+}
+
+pre:not([class*="language-"]) {
+    margin: 0.5em 0;
+    line-height: 1.375; /* 22px /16 */
+    -moz-tab-size: var(--syntax-tab-size);
+    -o-tab-size: var(--syntax-tab-size);
+    tab-size: var(--syntax-tab-size);
+    -webkit-hyphens: none;
+    -ms-hyphens: none;
+    hyphens: none;
+    direction: ltr;
+    text-align: left;
+    white-space: pre;
+    word-spacing: normal;
+    word-break: normal;
+}
+
+/* Direct Links / Markdown Headers */
+.header-anchor {
+    display: none;
+}
+
+/* Custom DSFR */
+.fr-pagination__list {
+    justify-content: center !important;
+}
+
+@media (min-width: 48em) {
+    .fr-share__group {
+        justify-content: flex-end !important;
+    }
+}
+
+@media (min-width: 62em) {
+    .five-cols > div {
+        flex: 0 0 20%;
+    }
+}
+
+@media (max-width: 48em) {
+    .hide-below-md {
+        display: none !important;
+    }
+}
+
+@media (max-width: 62em) {
+    .hide-below-lg {
+        display: none !important;
+    }
+}
+
+.fr-responsive-img.fr-ratio-auto {
+    aspect-ratio: auto;
+    object-fit: contain;
+}
+
+.fr-quote__image img {
+    object-fit: cover;
+}
+
+/** Properly render text in Markdown callout containers **/
+div.fr-callout__text p {
+    font-size: inherit;
+    line-height: inherit;
+}
+
+/** Missing icons **/
+.fr-follow .fr-btn--peertube:before,
+.fr-follow .fr-btn--github:before,
+.fr-follow .fr-btn--sourcehut:before {
+    margin-left: 0;
+    margin-right: 0.5rem;
+    flex: 0 0 auto;
+    display: inline-block;
+    vertical-align: calc((0.75em - var(--icon-size)) * 0.5);
+    background-color: currentColor;
+    width: var(--icon-size);
+    height: var(--icon-size);
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    --icon-size: 2rem;
+    content: "";
+}
+
+.fr-follow .fr-btn--peertube:before {
+    -webkit-mask-image: url(/icons/logo/peertube.svg) !important;
+    mask-image: url(/icons/logo/peertube.svg) !important;
+}
+
+.fr-follow .fr-btn--github:before {
+    -webkit-mask-image: url(/icons/logo/github-fill.svg) !important;
+    mask-image: url(/icons/logo/github-fill.svg) !important;
+}
+
+.fr-follow .fr-btn--sourcehut:before {
+    -webkit-mask-image: url(/icons/logo/sourcehut.svg) !important;
+    mask-image: url(/icons/logo/sourcehut.svg) !important;
+}
+
+/* Custom */
+.text-center {
+    text-align: center;
+}
+
+.text-right {
+    text-align: right;
+}
+
+.frx-swagger-ui {
+    background-color: #ffffff;
+    padding-top: 0.8rem;
+    padding-bottom: 0.8rem;
+}
+
+.frx-border-img {
+    border: 1px solid var(--border-default-grey);
+    padding: 0.5rem;
+    background-color: #ffffff;
+}
+
+.frx-img-contained {
+    display: block;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    margin-left: auto;
+    margin-right: auto;
+    max-width: fit-content;
+}
+
+.frx-shadow-img {
+    box-shadow: 0 12px 30px color-mix(in srgb, var(--border-plain-grey) 35%, transparent);
+}
+
+.fr-alert {
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Copier coller pour element de code */
+.copy-to-clipboard-container {
+    display: flex;
+    justify-content: end;
+}
+
+/* Icone copier-coller */
+.ri-file-copy-line:after {
+    margin-left: 0.5rem;
+    margin-right: 0;
+    flex: 0 0 auto;
+    display: inline-block;
+    vertical-align: calc((0.75em - var(--icon-size)) * 0.5);
+    background-color: currentColor;
+    width: var(--icon-size);
+    height: var(--icon-size);
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    --icon-size: 1rem;
+    content: "";
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='currentColor'%3E%3Cpath d='M6.9998 6V3C6.9998 2.44772 7.44752 2 7.9998 2H19.9998C20.5521 2 20.9998 2.44772 20.9998 3V17C20.9998 17.5523 20.5521 18 19.9998 18H16.9998V20.9991C16.9998 21.5519 16.5499 22 15.993 22H4.00666C3.45059 22 3 21.5554 3 20.9991L3.0026 7.00087C3.0027 6.44811 3.45264 6 4.00942 6H6.9998ZM5.00242 8L5.00019 20H14.9998V8H5.00242ZM8.9998 6H16.9998V16H18.9998V4H8.9998V6Z'%3E%3C/path%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='currentColor'%3E%3Cpath d='M6.9998 6V3C6.9998 2.44772 7.44752 2 7.9998 2H19.9998C20.5521 2 20.9998 2.44772 20.9998 3V17C20.9998 17.5523 20.5521 18 19.9998 18H16.9998V20.9991C16.9998 21.5519 16.5499 22 15.993 22H4.00666C3.45059 22 3 21.5554 3 20.9991L3.0026 7.00087C3.0027 6.44811 3.45264 6 4.00942 6H6.9998ZM5.00242 8L5.00019 20H14.9998V8H5.00242ZM8.9998 6H16.9998V16H18.9998V4H8.9998V6Z'%3E%3C/path%3E%3C/svg%3E");
+}
+
+/* Page précédente / page suivante */
+.page-switcher {
+    display: flex;
+    justify-content: flex-end;
+    gap: 2rem;
+}
+
+.page-switcher:has(> p.previous-page) {
+    justify-content: space-between;
+}
+
+/* Home */
+.home-background {
+    background-size: cover;
+    background-position: center;
+}
+
+[data-fr-theme="dark"] .home-background {
+    border-image: linear-gradient(rgba(0, 0, 0, 0.48), rgba(0, 0, 0, 0.48)) fill 1;
+}
+
+/* Header */
+.fr-translate__btn::before {
+    content: none !important;
+}
+
+.custom-center-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.fr-header__tools-links .fr-btn.primary {
+    background-color: var(--background-action-high-blue-france);
+    color: var(--text-inverted-blue-france);
+}
+
+#header-auth-mobile .login-btn {
+    padding-left: 1.1rem;
+}
+
+.fr-header .fr-header__menu-links .fr-translate {
+    margin-right: 1rem;
+    margin-left: 0;
+}
+
+/* Force le centrage pour les boutons aussi */
+a.custom-center-btn.fr-btn {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+}
+
+.fr-menu__list {
+    min-width: 288px;
+}
+
+.fr-menu__list .fr-btn.primary {
+    background-color: var(--background-action-high-blue-france);
+    color: var(--text-inverted-blue-france);
+}
+
+.fr-menu__list .fr-btn--tertiary {
+    box-shadow: inset 0 0 0 1px var(--border-default-grey);
+}
+
+@media (max-width: 61.99rem) {
+    .fr-menu__list li:last-child {
+        padding-bottom: 1rem;
+    }
+}
+/* Barre de recherche de l'accueil */
+@media (min-width: 62rem) {
+    .frx-search-bar--lg .fr-btn {
+        font-size: 1.125rem;
+        line-height: 1.75rem;
+        max-height: none;
+        max-width: 100%;
+        min-height: 3rem;
+        overflow: initial;
+        padding: 0.5rem 1.5rem;
+    }
+
+    .frx-search-bar--lg .fr-btn::before {
+        --icon-size: 1.5rem;
+        margin-left: -0.1875rem;
+        margin-right: 0.5rem;
+    }
+
+    .frx-search-bar--lg .fr-input {
+        max-height: 3rem;
+    }
+}
+
+.frx-search-bar--lg .fr-input {
+    text-overflow: ellipsis;
+}
+
+@media (min-width: 62em) {
+    .fr-menu .fr-nav__link {
+        box-shadow: inset 0 1px 0 0 var(--border-default-grey);
+    }
+}
+
+.dsfr-doc-tab-navigation {
+    margin-bottom: 2rem;
+    padding-top: 1rem;
+}
+
+.dsfr-doc-tab-navigation .fr-sidemenu {
+    padding-right: 0;
+}
+
+.dsfr-doc-tab-navigation ul {
+    padding-top: 1rem;
+}
+
+.dsfr-doc-tab-navigation__tab {
+    text-align: left;
+    width: 100%;
+    color: var(--text-default-grey);
+    background-repeat: no-repeat;
+    background-image: linear-gradient(0deg, var(--border-default-grey), var(--border-default-grey));
+    background-position: 0 100%;
+    background-size: 100% 1px;
+    border: 0;
+    padding: 0.75rem 0.5rem;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.5;
+    text-decoration: none;
+    display: block;
+}
+
+.dsfr-doc-tab-navigation__tab[aria-current="page"] {
+    color: var(--text-active-blue-france);
+    display: none;
+}
+
+@media (width>=48em) {
+    .dsfr-doc-tab-navigation {
+        padding-top: 2rem;
+    }
+
+    .dsfr-doc-tab-navigation .fr-sidemenu__inner {
+        box-shadow: none;
+        padding: 0;
+    }
+
+    .dsfr-doc-tab-navigation__scroll-wrapper {
+        display: flex;
+        align-items: stretch;
+        background-image: linear-gradient(0deg, var(--border-default-grey), var(--border-default-grey));
+        background-position: 0 100%;
+        background-repeat: no-repeat;
+        background-size: 100% 2px;
+    }
+
+    .dsfr-doc-tab-navigation ul {
+        flex: 1;
+        min-width: 0;
+        flex-direction: row;
+        padding-top: 0;
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+
+    .dsfr-doc-tab-navigation ul::-webkit-scrollbar {
+        display: none;
+    }
+
+    .dsfr-doc-tab-navigation__scroll-btn {
+        display: none;
+        align-items: center;
+        justify-content: center;
+        background-color: var(--background-default-grey);
+        background-image: linear-gradient(0deg, var(--border-default-grey), var(--border-default-grey));
+        background-position: 0 100%;
+        background-repeat: no-repeat;
+        background-size: 100% 2px;
+        border: 0;
+        cursor: pointer;
+        flex-shrink: 0;
+        padding: 0 0.5rem;
+        color: var(--text-default-grey);
+    }
+
+    .dsfr-doc-tab-navigation__scroll-btn::before {
+        content: "";
+        display: block;
+        width: 1rem;
+        height: 1rem;
+        background-color: currentColor;
+        -webkit-mask-size: 100% 100%;
+        mask-size: 100% 100%;
+    }
+
+    .dsfr-doc-tab-navigation__scroll-btn--prev::before {
+        -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z'/%3E%3C/svg%3E");
+        mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z'/%3E%3C/svg%3E");
+    }
+
+    .dsfr-doc-tab-navigation__scroll-btn--next::before {
+        -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z'/%3E%3C/svg%3E");
+        mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z'/%3E%3C/svg%3E");
+    }
+
+    .dsfr-doc-tab-navigation__scroll-wrapper.has-prev .dsfr-doc-tab-navigation__scroll-btn--prev,
+    .dsfr-doc-tab-navigation__scroll-wrapper.has-next .dsfr-doc-tab-navigation__scroll-btn--next {
+        display: flex;
+    }
+
+    .dsfr-doc-tab-navigation__tab {
+        background-repeat: no-repeat;
+        background-image: linear-gradient(0deg, var(--border-default-grey), var(--border-default-grey));
+        background-position: 0 100%;
+        background-size: 100% 2px;
+        padding: 0.75rem;
+        font-size: 14px;
+        font-weight: 400;
+        white-space: nowrap;
+    }
+
+    .dsfr-doc-tab-navigation__tab:hover:not([aria-current="page"]) {
+        background-image: linear-gradient(0deg, var(--border-contrast-grey), var(--border-contrast-grey));
+        background-position: 0 100%;
+        background-size: 100% 2px;
+        background-color: var(--background-default-grey-hover) !important;
+    }
+
+    .dsfr-doc-tab-navigation__tab[aria-current="page"] {
+        background-image: linear-gradient(0deg, var(--border-active-blue-france), var(--border-active-blue-france));
+        background-position: 0 100%;
+        background-size: 100% 2px;
+        display: block;
+    }
+}
+
+.background-blanc-beige {
+    background: linear-gradient(
+        to bottom,
+        var(--background-default-grey) 0%,
+        var(--background-default-grey) 42%,
+        var(--artwork-background-beige-gris-galet) 42%,
+        var(--artwork-background-beige-gris-galet) 100%
+    );
+}
+
+/* Card/Tile */
+.tile--black .fr-tile__title a:before {
+    background-image: linear-gradient(0deg, black, black);
+}
+.tile--black {
+    --text-action-high-blue-france: black;
+}
+[data-fr-theme="dark"] .tile--black .fr-tile__title a:before {
+    background-image: linear-gradient(0deg, white, white);
+}
+[data-fr-theme="dark"] .tile--black {
+    --text-action-high-blue-france: white;
+}
+
+.no-underline {
+    --underline-hover-width: 0;
+    --underline-idle-width: 0;
+    --underline-max-width: 0;
+}
+.importance {
+    display: none;
+}
+
+#waiting-screen {
+    position: fixed;
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 1000;
+    inset: 0px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.frx-icon-spin::before {
+    -webkit-animation: spin 2s linear infinite;
+    animation: spin 2s linear infinite;
+}
+
+#contact-success {
+    margin: 0;
+}
+
+#waiting-screen.hidden,
+.hidden {
+    display: none;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+/*
+ * New diff- syntax
+ */
+
+pre[class*="language-diff-"] {
+    --eleventy-code-padding: 1.25em;
+    padding-left: var(--eleventy-code-padding);
+    padding-right: var(--eleventy-code-padding);
+}
+.token.deleted {
+    background-color: hsl(0, 51%, 37%);
+    color: inherit;
+}
+.token.inserted {
+    background-color: hsl(126, 31%, 39%);
+    color: inherit;
+}
+
+/* Make the + and - characters unselectable for copy/paste */
+.token.prefix.unchanged,
+.token.prefix.inserted,
+.token.prefix.deleted {
+    -webkit-user-select: none;
+    user-select: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 2px;
+    padding-bottom: 2px;
+}
+.token.prefix.inserted,
+.token.prefix.deleted {
+    width: var(--eleventy-code-padding);
+    background-color: rgba(0, 0, 0, 0.2);
+}
+
+/* Optional: full-width background color */
+.token.inserted:not(.prefix),
+.token.deleted:not(.prefix) {
+    display: block;
+    margin-left: calc(-1 * var(--eleventy-code-padding));
+    margin-right: calc(-1 * var(--eleventy-code-padding));
+    text-decoration: none; /* override del, ins, mark defaults */
+    color: inherit; /* override del, ins, mark defaults */
+}
+/**
+ * okaidia theme for JavaScript, CSS and HTML
+ * Loosely based on Monokai textmate theme by http://www.monokai.nl/
+ * @author ocodia
+ */
+
+code[class*="language-"],
+pre[class*="language-"] {
+	color: #f8f8f2;
+	background: none;
+	text-shadow: 0 1px rgba(0, 0, 0, 0.3);
+	font-family: Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;
+	font-size: 1em;
+	text-align: left;
+	white-space: pre;
+	word-spacing: normal;
+	word-break: normal;
+	word-wrap: normal;
+	line-height: 1.5;
+
+	-moz-tab-size: 4;
+	-o-tab-size: 4;
+	tab-size: 4;
+
+	-webkit-hyphens: none;
+	-moz-hyphens: none;
+	-ms-hyphens: none;
+	hyphens: none;
+}
+
+/* Code blocks */
+pre[class*="language-"] {
+	padding: 1em;
+	margin: .5em 0;
+	overflow: auto;
+	border-radius: 0.3em;
+}
+
+:not(pre) > code[class*="language-"],
+pre[class*="language-"] {
+	background: #272822;
+}
+
+/* Inline code */
+:not(pre) > code[class*="language-"] {
+	padding: .1em;
+	border-radius: .3em;
+	white-space: normal;
+}
+
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+	color: #8292a2;
+}
+
+.token.punctuation {
+	color: #f8f8f2;
+}
+
+.token.namespace {
+	opacity: .7;
+}
+
+.token.property,
+.token.tag,
+.token.constant,
+.token.symbol,
+.token.deleted {
+	color: #f92672;
+}
+
+.token.boolean,
+.token.number {
+	color: #ae81ff;
+}
+
+.token.selector,
+.token.attr-name,
+.token.string,
+.token.char,
+.token.builtin,
+.token.inserted {
+	color: #a6e22e;
+}
+
+.token.operator,
+.token.entity,
+.token.url,
+.language-css .token.string,
+.style .token.string,
+.token.variable {
+	color: #f8f8f2;
+}
+
+.token.atrule,
+.token.attr-value,
+.token.function,
+.token.class-name {
+	color: #e6db74;
+}
+
+.token.keyword {
+	color: #66d9ef;
+}
+
+.token.regex,
+.token.important {
+	color: #fd971f;
+}
+
+.token.important,
+.token.bold {
+	font-weight: bold;
+}
+.token.italic {
+	font-style: italic;
+}
+
+.token.entity {
+	cursor: help;
+}</style>
+<meta name="generator" content="Eleventy v3.1.7">
+
+
+<script>
+    window.dsfr = {
+        mode: 'auto',
+        production: true,
+        analytics: {
+            domain: 'acwg.cartes.gouv.fr',
+            collection: 'auto',
+            isActionEnabled: true,
+            page: {
+                template: 'article'
+            },
+            site: {
+                entity: 'IGN',
+                environment: 'production'
+            }
+        }
+    };
+</script>
+
+<!-- Matomo -->
+  <script>
+    var _paq = window._paq = window._paq || [];
+    _paq.push(["setDocumentTitle", "[Aide] RGE ALTI®"]);
+    _paq.push(["setDoNotTrack", true]);
+    _paq.push(['trackPageView']);
+    _paq.push(['enableLinkTracking']);
+    (function() {
+        var u="https://matomo.ign.fr/";
+        _paq.push(['setTrackerUrl', u+'matomo.php']);
+      _paq.push(['setSiteId', '11']);
+        var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+        g.async=true; g.src=u+'matomo.js';
+        g.addEventListener('load', () => window.dispatchEvent(new Event('matomo.ready')));
+        s.parentNode.insertBefore(g,s);
+    })();
+  </script>
+<!-- End Matomo Code -->
+
+<script src="/aide/js/copy.js" defer=""></script>
+<script src="/aide/js/header-logo.js" defer=""></script>
+<script src="/aide/js/env.js"></script>
+<script type="module" src="/aide/js/header-auth.js"></script>
+<title>RGE ALTI® | IGN | Aide | cartes.gouv.fr</title>
+</head>
+<body id="top">
+<script>
+      // Fix FOUC in dark mode
+      setDarkBeforeRender = () => {
+          const localScheme = localStorage.getItem('scheme')
+          if (localScheme === 'dark' || (localScheme === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+              document.documentElement.setAttribute('data-fr-theme', 'dark');
+          }
+      }
+      setDarkBeforeRender();
+    </script><header role="banner" class="fr-header">
+    <div class="fr-skiplinks">
+        <nav role="navigation" aria-label="Accès rapide" class="fr-container">
+            <ul class="fr-skiplinks__list">
+                <li>
+                    <a class="fr-link" href="#content">Contenu</a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+    <div class="fr-header__body">
+        <div class="fr-container">
+            <div class="fr-header__body-row">
+                <div class="fr-header__brand fr-enlarge-link">
+                    <div class="fr-header__brand-top">
+                        <div class="fr-header__logo">
+                            <p class="fr-logo">
+                                République
+                                <br>
+                                française
+                            </p>
+                        </div>
+                        <div class="fr-header__operator">
+                            <img class="fr-responsive-img" style="max-width: 9.0625rem;" src="https://cartes.gouv.fr/img/header/cartes-gouv-logo.svg" alt="Logo cartes.gouv.fr">
+                        </div>
+                        <div class="fr-header__navbar">
+                            <button class="fr-btn fr-icon-search-line" data-fr-opened="false" aria-controls="modal-474" aria-haspopup="dialog" id="button-475" title="Rechercher">Rechercher</button>
+                            <button class="fr-btn--menu fr-btn" data-fr-opened="false" aria-controls="modal-491" aria-haspopup="menu" id="button-492" title="Menu">Menu</button>
+                        </div>
+                    </div>
+                    <div class="fr-header__service">
+                        <a href="/aide/fr/" title="Accueil - Aide - cartes.gouv.fr">
+                            <p class="fr-header__service-title">
+                                cartes.gouv.fr
+                                <span class="fr-badge fr-badge--sm fr-badge--brown-opera"><span class="fr-icon-question-fill fr-icon--sm" aria-hidden="true"></span>&nbsp;Aide</span>
+                            </p>
+                        </a>
+                        <p class="fr-header__service-tagline">Notre territoire commun</p>
+                    </div>
+                </div>
+                <div class="fr-header__tools">
+                    <div class="fr-header__tools-links">
+                        <ul class="fr-btns-group">
+                            <li>
+                                <div class="fr-translate fr-nav">
+                                    <div class="fr-nav__item">
+                                        <button aria-controls="aide-collapse" aria-expanded="false" title="Aide" class="fr-translate__btn fr-btn fr-px-2w">
+                                            <span class="fr-icon-question-fill fr-icon--sm fr-mr-1w" aria-hidden="true"></span>Aide</button>
+                                        <div class="fr-collapse fr-translate__menu fr-menu" id="aide-collapse">
+                                            <ul class="fr-menu__list">
+                                                <li>
+                                                    <a class="fr-nav__link fr-mr-3w" href="/aide/fr/">
+                                                        <span class="fr-icon-question-mark fr-icon--sm">&emsp;Questions fréquentes</span></a>
+                                                </li>
+                                                <li>
+                                                    <a class="fr-nav__link fr-mr-3w" href="/aide/fr/guides-utilisateur/presentation-utilisateur/generalites-utilisateur/">
+                                                        <span class="fr-icon-book-2-line fr-icon--sm">&emsp;Guide d’utilisation</span></a>
+                                                </li>
+                                                <li>
+                                                    <a class="fr-nav__link fr-mr-3w" href="/aide/fr/niveau-de-service/">
+                                                        <span class="fr-icon-rfid-line fr-icon--sm">&emsp;Niveau de service</span></a>
+                                                </li>
+                                                <li>
+                                                    <a class="fr-nav__link fr-mr-3w" href="/aide/fr/nous-ecrire">
+                                                        <span class="fr-icon-mail-line fr-icon--sm">&emsp;Nous contacter</span></a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="fr-translate fr-nav">
+                                    <div class="fr-nav__item">
+                                        <button aria-controls="services-collapse" aria-expanded="false" title="Services" class="fr-translate__btn fr-btn fr-px-2w">
+                                            <span class="fr-icon-grid-fill fr-icon--sm fr-mr-1w" aria-hidden="true"></span>Services</button>
+                                        <div class="fr-collapse fr-translate__menu fr-menu" id="services-collapse">
+                                            <ul class="fr-menu__list">
+                                                <li>
+                                                    <a class="fr-nav__link fr-mr-3w" href="https://cartes.gouv.fr/explorer-les-cartes/">
+                                                        <span class="fr-icon-road-map-line fr-icon--sm">&emsp;Explorer les cartes</span></a>
+                                                </li>
+                                                <li>
+                                                    <a class="fr-nav__link fr-mr-3w" href="https://cartes.gouv.fr/rechercher-une-donnee/search">
+                                                        <span class="fr-icon-search-line fr-icon--sm">&emsp;Rechercher une donnée</span></a>
+                                                </li>
+                                                <li>
+                                                    <a class="fr-nav__link fr-mr-3w" href="https://cartes.gouv.fr/publier-une-donnee">
+                                                        <span class="fr-icon-database-line fr-icon--sm">&emsp;Publier une donnée</span></a>
+                                                </li>
+                                                <li>
+                                                    <div>
+                                                        <a href="https://cartes.gouv.fr/decouvrir" class="fr-btn primary fr-btn--sm custom-center-btn fr-mt-3v fr-mx-2w">
+                                                            Découvrir cartes.gouv.fr
+                                                        </a>
+                                                    </div>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                            <li>
+                                <div id="header-auth">
+                                    <button class="login-btn fr-icon-account-circle-fill fr-btn" type="button" title="Se connecter">Se connecter</button>
+                                </div>
+                            </li>
+                        </ul>
+                        
+                    </div>
+                    <div class="fr-header__search fr-modal" id="modal-474" aria-labelledby="button-475">
+                        <div class="fr-container fr-container-lg--fluid">
+                            <button class="fr-btn--close fr-btn" aria-controls="modal-474" title="Fermer">Fermer</button>
+                            <div class="fr-search-bar" id="header-search" role="search">
+                                <label class="fr-label" for="search-784-input">Recherche</label>
+                                <input class="fr-input" placeholder="Rechercher dans l’aide" type="search" id="search-784-input" name="search-784-input">
+                                <button class="fr-btn" title="Rechercher">Rechercher</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="fr-header__menu fr-modal" id="modal-491" aria-labelledby="button-492">
+        <div class="fr-container">
+            <button class="fr-btn--close fr-btn" aria-controls="modal-491" title="Fermer">Fermer</button>
+            <div class="fr-header__menu-links"></div>
+<nav class="fr-nav" id="navigation-494" role="navigation" aria-label="Menu principal">
+    <ul class="fr-nav__list">
+            <li class="fr-nav__item">
+                    <a class="fr-nav__link" href="/aide/fr/guides-utilisateur/">
+                        Guides utilisateur
+                    </a>
+            </li>
+            <li class="fr-nav__item">
+                    <a class="fr-nav__link" href="/aide/fr/guides-producteur/">
+                        Guides producteur
+                    </a>
+            </li>
+            <li class="fr-nav__item">
+                    <a class="fr-nav__link" href="/aide/fr/guides-developpeur/">
+                        Guides développeur
+                    </a>
+            </li>
+            <li class="fr-nav__item">
+                    <a class="fr-nav__link" href="/aide/fr/partenaires/" aria-current="page">
+                        Documentations partenaires
+                    </a>
+            </li>
+            <li class="fr-nav__item">
+                    <a class="fr-nav__link" href="/aide/fr/niveau-de-service/">
+                        Niveau de service
+                    </a>
+            </li>
+            <li class="fr-nav__item">
+                    <a class="fr-nav__link" href="/aide/fr/nous-ecrire/">
+                        Nous écrire
+                    </a>
+            </li>
+    </ul>
+</nav>
+        </div>
+    </div>
+</header><span class="fr-hidden" data-pagefind-filter="tags">MNT</span><span class="fr-hidden" data-pagefind-filter="tags">GE</span>    <main id="content" data-pagefind-body="" role="main">
+        <span data-pagefind-meta="title" style="display: none;" data-pagefind-ignore="">RGE ALTI®</span>
+        
+<div class="fr-container">
+  <div class="fr-grid-row">
+    <div class="fr-col-12 fr-col-md-4">
+<nav class="fr-sidemenu fr-sidemenu--sticky-full-height fr-mb-0-5v" role="navigation" aria-labelledby="fr-sidemenu-title">
+    <div class="fr-sidemenu__inner fr-pt-12v">
+        <button class="fr-sidemenu__btn" hidden="" aria-controls="fr-sidemenu-wrapper" aria-expanded="false">
+            Dans cette rubrique
+        </button>
+        <div class="fr-collapse" id="fr-sidemenu-wrapper">
+            <div class="fr-sidemenu__title" id="fr-sidemenu-title">
+                Institut national de l’information géographique et forestière
+            </div>
+            <ul class="fr-sidemenu__list">
+                    <li class="fr-sidemenu__item">
+                        <button class="fr-sidemenu__btn" aria-expanded="false" aria-controls="sidemenu-2-0" data-url="/fr/partenaires/ign/generalites-ign/">
+                            Généralités et actualités
+                        </button>
+                        <div class="fr-collapse" id="sidemenu-2-0">
+                            <ul class="fr-sidemenu__list">
+                                <li class="fr-sidemenu__item">
+                                    <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/generalites-ign/qui-sommes-nous/">
+                                    Qui sommes-nous ?
+                                    </a>
+                                </li>
+                                <li class="fr-sidemenu__item">
+                                    <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/generalites-ign/lettre-information-ign/">
+                                    Lettre IGN Actu Pros
+                                    </a>
+                                </li>
+                                <li class="fr-sidemenu__item">
+                                    <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/generalites-ign/actualites/">
+                                    Actualités
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="fr-sidemenu__item">
+                        <button class="fr-sidemenu__btn" aria-expanded="false" aria-controls="sidemenu-2-1" data-url="/fr/partenaires/ign/observations-regulieres-territoire/">
+                            Observations régulières du territoire
+                        </button>
+                        <div class="fr-collapse" id="sidemenu-2-1">
+                            <ul class="fr-sidemenu__list">
+                                <li class="fr-sidemenu__item">
+                                    <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/observations-regulieres-territoire/decouverte-offre-produit/">
+                                    Découverte de l’offre produit
+                                    </a>
+                                </li>
+                                <li class="fr-sidemenu__item">
+                                    <button class="fr-sidemenu__btn" aria-expanded="false" aria-controls="sidemenu-3-1-1" data-url="/fr/partenaires/ign/observations-regulieres-territoire/imagerie/">
+                                    Imagerie
+                                    </button>
+                                    <div class="fr-collapse" id="sidemenu-3-1-1">
+                                    <ul class="fr-sidemenu__list">
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/observations-regulieres-territoire/imagerie/decouverte-offre-produit/">
+                                                Découverte de l’offre produit
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/observations-regulieres-territoire/imagerie/bd-ortho/">
+                                                BD ORTHO®
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/observations-regulieres-territoire/imagerie/ortho-express/">
+                                                Ortho-Express
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/observations-regulieres-territoire/imagerie/ortho-sat-neo/">
+                                                ORTHO-SAT® Néo
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/observations-regulieres-territoire/imagerie/bd-ortho-historique/">
+                                                BD ORTHO® Historique
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/observations-regulieres-territoire/imagerie/ortho-pcrs/">
+                                                Ortho PCRS
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/observations-regulieres-territoire/imagerie/ortho-sat-pleiades/">
+                                                ORTHO-SAT® Pléiades
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/observations-regulieres-territoire/imagerie/ortho-sat-spot/">
+                                                ORTHO-SAT® SPOT
+                                                </a>
+                                            </li>
+                                    </ul>
+                                    </div>
+                                </li>
+                                <li class="fr-sidemenu__item">
+                                    <button class="fr-sidemenu__btn" aria-expanded="false" aria-controls="sidemenu-3-1-2" data-url="/fr/partenaires/ign/observations-regulieres-territoire/relief/">
+                                    Relief
+                                    </button>
+                                    <div class="fr-collapse" id="sidemenu-3-1-2">
+                                    <ul class="fr-sidemenu__list">
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/observations-regulieres-territoire/relief/decouverte-offre-produit/">
+                                                Découverte de l’offre produit
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/observations-regulieres-territoire/relief/bd-alti/">
+                                                BD ALTI®
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/observations-regulieres-territoire/relief/rge-alti/" aria-current="page">
+                                                RGE ALTI®
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/observations-regulieres-territoire/relief/courbes-niveau/">
+                                                Courbes de niveau
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/observations-regulieres-territoire/relief/mns-correl/">
+                                                MNS Correl
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/observations-regulieres-territoire/relief/mnt-lidar-hd/">
+                                                MNT LiDAR HD
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/observations-regulieres-territoire/relief/mns-lidar-hd/">
+                                                MNS LiDAR HD
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/observations-regulieres-territoire/relief/mnh-lidar-hd/">
+                                                MNH LiDAR HD
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/observations-regulieres-territoire/relief/nuages-points-lidar-hd/">
+                                                Nuages de points LiDAR HD
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/observations-regulieres-territoire/relief/france-relief/">
+                                                France RELIEF - beta
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/observations-regulieres-territoire/relief/nualid/">
+                                                NUALID
+                                                </a>
+                                            </li>
+                                    </ul>
+                                    </div>
+                                </li>
+                                <li class="fr-sidemenu__item">
+                                    <button class="fr-sidemenu__btn" aria-expanded="false" aria-controls="sidemenu-3-1-3" data-url="/fr/partenaires/ign/observations-regulieres-territoire/geodesie/">
+                                    Géodésie
+                                    </button>
+                                    <div class="fr-collapse" id="sidemenu-3-1-3">
+                                    <ul class="fr-sidemenu__list">
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/observations-regulieres-territoire/geodesie/decouverte-offre-produit/">
+                                                Découverte de l’offre produit
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/observations-regulieres-territoire/geodesie/geodesie-nivellement/">
+                                                Géodésie et nivellement
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/observations-regulieres-territoire/geodesie/geodesie-poche/">
+                                                Géodésie de poche
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/observations-regulieres-territoire/geodesie/circe/">
+                                                Circé
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/observations-regulieres-territoire/geodesie/grilles-conversion/">
+                                                Grilles de conversion
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/observations-regulieres-territoire/geodesie/comp-3d/">
+                                                Comp 3D
+                                                </a>
+                                            </li>
+                                    </ul>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="fr-sidemenu__item">
+                        <button class="fr-sidemenu__btn" aria-expanded="false" aria-controls="sidemenu-2-2" data-url="/fr/partenaires/ign/referentiels-description-territoire/">
+                            Référentiels de description du territoire
+                        </button>
+                        <div class="fr-collapse" id="sidemenu-2-2">
+                            <ul class="fr-sidemenu__list">
+                                <li class="fr-sidemenu__item">
+                                    <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/referentiels-description-territoire/decouverte-offre-produit/">
+                                    Découverte de l’offre produit
+                                    </a>
+                                </li>
+                                <li class="fr-sidemenu__item">
+                                    <button class="fr-sidemenu__btn" aria-expanded="false" aria-controls="sidemenu-3-2-1" data-url="/fr/partenaires/ign/referentiels-description-territoire/occupation-sol-topographie/">
+                                    Occupation du sol et topographie
+                                    </button>
+                                    <div class="fr-collapse" id="sidemenu-3-2-1">
+                                    <ul class="fr-sidemenu__list">
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/referentiels-description-territoire/occupation-sol-topographie/decouverte-offre-produit/">
+                                                Découverte de l’offre produit
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/referentiels-description-territoire/occupation-sol-topographie/bd-topo/">
+                                                BD TOPO®
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/referentiels-description-territoire/occupation-sol-topographie/bd-topo-differentiel/">
+                                                BD TOPO® Différentiel
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/referentiels-description-territoire/occupation-sol-topographie/bd-topo-historique/">
+                                                BD TOPO® Historique
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/referentiels-description-territoire/occupation-sol-topographie/bd-topo-express/">
+                                                BD TOPO® Express
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/referentiels-description-territoire/occupation-sol-topographie/bd-carto/">
+                                                BD CARTO®
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/referentiels-description-territoire/occupation-sol-topographie/bd-carto-etat-major/">
+                                                BD CARTO® État-major
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/referentiels-description-territoire/occupation-sol-topographie/ocs-ge-nouvelle-generation/">
+                                                OCS GE nouvelle génération
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/referentiels-description-territoire/occupation-sol-topographie/ocs-ge-artificialisation/">
+                                                OCS GE artificialisation
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/referentiels-description-territoire/occupation-sol-topographie/photovoltaiques-sol/">
+                                                Photovoltaïques au sol
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/referentiels-description-territoire/occupation-sol-topographie/cosia/">
+                                                CoSIA
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/referentiels-description-territoire/occupation-sol-topographie/egm/">
+                                                EGM
+                                                </a>
+                                            </li>
+                                    </ul>
+                                    </div>
+                                </li>
+                                <li class="fr-sidemenu__item">
+                                    <button class="fr-sidemenu__btn" aria-expanded="false" aria-controls="sidemenu-3-2-2" data-url="/fr/partenaires/ign/referentiels-description-territoire/hydrographie-littoral/">
+                                    Hydrographie et littoral
+                                    </button>
+                                    <div class="fr-collapse" id="sidemenu-3-2-2">
+                                    <ul class="fr-sidemenu__list">
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/referentiels-description-territoire/hydrographie-littoral/decouverte-offre-produit/">
+                                                Découverte de l’offre produit
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/referentiels-description-territoire/hydrographie-littoral/bcae-2/">
+                                                BCAE 2
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/referentiels-description-territoire/hydrographie-littoral/inventaire-national-plan-eau/">
+                                                Inventaire national des plans d’eau
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/referentiels-description-territoire/hydrographie-littoral/limite-terre-mer/">
+                                                Limite terre mer
+                                                </a>
+                                            </li>
+                                    </ul>
+                                    </div>
+                                </li>
+                                <li class="fr-sidemenu__item">
+                                    <button class="fr-sidemenu__btn" aria-expanded="false" aria-controls="sidemenu-3-2-3" data-url="/fr/partenaires/ign/referentiels-description-territoire/reseaux-transports/">
+                                    Réseaux et transports
+                                    </button>
+                                    <div class="fr-collapse" id="sidemenu-3-2-3">
+                                    <ul class="fr-sidemenu__list">
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/referentiels-description-territoire/reseaux-transports/decouverte-offre-produit/">
+                                                Découverte de l’offre produit
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/referentiels-description-territoire/reseaux-transports/ban-plus/">
+                                                BAN PLUS
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/referentiels-description-territoire/reseaux-transports/bd-transports-exceptionnels/">
+                                                BD Transports exceptionnels
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/referentiels-description-territoire/reseaux-transports/voirie-dgf/">
+                                                Voirie DGF
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/referentiels-description-territoire/reseaux-transports/route-500/">
+                                                Route 500®
+                                                </a>
+                                            </li>
+                                    </ul>
+                                    </div>
+                                </li>
+                                <li class="fr-sidemenu__item">
+                                    <button class="fr-sidemenu__btn" aria-expanded="false" aria-controls="sidemenu-3-2-4" data-url="/fr/partenaires/ign/referentiels-description-territoire/limites-administratives-reglementaires/">
+                                    Limites administratives et réglementaires
+                                    </button>
+                                    <div class="fr-collapse" id="sidemenu-3-2-4">
+                                    <ul class="fr-sidemenu__list">
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/referentiels-description-territoire/limites-administratives-reglementaires/decouverte-offre-produit/">
+                                                Découverte de l’offre produit
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/referentiels-description-territoire/limites-administratives-reglementaires/parcellaire-express/">
+                                                Parcellaire Express (PCI)
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/referentiels-description-territoire/limites-administratives-reglementaires/admin-express-dgf/">
+                                                Admin Express
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/referentiels-description-territoire/limites-administratives-reglementaires/admin-express-cog/">
+                                                Admin Express COG
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/referentiels-description-territoire/limites-administratives-reglementaires/iris-ge/">
+                                                IRIS... GE
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/referentiels-description-territoire/limites-administratives-reglementaires/contours-iris/">
+                                                Contours... IRIS®
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/referentiels-description-territoire/limites-administratives-reglementaires/bd-parcellaire/">
+                                                BD PARCELLAIRE®
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/referentiels-description-territoire/limites-administratives-reglementaires/ebm/">
+                                                EBM
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/referentiels-description-territoire/limites-administratives-reglementaires/geofla/">
+                                                GEOFLA®
+                                                </a>
+                                            </li>
+                                    </ul>
+                                    </div>
+                                </li>
+                                <li class="fr-sidemenu__item">
+                                    <button class="fr-sidemenu__btn" aria-expanded="false" aria-controls="sidemenu-3-2-5" data-url="/fr/partenaires/ign/referentiels-description-territoire/vegetation-agriculture/">
+                                    Végétation et agriculture
+                                    </button>
+                                    <div class="fr-collapse" id="sidemenu-3-2-5">
+                                    <ul class="fr-sidemenu__list">
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/referentiels-description-territoire/vegetation-agriculture/decouverte-offre-produit/">
+                                                Découverte de l’offre produit
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/referentiels-description-territoire/vegetation-agriculture/rpg/">
+                                                RPG
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/referentiels-description-territoire/vegetation-agriculture/bcae-9/">
+                                                BCAE 9
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/referentiels-description-territoire/vegetation-agriculture/parcs-jardins/">
+                                                Parcs et jardins ouverts au public
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/referentiels-description-territoire/vegetation-agriculture/bd-haie-v2/">
+                                                BD Haie v2
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/referentiels-description-territoire/vegetation-agriculture/bd-haie-v1/">
+                                                BD Haie v1
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/referentiels-description-territoire/vegetation-agriculture/nature-ville/">
+                                                Nature en ville
+                                                </a>
+                                            </li>
+                                    </ul>
+                                    </div>
+                                </li>
+                                <li class="fr-sidemenu__item">
+                                    <button class="fr-sidemenu__btn" aria-expanded="false" aria-controls="sidemenu-3-2-6" data-url="/fr/partenaires/ign/referentiels-description-territoire/foret/">
+                                    Forêt
+                                    </button>
+                                    <div class="fr-collapse" id="sidemenu-3-2-6">
+                                    <ul class="fr-sidemenu__list">
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/referentiels-description-territoire/foret/decouverte-offre-produit/">
+                                                Découverte de l’offre produit
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/referentiels-description-territoire/foret/inventaire-forestier/">
+                                                Inventaire forestier
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/referentiels-description-territoire/foret/etudes-thematiques/">
+                                                Études thématiques
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/referentiels-description-territoire/foret/masque-foret/">
+                                                Masque Forêt
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/referentiels-description-territoire/foret/bd-foret-v2/">
+                                                BD Forêt v2
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/referentiels-description-territoire/foret/carto-vegetation/">
+                                                Cartos Végétation DROM
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/referentiels-description-territoire/foret/pna-zones-prospecter/">
+                                                PNA Zones à prospecter
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/referentiels-description-territoire/foret/greco/">
+                                                GRECO
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/referentiels-description-territoire/foret/debrousaillement/">
+                                                Débroussaillement
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/referentiels-description-territoire/foret/bd-foret-v1/">
+                                                BD Forêt v1
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/referentiels-description-territoire/foret/forets-anciennes/">
+                                                Forêts anciennes
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/referentiels-description-territoire/foret/bd-foret-v3/">
+                                                BD Forêt v3
+                                                </a>
+                                            </li>
+                                    </ul>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="fr-sidemenu__item">
+                        <button class="fr-sidemenu__btn" aria-expanded="false" aria-controls="sidemenu-2-3" data-url="/fr/partenaires/ign/representations-cartographiques-souveraines/">
+                            Représentations cartographiques souveraines
+                        </button>
+                        <div class="fr-collapse" id="sidemenu-2-3">
+                            <ul class="fr-sidemenu__list">
+                                <li class="fr-sidemenu__item">
+                                    <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/representations-cartographiques-souveraines/decouverte-offre-produit/">
+                                    Découverte de l’offre produit
+                                    </a>
+                                </li>
+                                <li class="fr-sidemenu__item">
+                                    <button class="fr-sidemenu__btn" aria-expanded="false" aria-controls="sidemenu-3-3-1" data-url="/fr/partenaires/ign/representations-cartographiques-souveraines/plan-ign/">
+                                    Plan IGN
+                                    </button>
+                                    <div class="fr-collapse" id="sidemenu-3-3-1">
+                                    <ul class="fr-sidemenu__list">
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/representations-cartographiques-souveraines/plan-ign/decouverte-offre-produit/">
+                                                Découverte de l’offre produit
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/representations-cartographiques-souveraines/plan-ign/plan-ign-telechargeable/">
+                                                Plan IGN téléchargeable
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/representations-cartographiques-souveraines/plan-ign/plan-ign-web/">
+                                                Plan IGN service web
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/representations-cartographiques-souveraines/plan-ign/surcouches-thematiques/">
+                                                Surcouches thématiques
+                                                </a>
+                                            </li>
+                                    </ul>
+                                    </div>
+                                </li>
+                                <li class="fr-sidemenu__item">
+                                    <button class="fr-sidemenu__btn" aria-expanded="false" aria-controls="sidemenu-3-3-2" data-url="/fr/partenaires/ign/representations-cartographiques-souveraines/cartes-scan/">
+                                    Cartes SCAN
+                                    </button>
+                                    <div class="fr-collapse" id="sidemenu-3-3-2">
+                                    <ul class="fr-sidemenu__list">
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/representations-cartographiques-souveraines/cartes-scan/decouverte-offre-produit/">
+                                                Découverte de l’offre produit
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/representations-cartographiques-souveraines/cartes-scan/scan-25/">
+                                                SCAN 25®
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/representations-cartographiques-souveraines/cartes-scan/scan-100/">
+                                                SCAN 100®
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/representations-cartographiques-souveraines/cartes-scan/scan-regional/">
+                                                SCAN Régional®
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/representations-cartographiques-souveraines/cartes-scan/scan-1000/">
+                                                SCAN 1000®
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/representations-cartographiques-souveraines/cartes-scan/scan-50-mayotte/">
+                                                SCAN 50® Mayotte
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/representations-cartographiques-souveraines/cartes-scan/scan-500-guyane/">
+                                                SCAN 500 Guyane
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/representations-cartographiques-souveraines/cartes-scan/pyramide-cartes-ign/">
+                                                Pyramide Cartes IGN Classiques
+                                                </a>
+                                            </li>
+                                    </ul>
+                                    </div>
+                                </li>
+                                <li class="fr-sidemenu__item">
+                                    <button class="fr-sidemenu__btn" aria-expanded="false" aria-controls="sidemenu-3-3-3" data-url="/fr/partenaires/ign/representations-cartographiques-souveraines/creation-cles-donnees-scan/">
+                                    Création de clés adaptées aux données SCAN
+                                    </button>
+                                    <div class="fr-collapse" id="sidemenu-3-3-3">
+                                    <ul class="fr-sidemenu__list">
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/representations-cartographiques-souveraines/creation-cles-donnees-scan/introduction/">
+                                                Introduction
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/representations-cartographiques-souveraines/creation-cles-donnees-scan/formulaire-inscription/">
+                                                Remplir le formulaire d’inscription (en précisant le code SIRET et l’adresse)
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/representations-cartographiques-souveraines/creation-cles-donnees-scan/rejoindre-espace/">
+                                                Rejoindre l’espace de travail existant
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/representations-cartographiques-souveraines/creation-cles-donnees-scan/hash-acces-donnees-scan/">
+                                                Accès aux données SCAN par la création d’une clé HASH
+                                                </a>
+                                            </li>
+                                    </ul>
+                                    </div>
+                                </li>
+                                <li class="fr-sidemenu__item">
+                                    <button class="fr-sidemenu__btn" aria-expanded="false" aria-controls="sidemenu-3-3-4" data-url="/fr/partenaires/ign/representations-cartographiques-souveraines/cartes-historiques/">
+                                    Cartes historiques
+                                    </button>
+                                    <div class="fr-collapse" id="sidemenu-3-3-4">
+                                    <ul class="fr-sidemenu__list">
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/representations-cartographiques-souveraines/cartes-historiques/decouverte-offre-produit/">
+                                                Découverte de l’offre produit
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/representations-cartographiques-souveraines/cartes-historiques/scan-50-historique/">
+                                                SCAN 50® Historique 1950
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/representations-cartographiques-souveraines/cartes-historiques/scan-etat-major-10k/">
+                                                SCAN État-major® 10k
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/representations-cartographiques-souveraines/cartes-historiques/scan-etat-major-40k/">
+                                                SCAN État-major® 40k
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/representations-cartographiques-souveraines/cartes-historiques/carte-cassini/">
+                                                Carte de Cassini
+                                                </a>
+                                            </li>
+                                            <li class="fr-sidemenu__item">
+                                                <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/representations-cartographiques-souveraines/cartes-historiques/autres-cartes-historiques/">
+                                                Autres cartes historiques
+                                                </a>
+                                            </li>
+                                    </ul>
+                                    </div>
+                                </li>
+                                <li class="fr-sidemenu__item">
+                                    <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/representations-cartographiques-souveraines/service-carte-facile/">
+                                    Service Carte Facile
+                                    </a>
+                                </li>
+                                <li class="fr-sidemenu__item">
+                                    <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/representations-cartographiques-souveraines/surcouches-thematiques/">
+                                    Surcouches thématiques
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="fr-sidemenu__item">
+                        <button class="fr-sidemenu__btn" aria-expanded="false" aria-controls="sidemenu-2-4" data-url="/fr/partenaires/ign/outils-cartographiques/">
+                            Outils cartographiques du service public
+                        </button>
+                        <div class="fr-collapse" id="sidemenu-2-4">
+                            <ul class="fr-sidemenu__list">
+                                <li class="fr-sidemenu__item">
+                                    <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/outils-cartographiques/decouverte-offre-produit/">
+                                    Découverte de l’offre produit
+                                    </a>
+                                </li>
+                                <li class="fr-sidemenu__item">
+                                    <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/outils-cartographiques/ma-carte/">
+                                    Ma Carte
+                                    </a>
+                                </li>
+                                <li class="fr-sidemenu__item">
+                                    <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/outils-cartographiques/espace-collaboratif-ign/">
+                                    Espace collaboratif IGN
+                                    </a>
+                                </li>
+                                <li class="fr-sidemenu__item">
+                                    <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/outils-cartographiques/api-carto/">
+                                    API Carto
+                                    </a>
+                                </li>
+                                <li class="fr-sidemenu__item">
+                                    <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/outils-cartographiques/itowns/">
+                                    iTowns
+                                    </a>
+                                </li>
+                                <li class="fr-sidemenu__item">
+                                    <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/outils-cartographiques/remonter-temps/">
+                                    Remonter le temps
+                                    </a>
+                                </li>
+                                <li class="fr-sidemenu__item">
+                                    <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/outils-cartographiques/observatoire-forets-francaises/">
+                                    Observatoire des forêts françaises
+                                    </a>
+                                </li>
+                                <li class="fr-sidemenu__item">
+                                    <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/outils-cartographiques/geoportail-urbanisme/">
+                                    Géoportail de l’Urbanisme
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="fr-sidemenu__item">
+                        <button class="fr-sidemenu__btn" aria-expanded="false" aria-controls="sidemenu-2-5" data-url="/fr/partenaires/ign/services-appui-decision/">
+                            Services d’appui à la décision
+                        </button>
+                        <div class="fr-collapse" id="sidemenu-2-5">
+                            <ul class="fr-sidemenu__list">
+                                <li class="fr-sidemenu__item">
+                                    <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/services-appui-decision/decouverte-offre-produit/">
+                                    Découverte de l’offre produit
+                                    </a>
+                                </li>
+                                <li class="fr-sidemenu__item">
+                                    <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/services-appui-decision/portail-enr/">
+                                    Portail ENR
+                                    </a>
+                                </li>
+                                <li class="fr-sidemenu__item">
+                                    <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/services-appui-decision/naviforest/">
+                                    NaviForest
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="fr-sidemenu__item">
+                        <a class="fr-sidemenu__link" href="/aide/fr/partenaires/ign/carte-compagne-decouvertes/">
+                            La carte, compagne de vos découvertes
+                        </a>
+                    </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<script>
+    (() => {
+        const normalize = (p) => {
+            if (!p) return "";
+            p = String(p).trim();
+            try { p = new URL(p, location.origin).pathname; } catch(e) {}
+
+            if (p.length > 1 && p.endsWith("/")) p = p.slice(0, -1);
+            if (p && !p.startsWith("/")) p = "/" + p;
+            return p;
+        };
+
+        const hrefPath = (el) => normalize(el.getAttribute("href") || el.href || "");
+
+        const currentPath = normalize(location.pathname);
+        const sidemenuActive = normalize("");
+
+        const links = [...document.querySelectorAll(".fr-sidemenu__link")];
+        const buttons = [...document.querySelectorAll(".fr-sidemenu__btn[data-url]")];
+
+        const activeParentBtn = buttons.find(btn =>
+            currentPath.endsWith(normalize(btn.dataset.url))
+        );
+
+        let activeLink = null;
+
+        if (sidemenuActive) {
+            activeLink = links.find(a => hrefPath(a).endsWith(sidemenuActive));
+        }
+
+        if (!activeLink) {
+            activeLink = links.find(a => currentPath.endsWith(hrefPath(a)));
+        }
+
+        if (activeParentBtn) {
+            activeLink = null;
+        }
+
+        function expandParents(element) {
+            let parent = element.closest(".fr-collapse");
+            while (parent) {
+                if (parent.id === "fr-sidemenu-wrapper") break;
+
+                const toggle = parent.previousElementSibling;
+                if (toggle?.classList.contains("fr-sidemenu__btn")) {
+                    toggle.setAttribute("aria-expanded", "true");
+                    parent.classList.add("fr-collapse--expanded");
+                }
+                parent = parent.parentElement.closest(".fr-collapse");
+            }
+        }
+
+        document.querySelectorAll(".fr-sidemenu__link[aria-current]")
+            .forEach(l => l.removeAttribute("aria-current"));
+
+        if (activeLink) {
+            activeLink.setAttribute("aria-current", "page");
+            expandParents(activeLink);
+        }
+
+        else if (activeParentBtn) {
+            activeParentBtn.setAttribute("aria-expanded", "true");
+
+            const panel = activeParentBtn.nextElementSibling;
+            if (panel?.classList.contains("fr-collapse")) {
+                panel.classList.add("fr-collapse--expanded");
+            }
+
+            activeParentBtn.classList.add("fr-sidemenu__btn--current");
+
+            expandParents(activeParentBtn);
+        }
+
+        links.forEach((link) => {
+            link.addEventListener("click", (e) => {
+                document
+                    .querySelectorAll(".fr-sidemenu__link[aria-current]")
+                    .forEach((l) => l.removeAttribute("aria-current"));
+
+                e.currentTarget.setAttribute("aria-current", "page");
+            });
+        });
+
+    })();
+</script>    </div>
+    <div id="contenu" class="fr-col-12 fr-col-md-8 fr-py-12v">
+      <div class="fr-grid-row" data-pagefind-ignore="">
+        <div class="fr-col-12">
+<nav role="navigation" class="fr-breadcrumb" aria-label="Vous êtes ici:">
+    <button class="fr-breadcrumb__button" aria-expanded="false" aria-controls="breadcrumb-1">Voir le fil d’Ariane</button>
+    <div class="fr-collapse" id="breadcrumb-1">
+        <ol class="fr-breadcrumb__list">
+            <li>
+                <a class="fr-breadcrumb__link" href="/aide/fr/">Accueil</a>
+            </li>
+                <li>
+                    <a class="fr-breadcrumb__link" href="/aide/fr/partenaires/">Documentations partenaires</a>
+                </li>
+                <li>
+                    <a class="fr-breadcrumb__link" href="/aide/fr/partenaires/ign/">Institut national de l’information géographique et forestière</a>
+                </li>
+                <li>
+                    <a class="fr-breadcrumb__link" href="/aide/fr/partenaires/ign/observations-regulieres-territoire/">Observations régulières du territoire</a>
+                </li>
+                <li>
+                    <a class="fr-breadcrumb__link" href="/aide/fr/partenaires/ign/observations-regulieres-territoire/relief/">Relief</a>
+                </li>
+            <li>
+                <a class="fr-breadcrumb__link" aria-current="page">RGE ALTI®</a>
+            </li>
+        </ol>
+    </div>
+</nav>
+<p class="fr-text--xs fr-mt-6v" data-pagefind-ignore="">
+    <span class="fr-icon-calendar-line fr-icon--sm" aria-hidden="true"></span> Modifié le
+    <time datetime="2025-12-16">16 décembre 2025</time>
+</p>
+          <div class="fr-grid-row fr-grid-row--gutters fr-mb-2v">
+              <div class="fr-col-auto" style="width: 150px; height: 150px; overflow: hidden;">
+                <img src="/aide/img/partenaires/ign/obs-reguliere-territoire.jpg" alt="Observations régulières du territoire" style="width: 100%; height: 100%; object-fit: cover; object-position: center; border-radius: 8px;">
+              </div>
+            <div class="fr-col">
+              <h1 class="fr-mb-2v">Observations régulières du territoire</h1>
+            </div>
+          </div>
+        </div>
+      </div>
+        <h2 class="fr-mt-2v" data-pagefind-ignore="">Relief</h2>
+        <h3 class="fr-mt-2v">RGE ALTI®</h3>
+      <p>Consulter le catalogue : <a href="https://cartes.gouv.fr/rechercher-une-donnee/dataset/IGNF_RGE-ALTI" target="_blank" rel="noopener noreferrer" title="https://cartes.gouv.fr/rechercher-une-donnee/dataset/IGNF_RGE-ALTI - ouvre une nouvelle fenêtre">RGE ALTI®</a></p>
+<p>Cette donnée est utile pour des applications nécessitant une modélisation fine du terrain : prevention des risques (inondations, éboulements, avalanches), modélisation en zone forestière ou urbaine, archéologie, profil altimétrique…</p>
+<p>Il est issu d’un assemblage de données hétérogènes, principalement des nuages de points LiDAR depuis 2010 acquis dans le cadre de la prévention du risque inondations. La mise à jour a été arrêtée en 2024 en attendant la mise en place d’un nouveau référentiel altimétrique avec les nouvelles acquisitions LiDAR HD.</p>
+<p>Le produit couvre l’ensemble du territoire français métropolitain et ultramarin (sauf la Polynésie Française, la Nouvelle-Calédonie et Wallis et Futuna) sauf sur les ZICAD (Zones Interdites à la Captation Aérienne des Données) pour lesquelles l’information est confidentielle conformément à la réglementation en vigueur (dans ce cas, une valeur nodata est utilisée).</p>
+
+    </div>
+  </div>
+</div>
+<div class="fr-follow">
+    <div class="fr-container">
+        <div class="fr-grid-row">
+            <div class="fr-col-12 fr-col-md-6">
+                <div class="fr-follow__newsletter">
+                    <div>
+                        <h2 class="fr-h5">Inscrivez-vous à notre lettre d’information</h2>
+                        <p class="fr-text--sm">Retrouvez toutes les actualités directement par courriel chaque trimestre.</p>
+                    </div>
+                    <div>
+                        <a href="https://cartes.gouv.fr/lettre-d-information" class="fr-btn" id="newsletter-registration">S’inscrire</a>
+                    </div>
+                </div>
+            </div>
+            <div class="fr-col-12 fr-col-md-6">
+                <div class="fr-follow__newsletter">
+                    <h2 class="fr-h5">Communauté</h2>
+                    <p class="fr-text--sm">Rejoignez la communauté Géoplateforme - cartes.gouv.fr pour suivre les actualités et échanger avec les membres.</p>
+                    <a href="https://www.expertises-territoires.fr/jcms/pl1_557493/fr/communaute-geoplateforme-et-cartes-gouv" title="www.expertises-territoires.fr - ouvre une nouvelle fenêtre" rel="noopener external" target="_blank" class="fr-link">
+                        Rejoindre la communauté
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>    </main>
+<footer class="fr-footer" role="contentinfo" id="footer">
+    <div class="fr-container">
+        <div class="fr-footer__body">
+            <div class="fr-footer__brand fr-enlarge-link">
+                <a href="/aide/fr/" title="Accueil - Aide - cartes.gouv.fr">
+                    <p class="fr-logo">
+                        République
+                        <br>
+                        Française
+                    </p>
+                </a>
+            </div>
+            <div class="fr-footer__content">
+                <p class="fr-footer__content-desc">Cartes.gouv.fr est le service public des cartes et données du territoire français. Porté par l’IGN et ses partenaires, il offre à tous un accès à la référence de la cartographie publique et permet à chacun de créer, d’héberger et de publier ses propres données et représentations.</p>
+                <ul class="fr-footer__content-list">
+                    <li class="fr-footer__content-item">
+                        <a class="fr-footer__content-link" target="_blank" rel="noopener external" title="info.gouv.fr - ouvre une nouvelle fenêtre" href="https://info.gouv.fr">info.gouv.fr</a>
+                    </li>
+                    <li class="fr-footer__content-item">
+                        <a class="fr-footer__content-link" target="_blank" rel="noopener external" title="service-public.gouv.fr - ouvre une nouvelle fenêtre" href="https://service-public.gouv.fr">service-public.gouv.fr</a>
+                    </li>
+                    <li class="fr-footer__content-item">
+                        <a class="fr-footer__content-link" target="_blank" rel="noopener external" title="legifrance.gouv.fr - ouvre une nouvelle fenêtre" href="https://legifrance.gouv.fr">legifrance.gouv.fr</a>
+                    </li>
+                    <li class="fr-footer__content-item">
+                        <a class="fr-footer__content-link" target="_blank" rel="noopener external" title="data.gouv.fr - ouvre une nouvelle fenêtre" href="https://data.gouv.fr">data.gouv.fr</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="fr-footer__partners">
+            <h2 class="fr-footer__partners-title">Nos partenaires</h2>
+            <div class="fr-footer__partners-logos">
+                <div class="fr-footer__partners-main">
+                    <a class="fr-footer__partners-link" href="https://www.ign.fr">
+                        <img class="fr-footer__logo" style="height: 5.625rem" src="https://cartes.gouv.fr/img/footer/partenaires/ign.png" alt="IGN">
+                    </a>
+                </div>
+                <div class="fr-footer__partners-sub">
+                    <ul>
+                        <li>
+                            <a class="fr-footer__partners-link" href="https://www.transformation.gouv.fr/">
+                                <img class="fr-footer__logo" style="height: 5.625rem" src="https://cartes.gouv.fr/img/footer/partenaires/min_fp.jpg" alt="MINISTÈRE DE LA TRANSFORMATION ET DE LA FONCTION PUBLIQUES">
+                            </a>
+                        </li>
+                        <li>
+                            <a class="fr-footer__partners-link" href="https://www.ecologie.gouv.fr/">
+                                <img class="fr-footer__logo" style="height: 5.625rem" src="https://cartes.gouv.fr/img/footer/partenaires/min_ecologie.jpg" alt="MINISTÈRE DE LA TRANSITION ÉCOLOGIQUE ET DE LA COHÉSION DES TERRITOIRES">
+                            </a>
+                        </li>
+                        <li>
+                            <a class="fr-footer__partners-link" href="https://cnig.gouv.fr/">
+                                <img class="fr-footer__logo" style="height: 5.625rem" src="https://cartes.gouv.fr/img/footer/partenaires/logo-rf-cnig.jpg" alt="Conseil National de l’Information Géolocalisée">
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="fr-footer__bottom">
+            <ul class="fr-footer__bottom-list">
+                <li class="fr-footer__bottom-item">
+                    <a class="fr-footer__bottom-link" href="/aide/plan-du-site/">Plan du site</a>
+                </li>
+                <li class="fr-footer__bottom-item">
+                    <a class="fr-footer__bottom-link" href="https://cartes.gouv.fr/accessibilite">Accessibilité : non conforme</a>
+                </li>
+                <li class="fr-footer__bottom-item">
+                    <a class="fr-footer__bottom-link" href="https://cartes.gouv.fr/mentions-legales">Mentions légales</a>
+                </li>
+                <li class="fr-footer__bottom-item">
+                    <a class="fr-footer__bottom-link" href="https://cartes.gouv.fr/donnees-personnelles">Données personnelles</a>
+                </li>
+                <li class="fr-footer__bottom-item">
+                    <a class="fr-footer__bottom-link fr-icon-rss-line fr-link--icon-left" href="/aide/feed/feed.json">Flux RSS</a>
+                </li>
+                <li class="fr-footer__bottom-item">
+                    <a class="fr-footer__bottom-link fr-icon-pencil-line fr-link--icon-left" href="https://github.com/IGNF/cartes.gouv.fr-documentation/blob/main/./content/fr/partenaires/ign/observations-regulieres-territoire/relief/rge-alti.md">Modifier cette page</a>
+                </li>
+                <li class="fr-footer__bottom-item">
+                    <button class="fr-footer__bottom-link fr-fi-theme-fill fr-link--icon-left" aria-controls="fr-theme-modal" data-fr-opened="false">Paramètres d&#39;affichage</button>
+                </li>
+            </ul>
+            <div class="fr-footer__bottom-copy">
+                <p>
+                    Sauf mention contraire, tous les contenus de ce site sont sous <a href="https://github.com/etalab/licence-ouverte/blob/master/LO.md" target="_blank">licence etalab-2.0</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</footer><dialog id="fr-theme-modal" class="fr-modal" role="dialog" aria-labelledby="fr-theme-modal-title">
+    <div class="fr-container fr-container--fluid fr-container-md">
+        <div class="fr-grid-row fr-grid-row--center">
+            <div class="fr-col-12 fr-col-md-6 fr-col-lg-4">
+                <div class="fr-modal__body">
+                    <div class="fr-modal__header">
+                        <button class="fr-btn--close fr-btn" aria-controls="fr-theme-modal" title="Fermer">Fermer</button>
+                    </div>
+                    <div class="fr-modal__content">
+                        <h1 id="fr-theme-modal-title" class="fr-modal__title">Paramètres d&#39;affichage</h1>
+                        <div id="fr-display" class="fr-display">
+                            <div class="fr-form-group">
+                                <fieldset class="fr-fieldset">
+                                    <legend class="fr-fieldset__legend fr-text--regular" id="-legend">Choisissez un thème pour personnaliser l’apparence du site.</legend>
+                                    <div class="fr-fieldset__content">
+                                        <div class="fr-radio-group fr-radio-rich">
+                                            <input value="light" type="radio" id="fr-radios-theme-light" name="fr-radios-theme">
+                                            <label class="fr-label" for="fr-radios-theme-light">Thème clair</label>
+                                            <div class="fr-radio-rich__img">
+                                                <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="fr-artwork" width="80px" height="80px" viewBox="0 0 80 80">
+                                                    <use class="fr-artwork-decorative" xlink:href="/aide/artwork/light.svg#artwork-decorative"></use>
+                                                    <use class="fr-artwork-minor" xlink:href="/aide/artwork/light.svg#artwork-minor"></use>
+                                                    <use class="fr-artwork-major" xlink:href="/aide/artwork/light.svg#artwork-major"></use>
+                                                </svg>
+                                            </div>
+                                        </div>
+                                        <div class="fr-radio-group fr-radio-rich">
+                                            <input value="dark" type="radio" id="fr-radios-theme-dark" name="fr-radios-theme">
+                                            <label class="fr-label" for="fr-radios-theme-dark">Thème sombre</label>
+                                            <div class="fr-radio-rich__img">
+                                                <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="fr-artwork" width="80px" height="80px" viewBox="0 0 80 80">
+                                                    <use class="fr-artwork-decorative" xlink:href="/aide/artwork/dark.svg#artwork-decorative"></use>
+                                                    <use class="fr-artwork-minor" xlink:href="/aide/artwork/dark.svg#artwork-minor"></use>
+                                                    <use class="fr-artwork-major" xlink:href="/aide/artwork/dark.svg#artwork-major"></use>
+                                                </svg>
+                                            </div>
+                                        </div>
+                                        <div class="fr-radio-group fr-radio-rich">
+                                            <input value="system" type="radio" id="fr-radios-theme-system" name="fr-radios-theme">
+                                            <label class="fr-label" for="fr-radios-theme-system">
+                                                Système
+                                                <span class="fr-hint-text">Utilise les paramètres système.</span>
+                                            </label>
+                                            <div class="fr-radio-rich__img">
+                                                <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="fr-artwork" width="80px" height="80px" viewBox="0 0 80 80">
+                                                    <use class="fr-artwork-decorative" xlink:href="/aide/artwork/system.svg#artwork-decorative"></use>
+                                                    <use class="fr-artwork-minor" xlink:href="/aide/artwork/system.svg#artwork-minor"></use>
+                                                    <use class="fr-artwork-major" xlink:href="/aide/artwork/system.svg#artwork-major"></use>
+                                                </svg>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</dialog>
+    <!-- Current page: /aide/fr/partenaires/ign/observations-regulieres-territoire/relief/rge-alti/ -->
+<script>const SEARCH_RESULTS_URL = "/aide/fr/search-results/";</script>
+<script type="text/javascript" src="/aide/js/search.js"></script>
+
+<!-- Script en version es6 module et nomodule pour les navigateurs le ne supportant pas -->
+<script type="module" src="/aide/js/dsfr.module.min.js"></script>
+<script type="module" src="/aide/js/analytics.module.min.js"></script>
+<script type="text/javascript" nomodule="" src="/aide/js/dsfr.nomodule.min.js"></script>
+<script type="text/javascript" nomodule="" src="/aide/js/analytics.nomodule.min.js"></script>
+</body>
+</html>

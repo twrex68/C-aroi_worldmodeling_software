@@ -53,3 +53,7 @@ Nothing here is terrain, admission or acceptance; the roster bounds discovery an
 ## 10 November NSW coverage checkpoint
 
 **10 November - solver absence now fails; NSW coverage gap recorded.** Project-local numerical environment verified, 270 tests pass without skips with user-site unavailable. Fixed NSW view contains NoData; no 25 m grids or eligibility produced. Records: ChatGPT/world_model/SOLVER_ENVIRONMENT_REPAIR_2026-11-10.md and LP_E024_NSW_SOURCE_ROUND_2026-11-10.md. Owners 375; remaining 25205.72 s; attempts 7/14, layouts 93/101; output remaining 18568430411 bytes. Exclusion masks remain HELD. Next provider: IGN France.
+
+## 10 November France/England checkpoint
+
+**10 November - France access gap and partial Devon acquisition recorded.** IGN catalogue returned 403; EA retry retained 7/32 verified 8 m tiles before HTTP 429. Native sample comparison passed; no 25 m grids or eligibility. Record: ChatGPT/world_model/LP_E024_IGN_EA_SOURCE_ROUND_2026-11-10.md. Owners 385; remaining 25130.52 s; attempts 7/14, layouts 93/101; output remaining 18504387701 bytes. Exclusion masks remain HELD. Next: resolve EA retry policy before a bounded resume; Poland/Japan protocol rounds remain independent options.
