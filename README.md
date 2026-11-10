@@ -87,9 +87,9 @@ Obtain a checkout of the [canonical repository](https://github.com/twrex68/C-aro
 From the repository root in PowerShell:
 
 ```powershell
-py -3.13 -m venv .venv
-$modelPython = (Resolve-Path '.venv/Scripts/python.exe').Path
-& $modelPython -m pip install -r ChatGPT/world_model/requirements-ci.txt
+py -3.13 -m venv ChatGPT/world_model/.venv
+$modelPython = (Resolve-Path 'ChatGPT/world_model/.venv/Scripts/python.exe').Path
+& $modelPython -m pip install -r ChatGPT/world_model/requirements-local.txt
 
 git config --local core.autocrlf false
 git config --local core.hooksPath .githooks
@@ -108,16 +108,16 @@ $env:NUMBA_NUM_THREADS = '1'
 & $modelPython -B -m world_model.production_readiness ChatGPT/world_model/profiles/lp_production_manifest_v1.json
 
 $testReport = 'test-results/local-' + [guid]::NewGuid().ToString('N') + '.json'
-& $modelPython -B ChatGPT/world_model/tools/run_contract_tests_v4.py --report $testReport
+& $modelPython -B ChatGPT/world_model/tools/run_contract_tests_v5.py --report $testReport
 ```
 
 Check each command’s result before continuing, particularly environment creation and dependency installation. Preserve the byte-preservation policy in [`.gitattributes`](.gitattributes). The repository hook uses the configured Python executable to check staged content; the push hook invokes Git LFS.
 
-The [dependency file](ChatGPT/world_model/requirements-ci.txt) pins the automated test environment. It is not an installation specification for every historical producer or GIS application. Read the [test guide](ChatGPT/world_model/TESTING.md) for coverage, focused suites, failure reports and platform skips.
+The [local dependency file](ChatGPT/world_model/requirements-local.txt) uses the CI numerical pins plus the approved solver dependencies. The isolated environment excludes the Windows user-site folder. The test command fails if Clarabel cannot import, including in CI; platform-specific skips remain explicit. It is not an installation specification for every historical producer or GIS application. Read the [test guide](ChatGPT/world_model/TESTING.md) for coverage, focused suites, failure reports and platform skips.
 
 The world-profile command validates metadata. The current production manifest should validate while reporting **`production_ready: false`** and **`production_authorized: false`**. Adding `--require-ready` makes unresolved readiness a failing check. Each test run writes a fresh report; retain failed reports as evidence.
 
-**Linux notes:** create the environment using an installed Python 3.13 interpreter and use `.venv/bin/python`. In Bash, set `PYTHONPATH` to `"$PWD/ChatGPT:$PWD/v3_new_world/modeling/scripts"` and apply the same thread limits. Configure `cearoi.python` to the environment’s absolute executable path. Windows-specific process tests report explicit skips. Cross-platform mathematical tests do not establish portability of every production stage or GIS application.
+**Linux notes:** create the environment using an installed Python 3.13 interpreter and use `ChatGPT/world_model/.venv/bin/python`. In Bash, set `PYTHONPATH` to `"$PWD/ChatGPT:$PWD/v3_new_world/modeling/scripts"` and apply the same thread limits. Configure `cearoi.python` to the environment’s absolute executable path. Windows-specific process tests report explicit skips. Cross-platform mathematical tests do not establish portability of every production stage or GIS application.
 
 **Setup verification:** the profile and manifest commands were checked in the existing project environment during this README review. A fresh installation and complete clean-clone setup were not tested as part of that review. The [GitHub workflow](.github/workflows/production-tests.yml) defines the automated Windows/Linux checks; inspect its actual run results for the selected commit.
 

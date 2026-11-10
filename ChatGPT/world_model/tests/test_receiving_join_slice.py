@@ -1,8 +1,8 @@
 """The typed receiving-join slice: identity-checked inputs, atomic published
 outputs with saved readback, explicit refusals, resume, the preserved hold,
-and the v126 null path. The solve tests run wherever clarabel 0.11.1 is
-installed (CI installs it); refusal and null-path tests run everywhere."""
-import importlib.util
+and the v126 null path. Clarabel is required: a missing or broken import must
+fail discovery rather than remove the solver tests from a green result."""
+import clarabel
 import json
 import hashlib
 import os
@@ -18,9 +18,6 @@ ROOT = Path(__file__).resolve().parents[3]
 SCRIPTS = ROOT / 'v3_new_world/modeling/scripts'
 if str(SCRIPTS) not in sys.path:
     sys.path.insert(0, str(SCRIPTS))
-
-HAVE_CLARABEL = importlib.util.find_spec('clarabel') is not None
-
 
 def sha_file(p):
     with Path(p).open('rb') as f:
@@ -164,7 +161,6 @@ class SliceNullPathTest(unittest.TestCase):
         self.assertEqual(ra['iterations'], rb['iterations'])
 
 
-@unittest.skipUnless(HAVE_CLARABEL, 'clarabel 0.11.1 not installed on this interpreter')
 class SliceSolveTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()

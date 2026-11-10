@@ -49,3 +49,7 @@ Nothing here is terrain, admission or acceptance; the roster bounds discovery an
 ## 10 November acquisition checkpoint
 
 **10 November - Southland source acquired and read back at 25 m.** The fixed LP-E024 NZ candidate now has a 50 km view and a 53 km support grid, both reloaded exactly. Original 8 m delivery from locked 3 m LiDAR overviews and a native 1 m centre sample are retained. Qualification is pending; exclusion masks remain HELD. Record: ChatGPT/world_model/LP_E024_SOUTHLAND_ACQUISITION_2026-11-10.md. Owners 366; remaining 25265.94 s; attempts 7/14, layouts 93/101; output remaining 19322086466 bytes. Next provider: ELVIS NSW rolling slopes.
+
+## 10 November NSW coverage checkpoint
+
+**10 November - solver absence now fails; NSW coverage gap recorded.** Project-local numerical environment verified, 270 tests pass without skips with user-site unavailable. Fixed NSW view contains NoData; no 25 m grids or eligibility produced. Records: ChatGPT/world_model/SOLVER_ENVIRONMENT_REPAIR_2026-11-10.md and LP_E024_NSW_SOURCE_ROUND_2026-11-10.md. Owners 375; remaining 25205.72 s; attempts 7/14, layouts 93/101; output remaining 18568430411 bytes. Exclusion masks remain HELD. Next provider: IGN France.
