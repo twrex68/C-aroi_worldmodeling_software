@@ -1,0 +1,5256 @@
+{
+  "references": [
+    {
+      "id": "nebraska_loess",
+      "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\trio_widened_readback_20261109\\nebraska_loess.npz",
+      "sha256": "685cb611259c99dcf525f2c86c668cf98f818fea1379c1ec4ea0923f7dc19714",
+      "arrays": {
+        "height_m": {
+          "shape": [
+            2000,
+            2000
+          ],
+          "dtype": "float32",
+          "finite": true,
+          "min": 308.0460205078125,
+          "max": 457.67266845703125
+        },
+        "previous_approved": {
+          "shape": [
+            2000,
+            2000
+          ],
+          "dtype": "bool",
+          "cells": 1468800,
+          "area_km2": 918.0000000000002
+        },
+        "old_overlap_delta_rms": {
+          "shape": [],
+          "dtype": "float64",
+          "finite": true,
+          "min": 0.03868723690247646,
+          "max": 0.03868723690247646
+        }
+      },
+      "previous": {
+        "geometry": {
+          "kind": "Earth diagnostic GDAL average-warp",
+          "centre_latlon": [
+            40.5,
+            -96.5
+          ],
+          "support_km": [
+            38,
+            38
+          ],
+          "spacing_km": [
+            0.025,
+            0.025
+          ],
+          "target_crs_wkt": "PROJCRS[\"unknown\",BASEGEOGCRS[\"unknown\",DATUM[\"World Geodetic System 1984\",ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1]],ID[\"EPSG\",6326]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8901]]],CONVERSION[\"unknown\",METHOD[\"Azimuthal Equidistant\",ID[\"EPSG\",1125]],PARAMETER[\"Latitude of natural origin\",40.5,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8801]],PARAMETER[\"Longitude of natural origin\",-96.5,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8802]],PARAMETER[\"False easting\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8806]],PARAMETER[\"False northing\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8807]]],CS[Cartesian,2],AXIS[\"(E)\",east,ORDER[1],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]],AXIS[\"(N)\",north,ORDER[2],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]]]",
+          "target_transform": [
+            25.0,
+            0.0,
+            -19000.0,
+            0.0,
+            -25.0,
+            19000.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "sampled_centre_bounds": [
+            -96.72456469225902,
+            40.32879080417648,
+            -96.275435307741,
+            40.67098784535926
+          ],
+          "actual_cardinal_steps_m": [
+            24.999963029122263,
+            25.000000004647514
+          ],
+          "source_members": [
+            {
+              "member": "nebraska_loess_dtm.raw",
+              "sha256": "6fa19ec5aa4a46e5d40f818e72db24040fdf7555e212263709d31291c926b5b8",
+              "crs": "EPSG:4326",
+              "registration": "Area",
+              "transform": [
+                0.00011549661840287717,
+                0.0,
+                -96.73653707448909,
+                0.0,
+                -8.782431764017828e-05,
+                40.679864202527085,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                4096,
+                4096
+              ],
+              "native_sample_steps_m": [
+                9.790390035818682,
+                9.75238595563033
+              ],
+              "nodata": null,
+              "covered_output_cells": 2310400
+            }
+          ],
+          "overlap_cells": 0,
+          "overlap_disagreement_m": {
+            "max": 0.0,
+            "p95": 0.0
+          },
+          "sampling": "GDAL average; first valid member in frozen order; nodata excluded; no added Point offset",
+          "rasterio_version": "1.5.2",
+          "gdal_version": "3.12.2",
+          "native_vertical_datum": "North American Vertical Datum of 1988 (NAVD 88)",
+          "vertical_datum_verified_from_source": false,
+          "native_accuracy_qualified": false,
+          "source_spacing_is_not_native_accuracy": true,
+          "limitations": [
+            "Warped averages at source edges may have partial support; overlaps require review.",
+            "This average filter is not the legacy Gaussian sampler; only same-method comparisons are matched."
+          ]
+        },
+        "imagery": {
+          "id": "nebraska_loess_imagery",
+          "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&SRS=EPSG%3A4326&BBOX=-96.73653707448909%2C40.320135797472915%2C-96.26346292551091%2C40.679864202527085&WIDTH=2048&HEIGHT=2048&LAYERS=Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2000-12-01",
+          "reference_id": "nebraska_loess",
+          "bbox_wgs84": [
+            -96.73653707448909,
+            40.320135797472915,
+            -96.26346292551091,
+            40.679864202527085
+          ],
+          "prior_metadata": {
+            "directory": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\source_qualification_acquisition_20261031\\imagery",
+            "archive": "scientific_imagery_raw.zip",
+            "record": {
+              "id": "nebraska_loess",
+              "centre_wgs84": [
+                40.5,
+                -96.5
+              ],
+              "bbox_wgs84": [
+                -96.61826853724455,
+                40.41006789873646,
+                -96.38173146275545,
+                40.58993210126354
+              ],
+              "size": [
+                1280,
+                1280
+              ],
+              "layer": "Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual",
+              "time": "2000-12-01",
+              "provider": "NASA GIBS / Landsat WELD",
+              "underlying_product": "GWELDYR v031 annual 30 m",
+              "documentation": "https://nasa-gibs.github.io/gibs-api-docs/access-basics/",
+              "role": "scientific land-cover/channel/landform context; not an elevation field or cloud-mask qualification",
+              "service_url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi",
+              "metadata_url": "https://gibs.earthdata.nasa.gov/layer-metadata/v1.0/Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual.json",
+              "capabilities_url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetCapabilities&VERSION=1.1.1",
+              "linked_dem_member_sha256": "5fdaba6942e9aa1d91d88f4d0c2ed48f08375e73f430e1644dabb9c369d251ab",
+              "qualified_bank": false,
+              "metadata_url_evidence": {
+                "member": "uruguay_lomadas_metadata_url.raw",
+                "sha256": "801538b086e7d7896ce4b4efc1f3ea68107b36f66e9e070de81c89a2f75eff47"
+              },
+              "capabilities_url_evidence": {
+                "member": "uruguay_lomadas_capabilities_url.raw",
+                "sha256": "b5c4f29c5199c6fcfcb45aa0e5baf12a8e07f37954217189594c694a0d94e44f"
+              },
+              "layer_metadata": {
+                "Name": "Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual",
+                "Title": "Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual",
+                "Dimension": null,
+                "Extent": "1983-12-01/1985-12-01/P1Y,1988-12-01/1990-12-01/P1Y,1998-12-01/2000-12-01/P1Y"
+              },
+              "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&SRS=EPSG%3A4326&BBOX=-96.61826853724455%2C40.41006789873646%2C-96.38173146275545%2C40.58993210126354&WIDTH=1280&HEIGHT=1280&LAYERS=Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual&STYLES=&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2000-12-01",
+              "member": "nebraska_loess.png",
+              "sha256": "4e60840e9cb45f8a7e53d8858cc73eb04a712640cf12d7112e0e307e75d1d854",
+              "bytes": 1599878,
+              "mode": "RGBA",
+              "shape": [
+                1280,
+                1280,
+                4
+              ],
+              "valid_fraction": 1.0,
+              "pixel_rgb_std": [
+                25.267375564418778,
+                17.699837166997206,
+                19.62036939268575
+              ],
+              "seconds": 0.8344486999994842
+            }
+          },
+          "role": "Wider scientific image context, same frozen named layer/epoch; not terrain eligibility",
+          "member": "nebraska_loess_imagery.raw",
+          "bytes": 5879543,
+          "origin": "downloaded",
+          "sha256": "b423e940756805afbf20f524bd723cd4fea447027a1bb32daeac23918fc2818b",
+          "seconds": 1.282848600007128,
+          "response_url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&SRS=EPSG%3A4326&BBOX=-96.73653707448909%2C40.320135797472915%2C-96.26346292551091%2C40.679864202527085&WIDTH=2048&HEIGHT=2048&LAYERS=Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2000-12-01",
+          "content_type": "image/png"
+        },
+        "saved_grid": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\source_variety_readback_20261105_r2\\nebraska_loess.npz",
+        "saved_grid_sha256": "f21e4bd8b8090b21a099325ef9fb1ee2e3c57d460fe55988cc6dd2b84183bc84",
+        "source": {
+          "id": "nebraska_loess_dtm",
+          "format": "gdal_average_geotiff_zip",
+          "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\source_variety_acquisition_20261105_r2\\us_native\\raw_gis_assets.zip",
+          "sha256": "cddf2d022ff67c34bd74b7c3b86d66b41c9d0dae1901bf83d2d8960dec362f76",
+          "centre_wgs84": [
+            40.5,
+            -96.5
+          ],
+          "vertical_datum": "North American Vertical Datum of 1988 (NAVD 88)"
+        }
+      }
+    },
+    {
+      "id": "kansas_west",
+      "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\trio_widened_readback_20261109\\kansas_west.npz",
+      "sha256": "92d48135d97dd2db8f5ffa0ee8684efb947ce899a38b7a6be6dffd632a1b47cc",
+      "arrays": {
+        "height_m": {
+          "shape": [
+            2000,
+            2000
+          ],
+          "dtype": "float32",
+          "finite": true,
+          "min": 730.5335083007812,
+          "max": 925.7767333984375
+        },
+        "previous_approved": {
+          "shape": [
+            2000,
+            2000
+          ],
+          "dtype": "bool",
+          "cells": 1496000,
+          "area_km2": 935.0000000000002
+        },
+        "old_overlap_delta_rms": {
+          "shape": [],
+          "dtype": "float64",
+          "finite": true,
+          "min": 0.02891916848604235,
+          "max": 0.02891916848604235
+        }
+      },
+      "previous": {
+        "geometry": {
+          "kind": "Earth diagnostic GDAL average-warp",
+          "centre_latlon": [
+            39.5,
+            -100.5
+          ],
+          "support_km": [
+            38,
+            38
+          ],
+          "spacing_km": [
+            0.025,
+            0.025
+          ],
+          "target_crs_wkt": "PROJCRS[\"unknown\",BASEGEOGCRS[\"unknown\",DATUM[\"World Geodetic System 1984\",ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1]],ID[\"EPSG\",6326]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8901]]],CONVERSION[\"unknown\",METHOD[\"Azimuthal Equidistant\",ID[\"EPSG\",1125]],PARAMETER[\"Latitude of natural origin\",39.5,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8801]],PARAMETER[\"Longitude of natural origin\",-100.5,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8802]],PARAMETER[\"False easting\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8806]],PARAMETER[\"False northing\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8807]]],CS[Cartesian,2],AXIS[\"(E)\",east,ORDER[1],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]],AXIS[\"(N)\",north,ORDER[2],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]]]",
+          "target_transform": [
+            25.0,
+            0.0,
+            -19000.0,
+            0.0,
+            -25.0,
+            19000.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "sampled_centre_bounds": [
+            -100.72129296949409,
+            39.32876869848799,
+            -100.27870703050593,
+            39.671017455331366
+          ],
+          "actual_cardinal_steps_m": [
+            24.999963021658306,
+            25.00000000427644
+          ],
+          "source_members": [
+            {
+              "member": "kansas_west_dtm.raw",
+              "sha256": "f43e054d8cc7d22035987d7e7ee5b1b369448e23b8f16825a806d6ef6c90cc74",
+              "crs": "EPSG:4326",
+              "registration": "Area",
+              "transform": [
+                0.00011381741786219146,
+                0.0,
+                -100.73309807178177,
+                0.0,
+                -8.782431764017828e-05,
+                39.679864202527085,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                4096,
+                4096
+              ],
+              "native_sample_steps_m": [
+                9.789825258438269,
+                9.750698296800486
+              ],
+              "nodata": null,
+              "covered_output_cells": 2310400
+            }
+          ],
+          "overlap_cells": 0,
+          "overlap_disagreement_m": {
+            "max": 0.0,
+            "p95": 0.0
+          },
+          "sampling": "GDAL average; first valid member in frozen order; nodata excluded; no added Point offset",
+          "rasterio_version": "1.5.2",
+          "gdal_version": "3.12.2",
+          "native_vertical_datum": "North American Vertical Datum of 1988 (NAVD 88)",
+          "vertical_datum_verified_from_source": false,
+          "native_accuracy_qualified": false,
+          "source_spacing_is_not_native_accuracy": true,
+          "limitations": [
+            "Warped averages at source edges may have partial support; overlaps require review.",
+            "This average filter is not the legacy Gaussian sampler; only same-method comparisons are matched."
+          ]
+        },
+        "imagery": {
+          "id": "kansas_west_imagery",
+          "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&SRS=EPSG%3A4326&BBOX=-100.73309807178177%2C39.320135797472915%2C-100.26690192821823%2C39.679864202527085&WIDTH=2048&HEIGHT=2048&LAYERS=Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2000-12-01",
+          "reference_id": "kansas_west",
+          "bbox_wgs84": [
+            -100.73309807178177,
+            39.320135797472915,
+            -100.26690192821823,
+            39.679864202527085
+          ],
+          "prior_metadata": {
+            "directory": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\scientific_imagery_20261031_r2",
+            "archive": "scientific_imagery_raw.zip",
+            "record": {
+              "id": "kansas_west",
+              "centre_wgs84": [
+                39.5,
+                -100.5
+              ],
+              "bbox_wgs84": [
+                -100.61654903589088,
+                39.41006789873646,
+                -100.38345096410912,
+                39.58993210126354
+              ],
+              "size": [
+                1280,
+                1280
+              ],
+              "layer": "Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual",
+              "time": "2000-12-01",
+              "provider": "NASA GIBS / Landsat WELD",
+              "underlying_product": "GWELDYR v031 annual 30 m",
+              "documentation": "https://nasa-gibs.github.io/gibs-api-docs/access-basics/",
+              "role": "scientific land-cover/channel/landform context; not an elevation field or cloud-mask qualification",
+              "service_url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi",
+              "metadata_url": "https://gibs.earthdata.nasa.gov/layer-metadata/v1.0/Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual.json",
+              "capabilities_url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetCapabilities&VERSION=1.1.1",
+              "linked_dem_member_sha256": "9d452e3b3c6a208dc19b0e8041ce8aac0c31f08fcc3eafbb9adf7c1bb7f54023",
+              "qualified_bank": false,
+              "metadata_url_evidence": {
+                "member": "kansas_east_metadata_url.raw",
+                "sha256": "801538b086e7d7896ce4b4efc1f3ea68107b36f66e9e070de81c89a2f75eff47"
+              },
+              "capabilities_url_evidence": {
+                "member": "kansas_east_capabilities_url.raw",
+                "sha256": "09b34c0da852aaff84ba7965d20a275fdc5e5c1a8e7b6d88867e026e8fbc0f90"
+              },
+              "layer_metadata": {
+                "Name": "Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual",
+                "Title": "Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual",
+                "Dimension": null,
+                "Extent": "1983-12-01/1985-12-01/P1Y,1988-12-01/1990-12-01/P1Y,1998-12-01/2000-12-01/P1Y"
+              },
+              "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&SRS=EPSG%3A4326&BBOX=-100.61654903589088%2C39.41006789873646%2C-100.38345096410912%2C39.58993210126354&WIDTH=1280&HEIGHT=1280&LAYERS=Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual&STYLES=&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2000-12-01",
+              "member": "kansas_west.png",
+              "sha256": "6d525479d2c31260da334880d36e68786f20a08ab5e4704fc1985b6e32835e6a",
+              "bytes": 1583518,
+              "mode": "RGBA",
+              "shape": [
+                1280,
+                1280,
+                4
+              ],
+              "valid_fraction": 1.0,
+              "pixel_rgb_std": [
+                38.230867381304236,
+                25.53693048201613,
+                29.910998146114604
+              ],
+              "seconds": 0.7713523999991594
+            }
+          },
+          "role": "Wider scientific image context, same frozen named layer/epoch; not terrain eligibility",
+          "member": "kansas_west_imagery.raw",
+          "bytes": 5984859,
+          "origin": "downloaded",
+          "sha256": "4c625d8bacdb3eb2e8166fbf3f500c20a0e71475f5ef205be975b2ea6f2becd4",
+          "seconds": 1.1769613999931607,
+          "response_url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&SRS=EPSG%3A4326&BBOX=-100.73309807178177%2C39.320135797472915%2C-100.26690192821823%2C39.679864202527085&WIDTH=2048&HEIGHT=2048&LAYERS=Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2000-12-01",
+          "content_type": "image/png"
+        },
+        "saved_grid": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\source_variety_readback_20261105_r2\\kansas_west.npz",
+        "saved_grid_sha256": "fc1b01bc84b5eac10c5ca0b74b5a56a5d93e2e4993bfb3590c25832d4bb28f67",
+        "source": {
+          "id": "kansas_west_dtm",
+          "format": "gdal_average_geotiff_zip",
+          "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\source_variety_acquisition_20261105_r2\\us_native\\raw_gis_assets.zip",
+          "sha256": "cddf2d022ff67c34bd74b7c3b86d66b41c9d0dae1901bf83d2d8960dec362f76",
+          "centre_wgs84": [
+            39.5,
+            -100.5
+          ],
+          "vertical_datum": "North American Vertical Datum of 1988 (NAVD 88)"
+        }
+      }
+    },
+    {
+      "id": "georgia_plain",
+      "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\trio_widened_readback_20261109\\georgia_plain.npz",
+      "sha256": "3bf17f2a817dce0bd03a75bbe310aec4e084a08c4db8cf19eef2bb96e773322a",
+      "arrays": {
+        "height_m": {
+          "shape": [
+            2000,
+            2000
+          ],
+          "dtype": "float32",
+          "finite": true,
+          "min": 36.981849670410156,
+          "max": 123.89546203613281
+        },
+        "previous_approved": {
+          "shape": [
+            2000,
+            2000
+          ],
+          "dtype": "bool",
+          "cells": 1414400,
+          "area_km2": 884.0000000000002
+        },
+        "old_overlap_delta_rms": {
+          "shape": [],
+          "dtype": "float64",
+          "finite": true,
+          "min": 0.027576172897697804,
+          "max": 0.027576172897697804
+        }
+      },
+      "previous": {
+        "geometry": {
+          "kind": "Earth diagnostic GDAL average-warp",
+          "centre_latlon": [
+            32.5,
+            -82.5
+          ],
+          "support_km": [
+            38,
+            38
+          ],
+          "spacing_km": [
+            0.025,
+            0.025
+          ],
+          "target_crs_wkt": "PROJCRS[\"unknown\",BASEGEOGCRS[\"unknown\",DATUM[\"World Geodetic System 1984\",ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1]],ID[\"EPSG\",6326]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8901]]],CONVERSION[\"unknown\",METHOD[\"Azimuthal Equidistant\",ID[\"EPSG\",1125]],PARAMETER[\"Latitude of natural origin\",32.5,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8801]],PARAMETER[\"Longitude of natural origin\",-82.5,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8802]],PARAMETER[\"False easting\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8806]],PARAMETER[\"False northing\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8807]]],CS[Cartesian,2],AXIS[\"(E)\",east,ORDER[1],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]],AXIS[\"(N)\",north,ORDER[2],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]]]",
+          "target_transform": [
+            25.0,
+            0.0,
+            -19000.0,
+            0.0,
+            -25.0,
+            19000.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "sampled_centre_bounds": [
+            -82.70242853049682,
+            32.328616416943525,
+            -82.29757146950317,
+            32.67121726756816
+          ],
+          "actual_cardinal_steps_m": [
+            24.99996296484376,
+            25.000000003900652
+          ],
+          "source_members": [
+            {
+              "member": "georgia_plain_dtm.raw",
+              "sha256": "47fff2ae378c2f151a9865b60b8aa819d7743bb99f3022c1dcdee1dc6b37871f",
+              "crs": "EPSG:4326",
+              "registration": "Area",
+              "transform": [
+                0.00010413233152434254,
+                0.0,
+                -82.71326301496185,
+                0.0,
+                -8.782431764017828e-05,
+                32.679864202527085,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                4096,
+                4096
+              ],
+              "native_sample_steps_m": [
+                9.786019154167345,
+                9.73933004586039
+              ],
+              "nodata": null,
+              "covered_output_cells": 2310400
+            }
+          ],
+          "overlap_cells": 0,
+          "overlap_disagreement_m": {
+            "max": 0.0,
+            "p95": 0.0
+          },
+          "sampling": "GDAL average; first valid member in frozen order; nodata excluded; no added Point offset",
+          "rasterio_version": "1.5.2",
+          "gdal_version": "3.12.2",
+          "native_vertical_datum": "North American Vertical Datum of 1988 (NAVD 88)",
+          "vertical_datum_verified_from_source": false,
+          "native_accuracy_qualified": false,
+          "source_spacing_is_not_native_accuracy": true,
+          "limitations": [
+            "Warped averages at source edges may have partial support; overlaps require review.",
+            "This average filter is not the legacy Gaussian sampler; only same-method comparisons are matched."
+          ]
+        },
+        "imagery": {
+          "id": "georgia_plain_imagery",
+          "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&SRS=EPSG%3A4326&BBOX=-82.71326301496185%2C32.320135797472915%2C-82.28673698503815%2C32.679864202527085&WIDTH=2048&HEIGHT=2048&LAYERS=Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2000-12-01",
+          "reference_id": "georgia_plain",
+          "bbox_wgs84": [
+            -82.71326301496185,
+            32.320135797472915,
+            -82.28673698503815,
+            32.679864202527085
+          ],
+          "prior_metadata": {
+            "directory": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\scientific_imagery_20261031_r2",
+            "archive": "scientific_imagery_raw.zip",
+            "record": {
+              "id": "georgia_plain",
+              "centre_wgs84": [
+                32.5,
+                -82.5
+              ],
+              "bbox_wgs84": [
+                -82.60663150748093,
+                32.41006789873646,
+                -82.39336849251907,
+                32.58993210126354
+              ],
+              "size": [
+                1280,
+                1280
+              ],
+              "layer": "Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual",
+              "time": "2000-12-01",
+              "provider": "NASA GIBS / Landsat WELD",
+              "underlying_product": "GWELDYR v031 annual 30 m",
+              "documentation": "https://nasa-gibs.github.io/gibs-api-docs/access-basics/",
+              "role": "scientific land-cover/channel/landform context; not an elevation field or cloud-mask qualification",
+              "service_url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi",
+              "metadata_url": "https://gibs.earthdata.nasa.gov/layer-metadata/v1.0/Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual.json",
+              "capabilities_url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetCapabilities&VERSION=1.1.1",
+              "linked_dem_member_sha256": "9aeea31f71d9d4d2b68edffbf149adea4e89ef34c38cfb77cb2d997102abef49",
+              "qualified_bank": false,
+              "metadata_url_evidence": {
+                "member": "kansas_east_metadata_url.raw",
+                "sha256": "801538b086e7d7896ce4b4efc1f3ea68107b36f66e9e070de81c89a2f75eff47"
+              },
+              "capabilities_url_evidence": {
+                "member": "kansas_east_capabilities_url.raw",
+                "sha256": "09b34c0da852aaff84ba7965d20a275fdc5e5c1a8e7b6d88867e026e8fbc0f90"
+              },
+              "layer_metadata": {
+                "Name": "Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual",
+                "Title": "Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual",
+                "Dimension": null,
+                "Extent": "1983-12-01/1985-12-01/P1Y,1988-12-01/1990-12-01/P1Y,1998-12-01/2000-12-01/P1Y"
+              },
+              "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&SRS=EPSG%3A4326&BBOX=-82.60663150748093%2C32.41006789873646%2C-82.39336849251907%2C32.58993210126354&WIDTH=1280&HEIGHT=1280&LAYERS=Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual&STYLES=&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2000-12-01",
+              "member": "georgia_plain.png",
+              "sha256": "bf698a093065e59be0a87971f6ebef1ba6ae0c550bb4d8f08da6499031ecbc91",
+              "bytes": 1592806,
+              "mode": "RGBA",
+              "shape": [
+                1280,
+                1280,
+                4
+              ],
+              "valid_fraction": 1.0,
+              "pixel_rgb_std": [
+                35.38720592819359,
+                24.87259260554312,
+                29.6379027981607
+              ],
+              "seconds": 0.7271686999956728
+            }
+          },
+          "role": "Wider scientific image context, same frozen named layer/epoch; not terrain eligibility",
+          "member": "georgia_plain_imagery.raw",
+          "bytes": 6154270,
+          "origin": "downloaded",
+          "sha256": "d78a6f76112e9cbff2419d1d674597c28a68dac007de596870292327b62fbf67",
+          "seconds": 1.0777082999993581,
+          "response_url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&SRS=EPSG%3A4326&BBOX=-82.71326301496185%2C32.320135797472915%2C-82.28673698503815%2C32.679864202527085&WIDTH=2048&HEIGHT=2048&LAYERS=Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2000-12-01",
+          "content_type": "image/png"
+        },
+        "saved_grid": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\source_variety_readback_20261105_r2\\georgia_plain.npz",
+        "saved_grid_sha256": "f635246fc1ff8b497d2bfc2c134be8b0c55d11993f868d81cd460f6620282899",
+        "source": {
+          "id": "georgia_plain_dtm",
+          "format": "gdal_average_geotiff_zip",
+          "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\source_variety_acquisition_20261105_r2\\us_native\\raw_gis_assets.zip",
+          "sha256": "cddf2d022ff67c34bd74b7c3b86d66b41c9d0dae1901bf83d2d8960dec362f76",
+          "centre_wgs84": [
+            32.5,
+            -82.5
+          ],
+          "vertical_datum": "North American Vertical Datum of 1988 (NAVD 88)"
+        }
+      }
+    },
+    {
+      "id": "uruguay_lomadas",
+      "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\source_variety_readback_20261105_r2\\uruguay_lomadas.npz",
+      "sha256": "aae202aa769ef2c86b494271adf219e2f7299958cbbe5b9071a36b11d141ce3e",
+      "arrays": {
+        "height_m": {
+          "shape": [
+            720,
+            720
+          ],
+          "dtype": "float32",
+          "finite": true,
+          "min": 64.74189758300781,
+          "max": 129.7454071044922
+        },
+        "previous_approved": {
+          "shape": [
+            720,
+            720
+          ],
+          "dtype": "bool",
+          "cells": 230400,
+          "area_km2": 144.00000000000003
+        },
+        "original_core": {
+          "shape": [
+            720,
+            720
+          ],
+          "dtype": "bool",
+          "cells": 57600,
+          "area_km2": 36.00000000000001
+        }
+      },
+      "previous": {
+        "geometry": {
+          "kind": "Earth diagnostic GDAL average-warp",
+          "centre_latlon": [
+            -33.25,
+            -56.5
+          ],
+          "support_km": [
+            18.0,
+            18.0
+          ],
+          "spacing_km": [
+            0.025,
+            0.025
+          ],
+          "target_crs_wkt": "PROJCRS[\"unknown\",BASEGEOGCRS[\"unknown\",DATUM[\"World Geodetic System 1984\",ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1]],ID[\"EPSG\",6326]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8901]]],CONVERSION[\"unknown\",METHOD[\"Azimuthal Equidistant\",ID[\"EPSG\",1125]],PARAMETER[\"Latitude of natural origin\",-33.25,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8801]],PARAMETER[\"Longitude of natural origin\",-56.5,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8802]],PARAMETER[\"False easting\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8806]],PARAMETER[\"False northing\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8807]]],CS[Cartesian,2],AXIS[\"(E)\",east,ORDER[1],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]],AXIS[\"(N)\",north,ORDER[2],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]]]",
+          "target_transform": [
+            25.0,
+            0.0,
+            -9000.0,
+            0.0,
+            -25.0,
+            9000.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "sampled_centre_bounds": [
+            -56.596533156168114,
+            -33.33103443642664,
+            -56.40346684383189,
+            -33.168927172282686
+          ],
+          "actual_cardinal_steps_m": [
+            24.99999170115906,
+            25.00000000373703
+          ],
+          "source_members": [
+            {
+              "member": "K21A1.raw",
+              "sha256": "93531a37f928944fd14b4efd00f6755725f495753df79e3fbb068ea64f33b13e",
+              "crs": "EPSG:5382",
+              "registration": "Point",
+              "transform": [
+                2.5,
+                0.0,
+                544503.1427641623,
+                0.0,
+                -2.5,
+                6315512.505921243,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                2135,
+                2372
+              ],
+              "native_sample_steps_m": [
+                2.5009308933850836,
+                2.500930898300924
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "K21A2.raw",
+              "sha256": "e516fc4316bccc0f5ae2c1b3148f3c7d028951d20a64816adba009d26f8c3665",
+              "crs": "EPSG:5382",
+              "registration": "Point",
+              "transform": [
+                2.5,
+                0.0,
+                550086.1730805055,
+                0.0,
+                -2.5,
+                6315485.29927697,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                2136,
+                2373
+              ],
+              "native_sample_steps_m": [
+                2.5009135789754384,
+                2.5009135828832783
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "K21A3.raw",
+              "sha256": "9af0f3189d500a3e91bd50cda1fb7b048af72478b1a4a38af69196c2f6e02b50",
+              "crs": "EPSG:5382",
+              "registration": "Point",
+              "transform": [
+                2.5,
+                0.0,
+                555669.2253080708,
+                0.0,
+                -2.5,
+                6315454.8807116635,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                2138,
+                2375
+              ],
+              "native_sample_steps_m": [
+                2.50089433703409,
+                2.500894339992898
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "L20D3.raw",
+              "sha256": "ecc261ab2c026a7221dfc951ecd5202af69b61079aa4613a73523080b7424157",
+              "crs": "EPSG:5382",
+              "registration": "Point",
+              "transform": [
+                2.5,
+                0.0,
+                538960.2910857247,
+                0.0,
+                -2.5,
+                6325514.424457457,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                2134,
+                2373
+              ],
+              "native_sample_steps_m": [
+                2.5009461741457124,
+                2.5009461752954105
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "L20D2.raw",
+              "sha256": "4fe15729bbe59cae2ad1fdc5f29d5d863926f32a7c5bbea29d276b1c4a59134c",
+              "crs": "EPSG:5382",
+              "registration": "Point",
+              "transform": [
+                2.5,
+                0.0,
+                533371.5599792767,
+                0.0,
+                -2.5,
+                6325535.179171063,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                2132,
+                2372
+              ],
+              "native_sample_steps_m": [
+                2.5009596689389744,
+                2.5009596714464766
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "L20D5.raw",
+              "sha256": "22966c814dc16a8e5903d7f19125c0d1b6640223c69d3114fab534733f27859b",
+              "crs": "EPSG:5382",
+              "registration": "Point",
+              "transform": [
+                2.5,
+                0.0,
+                533354.3593886369,
+                0.0,
+                -2.5,
+                6320546.2495035175,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                2132,
+                2371
+              ],
+              "native_sample_steps_m": [
+                2.500959711087792,
+                2.5009597153072227
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "K20A1.raw",
+              "sha256": "3895b9bb0352fcf8a85e03433a299164dd139f9e71a4eb886309a4e145abefa4",
+              "crs": "EPSG:5382",
+              "registration": "Point",
+              "transform": [
+                2.5,
+                0.0,
+                544594.8254940603,
+                0.0,
+                -2.5,
+                6335468.275358544,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                2135,
+                2377
+              ],
+              "native_sample_steps_m": [
+                2.5009306042373636,
+                2.5009306081897926
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "K20A3.raw",
+              "sha256": "5beb5caac0947cd0903ab416ec1341d84f14e3dadefbf1d538f26406150892c0",
+              "crs": "EPSG:5382",
+              "registration": "Point",
+              "transform": [
+                2.5,
+                0.0,
+                555783.8311423743,
+                0.0,
+                -2.5,
+                6335410.808153661,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                2138,
+                2379
+              ],
+              "native_sample_steps_m": [
+                2.5008938994402157,
+                2.500893904369603
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "K20A2.raw",
+              "sha256": "4e5bf3c749abc86ce2af81eca3293dfaa18a9c608b385edb2582a3812cd81e07",
+              "crs": "EPSG:5382",
+              "registration": "Point",
+              "transform": [
+                2.5,
+                0.0,
+                550189.3171806978,
+                0.0,
+                -2.5,
+                6335441.143303554,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                2136,
+                2378
+              ],
+              "native_sample_steps_m": [
+                2.5009132175686872,
+                2.500913221947675
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "K20A5.raw",
+              "sha256": "4fac24354c3ebe74d5ba45d166b0ad272271cb75e41a89c6efc543415b2ec640",
+              "crs": "EPSG:5382",
+              "registration": "Point",
+              "transform": [
+                2.5,
+                0.0,
+                550163.577764612,
+                0.0,
+                -2.5,
+                6330452.236004772,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                2136,
+                2377
+              ],
+              "native_sample_steps_m": [
+                2.5009133075543204,
+                2.5009133107200925
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "K20A4.raw",
+              "sha256": "9d2b195ee5e358567aee476d1ae669620a63f1b70097a371644510b55df43c54",
+              "crs": "EPSG:5382",
+              "registration": "Point",
+              "transform": [
+                2.5,
+                0.0,
+                544571.9458209013,
+                0.0,
+                -2.5,
+                6330479.386807671,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                2135,
+                2376
+              ],
+              "native_sample_steps_m": [
+                2.5009306764289945,
+                2.500930678638598
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "K20A6.raw",
+              "sha256": "07b2f5c079aecb40a5af146c22952643e647dea32c256bf31931584f3d3205de",
+              "crs": "EPSG:5382",
+              "registration": "Point",
+              "transform": [
+                2.5,
+                0.0,
+                555755.2314714624,
+                0.0,
+                -2.5,
+                6330421.879888587,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                2138,
+                2378
+              ],
+              "native_sample_steps_m": [
+                2.500894008496685,
+                2.5008940139365246
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "L20B3.raw",
+              "sha256": "d13381f31ddff40bc668439415f69853f8498dc3e01133e9b12073a468fba11d",
+              "crs": "EPSG:5382",
+              "registration": "Point",
+              "transform": [
+                2.5,
+                0.0,
+                539000.3535997794,
+                0.0,
+                -2.5,
+                6335492.204415006,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                2134,
+                2375
+              ],
+              "native_sample_steps_m": [
+                2.5009460634497143,
+                2.500946064421962
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "L20D6.raw",
+              "sha256": "160ac5b7982d049f0c5efd3a26f7ed77657087d3ca34e9d1b00c840b0ffbedf8",
+              "crs": "EPSG:5382",
+              "registration": "Point",
+              "transform": [
+                2.5,
+                0.0,
+                538940.2235771953,
+                0.0,
+                -2.5,
+                6320525.480581466,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                2134,
+                2372
+              ],
+              "native_sample_steps_m": [
+                2.5009462293138602,
+                2.500946232546377
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "L21B2.raw",
+              "sha256": "ccddc1fd5141a7f16450efdee17376d104c7ea9af7f8665a2da84a913ded6582",
+              "crs": "EPSG:5382",
+              "registration": "Point",
+              "transform": [
+                2.5,
+                0.0,
+                533337.1380964601,
+                0.0,
+                -2.5,
+                6315557.283819772,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                2132,
+                2370
+              ],
+              "native_sample_steps_m": [
+                2.5009597534997527,
+                2.500959755175083
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "L21B3.raw",
+              "sha256": "1dc1e7a5f109bf236cf07f877e9576794cbd79dabd8dde41fe916e5e7c90b7ad",
+              "crs": "EPSG:5382",
+              "registration": "Point",
+              "transform": [
+                2.5,
+                0.0,
+                538920.131916889,
+                0.0,
+                -2.5,
+                6315536.500740589,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                2134,
+                2371
+              ],
+              "native_sample_steps_m": [
+                2.500946285407507,
+                2.500946287923224
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "L20B2.raw",
+              "sha256": "8e19dfce82cf9c478ad6f77ecd4ebdb3864cd5f0296f278d5335c4dba98049ac",
+              "crs": "EPSG:5382",
+              "registration": "Point",
+              "transform": [
+                2.5,
+                0.0,
+                533405.899015058,
+                0.0,
+                -2.5,
+                6335512.930557927,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                2132,
+                2374
+              ],
+              "native_sample_steps_m": [
+                2.500959586163586,
+                2.5009595880553888
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "L20B6.raw",
+              "sha256": "510252bb889c25ef7bfdda0abf633b6758ea37bfbf6addc7736710224d0bf41d",
+              "crs": "EPSG:5382",
+              "registration": "Point",
+              "transform": [
+                2.5,
+                0.0,
+                538980.3344305572,
+                0.0,
+                -2.5,
+                6330503.332393598,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                2134,
+                2374
+              ],
+              "native_sample_steps_m": [
+                2.5009461179530823,
+                2.5009461218374973
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "L20B5.raw",
+              "sha256": "1f8aa5c75751e508196f607d1b3e2e93f59f07b31189f3496865c5e2a37cad48",
+              "crs": "EPSG:5382",
+              "registration": "Point",
+              "transform": [
+                2.5,
+                0.0,
+                533388.7398581576,
+                0.0,
+                -2.5,
+                6330524.072847485,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                2132,
+                2373
+              ],
+              "native_sample_steps_m": [
+                2.5009596270626555,
+                2.500959628905164
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "K20C6.raw",
+              "sha256": "fe3550c1ce21d282960e6e9c4023ea6babf8575c869af724600f50e195d727cd",
+              "crs": "EPSG:5382",
+              "registration": "Point",
+              "transform": [
+                2.5,
+                0.0,
+                555697.9285372695,
+                0.0,
+                -2.5,
+                6320443.916192525,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                2138,
+                2376
+              ],
+              "native_sample_steps_m": [
+                2.500894227325067,
+                2.5008942321154506
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "K20C5.raw",
+              "sha256": "aee7ae705f54c276d0d28af2d3414569975164b4f34dff04acf721ebe0bee637",
+              "crs": "EPSG:5382",
+              "registration": "Point",
+              "transform": [
+                2.5,
+                0.0,
+                550112.0056991854,
+                0.0,
+                -2.5,
+                6320474.314016467,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                2136,
+                2375
+              ],
+              "native_sample_steps_m": [
+                2.5009134860662825,
+                2.5009134922583076
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "K20C4.raw",
+              "sha256": "ce49f01a7b79f78ad86a69f6a6ffa220c89d2e9c8e322a8229209f485fd6db8d",
+              "crs": "EPSG:5382",
+              "registration": "Point",
+              "transform": [
+                2.5,
+                0.0,
+                544526.1048632538,
+                0.0,
+                -2.5,
+                6320501.502114058,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                2135,
+                2373
+              ],
+              "native_sample_steps_m": [
+                2.5009308217885877,
+                2.5009308267156487
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "K20C3.raw",
+              "sha256": "ae39b1eaa7232a230b59a39d1a0e69ce1865b656397600ce9f7481cc1318e326",
+              "crs": "EPSG:5382",
+              "registration": "Point",
+              "transform": [
+                2.5,
+                0.0,
+                555726.5972640926,
+                0.0,
+                -2.5,
+                6325432.91590987,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                2138,
+                2377
+              ],
+              "native_sample_steps_m": [
+                2.5008941180283983,
+                2.5008941213057425
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "K20C2.raw",
+              "sha256": "d88544f2417224f09468c428c9decbe30d3d1eab4c01398cd6435e130a087223",
+              "crs": "EPSG:5382",
+              "registration": "Point",
+              "transform": [
+                2.5,
+                0.0,
+                550137.8067909733,
+                0.0,
+                -2.5,
+                6325463.292917419,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                2136,
+                2376
+              ],
+              "native_sample_steps_m": [
+                2.5009133966132744,
+                2.5009134018870274
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "K20C1.raw",
+              "sha256": "cb7c8899da6266278350240e8fa19725a54ce5e84648b5b9a0852eafbeb728a1",
+              "crs": "EPSG:5382",
+              "registration": "Point",
+              "transform": [
+                2.5,
+                0.0,
+                544549.0389384123,
+                0.0,
+                -2.5,
+                6325490.4624012,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                2135,
+                2374
+              ],
+              "native_sample_steps_m": [
+                2.5009307518571764,
+                2.5009307557291756
+              ],
+              "nodata": -32767.0
+            }
+          ],
+          "overlap_cells": null,
+          "overlap_disagreement_m": null,
+          "sampling": "first valid source; bilinear to common native-spacing grid, then GDAL average",
+          "rasterio_version": "1.5.2",
+          "gdal_version": "3.12.2",
+          "native_vertical_datum": "EGM2008 national programme; delivery-specific quality pending",
+          "vertical_datum_verified_from_source": false,
+          "native_accuracy_qualified": false,
+          "source_spacing_is_not_native_accuracy": true,
+          "limitations": [
+            "Native tile overlap consistency remains a separate source qualification.",
+            "Common native grid uses bilinear sampling; final average filter differs from legacy Gaussian."
+          ],
+          "native_mosaic_shape": [
+            7275,
+            7275
+          ],
+          "native_mosaic_transform": [
+            2.5,
+            0.0,
+            537482.5,
+            0.0,
+            -2.5,
+            6329980.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "native_mosaic_crs": "EPSG:5382",
+          "native_mosaic_complete_support": true,
+          "minimum_proven_collar_m": 50.0,
+          "excluded_outer_native_pixels": 1,
+          "native_mosaic_sampling": "first valid source; bilinear to common native-spacing grid, then GDAL average",
+          "native_mosaic_overlap_qualified": false
+        },
+        "imagery": {
+          "id": "uruguay_lomadas",
+          "centre_wgs84": [
+            -33.25,
+            -56.5
+          ],
+          "bbox_wgs84": [
+            -56.6075374746248,
+            -33.33993210126354,
+            -56.3924625253752,
+            -33.16006789873646
+          ],
+          "size": [
+            1280,
+            1280
+          ],
+          "layer": "Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual",
+          "time": "2000-12-01",
+          "provider": "NASA GIBS / Landsat WELD",
+          "underlying_product": "GWELDYR v031 annual 30 m",
+          "documentation": "https://nasa-gibs.github.io/gibs-api-docs/access-basics/",
+          "role": "scientific land-cover/channel/landform context; not an elevation field or cloud-mask qualification",
+          "service_url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi",
+          "metadata_url": "https://gibs.earthdata.nasa.gov/layer-metadata/v1.0/Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual.json",
+          "capabilities_url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetCapabilities&VERSION=1.1.1",
+          "linked_dem_member_sha256": "f61435704745f312d14e81862eb14fd8eef517e503f26cd8359d945d30d9e903",
+          "qualified_bank": false,
+          "metadata_url_evidence": {
+            "member": "uruguay_lomadas_metadata_url.raw",
+            "sha256": "801538b086e7d7896ce4b4efc1f3ea68107b36f66e9e070de81c89a2f75eff47"
+          },
+          "capabilities_url_evidence": {
+            "member": "uruguay_lomadas_capabilities_url.raw",
+            "sha256": "b5c4f29c5199c6fcfcb45aa0e5baf12a8e07f37954217189594c694a0d94e44f"
+          },
+          "layer_metadata": {
+            "Name": "Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual",
+            "Title": "Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual",
+            "Dimension": null,
+            "Extent": "1983-12-01/1985-12-01/P1Y,1988-12-01/1990-12-01/P1Y,1998-12-01/2000-12-01/P1Y"
+          },
+          "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&SRS=EPSG%3A4326&BBOX=-56.6075374746248%2C-33.33993210126354%2C-56.3924625253752%2C-33.16006789873646&WIDTH=1280&HEIGHT=1280&LAYERS=Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual&STYLES=&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2000-12-01",
+          "member": "uruguay_lomadas.png",
+          "sha256": "82ba56b4f1c874e91621d64b6138218ac87a12192c5c0ec6c02e4dc673a87588",
+          "bytes": 1502300,
+          "mode": "RGBA",
+          "shape": [
+            1280,
+            1280,
+            4
+          ],
+          "valid_fraction": 1.0,
+          "pixel_rgb_std": [
+            18.9982187082026,
+            17.753562063491025,
+            17.229762610344956
+          ],
+          "seconds": 2.1016993000012008
+        },
+        "saved_grid": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\source_variety_readback_20261105_r2\\uruguay_lomadas.npz",
+        "saved_grid_sha256": "aae202aa769ef2c86b494271adf219e2f7299958cbbe5b9071a36b11d141ce3e",
+        "source": {
+          "id": "national_dtm",
+          "mosaic_before_average": true,
+          "format": "gdal_average_geotiff_zip",
+          "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\national_gis_tiles_20261031_r2\\raw_gis_assets.zip",
+          "sha256": "aa09cdc719bb1c1c459b1d9188570ef1838bda79c3689a8b2562c9b21a38a88c",
+          "centre_wgs84": [
+            -33.25,
+            -56.5
+          ],
+          "vertical_datum": "EGM2008 national programme; delivery-specific quality pending"
+        }
+      }
+    },
+    {
+      "id": "campina_cordoba",
+      "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\source_variety_readback_20261105_r2\\campina_cordoba.npz",
+      "sha256": "6ba691e7de775da9f27f18e96f66882a54daab8aec9f8bd9855a64956aa19963",
+      "arrays": {
+        "height_m": {
+          "shape": [
+            720,
+            720
+          ],
+          "dtype": "float32",
+          "finite": true,
+          "min": 115.97486114501953,
+          "max": 336.4978332519531
+        },
+        "previous_approved": {
+          "shape": [
+            720,
+            720
+          ],
+          "dtype": "bool",
+          "cells": 230400,
+          "area_km2": 144.00000000000003
+        },
+        "original_core": {
+          "shape": [
+            720,
+            720
+          ],
+          "dtype": "bool",
+          "cells": 57600,
+          "area_km2": 36.00000000000001
+        }
+      },
+      "previous": {
+        "geometry": {
+          "kind": "Earth diagnostic GDAL average-warp",
+          "centre_latlon": [
+            37.55,
+            -4.85
+          ],
+          "support_km": [
+            18.0,
+            18.0
+          ],
+          "spacing_km": [
+            0.025,
+            0.025
+          ],
+          "target_crs_wkt": "PROJCRS[\"unknown\",BASEGEOGCRS[\"unknown\",DATUM[\"World Geodetic System 1984\",ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1]],ID[\"EPSG\",6326]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8901]]],CONVERSION[\"unknown\",METHOD[\"Azimuthal Equidistant\",ID[\"EPSG\",1125]],PARAMETER[\"Latitude of natural origin\",37.55,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8801]],PARAMETER[\"Longitude of natural origin\",-4.85,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8802]],PARAMETER[\"False easting\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8806]],PARAMETER[\"False northing\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8807]]],CS[Cartesian,2],AXIS[\"(E)\",east,ORDER[1],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]],AXIS[\"(N)\",north,ORDER[2],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]]]",
+          "target_transform": [
+            25.0,
+            0.0,
+            -9000.0,
+            0.0,
+            -25.0,
+            9000.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "sampled_centre_bounds": [
+            -4.951817332813346,
+            37.46897847587503,
+            -4.748182667186653,
+            37.630976681376
+          ],
+          "actual_cardinal_steps_m": [
+            24.999991707804536,
+            25.00000000360782
+          ],
+          "source_members": [
+            {
+              "member": "campina_cordoba_y0_x0.raw",
+              "sha256": "49c7d39239284b72f2d4a3e0ffab8f9f2c3f3d23dd2ec344db1cba62327ec4e3",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                326579.39916010736,
+                0.0,
+                -5.0,
+                4150000.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                5.000174401538594,
+                5.000174348313367
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_cordoba_y0_x1.raw",
+              "sha256": "4a9649066237e26bec2b506a9061871aaa5606cd93dce2aea54b50e42cd2f45e",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                329079.39916010736,
+                0.0,
+                -5.0,
+                4150000.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                5.0002270427878095,
+                5.000226989895549
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_cordoba_y0_x2.raw",
+              "sha256": "ca5b7b739ca1946007ab2191132fdfc1dd0655b800f5feccc0b00b88732bbfd8",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                331579.39916010736,
+                0.0,
+                -5.0,
+                4150000.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                5.0002789151422,
+                5.0002788621854055
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_cordoba_y0_x3.raw",
+              "sha256": "e8666befe07daca96abc49108621e1b2236c714986a0ea3a5b61b820603ea39a",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                334079.39916010736,
+                0.0,
+                -5.0,
+                4150000.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                5.000330018115608,
+                5.0003299676556745
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_cordoba_y0_x4.raw",
+              "sha256": "82d7d69c93c9ca88086cf6fae63c4f36d33d008a2f28c9e6e6bb97ed723caa5b",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                336579.39916010736,
+                0.0,
+                -5.0,
+                4150000.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                5.000380351972889,
+                5.000380303832649
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_cordoba_y0_x5.raw",
+              "sha256": "904fd2dad01fe596e0ff05695b9234432b3c5849fc6e798fd161ab1c2fed9e7f",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                339079.39916010736,
+                0.0,
+                -5.0,
+                4150000.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                5.000429916669487,
+                5.000429868244714
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_cordoba_y0_x6.raw",
+              "sha256": "fabd78f62f8fa94466ec4fbecf8845aa3f4686576968477cce805f515394b425",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                341579.39916010736,
+                0.0,
+                -5.0,
+                4150000.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                5.000478712227287,
+                5.000478664069468
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_cordoba_y0_x7.raw",
+              "sha256": "20d900bce64060b26c7dde43eeca4f7abb8af0fceb9703d430bc1f793ce9068e",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                344079.39916010736,
+                0.0,
+                -5.0,
+                4150000.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                5.000526738248513,
+                5.0005266905998385
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_cordoba_y1_x0.raw",
+              "sha256": "bc8fcc2c1f63e3e449c3211daaf03fb089bd66cc828071445f100c984309b966",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                326579.39916010736,
+                0.0,
+                -5.0,
+                4152500.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                5.000174410858478,
+                5.000174356085582
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_cordoba_y1_x1.raw",
+              "sha256": "4b5b9239fb1e847c4791bf8f72684dca4e4e77da26a02f7cc9f7e53ec59710a0",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                329079.39916010736,
+                0.0,
+                -5.0,
+                4152500.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                5.000227051844668,
+                5.00022699963593
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_cordoba_y1_x2.raw",
+              "sha256": "e7e92311300b17d4aa191e95e4ecb9dc4318b46df61c59dfeab073e8777109ca",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                331579.39916010736,
+                0.0,
+                -5.0,
+                4152500.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                5.000278923844695,
+                5.000278870709037
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_cordoba_y1_x3.raw",
+              "sha256": "4cf7e33a8c7c7d45a5ede82fbe2eaa56a5d2fe5666ca1ad12230739448c6ba75",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                334079.39916010736,
+                0.0,
+                -5.0,
+                4152500.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                5.00033002661554,
+                5.000329975667821
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_cordoba_y1_x4.raw",
+              "sha256": "a714433c996d61df6e16c4df2621cbca886fa159ef19c48c012509f3658daf11",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                336579.39916010736,
+                0.0,
+                -5.0,
+                4152500.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                5.000380360311361,
+                5.000380311332333
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_cordoba_y1_x5.raw",
+              "sha256": "ea83c4424c2922490e10fb1892dca27e8eb3ddd1311872d2d894f5998918b42d",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                339079.39916010736,
+                0.0,
+                -5.0,
+                4152500.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                5.000429924843623,
+                5.000429876637914
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_cordoba_y1_x6.raw",
+              "sha256": "794af5b53b040a6b1f259fba8b512fb7f10a74f96acc753dc360f493a8f2d07d",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                341579.39916010736,
+                0.0,
+                -5.0,
+                4152500.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                5.000478719991198,
+                5.0004786726482715
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_cordoba_y1_x7.raw",
+              "sha256": "a7e81e3c1d35498e95ec1c07278e1979e3d79b202266b16e690b33b60ec0d715",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                344079.39916010736,
+                0.0,
+                -5.0,
+                4152500.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                5.000526745886353,
+                5.000526699361908
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_cordoba_y2_x0.raw",
+              "sha256": "d3db147fa85e8fb573f730a82195e2b4460c0c2dfabde1e2f3ba413f4d27b6bd",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                326579.39916010736,
+                0.0,
+                -5.0,
+                4155000.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                5.000174420134183,
+                5.000174366950122
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_cordoba_y2_x1.raw",
+              "sha256": "3a0cdaf59d029d6af6f3592e2928cf5f6f69fe3c30abd6f44c6f959791ddb9fb",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                329079.39916010736,
+                0.0,
+                -5.0,
+                4155000.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                5.000227060945654,
+                5.000227008581928
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_cordoba_y2_x2.raw",
+              "sha256": "02d8c555c192ec90421e295f4bea61c03b3a99d805e9ecd87ac8a9a99c91a579",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                331579.39916010736,
+                0.0,
+                -5.0,
+                4155000.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                5.000278932613504,
+                5.000278881972946
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_cordoba_y2_x3.raw",
+              "sha256": "2b486714094d97f5408dfa88865d4fc0e6ea44d3baa94068b19c0f2f95561b42",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                334079.39916010736,
+                0.0,
+                -5.0,
+                4155000.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                5.000330035225813,
+                5.000329983944618
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_cordoba_y2_x4.raw",
+              "sha256": "0fdf2641f5baf4f3cba912ac05b75779de81d971a23bb8ad40ebbcf751c2ae41",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                336579.39916010736,
+                0.0,
+                -5.0,
+                4155000.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                5.000380368517349,
+                5.000380316975211
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_cordoba_y2_x5.raw",
+              "sha256": "d6edd12df3835ba6f4f3159bb54408330abc8555b49f33ca7ffa5059c085142a",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                339079.39916010736,
+                0.0,
+                -5.0,
+                4155000.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                5.000429932796986,
+                5.00042988211738
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_cordoba_y2_x6.raw",
+              "sha256": "58c0b4f776e147b01f3585d5ad01de40b025bd3189bf2ff701fcf227a54c434e",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                341579.39916010736,
+                0.0,
+                -5.0,
+                4155000.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                5.000478727688997,
+                5.000478677604368
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_cordoba_y2_x7.raw",
+              "sha256": "6f4f365ebfa1c9ddb0e14508a4d971126ae955ba3bbc7d5bc4a59bc1b9282af9",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                344079.39916010736,
+                0.0,
+                -5.0,
+                4155000.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                5.000526753502346,
+                5.000526704504023
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_cordoba_y3_x0.raw",
+              "sha256": "15cc87cc84fe34297eeea08e8d004d2ae03432950f710f1739d97e5677837990",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                326579.39916010736,
+                0.0,
+                -5.0,
+                4157500.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                5.00017442922915,
+                5.000174377015444
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_cordoba_y3_x1.raw",
+              "sha256": "455fb5fee8b4104b179e3ae4583935763b37bb63682898a39d7f7e032d4aa99a",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                329079.39916010736,
+                0.0,
+                -5.0,
+                4157500.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                5.00022706997635,
+                5.000227017784964
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_cordoba_y3_x2.raw",
+              "sha256": "09d460368a6d05178b261896fd8ff1ea2155664bf732801e88c88d3a89e8c51c",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                331579.39916010736,
+                0.0,
+                -5.0,
+                4157500.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                5.000278941356261,
+                5.0002788889023275
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_cordoba_y3_x3.raw",
+              "sha256": "0592eddb4e82bc4d26387ef6a0661dac799e8a6e2bfcd4f6a773d74d9ca449ed",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                334079.39916010736,
+                0.0,
+                -5.0,
+                4157500.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                5.000330043633433,
+                5.0003299935451
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_cordoba_y3_x4.raw",
+              "sha256": "2eadb0045089199a71ad96b62d4caaec54b1ea036622b454e98ad4e602e6fa53",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                336579.39916010736,
+                0.0,
+                -5.0,
+                4157500.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                5.000380376852012,
+                5.000380327118812
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_cordoba_y3_x5.raw",
+              "sha256": "7627c4218dcdc63b21ce41c0f424dded8cbde7df729033ec8aa96efdd25a56e3",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                339079.39916010736,
+                0.0,
+                -5.0,
+                4157500.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                5.000429940680267,
+                5.000429893157286
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_cordoba_y3_x6.raw",
+              "sha256": "caea9b9f0073b70919b2d55f1d7d327ebd90b2bd5e2c3f74fe257475939ad9d9",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                341579.39916010736,
+                0.0,
+                -5.0,
+                4157500.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                5.000478735427157,
+                5.000478688479211
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_cordoba_y3_x7.raw",
+              "sha256": "c27730db947021e7f133805d98a00020320bac9ac87c89515db2bb8e5259af9d",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                344079.39916010736,
+                0.0,
+                -5.0,
+                4157500.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                5.000526760959958,
+                5.000526713437216
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_cordoba_y4_x0.raw",
+              "sha256": "e503c342ace94dcda56e81ea78626535f563602e2e4940d796141af8ec982cc2",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                326579.39916010736,
+                0.0,
+                -5.0,
+                4160000.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                5.000174438823991,
+                5.000174384508696
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_cordoba_y4_x1.raw",
+              "sha256": "98755780bd3c741d96fe81ad1724119cb205c4682e7ef281118a5bc1149faad1",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                329079.39916010736,
+                0.0,
+                -5.0,
+                4160000.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                5.000227079043296,
+                5.000227025836712
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_cordoba_y4_x2.raw",
+              "sha256": "171e93268467b1a30fb2464edf15bf38a70e7a97a3ea6fc4be9660d35f90ecc3",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                331579.39916010736,
+                0.0,
+                -5.0,
+                4160000.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                5.000278950135233,
+                5.000278898563697
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_cordoba_y4_x3.raw",
+              "sha256": "ea0dc295100845d09a9baffc9bad4c164a4e41edf381845e9514824f4b097286",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                334079.39916010736,
+                0.0,
+                -5.0,
+                4160000.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                5.000330052232029,
+                5.000330000927018
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_cordoba_y4_x4.raw",
+              "sha256": "ef33f2f45a5441675dd30581f74f8fe3b2072936a3670dc0782f95e65d70f978",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                336579.39916010736,
+                0.0,
+                -5.0,
+                4160000.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                5.0003803851567,
+                5.000380336105639
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_cordoba_y4_x5.raw",
+              "sha256": "3b04fc69727d6071c319c84ef88f472245514cc6fb2954efc801ce571ed95ac5",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                339079.39916010736,
+                0.0,
+                -5.0,
+                4160000.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                5.000429948842819,
+                5.000429900918263
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_cordoba_y4_x6.raw",
+              "sha256": "c85b0e9b3e65eb808f23d3eb549d515c7527718eeb36f40c9591e5c0546b68bd",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                341579.39916010736,
+                0.0,
+                -5.0,
+                4160000.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                5.000478743290098,
+                5.0004786957223555
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_cordoba_y4_x7.raw",
+              "sha256": "dbbd29dbd9ddb4de819e1de7e85887ac54ebc2c7fd588aa357cf4eaa318a9308",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                344079.39916010736,
+                0.0,
+                -5.0,
+                4160000.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                5.00052676847604,
+                5.000526721219193
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_cordoba_y5_x0.raw",
+              "sha256": "3458b10d23f7934155e508bad7e0e800864ec6b6176d3ba3cc7e0f09ba432fa1",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                326579.39916010736,
+                0.0,
+                -5.0,
+                4162500.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                5.000174448164033,
+                5.000174395438773
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_cordoba_y5_x1.raw",
+              "sha256": "2066a26b71fe6522a2931de1f3ab567b90e668b14a54588e858fee28ef35d0f7",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                329079.39916010736,
+                0.0,
+                -5.0,
+                4162500.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                5.000227088208745,
+                5.000227033078203
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_cordoba_y5_x2.raw",
+              "sha256": "7987d784f9e94db70799e560c4facb5617b29ef4afca476e3bc576c8067349f6",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                331579.39916010736,
+                0.0,
+                -5.0,
+                4162500.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                5.000278959034813,
+                5.0002789081252095
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_cordoba_y5_x3.raw",
+              "sha256": "1469091e9d3502582803dc072d84339fc9937ebc74c21944c987731482a58a71",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                334079.39916010736,
+                0.0,
+                -5.0,
+                4162500.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                5.000330060818689,
+                5.0003300099764
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_cordoba_y5_x4.raw",
+              "sha256": "6ffb675350d81fd431dea817efe73726a8a1413bbc2345b9346397f049b734eb",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                336579.39916010736,
+                0.0,
+                -5.0,
+                4162500.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                5.000380393339201,
+                5.000380342873921
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_cordoba_y5_x5.raw",
+              "sha256": "a8f1602945656fd26219fe980ef5ff8a8ba568a1b19acad6aa8e4001c8439107",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                339079.39916010736,
+                0.0,
+                -5.0,
+                4162500.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                5.000429956794839,
+                5.000429908230097
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_cordoba_y5_x6.raw",
+              "sha256": "a1a2c99d1d1763928aa2aa303ec2e53b16b26290da3b08ff1258f34862d778f9",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                341579.39916010736,
+                0.0,
+                -5.0,
+                4162500.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                5.0004787510749145,
+                5.000478702865005
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_cordoba_y5_x7.raw",
+              "sha256": "faf9bd152fde06c4715786a5e6558cf3d48362bd01033bafad26ca34e420d6de",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                344079.39916010736,
+                0.0,
+                -5.0,
+                4162500.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                5.00052677600258,
+                5.000526728545837
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_cordoba_y6_x0.raw",
+              "sha256": "18d99971fc72fbee037ba63c4dae6dfb0b9b9c764785d4b41ac550b9f5c70e95",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                326579.39916010736,
+                0.0,
+                -5.0,
+                4165000.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                5.000174457421811,
+                5.000174404143348
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_cordoba_y6_x1.raw",
+              "sha256": "5fbc4253a8cf9514c32403ef3c1cf00134c32bfc81c878f0c5de7287db8af39c",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                329079.39916010736,
+                0.0,
+                -5.0,
+                4165000.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                5.000227097049117,
+                5.000227047281516
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_cordoba_y6_x2.raw",
+              "sha256": "f1ca89430ea0a80b21c60f844edcbc672d1fe079e4e191a4f0ba7287af78eadd",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                331579.39916010736,
+                0.0,
+                -5.0,
+                4165000.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                5.000278967852343,
+                5.000278917227176
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_cordoba_y6_x3.raw",
+              "sha256": "183bafd790d7c5b3d355607d4b04177cc1430567a64207581f269aad551f3712",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                334079.39916010736,
+                0.0,
+                -5.0,
+                4165000.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                5.000330069257057,
+                5.0003300168010165
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_cordoba_y6_x4.raw",
+              "sha256": "f8becaf38cbc0ef033723d86bfd5afc341a0554effcc470a9a7afcbd29c3bde0",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                336579.39916010736,
+                0.0,
+                -5.0,
+                4165000.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                5.000380401660506,
+                5.000380353068718
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_cordoba_y6_x5.raw",
+              "sha256": "48c7b2f95c17e096d980f349ef99a3edfab2393c53c2778a2283d23d2066b938",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                339079.39916010736,
+                0.0,
+                -5.0,
+                4165000.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                5.000429964753253,
+                5.000429917201839
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_cordoba_y6_x6.raw",
+              "sha256": "749f6b60ba05b9d90063610533d10898d837e02f844cc4fde8162e8e7c342e40",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                341579.39916010736,
+                0.0,
+                -5.0,
+                4165000.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                5.0004787584246015,
+                5.000478711318254
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_cordoba_y6_x7.raw",
+              "sha256": "23cebdd703df9ecb8c152caa658586a8243a8b0e309099025117e3f7066d9e73",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                344079.39916010736,
+                0.0,
+                -5.0,
+                4165000.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                5.000526783425133,
+                5.0005267350602365
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_cordoba_y7_x0.raw",
+              "sha256": "bb4dc92af25b08379c3ee80ffc3d0d5fad7d995893c5bc8e56d1d0d1046b66c2",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                326579.39916010736,
+                0.0,
+                -5.0,
+                4167500.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                5.000174466902656,
+                5.000174414858462
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_cordoba_y7_x1.raw",
+              "sha256": "3aaabf93c512b26c5079e0268fa449d794db144534b2198e61247613f2be202b",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                329079.39916010736,
+                0.0,
+                -5.0,
+                4167500.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                5.000227106156733,
+                5.000227053961512
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_cordoba_y7_x2.raw",
+              "sha256": "ccd2f861fcfdb8a67bfa56746dfef8bf50b265b48092154862ceaa0fd7db6186",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                331579.39916010736,
+                0.0,
+                -5.0,
+                4167500.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                5.000278976473405,
+                5.000278925867552
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_cordoba_y7_x3.raw",
+              "sha256": "3a096093f86b87cc6f38fc444beb72e67fc9d55fd754154a45b0df6430cca038",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                334079.39916010736,
+                0.0,
+                -5.0,
+                4167500.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                5.000330077741933,
+                5.000330026343146
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_cordoba_y7_x4.raw",
+              "sha256": "6fd426f8ac46f612d081b58bcf4338f9106157c5eb567b3388f16a3c336016b8",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                336579.39916010736,
+                0.0,
+                -5.0,
+                4167500.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                5.0003804100504015,
+                5.000380359272823
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_cordoba_y7_x5.raw",
+              "sha256": "9cb7bc95477df8866e7c614fac839e8869524d94b958aeda04d0371eb386d2e1",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                339079.39916010736,
+                0.0,
+                -5.0,
+                4167500.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                5.000429972824428,
+                5.000429922887746
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_cordoba_y7_x6.raw",
+              "sha256": "e5de6fdcc67647b25aeadadf0966c722357f6a40a8e1cc9102be7de4aae31043",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                341579.39916010736,
+                0.0,
+                -5.0,
+                4167500.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                5.0004787666820265,
+                5.000478717896778
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_cordoba_y7_x7.raw",
+              "sha256": "b0972a6e01f17ed1bfeceb83d08a0dcb56ffbf495a53d0d765ed770bd9567791",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                344079.39916010736,
+                0.0,
+                -5.0,
+                4167500.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                5.000526791070885,
+                5.000526743235952
+              ],
+              "nodata": -32767.0
+            }
+          ],
+          "overlap_cells": null,
+          "overlap_disagreement_m": null,
+          "sampling": "first valid source; bilinear to common native-spacing grid, then GDAL average",
+          "rasterio_version": "1.5.2",
+          "gdal_version": "3.12.2",
+          "native_vertical_datum": "EGM2008-REDNAP orthometric per first-cycle specifications; local delivery accuracy not certified",
+          "vertical_datum_verified_from_source": false,
+          "native_accuracy_qualified": false,
+          "source_spacing_is_not_native_accuracy": true,
+          "limitations": [
+            "Native tile overlap consistency remains a separate source qualification.",
+            "Common native grid uses bilinear sampling; final average filter differs from legacy Gaussian."
+          ],
+          "native_mosaic_shape": [
+            3693,
+            3692
+          ],
+          "native_mosaic_transform": [
+            5.0,
+            0.0,
+            327350.0,
+            0.0,
+            -5.0,
+            4166730.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "native_mosaic_crs": "EPSG:3042",
+          "native_mosaic_complete_support": true,
+          "minimum_proven_collar_m": 50.0,
+          "excluded_outer_native_pixels": 1,
+          "native_mosaic_sampling": "first valid source; bilinear to common native-spacing grid, then GDAL average",
+          "native_mosaic_overlap_qualified": false
+        },
+        "imagery": {
+          "id": "campina_cordoba",
+          "layer": "PNOA2013",
+          "bbox_wgs84": [
+            -4.952089639537668,
+            37.4690611088628,
+            -4.747910360462331,
+            37.63093889113719
+          ],
+          "epoch_mode": "named layer verified in retained GetCapabilities",
+          "url": "https://www.ign.es/wms/pnoa-historico?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&SRS=EPSG%3A4326&BBOX=-4.95208963953767%2C37.4690611088628%2C-4.74791036046233%2C37.6309388911372&WIDTH=2048&HEIGHT=2048&LAYERS=PNOA2013&STYLES=&FORMAT=image%2Fpng&TRANSPARENT=TRUE",
+          "centre_wgs84": [
+            37.55,
+            -4.85
+          ],
+          "role": "scientific orthophoto context, approximately 18 km geographic extent; export sampling is not native source resolution",
+          "provider": "IGN/CNIG PNOA",
+          "member": "campina_cordoba.raw",
+          "bytes": 10274464,
+          "origin": "recovered_crc_verified",
+          "sha256": "12270fd4456ab8a084a4c28d8f1aa3f565720edaea931b6c9dcb7e0120f2053b",
+          "source_local_header_offset": 0
+        },
+        "saved_grid": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\source_variety_readback_20261105_r2\\campina_cordoba.npz",
+        "saved_grid_sha256": "6ba691e7de775da9f27f18e96f66882a54daab8aec9f8bd9855a64956aa19963",
+        "source": {
+          "id": "campina_cordoba",
+          "format": "gdal_average_geotiff_zip",
+          "mosaic_before_average": true,
+          "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\national_source_readback_20261031_r4\\campina_cordoba.zip",
+          "sha256": "31bd5619cda3d448f2aef9fcc1116039135399c8e403ef6c15b60c4c541294d9",
+          "centre_wgs84": [
+            37.55,
+            -4.85
+          ],
+          "vertical_datum": "EGM2008-REDNAP orthometric per first-cycle specifications; local delivery accuracy not certified"
+        }
+      }
+    },
+    {
+      "id": "campina_guadalete",
+      "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\source_variety_readback_20261105_r2\\campina_guadalete.npz",
+      "sha256": "2e41dfc6cfbbcb423271445efa5c5e5ddb17fab6ffd62393cf849e7c10653eb5",
+      "arrays": {
+        "height_m": {
+          "shape": [
+            720,
+            720
+          ],
+          "dtype": "float32",
+          "finite": true,
+          "min": 1.9835727214813232,
+          "max": 408.4144287109375
+        },
+        "previous_approved": {
+          "shape": [
+            720,
+            720
+          ],
+          "dtype": "bool",
+          "cells": 57600,
+          "area_km2": 36.00000000000001
+        },
+        "original_core": {
+          "shape": [
+            720,
+            720
+          ],
+          "dtype": "bool",
+          "cells": 57600,
+          "area_km2": 36.00000000000001
+        }
+      },
+      "previous": {
+        "geometry": {
+          "kind": "Earth diagnostic GDAL average-warp",
+          "centre_latlon": [
+            36.8,
+            -6.0
+          ],
+          "support_km": [
+            18.0,
+            18.0
+          ],
+          "spacing_km": [
+            0.025,
+            0.025
+          ],
+          "target_crs_wkt": "PROJCRS[\"unknown\",BASEGEOGCRS[\"unknown\",DATUM[\"World Geodetic System 1984\",ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1]],ID[\"EPSG\",6326]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8901]]],CONVERSION[\"unknown\",METHOD[\"Azimuthal Equidistant\",ID[\"EPSG\",1125]],PARAMETER[\"Latitude of natural origin\",36.8,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8801]],PARAMETER[\"Longitude of natural origin\",-6,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8802]],PARAMETER[\"False easting\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8806]],PARAMETER[\"False northing\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8807]]],CS[Cartesian,2],AXIS[\"(E)\",east,ORDER[1],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]],AXIS[\"(N)\",north,ORDER[2],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]]]",
+          "target_transform": [
+            25.0,
+            0.0,
+            -9000.0,
+            0.0,
+            -25.0,
+            9000.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "sampled_centre_bounds": [
+            -6.100812928895238,
+            36.718969370252196,
+            -5.8991870711047625,
+            36.880986960173196
+          ],
+          "actual_cardinal_steps_m": [
+            24.999991707117147,
+            25.000000003973085
+          ],
+          "source_members": [
+            {
+              "member": "campina_guadalete_y0_x0.raw",
+              "sha256": "84912134fcec3dea5cb526694734ccb86d6462bfb02b0552c19734d5bb4c9540",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                222339.39916010736,
+                0.0,
+                -5.0,
+                4069390.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                4.997294713678587,
+                4.997294629083586
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_guadalete_y0_x1.raw",
+              "sha256": "8fbfc11ac2cca1bdd2775db9d0c5c6f371013af1960ffe6e51b4b64fbd20eccc",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                224839.39916010736,
+                0.0,
+                -5.0,
+                4069390.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                4.997379393115114,
+                4.997379309317927
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_guadalete_y0_x2.raw",
+              "sha256": "5d824a831c1a63b52f7d740d121348cafc7050b19b89cbc7aab0034938de9225",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                227339.39916010736,
+                0.0,
+                -5.0,
+                4069390.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                4.997463306768653,
+                4.997463223192563
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_guadalete_y0_x3.raw",
+              "sha256": "6233d1cc7bc2feeef4ad99122f2ac03e761ea46566e2ed104db6608c22a69e7c",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                229839.39916010736,
+                0.0,
+                -5.0,
+                4069390.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                4.9975464529161595,
+                4.997546371063507
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_guadalete_y0_x4.raw",
+              "sha256": "aeb46ab43210233d54920547a0c5e60287c60198fed0e29b12db4bb372390edc",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                232339.39916010736,
+                0.0,
+                -5.0,
+                4069390.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                4.997628831690016,
+                4.997628750456998
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_guadalete_y0_x5.raw",
+              "sha256": "c9f4866296965fe4f25942d4dca89905c20218fd2c26d719fdfc4505f8618c20",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                234839.39916010736,
+                0.0,
+                -5.0,
+                4069390.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                4.997710443177891,
+                4.9977103627866875
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_guadalete_y0_x6.raw",
+              "sha256": "78736720e696d56dd4f7ac20367d539f7315f76dce8648d3e155d5c0a0eb859d",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                237339.39916010736,
+                0.0,
+                -5.0,
+                4069390.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                4.997791287467904,
+                4.997791207696815
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_guadalete_y0_x7.raw",
+              "sha256": "e24a2cfef8b7ba19f32567ff098747f9e2896ce1ec17d0b3b95ac9b32bdcfaa3",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                239839.39916010736,
+                0.0,
+                -5.0,
+                4069390.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                4.997871364338433,
+                4.99787128553995
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_guadalete_y1_x0.raw",
+              "sha256": "89dbdab262cbe563c99de0534105d0cf9f98a051c2efe5f07cf3649e83746df6",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                222339.39916010736,
+                0.0,
+                -5.0,
+                4071890.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                4.997294737579547,
+                4.997294655324479
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_guadalete_y1_x1.raw",
+              "sha256": "08b1f94e93ced7e6d00489c3ba9ca9a29728ebf8a75156a40e40cc906ab5f592",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                224839.39916010736,
+                0.0,
+                -5.0,
+                4071890.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                4.9973794174246535,
+                4.997379332344184
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_guadalete_y1_x2.raw",
+              "sha256": "cf3787ce6d74c83969fc7c03a6ff877fbc1b716d7661c541566373343120173f",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                227339.39916010736,
+                0.0,
+                -5.0,
+                4071890.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                4.997463329893916,
+                4.997463246535787
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_guadalete_y1_x3.raw",
+              "sha256": "dac1b7405a0ffcc87f0eb124672320496d0a8297e85598a7205a089553f3f843",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                229839.39916010736,
+                0.0,
+                -5.0,
+                4071890.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                4.997546476267591,
+                4.997546391897122
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_guadalete_y1_x4.raw",
+              "sha256": "58bc1ada409534be2d5a64b4b99a2601146c89ebcf9f1b7e087f04d9528a4c10",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                232339.39916010736,
+                0.0,
+                -5.0,
+                4071890.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                4.997628853674685,
+                4.997628771602222
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_guadalete_y1_x5.raw",
+              "sha256": "3e0b27624a1836dc76d06dfbc2b3b0965593d06498f1ef24531dfaa18d383ea1",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                234839.39916010736,
+                0.0,
+                -5.0,
+                4071890.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                4.9977104648087565,
+                4.997710386359188
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_guadalete_y1_x6.raw",
+              "sha256": "9a8714677709956ceba3a9a70206e346fa3ddccc246843db9fbd184db6f5f835",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                237339.39916010736,
+                0.0,
+                -5.0,
+                4071890.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                4.997791308741985,
+                4.997791227333277
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_guadalete_y1_x7.raw",
+              "sha256": "ed9d0ece42877de73dd99dfbddeb5568db6bb9463c7c46b37fdcfc28f7c69a5f",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                239839.39916010736,
+                0.0,
+                -5.0,
+                4071890.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                4.997871385208874,
+                4.997871305481694
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_guadalete_y2_x0.raw",
+              "sha256": "aae6c8baf569f9ce66479de59b660fc9896c195d5b13e8b7cd6857f7f8022b5b",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                222339.39916010736,
+                0.0,
+                -5.0,
+                4074390.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                4.997294761472829,
+                4.997294675240318
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_guadalete_y2_x1.raw",
+              "sha256": "ffe792afd3f3f250fc83e247380d0558eb8655bd622f3a841aaf807f9c297c01",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                224839.39916010736,
+                0.0,
+                -5.0,
+                4074390.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                4.997379440754803,
+                4.997379353995289
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_guadalete_y2_x2.raw",
+              "sha256": "e4c49536695ef7d711918ec6e4f4ccdbd4d4c564579fcb21622c6875a3fd87a9",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                227339.39916010736,
+                0.0,
+                -5.0,
+                4074390.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                4.99746335279069,
+                4.997463269565682
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_guadalete_y2_x3.raw",
+              "sha256": "260ca66d4ad2be29581756017cd133f032dcce9ba20a5cf96ce4a8eee4ed2812",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                229839.39916010736,
+                0.0,
+                -5.0,
+                4074390.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                4.997546497844824,
+                4.997546414179894
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_guadalete_y2_x4.raw",
+              "sha256": "85b116ff72ad7f33b81c10745e8ee3fe0141dec4408e3fd66b053820aff909f7",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                232339.39916010736,
+                0.0,
+                -5.0,
+                4074390.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                4.997628875828515,
+                4.997628793490385
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_guadalete_y2_x5.raw",
+              "sha256": "fe8b099b081df8016a18c27d5529fb1843b2c8ecde4b612ca8a2d1417f949f91",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                234839.39916010736,
+                0.0,
+                -5.0,
+                4074390.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                4.997710486564651,
+                4.997710405374769
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_guadalete_y2_x6.raw",
+              "sha256": "c0bcafdc81e19db77179f4451868b57dd8a3ed01b2ebb495d7b719290ed8eab3",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                237339.39916010736,
+                0.0,
+                -5.0,
+                4074390.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                4.997791330052841,
+                4.9977912498362915
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_guadalete_y2_x7.raw",
+              "sha256": "5294862fef21f5c94cd88c4f273440ca06d5bb22738b5ec241da70b14ecb66b5",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                239839.39916010736,
+                0.0,
+                -5.0,
+                4074390.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                4.997871406160254,
+                4.997871325811602
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_guadalete_y3_x0.raw",
+              "sha256": "b6dac155068892f5b67d8211da6827afbe9b34e888bcdb29a333343938ef11a0",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                222339.39916010736,
+                0.0,
+                -5.0,
+                4076890.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                4.997294785265932,
+                4.997294700489901
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_guadalete_y3_x1.raw",
+              "sha256": "70cde12ef8998d648cefe44f3fdbdc42ba97d85f48964bf267e0c2611a16516a",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                224839.39916010736,
+                0.0,
+                -5.0,
+                4076890.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                4.997379464117536,
+                4.997379380623254
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_guadalete_y3_x2.raw",
+              "sha256": "7e07c5aba23dc07b4aab1e6413a7ba54c96af382a40ed0f02fe986e7a3983d2b",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                227339.39916010736,
+                0.0,
+                -5.0,
+                4076890.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                4.997463375852495,
+                4.9974632922718705
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_guadalete_y3_x3.raw",
+              "sha256": "a80cb17f28f78b0b8731622800f43869b0cbbb10aabf750f81cfa1eac0de4df5",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                229839.39916010736,
+                0.0,
+                -5.0,
+                4076890.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                4.997546520514565,
+                4.997546438613932
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_guadalete_y3_x4.raw",
+              "sha256": "fbe3a6b49d77e35472cab1ca419560277d5a7ee1b4b2df63e249973e00d6ac90",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                232339.39916010736,
+                0.0,
+                -5.0,
+                4076890.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                4.997628897926709,
+                4.997628816822215
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_guadalete_y3_x5.raw",
+              "sha256": "65c29cf1617df588e5cf344c105d0e7f20a21c679946dbf20aa2075cd2db015a",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                234839.39916010736,
+                0.0,
+                -5.0,
+                4076890.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                4.997710508353292,
+                4.997710428310367
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_guadalete_y3_x6.raw",
+              "sha256": "c33bb39ea0a84aa2713f03b01e74bc45a649af28e64562e8aced127ba8471a2b",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                237339.39916010736,
+                0.0,
+                -5.0,
+                4076890.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                4.997791351396617,
+                4.997791271663612
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_guadalete_y3_x7.raw",
+              "sha256": "394e51a537b05db8f6f44b935593abf1dabb8f5f22abccf2608ef899e8798007",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                239839.39916010736,
+                0.0,
+                -5.0,
+                4076890.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                4.997871427012077,
+                4.997871348650473
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_guadalete_y4_x0.raw",
+              "sha256": "47c8da9955bb1ecb853364737ace63ebe296e56597028434e981891ca4c70fc0",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                222339.39916010736,
+                0.0,
+                -5.0,
+                4079390.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                4.997294808866741,
+                4.99729472576645
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_guadalete_y4_x1.raw",
+              "sha256": "4a8d46b817122cb606c67113210936b97a48e695871a709f1da47bbaca14311f",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                224839.39916010736,
+                0.0,
+                -5.0,
+                4079390.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                4.997379487420479,
+                4.997379405512962
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_guadalete_y4_x2.raw",
+              "sha256": "869a69dac79fb5d4b32f28dbd9484a8e205f5f8114996c5e21e0a50e6eb4d561",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                227339.39916010736,
+                0.0,
+                -5.0,
+                4079390.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                4.997463398854707,
+                4.997463316420291
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_guadalete_y4_x3.raw",
+              "sha256": "798043cdfe43d714285aa9d3d7aa2d0c2064f5a9ff57f0ff321f1614c9af3229",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                229839.39916010736,
+                0.0,
+                -5.0,
+                4079390.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                4.997546542948155,
+                4.99754646095629
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_guadalete_y4_x4.raw",
+              "sha256": "21dd0c330ed684700ee383e7b9feac9a048e79b1d3eda32444b682f4b070dfc1",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                232339.39916010736,
+                0.0,
+                -5.0,
+                4079390.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                4.997628920097793,
+                4.99762883912278
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_guadalete_y4_x5.raw",
+              "sha256": "e4eb20929b8eacfd831aa3ab186b1559e8cb40d8d22adc9b8478a8c1e17e5f20",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                234839.39916010736,
+                0.0,
+                -5.0,
+                4079390.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                4.99771052994999,
+                4.997710449507092
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_guadalete_y4_x6.raw",
+              "sha256": "9be130fb3eb44247908606ae43f2e91696cbe7c25a99ffc29e454672f4dceb2d",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                237339.39916010736,
+                0.0,
+                -5.0,
+                4079390.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                4.9977913728576295,
+                4.997791291049309
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_guadalete_y4_x7.raw",
+              "sha256": "1e4172fe8a54b2b302a212662026bc79226f634509ff3b7c90f5b81417d483e6",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                239839.39916010736,
+                0.0,
+                -5.0,
+                4079390.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                4.997871448466912,
+                4.9978713693970604
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_guadalete_y5_x0.raw",
+              "sha256": "5317f0e0c1c55c1ff4cd529889a1bf09d295b6dae9cc3fba917481816dccc0bb",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                222339.39916010736,
+                0.0,
+                -5.0,
+                4081890.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                4.9972948327129965,
+                4.997294747888779
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_guadalete_y5_x1.raw",
+              "sha256": "6e67531e3f682c325085bd991b3180a9213a043e7af37421f651add34a5c412a",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                224839.39916010736,
+                0.0,
+                -5.0,
+                4081890.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                4.997379510836363,
+                4.997379426542922
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_guadalete_y5_x2.raw",
+              "sha256": "e5d3fb6d06c82701bcf29fe81b831f02969b94721f292196a62ed358c212f1a5",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                227339.39916010736,
+                0.0,
+                -5.0,
+                4081890.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                4.997463421837433,
+                4.997463335647233
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_guadalete_y5_x3.raw",
+              "sha256": "3821b7eb5e1eae6161703fe22addac7c5edd798ba4e36883e231822a0fe57a28",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                229839.39916010736,
+                0.0,
+                -5.0,
+                4081890.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                4.997546565494717,
+                4.997546482972894
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_guadalete_y5_x4.raw",
+              "sha256": "6777d39cccdf0c930fc3735719cd3d768871297dec0b725f3bfdef838ba35408",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                232339.39916010736,
+                0.0,
+                -5.0,
+                4081890.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                4.99762894233796,
+                4.997628860389999
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_guadalete_y5_x5.raw",
+              "sha256": "155956f7006834972ad838d381e2a417c840c9f45602e05a4a697c6e999bcdcc",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                234839.39916010736,
+                0.0,
+                -5.0,
+                4081890.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                4.997710551792486,
+                4.99771047143714
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_guadalete_y5_x6.raw",
+              "sha256": "69a1c846d93159b8937e0132cf81a7832810f238d70f4cba63728729c13620d1",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                237339.39916010736,
+                0.0,
+                -5.0,
+                4081890.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                4.997791394122823,
+                4.997791311514905
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_guadalete_y5_x7.raw",
+              "sha256": "e78d94ee073ad85336034d7f18d4cc7315b9620e3c0eba236438427d109e27e1",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                239839.39916010736,
+                0.0,
+                -5.0,
+                4081890.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                4.997871468931226,
+                4.997871386636133
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_guadalete_y6_x0.raw",
+              "sha256": "55e2d0e432dfcca86810a9c2496df265c85a7efede1ab611241dac51984cb911",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                222339.39916010736,
+                0.0,
+                -5.0,
+                4084390.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                4.99729485671231,
+                4.997294772504032
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_guadalete_y6_x1.raw",
+              "sha256": "82e04c813267300142df185eaedd8d85552bbccf89cb487c7d037b862576cd50",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                224839.39916010736,
+                0.0,
+                -5.0,
+                4084390.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                4.9973795342729375,
+                4.9973794500672115
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_guadalete_y6_x2.raw",
+              "sha256": "fa5b6fcd7474ec19e04ae20a9394c42234fe894710ff12f13f5e45ed273590ee",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                227339.39916010736,
+                0.0,
+                -5.0,
+                4084390.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                4.997463444929279,
+                4.997463362313577
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_guadalete_y6_x3.raw",
+              "sha256": "880a18078dec28eff7aef7f99050edf33bba1c9a6d5948ab563985588c178680",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                229839.39916010736,
+                0.0,
+                -5.0,
+                4084390.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                4.997546588238917,
+                4.997546505361028
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_guadalete_y6_x4.raw",
+              "sha256": "ddf9404f4956086d761ff1e17fda57691a41db7c600e9b4c2034c267f1e023bd",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                232339.39916010736,
+                0.0,
+                -5.0,
+                4084390.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                4.997628964466529,
+                4.997628883444016
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_guadalete_y6_x5.raw",
+              "sha256": "1b985f18e875bc47c1a30b1e731e1c79881474aaaf66b63695bb191e02b98f0a",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                234839.39916010736,
+                0.0,
+                -5.0,
+                4084390.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                4.997710573435072,
+                4.997710493033197
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_guadalete_y6_x6.raw",
+              "sha256": "d16cfd61d1eb6bc58c44d221afb5ff06caebd04a4b177084a0e2688190e072b1",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                237339.39916010736,
+                0.0,
+                -5.0,
+                4084390.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                4.9977914153207355,
+                4.99779133518602
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_guadalete_y6_x7.raw",
+              "sha256": "d3b8283aa810a7f8c4d4d8ba80cdbceeb7d37158fb2f859eac602e6e75192b3a",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                239839.39916010736,
+                0.0,
+                -5.0,
+                4084390.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                4.997871489725664,
+                4.997871412019587
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_guadalete_y7_x0.raw",
+              "sha256": "af1ae2fdd5320968bd26464f28b71c165b4476472f6f1d6a39379c306f9d9636",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                222339.39916010736,
+                0.0,
+                -5.0,
+                4086890.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                4.997294879977673,
+                4.997294793958174
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_guadalete_y7_x1.raw",
+              "sha256": "77f44a2ba0860b0d696aef3951a89a5957d7d7a875fc259c4535f0858c570566",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                224839.39916010736,
+                0.0,
+                -5.0,
+                4086890.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                4.997379557814816,
+                4.997379472547052
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_guadalete_y7_x2.raw",
+              "sha256": "54082577343e82acbdb101501f2e05baa61e509ba64ab240411edded28131de1",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                227339.39916010736,
+                0.0,
+                -5.0,
+                4086890.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                4.997463467684675,
+                4.997463382990445
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_guadalete_y7_x3.raw",
+              "sha256": "19df9be85f1878e1fa2dba7d0cd55755e7d9cef8ae836c03650e103248c93735",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                229839.39916010736,
+                0.0,
+                -5.0,
+                4086890.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                4.997546610823373,
+                4.9975465284748415
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_guadalete_y7_x4.raw",
+              "sha256": "f30e862c2d788c69ac2d55d8c6aaee083e53cee986fb520e028e1e4c1329bd08",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                232339.39916010736,
+                0.0,
+                -5.0,
+                4086890.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                4.997628986523716,
+                4.997628904043247
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_guadalete_y7_x5.raw",
+              "sha256": "5a1bde9bdb316990d18f7b49256d2b80021c1d530eb46246e5655c52294669e8",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                234839.39916010736,
+                0.0,
+                -5.0,
+                4086890.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                4.997710596022194,
+                4.997710513941149
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_guadalete_y7_x6.raw",
+              "sha256": "b25497371c5cebd428d1cf20a2622668c13fa3790cf973fe6747608d604a4d20",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                237339.39916010736,
+                0.0,
+                -5.0,
+                4086890.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                4.997791436712425,
+                4.997791354632312
+              ],
+              "nodata": -32767.0
+            },
+            {
+              "member": "campina_guadalete_y7_x7.raw",
+              "sha256": "9b7a0ce87686ad25c9c297648ae3b786c5949f1ccbec9113f626b378fa54bdc5",
+              "crs": "EPSG:3042",
+              "registration": "Area",
+              "transform": [
+                5.0,
+                0.0,
+                239839.39916010736,
+                0.0,
+                -5.0,
+                4086890.070495259,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                501,
+                501
+              ],
+              "native_sample_steps_m": [
+                4.997871510846516,
+                4.997871430710884
+              ],
+              "nodata": -32767.0
+            }
+          ],
+          "overlap_cells": null,
+          "overlap_disagreement_m": null,
+          "sampling": "first valid source; bilinear to common native-spacing grid, then GDAL average",
+          "rasterio_version": "1.5.2",
+          "gdal_version": "3.12.2",
+          "native_vertical_datum": "EGM2008-REDNAP orthometric per first-cycle specifications; local delivery accuracy not certified",
+          "vertical_datum_verified_from_source": false,
+          "native_accuracy_qualified": false,
+          "source_spacing_is_not_native_accuracy": true,
+          "limitations": [
+            "Native tile overlap consistency remains a separate source qualification.",
+            "Common native grid uses bilinear sampling; final average filter differs from legacy Gaussian."
+          ],
+          "native_mosaic_shape": [
+            3736,
+            3736
+          ],
+          "native_mosaic_transform": [
+            5.0,
+            0.0,
+            223000.0,
+            0.0,
+            -5.0,
+            4086225.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "native_mosaic_crs": "EPSG:3042",
+          "native_mosaic_complete_support": true,
+          "minimum_proven_collar_m": 50.0,
+          "excluded_outer_native_pixels": 1,
+          "native_mosaic_sampling": "first valid source; bilinear to common native-spacing grid, then GDAL average",
+          "native_mosaic_overlap_qualified": false
+        },
+        "imagery": {
+          "id": "campina_guadalete",
+          "layer": "PNOA2016",
+          "bbox_wgs84": [
+            -6.101081204101311,
+            36.7190611088628,
+            -5.898918795898689,
+            36.88093889113719
+          ],
+          "epoch_mode": "named layer verified in retained GetCapabilities",
+          "url": "https://www.ign.es/wms/pnoa-historico?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&SRS=EPSG%3A4326&BBOX=-6.10108120410131%2C36.7190611088628%2C-5.89891879589869%2C36.8809388911372&WIDTH=2048&HEIGHT=2048&LAYERS=PNOA2016&STYLES=&FORMAT=image%2Fpng&TRANSPARENT=TRUE",
+          "centre_wgs84": [
+            36.8,
+            -6.0
+          ],
+          "role": "scientific orthophoto context, approximately 18 km geographic extent; export sampling is not native source resolution",
+          "provider": "IGN/CNIG PNOA",
+          "member": "campina_guadalete.raw",
+          "bytes": 10615992,
+          "origin": "downloaded",
+          "sha256": "bbd5d643906eebae6b665ef80bb24b2134ab82282cb51765ce0103684e1f978c",
+          "seconds": 24.45300000000134,
+          "response_url": "https://www.ign.es/wms/pnoa-historico?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&SRS=EPSG%3A4326&BBOX=-6.10108120410131%2C36.7190611088628%2C-5.89891879589869%2C36.8809388911372&WIDTH=2048&HEIGHT=2048&LAYERS=PNOA2016&STYLES=&FORMAT=image%2Fpng&TRANSPARENT=TRUE",
+          "content_type": "image/png"
+        },
+        "saved_grid": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\source_variety_readback_20261105_r2\\campina_guadalete.npz",
+        "saved_grid_sha256": "2e41dfc6cfbbcb423271445efa5c5e5ddb17fab6ffd62393cf849e7c10653eb5",
+        "source": {
+          "id": "campina_guadalete",
+          "format": "gdal_average_geotiff_zip",
+          "mosaic_before_average": true,
+          "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\national_source_readback_20261031_r4\\campina_guadalete.zip",
+          "sha256": "b5407c5a33aebddbaa3435912d8a961a1d23650ca84d90919cb41126cfd0471e",
+          "centre_wgs84": [
+            36.8,
+            -6.0
+          ],
+          "vertical_datum": "EGM2008-REDNAP orthometric per first-cycle specifications; local delivery accuracy not certified"
+        }
+      }
+    },
+    {
+      "id": "iowa_till",
+      "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\iowa_grid_readback_20261109\\iowa_till.npz",
+      "sha256": "ce5bd5de194eb13f51d07bff92828ea553b4448f71b76828f142603ed3fd5178",
+      "arrays": {
+        "height_m": {
+          "shape": [
+            2000,
+            2000
+          ],
+          "dtype": "float32",
+          "finite": true,
+          "min": 280.8897399902344,
+          "max": 419.0500793457031
+        }
+      }
+    },
+    {
+      "id": "nz_southland_downs",
+      "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\linz_grid_readback_20261110_r4\\out\\nz_southland_downs_50km.npz",
+      "sha256": "043c3c9c96eb4173070292f5dd928ba299507f6dca11974dece4099f3aec263a",
+      "arrays": {
+        "height_m": {
+          "shape": [
+            2000,
+            2000
+          ],
+          "dtype": "float32",
+          "finite": true,
+          "min": 2.317798376083374,
+          "max": 747.3895263671875
+        }
+      }
+    }
+  ],
+  "prior_masks": [
+    {
+      "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\source_variety_proposal_20261105\\proposed_masks.npz",
+      "arrays": {
+        "nebraska_loess_proposed": {
+          "shape": [
+            1520,
+            1520
+          ],
+          "cells": 1468800
+        },
+        "kansas_west_proposed": {
+          "shape": [
+            1520,
+            1520
+          ],
+          "cells": 1496000
+        },
+        "georgia_plain_proposed": {
+          "shape": [
+            1520,
+            1520
+          ],
+          "cells": 1414400
+        }
+      }
+    },
+    {
+      "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\source_water_inventory_20261106\\water_overlap.npz",
+      "arrays": {
+        "nebraska_loess_mapped_water": {
+          "shape": [
+            1520,
+            1520
+          ],
+          "cells": 40031
+        },
+        "nebraska_loess_approved": {
+          "shape": [
+            1520,
+            1520
+          ],
+          "cells": 1468800
+        },
+        "kansas_west_mapped_water": {
+          "shape": [
+            1520,
+            1520
+          ],
+          "cells": 3636
+        },
+        "kansas_west_approved": {
+          "shape": [
+            1520,
+            1520
+          ],
+          "cells": 1496000
+        },
+        "georgia_plain_mapped_water": {
+          "shape": [
+            1520,
+            1520
+          ],
+          "cells": 47828
+        },
+        "georgia_plain_approved": {
+          "shape": [
+            1520,
+            1520
+          ],
+          "cells": 1414400
+        }
+      }
+    },
+    {
+      "path": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\source_eligibility_20261031\\source_masks.npz",
+      "arrays": {
+        "nebraska_loess_eligible": {
+          "shape": [
+            240,
+            240
+          ],
+          "cells": 6400
+        },
+        "kansas_west_eligible": {
+          "shape": [
+            240,
+            240
+          ],
+          "cells": 6400
+        },
+        "georgia_plain_eligible": {
+          "shape": [
+            240,
+            240
+          ],
+          "cells": 6400
+        },
+        "uruguay_lomadas_eligible": {
+          "shape": [
+            240,
+            240
+          ],
+          "cells": 6400
+        },
+        "campina_cordoba_eligible": {
+          "shape": [
+            240,
+            240
+          ],
+          "cells": 6400
+        },
+        "campina_guadalete_eligible": {
+          "shape": [
+            240,
+            240
+          ],
+          "cells": 6400
+        }
+      }
+    }
+  ],
+  "terrain_attempts": 0,
+  "layouts": 0,
+  "physical_steps": 0
+}
