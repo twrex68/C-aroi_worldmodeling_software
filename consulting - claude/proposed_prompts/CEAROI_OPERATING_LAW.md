@@ -178,3 +178,7 @@ For native elevation intake, verify physical height units and actual mask behavi
 ### 11 November catalogue and payload distinction
 
 A successful HTTP response or retained catalogue is transport evidence only. Check file signatures and resolved source identity: Groote's old PDF links returned an HTML application shell, while its public API supplied the actual report but no numeric survey attachments. Do not count survey documentation as an acquired terrain example. Preserve WCS unit conflicts and native-file size refusals as explicit limitations. Evidence: `ChatGPT/world_model/DISTRICT_GAP_FOLLOWUP_2026-11-11.md`.
+
+### 11 November interrupted-download recovery
+
+After an author-reported crash, inspect the actual output location and verify runtimes before restarting. A named mosaic and a correct selected-tile list do not prove complete numeric coverage. Read masks and values independently, preserve a native crop, and diagnose empty tile footprints separately from the cause of the interruption. Avoid reading private geoprocessing history to obtain provenance when it could expose credentials. A first external-file inventory with an unknown pre-existing fraction can be conservatively charged, but label that uncertainty instead of claiming measured new creation or author-run compute time. Evidence: `ChatGPT/world_model/DISTRICT_ALPINE_CONTINUATION_2026-11-11.md`.
