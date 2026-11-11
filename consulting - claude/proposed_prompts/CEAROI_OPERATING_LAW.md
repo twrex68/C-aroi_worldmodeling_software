@@ -170,3 +170,7 @@ Author, verbatim: “Retire that. The operating lines should be protecting memor
 ## §STYLE-1 - Em dash prohibition (author instruction, 2026-11-07)
 
 Em dashes (the U+2014 character) are prohibited in ALL output of this project, in every session and every agent: wiki articles, briefs, rulings, reference docs, prompts, code comments, chat conversation, everything. Use commas, colons, semicolons, parentheses, or a plain spaced hyphen ( - ) instead. The wiki articles folder was swept clean of em dashes on 2026-11-07; do not reintroduce them. En dashes in numeric ranges (e.g. 1,058-1,038 BP may be written with a hyphen) should also default to plain hyphens in new text.
+
+### 11 November source-intake lesson
+
+For native elevation intake, verify physical height units and actual mask behavior independently of numeric dtype and requested driver options. The UKCEH native Int32 witness used millimetres despite an encoded scale of one; its documented unit conversion was checked against saved metre heights. The New Caledonia driver returned a per-dataset null mask despite a requested numeric NoData option; the first reader stopped, and the diagnosed next version preserved that original mask explicitly. Retain contradictory catalogue/archive licence notices and reconcile them before admission or redistribution. These checks do not waive source qualification, image review, datum evidence or author confirmation. Evidence: `ChatGPT/world_model/DISTRICT_ALTERNATIVE_SOURCES_2026-11-11.md`.
