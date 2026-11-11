@@ -1,0 +1,323 @@
+
+<!DOCTYPE html>
+<html lang="ja-JP">
+<head>
+    <meta charset="UTF-8">
+    
+<link rel="icon" href="/kiban/contents/screen/basismap/images/favicon.ico" type="image/x-icon">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content"">
+    <title>基盤地図情報ダウンロードサービス</title>
+    <link rel="stylesheet" href="/kiban/contents/common/css/base.css">
+    
+<link rel="stylesheet" href="/kiban/contents/screen/basismap/css/index.css">
+
+    <script nonce="const-value">
+        
+        const CERTIFIED_COPY_URL = "";
+
+        
+        const USE_SURVEY_URL = "";
+
+        
+        const COUNTRY_VIEW_URL = "";
+
+        
+        const ONLINE_VIEW_URL = "";
+
+        
+        const APP_FLOW_URL = "";
+
+        
+        const APP_NAVI_URL = "";
+
+        
+        const JPMAP_CENTER_URL = "";
+
+        
+        const ONLINE_CERTIFIED_COPY_URL = "";
+
+        
+        const ONLINE_CREATE_INVOICE_PAPER_URL = "";
+
+        
+        const ONLINE_CREATE_INVOICE_DATA_URL = "";
+
+        
+        const AUTH_HOST = "https://service-login.gsi.go.jp/";
+
+        
+        const PUBLIC_VERTICALOFFSET_VISIBLE = false;
+
+    </script>
+    <script defer src="/kiban/contents/common/js/base.js"></script>
+    
+<script defer src="/kiban/contents/screen/basismap/js/basismap_navbar.js"></script>
+<script defer src="/kiban/contents/screen/basismap/js/index.js"></script>
+
+    
+
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg border-bottom mb-2">
+        <div class="container-fluid">
+            <button class="navbar-toggler me-2" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="navbar-brand me-auto page-logo">
+                <div class="page-logo-container"><a href="/kiban/app/"><img src="/kiban/contents/screen/basismap/images/logo.png" alt="基盤地図情報ダウンロードサービス"></a></div>
+            </div>
+            <div class="collapse navbar-collapse flex-grow-0" id="navbarNavDropdown">
+                <ul class="navbar-nav ms-auto">
+                    
+<li class="nav-item">
+    <a href="/kiban/app/" class="nav-link active"><img class="icon icon2-material-outlined-home" width="24" height="24"> トップページ</a>
+</li>
+<li class="nav-item">
+    <a href="/kiban/app/map/" class="nav-link"><img class="icon icon2-etc-map-line" width="24" height="24"> 地図検索</a>
+</li>
+<li class="nav-item">
+    <a href="/kiban/app/basket/" class="nav-link"><img class="icon icon2-material-outlined-shopping-basket" width="24" height="24"> ダウンロード等</a>
+</li>
+
+                    
+<li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><img class="icon icon2-etc-help" width="24" height="24"> ヘルプ等</a>
+    <ul class="dropdown-menu">
+        <li><a href="/kiban/app/help/" class="dropdown-item">ヘルプ</a></li>
+        <li><a href="/kiban/app/help/#terms_of_use" class="dropdown-item">利用規約</a></li>
+        <li><a href="https://www.gsi.go.jp/kiban/faq.html" target="_brank" class="dropdown-item">FAQ</a></li>
+        <li><a href="/kiban/app/help/#contact" class="dropdown-item">お問い合わせ</a></li>
+    </ul>
+</li>
+
+                </ul>
+            </div>
+            
+            <div id="logout_button">
+                
+<template id="t_logout_component">
+    <ul class="navbar-nav">
+        <li class="nav-item dropdown logout-button-container">
+            <a class="btn btn-outline-primary" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <svg width="24" height="24" fill="none" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><g stroke="#000" stroke-width="3.333"><circle r="6.263" cy="14" cx="20"/><path d="M5.32 31.46C8.736 26.422 13.454 24 20 24c6.546 0 11.412 2.47 14.83 7.507"/><circle cx="20" cy="20" r="18.174"/></g></svg>
+                <span class="username">USER1</span>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end">
+                <li><a href="#" class="dropdown-item" id="logout">ログアウト</a></li>
+                <li><a href="#" class="dropdown-item" id="mypage">マイページ</a></li>
+            </ul>
+        </li>
+    </ul>
+</template>
+
+<template id="t_login_component">
+    <button id="login" class="btn btn-link">ログイン</button>
+</template>
+
+            </div>
+            
+        </div>
+    </nav>
+
+    <div class="brandcramb-container" style="display:none">
+        
+            <nav>
+                <ol class="breadcrumb">
+                    
+<li class="breadcrumb-item active">基盤地図情報ダウンロードサービス</li>
+
+                </ol>
+            </nav>
+        
+    </div>
+
+
+    <div class="main-content">
+        
+<div class="container-fluid">
+    <div class="row g-3">
+        <div class="col-lg-12">
+            <div class="card">
+                <div class="card-body">
+                    <h2 class="common-title">
+                        <span>お知らせ</span>
+                        <a href="/kiban/app/newslist/" class="btn btn-sm btn-outline-primary">過去のお知らせ</a>
+                    </h2>
+                    <div class="card-text news">
+                        <ul class="news-list" style="font-weight: bold;">
+                            <li>ログイン機能を利用する場合、画面右上の【ログイン】をクリックし、【新規登録】から新しいID・パスワードを入手・設定ください。詳しくは<a href="https://www.gsi.go.jp/common/000271123.pdf" target="_blank">マニュアル</a>を参照ください。</li>
+                            <li>国土地理院オンライン閲覧所認証システムにおけるログインIDは、1年間のみ有効です。有効期限の30日前と前日に同システムより利用期限通知のメールが自動送信されます。</li>
+                            <li>令和8年3月7日にシステムの更新に伴い、本サービスをリニューアルいたしました。検索画面が正常に表示されない場合は、お手数ですがブラウザのキャッシュをクリアしていただいたうえで、ページを再読み込みしてくださいますようお願いいたします。</li>
+                            <li>
+                                <span style="color:red;">
+                                令和7年4月1日に電子基準点、三角点、水準点等の標高成果を改定しました。<br>
+                                令和7年7月31日以降に提供した基本項目、数値標高モデルは、標高改定を反映しております。<br>
+                                【留意事項】<br>
+                                ・座標参照系が「JGD2011」から「JGD2024」に変更となっております。詳細は<a href="/kiban/app/spec_update_info/">データ仕様更新情報</a>を確認ください。
+                                </span>
+                            </li>
+                            <li>
+                                2026-10-30　<a href="/kiban/app/data_update_info/">提供データを整備・更新しました（基本項目）</a><br>
+                            </li>
+                            <li>
+                                2026-10-28  <a href="/kiban/app/newslist/#24">メンテナンスのお知らせ</a><br>
+                                <div>
+                                    システムメンテナンスのため、以下の日時において基盤地図情報ダウンロードサービスにアクセスできなくなります。<br>
+                                    利用者の皆様には、御不便をおかけいたしますが、御理解の程よろしくお願いいたします。<br>
+                                    メンテナンス実施日時（予定）：2026年11月04日12:00～14:00　※作業時間は前後する可能性があります。<br>
+                                </div>
+                            </li>
+                            <li>
+                                2026-10-07　<a href="/kiban/app/data_update_info/">提供データの一時停止について（数値標高モデル）</a><br>
+                                2025年3月31日から2026年10月6日まで提供していた、数値標高モデル（1mメッシュ）のうち、一部の2次メッシュ（473173、483101、483102、483103）に含まれるファイルに、データの不具合がありました。不具合のイメージについては<a href="/kiban/contents/screen/basismap/documents/20261007_error.pdf" target="_brank">こちら</a>をご覧ください。<br>
+                                このため、10月7日に当該２次メッシュの数値標高モデル（1mメッシュ）を修正後のデータに差替えました。当該２次メッシュを含む九州地方区分パッケージについては、2026年10月中旬を目途に差替える予定です。<br>
+                                ご迷惑をおかけしておりますことをお詫び申し上げます。<br>
+                                （2026年10月8日追記）<br>
+                                10月8日に当該２次メッシュを含む九州地方区分パッケージについても差替えました。
+                            </li>
+                            <li>
+                                2026-07-31　<a href="/kiban/app/data_update_info/">提供データを整備・更新しました（数値標高モデル）</a><br>
+                            </li>
+<!--
+                            <li>
+                                2026-04-14  <a href="/kiban/app/newslist/#22">メンテナンスのお知らせ</a><br>
+                                <div>
+                                    システムメンテナンスのため、以下の日時において基盤地図情報ダウンロードサービスにアクセスできなくなります。<br>
+                                    利用者の皆様には、御不便をおかけいたしますが、御理解の程よろしくお願いいたします。<br>
+                                    メンテナンス実施日時（予定）：2026年04月22日11:00～13:00　※作業時間は前後する可能性があります。<br>
+                                </div>
+                            </li>
+-->
+                            <li>
+                                2026-04-09　<a href="/kiban/app/data_update_info/">過去の提供データを追加しました（数値標高モデル）</a><br>
+                            </li>
+                            <li>
+                                2026-03-30　<a href="/kiban/app/data_update_info/">過去の提供データを追加しました（数値標高モデル）</a><br>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-12">
+            <div class="card">
+                <div class="card-body">
+                    <h2 class="common-title">本サービスについて</h2>
+                    <div class="card-text">
+                        <p>
+                            本サービスは、地理空間情報活用推進基本法第18条第2項の基盤地図情報の提供を目的としているものです。<br>
+                            本サービスでは、<a href="/kiban/app/help/#user_registration" target="_blank">利用者登録</a>の上、基盤地図情報を無償でダウンロードできます。IDとパスワードをお持ちでない方は、<a href="https://service-login.gsi.go.jp/regist/agreement" target="_blank">利用者登録(無料)</a>をお願いいたします。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-12">
+            <div class="card">
+                <div class="card-body">
+                    <h2 class="common-title">基盤地図情報「基本項目」・「数値標高モデル」のダウンロード</h2>
+                    <div class="card-text">
+                        <p>
+                           ダウンロードしたい基盤地図情報の項目をクリックしてください。
+                        </p>
+                        <div class="container-inline">
+                            <div class="col-lg-3 text-center">
+                                <div class="card border-primary ">
+                                    <div class="card-body">
+                                        <div class="card-text">
+                                            <a href="/kiban/app/map/?search=basic" class="btn btn-lg btn-primary">基本項目</a>
+                                            <a href="/kiban/app/help/#basic_items" target="_blank">データの説明</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 text-center">
+                                <div class="card border-primary ">
+                                    <div class="card-body">
+                                        <div class="card-text">
+                                            <a href="/kiban/app/map/?search=dem" class="btn btn-lg btn-primary">数値標高モデル</a>
+                                            <a href="/kiban/app/help/#digital_elevation_model" target="_blank">データの説明</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-12">
+            <div class="card">
+                <div class="card-body">
+                    <h2 class="common-title">基盤地図情報「ジオイド・モデル」のダウンロード</h2>
+                    <div class="card-text">
+                        <p>最新のジオイド・モデルをダウンロードすることができます。</p>
+                        <div class="container-inline">
+                            <div class="col-lg-3 text-center">
+                                <div class="card border-primary">
+                                    <div class="card-body">
+                                        <div class="card-text">
+                                            <a href="/kiban/app/geoid/" class="btn btn-primary">ジオイド・モデル</br>基準面補正パラメータ</a>
+                                            <a href="https://www.gsi.go.jp/buturisokuchi/grageo_geoidmodeling.html" target="_blank">ジオイド・モデルの説明</a>
+                                            <a href="https://www.gsi.go.jp/sokuchikijun/hyoko2024rev.html#shikumi2" target="_blank">基準面補正パラメータの説明</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-12">
+            <div class="card">
+                <div class="card-body">
+                    <h2 class="common-title">マニュアル・操作方法</h2>
+                    <p>
+                        当サービスの操作方法、動作環境等は、下記のマニュアル等で確認してください。<br>
+                        ※国土地理院では、国土地理院が提供していないGISソフトウェアやCADソフト等の操作方法についてはご案内しておりません。操作方法に関するお問い合わせは、各ソフトウェアの提供元へお願いします。
+                    </p>
+                    <div class="col-lg-12">
+                        <a href="/kiban/contents/screen/basismap/documents/help_kihon.pdf" class="btn btn-lg btn-outline-primary">マニュアル（基本項目）</a>
+                        <a href="/kiban/contents/screen/basismap/documents/help_dem.pdf" class="btn btn-lg btn-outline-primary">マニュアル（数値標高モデル）</a>
+                        <a href="/kiban/app/help/#operating_environment" class="btn btn-lg btn-outline-primary">動作環境</a>
+                        <a href="/kiban/app/help/#FGDV" class="btn btn-lg btn-outline-primary">表示ソフトウェア</a>
+                        <a href="/kiban/app/help/" class="btn btn-lg btn-outline-primary">ヘルプ・よくある質問</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-12">
+            <div class="card">
+                <div class="card-body">
+                    <h2 class="common-title">注意事項</h2>
+                    <div class="card-text">
+                        <ul>
+                            <li>基盤地図情報は基本測量成果です。利用の際には、測量法に基づき、測量成果の複製又は使用の申請が必要となる場合があります。詳しくは<a href="/kiban/app/help/#terms_of_use">利用規約</a>をご覧ください。</li>
+                            <li>基盤地図情報は無償でダウンロードできますが、閲覧及びダウンロードに必要な通信費等は、利用者の負担となります。</li>
+                            <li>基盤地図情報において個人情報が含まれている場合は、個人情報保護の観点から、ダウンロード時に選択した使用目的外の目的での個人情報の利用はお控えいただくとともに、個人情報が漏えいすることのないよう適切な管理をお願いいたします。また、事業者におかれましては、「個人情報の保護に関する法律」に則り、個人情報の適切な取扱いをお願いいたします。</li>
+                            <li>当サービスの地図上に表示できる各基盤地図情報の「提供地域」の範囲外において、「最新データ」がダウンロードできる場合がございます。当サービスで提供する「最新データ」は各基盤地図情報のメッシュにおいて最後に整備されたデータを指しますので、旧測地成果に基づくデータなど、「提供地域」範囲に含まれないものであっても「最新データ」として扱われることがあります。ダウンロードする場合は、ファイル名に記載された作成年月日を参考にしてください。</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-12">
+            <div class="card">
+                <div class="card-body">
+                    <h2 class="common-title">免責事項</h2>
+                    <div class="card-text">
+                        <p>本サービスの利用により利用者に生じた一切の損害について、国土地理院はいかなる責任も負わないものとします。また、本サービスは予告なく変更、追加、削除、停止等が行われることがあります。​</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+
+</body>
+</html>
