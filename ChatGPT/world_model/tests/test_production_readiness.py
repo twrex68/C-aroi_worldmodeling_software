@@ -9,7 +9,7 @@ from world_model.production_readiness import audit_manifest, project_path, valid
 from world_model.safe_io import file_identity
 
 ROOT = Path(__file__).resolve().parents[3]
-MANIFEST = ROOT / "ChatGPT/world_model/profiles/lp_production_manifest_v1.json"
+MANIFEST = ROOT / "ChatGPT/world_model/profiles/lp_production_manifest_v3.json"
 
 
 class ProductionReadinessTests(unittest.TestCase):
@@ -60,7 +60,7 @@ class ProductionReadinessTests(unittest.TestCase):
 
     def test_bank_reference_count_boundaries_and_duplicates(self):
         original = self.doc["reference_banks"][0]["examples"]
-        for count, accepted in ((5, False), (6, True), (12, True), (13, False)):
+        for count, accepted in ((0, False), (6, False), (7, True), (15, True), (16, False)):
             changed = deepcopy(self.doc)
             changed["reference_banks"][0]["examples"] = [dict(original[0], id=f"synthetic-{i}") for i in range(count)]
             if accepted:
@@ -69,6 +69,12 @@ class ProductionReadinessTests(unittest.TestCase):
                 with self.assertRaises(ContractError): validate_manifest(changed)
         self.doc["reference_banks"][0]["examples"][1]["id"] = original[0]["id"]
         with self.assertRaises(ContractError): validate_manifest(self.doc)
+
+    def test_historical_six_area_manifests_fail_current_count_law(self):
+        for version in (1, 2):
+            historical = MANIFEST.with_name(f"lp_production_manifest_v{version}.json")
+            with self.subTest(version=version), self.assertRaisesRegex(ContractError, "7-15"):
+                validate_manifest(json.loads(historical.read_text(encoding="utf-8")))
 
     def test_absent_evidence_and_unbound_subclasses_cannot_pass(self):
         self.doc["gates"][0]["status"] = "passed"

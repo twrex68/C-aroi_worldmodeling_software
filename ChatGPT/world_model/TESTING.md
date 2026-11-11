@@ -11,11 +11,11 @@ $modelPython = (Resolve-Path 'ChatGPT/world_model/.venv/Scripts/python.exe').Pat
 $env:PYTHONPATH = (Join-Path $PWD 'ChatGPT') + ';' + (Join-Path $PWD 'v3_new_world/modeling/scripts')
 $env:PYTHONDONTWRITEBYTECODE = '1'
 $env:OPENBLAS_NUM_THREADS = $env:OMP_NUM_THREADS = $env:MKL_NUM_THREADS = $env:NUMBA_NUM_THREADS = '1'
-& $modelPython -B -m world_model.production_readiness ChatGPT/world_model/profiles/lp_production_manifest_v2.json
+& $modelPython -B -m world_model.production_readiness ChatGPT/world_model/profiles/lp_production_manifest_v3.json
 & $modelPython -B ChatGPT/world_model/tools/run_contract_tests_v5.py --report test-results/local-001.json
 ```
 
-Manifest v2 (8 November) carries the reconciled producer pins, the fit_floor stage, the runner v60 binding block, the environment lock and the coverage summary; validating it also statically extracts runner v60 and requires every stage's candidate to be observed, with the production hold intact. v1 remains the immutable 7 November planning record and still validates with the same command. A reported binding match is static selection evidence, never integration, qualification or launch authority; the per-swap window proofs belong to the pending integration allowance.
+Manifest v3 (10 November) carries the eight candidate areas awaiting qualification and confirm plates, with the reconciled producer pins, fit_floor stage, runner v62 binding, environment lock and coverage summary preserved from v2. Validation statically extracts the bound runner and requires every stage's candidate to be observed, with the production hold intact. The immutable v1/v2 planning records retain their historical six-area banks and are now rejected by the current 7-15 count rule; regression tests check that refusal. A reported binding match is static selection evidence, never integration, qualification or launch authority; the per-swap window proofs belong to the pending integration allowance.
 
 On Linux/macOS, use `ChatGPT/world_model/.venv/bin/python` and a colon-separated `PYTHONPATH`. Choose a fresh report name for each attempt; failed records are not overwritten. Use `--suite contracts` or `--suite terrain` for focused diagnosis. Run the complete suite before integration/push.
 
@@ -32,7 +32,7 @@ To read back retained project evidence locally, add `--verify-local-assets` to t
 | Risk / technique | Reusable coverage |
 |---|---|
 | Unit and contract checks | Existing geometry, units, cell areas, graph routing, water balances, identity and typed stage/completion contracts |
-| Boundary values / equivalence partitions | Valid and invalid sizes, types, masks, reference counts 5/6/12/13, retired file caps, time allocations, path traversal, finite observations and zero/negative weights |
+| Boundary values / equivalence partitions | Valid and invalid sizes, types, masks, reference counts 0/6/7/15/16, retired file caps, time allocations, path traversal, finite observations and zero/negative weights |
 | Independent numerical oracle | F126 small fit compared with a separately assembled dense least-squares problem; water storage compared with an independent scalar root and mass balance |
 | Regression / metamorphic checks | F125→F126 null behavior remains exact; zero observation weight is exact; a constant datum shift preserves relief; accepted fixed values survive conflicting guidance |
 | Static selection and repository records | Exact stage aliases and command-directory-relative paths; fixed commands, branch reassignments, alias snapshots, unknown/partial selections, unsafe paths and incidental lists. Runner v59 is parsed, never imported or run. Conditions and holds remain evidence, not execution/admission proof. Recursive profile coverage rejects nested unknown files; only the root index files are excluded |
@@ -40,9 +40,9 @@ To read back retained project evidence locally, add `--verify-local-assets` to t
 | Recovery / failure / resource checks | Existing checkpoint corruption/publication/recovery tests, owner stop and child-process lifecycle, memory/disk/CPU guards, symlink refusal and rejection of stale dependencies; file counts no longer stop work |
 | Bounded raw GIS acquisition | Default archive bytes match v6; saved members reopen exactly; opt-in pauses respect request reserves and delayed wakeup; HTTP 429 records Retry-After and stops; verified recovery avoids refetching retained assets |
 | Cross-platform compatibility | Same mathematical/contract suite on Linux and Windows; Windows Job Object tests execute on Windows and report platform skips elsewhere |
-| Manifest integrity | Code and evidence hashes, typed identity records, explicit source-bank bindings, dependency order and retained 25 m requirement. Correctly hashed arbitrary JSON plus self-declared passes cannot establish scientific readiness; v1 reports identity-only validation and keeps that blocker explicit |
+| Manifest integrity | Code and evidence hashes, typed identity records, explicit source-bank bindings, dependency order and retained 25 m requirement. Correctly hashed arbitrary JSON plus self-declared passes cannot establish scientific readiness; the manifest reports identity-only validation and keeps that blocker explicit |
 | Audit regression invariants | A converged scalar fit must compromise nonintegrable context gradients; an unchanged held height and a downhill receiver can still lose to a competing route. Real fitter/router fixtures preserve these failure mechanisms without accepting terrain |
-| Scientific system and acceptance tests | **Still require actual LP work units**, all positive drainage branches, complete receiving banks, authored geography, multi-scale district morphology, 6–12 qualified GIS/imagery references per affected subclass, no recognizable copying, actual export readback and author visual review |
+| Scientific system and acceptance tests | **Still require actual LP work units**, all positive drainage branches, complete receiving banks, authored geography, multi-scale district morphology, 7-15 distinct, globally varied qualified GIS/imagery references per district category, no recognizable copying, actual export readback and author visual review |
 
 The shared-slope fixture proves a narrow interface invariant; it does not prove arbitrary regional stitching. The suite does not test full terrain runtime, all subclass calibration, physical realism, source licensing/quality or absence of recognizable repeated landforms. Those remain explicit production gates in the integration plan. There is no invented overall “realism percentage.” An assertion that simply repeats a producer's own reported success is not an independent oracle.
 

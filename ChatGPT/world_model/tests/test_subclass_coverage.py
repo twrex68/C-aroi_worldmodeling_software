@@ -9,7 +9,7 @@ from world_model.subclass_coverage import (BLOCKED_ABSENT, BLOCKED_SCOPE, BOUND_
                                            classify_row, feature_bbox)
 
 ROOT = Path(__file__).resolve().parents[3]
-MANIFEST = ROOT / "ChatGPT/world_model/profiles/lp_production_manifest_v1.json"
+MANIFEST = ROOT / "ChatGPT/world_model/profiles/lp_production_manifest_v3.json"
 
 
 def synthetic_inventory(manifest: dict) -> dict:
