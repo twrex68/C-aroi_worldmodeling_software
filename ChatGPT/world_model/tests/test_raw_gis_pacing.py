@@ -13,7 +13,7 @@ import urllib.error
 import zipfile
 
 import c1_etopo_windows_v6 as previous
-import c1_etopo_windows_v7 as current
+import c1_etopo_windows_v8 as current
 
 
 class Response(io.BytesIO):
@@ -101,6 +101,13 @@ class RawGisPacingTests(unittest.TestCase):
                 self.invoke(current,'invalid'+str(i),['--raw-pause-seconds',value])
             self.assertFalse((self.root/('invalid'+str(i))).exists())
         self.assertEqual(self.calls,[])
+
+    def test_oversleep_cannot_start_request_after_budget(self):
+        with mock.patch.object(self,'sleep',side_effect=lambda seconds:setattr(self,'now',self.now+seconds+100)):
+            with self.assertRaises(TimeoutError):
+                self.invoke(current,'overslept',['--budget-seconds','100','--raw-pause-seconds','60'])
+        self.assertEqual(len(self.calls),1)
+        self.assertEqual(self.report('overslept')['missing_members'],['b.raw','c.raw'])
 
     def test_recovery_does_not_refetch_or_pause_before_first_missing_asset(self):
         archive=self.root/'partial.zip'
