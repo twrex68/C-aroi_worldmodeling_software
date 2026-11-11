@@ -1,0 +1,38 @@
+{
+  "tests": {
+    "sha256": "4e3b9aacfd6241754c55eb33539453ea9315c6eea4798b349166ff0f356e59d9",
+    "seconds": 46.33670919999713,
+    "passed": true,
+    "count": 284,
+    "report": "test-results/gsi-local-20261110-r2.json",
+    "skips": 0
+  },
+  "initial_suite": {
+    "passed": true,
+    "count": 282,
+    "report": "test-results/gsi-local-20261110-r1.json"
+  },
+  "manifests": [
+    {
+      "version": "v1",
+      "identities": 69,
+      "valid": true,
+      "production_ready": false
+    },
+    {
+      "version": "v2",
+      "identities": 75,
+      "valid": true,
+      "production_ready": false
+    }
+  ],
+  "format_regression": {
+    "fixed": "gsi_dem_v2.py",
+    "null_path": "Exact equality on accepted 8-bit PNGs, including missing values",
+    "original": "gsi_dem_v1.py",
+    "failure": "AssertionError: ValueError not raised",
+    "log": "test-results/gsi-16bit-baseline-20261110.log",
+    "log_sha256": "d08de09b3427118a187732f4c7e1d93adb1bd5bfafa19f52eaca3fbcb14115bf"
+  },
+  "eligible": false
+}

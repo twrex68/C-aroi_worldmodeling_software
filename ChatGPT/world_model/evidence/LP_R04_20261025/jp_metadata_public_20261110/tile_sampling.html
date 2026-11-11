@@ -1,0 +1,218 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "https://www.w3.org/TR/html4/loose.dtd">
+<html lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta http-equiv="Content-Style-Type" content="text/css; charset=UTF-8">
+<meta http-equiv="Content-Script-Type" content="text/javascript; charset=UTF-8">
+
+<title>標高タイルの作成方法と地理院地図で表示される標高値について</title>
+
+<script type="text/javascript" src="../help/js/jquery-1.5.1.min.js"></script>
+<script type="text/javascript" src="../help/js/common.js"></script>
+<script type="text/javascript" src="../help/js/jquery.cookie.js"></script>
+<link rel="stylesheet" href="../help/css/change_font_size.css" type="text/css">
+<link rel="stylesheet" href="../help/css/common.css" type="text/css">
+</head>
+
+
+<body>
+
+<!-- ヘッダ　開始 -->
+<noscript><p class="position_center">国土地理院ホームページではJavaScriptを使用しています。すべての機能をご利用いただくにはJavascriptを有効にしてください。</p></noscript>
+<div id="headerArea">
+<div class="logo" id="top">
+	<a href="https://www.gsi.go.jp/"><img src="../help/css/css_image/gsi_logo.gif" alt="国土交通省 国土地理院" width="530" height="85"></a>
+</div>
+
+<div class="header_navi">
+<div class="header_navi01">
+	<div class="header_skip">
+		<a href="#container">本文へ</a>
+	</div>
+	<div class="header_font">
+		<p>文字サイズ変更</p>
+		<ul>
+			<li id="fontDefault"><img src="../help/css/css_image/hyojun.png" alt="標準"></li>
+			<li id="fontLarge"><img src="../help/css/css_image/kakudai.png" alt="拡大"></li>
+		</ul>
+	</div>
+	<div class="header_language">
+		<a href="https://www.gsi.go.jp/ENGLISH/index.html">English</a>
+	</div>
+</div>
+
+<div class="header_navi02">
+	<div class="header_search">
+		<script>
+			(function() {
+				var cx = '013997707106678309048:u_4aigwwq7c';
+				var gcse = document.createElement('script');
+				gcse.type = 'text/javascript';
+				gcse.async = true;
+				gcse.src = 'https://cse.google.com/cse.js?cx=' + cx;
+				var s = document.getElementsByTagName('script')[0];
+				s.parentNode.insertBefore(gcse, s);
+			})();
+		</script>
+		<div id="cse-search-form" style="width: 100%;">
+			<gcse:searchbox-only enableHistory="true" resultsUrl="https://www.gsi.go.jp/search.html"></gcse:searchbox-only>
+		</div>
+	</div>
+	<div class="header_sitemap">
+		<a href="https://www.gsi.go.jp/SITEMAP-index.html">サイトマップ</a>
+	</div>
+</div>
+
+</div>
+</div>
+<!-- ヘッダ　終了 -->
+
+<!-- メニュー　開始 -->
+<div id="menuArea">
+	<table summary=""><tr>
+		<td><p class="navi1"><a href="https://www.gsi.go.jp/index.html" class="g_menu">地理院ホーム</a></p></td>
+		<td><p class="navi1"><a href="https://www.gsi.go.jp/syoukai.html" class="g_menu">国土地理院の紹介</a></p></td>
+		<td><p class="navi1"><a href="https://www.gsi.go.jp/sokuchi/index.html" class="g_menu">位置の基準・測量情報</a></p></td>
+		<td><p class="navi1"><a href="https://www.gsi.go.jp/tizu-kutyu.html" class="g_menu">地図・空中写真</a></p></td>
+		<td><p class="navi1"><a href="https://www.gsi.go.jp/bousai.html" class="g_menu">防災関連</a></p></td>
+		<td class="active"><p class="navi1"><a href="https://www.gsi.go.jp/gis.html" class="g_menu">GIS・国土の情報</a></p></td>
+		<td><p class="navi1"><a href="https://www.gsi.go.jp/sinsei.html" class="g_menu">申請・承認</a></p></td>
+	</tr></table>
+</div>
+<!-- メニュー　終了 -->
+
+<!-- パンくずリスト　開始 -->
+<div id="pankuzu">
+	<table summary=""><tr>
+		<td><a href="../help/index.html">地理院地図　ヘルプ</a>&nbsp;&gt;&nbsp;
+		<a href="../help/tech.html">技術情報 </a>&nbsp;&gt;&nbsp;
+		<a href="../help/howtouse.html">地理院地図で得られる値等について</a>&nbsp;&gt;&nbsp;
+		標高タイルの作成方法と地理院地図で表示される標高値について</td>
+	</tr></table>
+</div>
+<!-- パンくずリスト　終了 -->
+
+<!-- コンテナ　開始-->
+<div id="container">
+<div class="h1_titleBox">
+	<h1 class="h1_normal"><span>標高タイルの作成方法と地理院地図で表示される標高値について</span></h1>
+</div>
+<div class="base_txt">
+	<p>本ページでは、地理院タイル「標高タイル」の作成方法と地理院地図で表示される標高値の算出方法等について説明します。</p>
+</div>
+
+
+<div class="h2_titleBox">
+	<h2 class="h2_normal">１．元となる標高モデルデータと標高タイルの関係</h2>
+</div>
+<div class="base_txt">
+	<p>標高タイルは、標高モデルデータより作成しています。元となる標高モデルデータと標高タイルの関係は表1のとおりです。<br>
+	なお、元となる標高モデルデータ標高点の値は、地表面の測定値に基づいているため、構造物（建物、高架橋等）の高さを反映したものではありません。<br>
+	また、地図上で水部になっている地域では、標高値がデータに入っていない場合や、正確な値が入っていない場合がありますので、ご注意ください。
+	詳細は、こちらの<a href="https://github.com/gsi-cyberjapan/gsimaps/issues/106">よくあるご質問</a>をご覧ください。<br><br>
+	</p>
+	<div align="left">
+		<table class="tb1" style="text-align:center" summary="元となる標高モデルデータと標高タイルの関係">
+			<caption>表１　元となる標高モデルデータと標高タイルの関係</caption>
+			<tr>
+				<th colspan="6">元となる標高モデルデータ※1</th>
+				<th colspan="3">作成した標高タイル</th>
+			</tr>
+			<tr>
+				<td>データソース</td>
+				<td colspan="2">測量方法等</td>
+				<td>標高点格子の間隔</td>
+				<td>整備範囲</td>
+				<td>標高精度<br>（標準偏差）</td>
+				<td colspan="2">データID</td>
+				<td>最大ズームレベル</td>
+			</tr>
+			<tr>
+				<td rowspan="5">基盤地図情報数値標高モデル</td>
+				<td colspan="2" rowspan="2">航空レーザ測量</td>
+				<td>0.04″×0.04″<br>（約1m四方）</td>
+				<td><a href="https://maps.gsi.go.jp/#6/38.367502/136.625977/&base=std&ls=std%7Cfgd_dem1a_area_dtil&disp=11&lcd=fgd_dem1a_area_dtil&vs=c1g1j0h0k0l0u0t0z0r0s0m0f1&d=m">地理院地図で見る</a></td>
+				<td rowspan="2">0.3m以内<br>※2</td>
+				<td colspan="2">DEM1A</td>
+				<td>17</td>
+			</tr>
+			<tr>
+				<td>0.2″×0.2″<br>（約5m四方）</td>
+				<td><a href="https://maps.gsi.go.jp/#6/38.367502/136.625977/&base=std&ls=std%7Cfgd_dem5a_area_dtil&disp=11&lcd=fgd_dem5a_area_dtil&vs=c1j0h0k0l0u0t0z0r0s0f1&d=vl">地理院地図で見る</a></td>
+				<td colspan="2">DEM5A</td>
+				<td>15</td>
+			</tr>
+			<tr>
+				<td rowspan="2">写真測量</td>
+                <td>地上画素寸法20㎝</td>
+				<td rowspan="2">0.2″×0.2″<br>(約5m四方)</td>
+				<td rowspan="2"><a href="https://maps.gsi.go.jp/#6/38.367502/136.625977/&base=std&ls=std%7Cfgd_dem5b_area&disp=11&lcd=fgd_dem5a_area_dtil&vs=c1j0h0k0l0u0t0z0r0s0f1&d=vl">地理院地図で見る</a></td>
+				<td>0.7m以内</td>				
+				<td>DEM5B</td>
+				<td>都市域周辺等</td>
+				<td>15</td>
+			</tr>
+			<tr>
+				<td>地上画素寸法40㎝</td>
+				<td>1.4m以内</td>
+                <td>DEM5C</td>
+				<td>一部の島嶼部等</td>
+				<td>15</td>
+			</tr>
+			<tr>
+				<td colspan="2">1/2.5万地形図等高線※3</td>
+				<td>0.4″×0.4″<br>(約10m四方)</td>
+				<td>-</td>
+				<td>5m以内</td>
+				<td colspan="2">DEM10B</td>
+				<td>14</td>
+			</tr>
+			<tr>
+				<td>地球地図全球版標高第2版</td>
+				<td colspan="2">使用データ：<br>GMTED2010, GLCNMO(海・水部)</td>
+				<td>15″×15″<br>(約500m四方)</td>
+				<td>-</td>
+				<td>-</td>
+				<td colspan="2">DEMGM</td>
+                <td>8</td>
+			</tr>
+		</table>
+    </div>
+</div>
+<div class="base_txt">
+    <p>※１ 上段ほど計測精度が良い。<br>
+       ※２ 0.3m以内という値は、格子内に航空レーザ計測点（グラウンドデータ）がある場合の精度です。無い場合は2.0m以内となります。<br>
+       ※３ 写真測量によって図化された1/25,000地形図の等高線（10m間隔）から作成しています。</p>
+</div>
+<div class="h2_titleBox">
+	<h2 class="h2_normal">２．標高タイルの作成方法</h2>
+</div>
+<div class="base_txt">
+	<p>標高タイルは、地図タイルと同一のタイル座標とピクセル座標を用いてデータを整備しています。 → <a href="./demtile.html">標高タイルの詳細仕様</a></p><br>
+       標高タイルの各ピクセル座標における標高値は、以下のように算出しています。<br>
+       ①各データIDの最大のズームレベルの標高タイル<br>
+       各データIDに対応する元となる標高モデルデータの標高点のうち、標高タイルの各ピクセルの中心位置の座標に最も近い４つの標高点の値を線形的に平滑化することにより、<br>標高タイルの各ピクセルの中心位置における標高値を算出しています。<br><br>
+       ②最大のズームレベルより小さいズームレベルの標高タイル<br>
+       １つ大きいズームレベルの標高タイルの４点の標高値を平均して値を算出しています。<br><br>
+       ※以上より、算出値は標高モデル（やそのもととなる測定値等）とは完全には一致しません。また、地図から読み取れる標高値とも完全には一致しません。<br>特に局所的に起伏の激しい場所（切土・盛土）では乖離の度合いが大きくなる場合があります。<br>
+       また、同一経緯度であっても、各データIDの標高タイルから得られる標高値は完全には一致しません。</p>
+</div>
+<div class="h2_titleBox">
+	<h2 class="h2_normal">３．地理院地図で表示される標高値</h2>
+</div>
+<div class="base_txt">
+    <p>地理院地図の標高は、指定した地点において整備されている最も計測精度の良い標高タイルの、最大ズームレベルのピクセル座標における値を表示します。<br>
+       そのため、航空レーザ測量（DEM1A）のデータが存在しない箇所では、航空レーザ測量（DEM5A）→写真測量（DEM5B, DEM5C）→1/2.5万地形図等高線（DEM10B）の順で存在する最も計測精度の良い標高タイルの値が参照され、その地点の標高値として採用されます。<br>
+       それぞれの標高モデルにおいて標高精度・計測時期等が異なるため、水部等、元となる標高モデルが変わる境界部では、表示される標高値や作成した断面図・色別標高図が不連続となる場合があります。
+</p>
+</div>   
+<div id="page_top_scroll">ページトップへ</div>
+</div>
+<!-- コンテナ　終了-->
+
+<!-- フッター　開始 -->
+<p id="copyright" class="small" lang="en">Copyright. Geospatial Information Authority of Japan. ALL RIGHTS RESERVED.</p>
+<!-- フッター　終了 -->
+
+</body>
+</html>
