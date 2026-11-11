@@ -1,0 +1,161 @@
+{
+  "status": "DIAGNOSTIC_ONLY_NO_FITTED_WEIGHTS",
+  "input_shots": 192769,
+  "sources": {
+    "intake": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\gedi_intake_r4_20261111\\out\\REPORT.json",
+    "intake_sha256": "552acda0f197315b4b2a676dca7ac9076253ffff1d7311c65bad8d9a16d8a046",
+    "shots_sha256": "4a00488162207b2915f00c258d465dcfe5850fe3e0d9e35388d9c51031675fb1",
+    "dem": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\district_demnas_recovery_20261111\\out\\papua_mamberamo_hills.tif",
+    "dem_sha256": "016f7d4c0b5001a8fc3135f2fa18d0ce063d16fb2367399c156cef621d4139e3",
+    "landcover": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\district_priority_landcover_r2_20261111\\out\\papua_mamberamo_hills.npz",
+    "landcover_sha256": "f3201d42c8b36b2f27d6e7c5602610e34bfa15543c501e16404771db9ba960c8"
+  },
+  "sequential_counts": {
+    "in_frame_complete_3x3_dem": 125673,
+    "finite_physical": 48953,
+    "release3_quality": 16125,
+    "not_degraded": 8468,
+    "no_elevation_bias_flag": 7026,
+    "surface_with_modes": 7026,
+    "mapped_land": 6937
+  },
+  "groups": {
+    "screened_all_beams": {
+      "shots": 6937,
+      "orbits": 9,
+      "median_m": 14.904916191271084,
+      "p05_m": -2.338573021253364,
+      "p95_m": 33.111941615187625,
+      "nmad_m": 10.03861257290657,
+      "rmse_m": 18.527152850975792,
+      "p95_abs_m": 33.13820190205463
+    },
+    "screened_power": {
+      "shots": 5323,
+      "orbits": 9,
+      "median_m": 15.57805436506925,
+      "p05_m": -1.5299348555711558,
+      "p95_m": 34.18485136591718,
+      "nmad_m": 9.658008138464648,
+      "rmse_m": 19.153638612939936,
+      "p95_abs_m": 34.18485136591718
+    },
+    "screened_power_night": {
+      "shots": 3509,
+      "orbits": 7,
+      "median_m": 14.679412180967063,
+      "p05_m": -0.9120766397775578,
+      "p95_m": 30.632756147338945,
+      "nmad_m": 8.564821643961588,
+      "rmse_m": 17.7013516525633,
+      "p95_abs_m": 30.643459708291424
+    },
+    "strict_power_night_sensitivity_gt098": {
+      "shots": 2011,
+      "orbits": 6,
+      "median_m": 15.787266154301392,
+      "p05_m": 1.5493366571693699,
+      "p95_m": 29.746387310193285,
+      "nmad_m": 6.922317343096113,
+      "rmse_m": 18.08906346848806,
+      "p95_abs_m": 29.746387310193285
+    },
+    "strict_development_orbits": {
+      "shots": 1997,
+      "orbits": 5,
+      "median_m": 15.758397659030265,
+      "p05_m": 1.538487126236561,
+      "p95_m": 29.417600055422906,
+      "nmad_m": 6.896278379986531,
+      "rmse_m": 17.996954764559973,
+      "p95_abs_m": 29.417600055422906
+    },
+    "strict_holdout_orbits": {
+      "shots": 14,
+      "orbits": 1,
+      "median_m": 30.306637844723298,
+      "p05_m": 14.289876759064672,
+      "p95_m": 38.78559295336968,
+      "nmad_m": 8.252694934947861,
+      "rmse_m": 28.30787405598404,
+      "p95_abs_m": 38.78559295336968
+    }
+  },
+  "strict_by_landcover": {
+    "10": {
+      "shots": 2011,
+      "orbits": 6,
+      "median_m": 15.787266154301392,
+      "p05_m": 1.5493366571693699,
+      "p95_m": 29.746387310193285,
+      "nmad_m": 6.922317343096113,
+      "rmse_m": 18.08906346848806,
+      "p95_abs_m": 29.746387310193285
+    }
+  },
+  "strict_by_slope_proxy": {
+    "0-5": {
+      "shots": 905,
+      "orbits": 5,
+      "median_m": 14.383185028668478,
+      "p05_m": 3.056205561048842,
+      "p95_m": 23.792045555809946,
+      "nmad_m": 4.919283247992863,
+      "rmse_m": 15.31526723133539,
+      "p95_abs_m": 23.792045555809946
+    },
+    "5-15": {
+      "shots": 602,
+      "orbits": 5,
+      "median_m": 17.36796592272465,
+      "p05_m": 1.265051201011248,
+      "p95_m": 29.94065362570646,
+      "nmad_m": 8.099203228302429,
+      "rmse_m": 18.921143478766457,
+      "p95_abs_m": 29.94065362570646
+    },
+    "15-30": {
+      "shots": 455,
+      "orbits": 5,
+      "median_m": 18.72641524697343,
+      "p05_m": 0.5713622901803784,
+      "p95_m": 35.6527704073041,
+      "nmad_m": 9.213834959538373,
+      "rmse_m": 21.203512299452598,
+      "p95_abs_m": 35.6527704073041
+    },
+    "30-90": {
+      "shots": 49,
+      "orbits": 3,
+      "median_m": 20.709364328393804,
+      "p05_m": 2.3324824205842467,
+      "p95_m": 39.45415118737595,
+      "nmad_m": 9.794116493403344,
+      "rmse_m": 22.887724086409666,
+      "p95_abs_m": 39.45415118737595
+    }
+  },
+  "holdout_rule": "orbit modulo five equals zero, assigned before residual inspection",
+  "strict_orbits": [
+    11645,
+    12377,
+    12796,
+    14527,
+    14588,
+    14702
+  ],
+  "strict_occupied_5km_blocks": 35,
+  "p95_abs_cell_vs_bilinear_m": 3.8585076363722806,
+  "strict_median_rh98_m": 34.09000015258789,
+  "output_sha256": "66d8c1b9d8c709f45d5c5d3d6897fa85de72bd075018237ec6533724c4feaecc",
+  "limits": [
+    "DEMNAS tide convention unresolved",
+    "No exact waveform/footprint convolution",
+    "Slope is a DEMNAS surface proxy",
+    "Missing V3 additional geolocation outlier fields",
+    "Orbit splits may repeat spatial tracks",
+    "No independent absolute calibration of GEDI ground detection",
+    "Selected-mode diagnostic absent for coverage beam 0010",
+    "Not representative calibration of other providers or vegetation tiers"
+  ]
+}
