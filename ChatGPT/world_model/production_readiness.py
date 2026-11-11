@@ -83,7 +83,7 @@ def validate_manifest(doc: dict) -> None:
     bank_scope = {}
     for bank in doc["reference_banks"]:
         examples = _unique(bank["examples"], "id")
-        _require(6 <= len(examples) <= 12, "Each subclass needs 6–12 distinct examples")
+        _require(7 <= len(examples) <= 15, "Each district category needs 7-15 distinct examples")
         _require(set(bank["district_ids"]) <= ids, "Bank district not in inventory")
         bank_scope[bank["id"]] = set(bank["district_ids"])
         for example in bank["examples"]:

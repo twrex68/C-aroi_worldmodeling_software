@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[3]
 V59 = ROOT / "v3_new_world/modeling/scripts/c1_s12_medium_chain_v59.py"
 V60 = ROOT / "v3_new_world/modeling/scripts/c1_s12_medium_chain_v60.py"
 MANIFEST_V1 = ROOT / "ChatGPT/world_model/profiles/lp_production_manifest_v1.json"
-MANIFEST_V2 = ROOT / "ChatGPT/world_model/profiles/lp_production_manifest_v2.json"
+MANIFEST_V3 = ROOT / "ChatGPT/world_model/profiles/lp_production_manifest_v3.json"
 
 
 def null_condition(condition):
@@ -129,12 +129,12 @@ class NullPathEquivalenceTests(unittest.TestCase):
         self.assertNotIn("250 m", message)
 
 
-class ManifestV2BindingTests(unittest.TestCase):
+class ManifestV3BindingTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.doc = json.loads(MANIFEST_V2.read_text(encoding="utf-8"))
+        cls.doc = json.loads(MANIFEST_V3.read_text(encoding="utf-8"))
 
-    def test_v2_resolves_every_stage_and_v1_declares_no_binding(self):
+    def test_v3_resolves_every_stage_and_v1_declares_no_binding(self):
         report = audit_manifest(self.doc, ROOT)
         self.assertTrue(report["manifest_valid"])
         self.assertFalse(report["production_ready"])
@@ -143,9 +143,11 @@ class ManifestV2BindingTests(unittest.TestCase):
         self.assertEqual(binding["declared_stages"], ["controls"])
         self.assertTrue(any("EARTH_WORKFLOW_HOLD" in hold for hold in binding["holds"]))
         v1 = json.loads(MANIFEST_V1.read_text(encoding="utf-8"))
-        self.assertIsNone(audit_manifest(v1, ROOT)["runner_binding"])
+        self.assertNotIn("runner_binding", v1)
+        with self.assertRaisesRegex(ContractError, "7-15"):
+            audit_manifest(v1, ROOT)
 
-    def test_v2_pins_the_reconciled_lineage(self):
+    def test_v3_pins_the_reconciled_lineage(self):
         stages = {stage["id"]: stage for stage in self.doc["stages"]}
         self.assertEqual(stages["uplift"]["candidate_path"],
                          "v3_new_world/modeling/scripts/l3_uplift_field_v35.py")
@@ -158,7 +160,7 @@ class ManifestV2BindingTests(unittest.TestCase):
         names = {record["name"] for record in self.doc["accepted_lineage"]["records"]}
         self.assertIn("accepted_local_drainage_repair_surface", names)
 
-    def test_v2_carries_the_environment_lock_and_coverage(self):
+    def test_v3_carries_the_environment_lock_and_coverage(self):
         lock = self.doc["environment_lock"]
         self.assertTrue(lock["python"])
         self.assertIn("numpy", lock["packages"])
@@ -177,25 +179,25 @@ class ManifestV2BindingTests(unittest.TestCase):
         self.assertEqual(proposal["limits"]["comparison_layouts"], 12)
 
     def test_an_approved_status_without_authority_is_refused(self):
-        doc = json.loads(MANIFEST_V2.read_text(encoding="utf-8"))
+        doc = json.loads(MANIFEST_V3.read_text(encoding="utf-8"))
         del doc["integration_proposal"]["approval"]
         with self.assertRaises(ContractError):
             audit_manifest(doc, ROOT)
 
     def test_a_changed_runner_identity_is_refused(self):
-        doc = json.loads(MANIFEST_V2.read_text(encoding="utf-8"))
+        doc = json.loads(MANIFEST_V3.read_text(encoding="utf-8"))
         doc["runner_binding"]["runner_sha256"] = "0" * 64
         with self.assertRaises(ContractError):
             audit_manifest(doc, ROOT)
 
     def test_an_alias_for_an_unknown_stage_is_refused(self):
-        doc = json.loads(MANIFEST_V2.read_text(encoding="utf-8"))
+        doc = json.loads(MANIFEST_V3.read_text(encoding="utf-8"))
         doc["runner_binding"]["stage_aliases"]["bathymetry"] = ["stageZ"]
         with self.assertRaises(ContractError):
             audit_manifest(doc, ROOT)
 
     def test_a_missing_candidate_observation_is_refused(self):
-        doc = json.loads(MANIFEST_V2.read_text(encoding="utf-8"))
+        doc = json.loads(MANIFEST_V3.read_text(encoding="utf-8"))
         for stage in doc["stages"]:
             if stage["id"] == "seams":
                 stage["candidate_path"] = "v3_new_world/modeling/scripts/l3_seam_grade_v14.py"
