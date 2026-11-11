@@ -12,8 +12,8 @@ from unittest import mock
 import urllib.error
 import zipfile
 
-import c1_etopo_windows_v6 as previous
-import c1_etopo_windows_v8 as current
+import c1_etopo_windows_v8 as previous
+import c1_etopo_windows_v10 as current
 
 
 class Response(io.BytesIO):
@@ -53,7 +53,7 @@ class RawGisPacingTests(unittest.TestCase):
     def report(self,name):
         return json.loads((self.root/name/'manifest.json').read_text(encoding='utf-8'))
 
-    def test_default_path_archive_is_bit_exact_with_v6(self):
+    def test_default_path_archive_is_bit_exact_with_v8(self):
         a=self.invoke(previous,'old');b=self.invoke(current,'new')
         self.assertEqual((a/'raw_gis_assets.zip').read_bytes(),(b/'raw_gis_assets.zip').read_bytes())
         old=self.report('old');new=self.report('new')
