@@ -6,11 +6,11 @@
   "audit_interval_bytes": 50000000000,
   "unit": "decimal GB",
   "accounting_start_utc": "2026-11-01T19:57:58.1496547Z",
-  "new_payload_bytes_since_audit": 34675956070.0,
+  "new_payload_bytes_since_audit": 35330088368.0,
   "byte_accounting_status": "Scoped inventories plus conservative ASP install/archive apparent bytes; original deleted smoke-test bytes unavailable. No historical audit or zero-cost install claimed.",
   "last_audit_utc": null,
   "last_audit_record": null,
-  "current_free_disk_bytes": 537855397888,
+  "current_free_disk_bytes": 567363330048,
   "current_resource_limits": {
     "memory_bytes": 34359738368,
     "cpu_count": 4,
@@ -640,12 +640,19 @@
       "new_payload_bytes": 101254752,
       "new_file_count": 204,
       "written_utc": "2026-11-11T19:08:49.565120+00:00"
+    },
+    {
+      "inventory": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\district_demnas_checkpoint_20261111\\RETENTION.json",
+      "sha256": "ebf918f9ee5d81dca2b69bf4d46aa528f3517d07c40f17f0b6754ec26fa3684c",
+      "new_payload_bytes": 654132298,
+      "new_file_count": 152,
+      "written_utc": "2026-11-11T21:21:38.756476+00:00"
     }
   ],
   "update_requirement": "Reconcile new payload bytes at job/batch close using inventories/manifests and actual owner outputs; audit at 50 GB or earlier for disk headroom",
   "cleanup_performed_at_initialization": false,
   "background_scheduler_installed": false,
-  "written_utc": "2026-11-11T19:08:49.565120+00:00",
+  "written_utc": "2026-11-11T21:21:38.756476+00:00",
   "pending_repository_reconciliation": {
     "record": "ChatGPT/world_model/LP_PRODUCTION_INTEGRATION_VALIDATION_2026-11-07.md",
     "checkout_materialization_upper_bound_bytes": 1953657479,
@@ -704,5 +711,13 @@
     "audit_baseline_reset": false,
     "old_selected_payload_recharged": false,
     "pending": "Git objects, integration-worktree materialization and subsequent CI delivery receipts remain outside this measured charge; reconcile before large production preflight."
-  }
+  },
+  "conservative_external_inventory_notes": [
+    {
+      "inventory": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\LP_R04_20261025\\district_demnas_checkpoint_20261111\\RETENTION.json",
+      "bytes": 495383589,
+      "new_fraction_known": false,
+      "reason": "First inspection after author-controlled DEMNAS download and crash; unknown pre-existing GDB fraction conservatively charged."
+    }
+  ]
 }
