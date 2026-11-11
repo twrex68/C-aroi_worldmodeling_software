@@ -1,0 +1,143 @@
+{
+  "status": "NATIVE_AND_WCS_REQUEST_EXTENT_COMPARISON_NOT_ELIGIBILITY",
+  "original_files": [
+    {
+      "id": "native_306571",
+      "sha256": "39d170305b7bd2fe0eeb56f1006cb28c7e795998c91f6902ee40c4f0b37d9722",
+      "header": [
+        "ncols 2111",
+        "nrows 2331",
+        "xllcenter 531434.00",
+        "yllcenter 570611.00",
+        "cellsize 1.00",
+        "nodata_value -9999"
+      ],
+      "bounds": [
+        531433.5,
+        570610.5,
+        533544.5,
+        572941.5
+      ],
+      "shape": [
+        2331,
+        2111
+      ],
+      "crs_embedded": null,
+      "crs_from_source_index": "EPSG:2180",
+      "vertical_datum_from_index": "PL-KRON86-NH",
+      "nodata": -9999.0,
+      "transform": [
+        1.0,
+        0.0,
+        531433.5,
+        0.0,
+        -1.0,
+        572941.5,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "tags": {
+        "AREA_OR_POINT": "Point"
+      }
+    }
+  ],
+  "native_download_complete": false,
+  "native_missing_members": [
+    "native_306578.raw"
+  ],
+  "selection": {
+    "member": "dtm_3_2.raw",
+    "source_sha256": "be4701bb1e3b922ed9f20eca09832da0d0c9c4fcaea6985813a1f94e4f193a83",
+    "distance_from_centre_m": 139.3495197656501,
+    "points": [
+      {
+        "row": 1114,
+        "column": 1130,
+        "xy_m": [
+          533532.0,
+          570764.0
+        ],
+        "lonlat": [
+          19.499820694870547,
+          53.00125033878517
+        ],
+        "height_m": 0.0
+      },
+      {
+        "row": 1114,
+        "column": 1131,
+        "xy_m": [
+          533540.0,
+          570764.0
+        ],
+        "lonlat": [
+          19.499939936170943,
+          53.001249837544755
+        ],
+        "height_m": 128.08999633789062
+      }
+    ]
+  },
+  "point_comparisons": [
+    {
+      "source": "native_306571",
+      "xy_m": [
+        533532.0,
+        570764.0
+      ],
+      "wcs_large_m": 0.0,
+      "native_centre_m": 127.93000030517578,
+      "valid_area_m2": 64.0,
+      "cell_area_m2": 64,
+      "native_area_mean_m": 127.9250779747963,
+      "native_min_m": 127.66000366210938,
+      "native_max_m": 128.36000061035156,
+      "gdal_average_m": 127.92507797479628,
+      "valid_zero_count": 0,
+      "samples": 81,
+      "wcs_small_8m_m": 127.81468200683594,
+      "wcs_small_1m_m": 127.93000030517578
+    },
+    {
+      "source": "native_306571",
+      "xy_m": [
+        533540.0,
+        570764.0
+      ],
+      "wcs_large_m": 128.08999633789062,
+      "native_centre_m": 128.05999755859375,
+      "valid_area_m2": 64.0,
+      "cell_area_m2": 64,
+      "native_area_mean_m": 128.12929618358612,
+      "native_min_m": 127.87999725341797,
+      "native_max_m": 128.52999877929688,
+      "gdal_average_m": 128.12929618358612,
+      "valid_zero_count": 0,
+      "samples": 81,
+      "wcs_small_8m_m": 128.0198211669922,
+      "wcs_small_1m_m": 128.16000366210938
+    }
+  ],
+  "same_grid_wcs_overlap": {
+    "bounds": [
+      533288.0,
+      570624.0,
+      533544.0,
+      570880.0
+    ],
+    "cells": 1024,
+    "large_zero_cells": 1009,
+    "small_zero_cells": 0,
+    "mismatch_cells": 1024,
+    "rms_m": 125.49075484681208,
+    "max_abs_m": 129.19754028320312,
+    "small_min_at_large_zeros_m": 123.77554321289062
+  },
+  "eligible": false,
+  "limitations": [
+    "Two original sheets and one centre overlap cannot qualify the full footprint or identify every zero region.",
+    "Source CRS and vertical datum come from official index; ASCII files lack embedded CRS.",
+    "No terrain, filling, exclusion masks or new production source selection."
+  ]
+}
