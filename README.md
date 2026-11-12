@@ -13,6 +13,9 @@ Canonical repository: [twrex68/C-aroi_worldmodeling_software](https://github.com
 This README is written primarily for the project author and code assistants working on the software.
 
 - [Goals and scope](#goals-and-scope)
+- [Global detail and refinement targets](#global-detail-and-refinement-targets)
+- [Generation process and feedback flow](#generation-process-and-feedback-flow)
+- [Intended outputs](#intended-outputs)
 - [Current capabilities](#current-capabilities)
 - [Repository organization](#repository-organization)
 - [Development setup](#development-setup)
@@ -43,16 +46,71 @@ These are development goals and intended scope; implementation status is describ
 
 The physical model supplies a foundation for worldbuilding and writing. Cultures, nations, history, characters, narrative and game mechanics remain authored in their respective tracks. Cëaroi’s particular resolutions, release requirements and acceptance decisions belong to its application-specific instructions. Including biomes, ecology and natural resources in the toolkit’s future scope does not add them to Cëaroi’s currently agreed release.
 
+## Global detail and refinement targets
+
+**Current Cëaroi land target, confirmed 11 November 2026: 50 m by 50 m horizontal cells globally**, with finer local refinement for TTRPG campaigns and writing. Retain actual terrain at the declared spacing through shaping, hydrology interfaces, refinement, assembly and GIS export. Viewer levels of detail and regional overviews are derived from those retained data. Upsampling a coarse surface does not supply missing fine terrain detail.
+
+| Target | Meaning |
+|---|---|
+| Global land | A 50 m horizontal terrain grid. Existing finer plans and accepted 25 m evidence retain their actual resolution and provenance. |
+| Elevation values | Heights are not rounded to 50 m increments. Horizontal cell spacing and vertical accuracy are separate quantities. |
+| Feature detail | A feature generally needs several cells to describe its shape reliably. Smaller features may affect a cell's height or be retained as vectors, but a 50 m grid does not promise a resolved outline for every 50 m feature. |
+| Representative Earth sources | Elevation data of 50 m or finer, subject to native/effective-resolution, datum, registration, imagery, land-cover and licence checks. Preserve finer native sources. Prefer bare-earth DTM/LiDAR; eligible DSMs retain explicit vegetation uncertainty, with calibration before applying confidence weights. |
+| Selected local refinement | Refine campaign or writing areas further when needed, using retained sources, controls, district assignments, seeds and dependency history. Choose the local spacing for the intended use and measured resource cost; preserve parent feature IDs and regional connections. |
+| Bathymetry and climate | Bathymetry spacing is a separate decision and may be coarser. Climate and ocean fields retain their own declared spatial and temporal support; displaying them on terrain does not make their effective resolution 50 m. |
+
+The [machine-readable terrain policy](ChatGPT/world_model/profiles/worlds/cearoi/policy_v1.json) records these decisions. The globe charter's separate feature-identification requirements, 4 km over most of the planet and 1 km throughout its named areas of interest, remain review criteria rather than raster-spacing targets.
+
+## Generation process and feedback flow
+
+The first terrain build is a versioned starting point for refinement. Hydrology and climate generated from that build supply later terrain passes with runoff, drainage and environmental context. Terrain changes then require affected downstream products to be recomputed and checked against the new geography.
+
+```mermaid
+flowchart TD
+    A["World parameters and authored geography"] --> B["Registered controls and qualified district reference banks"]
+    B --> C["Initial land and marine terrain"]
+    C --> D["Hydrology, climate and ocean models"]
+    D --> E["Terrain refinement from modeled feedback"]
+    E --> F["Recompute affected physical layers"]
+    F --> G{"Scientific checks and author review"}
+    G -->|"Further refinement needed"| E
+    G -->|"Accepted generation"| H["Linked GIS, offline globe and build package"]
+```
+
+1. **Define and register the world.** Supply planetary/orbital parameters, coordinates, time axes, authored maps, identified features and prescribed relationships. Record uncertainties and explicit controls before generating missing geography.
+2. **Build district modules from qualified examples.** Subdivide terrain classes into meaningful district categories. Each Cëaroi category needs 7-15 distinct, geographically varied Earth examples, with imagery, datum, effective detail, variety and no-copy checks. Raw downloads do not complete a qualified bank. Size source support for each composition unit and use each source once within that unit; adapt gradients when reusing it across units.
+3. **Generate the initial physical geography.** Adapt district examples to authored geography, geological/process context and neighboring terrain. Fill unspecified terrain logically without requiring every cell or district to be drawn. Modules record which terrain classes and districts naturally border them. The configurable fraction of borders without an Earth corollary defaults to zero; authored geography takes precedence over that selection.
+4. **Model water, climate and their feedback.** Generate the applicable drainage, lakes, runoff, ocean and atmospheric fields on the initial geography. Feed versioned outputs into terrain refinement while preserving authored features, prescribed hydrology and accepted geographical obligations.
+5. **Recompute and verify the changed generation.** Rebuild affected hydrology, climate, joins, morphology checks and exports. Check complete receiving context, every relevant drainage branch, Earth-like district organization and absence of recognizable copying. Preserve earlier generations and label stale dependent outputs until their replacements are verified.
+6. **Review and deliver.** Reopen saved data independently, inspect regional context plates, obtain applicable author acceptance and assemble one consistent release. Retain inputs, code/runtime versions, parameters, seeds, uncertainty, provenance and recovery checkpoints for later local refinement.
+
+This is the intended end-to-end process. The [implemented feedback step and its evidence](ChatGPT/world_model/CALIBRATION_REFINEMENT_INTEGRATION_2026-11-11.md) demonstrate a bounded diagnostic interface; the complete real-unit cycle and whole-world release remain in development.
+
+## Intended outputs
+
+The intended product is an explorable physical world and a reusable geographic dataset for worldbuilding, TTRPG preparation and writing. Cëaroi's [ratified product charter](ChatGPT/world_model/GLOBE_FINISHED_PRODUCT_CHARTER_2026-10-29.md) defines the agreed release:
+
+| Output | Intended contents |
+|---|---|
+| Physical terrain and water layers | Land elevation, shoreline and island ownership, water surfaces and identities, lake beds/depths, fjord beds, bathymetry, connected rivers and catchments on the same accepted geography. |
+| Climate, ocean and seasonal layers | Currents and sea-surface temperature; winds and air temperature; precipitation, aridity and climate classification; runoff/discharge; and the agreed tropical-cyclone, convection and monsoon hazard layers. Declare units, uncertainty and calibrated likelihood/frequency semantics. Cëaroi precipitation, winds and launch storm displays use 16 phases of its 620-Earth-day year. |
+| Standard GIS package | Lossless tiled GeoTIFF/COG fields and linked GeoPackage features with persistent IDs, explicit CRS/vertical datum, masks, units, effective resolution and lineage. ArcGIS Pro readback gates Cëaroi's first final release; QGIS application validation follows as a compatibility milestone. |
+| Offline interactive globe | A local browser bundle with global/regional zoom, three authored house styles, layer controls, point/source queries, saved pins, great-circle distances, polyline routes, elevation profiles and the seasonal slider. All styles and queries use the same accepted release data. |
+| Reproducible build package | Release manifest, exact generation/dependency hashes, source and control identities, code/runtime versions, seeds, parameters, coverage, review decisions and rebuild/recovery instructions. Preserve finer source data for later selected refinement. |
+
+Regional and fine-context maps support review and extraction for later work. Separate map extracts and a novel handoff are not additional final-sign-off deliverables under the current Cëaroi agreement. Biomes, ecology and natural-resource maps remain future toolkit extensions. Intended outputs are distinct from the implementation demonstrated below.
+
 ## Current capabilities
 
-**Status reviewed 7 November 2026.** The project contains working modeling code, reusable utilities and substantial Cëaroi-specific results. Integration into a complete, portable workflow remains in progress. A fresh clone does not yet provide a complete world-generation run.
+**Status reviewed 11 November 2026.** The project contains working modeling code, reusable utilities and substantial Cëaroi-specific results. Integration into a complete, portable workflow remains in progress. A fresh clone does not yet provide a complete world-generation run.
 
 | Area | Demonstrated capabilities | Remaining work |
 |---|---|---|
 | World configuration and geometry | World, grid and field definitions; explicit units and datums; map registration, spherical geometry and cell-area calculations. | Selected utilities support multiple world profiles. A complete second-world workflow remains unproven. |
 | Author-supplied maps | Tools for registering map sheets, extracting and classifying features, and carrying authored controls into terrain work. | Generalize remaining Cëaroi-specific conventions and retain author review of ambiguous interpretations. |
-| Terrain | Producers for uplift, terrain evolution, glacial and fjord carving, plains, regional joins and drainage conditioning. Recent pilots retain actual 25 m terrain and use multiple fine-resolution Earth references. The current global goal is 50 m, with selected finer refinement; the hydrology/climate feedback cycle remains to be integrated. | Complete terrain-subclass coverage, integration across all fine-resolution stages, connected fitting and production acceptance. Existing approvals apply to their specific examples and features. |
+| Terrain | Producers for uplift, terrain evolution, glacial and fjord carving, plains, regional joins and drainage conditioning. Recent pilots retain actual 25 m terrain and use multiple fine-resolution Earth references. The current global goal is 50 m, with selected finer refinement. | Complete terrain-subclass coverage, integration across all fine-resolution stages, connected fitting and production acceptance. Existing approvals apply to their specific examples and features. |
 | Hydrology | Routing and graph validation, discharge calculations, lake-storage and water-budget tools, and historical river-network outputs. | Integrate and validate complete water systems on the rebuilt terrain. |
+| Refinement feedback | An opt-in chain step verifies runoff from pinned climate and parent terrain, feeds it into runoff-aware terrain refinement, preserves protected cells and prior generations, and marks affected downstream products for rebuilding. A manufactured 50 m proof and recovery tests pass. | Calibrate physical parameters, regenerate climate/hydrology on an actual changed unit, and verify the full coupled cycle. The real 50 m Lishan/Palantine test plate remains pending. |
 | Oceans, climate and hazards | Ocean, temperature, wind, precipitation and climate-classification models with saved Cëaroi results; historical hazard code. | Recompute and validate against updated geography and bathymetry, and complete the intended seasonal hazard outputs. |
 | GIS export | Lossless raster-conversion pilot with coordinate, value and mask checks; saved ArcGIS Pro reader and rendering validation covering 99 rasters. | Whole-world production export, the complete persistent-ID vector package and QGIS application validation. |
 | Reproducibility and testing | Provenance, dependency checks, completion records, checkpoints, resource controls and deterministic tests. A Windows/Linux GitHub Actions workflow is configured. | Complete production-path recovery and integration proofs. Automated checks establish their tested behavior; scientific and author acceptance remain separate. |
@@ -194,6 +252,7 @@ For Cëaroi, the [physical master prompt](prompts/CEAROI_MASTER_PROMPT_physical.
 |---|---|
 | Current Cëaroi integration scope and open production gates | [Integration plan](ChatGPT/world_model/LP_PRODUCTION_INTEGRATION_PLAN_2026-11-07.md) and [machine-readable manifest](ChatGPT/world_model/profiles/lp_production_manifest_v3.json). A proposal in these records is not an approval. |
 | Current author decisions and scientific progress | [Author decision queue](AUTHOR_DECISION_QUEUE.md) and [chronological terrain repair record](ChatGPT/world_model/LP_EARTH_SEEDED_REPAIR_PLAN_2026-10-31.md). |
+| Current detail target, source access and feedback implementation | [50 m terrain policy](ChatGPT/world_model/profiles/worlds/cearoi/policy_v1.json), [Earthdata/source record](ChatGPT/world_model/EARTHDATA_PAIRING_2026-11-11.md) and [calibration/refinement work record](ChatGPT/world_model/CALIBRATION_REFINEMENT_INTEGRATION_2026-11-11.md). |
 | Automated checks and their limits | [Testing and CI](ChatGPT/world_model/TESTING.md). |
 | Reusable module interfaces and geometry | [Interface guide](ChatGPT/world_model/INTERFACES.md) and [geometry/field guide](ChatGPT/world_model/GEOMETRY_AND_FIELDS.md). |
 | Code navigation and existing versions | [Code map](ChatGPT/project_repository_20261009/CODE_MAP.md), [model guide](ChatGPT/project_repository_20261009/MODELS.md) and [source catalogue](ChatGPT/project_repository_20261009/catalog/code_inventory.csv). These include historical states. |
