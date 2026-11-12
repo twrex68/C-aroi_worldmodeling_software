@@ -183,6 +183,8 @@ The world-profile command validates metadata. The current production manifest sh
 
 ## Data and model runs
 
+The [USGS pairing check](ChatGPT/world_model/GEDI_USGS_PAIRING_2026-11-11.md) retains 2,991 Georgia and 4,782 Nebraska observations within accepted source support and mapped land. Nebraska adds cropland and grassland calibration coverage. Vertical-datum conversion and independent validation remain unresolved; these diagnostics do not add donor area or block use of the already accepted DTM sources. The next test-plate gates remain Spanish mask confirmation, the measured source-area shortfall, complete local tests, and explicit whole-unit 50 m profile integration.
+
 The [Georgia and Nebraska GEDI intake](ChatGPT/world_model/GEDI_COMPLEMENTARY_INTAKE_2026-11-11.md) verified 47,955 observations in place. Quality screens retain 3,563 and 5,826 observations respectively, with missing bias flags explicitly excluded. These are calibration observations, not elevation grids or calibrated terrain corrections; source pairing and independent validation remain.
 
 Earthdata is an available request route for suitable elevation grids and calibration observations. The author can download bounded requests through their account. [Current source options and evidence](ChatGPT/world_model/EARTHDATA_PAIRING_2026-11-11.md) cover G-LiHT, HMA 8 m and NASADEM alongside Copernicus GLO-30 and existing national terrain sources. Select by the approved district need and actual 50 m-or-finer support, with datum, imagery, vegetation and licensing checks; catalogue hits alone do not qualify a source.
