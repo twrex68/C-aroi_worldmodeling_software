@@ -1,0 +1,104 @@
+{
+  "results": [
+    {
+      "id": "landcover2015",
+      "url": "https://sit.mvot.gub.uy/arcgis/rest/services/04_MTERR/PRODUCCI%C3%93N/MapServer/2/query?where=1%3D1&geometry=538075.0%2C6305375.0%2C578075.0%2C6353375.0&geometryType=esriGeometryEnvelope&inSR=32721&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLABE_15%2CTEMA_15%2CCODE_15&outSR=4326&returnGeometry=true&resultRecordCount=2000&f=geojson&maxAllowableOffset=0.00002&geometryPrecision=6",
+      "failure": "AssertionError()"
+    },
+    {
+      "id": "national_hydro_wfs_features",
+      "url": "https://mapas.ide.uy/geoserver-vectorial/hidrografia/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=hidrografia%3Aembalse_tajamar_a%2Chidrografia%3Aagua_estancada_desconocida_a%2Chidrografia%3Alago_laguna_a%2Chidrografia%3Acanal_l%2Chidrografia%3Acanal_a%2Chidrografia%3Alimite_obra_civil_l%2Chidrografia%3Alimite_obra_civil_a&srsName=EPSG%3A4326&bbox=-56.59261146180843%2C-33.39023813055681%2C-56.16053855662403%2C-32.95515445357486%2CEPSG%3A4326&outputFormat=application%2Fjson&maxFeatures=10000",
+      "path": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\uruguay_final_features_r2_20261111\\out\\national_hydro_wfs_features\\response.bin",
+      "bytes": 18491854,
+      "sha256": "fa0f9fce381da60f476a49a6a066b8a602f13b21bf4d9cea6d225cc54adcff6d",
+      "count": 4399,
+      "totalFeatures": 4399,
+      "feature_types": {
+        "embalse_tajamar_a": 1629,
+        "agua_estancada_desconocida_a": 873,
+        "lago_laguna_a": 1,
+        "canal_l": 128,
+        "canal_a": 4,
+        "limite_obra_civil_l": 1739,
+        "limite_obra_civil_a": 25
+      },
+      "property_examples": [
+        {
+          "nam": null,
+          "are": 269.545166015625,
+          "grupo": 2,
+          "objeto": 10,
+          "status": 1,
+          "remesa": 5,
+          "tipo_objeto": "Embalse/Tajamar"
+        },
+        {
+          "nam": null,
+          "are": 55.8134765625,
+          "grupo": 2,
+          "objeto": 10,
+          "status": 1,
+          "remesa": 2,
+          "tipo_objeto": "Embalse/Tajamar"
+        }
+      ]
+    },
+    {
+      "id": "urban_areas_wfs_features",
+      "url": "https://mapas.ide.uy/geoserver-vectorial/ideuy/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=ideuy%3Aareas_urbanizadas_2&srsName=EPSG%3A4326&bbox=-56.59261146180843%2C-33.39023813055681%2C-56.16053855662403%2C-32.95515445357486%2CEPSG%3A4326&outputFormat=application%2Fjson&maxFeatures=10000",
+      "failure": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+    },
+    {
+      "id": "rural_roads_wfs_features",
+      "url": "https://geoservicios.mtop.gub.uy/geoserver/caminerias_intendencias/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=caminerias_intendencias%3Av_camineria_durazno%2Ccaminerias_intendencias%3Av_camineria_tacuarembo&srsName=EPSG%3A4326&bbox=-56.59261146180843%2C-33.39023813055681%2C-56.16053855662403%2C-32.95515445357486%2CEPSG%3A4326&outputFormat=application%2Fjson&maxFeatures=10000",
+      "path": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\uruguay_final_features_r2_20261111\\out\\rural_roads_wfs_features\\response.bin",
+      "bytes": 344722,
+      "sha256": "694241f63decdd8a276cfa241635b39f47a3d801d4d952dbd8f885e60856aa91",
+      "count": 288,
+      "totalFeatures": 288,
+      "feature_types": {
+        "v_camineria_durazno": 288
+      },
+      "property_examples": [
+        {
+          "gid": 281841,
+          "codigo": "UY0050000",
+          "numero": 5,
+          "nombre": "Brig. Gral. Fructuoso Rivera",
+          "depto": "UYDU",
+          "jurisdiccion": "NACIONAL",
+          "categoria": "CORREDOR INTERNACIONAL",
+          "sentido": "CIRCULACI\u00d3N EN AMBOS SENTIDOS",
+          "carriles": "2",
+          "calzada": "SE VE CALZADA",
+          "fuente": "VFN",
+          "observaciones": null,
+          "x_avance": true
+        },
+        {
+          "gid": 281926,
+          "codigo": "UY0050000",
+          "numero": 5,
+          "nombre": "Brig. Gral. Fructuoso Rivera",
+          "depto": "UYDU",
+          "jurisdiccion": "NACIONAL",
+          "categoria": "CORREDOR INTERNACIONAL",
+          "sentido": "EL SENTIDO DE CIRCULACI\u00d3N COINCIDE CON EL DE DIGITALIZACI\u00d3N",
+          "carriles": "2",
+          "calzada": "SE VE CALZADA",
+          "fuente": "VFN",
+          "observaciones": "Ciudad de Durazno",
+          "x_avance": true
+        }
+      ]
+    }
+  ],
+  "layouts": 0,
+  "terrain_attempts": 0,
+  "bbox_wgs84": [
+    -56.59261146180843,
+    -33.39023813055681,
+    -56.16053855662403,
+    -32.95515445357486
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "bounds_utm": [
+    538075.0,
+    6305375.0,
+    578075.0,
+    6353375.0
+  ],
+  "bbox_wgs84": [
+    -56.59261146180843,
+    -33.39023813055681,
+    -56.16053855662403,
+    -32.95515445357486
+  ],
+  "results": [
+    {
+      "id": "landcover2015_count",
+      "url": "https://sit.mvot.gub.uy/arcgis/rest/services/04_MTERR/PRODUCCI%C3%93N/MapServer/2/query?where=1%3D1&geometry=538075.0%2C6305375.0%2C578075.0%2C6353375.0&geometryType=esriGeometryEnvelope&inSR=32721&spatialRel=esriSpatialRelIntersects&returnCountOnly=true&f=json",
+      "path": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\uruguay_final_features_20261111\\out\\landcover2015_count\\response.bin",
+      "bytes": 14,
+      "sha256": "10307834aff570ae4599225bbd65426df621b902acfc187733e25ce370d522ec",
+      "count": 1061
+    },
+    {
+      "id": "landcover2015",
+      "url": "https://sit.mvot.gub.uy/arcgis/rest/services/04_MTERR/PRODUCCI%C3%93N/MapServer/2/query?where=1%3D1&geometry=538075.0%2C6305375.0%2C578075.0%2C6353375.0&geometryType=esriGeometryEnvelope&inSR=32721&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLABE_15%2CTEMA_15%2CCODE_15&outSR=4326&returnGeometry=true&resultRecordCount=2000&f=geojson",
+      "failure": "<HTTPError 200: 'Verified Windows HTTPS request failed: 63'>"
+    },
+    {
+      "id": "national_hydro_wfs_features",
+      "url": "https://mapas.ide.uy/geoservicios/WFS/WFS_Uruguay_IDEuy_Hidrografia_Nacional?service=WFS&version=1.0.0&request=GetFeature&typeName=hidrografia%3Aembalse_tajamar_a%2Chidrografia%3Aagua_estancada_desconocida_a%2Chidrografia%3Alago_laguna_a%2Chidrografia%3Acanal_l%2Chidrografia%3Acanal_a%2Chidrografia%3Alimite_obra_civil_l%2Chidrografia%3Alimite_obra_civil_a&srsName=EPSG%3A4326&bbox=-56.59261146180843%2C-33.39023813055681%2C-56.16053855662403%2C-32.95515445357486%2CEPSG%3A4326&outputFormat=application%2Fjson&maxFeatures=10000",
+      "failure": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+    },
+    {
+      "id": "urban_areas_wfs_features",
+      "url": "https://mapas.ide.uy/geoservicios/WFS/WFS_Uruguay_IDEuy_Areas_Urbanizadas_Nacional?service=WFS&version=1.0.0&request=GetFeature&typeName=ideuy%3Aareas_urbanizadas_2&srsName=EPSG%3A4326&bbox=-56.59261146180843%2C-33.39023813055681%2C-56.16053855662403%2C-32.95515445357486%2CEPSG%3A4326&outputFormat=application%2Fjson&maxFeatures=10000",
+      "failure": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+    },
+    {
+      "id": "rural_roads_wfs_features",
+      "url": "https://geoservicios.mtop.gub.uy/geoserver/caminerias_intendencias/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=caminerias_intendencias%3Av_camineria_artigas%2Ccaminerias_intendencias%3Av_camineria_canelones%2Ccaminerias_intendencias%3Av_camineria_cerro_largo%2Ccaminerias_intendencias%3Av_camineria_colonia%2Ccaminerias_intendencias%3Av_camineria_durazno%2Ccaminerias_intendencias%3Av_camineria_flores%2Ccaminerias_intendencias%3Av_camineria_florida%2Ccaminerias_intendencias%3Av_camineria_lavalleja%2Ccaminerias_intendencias%3Av_camineria_maldonado%2Ccaminerias_intendencias%3Av_camineria_montevideo%2Ccaminerias_intendencias%3Av_camineria_paysandu%2Ccaminerias_intendencias%3Av_camineria_rio_negro%2Ccaminerias_intendencias%3Av_camineria_rivera%2Ccaminerias_intendencias%3Av_camineria_rocha%2Ccaminerias_intendencias%3Av_camineria_salto%2Ccaminerias_intendencias%3Av_camineria_san_jose%2Ccaminerias_intendencias%3Av_camineria_soriano%2Ccaminerias_intendencias%3Av_camineria_tacuarembo%2Ccaminerias_intendencias%3Av_camineria_treinta_y_tres&srsName=EPSG%3A4326&bbox=-56.59261146180843%2C-33.39023813055681%2C-56.16053855662403%2C-32.95515445357486%2CEPSG%3A4326&outputFormat=application%2Fjson&maxFeatures=10000",
+      "failure": "<HTTPError 403: 'Verified Windows HTTPS request failed: 22'>"
+    }
+  ],
+  "layouts": 0,
+  "terrain_attempts": 0,
+  "source_provenance": "IDE Uruguay hydro/urban, MTOP rural roads, MVOT DINOT LCCS 2015; screening evidence, not surveyed completeness."
+}

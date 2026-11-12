@@ -1,0 +1,73 @@
+{
+  "landcover_complete": true,
+  "expected_ids": 1061,
+  "unique_returned_ids": 1061,
+  "reused_feature_path": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\uruguay_final_features_r2_20261111\\out\\landcover2015\\response.bin",
+  "reused_sha256": "d60137cdc3d2ed5d47e9360ae68f813876dca08c69f24ae0337795755fab4e62",
+  "recovered_ids": [
+    51854
+  ],
+  "recovered_properties": [
+    {
+      "OBJECTID": 51854,
+      "LABE_15": "Herbaceo Natural",
+      "TEMA_15": "A12 Vegetacion Natural y Seminatural",
+      "CODE_15": "21453"
+    }
+  ],
+  "classes": {
+    "Aguas Artificiales": 43,
+    "Areas Desnudas": 41,
+    "Aguas Naturales": 38,
+    "Area Natural inundable": 7,
+    "Arbustos": 17,
+    "Canteras, Areneras, Minas a Cielo Abierto": 4,
+    "Cultivos > 4-5 ha": 329,
+    "Cultivos Regados y de Secano < 4-5 ha": 4,
+    "Equipamiento Urbano": 9,
+    "Frutales": 2,
+    "Herbaceo Natural": 146,
+    "Monte Nativo": 48,
+    "Plantacion Forestal": 359,
+    "Areas Urbanas Dispersas": 9,
+    "Area Urbana": 5
+  },
+  "maxAllowableOffset_degrees": 2e-05,
+  "geometryPrecision": 6,
+  "layouts": 0,
+  "current_urban_workspace_names": [
+    "ideuy:cerros_ide",
+    "ideuy:cuchillas_y_sierras",
+    "ideuy:ejes_viales_ide",
+    "ideuy:hidro_cnsolidada_l",
+    "ideuy:hidro_consolidada_p",
+    "ideuy:cn_punto_apoyo_nacional",
+    "ideuy:cu_punto_apoyo_urbano",
+    "ideuy:cn_punto_control_nacional",
+    "ideuy:cu_punto_control_urbano",
+    "ideuy:areas_urbanizadas_3"
+  ],
+  "records": [
+    {
+      "id": "landcover_ids",
+      "url": "https://sit.mvot.gub.uy/arcgis/rest/services/04_MTERR/PRODUCCI%C3%93N/MapServer/2/query?where=1%3D1&geometry=538075.0%2C6305375.0%2C578075.0%2C6353375.0&geometryType=esriGeometryEnvelope&inSR=32721&spatialRel=esriSpatialRelIntersects&f=json&returnIdsOnly=true",
+      "path": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\uruguay_final_features_reconcile_20261111\\out\\landcover_ids\\response.bin",
+      "bytes": 6342,
+      "sha256": "f8e36cbd1d35e2d2af4ca62cb230e0dca8e0986716bddd739d05d306886d6983"
+    },
+    {
+      "id": "missing_landcover",
+      "url": "https://sit.mvot.gub.uy/arcgis/rest/services/04_MTERR/PRODUCCI%C3%93N/MapServer/2/query?objectIds=51854&outFields=OBJECTID%2CLABE_15%2CTEMA_15%2CCODE_15&returnGeometry=true&outSR=4326&f=geojson&maxAllowableOffset=.00002&geometryPrecision=6",
+      "path": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\uruguay_final_features_reconcile_20261111\\out\\missing_landcover\\response.bin",
+      "bytes": 88931,
+      "sha256": "0be80feade2ec09dc4aed9eeb36a37963f89f032b255df8efd42c8105fe90753"
+    },
+    {
+      "id": "live_urban_capabilities",
+      "url": "https://mapas.ide.uy/geoserver-vectorial/ideuy/wfs?service=WFS&version=2.0.0&request=GetCapabilities",
+      "path": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\uruguay_final_features_reconcile_20261111\\out\\live_urban_capabilities\\response.bin",
+      "bytes": 105337,
+      "sha256": "f5373694e2938c1e1cf79824f011122f5591ec80ab05a9d0c563894d88a29217"
+    }
+  ]
+}
