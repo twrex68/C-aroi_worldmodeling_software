@@ -183,6 +183,8 @@ The world-profile command validates metadata. The current production manifest sh
 
 ## Data and model runs
 
+The [Georgia and Nebraska GEDI intake](ChatGPT/world_model/GEDI_COMPLEMENTARY_INTAKE_2026-11-11.md) verified 47,955 observations in place. Quality screens retain 3,563 and 5,826 observations respectively, with missing bias flags explicitly excluded. These are calibration observations, not elevation grids or calibrated terrain corrections; source pairing and independent validation remain.
+
 Earthdata is an available request route for suitable elevation grids and calibration observations. The author can download bounded requests through their account. [Current source options and evidence](ChatGPT/world_model/EARTHDATA_PAIRING_2026-11-11.md) cover G-LiHT, HMA 8 m and NASADEM alongside Copernicus GLO-30 and existing national terrain sources. Select by the approved district need and actual 50 m-or-finer support, with datum, imagery, vegetation and licensing checks; catalogue hits alone do not qualify a source.
 
 The automated tests use small fixtures. Real model runs additionally require the selected GIS inputs, authored controls, saved generations and provenance. Some controls and review assets use Git LFS; most large arrays, checkpoints and external map libraries are managed separately. A source checkout alone therefore does not reproduce the complete Cëaroi project.
