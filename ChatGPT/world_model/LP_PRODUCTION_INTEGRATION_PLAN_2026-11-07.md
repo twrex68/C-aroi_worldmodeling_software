@@ -1,3 +1,11 @@
+**11 November author resolution, source access and iterative generation decisions.** Global land generation targets horizontal 50 m by 50 m cells; representative elevation sources of 50 m or finer are acceptable after qualification. Preserve finer native data, provenance, seeds, parameters and authored controls for selective TTRPG/writing refinement. This supersedes older global 25 m and source-cutoff requirements, without rewriting existing 25 m evidence. Elevation is not quantized to 50 m. Bathymetry spacing is separate.
+
+Earthdata is a requestable source of raster grids as well as GEDI observations. Suggest or request bounded products for a measured approved-bank coverage, variety or calibration gap; verify product identity, footprint, actual support, datum, land cover and licence. The author has Earthdata access and accepts suggestions from other providers meeting these goals. An Earthdata login is not universal dataset eligibility. No unbounded provider rounds.
+
+Generation fills unspecified terrain logically from authored direction, approved district modules and natural neighboring terrain; every cell/district need not be individually prescribed. Preserve explicit authored features and hydrology. The first terrain build is followed by hydrology/climate generation, whose versioned outputs feed terrain refinement; recompute affected downstream products after terrain changes. Retain initial builds and refinement inputs. The existing default natural-adjacency deviation fraction remains zero. This is a required build cycle, not a claim that its integration is complete. Policy: `ChatGPT/world_model/profiles/worlds/cearoi/policy_v1.json`. Work record and shortest remaining path: `ChatGPT/world_model/EARTHDATA_PAIRING_2026-11-11.md`.
+
+The 7 November sequence and costs below describe historical 25 m work. Current source banks require 7-15 qualified varied examples per district category. The pinned v3 manifest and saved slice remain 25 m evidence; a 50 m whole-chain run and hydrology/climate feedback pass have not been demonstrated. No numerical allowance is enlarged by this decision.
+
 # LP production integration — one bounded plan
 
 ## 8 November audit incorporation
