@@ -2,6 +2,8 @@
 
 The suite exercises existing production contracts and installed numerical kernels using small deterministic fixtures. It runs on every GitHub **push**, **pull request**, and manual workflow dispatch on Windows and Linux with Python 3.13. Reports retain failures, errors, skips, test hashes and elapsed time for 14 days. CI is code verification, not approval of terrain, reference banks or a production launch.
 
+The 11 November policy accepts 50 m global land and preserves declared finer plans. It is stored in `profiles/worlds/cearoi/policy_v1.json`; the pinned v3 manifest and demonstrated slice still retain 25 m. Regression tests cover 50 m acceptance, a finer plan losing resolution, invalid source support, and explicit reporting of the required initial-terrain -> hydrology/climate -> refinement cycle. The report keeps that feedback integration unverified; a policy declaration is not an executed cycle.
+
 ## Run from the repository root
 
 PowerShell, with the approved project environment already installed:
@@ -40,7 +42,7 @@ To read back retained project evidence locally, add `--verify-local-assets` to t
 | Recovery / failure / resource checks | Existing checkpoint corruption/publication/recovery tests, owner stop and child-process lifecycle, memory/disk/CPU guards, symlink refusal and rejection of stale dependencies; file counts no longer stop work |
 | Bounded raw GIS acquisition | Default archive bytes match v6; saved members reopen exactly; opt-in pauses respect request reserves and delayed wakeup; HTTP 429 records Retry-After and stops; verified recovery avoids refetching retained assets |
 | Cross-platform compatibility | Same mathematical/contract suite on Linux and Windows; Windows Job Object tests execute on Windows and report platform skips elsewhere |
-| Manifest integrity | Code and evidence hashes, typed identity records, explicit source-bank bindings, dependency order and retained 25 m requirement. Correctly hashed arbitrary JSON plus self-declared passes cannot establish scientific readiness; the manifest reports identity-only validation and keeps that blocker explicit |
+| Manifest integrity | Code/evidence hashes, typed identity records, explicit source-bank bindings, dependency order and the 11 November 50 m global land ceiling. Finer plans remain valid; stages cannot become coarser than their declared plan. Supplied effective source resolution must be finite, positive and at most 50 m. Missing historical source-resolution metadata does not qualify a source. Correctly hashed arbitrary JSON plus self-declared passes cannot establish scientific readiness; identity-only validation remains an explicit blocker |
 | Audit regression invariants | A converged scalar fit must compromise nonintegrable context gradients; an unchanged held height and a downhill receiver can still lose to a competing route. Real fitter/router fixtures preserve these failure mechanisms without accepting terrain |
 | Scientific system and acceptance tests | **Still require actual LP work units**, all positive drainage branches, complete receiving banks, authored geography, multi-scale district morphology, 7-15 distinct, globally varied qualified GIS/imagery references per district category, no recognizable copying, actual export readback and author visual review |
 

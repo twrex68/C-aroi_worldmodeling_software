@@ -58,6 +58,50 @@ class ProductionReadinessTests(unittest.TestCase):
                 with self.assertRaises(ContractError):
                     validate_manifest(changed)
 
+    def test_fifty_metre_plan_and_selected_finer_stages_are_valid(self):
+        self.doc['land_spacing_m'] = 50
+        validate_manifest(self.doc)  # Existing 25 m stages retain finer detail.
+        for stage in self.doc['stages']:
+            stage['retained_spacing_m'] = 50
+        validate_manifest(self.doc)
+
+    def test_land_and_stage_resolution_boundaries(self):
+        for spacing in (0, -1, 51, 90, True, 50.0, None):
+            with self.subTest(land_spacing=spacing):
+                changed = deepcopy(self.doc); changed['land_spacing_m'] = spacing
+                with self.assertRaises(ContractError): validate_manifest(changed)
+        for spacing in (0, -1, 51, True, 50.0):
+            with self.subTest(stage_spacing=spacing):
+                changed = deepcopy(self.doc); changed['land_spacing_m'] = 50
+                changed['stages'][0]['retained_spacing_m'] = spacing
+                with self.assertRaises(ContractError): validate_manifest(changed)
+        self.doc['stages'][0]['retained_spacing_m'] = 50
+        with self.assertRaises(ContractError): validate_manifest(self.doc)  # Declared 25 m refinement cannot lose detail.
+
+    def test_representative_source_resolution_ceiling(self):
+        for resolution in (1, 30.9, 50):
+            with self.subTest(resolution=resolution):
+                self.doc['reference_banks'][0]['examples'][0]['effective_resolution_m'] = resolution
+                validate_manifest(self.doc)
+        for resolution in (0, -1, 50.01, 90, True, float('nan'), float('inf'), '30'):
+            with self.subTest(resolution=resolution):
+                self.doc['reference_banks'][0]['examples'][0]['effective_resolution_m'] = resolution
+                with self.assertRaises(ContractError): validate_manifest(self.doc)
+
+    def test_feedback_requirement_is_explicit_and_not_claimed_implemented(self):
+        report = audit_manifest(self.doc, ROOT)
+        self.assertEqual(report['global_land_goal_m'], 50)
+        self.assertEqual(report['plan_land_spacing_m'], 25)
+        cycle = report['build_cycle_requirement']
+        self.assertEqual(cycle['sequence'], ['initial_terrain', 'hydrology_and_climate',
+                         'terrain_refinement', 'affected_downstream_recalculation'])
+        self.assertEqual(cycle['status'], 'required_not_integrated')
+        self.assertIn('authored_features', cycle['preserve'])
+        self.assertIn('terrain_hydrology_climate_feedback_unverified', report['blockers'])
+        self.assertFalse(report['production_ready'])
+        self.assertEqual(report['terrain_policy']['sha256'],
+                         file_identity(ROOT / report['terrain_policy']['path'])['sha256'])
+
     def test_bank_reference_count_boundaries_and_duplicates(self):
         original = self.doc["reference_banks"][0]["examples"]
         for count, accepted in ((0, False), (6, False), (7, True), (15, True), (16, False)):

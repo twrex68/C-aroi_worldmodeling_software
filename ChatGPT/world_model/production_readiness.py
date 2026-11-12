@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 from pathlib import Path, PurePosixPath
 import re
 
@@ -16,6 +17,11 @@ from .contracts import ContractError
 from .safe_io import file_identity
 
 SCHEMA = "terrain-production-readiness-v1"
+# Author, 11 November: 50 m global land, local refinement, representative
+# sources at 50 m or finer. Pinned 25 m evidence keeps its actual spacing.
+_POLICY = json.loads((Path(__file__).parent / "profiles/worlds/cearoi/policy_v1.json").read_text(encoding="utf-8"))
+GLOBAL_LAND_GOAL_M = _POLICY["global_land_goal_m"]
+MAX_REPRESENTATIVE_SOURCE_RESOLUTION_M = _POLICY["maximum_representative_source_resolution_m"]
 GATES = {"subclass_coverage", "authored_controls", "fine_stage_integration",
          "connected_fitting", "hydrology_interfaces", "process_closure",
          "fidelity_and_novelty", "recovery_and_resources", "gis_export", "author_review"}
@@ -58,8 +64,9 @@ def _bound_evidence(records):
 def validate_manifest(doc: dict) -> None:
     """Validate an explicit plan. Valid does NOT mean production-ready."""
     _require(doc.get("schema") == SCHEMA, "Manifest schema")
-    _require(doc.get("land_spacing_m") == 25 and type(doc["land_spacing_m"]) is int,
-             "Author's retained 25 m land standard required")
+    spacing = doc.get("land_spacing_m")
+    _require(type(spacing) is int and 0 < spacing <= GLOBAL_LAND_GOAL_M,
+             "Land spacing must be a positive integer at 50 m or finer")
     _require(doc.get("state") in {"planning", "qualified"}, "Manifest state")
     _require(doc.get("production_authorized") is False, "This manifest never authorizes a terrain launch")
     _require(doc.get("preservation", {}).get("pilot_role") == "immutable_evidence", "Pilot evidence role")
@@ -87,6 +94,13 @@ def validate_manifest(doc: dict) -> None:
         _require(set(bank["district_ids"]) <= ids, "Bank district not in inventory")
         bank_scope[bank["id"]] = set(bank["district_ids"])
         for example in bank["examples"]:
+            # Historical planning records may lack resolution metadata. Its
+            # absence does not qualify a source; the scientific gates stay open.
+            if "effective_resolution_m" in example:
+                resolution = example["effective_resolution_m"]
+                _require(type(resolution) in (int, float) and math.isfinite(resolution)
+                         and 0 < resolution <= MAX_REPRESENTATIVE_SOURCE_RESOLUTION_M,
+                         "Representative source effective resolution must be finite, positive and at most 50 m")
             _bound_evidence(example["assets"])
             for asset in example["assets"]:
                 _require(local_identity.get(asset["path"]) == asset["sha256"],
@@ -113,7 +127,9 @@ def validate_manifest(doc: dict) -> None:
     for stage in doc["stages"]:
         _require(set(stage["depends_on"]) <= done, "Stages must be topologically ordered")
         _require(stage["candidate_path"] in code_paths, "Stage code is not pinned")
-        _require(stage["retained_spacing_m"] == 25, "Stage loses retained land resolution")
+        retained = stage["retained_spacing_m"]
+        _require(type(retained) is int and 0 < retained <= spacing,
+                 "Stage loses declared retained land resolution or has invalid spacing")
         done.add(stage["id"])
     _require(done == stages, "Missing stages")
     if "runner_binding" in doc:
@@ -225,7 +241,14 @@ def audit_manifest(doc: dict, root: Path, *, verify_local_assets=False) -> dict:
     # science. Lift this only with qualified semantic validation in the existing
     # production integration path, not another self-declared manifest boolean.
     blockers.append('scientific_evidence_semantics_unverified')
+    blockers.append('terrain_hydrology_climate_feedback_unverified')
     return {"manifest_valid": True, "production_ready": False,
+            "global_land_goal_m": GLOBAL_LAND_GOAL_M,
+            "plan_land_spacing_m": doc["land_spacing_m"],
+            "maximum_representative_source_resolution_m": MAX_REPRESENTATIVE_SOURCE_RESOLUTION_M,
+            "build_cycle_requirement": _POLICY["build_cycle"],
+            "terrain_policy": {"path": "ChatGPT/world_model/profiles/worlds/cearoi/policy_v1.json",
+                               "sha256": file_identity(Path(__file__).parent / "profiles/worlds/cearoi/policy_v1.json")["sha256"]},
             "evidence_validation": "identity_only",
             "runner_binding": binding_report,
             "production_authorized": False, "checked_file_identities": checked,

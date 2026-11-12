@@ -27,7 +27,7 @@ These are development goals and intended scope; implementation status is describ
 
 - **Preserve author intent.** Work from supplied maps, identified features, prescribed relationships and approved constraints. Generate missing geography and finer detail within those limits. Present conflicts and their consequences before changing an authored feature.
 - **Build a coherent physical world.** Connect planetary conditions, geological setting, terrain, oceans, climate and hydrology. Keep their outputs geographically consistent and document assumptions, approximations and uncertainty.
-- **Produce realistic, varied geography.** Use qualified Earth examples and scientific references to inform landforms, drainage, transitions and detail. Adapt them to the fictional world without exact copying or repetitive placement.
+- **Produce realistic, varied geography.** Use qualified Earth examples and scientific references to inform landforms, drainage, transitions and detail. Adapt them to the fictional world without exact copying or repetitive placement. Fill unspecified terrain logically from authored direction, approved district modules and neighboring terrain. The initial terrain build feeds hydrology and climate; those outputs then inform terrain refinement and affected downstream recalculation.
 - **Support multiple worlds.** Keep world-specific parameters, geography, material properties and author decisions in configuration and data. Document each model’s supported conditions and demonstrate reuse beyond Cëaroi.
 - **Make results useful.** Deliver linked GIS datasets and an interactive globe for investigating locations, exploring seasonal conditions and extracting regions for further work. Preserve terrain detail and feature identities through processing and export.
 - **Make development reproducible and practical.** Extend existing tools, validate representative examples, preserve provenance and useful evidence, support interrupted-run recovery, and manage memory, CPU and disk use.
@@ -51,14 +51,14 @@ The physical model supplies a foundation for worldbuilding and writing. Cultures
 |---|---|---|
 | World configuration and geometry | World, grid and field definitions; explicit units and datums; map registration, spherical geometry and cell-area calculations. | Selected utilities support multiple world profiles. A complete second-world workflow remains unproven. |
 | Author-supplied maps | Tools for registering map sheets, extracting and classifying features, and carrying authored controls into terrain work. | Generalize remaining Cëaroi-specific conventions and retain author review of ambiguous interpretations. |
-| Terrain | Producers for uplift, terrain evolution, glacial and fjord carving, plains, regional joins and drainage conditioning. Recent pilots retain actual 25 m terrain and use multiple fine-resolution Earth references. | Complete terrain-subclass coverage, integration across all fine-resolution stages, connected fitting and production acceptance. Existing approvals apply to their specific examples and features. |
+| Terrain | Producers for uplift, terrain evolution, glacial and fjord carving, plains, regional joins and drainage conditioning. Recent pilots retain actual 25 m terrain and use multiple fine-resolution Earth references. The current global goal is 50 m, with selected finer refinement; the hydrology/climate feedback cycle remains to be integrated. | Complete terrain-subclass coverage, integration across all fine-resolution stages, connected fitting and production acceptance. Existing approvals apply to their specific examples and features. |
 | Hydrology | Routing and graph validation, discharge calculations, lake-storage and water-budget tools, and historical river-network outputs. | Integrate and validate complete water systems on the rebuilt terrain. |
 | Oceans, climate and hazards | Ocean, temperature, wind, precipitation and climate-classification models with saved Cëaroi results; historical hazard code. | Recompute and validate against updated geography and bathymetry, and complete the intended seasonal hazard outputs. |
 | GIS export | Lossless raster-conversion pilot with coordinate, value and mask checks; saved ArcGIS Pro reader and rendering validation covering 99 rasters. | Whole-world production export, the complete persistent-ID vector package and QGIS application validation. |
 | Reproducibility and testing | Provenance, dependency checks, completion records, checkpoints, resource controls and deterministic tests. A Windows/Linux GitHub Actions workflow is configured. | Complete production-path recovery and integration proofs. Automated checks establish their tested behavior; scientific and author acceptance remain separate. |
 | Interactive globe | Documented requirements and delivery design. | The offline globe application and accepted integrated release remain to be completed. |
 
-Cëaroi remains the main integration and validation case. Detailed producer versions, experiments and evidence belong in the [current integration plan](ChatGPT/world_model/LP_PRODUCTION_INTEGRATION_PLAN_2026-11-07.md), [production manifest](ChatGPT/world_model/profiles/lp_production_manifest_v1.json), [test guide](ChatGPT/world_model/TESTING.md) and [scientific work record](ChatGPT/world_model/LP_EARTH_SEEDED_REPAIR_PLAN_2026-10-31.md). The work record is chronological: later decisions qualify or supersede earlier entries.
+Cëaroi remains the main integration and validation case. Detailed producer versions, experiments and evidence belong in the [current integration plan](ChatGPT/world_model/LP_PRODUCTION_INTEGRATION_PLAN_2026-11-07.md), [production manifest](ChatGPT/world_model/profiles/lp_production_manifest_v3.json), [test guide](ChatGPT/world_model/TESTING.md) and [scientific work record](ChatGPT/world_model/LP_EARTH_SEEDED_REPAIR_PLAN_2026-10-31.md). The work record is chronological: later decisions qualify or supersede earlier entries.
 
 ## Repository organization
 
@@ -105,7 +105,7 @@ $env:MKL_NUM_THREADS = '1'
 $env:NUMBA_NUM_THREADS = '1'
 
 & $modelPython -B -m world_model check-world ChatGPT/world_model/profiles/example_world_v1.json
-& $modelPython -B -m world_model.production_readiness ChatGPT/world_model/profiles/lp_production_manifest_v1.json
+& $modelPython -B -m world_model.production_readiness ChatGPT/world_model/profiles/lp_production_manifest_v3.json
 
 $testReport = 'test-results/local-' + [guid]::NewGuid().ToString('N') + '.json'
 & $modelPython -B ChatGPT/world_model/tools/run_contract_tests_v5.py --report $testReport
@@ -122,6 +122,8 @@ The world-profile command validates metadata. The current production manifest sh
 **Setup verification:** the profile and manifest commands were checked in the existing project environment during this README review. A fresh installation and complete clean-clone setup were not tested as part of that review. The [GitHub workflow](.github/workflows/production-tests.yml) defines the automated Windows/Linux checks; inspect its actual run results for the selected commit.
 
 ## Data and model runs
+
+Earthdata is an available request route for suitable elevation grids and calibration observations. The author can download bounded requests through their account. [Current source options and evidence](ChatGPT/world_model/EARTHDATA_PAIRING_2026-11-11.md) cover G-LiHT, HMA 8 m and NASADEM alongside Copernicus GLO-30 and existing national terrain sources. Select by the approved district need and actual 50 m-or-finer support, with datum, imagery, vegetation and licensing checks; catalogue hits alone do not qualify a source.
 
 The automated tests use small fixtures. Real model runs additionally require the selected GIS inputs, authored controls, saved generations and provenance. Some controls and review assets use Git LFS; most large arrays, checkpoints and external map libraries are managed separately. A source checkout alone therefore does not reproduce the complete Cëaroi project.
 
@@ -180,9 +182,9 @@ These prompts supplement the [active Operating Law](consulting%20-%20claude/prop
 
 ### Cëaroi addendum
 
-> Follow Cëaroi’s physical master prompt, current phase records and ratified globe charter. Retain actual 25 m land through processing and export. Use 6–12 geographically varied, qualified Earth references per affected terrain subclass. Preserve authored geography, prescribed drainage, accepted detail, carving and outlets. Read resource allowances from the active approved plan. Keep phase approvals, GIS validation and whole-globe acceptance distinct.
+> Follow Cëaroi’s physical master prompt, current phase records and ratified globe charter. Generate and retain 50 m global land through processing and export, preserving finer sources and reproducible inputs for selected TTRPG/writing refinement. Accept representative sources of 50 m or finer after qualification. Use 7-15 geographically varied, qualified Earth references per district category. Preserve authored geography, prescribed drainage, accepted detail, carving and outlets. Feed initial-build hydrology and climate back into terrain refinement and recompute affected downstream products. Read resource allowances from the active approved plan. Keep phase approvals, GIS validation and whole-globe acceptance distinct.
 
-Cëaroi’s **6–12-reference requirement remains fixed**. Other worlds specify their own reference requirements explicitly in their configuration and working instructions. A configurable requirement does not justify silently omitting reference qualification or scientific validation.
+Cëaroi’s **7-15-reference requirement applies to each district category**. Other worlds specify their own reference requirements explicitly in their configuration and working instructions. A configurable requirement does not justify silently omitting reference qualification or scientific validation.
 
 For Cëaroi, the [physical master prompt](prompts/CEAROI_MASTER_PROMPT_physical.md) supplies the full fine-GIS/source and physical-work requirements, and the [ratified globe charter](ChatGPT/world_model/GLOBE_FINISHED_PRODUCT_CHARTER_2026-10-29.md) defines its agreed delivery. The [existing globe task briefs](prompts/CEAROI_GLOBE_WORKING_PROMPTS_20261029.md) remain draft historical working material where marked; reconcile their version-specific directions against current decisions before use.
 
@@ -190,7 +192,7 @@ For Cëaroi, the [physical master prompt](prompts/CEAROI_MASTER_PROMPT_physical.
 
 | Need | Read |
 |---|---|
-| Current Cëaroi integration scope and open production gates | [Integration plan](ChatGPT/world_model/LP_PRODUCTION_INTEGRATION_PLAN_2026-11-07.md) and [machine-readable manifest](ChatGPT/world_model/profiles/lp_production_manifest_v1.json). A proposal in these records is not an approval. |
+| Current Cëaroi integration scope and open production gates | [Integration plan](ChatGPT/world_model/LP_PRODUCTION_INTEGRATION_PLAN_2026-11-07.md) and [machine-readable manifest](ChatGPT/world_model/profiles/lp_production_manifest_v3.json). A proposal in these records is not an approval. |
 | Current author decisions and scientific progress | [Author decision queue](AUTHOR_DECISION_QUEUE.md) and [chronological terrain repair record](ChatGPT/world_model/LP_EARTH_SEEDED_REPAIR_PLAN_2026-10-31.md). |
 | Automated checks and their limits | [Testing and CI](ChatGPT/world_model/TESTING.md). |
 | Reusable module interfaces and geometry | [Interface guide](ChatGPT/world_model/INTERFACES.md) and [geometry/field guide](ChatGPT/world_model/GEOMETRY_AND_FIELDS.md). |
