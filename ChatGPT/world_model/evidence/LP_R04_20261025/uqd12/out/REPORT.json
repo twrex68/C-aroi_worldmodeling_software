@@ -1,0 +1,278 @@
+{
+  "source": {
+    "id": "uruguay_lomadas",
+    "path": "ChatGPT/world_model/evidence/LP_R04_20261025/lc12/out/uruguay_lomadas.npz",
+    "sha256": "ea0b28ded1c766229da19b2231ab71b384e8e7d19b59c7de80178b51331f54d3",
+    "shape": [
+      2600,
+      2600
+    ],
+    "transform": [
+      25.0,
+      0.0,
+      514075.0,
+      0.0,
+      -25.0,
+      6353375.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "crs_wkt": "PROJCS[\"WGS 84 / UTM zone 21S\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-57],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",10000000],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32721\"]]",
+    "bbox_wgs84": [
+      -56.84940123775612,
+      -33.5441554546008,
+      -56.14828935276216,
+      -32.95508245696169
+    ],
+    "nominal_rectangle_km2": 4225.0,
+    "numeric_km2": 1494.8025,
+    "missing_km2": 2730.1975,
+    "largest_numeric_component_km2": 1469.225,
+    "numeric_components": 2,
+    "image_supported_numeric_km2": 1356.12,
+    "historical_mask_in_frame_km2": 478.48375,
+    "largest_complete_rectangle": {
+      "area_km2": 495,
+      "bbox_yxyx": [
+        520,
+        1120,
+        1240,
+        2560
+      ],
+      "search_grid_m": 1000
+    },
+    "focus_bbox_yxyx": null,
+    "metrics": {
+      "numeric_landscape": {
+        "cells": 2380262,
+        "height_p02_p50_p98_m": [
+          73.41217193603515,
+          104.9728775024414,
+          129.97665588378905
+        ],
+        "slope_p05_p50_p95_deg": [
+          0.3469047086389314,
+          1.520145968195074,
+          3.5860825897682593
+        ]
+      },
+      "historical_fit_mask": {
+        "cells": 672957,
+        "height_p02_p50_p98_m": [
+          77.48751281738281,
+          104.5019760131836,
+          128.826513671875
+        ],
+        "slope_p05_p50_p95_deg": [
+          0.40507810341840983,
+          1.5284361943123934,
+          3.558735596739327
+        ]
+      },
+      "outside_historical_fit_mask": {
+        "cells": 1707305,
+        "height_p02_p50_p98_m": [
+          72.11390319824218,
+          105.18592071533203,
+          130.29357971191405
+        ],
+        "slope_p05_p50_p95_deg": [
+          0.3263299481990713,
+          1.516786085443969,
+          3.597804622237989
+        ]
+      }
+    },
+    "inputs": [
+      {
+        "path": "ChatGPT/world_model/evidence/LP_R04_20261025/district_qualification_capacity_r2_20261111/out/uruguay_combined_source_25m.tif",
+        "sha256": "ab1ed095c5273b98997ee8c1f9e427c7b5c197144beb82c60d537a7fa419b40f"
+      },
+      {
+        "path": "ChatGPT/world_model/evidence/LP_R04_20261025/uruguay_final_mask_r2_20261111/out/registered_imagery.npz",
+        "sha256": "50a41413fb07b83cfd8db0608a9e48e05859689feeccc2ccd2947cfe599155a3"
+      },
+      {
+        "path": "ChatGPT/world_model/evidence/LP_R04_20261025/district_qualification_capacity_r2_20261111/out/REPORT.json",
+        "sha256": "6729f9f9a3713ed3cdfdd69402d5c60442e957a0499d623605bbcd070be91d32"
+      },
+      {
+        "path": "ChatGPT/world_model/evidence/LP_R04_20261025/uruguay_final_mask_r2_20261111/out/REPORT.json",
+        "sha256": "187a2fa7d33257a26edcdb682646eadfcf7efafa98fe7b1fafd258d4a82222cf"
+      }
+    ],
+    "mask_inputs": [
+      {
+        "frame_id": "uruguay_lomadas_original",
+        "mask": {
+          "path": "ChatGPT/world_model/evidence/LP_R04_20261025/qualification_masks_20261110/out/proposed_masks.npz",
+          "sha256": "c31d135a057271598697c08d8856634f5cb3ecec27667425ff6f8a79cd1fa96d"
+        },
+        "key": "uruguay_lomadas_proposed"
+      },
+      {
+        "frame_id": "uruguay_lomadas_prior_addition",
+        "mask": {
+          "path": "ChatGPT/world_model/evidence/LP_R04_20261025/uruguay_final_mask_r2_20261111/out/proposal_masks.npz",
+          "sha256": "b0deae0d5c11520b5e86ec4fc8224dd40df34dd68090d80bf4bb677e7004e7ba"
+        },
+        "key": "proposed_addition"
+      }
+    ],
+    "imagery": "IDE Uruguay 2017-2018 aerial mosaic, requested 5 m",
+    "notes": [
+      "Grey gaps are missing source, not flat terrain.",
+      "Plantations, roads, ponds and works remain separately screened; no prior exclusions are waived.",
+      "Complete-rectangle search is a conservative 1 km lattice diagnostic, not the definition of a valid landscape."
+    ],
+    "representative_sample_qualified": false,
+    "new_admission_km2": 0
+  },
+  "mask_source": {
+    "path": "ChatGPT/world_model/evidence/LP_R04_20261025/uruguay_final_mask_r2_20261111/out/proposal_masks.npz",
+    "sha256": "b0deae0d5c11520b5e86ec4fc8224dd40df34dd68090d80bf4bb677e7004e7ba"
+  },
+  "numeric_km2": 1494.8025,
+  "image_supported_km2": 1356.12,
+  "historical_in_frame_km2": 478.48375,
+  "mask_fields": [
+    {
+      "key": "original_candidate",
+      "dtype": "bool",
+      "full_km2": 578.805625,
+      "supported_overlap_km2": 578.805625
+    },
+    {
+      "key": "prior_anchor",
+      "dtype": "bool",
+      "full_km2": 143.88375,
+      "supported_overlap_km2": 78.14
+    },
+    {
+      "key": "lc2015_good",
+      "dtype": "bool",
+      "full_km2": 2796.51375,
+      "supported_overlap_km2": 1268.234375
+    },
+    {
+      "key": "lc2015_other",
+      "dtype": "bool",
+      "full_km2": 225.37625,
+      "supported_overlap_km2": 113.726875
+    },
+    {
+      "key": "forest2015",
+      "dtype": "bool",
+      "full_km2": 189.57125,
+      "supported_overlap_km2": 93.519375
+    },
+    {
+      "key": "mapped_hydro_works",
+      "dtype": "bool",
+      "full_km2": 22.94,
+      "supported_overlap_km2": 15.544375
+    },
+    {
+      "key": "mapped_roads",
+      "dtype": "bool",
+      "full_km2": 26.2425,
+      "supported_overlap_km2": 16.0975
+    },
+    {
+      "key": "mapped_urban",
+      "dtype": "bool",
+      "full_km2": 26.28125,
+      "supported_overlap_km2": 11.20125
+    },
+    {
+      "key": "2015_other_cover_150m_or_unmapped",
+      "dtype": "bool",
+      "full_km2": 1676.8425,
+      "supported_overlap_km2": 236.339375
+    },
+    {
+      "key": "ponds_canals_civil_works_100m",
+      "dtype": "bool",
+      "full_km2": 139.47625,
+      "supported_overlap_km2": 95.421875
+    },
+    {
+      "key": "mapped_roads_100m",
+      "dtype": "bool",
+      "full_km2": 156.094375,
+      "supported_overlap_km2": 98.50875
+    },
+    {
+      "key": "urban_250m",
+      "dtype": "bool",
+      "full_km2": 45.144375,
+      "supported_overlap_km2": 20.651875
+    },
+    {
+      "key": "screened_candidate",
+      "dtype": "bool",
+      "full_km2": 479.915625,
+      "supported_overlap_km2": 479.915625
+    },
+    {
+      "key": "coherent_dark_1000m2_75m",
+      "dtype": "bool",
+      "full_km2": 560.799375,
+      "supported_overlap_km2": 481.018125
+    },
+    {
+      "key": "fine_bright_75m",
+      "dtype": "bool",
+      "full_km2": 55.51,
+      "supported_overlap_km2": 40.2575
+    },
+    {
+      "key": "manual_concern_100m",
+      "dtype": "bool",
+      "full_km2": 71.08375,
+      "supported_overlap_km2": 63.548125
+    },
+    {
+      "key": "imagery_boundary_100m",
+      "dtype": "bool",
+      "full_km2": 2642.55,
+      "supported_overlap_km2": 12.0825
+    },
+    {
+      "key": "image_dark",
+      "dtype": "bool",
+      "full_km2": 287.945625,
+      "supported_overlap_km2": 248.870625
+    },
+    {
+      "key": "image_bright",
+      "dtype": "bool",
+      "full_km2": 10.755625,
+      "supported_overlap_km2": 6.375
+    },
+    {
+      "key": "image_manual",
+      "dtype": "bool",
+      "full_km2": 62.43875,
+      "supported_overlap_km2": 56.981875
+    },
+    {
+      "key": "image_coverage",
+      "dtype": "bool",
+      "full_km2": 1600.0,
+      "supported_overlap_km2": 1356.12
+    },
+    {
+      "key": "proposed_addition",
+      "dtype": "bool",
+      "full_km2": 334.6,
+      "supported_overlap_km2": 334.6
+    }
+  ],
+  "limitation": "Coverage/flag diagnosis only; no new mask or qualification.",
+  "image_supported_components": 1,
+  "largest_image_supported_components_km2": [
+    1356.12
+  ]
+}
