@@ -1,0 +1,136 @@
+{
+  "status": "PROPOSED_OUTER_STRIPS_AWAITING_CONFIRMATION",
+  "source_id": "kansas_west",
+  "provider": "USGS 3DEP",
+  "grid": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\a1_expansion_readback_20261112\\out\\registered.npz",
+  "grid_sha256": "d2569dbd77c89f62bd90a18bc7261a58658ca4a9900e46f510abb56f933ac575",
+  "readback_sha256": "70ca5029fad723b194f29ac6d0819ff417dc9101eda3e80785bd86606176eda0",
+  "mask": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\a1_expansion_masks_20261112\\out\\proposed_mask.npz",
+  "mask_sha256": "b35b825274c50ad7e492697f32e69eb130af330c3282d31ca57fd4e1ec118614",
+  "shape": [
+    2600,
+    2600
+  ],
+  "transform": [
+    25.0,
+    0.0,
+    -32500.0,
+    0.0,
+    -25.0,
+    32500.0,
+    0.0,
+    0.0,
+    1.0
+  ],
+  "crs_wkt": "PROJCRS[\"unknown\",BASEGEOGCRS[\"unknown\",DATUM[\"World Geodetic System 1984\",ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1]],ID[\"EPSG\",6326]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8901]]],CONVERSION[\"unknown\",METHOD[\"Azimuthal Equidistant\",ID[\"EPSG\",1125]],PARAMETER[\"Latitude of natural origin\",39.5,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8801]],PARAMETER[\"Longitude of natural origin\",-100.5,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8802]],PARAMETER[\"False easting\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8806]],PARAMETER[\"False northing\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8807]]],CS[Cartesian,2],AXIS[\"(E)\",east,ORDER[1],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]],AXIS[\"(N)\",north,ORDER[2],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]]]",
+  "include_boxes_km": [
+    [
+      -28.5,
+      25.15,
+      -8,
+      28.5
+    ],
+    [
+      8,
+      25.15,
+      28.5,
+      28.5
+    ],
+    [
+      25.15,
+      -25,
+      28.5,
+      25
+    ],
+    [
+      -28.5,
+      -4,
+      -25.15,
+      25
+    ],
+    [
+      10,
+      -28.5,
+      25,
+      -25.15
+    ]
+  ],
+  "exclude_boxes": [
+    {
+      "bounds": [
+        -29,
+        17,
+        -24,
+        25
+      ],
+      "reason": "Broad northwest valley floor and its road/field context"
+    },
+    {
+      "bounds": [
+        -24,
+        24,
+        -12,
+        29
+      ],
+      "reason": "Northwest broad-floor corridor and ambiguous cultivated transition"
+    },
+    {
+      "bounds": [
+        24,
+        22,
+        29,
+        29
+      ],
+      "reason": "Northeast valley-floor corridor"
+    },
+    {
+      "bounds": [
+        -4,
+        25,
+        8,
+        30
+      ],
+      "reason": "Central northern transport/irrigation context, outside inclusion"
+    }
+  ],
+  "removed_sequential_km2": {
+    "manual_100m": 94.135,
+    "water_150m": 3.265625,
+    "old_view_100m": 0.0,
+    "image_edge_150m": 0.0
+  },
+  "proposed_area_km2": 354.849375,
+  "safe_centre_km2": 340.259375,
+  "nominal_50m_phase_km2": [
+    340.285,
+    340.27,
+    340.2525,
+    340.23
+  ],
+  "height_percentiles_m": [
+    722.8242797851562,
+    754.3477661132813,
+    795.8582153320312,
+    911.2874816894531,
+    926.3531494140625
+  ],
+  "slope_percentiles_degrees": [
+    0.32038870163978295,
+    1.553728305200422,
+    6.637808335353845
+  ],
+  "original_admitted_km2": 7778.29625,
+  "if_confirmed_bank_km2": 8133.145625,
+  "if_confirmed_usgs_percent": 83.25249002288706,
+  "old_upper_plus_candidate_without_losses_km2": 8004.3968200634845,
+  "distinct_sources": 8,
+  "layouts": 0,
+  "newly_admitted_km2": 0,
+  "limitations": [
+    "Retained image bounds cover about 60 km physically despite the earlier acquisition recipe describing 54 km raw DEM context; coverage is measured from registered alpha, not that label.",
+    "Cultivated rolling terrain retained; subpixel/current roads, buildings, drainage works and residual vegetation are unquantified.",
+    "Source identity and DTM lineage verified; local absolute height accuracy not calibrated.",
+    "Thin outer strips may lose further support to complete branch selection and physical single use. Nominal sampling counts do not prove arrangement coverage.",
+    "No new example or provider variety; eight examples remain eight."
+  ]
+}
