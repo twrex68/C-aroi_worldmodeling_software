@@ -50,6 +50,10 @@ The shared-slope fixture proves a narrow interface invariant; it does not prove 
 
 ## Maintaining the checks
 
+`test_district_bank_producer.py` exercises the next plains producer, v128, through actual 50 m placement with 25 m manufactured donors. It accepts every count from 7 through 15, refuses six, sixteen and duplicate identities, and compares shared-band outputs bit for bit with v127. An AST comparison restricts the version change to the nine count guards, their documentation/diagnostics and inherited style normalization. The pinned historical chain remains on v127 until the new whole-unit profile is deliberately bound; the successor's tests do not qualify or admit a donor.
+
+The complete real unit's 50 m control proof is recorded in `UNIT1_50M_CONTROL_SUPPORT_2026-11-11.md`. Its separate saved-array verifier checks all 11,864,181 cells using direct bilinear arithmetic, conservative control footprints, complete native-basin coverage and source/anchor identity. It does not call the producer's support builder or interpolation routine. This verifies control preparation, not terrain generation, whole-basin fitting or scientific acceptance.
+
 For a diagnosed production defect, add the smallest reproducible fixture to the existing suite, state the physical/contract invariant, demonstrate the failure when practical, repair the existing producer, and preserve a default-path comparison. Avoid tests that merely mirror implementation. When a pinned producer intentionally changes, review its scientific diff and update the manifest identity in the same commit; do not regenerate hashes blindly to silence CI.
 
 Review `git diff --check`, staged diff and repository content guard before each staged commit. Commit code/tests together when they form one repair; keep scientific proposals and actual author approvals distinct. Use the canonical GitHub repository for future work. Do not merge failing checks or promote a candidate from green CI alone. No workflow can substitute for author field review.
