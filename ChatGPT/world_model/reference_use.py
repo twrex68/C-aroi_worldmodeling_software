@@ -65,17 +65,9 @@ def _percentiles(values):
     return np.percentile(values, [5, 50, 95]).tolist() if values.size else None
 
 
-def relative_descriptors(height_m, eligible, source_spacing_m, contract, *,
-                         roles=None, role_boundary_uncertain=None,
-                         target_spacing_m=50, lags_m=(50, 250, 1000)):
-    """Read ground models into comparison summaries; never return Earth patches.
-
-    Target cells are means of complete source blocks. Separate role summaries
-    require every source cell to have the same role and no uncertain boundary.
-    Landscape context may mix roles but still excludes all source quality holds.
-    Lag differences use complete eligible line segments, not gap-spanning pairs.
-    Differences remove constant datum offsets, not unknown spatial error.
-    """
+def _comparison_support(height_m, eligible, source_spacing_m, contract, *,
+                        roles=None, role_boundary_uncertain=None, target_spacing_m=50):
+    """Internal shared measurement support, never an exported generative seed."""
     validate_use_contract(contract)
     z, mask = np.asarray(height_m), np.asarray(eligible)
     _require(z.ndim == 2 and z.shape == mask.shape and mask.dtype == np.dtype(bool),
@@ -87,9 +79,6 @@ def relative_descriptors(height_m, eligible, source_spacing_m, contract, *,
     ratio = target_spacing_m / source_spacing_m
     _require(ratio >= 1 and ratio.is_integer(), 'Target spacing must be an integer coarsening of source support')
     _require(target_spacing_m <= 50, 'Representative measurement support exceeds 50 m')
-    _require(bool(lags_m) and all(type(lag) in (int, float) and np.isfinite(lag)
-             and lag >= target_spacing_m and (lag / target_spacing_m).is_integer()
-             for lag in lags_m), 'Lags must be positive whole target-cell steps')
     factor = int(ratio)
     h, w = z.shape[0] // factor, z.shape[1] // factor
     _require(h > 0 and w > 0, 'Source smaller than target support')
@@ -111,6 +100,28 @@ def relative_descriptors(height_m, eligible, source_spacing_m, contract, *,
         certain = blocks(~uncertain).all(axis=(1, 3))
         for code in sorted(np.unique(roles[mask]).tolist()):
             masks['role_' + str(code)] = full & certain & blocks(roles == code).all(axis=(1, 3))
+    _require(full.any(), 'No complete eligible target support')
+    metadata = dict(source_spacing_m=source_spacing_m, target_spacing_m=target_spacing_m,
+        source_shape=list(z.shape), target_shape=[h, w], eligible_source_cells=int(mask.sum()),
+        cropped_edge_source_cells=int(mask.sum() - blocks(mask).sum()), complete_target_cells=int(full.sum()))
+    return means, masks, metadata
+
+
+def relative_descriptors(height_m, eligible, source_spacing_m, contract, *,
+                         roles=None, role_boundary_uncertain=None,
+                         target_spacing_m=50, lags_m=(50, 250, 1000)):
+    """Read ground models into comparison summaries; never return Earth patches.
+
+    Target cells require complete source blocks. Role-specific summaries also
+    require a single role and no uncertain boundary. Lag differences require
+    complete eligible line segments. Constant datum shifts cancel; unknown
+    spatial error does not. These are not full slopes or window relief.
+    """
+    means, masks, metadata = _comparison_support(height_m, eligible, source_spacing_m, contract,
+        roles=roles, role_boundary_uncertain=role_boundary_uncertain, target_spacing_m=target_spacing_m)
+    _require(bool(lags_m) and all(type(lag) in (int, float) and np.isfinite(lag)
+             and lag >= target_spacing_m and (lag / target_spacing_m).is_integer()
+             for lag in lags_m), 'Lags must be positive whole target-cell steps')
     results = {}
     for role, good in masks.items():
         lag_results = {}
@@ -132,12 +143,7 @@ def relative_descriptors(height_m, eligible, source_spacing_m, contract, *,
         results[role] = dict(target_cells=int(good.sum()),
                             area_km2=float(good.sum() * target_spacing_m ** 2 / 1e6),
                             lags=lag_results)
-    _require(results['landscape_context']['target_cells'] > 0, 'No complete eligible target support')
     return dict(schema='relative-reference-descriptors-v1', permitted_use=USE,
-                source_spacing_m=source_spacing_m, target_spacing_m=target_spacing_m,
-                source_shape=list(z.shape), target_shape=[h, w],
-                eligible_source_cells=int(mask.sum()),
-                cropped_edge_source_cells=int(mask.sum() - blocks(mask).sum()),
-                complete_target_cells=int(full.sum()), roles=results,
+                **metadata, roles=results,
                 raw_source_patch_exported=False, calibrated_uncertainty=False,
                 meaning='Eligible relative-height differences; not drainage topology, process rates or complete bank fidelity.')
