@@ -5,7 +5,7 @@ from pathlib import Path
 import unittest
 
 from world_model.contracts import ContractError
-from world_model.production_readiness import audit_manifest, project_path, validate_manifest
+from world_model.production_readiness import audit_manifest, project_path, reference_bank_status, validate_manifest
 from world_model.safe_io import file_identity
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -24,6 +24,73 @@ class ProductionReadinessTests(unittest.TestCase):
         self.assertFalse(report["local_assets_verified"])
         self.assertEqual(report["district_count"], 105)
         self.assertIn("fine_stage_integration", report["blockers"])
+        self.assertIn("district_reference_bank_requirements_unmet", report["blockers"])
+        self.assertEqual(report["reference_bank_checks"][0]["metadata_eligible_examples"], 0)
+
+    def representative_bank(self, count=7, area=1500):
+        proof = dict(path=MANIFEST.relative_to(ROOT).as_posix(), sha256=file_identity(MANIFEST)['sha256'])
+        return dict(id='manufactured-metadata', examples=[dict(
+            id=f'example-{i}', effective_resolution_m=50,
+            representative_sample=dict(area_km2=area, region_id=f'region-{i}',
+                physical_area_id=f'landscape-{i}', continent=('Asia', 'Europe', 'North America')[i % 3],
+                qualification_status='qualified', qualification_evidence=[proof],
+                landscape_context_evidence=[proof])) for i in range(count)])
+
+    def test_reference_bank_sample_area_and_total_are_separate(self):
+        bank = self.representative_bank(area=1000)
+        report = reference_bank_status(bank)
+        self.assertEqual(report['metadata_eligible_examples'], 7)
+        self.assertEqual(report['metadata_eligible_area_km2'], 7000)
+        self.assertFalse(report['metadata_meets_targets'])
+        bank['examples'][0]['representative_sample']['area_km2'] = 4000
+        self.assertTrue(reference_bank_status(bank)['metadata_meets_targets'])  # exactly 10,000
+        for area in (1000, 5000):
+            changed = self.representative_bank()
+            changed['examples'][0]['representative_sample']['area_km2'] = area
+            self.assertTrue(reference_bank_status(changed)['metadata_meets_targets'])
+        for area in (999.9, 5000.1, 0, True, float('nan'), float('inf'), '1500'):
+            with self.subTest(area=area):
+                changed = self.representative_bank()
+                changed['examples'][0]['representative_sample']['area_km2'] = area
+                self.assertFalse(reference_bank_status(changed)['metadata_meets_targets'])
+
+    def test_reference_bank_count_geography_and_quality(self):
+        for count, expected in ((6, False), (7, True), (15, True), (16, False)):
+            self.assertEqual(reference_bank_status(self.representative_bank(count))['metadata_meets_targets'], expected)
+        for field, value in (('physical_area_id', 'landscape-1'), ('region_id', 'region-1'),
+                             ('qualification_status', 'raw'), ('qualification_evidence', []),
+                             ('landscape_context_evidence', []), ('continent', 'unknown')):
+            with self.subTest(field=field):
+                changed = self.representative_bank()
+                changed['examples'][0]['representative_sample'][field] = value
+                self.assertFalse(reference_bank_status(changed)['metadata_meets_targets'])
+
+    def test_continental_feasibility_needs_evidence_not_an_unexplored_gap(self):
+        bank = self.representative_bank()
+        for example in bank['examples']:
+            example['representative_sample']['continent'] = 'Europe'
+        bank['continental_exception'] = dict(status='not_feasible', reason='Only surveyed here so far')
+        self.assertFalse(reference_bank_status(bank)['metadata_meets_targets'])
+        bank['continental_exception']['evidence'] = bank['examples'][0]['representative_sample']['qualification_evidence']
+        report = reference_bank_status(bank)
+        self.assertTrue(report['metadata_meets_targets'])
+        self.assertFalse(report['continental_target_met'])
+        self.assertFalse(report['scientifically_qualified'])  # a citation cannot prove impossibility
+
+    def test_bank_evidence_hashes_and_no_generation_area_cap(self):
+        bank = self.representative_bank()
+        current = self.doc['reference_banks'][0]
+        for index, example in enumerate(current['examples']):
+            example.update(deepcopy(bank['examples'][index % 7]))
+            example['id'] = f'example-{index}'
+            example['representative_sample'].update(region_id=f'region-{index}', physical_area_id=f'landscape-{index}')
+        report = audit_manifest(self.doc, ROOT)
+        self.assertTrue(report['reference_bank_checks'][0]['metadata_meets_targets'])
+        self.assertFalse(report['production_ready'])
+        self.assertFalse(report['district_reference_bank_requirements']['generation_area_limited_by_reference_area'])
+        current['examples'][0]['representative_sample']['qualification_evidence'][0]['sha256'] = '0' * 64
+        with self.assertRaisesRegex(ContractError, 'Changed bound file'):
+            audit_manifest(self.doc, ROOT)
 
     def test_correct_hashes_and_self_declared_passes_never_prove_science(self):
         # The planning manifest is real JSON with a correct hash, not measured
