@@ -105,3 +105,11 @@ Compute and retained output: 577.256472 owned seconds, 242,420,971 newly charged
 Remaining: 625.80 owned seconds, 325,819,049 output bytes, zero review layouts (109/109), terrain attempts 7/14. No further review rendering is released by this close.
 Retention since audit: 46,978,360,075.0 bytes, below the 50 GB checkpoint. 331 paths are inventoried; file count is audit information only.
 The remaining time/storage can support bounded approved-source checks. Further source-confirmation layouts need author allowance. Canonical GitHub integration and exact-head CI follow this scientific close and do not admit terrain.
+
+
+The closing documentation reconciliation preserves the prior scientific-close files and adds the source-screening lesson to the matching track plan. It uses no terrain execution or review layout. The following four lines are the final session record; exact supplementary byte accounting is retained in uruguay_final_documentation_close_20261111/RETENTION_R2.json.
+
+Wall-clock spent: 2044.95 seconds through documentation close; final CI/merge wait excluded.
+Compute and disk consumed: 577.256472 owned seconds; 245,081,014 retained bytes including documentation reconciliation; 625.80 seconds and 323,159,006 bytes remain.
+Files added/accounted: 331 original inventory paths plus 11 supplementary paths/versions; three layouts charged, zero remain.
+Product value: two exact Uruguay confirmation plates, a 334.600000 km2 proposed addition, the measured remaining A1 gap, and verified access to approved Spanish source options toward the 50 m Lishan/Palantine plate.
