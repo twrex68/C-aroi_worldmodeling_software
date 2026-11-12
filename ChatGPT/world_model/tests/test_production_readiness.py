@@ -36,6 +36,20 @@ class ProductionReadinessTests(unittest.TestCase):
                 qualification_status='qualified', qualification_evidence=[proof],
                 landscape_context_evidence=[proof])) for i in range(count)])
 
+    def test_confirmed_study_inventory_preserves_historical_runner_and_open_gates(self):
+        current = json.loads((MANIFEST.parent / 'lp_production_manifest_v4.json').read_text(encoding='utf-8'))
+        report = audit_manifest(current, ROOT)
+        bank = report['reference_bank_checks'][0]
+        self.assertEqual(bank['size_screen']['examples'], 7)
+        self.assertAlmostEqual(bank['size_screen']['area_km2'], 11096.3325)
+        self.assertEqual(bank['size_screen']['continents'], ['Europe', 'North America', 'Oceania'])
+        self.assertEqual(bank['size_screen']['author_review_confirmed_examples'], 3)
+        self.assertEqual(bank['metadata_eligible_examples'], 0)
+        self.assertFalse(report['production_ready'])
+        self.assertFalse(report['production_authorized'])
+        for key in ('stages', 'code', 'runner_binding', 'gates', 'districts', 'preservation'):
+            self.assertEqual(current[key], self.doc[key], key)
+
     def test_reference_bank_sample_area_and_total_are_separate(self):
         bank = self.representative_bank(area=1000)
         report = reference_bank_status(bank)
@@ -76,6 +90,41 @@ class ProductionReadinessTests(unittest.TestCase):
         self.assertTrue(report['metadata_meets_targets'])
         self.assertFalse(report['continental_target_met'])
         self.assertFalse(report['scientifically_qualified'])  # a citation cannot prove impossibility
+
+    def test_size_screen_preserves_progress_without_promoting_review_to_qualification(self):
+        bank = self.representative_bank()
+        for example in bank['examples']:
+            example['representative_sample']['qualification_status'] = 'review_confirmed_qualification_open'
+            example['representative_sample']['author_review_status'] = 'confirmed'
+        report = reference_bank_status(bank)
+        self.assertEqual(report['size_screen']['examples'], 7)
+        self.assertEqual(report['size_screen']['area_km2'], 10500)
+        self.assertTrue(report['size_screen']['numerical_targets_met'])
+        self.assertEqual(report['size_screen']['author_review_confirmed_examples'], 7)
+        self.assertFalse(report['size_screen']['qualified'])
+        self.assertEqual(report['metadata_eligible_examples'], 0)
+        self.assertFalse(report['metadata_meets_targets'])
+        duplicate = deepcopy(bank['examples'][0])
+        duplicate['id'] = 'second-download-of-same-region'
+        duplicate['representative_sample']['region_id'] = ' REGION-0 '
+        duplicate['representative_sample']['physical_area_id'] = ' LANDSCAPE-0 '
+        bank['examples'].append(duplicate)
+        report = reference_bank_status(bank)
+        self.assertEqual(report['size_screen']['examples'], 7)
+        self.assertEqual(report['size_screen']['area_km2'], 10500)
+        self.assertFalse(report['samples'][-1]['size_screened'])
+
+    def test_size_screen_rejects_invalid_area_resolution_and_identity(self):
+        for field, value in (('area_km2', True), ('area_km2', float('nan')),
+                             ('area_km2', 999), ('area_km2', 5001),
+                             ('region_id', ''), ('physical_area_id', None),
+                             ('continent', 'unknown')):
+            bank = self.representative_bank()
+            bank['examples'][0]['representative_sample'][field] = value
+            self.assertEqual(reference_bank_status(bank)['size_screen']['examples'], 6)
+        bank = self.representative_bank()
+        bank['examples'][0]['effective_resolution_m'] = 51
+        self.assertEqual(reference_bank_status(bank)['size_screen']['examples'], 6)
 
     def test_bank_evidence_hashes_and_no_generation_area_cap(self):
         bank = self.representative_bank()
