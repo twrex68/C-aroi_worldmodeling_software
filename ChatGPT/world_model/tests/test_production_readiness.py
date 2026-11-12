@@ -95,7 +95,8 @@ class ProductionReadinessTests(unittest.TestCase):
         cycle = report['build_cycle_requirement']
         self.assertEqual(cycle['sequence'], ['initial_terrain', 'hydrology_and_climate',
                          'terrain_refinement', 'affected_downstream_recalculation'])
-        self.assertEqual(cycle['status'], 'required_not_integrated')
+        self.assertEqual(cycle['status'], 'diagnostic_step_integrated_full_cycle_unverified')
+        self.assertIn('--refinement-feedback', cycle['diagnostic_runner'])
         self.assertIn('authored_features', cycle['preserve'])
         self.assertIn('terrain_hydrology_climate_feedback_unverified', report['blockers'])
         self.assertFalse(report['production_ready'])

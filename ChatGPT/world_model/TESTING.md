@@ -2,7 +2,7 @@
 
 The suite exercises existing production contracts and installed numerical kernels using small deterministic fixtures. It runs on every GitHub **push**, **pull request**, and manual workflow dispatch on Windows and Linux with Python 3.13. Reports retain failures, errors, skips, test hashes and elapsed time for 14 days. CI is code verification, not approval of terrain, reference banks or a production launch.
 
-The 11 November policy accepts 50 m global land and preserves declared finer plans. It is stored in `profiles/worlds/cearoi/policy_v1.json`; the pinned v3 manifest and demonstrated slice still retain 25 m. Regression tests cover 50 m acceptance, a finer plan losing resolution, invalid source support, and explicit reporting of the required initial-terrain -> hydrology/climate -> refinement cycle. The report keeps that feedback integration unverified; a policy declaration is not an executed cycle.
+The 11 November policy accepts 50 m global land and preserves declared finer plans. It is stored in `profiles/worlds/cearoi/policy_v1.json`; the pinned v3 manifest and demonstrated slice still retain 25 m. Regression tests cover 50 m acceptance, a finer plan losing resolution, invalid source support, and explicit reporting of the required initial-terrain -> hydrology/climate -> refinement cycle. The report keeps full-cycle integration unverified. The opt-in v63 feedback slice now exercises climate-to-runoff reproduction, runoff-aware erosion, protected features, raw rerouting, downstream invalidation, exact null behavior, interrupted publication/recovery and exclusive writers on manufactured 50 m terrain. This proves an executable step, not calibrated real-unit climate regeneration.
 
 ## Run from the repository root
 
