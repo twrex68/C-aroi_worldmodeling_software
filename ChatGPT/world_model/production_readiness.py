@@ -70,6 +70,8 @@ def reference_bank_status(bank: dict) -> dict:
     """
     samples, regions, physical_areas, continents = [], set(), set(), set()
     area = 0.0
+    screened_regions, screened_physical, screened_continents = set(), set(), set()
+    screened_area, screened_count, reviewed_count = 0.0, 0, 0
     known_continents = {"Africa", "Antarctica", "Asia", "Europe",
                         "North America", "Oceania", "South America"}
     for example in bank["examples"]:
@@ -97,6 +99,27 @@ def reference_bank_status(bank: dict) -> dict:
         if (type(resolution) not in (int, float) or not math.isfinite(resolution)
                 or not 0 < resolution <= MAX_REPRESENTATIVE_SOURCE_RESOLUTION_M):
             issues.append("effective_resolution_missing_or_invalid")
+        # Expose acquisition-size progress without crediting it as qualified
+        # support. Keep this identity set separate: an unqualified duplicate
+        # must not inflate the size screen merely because it was not admitted.
+        size_screened = (
+            type(value) in (int, float) and math.isfinite(value)
+            and BANK_REQUIREMENTS["minimum_sample_area_km2"] <= value
+            <= BANK_REQUIREMENTS["maximum_sample_area_km2"]
+            and isinstance(region, str) and bool(region.strip())
+            and isinstance(physical, str) and bool(physical.strip())
+            and continent in known_continents
+            and type(resolution) in (int, float) and math.isfinite(resolution)
+            and 0 < resolution <= MAX_REPRESENTATIVE_SOURCE_RESOLUTION_M
+            and region.strip().casefold() not in screened_regions
+            and physical.strip().casefold() not in screened_physical)
+        if size_screened:
+            screened_regions.add(region.strip().casefold())
+            screened_physical.add(physical.strip().casefold())
+            screened_continents.add(continent)
+            screened_area += value
+            screened_count += 1
+            reviewed_count += sample.get("author_review_status") == "confirmed"
         for field in ("qualification_evidence", "landscape_context_evidence"):
             if not sample.get(field):
                 issues.append(field + "_missing")
@@ -107,7 +130,8 @@ def reference_bank_status(bank: dict) -> dict:
             physical_areas.add(physical.strip().casefold())
             continents.add(continent)
             area += value
-        samples.append({"id": example["id"], "metadata_meets_sample_targets": not issues,
+        samples.append({"id": example["id"], "size_screened": bool(size_screened),
+                        "metadata_meets_sample_targets": not issues,
                         "issues": issues})
     count = sum(row["metadata_meets_sample_targets"] for row in samples)
     gaps = []
@@ -127,6 +151,16 @@ def reference_bank_status(bank: dict) -> dict:
     return {"bank_id": bank["id"], "metadata_meets_targets": not gaps,
             "metadata_eligible_examples": count, "metadata_eligible_area_km2": area,
             "continents": sorted(continents), "continental_target_met": continental_target_met,
+            "size_screen": {
+                "examples": screened_count, "area_km2": screened_area,
+                "continents": sorted(screened_continents),
+                "author_review_confirmed_examples": reviewed_count,
+                "numerical_targets_met": (
+                    BANK_REQUIREMENTS["minimum_examples"] <= screened_count <= BANK_REQUIREMENTS["maximum_examples"]
+                    and screened_area >= BANK_REQUIREMENTS["minimum_bank_area_km2"]
+                    and len(screened_continents) >= BANK_REQUIREMENTS["minimum_continents_where_possible"]),
+                "qualified": False,
+                "meaning": "Size and declared regional identities only; review confirmation does not complete source qualification."},
             "continental_exception_documented": bool(documented_exception),
             "samples": samples, "gaps": gaps, "scientifically_qualified": False,
             "limitation": "Declared metadata and evidence identities require scientific review; no generation-area cap is inferred."}
