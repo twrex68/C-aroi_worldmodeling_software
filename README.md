@@ -118,7 +118,7 @@ Regional and fine-context maps support review and extraction for later work. Sep
 
 Cëaroi remains the main integration and validation case. Detailed producer versions, experiments and evidence belong in the [current integration plan](ChatGPT/world_model/LP_PRODUCTION_INTEGRATION_PLAN_2026-11-07.md), [production manifest](ChatGPT/world_model/profiles/lp_production_manifest_v3.json), [test guide](ChatGPT/world_model/TESTING.md) and [scientific work record](ChatGPT/world_model/LP_EARTH_SEEDED_REPAIR_PLAN_2026-10-31.md). The work record is chronological: later decisions qualify or supersede earlier entries.
 
-Current source-support checkpoint: [three Spanish review layouts are prepared](ChatGPT/world_model/SPANISH_SOURCE_REVIEW_2026-11-11.md). A1 still admits 7,254.796875 km2 across eight examples, short by 519.203125 km2 before selection losses, with USGS supplying 88.44 percent. Two proposed Spanish additions total 304.438125 km2 and await exact-mask confirmation; if confirmed, 214.765000 km2 would still be missing. Independent mask checks pass, but both new local full-suite attempts timed out; publication remains pending. This is source-bank preparation for the generated 50 m Lishan/Palantine plate.
+Current source-support checkpoint: [both Spanish additions are confirmed](ChatGPT/world_model/SPANISH_CONFIRMATION_INTEGRATION_2026-11-11.md). A1 admits 7,559.235000 km2 across eight examples, short by 214.765000 km2 before selection losses, with USGS supplying 84.878918 percent. The exact registered masks and original source heights are preserved. The complete local suite passes all 309 tests with zero skips. The next test-plate work is sufficient qualified usable area with selection margin, then explicit whole-unit 50 m integration and a measured execution plan; source admission is not generated-terrain acceptance.
 
 ## Repository organization
 
@@ -183,7 +183,7 @@ The world-profile command validates metadata. The current production manifest sh
 
 ## Data and model runs
 
-The [USGS pairing check](ChatGPT/world_model/GEDI_USGS_PAIRING_2026-11-11.md) retains 2,991 Georgia and 4,782 Nebraska observations within accepted source support and mapped land. Nebraska adds cropland and grassland calibration coverage. Vertical-datum conversion and independent validation remain unresolved; these diagnostics do not add donor area or block use of the already accepted DTM sources. The next test-plate gates remain Spanish mask confirmation, the measured source-area shortfall, complete local tests, and explicit whole-unit 50 m profile integration.
+The [USGS pairing check](ChatGPT/world_model/GEDI_USGS_PAIRING_2026-11-11.md) retains 2,991 Georgia and 4,782 Nebraska observations within accepted source support and mapped land. Nebraska adds cropland and grassland calibration coverage. Vertical-datum conversion and independent validation remain unresolved; these diagnostics do not add donor area or block use of the already accepted DTM sources. The next test-plate gates are the measured source-area shortfall and explicit whole-unit 50 m profile integration; the Spanish masks are confirmed and the complete local suite has passed.
 
 The [Georgia and Nebraska GEDI intake](ChatGPT/world_model/GEDI_COMPLEMENTARY_INTAKE_2026-11-11.md) verified 47,955 observations in place. Quality screens retain 3,563 and 5,826 observations respectively, with missing bias flags explicitly excluded. These are calibration observations, not elevation grids or calibrated terrain corrections; source pairing and independent validation remain.
 

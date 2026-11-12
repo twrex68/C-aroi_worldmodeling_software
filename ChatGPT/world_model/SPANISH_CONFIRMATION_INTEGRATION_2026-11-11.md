@@ -1,0 +1,22 @@
+# Spanish mask confirmation and publication, 11 November 2026
+
+The author answered **"Confirm both masks"** to the exact linked Cordoba and Guadalete plates and **"Approve 240 seconds"** to the required full-suite and publication work. This adds 240 owned seconds to the prior 38.97, for 278.97 seconds; storage remains 177,209,079 bytes, layouts 112/112 and attempts 7/14. This confirms source support with recorded limitations, not generated terrain or composition/fitting authority.
+
+REUSE CHECK: extend `uruguay_confirmation_20261111.py` to bind the two saved Spanish masks and their source frames, while preserving the original eight masks and separate Uruguay addition. Reuse the unchanged `spain_review_tests_progress_20261111.py` wrapper and v5 complete suite, with the real Clarabel import mandatory. No test selection, assertions or production code changes are planned.
+
+Reserve six seconds for exact-mask recount/source checks. Run the complete suite under a 180-second, four-CPU, 4 GiB owner with 20 MB output and the existing 64 GiB disk floor. Preserve flushed progress and all failures. If it times out again, inspect that evidence before deciding on a bounded diagnostic; do not repeat blindly. The approved increment also permits publishing the checked work after required checks pass.
+
+Confirmed additions are Cordoba 117.905000 km2 and Guadalete 186.533125 km2, total 304.438125 km2. Combined admission is 7,559.235000 km2 across eight distinct sources, leaving 214.765000 km2 before selection losses against the 7,774 km2 unit. USGS contributes 84.878918 percent. These expanded reads add area, not distinct source examples. Historical proposals and holds remain immutable; the new hash-bound approval supersedes their pending status.
+
+The GEDI checks and source-area work serve different needs. GEDI observations do not add terrain donor area, and unqualified confidence weights remain unused. After publication, the next critical step is bounded qualification of enough additional usable area plus selection margin, then explicit 50 m whole-unit profile integration and its measured execution plan.
+
+## Verified close
+
+**11 November - Spanish source masks CONFIRMED; complete local suite passed.** Author replies: "Confirm both masks" and "Approve 240 seconds". Exact additions: Cordoba 117.905000 km2 and Guadalete 186.533125 km2. A1 now admits 7,559.235000 km2 across eight distinct sources, short by 214.765000 km2 before selection losses; USGS supplies 84.878918 percent. Original masks, source heights and the Uruguay addition remain separate and unchanged. All 309 local tests passed, zero skips, with the actual Clarabel import; prior timeouts remain retained and unexplained. Both owners are closed; 224.41 owned seconds remain. Layouts 112/112, attempts 7/14. Approval: evidence/LP_R04_20261025/spain_confirmation_20261111/out/APPROVAL.json. Record: ChatGPT/world_model/SPANISH_CONFIRMATION_INTEGRATION_2026-11-11.md. Publication is released after repository checks; CI/PR status is recorded separately. Next: measured usable-area gap, then explicit 50 m whole-unit integration. No composition, fitting, applied DSM weights or new layouts.
+
+The mask receipt independently recounts the saved additions and checks both original source frames, all eight original masks, the separate Uruguay addition, and the exact two plate hashes. The full unchanged v5 suite reports 309 tests, zero failures, zero errors and zero skips in 53.533254 seconds including dependency/discovery overhead. Its owner closes in 54.049053 seconds with zero active processes; the mask owner closes in 0.511113 seconds. Earlier 80/60-second timeouts are not relabelled as successful or attributed to a cause this run did not establish. The completed report is spain_confirmed_tests_20261111/out/TESTS.json. No production source code or test assertions changed during this continuation. Repository publication and exact-commit CI are the next steps; their results will be saved in a separate publication record.
+
+Wall-clock spent: 144.53 seconds from first owner to evidence close; preparation and later Git/CI excluded.
+Compute and disk consumed: 54.560166 owned seconds; 5,907,929 new bytes. Remaining: 224.41 owned seconds and 171,301,150 output bytes.
+Files added/accounted: 35 paths or versions; zero new layouts or terrain attempts.
+Product value: 304.438125 km2 of author-confirmed additional donor support and a completed full local suite, reducing the source deficit before whole-unit 50 m integration.
