@@ -31,7 +31,7 @@ Resulting counts: A2 12, A3 14, A4 12, A5 10. Regions gained: Africa in A2, A3 a
 | E2 low fjard | chonos_archipelago | Chonos archipelago (S. America, Chile) | 45.30 S 74.00 W | 20 km | T4-T5 forest and bog / C | first Southern Hemisphere skerry archipelago | E1 channels; F1; SEA |
 | E3 backland | lago_buenos_aires_meseta | Meseta del Lago Buenos Aires (S. America, Argentina) | 46.80 S 71.20 W | 25 km | T1-T2 basalt and steppe / A | Southern Hemisphere glaciated plateau above a glacial trough lake | E1-like troughs; H glacial lake; A3 steppe |
 
-Resulting counts: E1 13, E2 11, E3 11. Southern Hemisphere candidates are now listed in all three fjord rosters; the qualified coverage gap remains open until acquisition and qualification succeed.
+Resulting counts: E1 13, E2 11, E3 11. Southern Hemisphere candidates for all three fjord categories are listed in this supplement (the rosters point here); the qualified coverage gap remains open until acquisition and qualification succeed.
 
 ## Alpine
 

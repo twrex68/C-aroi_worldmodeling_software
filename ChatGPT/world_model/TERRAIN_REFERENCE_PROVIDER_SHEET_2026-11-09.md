@@ -57,7 +57,14 @@ Status words: **proven** = reached and delivered in a project run; **reachable**
 | SAGIS | Land Salzburg DGM | bare-earth lidar DTM | 1 m (to confirm) | to confirm | open status to confirm | unverified; high risk. |
 | MASE | Italy national geoportal lidar (environment ministry) | lidar DTM | 1-2 m | to confirm | download restricted, WMS view | high risk; propose only as a reserve. |
 | BBDGM | Brandenburg LGB DGM1 | bare-earth lidar DTM | 1 m | ETRS89 UTM33 / DHHN2016 | dl-de licence (to confirm) | reserve only (A2). |
-| IEOPEN | Geological Survey Ireland, Open Topographic Lidar Data (data.gov.ie) | lidar DTM | about 1-2 m (to confirm) | ITM / Malin Head | open (to confirm) | web-checked provider; coverage partial. |
+| IEOPEN | Geological Survey Ireland, Open Topographic Lidar Data (data.gov.ie) | lidar DTM | about 1-2 m (to confirm) | ITM / Malin Head | open (to confirm) | web-checked provider; coverage partial. Earlier rosters called this provider IEGSI (provider then unidentified); IEGSI is retired. |
+| WALES | Welsh Government DataMapWales national lidar | bare-earth lidar DTM | 1 m (to confirm) | OSGB36 BNG / ODN | OGL v3 (to confirm) | unverified; used by huge-M wales_rhinogydd and small-M anglesey. |
+| DKDHM | Danish Agency for Data Supply and Infrastructure, DHM terrain model (Dataforsyningen) | bare-earth lidar DTM | 0.4 m | ETRS89 UTM32/33 / DVR90 | open (to confirm) | unverified; used by small-P bornholm and the A4 reserve tondermarsk. |
+| EELB | Estonian Land Board (Maa-amet) lidar elevation model | bare-earth lidar DTM | 1 m (to confirm) | L-EST97 / EH2000 | open (to confirm) | unverified; used by medium-P saaremaa. |
+| NCGOV | Government of New Caledonia geographic data service (georep.nc) lidar terrain model | lidar DTM | to confirm | RGNC91-93 / NGNC (to confirm) | to confirm | unverified, high risk; used by medium-T grande_terre_nc. |
+| PEILIDAR | Prince Edward Island provincial lidar | bare-earth lidar DTM | 1 m (to confirm) | NAD83(CSRS) / CGVD2013 | open (to confirm) | unverified; used by medium-M prince_edward_island. |
+| QCLIDAR | Quebec government provincial lidar terrain models (Donnees Quebec) | bare-earth lidar DTM | 1 m (to confirm) | NAD83(CSRS) / CGVD2013 | CC BY 4.0 (to confirm) | unverified; used by medium-M anticosti. |
+| REMA | Polar Geospatial Center Reference Elevation Model of Antarctica | stereo DSM | 2 m | polar stereographic / WGS84 ellipsoidal | open, attribution | named as an Antarctic route in the confidence scheme and the E1 gap note; no current roster member uses it. |
 
 ## Confidence inputs for DSM-route examples (9 Nov confidence-weighted ruling)
 

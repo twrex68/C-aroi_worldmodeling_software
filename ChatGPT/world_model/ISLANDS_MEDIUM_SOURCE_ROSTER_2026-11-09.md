@@ -6,7 +6,7 @@ Cëaroi demand: 151 medium islands (69 tropical, 32 temperate, 50 polar). The pl
 
 ## Signature
 
-Islands whose whole form is legible at the 50-100 km scale: a single dominant structure (a volcano or two, a range, a plateau, a platform), radial or parallel short drainage reaching the sea quickly, steep relief-to-coast gradients on volcanic and tectonic islands, and coastal plains, reefs or cliffs controlling the edge. Examples are windows (+-25 km, border window +-32.5 km) that usually capture most of the island, plus the per-island organization record.
+Islands whose whole form is legible at the 50-100 km scale: a single dominant structure (a volcano or two, a range, a plateau, a platform), radial or parallel short drainage reaching the sea quickly, steep relief-to-coast gradients on volcanic and tectonic islands, and coastal plains, reefs or cliffs controlling the edge. Examples are windows (+-25 km, border window +-32.5 km) that usually capture most of the island, plus the per-island organization record. Every medium example, in every bank and in the supplement, uses that +-25 km window (border +-32.5 km); islands smaller than 50 x 50 km fall inside it whole (stated explicitly 10 November, review finding 8).
 
 ## Bank medium-T (tropical): 8 examples on 6 islands
 
