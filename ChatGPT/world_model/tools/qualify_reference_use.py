@@ -17,6 +17,37 @@ from world_model.production_readiness import audit_manifest, project_path
 from world_model.reference_use import FORBIDDEN, USE, relative_descriptors
 
 
+def read_frame(frame, rule, bound):
+    """Shared exact-source loader and previously qualified role-boundary rule."""
+    def array(item, key):
+        with np.load(bound(item), allow_pickle=False) as f:
+            return f[key]
+    z = array(frame['source'], frame['height_key'])
+    mask = array(frame['mask'], frame['mask_key'])
+    assert mask.dtype == bool and list(mask.shape) == frame['shape'] and z.shape == mask.shape
+    transform = frame['transform']
+    assert transform[1] == transform[3] == 0 and transform[0] == -transform[4] > 0
+    spacing = transform[0]
+    roles = uncertain = None
+    role_record = dict(meaning=rule.get('unpartitioned_role'))
+    if 'roles' in frame:
+        roles = array(frame['roles'], frame['role_key'])
+        assert {str(v) for v in np.unique(roles[mask])} <= set(rule['role_meanings'])
+        with np.load(bound(frame['roles']), allow_pickle=False) as f:
+            if 'role_boundary_uncertain' in f:
+                uncertain = f['role_boundary_uncertain']
+                boundary_method = 'retained uncertain-boundary field'
+            else:
+                edge = np.zeros(roles.shape, bool)
+                edge[1:] |= (roles[1:] != roles[:-1]) & (roles[1:] > 0) & (roles[:-1] > 0)
+                edge[:, 1:] |= (roles[:, 1:] != roles[:, :-1]) & (roles[:, 1:] > 0) & (roles[:, :-1] > 0)
+                uncertain = distance_transform_edt(~edge) * spacing <= rule['role_boundary_radius_m'] if edge.any() else edge
+                boundary_method = 'reconstructed same precedent radius on retained full role field'
+        role_record = dict(meanings=rule['role_meanings'], boundary_method=boundary_method,
+            boundary_radius_m=rule['role_boundary_radius_m'], uncertain_eligible_cells=int((uncertain & mask).sum()))
+    return z, mask, roles, uncertain, role_record
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--project', type=Path, required=True)
@@ -48,10 +79,6 @@ def main():
         assert identities[item['path']] == item['sha256'], item['path']
         return p
 
-    def array(item, key):
-        with np.load(bound(item), allow_pickle=False) as f:
-            return f[key]
-
     approval = save('APPROVAL.json', dict(author_verbatim=profile['author_verbatim'],
         scope='Standing acceptance conditional on established qualifications; existing masks unchanged.',
         authority_profile=ident(args.profile.resolve()), new_resources=False,
@@ -75,29 +102,8 @@ def main():
             acceptance_evidence=sample.get('author_review_evidence', []) + [approval])
         frames = []
         for index, frame in enumerate(sample['frames']):
-            z = array(frame['source'], frame['height_key'])
-            mask = array(frame['mask'], frame['mask_key'])
-            assert mask.dtype == bool and list(mask.shape) == frame['shape']
-            transform = frame['transform']
-            assert transform[1] == transform[3] == 0 and transform[0] == -transform[4]
-            spacing = transform[0]
-            roles = uncertain = None
-            role_record = dict(meaning=rule.get('unpartitioned_role'))
-            if 'roles' in frame:
-                roles = array(frame['roles'], frame['role_key'])
-                assert {str(v) for v in np.unique(roles[mask])} <= set(rule['role_meanings'])
-                with np.load(bound(frame['roles']), allow_pickle=False) as f:
-                    if 'role_boundary_uncertain' in f:
-                        uncertain = f['role_boundary_uncertain']
-                        boundary_method = 'retained uncertain-boundary field'
-                    else:
-                        edge = np.zeros(roles.shape, bool)
-                        edge[1:] |= (roles[1:] != roles[:-1]) & (roles[1:] > 0) & (roles[:-1] > 0)
-                        edge[:, 1:] |= (roles[:, 1:] != roles[:, :-1]) & (roles[:, 1:] > 0) & (roles[:, :-1] > 0)
-                        uncertain = distance_transform_edt(~edge) * spacing <= rule['role_boundary_radius_m'] if edge.any() else edge
-                        boundary_method = 'reconstructed same precedent radius on retained full role field'
-                role_record = dict(meanings=rule['role_meanings'], boundary_method=boundary_method,
-                    boundary_radius_m=rule['role_boundary_radius_m'], uncertain_eligible_cells=int((uncertain & mask).sum()))
+            z, mask, roles, uncertain, role_record = read_frame(frame, rule, bound)
+            spacing = frame['transform'][0]
             data = relative_descriptors(z, mask, spacing, contract, roles=roles, role_boundary_uncertain=uncertain)
             frames.append(dict(index=index, frame=frame, role_interpretation=role_record, descriptors=data))
         area = sum(Decimal(f['descriptors']['eligible_source_cells']) * Decimal(str(f['descriptors']['source_spacing_m'])) ** 2 / Decimal(1000000) for f in frames)
