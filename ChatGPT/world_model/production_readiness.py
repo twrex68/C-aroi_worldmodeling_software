@@ -22,6 +22,7 @@ SCHEMA = "terrain-production-readiness-v1"
 _POLICY = json.loads((Path(__file__).parent / "profiles/worlds/cearoi/policy_v1.json").read_text(encoding="utf-8"))
 GLOBAL_LAND_GOAL_M = _POLICY["global_land_goal_m"]
 MAX_REPRESENTATIVE_SOURCE_RESOLUTION_M = _POLICY["maximum_representative_source_resolution_m"]
+BANK_REQUIREMENTS = _POLICY["district_reference_banks"]
 GATES = {"subclass_coverage", "authored_controls", "fine_stage_integration",
          "connected_fitting", "hydrology_interfaces", "process_closure",
          "fidelity_and_novelty", "recovery_and_resources", "gis_export", "author_review"}
@@ -59,6 +60,76 @@ def _bound_evidence(records):
         digest = record.get('sha256')
         _require(isinstance(digest, str) and bool(re.fullmatch(r'[0-9a-f]{64}', digest)),
                  'Bound evidence SHA-256 required')
+
+
+def reference_bank_status(bank: dict) -> dict:
+    """Check declared representative samples, not donor capacity or scientific truth.
+
+    Reuse the manifest's bound-evidence contract. Historical examples without
+    this metadata remain readable but cannot complete a generator bank.
+    """
+    samples, regions, physical_areas, continents = [], set(), set(), set()
+    area = 0.0
+    known_continents = {"Africa", "Antarctica", "Asia", "Europe",
+                        "North America", "Oceania", "South America"}
+    for example in bank["examples"]:
+        sample = example.get("representative_sample", {})
+        issues = []
+        value = sample.get("area_km2")
+        if (type(value) not in (int, float) or not math.isfinite(value)
+                or not BANK_REQUIREMENTS["minimum_sample_area_km2"] <= value
+                <= BANK_REQUIREMENTS["maximum_sample_area_km2"]):
+            issues.append("sample_area_missing_or_outside_1000_5000_km2")
+        region = sample.get("region_id")
+        physical = sample.get("physical_area_id")
+        for label, identity, used in (("region", region, regions),
+                                      ("physical_area", physical, physical_areas)):
+            if not isinstance(identity, str) or not identity.strip():
+                issues.append(label + "_missing")
+            elif identity.strip().casefold() in used:
+                issues.append(label + "_repeated")
+        continent = sample.get("continent")
+        if continent not in known_continents:
+            issues.append("continent_missing_or_unknown")
+        if sample.get("qualification_status") != "qualified":
+            issues.append("source_qualification_missing")
+        resolution = example.get("effective_resolution_m")
+        if (type(resolution) not in (int, float) or not math.isfinite(resolution)
+                or not 0 < resolution <= MAX_REPRESENTATIVE_SOURCE_RESOLUTION_M):
+            issues.append("effective_resolution_missing_or_invalid")
+        for field in ("qualification_evidence", "landscape_context_evidence"):
+            if not sample.get(field):
+                issues.append(field + "_missing")
+            else:
+                _bound_evidence(sample[field])
+        if not issues:
+            regions.add(region.strip().casefold())
+            physical_areas.add(physical.strip().casefold())
+            continents.add(continent)
+            area += value
+        samples.append({"id": example["id"], "metadata_meets_sample_targets": not issues,
+                        "issues": issues})
+    count = sum(row["metadata_meets_sample_targets"] for row in samples)
+    gaps = []
+    if not BANK_REQUIREMENTS["minimum_examples"] <= count <= BANK_REQUIREMENTS["maximum_examples"]:
+        gaps.append("needs_7_15_distinct_qualified_representative_samples")
+    if area < BANK_REQUIREMENTS["minimum_bank_area_km2"]:
+        gaps.append("representative_area_below_10000_km2")
+    exception = bank.get("continental_exception", {})
+    documented_exception = (exception.get("status") == "not_feasible"
+                            and isinstance(exception.get("reason"), str)
+                            and bool(exception["reason"].strip()) and bool(exception.get("evidence")))
+    if documented_exception:
+        _bound_evidence(exception["evidence"])
+    continental_target_met = len(continents) >= BANK_REQUIREMENTS["minimum_continents_where_possible"]
+    if not continental_target_met and not documented_exception:
+        gaps.append("three_continents_or_evidenced_feasibility_exception_required")
+    return {"bank_id": bank["id"], "metadata_meets_targets": not gaps,
+            "metadata_eligible_examples": count, "metadata_eligible_area_km2": area,
+            "continents": sorted(continents), "continental_target_met": continental_target_met,
+            "continental_exception_documented": bool(documented_exception),
+            "samples": samples, "gaps": gaps, "scientifically_qualified": False,
+            "limitation": "Declared metadata and evidence identities require scientific review; no generation-area cap is inferred."}
 
 
 def validate_manifest(doc: dict) -> None:
@@ -214,6 +285,7 @@ def _audit_runner_binding(doc: dict, root: Path):
 
 def audit_manifest(doc: dict, root: Path, *, verify_local_assets=False) -> dict:
     validate_manifest(doc)
+    bank_checks = [reference_bank_status(bank) for bank in doc["reference_banks"]]
     binding_report = _audit_runner_binding(doc, root) if "runner_binding" in doc else None
     checked = 0
     records = list(doc["code"])
@@ -221,6 +293,13 @@ def audit_manifest(doc: dict, root: Path, *, verify_local_assets=False) -> dict:
         records.extend(gate.get("evidence", []))
     for district in doc["districts"]:
         records.extend(district.get("binding_evidence", []))
+    for bank, check in zip(doc["reference_banks"], bank_checks):
+        for example in bank["examples"]:
+            sample = example.get("representative_sample", {})
+            for field in ("qualification_evidence", "landscape_context_evidence"):
+                records.extend(sample.get(field, []))
+        if check["continental_exception_documented"]:
+            records.extend(bank["continental_exception"]["evidence"])
     if verify_local_assets:
         records.extend(doc["local_assets"])
     for row in records:
@@ -242,10 +321,14 @@ def audit_manifest(doc: dict, root: Path, *, verify_local_assets=False) -> dict:
     # production integration path, not another self-declared manifest boolean.
     blockers.append('scientific_evidence_semantics_unverified')
     blockers.append('terrain_hydrology_climate_feedback_unverified')
+    if not bank_checks or any(not check["metadata_meets_targets"] for check in bank_checks):
+        blockers.append('district_reference_bank_requirements_unmet')
     return {"manifest_valid": True, "production_ready": False,
             "global_land_goal_m": GLOBAL_LAND_GOAL_M,
             "plan_land_spacing_m": doc["land_spacing_m"],
             "maximum_representative_source_resolution_m": MAX_REPRESENTATIVE_SOURCE_RESOLUTION_M,
+            "district_reference_bank_requirements": BANK_REQUIREMENTS,
+            "reference_bank_checks": bank_checks,
             "build_cycle_requirement": _POLICY["build_cycle"],
             "terrain_policy": {"path": "ChatGPT/world_model/profiles/worlds/cearoi/policy_v1.json",
                                "sha256": file_identity(Path(__file__).parent / "profiles/worlds/cearoi/policy_v1.json")["sha256"]},
