@@ -118,7 +118,7 @@ Regional and fine-context maps support review and extraction for later work. Sep
 
 Cëaroi remains the main integration and validation case. Detailed producer versions, experiments and evidence belong in the [current integration plan](ChatGPT/world_model/LP_PRODUCTION_INTEGRATION_PLAN_2026-11-07.md), [production manifest](ChatGPT/world_model/profiles/lp_production_manifest_v3.json), [test guide](ChatGPT/world_model/TESTING.md) and [scientific work record](ChatGPT/world_model/LP_EARTH_SEEDED_REPAIR_PLAN_2026-10-31.md). The work record is chronological: later decisions qualify or supersede earlier entries.
 
-Current source-support checkpoint: the [Uruguay exclusion proposal](ChatGPT/world_model/URUGUAY_FINAL_QUALIFICATION_2026-11-11.md) offers 334.600000 km2 for author confirmation. A1 admission remains 6,920.196875 km2; even confirmation would leave 519.203125 km2 short before selection losses. This is source-bank review, not the generated 50 m Lishan/Palantine plate.
+Current source-support checkpoint: the author [confirmed the Uruguay addition](ChatGPT/world_model/URUGUAY_CONFIRMATION_SPAIN_CHECKS_2026-11-11.md). A1 now admits 7,254.796875 km2 across eight examples, with 519.203125 km2 still missing before selection losses and USGS supplying 88.44 percent. Two wider Spanish grids are retained for qualification; their 1,800 km2 raw capacity is not admitted. Three further review layouts need allowance. This is source-bank preparation for the generated 50 m Lishan/Palantine plate.
 
 ## Repository organization
 
