@@ -1,0 +1,602 @@
+{
+  "id": "campina_cordoba",
+  "consumer_contract": {
+    "schema": "reference-use-v1",
+    "permitted_uses": [
+      "relative_landform_comparison"
+    ],
+    "prohibited_uses": [
+      "absolute_height_fusion",
+      "calibrated_error_weights",
+      "erosion_rate_calibration",
+      "earth_patch_seed"
+    ],
+    "source_kind": "DTM",
+    "datum": "Product lineage orthometric; exact local realization unresolved",
+    "licence": "CC BY 4.0",
+    "attribution": "IGN/CNIG, scne.es",
+    "uncertainty": {
+      "local_absolute_error_status": "unmeasured",
+      "local_error_sigma_m": null,
+      "inverse_variance_weight": null,
+      "provider_accuracy_is_local_measurement": false
+    },
+    "mask_rule": "all_contributing_cells_eligible",
+    "role_rule": "separate_roles_exclude_uncertain_boundaries",
+    "no_raw_patch_export": true,
+    "limitations": [
+      "Integer-metre delivered heights; quantization is not total error.",
+      "PNOA 2013 imagery, managed landscape, precise local datum realization unresolved.",
+      "Shared Andalusian parent and provider with Guadalete; geographical separation is not statistical independence."
+    ],
+    "source_evidence": [
+      {
+        "path": "ChatGPT/world_model/evidence/LP_R04_20261025/bi12r2/out/BANK_REPORT.json",
+        "sha256": "9f1329852f160510ad83039a4640b2b93df277800d85a73e17d9aeeb213d5641"
+      },
+      {
+        "path": "ChatGPT/world_model/evidence/LP_R04_20261025/a1_qualification_checkpoint_20261112/QUALIFICATION_DECISIONS.json",
+        "sha256": "f027465c71d5d892150856b2827e41e75748ebc253192e9d21442746e6c8d77d"
+      },
+      {
+        "path": "ChatGPT/world_model/evidence/LP_R04_20261025/uci12/out/BANK_REPORT.json",
+        "sha256": "41460e54c6284998850e7f9d6d6c7fded03d5f740bfb009b767d2f99f425b8f0"
+      },
+      {
+        "path": "ChatGPT/world_model/LP_E024_QUALIFICATION_ROUND_2026-11-10.md",
+        "sha256": "71b4624ce6ed97b0db22a2187543f255bc1643b2b2ade85e8f1f2c4fa9350c1e"
+      },
+      {
+        "path": "ChatGPT/world_model/A1_REFERENCE_QUALIFICATION_2026-11-12.md",
+        "sha256": "009008d24c522ff58615db84817c059f753bae696ea18aa8ef5e64c3ced3057c"
+      },
+      {
+        "path": "ChatGPT/world_model/RETAINED_SOURCE_REVIEW_2026-11-12.md",
+        "sha256": "593e295ae083a17e5acd571b1e6251acec59d1d727126ff5213111ab5a3f1621"
+      },
+      {
+        "path": "ChatGPT/world_model/URUGUAY_REFERENCE_CONFIRMATION_2026-11-12.md",
+        "sha256": "6e19186c7c420e391ec3347c0c5cb93fc2095c66d2360da01e5a014c42be351d"
+      }
+    ],
+    "acceptance_evidence": [
+      {
+        "path": "ChatGPT/world_model/evidence/LP_R04_20261025/bi12r2/out/APPROVAL.json",
+        "sha256": "b9dd88a0747e7036424a16c85cbe44da7367cfa1030338a997ba4c80585c3f3e"
+      },
+      {
+        "path": "ChatGPT/world_model/evidence/LP_R04_20261025/ruq12/out/APPROVAL.json",
+        "sha256": "d12f7c5c3738d88f150fe8998756b6b10630e76374eea1f91d695b3dec871b41"
+      }
+    ]
+  },
+  "frames": [
+    {
+      "index": 0,
+      "frame": {
+        "source": {
+          "path": "ChatGPT/world_model/evidence/LP_R04_20261025/rs12/out/campina_cordoba.npz",
+          "sha256": "09326f5f10560a3880e0e2f1477bb5f8dbde9499c4c85fad282d5bae7cd3fb18"
+        },
+        "height_key": "height_m",
+        "mask": {
+          "path": "ChatGPT/world_model/evidence/LP_R04_20261025/rs12/out/campina_cordoba.npz",
+          "sha256": "09326f5f10560a3880e0e2f1477bb5f8dbde9499c4c85fad282d5bae7cd3fb18"
+        },
+        "mask_key": "candidate_landscape",
+        "roles": {
+          "path": "ChatGPT/world_model/evidence/LP_R04_20261025/rs12/out/campina_cordoba.npz",
+          "sha256": "09326f5f10560a3880e0e2f1477bb5f8dbde9499c4c85fad282d5bae7cd3fb18"
+        },
+        "role_key": "role",
+        "core_role": 1,
+        "imagery": {
+          "path": "ChatGPT/world_model/evidence/LP_R04_20261025/rs12/out/campina_cordoba.npz",
+          "sha256": "09326f5f10560a3880e0e2f1477bb5f8dbde9499c4c85fad282d5bae7cd3fb18"
+        },
+        "transform": [
+          25.0,
+          0.0,
+          311562.5,
+          0.0,
+          -25.0,
+          4182487.5,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "crs": "EPSG:25830",
+        "shape": [
+          2000,
+          2000
+        ]
+      },
+      "role_interpretation": {
+        "meanings": {
+          "1": "reviewed rolling core",
+          "2": "lowland/valley context",
+          "3": "structural/steeper context, geological assignment unresolved",
+          "4": "mixed outer landscape context"
+        },
+        "boundary_method": "reconstructed same precedent radius on retained full role field",
+        "boundary_radius_m": 150,
+        "uncertain_eligible_cells": 40239
+      },
+      "descriptors": {
+        "schema": "relative-reference-descriptors-v1",
+        "permitted_use": "relative_landform_comparison",
+        "source_spacing_m": 25.0,
+        "target_spacing_m": 50,
+        "source_shape": [
+          2000,
+          2000
+        ],
+        "target_shape": [
+          1000,
+          1000
+        ],
+        "eligible_source_cells": 1985055,
+        "cropped_edge_source_cells": 0,
+        "complete_target_cells": 492435,
+        "roles": {
+          "landscape_context": {
+            "target_cells": 492435,
+            "area_km2": 1231.0875,
+            "lags": {
+              "50": {
+                "grid_x": {
+                  "pairs": 487809,
+                  "signed_difference_p05_p50_p95_m": [
+                    -5.0,
+                    0.25,
+                    5.25
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    0.0,
+                    1.5,
+                    6.75
+                  ]
+                },
+                "grid_y": {
+                  "pairs": 487753,
+                  "signed_difference_p05_p50_p95_m": [
+                    -5.0,
+                    0.0,
+                    5.75
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    0.0,
+                    1.5,
+                    7.0
+                  ]
+                }
+              },
+              "250": {
+                "grid_x": {
+                  "pairs": 472181,
+                  "signed_difference_p05_p50_p95_m": [
+                    -19.0,
+                    1.0,
+                    19.5
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    0.5,
+                    6.0,
+                    25.0
+                  ]
+                },
+                "grid_y": {
+                  "pairs": 471382,
+                  "signed_difference_p05_p50_p95_m": [
+                    -18.75,
+                    0.0,
+                    21.5
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    0.5,
+                    6.25,
+                    26.0
+                  ]
+                }
+              },
+              "1000": {
+                "grid_x": {
+                  "pairs": 433330,
+                  "signed_difference_p05_p50_p95_m": [
+                    -38.0,
+                    4.25,
+                    43.5
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    1.25,
+                    14.25,
+                    52.75
+                  ]
+                },
+                "grid_y": {
+                  "pairs": 427850,
+                  "signed_difference_p05_p50_p95_m": [
+                    -41.75,
+                    1.25,
+                    49.0
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    1.25,
+                    15.75,
+                    57.0
+                  ]
+                }
+              }
+            }
+          },
+          "role_1": {
+            "target_cells": 336087,
+            "area_km2": 840.2175,
+            "lags": {
+              "50": {
+                "grid_x": {
+                  "pairs": 334090,
+                  "signed_difference_p05_p50_p95_m": [
+                    -5.25,
+                    0.25,
+                    5.25
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    0.0,
+                    1.75,
+                    6.5
+                  ]
+                },
+                "grid_y": {
+                  "pairs": 334140,
+                  "signed_difference_p05_p50_p95_m": [
+                    -5.0,
+                    0.0,
+                    5.5
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    0.0,
+                    1.75,
+                    6.5
+                  ]
+                }
+              },
+              "250": {
+                "grid_x": {
+                  "pairs": 326525,
+                  "signed_difference_p05_p50_p95_m": [
+                    -19.25,
+                    1.0,
+                    19.25
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    0.5,
+                    6.25,
+                    24.25
+                  ]
+                },
+                "grid_y": {
+                  "pairs": 326738,
+                  "signed_difference_p05_p50_p95_m": [
+                    -18.5,
+                    0.0,
+                    21.0
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    0.5,
+                    6.5,
+                    25.0
+                  ]
+                }
+              },
+              "1000": {
+                "grid_x": {
+                  "pairs": 302597,
+                  "signed_difference_p05_p50_p95_m": [
+                    -40.0,
+                    4.0,
+                    41.5
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    1.5,
+                    14.75,
+                    51.75
+                  ]
+                },
+                "grid_y": {
+                  "pairs": 303475,
+                  "signed_difference_p05_p50_p95_m": [
+                    -41.5,
+                    0.25,
+                    47.25
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    1.5,
+                    16.75,
+                    54.75
+                  ]
+                }
+              }
+            }
+          },
+          "role_2": {
+            "target_cells": 35997,
+            "area_km2": 89.9925,
+            "lags": {
+              "50": {
+                "grid_x": {
+                  "pairs": 34939,
+                  "signed_difference_p05_p50_p95_m": [
+                    -2.0,
+                    0.25,
+                    2.5
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    0.0,
+                    0.5,
+                    3.25
+                  ]
+                },
+                "grid_y": {
+                  "pairs": 34902,
+                  "signed_difference_p05_p50_p95_m": [
+                    -2.0,
+                    0.0,
+                    3.0
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    0.0,
+                    0.5,
+                    3.5
+                  ]
+                }
+              },
+              "250": {
+                "grid_x": {
+                  "pairs": 31290,
+                  "signed_difference_p05_p50_p95_m": [
+                    -6.5,
+                    1.0,
+                    9.0
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    0.0,
+                    1.75,
+                    11.5
+                  ]
+                },
+                "grid_y": {
+                  "pairs": 31244,
+                  "signed_difference_p05_p50_p95_m": [
+                    -7.0,
+                    0.75,
+                    11.5
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    0.0,
+                    1.75,
+                    12.712499999999636
+                  ]
+                }
+              },
+              "1000": {
+                "grid_x": {
+                  "pairs": 22191,
+                  "signed_difference_p05_p50_p95_m": [
+                    -12.0,
+                    3.0,
+                    20.5
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    0.75,
+                    4.0,
+                    22.5
+                  ]
+                },
+                "grid_y": {
+                  "pairs": 23241,
+                  "signed_difference_p05_p50_p95_m": [
+                    -5.0,
+                    3.0,
+                    21.25
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    0.5,
+                    3.5,
+                    22.25
+                  ]
+                }
+              }
+            }
+          },
+          "role_3": {
+            "target_cells": 19402,
+            "area_km2": 48.505,
+            "lags": {
+              "50": {
+                "grid_x": {
+                  "pairs": 18668,
+                  "signed_difference_p05_p50_p95_m": [
+                    -7.0,
+                    0.5,
+                    7.5
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    0.25,
+                    2.5,
+                    8.75
+                  ]
+                },
+                "grid_y": {
+                  "pairs": 18840,
+                  "signed_difference_p05_p50_p95_m": [
+                    -7.0,
+                    0.0,
+                    8.0
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    0.25,
+                    2.5,
+                    9.25
+                  ]
+                }
+              },
+              "250": {
+                "grid_x": {
+                  "pairs": 16446,
+                  "signed_difference_p05_p50_p95_m": [
+                    -27.5,
+                    2.5,
+                    30.75
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    0.75,
+                    10.0,
+                    35.25
+                  ]
+                },
+                "grid_y": {
+                  "pairs": 17044,
+                  "signed_difference_p05_p50_p95_m": [
+                    -26.75,
+                    -0.75,
+                    32.5
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    0.75,
+                    10.25,
+                    36.25
+                  ]
+                }
+              },
+              "1000": {
+                "grid_x": {
+                  "pairs": 11720,
+                  "signed_difference_p05_p50_p95_m": [
+                    -40.25,
+                    13.0,
+                    76.01249999999982
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    2.0,
+                    24.0,
+                    78.25
+                  ]
+                },
+                "grid_y": {
+                  "pairs": 12949,
+                  "signed_difference_p05_p50_p95_m": [
+                    -58.5,
+                    0.5,
+                    81.75
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    2.75,
+                    28.0,
+                    85.25
+                  ]
+                }
+              }
+            }
+          },
+          "role_4": {
+            "target_cells": 89957,
+            "area_km2": 224.8925,
+            "lags": {
+              "50": {
+                "grid_x": {
+                  "pairs": 88350,
+                  "signed_difference_p05_p50_p95_m": [
+                    -5.5,
+                    0.25,
+                    5.75
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    0.0,
+                    1.5,
+                    7.5
+                  ]
+                },
+                "grid_y": {
+                  "pairs": 88627,
+                  "signed_difference_p05_p50_p95_m": [
+                    -5.75,
+                    0.0,
+                    6.75
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    0.0,
+                    1.75,
+                    8.5
+                  ]
+                }
+              },
+              "250": {
+                "grid_x": {
+                  "pairs": 83279,
+                  "signed_difference_p05_p50_p95_m": [
+                    -18.75,
+                    1.0,
+                    21.5
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    0.25,
+                    6.0,
+                    26.75
+                  ]
+                },
+                "grid_y": {
+                  "pairs": 84105,
+                  "signed_difference_p05_p50_p95_m": [
+                    -20.5,
+                    0.0,
+                    25.5
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    0.25,
+                    6.75,
+                    30.0
+                  ]
+                }
+              },
+              "1000": {
+                "grid_x": {
+                  "pairs": 71830,
+                  "signed_difference_p05_p50_p95_m": [
+                    -33.0,
+                    6.0,
+                    48.0
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    1.0,
+                    14.5,
+                    53.38750000000073
+                  ]
+                },
+                "grid_y": {
+                  "pairs": 72129,
+                  "signed_difference_p05_p50_p95_m": [
+                    -44.5,
+                    1.0,
+                    57.5
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    1.25,
+                    17.25,
+                    64.75
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "raw_source_patch_exported": false,
+        "calibrated_uncertainty": false,
+        "meaning": "Eligible relative-height differences; not drainage topology, process rates or complete bank fidelity."
+      }
+    }
+  ],
+  "qualification_scope": "relative_landform_comparison",
+  "complete_catchment_claim": false,
+  "morphology_generation_validated": false
+}

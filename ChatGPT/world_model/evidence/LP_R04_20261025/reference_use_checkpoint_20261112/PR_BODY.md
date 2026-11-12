@@ -1,0 +1,7 @@
+Closes A1 source-use qualification for relative landform comparison. Eight accepted landscapes retain 12,322.325625 km2 across four continents; exact complete-cell reduction leaves 12,071.28 km2 of eligible 50 m comparison support, with every example above 1,000 km2. Manifest v6 binds the permitted use, source lineage/licences, unknown absolute errors and existing masks.
+
+The consumer excludes held observations from every measurement stencil, separates reviewed roles and uncertain boundaries, and exports summaries rather than Earth patches. It refuses absolute-height fusion, invented error weights and erosion-rate calibration. Source masks, terrain pins and production gates remain unchanged. Full carver descriptors and generated-terrain fidelity still require their own evidence; concurrent untracked carver work is preserved outside this PR.
+
+Validation: independent all-source readback, nine frames, 240 distributions and 33 hashes. Eight added regressions cover analytical planes, datum shifts, excluded-cell poison, gaps, role uncertainty and forbidden uses. Complete local suite: 339 passed, zero skips, including nine concurrent tests at their loaded snapshot; the tracked branch contains 330 tests. The initial suite failure exposed a missing profile-index entry, now fixed and retained as evidence. Five owned jobs are charged; no downloads, layouts or terrain attempts.
+
+Generated with Codex.
