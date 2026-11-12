@@ -1,0 +1,503 @@
+{
+  "id": "nz_southland_downs",
+  "consumer_contract": {
+    "schema": "reference-use-v1",
+    "permitted_uses": [
+      "relative_landform_comparison"
+    ],
+    "prohibited_uses": [
+      "absolute_height_fusion",
+      "calibrated_error_weights",
+      "erosion_rate_calibration",
+      "earth_patch_seed"
+    ],
+    "source_kind": "DTM",
+    "datum": "NZVD2016",
+    "licence": "CC BY 4.0",
+    "attribution": "Environment Southland, Aerial Surveys Ltd; LINZ lineage",
+    "uncertainty": {
+      "local_absolute_error_status": "unmeasured",
+      "local_error_sigma_m": null,
+      "inverse_variance_weight": null,
+      "provider_accuracy_is_local_measurement": false
+    },
+    "mask_rule": "all_contributing_cells_eligible",
+    "role_rule": "separate_roles_exclude_uncertain_boundaries",
+    "no_raw_patch_export": true,
+    "limitations": [
+      "NZVD2016 product lineage; advertised accuracy is not measured local error.",
+      "January-April 2023 imagery and bounded mapped works; minor farm ponds/drains may remain.",
+      "Broad visual role polygons are not surveyed geological contacts; boundary uncertainty stays excluded from role-specific comparisons."
+    ],
+    "source_evidence": [
+      {
+        "path": "ChatGPT/world_model/evidence/LP_R04_20261025/bi12r2/out/BANK_REPORT.json",
+        "sha256": "9f1329852f160510ad83039a4640b2b93df277800d85a73e17d9aeeb213d5641"
+      },
+      {
+        "path": "ChatGPT/world_model/LP_E024_QUALIFICATION_ROUND_2026-11-10.md",
+        "sha256": "71b4624ce6ed97b0db22a2187543f255bc1643b2b2ade85e8f1f2c4fa9350c1e"
+      },
+      {
+        "path": "ChatGPT/world_model/A1_REFERENCE_QUALIFICATION_2026-11-12.md",
+        "sha256": "009008d24c522ff58615db84817c059f753bae696ea18aa8ef5e64c3ced3057c"
+      },
+      {
+        "path": "ChatGPT/world_model/RETAINED_SOURCE_REVIEW_2026-11-12.md",
+        "sha256": "593e295ae083a17e5acd571b1e6251acec59d1d727126ff5213111ab5a3f1621"
+      },
+      {
+        "path": "ChatGPT/world_model/URUGUAY_REFERENCE_CONFIRMATION_2026-11-12.md",
+        "sha256": "6e19186c7c420e391ec3347c0c5cb93fc2095c66d2360da01e5a014c42be351d"
+      }
+    ],
+    "acceptance_evidence": [
+      {
+        "path": "ChatGPT/world_model/evidence/LP_R04_20261025/bi12r2/out/APPROVAL.json",
+        "sha256": "b9dd88a0747e7036424a16c85cbe44da7367cfa1030338a997ba4c80585c3f3e"
+      },
+      {
+        "path": "ChatGPT/world_model/evidence/LP_R04_20261025/ruq12/out/APPROVAL.json",
+        "sha256": "d12f7c5c3738d88f150fe8998756b6b10630e76374eea1f91d695b3dec871b41"
+      }
+    ]
+  },
+  "frames": [
+    {
+      "index": 0,
+      "frame": {
+        "source": {
+          "path": "ChatGPT/world_model/evidence/LP_R04_20261025/lc12/out/nz_southland_downs.npz",
+          "sha256": "8d62c3720f55afbba3110cbb3309c4cafc0827f617db15e4ac84480041d5338a"
+        },
+        "height_key": "height_m",
+        "mask": {
+          "path": "ChatGPT/world_model/evidence/LP_R04_20261025/rs12/out/southland_roles.npz",
+          "sha256": "b1c2cabf65ba5ffe9347728281779ad490fd25b8c26cff2826d4128b97ad1b7c"
+        },
+        "mask_key": "candidate_landscape",
+        "roles": {
+          "path": "ChatGPT/world_model/evidence/LP_R04_20261025/rs12/out/southland_roles.npz",
+          "sha256": "b1c2cabf65ba5ffe9347728281779ad490fd25b8c26cff2826d4128b97ad1b7c"
+        },
+        "role_key": "role",
+        "core_role": 1,
+        "imagery": {
+          "path": "ChatGPT/world_model/evidence/LP_R04_20261025/rd12/out/southland_direct_25m.npz",
+          "sha256": "0d6e81fa03d41841614ebd4824fde0aa935886c6552d7d12b4d11638c2027236"
+        },
+        "transform": [
+          25.0,
+          0.0,
+          -25000.0,
+          0.0,
+          -25.0,
+          25000.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "crs": "PROJCS[\"unknown\",GEOGCS[\"unknown\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433]],PROJECTION[\"Azimuthal_Equidistant\"],PARAMETER[\"latitude_of_center\",-46.1],PARAMETER[\"longitude_of_center\",168.6],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH]]",
+        "shape": [
+          2000,
+          2000
+        ]
+      },
+      "role_interpretation": {
+        "meanings": {
+          "1": "reviewed rolling southern apron",
+          "2": "lowland/transition context",
+          "3": "structural hill context"
+        },
+        "boundary_method": "retained uncertain-boundary field",
+        "boundary_radius_m": 250,
+        "uncertain_eligible_cells": 119965
+      },
+      "descriptors": {
+        "schema": "relative-reference-descriptors-v1",
+        "permitted_use": "relative_landform_comparison",
+        "source_spacing_m": 25.0,
+        "target_spacing_m": 50,
+        "source_shape": [
+          2000,
+          2000
+        ],
+        "target_shape": [
+          1000,
+          1000
+        ],
+        "eligible_source_cells": 3181665,
+        "cropped_edge_source_cells": 0,
+        "complete_target_cells": 772565,
+        "roles": {
+          "landscape_context": {
+            "target_cells": 772565,
+            "area_km2": 1931.4125,
+            "lags": {
+              "50": {
+                "grid_x": {
+                  "pairs": 748453,
+                  "signed_difference_p05_p50_p95_m": [
+                    -10.267656707763672,
+                    -0.007902145385742188,
+                    10.800359344482423
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    0.050789833068847656,
+                    1.5732612609863281,
+                    13.984672546386722
+                  ]
+                },
+                "grid_y": {
+                  "pairs": 750705,
+                  "signed_difference_p05_p50_p95_m": [
+                    -12.346345520019531,
+                    -0.1032562255859375,
+                    11.166497802734364
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    0.05727844238281252,
+                    1.7146587371826172,
+                    15.731243133544904
+                  ]
+                }
+              },
+              "250": {
+                "grid_x": {
+                  "pairs": 660586,
+                  "signed_difference_p05_p50_p95_m": [
+                    -41.97239971160889,
+                    -0.027640342712402344,
+                    43.50853729248047
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    0.1827836036682129,
+                    7.011518478393555,
+                    56.662940979003906
+                  ]
+                },
+                "grid_y": {
+                  "pairs": 669476,
+                  "signed_difference_p05_p50_p95_m": [
+                    -46.323781967163086,
+                    -0.5803050994873047,
+                    43.38088130950928
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    0.2549781799316406,
+                    6.77604866027832,
+                    61.371410846710205
+                  ]
+                }
+              },
+              "1000": {
+                "grid_x": {
+                  "pairs": 422298,
+                  "signed_difference_p05_p50_p95_m": [
+                    -121.80277252197266,
+                    0.12270832061767578,
+                    123.13268527984583
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    0.892076587677002,
+                    29.255144119262695,
+                    154.54513149261444
+                  ]
+                },
+                "grid_y": {
+                  "pairs": 436669,
+                  "signed_difference_p05_p50_p95_m": [
+                    -122.46415710449219,
+                    -2.7793445587158203,
+                    123.68009033203118
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    1.2842966079711915,
+                    25.529075622558594,
+                    161.18088226318346
+                  ]
+                }
+              }
+            }
+          },
+          "role_1": {
+            "target_cells": 119299,
+            "area_km2": 298.2475,
+            "lags": {
+              "50": {
+                "grid_x": {
+                  "pairs": 114919,
+                  "signed_difference_p05_p50_p95_m": [
+                    -4.151700019836426,
+                    0.05638694763183594,
+                    3.9223821640014633
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    0.04552450180053711,
+                    0.7375092506408691,
+                    5.684352493286132
+                  ]
+                },
+                "grid_y": {
+                  "pairs": 114896,
+                  "signed_difference_p05_p50_p95_m": [
+                    -4.7934465408325195,
+                    -0.09113383293151855,
+                    4.396947145462036
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    0.04967951774597168,
+                    0.8457560539245605,
+                    6.322997331619263
+                  ]
+                }
+              },
+              "250": {
+                "grid_x": {
+                  "pairs": 98745,
+                  "signed_difference_p05_p50_p95_m": [
+                    -12.818948745727537,
+                    0.2244396209716797,
+                    12.869236373901334
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    0.16094007492065432,
+                    2.537982940673828,
+                    17.054232025146483
+                  ]
+                },
+                "grid_y": {
+                  "pairs": 98549,
+                  "signed_difference_p05_p50_p95_m": [
+                    -13.705885314941405,
+                    -0.5032100677490234,
+                    13.039652633666986
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    0.20104408264160156,
+                    3.065121650695801,
+                    17.543204879760737
+                  ]
+                }
+              },
+              "1000": {
+                "grid_x": {
+                  "pairs": 53486,
+                  "signed_difference_p05_p50_p95_m": [
+                    -28.744375228881836,
+                    1.1460754871368408,
+                    29.68485403060913
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    0.46543407440185547,
+                    7.263872146606445,
+                    37.056804895401
+                  ]
+                },
+                "grid_y": {
+                  "pairs": 53266,
+                  "signed_difference_p05_p50_p95_m": [
+                    -31.43225383758545,
+                    -1.7896862030029297,
+                    28.432170391082764
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    0.5729427337646484,
+                    8.509571552276611,
+                    36.4214506149292
+                  ]
+                }
+              }
+            }
+          },
+          "role_2": {
+            "target_cells": 261882,
+            "area_km2": 654.705,
+            "lags": {
+              "50": {
+                "grid_x": {
+                  "pairs": 248229,
+                  "signed_difference_p05_p50_p95_m": [
+                    -5.064501953124999,
+                    0.01818084716796875,
+                    7.15104370117187
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    0.027835273742675783,
+                    0.4578971862792969,
+                    9.456217956542964
+                  ]
+                },
+                "grid_y": {
+                  "pairs": 250552,
+                  "signed_difference_p05_p50_p95_m": [
+                    -6.825759696960448,
+                    -0.10645723342895508,
+                    6.306172180175778
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    0.03149328231811524,
+                    0.4065525531768799,
+                    9.707575988769523
+                  ]
+                }
+              },
+              "250": {
+                "grid_x": {
+                  "pairs": 199590,
+                  "signed_difference_p05_p50_p95_m": [
+                    -17.461786556243894,
+                    0.09747791290283203,
+                    28.253028106689435
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    0.08920269012451172,
+                    1.834670066833496,
+                    35.41831674575804
+                  ]
+                },
+                "grid_y": {
+                  "pairs": 209482,
+                  "signed_difference_p05_p50_p95_m": [
+                    -22.659395790100096,
+                    -0.5515308380126953,
+                    20.99045066833495
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    0.13751699924468994,
+                    1.4412641525268555,
+                    32.65137019157404
+                  ]
+                }
+              },
+              "1000": {
+                "grid_x": {
+                  "pairs": 81586,
+                  "signed_difference_p05_p50_p95_m": [
+                    -40.523831367492676,
+                    1.1298251152038574,
+                    90.21702766418457
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    0.3710441589355469,
+                    10.597911357879639,
+                    100.32226943969727
+                  ]
+                },
+                "grid_y": {
+                  "pairs": 100389,
+                  "signed_difference_p05_p50_p95_m": [
+                    -53.54943008422852,
+                    -2.35064697265625,
+                    54.19532852172843
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    0.7779579162597657,
+                    6.108650207519531,
+                    75.00227279663085
+                  ]
+                }
+              }
+            }
+          },
+          "role_3": {
+            "target_cells": 360683,
+            "area_km2": 901.7075,
+            "lags": {
+              "50": {
+                "grid_x": {
+                  "pairs": 353884,
+                  "signed_difference_p05_p50_p95_m": [
+                    -13.157272481918335,
+                    -0.1571650505065918,
+                    13.69135742187498
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    0.1482719421386719,
+                    4.028051376342773,
+                    16.55730514526367
+                  ]
+                },
+                "grid_y": {
+                  "pairs": 354103,
+                  "signed_difference_p05_p50_p95_m": [
+                    -15.972968292236327,
+                    -0.11955833435058594,
+                    14.86747589111328
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    0.16010799407958987,
+                    4.545890808105469,
+                    18.82158203124999
+                  ]
+                }
+              },
+              "250": {
+                "grid_x": {
+                  "pairs": 328775,
+                  "signed_difference_p05_p50_p95_m": [
+                    -52.52017059326172,
+                    -0.8490715026855469,
+                    55.60666084289549
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    0.6275341033935548,
+                    16.494901657104492,
+                    66.59496994018552
+                  ]
+                },
+                "grid_y": {
+                  "pairs": 329238,
+                  "signed_difference_p05_p50_p95_m": [
+                    -60.64402275085449,
+                    -0.9008603096008301,
+                    59.16319885253903
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    0.6756157875061035,
+                    17.170933723449707,
+                    74.4932022094726
+                  ]
+                }
+              },
+              "1000": {
+                "grid_x": {
+                  "pairs": 254230,
+                  "signed_difference_p05_p50_p95_m": [
+                    -138.6686647415161,
+                    -3.2634830474853516,
+                    141.72260856628415
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    2.831897020339966,
+                    49.1993293762207,
+                    171.46227951049795
+                  ]
+                },
+                "grid_y": {
+                  "pairs": 252922,
+                  "signed_difference_p05_p50_p95_m": [
+                    -146.7652931213379,
+                    -8.251531600952148,
+                    151.16550827026367
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    2.803543472290039,
+                    49.50978088378906,
+                    182.12136344909663
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "raw_source_patch_exported": false,
+        "calibrated_uncertainty": false,
+        "meaning": "Eligible relative-height differences; not drainage topology, process rates or complete bank fidelity."
+      }
+    }
+  ],
+  "qualification_scope": "relative_landform_comparison",
+  "complete_catchment_claim": false,
+  "morphology_generation_validated": false
+}

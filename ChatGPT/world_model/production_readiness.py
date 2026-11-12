@@ -95,6 +95,10 @@ def reference_bank_status(bank: dict) -> dict:
             issues.append("continent_missing_or_unknown")
         if sample.get("qualification_status") != "qualified":
             issues.append("source_qualification_missing")
+        if 'qualification_scope' in sample:
+            from .reference_use import USE, validate_use_contract
+            _require(sample['qualification_scope'] == USE, 'Unknown reference qualification scope')
+            validate_use_contract(sample.get('consumer_contract'))
         resolution = example.get("effective_resolution_m")
         if (type(resolution) not in (int, float) or not math.isfinite(resolution)
                 or not 0 < resolution <= MAX_REPRESENTATIVE_SOURCE_RESOLUTION_M):
@@ -131,6 +135,7 @@ def reference_bank_status(bank: dict) -> dict:
             continents.add(continent)
             area += value
         samples.append({"id": example["id"], "size_screened": bool(size_screened),
+                        "qualification_scope": sample.get('qualification_scope', 'historical_unspecified'),
                         "metadata_meets_sample_targets": not issues,
                         "issues": issues})
     count = sum(row["metadata_meets_sample_targets"] for row in samples)

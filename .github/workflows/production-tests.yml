@@ -51,8 +51,8 @@ jobs:
           with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as stream:
               stream.write('PYTHONPATH=' + paths + '\n')
               stream.write('NUMBA_CACHE_DIR=' + str(Path(os.environ['RUNNER_TEMP']) / 'numba-cache') + '\n')
-      - name: Verify reference inventory v5 and preserved runner binding (not terrain acceptance)
-        run: python -B -m world_model.production_readiness ChatGPT/world_model/profiles/lp_production_manifest_v5.json
+      - name: Verify use-qualified inventory v6 and preserved runner binding (not terrain acceptance)
+        run: python -B -m world_model.production_readiness ChatGPT/world_model/profiles/lp_production_manifest_v6.json
       - name: Run reusable tests
         run: python -B ChatGPT/world_model/tools/run_contract_tests_v5.py --report test-results/contracts.json
       - name: Retain failures, skips and timing

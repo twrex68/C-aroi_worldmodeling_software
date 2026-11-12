@@ -79,6 +79,34 @@ class ProductionReadinessTests(unittest.TestCase):
         for key in ('stages', 'code', 'runner_binding', 'gates', 'districts', 'preservation'):
             self.assertEqual(current[key], previous[key], key)
 
+    def test_use_qualified_inventory_preserves_sources_and_terrain_holds(self):
+        previous = json.loads((MANIFEST.parent / 'lp_production_manifest_v5.json').read_text(encoding='utf-8'))
+        current = json.loads((MANIFEST.parent / 'lp_production_manifest_v6.json').read_text(encoding='utf-8'))
+        report = audit_manifest(current, ROOT)
+        bank = report['reference_bank_checks'][0]
+        self.assertTrue(bank['metadata_meets_targets'])
+        self.assertEqual(bank['metadata_eligible_examples'], 8)
+        self.assertAlmostEqual(bank['metadata_eligible_area_km2'], 12322.325625)
+        self.assertEqual(len(bank['continents']), 4)
+        self.assertFalse(bank['scientifically_qualified'])
+        self.assertFalse(report['production_ready'])
+        old = {e['id']: e for e in previous['reference_banks'][0]['examples']}
+        for example in current['reference_banks'][0]['examples']:
+            sample = example['representative_sample']
+            self.assertEqual(sample['frames'], old[example['id']]['representative_sample']['frames'])
+            self.assertEqual(sample['qualification_scope'], 'relative_landform_comparison')
+            self.assertIsNone(sample['consumer_contract']['uncertainty']['local_error_sigma_m'])
+            self.assertIn('earth_patch_seed', sample['consumer_contract']['prohibited_uses'])
+        for key in ('stages', 'code', 'runner_binding', 'gates', 'districts', 'preservation', 'local_assets'):
+            self.assertEqual(current[key], previous[key], key)
+
+    def test_use_qualification_requires_its_executable_policy(self):
+        current = json.loads((MANIFEST.parent / 'lp_production_manifest_v6.json').read_text(encoding='utf-8'))
+        sample = current['reference_banks'][0]['examples'][0]['representative_sample']
+        sample['consumer_contract']['uncertainty']['inverse_variance_weight'] = 1
+        with self.assertRaises(ContractError):
+            audit_manifest(current, ROOT)
+
     def test_reference_bank_sample_area_and_total_are_separate(self):
         bank = self.representative_bank(area=1000)
         report = reference_bank_status(bank)

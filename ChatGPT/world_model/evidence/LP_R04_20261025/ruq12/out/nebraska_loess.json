@@ -1,0 +1,219 @@
+{
+  "id": "nebraska_loess",
+  "consumer_contract": {
+    "schema": "reference-use-v1",
+    "permitted_uses": [
+      "relative_landform_comparison"
+    ],
+    "prohibited_uses": [
+      "absolute_height_fusion",
+      "calibrated_error_weights",
+      "erosion_rate_calibration",
+      "earth_patch_seed"
+    ],
+    "source_kind": "DTM",
+    "datum": "NAVD88",
+    "licence": "USGS public domain",
+    "attribution": "USGS 3DEP",
+    "uncertainty": {
+      "local_absolute_error_status": "unmeasured",
+      "local_error_sigma_m": null,
+      "inverse_variance_weight": null,
+      "provider_accuracy_is_local_measurement": false
+    },
+    "mask_rule": "all_contributing_cells_eligible",
+    "role_rule": "separate_roles_exclude_uncertain_boundaries",
+    "no_raw_patch_export": true,
+    "limitations": [
+      "Heterogeneous acquisition epochs and unmeasured local error; historical WELD 2000 imagery.",
+      "Cultivation and minor drainage modifications are not natural process-rate observations."
+    ],
+    "source_evidence": [
+      {
+        "path": "ChatGPT/world_model/evidence/LP_R04_20261025/bi12r2/out/BANK_REPORT.json",
+        "sha256": "9f1329852f160510ad83039a4640b2b93df277800d85a73e17d9aeeb213d5641"
+      },
+      {
+        "path": "ChatGPT/world_model/evidence/LP_R04_20261025/a1_qualification_checkpoint_20261112/QUALIFICATION_DECISIONS.json",
+        "sha256": "f027465c71d5d892150856b2827e41e75748ebc253192e9d21442746e6c8d77d"
+      },
+      {
+        "path": "ChatGPT/world_model/evidence/LP_R04_20261025/uci12/out/BANK_REPORT.json",
+        "sha256": "41460e54c6284998850e7f9d6d6c7fded03d5f740bfb009b767d2f99f425b8f0"
+      },
+      {
+        "path": "ChatGPT/world_model/LP_E024_QUALIFICATION_ROUND_2026-11-10.md",
+        "sha256": "71b4624ce6ed97b0db22a2187543f255bc1643b2b2ade85e8f1f2c4fa9350c1e"
+      },
+      {
+        "path": "ChatGPT/world_model/A1_REFERENCE_QUALIFICATION_2026-11-12.md",
+        "sha256": "009008d24c522ff58615db84817c059f753bae696ea18aa8ef5e64c3ced3057c"
+      },
+      {
+        "path": "ChatGPT/world_model/RETAINED_SOURCE_REVIEW_2026-11-12.md",
+        "sha256": "593e295ae083a17e5acd571b1e6251acec59d1d727126ff5213111ab5a3f1621"
+      },
+      {
+        "path": "ChatGPT/world_model/URUGUAY_REFERENCE_CONFIRMATION_2026-11-12.md",
+        "sha256": "6e19186c7c420e391ec3347c0c5cb93fc2095c66d2360da01e5a014c42be351d"
+      }
+    ],
+    "acceptance_evidence": [
+      {
+        "path": "ChatGPT/world_model/evidence/LP_R04_20261025/ruq12/out/APPROVAL.json",
+        "sha256": "d12f7c5c3738d88f150fe8998756b6b10630e76374eea1f91d695b3dec871b41"
+      }
+    ]
+  },
+  "frames": [
+    {
+      "index": 0,
+      "frame": {
+        "source": {
+          "path": "ChatGPT/world_model/evidence/LP_R04_20261025/trio_widened_readback_20261109/nebraska_loess.npz",
+          "sha256": "685cb611259c99dcf525f2c86c668cf98f818fea1379c1ec4ea0923f7dc19714"
+        },
+        "height_key": "height_m",
+        "mask": {
+          "path": "ChatGPT/world_model/evidence/LP_R04_20261025/qualification_masks_20261110/out/proposed_masks.npz",
+          "sha256": "c31d135a057271598697c08d8856634f5cb3ecec27667425ff6f8a79cd1fa96d"
+        },
+        "mask_key": "nebraska_loess_proposed",
+        "transform": [
+          25.0,
+          0.0,
+          -25000.0,
+          0.0,
+          -25.0,
+          25000.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "crs": "PROJCRS[\"unknown\",BASEGEOGCRS[\"unknown\",DATUM[\"World Geodetic System 1984\",ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1]],ID[\"EPSG\",6326]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8901]]],CONVERSION[\"unknown\",METHOD[\"Azimuthal Equidistant\",ID[\"EPSG\",1125]],PARAMETER[\"Latitude of natural origin\",40.5,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8801]],PARAMETER[\"Longitude of natural origin\",-96.5,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8802]],PARAMETER[\"False easting\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8806]],PARAMETER[\"False northing\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8807]]],CS[Cartesian,2],AXIS[\"(E)\",east,ORDER[1],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]],AXIS[\"(N)\",north,ORDER[2],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]]]",
+        "shape": [
+          2000,
+          2000
+        ]
+      },
+      "role_interpretation": {
+        "meaning": "reviewed_district_core"
+      },
+      "descriptors": {
+        "schema": "relative-reference-descriptors-v1",
+        "permitted_use": "relative_landform_comparison",
+        "source_spacing_m": 25.0,
+        "target_spacing_m": 50,
+        "source_shape": [
+          2000,
+          2000
+        ],
+        "target_shape": [
+          1000,
+          1000
+        ],
+        "eligible_source_cells": 2378693,
+        "cropped_edge_source_cells": 0,
+        "complete_target_cells": 589617,
+        "roles": {
+          "landscape_context": {
+            "target_cells": 589617,
+            "area_km2": 1474.0425,
+            "lags": {
+              "50": {
+                "grid_x": {
+                  "pairs": 583192,
+                  "signed_difference_p05_p50_p95_m": [
+                    -3.0978622436523438,
+                    -0.10479354858398438,
+                    3.0669006347656236
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    0.085235595703125,
+                    1.232666015625,
+                    3.5967578887939435
+                  ]
+                },
+                "grid_y": {
+                  "pairs": 583088,
+                  "signed_difference_p05_p50_p95_m": [
+                    -2.4757762908935548,
+                    -0.05986785888671875,
+                    2.7424697875976562
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    0.07123565673828125,
+                    0.9690589904785156,
+                    3.1101524353027354
+                  ]
+                }
+              },
+              "250": {
+                "grid_x": {
+                  "pairs": 558721,
+                  "signed_difference_p05_p50_p95_m": [
+                    -10.340866088867188,
+                    -0.4766693115234375,
+                    10.043563842773438
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    0.29059600830078125,
+                    3.8559417724609375,
+                    12.081222534179688
+                  ]
+                },
+                "grid_y": {
+                  "pairs": 558044,
+                  "signed_difference_p05_p50_p95_m": [
+                    -8.698321533203124,
+                    -0.18587493896484375,
+                    9.748058319091795
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    0.26226387023925785,
+                    3.389263153076172,
+                    11.029443740844727
+                  ]
+                }
+              },
+              "1000": {
+                "grid_x": {
+                  "pairs": 477452,
+                  "signed_difference_p05_p50_p95_m": [
+                    -19.395553970336913,
+                    -1.8121261596679688,
+                    17.175033569335916
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    0.6412471771240235,
+                    7.3214263916015625,
+                    21.712592697143542
+                  ]
+                },
+                "grid_y": {
+                  "pairs": 473333,
+                  "signed_difference_p05_p50_p95_m": [
+                    -17.742430114746092,
+                    -0.16916656494140625,
+                    19.94594116210936
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    0.6677551269531251,
+                    7.316375732421875,
+                    22.33796234130857
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "raw_source_patch_exported": false,
+        "calibrated_uncertainty": false,
+        "meaning": "Eligible relative-height differences; not drainage topology, process rates or complete bank fidelity."
+      }
+    }
+  ],
+  "qualification_scope": "relative_landform_comparison",
+  "complete_catchment_claim": false,
+  "morphology_generation_validated": false
+}

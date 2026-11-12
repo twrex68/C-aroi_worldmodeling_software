@@ -1,0 +1,229 @@
+{
+  "id": "uruguay_lomadas",
+  "consumer_contract": {
+    "schema": "reference-use-v1",
+    "permitted_uses": [
+      "relative_landform_comparison"
+    ],
+    "prohibited_uses": [
+      "absolute_height_fusion",
+      "calibrated_error_weights",
+      "erosion_rate_calibration",
+      "earth_patch_seed"
+    ],
+    "source_kind": "DTM",
+    "datum": "EGM2008 lineage",
+    "licence": "Uruguay open-government-data licence",
+    "attribution": "IDE Uruguay, national 2017-2018 orthophoto/MDT survey",
+    "uncertainty": {
+      "local_absolute_error_status": "unmeasured",
+      "local_error_sigma_m": null,
+      "inverse_variance_weight": null,
+      "provider_accuracy_is_local_measurement": false
+    },
+    "mask_rule": "all_contributing_cells_eligible",
+    "role_rule": "separate_roles_exclude_uncertain_boundaries",
+    "no_raw_patch_export": true,
+    "limitations": [
+      "EGM2008 product lineage; local absolute error unmeasured.",
+      "2015 land cover and 2017-2018 aerial survey; excluded forests, works, missing imagery and uncertain terrain remain excluded.",
+      "Delivery overlap consistency is not absolute accuracy; mixed rolling uplands and valleys are not all district core or complete catchments."
+    ],
+    "source_evidence": [
+      {
+        "path": "ChatGPT/world_model/evidence/LP_R04_20261025/urq12/out/REPORT.json",
+        "sha256": "8f1b8a113bed011ae49a147f409acff09155b39c2bdaaf8aebe9f176a659a0ab"
+      },
+      {
+        "path": "ChatGPT/world_model/evidence/LP_R04_20261025/urv12/out/REPORT.json",
+        "sha256": "2f66253ce82229fc9f4f8d458feb166e5856b641b868be8fdd1254d5b3219abd"
+      },
+      {
+        "path": "ChatGPT/world_model/evidence/LP_R04_20261025/uci12/out/BANK_REPORT.json",
+        "sha256": "41460e54c6284998850e7f9d6d6c7fded03d5f740bfb009b767d2f99f425b8f0"
+      },
+      {
+        "path": "ChatGPT/world_model/LP_E024_QUALIFICATION_ROUND_2026-11-10.md",
+        "sha256": "71b4624ce6ed97b0db22a2187543f255bc1643b2b2ade85e8f1f2c4fa9350c1e"
+      },
+      {
+        "path": "ChatGPT/world_model/A1_REFERENCE_QUALIFICATION_2026-11-12.md",
+        "sha256": "009008d24c522ff58615db84817c059f753bae696ea18aa8ef5e64c3ced3057c"
+      },
+      {
+        "path": "ChatGPT/world_model/RETAINED_SOURCE_REVIEW_2026-11-12.md",
+        "sha256": "593e295ae083a17e5acd571b1e6251acec59d1d727126ff5213111ab5a3f1621"
+      },
+      {
+        "path": "ChatGPT/world_model/URUGUAY_REFERENCE_CONFIRMATION_2026-11-12.md",
+        "sha256": "6e19186c7c420e391ec3347c0c5cb93fc2095c66d2360da01e5a014c42be351d"
+      }
+    ],
+    "acceptance_evidence": [
+      {
+        "path": "ChatGPT/world_model/evidence/LP_R04_20261025/uci12/out/APPROVAL.json",
+        "sha256": "26b9c7a6e1dfa78bbea054bbcc8a6558d4a2e2c0d3cb53e415da3cc9933faef5"
+      },
+      {
+        "path": "ChatGPT/world_model/evidence/LP_R04_20261025/ruq12/out/APPROVAL.json",
+        "sha256": "d12f7c5c3738d88f150fe8998756b6b10630e76374eea1f91d695b3dec871b41"
+      }
+    ]
+  },
+  "frames": [
+    {
+      "index": 0,
+      "frame": {
+        "source": {
+          "path": "ChatGPT/world_model/evidence/LP_R04_20261025/urq12/out/reference_package.npz",
+          "sha256": "a808ccc87ba8ab3efc96f536e1a2d35890c19a676a2734a4bfda3600ba2e989b"
+        },
+        "height_key": "height_m",
+        "mask": {
+          "path": "ChatGPT/world_model/evidence/LP_R04_20261025/urq12/out/reference_package.npz",
+          "sha256": "a808ccc87ba8ab3efc96f536e1a2d35890c19a676a2734a4bfda3600ba2e989b"
+        },
+        "mask_key": "candidate",
+        "imagery": {
+          "path": "ChatGPT/world_model/evidence/LP_R04_20261025/urq12/out/reference_package.npz",
+          "sha256": "a808ccc87ba8ab3efc96f536e1a2d35890c19a676a2734a4bfda3600ba2e989b"
+        },
+        "imagery_key": "photo",
+        "transform": [
+          25.0,
+          0.0,
+          514075.0,
+          0.0,
+          -25.0,
+          6353375.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "crs": "EPSG:32721",
+        "shape": [
+          2600,
+          2600
+        ]
+      },
+      "role_interpretation": {
+        "meaning": "mixed_landscape_core_unassigned"
+      },
+      "descriptors": {
+        "schema": "relative-reference-descriptors-v1",
+        "permitted_use": "relative_landform_comparison",
+        "source_spacing_m": 25.0,
+        "target_spacing_m": 50,
+        "source_shape": [
+          2600,
+          2600
+        ],
+        "target_shape": [
+          1300,
+          1300
+        ],
+        "eligible_source_cells": 1961589,
+        "cropped_edge_source_cells": 0,
+        "complete_target_cells": 453432,
+        "roles": {
+          "landscape_context": {
+            "target_cells": 453432,
+            "area_km2": 1133.58,
+            "lags": {
+              "50": {
+                "grid_x": {
+                  "pairs": 418882,
+                  "signed_difference_p05_p50_p95_m": [
+                    -1.9008024215698243,
+                    0.013462066650390625,
+                    1.9816698074340815
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    0.0742306709289551,
+                    0.8139324188232422,
+                    2.3691110610961887
+                  ]
+                },
+                "grid_y": {
+                  "pairs": 419292,
+                  "signed_difference_p05_p50_p95_m": [
+                    -2.124395656585693,
+                    0.09323692321777344,
+                    1.7802957534790034
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    0.07164249420166019,
+                    0.7771358489990234,
+                    2.39750576019287
+                  ]
+                }
+              },
+              "250": {
+                "grid_x": {
+                  "pairs": 309255,
+                  "signed_difference_p05_p50_p95_m": [
+                    -7.609623908996582,
+                    0.07290840148925781,
+                    7.936414146423338
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    0.3125328063964844,
+                    3.3508548736572266,
+                    9.239959716796875
+                  ]
+                },
+                "grid_y": {
+                  "pairs": 311646,
+                  "signed_difference_p05_p50_p95_m": [
+                    -8.224908828735352,
+                    0.3117637634277344,
+                    7.005308151245117
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    0.3013801574707031,
+                    3.1641855239868164,
+                    9.076608180999756
+                  ]
+                }
+              },
+              "1000": {
+                "grid_x": {
+                  "pairs": 106991,
+                  "signed_difference_p05_p50_p95_m": [
+                    -15.276597499847412,
+                    0.44339752197265625,
+                    15.704983711242676
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    0.6021528244018555,
+                    6.665737152099609,
+                    18.237915992736816
+                  ]
+                },
+                "grid_y": {
+                  "pairs": 113680,
+                  "signed_difference_p05_p50_p95_m": [
+                    -15.758471488952637,
+                    -0.4930906295776367,
+                    14.171929931640623
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    0.6109485626220703,
+                    6.490123748779297,
+                    17.42807416915893
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "raw_source_patch_exported": false,
+        "calibrated_uncertainty": false,
+        "meaning": "Eligible relative-height differences; not drainage topology, process rates or complete bank fidelity."
+      }
+    }
+  ],
+  "qualification_scope": "relative_landform_comparison",
+  "complete_catchment_claim": false,
+  "morphology_generation_validated": false
+}

@@ -13,7 +13,8 @@ The index is classification only. No file has been moved, and no approval status
 |---|---|---|
 | World profile | `example_world_v1.json`, `cearoi_v1.json` | World definitions. `python -m world_model check-world <file>` validates the profile contract. |
 | World/host policy | `cearoi_policy_v1`, `cearoi_registration_reference_v1`, `cearoi_legacy_resolutions_v1`, `bounded_host_policy_v1`, `numerical_recovery_policy_v1` | Policies, reference registration and recorded resolutions. |
-| Production manifest | `lp_production_manifest_v3.json` | Current eight-area candidate inventory, validated in CI. v1/v2 remain historical six-area records and fail the current count rule. None is terrain acceptance. |
+| Source-use policy | `reference_use_*_v*.json` | Source-specific permitted uses, datum/accuracy limitations, terrain-role rules and author authority consumed by the reference qualifier. |
+| Production manifest | `lp_production_manifest_v6.json` | Current eight-area inventory with use-specific comparison qualification, validated in CI. Earlier versions remain historical evidence. None is terrain acceptance. |
 | Pilot system contract | `carrand_system_contract_v1…v144`, `lp_verified_native_source_contract_v1` | Versioned pilot configuration (author decisions, lakes, connectors, sources), written and read by pilot tools. |
 | Pilot run record | All other `carrand_*`, `saral_*`, `lp_stamp_bed_completion_*`, `lp_lone225_carve_review_*`, `kal_ushar_historical_payload_audit_*` | Historical bounded-run contracts, preservation records and verifications. Keep these immutable. |
 

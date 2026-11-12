@@ -1,0 +1,22 @@
+{
+  "schema": "reference-use-qualification-profile-v1",
+  "manifest": "ChatGPT/world_model/profiles/lp_production_manifest_v5.json",
+  "bank_id": "rolling_dendritic_plains",
+  "author_verbatim": "Proceed with the remaining source-use and uncertainty qualification, keeping us on the shortest path to the 50m Lishan and Palantine test plate. Presume plates and sources found are accepted if they match the qualifications already articulated. reference project readme in github for clarification as needed.",
+  "source_lineage_record": "ChatGPT/world_model/LP_E024_QUALIFICATION_ROUND_2026-11-10.md",
+  "current_qualification_records": [
+    "ChatGPT/world_model/A1_REFERENCE_QUALIFICATION_2026-11-12.md",
+    "ChatGPT/world_model/RETAINED_SOURCE_REVIEW_2026-11-12.md",
+    "ChatGPT/world_model/URUGUAY_REFERENCE_CONFIRMATION_2026-11-12.md"
+  ],
+  "sources": {
+    "nebraska_loess": {"licence": "USGS public domain", "attribution": "USGS 3DEP", "unpartitioned_role": "reviewed_district_core", "limitations": ["Heterogeneous acquisition epochs and unmeasured local error; historical WELD 2000 imagery.", "Cultivation and minor drainage modifications are not natural process-rate observations."]},
+    "kansas_west": {"licence": "USGS public domain", "attribution": "USGS 3DEP", "unpartitioned_role": "reviewed_district_core", "limitations": ["Two disjoint masks are one geographic example, never two votes.", "Heterogeneous acquisition epochs, unmeasured local error and historical WELD 2000 imagery."]},
+    "georgia_plain": {"licence": "USGS public domain", "attribution": "USGS 3DEP", "unpartitioned_role": "reviewed_district_core", "limitations": ["Historical WELD 2000 imagery and residual wooded/wet valley context; unmeasured local error.", "GEDI cross-datum differences do not calibrate this DTM without a valid vertical transformation."]},
+    "iowa_till": {"licence": "USGS public domain", "attribution": "USGS 3DEP", "unpartitioned_role": "reviewed_district_core", "limitations": ["Heterogeneous acquisition epochs, unmeasured local error and historical WELD 2000 imagery.", "Related loess/drift setting with Nebraska is disclosed, not statistical independence."]},
+    "campina_cordoba": {"licence": "CC BY 4.0", "attribution": "IGN/CNIG, scne.es", "role_boundary_radius_m": 150, "role_meanings": {"1": "reviewed rolling core", "2": "lowland/valley context", "3": "structural/steeper context, geological assignment unresolved", "4": "mixed outer landscape context"}, "limitations": ["Integer-metre delivered heights; quantization is not total error.", "PNOA 2013 imagery, managed landscape, precise local datum realization unresolved.", "Shared Andalusian parent and provider with Guadalete; geographical separation is not statistical independence."]},
+    "campina_guadalete": {"licence": "CC BY 4.0", "attribution": "IGN/CNIG, scne.es", "role_boundary_radius_m": 150, "role_meanings": {"1": "reviewed rolling core", "2": "lowland/modified floodplain context", "3": "structural/table-like context, geological assignment unresolved", "4": "mixed outer landscape context"}, "limitations": ["Integer-metre delivered heights; quantization is not total error.", "PNOA 2016 imagery, managed landscape, precise local datum realization unresolved.", "Shared Andalusian parent and provider with Cordoba; geographical separation is not statistical independence."]},
+    "nz_southland_downs": {"licence": "CC BY 4.0", "attribution": "Environment Southland, Aerial Surveys Ltd; LINZ lineage", "role_boundary_radius_m": 250, "role_meanings": {"1": "reviewed rolling southern apron", "2": "lowland/transition context", "3": "structural hill context"}, "limitations": ["NZVD2016 product lineage; advertised accuracy is not measured local error.", "January-April 2023 imagery and bounded mapped works; minor farm ponds/drains may remain.", "Broad visual role polygons are not surveyed geological contacts; boundary uncertainty stays excluded from role-specific comparisons."]},
+    "uruguay_lomadas": {"licence": "Uruguay open-government-data licence", "attribution": "IDE Uruguay, national 2017-2018 orthophoto/MDT survey", "unpartitioned_role": "mixed_landscape_core_unassigned", "limitations": ["EGM2008 product lineage; local absolute error unmeasured.", "2015 land cover and 2017-2018 aerial survey; excluded forests, works, missing imagery and uncertain terrain remain excluded.", "Delivery overlap consistency is not absolute accuracy; mixed rolling uplands and valleys are not all district core or complete catchments."]}
+  }
+}
