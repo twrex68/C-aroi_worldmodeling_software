@@ -50,6 +50,35 @@ class ProductionReadinessTests(unittest.TestCase):
         for key in ('stages', 'code', 'runner_binding', 'gates', 'districts', 'preservation'):
             self.assertEqual(current[key], self.doc[key], key)
 
+    def test_uruguay_confirmation_replaces_old_accounting_without_releasing_generation(self):
+        previous = json.loads((MANIFEST.parent / 'lp_production_manifest_v4.json').read_text(encoding='utf-8'))
+        current = json.loads((MANIFEST.parent / 'lp_production_manifest_v5.json').read_text(encoding='utf-8'))
+        report = audit_manifest(current, ROOT)
+        check = report['reference_bank_checks'][0]
+        self.assertEqual(check['size_screen']['examples'], 8)
+        self.assertAlmostEqual(check['size_screen']['area_km2'], 12322.325625)
+        self.assertEqual(check['size_screen']['continents'], ['Europe', 'North America', 'Oceania', 'South America'])
+        self.assertEqual(check['size_screen']['author_review_confirmed_examples'], 4)
+        self.assertEqual(check['metadata_eligible_examples'], 0)
+        self.assertFalse(report['production_ready'])
+        self.assertFalse(report['production_authorized'])
+        old = {x['id']: x['representative_sample'] for x in previous['reference_banks'][0]['examples']}
+        for example in current['reference_banks'][0]['examples']:
+            sample = example['representative_sample']
+            if example['id'] == 'uruguay_lomadas':
+                self.assertEqual(len(sample['frames']), 1)
+                self.assertEqual(sample['frames'][0]['mask_key'], 'candidate')
+                self.assertEqual(sample['frames'][0]['mask']['sha256'],
+                                 'a808ccc87ba8ab3efc96f536e1a2d35890c19a676a2734a4bfda3600ba2e989b')
+                self.assertEqual(sample['historical_representative_sample']['frames'], old[example['id']]['frames'])
+                self.assertEqual(sample['author_review_status'], 'confirmed')
+                self.assertIsNone(sample['core_area_km2'])  # Mixed landscape is not all A1 core.
+            else:
+                self.assertEqual(sample['frames'], old[example['id']]['frames'])
+                self.assertEqual(sample['area_km2'], old[example['id']]['area_km2'])
+        for key in ('stages', 'code', 'runner_binding', 'gates', 'districts', 'preservation'):
+            self.assertEqual(current[key], previous[key], key)
+
     def test_reference_bank_sample_area_and_total_are_separate(self):
         bank = self.representative_bank(area=1000)
         report = reference_bank_status(bank)
