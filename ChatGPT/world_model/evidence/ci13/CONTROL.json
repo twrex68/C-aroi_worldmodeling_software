@@ -1,0 +1,110 @@
+{
+  "run_id": "ci13",
+  "author": "proceed with work",
+  "written_utc": "2026-11-13T13:14:43.589214-07:00",
+  "purpose": "Resume the existing Canterbury 2024 imagery acquisition with verified cached metadata and independent complete-image checks",
+  "starting_owned_seconds": 532.09,
+  "starting_output_bytes": 3952976051,
+  "reservation_owned_seconds": 525,
+  "reservation_output_bytes": 100000000,
+  "mandatory_test_reserve_seconds": 300,
+  "stages": [
+    {
+      "id": "imagery",
+      "wall_seconds": 200
+    },
+    {
+      "id": "verification",
+      "wall_seconds": 25
+    },
+    {
+      "id": "tests",
+      "wall_seconds": 300
+    }
+  ],
+  "ledger_before_sha256": "444ebc17d5fc46ff2c88f510420c0f433601439491fc88ee44e41f8b1c00f965",
+  "retention_before_sha256": "f97ededfb1ac9b2d3b58f898df51cf35feaf8c65ca536ae41284195ffd9a4b97",
+  "added_owned_seconds": 0,
+  "added_output_bytes": 0,
+  "layouts_authorized": 0,
+  "terrain_attempts_authorized": 0,
+  "aggregate_cpu_count": 4,
+  "memory_bytes": 4294967296,
+  "min_free_C_bytes": 68719476736,
+  "jobs": [
+    {
+      "id": "imagery_r1",
+      "work": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\ci13\\imagery_r1\\w",
+      "wall_seconds": 200,
+      "worker": "ChatGPT/world_model/evidence/ci13/canterbury_cogs_r3.py",
+      "output_bytes": 65000000,
+      "sha256": "056d4218752b8b82c8ceb465d9a5f1e438588bc7aff6f09392183ee54f234d9f",
+      "status": "WORKER_EXITED",
+      "out": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\ci13\\imagery_r1\\out",
+      "memory_bytes": 4294967296,
+      "manifest": "",
+      "report": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\ci13\\imagery_r1_owner",
+      "interpreter": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\gis_conversion_pilot_20261002_v1\\.venv\\Scripts\\python.exe",
+      "elapsed_seconds": 143.97568150000006
+    },
+    {
+      "id": "verify_r1",
+      "wall_seconds": 25,
+      "sha256": "09710861f25c6d2c6959c0f359bd40ccd57bb438d69798575f756b4ae18fdc11",
+      "manifest": "",
+      "output_bytes": 10000000,
+      "memory_bytes": 4294967296,
+      "worker": "ChatGPT/world_model/evidence/ci13/verify_imagery.py",
+      "status": "WORKER_EXITED",
+      "interpreter": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\gis_conversion_pilot_20261002_v1\\.venv\\Scripts\\python.exe",
+      "out": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\ci13\\verify_r1\\out",
+      "report": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\ci13\\verify_r1_owner",
+      "work": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\ci13\\verify_r1\\w",
+      "elapsed_seconds": 6.4587590000010096
+    },
+    {
+      "wall_seconds": 60,
+      "status": "WORKER_EXITED",
+      "sha256": "8a267f7c4f2e936fdac6e4cc51d179390a1274fc016358bbad503808fc612464",
+      "out": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\ci13\\lineage_r1\\out",
+      "memory_bytes": 4294967296,
+      "id": "lineage_r1",
+      "work": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\ci13\\lineage_r1\\w",
+      "output_bytes": 25000000,
+      "interpreter": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\gis_conversion_pilot_20261002_v1\\.venv\\Scripts\\python.exe",
+      "manifest": "",
+      "worker": "ChatGPT/world_model/evidence/ci13/elevation_lineage.py",
+      "report": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\ci13\\lineage_r1_owner",
+      "elapsed_seconds": 15.89802989999589
+    },
+    {
+      "status": "WORKER_EXITED",
+      "manifest": "",
+      "out": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\ci13\\checks_r1\\out",
+      "id": "checks_r1",
+      "output_bytes": 50000000,
+      "wall_seconds": 300,
+      "memory_bytes": 4294967296,
+      "sha256": "e492abf81c8d50e8c23d8ee8f286f02adfd7b44885de02329e310913860f0702",
+      "work": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\ci13\\checks_r1\\w",
+      "worker": "ChatGPT/world_model/evidence/nq13/run_checks.py",
+      "report": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\ci13\\checks_r1_owner",
+      "interpreter": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\.venv\\Scripts\\python.exe",
+      "elapsed_seconds": 107.9659343999956
+    }
+  ],
+  "unowned_failed_launch_seconds": 0,
+  "production_manifest_sha256": "c4f1f50ec551743f82d45de5dbca52742183fb0f5dad4dae0374ef0cad250374",
+  "status": "CANTERBURY_OVERVIEW_COMPLETE_QUALIFICATION_INCOMPLETE",
+  "closed_utc": "2026-11-13T20:22:48.608429+00:00",
+  "owned_seconds_charged": 274.29840479999257,
+  "execution_seconds_charged": 274.29840479999257,
+  "owned_seconds_remaining": 257.79,
+  "new_layouts": 0,
+  "new_terrain_attempts": 0,
+  "tests_passed": 395,
+  "tests_skipped": 0,
+  "retained_http_failures": 0,
+  "rejected_provisional_passes": 0,
+  "source_admissions": 0
+}

@@ -1,0 +1,55 @@
+{
+  "status": "PROPOSED_NOT_AUTHORIZED",
+  "purpose": "Canterbury D02-front and D11 source-use qualification and exact role/exclusion review within the approved study window",
+  "scope": "Use the completed 345-tile 2024 image, retained elevation, provisional geology masks and existing parent-survey lineage. No new window or elevation acquisition.",
+  "starting_balance_after_ci13_seconds": 257.79,
+  "owned_seconds_reservation": 840,
+  "requested_additional_owned_seconds": 600,
+  "requested_additional_layouts": 1,
+  "requested_additional_terrain_attempts": 0,
+  "requested_additional_output_bytes": 0,
+  "output_reservation_from_existing_bytes": 100000000,
+  "aggregate_cpu_count": 4,
+  "memory_bytes": 4294967296,
+  "min_free_C_bytes": 68719476736,
+  "stages": [
+    {
+      "id": "survey_attribution",
+      "wall_seconds": 180,
+      "work": "Check the 584 retained underlying survey-item links against the exact study window and frozen lineage; record actual overlap, date and provider accuracy statements. Reuse verified collection metadata. Unresolved source priority and changed metadata remain holds. No fabricated scalar weights."
+    },
+    {
+      "id": "role_and_exclusion_masks",
+      "wall_seconds": 240,
+      "work": "Delineate evidence-supported D02-front and D11 roles, neighboring terrain and exclusion/uncertainty holds from existing DEM, geology and the completed image. Use bounded finer reads inside the same imagery footprint only if needed to resolve visible works. Water, engineered terrain, glacial overprint and unsupported roles stay separate."
+    },
+    {
+      "id": "independent_verification",
+      "wall_seconds": 60,
+      "work": "Verify exact grid identities, saved masks, role separation, exclusions, conservative complete support and resulting landscape/core/context areas without treating overview coverage as admission."
+    },
+    {
+      "id": "review_layout",
+      "wall_seconds": 60,
+      "maximum_saved_layouts": 1,
+      "work": "If masks are reviewable, render one R117 layout showing the unchanged study window, terrain, dated imagery, both provisional bank uses, exclusions and uncertainty limitations. No automatic replacement render. Content is assessed under the author's standing acceptance rule."
+    },
+    {
+      "id": "complete_local_suite",
+      "wall_seconds": 300,
+      "work": "Run the existing full test entry directly in the owned worker with zero skips before publication; preserve failures and charge exact elapsed time."
+    }
+  ],
+  "stop_conditions": [
+    "Any new owner would invade the required full-test reservation or exceed the approved round, memory, CPU, output or disk limits",
+    "A source-identity mismatch cannot be reconciled without changing preserved evidence",
+    "A proposed core or exclusion lacks adequate scientific evidence; retain its hold rather than filling it to meet sample targets",
+    "The single saved review-layout allowance is exhausted"
+  ],
+  "scientific_admission_guaranteed": false,
+  "new_geographic_example_count_maximum": 1,
+  "same_landscape_reused_across_banks_is_not_geographic_diversity": true,
+  "source_use_manifest_unchanged_until_qualified": true,
+  "full_lp_plate_remains_held": true,
+  "standing_roster_content_approval_reused": true
+}
