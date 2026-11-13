@@ -1,0 +1,2079 @@
+{
+  "schema": "ncr13-longlist-v1",
+  "bank_id": "D16",
+  "signature_sha256": "b4e3927eb976e890f5a66d633e75aebb3ca7fcedb3fc5db1a8c4116a73efbf5f",
+  "screening_only": true,
+  "summary": {
+    "bank_id": "D16",
+    "total_candidates": 15,
+    "preferred_count": 8,
+    "qualified_count": 0,
+    "eligible_area_km2": null,
+    "preferred_continents": {
+      "North America": 3,
+      "Europe": 3,
+      "Oceania": 2
+    },
+    "preferred_providers": {
+      "US3DEP-L": 2,
+      "KARTV": 1,
+      "LMSE grid 1+": 1,
+      "NLSFI 2 m DEM": 1,
+      "NSLIDAR / HRDEM lidar": 1,
+      "LINZ (Stewart Island lidar)": 1,
+      "Copernicus GLO-30": 1
+    },
+    "preferred_parent_regions": {
+      "Maine coast": 1,
+      "Norwegian strandflat": 1,
+      "Scandinavian rocky coast": 1,
+      "Baltic archipelago": 1,
+      "Atlantic Canada": 1,
+      "Salish Sea": 1,
+      "Southern NZ coast": 1,
+      "Southern Australian coast": 1
+    },
+    "parent_collapsed_count": 8,
+    "qualified_area_km2": 0,
+    "preferred_nominal_gross_km2": 20000,
+    "T6_invoked": false,
+    "warning": "Preferred means first acquisition/qualification proposal, not accepted or qualified. Gross area includes unknown water/works and never satisfies eligible-area law."
+  },
+  "thumbnails": [
+    "blue_hill_bay",
+    "ns_eastern_shore",
+    "san_juan_islands",
+    "froya_hitra"
+  ],
+  "candidates": [
+    {
+      "candidate_id": "blue_hill_bay",
+      "bank_id": "D16",
+      "number": 1,
+      "name": "Blue Hill Bay",
+      "country": "USA",
+      "continent": "North America",
+      "parent_region": "Maine coast",
+      "physical_landscape_identity": "blue_hill_bay",
+      "centre_latlon": [
+        44.35,
+        -68.5
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "US3DEP-L",
+      "provider_route": "USGS",
+      "provider_short": "US3DEP-L",
+      "product": "Retained product identified in linked readback; exact lineage still unqualified",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://www.usgs.gov/3d-elevation-program/about-3dep-products-services",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "1 m",
+      "surface_type": "DTM lidar",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "public domain",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "retained numeric grid, unqualified",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": "blue_hill_bay",
+      "retained_evidence": {
+        "path": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\district_us_cog_20261110\\out\\blue_hill_bay.READBACK.json",
+        "sha256": "60f4da408a78bae5310501297e1b5235ba4927c87b62a6373480b0c0187041fb",
+        "status": "NUMERIC_SAMPLE_RETAINED_NOT_QUALIFIED",
+        "valid_cells": 4326054,
+        "total_cells": 4326400,
+        "failure": null,
+        "grid": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\district_us_cog_20261110\\out\\blue_hill_bay.tif",
+        "grid_sha256": "508fef5f2fef52038e554dbaeb0035b7c05c08d75a378cb08d30c7a6d00ae916",
+        "complete_request_set": null,
+        "provider": "US3DEP-L",
+        "limitations": [
+          "Native originals remain provider-hosted; URLs and retained metadata identify them. The actual window is retained at 25 m.",
+          "Finer-than-25 m overview support is explicit; overview construction and source seams still need qualification.",
+          "First valid contributor wins overlaps; no height fitting, datum adjustment, canopy correction or copied-terrain composition.",
+          "No mask or image confirmation and no bank admission is implied. Small-island completeness needs shoreline screening."
+        ],
+        "qualified": false,
+        "readback_keys": [
+          "id",
+          "bank",
+          "provider",
+          "qualified",
+          "source_files",
+          "status",
+          "grid",
+          "grid_sha256",
+          "epsg",
+          "spacing_m",
+          "shape",
+          "valid_cells",
+          "total_cells",
+          "approved_half_km",
+          "context_half_km",
+          "height_min",
+          "height_max",
+          "height_std",
+          "limitations",
+          "seconds"
+        ],
+        "grid_exists": true,
+        "shape": [
+          2080,
+          2080
+        ],
+        "spacing_m": 25
+      },
+      "inherited_roster_metadata": {
+        "provider / lineage": "US3DEP-L",
+        "DTM/DSM": "DTM lidar",
+        "native": "1 m",
+        "CRS / datum": "NAD83 UTM19 / NAVD88",
+        "licence": "public domain",
+        "access risk": "low"
+      },
+      "proposed_status": "preferred",
+      "signature_fit_reason": "Retained rocky-coast context; tide/marsh masks",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Persistent rocky coastal land and rock islands",
+        "context": "sand, marsh, deep fjords and offshore water",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "sand, marsh, deep fjords and offshore water",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Retained rocky-coast context; tide/marsh masks"
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "Shore",
+        "Geomorpho",
+        "HydroBASINS"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 2,
+          "reason": "Retained rocky-coast context; tide/marsh masks"
+        },
+        "support": {
+          "value": 2,
+          "reason": "saved unqualified numeric context"
+        },
+        "access": {
+          "value": 2,
+          "reason": "retained numeric grid, unqualified"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "Existing 40.0 km study; proposed 50 km square is a separate unapproved footprint",
+      "cross_category_reuse": true,
+      "reuse_original_bank": "E2",
+      "cross_current_bank_entries": 1,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Blue Hill Bay",
+      "plate_reason": "Retained rocky-coast context; tide/marsh masks",
+      "plate_access": "retained"
+    },
+    {
+      "candidate_id": "froya_hitra",
+      "bank_id": "D16",
+      "number": 2,
+      "name": "Froya-Hitra",
+      "country": "Norway",
+      "continent": "Europe",
+      "parent_region": "Norwegian strandflat",
+      "physical_landscape_identity": "froya_hitra",
+      "centre_latlon": [
+        63.65,
+        8.6
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "KARTV",
+      "provider_route": "COP",
+      "provider_short": "KARTV",
+      "product": "Retained product identified in linked readback; exact lineage still unqualified",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://documentation.dataspace.copernicus.eu/Data/Others/CCM.html",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "1 m",
+      "surface_type": "DTM lidar",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "CC BY 4.0",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "retained metadata/tile groups only",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": "froya_hitra",
+      "retained_evidence": {
+        "path": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\district_norway_arcgis_r2_20261110\\out\\froya_hitra.READBACK.json",
+        "sha256": "3d253713a1ece0a922701d3b249cda2ea256e80372b30a6d8d84d58782c2c3cd",
+        "status": "NUMERIC_SAMPLES_ACQUIRED_NOT_QUALIFIED",
+        "valid_cells": 4326400,
+        "total_cells": 4326400,
+        "failure": null,
+        "grid": null,
+        "grid_sha256": null,
+        "complete_request_set": null,
+        "provider": "KARTV",
+        "limitations": [
+          "Service export uses bilinear interpolation at retained 25 m; source pixels are finer, native originals remain provider-hosted.",
+          "No exclusion cuts, source admission, morphological acceptance or physical datum conversion.",
+          "DSM vegetation, water substitution, vertical datum and imagery still require qualification.",
+          "Small-island rectangle is a coverage probe; whole-island completeness still needs shoreline verification."
+        ],
+        "qualified": false,
+        "readback_keys": [
+          "id",
+          "bank",
+          "provider",
+          "qualified",
+          "source_selection",
+          "source_pixel_units",
+          "status",
+          "tiles",
+          "approved_half_km",
+          "context_half_km",
+          "source_rasters",
+          "valid_cells",
+          "total_cells",
+          "limitations"
+        ],
+        "grid_exists": false
+      },
+      "inherited_roster_metadata": {
+        "provider / lineage": "KARTV",
+        "DTM/DSM": "DTM lidar",
+        "native": "1 m",
+        "CRS / datum": "EUREF89 UTM32 / NN2000",
+        "licence": "CC BY 4.0",
+        "access risk": "low-moderate"
+      },
+      "proposed_status": "preferred",
+      "signature_fit_reason": "Rocky archipelago lead; retained tile groups only",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Persistent rocky coastal land and rock islands",
+        "context": "sand, marsh, deep fjords and offshore water",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "sand, marsh, deep fjords and offshore water",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Rocky archipelago lead; retained tile groups only"
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "Shore",
+        "Geomorpho",
+        "HydroBASINS"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 1,
+          "reason": "Rocky archipelago lead; retained tile groups only"
+        },
+        "support": {
+          "value": 1,
+          "reason": "product route without exact eligible support"
+        },
+        "access": {
+          "value": 1,
+          "reason": "retained metadata/tile groups only"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "Existing 40.0 km study; proposed 50 km square is a separate unapproved footprint",
+      "cross_category_reuse": true,
+      "reuse_original_bank": "E2",
+      "cross_current_bank_entries": 1,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Froya-Hitra",
+      "plate_reason": "Rocky archipelago lead; retained tile groups only",
+      "plate_access": "tile/meta",
+      "alternative_requestable_source": "NASADEM HGT001 via Earthdata where latitude coverage permits; vegetation-aware qualification required; no order placed"
+    },
+    {
+      "candidate_id": "bohuslan",
+      "bank_id": "D16",
+      "number": 3,
+      "name": "Bohuslan",
+      "country": "Sweden",
+      "continent": "Europe",
+      "parent_region": "Scandinavian rocky coast",
+      "physical_landscape_identity": "bohuslan",
+      "centre_latlon": [
+        58.5,
+        11.25
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "LMSE grid 1+",
+      "provider_route": "COP",
+      "provider_short": "LMSE grid 1+",
+      "product": "Retained product identified in linked readback; exact lineage still unqualified",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://documentation.dataspace.copernicus.eu/Data/Others/CCM.html",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "1 m",
+      "surface_type": "DTM lidar",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "CONFLICTING (open vs paid): confirm first",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "catalogue route only; exact footprint untested",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": "bohuslan",
+      "retained_evidence": null,
+      "inherited_roster_metadata": {
+        "provider / lineage": "LMSE grid 1+",
+        "DTM/DSM": "DTM lidar",
+        "native": "1 m",
+        "CRS / datum": "SWEREF 99 TM / RH 2000",
+        "licence": "CONFLICTING (open vs paid): confirm first",
+        "access risk": "moderate-high: licence"
+      },
+      "proposed_status": "preferred",
+      "signature_fit_reason": "Rocky island-coast hypothesis; shore datum open",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Persistent rocky coastal land and rock islands",
+        "context": "sand, marsh, deep fjords and offshore water",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "sand, marsh, deep fjords and offshore water",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Rocky island-coast hypothesis; shore datum open"
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "Shore",
+        "Geomorpho",
+        "HydroBASINS"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 1,
+          "reason": "Rocky island-coast hypothesis; shore datum open"
+        },
+        "support": {
+          "value": 1,
+          "reason": "product route without exact eligible support"
+        },
+        "access": {
+          "value": 1,
+          "reason": "catalogue route only; exact footprint untested"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "Existing 40.0 km study; proposed 50 km square is a separate unapproved footprint",
+      "cross_category_reuse": true,
+      "reuse_original_bank": "E2",
+      "cross_current_bank_entries": 1,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Bohuslan",
+      "plate_reason": "Rocky island-coast hypothesis; shore datum open",
+      "plate_access": "catalogue",
+      "alternative_requestable_source": "NASADEM HGT001 via Earthdata where latitude coverage permits; vegetation-aware qualification required; no order placed"
+    },
+    {
+      "candidate_id": "turku_archipelago",
+      "bank_id": "D16",
+      "number": 4,
+      "name": "Turku archipelago",
+      "country": "Finland",
+      "continent": "Europe",
+      "parent_region": "Baltic archipelago",
+      "physical_landscape_identity": "turku_archipelago",
+      "centre_latlon": [
+        60.15,
+        22
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "NLSFI 2 m DEM",
+      "provider_route": "NLS",
+      "provider_short": "NLSFI 2 m DEM",
+      "product": "Retained product identified in linked readback; exact lineage still unqualified",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://www.maanmittauslaitos.fi/en/maps-and-spatial-data/datasets-and-interfaces/product-descriptions/elevation-model-2-m",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "2 m",
+      "surface_type": "DTM lidar",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "CC BY 4.0",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "catalogue route only; exact footprint untested",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": "turku_archipelago",
+      "retained_evidence": null,
+      "inherited_roster_metadata": {
+        "provider / lineage": "NLSFI 2 m DEM",
+        "DTM/DSM": "DTM lidar",
+        "native": "2 m",
+        "CRS / datum": "ETRS-TM35FIN / N2000",
+        "licence": "CC BY 4.0",
+        "access risk": "low-moderate: new provider"
+      },
+      "proposed_status": "preferred",
+      "signature_fit_reason": "Archipelago lead; small islands/land area hold",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Persistent rocky coastal land and rock islands",
+        "context": "sand, marsh, deep fjords and offshore water",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "sand, marsh, deep fjords and offshore water",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Archipelago lead; small islands/land area hold"
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "HydroLAKES",
+        "Geomorpho",
+        "HydroBASINS"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 1,
+          "reason": "Archipelago lead; small islands/land area hold"
+        },
+        "support": {
+          "value": 1,
+          "reason": "product route without exact eligible support"
+        },
+        "access": {
+          "value": 1,
+          "reason": "catalogue route only; exact footprint untested"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "Existing 40.0 km study; proposed 50 km square is a separate unapproved footprint",
+      "cross_category_reuse": true,
+      "reuse_original_bank": "E2",
+      "cross_current_bank_entries": 1,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Turku archipelago",
+      "plate_reason": "Archipelago lead; small islands/land area hold",
+      "plate_access": "catalogue"
+    },
+    {
+      "candidate_id": "ns_eastern_shore",
+      "bank_id": "D16",
+      "number": 5,
+      "name": "Nova Scotia eastern shore",
+      "country": "Canada",
+      "continent": "North America",
+      "parent_region": "Atlantic Canada",
+      "physical_landscape_identity": "ns_eastern_shore",
+      "centre_latlon": [
+        44.8,
+        -62.8
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "NSLIDAR / HRDEM lidar",
+      "provider_route": "COP",
+      "provider_short": "NSLIDAR / HRDEM lida",
+      "product": "Retained product identified in linked readback; exact lineage still unqualified",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://documentation.dataspace.copernicus.eu/Data/Others/CCM.html",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "1 m",
+      "surface_type": "DTM lidar",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "open (to confirm)",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "retained numeric grid, unqualified",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": "ns_eastern_shore",
+      "retained_evidence": {
+        "path": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\district_extra_cog_20261110\\out\\ns_eastern_shore.READBACK.json",
+        "sha256": "a7e1bcf07e195c00b7377d0c01f02399652004e659d4b4cca83a5889b0de4616",
+        "status": "NUMERIC_SAMPLE_RETAINED_NOT_QUALIFIED",
+        "valid_cells": 2846661,
+        "total_cells": 4326400,
+        "failure": null,
+        "grid": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\district_extra_cog_20261110\\out\\ns_eastern_shore.tif",
+        "grid_sha256": "6732d2689bcc5e1ea535dc7b54bd265c159e9334cee072c42a2c6b540f9b6c3c",
+        "complete_request_set": true,
+        "provider": "NRCan HRDEM 2 m lidar mosaic; separate from prior 1 m samples",
+        "limitations": [
+          "Native originals remain provider-hosted; URLs and retained metadata identify them. The actual window is retained at 25 m.",
+          "Finer-than-25 m overview support is explicit; overview construction and source seams still need qualification.",
+          "First valid contributor wins overlaps; no height fitting, datum adjustment, canopy correction or copied-terrain composition.",
+          "No mask or image confirmation and no bank admission is implied. Small-island completeness needs shoreline screening."
+        ],
+        "qualified": false,
+        "readback_keys": [
+          "id",
+          "bank",
+          "provider",
+          "qualified",
+          "source_files",
+          "actual_provider",
+          "complete_request_set",
+          "status",
+          "grid",
+          "grid_sha256",
+          "epsg",
+          "spacing_m",
+          "shape",
+          "valid_cells",
+          "total_cells",
+          "approved_half_km",
+          "context_half_km",
+          "height_min",
+          "height_max",
+          "height_std",
+          "limitations",
+          "seconds"
+        ],
+        "grid_exists": true,
+        "shape": [
+          2080,
+          2080
+        ],
+        "spacing_m": 25
+      },
+      "inherited_roster_metadata": {
+        "provider / lineage": "NSLIDAR / HRDEM lidar",
+        "DTM/DSM": "DTM lidar",
+        "native": "1 m",
+        "CRS / datum": "NAD83(CSRS) / CGVD2013",
+        "licence": "open (to confirm)",
+        "access risk": "moderate"
+      },
+      "proposed_status": "preferred",
+      "signature_fit_reason": "Retained embayed coast; drowned-valley split",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Persistent rocky coastal land and rock islands",
+        "context": "sand, marsh, deep fjords and offshore water",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "sand, marsh, deep fjords and offshore water",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Retained embayed coast; drowned-valley split"
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "Shore",
+        "Geomorpho",
+        "HydroBASINS"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 2,
+          "reason": "Retained embayed coast; drowned-valley split"
+        },
+        "support": {
+          "value": 2,
+          "reason": "saved unqualified numeric context"
+        },
+        "access": {
+          "value": 2,
+          "reason": "retained numeric grid, unqualified"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "Existing 40.0 km study; proposed 50 km square is a separate unapproved footprint",
+      "cross_category_reuse": true,
+      "reuse_original_bank": "E2",
+      "cross_current_bank_entries": 1,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Nova Scotia eastern shore",
+      "plate_reason": "Retained embayed coast; drowned-valley split",
+      "plate_access": "retained",
+      "alternative_requestable_source": "NASADEM HGT001 via Earthdata where latitude coverage permits; vegetation-aware qualification required; no order placed"
+    },
+    {
+      "candidate_id": "san_juan_islands",
+      "bank_id": "D16",
+      "number": 6,
+      "name": "San Juan Islands",
+      "country": "USA",
+      "continent": "North America",
+      "parent_region": "Salish Sea",
+      "physical_landscape_identity": "san_juan_islands",
+      "centre_latlon": [
+        48.55,
+        -123
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "US3DEP-L",
+      "provider_route": "USGS",
+      "provider_short": "US3DEP-L",
+      "product": "Retained product identified in linked readback; exact lineage still unqualified",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://www.usgs.gov/3d-elevation-program/about-3dep-products-services",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "1 m",
+      "surface_type": "DTM lidar",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "public domain",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "retained numeric grid, unqualified",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": "san_juan_islands",
+      "retained_evidence": {
+        "path": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\district_us_cog_20261110\\out\\san_juan_islands.READBACK.json",
+        "sha256": "6c9d8e4902b9e49b8e61111e0983136d86e8be603dc8c8f2c7dc9175a5c16204",
+        "status": "NUMERIC_SAMPLE_RETAINED_NOT_QUALIFIED",
+        "valid_cells": 3296993,
+        "total_cells": 4326400,
+        "failure": null,
+        "grid": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\district_us_cog_20261110\\out\\san_juan_islands.tif",
+        "grid_sha256": "61157ab69a964c53943f0e0d44e1efbf73fffd715e27bacbebb724ba37f5bd0a",
+        "complete_request_set": null,
+        "provider": "US3DEP-L",
+        "limitations": [
+          "Native originals remain provider-hosted; URLs and retained metadata identify them. The actual window is retained at 25 m.",
+          "Finer-than-25 m overview support is explicit; overview construction and source seams still need qualification.",
+          "First valid contributor wins overlaps; no height fitting, datum adjustment, canopy correction or copied-terrain composition.",
+          "No mask or image confirmation and no bank admission is implied. Small-island completeness needs shoreline screening."
+        ],
+        "qualified": false,
+        "readback_keys": [
+          "id",
+          "bank",
+          "provider",
+          "qualified",
+          "source_files",
+          "status",
+          "grid",
+          "grid_sha256",
+          "epsg",
+          "spacing_m",
+          "shape",
+          "valid_cells",
+          "total_cells",
+          "approved_half_km",
+          "context_half_km",
+          "height_min",
+          "height_max",
+          "height_std",
+          "limitations",
+          "seconds"
+        ],
+        "grid_exists": true,
+        "shape": [
+          2080,
+          2080
+        ],
+        "spacing_m": 25
+      },
+      "inherited_roster_metadata": {
+        "provider / lineage": "US3DEP-L",
+        "DTM/DSM": "DTM lidar",
+        "native": "1 m",
+        "CRS / datum": "NAD83 UTM10 / NAVD88",
+        "licence": "public domain",
+        "access risk": "low"
+      },
+      "proposed_status": "preferred",
+      "signature_fit_reason": "Rocky archipelago lead; tidal flats separate",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Persistent rocky coastal land and rock islands",
+        "context": "sand, marsh, deep fjords and offshore water",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "sand, marsh, deep fjords and offshore water",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Rocky archipelago lead; tidal flats separate"
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "Shore",
+        "Geomorpho",
+        "HydroBASINS"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 2,
+          "reason": "Rocky archipelago lead; tidal flats separate"
+        },
+        "support": {
+          "value": 2,
+          "reason": "saved unqualified numeric context"
+        },
+        "access": {
+          "value": 2,
+          "reason": "retained numeric grid, unqualified"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "Existing 40.0 km study; proposed 50 km square is a separate unapproved footprint",
+      "cross_category_reuse": true,
+      "reuse_original_bank": "E2",
+      "cross_current_bank_entries": 1,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "San Juan Islands",
+      "plate_reason": "Rocky archipelago lead; tidal flats separate",
+      "plate_access": "retained"
+    },
+    {
+      "candidate_id": "stewart_island",
+      "bank_id": "D16",
+      "number": 7,
+      "name": "Stewart Island",
+      "country": "New Zealand",
+      "continent": "Oceania",
+      "parent_region": "Southern NZ coast",
+      "physical_landscape_identity": "stewart_island",
+      "centre_latlon": [
+        -46.95,
+        167.95
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "LINZ (Stewart Island lidar)",
+      "provider_route": "LINZ",
+      "provider_short": "LINZ",
+      "product": "Retained product identified in linked readback; exact lineage still unqualified",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://www.linz.govt.nz/products-services/data/types-linz-data/elevation-data/access-elevation-data",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "1 m",
+      "surface_type": "DTM lidar",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "CC BY 4.0",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "retained numeric grid, unqualified",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": "stewart_island",
+      "retained_evidence": {
+        "path": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\district_linz_cog_20261110\\out\\stewart_island.READBACK.json",
+        "sha256": "080384f7434c5b66af7ecde15ac1625e075678561c5833626b544f135b215eea",
+        "status": "NUMERIC_SAMPLE_RETAINED_NOT_QUALIFIED",
+        "valid_cells": 719034,
+        "total_cells": 17305600,
+        "failure": null,
+        "grid": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\district_linz_cog_20261110\\out\\stewart_island.tif",
+        "grid_sha256": "8331e606e07b3fb8089b09c784839b305db0c45c679147efadbd85131156848e",
+        "complete_request_set": null,
+        "provider": "LINZ national 1 m DTM, survey lineage retained in STAC",
+        "limitations": [
+          "Native originals remain provider-hosted; URLs and retained metadata identify them. The actual window is retained at 25 m.",
+          "Finer-than-25 m overview support is explicit; overview construction and source seams still need qualification.",
+          "First valid contributor wins overlaps; no height fitting, datum adjustment, canopy correction or copied-terrain composition.",
+          "No mask or image confirmation and no bank admission is implied. Small-island completeness needs shoreline screening."
+        ],
+        "qualified": false,
+        "readback_keys": [
+          "id",
+          "bank",
+          "provider",
+          "qualified",
+          "source_files",
+          "actual_provider",
+          "status",
+          "grid",
+          "grid_sha256",
+          "epsg",
+          "spacing_m",
+          "shape",
+          "valid_cells",
+          "total_cells",
+          "approved_half_km",
+          "context_half_km",
+          "height_min",
+          "height_max",
+          "height_std",
+          "limitations",
+          "seconds"
+        ],
+        "grid_exists": true,
+        "shape": [
+          4160,
+          4160
+        ],
+        "spacing_m": 25
+      },
+      "inherited_roster_metadata": {
+        "provider / lineage": "LINZ (Stewart Island lidar)",
+        "DTM/DSM": "DTM lidar",
+        "native": "1 m",
+        "CRS / datum": "NZTM2000 / NZVD2016",
+        "licence": "CC BY 4.0"
+      },
+      "proposed_status": "preferred",
+      "signature_fit_reason": "Retained island; forest, steepness and coastal core",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Persistent rocky coastal land and rock islands",
+        "context": "sand, marsh, deep fjords and offshore water",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "sand, marsh, deep fjords and offshore water",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Retained island; forest, steepness and coastal core"
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "NZGeology",
+        "Geomorpho",
+        "HydroBASINS"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 2,
+          "reason": "Retained island; forest, steepness and coastal core"
+        },
+        "support": {
+          "value": 2,
+          "reason": "saved unqualified numeric context"
+        },
+        "access": {
+          "value": 2,
+          "reason": "retained numeric grid, unqualified"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "New explicitly proposed 50 km study; no approved matching footprint",
+      "cross_category_reuse": true,
+      "reuse_original_bank": "small-M",
+      "cross_current_bank_entries": 1,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Stewart Island",
+      "plate_reason": "Retained island; forest, steepness and coastal core",
+      "plate_access": "retained"
+    },
+    {
+      "candidate_id": "abel_tasman",
+      "bank_id": "D16",
+      "number": 8,
+      "name": "Abel Tasman coast",
+      "country": "New Zealand",
+      "continent": "Oceania",
+      "parent_region": "Northern South Island",
+      "physical_landscape_identity": "abel_tasman",
+      "centre_latlon": [
+        -40.9,
+        172.95
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "LINZ elevation",
+      "provider_route": "LINZ",
+      "provider_short": "LINZ elevation",
+      "product": "LiDAR DEM collection",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://www.linz.govt.nz/products-services/data/types-linz-data/elevation-data/access-elevation-data",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "product dependent",
+      "surface_type": "DTM",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "record item licence at acquisition",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "catalogue route only; exact footprint untested",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": null,
+      "retained_evidence": null,
+      "inherited_roster_metadata": {},
+      "proposed_status": "reserve",
+      "signature_fit_reason": "Rocky embayments hypothesis; narrow core",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Persistent rocky coastal land and rock islands",
+        "context": "sand, marsh, deep fjords and offshore water",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "sand, marsh, deep fjords and offshore water",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Rocky embayments hypothesis; narrow core"
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "NZGeology",
+        "Geomorpho",
+        "HydroBASINS"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 2,
+          "reason": "Rocky embayments hypothesis; narrow core"
+        },
+        "support": {
+          "value": 1,
+          "reason": "product route without exact eligible support"
+        },
+        "access": {
+          "value": 1,
+          "reason": "catalogue route only; exact footprint untested"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "New explicitly proposed 50 km study; no approved matching footprint",
+      "cross_category_reuse": false,
+      "reuse_original_bank": null,
+      "cross_current_bank_entries": 1,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Abel Tasman coast",
+      "plate_reason": "Rocky embayments hypothesis; narrow core",
+      "plate_access": "catalogue"
+    },
+    {
+      "candidate_id": "albany_coast",
+      "bank_id": "D16",
+      "number": 9,
+      "name": "Albany-Denmark coast",
+      "country": "Australia",
+      "continent": "Oceania",
+      "parent_region": "Southern Australian coast",
+      "physical_landscape_identity": "albany_coast",
+      "centre_latlon": [
+        -35,
+        117.7
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "Copernicus GLO-30",
+      "provider_route": "COP",
+      "provider_short": "Copernicus GLO-30",
+      "product": "Copernicus DEM GLO-30",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://documentation.dataspace.copernicus.eu/Data/Others/CCM.html",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "1 arc-second, nominal30m; physical longitudinal step varies",
+      "surface_type": "DSM",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "GLO30 public licence, attribution/notice terms apply",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "catalogue route only; exact footprint untested",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": null,
+      "retained_evidence": null,
+      "inherited_roster_metadata": {},
+      "proposed_status": "preferred",
+      "signature_fit_reason": "Rocky coast hypothesis; sand plains separate",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Persistent rocky coastal land and rock islands",
+        "context": "sand, marsh, deep fjords and offshore water",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "sand, marsh, deep fjords and offshore water",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Rocky coast hypothesis; sand plains separate"
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "Shore",
+        "Geomorpho",
+        "HydroBASINS"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 1,
+          "reason": "Rocky coast hypothesis; sand plains separate"
+        },
+        "support": {
+          "value": 1,
+          "reason": "product route without exact eligible support"
+        },
+        "access": {
+          "value": 1,
+          "reason": "catalogue route only; exact footprint untested"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "New explicitly proposed 50 km study; no approved matching footprint",
+      "cross_category_reuse": false,
+      "reuse_original_bank": null,
+      "cross_current_bank_entries": 1,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Albany-Denmark coast",
+      "plate_reason": "Rocky coast hypothesis; sand plains separate",
+      "plate_access": "catalogue",
+      "alternative_requestable_source": "NASADEM HGT001 via Earthdata where latitude coverage permits; vegetation-aware qualification required; no order placed"
+    },
+    {
+      "candidate_id": "galicia_rias",
+      "bank_id": "D16",
+      "number": 10,
+      "name": "Galicia rias",
+      "country": "Spain",
+      "continent": "Europe",
+      "parent_region": "Iberian Atlantic coast",
+      "physical_landscape_identity": "galicia_rias",
+      "centre_latlon": [
+        42.55,
+        -8.85
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "Copernicus GLO-30",
+      "provider_route": "COP",
+      "provider_short": "Copernicus GLO-30",
+      "product": "Copernicus DEM GLO-30",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://documentation.dataspace.copernicus.eu/Data/Others/CCM.html",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "1 arc-second, nominal30m; physical longitudinal step varies",
+      "surface_type": "DSM",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "GLO30 public licence, attribution/notice terms apply",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "catalogue route only; exact footprint untested",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": null,
+      "retained_evidence": null,
+      "inherited_roster_metadata": {},
+      "proposed_status": "reserve",
+      "signature_fit_reason": "Rias may be drowned valleys, not island coast",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Persistent rocky coastal land and rock islands",
+        "context": "sand, marsh, deep fjords and offshore water",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "sand, marsh, deep fjords and offshore water",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Rias may be drowned valleys, not island coast"
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "SpainAtlas",
+        "Geomorpho",
+        "HydroBASINS"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 2,
+          "reason": "Rias may be drowned valleys, not island coast"
+        },
+        "support": {
+          "value": 1,
+          "reason": "product route without exact eligible support"
+        },
+        "access": {
+          "value": 1,
+          "reason": "catalogue route only; exact footprint untested"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "New explicitly proposed 50 km study; no approved matching footprint",
+      "cross_category_reuse": false,
+      "reuse_original_bank": null,
+      "cross_current_bank_entries": 1,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Galicia rias",
+      "plate_reason": "Rias may be drowned valleys, not island coast",
+      "plate_access": "catalogue",
+      "alternative_requestable_source": "NASADEM HGT001 via Earthdata where latitude coverage permits; vegetation-aware qualification required; no order placed"
+    },
+    {
+      "candidate_id": "brittany_coast",
+      "bank_id": "D16",
+      "number": 11,
+      "name": "Brittany coast",
+      "country": "France",
+      "continent": "Europe",
+      "parent_region": "Armorican coast",
+      "physical_landscape_identity": "brittany_coast",
+      "centre_latlon": [
+        48.75,
+        -3.5
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "Copernicus GLO-30",
+      "provider_route": "COP",
+      "provider_short": "Copernicus GLO-30",
+      "product": "Copernicus DEM GLO-30",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://documentation.dataspace.copernicus.eu/Data/Others/CCM.html",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "1 arc-second, nominal30m; physical longitudinal step varies",
+      "surface_type": "DSM",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "GLO30 public licence, attribution/notice terms apply",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "catalogue route only; exact footprint untested",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": null,
+      "retained_evidence": null,
+      "inherited_roster_metadata": {},
+      "proposed_status": "reserve",
+      "signature_fit_reason": "Rocky tidal coast lead; IGN access unknown",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Persistent rocky coastal land and rock islands",
+        "context": "sand, marsh, deep fjords and offshore water",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "sand, marsh, deep fjords and offshore water",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Rocky tidal coast lead; IGN access unknown",
+        "Historical provider failures are not cleared by a catalogue entry. A retained local grid proves only its own recorded request."
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "Shore",
+        "Geomorpho",
+        "HydroBASINS"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 1,
+          "reason": "Rocky tidal coast lead; IGN access unknown"
+        },
+        "support": {
+          "value": 1,
+          "reason": "product route without exact eligible support"
+        },
+        "access": {
+          "value": 1,
+          "reason": "catalogue route only; exact footprint untested"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "New explicitly proposed 50 km study; no approved matching footprint",
+      "cross_category_reuse": false,
+      "reuse_original_bank": null,
+      "cross_current_bank_entries": 1,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Brittany coast",
+      "plate_reason": "Rocky tidal coast lead; IGN access unknown",
+      "plate_access": "catalogue",
+      "alternative_requestable_source": "NASADEM HGT001 via Earthdata where latitude coverage permits; vegetation-aware qualification required; no order placed"
+    },
+    {
+      "candidate_id": "brogger_strandflat",
+      "bank_id": "D16",
+      "number": 12,
+      "name": "Brogger strandflat",
+      "country": "Norway",
+      "continent": "Europe",
+      "parent_region": "Svalbard",
+      "physical_landscape_identity": "brogger_strandflat",
+      "centre_latlon": [
+        78.92,
+        11.9
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "NPI Svalbard DTM 5",
+      "provider_route": "COP",
+      "provider_short": "NPI Svalbard DTM 5",
+      "product": "Retained product identified in linked readback; exact lineage still unqualified",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://documentation.dataspace.copernicus.eu/Data/Others/CCM.html",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "5 m",
+      "surface_type": "photogrammetric terrain model, unvegetated",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "to confirm",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "retained numeric grid, unqualified",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": "brogger_strandflat",
+      "retained_evidence": {
+        "path": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\district_extra_cog_20261110\\out\\brogger_strandflat.READBACK.json",
+        "sha256": "2802ac92e0c4e0dc9e737d09d3f7f32ec83e02f000eb06d6e2ddbc7d94dd5468",
+        "status": "NUMERIC_SAMPLE_RETAINED_NOT_QUALIFIED",
+        "valid_cells": 2433600,
+        "total_cells": 2433600,
+        "failure": null,
+        "grid": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\district_extra_cog_20261110\\out\\brogger_strandflat.tif",
+        "grid_sha256": "fcc59764bbe5e4cb61990b833da477632d63a54269aa1534bc026fd0e2420849",
+        "complete_request_set": true,
+        "provider": "PGC ArcticDEM v4.1 2 m DSM; alternative to roster national DTM, qualification pending",
+        "limitations": [
+          "Native originals remain provider-hosted; URLs and retained metadata identify them. The actual window is retained at 25 m.",
+          "Finer-than-25 m overview support is explicit; overview construction and source seams still need qualification.",
+          "First valid contributor wins overlaps; no height fitting, datum adjustment, canopy correction or copied-terrain composition.",
+          "No mask or image confirmation and no bank admission is implied. Small-island completeness needs shoreline screening."
+        ],
+        "qualified": false,
+        "readback_keys": [
+          "id",
+          "bank",
+          "provider",
+          "qualified",
+          "source_files",
+          "actual_provider",
+          "complete_request_set",
+          "status",
+          "grid",
+          "grid_sha256",
+          "epsg",
+          "spacing_m",
+          "shape",
+          "valid_cells",
+          "total_cells",
+          "approved_half_km",
+          "context_half_km",
+          "height_min",
+          "height_max",
+          "height_std",
+          "limitations",
+          "seconds"
+        ],
+        "grid_exists": true,
+        "shape": [
+          1560,
+          1560
+        ],
+        "spacing_m": 25
+      },
+      "inherited_roster_metadata": {
+        "provider / lineage": "NPI Svalbard DTM 5",
+        "DTM/DSM": "photogrammetric terrain model, unvegetated",
+        "native": "5 m",
+        "CRS / datum": "to confirm",
+        "licence": "to confirm",
+        "access risk": "moderate: licence wording"
+      },
+      "proposed_status": "reserve",
+      "signature_fit_reason": "Glacial strandflat; DSM snow/tide uncertainty",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Persistent rocky coastal land and rock islands",
+        "context": "sand, marsh, deep fjords and offshore water",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "sand, marsh, deep fjords and offshore water",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Glacial strandflat; DSM snow/tide uncertainty"
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "Shore",
+        "Geomorpho",
+        "HydroBASINS"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 2,
+          "reason": "Glacial strandflat; DSM snow/tide uncertainty"
+        },
+        "support": {
+          "value": 2,
+          "reason": "saved unqualified numeric context"
+        },
+        "access": {
+          "value": 2,
+          "reason": "retained numeric grid, unqualified"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "Existing 30.0 km study; proposed 50 km square is a separate unapproved footprint",
+      "cross_category_reuse": true,
+      "reuse_original_bank": "E2",
+      "cross_current_bank_entries": 1,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Brogger strandflat",
+      "plate_reason": "Glacial strandflat; DSM snow/tide uncertainty",
+      "plate_access": "retained",
+      "alternative_requestable_source": "NASADEM HGT001 via Earthdata where latitude coverage permits; vegetation-aware qualification required; no order placed"
+    },
+    {
+      "candidate_id": "georgian_bay",
+      "bank_id": "D16",
+      "number": 13,
+      "name": "Georgian Bay islands",
+      "country": "Canada",
+      "continent": "North America",
+      "parent_region": "Great Lakes",
+      "physical_landscape_identity": "georgian_bay",
+      "centre_latlon": [
+        45.35,
+        -80.2
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "ONTLIDAR / HRDEM lidar",
+      "provider_route": "COP",
+      "provider_short": "ONTLIDAR / HRDEM lid",
+      "product": "Retained product identified in linked readback; exact lineage still unqualified",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://documentation.dataspace.copernicus.eu/Data/Others/CCM.html",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "0.5-1 m",
+      "surface_type": "DTM lidar",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "OGL Ontario (to confirm)",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "retained numeric grid, unqualified",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": "georgian_bay",
+      "retained_evidence": {
+        "path": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\district_extra_cog_20261110\\out\\georgian_bay.READBACK.json",
+        "sha256": "1766533fd23acde4386f288372ff58efc0ece1b83dc767b46dc40226105836ed",
+        "status": "NUMERIC_SAMPLE_RETAINED_NOT_QUALIFIED",
+        "valid_cells": 2833436,
+        "total_cells": 4326400,
+        "failure": null,
+        "grid": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\district_extra_cog_20261110\\out\\georgian_bay.tif",
+        "grid_sha256": "aea437f91080b63e8b915f723be7a0e9bc16a6ec5b36aad5e170b14537edcb67",
+        "complete_request_set": true,
+        "provider": "NRCan HRDEM 2 m lidar mosaic; separate from prior 1 m samples",
+        "limitations": [
+          "Native originals remain provider-hosted; URLs and retained metadata identify them. The actual window is retained at 25 m.",
+          "Finer-than-25 m overview support is explicit; overview construction and source seams still need qualification.",
+          "First valid contributor wins overlaps; no height fitting, datum adjustment, canopy correction or copied-terrain composition.",
+          "No mask or image confirmation and no bank admission is implied. Small-island completeness needs shoreline screening."
+        ],
+        "qualified": false,
+        "readback_keys": [
+          "id",
+          "bank",
+          "provider",
+          "qualified",
+          "source_files",
+          "actual_provider",
+          "complete_request_set",
+          "status",
+          "grid",
+          "grid_sha256",
+          "epsg",
+          "spacing_m",
+          "shape",
+          "valid_cells",
+          "total_cells",
+          "approved_half_km",
+          "context_half_km",
+          "height_min",
+          "height_max",
+          "height_std",
+          "limitations",
+          "seconds"
+        ],
+        "grid_exists": true,
+        "shape": [
+          2080,
+          2080
+        ],
+        "spacing_m": 25
+      },
+      "inherited_roster_metadata": {
+        "provider / lineage": "ONTLIDAR / HRDEM lidar",
+        "DTM/DSM": "DTM lidar",
+        "native": "0.5-1 m",
+        "CRS / datum": "NAD83(CSRS) / CGVD2013",
+        "licence": "OGL Ontario (to confirm)",
+        "access risk": "moderate"
+      },
+      "proposed_status": "reject",
+      "signature_fit_reason": "Lake-coast analogue lacks marine tide setting",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Persistent rocky coastal land and rock islands",
+        "context": "sand, marsh, deep fjords and offshore water",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "sand, marsh, deep fjords and offshore water",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Lake-coast analogue lacks marine tide setting"
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "GreatLakes",
+        "Geomorpho",
+        "HydroBASINS"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 0,
+          "reason": "Lake-coast analogue lacks marine tide setting"
+        },
+        "support": {
+          "value": 2,
+          "reason": "saved unqualified numeric context"
+        },
+        "access": {
+          "value": 2,
+          "reason": "retained numeric grid, unqualified"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "Existing 40.0 km study; proposed 50 km square is a separate unapproved footprint",
+      "cross_category_reuse": true,
+      "reuse_original_bank": "E2",
+      "cross_current_bank_entries": 2,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Georgian Bay islands",
+      "plate_reason": "Lake-coast analogue lacks marine tide setting",
+      "plate_access": "retained",
+      "alternative_requestable_source": "NASADEM HGT001 via Earthdata where latitude coverage permits; vegetation-aware qualification required; no order placed"
+    },
+    {
+      "candidate_id": "mallorca_tramuntana",
+      "bank_id": "D16",
+      "number": 14,
+      "name": "Tramuntana coast",
+      "country": "Spain",
+      "continent": "Europe",
+      "parent_region": "Balearics",
+      "physical_landscape_identity": "mallorca_tramuntana",
+      "centre_latlon": [
+        39.7,
+        2.85
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "PNOA",
+      "provider_route": "COP",
+      "provider_short": "PNOA",
+      "product": "Retained product identified in linked readback; exact lineage still unqualified",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://documentation.dataspace.copernicus.eu/Data/Others/CCM.html",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "2-5 m",
+      "surface_type": "DTM lidar",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "CC BY 4.0",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "retained numeric grid, unqualified",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": "mallorca_tramuntana",
+      "retained_evidence": {
+        "path": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\district_spain_samples_20261110\\out\\mallorca_tramuntana.READBACK.json",
+        "sha256": "dca1ef2b9a6692d9263e8556cfbcb65952bf794bc22c543484b3d2c9af271817",
+        "status": "NUMERIC_SAMPLE_RETAINED_NOT_QUALIFIED",
+        "valid_cells": 4326400,
+        "total_cells": 4326400,
+        "failure": null,
+        "grid": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\district_spain_samples_20261110\\out\\mallorca_tramuntana.tif",
+        "grid_sha256": "5becf5f6c8ad0e1d41e1e9b3a364d667b065147ec5a99b8ae404e38571ab7d98",
+        "complete_request_set": true,
+        "provider": "IGN/CNIG MDT05 WCS",
+        "limitations": [
+          "Provider resampling and returned georeferencing are retained; native 5 m originals remain provider-hosted.",
+          "WCS metadata radiance unit label conflicts with the published elevation product.",
+          "Datum, complete land coverage, imagery, exclusions and variety remain unqualified."
+        ],
+        "qualified": false,
+        "readback_keys": [
+          "id",
+          "bank",
+          "provider",
+          "qualified",
+          "tiles",
+          "status",
+          "grid",
+          "grid_sha256",
+          "valid_cells",
+          "total_cells",
+          "complete_request_set",
+          "probe_only",
+          "approved_half_km",
+          "actual_half_km",
+          "epsg",
+          "source_native_spacing_m",
+          "spacing_m",
+          "height_min",
+          "height_max",
+          "limitations",
+          "seconds"
+        ],
+        "grid_exists": true,
+        "spacing_m": 25
+      },
+      "inherited_roster_metadata": {
+        "provider / lineage": "PNOA",
+        "DTM/DSM": "DTM lidar",
+        "native": "2-5 m",
+        "CRS / datum": "ETRS89 UTM31 / Alicante (Baleares)",
+        "licence": "CC BY 4.0"
+      },
+      "proposed_status": "reserve",
+      "signature_fit_reason": "Cliff-dominated mountain island may fail signature",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Persistent rocky coastal land and rock islands",
+        "context": "sand, marsh, deep fjords and offshore water",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "sand, marsh, deep fjords and offshore water",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Cliff-dominated mountain island may fail signature"
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "SpainAtlas",
+        "Geomorpho",
+        "HydroBASINS"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 2,
+          "reason": "Cliff-dominated mountain island may fail signature"
+        },
+        "support": {
+          "value": 2,
+          "reason": "saved unqualified numeric context"
+        },
+        "access": {
+          "value": 2,
+          "reason": "retained numeric grid, unqualified"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "New explicitly proposed 50 km study; no approved matching footprint",
+      "cross_category_reuse": true,
+      "reuse_original_bank": "medium-M",
+      "cross_current_bank_entries": 1,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Tramuntana coast",
+      "plate_reason": "Cliff-dominated mountain island may fail signature",
+      "plate_access": "retained",
+      "alternative_requestable_source": "NASADEM HGT001 via Earthdata where latitude coverage permits; vegetation-aware qualification required; no order placed"
+    },
+    {
+      "candidate_id": "corsica_interior",
+      "bank_id": "D16",
+      "number": 15,
+      "name": "Corsica interior",
+      "country": "France",
+      "continent": "Europe",
+      "parent_region": "Corsica",
+      "physical_landscape_identity": "corsica_interior",
+      "centre_latlon": [
+        42.15,
+        9.05
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "IGNFR (LiDAR HD MNT)",
+      "provider_route": "COP",
+      "provider_short": "IGNFR",
+      "product": "Retained product identified in linked readback; exact lineage still unqualified",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://documentation.dataspace.copernicus.eu/Data/Others/CCM.html",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "0.5-1 m",
+      "surface_type": "DTM lidar",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "Etalab 2.0",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "retained numeric grid, unqualified",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": "corsica_interior",
+      "retained_evidence": {
+        "path": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\district_france_mosaic_20261110\\out\\corsica_interior.READBACK.json",
+        "sha256": "63f456942a153f410ab256b703f6574be78f66b2df5666a804604c13deb36d13",
+        "status": "NUMERIC_SAMPLE_RETAINED_NOT_QUALIFIED",
+        "valid_cells": 4316121,
+        "total_cells": 4326400,
+        "failure": null,
+        "grid": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\district_france_mosaic_20261110\\out\\corsica_interior.tif",
+        "grid_sha256": "946bd0e2712874e46e1e9ece8565f4ca35b54b95a9423a1bbe97e6881d8b2e05",
+        "complete_request_set": true,
+        "provider": "IGNFR RGE ALTI 5 m",
+        "limitations": [
+          "Department parts and repeated reads count as one approved source.",
+          "Complete department requests do not prove complete land coverage or scientific qualification.",
+          "Native survey lineage, datum, imagery, exclusions and variety remain open. Small-island rectangles can contain neighboring land."
+        ],
+        "qualified": false,
+        "readback_keys": [
+          "id",
+          "bank",
+          "provider",
+          "qualified",
+          "inputs",
+          "status",
+          "grid",
+          "grid_sha256",
+          "valid_cells",
+          "total_cells",
+          "spacing_m",
+          "epsg",
+          "complete_request_set",
+          "missing_departments",
+          "height_min",
+          "height_max",
+          "limitations"
+        ],
+        "grid_exists": true,
+        "spacing_m": 25
+      },
+      "inherited_roster_metadata": {
+        "provider / lineage": "IGNFR (LiDAR HD MNT)",
+        "DTM/DSM": "DTM lidar",
+        "native": "0.5-1 m",
+        "CRS / datum": "Lambert-93 / NGF-IGN78 Corse",
+        "licence": "Etalab 2.0"
+      },
+      "proposed_status": "reject",
+      "signature_fit_reason": "Retained interior does not observe rocky shore",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Persistent rocky coastal land and rock islands",
+        "context": "sand, marsh, deep fjords and offshore water",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "sand, marsh, deep fjords and offshore water",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Retained interior does not observe rocky shore",
+        "Historical provider failures are not cleared by a catalogue entry. A retained local grid proves only its own recorded request."
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "Shore",
+        "Geomorpho",
+        "HydroBASINS"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 0,
+          "reason": "Retained interior does not observe rocky shore"
+        },
+        "support": {
+          "value": 2,
+          "reason": "saved unqualified numeric context"
+        },
+        "access": {
+          "value": 2,
+          "reason": "retained numeric grid, unqualified"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "New explicitly proposed 50 km study; no approved matching footprint",
+      "cross_category_reuse": true,
+      "reuse_original_bank": "medium-M",
+      "cross_current_bank_entries": 2,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Corsica interior",
+      "plate_reason": "Retained interior does not observe rocky shore",
+      "plate_access": "retained",
+      "alternative_requestable_source": "NASADEM HGT001 via Earthdata where latitude coverage permits; vegetation-aware qualification required; no order placed"
+    }
+  ]
+}

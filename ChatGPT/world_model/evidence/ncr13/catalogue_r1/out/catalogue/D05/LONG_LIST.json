@@ -1,0 +1,2039 @@
+{
+  "schema": "ncr13-longlist-v1",
+  "bank_id": "D05",
+  "signature_sha256": "22cb0749113658a285aa439a966cd1f1eb98f80a82445f6c391b95341ac89640",
+  "screening_only": true,
+  "summary": {
+    "bank_id": "D05",
+    "total_candidates": 15,
+    "preferred_count": 7,
+    "qualified_count": 0,
+    "eligible_area_km2": null,
+    "preferred_continents": {
+      "North America": 3,
+      "Oceania": 1,
+      "Europe": 3
+    },
+    "preferred_providers": {
+      "US3DEP-L": 1,
+      "LINZ": 1,
+      "SWISS": 1,
+      "SCOT": 1,
+      "USGS 3DEP": 2,
+      "Copernicus GLO-30": 1
+    },
+    "preferred_parent_regions": {
+      "Cascades": 1,
+      "East Cape": 1,
+      "Swiss foreland": 1,
+      "Southern Uplands": 1,
+      "Appalachians": 1,
+      "Ozarks": 1,
+      "Massif Central": 1
+    },
+    "parent_collapsed_count": 7,
+    "qualified_area_km2": 0,
+    "preferred_nominal_gross_km2": 17500,
+    "T6_invoked": false,
+    "warning": "Preferred means first acquisition/qualification proposal, not accepted or qualified. Gross area includes unknown water/works and never satisfies eligible-area law."
+  },
+  "thumbnails": [
+    "western_cascades",
+    "ni_raukumara",
+    "napf_upland",
+    "scotland_southern_uplands"
+  ],
+  "candidates": [
+    {
+      "candidate_id": "western_cascades",
+      "bank_id": "D05",
+      "number": 1,
+      "name": "Western Cascades",
+      "country": "USA",
+      "continent": "North America",
+      "parent_region": "Cascades",
+      "physical_landscape_identity": "western_cascades",
+      "centre_latlon": [
+        44.2,
+        -122.2
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "US3DEP-L",
+      "provider_route": "USGS",
+      "provider_short": "US3DEP-L",
+      "product": "Retained product identified in linked readback; exact lineage still unqualified",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://www.usgs.gov/3d-elevation-program/about-3dep-products-services",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "1 m",
+      "surface_type": "DTM lidar",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "public domain",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "retained numeric grid, unqualified",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": "western_cascades",
+      "retained_evidence": {
+        "path": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\district_us_cog_20261110\\out\\western_cascades.READBACK.json",
+        "sha256": "df9174a42dfb30a348a29d69c1f80ce5ef09615159932579655339a5b8f15441",
+        "status": "NUMERIC_SAMPLE_RETAINED_NOT_QUALIFIED",
+        "valid_cells": 4326400,
+        "total_cells": 4326400,
+        "failure": null,
+        "grid": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\district_us_cog_20261110\\out\\western_cascades.tif",
+        "grid_sha256": "e1ef4c19a87101e98776dc5ed1e3104deb89a331bd973853a33efb76084ba5d9",
+        "complete_request_set": null,
+        "provider": "US3DEP-L",
+        "limitations": [
+          "Native originals remain provider-hosted; URLs and retained metadata identify them. The actual window is retained at 25 m.",
+          "Finer-than-25 m overview support is explicit; overview construction and source seams still need qualification.",
+          "First valid contributor wins overlaps; no height fitting, datum adjustment, canopy correction or copied-terrain composition.",
+          "No mask or image confirmation and no bank admission is implied. Small-island completeness needs shoreline screening."
+        ],
+        "qualified": false,
+        "readback_keys": [
+          "id",
+          "bank",
+          "provider",
+          "qualified",
+          "source_files",
+          "status",
+          "grid",
+          "grid_sha256",
+          "epsg",
+          "spacing_m",
+          "shape",
+          "valid_cells",
+          "total_cells",
+          "approved_half_km",
+          "context_half_km",
+          "height_min",
+          "height_max",
+          "height_std",
+          "limitations",
+          "seconds"
+        ],
+        "grid_exists": true,
+        "shape": [
+          2080,
+          2080
+        ],
+        "spacing_m": 25
+      },
+      "inherited_roster_metadata": {
+        "provider / lineage": "US3DEP-L",
+        "DTM/DSM": "DTM lidar",
+        "native": "1 m",
+        "CRS / datum": "NAD83 UTM10 / NAVD88",
+        "licence": "public domain",
+        "access risk": "low"
+      },
+      "proposed_status": "preferred",
+      "signature_fit_reason": "Dissected old volcanic upland; separate cones",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Rounded crowns and dissected hillslopes",
+        "context": "sharp mountains, plains and scarps",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "sharp mountains, plains and scarps",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Dissected old volcanic upland; separate cones"
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "Geomorpho",
+        "Geomorpho",
+        "HydroBASINS"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 2,
+          "reason": "Dissected old volcanic upland; separate cones"
+        },
+        "support": {
+          "value": 2,
+          "reason": "saved unqualified numeric context"
+        },
+        "access": {
+          "value": 2,
+          "reason": "retained numeric grid, unqualified"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "Existing 40.0 km study; proposed 50 km square is a separate unapproved footprint",
+      "cross_category_reuse": true,
+      "reuse_original_bank": "M-ALP-UP",
+      "cross_current_bank_entries": 2,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Western Cascades",
+      "plate_reason": "Dissected old volcanic upland; separate cones",
+      "plate_access": "retained"
+    },
+    {
+      "candidate_id": "ni_raukumara",
+      "bank_id": "D05",
+      "number": 2,
+      "name": "Raukumara",
+      "country": "New Zealand",
+      "continent": "Oceania",
+      "parent_region": "East Cape",
+      "physical_landscape_identity": "ni_raukumara",
+      "centre_latlon": [
+        -38,
+        177.9
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "LINZ",
+      "provider_route": "LINZ",
+      "provider_short": "LINZ",
+      "product": "Retained product identified in linked readback; exact lineage still unqualified",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://www.linz.govt.nz/products-services/data/types-linz-data/elevation-data/access-elevation-data",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "1 m",
+      "surface_type": "DTM lidar",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "CC BY 4.0",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "retained numeric grid, unqualified",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": "ni_raukumara",
+      "retained_evidence": {
+        "path": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\district_linz_cog_20261110\\out\\ni_raukumara.READBACK.json",
+        "sha256": "8aa5278b47c2a5efcfb17a80e6541d10e452f57e396054183aa52755029f026e",
+        "status": "NUMERIC_SAMPLE_RETAINED_NOT_QUALIFIED",
+        "valid_cells": 6470887,
+        "total_cells": 6760000,
+        "failure": null,
+        "grid": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\district_linz_cog_20261110\\out\\ni_raukumara.tif",
+        "grid_sha256": "c48458669c276fdaa45ab9d0c9771313f88f0bccfac6bec7dc45d9c9c00cf04b",
+        "complete_request_set": null,
+        "provider": "LINZ national 1 m DTM, survey lineage retained in STAC",
+        "limitations": [
+          "Native originals remain provider-hosted; URLs and retained metadata identify them. The actual window is retained at 25 m.",
+          "Finer-than-25 m overview support is explicit; overview construction and source seams still need qualification.",
+          "First valid contributor wins overlaps; no height fitting, datum adjustment, canopy correction or copied-terrain composition.",
+          "No mask or image confirmation and no bank admission is implied. Small-island completeness needs shoreline screening."
+        ],
+        "qualified": false,
+        "readback_keys": [
+          "id",
+          "bank",
+          "provider",
+          "qualified",
+          "source_files",
+          "actual_provider",
+          "status",
+          "grid",
+          "grid_sha256",
+          "epsg",
+          "spacing_m",
+          "shape",
+          "valid_cells",
+          "total_cells",
+          "approved_half_km",
+          "context_half_km",
+          "height_min",
+          "height_max",
+          "height_std",
+          "limitations",
+          "seconds"
+        ],
+        "grid_exists": true,
+        "shape": [
+          2600,
+          2600
+        ],
+        "spacing_m": 25
+      },
+      "inherited_roster_metadata": {
+        "provider / lineage": "LINZ",
+        "DTM/DSM": "DTM lidar",
+        "native": "1 m",
+        "CRS / datum": "NZTM2000 / NZVD2016",
+        "licence": "CC BY 4.0"
+      },
+      "proposed_status": "preferred",
+      "signature_fit_reason": "Retained dissection; rounded crest extent unknown",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Rounded crowns and dissected hillslopes",
+        "context": "sharp mountains, plains and scarps",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "sharp mountains, plains and scarps",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Retained dissection; rounded crest extent unknown"
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "NZGeology",
+        "Geomorpho",
+        "HydroBASINS"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 2,
+          "reason": "Retained dissection; rounded crest extent unknown"
+        },
+        "support": {
+          "value": 2,
+          "reason": "saved unqualified numeric context"
+        },
+        "access": {
+          "value": 2,
+          "reason": "retained numeric grid, unqualified"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "Existing 50 km centre/nominal width retained; geodesic proposal still requires exact registration",
+      "cross_category_reuse": true,
+      "reuse_original_bank": "large-M",
+      "cross_current_bank_entries": 1,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Raukumara",
+      "plate_reason": "Retained dissection; rounded crest extent unknown",
+      "plate_access": "retained"
+    },
+    {
+      "candidate_id": "kiso_uplands",
+      "bank_id": "D05",
+      "number": 3,
+      "name": "Kiso uplands",
+      "country": "Japan",
+      "continent": "Asia",
+      "parent_region": "Japanese Alps",
+      "physical_landscape_identity": "kiso_uplands",
+      "centre_latlon": [
+        35.8,
+        137.6
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "GSI",
+      "provider_route": "COP",
+      "provider_short": "GSI",
+      "product": "Retained product identified in linked readback; exact lineage still unqualified",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://documentation.dataspace.copernicus.eu/Data/Others/CCM.html",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "unknown",
+      "surface_type": "unknown",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "unknown",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "retained numeric grid, unqualified",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": "kiso_uplands",
+      "retained_evidence": {
+        "path": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\district_japan_followup_20261110\\out\\kiso_uplands.READBACK.json",
+        "sha256": "0e59015885b32efc9f8a79ac09a223a5e01583aa3fcfa86a50170ab0f8520876",
+        "status": "NUMERIC_SAMPLE_RETAINED_NOT_QUALIFIED",
+        "valid_cells": 4312766,
+        "total_cells": 4326400,
+        "failure": null,
+        "grid": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\district_japan_followup_20261110\\out\\kiso_uplands.tif",
+        "grid_sha256": "6b23fe39776bd660a58ef75f101846575984207264a4ca5d2995b5023cb234a0",
+        "complete_request_set": true,
+        "provider": "GSJ distribution of individually identified GSI or prefectural fine elevation",
+        "limitations": [
+          "Shizuoka native horizontal spacing is unverified; the older 0.5 m claim is corrected by this record.",
+          "GSJ lower-zoom downsampling is provider processing; no synthetic detail or coarse fallback.",
+          "GSI 5A is laser-based; 5B/5C photogrammetric confidence and vegetation need qualification.",
+          "2025 height-revision compatibility is provider-reported; no physical datum conversion here.",
+          "Product-index mask uses nearest attribution; mixed product edge pixels need exclusion review.",
+          "Alpha/no-source remains nodata; imagery, complete land coverage and no-copy checks remain open."
+        ],
+        "qualified": false,
+        "readback_keys": [
+          "id",
+          "bank",
+          "provider",
+          "actual_provider",
+          "qualified",
+          "tiles",
+          "anomalous_source_pixels",
+          "quarantined_target_cells",
+          "quarantine_rule",
+          "status",
+          "grid",
+          "grid_sha256",
+          "epsg",
+          "spacing_m",
+          "shape",
+          "valid_cells",
+          "total_cells",
+          "approved_half_km",
+          "context_half_km",
+          "product_order",
+          "tile_grid_spacing_projected_m",
+          "tile_grid_spacing_ground_centre_m",
+          "source_native_spacing_m",
+          "complete_request_set",
+          "height_min",
+          "height_max",
+          "limitations",
+          "seconds"
+        ],
+        "grid_exists": true,
+        "shape": [
+          2080,
+          2080
+        ],
+        "spacing_m": 25
+      },
+      "inherited_roster_metadata": {
+        "provider / lineage": "GSI"
+      },
+      "proposed_status": "reserve",
+      "signature_fit_reason": "Steep alpine confound; old GSI gaps persist",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Rounded crowns and dissected hillslopes",
+        "context": "sharp mountains, plains and scarps",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "sharp mountains, plains and scarps",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Steep alpine confound; old GSI gaps persist",
+        "Historical provider failures are not cleared by a catalogue entry. A retained local grid proves only its own recorded request."
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "Geomorpho",
+        "Geomorpho",
+        "HydroBASINS"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 2,
+          "reason": "Steep alpine confound; old GSI gaps persist"
+        },
+        "support": {
+          "value": 2,
+          "reason": "saved unqualified numeric context"
+        },
+        "access": {
+          "value": 2,
+          "reason": "retained numeric grid, unqualified"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "Existing 40.0 km study; proposed 50 km square is a separate unapproved footprint",
+      "cross_category_reuse": true,
+      "reuse_original_bank": "M-ALP-UP",
+      "cross_current_bank_entries": 1,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Kiso uplands",
+      "plate_reason": "Steep alpine confound; old GSI gaps persist",
+      "plate_access": "retained",
+      "alternative_requestable_source": "NASADEM HGT001 via Earthdata where latitude coverage permits; vegetation-aware qualification required; no order placed"
+    },
+    {
+      "candidate_id": "shikoku_interior",
+      "bank_id": "D05",
+      "number": 4,
+      "name": "Shikoku interior",
+      "country": "Japan",
+      "continent": "Asia",
+      "parent_region": "Shikoku",
+      "physical_landscape_identity": "shikoku_interior",
+      "centre_latlon": [
+        33.75,
+        133.5
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "GSI",
+      "provider_route": "COP",
+      "provider_short": "GSI",
+      "product": "Retained product identified in linked readback; exact lineage still unqualified",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://documentation.dataspace.copernicus.eu/Data/Others/CCM.html",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "5 m",
+      "surface_type": "photogrammetric / laser where present",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "GSI terms",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "retained numeric grid, unqualified",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": "shikoku_interior",
+      "retained_evidence": {
+        "path": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\district_japan_samples_20261110\\out\\shikoku_interior.READBACK.json",
+        "sha256": "f3437adb5d7ef5b22c1a8762f350541af39dedc0f6a098c29a5a5cae53862b33",
+        "status": "NUMERIC_SAMPLE_RETAINED_NOT_QUALIFIED",
+        "valid_cells": 4236531,
+        "total_cells": 4326400,
+        "failure": null,
+        "grid": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\district_japan_samples_20261110\\out\\shikoku_interior.tif",
+        "grid_sha256": "c6fba699600e0accc6b6cc19f2dd0b04517fffa9d97a0a2f1f6069d1ccdb8f00",
+        "complete_request_set": true,
+        "provider": "GSJ distribution of individually identified GSI or prefectural fine elevation",
+        "limitations": [
+          "GSJ lower-zoom downsampling is provider processing; no synthetic detail or coarse fallback.",
+          "GSI 5A is laser-based; 5B/5C photogrammetric confidence and vegetation need qualification.",
+          "2025 height-revision compatibility is provider-reported; no physical datum conversion here.",
+          "Product-index mask uses nearest attribution; mixed product edge pixels need exclusion review.",
+          "Alpha/no-source remains nodata; imagery, complete land coverage and no-copy checks remain open."
+        ],
+        "qualified": false,
+        "readback_keys": [
+          "id",
+          "bank",
+          "provider",
+          "actual_provider",
+          "qualified",
+          "tiles",
+          "status",
+          "grid",
+          "grid_sha256",
+          "epsg",
+          "spacing_m",
+          "shape",
+          "valid_cells",
+          "total_cells",
+          "approved_half_km",
+          "context_half_km",
+          "product_order",
+          "tile_grid_spacing_projected_m",
+          "tile_grid_spacing_ground_centre_m",
+          "source_native_spacing_m",
+          "complete_request_set",
+          "height_min",
+          "height_max",
+          "limitations",
+          "seconds"
+        ],
+        "grid_exists": true,
+        "shape": [
+          2080,
+          2080
+        ],
+        "spacing_m": 25
+      },
+      "inherited_roster_metadata": {
+        "provider / lineage": "GSI",
+        "DTM/DSM": "photogrammetric / laser where present",
+        "native": "5 m",
+        "CRS / datum": "JGD2011 / T.P.",
+        "licence": "GSI terms"
+      },
+      "proposed_status": "reserve",
+      "signature_fit_reason": "Forest/steep relief; rounded form unmeasured",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Rounded crowns and dissected hillslopes",
+        "context": "sharp mountains, plains and scarps",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "sharp mountains, plains and scarps",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Forest/steep relief; rounded form unmeasured",
+        "Historical provider failures are not cleared by a catalogue entry. A retained local grid proves only its own recorded request."
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "Geomorpho",
+        "Geomorpho",
+        "HydroBASINS"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 2,
+          "reason": "Forest/steep relief; rounded form unmeasured"
+        },
+        "support": {
+          "value": 2,
+          "reason": "saved unqualified numeric context"
+        },
+        "access": {
+          "value": 2,
+          "reason": "retained numeric grid, unqualified"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "New explicitly proposed 50 km study; no approved matching footprint",
+      "cross_category_reuse": true,
+      "reuse_original_bank": "medium-M",
+      "cross_current_bank_entries": 1,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Shikoku interior",
+      "plate_reason": "Forest/steep relief; rounded form unmeasured",
+      "plate_access": "retained",
+      "alternative_requestable_source": "NASADEM HGT001 via Earthdata where latitude coverage permits; vegetation-aware qualification required; no order placed"
+    },
+    {
+      "candidate_id": "napf_upland",
+      "bank_id": "D05",
+      "number": 5,
+      "name": "Napf upland",
+      "country": "Switzerland",
+      "continent": "Europe",
+      "parent_region": "Swiss foreland",
+      "physical_landscape_identity": "napf_upland",
+      "centre_latlon": [
+        47,
+        7.95
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "SWISS",
+      "provider_route": "SWISS",
+      "provider_short": "SWISS",
+      "product": "Retained product identified in linked readback; exact lineage still unqualified",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://www.swisstopo.admin.ch/en/height-model-swissalti3d",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "0.5-2 m",
+      "surface_type": "DTM lidar",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "free OGD",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "retained numeric grid, unqualified",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": "napf_upland",
+      "retained_evidence": {
+        "path": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\district_swiss_napf_p0_20261110\\out\\napf_upland.READBACK.json",
+        "sha256": "bd755976ced85df1f563347c93f03ebff16f92baf4bc21248353921fb09598f5",
+        "status": "NUMERIC_SAMPLE_RETAINED_NOT_QUALIFIED",
+        "valid_cells": 901301,
+        "total_cells": 4326400,
+        "failure": null,
+        "grid": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\district_swiss_napf_p0_20261110\\out\\napf_upland.tif",
+        "grid_sha256": "b79709d0323fb81f861490df8b516a17ac0ac8c413f7f11f20634c1f648a7329",
+        "complete_request_set": false,
+        "provider": "swisstopo swissALTI3D 2 m LV95/LN02; source lidar/stereo lineage pending",
+        "limitations": [
+          "Native originals remain provider-hosted; URLs and retained metadata identify them. The actual window is retained at 25 m.",
+          "Finer-than-25 m overview support is explicit; overview construction and source seams still need qualification.",
+          "First valid contributor wins overlaps; no height fitting, datum adjustment, canopy correction or copied-terrain composition.",
+          "No mask or image confirmation and no bank admission is implied. Small-island completeness needs shoreline screening."
+        ],
+        "qualified": false,
+        "readback_keys": [
+          "id",
+          "bank",
+          "provider",
+          "qualified",
+          "source_files",
+          "actual_provider",
+          "complete_request_set",
+          "unattempted_source_files",
+          "status",
+          "grid",
+          "grid_sha256",
+          "epsg",
+          "spacing_m",
+          "shape",
+          "valid_cells",
+          "total_cells",
+          "approved_half_km",
+          "context_half_km",
+          "height_min",
+          "height_max",
+          "height_std",
+          "limitations",
+          "seconds"
+        ],
+        "grid_exists": true,
+        "shape": [
+          2080,
+          2080
+        ],
+        "spacing_m": 25
+      },
+      "inherited_roster_metadata": {
+        "provider / lineage": "SWISS",
+        "DTM/DSM": "DTM lidar",
+        "native": "0.5-2 m",
+        "CRS / datum": "LV95 / LN02",
+        "licence": "free OGD",
+        "access risk": "low-moderate"
+      },
+      "proposed_status": "preferred",
+      "signature_fit_reason": "Dissected ridges; quantify rounding at 50 m",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Rounded crowns and dissected hillslopes",
+        "context": "sharp mountains, plains and scarps",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "sharp mountains, plains and scarps",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Dissected ridges; quantify rounding at 50 m"
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "AlpineStudy",
+        "Geomorpho",
+        "HydroBASINS"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 2,
+          "reason": "Dissected ridges; quantify rounding at 50 m"
+        },
+        "support": {
+          "value": 2,
+          "reason": "saved unqualified numeric context"
+        },
+        "access": {
+          "value": 2,
+          "reason": "retained numeric grid, unqualified"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "Existing 40.0 km study; proposed 50 km square is a separate unapproved footprint",
+      "cross_category_reuse": true,
+      "reuse_original_bank": "M-ALP-UP",
+      "cross_current_bank_entries": 1,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Napf upland",
+      "plate_reason": "Dissected ridges; quantify rounding at 50 m",
+      "plate_access": "retained"
+    },
+    {
+      "candidate_id": "scotland_southern_uplands",
+      "bank_id": "D05",
+      "number": 6,
+      "name": "Southern Uplands",
+      "country": "UK",
+      "continent": "Europe",
+      "parent_region": "Southern Uplands",
+      "physical_landscape_identity": "scotland_southern_uplands",
+      "centre_latlon": [
+        55.4,
+        -3.2
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "SCOT",
+      "provider_route": "COP",
+      "provider_short": "SCOT",
+      "product": "Retained product identified in linked readback; exact lineage still unqualified",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://documentation.dataspace.copernicus.eu/Data/Others/CCM.html",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "0.5-1 m",
+      "surface_type": "DTM lidar",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "OGL v3",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "retained numeric grid, unqualified",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": "scotland_southern_uplands",
+      "retained_evidence": {
+        "path": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\district_scotland_cog_p0_20261110\\out\\scotland_southern_uplands.READBACK.json",
+        "sha256": "020d3906ffb9823b0ad36fde443127fc7485b8259019d16006b46b48df889a55",
+        "status": "NUMERIC_SAMPLE_RETAINED_NOT_QUALIFIED",
+        "valid_cells": 2794559,
+        "total_cells": 4326400,
+        "failure": null,
+        "grid": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\district_scotland_cog_p0_20261110\\out\\scotland_southern_uplands.tif",
+        "grid_sha256": "8f405ae943b799276442dc6b1a97664a0feb8b9781bf04981b5b41e0dbfa7e52",
+        "complete_request_set": true,
+        "provider": "Scottish government open lidar DTM, source collection lineage retained",
+        "limitations": [
+          "Native originals remain provider-hosted; URLs and retained metadata identify them. The actual window is retained at 25 m.",
+          "Finer-than-25 m overview support is explicit; overview construction and source seams still need qualification.",
+          "First valid contributor wins overlaps; no height fitting, datum adjustment, canopy correction or copied-terrain composition.",
+          "No mask or image confirmation and no bank admission is implied. Small-island completeness needs shoreline screening."
+        ],
+        "qualified": false,
+        "readback_keys": [
+          "id",
+          "bank",
+          "provider",
+          "qualified",
+          "source_files",
+          "actual_provider",
+          "complete_request_set",
+          "status",
+          "grid",
+          "grid_sha256",
+          "epsg",
+          "spacing_m",
+          "shape",
+          "valid_cells",
+          "total_cells",
+          "approved_half_km",
+          "context_half_km",
+          "height_min",
+          "height_max",
+          "height_std",
+          "limitations",
+          "seconds"
+        ],
+        "grid_exists": true,
+        "shape": [
+          2080,
+          2080
+        ],
+        "spacing_m": 25
+      },
+      "inherited_roster_metadata": {
+        "provider / lineage": "SCOT",
+        "DTM/DSM": "DTM lidar",
+        "native": "0.5-1 m",
+        "CRS / datum": "BNG / ODN",
+        "licence": "OGL v3"
+      },
+      "proposed_status": "preferred",
+      "signature_fit_reason": "Rounded upland lead; exact ground model open",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Rounded crowns and dissected hillslopes",
+        "context": "sharp mountains, plains and scarps",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "sharp mountains, plains and scarps",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Rounded upland lead; exact ground model open",
+        "Historical provider failures are not cleared by a catalogue entry. A retained local grid proves only its own recorded request."
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "BritishUpland",
+        "Geomorpho",
+        "HydroBASINS"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 2,
+          "reason": "Rounded upland lead; exact ground model open"
+        },
+        "support": {
+          "value": 2,
+          "reason": "saved unqualified numeric context"
+        },
+        "access": {
+          "value": 2,
+          "reason": "retained numeric grid, unqualified"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "Existing 40.0 km study; proposed 50 km square is a separate unapproved footprint",
+      "cross_category_reuse": true,
+      "reuse_original_bank": "huge-M",
+      "cross_current_bank_entries": 1,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Southern Uplands",
+      "plate_reason": "Rounded upland lead; exact ground model open",
+      "plate_access": "retained",
+      "alternative_requestable_source": "NASADEM HGT001 via Earthdata where latitude coverage permits; vegetation-aware qualification required; no order placed"
+    },
+    {
+      "candidate_id": "england_north_york_moors",
+      "bank_id": "D05",
+      "number": 7,
+      "name": "North York Moors",
+      "country": "UK",
+      "continent": "Europe",
+      "parent_region": "North York Moors",
+      "physical_landscape_identity": "england_north_york_moors",
+      "centre_latlon": [
+        54.4,
+        -0.9
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "EAUK",
+      "provider_route": "COP",
+      "provider_short": "EAUK",
+      "product": "Retained product identified in linked readback; exact lineage still unqualified",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://documentation.dataspace.copernicus.eu/Data/Others/CCM.html",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "1 m",
+      "surface_type": "DTM lidar",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "OGL v3",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "retained numeric grid, unqualified",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": "england_north_york_moors",
+      "retained_evidence": {
+        "path": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\district_england_samples_20261111\\out\\england_north_york_moors.READBACK.json",
+        "sha256": "02c110f5a7f11a7185019c8feebe36d28aa3aed5d8b69c9b1a96ab2b548138b6",
+        "status": "NUMERIC_SAMPLE_RETAINED_NOT_QUALIFIED",
+        "valid_cells": 3321612,
+        "total_cells": 4326400,
+        "failure": null,
+        "grid": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\district_england_samples_20261111\\out\\england_north_york_moors.tif",
+        "grid_sha256": "d2d847095bb0107a4b304d66de5f0f17ae8f5dacc9055abddc2949a706741b83",
+        "complete_request_set": true,
+        "provider": "Environment Agency lidar DTM, UKCEH England/Wales 2026 mosaic, OGL",
+        "limitations": [
+          "Native originals remain provider-hosted; URLs and retained metadata identify them. The actual window is retained at 25 m.",
+          "Finer-than-25 m overview support is explicit; overview construction and source seams still need qualification.",
+          "First valid contributor wins overlaps; no height fitting, datum adjustment, canopy correction or copied-terrain composition.",
+          "No mask or image confirmation and no bank admission is implied. Small-island completeness needs shoreline screening."
+        ],
+        "qualified": false,
+        "readback_keys": [
+          "id",
+          "bank",
+          "provider",
+          "qualified",
+          "source_files",
+          "actual_provider",
+          "complete_request_set",
+          "status",
+          "grid",
+          "grid_sha256",
+          "epsg",
+          "spacing_m",
+          "shape",
+          "valid_cells",
+          "total_cells",
+          "approved_half_km",
+          "context_half_km",
+          "height_min",
+          "height_max",
+          "height_std",
+          "limitations",
+          "seconds"
+        ],
+        "grid_exists": true,
+        "shape": [
+          2080,
+          2080
+        ],
+        "spacing_m": 25
+      },
+      "inherited_roster_metadata": {
+        "provider / lineage": "EAUK",
+        "DTM/DSM": "DTM lidar",
+        "native": "1 m",
+        "CRS / datum": "BNG / ODN",
+        "licence": "OGL v3"
+      },
+      "proposed_status": "reserve",
+      "signature_fit_reason": "Plateau scarps may be D08; EA access gap",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Rounded crowns and dissected hillslopes",
+        "context": "sharp mountains, plains and scarps",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "sharp mountains, plains and scarps",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Plateau scarps may be D08; EA access gap",
+        "Historical provider failures are not cleared by a catalogue entry. A retained local grid proves only its own recorded request."
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "BritishUpland",
+        "Geomorpho",
+        "HydroBASINS"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 2,
+          "reason": "Plateau scarps may be D08; EA access gap"
+        },
+        "support": {
+          "value": 2,
+          "reason": "saved unqualified numeric context"
+        },
+        "access": {
+          "value": 2,
+          "reason": "retained numeric grid, unqualified"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "Existing 40.0 km study; proposed 50 km square is a separate unapproved footprint",
+      "cross_category_reuse": true,
+      "reuse_original_bank": "huge-M",
+      "cross_current_bank_entries": 1,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "North York Moors",
+      "plate_reason": "Plateau scarps may be D08; EA access gap",
+      "plate_access": "retained",
+      "alternative_requestable_source": "NASADEM HGT001 via Earthdata where latitude coverage permits; vegetation-aware qualification required; no order placed"
+    },
+    {
+      "candidate_id": "allegheny_uplands",
+      "bank_id": "D05",
+      "number": 8,
+      "name": "Allegheny uplands",
+      "country": "USA",
+      "continent": "North America",
+      "parent_region": "Appalachians",
+      "physical_landscape_identity": "allegheny_uplands",
+      "centre_latlon": [
+        41.3,
+        -78.4
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "USGS 3DEP",
+      "provider_route": "USGS",
+      "provider_short": "USGS 3DEP",
+      "product": "bare-earth DEM",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://www.usgs.gov/3d-elevation-program/about-3dep-products-services",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "product dependent",
+      "surface_type": "DTM",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "public domain, confirm source metadata",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "catalogue route only; exact footprint untested",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": null,
+      "retained_evidence": null,
+      "inherited_roster_metadata": {},
+      "proposed_status": "preferred",
+      "signature_fit_reason": "Dissected plateau lead; isolate rounded crests",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Rounded crowns and dissected hillslopes",
+        "context": "sharp mountains, plains and scarps",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "sharp mountains, plains and scarps",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Dissected plateau lead; isolate rounded crests"
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "Collision",
+        "Geomorpho",
+        "HydroBASINS"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 2,
+          "reason": "Dissected plateau lead; isolate rounded crests"
+        },
+        "support": {
+          "value": 1,
+          "reason": "product route without exact eligible support"
+        },
+        "access": {
+          "value": 1,
+          "reason": "catalogue route only; exact footprint untested"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "New explicitly proposed 50 km study; no approved matching footprint",
+      "cross_category_reuse": false,
+      "reuse_original_bank": null,
+      "cross_current_bank_entries": 1,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Allegheny uplands",
+      "plate_reason": "Dissected plateau lead; isolate rounded crests",
+      "plate_access": "catalogue"
+    },
+    {
+      "candidate_id": "ozark_boston",
+      "bank_id": "D05",
+      "number": 9,
+      "name": "Boston Mountains",
+      "country": "USA",
+      "continent": "North America",
+      "parent_region": "Ozarks",
+      "physical_landscape_identity": "ozark_boston",
+      "centre_latlon": [
+        35.8,
+        -93.5
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "USGS 3DEP",
+      "provider_route": "USGS",
+      "provider_short": "USGS 3DEP",
+      "product": "bare-earth DEM",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://www.usgs.gov/3d-elevation-program/about-3dep-products-services",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "product dependent",
+      "surface_type": "DTM",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "public domain, confirm source metadata",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "catalogue route only; exact footprint untested",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": null,
+      "retained_evidence": null,
+      "inherited_roster_metadata": {},
+      "proposed_status": "preferred",
+      "signature_fit_reason": "Rounded dissected uplands hypothesis; D08 split",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Rounded crowns and dissected hillslopes",
+        "context": "sharp mountains, plains and scarps",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "sharp mountains, plains and scarps",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Rounded dissected uplands hypothesis; D08 split"
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "Geomorpho",
+        "Geomorpho",
+        "HydroBASINS"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 1,
+          "reason": "Rounded dissected uplands hypothesis; D08 split"
+        },
+        "support": {
+          "value": 1,
+          "reason": "product route without exact eligible support"
+        },
+        "access": {
+          "value": 1,
+          "reason": "catalogue route only; exact footprint untested"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "New explicitly proposed 50 km study; no approved matching footprint",
+      "cross_category_reuse": false,
+      "reuse_original_bank": null,
+      "cross_current_bank_entries": 1,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Boston Mountains",
+      "plate_reason": "Rounded dissected uplands hypothesis; D08 split",
+      "plate_access": "catalogue"
+    },
+    {
+      "candidate_id": "massif_central_morvan",
+      "bank_id": "D05",
+      "number": 10,
+      "name": "Morvan",
+      "country": "France",
+      "continent": "Europe",
+      "parent_region": "Massif Central",
+      "physical_landscape_identity": "massif_central_morvan",
+      "centre_latlon": [
+        47.1,
+        4.1
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "Copernicus GLO-30",
+      "provider_route": "COP",
+      "provider_short": "Copernicus GLO-30",
+      "product": "Copernicus DEM GLO-30",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://documentation.dataspace.copernicus.eu/Data/Others/CCM.html",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "1 arc-second, nominal30m; physical longitudinal step varies",
+      "surface_type": "DSM",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "GLO30 public licence, attribution/notice terms apply",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "catalogue route only; exact footprint untested",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": null,
+      "retained_evidence": null,
+      "inherited_roster_metadata": {},
+      "proposed_status": "preferred",
+      "signature_fit_reason": "Rounded upland proposal; IGN endpoint unproven",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Rounded crowns and dissected hillslopes",
+        "context": "sharp mountains, plains and scarps",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "sharp mountains, plains and scarps",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Rounded upland proposal; IGN endpoint unproven",
+        "Historical provider failures are not cleared by a catalogue entry. A retained local grid proves only its own recorded request."
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "Geomorpho",
+        "Geomorpho",
+        "HydroBASINS"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 1,
+          "reason": "Rounded upland proposal; IGN endpoint unproven"
+        },
+        "support": {
+          "value": 1,
+          "reason": "product route without exact eligible support"
+        },
+        "access": {
+          "value": 1,
+          "reason": "catalogue route only; exact footprint untested"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "New explicitly proposed 50 km study; no approved matching footprint",
+      "cross_category_reuse": false,
+      "reuse_original_bank": null,
+      "cross_current_bank_entries": 1,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Morvan",
+      "plate_reason": "Rounded upland proposal; IGN endpoint unproven",
+      "plate_access": "catalogue",
+      "alternative_requestable_source": "NASADEM HGT001 via Earthdata where latitude coverage permits; vegetation-aware qualification required; no order placed"
+    },
+    {
+      "candidate_id": "ardennes",
+      "bank_id": "D05",
+      "number": 11,
+      "name": "Ardennes",
+      "country": "Belgium",
+      "continent": "Europe",
+      "parent_region": "Rhenish massif",
+      "physical_landscape_identity": "ardennes",
+      "centre_latlon": [
+        50.1,
+        5.5
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "Copernicus GLO-30",
+      "provider_route": "COP",
+      "provider_short": "Copernicus GLO-30",
+      "product": "Copernicus DEM GLO-30",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://documentation.dataspace.copernicus.eu/Data/Others/CCM.html",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "1 arc-second, nominal30m; physical longitudinal step varies",
+      "surface_type": "DSM",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "GLO30 public licence, attribution/notice terms apply",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "catalogue route only; exact footprint untested",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": null,
+      "retained_evidence": null,
+      "inherited_roster_metadata": {},
+      "proposed_status": "reserve",
+      "signature_fit_reason": "Dissection proposal; forest and old mine holds",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Rounded crowns and dissected hillslopes",
+        "context": "sharp mountains, plains and scarps",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "sharp mountains, plains and scarps",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Dissection proposal; forest and old mine holds"
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "Geomorpho",
+        "Geomorpho",
+        "HydroBASINS"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 1,
+          "reason": "Dissection proposal; forest and old mine holds"
+        },
+        "support": {
+          "value": 1,
+          "reason": "product route without exact eligible support"
+        },
+        "access": {
+          "value": 1,
+          "reason": "catalogue route only; exact footprint untested"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "New explicitly proposed 50 km study; no approved matching footprint",
+      "cross_category_reuse": false,
+      "reuse_original_bank": null,
+      "cross_current_bank_entries": 1,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Ardennes",
+      "plate_reason": "Dissection proposal; forest and old mine holds",
+      "plate_access": "catalogue",
+      "alternative_requestable_source": "NASADEM HGT001 via Earthdata where latitude coverage permits; vegetation-aware qualification required; no order placed"
+    },
+    {
+      "candidate_id": "serra_do_mar",
+      "bank_id": "D05",
+      "number": 12,
+      "name": "Serra do Mar interior",
+      "country": "Brazil",
+      "continent": "South America",
+      "parent_region": "Atlantic highlands",
+      "physical_landscape_identity": "serra_do_mar",
+      "centre_latlon": [
+        -23.2,
+        -45.2
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "Copernicus GLO-30",
+      "provider_route": "COP",
+      "provider_short": "Copernicus GLO-30",
+      "product": "Copernicus DEM GLO-30",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://documentation.dataspace.copernicus.eu/Data/Others/CCM.html",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "1 arc-second, nominal30m; physical longitudinal step varies",
+      "surface_type": "DSM",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "GLO30 public licence, attribution/notice terms apply",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "catalogue route only; exact footprint untested",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": null,
+      "retained_evidence": null,
+      "inherited_roster_metadata": {},
+      "proposed_status": "reserve",
+      "signature_fit_reason": "Humid dissection; escarpment and canopy confound",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Rounded crowns and dissected hillslopes",
+        "context": "sharp mountains, plains and scarps",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "sharp mountains, plains and scarps",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Humid dissection; escarpment and canopy confound"
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "Geomorpho",
+        "Geomorpho",
+        "HydroBASINS"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 1,
+          "reason": "Humid dissection; escarpment and canopy confound"
+        },
+        "support": {
+          "value": 1,
+          "reason": "product route without exact eligible support"
+        },
+        "access": {
+          "value": 1,
+          "reason": "catalogue route only; exact footprint untested"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "New explicitly proposed 50 km study; no approved matching footprint",
+      "cross_category_reuse": false,
+      "reuse_original_bank": null,
+      "cross_current_bank_entries": 1,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Serra do Mar interior",
+      "plate_reason": "Humid dissection; escarpment and canopy confound",
+      "plate_access": "catalogue",
+      "alternative_requestable_source": "NASADEM HGT001 via Earthdata where latitude coverage permits; vegetation-aware qualification required; no order placed"
+    },
+    {
+      "candidate_id": "amathole_uplands",
+      "bank_id": "D05",
+      "number": 13,
+      "name": "Amathole uplands",
+      "country": "South Africa",
+      "continent": "Africa",
+      "parent_region": "Eastern Cape",
+      "physical_landscape_identity": "amathole_uplands",
+      "centre_latlon": [
+        -32.6,
+        27
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "Copernicus GLO-30",
+      "provider_route": "COP",
+      "provider_short": "Copernicus GLO-30",
+      "product": "Copernicus DEM GLO-30",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://documentation.dataspace.copernicus.eu/Data/Others/CCM.html",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "1 arc-second, nominal30m; physical longitudinal step varies",
+      "surface_type": "DSM",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "GLO30 public licence, attribution/notice terms apply",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "catalogue route only; exact footprint untested",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": null,
+      "retained_evidence": null,
+      "inherited_roster_metadata": {},
+      "proposed_status": "reserve",
+      "signature_fit_reason": "Regional hypothesis; preserve escarpment context",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Rounded crowns and dissected hillslopes",
+        "context": "sharp mountains, plains and scarps",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "sharp mountains, plains and scarps",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Regional hypothesis; preserve escarpment context"
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "Geomorpho",
+        "Geomorpho",
+        "HydroBASINS"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 1,
+          "reason": "Regional hypothesis; preserve escarpment context"
+        },
+        "support": {
+          "value": 1,
+          "reason": "product route without exact eligible support"
+        },
+        "access": {
+          "value": 1,
+          "reason": "catalogue route only; exact footprint untested"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "New explicitly proposed 50 km study; no approved matching footprint",
+      "cross_category_reuse": false,
+      "reuse_original_bank": null,
+      "cross_current_bank_entries": 1,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Amathole uplands",
+      "plate_reason": "Regional hypothesis; preserve escarpment context",
+      "plate_access": "catalogue",
+      "alternative_requestable_source": "NASADEM HGT001 via Earthdata where latitude coverage permits; vegetation-aware qualification required; no order placed"
+    },
+    {
+      "candidate_id": "sri_lanka_uplands",
+      "bank_id": "D05",
+      "number": 14,
+      "name": "Sri Lanka central uplands",
+      "country": "Sri Lanka",
+      "continent": "Asia",
+      "parent_region": "Sri Lanka",
+      "physical_landscape_identity": "sri_lanka_uplands",
+      "centre_latlon": [
+        7,
+        80.7
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "Copernicus GLO-30",
+      "provider_route": "COP",
+      "provider_short": "Copernicus GLO-30",
+      "product": "Copernicus DEM GLO-30",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://documentation.dataspace.copernicus.eu/Data/Others/CCM.html",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "1 arc-second, nominal30m; physical longitudinal step varies",
+      "surface_type": "DSM",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "GLO30 public licence, attribution/notice terms apply",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "catalogue route only; exact footprint untested",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": null,
+      "retained_evidence": null,
+      "inherited_roster_metadata": {},
+      "proposed_status": "reserve",
+      "signature_fit_reason": "Rounded-core hypothesis; plantations/DSM hold",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Rounded crowns and dissected hillslopes",
+        "context": "sharp mountains, plains and scarps",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "sharp mountains, plains and scarps",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Rounded-core hypothesis; plantations/DSM hold"
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "Geomorpho",
+        "Geomorpho",
+        "HydroBASINS"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 1,
+          "reason": "Rounded-core hypothesis; plantations/DSM hold"
+        },
+        "support": {
+          "value": 1,
+          "reason": "product route without exact eligible support"
+        },
+        "access": {
+          "value": 1,
+          "reason": "catalogue route only; exact footprint untested"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "New explicitly proposed 50 km study; no approved matching footprint",
+      "cross_category_reuse": false,
+      "reuse_original_bank": null,
+      "cross_current_bank_entries": 1,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Sri Lanka central uplands",
+      "plate_reason": "Rounded-core hypothesis; plantations/DSM hold",
+      "plate_access": "catalogue",
+      "alternative_requestable_source": "NASADEM HGT001 via Earthdata where latitude coverage permits; vegetation-aware qualification required; no order placed"
+    },
+    {
+      "candidate_id": "corsica_interior",
+      "bank_id": "D05",
+      "number": 15,
+      "name": "Corsica interior",
+      "country": "France",
+      "continent": "Europe",
+      "parent_region": "Corsica",
+      "physical_landscape_identity": "corsica_interior",
+      "centre_latlon": [
+        42.15,
+        9.05
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "IGNFR (LiDAR HD MNT)",
+      "provider_route": "COP",
+      "provider_short": "IGNFR",
+      "product": "Retained product identified in linked readback; exact lineage still unqualified",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://documentation.dataspace.copernicus.eu/Data/Others/CCM.html",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "0.5-1 m",
+      "surface_type": "DTM lidar",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "Etalab 2.0",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "retained numeric grid, unqualified",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": "corsica_interior",
+      "retained_evidence": {
+        "path": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\district_france_mosaic_20261110\\out\\corsica_interior.READBACK.json",
+        "sha256": "63f456942a153f410ab256b703f6574be78f66b2df5666a804604c13deb36d13",
+        "status": "NUMERIC_SAMPLE_RETAINED_NOT_QUALIFIED",
+        "valid_cells": 4316121,
+        "total_cells": 4326400,
+        "failure": null,
+        "grid": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\district_france_mosaic_20261110\\out\\corsica_interior.tif",
+        "grid_sha256": "946bd0e2712874e46e1e9ece8565f4ca35b54b95a9423a1bbe97e6881d8b2e05",
+        "complete_request_set": true,
+        "provider": "IGNFR RGE ALTI 5 m",
+        "limitations": [
+          "Department parts and repeated reads count as one approved source.",
+          "Complete department requests do not prove complete land coverage or scientific qualification.",
+          "Native survey lineage, datum, imagery, exclusions and variety remain open. Small-island rectangles can contain neighboring land."
+        ],
+        "qualified": false,
+        "readback_keys": [
+          "id",
+          "bank",
+          "provider",
+          "qualified",
+          "inputs",
+          "status",
+          "grid",
+          "grid_sha256",
+          "valid_cells",
+          "total_cells",
+          "spacing_m",
+          "epsg",
+          "complete_request_set",
+          "missing_departments",
+          "height_min",
+          "height_max",
+          "limitations"
+        ],
+        "grid_exists": true,
+        "spacing_m": 25
+      },
+      "inherited_roster_metadata": {
+        "provider / lineage": "IGNFR (LiDAR HD MNT)",
+        "DTM/DSM": "DTM lidar",
+        "native": "0.5-1 m",
+        "CRS / datum": "Lambert-93 / NGF-IGN78 Corse",
+        "licence": "Etalab 2.0"
+      },
+      "proposed_status": "reserve",
+      "signature_fit_reason": "Mixed sharp and rounded relief; core not selected",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Rounded crowns and dissected hillslopes",
+        "context": "sharp mountains, plains and scarps",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "sharp mountains, plains and scarps",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Mixed sharp and rounded relief; core not selected",
+        "Historical provider failures are not cleared by a catalogue entry. A retained local grid proves only its own recorded request."
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "Geomorpho",
+        "Geomorpho",
+        "HydroBASINS"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 2,
+          "reason": "Mixed sharp and rounded relief; core not selected"
+        },
+        "support": {
+          "value": 2,
+          "reason": "saved unqualified numeric context"
+        },
+        "access": {
+          "value": 2,
+          "reason": "retained numeric grid, unqualified"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "New explicitly proposed 50 km study; no approved matching footprint",
+      "cross_category_reuse": true,
+      "reuse_original_bank": "medium-M",
+      "cross_current_bank_entries": 2,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Corsica interior",
+      "plate_reason": "Mixed sharp and rounded relief; core not selected",
+      "plate_access": "retained",
+      "alternative_requestable_source": "NASADEM HGT001 via Earthdata where latitude coverage permits; vegetation-aware qualification required; no order placed"
+    }
+  ]
+}

@@ -263,6 +263,21 @@ class SupervisorTests(unittest.TestCase):
         self.assertIn("Changed dependency", result["reason"])
         self.assertFalse((root / "artifacts/completion.json").exists())
 
+    def test_controller_reports_failed_worker_without_masking_cause(self):
+        root = self.base / "controller-failure"
+        plan = self.base / "failed-controller-plan.json"
+        write_new_json(plan, {"contract": self.document, "bindings": self.bindings,
+                              "roots": {k: str(v) for k, v in self.roots.items()}, "input": str(self.input),
+                              "mode": "child-failure", "limits": asdict(self.limits)})
+        controller = subprocess.run([sys.executable, "-B", str(CONTROLLER), "--plan", str(plan), "--root", str(root)],
+                                    capture_output=True, timeout=10, creationflags=subprocess.CREATE_NO_WINDOW)
+        result = load_json(root / "attempts/001-end.json")
+        self.assertEqual(result["state"], "WORKER_FAILURE", result)
+        self.assertEqual(result["exit_code"], 66, result)
+        self.assertIsNone(result["completion"])
+        self.assertEqual(controller.returncode, 1)
+        self.assertEqual(controller.stderr, b"", controller.stderr.decode(errors="replace"))
+
     def test_supervisor_death_kills_children_and_unlocks_verified_restart(self):
         root = self.base / "controller-death"
         plan = self.base / "controller-plan.json"
@@ -276,7 +291,22 @@ class SupervisorTests(unittest.TestCase):
             until = time.monotonic() + 4
             while not (root / "tree_ready.json").exists() and controller.poll() is None and time.monotonic() < until:
                 time.sleep(0.01)
-            self.assertTrue((root / "tree_ready.json").exists(), "Controller/child did not start")
+            if not (root / "tree_ready.json").exists():
+                # Retain the cause before TemporaryDirectory cleanup. In the
+                # nested venv launch regression this was WinError 1816, not a
+                # slow start; extending the four-second wait cannot fix it.
+                if controller.poll() is None:
+                    controller.kill()
+                stdout, stderr = controller.communicate(timeout=3)
+                diagnostics = {"stdout": stdout.decode(errors="replace"),
+                               "stderr": stderr.decode(errors="replace"),
+                               "controller_exit": controller.returncode}
+                for name in ("attempts/001-end.json", "worker_error.txt", "worker_diagnostic.json"):
+                    path = root / name
+                    if path.is_file():
+                        diagnostics[name] = path.read_text(encoding="utf-8")[:65536]
+                OBSERVATIONS.append({"case": self.id(), "startup_failure": diagnostics})
+                self.fail(f"Controller/child did not start: {diagnostics!r}")
             ready = load_json(root / "tree_ready.json")
             for pid in (ready["pid"], ready["child_pid"]):
                 witnesses.append(checked(api.OpenProcess(0x100000 | 0x1000, False, pid)))

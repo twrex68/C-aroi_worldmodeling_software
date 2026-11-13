@@ -1,0 +1,23 @@
+test_controller_reports_failed_worker_without_masking_cause (world_model.tests.test_supervisor.SupervisorTests.test_controller_reports_failed_worker_without_masking_cause) ... FAIL
+
+======================================================================
+FAIL: test_controller_reports_failed_worker_without_masking_cause (world_model.tests.test_supervisor.SupervisorTests.test_controller_reports_failed_worker_without_masking_cause)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\ChatGPT\world_model\tests\test_supervisor.py", line 279, in test_controller_reports_failed_worker_without_masking_cause
+    self.assertEqual(controller.stderr, b"", controller.stderr.decode(errors="replace"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: b'Traceback (most recent call last):\r\n  F[574 chars]\r\n' != b'' : Traceback (most recent call last):
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\C�aroi Worldbuilding\ChatGPT\world_model\tools\run_supervisor_fixture_v1.py", line 32, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\C�aroi Worldbuilding\ChatGPT\world_model\tools\run_supervisor_fixture_v1.py", line 28, in main
+    return 0 if result.get("completion", {}).get("may_advance") else 1
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'get'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.664s
+
+FAILED (failures=1)

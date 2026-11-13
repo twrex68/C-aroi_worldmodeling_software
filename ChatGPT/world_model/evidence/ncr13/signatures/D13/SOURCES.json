@@ -1,0 +1,109 @@
+{
+  "schema": "ncr13-signature-sources-v1",
+  "run_id": "ncr13",
+  "bank_id": "D13",
+  "access_date": "2026-11-13",
+  "reference_register": {
+    "live_access": "unavailable, as recorded in CONTROL.json; no claim of live consultation or update",
+    "snapshot": "ChatGPT/world_model/evidence/source_register_snapshot_20261109/register_cearoi_references.md",
+    "snapshot_date": "2026-11-09",
+    "snapshot_read": true
+  },
+  "local_sources": [
+    {
+      "path": "ChatGPT/world_model/runbooks/nine_class_20261112/00_FULL_INSTRUCTIONS.md",
+      "role": "Governing execution and source-use rules"
+    },
+    {
+      "path": "ChatGPT/world_model/runbooks/nine_class_20261112/README.md",
+      "role": "Stage and file ownership"
+    },
+    {
+      "path": "ChatGPT/world_model/runbooks/nine_class_20261112/01_SIGNATURES.md",
+      "role": "Signature acceptance contract"
+    },
+    {
+      "path": "ChatGPT/world_model/runbooks/nine_class_20261112/BANK_TASKS.md",
+      "role": "Assigned bank family and proposed measures"
+    },
+    {
+      "path": "ChatGPT/world_model/TERRAIN_REFERENCE_ASSEMBLY_BRIEF_2026-11-09.md",
+      "role": "Sections 3-5 family context; later sample law supersedes old composition sizing"
+    },
+    {
+      "path": "ChatGPT/world_model/evidence/source_register_snapshot_20261109/register_cearoi_references.md",
+      "role": "Dated fallback consulted; live Google Doc inaccessible and not updated"
+    },
+    {
+      "path": "ChatGPT/world_model/reference_use.py",
+      "role": "Complete eligible 50 m and segment support read"
+    },
+    {
+      "path": "ChatGPT/world_model/district_descriptors.py",
+      "role": "Compliant shared measure implementations and diagnostic restrictions read"
+    },
+    {
+      "path": "consulting - claude/d3_20261112/runs/facts_r4_out/FACTS.json",
+      "sha256": "900850b8ac429f623b69aca364c89bd02a786db46cd8f409a31fd5dec64ad7a3",
+      "hash_verified": true
+    }
+  ],
+  "primary_sources": [
+    {
+      "id": "hydrolakes",
+      "title": "HydroLAKES version 1",
+      "url": "https://www.hydrosheds.org/products/hydrolakes",
+      "access_date": "2026-11-13",
+      "read_status": "actual source text read with web open",
+      "location": "Product overview and Technical Documentation link",
+      "claim_supported": "Global lake polygons target areas at least 10 ha; depth attributes include estimates.",
+      "applicability_limits": "Discovery water geometry, not bare-earth elevation or measured bathymetry."
+    },
+    {
+      "id": "hydrolakes-tech",
+      "title": "Lehner and Messager (2016), HydroLAKES Technical Documentation v1.0",
+      "url": "https://data.hydrosheds.org/file/technical-documentation/HydroLAKES_TechDoc_v10.pdf",
+      "access_date": "2026-11-13",
+      "read_status": "actual source text read with web open",
+      "location": "Sections 1, 2.1, 2.2 Other comments and uncertainties; Table 2 Lake_type",
+      "claim_supported": "Mixed source scales and dates, generalized outlines and uncertain completeness near the 10 ha limit require censoring; nominal natural-lake labels can include unidentified regulated water.",
+      "applicability_limits": "Published 10 ha (0.1 km2) floor is an inventory definition, not a lowland threshold or guaranteed local detection limit. No lake-fraction calibration supplied."
+    },
+    {
+      "id": "jrc-water",
+      "title": "JRC Global Surface Water FAQ",
+      "url": "https://global-surface-water.appspot.com/faq",
+      "access_date": "2026-11-13",
+      "read_status": "actual source text read with web open",
+      "location": "What data were used; Occurrence; Seasonality; temporal profiles",
+      "claim_supported": "Landsat mapping uses 30 m multispectral imagery; occurrence and seasonality are distinct observation-based measures.",
+      "applicability_limits": "Read page describes the 1984-2015 product. Freeze actual version and dates later; open water cannot establish ground elevation or water beneath canopy."
+    },
+    {
+      "id": "nls-finland",
+      "title": "National Land Survey of Finland, Elevation model 2 m",
+      "url": "https://www.maanmittauslaitos.fi/en/maps-and-spatial-data/datasets-and-interfaces/product-descriptions/elevation-model-2-m",
+      "access_date": "2026-11-13",
+      "read_status": "actual source text read with web open",
+      "location": "Product description; Reference system; Quality information",
+      "claim_supported": "Laser-derived ground elevation is offered in two quality classes with N2000 heights; summer vegetation and some coverage gaps are disclosed.",
+      "applicability_limits": "Provider documentation is not verification of a candidate footprint. Quality-class uncertainty cannot be used as a per-cell weight."
+    }
+  ],
+  "access_gaps": [
+    {
+      "url": "https://www.nature.com/articles/ncomms13603",
+      "result": "Direct open redirected to inaccessible identity endpoint. No claim of full article reading; HydroLAKES provider documentation was read instead."
+    }
+  ],
+  "provider_status": "Documentation research only. No candidate footprint, source payload, DEM, imagery or shoreline vector acquired or qualified.",
+  "register_delta_proposals": [
+    "Finland National Land Survey Elevation model 2 m documentation is a potential register addition; live register not changed."
+  ],
+  "unresolved_scientific_evidence": [
+    "Dry-land core area and complete 4 km window availability may be limited by water fragmentation.",
+    "Local lake completeness, natural/regulated status, dates and vegetation-obscured shorelines remain unverified.",
+    "Carrand water/shore geometry and authored outlets remain fixed obligations; no bathymetry is inferred."
+  ]
+}
+

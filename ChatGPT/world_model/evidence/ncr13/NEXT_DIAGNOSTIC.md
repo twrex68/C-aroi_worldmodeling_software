@@ -1,0 +1,9 @@
+# Next discriminating supervisor diagnostic, not launched
+
+The unchanged full suite fails `SupervisorTests.test_supervisor_death_kills_children_and_unlocks_verified_restart` at line 279 in both retained runs. It waits four seconds for `tree_ready.json`. The same test passes alone in the existing owner. The full-suite reports show no other failure and no skip. Both owners report all child processes closed.
+
+Observed versus hypothesis: the ready file is absent at the gate. This could be a slow controller/worker start, an early child exit, or a suite-context effect. The fixture currently captures then discards controller stderr, so these causes are not distinguished. There is no evidence justifying a larger timeout or weakened assertion.
+
+The runbook's single diagnosed full retry is consumed. Do not launch another test automatically. The smallest useful next reproduction is one ordered full-suite run with observation-only capture of this fixture's controller stdout/stderr, controller exit code and monotonic startup/readiness events, plus its plan and owned attempt diagnostics before temporary cleanup. Preserve the same four-second assertion and all production code. Restrict environment recording to the existing numerical-thread/cache variables, not the full process environment. If it fails, use the retained error to define a specific repair; if it passes, report non-reproduction and do not claim the original cause solved.
+
+Proposed bound for a future continuation: one owned job, 300 seconds, 4 GiB RAM, four CPUs, one numerical thread, 50 MB, zero layouts, zero terrain and zero downloads. This fits the remaining round-close balance but is an unlaunched diagnostic, not permission for repeated attempts. The complete suite must pass before push/PR under TESTING.md. The eleven completed roster pages may be reviewed independently of software publication.

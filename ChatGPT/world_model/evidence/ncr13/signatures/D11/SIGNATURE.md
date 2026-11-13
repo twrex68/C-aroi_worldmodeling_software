@@ -1,0 +1,42 @@
+# D11: mountain-front piedmont
+
+Run `ncr13`, Stage 1 screening signature proposal, 2026-11-13. Assembly-brief category D includes mountain-front fans, coalescent bajadas and their grading relationships. This card defines proposed observations before any catalogue selection; it qualifies no bank or carver.
+
+## LP demand and fixed obligations
+
+D3 records three instances, LP-E054, LP-E055 and LP-E056, totalling 499,281.09375 km2 in the block inventory. Representative LP-E054 is near 59.9014511183 N, 79.3219824797 E. Its native parent steps are approximately 2.246174 by 1.132452 km. Class slope p50/p90 is 1.130128/6.737799 degrees. These native kilometre-scale values are context only. Source: `consulting - claude/d3_20261112/runs/facts_r4_out/FACTS.json`, SHA256 `900850b8ac429f623b69aca364c89bd02a786db46cd8f409a31fd5dec64ad7a3`.
+
+Preserve authored features, fixed hydrology, mountain-front and receiving geography. No Earth fan can replace an accepted LP outlet or justify moving a front. D11 is held from labelled fill under D3, and the full LP plate remains held.
+
+## Mechanism and proposed measures
+
+[Stock, Schmidt and Miller (2008), official USGS abstract](https://www.usgs.gov/publications/controls-alluvial-fan-long-profiles) distinguishes fan-channel slope change from sediment transport and deposition. Its field population is four western-US fans with water-transported gravel. Channel slopes in that population cannot become a universal fan-surface target. [Leenman and Eaton (2022)](https://esurf.copernicus.org/articles/10/1097/2022/index.html) experimentally varied sediment-supply timing and found changes in fan gradient and trenching despite equal mean supply. Those laboratory results motivate retaining process and activity labels, not scaling laboratory slopes into Cëaroi targets.
+
+1. **Normalized fan-surface interior concavity:** map apex, toe, fan sectors and active/incised channels independently from geological/geomorphic evidence and imagery. For each mapped fan, preregister radial rays at true-north azimuths 0, 10, 20 degrees and onward. Include every ray crossing a mapped depositional sector from apex to first mapped toe, rather than selecting an attractive centerline. Let `L` be apex-to-toe radial length. Measure the complete surface interval from `s=0.1L` to `s=0.9L`, avoiding the singular feeder-channel apex while retaining a fixed interior definition. Define `u=(s-0.1L)/(0.8L)`, `v=(z(s)-z(0.9L))/(z(0.1L)-z(0.9L))`, and `C=2*integral_0^1[(1-u)-v(u)]du`. Use actual normalized sample coordinates and trapezoidal integration. Linear profiles have C=0; a decreasing concave-up profile has positive C. Keep signed values and full observed profiles; do not enforce monotonicity or remove genuine segments. This is explicitly an interior-surface index, not full apex-to-toe concavity. Unresolved endpoint relief yields unavailable.
+2. **Fan toe slope:** on each eligible ray, fit `z=alpha+beta*s` over the last complete 500 m immediately upslope of the independently mapped toe. Report `atan(-beta)` in degrees, positive downfan. Retain the signed fit, residuals, actual fan length and toe position uncertainty. This is a surface gradient, separate from an active-channel gradient. A toe truncated by river erosion, lake level, excavation or source footprint is separately labelled; if its pre-truncation surface is unknown, do not invent it.
+
+Both measures use the existing 50 m comparison support. Every contributing cell and interpolated stencil within each measure's interval must be eligible and observed. Mapped active channel trenches, water, works or uncertain boundaries intersecting that interval make that measure unavailable; channel profiles remain separately labelled diagnostics. Record all rejection reasons and angular coverage to expose selection bias. The unmeasured proximal 10 percent is not reconstructed or claimed as fan surface. Confined or coalesced fans without identifiable apex-to-toe radial sectors are unavailable for this radial index, not automatically rejected as D11 morphology. They require a later reviewed curved-profile definition. The 10-degree sampling, 10-90 percent interior interval and 500 m toe support are proposed protocol choices, not classification thresholds.
+
+| Quantity | Published observations | Native LP context | Proposed screening interval |
+|---|---|---|---|
+| Normalized concavity | Field transport evidence and controlled experiments show process-dependent form; neither validates this proposed index | Not measured | `null`: no matched-support regional population or validated implementation |
+| Toe slope | Channel and fan-surface gradients must remain distinct; no site channel-slope range imported | Not measured | `null`: obtain qualified surface profiles first |
+| Slope | No universal fan surface interval adopted | Class p50 1.130128, p90 6.737799 degrees at native kilometre support | `null`: parent and 50 m Earth slopes are not interchangeable |
+
+## Core, context and confounders
+
+Core is documented mountain-front depositional fan/bajada terrain and its grading, with discrete lobes, relict surfaces and active tracts labelled. A bedrock foothill crop, a basin floor without mountain-front deposits or a broad agricultural plain is insufficient. Geological mapping must distinguish depositional fans from bedrock pediments and terrace staircases. Fluvial terraces, glacial outwash/braidplains, moraines, landslide aprons and generic river floodplains remain separate subtypes or context until their relevance is demonstrated. An alluvial veneer does not prove a complete fan body.
+
+Context supplies source catchments, the bedrock mountain front and the receiving plain/basin. It is retained for transitions and supply relationships, not merged into fan-core slope distributions. Map role polygons and evidence-based uncertain bands around apex, toe, channels and mapped works; no universal uncertainty width is assumed. Eligibility extends over complete stencils and segments, including their interpolation support. Gross proposed landscape area and measured eligible fan core are reported separately; wide context cannot conceal an undersized or absent fan core.
+
+Natural neighbors include D01/D02/D05 uplands, D06 extensional ranges and basins, D07 rift margins, D08 escarpments, D09 receiving plains, and lacustrine margins where documented. This vocabulary does not assign new LP neighbors. Shared retained frames in D02/D06 or plains banks must retain cross-bank reuse and shared-parent labels; the same fan is not independent diversity twice.
+
+Hold engineered flood channels, levees, gravel extraction, road embankments, reservoirs, cultivated leveling, artificial terraces and unresolved ground classification. Dated imagery must show whether profile form predates or reflects works. A bare-earth model can faithfully contain an engineered surface. The [USGS product specification](https://www.usgs.gov/publications/1-meter-digital-elevation-model-specification) supports the product-type distinction, not local qualification or current footprint coverage.
+
+## Shared descriptors and remaining gates
+
+Reuse manifest v6 `reference_use.py` and compliant `district_descriptors.py`: slope distributions, complete 1 km/4 km relief, complete-segment roughness/Hurst and supported 4 km hypsometry at common 50 m support. A narrow fan may lack complete 4 km windows; retain that missing result rather than borrow mountain or basin context. Drainage density and graph quantities from clipped masks remain diagnostic. Unknown absolute error and datum differences preclude absolute-height fusion, invented weights and erosion calibration. No Earth patch seeds.
+
+Bank laws remain 7-15 distinct regional examples, each 1,000-5,000 km2, at least 10,000 km2 total and three continents where possible. T6 permits five only with documented open bare-earth shortage. No shortage is established in Stage 1. Main uncertainties are actual depositional core area, fan-surface versus channel sampling, apron/pediment/outwash confusion, variable fan activity and the applicability of a radial index to confined/coalescent fans.
+
+The local assembly brief and 2026-11-09 reference-register snapshot were read. Live register access is unavailable per CONTROL.json. Literature access limits are retained in SOURCES.json. No window selection, payload download, numerical work or layout occurred. Wait for integrator signature-hash acceptance before Stage 2.

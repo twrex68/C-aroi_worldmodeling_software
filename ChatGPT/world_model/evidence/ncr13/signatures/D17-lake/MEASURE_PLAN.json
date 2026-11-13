@@ -1,0 +1,205 @@
+{
+  "schema": "ncr13-signature-measure-plan-v1",
+  "run_id": "ncr13",
+  "stage": 1,
+  "date_local": "2026-11-13",
+  "status": "PROPOSED_SIGNATURE_NOT_CALIBRATED",
+  "facts": {
+    "path": "consulting - claude/d3_20261112/runs/facts_r4_out/FACTS.json",
+    "sha256": "900850b8ac429f623b69aca364c89bd02a786db46cd8f409a31fd5dec64ad7a3",
+    "hash_verified": true
+  },
+  "authority": {
+    "catalogue_selection_released": false,
+    "source_qualification": false,
+    "terrain_generation": false,
+    "bank_qualification": false
+  },
+  "shared_descriptors": {
+    "consumer": "ChatGPT/world_model/reference_use.py with manifest v6 source-use contract",
+    "extractor": "ChatGPT/world_model/district_descriptors.py schema district-descriptors-v3; compliant measures only",
+    "comparison_spacing_m": 50,
+    "support_rule": "Only complete eligible source blocks, stencils, windows and segments in one certain role. Dry-land terrain descriptors exclude water, uncertain boundary bands, works and unqualified vegetation. Preserve raw data.",
+    "slope": {
+      "units": "degrees",
+      "summary": [
+        "p50",
+        "p90"
+      ],
+      "support": "Existing complete gradient stencil at common 50 m comparison spacing; retain supported distribution."
+    },
+    "relief": {
+      "units": "m",
+      "definition": "max(height)-min(height)",
+      "window_extent_m": [
+        1000,
+        4000
+      ],
+      "centre_stride_m": [
+        250,
+        1000
+      ],
+      "aggregation": "Existing complete-window medians; fewer than three supported centres is null."
+    },
+    "relative_height_differences": {
+      "units": "m",
+      "lags_m": [
+        50,
+        250,
+        1000
+      ],
+      "support": "Complete eligible horizontal and vertical segments in reference_use.py; these are not full slopes."
+    },
+    "hurst": {
+      "units": "dimensionless",
+      "definition": "Existing log(RMS plane-detrended height increment) versus log(lag) slope",
+      "lags_m": [
+        100,
+        200,
+        400,
+        800,
+        1600
+      ],
+      "support": "At least four positive-RMS lags with at least 100 complete segment pairs each under existing implementation."
+    },
+    "hypsometry": {
+      "units": "dimensionless",
+      "definition": "(mean-min)/(max-min) within complete 4 km windows",
+      "support": "Existing median with at least three finite supported windows; zero relief is undefined, not zero."
+    },
+    "routing": "Truncated-mask drainage density, graph, depression and slope-area quantities remain diagnostics only.",
+    "allowed_use": "Relative landform comparison only after source qualification; no absolute-height fusion, invented error weights, erosion calibration, Earth-patch export or novel extractor implementation."
+  },
+  "protocol_note": "Numerical support lengths, smoothing tolerances and detection floors below are proposed measurement protocol parameters fixed before candidates, not published bank thresholds or generator acceptance intervals. Feasibility requires validation with the eventual source.",
+  "quality": {
+    "example_area_km2": [
+      1000,
+      5000
+    ],
+    "bank_area_min_km2": 10000,
+    "examples_normal": [
+      7,
+      15
+    ],
+    "continents_where_possible": 3,
+    "t6": "At least five only after an evidenced open bare-earth shortage for these scoped banks. No exception invoked in Stage 1.",
+    "areas": "Report full geomorphic landscape, eligible dry-land core, mapped water, uncertain areas and context separately. A context-only frame is not a core example; do not use water to imply measured terrain or inflate support.",
+    "context": "Capture approximately 30 percent wider border context; register actual geometry before selection. Context supports transitions only.",
+    "uncertainty": "Boundary band width comes from geolocation, registration, water-level movement and interpretive uncertainty; null until supported. Do not silently assume a one-cell band."
+  },
+  "native_lp_comparability": "D3 native parent cells are kilometres wide and class statistics include mixed land/water roles. They are not 25/50 m Earth targets or relief multipliers.",
+  "bank_id": "D17-lake",
+  "bank_name": "lake-margin lowland",
+  "family": "G, T4 lake-margin bank",
+  "native_lp_context": {
+    "parent_class": "D17",
+    "parent_instances": 10,
+    "parent_instance_ids": [
+      "LP-E057",
+      "LP-E058",
+      "LP-E059",
+      "LP-E060",
+      "LP-E061",
+      "LP-E062",
+      "LP-E063",
+      "LP-E064",
+      "LP-E065",
+      "LP-E066"
+    ],
+    "shared_parent_block_area_km2": 5086600.34375,
+    "bank_area_km2": null,
+    "bank_instances": null,
+    "parent_representative": "LP-E057",
+    "bank_representative": null,
+    "native_step_km": [
+      2.246173509136839,
+      0.8412292403293045
+    ],
+    "parent_slope_p50_p90_deg": [
+      0.1679629925500919,
+      2.8675140791666824
+    ],
+    "bank_assignment": "Mouth/lake split remains a proposal. Carrand is authored lake context, not a verified assignment of D17 districts or an Earth sample. Do not duplicate D17 parent total."
+  },
+  "mechanism": "Dry lowland organized around a lake shore, including mapped lacustrine plains, depositional shore sequences and separately labelled erosional platforms or terraces. Modern and relict shores remain distinct.",
+  "core": "Verified lake-margin dry plains and mapped shore transitions. Terrace treads/riser roles and depositional strandplains remain separate; a DEM flat alone does not establish lacustrine origin.",
+  "context": "Lake surface, inland catchment, adjacent uplands, wetlands and inflow deltas. Lake water never supplies dry-land slope or measured bathymetry.",
+  "natural_neighbors": [
+    "D13 multi-lake lowland",
+    "D09 lowland plain",
+    "lacustrine inflow delta",
+    "adjacent piedmont/upland",
+    "wetland and open-lake water"
+  ],
+  "cross_category_confounders": [
+    "D13 many-lake mosaic rather than a shore-organized plain",
+    "coastal lagoon/estuary",
+    "reservoir drawdown margin",
+    "temporarily exposed lake bed",
+    "fluvial terrace or structural bench",
+    "beach ridge/dune crest mistaken for terrace tread"
+  ],
+  "exclusions": "Separate natural, regulated natural and reservoir histories. Exclude works and uncertain seasonal inundation from primary terrain support. Do not infer submerged platform width or lake-bed shape; terrace origin requires geomorphic or sediment evidence.",
+  "ordinal_screen": "Require demonstrable lake-shore organization, dry-land core and mapped shore transition. A margin lacking a terrace can remain a plain subtype with terrace measure not_applicable; do not invent a terrace to satisfy the card. Shared-lake regions are correlated in diversity sensitivity.",
+  "bank_specific_measures": [
+    {
+      "id": "plain_lake_gradient",
+      "name": "Dry-land plain-to-lake gradient",
+      "units": "m/km",
+      "definition": "At uniformly registered cross-shore transects, fit an ordinary least-squares line to z(s)-eta_ref across the complete dry-land interval s=100 to 2100 m landward of the mapped shoreline, using 50 m comparison support. Report slope positive inland, per-transect residuals, observed shoreline clearance and datum uncertainty. eta_ref is observed receiving-water elevation for the reference date in the same vertical datum. It does not replace a measured terrain cell or imply the water bed. Constant water-level offsets cancel in slope but are essential to interpreting shoreline clearance.",
+      "physical_support": {
+        "transect_interval_m": 500,
+        "baseline_simplification_tolerance_m": 500,
+        "transect_length_m": 2000,
+        "landward_start_m": 100,
+        "comparison_spacing_m": 50,
+        "placement": "All full transects from a fixed registered baseline origin, perpendicular to local generalized shoreline; no selection of visually flat profiles.",
+        "eligibility": "Every terrain cell on the support must belong to the dry-land core. Reject channels, works, uncertainty bands and mixed roles; record exclusions. A narrower plain yields unavailable 2 km support, not a shorter unlabelled substitute.",
+        "water_reference": "Date, stage, vertical datum and transformation uncertainty for lake; no assumed zero or chart-datum-as-stage."
+      },
+      "implementation_status": "proposed_definition_not_implemented_or_independently_validated",
+      "allowed_use": "Ordinal catalogue screen and future source measurement proposal only; no generator conditioning or source qualification",
+      "citations": [
+        "noaa-lake-level",
+        "noaa-lake-datum",
+        "relict-shores"
+      ],
+      "literature_range": null,
+      "literature_range_reason": "No matched-support universal gradient interval was established. Relative slope and water-relative elevation must remain distinct, especially where vertical uncertainty is comparable to lowland relief.",
+      "proposed_screening_interval": null,
+      "proposed_screening_interval_reason": "No scientifically supported numerical class threshold at this matched support has been established."
+    },
+    {
+      "id": "shore_platform_terrace_width",
+      "name": "Mapped dry shore-platform or terrace-tread width",
+      "units": "m",
+      "definition": "On cross-shore transects, measure horizontal distance from the mapped inner break of the same geomorphic tread to its mapped outer break. Both edges require corroborated landform interpretation. Separate erosional rock platform, lacustrine terrace tread and depositional strandplain in output; do not pool widths. Ridge crests, wet lake beds and submerged extensions are not edges. A missing or underwater edge yields censored/unavailable width, not zero.",
+      "physical_support": {
+        "transect_interval_m": 500,
+        "baseline_reach_length_km": 20,
+        "baseline_simplification_tolerance_m": 500,
+        "landward_search_limit_m": 5000,
+        "comparison_spacing_m": 50,
+        "minimum_resolvable_width_m": 100,
+        "minimum_width_status": "Two-cell reporting floor only; actual edge-position uncertainty can require larger supported widths. Features narrower than support remain unresolved.",
+        "edge_rule": "Use mapped geomorphic breaks and retained interpretation evidence, never a slope cutoff tuned to candidates. Treads extending beyond the 5 km support are right-censored."
+      },
+      "implementation_status": "proposed_definition_not_implemented_or_independently_validated",
+      "allowed_use": "Ordinal catalogue screen and future source measurement proposal only; no generator conditioning or source qualification",
+      "citations": [
+        "lake-terrace",
+        "relict-shores"
+      ],
+      "literature_range": null,
+      "literature_range_reason": "Read publications support geomorphic interpretation of relict shores, not a transferable width interval. Full-text site-specific survey tables were not available and are not invented.",
+      "proposed_screening_interval": null,
+      "proposed_screening_interval_reason": "No scientifically supported numerical class threshold at this matched support has been established."
+    }
+  ],
+  "scientific_gaps": [
+    "No assigned D17 lake-margin area or representative; Carrand must not be recast as an Earth example.",
+    "Datum/stage alignment, regulation, rebound and seasonal exposure can dominate apparent margin form.",
+    "Dry mapped tread widths cannot establish submerged platforms; unresolved or absent features stay unavailable/not_applicable."
+  ]
+}
+

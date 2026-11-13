@@ -1,0 +1,191 @@
+{
+  "schema": "ncr13-signature-measure-plan-v1",
+  "run_id": "ncr13",
+  "stage": 1,
+  "date_local": "2026-11-13",
+  "status": "PROPOSED_SIGNATURE_NOT_CALIBRATED",
+  "facts": {
+    "path": "consulting - claude/d3_20261112/runs/facts_r4_out/FACTS.json",
+    "sha256": "900850b8ac429f623b69aca364c89bd02a786db46cd8f409a31fd5dec64ad7a3",
+    "hash_verified": true
+  },
+  "authority": {
+    "catalogue_selection_released": false,
+    "source_qualification": false,
+    "terrain_generation": false,
+    "bank_qualification": false
+  },
+  "shared_descriptors": {
+    "consumer": "ChatGPT/world_model/reference_use.py with manifest v6 source-use contract",
+    "extractor": "ChatGPT/world_model/district_descriptors.py schema district-descriptors-v3; compliant measures only",
+    "comparison_spacing_m": 50,
+    "support_rule": "Only complete eligible source blocks, stencils, windows and segments in one certain role. Dry-land terrain descriptors exclude water, uncertain boundary bands, works and unqualified vegetation. Preserve raw data.",
+    "slope": {
+      "units": "degrees",
+      "summary": [
+        "p50",
+        "p90"
+      ],
+      "support": "Existing complete gradient stencil at common 50 m comparison spacing; retain supported distribution."
+    },
+    "relief": {
+      "units": "m",
+      "definition": "max(height)-min(height)",
+      "window_extent_m": [
+        1000,
+        4000
+      ],
+      "centre_stride_m": [
+        250,
+        1000
+      ],
+      "aggregation": "Existing complete-window medians; fewer than three supported centres is null."
+    },
+    "relative_height_differences": {
+      "units": "m",
+      "lags_m": [
+        50,
+        250,
+        1000
+      ],
+      "support": "Complete eligible horizontal and vertical segments in reference_use.py; these are not full slopes."
+    },
+    "hurst": {
+      "units": "dimensionless",
+      "definition": "Existing log(RMS plane-detrended height increment) versus log(lag) slope",
+      "lags_m": [
+        100,
+        200,
+        400,
+        800,
+        1600
+      ],
+      "support": "At least four positive-RMS lags with at least 100 complete segment pairs each under existing implementation."
+    },
+    "hypsometry": {
+      "units": "dimensionless",
+      "definition": "(mean-min)/(max-min) within complete 4 km windows",
+      "support": "Existing median with at least three finite supported windows; zero relief is undefined, not zero."
+    },
+    "routing": "Truncated-mask drainage density, graph, depression and slope-area quantities remain diagnostics only.",
+    "allowed_use": "Relative landform comparison only after source qualification; no absolute-height fusion, invented error weights, erosion calibration, Earth-patch export or novel extractor implementation."
+  },
+  "protocol_note": "Numerical support lengths, smoothing tolerances and detection floors below are proposed measurement protocol parameters fixed before candidates, not published bank thresholds or generator acceptance intervals. Feasibility requires validation with the eventual source.",
+  "quality": {
+    "example_area_km2": [
+      1000,
+      5000
+    ],
+    "bank_area_min_km2": 10000,
+    "examples_normal": [
+      7,
+      15
+    ],
+    "continents_where_possible": 3,
+    "t6": "At least five only after an evidenced open bare-earth shortage for these scoped banks. No exception invoked in Stage 1.",
+    "areas": "Report full geomorphic landscape, eligible dry-land core, mapped water, uncertain areas and context separately. A context-only frame is not a core example; do not use water to imply measured terrain or inflate support.",
+    "context": "Capture approximately 30 percent wider border context; register actual geometry before selection. Context supports transitions only.",
+    "uncertainty": "Boundary band width comes from geolocation, registration, water-level movement and interpretive uncertainty; null until supported. Do not silently assume a one-cell band."
+  },
+  "native_lp_comparability": "D3 native parent cells are kilometres wide and class statistics include mixed land/water roles. They are not 25/50 m Earth targets or relief multipliers.",
+  "bank_id": "D16",
+  "bank_name": "rocky coastal mosaic",
+  "family": "F1 only",
+  "native_lp_context": {
+    "parent_class": "D16",
+    "instances": 2,
+    "instance_ids": [
+      "LP-E049",
+      "LP-E050"
+    ],
+    "block_area_km2": 169506.06640625,
+    "representative": "LP-E050",
+    "native_step_km": [
+      2.246173509136839,
+      0.7980676830548968
+    ],
+    "slope_p50_p90_deg": [
+      0.6690229219354593,
+      2.631783856396174
+    ],
+    "bank_assignment": "D16 demand only; no snapped coast, marine polygon or new LP island is approved."
+  },
+  "mechanism": "Exposed rock headlands, embayments and small nearshore rocky islands express substrate structure, erosion and inherited relief. Record documented glacial, structural and erosional histories rather than infer mechanism from outline complexity.",
+  "core": "Verified rocky mainland and island shores with adjacent dry land. Main shoreline geometry and detached rocky-island geometry are distinct roles. The landscape must contain both coast organization and dry-land support.",
+  "context": "Inland lowlands/uplands, mouths of deeper inlets and offshore water. Fjord-dominated relief, sediment barriers and engineered ports are separate context or exclusions.",
+  "natural_neighbors": [
+    "D09 coastal/inland plain",
+    "rounded or structural uplands",
+    "D15 fjord transitions",
+    "D17 river-mouth margins",
+    "offshore shelf"
+  ],
+  "cross_category_confounders": [
+    "fjord coast D15",
+    "cliff-only F2",
+    "barrier/lagoon/dune F3",
+    "tidal bars and reefs",
+    "harbor rubble, breakwaters and reclamation",
+    "water-level/DSM artifacts"
+  ],
+  "exclusions": "Rock identity requires geology and dated imagery, not simply high shoreline complexity. Exclude engineering, uncertain vegetation proxies and intermittently exposed features from persistent skerry counts. Unknown bathymetry remains unknown.",
+  "ordinal_screen": "Require mapped rock at the coast, multiple headland/embayment transitions and verified island status where present. A coast with zero resolved skerries is reported honestly; lack of small-island completeness is not zero density. No invented minimum indentation or density qualifies a source.",
+  "bank_specific_measures": [
+    {
+      "id": "shoreline_indentation",
+      "name": "Matched-scale shoreline indentation",
+      "units": "dimensionless",
+      "definition": "For the same open mainland shoreline segment with fixed endpoints, I=L50/L500, where L50 and L500 are polyline lengths after topology-preserving Douglas-Peucker simplification at 50 m and 500 m perpendicular tolerances. Islands, lake shorelines and artificial clip edges are excluded. Retain raw line, endpoints, simplified lines and rejected topology cases; no smoothing across uncertain gaps.",
+      "physical_support": {
+        "reach_length_km": 20,
+        "reach_definition": "Non-overlapping reaches measured along the 500 m generalized line from a registered fixed start, including every full eligible reach. The final shorter reach is separately labelled.",
+        "simplification_tolerance_m": [
+          50,
+          500
+        ],
+        "source_requirement": "Verified native/effective geometry supports 50 m tolerance and one shoreline datum/date; otherwise unavailable, not upsampled.",
+        "shoreline": "Persistent natural rock shore at a declared tidal datum; apparent/instantaneous shorelines are not silently mixed."
+      },
+      "implementation_status": "proposed_definition_not_implemented_or_independently_validated",
+      "allowed_use": "Ordinal catalogue screen and future source measurement proposal only; no generator conditioning or source qualification",
+      "citations": [
+        "noaa-shore",
+        "rock-coast"
+      ],
+      "literature_range": null,
+      "literature_range_reason": "The cited model permits diverse geometries but provides no universal empirical L50/L500 interval for this 20 km support.",
+      "proposed_screening_interval": null,
+      "proposed_screening_interval_reason": "No scientifically supported numerical class threshold at this matched support has been established."
+    },
+    {
+      "id": "skerry_density",
+      "name": "Persistent rocky-island density per coastal length",
+      "units": "count/km",
+      "definition": "N/L500: count independently verified natural rocky land polygons detached from the mainland at the declared high-water reference, with whole area >=0.1 km2 and resolved minimum width >=150 m, whose polygon centroid is in the seaward 5 km band of the same reach. L500 is eligible generalized mainland coastal length. Count each island once by nearest baseline reach; ties use stable reach ID. Exclude tidal rocks, sand bars, artificial islands and uncertain rock identity; report them separately.",
+      "physical_support": {
+        "reach_length_km": 20,
+        "seaward_band_km": 5,
+        "minimum_island_area_km2": 0.1,
+        "minimum_resolved_width_m": 150,
+        "comparison_geometry_m": 50,
+        "minimum_size_status": "Pre-registered reporting cohort for 50 m comparison; not a literature-defined skerry class. Detection completeness and rock identity need source-specific verification. If unsupported, result is null.",
+        "water_level": "Same dated high-water definition as shoreline metric; record datum and uncertainty."
+      },
+      "implementation_status": "proposed_definition_not_implemented_or_independently_validated",
+      "allowed_use": "Ordinal catalogue screen and future source measurement proposal only; no generator conditioning or source qualification",
+      "citations": [
+        "noaa-shore"
+      ],
+      "literature_range": null,
+      "literature_range_reason": "No source establishes a universal skerry-density range or completeness at the proposed cohort size; full rock-island inventory evidence is still needed.",
+      "proposed_screening_interval": null,
+      "proposed_screening_interval_reason": "No scientifically supported numerical class threshold at this matched support has been established."
+    }
+  ],
+  "scientific_gaps": [
+    "Chosen mapping tolerances require validation and do not calibrate a generator.",
+    "Tidal-datum registration and persistent-island classification remain source-specific gaps.",
+    "Rock exposure, fjord dominance and engineering cannot be resolved by outline metrics alone."
+  ]
+}
+

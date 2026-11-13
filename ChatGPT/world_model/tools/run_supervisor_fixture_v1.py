@@ -25,7 +25,9 @@ def main():
                        args.root, StageContract.from_dict(plan["contract"]), bindings=plan["bindings"],
                        dependency_roots={k: Path(v) for k, v in plan["roots"].items()},
                        limits=JobLimits(**plan["limits"]), gate_reader=gates)
-    return 0 if result.get("completion", {}).get("may_advance") else 1
+    # A failed owned worker records completion=None. Preserve that failure
+    # instead of replacing its recorded cause with an adapter traceback.
+    return 0 if (result.get("completion") or {}).get("may_advance") else 1
 
 
 if __name__ == "__main__":

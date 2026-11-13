@@ -1,0 +1,1772 @@
+{
+  "schema": "ncr13-longlist-v1",
+  "bank_id": "D17-lake",
+  "signature_sha256": "a703096f8b3701ff3df8521e3651e58166f92337e75a879a9c403797f5fcd721",
+  "screening_only": true,
+  "summary": {
+    "bank_id": "D17-lake",
+    "total_candidates": 15,
+    "preferred_count": 8,
+    "qualified_count": 0,
+    "eligible_area_km2": null,
+    "preferred_continents": {
+      "Europe": 3,
+      "North America": 3,
+      "Oceania": 2
+    },
+    "preferred_providers": {
+      "PNOA": 1,
+      "USGS 3DEP": 3,
+      "Copernicus GLO-30": 1,
+      "swissALTI3D": 1,
+      "LINZ elevation": 2
+    },
+    "preferred_parent_regions": {
+      "Iberian basins": 1,
+      "Great Lakes": 2,
+      "Champlain": 1,
+      "Pannonian basin": 1,
+      "Swiss foreland": 1,
+      "Taupo volcanic zone": 1,
+      "Wairarapa": 1
+    },
+    "parent_collapsed_count": 7,
+    "qualified_area_km2": 0,
+    "preferred_nominal_gross_km2": 20000,
+    "T6_invoked": false,
+    "warning": "Preferred means first acquisition/qualification proposal, not accepted or qualified. Gross area includes unknown water/works and never satisfies eligible-area law."
+  },
+  "thumbnails": [
+    "gallocanta",
+    "georgian_bay",
+    "ni_taupo_plateau",
+    "lake_neuchatel"
+  ],
+  "candidates": [
+    {
+      "candidate_id": "gallocanta",
+      "bank_id": "D17-lake",
+      "number": 1,
+      "name": "Gallocanta margin",
+      "country": "Spain",
+      "continent": "Europe",
+      "parent_region": "Iberian basins",
+      "physical_landscape_identity": "gallocanta",
+      "centre_latlon": [
+        40.98,
+        -1.5
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "PNOA",
+      "provider_route": "COP",
+      "provider_short": "PNOA",
+      "product": "Retained product identified in linked readback; exact lineage still unqualified",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://documentation.dataspace.copernicus.eu/Data/Others/CCM.html",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "2-5 m",
+      "surface_type": "DTM lidar",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "CC BY 4.0",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "retained numeric grid, unqualified",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": "gallocanta",
+      "retained_evidence": {
+        "path": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\district_spain_samples_20261110\\out\\gallocanta.READBACK.json",
+        "sha256": "c1484897a192272e61c28ce5857aabcd9f0ccb1908b24534a8a2258d3f1f7fe0",
+        "status": "NUMERIC_SAMPLE_RETAINED_NOT_QUALIFIED",
+        "valid_cells": 2433600,
+        "total_cells": 2433600,
+        "failure": null,
+        "grid": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\district_spain_samples_20261110\\out\\gallocanta.tif",
+        "grid_sha256": "841bdad48ce1ddef9067ba2fb3edaf037f8c9e9eb68bf2a0a7aae620573c0721",
+        "complete_request_set": true,
+        "provider": "IGN/CNIG MDT05 WCS",
+        "limitations": [
+          "Provider resampling and returned georeferencing are retained; native 5 m originals remain provider-hosted.",
+          "WCS metadata radiance unit label conflicts with the published elevation product.",
+          "Datum, complete land coverage, imagery, exclusions and variety remain unqualified."
+        ],
+        "qualified": false,
+        "readback_keys": [
+          "id",
+          "bank",
+          "provider",
+          "qualified",
+          "tiles",
+          "status",
+          "grid",
+          "grid_sha256",
+          "valid_cells",
+          "total_cells",
+          "complete_request_set",
+          "probe_only",
+          "approved_half_km",
+          "actual_half_km",
+          "epsg",
+          "source_native_spacing_m",
+          "spacing_m",
+          "height_min",
+          "height_max",
+          "limitations",
+          "seconds"
+        ],
+        "grid_exists": true,
+        "spacing_m": 25
+      },
+      "inherited_roster_metadata": {
+        "provider / lineage": "PNOA",
+        "DTM/DSM": "DTM lidar",
+        "native": "2-5 m",
+        "CRS / datum": "ETRS89 UTM30 / REDNAP",
+        "licence": "CC BY 4.0",
+        "access risk": "moderate: HTTP 500 history"
+      },
+      "proposed_status": "preferred",
+      "signature_fit_reason": "Seasonal lake; enlarge old 30 km study explicitly",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Dry low lake-margin plain and mapped shore terraces",
+        "context": "open water, uplands and tributary plains",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "open water, uplands and tributary plains",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Seasonal lake; enlarge old 30 km study explicitly"
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "LakeShore",
+        "Geomorpho",
+        "HydroBASINS",
+        "HydroLAKES"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 2,
+          "reason": "Seasonal lake; enlarge old 30 km study explicitly"
+        },
+        "support": {
+          "value": 2,
+          "reason": "saved unqualified numeric context"
+        },
+        "access": {
+          "value": 2,
+          "reason": "retained numeric grid, unqualified"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "Existing 30.0 km study; proposed 50 km square is a separate unapproved footprint",
+      "cross_category_reuse": true,
+      "reuse_original_bank": "A5",
+      "cross_current_bank_entries": 1,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Gallocanta margin",
+      "plate_reason": "Seasonal lake; enlarge old 30 km study explicitly",
+      "plate_access": "retained",
+      "alternative_requestable_source": "NASADEM HGT001 via Earthdata where latitude coverage permits; vegetation-aware qualification required; no order placed"
+    },
+    {
+      "candidate_id": "lake_michigan_margin",
+      "bank_id": "D17-lake",
+      "number": 2,
+      "name": "Michigan strandplain",
+      "country": "USA",
+      "continent": "North America",
+      "parent_region": "Great Lakes",
+      "physical_landscape_identity": "lake_michigan_margin",
+      "centre_latlon": [
+        44,
+        -86.2
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "USGS 3DEP",
+      "provider_route": "USGS",
+      "provider_short": "USGS 3DEP",
+      "product": "bare-earth DEM",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://www.usgs.gov/3d-elevation-program/about-3dep-products-services",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "product dependent",
+      "surface_type": "DTM",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "public domain, confirm source metadata",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "catalogue route only; exact footprint untested",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": null,
+      "retained_evidence": null,
+      "inherited_roster_metadata": {},
+      "proposed_status": "preferred",
+      "signature_fit_reason": "Published relict shore context; water fraction hold",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Dry low lake-margin plain and mapped shore terraces",
+        "context": "open water, uplands and tributary plains",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "open water, uplands and tributary plains",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Published relict shore context; water fraction hold"
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "LakeShore",
+        "Geomorpho",
+        "HydroBASINS",
+        "HydroLAKES"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 2,
+          "reason": "Published relict shore context; water fraction hold"
+        },
+        "support": {
+          "value": 1,
+          "reason": "product route without exact eligible support"
+        },
+        "access": {
+          "value": 1,
+          "reason": "catalogue route only; exact footprint untested"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "New explicitly proposed 50 km study; no approved matching footprint",
+      "cross_category_reuse": false,
+      "reuse_original_bank": null,
+      "cross_current_bank_entries": 1,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Michigan strandplain",
+      "plate_reason": "Published relict shore context; water fraction hold",
+      "plate_access": "catalogue"
+    },
+    {
+      "candidate_id": "lake_erie_margin",
+      "bank_id": "D17-lake",
+      "number": 3,
+      "name": "Erie margin",
+      "country": "USA",
+      "continent": "North America",
+      "parent_region": "Great Lakes",
+      "physical_landscape_identity": "lake_erie_margin",
+      "centre_latlon": [
+        41.7,
+        -83.1
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "USGS 3DEP",
+      "provider_route": "USGS",
+      "provider_short": "USGS 3DEP",
+      "product": "bare-earth DEM",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://www.usgs.gov/3d-elevation-program/about-3dep-products-services",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "product dependent",
+      "surface_type": "DTM",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "public domain, confirm source metadata",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "catalogue route only; exact footprint untested",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": null,
+      "retained_evidence": null,
+      "inherited_roster_metadata": {},
+      "proposed_status": "preferred",
+      "signature_fit_reason": "Lake plain lead; dikes and shared parent risk",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Dry low lake-margin plain and mapped shore terraces",
+        "context": "open water, uplands and tributary plains",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "open water, uplands and tributary plains",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Lake plain lead; dikes and shared parent risk"
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "GreatLakes",
+        "Geomorpho",
+        "HydroBASINS",
+        "HydroLAKES"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 2,
+          "reason": "Lake plain lead; dikes and shared parent risk"
+        },
+        "support": {
+          "value": 1,
+          "reason": "product route without exact eligible support"
+        },
+        "access": {
+          "value": 1,
+          "reason": "catalogue route only; exact footprint untested"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "New explicitly proposed 50 km study; no approved matching footprint",
+      "cross_category_reuse": false,
+      "reuse_original_bank": null,
+      "cross_current_bank_entries": 1,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Erie margin",
+      "plate_reason": "Lake plain lead; dikes and shared parent risk",
+      "plate_access": "catalogue"
+    },
+    {
+      "candidate_id": "lake_champlain",
+      "bank_id": "D17-lake",
+      "number": 4,
+      "name": "Champlain margin",
+      "country": "USA",
+      "continent": "North America",
+      "parent_region": "Champlain",
+      "physical_landscape_identity": "lake_champlain",
+      "centre_latlon": [
+        44.1,
+        -73.3
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "USGS 3DEP",
+      "provider_route": "USGS",
+      "provider_short": "USGS 3DEP",
+      "product": "bare-earth DEM",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://www.usgs.gov/3d-elevation-program/about-3dep-products-services",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "product dependent",
+      "surface_type": "DTM",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "public domain, confirm source metadata",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "catalogue route only; exact footprint untested",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": null,
+      "retained_evidence": null,
+      "inherited_roster_metadata": {},
+      "proposed_status": "preferred",
+      "signature_fit_reason": "Low shore proposal; floodplain/terrace separation",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Dry low lake-margin plain and mapped shore terraces",
+        "context": "open water, uplands and tributary plains",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "open water, uplands and tributary plains",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Low shore proposal; floodplain/terrace separation"
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "HydroLAKES",
+        "Geomorpho",
+        "HydroBASINS",
+        "HydroLAKES"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 1,
+          "reason": "Low shore proposal; floodplain/terrace separation"
+        },
+        "support": {
+          "value": 1,
+          "reason": "product route without exact eligible support"
+        },
+        "access": {
+          "value": 1,
+          "reason": "catalogue route only; exact footprint untested"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "New explicitly proposed 50 km study; no approved matching footprint",
+      "cross_category_reuse": false,
+      "reuse_original_bank": null,
+      "cross_current_bank_entries": 1,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Champlain margin",
+      "plate_reason": "Low shore proposal; floodplain/terrace separation",
+      "plate_access": "catalogue"
+    },
+    {
+      "candidate_id": "lake_winnipeg",
+      "bank_id": "D17-lake",
+      "number": 5,
+      "name": "Winnipeg margin",
+      "country": "Canada",
+      "continent": "North America",
+      "parent_region": "Lake Winnipeg",
+      "physical_landscape_identity": "lake_winnipeg",
+      "centre_latlon": [
+        51,
+        -96.6
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "Copernicus GLO-30",
+      "provider_route": "COP",
+      "provider_short": "Copernicus GLO-30",
+      "product": "Copernicus DEM GLO-30",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://documentation.dataspace.copernicus.eu/Data/Others/CCM.html",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "1 arc-second, nominal30m; physical longitudinal step varies",
+      "surface_type": "DSM",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "GLO30 public licence, attribution/notice terms apply",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "catalogue route only; exact footprint untested",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": null,
+      "retained_evidence": null,
+      "inherited_roster_metadata": {},
+      "proposed_status": "reserve",
+      "signature_fit_reason": "Broad lake margin hypothesis; forest/DSM holds",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Dry low lake-margin plain and mapped shore terraces",
+        "context": "open water, uplands and tributary plains",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "open water, uplands and tributary plains",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Broad lake margin hypothesis; forest/DSM holds"
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "HydroLAKES",
+        "Geomorpho",
+        "HydroBASINS",
+        "HydroLAKES"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 1,
+          "reason": "Broad lake margin hypothesis; forest/DSM holds"
+        },
+        "support": {
+          "value": 1,
+          "reason": "product route without exact eligible support"
+        },
+        "access": {
+          "value": 1,
+          "reason": "catalogue route only; exact footprint untested"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "New explicitly proposed 50 km study; no approved matching footprint",
+      "cross_category_reuse": false,
+      "reuse_original_bank": null,
+      "cross_current_bank_entries": 1,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Winnipeg margin",
+      "plate_reason": "Broad lake margin hypothesis; forest/DSM holds",
+      "plate_access": "catalogue",
+      "alternative_requestable_source": "NASADEM HGT001 via Earthdata where latitude coverage permits; vegetation-aware qualification required; no order placed"
+    },
+    {
+      "candidate_id": "lake_balaton",
+      "bank_id": "D17-lake",
+      "number": 6,
+      "name": "Balaton margin",
+      "country": "Hungary",
+      "continent": "Europe",
+      "parent_region": "Pannonian basin",
+      "physical_landscape_identity": "lake_balaton",
+      "centre_latlon": [
+        46.8,
+        17.7
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "Copernicus GLO-30",
+      "provider_route": "COP",
+      "provider_short": "Copernicus GLO-30",
+      "product": "Copernicus DEM GLO-30",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://documentation.dataspace.copernicus.eu/Data/Others/CCM.html",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "1 arc-second, nominal30m; physical longitudinal step varies",
+      "surface_type": "DSM",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "GLO30 public licence, attribution/notice terms apply",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "catalogue route only; exact footprint untested",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": null,
+      "retained_evidence": null,
+      "inherited_roster_metadata": {},
+      "proposed_status": "preferred",
+      "signature_fit_reason": "Shore plain hypothesis; regulated lake stage",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Dry low lake-margin plain and mapped shore terraces",
+        "context": "open water, uplands and tributary plains",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "open water, uplands and tributary plains",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Shore plain hypothesis; regulated lake stage"
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "HydroLAKES",
+        "Geomorpho",
+        "HydroBASINS",
+        "HydroLAKES"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 1,
+          "reason": "Shore plain hypothesis; regulated lake stage"
+        },
+        "support": {
+          "value": 1,
+          "reason": "product route without exact eligible support"
+        },
+        "access": {
+          "value": 1,
+          "reason": "catalogue route only; exact footprint untested"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "New explicitly proposed 50 km study; no approved matching footprint",
+      "cross_category_reuse": false,
+      "reuse_original_bank": null,
+      "cross_current_bank_entries": 1,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Balaton margin",
+      "plate_reason": "Shore plain hypothesis; regulated lake stage",
+      "plate_access": "catalogue",
+      "alternative_requestable_source": "NASADEM HGT001 via Earthdata where latitude coverage permits; vegetation-aware qualification required; no order placed"
+    },
+    {
+      "candidate_id": "lake_neuchatel",
+      "bank_id": "D17-lake",
+      "number": 7,
+      "name": "Neuchatel margin",
+      "country": "Switzerland",
+      "continent": "Europe",
+      "parent_region": "Swiss foreland",
+      "physical_landscape_identity": "lake_neuchatel",
+      "centre_latlon": [
+        46.9,
+        6.85
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "swissALTI3D",
+      "provider_route": "SWISS",
+      "provider_short": "swissALTI3D",
+      "product": "swissALTI3D",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://www.swisstopo.admin.ch/en/height-model-swissalti3d",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "0.5 or 2 m product grid; effective observations variable",
+      "surface_type": "DTM",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "swisstopo terms, exact release to pin",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "catalogue route only; exact footprint untested",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": null,
+      "retained_evidence": null,
+      "inherited_roster_metadata": {},
+      "proposed_status": "preferred",
+      "signature_fit_reason": "DTM route; narrow natural margin and works hold",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Dry low lake-margin plain and mapped shore terraces",
+        "context": "open water, uplands and tributary plains",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "open water, uplands and tributary plains",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "DTM route; narrow natural margin and works hold"
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "AlpineStudy",
+        "Geomorpho",
+        "HydroBASINS",
+        "HydroLAKES"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 2,
+          "reason": "DTM route; narrow natural margin and works hold"
+        },
+        "support": {
+          "value": 1,
+          "reason": "product route without exact eligible support"
+        },
+        "access": {
+          "value": 1,
+          "reason": "catalogue route only; exact footprint untested"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "New explicitly proposed 50 km study; no approved matching footprint",
+      "cross_category_reuse": false,
+      "reuse_original_bank": null,
+      "cross_current_bank_entries": 1,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Neuchatel margin",
+      "plate_reason": "DTM route; narrow natural margin and works hold",
+      "plate_access": "catalogue"
+    },
+    {
+      "candidate_id": "lake_constance",
+      "bank_id": "D17-lake",
+      "number": 8,
+      "name": "Constance margin",
+      "country": "Germany",
+      "continent": "Europe",
+      "parent_region": "Alpine foreland",
+      "physical_landscape_identity": "lake_constance",
+      "centre_latlon": [
+        47.65,
+        9.3
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "Copernicus GLO-30",
+      "provider_route": "COP",
+      "provider_short": "Copernicus GLO-30",
+      "product": "Copernicus DEM GLO-30",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://documentation.dataspace.copernicus.eu/Data/Others/CCM.html",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "1 arc-second, nominal30m; physical longitudinal step varies",
+      "surface_type": "DSM",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "GLO30 public licence, attribution/notice terms apply",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "catalogue route only; exact footprint untested",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": null,
+      "retained_evidence": null,
+      "inherited_roster_metadata": {},
+      "proposed_status": "reserve",
+      "signature_fit_reason": "Shared glacial foreland; urban/shore datum holds",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Dry low lake-margin plain and mapped shore terraces",
+        "context": "open water, uplands and tributary plains",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "open water, uplands and tributary plains",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Shared glacial foreland; urban/shore datum holds"
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "HydroLAKES",
+        "Geomorpho",
+        "HydroBASINS",
+        "HydroLAKES"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 1,
+          "reason": "Shared glacial foreland; urban/shore datum holds"
+        },
+        "support": {
+          "value": 1,
+          "reason": "product route without exact eligible support"
+        },
+        "access": {
+          "value": 1,
+          "reason": "catalogue route only; exact footprint untested"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "New explicitly proposed 50 km study; no approved matching footprint",
+      "cross_category_reuse": false,
+      "reuse_original_bank": null,
+      "cross_current_bank_entries": 1,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Constance margin",
+      "plate_reason": "Shared glacial foreland; urban/shore datum holds",
+      "plate_access": "catalogue",
+      "alternative_requestable_source": "NASADEM HGT001 via Earthdata where latitude coverage permits; vegetation-aware qualification required; no order placed"
+    },
+    {
+      "candidate_id": "rotorua_margin",
+      "bank_id": "D17-lake",
+      "number": 9,
+      "name": "Rotorua margin",
+      "country": "New Zealand",
+      "continent": "Oceania",
+      "parent_region": "Taupo volcanic zone",
+      "physical_landscape_identity": "rotorua_margin",
+      "centre_latlon": [
+        -38.1,
+        176.25
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "LINZ elevation",
+      "provider_route": "LINZ",
+      "provider_short": "LINZ elevation",
+      "product": "LiDAR DEM collection",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://www.linz.govt.nz/products-services/data/types-linz-data/elevation-data/access-elevation-data",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "product dependent",
+      "surface_type": "DTM",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "record item licence at acquisition",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "catalogue route only; exact footprint untested",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": null,
+      "retained_evidence": null,
+      "inherited_roster_metadata": {},
+      "proposed_status": "preferred",
+      "signature_fit_reason": "Lake margin proposal; geothermal/urban exclusions",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Dry low lake-margin plain and mapped shore terraces",
+        "context": "open water, uplands and tributary plains",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "open water, uplands and tributary plains",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Lake margin proposal; geothermal/urban exclusions"
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "Taupo",
+        "Geomorpho",
+        "HydroBASINS",
+        "HydroLAKES"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 2,
+          "reason": "Lake margin proposal; geothermal/urban exclusions"
+        },
+        "support": {
+          "value": 1,
+          "reason": "product route without exact eligible support"
+        },
+        "access": {
+          "value": 1,
+          "reason": "catalogue route only; exact footprint untested"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "New explicitly proposed 50 km study; no approved matching footprint",
+      "cross_category_reuse": false,
+      "reuse_original_bank": null,
+      "cross_current_bank_entries": 1,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Rotorua margin",
+      "plate_reason": "Lake margin proposal; geothermal/urban exclusions",
+      "plate_access": "catalogue"
+    },
+    {
+      "candidate_id": "ni_taupo_plateau",
+      "bank_id": "D17-lake",
+      "number": 10,
+      "name": "Taupo retained margin context",
+      "country": "New Zealand",
+      "continent": "Oceania",
+      "parent_region": "Taupo volcanic zone",
+      "physical_landscape_identity": "ni_taupo_plateau",
+      "centre_latlon": [
+        -38.55,
+        176.25
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "LINZ",
+      "provider_route": "LINZ",
+      "provider_short": "LINZ",
+      "product": "Retained product identified in linked readback; exact lineage still unqualified",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://www.linz.govt.nz/products-services/data/types-linz-data/elevation-data/access-elevation-data",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "1 m",
+      "surface_type": "DTM lidar",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "CC BY 4.0",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "retained numeric grid, unqualified",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": "ni_taupo_plateau",
+      "retained_evidence": {
+        "path": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\district_linz_cog_20261110\\out\\ni_taupo_plateau.READBACK.json",
+        "sha256": "53b3aee1cf8d91d64856c8c0f64b2301b2caed4e863efdc1405b84128ea6b87a",
+        "status": "NUMERIC_SAMPLE_RETAINED_NOT_QUALIFIED",
+        "valid_cells": 6384058,
+        "total_cells": 6760000,
+        "failure": null,
+        "grid": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\district_linz_cog_20261110\\out\\ni_taupo_plateau.tif",
+        "grid_sha256": "e86eb696e1bfdc75c75492d89d92db5d657cdfeb32699ea8312ff839c68b44e0",
+        "complete_request_set": null,
+        "provider": "LINZ national 1 m DTM, survey lineage retained in STAC",
+        "limitations": [
+          "Native originals remain provider-hosted; URLs and retained metadata identify them. The actual window is retained at 25 m.",
+          "Finer-than-25 m overview support is explicit; overview construction and source seams still need qualification.",
+          "First valid contributor wins overlaps; no height fitting, datum adjustment, canopy correction or copied-terrain composition.",
+          "No mask or image confirmation and no bank admission is implied. Small-island completeness needs shoreline screening."
+        ],
+        "qualified": false,
+        "readback_keys": [
+          "id",
+          "bank",
+          "provider",
+          "qualified",
+          "source_files",
+          "actual_provider",
+          "status",
+          "grid",
+          "grid_sha256",
+          "epsg",
+          "spacing_m",
+          "shape",
+          "valid_cells",
+          "total_cells",
+          "approved_half_km",
+          "context_half_km",
+          "height_min",
+          "height_max",
+          "height_std",
+          "limitations",
+          "seconds"
+        ],
+        "grid_exists": true,
+        "shape": [
+          2600,
+          2600
+        ],
+        "spacing_m": 25
+      },
+      "inherited_roster_metadata": {
+        "provider / lineage": "LINZ",
+        "DTM/DSM": "DTM lidar",
+        "native": "1 m",
+        "CRS / datum": "NZTM2000 / NZVD2016",
+        "licence": "CC BY 4.0"
+      },
+      "proposed_status": "reserve",
+      "signature_fit_reason": "Existing window may miss enough shore plain",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Dry low lake-margin plain and mapped shore terraces",
+        "context": "open water, uplands and tributary plains",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "open water, uplands and tributary plains",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Existing window may miss enough shore plain"
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "Taupo",
+        "Geomorpho",
+        "HydroBASINS",
+        "HydroLAKES"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 2,
+          "reason": "Existing window may miss enough shore plain"
+        },
+        "support": {
+          "value": 2,
+          "reason": "saved unqualified numeric context"
+        },
+        "access": {
+          "value": 2,
+          "reason": "retained numeric grid, unqualified"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "Existing 50 km centre/nominal width retained; geodesic proposal still requires exact registration",
+      "cross_category_reuse": true,
+      "reuse_original_bank": "large-M",
+      "cross_current_bank_entries": 2,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Taupo retained margin context",
+      "plate_reason": "Existing window may miss enough shore plain",
+      "plate_access": "retained"
+    },
+    {
+      "candidate_id": "wairarapa_lake",
+      "bank_id": "D17-lake",
+      "number": 11,
+      "name": "Wairarapa lake margin",
+      "country": "New Zealand",
+      "continent": "Oceania",
+      "parent_region": "Wairarapa",
+      "physical_landscape_identity": "wairarapa_lake",
+      "centre_latlon": [
+        -41.2,
+        175.2
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "LINZ elevation",
+      "provider_route": "LINZ",
+      "provider_short": "LINZ elevation",
+      "product": "LiDAR DEM collection",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://www.linz.govt.nz/products-services/data/types-linz-data/elevation-data/access-elevation-data",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "product dependent",
+      "surface_type": "DTM",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "record item licence at acquisition",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "catalogue route only; exact footprint untested",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": null,
+      "retained_evidence": null,
+      "inherited_roster_metadata": {},
+      "proposed_status": "preferred",
+      "signature_fit_reason": "Low lake plain hypothesis; flood works separate",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Dry low lake-margin plain and mapped shore terraces",
+        "context": "open water, uplands and tributary plains",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "open water, uplands and tributary plains",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Low lake plain hypothesis; flood works separate"
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "NZAlluvial",
+        "Geomorpho",
+        "HydroBASINS",
+        "HydroLAKES"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 2,
+          "reason": "Low lake plain hypothesis; flood works separate"
+        },
+        "support": {
+          "value": 1,
+          "reason": "product route without exact eligible support"
+        },
+        "access": {
+          "value": 1,
+          "reason": "catalogue route only; exact footprint untested"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "New explicitly proposed 50 km study; no approved matching footprint",
+      "cross_category_reuse": false,
+      "reuse_original_bank": null,
+      "cross_current_bank_entries": 1,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Wairarapa lake margin",
+      "plate_reason": "Low lake plain hypothesis; flood works separate",
+      "plate_access": "catalogue"
+    },
+    {
+      "candidate_id": "alexandrina_margin",
+      "bank_id": "D17-lake",
+      "number": 12,
+      "name": "Alexandrina margin",
+      "country": "Australia",
+      "continent": "Oceania",
+      "parent_region": "Murray lower lakes",
+      "physical_landscape_identity": "alexandrina_margin",
+      "centre_latlon": [
+        -35.4,
+        139.1
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "Copernicus GLO-30",
+      "provider_route": "COP",
+      "provider_short": "Copernicus GLO-30",
+      "product": "Copernicus DEM GLO-30",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://documentation.dataspace.copernicus.eu/Data/Others/CCM.html",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "1 arc-second, nominal30m; physical longitudinal step varies",
+      "surface_type": "DSM",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "GLO30 public licence, attribution/notice terms apply",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "catalogue route only; exact footprint untested",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": null,
+      "retained_evidence": null,
+      "inherited_roster_metadata": {},
+      "proposed_status": "reserve",
+      "signature_fit_reason": "Regulated lake; barrages and agriculture holds",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Dry low lake-margin plain and mapped shore terraces",
+        "context": "open water, uplands and tributary plains",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "open water, uplands and tributary plains",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Regulated lake; barrages and agriculture holds"
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "HydroLAKES",
+        "Geomorpho",
+        "HydroBASINS",
+        "HydroLAKES"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 1,
+          "reason": "Regulated lake; barrages and agriculture holds"
+        },
+        "support": {
+          "value": 1,
+          "reason": "product route without exact eligible support"
+        },
+        "access": {
+          "value": 1,
+          "reason": "catalogue route only; exact footprint untested"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "New explicitly proposed 50 km study; no approved matching footprint",
+      "cross_category_reuse": false,
+      "reuse_original_bank": null,
+      "cross_current_bank_entries": 1,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Alexandrina margin",
+      "plate_reason": "Regulated lake; barrages and agriculture holds",
+      "plate_access": "catalogue",
+      "alternative_requestable_source": "NASADEM HGT001 via Earthdata where latitude coverage permits; vegetation-aware qualification required; no order placed"
+    },
+    {
+      "candidate_id": "victoria_lake_margin",
+      "bank_id": "D17-lake",
+      "number": 13,
+      "name": "Victoria lake margin",
+      "country": "Uganda",
+      "continent": "Africa",
+      "parent_region": "Lake Victoria",
+      "physical_landscape_identity": "victoria_lake_margin",
+      "centre_latlon": [
+        0.1,
+        32.6
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "Copernicus GLO-30",
+      "provider_route": "COP",
+      "provider_short": "Copernicus GLO-30",
+      "product": "Copernicus DEM GLO-30",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://documentation.dataspace.copernicus.eu/Data/Others/CCM.html",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "1 arc-second, nominal30m; physical longitudinal step varies",
+      "surface_type": "DSM",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "GLO30 public licence, attribution/notice terms apply",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "catalogue route only; exact footprint untested",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": null,
+      "retained_evidence": null,
+      "inherited_roster_metadata": {},
+      "proposed_status": "reserve",
+      "signature_fit_reason": "Tropical margin proposal; urban/canopy hold",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Dry low lake-margin plain and mapped shore terraces",
+        "context": "open water, uplands and tributary plains",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "open water, uplands and tributary plains",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Tropical margin proposal; urban/canopy hold"
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "HydroLAKES",
+        "Geomorpho",
+        "HydroBASINS",
+        "HydroLAKES"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 1,
+          "reason": "Tropical margin proposal; urban/canopy hold"
+        },
+        "support": {
+          "value": 1,
+          "reason": "product route without exact eligible support"
+        },
+        "access": {
+          "value": 1,
+          "reason": "catalogue route only; exact footprint untested"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "New explicitly proposed 50 km study; no approved matching footprint",
+      "cross_category_reuse": false,
+      "reuse_original_bank": null,
+      "cross_current_bank_entries": 1,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Victoria lake margin",
+      "plate_reason": "Tropical margin proposal; urban/canopy hold",
+      "plate_access": "catalogue",
+      "alternative_requestable_source": "NASADEM HGT001 via Earthdata where latitude coverage permits; vegetation-aware qualification required; no order placed"
+    },
+    {
+      "candidate_id": "titicaca_margin",
+      "bank_id": "D17-lake",
+      "number": 14,
+      "name": "Titicaca margin",
+      "country": "Peru",
+      "continent": "South America",
+      "parent_region": "Altiplano",
+      "physical_landscape_identity": "titicaca_margin",
+      "centre_latlon": [
+        -15.7,
+        -69.8
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "Copernicus GLO-30",
+      "provider_route": "COP",
+      "provider_short": "Copernicus GLO-30",
+      "product": "Copernicus DEM GLO-30",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://documentation.dataspace.copernicus.eu/Data/Others/CCM.html",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "1 arc-second, nominal30m; physical longitudinal step varies",
+      "surface_type": "DSM",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "GLO30 public licence, attribution/notice terms apply",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "catalogue route only; exact footprint untested",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": null,
+      "retained_evidence": null,
+      "inherited_roster_metadata": {},
+      "proposed_status": "reserve",
+      "signature_fit_reason": "High lake margin proposal; reeds and relief mix",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Dry low lake-margin plain and mapped shore terraces",
+        "context": "open water, uplands and tributary plains",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "open water, uplands and tributary plains",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "High lake margin proposal; reeds and relief mix"
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "HydroLAKES",
+        "Geomorpho",
+        "HydroBASINS",
+        "HydroLAKES"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 1,
+          "reason": "High lake margin proposal; reeds and relief mix"
+        },
+        "support": {
+          "value": 1,
+          "reason": "product route without exact eligible support"
+        },
+        "access": {
+          "value": 1,
+          "reason": "catalogue route only; exact footprint untested"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "New explicitly proposed 50 km study; no approved matching footprint",
+      "cross_category_reuse": false,
+      "reuse_original_bank": null,
+      "cross_current_bank_entries": 1,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Titicaca margin",
+      "plate_reason": "High lake margin proposal; reeds and relief mix",
+      "plate_access": "catalogue",
+      "alternative_requestable_source": "NASADEM HGT001 via Earthdata where latitude coverage permits; vegetation-aware qualification required; no order placed"
+    },
+    {
+      "candidate_id": "georgian_bay",
+      "bank_id": "D17-lake",
+      "number": 15,
+      "name": "Georgian Bay",
+      "country": "Canada",
+      "continent": "North America",
+      "parent_region": "Great Lakes",
+      "physical_landscape_identity": "georgian_bay",
+      "centre_latlon": [
+        45.35,
+        -80.2
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "ONTLIDAR / HRDEM lidar",
+      "provider_route": "COP",
+      "provider_short": "ONTLIDAR / HRDEM lid",
+      "product": "Retained product identified in linked readback; exact lineage still unqualified",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://documentation.dataspace.copernicus.eu/Data/Others/CCM.html",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "0.5-1 m",
+      "surface_type": "DTM lidar",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "OGL Ontario (to confirm)",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "retained numeric grid, unqualified",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": "georgian_bay",
+      "retained_evidence": {
+        "path": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\district_extra_cog_20261110\\out\\georgian_bay.READBACK.json",
+        "sha256": "1766533fd23acde4386f288372ff58efc0ece1b83dc767b46dc40226105836ed",
+        "status": "NUMERIC_SAMPLE_RETAINED_NOT_QUALIFIED",
+        "valid_cells": 2833436,
+        "total_cells": 4326400,
+        "failure": null,
+        "grid": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\district_extra_cog_20261110\\out\\georgian_bay.tif",
+        "grid_sha256": "aea437f91080b63e8b915f723be7a0e9bc16a6ec5b36aad5e170b14537edcb67",
+        "complete_request_set": true,
+        "provider": "NRCan HRDEM 2 m lidar mosaic; separate from prior 1 m samples",
+        "limitations": [
+          "Native originals remain provider-hosted; URLs and retained metadata identify them. The actual window is retained at 25 m.",
+          "Finer-than-25 m overview support is explicit; overview construction and source seams still need qualification.",
+          "First valid contributor wins overlaps; no height fitting, datum adjustment, canopy correction or copied-terrain composition.",
+          "No mask or image confirmation and no bank admission is implied. Small-island completeness needs shoreline screening."
+        ],
+        "qualified": false,
+        "readback_keys": [
+          "id",
+          "bank",
+          "provider",
+          "qualified",
+          "source_files",
+          "actual_provider",
+          "complete_request_set",
+          "status",
+          "grid",
+          "grid_sha256",
+          "epsg",
+          "spacing_m",
+          "shape",
+          "valid_cells",
+          "total_cells",
+          "approved_half_km",
+          "context_half_km",
+          "height_min",
+          "height_max",
+          "height_std",
+          "limitations",
+          "seconds"
+        ],
+        "grid_exists": true,
+        "shape": [
+          2080,
+          2080
+        ],
+        "spacing_m": 25
+      },
+      "inherited_roster_metadata": {
+        "provider / lineage": "ONTLIDAR / HRDEM lidar",
+        "DTM/DSM": "DTM lidar",
+        "native": "0.5-1 m",
+        "CRS / datum": "NAD83(CSRS) / CGVD2013",
+        "licence": "OGL Ontario (to confirm)",
+        "access risk": "moderate"
+      },
+      "proposed_status": "reject",
+      "signature_fit_reason": "Rocky island coast does not prove low margin plain",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Dry low lake-margin plain and mapped shore terraces",
+        "context": "open water, uplands and tributary plains",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "open water, uplands and tributary plains",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Rocky island coast does not prove low margin plain"
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "GreatLakes",
+        "Geomorpho",
+        "HydroBASINS",
+        "HydroLAKES"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 0,
+          "reason": "Rocky island coast does not prove low margin plain"
+        },
+        "support": {
+          "value": 2,
+          "reason": "saved unqualified numeric context"
+        },
+        "access": {
+          "value": 2,
+          "reason": "retained numeric grid, unqualified"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "Existing 40.0 km study; proposed 50 km square is a separate unapproved footprint",
+      "cross_category_reuse": true,
+      "reuse_original_bank": "E2",
+      "cross_current_bank_entries": 2,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Georgian Bay",
+      "plate_reason": "Rocky island coast does not prove low margin plain",
+      "plate_access": "retained",
+      "alternative_requestable_source": "NASADEM HGT001 via Earthdata where latitude coverage permits; vegetation-aware qualification required; no order placed"
+    }
+  ]
+}

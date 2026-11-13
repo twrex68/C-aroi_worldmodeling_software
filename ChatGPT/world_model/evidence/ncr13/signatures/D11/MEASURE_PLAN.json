@@ -1,0 +1,52 @@
+{
+  "schema": "ncr13-signature-measure-plan-v1",
+  "bank_id": "D11",
+  "stage": 1,
+  "date": "2026-11-13",
+  "status": "proposed_not_calibrated",
+  "facts_sha256": "900850b8ac429f623b69aca364c89bd02a786db46cd8f409a31fd5dec64ad7a3",
+  "native_lp_context": {"instances": ["LP-E054", "LP-E055", "LP-E056"], "block_area_km2": 499281.09375, "representative": "LP-E054", "representative_native_steps_km": [2.246173509136839, 1.1324520289043762], "slope_p50_p90_deg": [1.1301283372313757, 6.737798713641538], "allowed_use": "context_only_not_50m_target"},
+  "comparison_contract": {"implementation": ["reference_use.py", "district_descriptors.py"], "manifest": "profiles/lp_production_manifest_v6.json", "analysis_spacing_m": 50, "mask_rule": "all_contributing_cells_eligible", "role_rule": "separate_roles_exclude_uncertain_boundaries", "physical_geometry": "Metric path lengths and physical support; future LP comparison uses the established latitude-dependent adapter.", "allowed_use": "relative_landform_comparison_after_source_qualification", "forbidden_uses": ["absolute_height_fusion", "calibrated_error_weights", "erosion_rate_calibration", "earth_patch_seed", "truncated_mask_routing_as_conditioning_envelope"], "unknown_local_absolute_error": null},
+  "shared_measures": [
+    {"name": "slope_p50_deg_and_slope_p90_deg", "units": "degrees", "definition": "Existing arctan gradient-magnitude distributions on complete eligible slope stencils.", "physical_support": "50 m common grid and complete finite-difference support", "implementation_status": "existing_compliant_path", "allowed_use": "relative_fan_core_comparison_after_qualification", "literature_range": null, "range_reason": "No qualified D11 bank envelope", "citation": "district_descriptors.py:_slope_fields; reference_use.py:_comparison_support"},
+    {"name": "relief_1km_mw_m_and_relief_4km_mw_m", "units": "m", "definition": "Complete-window maximum minus minimum and existing supported-window summaries.", "physical_support": "1 km at 250 m center stride; 4 km at 1 km center stride; common 50 m support", "implementation_status": "existing_compliant_path", "allowed_use": "relative_core_comparison_after_qualification", "literature_range": null, "range_reason": "No qualified envelope; narrow fans may lack complete windows", "citation": "district_descriptors.py:MW_WINDOWS and summarize_frames"},
+    {"name": "complete_segment_roughness_and_structure_hurst", "units": "m and dimensionless", "definition": "Existing complete height increments; Hurst from log RMS increment versus log lag after plane detrending.", "physical_support": "Relative differences at 50, 250, 1000 m; Hurst lags 100, 200, 400, 800, 1600 m with existing sufficiency rules", "implementation_status": "existing_compliant_path", "allowed_use": "relative_core_comparison_after_qualification", "literature_range": null, "range_reason": "No universal D11 interval", "citation": "reference_use.py:relative_descriptors; district_descriptors.py:HURST_LAGS_M"},
+    {"name": "hypsometric_4km_mw", "units": "dimensionless", "definition": "Existing complete-window (mean minus minimum)/(maximum minus minimum); zero relief unavailable.", "physical_support": "Complete 4 km windows at 1 km center stride; 50 m grid", "implementation_status": "existing_compliant_path", "allowed_use": "relative_core_comparison_after_qualification", "literature_range": null, "range_reason": "No qualified D11 envelope", "citation": "district_descriptors.py:summarize_frames"}
+  ],
+  "bank_specific_measures": [
+    {
+      "name": "normalized_fan_surface_interior_concavity",
+      "units": "dimensionless",
+      "definition": "Let L be independently mapped apex-to-toe radial length and s distance from apex. On the complete interior interval 0.1L to 0.9L, u=(s-0.1L)/(0.8L) and v=(z(s)-z(0.9L))/(z(0.1L)-z(0.9L)). C=2*integral[(1-u)-v(u)]du from 0 to 1 using actual normalized positions and trapezoidal integration. C=0 for linear; positive for declining concave-up profiles. No monotonicity enforcement or removal of natural breaks. This is interior-surface concavity, not full apex-to-toe concavity.",
+      "physical_support": {"analysis_spacing_m": 50, "ray_azimuth_interval_deg": 10, "azimuth_origin": "true_north_0_degrees", "extent": "10 to 90 percent of independently mapped apex-to-first-toe radial length, in each unambiguous fan sector", "sampling": "50 m station interval plus exact interval endpoints; all interpolation cells in the interval must be eligible", "selection": "All registered in-sector rays, with complete acceptance/rejection inventory and angular coverage", "unmeasured_apex": "Proximal 10 percent, including possible feeder channel, is not reconstructed"},
+      "implementation_status": "proposed_not_implemented_or_independently_validated",
+      "allowed_use": "ordinal_screen_and_pilot_definition_review_only",
+      "literature_range": null,
+      "range_reason": "Neither the four-fan field study nor the laboratory experiments establishes this index or a global matched-support fan-surface range.",
+      "published_observations": "Fan morphology depends on sediment delivery and activity; channel gradients cannot silently substitute for fan-surface geometry.",
+      "native_lp_context": null,
+      "proposed_screening_interval": null,
+      "citations": [{"source_id": "STOCK2008", "doi": "10.1130/B26208.1", "location": "Official USGS abstract", "url": "https://www.usgs.gov/publications/controls-alluvial-fan-long-profiles"}, {"source_id": "LEENMAN2022", "doi": "10.5194/esurf-10-1097-2022", "location": "Abstract, sections 1 and 2.1", "url": "https://esurf.copernicus.org/articles/10/1097/2022/index.html"}],
+      "unavailable_if": ["apex/toe ambiguous or cropped", "relief nonpositive or indistinguishable from uncertainty", "incised channel/works/water or uncertain role intersects support", "confined/coalescent fan lacks a defensible radial sector", "insufficient 50 m resolution"]
+    },
+    {
+      "name": "fan_surface_toe_slope_deg",
+      "units": "degrees",
+      "definition": "Least-squares z=alpha+beta*s on the terminal 500 m of each eligible fan-surface ray immediately upslope of mapped toe; slope=atan(-beta) in degrees. Keep sign, residuals, fan length and toe mapping uncertainty; label truncation explicitly.",
+      "physical_support": {"analysis_spacing_m": 50, "toe_segment_length_m": 500, "ray_selection": "Same preregistered all-azimuth radial profile inventory as normalized concavity", "support_rule": "Every contributing sample and interpolation cell belongs to the observed fan surface, not an active-channel trench or receiving plain"},
+      "implementation_status": "proposed_not_implemented_or_independently_validated",
+      "allowed_use": "ordinal_screen_and_pilot_definition_review_only",
+      "literature_range": null,
+      "range_reason": "Published gravel-channel slopes are not equivalent to 500 m fan-surface toe slopes; no global interval adopted.",
+      "published_observations": "Stock et al. field population is four western-US gravel-transport fans; full survey resolution was not verified from the accessible abstract.",
+      "native_lp_context": null,
+      "proposed_screening_interval": null,
+      "citation": {"source_id": "STOCK2008", "doi": "10.1130/B26208.1", "location": "Official USGS abstract", "url": "https://www.usgs.gov/publications/controls-alluvial-fan-long-profiles"},
+      "unavailable_if": ["profile shorter than required toe segment", "unknown original toe after truncation", "toe transition unresolved or uncertain", "incomplete fan-surface support", "channel slope substituted for surface slope"]
+    }
+  ],
+  "literature_numbers_imported": false,
+  "support_choices_are_classification_thresholds": false,
+  "core_context_policy": "Documented depositional fan and bajada core; source bedrock catchment and receiving basin/plain are context. Pediments, glacial outwash, terraces, channels and works remain separately labelled.",
+  "next_gate": "Integrator accepts SIGNATURE.md hash in CONTROL.json before catalogue selection."
+}
