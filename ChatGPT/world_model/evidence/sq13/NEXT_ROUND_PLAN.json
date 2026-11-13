@@ -1,0 +1,27 @@
+{
+  "status": "PREPARED_RESOURCE_EXTENSION_NOT_YET_APPROVED",
+  "scope": "Dated imagery and local role/exclusion qualification inside the approved Western Cascades, Flat Tops and Canterbury study windows",
+  "owned_seconds_reservation": 840,
+  "requested_additional_owned_seconds": 600,
+  "output_bytes_from_existing_allowance": 150000000,
+  "additional_output_bytes_requested": 0,
+  "terrain_attempts_requested": 0,
+  "layouts_requested": 0,
+  "stages": [
+    {"id": "us_dated_imagery", "wall_seconds": 210, "purpose": "Complete dated catalogue/image support; retain partial coverage and distinguish it from exclusions"},
+    {"id": "canterbury_imagery_mapping", "wall_seconds": 150, "purpose": "Read bounded 2024 COG coverage and obtain local mapping via a documented alternate distribution route; no further automatic retry of the twice-failed query"},
+    {"id": "role_exclusion_preparation", "wall_seconds": 120, "purpose": "Prepare only evidence-supported core/context/hold boundaries and positional uncertainty; unresolved areas remain unqualified"},
+    {"id": "independent_checks", "wall_seconds": 60, "purpose": "Independent source, geometry, coverage and complete-support readback"},
+    {"id": "full_local_suite", "wall_seconds": 300, "purpose": "Existing zero-skip full suite in the owned worker process"}
+  ],
+  "constraints": {
+    "aggregate_cpus": 4,
+    "numerical_threads": 1,
+    "job_memory_bytes_max": 4294967296,
+    "min_free_disk_bytes": 68719476736,
+    "new_footprints": false,
+    "elevation_changes": false,
+    "new_source_admission_without_qualification": false,
+    "full_lp_plate_held": true
+  }
+}
