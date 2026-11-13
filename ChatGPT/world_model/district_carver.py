@@ -21,7 +21,7 @@ from .contracts import ContractError, exact_keys
 from .district_descriptors import FrameMeasure, summarize_frames
 from .reference_use import validate_use_contract
 from .refinement_feedback import _writer_lock
-from .safe_io import load_json, resolve_asset, write_new_json
+from .safe_io import load_json, resolve_asset, write_new_json, file_identity
 
 METRICS = ('slope_p50_deg','slope_p90_deg','relief_1km_mw_m','structure_hurst')
 CODE_PATHS = tuple('v3_new_world/modeling/scripts/'+p+'.py' for p in (
@@ -55,6 +55,9 @@ METRIC_CODE_PATHS = PRECISION_CODE_PATHS + (
     'v3_new_world/modeling/scripts/cearoi_metric_v1.py',
     'ChatGPT/world_model/checkpoint_v2.py',
     'ChatGPT/world_model/district_descriptors_v4.py')
+REAL_CODE_PATHS = METRIC_CODE_PATHS + (
+    'v3_new_world/modeling/scripts/l3_plains_stage_v141.py',
+    'ChatGPT/world_model/district_descriptors_v5.py')
 
 
 def require(test,message):
@@ -189,15 +192,63 @@ def prepare_metric_control_interface(height_m, halo_height_m, frame, authored_fi
     return masks, report
 
 
+def validate_real_authority(profile,root):
+    """Bind the one approved inland scope before any generation/output writes."""
+    p=profile;root=Path(root)
+    exact_keys(p['authority'],{'request','approval'},'real authority')
+    def checked(item):
+        exact_keys(item,{'path','sha256'},'authority identity')
+        path=resolve_asset(root,item['path'])
+        require(file_identity(path)['sha256']==item['sha256'],'Changed authority/input identity')
+        return path
+    request=load_json(checked(p['authority']['request']));approval=load_json(checked(p['authority']['approval']))
+    require(request.get('schema')=='bounded-full-run-proposal-v1'
+        and approval.get('schema')=='inland-50m-author-approval-v1'
+        and approval.get('execution_authorized') is True
+        and approval.get('request')==p['authority']['request']
+        and approval.get('added_terrain_attempts')==1,'Explicit one-attempt author authority required')
+    require(p['world_id']=='cearoi' and p['control_role']=='qualified_real_unit_controls'
+        and p['metric_frame']==request['metric_frame'] and p['required_connections']==[],
+        'Real-unit frame, control role and numerical interfaces required')
+    for name in ('seed','context_taper_m','connectivity'):
+        require(p[name]==request['recipe'][name],'Changed approved recipe: '+name)
+    require(p['inputs']['measurements']==request['scalar_measurements']
+        and p['inputs']['verification']==request['measurement_verification'],'Changed approved reference measurements')
+    interface=load_json(checked(request['profile']));verifier=load_json(checked(request['interface_verification']))
+    checked(request['controls'])
+    require(interface['metric_frame']==p['metric_frame'] and interface['raw_interface_complete'] is True
+        and interface['boundary_receiver_dependencies_fixed'] is True
+        and verifier['passed'] is True and verifier['profile_sha256']==request['profile']['sha256']
+        and verifier['controls_sha256']==request['controls']['sha256'],'Complete verified real interfaces required')
+    checked(interface['inputs']['support'])
+    require(request['journal_blob_cap_bytes']==1024**3 and request['raw_stage_bytes']==68*request['main_cells'],
+        'Bounded retained-stage publication required')
+    scope=dict(metric_frame=p['metric_frame'],main_shape=[p['metric_frame']['H'],p['metric_frame']['W']],chart_shape=request['chart_shape'])
+    import l3_plains_stage_v141 as real_plains
+    limits=real_plains.district_execution_limits(scope['main_shape'],p['metric_frame'],scope)
+    require(limits==(request['main_cells'],request['chart_cells']),'Execution scope differs from approved plan')
+    return request,interface,scope
+
+
+def validate_real_arrays(arrays,root,request,interface):
+    """Exact baseline/mask custody; empty optional fields are not invented controls."""
+    with np.load(resolve_asset(root,interface['inputs']['support']['path']),allow_pickle=False) as source:
+        require(np.array_equal(arrays['height_m'],source['baseline_m']),'Changed registered baseline')
+    with np.load(resolve_asset(root,request['controls']['path']),allow_pickle=False) as source:
+        for key in ('authored_fixed','context_fixed','outlets'):
+            require(np.array_equal(arrays[key],source[key]),'Changed registered control mask: '+key)
+
+
 def execute(profile_path, root, out, *, resume=False, on_phase=None):
     root,out=Path(root).resolve(),Path(out).resolve()
     p=load_json(profile_path)
-    metric_route=p.get('schema')=='district-carver-component-v3'
-    repaired=p.get('schema') in ('district-carver-component-v2','district-carver-component-v3')
+    real_route=p.get('schema')=='district-carver-real-unit-v1'
+    metric_route=real_route or p.get('schema')=='district-carver-component-v3'
+    repaired=metric_route or p.get('schema')=='district-carver-component-v2'
     keys={'schema','generation_id','world_id','inputs','code','spacing_m','height_datum',
         'control_role','seed','context_taper_m','required_connections'}
-    exact_keys(p,keys|({'connectivity'} if repaired else set())|({'metric_frame'} if metric_route else set()),'carver profile')
-    require(p['schema'] in ('district-carver-component-v1','district-carver-component-v2','district-carver-component-v3'),'Carver profile schema')
+    exact_keys(p,keys|({'connectivity'} if repaired else set())|({'metric_frame'} if metric_route else set())|({'authority'} if real_route else set()),'carver profile')
+    require(p['schema'] in ('district-carver-component-v1','district-carver-component-v2','district-carver-component-v3','district-carver-real-unit-v1'),'Carver profile schema')
     if repaired:
         exact_keys(p['connectivity'],{'method','max_cut_m','max_breach_m','minimum_grade','valley_slope_deg'},'connectivity')
         require(p['connectivity']['method'] in ('bounded_breach','endpoint_graded_breach','feasible_endpoint_breach','feasible_representable_breach','local_feasible_breach','retained_precision_breach'),'Explicit bounded connectivity method required')
@@ -211,11 +262,15 @@ def execute(profile_path, root, out, *, resume=False, on_phase=None):
     require(p['control_role'] in ('manufactured_component_fixture','qualified_real_unit_controls'),
         'Explicit control authority required')
     # Real-unit entry stays closed until its course/receiving/domain contract is bound.
-    require(p['control_role']=='manufactured_component_fixture',
-        'Real-unit course, receiving continuation and edit-domain binding remain open')
+    scope=None
+    if real_route:
+        request,interface,scope=validate_real_authority(p,root)
+    else:
+        require(p['control_role']=='manufactured_component_fixture',
+            'Real-unit course, receiving continuation and edit-domain binding remain open')
     require(type(p['seed']) is int and p['height_datum'],'Explicit seed and datum required')
-    require(set(p['code'])==set(METRIC_CODE_PATHS if metric_route else PRECISION_CODE_PATHS if precision else LOCAL_CODE_PATHS if local else REPRESENTABLE_CODE_PATHS if representable else FEASIBLE_CODE_PATHS if feasible else ENDPOINT_CODE_PATHS if endpoint else CONNECTIVITY_CODE_PATHS if repaired else CODE_PATHS),'Complete component code bindings required')
-    sha=lambda f:hashlib.sha256(f.read_bytes()).hexdigest()
+    require(set(p['code'])==set(REAL_CODE_PATHS if real_route else METRIC_CODE_PATHS if metric_route else PRECISION_CODE_PATHS if precision else LOCAL_CODE_PATHS if local else REPRESENTABLE_CODE_PATHS if representable else FEASIBLE_CODE_PATHS if feasible else ENDPOINT_CODE_PATHS if endpoint else CONNECTIVITY_CODE_PATHS if repaired else CODE_PATHS),'Complete component code bindings required')
+    sha=lambda f:file_identity(f)['sha256']
     for rel,expected in p['code'].items():
         require(sha(resolve_asset(root,rel))==expected,'Changed component code: '+rel)
     exact_keys(p['inputs'],{'terrain','measurements','verification'},'carver inputs')
@@ -235,8 +290,10 @@ def execute(profile_path, root, out, *, resume=False, on_phase=None):
         require(set(f.files)=={'height_m','authored_fixed','context_fixed','outlets'},'Terrain fields')
         arrays={key:f[key] for key in f.files}
     z=arrays['height_m']; fixed=arrays['authored_fixed']|arrays['context_fixed']
+    if real_route:validate_real_arrays(arrays,root,request,interface)
     if metric_route:
-        import l3_plains_stage_v140 as metric_plains
+        if real_route:import l3_plains_stage_v141 as metric_plains
+        else:import l3_plains_stage_v140 as metric_plains
         metric_plains.district_latlon_geometry(p['metric_frame'],z.shape)
         require(type(p['spacing_m']) in (int,float) and np.isfinite(p['spacing_m']) and 0<p['spacing_m']<=50,
             'Nominal output spacing must remain at most 50 m; physical frame controls calculations')
@@ -248,7 +305,7 @@ def execute(profile_path, root, out, *, resume=False, on_phase=None):
     with _writer_lock(out/'carver.lock'):
         if metric_route:
             from .checkpoint_v2 import FileCheckpointStore
-        store=(FileCheckpointStore if metric_route else CheckpointStore)(out/'journal',signature,max_blob_bytes=64*1024**2,max_entries=1)
+        store=(FileCheckpointStore if metric_route else CheckpointStore)(out/'journal',signature,max_blob_bytes=(1024**3 if real_route else 64*1024**2),max_entries=1)
         saved=store.recover()
         if saved:
             require(resume,'Existing generation requires explicit resume')
@@ -257,7 +314,7 @@ def execute(profile_path, root, out, *, resume=False, on_phase=None):
         constructor=plains.carve_reference_district
         if feasible:
             if metric_route:
-                import l3_plains_stage_v140 as connected
+                connected=metric_plains
             elif precision:
                 import l3_plains_stage_v136 as connected
             elif local:
@@ -270,11 +327,12 @@ def execute(profile_path, root, out, *, resume=False, on_phase=None):
         result,stages,generation=constructor(z,arrays['authored_fixed'],
             arrays['context_fixed'],arrays['outlets'],targets,spacing_m=p['spacing_m'],seed=p['seed'],
             taper_m=p['context_taper_m'],enabled=True,
-            **({'metric_frame':p['metric_frame']} if metric_route else {}))
+            **({'metric_frame':p['metric_frame']} if metric_route else {}),
+            **({'execution_scope':scope} if real_route else {}))
         if repaired:
             if feasible:
                 if metric_route:
-                    import l3_plains_stage_v140 as connected
+                    connected=metric_plains
                 elif precision:
                     import l3_plains_stage_v136 as connected
                 elif local:
@@ -292,6 +350,7 @@ def execute(profile_path, root, out, *, resume=False, on_phase=None):
                 arrays['outlets'],spacing_m=p['spacing_m'],enabled=True,
                 **({'floor_m':stages['feasibility_floor_m']} if feasible else {}),
                 **({'metric_frame':p['metric_frame']} if metric_route else {}),
+                **({'execution_scope':scope} if real_route else {}),
                 **{key:value for key,value in p['connectivity'].items() if key!='method'})
             stages.update(repair_stages);stages['legacy_filled_m']=legacy
             generation=dict(legacy_generation,method=repair['method'],legacy_conditioning=legacy_generation,
@@ -305,8 +364,9 @@ def execute(profile_path, root, out, *, resume=False, on_phase=None):
         require(measure_mask.any(),'Empty interior measurement support')
         transform=[p['spacing_m'],0,0,0,-p['spacing_m'],0]
         if metric_route:
-            from .district_descriptors_v4 import generated_metric_summary
-            physical_measures={name:generated_metric_summary(field,measure_mask,p['metric_frame'])
+            if real_route:from .district_descriptors_v5 import generated_metric_summary
+            else:from .district_descriptors_v4 import generated_metric_summary
+            physical_measures={name:generated_metric_summary(field,measure_mask,p['metric_frame'],**({'execution_scope':scope} if real_route else {}))
                 for name,field in (('initial',stages['initial_m']),('carved',stages['carved_m']),('final',result))}
             phases={key:value['metrics'] for key,value in physical_measures.items()}
         else:
@@ -322,16 +382,20 @@ def execute(profile_path, root, out, *, resume=False, on_phase=None):
             generation=generation,mixture=mixture,measurements=phases,reference_comparisons=comparisons,
             prescribed_connections=checks,prescribed_connections_pass=all(c['reaches'] for c in checks),
             all_reference_ranges_met=all(c['inside'] for c in comparisons.values()),
-            real_unit_generated=False,scientific_acceptance=False,novelty_qualified=False,
+            real_unit_generated=real_route,scientific_acceptance=False,novelty_qualified=False,
             source_array_inputs_to_generator=False,full_dependency_closure=False)
         if metric_route:
             state['physical_measurement_support']=physical_measures
+        if real_route:
+            state['real_unit_scope']=dict(execution_scope=scope,local_interfaces_preserved_by_fixed_collar=True,
+                complete_sea_connection=False,unavailable_author_fields=interface['unavailable_author_fields'],
+                global_hydrology_climate_feedback_complete=False)
         if metric_route:
             import os,tempfile
             staging=store.root/'staging';staging.mkdir(exist_ok=True)
             fd,name=tempfile.mkstemp(prefix='terrain-',suffix='.npz',dir=staging)
             with os.fdopen(fd,'wb') as payload:
-                np.savez_compressed(payload,height_m=result,baseline_m=z,**{k:v for k,v in arrays.items() if k!='height_m'},
+                (np.savez if real_route else np.savez_compressed)(payload,height_m=result,baseline_m=z,**{k:v for k,v in arrays.items() if k!='height_m'},
                     measurement_mask=measure_mask,**stages)
                 payload.flush();os.fsync(payload.fileno())
             store.commit_file(Path(name),state,on_phase=on_phase)
