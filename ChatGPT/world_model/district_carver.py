@@ -47,6 +47,11 @@ LOCAL_CODE_PATHS = CODE_PATHS + (
 PRECISION_CODE_PATHS = CODE_PATHS + (
     'v3_new_world/modeling/scripts/l3_plains_stage_v136.py',
     'v3_new_world/modeling/scripts/l3_drainage_integrity_v17.py')
+METRIC_CODE_PATHS = PRECISION_CODE_PATHS + (
+    'v3_new_world/modeling/scripts/l3_plains_stage_v139.py',
+    'v3_new_world/modeling/scripts/cearoi_s12_sheet_geom_v3.py',
+    'v3_new_world/modeling/scripts/cearoi_metric_v1.py',
+    'ChatGPT/world_model/district_descriptors_v4.py')
 
 
 def require(test,message):
@@ -163,7 +168,7 @@ def prepare_metric_control_interface(height_m, halo_height_m, frame, authored_fi
         context_is_authored_boundary=False, ports_are_authored_outlets=False,
         receiver_is_authored_course=False, complete_receiving_shore_bound=False,
         real_unit_generated=False, execution_ready=False,
-        blockers=['Variable-metric initialization, dissection and descriptor integration remain incomplete',
+        blockers=['Metric component is verified only on bounded manufactured fixtures; no real-unit executable profile',
             'Complete real-carver memory/time bound and scale authorization are not established',
             'The halo witnesses local continuation only, not complete fine receiving banks or sea access',
             'Final authored-control coverage and proposed edit/context profile remain to be qualified'])
@@ -173,14 +178,17 @@ def prepare_metric_control_interface(height_m, halo_height_m, frame, authored_fi
 def execute(profile_path, root, out, *, resume=False, on_phase=None):
     root,out=Path(root).resolve(),Path(out).resolve()
     p=load_json(profile_path)
-    repaired=p.get('schema')=='district-carver-component-v2'
+    metric_route=p.get('schema')=='district-carver-component-v3'
+    repaired=p.get('schema') in ('district-carver-component-v2','district-carver-component-v3')
     keys={'schema','generation_id','world_id','inputs','code','spacing_m','height_datum',
         'control_role','seed','context_taper_m','required_connections'}
-    exact_keys(p,keys|({'connectivity'} if repaired else set()),'carver profile')
-    require(p['schema'] in ('district-carver-component-v1','district-carver-component-v2'),'Carver profile schema')
+    exact_keys(p,keys|({'connectivity'} if repaired else set())|({'metric_frame'} if metric_route else set()),'carver profile')
+    require(p['schema'] in ('district-carver-component-v1','district-carver-component-v2','district-carver-component-v3'),'Carver profile schema')
     if repaired:
         exact_keys(p['connectivity'],{'method','max_cut_m','max_breach_m','minimum_grade','valley_slope_deg'},'connectivity')
         require(p['connectivity']['method'] in ('bounded_breach','endpoint_graded_breach','feasible_endpoint_breach','feasible_representable_breach','local_feasible_breach','retained_precision_breach'),'Explicit bounded connectivity method required')
+    if metric_route:
+        require(p['connectivity']['method']=='retained_precision_breach','Metric route requires retained-precision repair')
     endpoint=repaired and p['connectivity']['method']=='endpoint_graded_breach'
     representable=repaired and p['connectivity']['method']=='feasible_representable_breach'
     precision=repaired and p['connectivity']['method']=='retained_precision_breach'
@@ -192,7 +200,7 @@ def execute(profile_path, root, out, *, resume=False, on_phase=None):
     require(p['control_role']=='manufactured_component_fixture',
         'Real-unit course, receiving continuation and edit-domain binding remain open')
     require(type(p['seed']) is int and p['height_datum'],'Explicit seed and datum required')
-    require(set(p['code'])==set(PRECISION_CODE_PATHS if precision else LOCAL_CODE_PATHS if local else REPRESENTABLE_CODE_PATHS if representable else FEASIBLE_CODE_PATHS if feasible else ENDPOINT_CODE_PATHS if endpoint else CONNECTIVITY_CODE_PATHS if repaired else CODE_PATHS),'Complete component code bindings required')
+    require(set(p['code'])==set(METRIC_CODE_PATHS if metric_route else PRECISION_CODE_PATHS if precision else LOCAL_CODE_PATHS if local else REPRESENTABLE_CODE_PATHS if representable else FEASIBLE_CODE_PATHS if feasible else ENDPOINT_CODE_PATHS if endpoint else CONNECTIVITY_CODE_PATHS if repaired else CODE_PATHS),'Complete component code bindings required')
     sha=lambda f:hashlib.sha256(f.read_bytes()).hexdigest()
     for rel,expected in p['code'].items():
         require(sha(resolve_asset(root,rel))==expected,'Changed component code: '+rel)
@@ -213,6 +221,11 @@ def execute(profile_path, root, out, *, resume=False, on_phase=None):
         require(set(f.files)=={'height_m','authored_fixed','context_fixed','outlets'},'Terrain fields')
         arrays={key:f[key] for key in f.files}
     z=arrays['height_m']; fixed=arrays['authored_fixed']|arrays['context_fixed']
+    if metric_route:
+        import l3_plains_stage_v139 as metric_plains
+        metric_plains.district_latlon_geometry(p['metric_frame'],z.shape)
+        require(type(p['spacing_m']) in (int,float) and np.isfinite(p['spacing_m']) and 0<p['spacing_m']<=50,
+            'Nominal output spacing must remain at most 50 m; physical frame controls calculations')
     connections=p['required_connections']
     require(isinstance(connections,list) and all(isinstance(pair,list) and len(pair)==2
         and all(type(i) is int and 0<=i<z.size for i in pair) for pair in connections),'Connection identities')
@@ -227,7 +240,9 @@ def execute(profile_path, root, out, *, resume=False, on_phase=None):
         require(resume or not list((out/'journal').iterdir()),'Interrupted publication requires explicit resume')
         constructor=plains.carve_reference_district
         if feasible:
-            if precision:
+            if metric_route:
+                import l3_plains_stage_v139 as connected
+            elif precision:
                 import l3_plains_stage_v136 as connected
             elif local:
                 import l3_plains_stage_v135 as connected
@@ -238,10 +253,13 @@ def execute(profile_path, root, out, *, resume=False, on_phase=None):
             constructor=connected.carve_reference_district_feasible
         result,stages,generation=constructor(z,arrays['authored_fixed'],
             arrays['context_fixed'],arrays['outlets'],targets,spacing_m=p['spacing_m'],seed=p['seed'],
-            taper_m=p['context_taper_m'],enabled=True)
+            taper_m=p['context_taper_m'],enabled=True,
+            **({'metric_frame':p['metric_frame']} if metric_route else {}))
         if repaired:
             if feasible:
-                if precision:
+                if metric_route:
+                    import l3_plains_stage_v139 as connected
+                elif precision:
                     import l3_plains_stage_v136 as connected
                 elif local:
                     import l3_plains_stage_v135 as connected
@@ -257,6 +275,7 @@ def execute(profile_path, root, out, *, resume=False, on_phase=None):
             result,repair_stages,repair=connected.repair_district_connectivity(stages['carved_m'],fixed,
                 arrays['outlets'],spacing_m=p['spacing_m'],enabled=True,
                 **({'floor_m':stages['feasibility_floor_m']} if feasible else {}),
+                **({'metric_frame':p['metric_frame']} if metric_route else {}),
                 **{key:value for key,value in p['connectivity'].items() if key!='method'})
             stages.update(repair_stages);stages['legacy_filled_m']=legacy
             generation=dict(legacy_generation,method=repair['method'],legacy_conditioning=legacy_generation,
@@ -265,12 +284,19 @@ def execute(profile_path, root, out, *, resume=False, on_phase=None):
                 conditioning_volume_m3=-repair['cut_volume_m3'],raw_interior_terminals=repair['raw_interior_terminals'],
                 raw_edges_downhill=repair['raw_edges_downhill'],component_drainage_pass=repair['component_drainage_pass'])
         checks=[dict(source=a,target=b,reaches=reaches(stages['receiver'],a,b)) for a,b in connections]
-        measure_mask=ndimage.distance_transform_edt(~fixed)*p['spacing_m']>=p['context_taper_m']
+        measure_mask=((metric_plains.district_control_distance(arrays['authored_fixed'],arrays['context_fixed'],p['metric_frame'])
+            if metric_route else ndimage.distance_transform_edt(~fixed)*p['spacing_m'])>=p['context_taper_m'])
         require(measure_mask.any(),'Empty interior measurement support')
         transform=[p['spacing_m'],0,0,0,-p['spacing_m'],0]
-        phases={name:summarize_frames([fm],[fm.mask]) for name,field in (
-            ('initial',stages['initial_m']),('carved',stages['carved_m']),('final',result))
-            for fm in [FrameMeasure(field,measure_mask,transform,spacing=p['spacing_m'])]}
+        if metric_route:
+            from .district_descriptors_v4 import generated_metric_summary
+            physical_measures={name:generated_metric_summary(field,measure_mask,p['metric_frame'])
+                for name,field in (('initial',stages['initial_m']),('carved',stages['carved_m']),('final',result))}
+            phases={key:value['metrics'] for key,value in physical_measures.items()}
+        else:
+            phases={name:summarize_frames([fm],[fm.mask]) for name,field in (
+                ('initial',stages['initial_m']),('carved',stages['carved_m']),('final',result))
+                for fm in [FrameMeasure(field,measure_mask,transform,spacing=p['spacing_m'])]}
         comparisons={key:dict(value=phases['final'][key],bounds=mixture['comparison_ranges'][key],
             inside=(phases['final'][key] is not None and mixture['comparison_ranges'][key][0]
                     <=phases['final'][key]<=mixture['comparison_ranges'][key][1])) for key in METRICS}
@@ -282,6 +308,8 @@ def execute(profile_path, root, out, *, resume=False, on_phase=None):
             all_reference_ranges_met=all(c['inside'] for c in comparisons.values()),
             real_unit_generated=False,scientific_acceptance=False,novelty_qualified=False,
             source_array_inputs_to_generator=False,full_dependency_closure=False)
+        if metric_route:
+            state['physical_measurement_support']=physical_measures
         payload=io.BytesIO()
         np.savez_compressed(payload,height_m=result,baseline_m=z,**{k:v for k,v in arrays.items() if k!='height_m'},
             measurement_mask=measure_mask,**stages)
