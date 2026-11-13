@@ -1,0 +1,706 @@
+{
+  "inputs": {
+    "parent_heights": {
+      "path": "v3_new_world\\modeling\\intermediates\\rf1\\drainage_integrity_20261001_c2_lp\\lp_elev_integrity.npy",
+      "sha256": "c2fb88466761896e7c521686e598a067d47c51e1b28c5f2b313685e60b6eb8e3",
+      "shape": [
+        7572,
+        8192
+      ]
+    },
+    "district_raster": {
+      "path": "v3_new_world\\modeling\\intermediates\\rf1\\districts_20260920_v9\\lp_districts.npz",
+      "sha256": "a3ef29def5404934adf33ef516e9631f12ae1e4bb8c358737ec564a5a4d12bc9"
+    },
+    "district_json": {
+      "path": "v3_new_world\\modeling\\intermediates\\rf1\\districts_20260920_v9\\lp_districts.json",
+      "sha256": "e97492eca87a97369afe04cd8412084581ad40014436f4f9c7fdeba4bac29715"
+    },
+    "manifest": {
+      "path": "ChatGPT\\world_model\\profiles\\lp_production_manifest_v6.json",
+      "sha256": "c4f1f50ec551743f82d45de5dbca52742183fb0f5dad4dae0374ef0cad250374"
+    }
+  },
+  "checks": {
+    "block_lat_max_abs_err_deg": 0.006122865493765062,
+    "instance_json_mismatches": []
+  },
+  "classes": {
+    "D01": {
+      "name": "alpine/branching massif",
+      "instances": 11,
+      "instance_ids": [
+        "LP-E001",
+        "LP-E002",
+        "LP-E003",
+        "LP-E004",
+        "LP-E005",
+        "LP-E006",
+        "LP-E007",
+        "LP-E069",
+        "LP-E070",
+        "LP-E071",
+        "LP-E072"
+      ],
+      "legacy_area_km2_sum": 6336812.0,
+      "block_area_km2_sum": 6336811.48046875,
+      "bank_bound_instances": [],
+      "needs_binding_instances": 11,
+      "parent_land_elev_m": {
+        "p5": 84.69387130737304,
+        "p50": 1303.0089721679688,
+        "p95": 4505.730712890625
+      },
+      "parent_slope_deg_native": {
+        "p50": 4.1966011283699505,
+        "p90": 12.771586516059397
+      },
+      "representative": {
+        "id": "LP-E002",
+        "blocks": 91,
+        "interior_px": [
+          2352,
+          5616
+        ],
+        "interior_lat_lon": [
+          52.84964809702699,
+          86.41147952107988
+        ],
+        "native_step_km": [
+          2.246173509136839,
+          1.3637344869852126
+        ],
+        "win52_shape": [
+          24,
+          38
+        ],
+        "ctx_px": [
+          1728,
+          3744,
+          4512,
+          6528
+        ],
+        "ctx_stride": 3
+      }
+    },
+    "D02": {
+      "name": "collision front and hinterland",
+      "instances": 4,
+      "instance_ids": [
+        "LP-E008",
+        "LP-E051",
+        "LP-E052",
+        "LP-E053"
+      ],
+      "legacy_area_km2_sum": 10103209.6,
+      "block_area_km2_sum": 10103208.75,
+      "bank_bound_instances": [],
+      "needs_binding_instances": 4,
+      "parent_land_elev_m": {
+        "p5": 254.49058990478517,
+        "p50": 1830.8214111328125,
+        "p95": 5308.222607421874
+      },
+      "parent_slope_deg_native": {
+        "p50": 4.891091606226454,
+        "p90": 13.619415961898262
+      },
+      "representative": {
+        "id": "LP-E051",
+        "blocks": 101,
+        "interior_px": [
+          1968,
+          2544
+        ],
+        "interior_lat_lon": [
+          57.55085011118877,
+          48.60082863350591
+        ],
+        "native_step_km": [
+          2.246173509136839,
+          1.2116284707703828
+        ],
+        "win52_shape": [
+          24,
+          42
+        ],
+        "ctx_px": [
+          1152,
+          4032,
+          1248,
+          3072
+        ],
+        "ctx_stride": 5
+      }
+    },
+    "D05": {
+      "name": "rounded dissected uplands",
+      "instances": 2,
+      "instance_ids": [
+        "LP-E009",
+        "LP-E010"
+      ],
+      "legacy_area_km2_sum": 494334.2,
+      "block_area_km2_sum": 494334.203125,
+      "bank_bound_instances": [],
+      "needs_binding_instances": 2,
+      "parent_land_elev_m": {
+        "p5": 274.011669921875,
+        "p50": 412.50604248046875,
+        "p95": 1631.2550842285157
+      },
+      "parent_slope_deg_native": {
+        "p50": 1.0789830377047598,
+        "p90": 6.152506576450692
+      },
+      "representative": {
+        "id": "LP-E010",
+        "blocks": 12,
+        "interior_px": [
+          2352,
+          6192
+        ],
+        "interior_lat_lon": [
+          52.84964809702699,
+          93.5009765625
+        ],
+        "native_step_km": [
+          2.246173509136839,
+          1.3637344869852126
+        ],
+        "win52_shape": [
+          24,
+          38
+        ],
+        "ctx_px": [
+          2112,
+          2688,
+          5856,
+          6432
+        ],
+        "ctx_stride": 1
+      }
+    },
+    "D06": {
+      "name": "fault-block basin and range",
+      "instances": 2,
+      "instance_ids": [
+        "LP-E067",
+        "LP-E068"
+      ],
+      "legacy_area_km2_sum": 2045518.5,
+      "block_area_km2_sum": 2045518.125,
+      "bank_bound_instances": [],
+      "needs_binding_instances": 2,
+      "parent_land_elev_m": {
+        "p5": 140.91852416992188,
+        "p50": 335.4879150390625,
+        "p95": 985.2952392578125
+      },
+      "parent_slope_deg_native": {
+        "p50": 0.31425820096711377,
+        "p90": 2.007019756244834
+      },
+      "representative": {
+        "id": "LP-E067",
+        "blocks": 47,
+        "interior_px": [
+          3792,
+          3312
+        ],
+        "interior_lat_lon": [
+          35.22014054392032,
+          58.05349135539941
+        ],
+        "native_step_km": [
+          2.246173509136839,
+          1.84480257327718
+        ],
+        "win52_shape": [
+          24,
+          28
+        ],
+        "ctx_px": [
+          3360,
+          4512,
+          2208,
+          4224
+        ],
+        "ctx_stride": 3
+      }
+    },
+    "D07": {
+      "name": "rift corridor",
+      "instances": 1,
+      "instance_ids": [
+        "LP-E011"
+      ],
+      "legacy_area_km2_sum": 2244638.6,
+      "block_area_km2_sum": 2244638.5,
+      "bank_bound_instances": [],
+      "needs_binding_instances": 1,
+      "parent_land_elev_m": {
+        "p5": 281.03850708007815,
+        "p50": 618.9398193359375,
+        "p95": 1356.481866455077
+      },
+      "parent_slope_deg_native": {
+        "p50": 0.22831158928370435,
+        "p90": 3.8378824394500275
+      },
+      "representative": {
+        "id": "LP-E011",
+        "blocks": 69,
+        "interior_px": [
+          2928,
+          5232
+        ],
+        "interior_lat_lon": [
+          45.79784507578432,
+          81.68514816013314
+        ],
+        "native_step_km": [
+          2.246173509136839,
+          1.5743851692375443
+        ],
+        "win52_shape": [
+          24,
+          34
+        ],
+        "ctx_px": [
+          2304,
+          3552,
+          4608,
+          5856
+        ],
+        "ctx_stride": 2
+      }
+    },
+    "D08": {
+      "name": "plateau/escarpment country",
+      "instances": 7,
+      "instance_ids": [
+        "LP-E012",
+        "LP-E013",
+        "LP-E014",
+        "LP-E015",
+        "LP-E016",
+        "LP-E017",
+        "LP-E018"
+      ],
+      "legacy_area_km2_sum": 6384099.3,
+      "block_area_km2_sum": 6384099.578125,
+      "bank_bound_instances": [],
+      "needs_binding_instances": 7,
+      "parent_land_elev_m": {
+        "p5": 158.57954483032228,
+        "p50": 508.1430358886719,
+        "p95": 1259.8591430664037
+      },
+      "parent_slope_deg_native": {
+        "p50": 0.4325002144807891,
+        "p90": 1.700510998142734
+      },
+      "representative": {
+        "id": "LP-E015",
+        "blocks": 57,
+        "interior_px": [
+          4848,
+          4848
+        ],
+        "interior_lat_lon": [
+          22.291835004975432,
+          76.9588167991864
+        ],
+        "native_step_km": [
+          2.246173509136839,
+          2.0894121582893943
+        ],
+        "win52_shape": [
+          24,
+          24
+        ],
+        "ctx_px": [
+          4224,
+          5472,
+          4320,
+          5568
+        ],
+        "ctx_stride": 2
+      }
+    },
+    "D09": {
+      "name": "quiet veined plain",
+      "instances": 44,
+      "instance_ids": [
+        "LP-E019",
+        "LP-E020",
+        "LP-E021",
+        "LP-E022",
+        "LP-E023",
+        "LP-E024",
+        "LP-E025",
+        "LP-E026",
+        "LP-E027",
+        "LP-E028",
+        "LP-E029",
+        "LP-E030",
+        "LP-E031",
+        "LP-E032",
+        "LP-E033",
+        "LP-E034",
+        "LP-E035",
+        "LP-E036",
+        "LP-E073",
+        "LP-E074",
+        "LP-E075",
+        "LP-E076",
+        "LP-E077",
+        "LP-E078",
+        "LP-E079",
+        "LP-E080",
+        "LP-E081",
+        "LP-E082",
+        "LP-E083",
+        "LP-E084",
+        "LP-E085",
+        "LP-E086",
+        "LP-E087",
+        "LP-E088",
+        "LP-E089",
+        "LP-E090",
+        "LP-E091",
+        "LP-E092",
+        "LP-E093",
+        "LP-E094",
+        "LP-E095",
+        "LP-E096",
+        "LP-E097",
+        "LP-E098"
+      ],
+      "legacy_area_km2_sum": 55212818.4,
+      "block_area_km2_sum": 55212818.330078125,
+      "bank_bound_instances": [
+        "LP-E024"
+      ],
+      "needs_binding_instances": 43,
+      "parent_land_elev_m": {
+        "p5": 24.53049325942993,
+        "p50": 207.17520904541016,
+        "p95": 1261.5541748046871
+      },
+      "parent_slope_deg_native": {
+        "p50": 0.3006744842616954,
+        "p90": 1.674092384425845
+      },
+      "representative": {
+        "id": "LP-E020",
+        "blocks": 313,
+        "interior_px": [
+          1680,
+          1680
+        ],
+        "interior_lat_lon": [
+          61.076751621810104,
+          37.96658307137574
+        ],
+        "native_step_km": [
+          2.246173509136839,
+          1.0921406869060488
+        ],
+        "win52_shape": [
+          24,
+          48
+        ],
+        "ctx_px": [
+          96,
+          2688,
+          0,
+          4992
+        ],
+        "ctx_stride": 8
+      }
+    },
+    "D11": {
+      "name": "mountain-front piedmont",
+      "instances": 3,
+      "instance_ids": [
+        "LP-E054",
+        "LP-E055",
+        "LP-E056"
+      ],
+      "legacy_area_km2_sum": 499281.1,
+      "block_area_km2_sum": 499281.09375,
+      "bank_bound_instances": [],
+      "needs_binding_instances": 3,
+      "parent_land_elev_m": {
+        "p5": 142.56514587402344,
+        "p50": 409.8547058105469,
+        "p95": 1934.3869689941405
+      },
+      "parent_slope_deg_native": {
+        "p50": 1.1301283372313757,
+        "p90": 6.737798713641538
+      },
+      "representative": {
+        "id": "LP-E054",
+        "blocks": 9,
+        "interior_px": [
+          1776,
+          5040
+        ],
+        "interior_lat_lon": [
+          59.90145111826966,
+          79.32198247965977
+        ],
+        "native_step_km": [
+          2.246173509136839,
+          1.1324520289043762
+        ],
+        "win52_shape": [
+          24,
+          46
+        ],
+        "ctx_px": [
+          1536,
+          2112,
+          4800,
+          5280
+        ],
+        "ctx_stride": 1
+      }
+    },
+    "D13": {
+      "name": "lake-rich lowland",
+      "instances": 4,
+      "instance_ids": [
+        "LP-E037",
+        "LP-E038",
+        "LP-E039",
+        "LP-E040"
+      ],
+      "legacy_area_km2_sum": 6357257.800000001,
+      "block_area_km2_sum": 6357257.875,
+      "bank_bound_instances": [],
+      "needs_binding_instances": 4,
+      "parent_land_elev_m": {
+        "p5": 84.50455474853516,
+        "p50": 84.50455474853516,
+        "p95": 392.90346069335885
+      },
+      "parent_slope_deg_native": {
+        "p50": 0.0,
+        "p90": 0.4960025525915731
+      },
+      "representative": {
+        "id": "LP-E037",
+        "blocks": 196,
+        "interior_px": [
+          2544,
+          3888
+        ],
+        "interior_lat_lon": [
+          50.4990470899461,
+          65.14298839681952
+        ],
+        "native_step_km": [
+          2.246173509136839,
+          1.436408086041351
+        ],
+        "win52_shape": [
+          24,
+          36
+        ],
+        "ctx_px": [
+          672,
+          3840,
+          2880,
+          5184
+        ],
+        "ctx_stride": 5
+      }
+    },
+    "D15": {
+      "name": "fjord coast",
+      "instances": 15,
+      "instance_ids": [
+        "LP-E041",
+        "LP-E042",
+        "LP-E043",
+        "LP-E044",
+        "LP-E045",
+        "LP-E046",
+        "LP-E047",
+        "LP-E048",
+        "LP-E099",
+        "LP-E100",
+        "LP-E101",
+        "LP-E102",
+        "LP-E103",
+        "LP-E104",
+        "LP-E105"
+      ],
+      "legacy_area_km2_sum": 4582114.1,
+      "block_area_km2_sum": 4582114.1806640625,
+      "bank_bound_instances": [],
+      "needs_binding_instances": 15,
+      "parent_land_elev_m": {
+        "p5": 89.08070755004883,
+        "p50": 1143.5010986328125,
+        "p95": 2372.111791992187
+      },
+      "parent_slope_deg_native": {
+        "p50": 4.100423743309745,
+        "p90": 18.686703914678688
+      },
+      "representative": {
+        "id": "LP-E041",
+        "blocks": 198,
+        "interior_px": [
+          912,
+          4272
+        ],
+        "interior_lat_lon": [
+          70.47915565013366,
+          69.86931975776626
+        ],
+        "native_step_km": [
+          2.246173509136839,
+          0.7545703285762696
+        ],
+        "win52_shape": [
+          24,
+          68
+        ],
+        "ctx_px": [
+          0,
+          2112,
+          1344,
+          7968
+        ],
+        "ctx_stride": 10
+      }
+    },
+    "D16": {
+      "name": "rocky coastal mosaic",
+      "instances": 2,
+      "instance_ids": [
+        "LP-E049",
+        "LP-E050"
+      ],
+      "legacy_area_km2_sum": 169506.0,
+      "block_area_km2_sum": 169506.06640625,
+      "bank_bound_instances": [],
+      "needs_binding_instances": 2,
+      "parent_land_elev_m": {
+        "p5": 11.431457948684693,
+        "p50": 148.3738021850586,
+        "p95": 732.5782470703125
+      },
+      "parent_slope_deg_native": {
+        "p50": 0.6690229219354593,
+        "p90": 2.631783856396174
+      },
+      "representative": {
+        "id": "LP-E050",
+        "blocks": 6,
+        "interior_px": [
+          1008,
+          1488
+        ],
+        "interior_lat_lon": [
+          69.30385514659322,
+          35.603417390902365
+        ],
+        "native_step_km": [
+          2.246173509136839,
+          0.7980676830548968
+        ],
+        "win52_shape": [
+          24,
+          66
+        ],
+        "ctx_px": [
+          864,
+          1344,
+          1344,
+          1920
+        ],
+        "ctx_stride": 1
+      }
+    },
+    "D17": {
+      "name": "river-mouth/lake-margin lowland",
+      "instances": 10,
+      "instance_ids": [
+        "LP-E057",
+        "LP-E058",
+        "LP-E059",
+        "LP-E060",
+        "LP-E061",
+        "LP-E062",
+        "LP-E063",
+        "LP-E064",
+        "LP-E065",
+        "LP-E066"
+      ],
+      "legacy_area_km2_sum": 5086600.5,
+      "block_area_km2_sum": 5086600.34375,
+      "bank_bound_instances": [],
+      "needs_binding_instances": 10,
+      "parent_land_elev_m": {
+        "p5": 128.20024414062502,
+        "p50": 301.1319580078125,
+        "p95": 1114.646997070312
+      },
+      "parent_slope_deg_native": {
+        "p50": 0.1679629925500919,
+        "p90": 2.8675140791666824
+      },
+      "representative": {
+        "id": "LP-E057",
+        "blocks": 56,
+        "interior_px": [
+          1104,
+          3696
+        ],
+        "interior_lat_lon": [
+          68.12855464305278,
+          62.77982271634615
+        ],
+        "native_step_km": [
+          2.246173509136839,
+          0.8412292403293045
+        ],
+        "win52_shape": [
+          24,
+          62
+        ],
+        "ctx_px": [
+          576,
+          3456,
+          2880,
+          4608
+        ],
+        "ctx_stride": 5
+      }
+    }
+  },
+  "overview": {
+    "stride": 12,
+    "class_codes": {
+      "D01": 1,
+      "D02": 2,
+      "D05": 3,
+      "D06": 4,
+      "D07": 5,
+      "D08": 6,
+      "D09": 7,
+      "D11": 8,
+      "D13": 9,
+      "D15": 10,
+      "D16": 11,
+      "D17": 12
+    }
+  }
+}
