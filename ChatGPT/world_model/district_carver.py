@@ -29,6 +29,18 @@ CODE_PATHS = tuple('v3_new_world/modeling/scripts/'+p+'.py' for p in (
     'cearoi_erosion_v4','cearoi_erosion_v6')) + tuple('ChatGPT/world_model/'+p+'.py' for p in (
     'district_carver','district_descriptors','reference_use','refinement_feedback',
     'checkpoint','completion','contracts','safe_io'))
+CONNECTIVITY_CODE_PATHS = CODE_PATHS + (
+    'v3_new_world/modeling/scripts/l3_plains_stage_v131.py',
+    'v3_new_world/modeling/scripts/l3_drainage_integrity_v14.py')
+ENDPOINT_CODE_PATHS = CODE_PATHS + (
+    'v3_new_world/modeling/scripts/l3_plains_stage_v132.py',
+    'v3_new_world/modeling/scripts/l3_drainage_integrity_v15.py')
+FEASIBLE_CODE_PATHS = CODE_PATHS + (
+    'v3_new_world/modeling/scripts/l3_plains_stage_v133.py',
+    'v3_new_world/modeling/scripts/l3_drainage_integrity_v15.py')
+REPRESENTABLE_CODE_PATHS = CODE_PATHS + (
+    'v3_new_world/modeling/scripts/l3_plains_stage_v134.py',
+    'v3_new_world/modeling/scripts/l3_drainage_integrity_v16.py')
 
 
 def require(test,message):
@@ -75,16 +87,24 @@ def reaches(receiver, source, target):
 def execute(profile_path, root, out, *, resume=False, on_phase=None):
     root,out=Path(root).resolve(),Path(out).resolve()
     p=load_json(profile_path)
-    exact_keys(p,{'schema','generation_id','world_id','inputs','code','spacing_m','height_datum',
-        'control_role','seed','context_taper_m','required_connections'},'carver profile')
-    require(p['schema']=='district-carver-component-v1','Carver profile schema')
+    repaired=p.get('schema')=='district-carver-component-v2'
+    keys={'schema','generation_id','world_id','inputs','code','spacing_m','height_datum',
+        'control_role','seed','context_taper_m','required_connections'}
+    exact_keys(p,keys|({'connectivity'} if repaired else set()),'carver profile')
+    require(p['schema'] in ('district-carver-component-v1','district-carver-component-v2'),'Carver profile schema')
+    if repaired:
+        exact_keys(p['connectivity'],{'method','max_cut_m','max_breach_m','minimum_grade','valley_slope_deg'},'connectivity')
+        require(p['connectivity']['method'] in ('bounded_breach','endpoint_graded_breach','feasible_endpoint_breach','feasible_representable_breach'),'Explicit bounded connectivity method required')
+    endpoint=repaired and p['connectivity']['method']=='endpoint_graded_breach'
+    representable=repaired and p['connectivity']['method']=='feasible_representable_breach'
+    feasible=repaired and p['connectivity']['method'] in ('feasible_endpoint_breach','feasible_representable_breach')
     require(p['control_role'] in ('manufactured_component_fixture','qualified_real_unit_controls'),
         'Explicit control authority required')
     # Real-unit entry stays closed until its course/receiving/domain contract is bound.
     require(p['control_role']=='manufactured_component_fixture',
         'Real-unit course, receiving continuation and edit-domain binding remain open')
     require(type(p['seed']) is int and p['height_datum'],'Explicit seed and datum required')
-    require(set(p['code'])==set(CODE_PATHS),'Complete component code bindings required')
+    require(set(p['code'])==set(REPRESENTABLE_CODE_PATHS if representable else FEASIBLE_CODE_PATHS if feasible else ENDPOINT_CODE_PATHS if endpoint else CONNECTIVITY_CODE_PATHS if repaired else CODE_PATHS),'Complete component code bindings required')
     sha=lambda f:hashlib.sha256(f.read_bytes()).hexdigest()
     for rel,expected in p['code'].items():
         require(sha(resolve_asset(root,rel))==expected,'Changed component code: '+rel)
@@ -117,9 +137,37 @@ def execute(profile_path, root, out, *, resume=False, on_phase=None):
             require(resume,'Existing generation requires explicit resume')
             return saved[0]['state']
         require(resume or not list((out/'journal').iterdir()),'Interrupted publication requires explicit resume')
-        result,stages,generation=plains.carve_reference_district(z,arrays['authored_fixed'],
+        constructor=plains.carve_reference_district
+        if feasible:
+            if representable:
+                import l3_plains_stage_v134 as connected
+            else:
+                import l3_plains_stage_v133 as connected
+            constructor=connected.carve_reference_district_feasible
+        result,stages,generation=constructor(z,arrays['authored_fixed'],
             arrays['context_fixed'],arrays['outlets'],targets,spacing_m=p['spacing_m'],seed=p['seed'],
             taper_m=p['context_taper_m'],enabled=True)
+        if repaired:
+            if feasible:
+                if representable:
+                    import l3_plains_stage_v134 as connected
+                else:
+                    import l3_plains_stage_v133 as connected
+            elif endpoint:
+                import l3_plains_stage_v132 as connected
+            else:
+                import l3_plains_stage_v131 as connected
+            legacy=result.copy();legacy_generation=generation
+            result,repair_stages,repair=connected.repair_district_connectivity(stages['carved_m'],fixed,
+                arrays['outlets'],spacing_m=p['spacing_m'],enabled=True,
+                **({'floor_m':stages['feasibility_floor_m']} if feasible else {}),
+                **{key:value for key,value in p['connectivity'].items() if key!='method'})
+            stages.update(repair_stages);stages['legacy_filled_m']=legacy
+            generation=dict(legacy_generation,method=repair['method'],legacy_conditioning=legacy_generation,
+                connectivity_repair=repair,conditioning_applied=True,conditioning_fixed_conflicts=0,
+                conditioning_cells=repair['changed_cells'],maximum_conditioning_raise_m=repair['maximum_raise_m'],
+                conditioning_volume_m3=-repair['cut_volume_m3'],raw_interior_terminals=repair['raw_interior_terminals'],
+                raw_edges_downhill=repair['raw_edges_downhill'],component_drainage_pass=repair['component_drainage_pass'])
         checks=[dict(source=a,target=b,reaches=reaches(stages['receiver'],a,b)) for a,b in connections]
         measure_mask=ndimage.distance_transform_edt(~fixed)*p['spacing_m']>=p['context_taper_m']
         require(measure_mask.any(),'Empty interior measurement support')
