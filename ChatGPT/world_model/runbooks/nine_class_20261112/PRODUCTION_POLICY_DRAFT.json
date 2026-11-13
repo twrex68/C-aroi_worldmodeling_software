@@ -1,0 +1,84 @@
+{
+  "schema": "cearoi-lp-author-policy-draft-v1",
+  "status": "NON_EXECUTABLE_DRAFT",
+  "world_id": "cearoi",
+  "author_decisions_source": "consulting - claude/2026-11-12_LP_TEST_PLATE_AUTHOR_DECISIONS.md",
+  "existing_manifest": "ChatGPT/world_model/profiles/lp_production_manifest_v6.json",
+  "existing_manifest_unchanged": true,
+  "producer_pins_unchanged": true,
+  "land_spacing_m": 50,
+  "marine": {
+    "scope": ["Libera Sea", "Kunis Sea", "shelf to shelf break off remaining LP coast"],
+    "coastal_and_shelf_spacing_m": 250,
+    "deep_basin_spacing_m": 1000,
+    "scope_of_resolution_decision": "LP test plate only",
+    "native_shore_snapping": "pending",
+    "snapped_polygon_confirmation": "pending",
+    "unit1_receiving_water": "Palan Sea, separate from the marine scope"
+  },
+  "retention": {
+    "all_stages_required": true,
+    "storage_root_configuration_key": "CEAROI_PLATE_STORAGE_ROOT",
+    "storage_root_value": null,
+    "author_selected_volume": "F:",
+    "path_handling": "Resolve configuration at preflight; no hardcoded drive in producer code",
+    "c_drive_min_free_bytes": 68719476736,
+    "proposed_plate_volume_reserve_bytes": 1000000000000,
+    "reserve_status": "integrator planning safeguard, not a new author ruling",
+    "preflight_required": "Free space must cover retained outputs, peak temporary copies and the reserve on each actual output volume; remeasure before launch",
+    "data_move_or_write_authorized_by_this_draft": false
+  },
+  "resources": {
+    "production_fraction": 0.6,
+    "applies_to": "aggregate production batch across all workers",
+    "cpu_rule": "floor(0.6 * measured logical processor count)",
+    "memory_rule": "floor(0.6 * measured physical RAM), additionally bounded by available memory and other active allocations",
+    "proof_run_coverage": "unresolved; retain ordinary/proof-specific limits",
+    "nonproduction_memory_ceiling_bytes": 34359738368,
+    "nonproduction_cpu_ceiling": 4,
+    "additional_processing_seconds": 0,
+    "additional_terrain_attempts": 0
+  },
+  "district_policy": {
+    "d09_unbound_instances_requiring_proposals": 43,
+    "d09_categories": ["A1", "A2", "A3", "A4", "A5"],
+    "labelled_fill_allowed_subject_to_pending_proof_gate": ["D09 bound to A2-A5", "D01 alpine", "D15 fjord"],
+    "no_fill_or_parent_placeholder": ["D02", "D05", "D06", "D07", "D08", "D11", "D13", "D16", "D17"],
+    "full_lp_plate_held_until_nine_classes_have_qualified_banks": true,
+    "two_pass_plate_authorized": false,
+    "fill_proof_gate": "awaiting author ruling; D15 and unbound D09 proof blocks proposed",
+    "natural_adjacency_deviation_fraction_default": 0
+  },
+  "reference_bank_policy": {
+    "normal_min_examples": 7,
+    "max_examples": 15,
+    "sample_area_km2": [1000, 5000],
+    "bank_area_min_km2": 10000,
+    "continents_min_where_possible": 3,
+    "t6_scope": ["D02-front", "D02-hinterland", "D05", "D06", "D07", "D08", "D11", "D13", "D16", "D17-mouth", "D17-lake"],
+    "t6_min_qualified_examples": 5,
+    "t6_condition": "Documented per-bank search proves open bare-earth data cannot genuinely supply seven examples or three continents",
+    "t6_waives_area_or_quality": false,
+    "cross_category_reuse": "allowed only when flagged and independently signature/variety/no-copy screened",
+    "source_area_limits_generated_area": false
+  },
+  "roster_scope": {
+    "stages": [1, 2, 3],
+    "preparation_only_this_turn": true,
+    "executor": "Codex runners under written runbooks",
+    "longlist_count": [15, 20],
+    "requested_roster_layouts": 11,
+    "screening_transfer_cap_bytes": 300000000,
+    "screening_qualifies_sources": false,
+    "fine_acquisition_before_roster_approval": false,
+    "stop": "one batch author roster decision after Stage 3"
+  },
+  "readiness": {
+    "production_authorized": false,
+    "scientific_acceptance": false,
+    "new_guards_released": false,
+    "s1_status": "PR58 inland candidate retained, failed drainage and visual review",
+    "s2_v7_executable_binding": "not implemented by this draft",
+    "novelty_gate": "not calibrated or qualified"
+  }
+}
