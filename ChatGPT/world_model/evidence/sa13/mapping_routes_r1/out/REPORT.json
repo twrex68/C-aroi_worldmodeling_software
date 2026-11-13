@@ -1,0 +1,34 @@
+{
+  "status": "MAPPING_ROUTE_CHECK_COMPLETE_NOT_QUALIFIED",
+  "responses": [
+    {
+      "id": "canterbury_basemaps_index",
+      "url": "https://linz-basemaps.s3.ap-southeast-2.amazonaws.com/?list-type=2&prefix=2193%2Fcanterbury_2024_0.2m%2F01JEQ87YCWJG5GSV4R20D2ZV00%2F&max-keys=1000",
+      "status": "FAILED",
+      "failure": "HTTPError: HTTP Error 403: Verified Windows HTTPS request failed: 22"
+    },
+    {
+      "id": "western_cascades_geology_layer",
+      "url": "https://gis.dogami.oregon.gov/arcgis/rest/services/Public/OGDC6/MapServer/3?f=json",
+      "status": "RETAINED",
+      "path": "ChatGPT/world_model/evidence/sa13/mapping_routes_r1/out/western_cascades_geology_layer/response.bin",
+      "sha256": "f6d00b4196c4befd1e1ef137f2e5598e2da36ce0134b2c8ed19226be7ef5705c",
+      "bytes": 43735
+    },
+    {
+      "id": "western_cascades_geology",
+      "url": "https://gis.dogami.oregon.gov/arcgis/rest/services/Public/OGDC6/MapServer/3/query?f=geojson&where=1%3D1&geometry=-122.51394391001278%2C43.974579833222826%2C-121.88605608998724%2C44.424985352933874&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=true&outSR=4326",
+      "status": "RETAINED",
+      "path": "ChatGPT/world_model/evidence/sa13/mapping_routes_r1/out/western_cascades_geology/response.bin",
+      "sha256": "8376e9d345587f9b8af5655971fdb2fdb5302165996f491e05f78034aaae00f1",
+      "bytes": 7430258
+    }
+  ],
+  "qualified": false,
+  "western_geology": {
+    "features": 1000,
+    "exceeded_transfer_limit": true,
+    "qualification": false
+  },
+  "seconds": 8.093000000000757
+}
