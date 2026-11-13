@@ -40,7 +40,11 @@ Five failed HTTP requests remain retained and charged: the large initial image, 
 
 The shortest next work is local qualification of the retained evidence: adjudicate Guadix tree/works uncertainty and the explicitly mapped fan sectors; bind Canterbury component 232 to regional structural evidence and exact natural-core exclusions. Keep component 277's scree/glacial ambiguity separate. No additional Earth elevation dataset, terrain attempt or review layout is indicated by this pass. Any later acquisition must follow a measured final area/count/variety shortfall, not the conservative-screen sensitivity alone.
 
-Wall-clock: pending final owned-process checkpoint.
-Compute and disk consumed: pending final owned-process and retained-output inventory.
-Files added: pending final retained-output inventory.
-Product value: distinguishes actual source/role limitations from acquisition gaps before they can bias the 50 m district carvers.
+## Closed local validation and resources
+
+All nine owners are closed successfully. The fresh complete local run passes 395 tests, zero skips. The [attestation](attestations/20261113_gs13_local.json) verifies all 10,934 recorded inputs before and after the run. No hosted CI is used. **267.35 owned seconds and 3,630,439,177 output bytes remain.** The [next prepared pass](evidence/gs13/NEXT_ROUND_PLAN.json) requests **200 additional seconds**, 50 MB from existing storage, no layout and no terrain attempt. This new increase is pending and has not been credited. The 300-second local-test reservation leaves insufficient time for that next 430-second pass.
+
+Wall-clock since reservation: 900.080 seconds through this checkpoint.
+Compute and disk consumed: 171.407661600 owned seconds; 26,069,734 conservatively inventoried bytes; no pre-owner charge.
+Files added: 183 retained round files plus work record and attestation; shared metadata edits are inventoried.
+Product value: completed source/imagery custody and identified specific natural-core and works uncertainties before they bias the 50 m terrain carvers.
