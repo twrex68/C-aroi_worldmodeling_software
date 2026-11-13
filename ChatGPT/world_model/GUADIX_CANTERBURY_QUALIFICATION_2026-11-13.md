@@ -38,3 +38,12 @@ REUSE CHECK: extended the retained cq13 mapping transport and cf13 grid/boundary
 Remaining source-use work is specific: finer Guadix works/land-cover screening, source dates and accuracy, fan apex/toe and erosional truncations, a qualifying representative landscape boundary, Canterbury contractional versus glacial/volcanic roles, and explicit front/hinterland cores. Mapping opportunity is not completed uncertainty qualification. Keep manifest v6, existing A1 permissions and all production holds unchanged.
 
 Next, target Guadix's mapped fan sectors and their neighboring terrain, using the recovered complete map population and actual mosaic metadata layer. For Canterbury, follow the two mapped fold sectors and separately retain the dacite conflict; do not repeat blanket bedrock admission or whole-study acquisition. No new layout or terrain attempt is requested for this completed pass.
+
+## Closed local validation and resources
+
+All ten owners are closed, including two retained failures. The fresh complete local run passes 395 tests with zero skips. The [attestation](attestations/20261113_gc13_local.json) verifies all 10,934 recorded input identities before and after the run. No hosted CI run is used. Source-analysis workers have the separate independent readbacks above. **438.76 owned seconds and 3,656,508,911 output bytes remain.** No additional resources are requested for this completed pass.
+
+Wall-clock since reservation: 705.607 seconds through this checkpoint.
+Compute and disk consumed: 157.692935100 owned seconds; 41,925,517 conservatively inventoried bytes; no pre-owner charge.
+Files added: 149 retained round files plus work record and attestation; shared metadata edits are inventoried.
+Product value: identified usable fan-measurement opportunities and separated incompatible structural/volcanic roles before they can bias the 50 m terrain carvers.
