@@ -1,0 +1,5 @@
+Prepare the bounded first full-size inland LP-E024 execution and review plan for the 50 m Lishan/Palantine test. The previous 3.10 GB estimate excluded native workspace. A maximum-source full-frame witness with 3.04 GB caller ballast now peaks at 4.42 GB and returns all 11.86 million self-neighbors exactly.
+
+The plan binds controls and recipe, accounts for the 12.31-million-cell auxiliary chart, native floods, retained arrays, descriptor temporaries, uncompressed publication and failure recovery. It proposes a 16 GiB worker, 900-second candidate stop, 1,800-second total execution envelope and 3 GB from existing storage. It asks for 1,600 additional seconds, one terrain attempt and one review layout. No production guard, input terrain, source admission or numerical recipe changed. Whole-sheet/sea continuation, novelty acceptance and climate-driven refinement remain explicit.
+
+Validation: full-frame workspace witness passed; 392 local tests passed with zero skips and Clarabel required. Both owned jobs are closed and charged. The proposal remains pending author allowance.

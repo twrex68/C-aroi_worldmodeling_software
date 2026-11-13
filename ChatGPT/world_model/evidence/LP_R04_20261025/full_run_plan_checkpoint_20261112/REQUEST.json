@@ -1,0 +1,123 @@
+{
+  "schema": "bounded-full-run-proposal-v1",
+  "status": "AWAITING_AUTHOR_ALLOWANCE",
+  "execution_authorized": false,
+  "world": "cearoi",
+  "scope": "first inland LP-E024 component in the Lishan/Palantine test; not whole sheet or sea continuation",
+  "metric_frame": {
+    "H": 4179,
+    "W": 2839,
+    "lat_n": 40.270526427667654,
+    "lon_w": 83.48815649878924,
+    "dlat_deg": 0.00027252350021119917,
+    "dlon_deg": 0.0003513256757980168
+  },
+  "main_cells": 11864181,
+  "chart_shape": [
+    4257,
+    2891
+  ],
+  "chart_cells": 12306987,
+  "profile": {
+    "path": "ChatGPT/world_model/evidence/LP_R04_20261025/rss12/prepare_r1/out/PROFILE.json",
+    "sha256": "116446663bf820025dab823043f9cf05a7e7c5783eacd41690295daeccb5768b"
+  },
+  "controls": {
+    "path": "ChatGPT/world_model/evidence/LP_R04_20261025/rss12/prepare_r1/out/CONTROLS.npz",
+    "sha256": "110277c59491d03e5dd753bd5333d849f2b8be870ce45147f1610e53ec0ab141"
+  },
+  "interface_verification": {
+    "path": "ChatGPT/world_model/evidence/LP_R04_20261025/rss12/verify_r1/out/VERIFICATION.json",
+    "sha256": "77e3a7f29734b2cbe07456f9590753b492674b7c8107f6fdf9d77a3b69e0a968"
+  },
+  "scalar_measurements": {
+    "path": "ChatGPT/world_model/evidence/LP_R04_20261025/dqi12/measure_r1/out/DESCRIPTORS.json",
+    "sha256": "efd299d723bdf5d0c585c4c94fa23f291a5fe7ad0c0dd821b6298a35bac4530d"
+  },
+  "measurement_verification": {
+    "path": "ChatGPT/world_model/evidence/LP_R04_20261025/dqi12/verify_r1/out/REPORT.json",
+    "sha256": "87df9e7774a82fcbddcf4d9a5a1467cad14d35d81e085e62ed6cab8acab7d82f"
+  },
+  "recipe": {
+    "seed": 20261112,
+    "context_taper_m": 1000.0,
+    "connectivity": {
+      "method": "retained_precision_breach",
+      "max_cut_m": 60.26265716393773,
+      "max_breach_m": 4000.0,
+      "minimum_grade": 0.005,
+      "valley_slope_deg": 2.312702573080104
+    }
+  },
+  "source_geometry_input": false,
+  "earth_patch_inputs": false,
+  "complete_author_feature_census": false,
+  "complete_sea_connection": false,
+  "proposal_implementation": "versioned existing adapter/producer/descriptor route, checked before one candidate; current guards unchanged",
+  "worker_memory_bytes": 17179869184,
+  "project_memory_ceiling_unchanged_bytes": 34359738368,
+  "cpu_count": 4,
+  "numerical_threads": 1,
+  "require_available_host_memory_bytes": 25769803776,
+  "min_free_disk_bytes": 68719476736,
+  "serial_owners": true,
+  "generation_wall_seconds": 900,
+  "total_owned_envelope_seconds": 1800,
+  "stages": [
+    {
+      "name": "integration_focused",
+      "max_seconds": 180
+    },
+    {
+      "name": "complete_suite",
+      "max_seconds": 300
+    },
+    {
+      "name": "one_candidate",
+      "max_seconds": 900
+    },
+    {
+      "name": "independent_verification",
+      "max_seconds": 240
+    },
+    {
+      "name": "one_layout",
+      "max_seconds": 60
+    },
+    {
+      "name": "retention_reconciliation",
+      "max_seconds": 60
+    },
+    {
+      "name": "diagnosis_no_extra_attempt",
+      "max_seconds": 60
+    }
+  ],
+  "current_owned_seconds": 220.81,
+  "additional_owned_seconds_requested": 1600,
+  "existing_output_reservation_bytes": 3000000000,
+  "additional_output_bytes_requested": 0,
+  "publication_format": "uncompressed NPZ, fixed 16 primitive fields",
+  "raw_stage_bytes": 806764308,
+  "conservative_archive_bytes": 808861460,
+  "journal_blob_cap_bytes": 1073741824,
+  "generation_logical_output_cap_bytes": 2500000000,
+  "additional_terrain_attempts_requested": 1,
+  "proposed_cumulative_terrain_attempts": 15,
+  "automatic_retries": 0,
+  "additional_layouts_requested": 1,
+  "proposed_cumulative_layouts": 127,
+  "layout_max_pixels": [
+    5000,
+    4000
+  ],
+  "layout_max_bytes": 30000000,
+  "native_workspace_witness": {
+    "path": "ChatGPT/world_model/evidence/LP_R04_20261025/fmp12/workspace_r1/out/WORKSPACE.json",
+    "sha256": "6b2acdb232614426520379eea2f74b9d2ad0f74b91ec633c9f8c0ca54cc6949a"
+  },
+  "observed_workspace_peak_bytes": 4418183168,
+  "full_run_memory_measured": false,
+  "full_run_runtime_measured": false,
+  "scientific_acceptance": false
+}
