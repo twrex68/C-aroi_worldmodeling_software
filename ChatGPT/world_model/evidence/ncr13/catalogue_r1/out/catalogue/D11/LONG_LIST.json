@@ -1,0 +1,1863 @@
+{
+  "schema": "ncr13-longlist-v1",
+  "bank_id": "D11",
+  "signature_sha256": "ffd8897cddc15869a1a2197e1ddd8e9ec254cb93933713d5e2a187d998908fc0",
+  "screening_only": true,
+  "summary": {
+    "bank_id": "D11",
+    "total_candidates": 15,
+    "preferred_count": 7,
+    "qualified_count": 0,
+    "eligible_area_km2": null,
+    "preferred_continents": {
+      "Oceania": 1,
+      "Europe": 2,
+      "North America": 3,
+      "South America": 1
+    },
+    "preferred_providers": {
+      "LINZ (Canterbury lidar)": 1,
+      "PNOA": 1,
+      "USGS 3DEP": 3,
+      "swissALTI3D": 1,
+      "Copernicus GLO-30": 1
+    },
+    "preferred_parent_regions": {
+      "Canterbury": 1,
+      "Betics": 1,
+      "Great Basin": 2,
+      "Sonoran basins": 1,
+      "Alps": 1,
+      "Andean foreland": 1
+    },
+    "parent_collapsed_count": 6,
+    "qualified_area_km2": 0,
+    "preferred_nominal_gross_km2": 17500,
+    "T6_invoked": false,
+    "warning": "Preferred means first acquisition/qualification proposal, not accepted or qualified. Gross area includes unknown water/works and never satisfies eligible-area law."
+  },
+  "thumbnails": [
+    "canterbury_foothills",
+    "guadix_glacis",
+    "big_hole",
+    "mackenzie_basin"
+  ],
+  "candidates": [
+    {
+      "candidate_id": "canterbury_foothills",
+      "bank_id": "D11",
+      "number": 1,
+      "name": "Canterbury fan apron",
+      "country": "New Zealand",
+      "continent": "Oceania",
+      "parent_region": "Canterbury",
+      "physical_landscape_identity": "canterbury_foothills",
+      "centre_latlon": [
+        -43.55,
+        171.65
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "LINZ (Canterbury lidar)",
+      "provider_route": "LINZ",
+      "provider_short": "LINZ",
+      "product": "Retained product identified in linked readback; exact lineage still unqualified",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://www.linz.govt.nz/products-services/data/types-linz-data/elevation-data/access-elevation-data",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "1 m",
+      "surface_type": "DTM lidar",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "CC BY 4.0",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "retained numeric grid, unqualified",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": "canterbury_foothills",
+      "retained_evidence": {
+        "path": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\district_linz_cog_20261110\\out\\canterbury_foothills.READBACK.json",
+        "sha256": "95c162f2c349f5632add61c3bbe9ccffca5bc059c1a07cb8cac58a3c4ae76a07",
+        "status": "NUMERIC_SAMPLE_RETAINED_NOT_QUALIFIED",
+        "valid_cells": 4326400,
+        "total_cells": 4326400,
+        "failure": null,
+        "grid": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\district_linz_cog_20261110\\out\\canterbury_foothills.tif",
+        "grid_sha256": "8b8d391c7406dfc9c9d86d3e2b794da9495095a30159fdafdf0df1bfb3a35085",
+        "complete_request_set": null,
+        "provider": "LINZ national 1 m DTM, survey lineage retained in STAC",
+        "limitations": [
+          "Native originals remain provider-hosted; URLs and retained metadata identify them. The actual window is retained at 25 m.",
+          "Finer-than-25 m overview support is explicit; overview construction and source seams still need qualification.",
+          "First valid contributor wins overlaps; no height fitting, datum adjustment, canopy correction or copied-terrain composition.",
+          "No mask or image confirmation and no bank admission is implied. Small-island completeness needs shoreline screening."
+        ],
+        "qualified": false,
+        "readback_keys": [
+          "id",
+          "bank",
+          "provider",
+          "qualified",
+          "source_files",
+          "actual_provider",
+          "status",
+          "grid",
+          "grid_sha256",
+          "epsg",
+          "spacing_m",
+          "shape",
+          "valid_cells",
+          "total_cells",
+          "approved_half_km",
+          "context_half_km",
+          "height_min",
+          "height_max",
+          "height_std",
+          "limitations",
+          "seconds"
+        ],
+        "grid_exists": true,
+        "shape": [
+          2080,
+          2080
+        ],
+        "spacing_m": 25
+      },
+      "inherited_roster_metadata": {
+        "provider / lineage": "LINZ (Canterbury lidar)",
+        "DTM/DSM": "DTM lidar",
+        "native": "1 m",
+        "CRS / datum": "NZTM2000 / NZVD2016",
+        "licence": "CC BY 4.0",
+        "access risk": "low-moderate"
+      },
+      "proposed_status": "preferred",
+      "signature_fit_reason": "Retained front-to-apron transition; map fan cores",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Mapped depositional fan surfaces from apex to toe",
+        "context": "bedrock catchment and receiving floodplain",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "bedrock catchment and receiving floodplain",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Retained front-to-apron transition; map fan cores"
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "NZAlluvial",
+        "Geomorpho",
+        "HydroBASINS"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 2,
+          "reason": "Retained front-to-apron transition; map fan cores"
+        },
+        "support": {
+          "value": 2,
+          "reason": "saved unqualified numeric context"
+        },
+        "access": {
+          "value": 2,
+          "reason": "retained numeric grid, unqualified"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "Existing 40.0 km study; proposed 50 km square is a separate unapproved footprint",
+      "cross_category_reuse": true,
+      "reuse_original_bank": "M-ALP-UP",
+      "cross_current_bank_entries": 2,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Canterbury fan apron",
+      "plate_reason": "Retained front-to-apron transition; map fan cores",
+      "plate_access": "retained"
+    },
+    {
+      "candidate_id": "guadix_glacis",
+      "bank_id": "D11",
+      "number": 2,
+      "name": "Guadix fan glacis",
+      "country": "Spain",
+      "continent": "Europe",
+      "parent_region": "Betics",
+      "physical_landscape_identity": "guadix_glacis",
+      "centre_latlon": [
+        37.25,
+        -3.05
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "PNOA",
+      "provider_route": "COP",
+      "provider_short": "PNOA",
+      "product": "Retained product identified in linked readback; exact lineage still unqualified",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://documentation.dataspace.copernicus.eu/Data/Others/CCM.html",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "2-5 m",
+      "surface_type": "DTM lidar",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "CC BY 4.0",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "retained numeric grid, unqualified",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": "guadix_glacis",
+      "retained_evidence": {
+        "path": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\district_spain_samples_20261110\\out\\guadix_glacis.READBACK.json",
+        "sha256": "38199b9a8e8a980555d56a813ad98e12db594e64cfb504611f00b08e5218a4b6",
+        "status": "NUMERIC_SAMPLE_RETAINED_NOT_QUALIFIED",
+        "valid_cells": 2433600,
+        "total_cells": 2433600,
+        "failure": null,
+        "grid": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\district_spain_samples_20261110\\out\\guadix_glacis.tif",
+        "grid_sha256": "a2f5c33da677ce72ce7e74af63b4c25fa4c4ec9a8548a9a64e440e779ffa0995",
+        "complete_request_set": true,
+        "provider": "IGN/CNIG MDT05 WCS",
+        "limitations": [
+          "Provider resampling and returned georeferencing are retained; native 5 m originals remain provider-hosted.",
+          "WCS metadata radiance unit label conflicts with the published elevation product.",
+          "Datum, complete land coverage, imagery, exclusions and variety remain unqualified."
+        ],
+        "qualified": false,
+        "readback_keys": [
+          "id",
+          "bank",
+          "provider",
+          "qualified",
+          "tiles",
+          "status",
+          "grid",
+          "grid_sha256",
+          "valid_cells",
+          "total_cells",
+          "complete_request_set",
+          "probe_only",
+          "approved_half_km",
+          "actual_half_km",
+          "epsg",
+          "source_native_spacing_m",
+          "spacing_m",
+          "height_min",
+          "height_max",
+          "limitations",
+          "seconds"
+        ],
+        "grid_exists": true,
+        "spacing_m": 25
+      },
+      "inherited_roster_metadata": {
+        "provider / lineage": "PNOA",
+        "DTM/DSM": "DTM lidar",
+        "native": "2-5 m",
+        "CRS / datum": "ETRS89 UTM30 / REDNAP",
+        "licence": "CC BY 4.0",
+        "access risk": "moderate"
+      },
+      "proposed_status": "preferred",
+      "signature_fit_reason": "Retained glacis; prove depositional fan geometry",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Mapped depositional fan surfaces from apex to toe",
+        "context": "bedrock catchment and receiving floodplain",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "bedrock catchment and receiving floodplain",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Retained glacis; prove depositional fan geometry"
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "SpainAtlas",
+        "Geomorpho",
+        "HydroBASINS"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 2,
+          "reason": "Retained glacis; prove depositional fan geometry"
+        },
+        "support": {
+          "value": 2,
+          "reason": "saved unqualified numeric context"
+        },
+        "access": {
+          "value": 2,
+          "reason": "retained numeric grid, unqualified"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "Existing 30.0 km study; proposed 50 km square is a separate unapproved footprint",
+      "cross_category_reuse": true,
+      "reuse_original_bank": "A3",
+      "cross_current_bank_entries": 3,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Guadix fan glacis",
+      "plate_reason": "Retained glacis; prove depositional fan geometry",
+      "plate_access": "retained",
+      "alternative_requestable_source": "NASADEM HGT001 via Earthdata where latitude coverage permits; vegetation-aware qualification required; no order placed"
+    },
+    {
+      "candidate_id": "death_valley_fans",
+      "bank_id": "D11",
+      "number": 3,
+      "name": "Death Valley fans",
+      "country": "USA",
+      "continent": "North America",
+      "parent_region": "Great Basin",
+      "physical_landscape_identity": "death_valley_fans",
+      "centre_latlon": [
+        36.2,
+        -116.95
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "USGS 3DEP",
+      "provider_route": "USGS",
+      "provider_short": "USGS 3DEP",
+      "product": "bare-earth DEM",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://www.usgs.gov/3d-elevation-program/about-3dep-products-services",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "product dependent",
+      "surface_type": "DTM",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "public domain, confirm source metadata",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "catalogue route only; exact footprint untested",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": null,
+      "retained_evidence": null,
+      "inherited_roster_metadata": {},
+      "proposed_status": "preferred",
+      "signature_fit_reason": "Published bajadas; salt floor not core",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Mapped depositional fan surfaces from apex to toe",
+        "context": "bedrock catchment and receiving floodplain",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "bedrock catchment and receiving floodplain",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Published bajadas; salt floor not core"
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "Fans",
+        "Geomorpho",
+        "HydroBASINS"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 2,
+          "reason": "Published bajadas; salt floor not core"
+        },
+        "support": {
+          "value": 1,
+          "reason": "product route without exact eligible support"
+        },
+        "access": {
+          "value": 1,
+          "reason": "catalogue route only; exact footprint untested"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "New explicitly proposed 50 km study; no approved matching footprint",
+      "cross_category_reuse": false,
+      "reuse_original_bank": null,
+      "cross_current_bank_entries": 1,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Death Valley fans",
+      "plate_reason": "Published bajadas; salt floor not core",
+      "plate_access": "catalogue"
+    },
+    {
+      "candidate_id": "carson_fans",
+      "bank_id": "D11",
+      "number": 4,
+      "name": "Carson fan apron",
+      "country": "USA",
+      "continent": "North America",
+      "parent_region": "Great Basin",
+      "physical_landscape_identity": "carson_fans",
+      "centre_latlon": [
+        39,
+        -119.8
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "USGS 3DEP",
+      "provider_route": "USGS",
+      "provider_short": "USGS 3DEP",
+      "product": "bare-earth DEM",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://www.usgs.gov/3d-elevation-program/about-3dep-products-services",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "product dependent",
+      "surface_type": "DTM",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "public domain, confirm source metadata",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "catalogue route only; exact footprint untested",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": null,
+      "retained_evidence": null,
+      "inherited_roster_metadata": {},
+      "proposed_status": "preferred",
+      "signature_fit_reason": "Fan-apron hypothesis; shared parent and works",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Mapped depositional fan surfaces from apex to toe",
+        "context": "bedrock catchment and receiving floodplain",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "bedrock catchment and receiving floodplain",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Fan-apron hypothesis; shared parent and works"
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "Fans",
+        "Geomorpho",
+        "HydroBASINS"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 2,
+          "reason": "Fan-apron hypothesis; shared parent and works"
+        },
+        "support": {
+          "value": 1,
+          "reason": "product route without exact eligible support"
+        },
+        "access": {
+          "value": 1,
+          "reason": "catalogue route only; exact footprint untested"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "New explicitly proposed 50 km study; no approved matching footprint",
+      "cross_category_reuse": false,
+      "reuse_original_bank": null,
+      "cross_current_bank_entries": 1,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Carson fan apron",
+      "plate_reason": "Fan-apron hypothesis; shared parent and works",
+      "plate_access": "catalogue"
+    },
+    {
+      "candidate_id": "tucson_fans",
+      "bank_id": "D11",
+      "number": 5,
+      "name": "Catalina fan apron",
+      "country": "USA",
+      "continent": "North America",
+      "parent_region": "Sonoran basins",
+      "physical_landscape_identity": "tucson_fans",
+      "centre_latlon": [
+        32.4,
+        -110.8
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "USGS 3DEP",
+      "provider_route": "USGS",
+      "provider_short": "USGS 3DEP",
+      "product": "bare-earth DEM",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://www.usgs.gov/3d-elevation-program/about-3dep-products-services",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "product dependent",
+      "surface_type": "DTM",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "public domain, confirm source metadata",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "catalogue route only; exact footprint untested",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": null,
+      "retained_evidence": null,
+      "inherited_roster_metadata": {},
+      "proposed_status": "preferred",
+      "signature_fit_reason": "Piedmont fan hypothesis; urban cuts hold",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Mapped depositional fan surfaces from apex to toe",
+        "context": "bedrock catchment and receiving floodplain",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "bedrock catchment and receiving floodplain",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Piedmont fan hypothesis; urban cuts hold"
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "Fans",
+        "Geomorpho",
+        "HydroBASINS"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 2,
+          "reason": "Piedmont fan hypothesis; urban cuts hold"
+        },
+        "support": {
+          "value": 1,
+          "reason": "product route without exact eligible support"
+        },
+        "access": {
+          "value": 1,
+          "reason": "catalogue route only; exact footprint untested"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "New explicitly proposed 50 km study; no approved matching footprint",
+      "cross_category_reuse": false,
+      "reuse_original_bank": null,
+      "cross_current_bank_entries": 1,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Catalina fan apron",
+      "plate_reason": "Piedmont fan hypothesis; urban cuts hold",
+      "plate_access": "catalogue"
+    },
+    {
+      "candidate_id": "rhone_fans",
+      "bank_id": "D11",
+      "number": 6,
+      "name": "Rhone tributary fans",
+      "country": "Switzerland",
+      "continent": "Europe",
+      "parent_region": "Alps",
+      "physical_landscape_identity": "rhone_fans",
+      "centre_latlon": [
+        46.25,
+        7.4
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "swissALTI3D",
+      "provider_route": "SWISS",
+      "provider_short": "swissALTI3D",
+      "product": "swissALTI3D",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://www.swisstopo.admin.ch/en/height-model-swissalti3d",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "0.5 or 2 m product grid; effective observations variable",
+      "surface_type": "DTM",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "swisstopo terms, exact release to pin",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "catalogue route only; exact footprint untested",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": null,
+      "retained_evidence": null,
+      "inherited_roster_metadata": {},
+      "proposed_status": "preferred",
+      "signature_fit_reason": "Retained-provider route; narrow fan fraction issue",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Mapped depositional fan surfaces from apex to toe",
+        "context": "bedrock catchment and receiving floodplain",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "bedrock catchment and receiving floodplain",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Retained-provider route; narrow fan fraction issue"
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "AlpineStudy",
+        "Geomorpho",
+        "HydroBASINS"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 2,
+          "reason": "Retained-provider route; narrow fan fraction issue"
+        },
+        "support": {
+          "value": 1,
+          "reason": "product route without exact eligible support"
+        },
+        "access": {
+          "value": 1,
+          "reason": "catalogue route only; exact footprint untested"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "New explicitly proposed 50 km study; no approved matching footprint",
+      "cross_category_reuse": false,
+      "reuse_original_bank": null,
+      "cross_current_bank_entries": 1,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Rhone tributary fans",
+      "plate_reason": "Retained-provider route; narrow fan fraction issue",
+      "plate_access": "catalogue"
+    },
+    {
+      "candidate_id": "durance_fans",
+      "bank_id": "D11",
+      "number": 7,
+      "name": "Durance fan margins",
+      "country": "France",
+      "continent": "Europe",
+      "parent_region": "Alps",
+      "physical_landscape_identity": "durance_fans",
+      "centre_latlon": [
+        44.35,
+        6.2
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "Copernicus GLO-30",
+      "provider_route": "COP",
+      "provider_short": "Copernicus GLO-30",
+      "product": "Copernicus DEM GLO-30",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://documentation.dataspace.copernicus.eu/Data/Others/CCM.html",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "1 arc-second, nominal30m; physical longitudinal step varies",
+      "surface_type": "DSM",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "GLO30 public licence, attribution/notice terms apply",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "catalogue route only; exact footprint untested",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": null,
+      "retained_evidence": null,
+      "inherited_roster_metadata": {},
+      "proposed_status": "reserve",
+      "signature_fit_reason": "Alpine apron proposal; IGN exact access unknown",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Mapped depositional fan surfaces from apex to toe",
+        "context": "bedrock catchment and receiving floodplain",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "bedrock catchment and receiving floodplain",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Alpine apron proposal; IGN exact access unknown",
+        "Historical provider failures are not cleared by a catalogue entry. A retained local grid proves only its own recorded request."
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "AlpineStudy",
+        "Geomorpho",
+        "HydroBASINS"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 2,
+          "reason": "Alpine apron proposal; IGN exact access unknown"
+        },
+        "support": {
+          "value": 1,
+          "reason": "product route without exact eligible support"
+        },
+        "access": {
+          "value": 1,
+          "reason": "catalogue route only; exact footprint untested"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "New explicitly proposed 50 km study; no approved matching footprint",
+      "cross_category_reuse": false,
+      "reuse_original_bank": null,
+      "cross_current_bank_entries": 1,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Durance fan margins",
+      "plate_reason": "Alpine apron proposal; IGN exact access unknown",
+      "plate_access": "catalogue",
+      "alternative_requestable_source": "NASADEM HGT001 via Earthdata where latitude coverage permits; vegetation-aware qualification required; no order placed"
+    },
+    {
+      "candidate_id": "mendoza_fans",
+      "bank_id": "D11",
+      "number": 8,
+      "name": "Mendoza piedmont",
+      "country": "Argentina",
+      "continent": "South America",
+      "parent_region": "Andean foreland",
+      "physical_landscape_identity": "mendoza_fans",
+      "centre_latlon": [
+        -32.9,
+        -69.1
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "Copernicus GLO-30",
+      "provider_route": "COP",
+      "provider_short": "Copernicus GLO-30",
+      "product": "Copernicus DEM GLO-30",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://documentation.dataspace.copernicus.eu/Data/Others/CCM.html",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "1 arc-second, nominal30m; physical longitudinal step varies",
+      "surface_type": "DSM",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "GLO30 public licence, attribution/notice terms apply",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "catalogue route only; exact footprint untested",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": null,
+      "retained_evidence": null,
+      "inherited_roster_metadata": {},
+      "proposed_status": "preferred",
+      "signature_fit_reason": "Dry fan-apron hypothesis; irrigation/DSM checks",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Mapped depositional fan surfaces from apex to toe",
+        "context": "bedrock catchment and receiving floodplain",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "bedrock catchment and receiving floodplain",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Dry fan-apron hypothesis; irrigation/DSM checks"
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "Geomorpho",
+        "Geomorpho",
+        "HydroBASINS"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 1,
+          "reason": "Dry fan-apron hypothesis; irrigation/DSM checks"
+        },
+        "support": {
+          "value": 1,
+          "reason": "product route without exact eligible support"
+        },
+        "access": {
+          "value": 1,
+          "reason": "catalogue route only; exact footprint untested"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "New explicitly proposed 50 km study; no approved matching footprint",
+      "cross_category_reuse": false,
+      "reuse_original_bank": null,
+      "cross_current_bank_entries": 1,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Mendoza piedmont",
+      "plate_reason": "Dry fan-apron hypothesis; irrigation/DSM checks",
+      "plate_access": "catalogue",
+      "alternative_requestable_source": "NASADEM HGT001 via Earthdata where latitude coverage permits; vegetation-aware qualification required; no order placed"
+    },
+    {
+      "candidate_id": "atacama_fans",
+      "bank_id": "D11",
+      "number": 9,
+      "name": "Atacama piedmont",
+      "country": "Chile",
+      "continent": "South America",
+      "parent_region": "Andean foreland",
+      "physical_landscape_identity": "atacama_fans",
+      "centre_latlon": [
+        -23.5,
+        -69.3
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "Copernicus GLO-30",
+      "provider_route": "COP",
+      "provider_short": "Copernicus GLO-30",
+      "product": "Copernicus DEM GLO-30",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://documentation.dataspace.copernicus.eu/Data/Others/CCM.html",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "1 arc-second, nominal30m; physical longitudinal step varies",
+      "surface_type": "DSM",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "GLO30 public licence, attribution/notice terms apply",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "catalogue route only; exact footprint untested",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": null,
+      "retained_evidence": null,
+      "inherited_roster_metadata": {},
+      "proposed_status": "reserve",
+      "signature_fit_reason": "Arid fans; mining and inherited surfaces hold",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Mapped depositional fan surfaces from apex to toe",
+        "context": "bedrock catchment and receiving floodplain",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "bedrock catchment and receiving floodplain",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Arid fans; mining and inherited surfaces hold"
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "Geomorpho",
+        "Geomorpho",
+        "HydroBASINS"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 1,
+          "reason": "Arid fans; mining and inherited surfaces hold"
+        },
+        "support": {
+          "value": 1,
+          "reason": "product route without exact eligible support"
+        },
+        "access": {
+          "value": 1,
+          "reason": "catalogue route only; exact footprint untested"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "New explicitly proposed 50 km study; no approved matching footprint",
+      "cross_category_reuse": false,
+      "reuse_original_bank": null,
+      "cross_current_bank_entries": 1,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Atacama piedmont",
+      "plate_reason": "Arid fans; mining and inherited surfaces hold",
+      "plate_access": "catalogue",
+      "alternative_requestable_source": "NASADEM HGT001 via Earthdata where latitude coverage permits; vegetation-aware qualification required; no order placed"
+    },
+    {
+      "candidate_id": "ica_fans",
+      "bank_id": "D11",
+      "number": 10,
+      "name": "Ica piedmont",
+      "country": "Peru",
+      "continent": "South America",
+      "parent_region": "Andean foreland",
+      "physical_landscape_identity": "ica_fans",
+      "centre_latlon": [
+        -14,
+        -75.5
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "Copernicus GLO-30",
+      "provider_route": "COP",
+      "provider_short": "Copernicus GLO-30",
+      "product": "Copernicus DEM GLO-30",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://documentation.dataspace.copernicus.eu/Data/Others/CCM.html",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "1 arc-second, nominal30m; physical longitudinal step varies",
+      "surface_type": "DSM",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "GLO30 public licence, attribution/notice terms apply",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "catalogue route only; exact footprint untested",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": null,
+      "retained_evidence": null,
+      "inherited_roster_metadata": {},
+      "proposed_status": "reserve",
+      "signature_fit_reason": "Fan hypothesis; cultivated valley separate",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Mapped depositional fan surfaces from apex to toe",
+        "context": "bedrock catchment and receiving floodplain",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "bedrock catchment and receiving floodplain",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Fan hypothesis; cultivated valley separate"
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "Geomorpho",
+        "Geomorpho",
+        "HydroBASINS"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 1,
+          "reason": "Fan hypothesis; cultivated valley separate"
+        },
+        "support": {
+          "value": 1,
+          "reason": "product route without exact eligible support"
+        },
+        "access": {
+          "value": 1,
+          "reason": "catalogue route only; exact footprint untested"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "New explicitly proposed 50 km study; no approved matching footprint",
+      "cross_category_reuse": false,
+      "reuse_original_bank": null,
+      "cross_current_bank_entries": 1,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Ica piedmont",
+      "plate_reason": "Fan hypothesis; cultivated valley separate",
+      "plate_access": "catalogue",
+      "alternative_requestable_source": "NASADEM HGT001 via Earthdata where latitude coverage permits; vegetation-aware qualification required; no order placed"
+    },
+    {
+      "candidate_id": "hexi_fans",
+      "bank_id": "D11",
+      "number": 11,
+      "name": "Hexi piedmont",
+      "country": "China",
+      "continent": "Asia",
+      "parent_region": "Qilian foreland",
+      "physical_landscape_identity": "hexi_fans",
+      "centre_latlon": [
+        38.5,
+        100.3
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "Copernicus GLO-30",
+      "provider_route": "COP",
+      "provider_short": "Copernicus GLO-30",
+      "product": "Copernicus DEM GLO-30",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://documentation.dataspace.copernicus.eu/Data/Others/CCM.html",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "1 arc-second, nominal30m; physical longitudinal step varies",
+      "surface_type": "DSM",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "GLO30 public licence, attribution/notice terms apply",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "catalogue route only; exact footprint untested",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": null,
+      "retained_evidence": null,
+      "inherited_roster_metadata": {},
+      "proposed_status": "reserve",
+      "signature_fit_reason": "Fan hypothesis; irrigation and surface age open",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Mapped depositional fan surfaces from apex to toe",
+        "context": "bedrock catchment and receiving floodplain",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "bedrock catchment and receiving floodplain",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Fan hypothesis; irrigation and surface age open"
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "Geomorpho",
+        "Geomorpho",
+        "HydroBASINS"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 1,
+          "reason": "Fan hypothesis; irrigation and surface age open"
+        },
+        "support": {
+          "value": 1,
+          "reason": "product route without exact eligible support"
+        },
+        "access": {
+          "value": 1,
+          "reason": "catalogue route only; exact footprint untested"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "New explicitly proposed 50 km study; no approved matching footprint",
+      "cross_category_reuse": false,
+      "reuse_original_bank": null,
+      "cross_current_bank_entries": 1,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Hexi piedmont",
+      "plate_reason": "Fan hypothesis; irrigation and surface age open",
+      "plate_access": "catalogue",
+      "alternative_requestable_source": "NASADEM HGT001 via Earthdata where latitude coverage permits; vegetation-aware qualification required; no order placed"
+    },
+    {
+      "candidate_id": "dehradun_fans",
+      "bank_id": "D11",
+      "number": 12,
+      "name": "Doon piedmont",
+      "country": "India",
+      "continent": "Asia",
+      "parent_region": "Himalayan foreland",
+      "physical_landscape_identity": "dehradun_fans",
+      "centre_latlon": [
+        30.3,
+        78.1
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "Copernicus GLO-30",
+      "provider_route": "COP",
+      "provider_short": "Copernicus GLO-30",
+      "product": "Copernicus DEM GLO-30",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://documentation.dataspace.copernicus.eu/Data/Others/CCM.html",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "1 arc-second, nominal30m; physical longitudinal step varies",
+      "surface_type": "DSM",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "GLO30 public licence, attribution/notice terms apply",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "catalogue route only; exact footprint untested",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": null,
+      "retained_evidence": null,
+      "inherited_roster_metadata": {},
+      "proposed_status": "reserve",
+      "signature_fit_reason": "Humid fans; canopy/works may remove core",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Mapped depositional fan surfaces from apex to toe",
+        "context": "bedrock catchment and receiving floodplain",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "bedrock catchment and receiving floodplain",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Humid fans; canopy/works may remove core"
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "Nepal",
+        "Geomorpho",
+        "HydroBASINS"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 2,
+          "reason": "Humid fans; canopy/works may remove core"
+        },
+        "support": {
+          "value": 1,
+          "reason": "product route without exact eligible support"
+        },
+        "access": {
+          "value": 1,
+          "reason": "catalogue route only; exact footprint untested"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "New explicitly proposed 50 km study; no approved matching footprint",
+      "cross_category_reuse": false,
+      "reuse_original_bank": null,
+      "cross_current_bank_entries": 1,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Doon piedmont",
+      "plate_reason": "Humid fans; canopy/works may remove core",
+      "plate_access": "catalogue",
+      "alternative_requestable_source": "NASADEM HGT001 via Earthdata where latitude coverage permits; vegetation-aware qualification required; no order placed"
+    },
+    {
+      "candidate_id": "big_hole",
+      "bank_id": "D11",
+      "number": 13,
+      "name": "Big Hole apron",
+      "country": "USA",
+      "continent": "North America",
+      "parent_region": "Northern Rockies",
+      "physical_landscape_identity": "big_hole",
+      "centre_latlon": [
+        45.65,
+        -113.45
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "US3DEP-L",
+      "provider_route": "USGS",
+      "provider_short": "US3DEP-L",
+      "product": "Retained product identified in linked readback; exact lineage still unqualified",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://www.usgs.gov/3d-elevation-program/about-3dep-products-services",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "1 m",
+      "surface_type": "DTM lidar",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "public domain",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "retained numeric grid, unqualified",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": "big_hole",
+      "retained_evidence": {
+        "path": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\district_us_cog_20261110\\out\\big_hole.READBACK.json",
+        "sha256": "8e02223b8bc90d9831847067fc0927c7f810f8d9bc6e454a458e0e07b631eabf",
+        "status": "NUMERIC_SAMPLE_RETAINED_NOT_QUALIFIED",
+        "valid_cells": 2433600,
+        "total_cells": 2433600,
+        "failure": null,
+        "grid": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\district_us_cog_20261110\\out\\big_hole.tif",
+        "grid_sha256": "2f5dcb15883d85145c729cadb6e7361ba383cdcb036dcb7ded0d9444ce779a8f",
+        "complete_request_set": null,
+        "provider": "US3DEP-L",
+        "limitations": [
+          "Native originals remain provider-hosted; URLs and retained metadata identify them. The actual window is retained at 25 m.",
+          "Finer-than-25 m overview support is explicit; overview construction and source seams still need qualification.",
+          "First valid contributor wins overlaps; no height fitting, datum adjustment, canopy correction or copied-terrain composition.",
+          "No mask or image confirmation and no bank admission is implied. Small-island completeness needs shoreline screening."
+        ],
+        "qualified": false,
+        "readback_keys": [
+          "id",
+          "bank",
+          "provider",
+          "qualified",
+          "source_files",
+          "status",
+          "grid",
+          "grid_sha256",
+          "epsg",
+          "spacing_m",
+          "shape",
+          "valid_cells",
+          "total_cells",
+          "approved_half_km",
+          "context_half_km",
+          "height_min",
+          "height_max",
+          "height_std",
+          "limitations",
+          "seconds"
+        ],
+        "grid_exists": true,
+        "shape": [
+          1560,
+          1560
+        ],
+        "spacing_m": 25
+      },
+      "inherited_roster_metadata": {
+        "provider / lineage": "US3DEP-L",
+        "DTM/DSM": "DTM lidar",
+        "native": "1 m",
+        "CRS / datum": "NAD83 UTM12 / NAVD88",
+        "licence": "public domain",
+        "access risk": "moderate: coverage to confirm"
+      },
+      "proposed_status": "reserve",
+      "signature_fit_reason": "Retained basin may show fans; landform mask needed",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Mapped depositional fan surfaces from apex to toe",
+        "context": "bedrock catchment and receiving floodplain",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "bedrock catchment and receiving floodplain",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Retained basin may show fans; landform mask needed"
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "Fans",
+        "Geomorpho",
+        "HydroBASINS"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 2,
+          "reason": "Retained basin may show fans; landform mask needed"
+        },
+        "support": {
+          "value": 2,
+          "reason": "saved unqualified numeric context"
+        },
+        "access": {
+          "value": 2,
+          "reason": "retained numeric grid, unqualified"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "Existing 30.0 km study; proposed 50 km square is a separate unapproved footprint",
+      "cross_category_reuse": true,
+      "reuse_original_bank": "A5",
+      "cross_current_bank_entries": 2,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Big Hole apron",
+      "plate_reason": "Retained basin may show fans; landform mask needed",
+      "plate_access": "retained"
+    },
+    {
+      "candidate_id": "south_park",
+      "bank_id": "D11",
+      "number": 14,
+      "name": "South Park margin",
+      "country": "USA",
+      "continent": "North America",
+      "parent_region": "Southern Rockies",
+      "physical_landscape_identity": "south_park",
+      "centre_latlon": [
+        39.05,
+        -105.85
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "US3DEP-L",
+      "provider_route": "USGS",
+      "provider_short": "US3DEP-L",
+      "product": "Retained product identified in linked readback; exact lineage still unqualified",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://www.usgs.gov/3d-elevation-program/about-3dep-products-services",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "1 m",
+      "surface_type": "DTM lidar",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "public domain",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "retained numeric grid, unqualified",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": "south_park",
+      "retained_evidence": {
+        "path": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\district_us_cog_20261110\\out\\south_park.READBACK.json",
+        "sha256": "17e5ad1cf3e00a7a4ddbb162181e0d9b396b75bb9b087f480443980db582184e",
+        "status": "NUMERIC_SAMPLE_RETAINED_NOT_QUALIFIED",
+        "valid_cells": 2433600,
+        "total_cells": 2433600,
+        "failure": null,
+        "grid": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\district_us_cog_20261110\\out\\south_park.tif",
+        "grid_sha256": "e365f05bd5c7707077981a534c44eea4ba676a0fd931c77b772dd99c6b853f78",
+        "complete_request_set": null,
+        "provider": "US3DEP-L",
+        "limitations": [
+          "Native originals remain provider-hosted; URLs and retained metadata identify them. The actual window is retained at 25 m.",
+          "Finer-than-25 m overview support is explicit; overview construction and source seams still need qualification.",
+          "First valid contributor wins overlaps; no height fitting, datum adjustment, canopy correction or copied-terrain composition.",
+          "No mask or image confirmation and no bank admission is implied. Small-island completeness needs shoreline screening."
+        ],
+        "qualified": false,
+        "readback_keys": [
+          "id",
+          "bank",
+          "provider",
+          "qualified",
+          "source_files",
+          "status",
+          "grid",
+          "grid_sha256",
+          "epsg",
+          "spacing_m",
+          "shape",
+          "valid_cells",
+          "total_cells",
+          "approved_half_km",
+          "context_half_km",
+          "height_min",
+          "height_max",
+          "height_std",
+          "limitations",
+          "seconds"
+        ],
+        "grid_exists": true,
+        "shape": [
+          1560,
+          1560
+        ],
+        "spacing_m": 25
+      },
+      "inherited_roster_metadata": {
+        "provider / lineage": "US3DEP-L",
+        "DTM/DSM": "DTM lidar",
+        "native": "1 m",
+        "CRS / datum": "NAD83 UTM13 / NAVD88",
+        "licence": "public domain",
+        "access risk": "low"
+      },
+      "proposed_status": "reserve",
+      "signature_fit_reason": "Retained basin context, not whole fan evidence",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Mapped depositional fan surfaces from apex to toe",
+        "context": "bedrock catchment and receiving floodplain",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "bedrock catchment and receiving floodplain",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Retained basin context, not whole fan evidence"
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "Fans",
+        "Geomorpho",
+        "HydroBASINS"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 2,
+          "reason": "Retained basin context, not whole fan evidence"
+        },
+        "support": {
+          "value": 2,
+          "reason": "saved unqualified numeric context"
+        },
+        "access": {
+          "value": 2,
+          "reason": "retained numeric grid, unqualified"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "Existing 30.0 km study; proposed 50 km square is a separate unapproved footprint",
+      "cross_category_reuse": true,
+      "reuse_original_bank": "A5",
+      "cross_current_bank_entries": 2,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "South Park margin",
+      "plate_reason": "Retained basin context, not whole fan evidence",
+      "plate_access": "retained"
+    },
+    {
+      "candidate_id": "mackenzie_basin",
+      "bank_id": "D11",
+      "number": 15,
+      "name": "Mackenzie basin",
+      "country": "New Zealand",
+      "continent": "Oceania",
+      "parent_region": "Canterbury",
+      "physical_landscape_identity": "mackenzie_basin",
+      "centre_latlon": [
+        -44.15,
+        170.2
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "LINZ (Canterbury lidar)",
+      "provider_route": "LINZ",
+      "provider_short": "LINZ",
+      "product": "Retained product identified in linked readback; exact lineage still unqualified",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://www.linz.govt.nz/products-services/data/types-linz-data/elevation-data/access-elevation-data",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "1 m",
+      "surface_type": "DTM lidar",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "CC BY 4.0",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "retained numeric grid, unqualified",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": "mackenzie_basin",
+      "retained_evidence": {
+        "path": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\district_linz_cog_20261110\\out\\mackenzie_basin.READBACK.json",
+        "sha256": "94869e6fc3ca9c116f9a8e2ceddb476ca3b09c4ec772fc11188a5bba619e6fdd",
+        "status": "NUMERIC_SAMPLE_RETAINED_NOT_QUALIFIED",
+        "valid_cells": 2261800,
+        "total_cells": 2433600,
+        "failure": null,
+        "grid": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\district_linz_cog_20261110\\out\\mackenzie_basin.tif",
+        "grid_sha256": "dbb85f21e943391d0cc6bc4c610cd2be433bf6d07e50d7a678af36efd87efae8",
+        "complete_request_set": null,
+        "provider": "LINZ national 1 m DTM, survey lineage retained in STAC",
+        "limitations": [
+          "Native originals remain provider-hosted; URLs and retained metadata identify them. The actual window is retained at 25 m.",
+          "Finer-than-25 m overview support is explicit; overview construction and source seams still need qualification.",
+          "First valid contributor wins overlaps; no height fitting, datum adjustment, canopy correction or copied-terrain composition.",
+          "No mask or image confirmation and no bank admission is implied. Small-island completeness needs shoreline screening."
+        ],
+        "qualified": false,
+        "readback_keys": [
+          "id",
+          "bank",
+          "provider",
+          "qualified",
+          "source_files",
+          "actual_provider",
+          "status",
+          "grid",
+          "grid_sha256",
+          "epsg",
+          "spacing_m",
+          "shape",
+          "valid_cells",
+          "total_cells",
+          "approved_half_km",
+          "context_half_km",
+          "height_min",
+          "height_max",
+          "height_std",
+          "limitations",
+          "seconds"
+        ],
+        "grid_exists": true,
+        "shape": [
+          1560,
+          1560
+        ],
+        "spacing_m": 25
+      },
+      "inherited_roster_metadata": {
+        "provider / lineage": "LINZ (Canterbury lidar)",
+        "DTM/DSM": "DTM lidar",
+        "native": "1 m",
+        "CRS / datum": "NZTM2000 / NZVD2016",
+        "licence": "CC BY 4.0",
+        "access risk": "low-moderate"
+      },
+      "proposed_status": "reserve",
+      "signature_fit_reason": "Outwash/fan distinction; same regional parent",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Mapped depositional fan surfaces from apex to toe",
+        "context": "bedrock catchment and receiving floodplain",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "bedrock catchment and receiving floodplain",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Outwash/fan distinction; same regional parent"
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "NZAlluvial",
+        "Geomorpho",
+        "HydroBASINS"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 2,
+          "reason": "Outwash/fan distinction; same regional parent"
+        },
+        "support": {
+          "value": 2,
+          "reason": "saved unqualified numeric context"
+        },
+        "access": {
+          "value": 2,
+          "reason": "retained numeric grid, unqualified"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "Existing 30.0 km study; proposed 50 km square is a separate unapproved footprint",
+      "cross_category_reuse": true,
+      "reuse_original_bank": "A5",
+      "cross_current_bank_entries": 1,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Mackenzie basin",
+      "plate_reason": "Outwash/fan distinction; same regional parent",
+      "plate_access": "retained"
+    }
+  ]
+}

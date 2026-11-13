@@ -1,0 +1,53 @@
+{
+  "schema": "ncr13-signature-measure-plan-v1",
+  "bank_id": "D08",
+  "stage": 1,
+  "date": "2026-11-13",
+  "status": "proposed_not_calibrated",
+  "scope": "C1_plateau_and_escarpment_only_C2_excluded",
+  "facts_sha256": "900850b8ac429f623b69aca364c89bd02a786db46cd8f409a31fd5dec64ad7a3",
+  "native_lp_context": {"instances": ["LP-E012", "LP-E013", "LP-E014", "LP-E015", "LP-E016", "LP-E017", "LP-E018"], "block_area_km2": 6384099.578125, "representative": "LP-E015", "representative_native_steps_km": [2.246173509136839, 2.0894121582893943], "slope_p50_p90_deg": [0.4325002144807891, 1.700510998142734], "allowed_use": "context_only_not_50m_target"},
+  "comparison_contract": {"implementation": ["reference_use.py", "district_descriptors.py"], "manifest": "profiles/lp_production_manifest_v6.json", "analysis_spacing_m": 50, "mask_rule": "all_contributing_cells_eligible", "role_rule": "separate_roles_exclude_uncertain_boundaries", "physical_geometry": "Registered metric distances and physical plan areas; use existing variable-metric adapter for future LP comparison.", "allowed_use": "relative_landform_comparison_after_source_qualification", "forbidden_uses": ["absolute_height_fusion", "calibrated_error_weights", "erosion_rate_calibration", "earth_patch_seed", "truncated_mask_routing_as_conditioning_envelope"], "unknown_local_absolute_error": null},
+  "shared_measures": [
+    {"name": "slope_p50_deg_and_slope_p90_deg", "units": "degrees", "definition": "Distribution of arctan gradient magnitude from existing complete stencils.", "physical_support": "50 m common grid and complete finite-difference support", "implementation_status": "existing_compliant_path", "allowed_use": "separate_plateau_face_and_explicit_composite_core_relative_comparison", "literature_range": null, "range_reason": "No qualified C1 envelope", "citation": "district_descriptors.py:_slope_fields; reference_use.py:_comparison_support"},
+    {"name": "relief_1km_mw_m_and_relief_4km_mw_m", "units": "m", "definition": "Existing complete-window maximum minus minimum and supported-window summaries.", "physical_support": "1 km extent at 250 m center stride; 4 km extent at 1 km center stride; 50 m support", "implementation_status": "existing_compliant_path", "allowed_use": "relative_role_comparison_after_qualification", "literature_range": null, "range_reason": "No qualified C1 envelope", "citation": "district_descriptors.py:MW_WINDOWS and summarize_frames"},
+    {"name": "complete_segment_roughness_and_structure_hurst", "units": "m and dimensionless", "definition": "Complete height-increment segments; existing Hurst fit is log RMS increment versus log lag after plane detrending.", "physical_support": "Relative differences at 50, 250, 1000 m; Hurst lags 100, 200, 400, 800, 1600 m, preserving existing sufficiency rules", "implementation_status": "existing_compliant_path", "allowed_use": "relative_role_comparison_after_qualification", "literature_range": null, "range_reason": "No portable C1 roughness interval", "citation": "reference_use.py:relative_descriptors; district_descriptors.py:HURST_LAGS_M"},
+    {"name": "hypsometric_4km_mw", "units": "dimensionless", "definition": "Existing (mean minus minimum)/(maximum minus minimum) on complete supported windows; zero relief unavailable.", "physical_support": "4 km windows at 1 km center stride on 50 m comparison grid", "implementation_status": "existing_compliant_path", "allowed_use": "relative_role_comparison_after_qualification", "literature_range": null, "range_reason": "No qualified C1 envelope", "citation": "district_descriptors.py:summarize_frames"}
+  ],
+  "bank_specific_measures": [
+    {
+      "name": "escarpment_plan_area_fraction",
+      "units": "dimensionless",
+      "definition": "Physical plan area of eligible mapped scarp faces divided by physical plan area of eligible mapped C1 core, whose exhaustive roles are plateau surface and scarp face. Report both areas and held area. Lower plain/piedmont and C2 canyon roles are outside the denominator.",
+      "physical_support": {"analysis_spacing_m": 50, "boundary_evidence": "Upper/lower breaks mapped from geology, terrain and imagery before measurement", "cell_rule": "Complete source support and unambiguous mapped role; no automatic universal slope cutoff"},
+      "implementation_status": "proposed_not_implemented_or_independently_validated",
+      "allowed_use": "ordinal_screen_and_pilot_definition_review_only",
+      "literature_range": null,
+      "range_reason": "No cited universal escarpment area fraction; denominator depends on explicit mapped landscape roles.",
+      "published_observations": "Qu et al. analyze drainage-related embayment of shoulder-type escarpments, not this area-fraction metric.",
+      "native_lp_context": null,
+      "proposed_screening_interval": null,
+      "citation": {"source_id": "QU2025", "doi": "10.1029/2024JF007928", "location": "Sections 1.1, 2.1 and 2.2.1; Figure 4", "url": "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2024JF007928"},
+      "unavailable_if": ["no interpretable scarp/plateau boundaries", "core denominator lacks plateau or face representation", "C1 cannot be separated from C2 canyon system", "no qualified bare-earth support"]
+    },
+    {
+      "name": "mapped_escarpment_step_height_m",
+      "units": "m",
+      "definition": "Median plateau reference elevation minus median lower reference elevation across one mapped scarp, using the 250 m profile segments immediately beyond the upper and lower breaks. Keep each supported transect, scarp identity and sign.",
+      "physical_support": {"analysis_spacing_m": 50, "transect_length_m": 4000, "station_spacing_along_upper_break_m": 1000, "orientation_chord_m": 1000, "reference_segment_length_m": 250, "orientation": "Normal to local mapped upper-break chord", "support_rule": "Both mapped breaks and both complete reference segments must fit; multi-step profiles split by independently mapped scarp identity without spanning an intervening bench"},
+      "implementation_status": "proposed_not_implemented_or_independently_validated",
+      "allowed_use": "ordinal_screen_and_pilot_definition_review_only",
+      "literature_range": null,
+      "range_reason": "Two Negev escarpments at about 11 m TanDEM-X support do not define global C1 step heights or this proposed 50 m estimator.",
+      "published_observations": "Field and imagery checks accompany topographic feature mapping; empirical site heights are not imported.",
+      "native_lp_context": null,
+      "proposed_screening_interval": null,
+      "citation": {"source_id": "QU2025", "doi": "10.1029/2024JF007928", "location": "Sections 2.1 and 2.2.1", "url": "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2024JF007928"},
+      "unavailable_if": ["scarp or reference surfaces extend beyond fixed support", "uncertain break position", "water/works/canopy gap intersects required profile", "scarp identity ambiguous"]
+    }
+  ],
+  "literature_numbers_imported": false,
+  "support_choices_are_classification_thresholds": false,
+  "core_context_policy": "Plateau and mapped escarpment core; lower plains, piedmont, major incision and C2 remain context. Context lower surface may be a step-height reference but never supplies plateau-only statistics.",
+  "next_gate": "Integrator accepts SIGNATURE.md hash in CONTROL.json before catalogue selection."
+}

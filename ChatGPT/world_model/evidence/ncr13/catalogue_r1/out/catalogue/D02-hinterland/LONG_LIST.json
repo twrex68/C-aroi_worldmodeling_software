@@ -1,0 +1,1876 @@
+{
+  "schema": "ncr13-longlist-v1",
+  "bank_id": "D02-hinterland",
+  "signature_sha256": "10db195e3473f9a2abdf593708158040b5b08368db648e42204e8be45ddd08b3",
+  "screening_only": true,
+  "summary": {
+    "bank_id": "D02-hinterland",
+    "total_candidates": 15,
+    "preferred_count": 8,
+    "qualified_count": 0,
+    "eligible_area_km2": null,
+    "preferred_continents": {
+      "Europe": 4,
+      "Oceania": 1,
+      "North America": 2,
+      "Asia": 1
+    },
+    "preferred_providers": {
+      "SWISS": 2,
+      "PNOA": 1,
+      "TIRIS": 1,
+      "LINZ (Canterbury/West Coast lidar)": 1,
+      "USGS 3DEP": 2,
+      "Copernicus GLO-30": 1
+    },
+    "preferred_parent_regions": {
+      "Alps": 3,
+      "Pyrenees": 1,
+      "Southern Alps": 1,
+      "Appalachians": 2,
+      "Himalaya": 1
+    },
+    "parent_collapsed_count": 5,
+    "qualified_area_km2": 0,
+    "preferred_nominal_gross_km2": 20000,
+    "T6_invoked": false,
+    "warning": "Preferred means first acquisition/qualification proposal, not accepted or qualified. Gross area includes unknown water/works and never satisfies eligible-area law."
+  },
+  "thumbnails": [
+    "maladeta_posets",
+    "arthurs_pass",
+    "si_awatere",
+    "glarus_todi"
+  ],
+  "candidates": [
+    {
+      "candidate_id": "glarus_todi",
+      "bank_id": "D02-hinterland",
+      "number": 1,
+      "name": "Glarus-Todi",
+      "country": "Switzerland",
+      "continent": "Europe",
+      "parent_region": "Alps",
+      "physical_landscape_identity": "glarus_todi",
+      "centre_latlon": [
+        46.8,
+        8.9
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "SWISS",
+      "provider_route": "SWISS",
+      "provider_short": "SWISS",
+      "product": "Retained product identified in linked readback; exact lineage still unqualified",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://www.swisstopo.admin.ch/en/height-model-swissalti3d",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "0.5-2 m",
+      "surface_type": "DTM lidar (stereo on some glaciers)",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "free OGD",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "catalogue route only; exact footprint untested",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": "glarus_todi",
+      "retained_evidence": null,
+      "inherited_roster_metadata": {
+        "provider / lineage": "SWISS",
+        "DTM/DSM": "DTM lidar (stereo on some glaciers)",
+        "native": "0.5-2 m",
+        "CRS / datum": "LV95 / LN02",
+        "licence": "free OGD",
+        "access risk": "low-moderate"
+      },
+      "proposed_status": "preferred",
+      "signature_fit_reason": "Internal collision relief; ice/karst roles separate",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Mapped internal collision ridges and valleys",
+        "context": "front, alpine ice and lowlands",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "front, alpine ice and lowlands",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Internal collision relief; ice/karst roles separate"
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "AlpineStudy",
+        "Geomorpho",
+        "HydroBASINS"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 2,
+          "reason": "Internal collision relief; ice/karst roles separate"
+        },
+        "support": {
+          "value": 1,
+          "reason": "product route without exact eligible support"
+        },
+        "access": {
+          "value": 1,
+          "reason": "catalogue route only; exact footprint untested"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "Existing 50 km centre/nominal width retained; geodesic proposal still requires exact registration",
+      "cross_category_reuse": true,
+      "reuse_original_bank": "M-ALP-GM",
+      "cross_current_bank_entries": 1,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Glarus-Todi",
+      "plate_reason": "Internal collision relief; ice/karst roles separate",
+      "plate_access": "catalogue"
+    },
+    {
+      "candidate_id": "upper_engadine",
+      "bank_id": "D02-hinterland",
+      "number": 2,
+      "name": "Upper Engadine",
+      "country": "Switzerland",
+      "continent": "Europe",
+      "parent_region": "Alps",
+      "physical_landscape_identity": "upper_engadine",
+      "centre_latlon": [
+        46.5,
+        9.85
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "SWISS",
+      "provider_route": "SWISS",
+      "provider_short": "SWISS",
+      "product": "Retained product identified in linked readback; exact lineage still unqualified",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://www.swisstopo.admin.ch/en/height-model-swissalti3d",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "0.5-2 m",
+      "surface_type": "DTM lidar",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "free OGD",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "catalogue route only; exact footprint untested",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": "upper_engadine",
+      "retained_evidence": null,
+      "inherited_roster_metadata": {
+        "provider / lineage": "SWISS",
+        "DTM/DSM": "DTM lidar",
+        "native": "0.5-2 m",
+        "CRS / datum": "LV95 / LN02",
+        "licence": "free OGD",
+        "access risk": "low-moderate"
+      },
+      "proposed_status": "preferred",
+      "signature_fit_reason": "Internal valleys; enlarge old 30 km proposal only",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Mapped internal collision ridges and valleys",
+        "context": "front, alpine ice and lowlands",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "front, alpine ice and lowlands",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Internal valleys; enlarge old 30 km proposal only"
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "AlpineStudy",
+        "Geomorpho",
+        "HydroBASINS"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 2,
+          "reason": "Internal valleys; enlarge old 30 km proposal only"
+        },
+        "support": {
+          "value": 1,
+          "reason": "product route without exact eligible support"
+        },
+        "access": {
+          "value": 1,
+          "reason": "catalogue route only; exact footprint untested"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "Existing 30.0 km study; proposed 50 km square is a separate unapproved footprint",
+      "cross_category_reuse": true,
+      "reuse_original_bank": "M-ALP-MV",
+      "cross_current_bank_entries": 1,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Upper Engadine",
+      "plate_reason": "Internal valleys; enlarge old 30 km proposal only",
+      "plate_access": "catalogue"
+    },
+    {
+      "candidate_id": "ecrins",
+      "bank_id": "D02-hinterland",
+      "number": 3,
+      "name": "Ecrins",
+      "country": "France",
+      "continent": "Europe",
+      "parent_region": "Alps",
+      "physical_landscape_identity": "ecrins",
+      "centre_latlon": [
+        44.92,
+        6.35
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "IGNFR (LiDAR HD MNT)",
+      "provider_route": "COP",
+      "provider_short": "IGNFR",
+      "product": "Retained product identified in linked readback; exact lineage still unqualified",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://documentation.dataspace.copernicus.eu/Data/Others/CCM.html",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "0.5-1 m",
+      "surface_type": "DTM lidar",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "Etalab 2.0",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "retained numeric grid, unqualified",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": "ecrins",
+      "retained_evidence": {
+        "path": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\district_france_mosaic_20261110\\out\\ecrins.READBACK.json",
+        "sha256": "e6fdb7a679fdfccffb494b7a901c71cb6be9cee93d7a36277afd093622a25af2",
+        "status": "NUMERIC_SAMPLE_RETAINED_NOT_QUALIFIED",
+        "valid_cells": 6045457,
+        "total_cells": 6760000,
+        "failure": null,
+        "grid": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\district_france_mosaic_20261110\\out\\ecrins.tif",
+        "grid_sha256": "fa74524f7d4cee16333c003b3012f1d1f06671bcce27058cb33b7dbd5accf362",
+        "complete_request_set": true,
+        "provider": "IGNFR RGE ALTI 5 m",
+        "limitations": [
+          "Department parts and repeated reads count as one approved source.",
+          "Complete department requests do not prove complete land coverage or scientific qualification.",
+          "Native survey lineage, datum, imagery, exclusions and variety remain open. Small-island rectangles can contain neighboring land."
+        ],
+        "qualified": false,
+        "readback_keys": [
+          "id",
+          "bank",
+          "provider",
+          "qualified",
+          "inputs",
+          "status",
+          "grid",
+          "grid_sha256",
+          "valid_cells",
+          "total_cells",
+          "spacing_m",
+          "epsg",
+          "complete_request_set",
+          "missing_departments",
+          "height_min",
+          "height_max",
+          "limitations"
+        ],
+        "grid_exists": true,
+        "spacing_m": 25
+      },
+      "inherited_roster_metadata": {
+        "provider / lineage": "IGNFR (LiDAR HD MNT)",
+        "DTM/DSM": "DTM lidar",
+        "native": "0.5-1 m",
+        "CRS / datum": "Lambert-93 / NGF-IGN69",
+        "licence": "Etalab 2.0",
+        "access risk": "low-moderate"
+      },
+      "proposed_status": "reserve",
+      "signature_fit_reason": "Ice and sharp alpine forms may dominate",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Mapped internal collision ridges and valleys",
+        "context": "front, alpine ice and lowlands",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "front, alpine ice and lowlands",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Ice and sharp alpine forms may dominate",
+        "Historical provider failures are not cleared by a catalogue entry. A retained local grid proves only its own recorded request."
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "AlpineStudy",
+        "Geomorpho",
+        "HydroBASINS"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 2,
+          "reason": "Ice and sharp alpine forms may dominate"
+        },
+        "support": {
+          "value": 2,
+          "reason": "saved unqualified numeric context"
+        },
+        "access": {
+          "value": 2,
+          "reason": "retained numeric grid, unqualified"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "Existing 50 km centre/nominal width retained; geodesic proposal still requires exact registration",
+      "cross_category_reuse": true,
+      "reuse_original_bank": "M-ALP-GM",
+      "cross_current_bank_entries": 1,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Ecrins",
+      "plate_reason": "Ice and sharp alpine forms may dominate",
+      "plate_access": "retained",
+      "alternative_requestable_source": "NASADEM HGT001 via Earthdata where latitude coverage permits; vegetation-aware qualification required; no order placed"
+    },
+    {
+      "candidate_id": "maladeta_posets",
+      "bank_id": "D02-hinterland",
+      "number": 4,
+      "name": "Maladeta-Posets",
+      "country": "Spain",
+      "continent": "Europe",
+      "parent_region": "Pyrenees",
+      "physical_landscape_identity": "maladeta_posets",
+      "centre_latlon": [
+        42.62,
+        0.55
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "PNOA",
+      "provider_route": "COP",
+      "provider_short": "PNOA",
+      "product": "Retained product identified in linked readback; exact lineage still unqualified",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://documentation.dataspace.copernicus.eu/Data/Others/CCM.html",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "2-5 m",
+      "surface_type": "DTM lidar",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "CC BY 4.0",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "retained numeric grid, unqualified",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": "maladeta_posets",
+      "retained_evidence": {
+        "path": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\district_spain_samples_20261110\\out\\maladeta_posets.READBACK.json",
+        "sha256": "eb326c30a6b35abca018734e42780f9bbc1df9dd5de952fcdf071b691143bd89",
+        "status": "NUMERIC_SAMPLE_RETAINED_NOT_QUALIFIED",
+        "valid_cells": 6760000,
+        "total_cells": 6760000,
+        "failure": null,
+        "grid": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\district_spain_samples_20261110\\out\\maladeta_posets.tif",
+        "grid_sha256": "10017d37f461722e17c09642359e77e93eefff8eae275fa04990e297d79e0039",
+        "complete_request_set": true,
+        "provider": "IGN/CNIG MDT05 WCS",
+        "limitations": [
+          "Provider resampling and returned georeferencing are retained; native 5 m originals remain provider-hosted.",
+          "WCS metadata radiance unit label conflicts with the published elevation product.",
+          "Datum, complete land coverage, imagery, exclusions and variety remain unqualified."
+        ],
+        "qualified": false,
+        "readback_keys": [
+          "id",
+          "bank",
+          "provider",
+          "qualified",
+          "tiles",
+          "status",
+          "grid",
+          "grid_sha256",
+          "valid_cells",
+          "total_cells",
+          "complete_request_set",
+          "probe_only",
+          "approved_half_km",
+          "actual_half_km",
+          "epsg",
+          "source_native_spacing_m",
+          "spacing_m",
+          "height_min",
+          "height_max",
+          "limitations",
+          "seconds"
+        ],
+        "grid_exists": true,
+        "spacing_m": 25
+      },
+      "inherited_roster_metadata": {
+        "provider / lineage": "PNOA",
+        "DTM/DSM": "DTM lidar",
+        "native": "2-5 m",
+        "CRS / datum": "ETRS89 UTM31 / REDNAP",
+        "licence": "CC BY 4.0",
+        "access risk": "moderate: HTTP 500 history"
+      },
+      "proposed_status": "preferred",
+      "signature_fit_reason": "Internal Pyrenean terrain; exclude glacial cores",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Mapped internal collision ridges and valleys",
+        "context": "front, alpine ice and lowlands",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "front, alpine ice and lowlands",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Internal Pyrenean terrain; exclude glacial cores"
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "SpainAtlas",
+        "Geomorpho",
+        "HydroBASINS"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 2,
+          "reason": "Internal Pyrenean terrain; exclude glacial cores"
+        },
+        "support": {
+          "value": 2,
+          "reason": "saved unqualified numeric context"
+        },
+        "access": {
+          "value": 2,
+          "reason": "retained numeric grid, unqualified"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "Existing 50 km centre/nominal width retained; geodesic proposal still requires exact registration",
+      "cross_category_reuse": true,
+      "reuse_original_bank": "M-ALP-GM",
+      "cross_current_bank_entries": 1,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Maladeta-Posets",
+      "plate_reason": "Internal Pyrenean terrain; exclude glacial cores",
+      "plate_access": "retained",
+      "alternative_requestable_source": "NASADEM HGT001 via Earthdata where latitude coverage permits; vegetation-aware qualification required; no order placed"
+    },
+    {
+      "candidate_id": "kitzbuhel_alps",
+      "bank_id": "D02-hinterland",
+      "number": 5,
+      "name": "Kitzbuhel Alps",
+      "country": "Austria",
+      "continent": "Europe",
+      "parent_region": "Alps",
+      "physical_landscape_identity": "kitzbuhel_alps",
+      "centre_latlon": [
+        47.42,
+        12.5
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "TIRIS",
+      "provider_route": "COP",
+      "provider_short": "TIRIS",
+      "product": "Retained product identified in linked readback; exact lineage still unqualified",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://documentation.dataspace.copernicus.eu/Data/Others/CCM.html",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "0.5 m / 1 m",
+      "surface_type": "DTM lidar",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "free; licence to confirm",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "catalogue route only; exact footprint untested",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": "kitzbuhel_alps",
+      "retained_evidence": null,
+      "inherited_roster_metadata": {
+        "provider / lineage": "TIRIS",
+        "DTM/DSM": "DTM lidar",
+        "native": "0.5 m / 1 m",
+        "CRS / datum": "to confirm",
+        "licence": "free; licence to confirm",
+        "access risk": "moderate"
+      },
+      "proposed_status": "preferred",
+      "signature_fit_reason": "Retained uplands; verify structural interior",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Mapped internal collision ridges and valleys",
+        "context": "front, alpine ice and lowlands",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "front, alpine ice and lowlands",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Retained uplands; verify structural interior"
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "AlpineStudy",
+        "Geomorpho",
+        "HydroBASINS"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 2,
+          "reason": "Retained uplands; verify structural interior"
+        },
+        "support": {
+          "value": 1,
+          "reason": "product route without exact eligible support"
+        },
+        "access": {
+          "value": 1,
+          "reason": "catalogue route only; exact footprint untested"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "Existing 40.0 km study; proposed 50 km square is a separate unapproved footprint",
+      "cross_category_reuse": true,
+      "reuse_original_bank": "M-ALP-UP",
+      "cross_current_bank_entries": 2,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Kitzbuhel Alps",
+      "plate_reason": "Retained uplands; verify structural interior",
+      "plate_access": "catalogue",
+      "alternative_requestable_source": "NASADEM HGT001 via Earthdata where latitude coverage permits; vegetation-aware qualification required; no order placed"
+    },
+    {
+      "candidate_id": "arthurs_pass",
+      "bank_id": "D02-hinterland",
+      "number": 6,
+      "name": "Arthurs Pass",
+      "country": "New Zealand",
+      "continent": "Oceania",
+      "parent_region": "Southern Alps",
+      "physical_landscape_identity": "arthurs_pass",
+      "centre_latlon": [
+        -42.95,
+        171.55
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "LINZ (Canterbury/West Coast lidar)",
+      "provider_route": "LINZ",
+      "provider_short": "LINZ",
+      "product": "Retained product identified in linked readback; exact lineage still unqualified",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://www.linz.govt.nz/products-services/data/types-linz-data/elevation-data/access-elevation-data",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "1 m",
+      "surface_type": "DTM lidar",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "CC BY 4.0",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "retained numeric grid, unqualified",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": "arthurs_pass",
+      "retained_evidence": {
+        "path": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\district_linz_cog_20261110\\out\\arthurs_pass.READBACK.json",
+        "sha256": "3ae42b50120093e49f0ca9307b2ed3164a8666a22d3d30b0372ff9c9a20bbee9",
+        "status": "NUMERIC_SAMPLE_RETAINED_NOT_QUALIFIED",
+        "valid_cells": 6760000,
+        "total_cells": 6760000,
+        "failure": null,
+        "grid": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\district_linz_cog_20261110\\out\\arthurs_pass.tif",
+        "grid_sha256": "6052e812990dc5f30a2546d48bb2aeba1e5be8773ea1364951fa315da9ae1e44",
+        "complete_request_set": null,
+        "provider": "LINZ national 1 m DTM, survey lineage retained in STAC",
+        "limitations": [
+          "Native originals remain provider-hosted; URLs and retained metadata identify them. The actual window is retained at 25 m.",
+          "Finer-than-25 m overview support is explicit; overview construction and source seams still need qualification.",
+          "First valid contributor wins overlaps; no height fitting, datum adjustment, canopy correction or copied-terrain composition.",
+          "No mask or image confirmation and no bank admission is implied. Small-island completeness needs shoreline screening."
+        ],
+        "qualified": false,
+        "readback_keys": [
+          "id",
+          "bank",
+          "provider",
+          "qualified",
+          "source_files",
+          "actual_provider",
+          "status",
+          "grid",
+          "grid_sha256",
+          "epsg",
+          "spacing_m",
+          "shape",
+          "valid_cells",
+          "total_cells",
+          "approved_half_km",
+          "context_half_km",
+          "height_min",
+          "height_max",
+          "height_std",
+          "limitations",
+          "seconds"
+        ],
+        "grid_exists": true,
+        "shape": [
+          2600,
+          2600
+        ],
+        "spacing_m": 25
+      },
+      "inherited_roster_metadata": {
+        "provider / lineage": "LINZ (Canterbury/West Coast lidar)",
+        "DTM/DSM": "DTM lidar",
+        "native": "1 m",
+        "CRS / datum": "NZTM2000 / NZVD2016",
+        "licence": "CC BY 4.0",
+        "access risk": "moderate-high: main-divide coverage not confirmed"
+      },
+      "proposed_status": "preferred",
+      "signature_fit_reason": "Oblique-collision interior; glaciers are context",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Mapped internal collision ridges and valleys",
+        "context": "front, alpine ice and lowlands",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "front, alpine ice and lowlands",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Oblique-collision interior; glaciers are context"
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "NZGeology",
+        "Geomorpho",
+        "HydroBASINS"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 2,
+          "reason": "Oblique-collision interior; glaciers are context"
+        },
+        "support": {
+          "value": 2,
+          "reason": "saved unqualified numeric context"
+        },
+        "access": {
+          "value": 2,
+          "reason": "retained numeric grid, unqualified"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "Existing 50 km centre/nominal width retained; geodesic proposal still requires exact registration",
+      "cross_category_reuse": true,
+      "reuse_original_bank": "M-ALP-GM",
+      "cross_current_bank_entries": 1,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Arthurs Pass",
+      "plate_reason": "Oblique-collision interior; glaciers are context",
+      "plate_access": "retained"
+    },
+    {
+      "candidate_id": "si_awatere",
+      "bank_id": "D02-hinterland",
+      "number": 7,
+      "name": "Awatere uplands",
+      "country": "New Zealand",
+      "continent": "Oceania",
+      "parent_region": "Southern Alps",
+      "physical_landscape_identity": "si_awatere",
+      "centre_latlon": [
+        -41.8,
+        173.7
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "LINZ",
+      "provider_route": "LINZ",
+      "provider_short": "LINZ",
+      "product": "Retained product identified in linked readback; exact lineage still unqualified",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://www.linz.govt.nz/products-services/data/types-linz-data/elevation-data/access-elevation-data",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "1 m",
+      "surface_type": "DTM lidar",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "CC BY 4.0",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "retained numeric grid, unqualified",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": "si_awatere",
+      "retained_evidence": {
+        "path": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\district_linz_cog_20261110\\out\\si_awatere.READBACK.json",
+        "sha256": "e3a0ad65d5556afc3be7ea3eae1b6d6a828049915058047cd3b0e5018b3932d4",
+        "status": "NUMERIC_SAMPLE_RETAINED_NOT_QUALIFIED",
+        "valid_cells": 6572673,
+        "total_cells": 6760000,
+        "failure": null,
+        "grid": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\district_linz_cog_20261110\\out\\si_awatere.tif",
+        "grid_sha256": "ddb43daabd49dee113e829de2c0a3fe5acd380371fe5b3766cf2cdd6c45c6df6",
+        "complete_request_set": null,
+        "provider": "LINZ national 1 m DTM, survey lineage retained in STAC",
+        "limitations": [
+          "Native originals remain provider-hosted; URLs and retained metadata identify them. The actual window is retained at 25 m.",
+          "Finer-than-25 m overview support is explicit; overview construction and source seams still need qualification.",
+          "First valid contributor wins overlaps; no height fitting, datum adjustment, canopy correction or copied-terrain composition.",
+          "No mask or image confirmation and no bank admission is implied. Small-island completeness needs shoreline screening."
+        ],
+        "qualified": false,
+        "readback_keys": [
+          "id",
+          "bank",
+          "provider",
+          "qualified",
+          "source_files",
+          "actual_provider",
+          "status",
+          "grid",
+          "grid_sha256",
+          "epsg",
+          "spacing_m",
+          "shape",
+          "valid_cells",
+          "total_cells",
+          "approved_half_km",
+          "context_half_km",
+          "height_min",
+          "height_max",
+          "height_std",
+          "limitations",
+          "seconds"
+        ],
+        "grid_exists": true,
+        "shape": [
+          2600,
+          2600
+        ],
+        "spacing_m": 25
+      },
+      "inherited_roster_metadata": {
+        "provider / lineage": "LINZ",
+        "DTM/DSM": "DTM lidar",
+        "native": "1 m",
+        "CRS / datum": "NZTM2000 / NZVD2016",
+        "licence": "CC BY 4.0"
+      },
+      "proposed_status": "reserve",
+      "signature_fit_reason": "Strong strike-slip control confounds interior role",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Mapped internal collision ridges and valleys",
+        "context": "front, alpine ice and lowlands",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "front, alpine ice and lowlands",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Strong strike-slip control confounds interior role"
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "NZGeology",
+        "Geomorpho",
+        "HydroBASINS"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 2,
+          "reason": "Strong strike-slip control confounds interior role"
+        },
+        "support": {
+          "value": 2,
+          "reason": "saved unqualified numeric context"
+        },
+        "access": {
+          "value": 2,
+          "reason": "retained numeric grid, unqualified"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "Existing 50 km centre/nominal width retained; geodesic proposal still requires exact registration",
+      "cross_category_reuse": true,
+      "reuse_original_bank": "large-M",
+      "cross_current_bank_entries": 1,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Awatere uplands",
+      "plate_reason": "Strong strike-slip control confounds interior role",
+      "plate_access": "retained"
+    },
+    {
+      "candidate_id": "white_mountains",
+      "bank_id": "D02-hinterland",
+      "number": 8,
+      "name": "White Mountains",
+      "country": "USA",
+      "continent": "North America",
+      "parent_region": "Appalachians",
+      "physical_landscape_identity": "white_mountains",
+      "centre_latlon": [
+        44.15,
+        -71.4
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "USGS 3DEP",
+      "provider_route": "USGS",
+      "provider_short": "USGS 3DEP",
+      "product": "bare-earth DEM",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://www.usgs.gov/3d-elevation-program/about-3dep-products-services",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "product dependent",
+      "surface_type": "DTM",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "public domain, confirm source metadata",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "catalogue route only; exact footprint untested",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": null,
+      "retained_evidence": null,
+      "inherited_roster_metadata": {},
+      "proposed_status": "preferred",
+      "signature_fit_reason": "Old collision interior; glacial overprint holds",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Mapped internal collision ridges and valleys",
+        "context": "front, alpine ice and lowlands",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "front, alpine ice and lowlands",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Old collision interior; glacial overprint holds"
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "Collision",
+        "Geomorpho",
+        "HydroBASINS"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 2,
+          "reason": "Old collision interior; glacial overprint holds"
+        },
+        "support": {
+          "value": 1,
+          "reason": "product route without exact eligible support"
+        },
+        "access": {
+          "value": 1,
+          "reason": "catalogue route only; exact footprint untested"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "New explicitly proposed 50 km study; no approved matching footprint",
+      "cross_category_reuse": false,
+      "reuse_original_bank": null,
+      "cross_current_bank_entries": 1,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "White Mountains",
+      "plate_reason": "Old collision interior; glacial overprint holds",
+      "plate_access": "catalogue"
+    },
+    {
+      "candidate_id": "blue_ridge",
+      "bank_id": "D02-hinterland",
+      "number": 9,
+      "name": "Blue Ridge",
+      "country": "USA",
+      "continent": "North America",
+      "parent_region": "Appalachians",
+      "physical_landscape_identity": "blue_ridge",
+      "centre_latlon": [
+        35.7,
+        -82.2
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "USGS 3DEP",
+      "provider_route": "USGS",
+      "provider_short": "USGS 3DEP",
+      "product": "bare-earth DEM",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://www.usgs.gov/3d-elevation-program/about-3dep-products-services",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "product dependent",
+      "surface_type": "DTM",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "public domain, confirm source metadata",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "catalogue route only; exact footprint untested",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": null,
+      "retained_evidence": null,
+      "inherited_roster_metadata": {},
+      "proposed_status": "preferred",
+      "signature_fit_reason": "Eroded collision interior, forest DTM preferred",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Mapped internal collision ridges and valleys",
+        "context": "front, alpine ice and lowlands",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "front, alpine ice and lowlands",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Eroded collision interior, forest DTM preferred"
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "Collision",
+        "Geomorpho",
+        "HydroBASINS"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 2,
+          "reason": "Eroded collision interior, forest DTM preferred"
+        },
+        "support": {
+          "value": 1,
+          "reason": "product route without exact eligible support"
+        },
+        "access": {
+          "value": 1,
+          "reason": "catalogue route only; exact footprint untested"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "New explicitly proposed 50 km study; no approved matching footprint",
+      "cross_category_reuse": false,
+      "reuse_original_bank": null,
+      "cross_current_bank_entries": 1,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Blue Ridge",
+      "plate_reason": "Eroded collision interior, forest DTM preferred",
+      "plate_access": "catalogue"
+    },
+    {
+      "candidate_id": "selkirk_interior",
+      "bank_id": "D02-hinterland",
+      "number": 10,
+      "name": "Selkirk interior",
+      "country": "Canada",
+      "continent": "North America",
+      "parent_region": "Canadian Cordillera",
+      "physical_landscape_identity": "selkirk_interior",
+      "centre_latlon": [
+        51,
+        -117.5
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "Copernicus GLO-30",
+      "provider_route": "COP",
+      "provider_short": "Copernicus GLO-30",
+      "product": "Copernicus DEM GLO-30",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://documentation.dataspace.copernicus.eu/Data/Others/CCM.html",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "1 arc-second, nominal30m; physical longitudinal step varies",
+      "surface_type": "DSM",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "GLO30 public licence, attribution/notice terms apply",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "catalogue route only; exact footprint untested",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": null,
+      "retained_evidence": null,
+      "inherited_roster_metadata": {},
+      "proposed_status": "reserve",
+      "signature_fit_reason": "Accretion/glaciation mix; mechanism not settled",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Mapped internal collision ridges and valleys",
+        "context": "front, alpine ice and lowlands",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "front, alpine ice and lowlands",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Accretion/glaciation mix; mechanism not settled"
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "Geomorpho",
+        "Geomorpho",
+        "HydroBASINS"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 1,
+          "reason": "Accretion/glaciation mix; mechanism not settled"
+        },
+        "support": {
+          "value": 1,
+          "reason": "product route without exact eligible support"
+        },
+        "access": {
+          "value": 1,
+          "reason": "catalogue route only; exact footprint untested"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "New explicitly proposed 50 km study; no approved matching footprint",
+      "cross_category_reuse": false,
+      "reuse_original_bank": null,
+      "cross_current_bank_entries": 1,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Selkirk interior",
+      "plate_reason": "Accretion/glaciation mix; mechanism not settled",
+      "plate_access": "catalogue",
+      "alternative_requestable_source": "NASADEM HGT001 via Earthdata where latitude coverage permits; vegetation-aware qualification required; no order placed"
+    },
+    {
+      "candidate_id": "far_west_nepal_interior",
+      "bank_id": "D02-hinterland",
+      "number": 11,
+      "name": "Far-west Nepal interior",
+      "country": "Nepal",
+      "continent": "Asia",
+      "parent_region": "Himalaya",
+      "physical_landscape_identity": "far_west_nepal_interior",
+      "centre_latlon": [
+        29.65,
+        81.4
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "Copernicus GLO-30",
+      "provider_route": "COP",
+      "provider_short": "Copernicus GLO-30",
+      "product": "Copernicus DEM GLO-30",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://documentation.dataspace.copernicus.eu/Data/Others/CCM.html",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "1 arc-second, nominal30m; physical longitudinal step varies",
+      "surface_type": "DSM",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "GLO30 public licence, attribution/notice terms apply",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "catalogue route only; exact footprint untested",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": null,
+      "retained_evidence": null,
+      "inherited_roster_metadata": {},
+      "proposed_status": "preferred",
+      "signature_fit_reason": "Published internal belt; DSM canopy qualification",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Mapped internal collision ridges and valleys",
+        "context": "front, alpine ice and lowlands",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "front, alpine ice and lowlands",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Published internal belt; DSM canopy qualification"
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "Nepal",
+        "Geomorpho",
+        "HydroBASINS"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 2,
+          "reason": "Published internal belt; DSM canopy qualification"
+        },
+        "support": {
+          "value": 1,
+          "reason": "product route without exact eligible support"
+        },
+        "access": {
+          "value": 1,
+          "reason": "catalogue route only; exact footprint untested"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "New explicitly proposed 50 km study; no approved matching footprint",
+      "cross_category_reuse": false,
+      "reuse_original_bank": null,
+      "cross_current_bank_entries": 1,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Far-west Nepal interior",
+      "plate_reason": "Published internal belt; DSM canopy qualification",
+      "plate_access": "catalogue",
+      "alternative_requestable_source": "NASADEM HGT001 via Earthdata where latitude coverage permits; vegetation-aware qualification required; no order placed"
+    },
+    {
+      "candidate_id": "bhutan_interior",
+      "bank_id": "D02-hinterland",
+      "number": 12,
+      "name": "Bhutan interior",
+      "country": "Bhutan",
+      "continent": "Asia",
+      "parent_region": "Himalaya",
+      "physical_landscape_identity": "bhutan_interior",
+      "centre_latlon": [
+        27.5,
+        90.3
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "Copernicus GLO-30",
+      "provider_route": "COP",
+      "provider_short": "Copernicus GLO-30",
+      "product": "Copernicus DEM GLO-30",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://documentation.dataspace.copernicus.eu/Data/Others/CCM.html",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "1 arc-second, nominal30m; physical longitudinal step varies",
+      "surface_type": "DSM",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "GLO30 public licence, attribution/notice terms apply",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "catalogue route only; exact footprint untested",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": null,
+      "retained_evidence": null,
+      "inherited_roster_metadata": {},
+      "proposed_status": "reserve",
+      "signature_fit_reason": "Independent region within shared Himalayan parent",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Mapped internal collision ridges and valleys",
+        "context": "front, alpine ice and lowlands",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "front, alpine ice and lowlands",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Independent region within shared Himalayan parent"
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "Nepal",
+        "Geomorpho",
+        "HydroBASINS"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 2,
+          "reason": "Independent region within shared Himalayan parent"
+        },
+        "support": {
+          "value": 1,
+          "reason": "product route without exact eligible support"
+        },
+        "access": {
+          "value": 1,
+          "reason": "catalogue route only; exact footprint untested"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "New explicitly proposed 50 km study; no approved matching footprint",
+      "cross_category_reuse": false,
+      "reuse_original_bank": null,
+      "cross_current_bank_entries": 1,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Bhutan interior",
+      "plate_reason": "Independent region within shared Himalayan parent",
+      "plate_access": "catalogue",
+      "alternative_requestable_source": "NASADEM HGT001 via Earthdata where latitude coverage permits; vegetation-aware qualification required; no order placed"
+    },
+    {
+      "candidate_id": "taiwan_central",
+      "bank_id": "D02-hinterland",
+      "number": 13,
+      "name": "Taiwan Central Range",
+      "country": "Taiwan",
+      "continent": "Asia",
+      "parent_region": "Taiwan collision",
+      "physical_landscape_identity": "taiwan_central",
+      "centre_latlon": [
+        23.5,
+        121.05
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "Copernicus GLO-30",
+      "provider_route": "COP",
+      "provider_short": "Copernicus GLO-30",
+      "product": "Copernicus DEM GLO-30",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://documentation.dataspace.copernicus.eu/Data/Others/CCM.html",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "1 arc-second, nominal30m; physical longitudinal step varies",
+      "surface_type": "DSM",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "GLO30 public licence, attribution/notice terms apply",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "catalogue route only; exact footprint untested",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": null,
+      "retained_evidence": null,
+      "inherited_roster_metadata": {},
+      "proposed_status": "reserve",
+      "signature_fit_reason": "Interior proposal; landslides and dense canopy",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Mapped internal collision ridges and valleys",
+        "context": "front, alpine ice and lowlands",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "front, alpine ice and lowlands",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Interior proposal; landslides and dense canopy"
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "Geomorpho",
+        "Geomorpho",
+        "HydroBASINS"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 1,
+          "reason": "Interior proposal; landslides and dense canopy"
+        },
+        "support": {
+          "value": 1,
+          "reason": "product route without exact eligible support"
+        },
+        "access": {
+          "value": 1,
+          "reason": "catalogue route only; exact footprint untested"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "New explicitly proposed 50 km study; no approved matching footprint",
+      "cross_category_reuse": false,
+      "reuse_original_bank": null,
+      "cross_current_bank_entries": 1,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Taiwan Central Range",
+      "plate_reason": "Interior proposal; landslides and dense canopy",
+      "plate_access": "catalogue",
+      "alternative_requestable_source": "NASADEM HGT001 via Earthdata where latitude coverage permits; vegetation-aware qualification required; no order placed"
+    },
+    {
+      "candidate_id": "caucasus_svaneti",
+      "bank_id": "D02-hinterland",
+      "number": 14,
+      "name": "Svaneti interior",
+      "country": "Georgia",
+      "continent": "Asia",
+      "parent_region": "Caucasus",
+      "physical_landscape_identity": "caucasus_svaneti",
+      "centre_latlon": [
+        43,
+        42.7
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "Copernicus GLO-30",
+      "provider_route": "COP",
+      "provider_short": "Copernicus GLO-30",
+      "product": "Copernicus DEM GLO-30",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://documentation.dataspace.copernicus.eu/Data/Others/CCM.html",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "1 arc-second, nominal30m; physical longitudinal step varies",
+      "surface_type": "DSM",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "GLO30 public licence, attribution/notice terms apply",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "catalogue route only; exact footprint untested",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": null,
+      "retained_evidence": null,
+      "inherited_roster_metadata": {},
+      "proposed_status": "reserve",
+      "signature_fit_reason": "Regional hypothesis; alpine confound and access",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Mapped internal collision ridges and valleys",
+        "context": "front, alpine ice and lowlands",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "front, alpine ice and lowlands",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Regional hypothesis; alpine confound and access"
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "Geomorpho",
+        "Geomorpho",
+        "HydroBASINS"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 1,
+          "reason": "Regional hypothesis; alpine confound and access"
+        },
+        "support": {
+          "value": 1,
+          "reason": "product route without exact eligible support"
+        },
+        "access": {
+          "value": 1,
+          "reason": "catalogue route only; exact footprint untested"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "New explicitly proposed 50 km study; no approved matching footprint",
+      "cross_category_reuse": false,
+      "reuse_original_bank": null,
+      "cross_current_bank_entries": 1,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Svaneti interior",
+      "plate_reason": "Regional hypothesis; alpine confound and access",
+      "plate_access": "catalogue",
+      "alternative_requestable_source": "NASADEM HGT001 via Earthdata where latitude coverage permits; vegetation-aware qualification required; no order placed"
+    },
+    {
+      "candidate_id": "western_cascades",
+      "bank_id": "D02-hinterland",
+      "number": 15,
+      "name": "Western Cascades",
+      "country": "USA",
+      "continent": "North America",
+      "parent_region": "Cascades",
+      "physical_landscape_identity": "western_cascades",
+      "centre_latlon": [
+        44.2,
+        -122.2
+      ],
+      "study_width_km": 50,
+      "context_width_km": 65,
+      "gross_area_km2": 2500,
+      "gross_area_basis": "nominal square; ellipsoidal area measured in screening",
+      "eligible_area_km2": null,
+      "geometry_basis": "WGS84 ellipsoidal AEQD centered square; true north at centre; densified geodesic outlines pending screen",
+      "provider": "US3DEP-L",
+      "provider_route": "USGS",
+      "provider_short": "US3DEP-L",
+      "product": "Retained product identified in linked readback; exact lineage still unqualified",
+      "version": "not pinned for future acquisition",
+      "catalogue_url": "https://www.usgs.gov/3d-elevation-program/about-3dep-products-services",
+      "catalogue_url_scope": "prospective route or fallback, not proof of the retained provider identity",
+      "native_spacing_m": null,
+      "effective_spacing_m": null,
+      "native_support_description": "1 m",
+      "surface_type": "DTM lidar",
+      "crs": "unknown for future tiles",
+      "vertical_datum": "unknown for future tiles",
+      "acquisition_date": "unknown for proposed footprint",
+      "licence": "public domain",
+      "access_protocol": "retained local readback plus future provider-specific catalogue request",
+      "access_status": "retained numeric grid, unqualified",
+      "access_evidence_date": "2026-11-13",
+      "retained_id": "western_cascades",
+      "retained_evidence": {
+        "path": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\district_us_cog_20261110\\out\\western_cascades.READBACK.json",
+        "sha256": "df9174a42dfb30a348a29d69c1f80ce5ef09615159932579655339a5b8f15441",
+        "status": "NUMERIC_SAMPLE_RETAINED_NOT_QUALIFIED",
+        "valid_cells": 4326400,
+        "total_cells": 4326400,
+        "failure": null,
+        "grid": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\district_us_cog_20261110\\out\\western_cascades.tif",
+        "grid_sha256": "e1ef4c19a87101e98776dc5ed1e3104deb89a331bd973853a33efb76084ba5d9",
+        "complete_request_set": null,
+        "provider": "US3DEP-L",
+        "limitations": [
+          "Native originals remain provider-hosted; URLs and retained metadata identify them. The actual window is retained at 25 m.",
+          "Finer-than-25 m overview support is explicit; overview construction and source seams still need qualification.",
+          "First valid contributor wins overlaps; no height fitting, datum adjustment, canopy correction or copied-terrain composition.",
+          "No mask or image confirmation and no bank admission is implied. Small-island completeness needs shoreline screening."
+        ],
+        "qualified": false,
+        "readback_keys": [
+          "id",
+          "bank",
+          "provider",
+          "qualified",
+          "source_files",
+          "status",
+          "grid",
+          "grid_sha256",
+          "epsg",
+          "spacing_m",
+          "shape",
+          "valid_cells",
+          "total_cells",
+          "approved_half_km",
+          "context_half_km",
+          "height_min",
+          "height_max",
+          "height_std",
+          "limitations",
+          "seconds"
+        ],
+        "grid_exists": true,
+        "shape": [
+          2080,
+          2080
+        ],
+        "spacing_m": 25
+      },
+      "inherited_roster_metadata": {
+        "provider / lineage": "US3DEP-L",
+        "DTM/DSM": "DTM lidar",
+        "native": "1 m",
+        "CRS / datum": "NAD83 UTM10 / NAVD88",
+        "licence": "public domain",
+        "access risk": "low"
+      },
+      "proposed_status": "reject",
+      "signature_fit_reason": "Volcanic-arc upland is not collision evidence",
+      "claim_level": "ordinal proposal; exact core and mechanism unverified",
+      "core_context_rule": {
+        "core": "Mapped internal collision ridges and valleys",
+        "context": "front, alpine ice and lowlands",
+        "delineated": false,
+        "uncertainty_band_m": null
+      },
+      "neighbors": "front, alpine ice and lowlands",
+      "limitations": [
+        "No new eligible area or qualified example",
+        "Water, works, canopy, ice and role masks unresolved",
+        "Geographic-region suggestion is an inference; verify exact local geology/shore geometry before acquisition",
+        "Volcanic-arc upland is not collision evidence"
+      ],
+      "imagery": {
+        "status": "not inspected in this round",
+        "product": "dated provider orthophoto or Sentinel/Landsat to select later",
+        "date": null
+      },
+      "evidence_ids": [
+        "Geomorpho",
+        "Geomorpho",
+        "HydroBASINS"
+      ],
+      "source_references_path": "ChatGPT/world_model/evidence/ncr13/RESEARCH_SOURCES.json",
+      "scores": {
+        "fit": {
+          "value": 0,
+          "reason": "Volcanic-arc upland is not collision evidence"
+        },
+        "support": {
+          "value": 2,
+          "reason": "saved unqualified numeric context"
+        },
+        "access": {
+          "value": 2,
+          "reason": "retained numeric grid, unqualified"
+        },
+        "diversity": {
+          "value": 2,
+          "reason": "distinct proposed regional identity; common parent sensitivity still applies"
+        }
+      },
+      "footprint_change_from_retained": "Existing 40.0 km study; proposed 50 km square is a separate unapproved footprint",
+      "cross_category_reuse": true,
+      "reuse_original_bank": "M-ALP-UP",
+      "cross_current_bank_entries": 2,
+      "stage4_checks": [
+        "approve roster and exact footprint",
+        "verify local geology/landform identity",
+        "pin item licence, dates, CRS and vertical datum",
+        "effective support <=50 m and uncertainty qualification",
+        "dated imagery and works/water/canopy/ice exclusions",
+        "map core/context roles with complete stencils",
+        "eligible sample 1000-5000 km2, bank >=10000 km2, regional independence and continents",
+        "no-copy envelope and novelty gate remain separate"
+      ],
+      "plate_label": "Western Cascades",
+      "plate_reason": "Volcanic-arc upland is not collision evidence",
+      "plate_access": "retained"
+    }
+  ]
+}

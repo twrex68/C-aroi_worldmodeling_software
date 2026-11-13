@@ -1,0 +1,234 @@
+{
+  "schema": "ncr13-signature-measure-plan-v1",
+  "run_id": "ncr13",
+  "bank_id": "D02-front",
+  "date_local": "2026-11-13",
+  "status": "STAGE_1_SCREENING_PROPOSAL",
+  "qualified_bank": false,
+  "calibrated_generator_envelope": false,
+  "catalogue_release": "Integrator must accept SIGNATURE.md hash in CONTROL.json before Stage 2.",
+  "live_register_access": "unavailable; dated 2026-11-09 snapshot consulted",
+  "earth_measurement_framework": "Manifest v6 reference_use.py and compliant district_descriptors.py route only.",
+  "all_source_use": "relative_landform_comparison",
+  "forbidden_uses": [
+    "absolute_height_fusion",
+    "calibrated_error_weights",
+    "erosion_rate_calibration",
+    "earth_patch_seed"
+  ],
+  "drainage_graph_use": "truncated-mask diagnostics only; never conditioning targets",
+  "complete_support": "All contributing source cells, stencils, segments and windows eligible. Separate certain roles; unknown boundary support excluded.",
+  "source_qualification": "Bare-earth lineage, dated imagery, registration, native/effective resolution, water/works/vegetation holds and datum required per source. Absolute local error remains unknown.",
+  "shared_descriptor_frame": "Existing Earth consumer requires a registered north-up square projected grid and integer coarsening to 50 m. Any new reprojection or variable-metric measurement integration remains separately verified work.",
+  "area_law": {
+    "examples_target": [
+      7,
+      15
+    ],
+    "example_area_km2": [
+      1000,
+      5000
+    ],
+    "bank_area_min_km2": 10000,
+    "continents_target": 3,
+    "t6": "At least five only after evidenced open-bare-earth/geographic shortage; not invoked here."
+  },
+  "natural_border_deviation_fraction_default": 0,
+  "boundary_uncertainty": "Use the full union of competing mapped contacts plus documented positional uncertainty. No automatic fixed buffer substitutes for evidence; if uncertainty cannot be bounded, affected supports are unavailable.",
+  "works_water_vegetation": "Exclude water and glacier surfaces, uncertain ground under canopy, mines/quarries, grading, reservoirs and engineered corridors from terrain metrics. Record sediment/vegetation cover and map/date mismatch. No inferred bathymetry.",
+  "evidence_actions": "Stage 1 read-only research and signature authoring only; no catalogue, payload acquisition, numerical measurement, layout or generation.",
+  "facts": {
+    "path": "consulting - claude/d3_20261112/runs/facts_r4_out/FACTS.json",
+    "sha256": "900850b8ac429f623b69aca364c89bd02a786db46cd8f409a31fd5dec64ad7a3",
+    "class": "D02"
+  },
+  "native_lp_context": {
+    "parent_class_instances": 4,
+    "parent_class_instance_ids": [
+      "LP-E008",
+      "LP-E051",
+      "LP-E052",
+      "LP-E053"
+    ],
+    "parent_class_block_area_km2": 10103208.75,
+    "bank_instance_ids": null,
+    "bank_area_km2": null,
+    "assignment_status": "Front/hinterland allocation remains an LP author-review proposal; combined D02 demand must not be counted twice.",
+    "representative_parent_district": "LP-E051",
+    "parent_native_step_km": [
+      2.246173509136839,
+      1.2116284707703828
+    ],
+    "parent_native_slope_p50_p90_deg": [
+      4.891091606226454,
+      13.619415961898262
+    ]
+  },
+  "role_rules": {
+    "core": "Front-facing structural ridge and valley sectors supported by mapped contractional geology. A ridge-bearing front core is required; piedmont-only or glacier-massif-only landscapes fail the core screen.",
+    "context": "Foreland plains, fans/piedmont, basin edges and the internal collision belt. Capture surrounding transitions approximately 30 percent beyond the study footprint where practical and preserve exact role boundaries.",
+    "natural_neighbors": [
+      "D02-hinterland internal structural terrain",
+      "D11 piedmont/fans",
+      "D09 foreland plains",
+      "D01 alpine/glacial sectors where evidenced"
+    ],
+    "cross_category_confounders": [
+      "D05 old eroded uplands without a demonstrated structural front",
+      "D06 normal-fault ranges",
+      "D08 erosional escarpments",
+      "D11 fan-only or piedmont-only crops",
+      "glacial troughs and cuesta ridges lacking contractional positional evidence"
+    ]
+  },
+  "shared_measures": [
+    {
+      "name": "slope_distribution",
+      "units": "degrees",
+      "definition": "Existing central-difference gradient magnitude converted by atan; retain p50 and p90 with support counts.",
+      "physical_support": {
+        "analysis_spacing_m": 50,
+        "eligibility": "Complete source blocks and complete derivative neighborhood within a certain role."
+      },
+      "implementation_status": "existing district_descriptors.py; no measurement executed",
+      "allowed_use": "relative_landform_comparison after source and role qualification"
+    },
+    {
+      "name": "complete_moving_window_relief",
+      "units": "m",
+      "definition": "Maximum minus minimum on the existing complete physical windows; report median and counts per example/role, including split support.",
+      "physical_support": {
+        "analysis_spacing_m": 50,
+        "window_spans_m": [
+          1000,
+          4000
+        ],
+        "center_strides_m": [
+          250,
+          1000
+        ],
+        "eligibility": "All supporting cells eligible and in the same certain role."
+      },
+      "implementation_status": "existing district_descriptors.py",
+      "allowed_use": "relative_landform_comparison after qualification"
+    },
+    {
+      "name": "complete_segment_height_differences",
+      "units": "m",
+      "definition": "Existing signed/absolute p05,p50,p95 height increments along both grid axes, with all intervening cells eligible.",
+      "physical_support": {
+        "analysis_spacing_m": 50,
+        "lags_m": [
+          50,
+          250,
+          1000
+        ]
+      },
+      "implementation_status": "existing reference_use.py",
+      "allowed_use": "relative-landform roughness comparison, not full slope or process calibration"
+    },
+    {
+      "name": "structure_hurst",
+      "units": "dimensionless",
+      "definition": "Existing log(RMS height increment) versus log(lag) regression on plane-detrended role support; retain pair counts and null when required support is missing.",
+      "physical_support": {
+        "analysis_spacing_m": 50,
+        "lags_m": [
+          100,
+          200,
+          400,
+          800,
+          1600
+        ],
+        "minimum_pairs_per_lag": 100,
+        "minimum_supported_lags": 4
+      },
+      "implementation_status": "existing district_descriptors.py",
+      "allowed_use": "relative-landform comparison only; not a universal fractal claim"
+    },
+    {
+      "name": "hypsometric_4km_mw",
+      "units": "dimensionless",
+      "definition": "Existing (window mean - minimum)/(maximum - minimum), then median of supported windows; zero-relief windows undefined.",
+      "physical_support": {
+        "analysis_spacing_m": 50,
+        "window_span_m": 4000,
+        "center_stride_m": 1000,
+        "minimum_finite_windows": 3
+      },
+      "implementation_status": "existing district_descriptors.py",
+      "allowed_use": "relative-landform comparison after qualification"
+    }
+  ],
+  "bank_specific_measures": [
+    {
+      "name": "structural_ridge_spacing",
+      "units": "km",
+      "definition": "Distance along a strike-normal transect between consecutive distinct, geologically supported ridge-axis crossings. Count each mapped ridge once; do not count subsidiary spurs or equate every crest with a thrust. Retain all complete adjacent intervals and their distribution, not just the strongest periodicity.",
+      "physical_support": {
+        "analysis_spacing_m": 50,
+        "transect_length_m": 40000,
+        "along_strike_transect_step_m": 2000,
+        "placement": "Start at the mapped sector endpoint and advance regularly along its baseline; orient normal to mapped local strike, not image axes. Archive the baseline, strike, all transects and ridge identities before inspection of measurements.",
+        "role": "collision_front_core",
+        "eligibility": "The full interval between both ridges must be supported by certain core and observed terrain. Boundary-cut intervals are censored, not measured. Transect portions in context do not supply core intervals.",
+        "map_scale": "Record original geological map scale and positional uncertainty; unmapped or disputed ridge identity is unavailable."
+      },
+      "implementation_status": "proposed definition; not implemented, independently validated or measured in ncr13",
+      "allowed_use": "ordinal morphology screening and later registered comparison after implementation/validation; no generator conditioning",
+      "literature_range": null,
+      "literature_range_reason": "No read source establishes a population distribution for this exact statistic at this physical support.",
+      "published_observations": {
+        "matched_numeric_range": null,
+        "population": "Source-specific examples only; not a global representative bank.",
+        "resolution": "See cited source applicability limits.",
+        "uncertainty": "Not available for this proposed statistic; no conversion performed."
+      },
+      "proposed_screening_interval": null,
+      "screening_interval_reason": "Keep mechanism-based ordinal screen until qualified examples and matched-support measurements exist.",
+      "citations": [
+        "GODARD_2020",
+        "NEPAL_2019"
+      ]
+    },
+    {
+      "name": "structural_ridge_strike_continuity",
+      "units": "fraction",
+      "definition": "For each systematically placed 20 km along-strike corridor, divide the union length of along-axis projections with a mapped and topographically expressed structural ridge by 20 km. A transverse valley or termination with no ridge counts as a genuine gap; do not bridge it. Overlapping projections count once.",
+      "physical_support": {
+        "corridor_length_m": 20000,
+        "corridor_width_m": 2000,
+        "corridor_step_m": 10000,
+        "analysis_spacing_m": 50,
+        "placement": "Tile mapped ridge sectors from their registered endpoint. Assign local strike before measurement. Report all complete corridors and shorten none to raise scores.",
+        "role": "collision_front_core",
+        "eligibility": "Whole corridor has map and terrain support; uncertain intervals invalidate the scalar and are separately reported as unknown, not zero. Evidence of absence is needed to call a gap.",
+        "geometry": "Curved ridges use the pre-mapped strike baseline; projection is along that baseline, with geodesic/projected physical distances as appropriate."
+      },
+      "implementation_status": "proposed definition; not implemented, independently validated or measured in ncr13",
+      "allowed_use": "ordinal morphology screening and later registered comparison after implementation/validation; no generator conditioning",
+      "literature_range": null,
+      "literature_range_reason": "No read source establishes a population distribution for this exact statistic at this physical support.",
+      "published_observations": {
+        "matched_numeric_range": null,
+        "population": "Source-specific examples only; not a global representative bank.",
+        "resolution": "See cited source applicability limits.",
+        "uncertainty": "Not available for this proposed statistic; no conversion performed."
+      },
+      "proposed_screening_interval": null,
+      "screening_interval_reason": "Keep mechanism-based ordinal screen until qualified examples and matched-support measurements exist.",
+      "citations": [
+        "GODARD_2020",
+        "NEPAL_2019"
+      ]
+    }
+  ],
+  "scientific_uncertainties": [
+    "No bank-specific LP allocation or matched Earth envelope exists.",
+    "Thrust positions, fold axes and topographic ridges need not coincide; ridge identity requires map review.",
+    "Active and eroded analogues cannot be pooled as independent samples of the same process state.",
+    "Mountain-canopy and mixed acquisition uncertainty remain source-specific."
+  ],
+  "calibration_release": "No conditioning until qualified examples, pinned implementation, independent checks and applicable author gates."
+}
+

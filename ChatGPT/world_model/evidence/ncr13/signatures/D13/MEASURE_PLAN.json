@@ -1,0 +1,189 @@
+{
+  "schema": "ncr13-signature-measure-plan-v1",
+  "run_id": "ncr13",
+  "stage": 1,
+  "date_local": "2026-11-13",
+  "status": "PROPOSED_SIGNATURE_NOT_CALIBRATED",
+  "facts": {
+    "path": "consulting - claude/d3_20261112/runs/facts_r4_out/FACTS.json",
+    "sha256": "900850b8ac429f623b69aca364c89bd02a786db46cd8f409a31fd5dec64ad7a3",
+    "hash_verified": true
+  },
+  "authority": {
+    "catalogue_selection_released": false,
+    "source_qualification": false,
+    "terrain_generation": false,
+    "bank_qualification": false
+  },
+  "shared_descriptors": {
+    "consumer": "ChatGPT/world_model/reference_use.py with manifest v6 source-use contract",
+    "extractor": "ChatGPT/world_model/district_descriptors.py schema district-descriptors-v3; compliant measures only",
+    "comparison_spacing_m": 50,
+    "support_rule": "Only complete eligible source blocks, stencils, windows and segments in one certain role. Dry-land terrain descriptors exclude water, uncertain boundary bands, works and unqualified vegetation. Preserve raw data.",
+    "slope": {
+      "units": "degrees",
+      "summary": [
+        "p50",
+        "p90"
+      ],
+      "support": "Existing complete gradient stencil at common 50 m comparison spacing; retain supported distribution."
+    },
+    "relief": {
+      "units": "m",
+      "definition": "max(height)-min(height)",
+      "window_extent_m": [
+        1000,
+        4000
+      ],
+      "centre_stride_m": [
+        250,
+        1000
+      ],
+      "aggregation": "Existing complete-window medians; fewer than three supported centres is null."
+    },
+    "relative_height_differences": {
+      "units": "m",
+      "lags_m": [
+        50,
+        250,
+        1000
+      ],
+      "support": "Complete eligible horizontal and vertical segments in reference_use.py; these are not full slopes."
+    },
+    "hurst": {
+      "units": "dimensionless",
+      "definition": "Existing log(RMS plane-detrended height increment) versus log(lag) slope",
+      "lags_m": [
+        100,
+        200,
+        400,
+        800,
+        1600
+      ],
+      "support": "At least four positive-RMS lags with at least 100 complete segment pairs each under existing implementation."
+    },
+    "hypsometry": {
+      "units": "dimensionless",
+      "definition": "(mean-min)/(max-min) within complete 4 km windows",
+      "support": "Existing median with at least three finite supported windows; zero relief is undefined, not zero."
+    },
+    "routing": "Truncated-mask drainage density, graph, depression and slope-area quantities remain diagnostics only.",
+    "allowed_use": "Relative landform comparison only after source qualification; no absolute-height fusion, invented error weights, erosion calibration, Earth-patch export or novel extractor implementation."
+  },
+  "protocol_note": "Numerical support lengths, smoothing tolerances and detection floors below are proposed measurement protocol parameters fixed before candidates, not published bank thresholds or generator acceptance intervals. Feasibility requires validation with the eventual source.",
+  "quality": {
+    "example_area_km2": [
+      1000,
+      5000
+    ],
+    "bank_area_min_km2": 10000,
+    "examples_normal": [
+      7,
+      15
+    ],
+    "continents_where_possible": 3,
+    "t6": "At least five only after an evidenced open bare-earth shortage for these scoped banks. No exception invoked in Stage 1.",
+    "areas": "Report full geomorphic landscape, eligible dry-land core, mapped water, uncertain areas and context separately. A context-only frame is not a core example; do not use water to imply measured terrain or inflate support.",
+    "context": "Capture approximately 30 percent wider border context; register actual geometry before selection. Context supports transitions only.",
+    "uncertainty": "Boundary band width comes from geolocation, registration, water-level movement and interpretive uncertainty; null until supported. Do not silently assume a one-cell band."
+  },
+  "native_lp_comparability": "D3 native parent cells are kilometres wide and class statistics include mixed land/water roles. They are not 25/50 m Earth targets or relief multipliers.",
+  "bank_id": "D13",
+  "bank_name": "lake-rich lowland",
+  "family": "H",
+  "native_lp_context": {
+    "parent_class": "D13",
+    "instances": 4,
+    "instance_ids": [
+      "LP-E037",
+      "LP-E038",
+      "LP-E039",
+      "LP-E040"
+    ],
+    "block_area_km2": 6357257.875,
+    "representative": "LP-E037",
+    "native_step_km": [
+      2.246173509136839,
+      1.436408086041351
+    ],
+    "slope_p50_p90_deg": [
+      0,
+      0.4960025525915731
+    ],
+    "bank_assignment": "Class demand only; no fine polygon or new lake/course binding.",
+    "carrand": "84.50455474853516 m median and p5 in FACTS are water-influenced parent context. The flat Carrand surface is not a zero-relief land target."
+  },
+  "mechanism": "A dry-land lowland mosaic containing multiple natural lakes, separating land and water roles. Glacial/scoured, depositional and other documented origins stay labelled; lake presence alone does not establish lowland morphology.",
+  "core": "Mapped lowland dry ground interspersed with multiple lakes and connecting drainage. Shared terrain descriptors use only supported dry-land core. Lake geometry uses a separate registered natural-landscape domain containing both land and water.",
+  "context": "Upland rim, wetlands, receiving streams and large-lake shore transitions. Large-lake shore-only landscapes belong to a separate D17-lake comparison; high plateaus are not accepted as lowland simply because they contain lakes.",
+  "natural_neighbors": [
+    "low-relief plain D09",
+    "lake-margin transition D17-lake",
+    "rounded or structural uplands",
+    "wetlands and connecting fluvial corridors"
+  ],
+  "cross_category_confounders": [
+    "D17 single-lake shore band",
+    "high-elevation plateau or alpine tarn fields",
+    "coastal lagoon or salt-marsh mosaics",
+    "reservoirs and flooded mines",
+    "seasonal inundation and canopy-obscured wetlands"
+  ],
+  "exclusions": "Exclude engineered/unknown water types from natural-lake statistics, with unmapped classification retained as uncertainty. Do not count coastal pools, ice or radar/DSM flats as lakes. Reservoir status needs independent checks; a default inventory type is insufficient. Preserve true natural depressions.",
+  "ordinal_screen": "Require mapped lowland morphology, several separated natural lake basins, dry-land core support and visible land-water transitions. Report lake fraction/size as unavailable until geometry/date/completeness permit measurement. No minimum lake fraction is invented.",
+  "bank_specific_measures": [
+    {
+      "id": "lake_area_fraction",
+      "name": "Natural lake area fraction",
+      "units": "dimensionless",
+      "definition": "For pre-registered natural lowland domain C, f=A(C intersect union of dated natural lake water polygons with whole-lake area >= A_min))/A(C). C contains dry land plus lake water, excludes confirmed works before measurement and never substitutes the dry-land terrain mask. Clip water only for fraction. Report coverage and uncertain water area separately; if U is unresolved area, retain lower/upper fraction bounds A(Wcertain)/A(C) and [A(Wcertain)+A(U)]/A(C), without treating them as point estimates.",
+      "physical_support": {
+        "domain": "Each complete 1000-5000 km2 proposed landscape plus registered context",
+        "comparison_geometry_m": 50,
+        "minimum_lake_area_km2": 0.1,
+        "minimum_area_status": "Initial HydroLAKES inventory censoring floor, not verified local completeness. Raise to the common supported floor across compared sources when local evidence requires; retain the original censored result.",
+        "date": "Per-polygon survey/acquisition or documented inventory epoch; unknown epoch yields an inventory-only diagnostic.",
+        "seasonality": "Stable natural lakes are primary; seasonal expansion and temporary lakes are separate dated strata. Never union many dates into a single permanent-water mask."
+      },
+      "implementation_status": "proposed_definition_not_implemented_or_independently_validated",
+      "allowed_use": "Ordinal catalogue screen and future source measurement proposal only; no generator conditioning or source qualification",
+      "citations": [
+        "hydrolakes",
+        "hydrolakes-tech",
+        "jrc-water"
+      ],
+      "literature_range": null,
+      "literature_range_reason": "No universal lowland lake-fraction envelope is supplied. HydroLAKES 10 ha is a detection/inventory definition, not a landform criterion.",
+      "proposed_screening_interval": null,
+      "proposed_screening_interval_reason": "No scientifically supported numerical class threshold at this matched support has been established."
+    },
+    {
+      "id": "lake_size_distribution",
+      "name": "Censored natural lake-size distribution",
+      "units": "km2 and dimensionless empirical cumulative fraction",
+      "definition": "For natural lakes whose polygon centroid lies in C, use their entire verified polygon area, including parts outside C supported by context. Retain lake identifiers; connected-basin split rules and reservoir exclusions are fixed in metadata. Compute an empirical cumulative distribution of whole-lake area above common A_min and report count, median and p90 only when supported. Incomplete edge polygons are censored and counted separately, never measured as clipped small lakes.",
+      "physical_support": {
+        "domain": "Same registered C as lake fraction; context must include whole sampled polygons",
+        "comparison_geometry_m": 50,
+        "minimum_lake_area_km2": 0.1,
+        "below_floor": "Not observed; never estimate missing lake counts by extrapolating a power law.",
+        "date_and_seasonality": "Same natural-lake cohort and dated water policy as lake_area_fraction."
+      },
+      "implementation_status": "proposed_definition_not_implemented_or_independently_validated",
+      "allowed_use": "Ordinal catalogue screen and future source measurement proposal only; no generator conditioning or source qualification",
+      "citations": [
+        "hydrolakes-tech"
+      ],
+      "literature_range": null,
+      "literature_range_reason": "No defensible universal size exponent or quantile range at matched mapping support is established; heterogeneous inventory completeness and segmentation prevent one.",
+      "proposed_screening_interval": null,
+      "proposed_screening_interval_reason": "No scientifically supported numerical class threshold at this matched support has been established."
+    }
+  ],
+  "scientific_gaps": [
+    "Dry-land core area and complete 4 km window availability may be limited by water fragmentation.",
+    "Local lake completeness, natural/regulated status, dates and vegetation-obscured shorelines remain unverified.",
+    "Carrand water/shore geometry and authored outlets remain fixed obligations; no bathymetry is inferred."
+  ]
+}
+

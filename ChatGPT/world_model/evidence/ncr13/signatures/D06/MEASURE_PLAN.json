@@ -1,0 +1,235 @@
+{
+  "schema": "ncr13-signature-measure-plan-v1",
+  "run_id": "ncr13",
+  "bank_id": "D06",
+  "date_local": "2026-11-13",
+  "status": "STAGE_1_SCREENING_PROPOSAL",
+  "qualified_bank": false,
+  "calibrated_generator_envelope": false,
+  "catalogue_release": "Integrator must accept SIGNATURE.md hash in CONTROL.json before Stage 2.",
+  "live_register_access": "unavailable; dated 2026-11-09 snapshot consulted",
+  "earth_measurement_framework": "Manifest v6 reference_use.py and compliant district_descriptors.py route only.",
+  "all_source_use": "relative_landform_comparison",
+  "forbidden_uses": [
+    "absolute_height_fusion",
+    "calibrated_error_weights",
+    "erosion_rate_calibration",
+    "earth_patch_seed"
+  ],
+  "drainage_graph_use": "truncated-mask diagnostics only; never conditioning targets",
+  "complete_support": "All contributing source cells, stencils, segments and windows eligible. Separate certain roles; unknown boundary support excluded.",
+  "source_qualification": "Bare-earth lineage, dated imagery, registration, native/effective resolution, water/works/vegetation holds and datum required per source. Absolute local error remains unknown.",
+  "shared_descriptor_frame": "Existing Earth consumer requires a registered north-up square projected grid and integer coarsening to 50 m. Any new reprojection or variable-metric measurement integration remains separately verified work.",
+  "area_law": {
+    "examples_target": [
+      7,
+      15
+    ],
+    "example_area_km2": [
+      1000,
+      5000
+    ],
+    "bank_area_min_km2": 10000,
+    "continents_target": 3,
+    "t6": "At least five only after evidenced open-bare-earth/geographic shortage; not invoked here."
+  },
+  "natural_border_deviation_fraction_default": 0,
+  "boundary_uncertainty": "Use the full union of competing mapped contacts plus documented positional uncertainty. No automatic fixed buffer substitutes for evidence; if uncertainty cannot be bounded, affected supports are unavailable.",
+  "works_water_vegetation": "Exclude water and glacier surfaces, uncertain ground under canopy, mines/quarries, grading, reservoirs and engineered corridors from terrain metrics. Record sediment/vegetation cover and map/date mismatch. No inferred bathymetry.",
+  "evidence_actions": "Stage 1 read-only research and signature authoring only; no catalogue, payload acquisition, numerical measurement, layout or generation.",
+  "facts": {
+    "path": "consulting - claude/d3_20261112/runs/facts_r4_out/FACTS.json",
+    "sha256": "900850b8ac429f623b69aca364c89bd02a786db46cd8f409a31fd5dec64ad7a3",
+    "class": "D06"
+  },
+  "native_lp_context": {
+    "parent_class_instances": 2,
+    "parent_class_instance_ids": [
+      "LP-E067",
+      "LP-E068"
+    ],
+    "parent_class_block_area_km2": 2045518.125,
+    "bank_instance_ids": [
+      "LP-E067",
+      "LP-E068"
+    ],
+    "bank_area_km2": 2045518.125,
+    "assignment_status": "One extensional family under T3; no new district reinterpretation.",
+    "representative_parent_district": "LP-E067",
+    "parent_native_step_km": [
+      2.246173509136839,
+      1.84480257327718
+    ],
+    "parent_native_slope_p50_p90_deg": [
+      0.31425820096711377,
+      2.007019756244834
+    ]
+  },
+  "role_rules": {
+    "core": "At least one complete range-basin-range association, with mapped ranges and axial basin floor as separate core roles. Demonstrated repetition supplies the ordinal screen; no invented spacing cutoff.",
+    "context": "Fan and bajada margins, bedrock pediments, regional uplands, terminal water and onward drainage. Fans are context for slope/relief comparisons but a separately identified part of the composite basin-fill fraction.",
+    "natural_neighbors": [
+      "D11 fans and bajadas",
+      "D09 basin-floor plains",
+      "D07 localized rift corridors",
+      "D08 regional plateaus",
+      "D13/D17 lake-related margins where present"
+    ],
+    "cross_category_confounders": [
+      "D02 contractional parallel ridges",
+      "D07 single dominant rift corridor without repeated block-range organization",
+      "D11 piedmont-only landscapes",
+      "D09/A5 isolated intermontane plains",
+      "structural relief or buried fill thickness mistaken for surface topographic relief"
+    ]
+  },
+  "shared_measures": [
+    {
+      "name": "slope_distribution",
+      "units": "degrees",
+      "definition": "Existing central-difference gradient magnitude converted by atan; retain p50 and p90 with support counts.",
+      "physical_support": {
+        "analysis_spacing_m": 50,
+        "eligibility": "Complete source blocks and complete derivative neighborhood within a certain role."
+      },
+      "implementation_status": "existing district_descriptors.py; no measurement executed",
+      "allowed_use": "relative_landform_comparison after source and role qualification"
+    },
+    {
+      "name": "complete_moving_window_relief",
+      "units": "m",
+      "definition": "Maximum minus minimum on the existing complete physical windows; report median and counts per example/role, including split support.",
+      "physical_support": {
+        "analysis_spacing_m": 50,
+        "window_spans_m": [
+          1000,
+          4000
+        ],
+        "center_strides_m": [
+          250,
+          1000
+        ],
+        "eligibility": "All supporting cells eligible and in the same certain role."
+      },
+      "implementation_status": "existing district_descriptors.py",
+      "allowed_use": "relative_landform_comparison after qualification"
+    },
+    {
+      "name": "complete_segment_height_differences",
+      "units": "m",
+      "definition": "Existing signed/absolute p05,p50,p95 height increments along both grid axes, with all intervening cells eligible.",
+      "physical_support": {
+        "analysis_spacing_m": 50,
+        "lags_m": [
+          50,
+          250,
+          1000
+        ]
+      },
+      "implementation_status": "existing reference_use.py",
+      "allowed_use": "relative-landform roughness comparison, not full slope or process calibration"
+    },
+    {
+      "name": "structure_hurst",
+      "units": "dimensionless",
+      "definition": "Existing log(RMS height increment) versus log(lag) regression on plane-detrended role support; retain pair counts and null when required support is missing.",
+      "physical_support": {
+        "analysis_spacing_m": 50,
+        "lags_m": [
+          100,
+          200,
+          400,
+          800,
+          1600
+        ],
+        "minimum_pairs_per_lag": 100,
+        "minimum_supported_lags": 4
+      },
+      "implementation_status": "existing district_descriptors.py",
+      "allowed_use": "relative-landform comparison only; not a universal fractal claim"
+    },
+    {
+      "name": "hypsometric_4km_mw",
+      "units": "dimensionless",
+      "definition": "Existing (window mean - minimum)/(maximum - minimum), then median of supported windows; zero-relief windows undefined.",
+      "physical_support": {
+        "analysis_spacing_m": 50,
+        "window_span_m": 4000,
+        "center_stride_m": 1000,
+        "minimum_finite_windows": 3
+      },
+      "implementation_status": "existing district_descriptors.py",
+      "allowed_use": "relative-landform comparison after qualification"
+    }
+  ],
+  "bank_specific_measures": [
+    {
+      "name": "range_spacing",
+      "units": "km",
+      "definition": "Distance along a strike-normal transect between consecutive distinct mapped normal-fault range axes, with the intervening basin identity retained. Reject a fault scarp or subsidiary spur as a separate range unless geological mapping establishes a separate block.",
+      "physical_support": {
+        "analysis_spacing_m": 50,
+        "transect_length_m": 50000,
+        "along_strike_transect_step_m": 5000,
+        "placement": "Regular transects from registered sector origin, normal to mapped regional range strike. Retain every complete pair; mark boundary-truncated or longer-than-support pairs censored.",
+        "eligibility": "A full ridge-basin-ridge interval with qualified map and terrain support. One isolated range or a basin-only crop cannot supply this measure."
+      },
+      "implementation_status": "proposed definition; not implemented, independently validated or measured in ncr13",
+      "allowed_use": "ordinal morphology screening and later registered comparison after implementation/validation; no generator conditioning",
+      "literature_range": null,
+      "literature_range_reason": "No read source establishes a population distribution for this exact statistic at this physical support.",
+      "published_observations": {
+        "matched_numeric_range": null,
+        "population": "Source-specific examples only; not a global representative bank.",
+        "resolution": "See cited source applicability limits.",
+        "uncertainty": "Not available for this proposed statistic; no conversion performed."
+      },
+      "proposed_screening_interval": null,
+      "screening_interval_reason": "Keep mechanism-based ordinal screen until qualified examples and matched-support measurements exist.",
+      "citations": [
+        "USGS_BR",
+        "HERGARTEN_2024"
+      ]
+    },
+    {
+      "name": "basin_fill_area_fraction",
+      "units": "fraction",
+      "definition": "Planimetric area of mapped surficial basin-fill deposits divided by the total dry-land area of a complete 40 km square structural landscape. Numerator includes mapped axial alluvium, lacustrine/playa deposits and fan/bajada fill; excludes bedrock pediments, ranges, water and glacier surfaces. It is a composite landscape measure, not a slope threshold or subsurface sediment-volume estimate.",
+      "physical_support": {
+        "window_size_m": [
+          40000,
+          40000
+        ],
+        "window_step_m": 40000,
+        "placement": "Nonoverlapping windows aligned to registered regional strike and origin, fixed before scoring.",
+        "analysis_spacing_m": 50,
+        "eligibility": "Complete geological classification and land/water mask over each window. All retained dry-land contributions must have qualified observation support; uncertain contacts make the exact scalar unavailable. Do not renormalize around missing or engineered areas.",
+        "roles": "Range, axial basin floor and fan-fill areas retained separately. Fan area participates only in this composite fraction, not in a D06 ridge core slope summary.",
+        "denominator": "Complete mapped dry land in window, including range and fill roles; water area reported separately."
+      },
+      "implementation_status": "proposed definition; not implemented, independently validated or measured in ncr13",
+      "allowed_use": "ordinal morphology screening and later registered comparison after implementation/validation; no generator conditioning",
+      "literature_range": null,
+      "literature_range_reason": "No read source establishes a population distribution for this exact statistic at this physical support.",
+      "published_observations": {
+        "matched_numeric_range": null,
+        "population": "Source-specific examples only; not a global representative bank.",
+        "resolution": "See cited source applicability limits.",
+        "uncertainty": "Not available for this proposed statistic; no conversion performed."
+      },
+      "proposed_screening_interval": null,
+      "screening_interval_reason": "Keep mechanism-based ordinal screen until qualified examples and matched-support measurements exist.",
+      "citations": [
+        "USGS_BR"
+      ]
+    }
+  ],
+  "scientific_uncertainties": [
+    "Geological mapping must separate fill from bedrock pediments and identify extensional blocks.",
+    "The repeated structure may exceed one allowed example's size; incomplete intervals remain censored.",
+    "The fill fraction depends on a fixed mapped denominator and cannot be recovered from low elevation alone.",
+    "Open bare-earth continental breadth and T6 feasibility remain untested."
+  ],
+  "calibration_release": "No conditioning until qualified examples, pinned implementation, independent checks and applicable author gates."
+}
+

@@ -1,0 +1,62 @@
+{
+  "schema": "ncr13-signature-measure-plan-v1",
+  "bank_id": "D05",
+  "stage": 1,
+  "status": "proposed_not_calibrated",
+  "date": "2026-11-13",
+  "facts_sha256": "900850b8ac429f623b69aca364c89bd02a786db46cd8f409a31fd5dec64ad7a3",
+  "native_lp_context": {"instances": ["LP-E009", "LP-E010"], "block_area_km2": 494334.203125, "representative": "LP-E010", "representative_native_steps_km": [2.246173509136839, 1.3637344869852126], "slope_p50_p90_deg": [1.0789830377047598, 6.152506576450692], "allowed_use": "context_only_not_50m_target"},
+  "comparison_contract": {
+    "implementation": ["reference_use.py", "district_descriptors.py"],
+    "manifest": "profiles/lp_production_manifest_v6.json",
+    "analysis_spacing_m": 50,
+    "mask_rule": "all_contributing_cells_eligible",
+    "role_rule": "separate_roles_exclude_uncertain_boundaries",
+    "physical_geometry": "Use registered metric coordinates and physical cell areas; future LP comparison must use its latitude-dependent metric adapter.",
+    "allowed_use": "relative_landform_comparison_after_source_qualification",
+    "forbidden_uses": ["absolute_height_fusion", "calibrated_error_weights", "erosion_rate_calibration", "earth_patch_seed", "truncated_mask_routing_as_conditioning_envelope"],
+    "unknown_local_absolute_error": null
+  },
+  "shared_measures": [
+    {"name": "slope_p50_deg_and_slope_p90_deg", "units": "degrees", "definition": "Distribution of arctan gradient magnitude on complete eligible slope stencils, summarized by existing extractor.", "physical_support": "50 m comparison grid and complete finite-difference stencil", "implementation_status": "existing_compliant_path", "allowed_use": "relative_core_comparison_after_qualification", "literature_range": null, "range_reason": "No bank-specific matched-support range established", "citation": "district_descriptors.py:_slope_fields and reference_measures; manifest v6"},
+    {"name": "relief_1km_mw_m_and_relief_4km_mw_m", "units": "m", "definition": "Maximum minus minimum within complete physical windows; existing extractor summarizes eligible windows.", "physical_support": "1 km extent with 250 m center stride; 4 km extent with 1 km center stride; 50 m grid", "implementation_status": "existing_compliant_path", "allowed_use": "relative_core_comparison_after_qualification", "literature_range": null, "range_reason": "No qualified D05 envelope", "citation": "district_descriptors.py:MW_WINDOWS and summarize_frames"},
+    {"name": "complete_segment_roughness_and_structure_hurst", "units": "m and dimensionless", "definition": "Complete eligible height-increment segments; Hurst is existing log RMS increment versus log lag slope after plane detrending.", "physical_support": "Relative differences at 50, 250, 1000 m; Hurst lags 100, 200, 400, 800, 1600 m with current support sufficiency rules", "implementation_status": "existing_compliant_path", "allowed_use": "relative_core_comparison_after_qualification", "literature_range": null, "range_reason": "No universal D05 Hurst or roughness interval", "citation": "reference_use.py:relative_descriptors; district_descriptors.py:HURST_LAGS_M and summarize_frames"},
+    {"name": "hypsometric_4km_mw", "units": "dimensionless", "definition": "Existing complete-window (mean minus minimum)/(maximum minus minimum); zero relief is unavailable.", "physical_support": "Complete 4 km windows at 1 km center stride on 50 m support", "implementation_status": "existing_compliant_path", "allowed_use": "relative_core_comparison_after_qualification", "literature_range": null, "range_reason": "No qualified D05 envelope", "citation": "district_descriptors.py:summarize_frames"}
+  ],
+  "bank_specific_measures": [
+    {
+      "name": "ridge_top_signed_laplacian_m_inv",
+      "units": "1/m",
+      "definition": "Least-squares z=a*x^2+b*x*y+c*y^2+d*x+e*y+f in local metres; report 2*(a+c) at independently mapped ridge stations. Negative is convex. Keep signed per-station values, distribution and fit residuals.",
+      "physical_support": {"analysis_spacing_m": 50, "disk_radius_m": 250, "ridge_station_spacing_m": 250, "selection": "All preregistered mapped-divide stations whose entire disk is eligible rounded-upland core and does not intersect a valley floor"},
+      "implementation_status": "proposed_not_implemented_or_independently_validated",
+      "allowed_use": "ordinal_screen_then_pilot_definition_review_only",
+      "literature_range": null,
+      "range_reason": "Perron et al. study selected laser-altimetry sites, not the full D05 family or this 500 m diameter estimator; no transferable range.",
+      "published_observations": "Hilltop Laplacian is linked to hillslope transport under restrictive equilibrium assumptions; no process-rate inference authorized.",
+      "native_lp_context": null,
+      "proposed_screening_interval": null,
+      "citation": {"source_id": "PERRON2009", "doi": "10.1038/nature08174", "location": "Methods Summary, topographic analysis; Figure 3", "url": "https://geosci.uchicago.edu/~kite/doc/Perron_et_al_2009.pdf"},
+      "unavailable_if": ["unresolved crown at 50 m", "disk crosses mapped valley floor or uncertain role", "missing ground observations or works/water", "independent mapping of ridge absent"]
+    },
+    {
+      "name": "mapped_tributary_valley_spacing_km",
+      "units": "km",
+      "definition": "Along-transect distance between successive comparable independently mapped tributary valley axes on the same flank. Retain all complete intervals and labels; do not infer a universal drainage order from a truncated DEM.",
+      "physical_support": {"analysis_spacing_m": 50, "transect_length_m": 4000, "ridge_station_spacing_m": 1000, "orientation": "Normal to local mapped ridge trend, recorded before measuring values", "selection": "All registered transects with complete eligible intervening support and independent valley-axis evidence"},
+      "implementation_status": "proposed_not_implemented_or_independently_validated",
+      "allowed_use": "ordinal_screen_then_pilot_definition_review_only",
+      "literature_range": null,
+      "range_reason": "Literature spectral wavelength from selected uniform-spacing sites is not identical to this mapped interval metric and may be below 50 m effective support.",
+      "published_observations": "Valley spacing varies with hillslope/fluvial process balance and substrate; selected sites omit strongly structural or landslide-dominated forms.",
+      "native_lp_context": null,
+      "proposed_screening_interval": null,
+      "citation": {"source_id": "PERRON2009", "doi": "10.1038/nature08174", "location": "Figure 1; main text valley-spacing methods and selected field population", "url": "https://geosci.uchicago.edu/~kite/doc/Perron_et_al_2009.pdf"},
+      "unavailable_if": ["no comparable valley pair", "valley axes unresolved at comparison support", "interval clipped by source boundary", "mixed trunk and tributary populations", "incomplete evidence for axis identity"]
+    }
+  ],
+  "literature_numbers_imported": false,
+  "support_choices_are_classification_thresholds": false,
+  "core_context_policy": "Rounded upland divide and branching valley core; neighboring plains, structural or sharper ranges remain context. Explicit uncertain bands follow evidence and all measurement supports must avoid them.",
+  "next_gate": "Integrator accepts SIGNATURE.md hash in CONTROL.json before catalogue selection."
+}

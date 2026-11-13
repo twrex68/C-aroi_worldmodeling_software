@@ -1,0 +1,117 @@
+{
+  "schema": "ncr13-signature-sources-v1",
+  "run_id": "ncr13",
+  "bank_id": "D02-front",
+  "access_date": "2026-11-13",
+  "live_reference_register": {
+    "url": "https://docs.google.com/document/d/1O8O5Lqu1HDhhRYF4iR6n4nOtc8lP4601ff8SH-ZaBGg",
+    "status": "inaccessible per CONTROL.json; not consulted live",
+    "fallback": "LOCAL_REGISTER"
+  },
+  "local_sources": [
+    {
+      "id": "LOCAL_RUNBOOK",
+      "path": "ChatGPT/world_model/runbooks/nine_class_20261112/00_FULL_INSTRUCTIONS.md",
+      "read_date": "2026-11-13",
+      "claim_supported": "T2/T3 bank identities, qualification laws, source-use holds and signature-before-catalogue release."
+    },
+    {
+      "id": "LOCAL_TASKS",
+      "path": "ChatGPT/world_model/runbooks/nine_class_20261112/BANK_TASKS.md",
+      "read_date": "2026-11-13",
+      "claim_supported": "Assigned mechanism, two proposed class measures, core/context roles and unverified retained leads."
+    },
+    {
+      "id": "LOCAL_BRIEF",
+      "path": "ChatGPT/world_model/TERRAIN_REFERENCE_ASSEMBLY_BRIEF_2026-11-09.md",
+      "read_date": "2026-11-13",
+      "location": "Sections 3-5, with 12 November correction at head",
+      "claim_supported": "Morphological taxonomy, natural-border context and source discipline. Old area-demand/single-use sizing and 25 m defaults are superseded for generative banks."
+    },
+    {
+      "id": "LOCAL_REGISTER",
+      "path": "ChatGPT/world_model/evidence/source_register_snapshot_20261109/register_cearoi_references.md",
+      "read_date": "2026-11-13",
+      "claim_supported": "Dated provider and methodological starting list only.",
+      "limits": "Snapshot fetched 9 November. Live Google Doc inaccessible in CONTROL; no claim of live consultation or update. Its older count and spacing language is superseded."
+    },
+    {
+      "id": "LOCAL_FACTS",
+      "path": "consulting - claude/d3_20261112/runs/facts_r4_out/FACTS.json",
+      "sha256": "900850b8ac429f623b69aca364c89bd02a786db46cd8f409a31fd5dec64ad7a3",
+      "read_date": "2026-11-13",
+      "claim_supported": "Native class demand, representative district and parent-scale context only."
+    },
+    {
+      "id": "LOCAL_CONSUMER",
+      "path": "ChatGPT/world_model/reference_use.py",
+      "read_date": "2026-11-13",
+      "location": "validate_use_contract, _comparison_support, relative_descriptors",
+      "claim_supported": "DTM-only relative-landform comparison, complete 50 m blocks and eligible segments, separate roles and uncertainty exclusions."
+    },
+    {
+      "id": "LOCAL_DESCRIPTORS",
+      "path": "ChatGPT/world_model/district_descriptors.py",
+      "read_date": "2026-11-13",
+      "location": "MW_WINDOWS, HURST_LAGS_M, FrameMeasure, summarize_frames, reference_measures, conditioning_ranges",
+      "claim_supported": "Existing common-support slope, relief, Hurst and hypsometry definitions; routing diagnostics excluded from conditioning."
+    }
+  ],
+  "primary_sources": [
+    {
+      "id": "GODARD_2020",
+      "title": "Hillslope denudation and morphologic response to a rock uplift gradient",
+      "url": "https://esurf.copernicus.org/articles/8/221/2020/",
+      "access_date": "2026-11-13",
+      "location": "Abstract; sections 1 and 3.1, particularly 3.1.1",
+      "claim_supported": "Valensole frontal deformation is interpreted jointly with geology and high-resolution hillslope morphology; terrain scale matters.",
+      "applicability_limits": "Study uses 1 m lidar and 30 m curvature support. It supplies neither a transferable ridge-spacing range nor a 50 m curvature calibration.",
+      "read_scope": "source text read"
+    },
+    {
+      "id": "NEPAL_2019",
+      "title": "Millennial-scale denudation rates in the Himalaya of Far Western Nepal",
+      "url": "https://esurf.copernicus.org/articles/7/969/2019/",
+      "access_date": "2026-11-13",
+      "location": "Geologic setting; Figure 3 and tectonostratigraphic-unit descriptions",
+      "claim_supported": "Mapped tectonostratigraphic boundaries separate the frontal Subhimalaya from internal units.",
+      "applicability_limits": "Far Western Nepal context, not a generic ridge metric or proof of open bare-earth coverage. Topographic ruggedness alone does not assign subtype.",
+      "read_scope": "source text read"
+    },
+    {
+      "id": "SWISS_ALTI",
+      "title": "swissALTI3D",
+      "url": "https://www.swisstopo.admin.ch/en/height-model-swissalti3d",
+      "access_date": "2026-11-13",
+      "location": "Structure; Coordinate system; Quality",
+      "claim_supported": "Terrain product removes vegetation/development, but nominal grid spacing can oversample observations and acquisition methods vary.",
+      "applicability_limits": "Future source-specific release metadata must distinguish lidar, stereo and manual updates. Provider accuracy is not measured local error.",
+      "read_scope": "source text read"
+    },
+    {
+      "id": "USGS_3DEP",
+      "title": "About 3DEP Products & Services",
+      "url": "https://www.usgs.gov/3d-elevation-program/about-3dep-products-services",
+      "access_date": "2026-11-13",
+      "location": "Source Data Products; Standard DEMs; 3DEP Product Metadata",
+      "claim_supported": "Original-product DEMs are described as bare earth. Product and work-unit metadata identify source lineage; standard DEM water surfaces are flattened.",
+      "applicability_limits": "Coverage and local quality must be checked for each future footprint. A dynamic service resolution alone does not establish a qualified source.",
+      "read_scope": "source text read"
+    }
+  ],
+  "access_gaps": [
+    {
+      "url": "https://academic.oup.com/gji/article/218/1/247/5382046",
+      "access_date": "2026-11-13",
+      "status": "Open failed with inaccessible redirect; not used as read evidence."
+    },
+    {
+      "url": "https://pubs.usgs.gov/publication/b2163",
+      "access_date": "2026-11-13",
+      "status": "Open failed HTTP 403; not used as read evidence."
+    }
+  ],
+  "quantitative_policy": "No source supplied a matched-support numerical envelope for the proposed class measures. Nulls are deliberate, not zeros.",
+  "register_delta": "No live register write. Newly cited scientific publications are documented here for later reconciliation."
+}
+
