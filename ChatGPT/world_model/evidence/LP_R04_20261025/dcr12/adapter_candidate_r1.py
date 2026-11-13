@@ -1,0 +1,167 @@
+"""Identity-bound component route through the installed plains producer.
+
+REUSE CHECK: plains v130 owns generation; district_descriptors owns measurement;
+refinement_feedback's writer lock and CheckpointStore own durable publication.
+This adapter binds scalar source summaries and controls, not a second runner.
+The existing medium chain dispatches it only under an explicit option.
+"""
+from pathlib import Path
+import hashlib
+import io
+import json
+
+import numpy as np
+from scipy import ndimage
+import cearoi_seeds_v1 as seeds
+import l3_plains_stage_v130 as plains
+
+from .checkpoint import CheckpointStore
+from .completion import canonical_bytes
+from .contracts import ContractError, exact_keys
+from .district_descriptors import FrameMeasure, summarize_frames
+from .reference_use import validate_use_contract
+from .refinement_feedback import _writer_lock
+from .safe_io import load_json, resolve_asset, write_new_json
+
+METRICS = ('slope_p50_deg','slope_p90_deg','relief_1km_mw_m','structure_hurst')
+CODE_PATHS = tuple('v3_new_world/modeling/scripts/'+p+'.py' for p in (
+    'l3_plains_stage_v130','c1_s12_medium_chain_v64','cearoi_noise_v1','cearoi_seeds_v1',
+    'cearoi_erosion_v4','cearoi_erosion_v6')) + tuple('ChatGPT/world_model/'+p+'.py' for p in (
+    'district_carver','district_descriptors','reference_use','refinement_feedback',
+    'checkpoint','completion','contracts','safe_io'))
+CONNECTIVITY_CODE_PATHS = CODE_PATHS + (
+    'v3_new_world/modeling/scripts/l3_plains_stage_v131.py',
+    'v3_new_world/modeling/scripts/l3_drainage_integrity_v14.py')
+
+
+def require(test,message):
+    if not test:
+        raise ContractError(message)
+
+
+def condition_targets(report, seed):
+    require(report.get('schema')=='qualified-district-descriptor-report-v3'
+        and report.get('measurement_use')=='relative_landform_comparison'
+        and report.get('all_contributing_cells_eligible') is True
+        and report.get('role_boundaries_excluded') is True, 'Qualified descriptor report required')
+    examples = sorted((key,row) for key,row in report['sources'].items() if row['core_role'])
+    require(7<=len(examples)<=15, 'Seven to fifteen distinct reviewed cores required')
+    rng=seeds.rng(seed,'district-target-mixture-v1')
+    weights=rng.dirichlet(np.ones(len(examples)))
+    targets={key:0. for key in METRICS}; draws={}; limits={key:[] for key in METRICS}
+    for weight,(name,example) in zip(weights,examples):
+        validate_use_contract(example['consumer_contract'])
+        values={}
+        for key in METRICS:
+            row=example['conditioning_ranges'][key]
+            bounds=row['observed_range']
+            require(row['complete_split_support'] is True and not row['missing_parts']
+                and isinstance(bounds,list) and len(bounds)==2 and np.isfinite(bounds).all()
+                and bounds[0]<=bounds[1], 'Missing qualified conditioning range: '+name+'/'+key)
+            values[key]=float(rng.uniform(*bounds))
+            targets[key]+=float(weight)*values[key]
+            limits[key].extend(bounds)
+        draws[name]=dict(mixture_weight=float(weight),draw=values)
+    return targets,dict(examples=draws,source_geometry_consumed=False,
+        uncertainty_weighting=False,mixture_method='seeded simplex weights over per-example ranges',
+        comparison_ranges={key:[min(v),max(v)] for key,v in limits.items()})
+
+
+def reaches(receiver, source, target):
+    r=np.asarray(receiver).ravel(); seen=set(); c=int(source)
+    while c>=0 and c not in seen:
+        if c==target: return True
+        seen.add(c); c=int(r[c])
+    return False
+
+
+def execute(profile_path, root, out, *, resume=False, on_phase=None):
+    root,out=Path(root).resolve(),Path(out).resolve()
+    p=load_json(profile_path)
+    repaired=p.get('schema')=='district-carver-component-v2'
+    keys={'schema','generation_id','world_id','inputs','code','spacing_m','height_datum',
+        'control_role','seed','context_taper_m','required_connections'}
+    exact_keys(p,keys|({'connectivity'} if repaired else set()),'carver profile')
+    require(p['schema'] in ('district-carver-component-v1','district-carver-component-v2'),'Carver profile schema')
+    if repaired:
+        exact_keys(p['connectivity'],{'method','max_cut_m','max_breach_m','minimum_grade','valley_slope_deg'},'connectivity')
+        require(p['connectivity']['method']=='bounded_breach','Explicit bounded connectivity method required')
+    require(p['control_role'] in ('manufactured_component_fixture','qualified_real_unit_controls'),
+        'Explicit control authority required')
+    # Real-unit entry stays closed until its course/receiving/domain contract is bound.
+    require(p['control_role']=='manufactured_component_fixture',
+        'Real-unit course, receiving continuation and edit-domain binding remain open')
+    require(type(p['seed']) is int and p['height_datum'],'Explicit seed and datum required')
+    require(set(p['code'])==set(CONNECTIVITY_CODE_PATHS if repaired else CODE_PATHS),'Complete component code bindings required')
+    sha=lambda f:hashlib.sha256(f.read_bytes()).hexdigest()
+    for rel,expected in p['code'].items():
+        require(sha(resolve_asset(root,rel))==expected,'Changed component code: '+rel)
+    exact_keys(p['inputs'],{'terrain','measurements','verification'},'carver inputs')
+    paths={}
+    for name,item in p['inputs'].items():
+        exact_keys(item,{'path','sha256'},'input identity')
+        f=resolve_asset(root,item['path'])
+        require(not f.is_relative_to(out) and sha(f)==item['sha256'],'Input identity/ownership mismatch')
+        paths[name]=f
+    measurements=load_json(paths['measurements']); verifier=load_json(paths['verification'])
+    require(verifier.get('passed') is True and verifier.get('report_sha256')==sha(paths['measurements']),
+        'Independently verified measurement identity required')
+    for item in measurements['code']+[measurements['manifest'],measurements['profile']]:
+        require(sha(resolve_asset(root,item['path']))==item['sha256'],'Changed reference dependency')
+    targets,mixture=condition_targets(measurements,p['seed'])
+    with np.load(paths['terrain'],allow_pickle=False) as f:
+        require(set(f.files)=={'height_m','authored_fixed','context_fixed','outlets'},'Terrain fields')
+        arrays={key:f[key] for key in f.files}
+    z=arrays['height_m']; fixed=arrays['authored_fixed']|arrays['context_fixed']
+    connections=p['required_connections']
+    require(isinstance(connections,list) and all(isinstance(pair,list) and len(pair)==2
+        and all(type(i) is int and 0<=i<z.size for i in pair) for pair in connections),'Connection identities')
+    signature=hashlib.sha256(canonical_bytes(p)).hexdigest()
+    out.mkdir(parents=True,exist_ok=True)
+    with _writer_lock(out/'carver.lock'):
+        store=CheckpointStore(out/'journal',signature,max_blob_bytes=64*1024**2,max_entries=1)
+        saved=store.recover()
+        if saved:
+            require(resume,'Existing generation requires explicit resume')
+            return saved[0]['state']
+        require(resume or not list((out/'journal').iterdir()),'Interrupted publication requires explicit resume')
+        result,stages,generation=plains.carve_reference_district(z,arrays['authored_fixed'],
+            arrays['context_fixed'],arrays['outlets'],targets,spacing_m=p['spacing_m'],seed=p['seed'],
+            taper_m=p['context_taper_m'],enabled=True)
+        if repaired:
+            import l3_plains_stage_v131 as connected
+            legacy=result.copy();legacy_generation=generation
+            result,repair_stages,repair=connected.repair_district_connectivity(stages['carved_m'],fixed,
+                arrays['outlets'],spacing_m=p['spacing_m'],enabled=True,
+                **{key:value for key,value in p['connectivity'].items() if key!='method'})
+            stages.update(repair_stages);stages['legacy_filled_m']=legacy
+            generation=dict(legacy_generation,method=repair['method'],legacy_conditioning=legacy_generation,
+                connectivity_repair=repair,conditioning_applied=True,conditioning_fixed_conflicts=0,
+                conditioning_cells=repair['changed_cells'],maximum_conditioning_raise_m=repair['maximum_raise_m'],
+                conditioning_volume_m3=-repair['cut_volume_m3'],raw_interior_terminals=repair['raw_interior_terminals'],
+                raw_edges_downhill=repair['raw_edges_downhill'],component_drainage_pass=repair['component_drainage_pass'])
+        checks=[dict(source=a,target=b,reaches=reaches(stages['receiver'],a,b)) for a,b in connections]
+        measure_mask=ndimage.distance_transform_edt(~fixed)*p['spacing_m']>=p['context_taper_m']
+        require(measure_mask.any(),'Empty interior measurement support')
+        transform=[p['spacing_m'],0,0,0,-p['spacing_m'],0]
+        phases={name:summarize_frames([fm],[fm.mask]) for name,field in (
+            ('initial',stages['initial_m']),('carved',stages['carved_m']),('final',result))
+            for fm in [FrameMeasure(field,measure_mask,transform,spacing=p['spacing_m'])]}
+        comparisons={key:dict(value=phases['final'][key],bounds=mixture['comparison_ranges'][key],
+            inside=(phases['final'][key] is not None and mixture['comparison_ranges'][key][0]
+                    <=phases['final'][key]<=mixture['comparison_ranges'][key][1])) for key in METRICS}
+        diagnostic_pass=generation['component_drainage_pass'] and all(c['reaches'] for c in checks)
+        state=dict(schema='district-carver-component-result-v1',profile=p,signature=signature,
+            status='COMPUTED_UNREVIEWED' if diagnostic_pass else 'COMPUTED_FAILED_DIAGNOSTICS',
+            generation=generation,mixture=mixture,measurements=phases,reference_comparisons=comparisons,
+            prescribed_connections=checks,prescribed_connections_pass=all(c['reaches'] for c in checks),
+            all_reference_ranges_met=all(c['inside'] for c in comparisons.values()),
+            real_unit_generated=False,scientific_acceptance=False,novelty_qualified=False,
+            source_array_inputs_to_generator=False,full_dependency_closure=False)
+        payload=io.BytesIO()
+        np.savez_compressed(payload,height_m=result,baseline_m=z,**{k:v for k,v in arrays.items() if k!='height_m'},
+            measurement_mask=measure_mask,**stages)
+        store.commit(payload.getvalue(),state,on_phase=on_phase)
+        # Readable sidecar is convenience; the checkpoint is authoritative.
+        write_new_json(out/'REPORT.json',state)
+        return state
