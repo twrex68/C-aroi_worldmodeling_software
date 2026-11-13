@@ -1,0 +1,15 @@
+# Local-test attestations
+
+The author requires local testing with committed evidence, using GitHub for version control. The existing v5 runner and owned-process reports remain the test system; this directory adds an index of auditable attestations, not another runner.
+
+For each software change:
+
+1. Finish the implementation and tests, then commit the source locally before running it. Record that tested revision and capture SHA-256 hashes of any relevant retained inputs outside Git before the run. Keep relevant production, test, profile and dependency inputs unchanged during the run.
+2. Run the complete v5 suite in the existing owned worker under the approved limits. Preserve the original JSON report, log and closed owner result, including failures. A focused suite alone does not replace the complete-suite gate.
+3. Write a new, immutable JSON attestation here. Include the tested revision, source-scope pathspecs or file hashes, runner identity, report/log/owner paths and SHA-256 hashes, actual environment, suite, test count, failures, errors, skips, dependency preflight and limits. State `production_acceptance: false`.
+4. Verify the attestation against the files before push/merge. Test-source hashes must match every discovered test. Relevant production/tests/profiles/dependency inputs must still match the tested revision or recorded file identities. Include new untracked inputs before testing. Record all actual skips and their disposition; never treat a missing solver as a pass.
+5. Commit the attestation and reports. Additional documentation, evidence or workflow-only edits may reuse that pass only with an explicit unchanged-input check and a list of what was not rerun. A code, test, dependency, fixture or relevant configuration change invalidates that carry-forward and requires a fresh local run.
+
+The JSON attestation binds the tested source revision rather than its own future commit ID, avoiding a self-reference. Verify the source relationship again at the final commit. Keep prior attestations; do not rewrite historical reports as if they tested later code. Record the actual tested platform, not a former hosted platform matrix. Local resource accounting and scientific/author gates are unchanged.
+
+Current evidence: [13 November cn13 local pass](20261113_cn13_local.json), 395 tests, zero skips on Windows/Python 3.13.9. Tracked production inputs match the tested base and the publication branch, and every discovered test matches its run-time hash. The local checkout also contains 2,376 retained untracked files in the broad source scope. Their current hashes are inventoried and their modification times predate the run; those timestamps are not cryptographic proof of their test-time contents. This records the existing working-checkout pass, not a clean-checkout reproduction. The hosted workflow removal and policy documentation are inspected separately; that test suite was not rerun for the metadata-only policy change.
