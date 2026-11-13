@@ -1,0 +1,122 @@
+{
+  "status": "RETAINED_SOURCE_CHECK_ONLY",
+  "source_path": "ChatGPT/world_model/evidence/LP_R04_20261025/district_spain_samples_20261110/out/guadix_glacis.tif",
+  "source_sha256": "a2f5c33da677ce72ce7e74af63b4c25fa4c4ec9a8548a9a64e440e779ffa0995",
+  "readback_sha256": "38199b9a8e8a980555d56a813ad98e12db594e64cfb504611f00b08e5218a4b6",
+  "shape": [
+    1560,
+    1560
+  ],
+  "transform": [
+    25.0,
+    0.0,
+    476075.0,
+    0.0,
+    -25.0,
+    4142100.0
+  ],
+  "bounds": [
+    476075.0,
+    4103100.0,
+    515075.0,
+    4142100.0
+  ],
+  "crs": "EPSG:25830",
+  "native_valid_cells": 2433600,
+  "numeric_area_km2": 1521.0,
+  "complete_50m_cells": 608400,
+  "support_sha256": "b0d69106cb7faacb9c77ac9bf7fa127b3c36bcd315924d0c433c04b20fa254d7",
+  "qualified": false,
+  "admitted_area_km2": 0,
+  "responses": [
+    {
+      "id": "pnoa_overview",
+      "url": "https://www.ign.es/wms-inspire/pnoa-ma?service=WMS&version=1.1.1&layers=OI.OrthoimageCoverage&styles=&srs=EPSG%3A25830&bbox=476075.0%2C4103100.0%2C515075.0%2C4142100.0&width=1560&height=1560&format=image%2Fpng&request=GetMap",
+      "status": "FAILED",
+      "failure": "HTTPError: HTTP Error 200: Verified Windows HTTPS request failed: 28"
+    },
+    {
+      "id": "pnoa_date_centre",
+      "url": "https://www.ign.es/wms-inspire/pnoa-ma?service=WMS&version=1.1.1&layers=OI.OrthoimageCoverage&styles=&srs=EPSG%3A25830&bbox=476075.0%2C4103100.0%2C515075.0%2C4142100.0&width=1560&height=1560&format=image%2Fpng&request=GetFeatureInfo&query_layers=OI.OrthoimageCoverage&info_format=text%2Fhtml&x=780&y=780&feature_count=10",
+      "status": "FAILED",
+      "failure": "HTTPError: HTTP Error 500: Verified Windows HTTPS request failed: 22"
+    },
+    {
+      "id": "pnoa_date_northwest",
+      "url": "https://www.ign.es/wms-inspire/pnoa-ma?service=WMS&version=1.1.1&layers=OI.OrthoimageCoverage&styles=&srs=EPSG%3A25830&bbox=476075.0%2C4103100.0%2C515075.0%2C4142100.0&width=1560&height=1560&format=image%2Fpng&request=GetFeatureInfo&query_layers=OI.OrthoimageCoverage&info_format=text%2Fhtml&x=100&y=100&feature_count=10",
+      "status": "RETAINED",
+      "path": "ChatGPT/world_model/evidence/gc13/guadix_r1/out/pnoa_date_northwest/response.bin",
+      "sha256": "0dc3484dada94ad0e6b6a20b0ea63484d6c511a7b74060fc05660415bd4711a9",
+      "bytes": 408
+    },
+    {
+      "id": "pnoa_date_southeast",
+      "url": "https://www.ign.es/wms-inspire/pnoa-ma?service=WMS&version=1.1.1&layers=OI.OrthoimageCoverage&styles=&srs=EPSG%3A25830&bbox=476075.0%2C4103100.0%2C515075.0%2C4142100.0&width=1560&height=1560&format=image%2Fpng&request=GetFeatureInfo&query_layers=OI.OrthoimageCoverage&info_format=text%2Fhtml&x=1460&y=1460&feature_count=10",
+      "status": "RETAINED",
+      "path": "ChatGPT/world_model/evidence/gc13/guadix_r1/out/pnoa_date_southeast/response.bin",
+      "sha256": "0dc3484dada94ad0e6b6a20b0ea63484d6c511a7b74060fc05660415bd4711a9",
+      "bytes": 408
+    },
+    {
+      "id": "magna_layer",
+      "url": "https://mapas.igme.es/gis/rest/services/Cartografia_Geologica/IGME_MAGNA_50/MapServer/11?f=pjson",
+      "status": "RETAINED",
+      "path": "ChatGPT/world_model/evidence/gc13/guadix_r1/out/magna_layer/response.bin",
+      "sha256": "4220f298135b8a0d70eb0fc80ef91d3c64af7a4ae077ede453bedf5d07f198e7",
+      "bytes": 292908
+    },
+    {
+      "id": "magna_ids",
+      "url": "https://mapas.igme.es/gis/rest/services/Cartografia_Geologica/IGME_MAGNA_50/MapServer/11/query?geometry=476075.0%2C4103100.0%2C515075.0%2C4142100.0&geometryType=esriGeometryEnvelope&inSR=25830&spatialRel=esriSpatialRelIntersects&where=1%3D1&f=json&returnIdsOnly=true",
+      "status": "RETAINED",
+      "path": "ChatGPT/world_model/evidence/gc13/guadix_r1/out/magna_ids/response.bin",
+      "sha256": "7a80aa6b813c292ea2251840e395c23b50f26324e1109de8f1a411bfdc905394",
+      "bytes": 10889
+    },
+    {
+      "id": "magna_units",
+      "url": "https://mapas.igme.es/gis/rest/services/Cartografia_Geologica/IGME_MAGNA_50/MapServer/11/query?geometry=476075.0%2C4103100.0%2C515075.0%2C4142100.0&geometryType=esriGeometryEnvelope&inSR=25830&spatialRel=esriSpatialRelIntersects&where=1%3D1&f=geojson&outSR=25830&outFields=%2A&returnGeometry=true&resultRecordCount=5000",
+      "status": "RETAINED",
+      "path": "ChatGPT/world_model/evidence/gc13/guadix_r1/out/magna_units/response.bin",
+      "sha256": "74eb5841ee8f5868ff288b9c63024e8a8aaaa520ea882e8f4fd7d7d69078bdce",
+      "bytes": 3982850
+    }
+  ],
+  "geology": {
+    "features": 1000,
+    "id_field": "OBJECTID",
+    "expected": 1549,
+    "exact_id_set": false,
+    "exceeded_transfer_limit": true,
+    "declared_crs": {
+      "type": "name",
+      "properties": {
+        "name": "EPSG:25830"
+      }
+    },
+    "example_properties": [
+      {
+        "HOJA": "992",
+        "ID": 44,
+        "DLO": "MARGAS Y CONGLOMERADOS DE CEMENTO CALIZO.",
+        "OBJECTID": 692038
+      },
+      {
+        "HOJA": "992",
+        "ID": 47,
+        "DLO": "LIMOS Y ARCILLAS, CONGLOMERADOS.",
+        "OBJECTID": 692195
+      },
+      {
+        "HOJA": "992",
+        "ID": 50,
+        "DLO": "GRAVAS Y ARCILLAS. COSTRAS CALCAREAS.",
+        "OBJECTID": 692204
+      }
+    ],
+    "errors": [
+      null,
+      null
+    ]
+  }
+}
