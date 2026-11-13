@@ -1,0 +1,400 @@
+{
+  "schema": "district-carver-component-result-v1",
+  "profile": {
+    "schema": "district-carver-component-v1",
+    "generation_id": "manufactured-a1-20261112-r1",
+    "world_id": "component-fixture-not-cearoi",
+    "height_datum": "manufactured local metres",
+    "spacing_m": 50.0,
+    "control_role": "manufactured_component_fixture",
+    "seed": 20261112,
+    "context_taper_m": 1000.0,
+    "required_connections": [
+      [
+        128,
+        65408
+      ]
+    ],
+    "inputs": {
+      "terrain": {
+        "path": "ChatGPT/world_model/evidence/LP_R04_20261025/dcp12/prepare_r2/out/CONTROLS.npz",
+        "sha256": "5d9d0998ac7c63667bc69785c68a3a877ae9d82b61f2cebbedf315941495dbd5"
+      },
+      "measurements": {
+        "path": "ChatGPT/world_model/evidence/LP_R04_20261025/dqi12/measure_r1/out/DESCRIPTORS.json",
+        "sha256": "efd299d723bdf5d0c585c4c94fa23f291a5fe7ad0c0dd821b6298a35bac4530d"
+      },
+      "verification": {
+        "path": "ChatGPT/world_model/evidence/LP_R04_20261025/dqi12/verify_r1/out/REPORT.json",
+        "sha256": "87df9e7774a82fcbddcf4d9a5a1467cad14d35d81e085e62ed6cab8acab7d82f"
+      }
+    },
+    "code": {
+      "v3_new_world/modeling/scripts/l3_plains_stage_v130.py": "d926dc6c028593af3930092a9d53cee946a66dab42cc7815ed3972bd4d89e834",
+      "v3_new_world/modeling/scripts/c1_s12_medium_chain_v64.py": "90dd67416cef08ba04b0da7759a04bbfd53d342211e1ef7bfb66cf40a20dd888",
+      "v3_new_world/modeling/scripts/cearoi_noise_v1.py": "c68a536c9b8107dde29d5061c5021b717eb93e53432d7e245347ea61379e1161",
+      "v3_new_world/modeling/scripts/cearoi_seeds_v1.py": "6a8b00124b199ecba9ade5e78a48520965e1bc31e566b346b8a271e67653a704",
+      "v3_new_world/modeling/scripts/cearoi_erosion_v4.py": "88ca67f597a9c5cb4a03d09a1c07fc089fe4dc661dfb9fcd46e4cdf4ddc58343",
+      "v3_new_world/modeling/scripts/cearoi_erosion_v6.py": "95dfa364bd96bc515627f611f47b3bb9ff8e58b03509bfeb7ee62a80b86d5ce1",
+      "ChatGPT/world_model/district_carver.py": "496e612e7564602f5dd40ef8e4af9c7d4bd0907c9dcd5642314b4e352eefbcbb",
+      "ChatGPT/world_model/district_descriptors.py": "9e1e306c704209c0f66f3e86557d177477167242ccea03e182d51c84c75312c7",
+      "ChatGPT/world_model/reference_use.py": "e4c060a89473f94dbcfd00116b98653b67f2bba1b8552a09bc5799516d5e697c",
+      "ChatGPT/world_model/refinement_feedback.py": "4a03909910ec837aeadd5575f3b47faf6a329fe3a64bcf8f24f5f514f96db6fa",
+      "ChatGPT/world_model/checkpoint.py": "dcc3c1ba1b421eee5a2b959a368b54d007032b40fd500632e9f9cb3ca6ce5fc5",
+      "ChatGPT/world_model/completion.py": "aede0cfba7df987b7be69b70f7a0f4b9162cfe539cc26cbb7abd7876baae785b",
+      "ChatGPT/world_model/contracts.py": "29b46decb3b8da10acd65ea21cd31de152d79f2d6955fad20f17e1557e5bc39e",
+      "ChatGPT/world_model/safe_io.py": "ad71ddb4cd08c469d52d7fad9f298ce1cb49d26facae0d8e01ae3bc6de6a67e0"
+    }
+  },
+  "signature": "903566e8fde1326b6e037d2ae8056c38511425fe249ae6cc79b576b114bf6ef3",
+  "status": "COMPUTED_UNREVIEWED",
+  "generation": {
+    "enabled": true,
+    "terrain_changed": true,
+    "method": "scalar_conditioned_initialization_existing_multiscale_dissection",
+    "source_patch_inputs": false,
+    "seed": 20261112,
+    "seed_schema": "cearoi-seeds-v1",
+    "realized_seed": 16561094735302210380,
+    "targets": {
+      "slope_p50_deg": 2.312702573080104,
+      "slope_p90_deg": 5.355552371153604,
+      "relief_1km_mw_m": 30.131328581968866,
+      "structure_hurst": 0.5545592000666999
+    },
+    "spacing_m": 50.0,
+    "initial_amplitude_m": 17.98685209026528,
+    "context_taper_m": 1000.0,
+    "dissection": [
+      {
+        "initiation_area_km2": 1.0,
+        "relief_depth_share": 0.4,
+        "channel_cells": 2252,
+        "maximum_cut_m": 12.052531432787546
+      },
+      {
+        "initiation_area_km2": 0.1,
+        "relief_depth_share": 0.15,
+        "channel_cells": 6092,
+        "maximum_cut_m": 4.51969928729533
+      }
+    ],
+    "conditioning_applied": true,
+    "conditioning_fixed_conflicts": 0,
+    "conditioning_cells": 4285,
+    "maximum_conditioning_raise_m": 35.487220764160156,
+    "conditioning_volume_m3": 60979837.284088135,
+    "raw_interior_terminals": 0,
+    "raw_edges_downhill": true,
+    "fixed_cells": 1274,
+    "authored_fixed_cells": 256,
+    "context_boundary_is_authored_geography": false,
+    "physical_erosion_steps": 0,
+    "component_drainage_pass": true,
+    "production_authorized": false,
+    "scientific_acceptance": false,
+    "novelty_qualified": false,
+    "required_recomputation": [
+      "hydrology",
+      "climate",
+      "refinement",
+      "joins",
+      "morphology",
+      "gis_export"
+    ]
+  },
+  "mixture": {
+    "examples": {
+      "campina_cordoba": {
+        "mixture_weight": 0.02674917807948627,
+        "draw": {
+          "slope_p50_deg": 3.3758140584905667,
+          "slope_p90_deg": 7.33861441198122,
+          "relief_1km_mw_m": 48.96768935836443,
+          "structure_hurst": 0.6101245267325158
+        }
+      },
+      "campina_guadalete": {
+        "mixture_weight": 0.2095644136715259,
+        "draw": {
+          "slope_p50_deg": 3.502725554556762,
+          "slope_p90_deg": 7.398785517553592,
+          "relief_1km_mw_m": 39.33237446898485,
+          "structure_hurst": 0.6777317436763002
+        }
+      },
+      "georgia_plain": {
+        "mixture_weight": 0.14962713682694698,
+        "draw": {
+          "slope_p50_deg": 1.7662226910742744,
+          "slope_p90_deg": 3.0770376178977457,
+          "relief_1km_mw_m": 20.638854728885235,
+          "structure_hurst": 0.5247810189655813
+        }
+      },
+      "iowa_till": {
+        "mixture_weight": 0.04835999217291151,
+        "draw": {
+          "slope_p50_deg": 2.587110408119354,
+          "slope_p90_deg": 5.596470410817583,
+          "relief_1km_mw_m": 28.504741752928823,
+          "structure_hurst": 0.43659960205227794
+        }
+      },
+      "kansas_west": {
+        "mixture_weight": 0.2569133043478451,
+        "draw": {
+          "slope_p50_deg": 1.5103136380027506,
+          "slope_p90_deg": 4.5953779371809,
+          "relief_1km_mw_m": 24.137166677186734,
+          "structure_hurst": 0.47422595610563406
+        }
+      },
+      "nebraska_loess": {
+        "mixture_weight": 0.07846858698759072,
+        "draw": {
+          "slope_p50_deg": 2.2129799776288364,
+          "slope_p90_deg": 3.835176913394525,
+          "relief_1km_mw_m": 22.10360931262483,
+          "structure_hurst": 0.516161901243237
+        }
+      },
+      "nz_southland_downs": {
+        "mixture_weight": 0.23031738791369347,
+        "draw": {
+          "slope_p50_deg": 2.3328639529642636,
+          "slope_p90_deg": 6.061722449278383,
+          "relief_1km_mw_m": 35.50143196783845,
+          "structure_hurst": 0.5828371408318319
+        }
+      }
+    },
+    "source_geometry_consumed": false,
+    "uncertainty_weighting": false,
+    "mixture_method": "seeded simplex weights over per-example ranges",
+    "comparison_ranges": {
+      "slope_p50_deg": [
+        1.085242444059251,
+        3.5071713704301732
+      ],
+      "slope_p90_deg": [
+        3.0658540246687824,
+        9.332333027081525
+      ],
+      "relief_1km_mw_m": [
+        18.784896850585938,
+        54.0
+      ],
+      "structure_hurst": [
+        0.42106384436143396,
+        0.7298952535465739
+      ]
+    }
+  },
+  "measurements": {
+    "initial": {
+      "area_km2": 95.58,
+      "slope_cells": 37022,
+      "routing_edge_cells": 1210,
+      "slope_p50_deg": 2.5459923346783295,
+      "slope_p90_deg": 4.604346124056942,
+      "relief_1km_blocks": 70,
+      "relief_1km_m": 42.72099304199219,
+      "relief_4km_blocks": 0,
+      "relief_4km_m": null,
+      "hypsometric_4km": null,
+      "spectral_tiles": 0,
+      "spectral_beta": null,
+      "drainage_density_0p1_km_per_km2": 2.151957954223638,
+      "drainage_density_1_km_per_km2": 0.6068555925016765,
+      "depression_fraction": 0.052076794308432726,
+      "laplacian_iqr_per_km": 0.996356201171875,
+      "anisotropy": null,
+      "gradient_axis_deg": null,
+      "slope_area_theta": -0.08841833561197202,
+      "slope_area_ks": 0.02445797312032999,
+      "slope_area_bins": 10,
+      "relief_1km_mw_m_centres": 1120,
+      "relief_1km_mw_m": 43.944732666015625,
+      "relief_4km_mw_m_centres": 7,
+      "relief_4km_mw_m": 177.3216552734375,
+      "hypsometric_4km_mw": 0.5345141680488597,
+      "structure_increments": {
+        "100.0": {
+          "pairs": 75246,
+          "mean_square_m2": 13.849108071120591
+        },
+        "200.0": {
+          "pairs": 74028,
+          "mean_square_m2": 43.17625854175825
+        },
+        "400.0": {
+          "pairs": 71592,
+          "mean_square_m2": 123.61778134433334
+        },
+        "800.0": {
+          "pairs": 66720,
+          "mean_square_m2": 367.3335420760422
+        },
+        "1600.0": {
+          "pairs": 56976,
+          "mean_square_m2": 1133.3795062733618
+        }
+      },
+      "structure_lags": 5,
+      "structure_hurst": 0.7899084396636935
+    },
+    "carved": {
+      "area_km2": 95.58,
+      "slope_cells": 37022,
+      "routing_edge_cells": 1210,
+      "slope_p50_deg": 3.582127695560389,
+      "slope_p90_deg": 6.087114565490442,
+      "relief_1km_blocks": 70,
+      "relief_1km_m": 51.369483947753906,
+      "relief_4km_blocks": 0,
+      "relief_4km_m": null,
+      "hypsometric_4km": null,
+      "spectral_tiles": 0,
+      "spectral_beta": null,
+      "drainage_density_0p1_km_per_km2": 1.9161249735493444,
+      "drainage_density_1_km_per_km2": 0.5737655977350209,
+      "depression_fraction": 0.011717932621887424,
+      "laplacian_iqr_per_km": 1.3915771484375001,
+      "anisotropy": null,
+      "gradient_axis_deg": null,
+      "slope_area_theta": -0.24055238782838742,
+      "slope_area_ks": 0.01969691443561453,
+      "slope_area_bins": 9,
+      "relief_1km_mw_m_centres": 1120,
+      "relief_1km_mw_m": 55.004425048828125,
+      "relief_4km_mw_m_centres": 7,
+      "relief_4km_mw_m": 189.23382568359375,
+      "hypsometric_4km_mw": 0.5452677936935751,
+      "structure_increments": {
+        "100.0": {
+          "pairs": 75246,
+          "mean_square_m2": 25.586313054722986
+        },
+        "200.0": {
+          "pairs": 74028,
+          "mean_square_m2": 75.93566763579865
+        },
+        "400.0": {
+          "pairs": 71592,
+          "mean_square_m2": 194.87729688201057
+        },
+        "800.0": {
+          "pairs": 66720,
+          "mean_square_m2": 486.8441935217695
+        },
+        "1600.0": {
+          "pairs": 56976,
+          "mean_square_m2": 1316.235398018194
+        }
+      },
+      "structure_lags": 5,
+      "structure_hurst": 0.7025206713398492
+    },
+    "final": {
+      "area_km2": 95.58,
+      "slope_cells": 37022,
+      "routing_edge_cells": 1210,
+      "slope_p50_deg": 3.4840588197291824,
+      "slope_p90_deg": 6.017991605031483,
+      "relief_1km_blocks": 70,
+      "relief_1km_m": 50.343719482421875,
+      "relief_4km_blocks": 0,
+      "relief_4km_m": null,
+      "hypsometric_4km": null,
+      "spectral_tiles": 0,
+      "spectral_beta": null,
+      "drainage_density_0p1_km_per_km2": 1.9663600840596618,
+      "drainage_density_1_km_per_km2": 0.5935544798885812,
+      "depression_fraction": 0.0,
+      "laplacian_iqr_per_km": 1.356805419921875,
+      "anisotropy": null,
+      "gradient_axis_deg": null,
+      "slope_area_theta": 2.6186667024221184,
+      "slope_area_ks": 0.008720215393832996,
+      "slope_area_bins": 11,
+      "relief_1km_mw_m_centres": 1120,
+      "relief_1km_mw_m": 53.681549072265625,
+      "relief_4km_mw_m_centres": 7,
+      "relief_4km_mw_m": 175.64419555664062,
+      "hypsometric_4km_mw": 0.4849009568380983,
+      "structure_increments": {
+        "100.0": {
+          "pairs": 75246,
+          "mean_square_m2": 24.465312035807322
+        },
+        "200.0": {
+          "pairs": 74028,
+          "mean_square_m2": 72.7869516755301
+        },
+        "400.0": {
+          "pairs": 71592,
+          "mean_square_m2": 187.70619142890624
+        },
+        "800.0": {
+          "pairs": 66720,
+          "mean_square_m2": 472.02585112592226
+        },
+        "1600.0": {
+          "pairs": 56976,
+          "mean_square_m2": 1275.3383713060678
+        }
+      },
+      "structure_lags": 5,
+      "structure_hurst": 0.7052555639643813
+    }
+  },
+  "reference_comparisons": {
+    "slope_p50_deg": {
+      "value": 3.4840588197291824,
+      "bounds": [
+        1.085242444059251,
+        3.5071713704301732
+      ],
+      "inside": true
+    },
+    "slope_p90_deg": {
+      "value": 6.017991605031483,
+      "bounds": [
+        3.0658540246687824,
+        9.332333027081525
+      ],
+      "inside": true
+    },
+    "relief_1km_mw_m": {
+      "value": 53.681549072265625,
+      "bounds": [
+        18.784896850585938,
+        54.0
+      ],
+      "inside": true
+    },
+    "structure_hurst": {
+      "value": 0.7052555639643813,
+      "bounds": [
+        0.42106384436143396,
+        0.7298952535465739
+      ],
+      "inside": true
+    }
+  },
+  "prescribed_connections": [
+    {
+      "source": 128,
+      "target": 65408,
+      "reaches": true
+    }
+  ],
+  "prescribed_connections_pass": true,
+  "all_reference_ranges_met": true,
+  "real_unit_generated": false,
+  "scientific_acceptance": false,
+  "novelty_qualified": false,
+  "source_array_inputs_to_generator": false,
+  "full_dependency_closure": false
+}
