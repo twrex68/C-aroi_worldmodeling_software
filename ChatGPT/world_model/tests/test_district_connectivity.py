@@ -22,6 +22,59 @@ def run(z,f,o,**kwargs):
         max_cut_m=kwargs.get('max_cut_m',20.),max_breach_m=2000.,minimum_grade=.002,valley_slope_deg=8.)
 
 class ConnectivityTests(unittest.TestCase):
+    def test_retained_equal_edge_repairs_without_filling_and_preserves_defaults(self):
+        import l3_drainage_integrity_v16 as old
+        import l3_drainage_integrity_v17 as new
+        z=np.full((5,9),40.,float);z[2,:]=[20.,19.,18.,17.,17.,16.,15.,14.,13.]
+        fixed=np.ones(z.shape,bool);fixed[2,1:8]=False
+        outlet=np.zeros(z.shape,bool);outlet[2,8]=True
+        barriers=fixed.ravel()&~outlet.ravel();geo=np.array([1.,0,0,1,.05,.05,0,0,0,0,0])
+        def run(module,adapt):
+            field=z.copy();stats=module.hybrid_flood(field.ravel(),z.ravel(),outlet.ravel().astype(np.uint8),
+                fixed.ravel().astype(np.uint8),(z-5).ravel(),*z.shape,geo,.005,5.,0.,2000.,
+                np.empty(z.size,np.int32),np.empty(z.size,float),None,True,barriers,adapt,1e-6)
+            return field.astype(np.float32),stats
+        a,_=run(old,True);b,stats=run(new,True)
+        self.assertEqual(a[2,3],a[2,4]);self.assertTrue(np.all(np.diff(b[2,:])<0))
+        self.assertTrue(np.all(b<=z));np.testing.assert_array_equal(b[fixed],z[fixed])
+        a,ra=run(old,False);b,rb=run(new,False)
+        np.testing.assert_array_equal(a,b);self.assertEqual(ra,rb)
+
+    def test_local_receiving_bound_is_local_and_preserves_positive_relief(self):
+        import l3_plains_stage_v135 as local
+        desired=np.array([-10.,-1.,0.,4.,-1000.]);room=np.array([10.,100.,2.,2.,1.])
+        result=local.local_receiving_perturbation(desired,room)
+        self.assertAlmostEqual(result[0],-6.321205588285577)
+        self.assertTrue(np.all(result>=desired));self.assertTrue(np.all(result>=-room))
+        np.testing.assert_array_equal(result[2:4],desired[2:4])
+        changed=room.copy();changed[0]=.1
+        second=local.local_receiving_perturbation(desired,changed)
+        np.testing.assert_array_equal(second[1:],result[1:])
+        self.assertGreater(second[0],result[0])
+        with self.assertRaises(ValueError):local.local_receiving_perturbation(desired,room*0)
+
+    def test_local_constructor_retains_positive_seed_relief_and_fixed_cells(self):
+        import l3_plains_stage_v135 as local
+        from world_model.tests.test_district_carver import fixture
+        z,a,c,o=fixture(256)
+        targets=dict(slope_p50_deg=2.312702573080104,slope_p90_deg=5.355552371153604,
+            relief_1km_mw_m=30.131328581968866,structure_hurst=.5545592000666999)
+        _,original,_=P.carve_reference_district(z,a,c,o,targets,taper_m=1000.,seed=20261112,enabled=True)
+        _,stages,report=local.carve_reference_district_feasible(z,a,c,o,targets,taper_m=1000.,seed=20261112,enabled=True)
+        positive=original['initial_m']>=z
+        np.testing.assert_array_equal(stages['initial_m'][positive],original['initial_m'][positive])
+        for key in ('initial_m','carved_m'):
+            np.testing.assert_array_equal(stages[key][a|c],z[a|c])
+            self.assertTrue(np.all(stages[key]>=stages['feasibility_floor_m']))
+        self.assertEqual(report['amplitude_feasibility_scale'],1.)
+        self.assertGreater(report['maximum_initial_upward_adjustment_m'],0.)
+        self.assertGreater(report['retained_perturbation_rms_ratio'],.17548488526062916)
+        old=ast.parse(Path(local.__file__).with_name('l3_plains_stage_v134.py').read_text(encoding='utf-8'))
+        new=ast.parse(Path(local.__file__).read_text(encoding='utf-8'))
+        before={n.name:ast.dump(n) for n in old.body if isinstance(n,ast.FunctionDef)}
+        after={n.name:ast.dump(n) for n in new.body if isinstance(n,ast.FunctionDef)}
+        self.assertTrue(all(after[k]==v for k,v in before.items() if k!='carve_reference_district_feasible'))
+
     def test_initialization_and_incisions_stay_above_receiving_envelope(self):
         import l3_plains_stage_v133 as feasible
         from world_model.tests.test_district_carver import fixture,TARGETS

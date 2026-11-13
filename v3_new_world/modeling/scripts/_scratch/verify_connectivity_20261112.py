@@ -15,11 +15,11 @@ read=lambda p:json.loads(p.read_text(encoding='utf-8'))
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 ap=argparse.ArgumentParser();ap.add_argument('--out',type=Path,required=True);a=ap.parse_args()
 a.out.mkdir(parents=True,exist_ok=False)
-candidate=B/'candidate_r4/out';record=read(candidate/'journal/commit-000001.json');state=read(candidate/'REPORT.json')
+candidate=B/'candidate_r6/out';record=read(candidate/'journal/commit-000001.json');state=read(candidate/'REPORT.json')
 assert record['state']==state
 blob=candidate/'journal'/record['blob']['path'];assert sha(blob)==record['blob']['sha256']
 assert blob.stat().st_size==record['blob']['bytes']
-profile=read(B/'prepare_r4/out/PROFILE.json');assert state['profile']==profile
+profile=read(B/'prepare_r6/out/PROFILE.json');assert state['profile']==profile
 for rel,h in profile['code'].items():assert sha(R/rel)==h,rel
 for item in profile['inputs'].values():assert sha(R/item['path'])==item['sha256']
 with np.load(blob,allow_pickle=False) as f:arr={k:f[k] for k in f.files}
@@ -89,7 +89,24 @@ for phase,key in (('initial','initial_m'),('carved','carved_m'),('final','height
     hurst=float(np.polyfit(np.log([100,200,400,800,1600]),np.log(rms),1)[0])
     assert abs(hurst-d['structure_hurst'])<1e-12
     evidence[phase]=dict(slope_cells=int(slopes.size),complete_1km_windows=len(windows),eligible_segment_pairs=pairs)
-report=dict(verification_passed=True,candidate_drainage_pass=bool((roots>=0).all()),cells=n,fixed_cells=int(fixed.sum()),phases=evidence,raw_interior_pits=len(pits),
+local_proof={}
+if 'requested_initial_delta_m' in arr:
+    original=R/'ChatGPT/world_model/evidence/LP_R04_20261025/dcp12/candidate_r3/out'
+    old_entry=read(original/'journal/commit-000001.json');old_blob=original/'journal'/old_entry['blob']['path']
+    assert sha(old_blob)==old_entry['blob']['sha256']
+    desired=arr['requested_initial_delta_m'];adjustment=arr['initial_bound_adjustment_m']
+    with np.load(old_blob,allow_pickle=False) as f:
+        np.testing.assert_array_equal((arr['baseline_m'].astype(float)+desired).astype(np.float32),f['initial_m'])
+    assert np.all(adjustment>=0) and np.all(adjustment[desired>=0]==0)
+    assert np.all(adjustment[desired<0]<=-desired[desired<0])
+    perturbation=desired+adjustment
+    np.testing.assert_array_equal((arr['baseline_m'].astype(float)+perturbation).astype(np.float32),arr['initial_m'])
+    np.testing.assert_allclose(float(np.linalg.norm(perturbation[~fixed])/np.linalg.norm(desired[~fixed])),g['retained_perturbation_rms_ratio'],rtol=1e-13)
+    assert float(adjustment.max())==g['maximum_initial_upward_adjustment_m']
+    assert float(np.mean(adjustment[~fixed]))==g['mean_initial_upward_adjustment_m']
+    local_proof=dict(original_seed_field_reconstructed_exactly=True,positive_requested_excursions_unchanged=True,
+        adjustment_nonnegative_and_bounded=True,reported_rms_and_adjustment_verified=True)
+report=dict(verification_passed=True,candidate_drainage_pass=bool((roots>=0).all()),cells=n,fixed_cells=int(fixed.sum()),phases=evidence,raw_interior_pits=len(pits),local_initialization=local_proof,
     all_cells_reach_declared_receiving_boundary=bool((roots>=0).all()),unconnected_cells=int(np.sum(roots<0)),pit_neighborhoods=[dict(index=int(c),yx=[int(c//nx),int(c%nx)],heights=z[max(0,c//nx-1):c//nx+2,max(0,c%nx-1):c%nx+2].tolist(),floor=arr['feasibility_floor_m'][max(0,c//nx-1):c//nx+2,max(0,c%nx-1):c%nx+2].tolist()) for c in pits],prescribed_channel_pass=True,
     maximum_conditioning_raise_m=float(delta.max()),conditioning_cells=int(np.count_nonzero(delta)),
     candidate_report_sha256=sha(candidate/'REPORT.json'),checkpoint_blob_sha256=sha(blob),
