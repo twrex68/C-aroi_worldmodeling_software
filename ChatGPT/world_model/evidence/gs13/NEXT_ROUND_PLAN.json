@@ -1,0 +1,62 @@
+{
+  "status": "PROPOSED_NOT_APPROVED",
+  "purpose": "Finish local core/works/source-use decisions on retained Guadix and the stronger Canterbury structural lead.",
+  "starting_owned_seconds": 267.35,
+  "requested_additional_owned_seconds": 200,
+  "available_if_approved_seconds": 467.35,
+  "round_wall_reservation_seconds": 430,
+  "output_reservation_bytes_from_existing_balance": 50000000,
+  "new_output_allowance_requested_bytes": 0,
+  "new_layouts_requested": 0,
+  "new_terrain_attempts_requested": 0,
+  "aggregate_cpu_count": 4,
+  "memory_limit_bytes": 4294967296,
+  "minimum_free_C_bytes": 68719476736,
+  "mandatory_full_test_cap_seconds": 300,
+  "stages": [
+    {
+      "id": "guadix_local_works_and_ground_model",
+      "seconds": 70,
+      "task": "Use the complete 10 m imagery and native classification crops to distinguish visible works, tree-only uncertainty and natural fan sectors. Prefer retained data; bound any finer ancillary request to the same frame. Keep local dates/error unknown where not evidenced."
+    },
+    {
+      "id": "canterbury_structural_core",
+      "seconds": 30,
+      "task": "Use component232 detailed imagery, retained folds/faults/geology and bounded primary regional evidence to test older structural-spur front/hinterland identity and measurement-relevant works. Keep component277 mixed scree/glacial context separate."
+    },
+    {
+      "id": "independent_readback",
+      "seconds": 30,
+      "task": "Independently check any final role/exclusion decisions, all saved arrays and sample-area consequences. Decide qualification or explicit deferral without relaxing quality."
+    },
+    {
+      "id": "complete_local_suite",
+      "seconds": 300,
+      "task": "Required local publication gate with dependency preflight, retained report and attestation; no GitHub jobs."
+    }
+  ],
+  "frozen_inputs": [
+    {
+      "path": "ChatGPT/world_model/evidence/gs13/binding_r1/out/REPORT.json",
+      "sha256": "06926c719b9973bf0fa875d0f4f3c8ee42dc406f86bd9bb320ab415c0910bb8b"
+    },
+    {
+      "path": "ChatGPT/world_model/evidence/gs13/decisions_r1/out/REPORT.json",
+      "sha256": "f7a52e2c0f6f0fbab22ab3821638ce662f4d565f34cb8ef1ac49d6304194debc"
+    },
+    {
+      "path": "ChatGPT/world_model/evidence/gs13/verify_r1/out/VERIFY.json",
+      "sha256": "809e1058768f73a78c81af040133a7664932862d448c96959ddca4dd9d1f5fc9"
+    },
+    {
+      "path": "ChatGPT/world_model/evidence/gs13/INSPECTION.json",
+      "sha256": "6a032dc17bd6954e2cd353ae871fd32414c187134e5a125bcaddcdab86365573"
+    }
+  ],
+  "limits": [
+    "No new elevation, terrain attempt or styled layout.",
+    "No blanket vegetation release or invented accuracy/error weights.",
+    "Standing content acceptance applies only if the articulated qualification gates are actually met.",
+    "Full LP remains held; these two examples cannot alone complete the other missing class banks."
+  ]
+}

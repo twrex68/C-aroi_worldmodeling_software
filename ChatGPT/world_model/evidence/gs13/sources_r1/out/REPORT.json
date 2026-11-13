@@ -1,0 +1,99 @@
+{
+  "source_report_sha256": "54d265e6f42bfbfcfabcccec017765a928876a7160ab76e390ce7600773aba7c",
+  "bounds": [
+    476075.0,
+    4103100.0,
+    515075.0,
+    4142100.0
+  ],
+  "crs": "EPSG:25830",
+  "responses": [
+    {
+      "id": "pnoa_10m",
+      "url": "https://www.ign.es/wms-inspire/pnoa-ma?service=WMS&version=1.3.0&styles=&crs=EPSG%3A25830&bbox=476075.0%2C4103100.0%2C515075.0%2C4142100.0&width=3900&height=3900&format=image%2Fjpeg&request=GetMap&layers=OI.OrthoimageCoverage",
+      "limit": 18000000,
+      "seconds": 18,
+      "status": "FAILED",
+      "failure": "HTTPError: HTTP Error 0: Verified Windows HTTPS request failed: 28"
+    },
+    {
+      "id": "landcover_capabilities",
+      "url": "https://servicios.idee.es/wfs-inspire/ocupacion-suelo?service=WFS&version=2.0.0&request=GetCapabilities",
+      "limit": 4000000,
+      "seconds": 10,
+      "status": "RETAINED",
+      "path": "ChatGPT/world_model/evidence/gs13/sources_r1/out/landcover_capabilities/response.bin",
+      "sha256": "e5e6761c1479a03ae64fe1e2a283b67edce1a2111a430f062fcce46e6cd7b29e",
+      "bytes": 35101
+    },
+    {
+      "id": "mdt_coverage",
+      "url": "https://servicios.idee.es/wcs-inspire/mdt?service=WCS&version=2.0.1&request=DescribeCoverage&coverageId=Elevacion25830_5",
+      "limit": 4000000,
+      "seconds": 10,
+      "status": "RETAINED",
+      "path": "ChatGPT/world_model/evidence/gs13/sources_r1/out/mdt_coverage/response.bin",
+      "sha256": "da3b2638ecceb52eeb837fc5d020e6573489fdfb2ce0435872e34e1f5876421a",
+      "bytes": 2536
+    },
+    {
+      "id": "mdt05_metadata",
+      "url": "https://www.idee.es/csw-codsi-idee/srv/api/records/spaignMDT05/formatters/xml",
+      "limit": 3000000,
+      "seconds": 10,
+      "status": "RETAINED",
+      "path": "ChatGPT/world_model/evidence/gs13/sources_r1/out/mdt05_metadata/response.bin",
+      "sha256": "92ef86000484523b8cbdaeeacc47abccaac88c22477d18057b1df9e74fa0108e",
+      "bytes": 61533
+    },
+    {
+      "id": "mdt_catalogue",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/modelo-digital-terreno-mdt05-primera-cobertura",
+      "limit": 2000000,
+      "seconds": 10,
+      "status": "FAILED",
+      "failure": "HTTPError: HTTP Error 0: Verified Windows HTTPS request failed: 56"
+    },
+    {
+      "id": "date_nw",
+      "url": "https://www.ign.es/wms-inspire/pnoa-ma?service=WMS&version=1.3.0&styles=&crs=EPSG%3A25830&bbox=476075.0%2C4103100.0%2C515075.0%2C4142100.0&width=3900&height=3900&format=image%2Fjpeg&request=GetFeatureInfo&layers=OI.MosaicElement&query_layers=OI.MosaicElement&info_format=application%2Fjson&i=100&j=100&feature_count=10",
+      "limit": 300000,
+      "seconds": 6,
+      "status": "RETAINED",
+      "path": "ChatGPT/world_model/evidence/gs13/sources_r1/out/date_nw/response.bin",
+      "sha256": "4701d709cbd55e33d8c5a64127c1efdba694fd25ef840a62eb98764ef2deddb8",
+      "bytes": 218
+    },
+    {
+      "id": "date_ne",
+      "url": "https://www.ign.es/wms-inspire/pnoa-ma?service=WMS&version=1.3.0&styles=&crs=EPSG%3A25830&bbox=476075.0%2C4103100.0%2C515075.0%2C4142100.0&width=3900&height=3900&format=image%2Fjpeg&request=GetFeatureInfo&layers=OI.MosaicElement&query_layers=OI.MosaicElement&info_format=application%2Fjson&i=3800&j=100&feature_count=10",
+      "limit": 300000,
+      "seconds": 6,
+      "status": "RETAINED",
+      "path": "ChatGPT/world_model/evidence/gs13/sources_r1/out/date_ne/response.bin",
+      "sha256": "4701d709cbd55e33d8c5a64127c1efdba694fd25ef840a62eb98764ef2deddb8",
+      "bytes": 218
+    },
+    {
+      "id": "date_sw",
+      "url": "https://www.ign.es/wms-inspire/pnoa-ma?service=WMS&version=1.3.0&styles=&crs=EPSG%3A25830&bbox=476075.0%2C4103100.0%2C515075.0%2C4142100.0&width=3900&height=3900&format=image%2Fjpeg&request=GetFeatureInfo&layers=OI.MosaicElement&query_layers=OI.MosaicElement&info_format=application%2Fjson&i=100&j=3800&feature_count=10",
+      "limit": 300000,
+      "seconds": 6,
+      "status": "RETAINED",
+      "path": "ChatGPT/world_model/evidence/gs13/sources_r1/out/date_sw/response.bin",
+      "sha256": "4701d709cbd55e33d8c5a64127c1efdba694fd25ef840a62eb98764ef2deddb8",
+      "bytes": 218
+    },
+    {
+      "id": "date_se",
+      "url": "https://www.ign.es/wms-inspire/pnoa-ma?service=WMS&version=1.3.0&styles=&crs=EPSG%3A25830&bbox=476075.0%2C4103100.0%2C515075.0%2C4142100.0&width=3900&height=3900&format=image%2Fjpeg&request=GetFeatureInfo&layers=OI.MosaicElement&query_layers=OI.MosaicElement&info_format=application%2Fjson&i=3800&j=3800&feature_count=10",
+      "limit": 300000,
+      "seconds": 6,
+      "status": "RETAINED",
+      "path": "ChatGPT/world_model/evidence/gs13/sources_r1/out/date_se/response.bin",
+      "sha256": "4701d709cbd55e33d8c5a64127c1efdba694fd25ef840a62eb98764ef2deddb8",
+      "bytes": 218
+    }
+  ],
+  "qualified": false
+}
