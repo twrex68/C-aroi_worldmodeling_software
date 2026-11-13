@@ -41,6 +41,12 @@ FEASIBLE_CODE_PATHS = CODE_PATHS + (
 REPRESENTABLE_CODE_PATHS = CODE_PATHS + (
     'v3_new_world/modeling/scripts/l3_plains_stage_v134.py',
     'v3_new_world/modeling/scripts/l3_drainage_integrity_v16.py')
+LOCAL_CODE_PATHS = CODE_PATHS + (
+    'v3_new_world/modeling/scripts/l3_plains_stage_v135.py',
+    'v3_new_world/modeling/scripts/l3_drainage_integrity_v16.py')
+PRECISION_CODE_PATHS = CODE_PATHS + (
+    'v3_new_world/modeling/scripts/l3_plains_stage_v136.py',
+    'v3_new_world/modeling/scripts/l3_drainage_integrity_v17.py')
 
 
 def require(test,message):
@@ -94,17 +100,19 @@ def execute(profile_path, root, out, *, resume=False, on_phase=None):
     require(p['schema'] in ('district-carver-component-v1','district-carver-component-v2'),'Carver profile schema')
     if repaired:
         exact_keys(p['connectivity'],{'method','max_cut_m','max_breach_m','minimum_grade','valley_slope_deg'},'connectivity')
-        require(p['connectivity']['method'] in ('bounded_breach','endpoint_graded_breach','feasible_endpoint_breach','feasible_representable_breach'),'Explicit bounded connectivity method required')
+        require(p['connectivity']['method'] in ('bounded_breach','endpoint_graded_breach','feasible_endpoint_breach','feasible_representable_breach','local_feasible_breach','retained_precision_breach'),'Explicit bounded connectivity method required')
     endpoint=repaired and p['connectivity']['method']=='endpoint_graded_breach'
     representable=repaired and p['connectivity']['method']=='feasible_representable_breach'
-    feasible=repaired and p['connectivity']['method'] in ('feasible_endpoint_breach','feasible_representable_breach')
+    precision=repaired and p['connectivity']['method']=='retained_precision_breach'
+    local=repaired and p['connectivity']['method'] in ('local_feasible_breach','retained_precision_breach')
+    feasible=repaired and p['connectivity']['method'] in ('feasible_endpoint_breach','feasible_representable_breach','local_feasible_breach','retained_precision_breach')
     require(p['control_role'] in ('manufactured_component_fixture','qualified_real_unit_controls'),
         'Explicit control authority required')
     # Real-unit entry stays closed until its course/receiving/domain contract is bound.
     require(p['control_role']=='manufactured_component_fixture',
         'Real-unit course, receiving continuation and edit-domain binding remain open')
     require(type(p['seed']) is int and p['height_datum'],'Explicit seed and datum required')
-    require(set(p['code'])==set(REPRESENTABLE_CODE_PATHS if representable else FEASIBLE_CODE_PATHS if feasible else ENDPOINT_CODE_PATHS if endpoint else CONNECTIVITY_CODE_PATHS if repaired else CODE_PATHS),'Complete component code bindings required')
+    require(set(p['code'])==set(PRECISION_CODE_PATHS if precision else LOCAL_CODE_PATHS if local else REPRESENTABLE_CODE_PATHS if representable else FEASIBLE_CODE_PATHS if feasible else ENDPOINT_CODE_PATHS if endpoint else CONNECTIVITY_CODE_PATHS if repaired else CODE_PATHS),'Complete component code bindings required')
     sha=lambda f:hashlib.sha256(f.read_bytes()).hexdigest()
     for rel,expected in p['code'].items():
         require(sha(resolve_asset(root,rel))==expected,'Changed component code: '+rel)
@@ -139,7 +147,11 @@ def execute(profile_path, root, out, *, resume=False, on_phase=None):
         require(resume or not list((out/'journal').iterdir()),'Interrupted publication requires explicit resume')
         constructor=plains.carve_reference_district
         if feasible:
-            if representable:
+            if precision:
+                import l3_plains_stage_v136 as connected
+            elif local:
+                import l3_plains_stage_v135 as connected
+            elif representable:
                 import l3_plains_stage_v134 as connected
             else:
                 import l3_plains_stage_v133 as connected
@@ -149,7 +161,11 @@ def execute(profile_path, root, out, *, resume=False, on_phase=None):
             taper_m=p['context_taper_m'],enabled=True)
         if repaired:
             if feasible:
-                if representable:
+                if precision:
+                    import l3_plains_stage_v136 as connected
+                elif local:
+                    import l3_plains_stage_v135 as connected
+                elif representable:
                     import l3_plains_stage_v134 as connected
                 else:
                     import l3_plains_stage_v133 as connected
