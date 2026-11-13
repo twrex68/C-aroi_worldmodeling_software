@@ -148,6 +148,8 @@ The [13 November roster round](ChatGPT/world_model/NINE_CLASS_ROSTERS_2026-11-13
 
 The [source qualification and supervisor repair](ChatGPT/world_model/ROSTER_QUALIFICATION_AND_SUPERVISOR_REPAIR_2026-11-13.md) checks complete 50 m numeric support in all 29 retained grids. Napf's gaps principally reflect unattempted tile downloads; Maniototo's retained lidar product has a survey-coverage gap, independently supported by regional documentation. Exact roles, dated imagery, exclusions, uncertainty and usable areas remain open. No new bank is qualified. The first Ruby Valley catalogue requests returned HTTP 504 and acquired no elevation data. The failed inland candidate and full-plate hold remain unchanged.
 
+The [retained-source imagery checks](ChatGPT/world_model/RETAINED_SOURCE_SCREENING_2026-11-13.md) preserve dated 2019 Flat Tops imagery with only 50.51 percent overview coverage and verify that Canterbury's published 2024 capture footprint covers its complete retained study window. Capture metadata is not pixel-level imagery qualification. Local geological queries timed out, so exact terrain roles and exclusions remain unresolved. No source area, new bank, terrain attempt or review layout is admitted by these checks.
+
 The local supervisor failure was reproduced as a Windows process-quota exhaustion caused by an extra Python launcher. Running the existing test entry in the owned process fixes the launch topology while retaining the original resource limits and deadlines. The controller fixture also preserves null-completion failures without masking their cause. The corrected full suite passes 395 tests with zero skips; software checks do not certify terrain or reference-bank quality.
 
 ## Repository organization
