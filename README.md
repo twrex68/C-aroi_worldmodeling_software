@@ -106,6 +106,8 @@ Regional and fine-context maps support review and extraction for later work. Sep
 
 The [13 November progress review](ChatGPT/world_model/DEATH_VALLEY_IMAGERY_RECOVERY_2026-11-13.md) separates source qualification from software readiness. Death Valley dated imagery and partial holds are verified and its review is inspected; no new bank is admitted. Eleven rosters are approved, but their banks remain unqualified. The first real inland 50 m candidate exists and fails drainage; the complete plate also needs the 50 m manifest, tiling/dispatch and marine/export proofs. The full LP hold remains.
 
+The subsequent [saved-drainage diagnosis and fan qualification](ChatGPT/world_model/FAN_QUALIFICATION_AND_DRAINAGE_DIAGNOSIS_2026-11-13.md) identifies two engineering defects: the receiving-floor feasibility check omits finite incision limits, and the fixed pilot anchor loses its downhill continuation. Independent graph checks certify 95,576 sinks infeasible under the retained cut bounds. Dated 2024 USDA imagery now supports a bounded Death Valley comparison; source-use and bank qualification remain open. A scoped repair is proposed before another real terrain attempt.
+
 | Area | Demonstrated capabilities | Remaining work |
 |---|---|---|
 | World configuration and geometry | World, grid and field definitions; explicit units and datums; map registration, spherical geometry and cell-area calculations. | Selected utilities support multiple world profiles. A complete second-world workflow remains unproven. |
