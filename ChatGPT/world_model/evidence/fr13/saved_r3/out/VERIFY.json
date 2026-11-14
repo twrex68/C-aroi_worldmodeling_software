@@ -1,0 +1,62 @@
+{
+  "passed": true,
+  "cells": 11864181,
+  "preflight": {
+    "schema": "cut-only-preflight-v1",
+    "passed": false,
+    "cut_infeasible_cells": 4346662,
+    "maximum_barrier_excess_m": 65.651123046875,
+    "fixed_outflow": {
+      "initial_m": {
+        "required_cells": 288557,
+        "missing_baseline_witnesses": 0,
+        "lost_witnesses": 1,
+        "passed": false
+      },
+      "carved_m": {
+        "required_cells": 288557,
+        "missing_baseline_witnesses": 0,
+        "lost_witnesses": 1,
+        "passed": false
+      }
+    },
+    "cut_cap_m": 60.26265716393773,
+    "sufficient_for_drainage": false,
+    "scientific_acceptance": false,
+    "omitted_constraints": [
+      "positive grade",
+      "maximum breach length",
+      "fixed-cell endpoint ordering"
+    ]
+  },
+  "final_witness": {
+    "required_cells": 288557,
+    "missing_baseline_witnesses": 0,
+    "lost_witnesses": 1,
+    "passed": false
+  },
+  "independent_oracle": "fd13 full-grid union-find, previously verified against all 121671 saved sink costs",
+  "sink_costs_compared": 121671,
+  "maximum_cost_difference_m": 0.0,
+  "impossible_final_sinks": 95576,
+  "baseline_witnesses_pass": true,
+  "terrain_attempts": 0,
+  "constructor_calls": 0,
+  "repair_calls": 0,
+  "layouts": 0,
+  "files": [
+    {
+      "path": "ChatGPT/world_model/evidence/LP_R04_20261025/lp5012/candidate_r1/out/journal/blobs/75b52d5909be33f85d46b2f9f23c24e230404618fa143e55f8356d09f4a9d911.bin",
+      "sha256": "75b52d5909be33f85d46b2f9f23c24e230404618fa143e55f8356d09f4a9d911"
+    },
+    {
+      "path": "ChatGPT/world_model/evidence/fd13/diagnose_r1/out/SINK_BOUNDS.npz",
+      "sha256": "52db6e2ceaff683518ddd91f51a0d7c25d8f240174b179146dd26c47e74dc632"
+    },
+    {
+      "path": "ChatGPT/world_model/evidence/fd13/verify_drainage_r1/out/VERIFY.json",
+      "sha256": "1fdeda1d94fa9da4e186570cc213290cc43ccdb1a71796a13fb971ef31a3ce04"
+    }
+  ],
+  "limitation": "A passing necessary constraint is not proof of valid bounded repair, morphology or novelty."
+}
