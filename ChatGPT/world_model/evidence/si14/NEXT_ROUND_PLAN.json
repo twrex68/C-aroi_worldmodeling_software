@@ -1,0 +1,37 @@
+{
+  "schema": "bounded-continuation-proposal-v1",
+  "written_utc": "2026-11-14T17:43:11.555489+00:00",
+  "status": "PENDING_AUTHOR_RESOURCE_APPROVAL",
+  "added_owned_seconds_requested": 200,
+  "current_owned_seconds_remaining": 1.85,
+  "total_reserved_seconds": 200,
+  "output_bytes_from_existing_allowance": 50000000,
+  "jobs": [
+    {
+      "id": "checks_r1",
+      "worker": "ChatGPT/world_model/evidence/si14/run_checks_progress.py",
+      "sha256": "88df1884521a95a849e6899bfaa343b85c428cda67ad9d66067239b16ea0201e",
+      "wall_seconds": 180,
+      "condition": "Fresh complete v5 suite, required solver and unchanged source identities; retain normal progress text"
+    },
+    {
+      "id": "memory_r1",
+      "worker": "ChatGPT/world_model/evidence/si14/memory_probe.py",
+      "sha256": "4f6e3673fb43de18a4f0e9d8137abc8458e1b4d4277732b7f495852f9142af38",
+      "wall_seconds": 20,
+      "condition": "Only after a complete zero-unresolved-skip local pass"
+    }
+  ],
+  "memory_bytes": 4294967296,
+  "global_memory_bytes": 34359738368,
+  "cpu_count": 4,
+  "min_free_bytes": 68719476736,
+  "added_storage_bytes": 0,
+  "terrain_attempts": 0,
+  "layouts": 0,
+  "elevation_acquisition": false,
+  "full_size_release": false,
+  "automatic_retry": false,
+  "publication_requires_complete_local_pass": true,
+  "reason": "Actual 120.128220-second full-suite and 7.028642-second focused timeouts exhausted available processing; no successful run is claimed."
+}

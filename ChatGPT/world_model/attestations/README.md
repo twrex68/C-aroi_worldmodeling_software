@@ -12,7 +12,11 @@ For each software change:
 
 The JSON attestation binds the tested source revision rather than its own future commit ID, avoiding a self-reference. Verify the source relationship again at the final commit. Keep prior attestations; do not rewrite historical reports as if they tested later code. Record the actual tested platform, not a former hosted platform matrix. Local resource accounting and scientific/author gates are unchanged.
 
-Current evidence: [14 November ca14 evidence-only attestation](20261114_ca14_local.json), carrying forward 410 tests with zero skips after all 10,942 input identities and the file set match. The author accepts the exact saved component improvement; separate header and analytical kernel scale checks pass. No production edit or fresh full suite.
+Current evidence: [14 November sv14 complete local pass](20261114_sv14_local.json), 413 tests with zero skips on the unchanged scoped-integration source. Both analytical memory checks pass. All 10,945 input identities and the file set match. Full-size release and complete per-profile dependency closure remain open.
+
+Retained prior failure: [14 November si14 incomplete record](20261114_si14_incomplete.json), preserving the earlier full/focused timeouts without a passing claim.
+
+Latest completed pass, earlier source: [14 November ca14 evidence-only attestation](20261114_ca14_local.json), carrying forward 410 tests with zero skips after all 10,942 input identities and the file set match. The author accepts the exact saved component improvement; separate header and analytical kernel scale checks pass. No production edit or fresh full suite.
 
 Earlier evidence: [14 November rr14 evidence-only attestation](20261114_rr14_local.json), carrying forward 410 tests with zero skips after all 10,942 input identities and the file set match. One saved comparison verifies complete drainage and substantially reduced horizontal terraces; no fresh suite or production-code change.
 

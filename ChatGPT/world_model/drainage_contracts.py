@@ -295,7 +295,8 @@ def _rounded_interval(lower, upper):
     return lo, hi
 
 
-def project_requested(origin, desired, fixed, ports, geometry, *, down_m, up_m, minimum_grade):
+def project_requested(origin, desired, fixed, ports, geometry, *, down_m, up_m, minimum_grade,
+                      cell_limit=262144):
     """Select a receiving forest within actual bounds, guided by the request.
 
     First prove existence using all allowed intervals. Then bisect a uniform
@@ -306,8 +307,11 @@ def project_requested(origin, desired, fixed, ports, geometry, *, down_m, up_m, 
     fallbacks, as in baseline_witness; their directions are never compulsory.
     """
     z, locked, outlets = _inputs(origin, fixed, ports)
-    _require(z.dtype == np.float32 and z.size <= 262144,
-             'Requested construction is limited to float32 component fixtures')
+    # A producer may pass its already validated exact scope. This numerical
+    # limit supplies no author authority; the adapter retains the full-size hold.
+    _require(type(cell_limit) is int and 0 < cell_limit <= 11864181
+             and z.dtype == np.float32 and z.size <= cell_limit,
+             'Requested construction exceeds its explicit float32 cell limit')
     wish = np.asarray(desired, dtype=np.float32)
     _require(wish.shape == z.shape and np.isfinite(wish).all(), 'Finite requested stage required')
     _require(type(minimum_grade) in (int, float) and np.isfinite(minimum_grade)

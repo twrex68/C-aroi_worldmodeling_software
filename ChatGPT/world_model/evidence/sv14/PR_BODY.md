@@ -1,0 +1,5 @@
+Connect the accepted requested-path algorithm to the registered-frame adapter through v144, retaining historical routes and the full-size construction hold. The v2 route uses physical descriptors and stored journal publication/resume, budgets all 22 fields at 100 bytes/cell plus archive headroom, and checks actual field layout before writing.
+
+Validation: 413 local Windows tests pass with zero skips (122.17 suite seconds); all 10,945 source identities and the file set match. Three new regressions cover exact algorithm agreement, custody/raw drainage, stored fields/resume, authority and full-size refusal. Earlier full/focused timeouts remain retained; hosted tests were not used.
+
+Both analytical memory probes pass, including 32 search iterations in each stage. Visible caller arrays plus named flood allocations project to 4.95 GB for the inland frame, not a complete peak-memory or runtime certification. The explicit per-profile list still needs the called v141 helper and mutation-refusal coverage before full-size release; its identity is covered by the complete test snapshot. No saved terrain, layout, source admission or production release.
