@@ -150,6 +150,91 @@ def _select_witness(desired, lo, hi, receiver, order, drops):
     return z
 
 
+@njit(cache=True)
+def _meld_selection_heap(a, b, left, right, rank, value, stack):
+    depth = 0
+    while a >= 0 and b >= 0:
+        if value[a] > value[b] or (value[a] == value[b] and a > b):
+            a, b = b, a
+        if depth == len(stack):
+            raise ValueError('Selection heap spine exceeds bounded workspace')
+        stack[depth] = a
+        depth += 1
+        a = right[a]
+    root = a if a >= 0 else b
+    while depth:
+        depth -= 1
+        node = stack[depth]
+        right[node] = root
+        lrank = rank[left[node]] if left[node] >= 0 else 0
+        rrank = rank[right[node]] if right[node] >= 0 else 0
+        if lrank < rrank:
+            left[node], right[node] = right[node], left[node]
+        rank[node] = (rank[right[node]] if right[node] >= 0 else 0) + 1
+        root = node
+    return root
+
+
+@njit(cache=True)
+def _least_squares_forest(desired, lower, upper, receiver, order, drops):
+    """Continuous bounded L2 selection on one rooted forest, before rounding.
+
+    Original target sums are retained even when a bound clips the block mean.
+    Pool only the least-valued adjacent child block. Arbitrary pooling order
+    is invalid on a branching tree. All keys are immutable while in a heap.
+    Named arrays plus return use 72*N+256 bytes, excluding caller/runtime.
+    Priority pooling follows the tree algorithm discussed in section 4.1 of
+    https://web.eecs.umich.edu/~qstout/pap/StrictIso.pdf; hard interval bounds
+    are handled by minimizing each block's original quadratic on their union
+    of constraints (the intersection of intervals).
+    """
+    n = len(desired)
+    offset = np.zeros(n, np.float64)
+    for k in range(n-1, -1, -1):
+        node = order[k]
+        parent = receiver[node]
+        if parent >= 0:
+            offset[node] = offset[parent] + drops[node]
+    sums = desired.astype(np.float64) - offset
+    lo = lower.astype(np.float64) - offset
+    hi = upper.astype(np.float64) - offset
+    value = np.minimum(np.maximum(sums, lo), hi)
+    count = np.ones(n, np.int32)
+    representative = np.arange(n, dtype=np.int32)
+    frontier = np.full(n, -1, np.int32)
+    left = np.full(n, -1, np.int32)
+    right = np.full(n, -1, np.int32)
+    rank = np.ones(n, np.int32)
+    # Two leftist-heap right spines have fewer than 48 nodes at the caller's
+    # maximum 11,864,181 cells. This workspace is independent of tree depth.
+    stack = np.empty(64, np.int32)
+    merges = 0
+    for node in order:
+        heap = frontier[node]
+        while heap >= 0 and value[node] > value[heap]:
+            child = heap
+            heap = _meld_selection_heap(left[child], right[child], left, right, rank, value, stack)
+            heap = _meld_selection_heap(heap, frontier[child], left, right, rank, value, stack)
+            representative[child] = node
+            sums[node] += sums[child]
+            count[node] += count[child]
+            lo[node] = max(lo[node], lo[child])
+            hi[node] = min(hi[node], hi[child])
+            if lo[node] > hi[node]:
+                raise ValueError('Selection block has incompatible closed bounds')
+            value[node] = min(max(sums[node]/count[node], lo[node]), hi[node])
+            merges += 1
+        frontier[node] = heap
+        parent = receiver[node]
+        if parent >= 0:
+            frontier[parent] = _meld_selection_heap(frontier[parent], node, left, right, rank, value, stack)
+    for k in range(n-1, -1, -1):
+        node = order[k]
+        if representative[node] != node:
+            value[node] = value[representative[node]]
+    return value + offset, merges
+
+
 def _validate_witness(base, fixed, ports, receiver, order, drops, *, cell_limit=262144):
     z, locked, outlets = _inputs(base, fixed, ports)
     _require(type(cell_limit) is int and 0 < cell_limit <= 11864181
@@ -297,7 +382,7 @@ def _rounded_interval(lower, upper):
 
 
 def project_requested(origin, desired, fixed, ports, geometry, *, down_m, up_m, minimum_grade,
-                      cell_limit=262144):
+                      cell_limit=262144, selection="root_first"):
     """Select a receiving forest within actual bounds, guided by the request.
 
     First prove existence using all allowed intervals. Then bisect a uniform
@@ -306,7 +391,11 @@ def project_requested(origin, desired, fixed, ports, geometry, *, down_m, up_m, 
     claim. A feasible float32 request is returned exactly. Paths may go uphill
     in the incidental origin. Its descending edges only supply local grade
     fallbacks, as in baseline_witness; their directions are never compulsory.
+    Explicit bounded_tree_l2 selects the continuous least-squares fit within
+    that same forest/bracket, then restores exact float32 feasibility. The
+    reported rounding adjustment separates it from an exact float32 optimum.
     """
+    _require(type(selection) is str and selection in ("root_first", "bounded_tree_l2"), "Unknown requested selection")
     z, locked, outlets = _inputs(origin, fixed, ports)
     # A producer may pass its already validated exact scope. This numerical
     # limit supplies no author authority; the adapter enforces the scope release.
@@ -365,7 +454,19 @@ def project_requested(origin, desired, fixed, ports, geometry, *, down_m, up_m, 
     (feasible, receiver, order, drops), lo, hi = best
     _validate_witness(feasible.reshape(z.shape), locked, outlets, receiver, order, drops, cell_limit=cell_limit)
     lo, hi = _close_witness_intervals(lo, hi, receiver, order, drops)
-    result = _select_witness(wish, lo, hi, receiver, order, drops)
+    selection_report = {}
+    if selection == "bounded_tree_l2":
+        continuous, merges = _least_squares_forest(wish, lo, hi, receiver, order, drops)
+        rounded = np.minimum(np.maximum(continuous, lo), hi).astype(np.float32)
+        result = _select_witness(rounded, lo, hi, receiver, order, drops)
+        selection_report = dict(selection=selection,
+            selection_objective='unweighted squared request error on the selected forest',
+            selection_continuous_blocks_pooled=int(merges),
+            selection_max_rounding_adjustment_m=float(np.max(abs(result.astype(float)-continuous))),
+            selection_exact_float32_optimizer=False,
+            selection_named_array_bytes_upper_bound=72*z.size+256)
+    else:
+        result = _select_witness(wish, lo, hi, receiver, order, drops)
     edge = receiver >= 0
     _require(np.all(result.astype(float) >= rawlo) and np.all(result.astype(float) <= rawhi)
              and np.array_equal(result[locked.ravel()], z.ravel()[locked.ravel()])
@@ -380,6 +481,6 @@ def project_requested(origin, desired, fixed, ports, geometry, *, down_m, up_m, 
         authored_river=False, universal_target_grade=False, baseline_directions_required=False,
         error_bracket_m=[left,right], error_search_iterations=iterations,
         maximum_request_error_m=float(np.max(abs(result.astype(float)-wish))),
-        request_reference='float32 request with exact fixed controls', exact_optimizer=False)
+        request_reference='float32 request with exact fixed controls', exact_optimizer=False, **selection_report)
     return (result.reshape(z.shape), lo.reshape(z.shape), hi.reshape(z.shape),
             receiver, drops, metadata)

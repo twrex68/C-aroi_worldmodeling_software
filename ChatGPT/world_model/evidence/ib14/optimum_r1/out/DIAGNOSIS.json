@@ -1,0 +1,329 @@
+{
+  "schema": "fixed-forest-quadratic-oracle-v1",
+  "passed": true,
+  "stage": "complete",
+  "real_terrain_generated": false,
+  "saved_terrain": false,
+  "new_layouts": 0,
+  "scientific_acceptance": false,
+  "grid_designs": 1,
+  "production_change": false,
+  "fixture": {
+    "shape": [
+      33,
+      33
+    ],
+    "cells": 1089,
+    "spacing_m": 50.0,
+    "origin_formula": "100 + .02*(32-y) + .01*(32-x), float32",
+    "original_request_formula": "origin + 2*sin(2*pi*x/16)*sin(2*pi*y/16), float32; fixed cells exact",
+    "fixed_boundary": true,
+    "ports": "entire east column and south row",
+    "down_m": 4.0,
+    "up_m": 4.0,
+    "minimum_grade": 0.005,
+    "bound_violation_cells": 0
+  },
+  "projector_calls": 1,
+  "same_original_request": true,
+  "same_forest": true,
+  "same_closed_intervals": true,
+  "same_physical_drops": true,
+  "historical_reselection_bit_exact": true,
+  "projection_metadata": {
+    "target_grade": 0.005,
+    "adaptive_edges": 1022,
+    "minimum_witness_grade": 7.06718355830671e-05,
+    "metric_edge_units": "metres",
+    "authored_river": false,
+    "universal_target_grade": false,
+    "baseline_directions_required": false,
+    "error_bracket_m": [
+      1.900024413639244,
+      1.90002441420269
+    ],
+    "error_search_iterations": 32,
+    "maximum_request_error_m": 1.9000244140625,
+    "request_reference": "float32 request with exact fixed controls",
+    "exact_optimizer": false
+  },
+  "identities": {
+    "origin": {
+      "shape": [
+        33,
+        33
+      ],
+      "dtype": "float32",
+      "sha256": "41c4cc8317a9742f5b6e819b19822a04fa9db8310c22179089437c7c3d368dd2"
+    },
+    "request": {
+      "shape": [
+        33,
+        33
+      ],
+      "dtype": "float32",
+      "sha256": "3cbeefc3f3f77d133a90bad110c7cb7d75b76baedab1be93ac7189efa23dd13d"
+    },
+    "fixed": {
+      "shape": [
+        33,
+        33
+      ],
+      "dtype": "bool",
+      "sha256": "e6d9f79a29dcc31a15de66f857270ffd21d6e5ae0068bf0a3b5e011ff7e2e17d"
+    },
+    "ports": {
+      "shape": [
+        33,
+        33
+      ],
+      "dtype": "bool",
+      "sha256": "05b07d3d97509fb660d25e6651ddc772a5c45063c0f6d05c4a4266cd562dadc2"
+    },
+    "lower": {
+      "shape": [
+        33,
+        33
+      ],
+      "dtype": "float32",
+      "sha256": "dac4d567cf7c2e3d38e309e9ad2be7964903552a3181a1236be40710f6717197"
+    },
+    "upper": {
+      "shape": [
+        33,
+        33
+      ],
+      "dtype": "float32",
+      "sha256": "6344b7b10a02054bd9f451854d9d403f17134a23acc1673f245b47528dab8e4b"
+    },
+    "receiver": {
+      "shape": [
+        1089
+      ],
+      "dtype": "int32",
+      "sha256": "c2a9352f88738aa1416074a6a5759c0cf5e0df56005182e0642a9f310721c9ed"
+    },
+    "drops": {
+      "shape": [
+        1089
+      ],
+      "dtype": "float64",
+      "sha256": "4e163dfda6079f43b83cadd0537dc19abc8d169190299034e87b5128d17d5a43"
+    }
+  },
+  "elapsed_worker_seconds": 4.068412900000112,
+  "solver": {
+    "name": "Clarabel",
+    "version": "0.11.1",
+    "scipy_version": "1.18.1",
+    "objective": "unweighted sum((z-original_float32_request)**2)",
+    "variables": "float64 displacement from request",
+    "variables_count": 1089,
+    "equality_rows": 140,
+    "inequality_rows": 2922,
+    "matrix_nonzeros": 4086,
+    "hessian_nonzeros": 1089,
+    "calls": 1,
+    "maximum_iterations": 200,
+    "time_limit_seconds": 20.0,
+    "max_threads": 1,
+    "direct_solve_method": "qdldl",
+    "tol_feas": 1e-10,
+    "tol_gap_abs": 1e-10,
+    "tol_gap_rel": 1e-10,
+    "independent_height_audit_tolerance_m": 1e-07,
+    "status": "Solved",
+    "iterations": 16,
+    "solve_time_seconds": 0.0094714,
+    "reported_primal_objective_m2": 550.8665846756348,
+    "reported_dual_objective_m2": 550.8665846746112,
+    "reported_primal_residual": 1.643498529115269e-13,
+    "reported_dual_residual": 1.3344846011244148e-13,
+    "independent_objective_m2": 550.8665846756339,
+    "independent_primal_equation_residual_inf": 1.9984014443252818e-13,
+    "independent_equality_residual_inf": 4.3298697960381105e-15,
+    "independent_inequality_violation_inf": 1.5898393712632242e-13,
+    "independent_dual_equation_residual_inf": 1.6617818232589343e-12,
+    "minimum_inequality_dual": 2.553247094630841e-13,
+    "maximum_inequality_complementarity": 1.3561061393554826e-12
+  },
+  "float64_oracle_checks": {
+    "maximum_closed_lower_violation_m": 8.526512829121202e-14,
+    "maximum_closed_upper_violation_m": 5.684341886080802e-14,
+    "maximum_raw_lower_violation_m": 0.0,
+    "maximum_raw_upper_violation_m": 0.0,
+    "maximum_fixed_error_m": 0.0,
+    "maximum_witness_drop_deficit_m": 1.7053025658242404e-13,
+    "negative_or_zero_witness_edges": 0,
+    "closed_bound_violating_cells": 37,
+    "witness_drop_violating_edges": 206,
+    "raw_oracle_reached_cells": 1089
+  },
+  "representability": {
+    "rounded_before_repair_violations": {
+      "maximum_closed_lower_violation_m": 0.0,
+      "maximum_closed_upper_violation_m": 0.0,
+      "maximum_raw_lower_violation_m": 0.0,
+      "maximum_raw_upper_violation_m": 0.0,
+      "maximum_fixed_error_m": 0.0,
+      "maximum_witness_drop_deficit_m": 7.62939453125e-06,
+      "negative_or_zero_witness_edges": 0,
+      "closed_bound_violating_cells": 0,
+      "witness_drop_violating_edges": 30
+    },
+    "rounded_maximum_absolute_error_m": 3.814697265625e-06,
+    "rounded_rms_error_m": 1.4614253253460186e-06,
+    "repair_changed_cells": 174,
+    "repair_maximum_absolute_adjustment_m": 2.288818359375e-05,
+    "repair_mean_adjustment_m": 1.9055971648301193e-06,
+    "repair_rms_adjustment_m": 5.480804254302839e-06,
+    "total_maximum_absolute_departure_from_float64_m": 2.2888183664804274e-05,
+    "total_rms_departure_from_float64_m": 5.368132256563901e-06,
+    "exact_feasibility_checks": {
+      "historical": {
+        "maximum_closed_lower_violation_m": 0.0,
+        "maximum_closed_upper_violation_m": 0.0,
+        "maximum_raw_lower_violation_m": 0.0,
+        "maximum_raw_upper_violation_m": 0.0,
+        "maximum_fixed_error_m": 0.0,
+        "maximum_witness_drop_deficit_m": 0.0,
+        "negative_or_zero_witness_edges": 0,
+        "closed_bound_violating_cells": 0,
+        "witness_drop_violating_edges": 0,
+        "fixed_controls_exact": true,
+        "all_raw_bounds_exact": true,
+        "all_closed_bounds_exact": true,
+        "all_witness_drops_exact": true,
+        "independent_physical_drop_check": true,
+        "physical_metric_units": "metres",
+        "witness_reached_cells": 1089,
+        "raw_oracle_reached_cells": 1089,
+        "universal_0_005_grade_claim": false
+      },
+      "quadratic_float32_feasible": {
+        "maximum_closed_lower_violation_m": 0.0,
+        "maximum_closed_upper_violation_m": 0.0,
+        "maximum_raw_lower_violation_m": 0.0,
+        "maximum_raw_upper_violation_m": 0.0,
+        "maximum_fixed_error_m": 0.0,
+        "maximum_witness_drop_deficit_m": 0.0,
+        "negative_or_zero_witness_edges": 0,
+        "closed_bound_violating_cells": 0,
+        "witness_drop_violating_edges": 0,
+        "fixed_controls_exact": true,
+        "all_raw_bounds_exact": true,
+        "all_closed_bounds_exact": true,
+        "all_witness_drops_exact": true,
+        "independent_physical_drop_check": true,
+        "physical_metric_units": "metres",
+        "witness_reached_cells": 1089,
+        "raw_oracle_reached_cells": 1089,
+        "universal_0_005_grade_claim": false
+      }
+    },
+    "rounding_repairs_are_separate_from_solver_objective": true
+  },
+  "statistics": {
+    "origin": {
+      "cells": 961,
+      "height_mean_m": 100.47999999872975,
+      "height_variance_m2": 0.03999999889337906,
+      "mean_bias_from_request_m": 0.0,
+      "mean_shift_from_origin_m": 0.0,
+      "demeaned_perturbation_variance_m2": 0.0,
+      "demeaned_perturbation_rms_m": 0.0,
+      "demeaned_error_from_request_rms_m": 1.0322582613950737,
+      "request_rmse_m": 1.0322582613950737,
+      "request_squared_error_all_cells_m2": 1024.0003906078637,
+      "maximum_error_from_request_m": 2.0,
+      "slope_p50_deg": 0.0256230589465994,
+      "slope_p90_deg": 0.025625013860414974,
+      "slope_mean_deg": 0.025623453617786302
+    },
+    "original_request": {
+      "cells": 961,
+      "height_mean_m": 100.47999999872975,
+      "height_variance_m2": 1.105557072278172,
+      "mean_bias_from_request_m": 0.0,
+      "mean_shift_from_origin_m": 0.0,
+      "demeaned_perturbation_variance_m2": 1.0655571182183805,
+      "demeaned_perturbation_rms_m": 1.0322582613950737,
+      "demeaned_error_from_request_rms_m": 0.0,
+      "request_rmse_m": 0.0,
+      "request_squared_error_all_cells_m2": 0.0,
+      "maximum_error_from_request_m": 0.0,
+      "slope_p50_deg": 0.6188548990765259,
+      "slope_p90_deg": 0.7991052178100486,
+      "slope_mean_deg": 0.5947372762739427
+    },
+    "historical": {
+      "cells": 961,
+      "height_mean_m": 100.91661536209789,
+      "height_variance_m2": 0.4722580610585774,
+      "mean_bias_from_request_m": 0.4366153633681346,
+      "mean_shift_from_origin_m": 0.4366153633681346,
+      "demeaned_perturbation_variance_m2": 0.450401685853254,
+      "demeaned_perturbation_rms_m": 0.6711197254240513,
+      "demeaned_error_from_request_rms_m": 0.808474821648657,
+      "request_rmse_m": 0.9188386761390249,
+      "request_squared_error_all_cells_m2": 811.3381967709283,
+      "maximum_error_from_request_m": 1.9000244140625,
+      "slope_p50_deg": 0.1185934435059632,
+      "slope_p90_deg": 1.1198511020601334,
+      "slope_mean_deg": 0.3488188164317262
+    },
+    "quadratic_float64": {
+      "cells": 961,
+      "height_mean_m": 100.6437471094043,
+      "height_variance_m2": 0.3638715691410251,
+      "mean_bias_from_request_m": 0.163747110674538,
+      "mean_shift_from_origin_m": 0.163747110674538,
+      "demeaned_perturbation_variance_m2": 0.338843772990987,
+      "demeaned_perturbation_rms_m": 0.5821028886640118,
+      "demeaned_error_from_request_rms_m": 0.7391949244075023,
+      "request_rmse_m": 0.7571144249874471,
+      "request_squared_error_all_cells_m2": 550.8665846756338,
+      "maximum_error_from_request_m": 1.9000244140625,
+      "slope_p50_deg": 0.17410140783690942,
+      "slope_p90_deg": 0.9404710660297517,
+      "slope_mean_deg": 0.30917653669445183
+    },
+    "quadratic_float32_feasible": {
+      "cells": 961,
+      "height_mean_m": 100.64374917751793,
+      "height_variance_m2": 0.36386999597085556,
+      "mean_bias_from_request_m": 0.16374917878816825,
+      "mean_shift_from_origin_m": 0.16374917878816825,
+      "demeaned_perturbation_variance_m2": 0.33884237324432553,
+      "demeaned_perturbation_rms_m": 0.5821016863438256,
+      "demeaned_error_from_request_rms_m": 0.7391962395647128,
+      "request_rmse_m": 0.7571161563065549,
+      "request_squared_error_all_cells_m2": 550.8691040489357,
+      "maximum_error_from_request_m": 1.9000244140625,
+      "slope_p50_deg": 0.1740987730123037,
+      "slope_p90_deg": 0.9404703378884645,
+      "slope_mean_deg": 0.30917554847668866
+    }
+  },
+  "comparison": {
+    "historical_squared_error_m2": 811.3381967709283,
+    "quadratic_float64_squared_error_m2": 550.8665846756339,
+    "quadratic_float32_squared_error_m2": 550.8691040489357,
+    "historical_minus_quadratic_float32_rmse_m": 0.16172251983247,
+    "quadratic_minus_historical_slope_p50_deg": 0.0555053295063405,
+    "quadratic_minus_historical_demeaned_variance_m2": -0.11155931260892848
+  },
+  "source_sha256": {
+    "ChatGPT\\world_model\\evidence\\ib14\\diagnose_optimum.py": "b9346832a43f9f3962edf4c02e17424624c5a2aed18fc4a5c2f2a1ca07bbbc19",
+    "ChatGPT\\world_model\\drainage_contracts.py": "2af8aeeb5956ead19f465cb15aafa4fb4d6dc33ecd8c6da6ce4b94338de580ee",
+    "ChatGPT\\world_model\\evidence\\ib14\\diagnose_selection.py": "b46690659c140ef5724023359d934bc1d8d63c0f31c0dc2a83be64258bbee1b4"
+  },
+  "retained_arrays": false,
+  "scalable_solver_claim": false,
+  "limitations": [
+    "The optimum is for one unchanged forest and closed error-bracket intervals, not all possible drainage forests.",
+    "The float64 solve has explicitly measured numerical residuals; exact float32 feasibility is established separately.",
+    "Lower squared error, lower bias, or larger slope/variance does not establish morphology or fine-detail acceptance.",
+    "No real-frame constructor, production integration, scalable solver, new terrain, or layout is authorized by this oracle."
+  ]
+}

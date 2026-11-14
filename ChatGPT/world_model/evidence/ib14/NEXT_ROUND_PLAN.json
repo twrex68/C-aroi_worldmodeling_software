@@ -1,0 +1,205 @@
+{
+  "schema": "bounded-full-run-proposal-v2",
+  "world": "cearoi",
+  "scope": "One inland LP-E024 engineering candidate; not whole LP or marine terrain.",
+  "metric_frame": {
+    "H": 4179,
+    "W": 2839,
+    "lat_n": 40.270526427667654,
+    "lon_w": 83.48815649878924,
+    "dlat_deg": 0.00027252350021119917,
+    "dlon_deg": 0.0003513256757980168
+  },
+  "main_cells": 11864181,
+  "chart_shape": [
+    4257,
+    2891
+  ],
+  "chart_cells": 12306987,
+  "profile": {
+    "path": "ChatGPT/world_model/evidence/LP_R04_20261025/rss12/prepare_r1/out/PROFILE.json",
+    "sha256": "116446663bf820025dab823043f9cf05a7e7c5783eacd41690295daeccb5768b"
+  },
+  "controls": {
+    "path": "ChatGPT/world_model/evidence/LP_R04_20261025/rss12/prepare_r1/out/CONTROLS.npz",
+    "sha256": "110277c59491d03e5dd753bd5333d849f2b8be870ce45147f1610e53ec0ab141"
+  },
+  "interface_verification": {
+    "path": "ChatGPT/world_model/evidence/LP_R04_20261025/rss12/verify_r1/out/VERIFICATION.json",
+    "sha256": "77e3a7f29734b2cbe07456f9590753b492674b7c8107f6fdf9d77a3b69e0a968"
+  },
+  "scalar_measurements": {
+    "path": "ChatGPT/world_model/evidence/LP_R04_20261025/dqi12/measure_r1/out/DESCRIPTORS.json",
+    "sha256": "efd299d723bdf5d0c585c4c94fa23f291a5fe7ad0c0dd821b6298a35bac4530d"
+  },
+  "measurement_verification": {
+    "path": "ChatGPT/world_model/evidence/LP_R04_20261025/dqi12/verify_r1/out/REPORT.json",
+    "sha256": "87df9e7774a82fcbddcf4d9a5a1467cad14d35d81e085e62ed6cab8acab7d82f"
+  },
+  "terrain": {
+    "path": "ChatGPT/world_model/evidence/LP_R04_20261025/lp5012/prepare_r1/out/CONTROLS.npz",
+    "sha256": "deec8c7e647304e255c6ffe8e708f7d99b7e8cf8f15af269bd0e0d5331ac4dc9"
+  },
+  "support": {
+    "path": "ChatGPT/world_model/evidence/LP_R04_20261025/unit1_50m_support_20261111/out/read_support.npz",
+    "sha256": "95e5ef82cbe839e8210f886c37a2d0b1e99976636fe4c2212c28a0b5fb427681"
+  },
+  "raw_stage_bytes": 1186418100,
+  "journal_blob_cap_bytes": 1186483636,
+  "requested_guard_amendment": {
+    "real_unit_v2_only": true,
+    "main_cells": 11864181,
+    "chart_cells": 12306987,
+    "exact_author_approved_request_required": true,
+    "unchanged_default_component_max_cells": 262144,
+    "unchanged_default_chart_max_cells": 1048576,
+    "legacy_real_unit_v1_stays_held": true,
+    "full_lp_production_stays_held": true
+  },
+  "worker_memory_bytes": 17179869184,
+  "project_memory_ceiling_bytes": 34359738368,
+  "cpu_count": 4,
+  "numerical_threads": 1,
+  "require_available_host_memory_bytes": 25769803776,
+  "min_free_disk_bytes": 68719476736,
+  "serial_owners": true,
+  "layout_max_pixels": [
+    5000,
+    4000
+  ],
+  "layout_max_bytes": 30000000,
+  "source_geometry_input": false,
+  "earth_patch_inputs": false,
+  "complete_author_feature_census": false,
+  "complete_sea_connection": false,
+  "scientific_acceptance": false,
+  "novelty_qualified": false,
+  "stage_schema": "22 primitive fields, 100 bytes/cell, uncompressed file checkpoint",
+  "acceptance": [
+    "All fixed heights/ports and registered anchor exact.",
+    "Every raw cell and both witness forests reach allowed ports with positive physical drops.",
+    "Every displacement/cut interval obeyed; no final conditioning raises.",
+    "All 22 saved fields and every measurement support cell independently read back.",
+    "Report descriptors without widening reference ranges; inspect full frame for stepped or parallel channels.",
+    "Novelty remains unqualified until calibrated; this candidate cannot certify full LP production."
+  ],
+  "recipe": {
+    "seed": 20261112,
+    "context_taper_m": 1000.0,
+    "connectivity": {
+      "method": "bounded_l2_witness",
+      "max_initial_adjustment_m": 30.131328581968866,
+      "max_cut_m": 60.26265716393773,
+      "minimum_grade": 0.005
+    }
+  },
+  "status": "PROPOSED_NOT_APPROVED",
+  "execution_authorized": false,
+  "additional_owned_seconds_requested": 0,
+  "additional_output_bytes_requested": 0,
+  "additional_terrain_attempts_requested": 1,
+  "additional_layouts_requested": 1,
+  "total_owned_envelope_seconds": 500,
+  "reserved_existing_seconds": 500,
+  "reserved_existing_output_bytes": 1300000000,
+  "existing_output_reservation_bytes": 1300000000,
+  "generation_logical_output_cap_bytes": 1250000000,
+  "generation_wall_seconds": 420,
+  "automatic_retries": 0,
+  "automatic_retry": false,
+  "replacement_layout": false,
+  "expected_code": {
+    "v3_new_world/modeling/scripts/l3_plains_stage_v130.py": "d926dc6c028593af3930092a9d53cee946a66dab42cc7815ed3972bd4d89e834",
+    "v3_new_world/modeling/scripts/c1_s12_medium_chain_v64.py": "90dd67416cef08ba04b0da7759a04bbfd53d342211e1ef7bfb66cf40a20dd888",
+    "v3_new_world/modeling/scripts/cearoi_noise_v1.py": "c68a536c9b8107dde29d5061c5021b717eb93e53432d7e245347ea61379e1161",
+    "v3_new_world/modeling/scripts/cearoi_seeds_v1.py": "6a8b00124b199ecba9ade5e78a48520965e1bc31e566b346b8a271e67653a704",
+    "v3_new_world/modeling/scripts/cearoi_erosion_v4.py": "88ca67f597a9c5cb4a03d09a1c07fc089fe4dc661dfb9fcd46e4cdf4ddc58343",
+    "v3_new_world/modeling/scripts/cearoi_erosion_v6.py": "95dfa364bd96bc515627f611f47b3bb9ff8e58b03509bfeb7ee62a80b86d5ce1",
+    "ChatGPT/world_model/district_carver.py": "cdcdbbfa02e1f54054060a28b9aa0da64c42428ac6bae3519db4eb992a49e888",
+    "ChatGPT/world_model/district_descriptors.py": "9e1e306c704209c0f66f3e86557d177477167242ccea03e182d51c84c75312c7",
+    "ChatGPT/world_model/reference_use.py": "e4c060a89473f94dbcfd00116b98653b67f2bba1b8552a09bc5799516d5e697c",
+    "ChatGPT/world_model/refinement_feedback.py": "4a03909910ec837aeadd5575f3b47faf6a329fe3a64bcf8f24f5f514f96db6fa",
+    "ChatGPT/world_model/checkpoint.py": "dcc3c1ba1b421eee5a2b959a368b54d007032b40fd500632e9f9cb3ca6ce5fc5",
+    "ChatGPT/world_model/completion.py": "aede0cfba7df987b7be69b70f7a0f4b9162cfe539cc26cbb7abd7876baae785b",
+    "ChatGPT/world_model/contracts.py": "29b46decb3b8da10acd65ea21cd31de152d79f2d6955fad20f17e1557e5bc39e",
+    "ChatGPT/world_model/safe_io.py": "ad71ddb4cd08c469d52d7fad9f298ce1cb49d26facae0d8e01ae3bc6de6a67e0",
+    "v3_new_world/modeling/scripts/l3_plains_stage_v136.py": "b5ddf2a6ddf530e8c29e22fbb088013d3a6c2e65571351f95be40dced93a7340",
+    "v3_new_world/modeling/scripts/l3_drainage_integrity_v17.py": "36ada7125de28484614bb399bcc02896bad3ff61af94443727418079e4216af6",
+    "v3_new_world/modeling/scripts/l3_plains_stage_v139.py": "2754a51e6810db95a9634d5e7d53999c95dd8f9fe1f914ce6c07fb39cf2ec7e3",
+    "v3_new_world/modeling/scripts/l3_plains_stage_v140.py": "cd84d803ad090a162b7e7d0af764794465558e3511bd0a7df1915646bf30781f",
+    "v3_new_world/modeling/scripts/cearoi_route_v3.py": "3c19092c8979d8af68b88eebd6d768402dac5511983f9112e0d85ff48fa6434b",
+    "v3_new_world/modeling/scripts/cearoi_s12_sheet_geom_v3.py": "7c83f99f3fa407919934a91bafad93a11b19c2428bd950f765f306793308bc32",
+    "v3_new_world/modeling/scripts/cearoi_metric_v1.py": "ecab189e46f2d92b77585d6bc0f0dadc86689edfd3f30b577282882cc975e404",
+    "ChatGPT/world_model/checkpoint_v2.py": "b7d799c5d9ece7a446b149416bf1c4928cdbca35e0604c0342de17cf82748f7c",
+    "ChatGPT/world_model/district_descriptors_v4.py": "9989f420152759173e729536ebec7f9d6c0e544d7e930d7cb1e6bc192620717c",
+    "v3_new_world/modeling/scripts/l3_plains_stage_v141.py": "f0cedf5827bb2ace776e032afb3f461511d976d18922393c941a7df14e094d06",
+    "v3_new_world/modeling/scripts/l3_plains_stage_v145.py": "cbbca822e831d6e68de56f0741605e8d01b33932c80201b583c3dc5a74b3832a",
+    "ChatGPT/world_model/drainage_contracts.py": "133edccfde89bffd58656f9be44b609523afd241141a2de2411ccb7757580431",
+    "ChatGPT/world_model/district_descriptors_v5.py": "3a986bd4aeb53b15501731b0e98c44211a58880cecef1a3e2071884183c61666"
+  },
+  "current_local_attestation": {
+    "path": "ChatGPT/world_model/attestations/20261114_ib14_local.json",
+    "sha256": "d5572dd43fe6946ce43e678c69531f8ec456af00a7c85235feeeb5f97571021c"
+  },
+  "source_snapshot": {
+    "path": "ChatGPT/world_model/evidence/ib14/TEST_INPUTS.json",
+    "sha256": "ab60e43cf06d455cd1e0066f58c2af5b9f97c9ba6f073baac69d15b2ba010ba4"
+  },
+  "stages": [
+    {
+      "name": "identity_and_available_memory_preflight",
+      "max_seconds": 10
+    },
+    {
+      "name": "one_candidate",
+      "max_seconds": 420
+    },
+    {
+      "name": "independent_verification",
+      "max_seconds": 45
+    },
+    {
+      "name": "one_review",
+      "max_seconds": 20
+    },
+    {
+      "name": "retention_close",
+      "max_seconds": 5
+    }
+  ],
+  "baseline": {
+    "attempt": 19,
+    "record": "ChatGPT/world_model/FULL_FRAME_DRAINAGE_RETRY_2026-11-14.md",
+    "owner_seconds": 323.3161561,
+    "peak_job_memory_bytes": 5070622720,
+    "raw_retained_bytes": 1186418100
+  },
+  "selection_memory": {
+    "named_extra_bytes_upper_bound": 854221288,
+    "complete_process_memory_bound": false,
+    "job_limit_bytes": 17179869184,
+    "minimum_available_host_bytes": 25769803776,
+    "cpus": 4
+  },
+  "pass_conditions": [
+    "Exact fixed controls, all raw drainage, every witness drop and all local cut/displacement bounds pass.",
+    "Unchanged reference ranges pass and the one review shows no systematic stepped or parallel drainage.",
+    "Mean displacement, demeaned variation and initialization slope are reported separately; RMS alone is not retained detail.",
+    "Novelty and full LP bank/marine/shoreline requirements remain separate holds."
+  ],
+  "failure_action": "Retain failed outputs, account actual usage and stop. No automatic terrain retry or wider targets.",
+  "cost_basis": [
+    "The previous complete frame took323.3161561 seconds. The420-second candidate cap includes96.68 seconds of headroom; it is not a runtime promise.",
+    "Named selection workspace plus return adds at most854221288 bytes before caller/runtime overlap; the existing16GiB owner cap is retained.",
+    "Prior independent verification took32.78 seconds and rendering7.52 seconds; reserve45 and20 seconds respectively.",
+    "The saved schema is unchanged at1186418100 raw bytes. Reserve1.3GB total including owner caches, checks and the single layout.",
+    "Only one candidate is authorized if this proposal is approved. A timeout is retained and does not release a retry."
+  ],
+  "prelaunch": [
+    "A fresh author receipt must bind this new method and this exact request, one terrain attempt and one review layout.",
+    "Carry the421-test local pass only while every captured input identity and the full file set match.",
+    "Recheck unchanged controls, source targets, seed, bounds, available host memory, free disk and both remaining budgets.",
+    "Full LP and legacy route holds remain. The previous attempt/layout allowance is exhausted."
+  ],
+  "interpretation": "One inland morphology test of an explicit new selector; no approval of the full LP plate or scientific acceptance."
+}
