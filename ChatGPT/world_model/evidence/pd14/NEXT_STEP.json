@@ -1,0 +1,31 @@
+{
+  "status": "PREPARED_READ_ONLY_APPLICABILITY_CHECK",
+  "purpose": "S1: determine whether the proved avoidable-forest defect admits a narrow repair on the saved full inland frame",
+  "existing_seconds_planned": 50,
+  "existing_output_bytes_planned": 5000000,
+  "additional_seconds_requested": 0,
+  "additional_bytes_requested": 0,
+  "terrain_attempts_requested": 0,
+  "layouts_requested": 0,
+  "production_change": false,
+  "allocation_seconds": {
+    "saved_frame_neighbor_census": 25,
+    "independent_complete_check": 15,
+    "identity_and_closure": 10
+  },
+  "memory_bytes": 2147483648,
+  "cpu_count": 4,
+  "numeric_threads": 1,
+  "reuse": [
+    "evidence/ia14/audit_saved.py",
+    "evidence/ia14/inspect_constraints.py",
+    "drainage_contracts.py physical edge rule",
+    "evidence/pd14/direct_verify_r1/out/VERIFY.json"
+  ],
+  "input_scope": "Retained attempt20 source identities, original baseline/request/fixed masks, registered geometry and original physical caps; no Earth acquisition or generation.",
+  "array_design": "Read source fields only; evaluate clipped hypothetical neighbor values in bounded strips with one-cell halo, do not retain a whole modified height field. Keep working set below 2 GiB; output scalar counts and provenance only.",
+  "pass_condition": "All nonport cells have a permitted strict downhill neighbor in the pointwise-bounded request, implying finite descent to a port, with fixed controls unchanged. Otherwise report the complete blocked population as evidence that a clipping-only repair is insufficient.",
+  "independent_check": "Second complete local-edge census with independent vector/neighbor indexing and source readback; no route constructor or production algorithm.",
+  "stop_condition": "Retain timeout, failure or blocked population; no automatic retry, amplitude change, source/physical-bound change, production edit, terrain or image.",
+  "future_gate": "Only after applicability is measured, prepare the smallest regression/repair plus full local-suite allowance. Terrain and review remain separately held."
+}
