@@ -12,7 +12,9 @@ For each software change:
 
 The JSON attestation binds the tested source revision rather than its own future commit ID, avoiding a self-reference. Verify the source relationship again at the final commit. Keep prior attestations; do not rewrite historical reports as if they tested later code. Record the actual tested platform, not a former hosted platform matrix. Local resource accounting and scientific/author gates are unchanged.
 
-Current evidence: [13 November gq13 local pass](20261113_gq13_local.json), a fresh complete Windows run of 395 tests, zero skips. All 10,934 source-scope inputs match pre/post hashes. Separate full-cell and independent geometry checks verify the Guadix works holds and limited Canterbury core proposal; no source or production admission is claimed.
+Current evidence: [13 November dv13 local pass](20261113_dv13_local.json), a fresh complete Windows run of 395 tests, zero skips. All 10,934 source-scope inputs match pre/post hashes. Separate independent geometry and full-grid checks verify all 41 Death Valley provenance features and one million nominal study-cell assignments; no elevation pixels, source admission or production acceptance are claimed.
+
+Earlier evidence: [13 November gq13 local pass](20261113_gq13_local.json), a fresh complete Windows run of 395 tests, zero skips. All 10,934 source-scope inputs match pre/post hashes. Separate full-cell and independent geometry checks verify the Guadix works holds and limited Canterbury core proposal; no source or production admission is claimed.
 
 Earlier evidence: [13 November gs13 local pass](20261113_gs13_local.json), a fresh complete Windows run of 395 tests, zero skips. All 10,934 source-scope inputs match pre/post hashes. Independent native-footprint and complete-pixel checks separately verify the new source-screening evidence. No new source or production admission is claimed.
 

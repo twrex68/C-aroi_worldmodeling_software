@@ -26,7 +26,11 @@ The Current catalogue returns files under `/historical/` storage paths. A first 
 
 Continue with bounded 30 m lineage/pixel checks, regional geology plus dated imagery, source-quality/works/water exclusions, fan apex-to-toe sectors, complete measurement support and no-copy/diversity checks. Keep bedrock supply and the salt floor separate from fan-core statistics. Death Valley adds neither a new continent nor a new provider; Great Basin regional reuse remains explicit. No sample or bank is newly qualified, manifest v6 is unchanged, and the full 50 m Lishan/Palantine plate stays held.
 
-Wall-clock: pending closed owner checkpoint.
-Compute and disk consumed: pending closed owner and retained-output inventory.
-Files added: pending retained-output inventory.
-Product value: resolves the legacy-date concern for the nominal study footprint and prepares a much smaller source route without claiming terrain admission.
+## Closed local validation and resources
+
+All ten owners are closed, including the retained Current-path assumption failure. The fresh complete local run passes 395 tests, zero skips. The [attestation](attestations/20261113_dv13_local.json) binds all 10,934 pre/post input identities. No hosted CI is used. **241.57 owned seconds and 3,610,235,380 output bytes remain.** No allowance was added for this completed pass. The next 620-second pass requests +400 seconds and one conditional review layout, with 500 MB from existing storage; those permissions are pending and uncredited. The [next-pass plan](evidence/dv13/NEXT_ROUND_PLAN.json) binds the four candidate 30 m products, unchanged footprint, limits and qualification gates.
+
+Wall-clock since reservation: 668.743 seconds through this checkpoint.
+Compute and disk consumed: 118.446014500 owned seconds; 13,496,596 conservatively inventoried bytes; no pre-owner charge.
+Files added: 182 retained round files plus work record and attestation; shared metadata edits are inventoried.
+Product value: modern lidar provenance and an economical source route are pinned while terrain eligibility remains separate.
