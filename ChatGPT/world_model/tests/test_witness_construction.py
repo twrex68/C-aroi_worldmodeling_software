@@ -156,6 +156,8 @@ class WitnessConstructionTests(unittest.TestCase):
             commit=json.loads((root/'out/journal/commit-000001.json').read_text())
             with np.load(root/'out/journal'/commit['blob']['path']) as fields:
                 self.assertIn('requested_carved_m',fields.files);self.assertIn('witness_drop_m',fields.files)
+                self.assertIn('initial_witness_receiver',fields.files)
+                self.assertIn('initial_witness_drop_m',fields.files)
                 self.assertEqual(raw_oracle(fields['height_m'],o),z.size)
                 np.testing.assert_array_equal(fields['height_m'][a|c],z[a|c])
             self.assertFalse(state['real_unit_generated']);self.assertFalse(state['scientific_acceptance'])
