@@ -1,0 +1,140 @@
+{
+  "passed": true,
+  "scientific_acceptance": false,
+  "novelty_qualified": false,
+  "complete_sea_connection": false,
+  "candidate_report_sha256": "3a82b7a18884ead53e24e3d9df24b5dfbc65fd1d13c0f44f3dab42cca2e22a61",
+  "candidate_blob_sha256": "16d989d4f131a16684a7119ef45ca302aa4471bbe36aa85e6e5accd7cdce7866",
+  "profile_sha256": "b5f279ac0142e83d2f133db471fd35d212cc0e2e2ec3a3f9bd12b26d48a763f5",
+  "cells": 11864181,
+  "fixed_cells": 292993,
+  "anchor_height_m": 308.0863342285156,
+  "all_saved_fields_read": 22,
+  "retained_raw_bytes": 1186418100,
+  "identical_requested_initialization": true,
+  "prior_blob_sha256": "75b52d5909be33f85d46b2f9f23c24e230404618fa143e55f8356d09f4a9d911",
+  "maximum_raise_m": 0.0,
+  "witness_checks": {
+    "initial": {
+      "edges": 11859745,
+      "all_cells_reach_ports": true,
+      "uphill_in_origin": 20517,
+      "adaptive_edges": 11414886,
+      "minimum_grade": 2.160651628306794e-07,
+      "reachability_proof": "Finite strict-descent graph with only declared ports as terminals."
+    },
+    "final": {
+      "edges": 11859745,
+      "all_cells_reach_ports": true,
+      "uphill_in_origin": 30355,
+      "adaptive_edges": 9376441,
+      "minimum_grade": 2.1581854385718106e-07,
+      "reachability_proof": "Finite strict-descent graph with only declared ports as terminals."
+    }
+  },
+  "candidate_drainage_pass": true,
+  "unconnected_cells": 0,
+  "raw_interior_pits": 0,
+  "every_raw_receiver_recomputed": true,
+  "all_boundary_interfaces_exact": true,
+  "incoming_edges": 5318,
+  "outgoing_edges": 4436,
+  "maximum_initial_displacement_m": 30.131317138671875,
+  "maximum_total_cut_m": 16.572219848632812,
+  "maximum_relaxed_cut_m": 16.509033203125,
+  "requested_cut_volume_m3": 162202914413.5905,
+  "realized_cut_volume_m3": 106277094607.87004,
+  "realized_fraction_of_requested_cut_volume": 0.6552107586481528,
+  "retained_perturbation_rms_ratio": 1.2694920767610487,
+  "cut_relaxed_cells": 5180813,
+  "completely_cancelled_cut_cells": 3344,
+  "requested_cut_cells": 9647365,
+  "measurement_mask_independently_checked": true,
+  "all_intervals_independently_bounded": true,
+  "initial_adjustment_reconstructed": true,
+  "phases": {
+    "initial": {
+      "slope_cells": 11280288,
+      "complete_windows": 445663,
+      "complete_segment_pairs": 112476888
+    },
+    "final": {
+      "slope_cells": 11280288,
+      "complete_windows": 445663,
+      "complete_segment_pairs": 112476888
+    },
+    "carved": {
+      "slope_cells": 11280288,
+      "complete_windows": 445663,
+      "complete_segment_pairs": 112476888,
+      "reused_identical_saved_field_and_report": true
+    }
+  },
+  "verification_passed": true,
+  "all_saved_stages_fixed_exact": true,
+  "channel_cells": 1547458,
+  "channel_direction_counts": {
+    "(-1, -1)": 22113,
+    "(-1, 0)": 4849,
+    "(-1, 1)": 34754,
+    "(0, -1)": 8887,
+    "(0, 1)": 216305,
+    "(1, -1)": 71201,
+    "(1, 0)": 385199,
+    "(1, 1)": 803951
+  },
+  "channel_east_west_fraction": 0.14554253683449248,
+  "drainage_sha256": "670f50b939f546e0c8fd762c33d7a6df87cda8e3c776ed059613d006daa5e683",
+  "reference_ranges": {
+    "slope_p50_deg": {
+      "value": 0.6472478486391261,
+      "bounds": [
+        1.085242444059251,
+        3.5071713704301732
+      ],
+      "inside": false
+    },
+    "slope_p90_deg": {
+      "value": 4.632813970521739,
+      "bounds": [
+        3.0658540246687824,
+        9.332333027081525
+      ],
+      "inside": true
+    },
+    "relief_1km_mw_m": {
+      "value": 18.243865984368313,
+      "bounds": [
+        18.784896850585938,
+        54.0
+      ],
+      "inside": false
+    },
+    "structure_hurst": {
+      "value": 0.4174581467417213,
+      "bounds": [
+        0.42106384436143396,
+        0.7298952535465739
+      ],
+      "inside": false
+    }
+  },
+  "all_reference_ranges_met": false,
+  "completed_checks": [
+    "All 22 saved fields, original controls, anchor and requested initialization verified.",
+    "Both complete witness forests independently satisfy physical drops and port reachability.",
+    "All raw receivers, incoming/outgoing crossings and complete raw drainage verified.",
+    "Every measurement-mask cell, physical local budget and retained adjustment verified.",
+    "Independent complete-stencil descriptors verified: initial",
+    "Independent complete-stencil descriptors verified: final"
+  ],
+  "worker_seconds": 30.81134010000096,
+  "descriptor_readback": "Independent complete-stencil arithmetic from the successful prior full-frame verifier; same documented referee definitions, not a new calibration framework.",
+  "limitations": [
+    "Source-bank, whole-district morphology and novelty acceptance remain open.",
+    "The two-cell halo proves local receiving continuity only, not complete Palan Sea connection.",
+    "Requested fields are checked for identity and adjustment reconstruction; the terrain constructor is never rerun.",
+    "Channel masks reuse existing graph order/accumulation after independent routing and strict reachability checks; 0.1/1 km2 thresholds are display diagnostics.",
+    "No final sea polygon, marine terrain, climate or full LP production certification."
+  ]
+}
