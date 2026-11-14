@@ -62,6 +62,32 @@ REAL_CODE_PATHS = METRIC_CODE_PATHS + (
 BOUNDED_CODE_PATHS = METRIC_CODE_PATHS + (
     'v3_new_world/modeling/scripts/l3_plains_stage_v143.py',
     'ChatGPT/world_model/drainage_contracts.py')
+REAL_BOUNDED_CODE_PATHS = METRIC_CODE_PATHS + (
+    'v3_new_world/modeling/scripts/l3_plains_stage_v144.py',
+    'ChatGPT/world_model/district_descriptors_v5.py',
+    'ChatGPT/world_model/drainage_contracts.py')
+
+# Exact retained schema of requested-path construction. No compression ratio
+# is used for a real-unit budget. 64 KiB covers NPY/ZIP/ZIP64 member headers
+# for these 22 short names and two-dimensional arrays at the inland limit.
+BOUNDED_FIELD_DTYPES = {
+    **{k:'float32' for k in ('height_m','baseline_m','initial_m','carved_m',
+        'feasibility_floor_m','requested_carved_m','initial_lower_m','initial_upper_m','cut_upper_m')},
+    **{k:'bool' for k in ('authored_fixed','context_fixed','outlets','measurement_mask')},
+    **{k:'int32' for k in ('receiver','witness_receiver','initial_witness_receiver')},
+    **{k:'float64' for k in ('conditioning_delta_m','requested_initial_delta_m',
+        'initial_bound_adjustment_m','cut_bound_adjustment_m','witness_drop_m','initial_witness_drop_m')},
+}
+
+
+def bounded_stage_budget(shape):
+    """Storage arithmetic only; this neither allocates terrain nor releases it."""
+    require(isinstance(shape,(tuple,list)) and len(shape)==2
+        and all(type(v) is int and v>=3 for v in shape), 'Registered stage shape required')
+    cells=shape[0]*shape[1]
+    require(cells<=11864181, 'Retained stage shape exceeds inland scope')
+    raw=cells*sum(np.dtype(v).itemsize for v in BOUNDED_FIELD_DTYPES.values())
+    return dict(raw_stage_bytes=raw,journal_blob_cap_bytes=raw+65536)
 
 
 def require(test,message):
@@ -206,7 +232,8 @@ def validate_real_authority(profile,root):
         require(file_identity(path)['sha256']==item['sha256'],'Changed authority/input identity')
         return path
     request=load_json(checked(p['authority']['request']));approval=load_json(checked(p['authority']['approval']))
-    require(request.get('schema')=='bounded-full-run-proposal-v1'
+    bounded=p.get('schema')=='district-carver-real-unit-v2'
+    require(request.get('schema')==('bounded-full-run-proposal-v2' if bounded else 'bounded-full-run-proposal-v1')
         and approval.get('schema')=='inland-50m-author-approval-v1'
         and approval.get('execution_authorized') is True
         and approval.get('request')==p['authority']['request']
@@ -225,9 +252,11 @@ def validate_real_authority(profile,root):
         and verifier['passed'] is True and verifier['profile_sha256']==request['profile']['sha256']
         and verifier['controls_sha256']==request['controls']['sha256'],'Complete verified real interfaces required')
     checked(interface['inputs']['support'])
-    require(request['journal_blob_cap_bytes']==1024**3 and request['raw_stage_bytes']==68*request['main_cells'],
-        'Bounded retained-stage publication required')
     scope=dict(metric_frame=p['metric_frame'],main_shape=[p['metric_frame']['H'],p['metric_frame']['W']],chart_shape=request['chart_shape'])
+    budget=(bounded_stage_budget(scope['main_shape']) if bounded else
+        dict(journal_blob_cap_bytes=1024**3,raw_stage_bytes=68*request['main_cells']))
+    require(all(type(request[k]) is int and request[k]==v for k,v in budget.items()),
+        'Bounded retained-stage publication required')
     import l3_plains_stage_v141 as real_plains
     limits=real_plains.district_execution_limits(scope['main_shape'],p['metric_frame'],scope)
     require(limits==(request['main_cells'],request['chart_cells']),'Execution scope differs from approved plan')
@@ -252,18 +281,20 @@ def validate_real_arrays(arrays,root,request,interface):
 def execute(profile_path, root, out, *, resume=False, on_phase=None):
     root,out=Path(root).resolve(),Path(out).resolve()
     p=load_json(profile_path)
-    real_route=p.get('schema')=='district-carver-real-unit-v1'
-    bounded=p.get('schema')=='district-carver-component-v3' and p.get('connectivity',{}).get('method')=='bounded_witness'
+    real_bounded=p.get('schema')=='district-carver-real-unit-v2'
+    real_route=real_bounded or p.get('schema')=='district-carver-real-unit-v1'
+    bounded=(real_bounded or p.get('schema')=='district-carver-component-v3') and p.get('connectivity',{}).get('method')=='bounded_witness'
     metric_route=real_route or p.get('schema')=='district-carver-component-v3'
     repaired=metric_route or p.get('schema')=='district-carver-component-v2'
     keys={'schema','generation_id','world_id','inputs','code','spacing_m','height_datum',
         'control_role','seed','context_taper_m','required_connections'}
     exact_keys(p,keys|({'connectivity'} if repaired else set())|({'metric_frame'} if metric_route else set())|({'authority'} if real_route else set()),'carver profile')
-    require(p['schema'] in ('district-carver-component-v1','district-carver-component-v2','district-carver-component-v3','district-carver-real-unit-v1'),'Carver profile schema')
+    require(p['schema'] in ('district-carver-component-v1','district-carver-component-v2','district-carver-component-v3','district-carver-real-unit-v1','district-carver-real-unit-v2'),'Carver profile schema')
+    require(not real_bounded or bounded,'Real-unit v2 requires requested-path construction')
     if repaired:
         exact_keys(p['connectivity'],{'method','max_initial_adjustment_m','max_cut_m','minimum_grade'} if bounded else {'method','max_cut_m','max_breach_m','minimum_grade','valley_slope_deg'},'connectivity')
         require(p['connectivity']['method'] in ('bounded_breach','endpoint_graded_breach','feasible_endpoint_breach','feasible_representable_breach','local_feasible_breach','retained_precision_breach','bounded_witness'),'Explicit bounded connectivity method required')
-        require(p['connectivity']['method']!='bounded_witness' or bounded,'Bounded construction requires the manufactured metric component route')
+        require(p['connectivity']['method']!='bounded_witness' or bounded,'Bounded construction requires an explicit supported route')
     if metric_route:
         require(p['connectivity']['method']=='retained_precision_breach' or bounded,'Metric route requires retained-precision repair or bounded component construction')
     endpoint=repaired and p['connectivity']['method']=='endpoint_graded_breach'
@@ -281,7 +312,7 @@ def execute(profile_path, root, out, *, resume=False, on_phase=None):
         require(p['control_role']=='manufactured_component_fixture',
             'Real-unit course, receiving continuation and edit-domain binding remain open')
     require(type(p['seed']) is int and p['height_datum'],'Explicit seed and datum required')
-    require(set(p['code'])==set(BOUNDED_CODE_PATHS if bounded else REAL_CODE_PATHS if real_route else METRIC_CODE_PATHS if metric_route else PRECISION_CODE_PATHS if precision else LOCAL_CODE_PATHS if local else REPRESENTABLE_CODE_PATHS if representable else FEASIBLE_CODE_PATHS if feasible else ENDPOINT_CODE_PATHS if endpoint else CONNECTIVITY_CODE_PATHS if repaired else CODE_PATHS),'Complete component code bindings required')
+    require(set(p['code'])==set(REAL_BOUNDED_CODE_PATHS if real_bounded else BOUNDED_CODE_PATHS if bounded else REAL_CODE_PATHS if real_route else METRIC_CODE_PATHS if metric_route else PRECISION_CODE_PATHS if precision else LOCAL_CODE_PATHS if local else REPRESENTABLE_CODE_PATHS if representable else FEASIBLE_CODE_PATHS if feasible else ENDPOINT_CODE_PATHS if endpoint else CONNECTIVITY_CODE_PATHS if repaired else CODE_PATHS),'Complete component code bindings required')
     sha=lambda f:file_identity(f)['sha256']
     for rel,expected in p['code'].items():
         require(sha(resolve_asset(root,rel))==expected,'Changed component code: '+rel)
@@ -304,7 +335,8 @@ def execute(profile_path, root, out, *, resume=False, on_phase=None):
     z=arrays['height_m']; fixed=arrays['authored_fixed']|arrays['context_fixed']
     if real_route:validate_real_arrays(arrays,root,request,interface)
     if metric_route:
-        if bounded:import l3_plains_stage_v143 as metric_plains
+        if real_bounded:import l3_plains_stage_v144 as metric_plains
+        elif bounded:import l3_plains_stage_v143 as metric_plains
         elif real_route:import l3_plains_stage_v141 as metric_plains
         else:import l3_plains_stage_v140 as metric_plains
         metric_plains.district_latlon_geometry(p['metric_frame'],z.shape)
@@ -318,7 +350,7 @@ def execute(profile_path, root, out, *, resume=False, on_phase=None):
     with _writer_lock(out/'carver.lock'):
         if metric_route:
             from .checkpoint_v2 import FileCheckpointStore
-        store=(FileCheckpointStore if metric_route else CheckpointStore)(out/'journal',signature,max_blob_bytes=(1024**3 if real_route else 64*1024**2),max_entries=1)
+        store=(FileCheckpointStore if metric_route else CheckpointStore)(out/'journal',signature,max_blob_bytes=(request['journal_blob_cap_bytes'] if real_route else 64*1024**2),max_entries=1)
         saved=store.recover()
         if saved:
             require(resume,'Existing generation requires explicit resume')
@@ -345,7 +377,7 @@ def execute(profile_path, root, out, *, resume=False, on_phase=None):
             **({'metric_frame':p['metric_frame']} if metric_route else {}),
             **({'construction':{k:v for k,v in p['connectivity'].items() if k!='method'}} if bounded else {}),
             **({'execution_scope':scope} if real_route else {}))
-        if real_route:
+        if real_route and not bounded:
             from .drainage_contracts import repair_preflight
             preflight=repair_preflight(z,stages,fixed,arrays['outlets'],
                 max_cut_m=p['connectivity']['max_cut_m'])
@@ -417,17 +449,24 @@ def execute(profile_path, root, out, *, resume=False, on_phase=None):
         if metric_route:
             state['physical_measurement_support']=physical_measures
         if real_route:
-            state['repair_preflight']=preflight
+            if not bounded:state['repair_preflight']=preflight
             state['real_unit_scope']=dict(execution_scope=scope,local_interfaces_preserved_by_fixed_collar=True,
                 complete_sea_connection=False,unavailable_author_fields=interface['unavailable_author_fields'],
                 global_hydrology_climate_feedback_complete=False)
         if metric_route:
             import os,tempfile
+            fields=dict(height_m=result,baseline_m=z,**{k:v for k,v in arrays.items() if k!='height_m'},
+                measurement_mask=measure_mask,**stages)
+            if bounded:
+                require(set(fields)==set(BOUNDED_FIELD_DTYPES) and all(
+                    field.shape==z.shape and field.dtype==np.dtype(BOUNDED_FIELD_DTYPES[key])
+                    for key,field in fields.items()), 'Requested-path retained field schema differs from budget')
+                require(sum(field.nbytes for field in fields.values())==bounded_stage_budget(list(z.shape))['raw_stage_bytes'],
+                    'Requested-path retained field bytes differ from budget')
             staging=store.root/'staging';staging.mkdir(exist_ok=True)
             fd,name=tempfile.mkstemp(prefix='terrain-',suffix='.npz',dir=staging)
             with os.fdopen(fd,'wb') as payload:
-                (np.savez if real_route else np.savez_compressed)(payload,height_m=result,baseline_m=z,**{k:v for k,v in arrays.items() if k!='height_m'},
-                    measurement_mask=measure_mask,**stages)
+                (np.savez if real_route else np.savez_compressed)(payload,**fields)
                 payload.flush();os.fsync(payload.fileno())
             store.commit_file(Path(name),state,on_phase=on_phase)
         else:
