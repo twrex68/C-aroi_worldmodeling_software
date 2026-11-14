@@ -102,7 +102,9 @@ Regional and fine-context maps support review and extraction for later work. Sep
 
 ## Current capabilities
 
-**Status reviewed 11 November 2026.** The project contains working modeling code, reusable utilities and substantial Cëaroi-specific results. Integration into a complete, portable workflow remains in progress. A fresh clone does not yet provide a complete world-generation run.
+**Progress updated 13 November 2026; setup review 11 November.** The project contains working modeling code, reusable utilities and substantial Cëaroi-specific results. Integration into a complete, portable workflow remains in progress. A fresh clone does not yet provide a complete world-generation run.
+
+The [13 November progress review](ChatGPT/world_model/DEATH_VALLEY_IMAGERY_RECOVERY_2026-11-13.md) separates source qualification from software readiness. Death Valley dated imagery and partial holds are verified and its review is inspected; no new bank is admitted. Eleven rosters are approved, but their banks remain unqualified. The first real inland 50 m candidate exists and fails drainage; the complete plate also needs the 50 m manifest, tiling/dispatch and marine/export proofs. The full LP hold remains.
 
 | Area | Demonstrated capabilities | Remaining work |
 |---|---|---|
@@ -165,7 +167,7 @@ The repository currently preserves its inherited layout because imports, scienti
 | [`ChatGPT/project_repository_20261009/`](ChatGPT/project_repository_20261009/) | Code catalogues and environment, data and version-control guides. |
 | [`AGENTS.md`](AGENTS.md), [`prompts/`](prompts/) and the [Operating Law](consulting%20-%20claude/proposed_prompts/CEAROI_OPERATING_LAW.md) | Instructions for code assistants and project working rules. |
 | Root author rulings and handoffs; [`reference/`](reference/), [`guidelines/`](guidelines/), [`Review/`](Review/) and [`canon_final/`](canon_final/) | Cëaroi-specific decisions, inputs and acceptance evidence. Large-asset availability follows the storage policy. |
-| [`.github/workflows/`](.github/workflows/) and [`.githooks/`](.githooks/) | Automated tests and local repository checks. |
+| [`.githooks/`](.githooks/) and [local attestations](ChatGPT/world_model/attestations/README.md) | Local repository checks and source-bound test evidence; hosted tests are disabled. |
 | [`modeling/`](modeling/), [`Claude outputs/`](Claude%20outputs/) and archive/source-snapshot trees | Earlier implementations and historical evidence. Inspect their recorded status before reuse. |
 
 Earlier implementations and archived source remain available as evidence and reuse candidates. Their presence does not identify them as the current implementation.
@@ -211,7 +213,7 @@ The world-profile command validates metadata. The current production manifest sh
 
 **Linux notes:** create the environment using an installed Python 3.13 interpreter and use `ChatGPT/world_model/.venv/bin/python`. In Bash, set `PYTHONPATH` to `"$PWD/ChatGPT:$PWD/v3_new_world/modeling/scripts"` and apply the same thread limits. Configure `cearoi.python` to the environment’s absolute executable path. Windows-specific process tests report explicit skips. Cross-platform mathematical tests do not establish portability of every production stage or GIS application.
 
-**Setup verification:** the profile and manifest commands were checked in the existing project environment during this README review. A fresh installation and complete clean-clone setup were not tested as part of that review. The [GitHub workflow](.github/workflows/production-tests.yml) defines the automated Windows/Linux checks; inspect its actual run results for the selected commit.
+**Setup verification:** the profile and manifest commands were checked in the existing project environment during this README review. A fresh installation and complete clean-clone setup were not tested as part of that review. The [local-attestation index](ChatGPT/world_model/attestations/README.md) records the actual tested source and platform. The latest Windows run passes 395 tests with zero skips; no new Linux or clean-clone result is claimed. Hosted tests are disabled.
 
 ## Data and model runs
 
