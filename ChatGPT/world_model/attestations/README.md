@@ -12,7 +12,9 @@ For each software change:
 
 The JSON attestation binds the tested source revision rather than its own future commit ID, avoiding a self-reference. Verify the source relationship again at the final commit. Keep prior attestations; do not rewrite historical reports as if they tested later code. Record the actual tested platform, not a former hosted platform matrix. Local resource accounting and scientific/author gates are unchanged.
 
-Current evidence: [13 November fr13 local pass](20261113_fr13_local.json), a fresh final Windows run of 399 tests, zero skips, bound to 10,936 unchanged inputs. Finite-cut and fixed-outflow regressions pass; the full-size construction hold is exercised before output creation. Saved-array and dated-imagery checks are separate evidence. No terrain or source admission.
+Current evidence: [13 November fp13 evidence-only attestation](20261113_fp13_local.json), carrying forward the 399-test zero-skip Windows pass after checking all 10,936 unchanged inputs and the exact file set. Independent analytic/full-control proofs and six-window checks are separate evidence. No fresh full-suite run, production change or real terrain generation.
+
+Earlier evidence: [13 November fr13 local pass](20261113_fr13_local.json), a fresh final Windows run of 399 tests, zero skips, bound to 10,936 unchanged inputs. Finite-cut and fixed-outflow regressions pass; the full-size construction hold is exercised before output creation. Saved-array and dated-imagery checks are separate evidence. No terrain or source admission.
 
 Earlier evidence: [13 November fd13 evidence-only attestation](20261113_fd13_local.json), carrying forward the 395-test, zero-skip di13 Windows run after rechecking all 10,934 input identities. No fresh contract-suite run. Independent full-grid union-find verifies the saved drainage diagnosis, and separate dated-image/mask checks verify the fan-sector assessment. No production-code change, terrain attempt or source admission.
 

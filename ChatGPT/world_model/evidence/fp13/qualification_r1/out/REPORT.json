@@ -1,0 +1,900 @@
+{
+  "passed": true,
+  "use_contract": {
+    "schema": "reference-use-v1",
+    "permitted_uses": [
+      "relative_landform_comparison"
+    ],
+    "prohibited_uses": [
+      "absolute_height_fusion",
+      "calibrated_error_weights",
+      "erosion_rate_calibration",
+      "earth_patch_seed"
+    ],
+    "source_kind": "DTM",
+    "datum": "USGS 3DEP CONUS elevations in NAVD88 metres; native NAD83 geographic grid reprojected to the retained WGS84 local 50 m comparison grid.",
+    "uncertainty": {
+      "local_absolute_error_status": "unmeasured",
+      "local_error_sigma_m": null,
+      "inverse_variance_weight": null,
+      "provider_accuracy_is_local_measurement": false
+    },
+    "mask_rule": "all_contributing_cells_eligible",
+    "role_rule": "separate_roles_exclude_uncertain_boundaries",
+    "no_raw_patch_export": true,
+    "source_evidence": [
+      {
+        "path": "ChatGPT/world_model/evidence/dq13/provenance_verify_r1/out/VERIFY.json",
+        "sha256": "ab0673753b8b3fe40fe09bb37b666a4a7ea96ffb863f515eb5c0a573967fd7ef"
+      },
+      {
+        "path": "ChatGPT/world_model/evidence/dq13/grid_r3/out/REPORT.json",
+        "sha256": "b7744ebbe6e165c9756cc5ef642c914a78ac46c4c716df301760f982de45786d"
+      },
+      {
+        "path": "ChatGPT/world_model/evidence/fr13/imagery_verify_r1/out/VERIFY.json",
+        "sha256": "851df55938f415492d5d82c0c28faf9d81d3923af70319c840ef0811977206a6"
+      }
+    ],
+    "acceptance_evidence": [
+      {
+        "path": "ChatGPT/world_model/evidence/fp13/WINDOW_OBSERVATIONS.json",
+        "sha256": "89ed4d8222201a59d164ba5f74fd70f2d9980bbc5f4dd132c330ebb778824335"
+      },
+      {
+        "path": "ChatGPT/world_model/evidence/fp13/windows_r1/out/WINDOWS.json",
+        "sha256": "c104aab53b8a9629cff2a533c2cecfe189f66d80865147949e7b602970d9482b"
+      }
+    ],
+    "limitations": [
+      "Natural active channels and relict surfaces are retained together only as mixed landscape context; their individual target distributions remain unqualified.",
+      "No substantial vegetation, buildings or large engineered works are visible in W2-W6 at the retained approximately 4 m ground export scale. This does not prove absence of smaller works or define local elevation accuracy.",
+      "The four dated image frames are from 15 June 2024; exact local DEM acquisition dates within the retained 2024-2025 parent interval remain unresolved. No elevation-change claim is made.",
+      "No complete fan apex-to-toe profile is certified by these cropped windows. The 1 km windows are measurements within one Death Valley landscape, not six regional examples.",
+      "Unknown local absolute elevation error remains unknown. No inverse-variance weights or complete-catchment claims are permitted.",
+      "The registered windows are unchanged. W1 partial support must not be counted as a complete 1 km observation.",
+      "Only landscape-context summaries are enabled; no core-role array or bank admission is supplied."
+    ]
+  },
+  "windows": [
+    {
+      "id": "W1",
+      "row": 480,
+      "col": 580,
+      "role": "coalescent dissected fan with channel/inset-sediment context",
+      "status": "partial_relative_context_full_window_held",
+      "eligible_cells": 337,
+      "eligible_area_km2": 0.8425,
+      "held_cells": 63,
+      "complete_registered_1km_window": false,
+      "full_window_height_range_m": null,
+      "geology_unit_counts": {
+        "7": 400
+      },
+      "descriptors": {
+        "schema": "relative-reference-descriptors-v1",
+        "permitted_use": "relative_landform_comparison",
+        "source_spacing_m": 50,
+        "target_spacing_m": 50,
+        "source_shape": [
+          20,
+          20
+        ],
+        "target_shape": [
+          20,
+          20
+        ],
+        "eligible_source_cells": 337,
+        "cropped_edge_source_cells": 0,
+        "complete_target_cells": 337,
+        "roles": {
+          "landscape_context": {
+            "target_cells": 337,
+            "area_km2": 0.8425,
+            "lags": {
+              "50": {
+                "grid_x": {
+                  "pairs": 308,
+                  "signed_difference_p05_p50_p95_m": [
+                    -3.8965995788574217,
+                    -3.4008865356445312,
+                    -2.896480751037598
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    2.896480751037598,
+                    3.4008865356445312,
+                    3.8965995788574217
+                  ]
+                },
+                "grid_y": {
+                  "pairs": 310,
+                  "signed_difference_p05_p50_p95_m": [
+                    -1.813387680053711,
+                    -0.43419837951660156,
+                    1.0740901947021486
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    0.0808361053466797,
+                    0.7564411163330078,
+                    1.813387680053711
+                  ]
+                }
+              },
+              "250": {
+                "grid_x": {
+                  "pairs": 219,
+                  "signed_difference_p05_p50_p95_m": [
+                    -18.735195922851563,
+                    -17.03833770751953,
+                    -14.788935470581055
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    14.788935470581055,
+                    17.03833770751953,
+                    18.735195922851563
+                  ]
+                },
+                "grid_y": {
+                  "pairs": 223,
+                  "signed_difference_p05_p50_p95_m": [
+                    -7.798976135253906,
+                    -2.6219711303710938,
+                    2.806710052490231
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    0.23992767333984377,
+                    2.820404052734375,
+                    7.798976135253906
+                  ]
+                }
+              },
+              "500": {
+                "grid_x": {
+                  "pairs": 119,
+                  "signed_difference_p05_p50_p95_m": [
+                    -37.172172164916994,
+                    -34.09046936035156,
+                    -30.390494918823244
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    30.390494918823244,
+                    34.09046936035156,
+                    37.172172164916994
+                  ]
+                },
+                "grid_y": {
+                  "pairs": 130,
+                  "signed_difference_p05_p50_p95_m": [
+                    -11.475060653686523,
+                    -4.599468231201172,
+                    -0.6098690032958987
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    0.6098690032958984,
+                    4.599468231201172,
+                    11.475060653686523
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "raw_source_patch_exported": false,
+        "calibrated_uncertainty": false,
+        "meaning": "Eligible relative-height differences; not drainage topology, process rates or complete bank fidelity."
+      },
+      "core_role_qualified": false,
+      "radial_profile_qualified": false
+    },
+    {
+      "id": "W2",
+      "row": 480,
+      "col": 600,
+      "role": "coalescent fan-sector context with inset channels and relict surfaces",
+      "status": "qualified_relative_landscape_context_only",
+      "eligible_cells": 400,
+      "eligible_area_km2": 1.0,
+      "held_cells": 0,
+      "complete_registered_1km_window": true,
+      "full_window_height_range_m": 63.85364532470703,
+      "geology_unit_counts": {
+        "7": 400
+      },
+      "descriptors": {
+        "schema": "relative-reference-descriptors-v1",
+        "permitted_use": "relative_landform_comparison",
+        "source_spacing_m": 50,
+        "target_spacing_m": 50,
+        "source_shape": [
+          20,
+          20
+        ],
+        "target_shape": [
+          20,
+          20
+        ],
+        "eligible_source_cells": 400,
+        "cropped_edge_source_cells": 0,
+        "complete_target_cells": 400,
+        "roles": {
+          "landscape_context": {
+            "target_cells": 400,
+            "area_km2": 1.0,
+            "lags": {
+              "50": {
+                "grid_x": {
+                  "pairs": 380,
+                  "signed_difference_p05_p50_p95_m": [
+                    -3.501421403884888,
+                    -3.012390375137329,
+                    -2.5695000886917114
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    2.5695000886917114,
+                    3.012390375137329,
+                    3.501421403884888
+                  ]
+                },
+                "grid_y": {
+                  "pairs": 380,
+                  "signed_difference_p05_p50_p95_m": [
+                    -0.888421130180359,
+                    0.07997798919677734,
+                    1.0326770782470704
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    0.03451933860778809,
+                    0.37668275833129883,
+                    1.255340850353241
+                  ]
+                }
+              },
+              "250": {
+                "grid_x": {
+                  "pairs": 300,
+                  "signed_difference_p05_p50_p95_m": [
+                    -17.154679230600596,
+                    -14.954090118408203,
+                    -13.438609993457794
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    13.438609993457794,
+                    14.954090118408203,
+                    17.154679230600596
+                  ]
+                },
+                "grid_y": {
+                  "pairs": 300,
+                  "signed_difference_p05_p50_p95_m": [
+                    -1.8858179569244384,
+                    0.7688937187194824,
+                    2.394913148880006
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    0.24649384021759035,
+                    1.2076940536499023,
+                    2.527315139770508
+                  ]
+                }
+              },
+              "500": {
+                "grid_x": {
+                  "pairs": 200,
+                  "signed_difference_p05_p50_p95_m": [
+                    -34.086120104789735,
+                    -29.785250544548035,
+                    -27.578528153896332
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    27.578528153896332,
+                    29.785250544548035,
+                    34.086120104789735
+                  ]
+                },
+                "grid_y": {
+                  "pairs": 200,
+                  "signed_difference_p05_p50_p95_m": [
+                    -2.392123889923096,
+                    1.1775329113006592,
+                    4.258540248870849
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    0.2370769023895264,
+                    1.8180699348449707,
+                    4.258540248870849
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "raw_source_patch_exported": false,
+        "calibrated_uncertainty": false,
+        "meaning": "Eligible relative-height differences; not drainage topology, process rates or complete bank fidelity."
+      },
+      "core_role_qualified": false,
+      "radial_profile_qualified": false
+    },
+    {
+      "id": "W3",
+      "row": 500,
+      "col": 600,
+      "role": "dissected fan-sector context with branching channels",
+      "status": "qualified_relative_landscape_context_only",
+      "eligible_cells": 400,
+      "eligible_area_km2": 1.0,
+      "held_cells": 0,
+      "complete_registered_1km_window": true,
+      "full_window_height_range_m": 70.76736450195312,
+      "geology_unit_counts": {
+        "7": 400
+      },
+      "descriptors": {
+        "schema": "relative-reference-descriptors-v1",
+        "permitted_use": "relative_landform_comparison",
+        "source_spacing_m": 50,
+        "target_spacing_m": 50,
+        "source_shape": [
+          20,
+          20
+        ],
+        "target_shape": [
+          20,
+          20
+        ],
+        "eligible_source_cells": 400,
+        "cropped_edge_source_cells": 0,
+        "complete_target_cells": 400,
+        "roles": {
+          "landscape_context": {
+            "target_cells": 400,
+            "area_km2": 1.0,
+            "lags": {
+              "50": {
+                "grid_x": {
+                  "pairs": 380,
+                  "signed_difference_p05_p50_p95_m": [
+                    -2.9683495998382567,
+                    -2.421243455260992,
+                    -1.937114667892456
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    1.937114667892456,
+                    2.421243455260992,
+                    2.9683495998382567
+                  ]
+                },
+                "grid_y": {
+                  "pairs": 380,
+                  "signed_difference_p05_p50_p95_m": [
+                    -1.9943306922912598,
+                    -1.2631502151489258,
+                    -0.6351318359374996
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    0.6351318359375,
+                    1.2631502151489258,
+                    1.99433069229126
+                  ]
+                }
+              },
+              "250": {
+                "grid_x": {
+                  "pairs": 300,
+                  "signed_difference_p05_p50_p95_m": [
+                    -14.27139778137207,
+                    -12.158577799797058,
+                    -10.28083095550537
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    10.28083095550537,
+                    12.158577799797058,
+                    14.271397781372071
+                  ]
+                },
+                "grid_y": {
+                  "pairs": 300,
+                  "signed_difference_p05_p50_p95_m": [
+                    -8.6940749168396,
+                    -6.403969764709473,
+                    -4.41837968826294
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    4.41837968826294,
+                    6.403969764709473,
+                    8.6940749168396
+                  ]
+                }
+              },
+              "500": {
+                "grid_x": {
+                  "pairs": 200,
+                  "signed_difference_p05_p50_p95_m": [
+                    -28.089932207204402,
+                    -24.46607208251953,
+                    -21.20550580024719
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    21.20550580024719,
+                    24.46607208251953,
+                    28.089932207204402
+                  ]
+                },
+                "grid_y": {
+                  "pairs": 200,
+                  "signed_difference_p05_p50_p95_m": [
+                    -16.85526459515095,
+                    -12.850062191486359,
+                    -9.474554824829106
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    9.474554824829102,
+                    12.850062191486359,
+                    16.855264595150945
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "raw_source_patch_exported": false,
+        "calibrated_uncertainty": false,
+        "meaning": "Eligible relative-height differences; not drainage topology, process rates or complete bank fidelity."
+      },
+      "core_role_qualified": false,
+      "radial_profile_qualified": false
+    },
+    {
+      "id": "W4",
+      "row": 520,
+      "col": 600,
+      "role": "fan-channel and relict-surface mosaic context",
+      "status": "qualified_relative_landscape_context_only",
+      "eligible_cells": 400,
+      "eligible_area_km2": 1.0,
+      "held_cells": 0,
+      "complete_registered_1km_window": true,
+      "full_window_height_range_m": 57.30426025390625,
+      "geology_unit_counts": {
+        "7": 400
+      },
+      "descriptors": {
+        "schema": "relative-reference-descriptors-v1",
+        "permitted_use": "relative_landform_comparison",
+        "source_spacing_m": 50,
+        "target_spacing_m": 50,
+        "source_shape": [
+          20,
+          20
+        ],
+        "target_shape": [
+          20,
+          20
+        ],
+        "eligible_source_cells": 400,
+        "cropped_edge_source_cells": 0,
+        "complete_target_cells": 400,
+        "roles": {
+          "landscape_context": {
+            "target_cells": 400,
+            "area_km2": 1.0,
+            "lags": {
+              "50": {
+                "grid_x": {
+                  "pairs": 380,
+                  "signed_difference_p05_p50_p95_m": [
+                    -3.2473784923553466,
+                    -2.259784698486328,
+                    -1.6538726806640625
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    1.6538726806640625,
+                    2.259784698486328,
+                    3.2473784923553466
+                  ]
+                },
+                "grid_y": {
+                  "pairs": 380,
+                  "signed_difference_p05_p50_p95_m": [
+                    -1.304865837097168,
+                    -0.7537689208984375,
+                    0.20405158996582035
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    0.08891806602478028,
+                    0.7537689208984375,
+                    1.304865837097168
+                  ]
+                }
+              },
+              "250": {
+                "grid_x": {
+                  "pairs": 300,
+                  "signed_difference_p05_p50_p95_m": [
+                    -15.923184013366699,
+                    -11.112863540649414,
+                    -9.038533020019532
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    9.038533020019532,
+                    11.112863540649414,
+                    15.9231840133667
+                  ]
+                },
+                "grid_y": {
+                  "pairs": 300,
+                  "signed_difference_p05_p50_p95_m": [
+                    -5.210069370269776,
+                    -4.017488479614258,
+                    -0.2329095602035519
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    0.23446109294891357,
+                    4.017488479614258,
+                    5.210069370269776
+                  ]
+                }
+              },
+              "500": {
+                "grid_x": {
+                  "pairs": 200,
+                  "signed_difference_p05_p50_p95_m": [
+                    -30.43537311553955,
+                    -22.48961353302002,
+                    -19.331621074676516
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    19.331621074676512,
+                    22.48961353302002,
+                    30.435373115539548
+                  ]
+                },
+                "grid_y": {
+                  "pairs": 200,
+                  "signed_difference_p05_p50_p95_m": [
+                    -10.002866172790528,
+                    -8.070932388305664,
+                    -0.6221240282058718
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    0.6221240282058716,
+                    8.070932388305664,
+                    10.002866172790528
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "raw_source_patch_exported": false,
+        "calibrated_uncertainty": false,
+        "meaning": "Eligible relative-height differences; not drainage topology, process rates or complete bank fidelity."
+      },
+      "core_role_qualified": false,
+      "radial_profile_qualified": false
+    },
+    {
+      "id": "W5",
+      "row": 540,
+      "col": 600,
+      "role": "dissected/relict fan-sector context",
+      "status": "qualified_relative_landscape_context_only",
+      "eligible_cells": 400,
+      "eligible_area_km2": 1.0,
+      "held_cells": 0,
+      "complete_registered_1km_window": true,
+      "full_window_height_range_m": 56.8160514831543,
+      "geology_unit_counts": {
+        "7": 400
+      },
+      "descriptors": {
+        "schema": "relative-reference-descriptors-v1",
+        "permitted_use": "relative_landform_comparison",
+        "source_spacing_m": 50,
+        "target_spacing_m": 50,
+        "source_shape": [
+          20,
+          20
+        ],
+        "target_shape": [
+          20,
+          20
+        ],
+        "eligible_source_cells": 400,
+        "cropped_edge_source_cells": 0,
+        "complete_target_cells": 400,
+        "roles": {
+          "landscape_context": {
+            "target_cells": 400,
+            "area_km2": 1.0,
+            "lags": {
+              "50": {
+                "grid_x": {
+                  "pairs": 380,
+                  "signed_difference_p05_p50_p95_m": [
+                    -3.3979897022247316,
+                    -2.8860015869140625,
+                    -2.118153190612793
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    2.118153190612793,
+                    2.8860015869140625,
+                    3.3979897022247316
+                  ]
+                },
+                "grid_y": {
+                  "pairs": 380,
+                  "signed_difference_p05_p50_p95_m": [
+                    -0.5867057800292969,
+                    -0.0416717529296875,
+                    0.6869418621063232
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    0.04201164245605469,
+                    0.30689048767089844,
+                    0.7293962478637697
+                  ]
+                }
+              },
+              "250": {
+                "grid_x": {
+                  "pairs": 300,
+                  "signed_difference_p05_p50_p95_m": [
+                    -16.61347179412842,
+                    -14.270210266113281,
+                    -11.611970329284668
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    11.611970329284668,
+                    14.270210266113281,
+                    16.61347179412842
+                  ]
+                },
+                "grid_y": {
+                  "pairs": 300,
+                  "signed_difference_p05_p50_p95_m": [
+                    -2.1292230606079103,
+                    -0.2083301544189453,
+                    2.1286540985107427
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    0.042240142822265625,
+                    0.7759590148925781,
+                    2.311101293563843
+                  ]
+                }
+              },
+              "500": {
+                "grid_x": {
+                  "pairs": 200,
+                  "signed_difference_p05_p50_p95_m": [
+                    -31.7842077255249,
+                    -28.532477378845215,
+                    -25.19409217834473
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    25.194092178344725,
+                    28.532477378845215,
+                    31.7842077255249
+                  ]
+                },
+                "grid_y": {
+                  "pairs": 200,
+                  "signed_difference_p05_p50_p95_m": [
+                    -2.2075843334197995,
+                    -0.5490875244140625,
+                    1.741449356079098
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    0.17613878250122073,
+                    1.1220245361328125,
+                    2.36675853729248
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "raw_source_patch_exported": false,
+        "calibrated_uncertainty": false,
+        "meaning": "Eligible relative-height differences; not drainage topology, process rates or complete bank fidelity."
+      },
+      "core_role_qualified": false,
+      "radial_profile_qualified": false
+    },
+    {
+      "id": "W6",
+      "row": 560,
+      "col": 600,
+      "role": "dissected fan-sector context approaching a channel margin",
+      "status": "qualified_relative_landscape_context_only",
+      "eligible_cells": 400,
+      "eligible_area_km2": 1.0,
+      "held_cells": 0,
+      "complete_registered_1km_window": true,
+      "full_window_height_range_m": 65.70234680175781,
+      "geology_unit_counts": {
+        "7": 400
+      },
+      "descriptors": {
+        "schema": "relative-reference-descriptors-v1",
+        "permitted_use": "relative_landform_comparison",
+        "source_spacing_m": 50,
+        "target_spacing_m": 50,
+        "source_shape": [
+          20,
+          20
+        ],
+        "target_shape": [
+          20,
+          20
+        ],
+        "eligible_source_cells": 400,
+        "cropped_edge_source_cells": 0,
+        "complete_target_cells": 400,
+        "roles": {
+          "landscape_context": {
+            "target_cells": 400,
+            "area_km2": 1.0,
+            "lags": {
+              "50": {
+                "grid_x": {
+                  "pairs": 380,
+                  "signed_difference_p05_p50_p95_m": [
+                    -3.478249931335449,
+                    -2.6391184329986572,
+                    -1.443018817901611
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    1.4430188179016112,
+                    2.6391184329986572,
+                    3.478249931335449
+                  ]
+                },
+                "grid_y": {
+                  "pairs": 380,
+                  "signed_difference_p05_p50_p95_m": [
+                    0.3064998030662537,
+                    0.9299287796020508,
+                    1.7111867904663085
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    0.3064998030662537,
+                    0.9299287796020508,
+                    1.7111867904663085
+                  ]
+                }
+              },
+              "250": {
+                "grid_x": {
+                  "pairs": 300,
+                  "signed_difference_p05_p50_p95_m": [
+                    -16.502490627765656,
+                    -12.955820083618164,
+                    -8.226615905761719
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    8.226615905761719,
+                    12.955820083618164,
+                    16.502490627765656
+                  ]
+                },
+                "grid_y": {
+                  "pairs": 300,
+                  "signed_difference_p05_p50_p95_m": [
+                    2.5114973068237303,
+                    4.718674659729004,
+                    7.780429840087891
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    2.5114973068237303,
+                    4.718674659729004,
+                    7.780429840087891
+                  ]
+                }
+              },
+              "500": {
+                "grid_x": {
+                  "pairs": 200,
+                  "signed_difference_p05_p50_p95_m": [
+                    -31.405778348445892,
+                    -25.45603236509487,
+                    -18.240428638458255
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    18.24042863845825,
+                    25.45603236509487,
+                    31.405778348445892
+                  ]
+                },
+                "grid_y": {
+                  "pairs": 200,
+                  "signed_difference_p05_p50_p95_m": [
+                    6.352484202384948,
+                    9.24937105178833,
+                    14.820477390289307
+                  ],
+                  "absolute_difference_p05_p50_p95_m": [
+                    6.352484202384948,
+                    9.24937105178833,
+                    14.820477390289307
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "raw_source_patch_exported": false,
+        "calibrated_uncertainty": false,
+        "meaning": "Eligible relative-height differences; not drainage topology, process rates or complete bank fidelity."
+      },
+      "core_role_qualified": false,
+      "radial_profile_qualified": false
+    }
+  ],
+  "hold_geometries": [
+    {
+      "id": "W1",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4628.871098725838,
+              822.4579493390218
+            ],
+            [
+              4806.373984124272,
+              822.5539422317312
+            ],
+            [
+              4806.526688747685,
+              545.4088027555015
+            ],
+            [
+              4629.018163855927,
+              545.3128087187879
+            ],
+            [
+              4628.871098725838,
+              822.4579493390218
+            ]
+          ]
+        ]
+      },
+      "pad_cells": 1,
+      "kind": "unresolved_linear_feature_not_certified_road"
+    }
+  ],
+  "complete_context_windows": 5,
+  "eligible_context_area_km2": 5.8425,
+  "whole_landscape_admissions": 0,
+  "newly_qualified_banks": 0,
+  "qualified_D11_core_windows": 0,
+  "qualified_radial_profiles": 0,
+  "generator_targets_released": false,
+  "new_layouts": 0,
+  "new_terrain_attempts": 0,
+  "native_source_spacing": "1 arc-second (approximately 30 m), area-averaged to retained 50 m support; not a new native 50 m acquisition",
+  "datum_offset_invariant": true,
+  "spatial_error_unmeasured": true,
+  "next": "Resolve W1 linear-feature ambiguity and separate active-channel/relict subroles before core targets; finish parent-landscape qualification. These six windows remain one regional example.",
+  "files": [
+    {
+      "path": "ChatGPT/world_model/evidence/di13/masks_r1/out/REVIEW.npz",
+      "sha256": "c5ff17cbcca7b022935791c6ee1290968f2a8e3dd0ed9b3687084557e8e3f3fe"
+    },
+    {
+      "path": "ChatGPT/world_model/evidence/fp13/WINDOW_OBSERVATIONS.json",
+      "sha256": "89ed4d8222201a59d164ba5f74fd70f2d9980bbc5f4dd132c330ebb778824335"
+    },
+    {
+      "path": "ChatGPT/world_model/evidence/fp13/windows_r1/out/WINDOWS.json",
+      "sha256": "c104aab53b8a9629cff2a533c2cecfe189f66d80865147949e7b602970d9482b"
+    },
+    {
+      "path": "ChatGPT/world_model/evidence/fp13/qualification_r1/out/MASKS.npz",
+      "sha256": "ca03fce7f2b3c2ea1e8b09c065f8c65aab3f574c6e67c2c0534aa33077a85367"
+    }
+  ]
+}
