@@ -12,7 +12,9 @@ For each software change:
 
 The JSON attestation binds the tested source revision rather than its own future commit ID, avoiding a self-reference. Verify the source relationship again at the final commit. Keep prior attestations; do not rewrite historical reports as if they tested later code. Record the actual tested platform, not a former hosted platform matrix. Local resource accounting and scientific/author gates are unchanged.
 
-Current evidence: [13 November dq13 local pass](20261113_dq13_local.json), a fresh complete Windows run of 395 tests, zero skips. All 10,934 source-scope inputs match pre/post hashes. Separate native-grid, vector-population and independent scanline checks verify Death Valley terrain and partial quality masks. Imagery remains unavailable; no source admission or production acceptance is claimed.
+Current evidence: [13 November di13 local pass](20261113_di13_local.json), a fresh complete Windows run of 395 tests, zero skips. All 10,934 pre-run inputs remain identical after subsequent evidence-only work. Later image registration, partial masks and the saved review are separately verified; the contract suite does not test those evidence workers. No source admission or generated-terrain acceptance is claimed.
+
+Earlier evidence: [13 November dq13 local pass](20261113_dq13_local.json), a fresh complete Windows run of 395 tests, zero skips. All 10,934 source-scope inputs match pre/post hashes. Separate native-grid, vector-population and independent scanline checks verify Death Valley terrain and partial quality masks. Imagery remains unavailable; no source admission or production acceptance is claimed.
 
 Earlier evidence: [13 November dv13 local pass](20261113_dv13_local.json), a fresh complete Windows run of 395 tests, zero skips. All 10,934 source-scope inputs match pre/post hashes. Separate independent geometry and full-grid checks verify all 41 Death Valley provenance features and one million nominal study-cell assignments; no elevation pixels, source admission or production acceptance are claimed.
 
