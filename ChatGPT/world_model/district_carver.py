@@ -63,6 +63,7 @@ BOUNDED_CODE_PATHS = METRIC_CODE_PATHS + (
     'v3_new_world/modeling/scripts/l3_plains_stage_v143.py',
     'ChatGPT/world_model/drainage_contracts.py')
 REAL_BOUNDED_CODE_PATHS = METRIC_CODE_PATHS + (
+    'v3_new_world/modeling/scripts/l3_plains_stage_v141.py',
     'v3_new_world/modeling/scripts/l3_plains_stage_v144.py',
     'ChatGPT/world_model/district_descriptors_v5.py',
     'ChatGPT/world_model/drainage_contracts.py')
@@ -260,12 +261,28 @@ def validate_real_authority(profile,root):
     import l3_plains_stage_v141 as real_plains
     limits=real_plains.district_execution_limits(scope['main_shape'],p['metric_frame'],scope)
     require(limits==(request['main_cells'],request['chart_cells']),'Execution scope differs from approved plan')
-    # The one full-size attempt exposed infeasible initialization. Keep the
-    # existing component ceiling until a replacement construction is proved;
-    # a new profile hash alone must not release another full-size attempt.
+    # Default and legacy real routes remain held. Only the explicitly approved
+    # requested-path scope can exceed the component ceiling; a new hash alone
+    # is not a release. The owned launcher enforces fresh complete local tests.
     component_limits=real_plains.district_execution_limits(scope['main_shape'],p['metric_frame'],None)
-    require(limits[0]<=component_limits[0] and limits[1]<=component_limits[1],
-        'Full-size construction held pending finite-cut and fixed-outflow feasibility proof')
+    if limits[0]>component_limits[0] or limits[1]>component_limits[1]:
+        release=request.get('requested_guard_amendment')
+        require(bounded and isinstance(release,dict) and approval.get('scope_release')==release
+            and approval.get('full_suite_required_before_constructor') is True,
+            'Full-size construction held without explicit requested-path scope release')
+        flags={'real_unit_v2_only','exact_author_approved_request_required',
+            'legacy_real_unit_v1_stays_held','full_lp_production_stays_held'}
+        counts=dict(main_cells=limits[0],chart_cells=limits[1],
+            unchanged_default_component_max_cells=component_limits[0],
+            unchanged_default_chart_max_cells=component_limits[1])
+        exact_keys(release,flags|set(counts),'scope release')
+        require(all(release[k] is True for k in flags) and all(
+            type(release[k]) is int and release[k]==v for k,v in counts.items()),
+            'Invalid requested-path scope release bounds')
+        require(p['inputs']['terrain']==request.get('terrain')
+            and interface['inputs']['support']==request.get('support'),
+            'Changed approved real terrain/support identity')
+        checked(request['terrain']);checked(request['support'])
     return request,interface,scope
 
 

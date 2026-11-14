@@ -6,7 +6,7 @@ import numpy as np
 import l3_plains_stage_v143 as prior
 import l3_plains_stage_v144 as scoped
 from world_model.contracts import ContractError
-from world_model.district_carver import REAL_BOUNDED_CODE_PATHS, bounded_stage_budget, execute
+from world_model.district_carver import REAL_BOUNDED_CODE_PATHS, bounded_stage_budget, execute, validate_real_authority
 from world_model.drainage_contracts import project_requested
 from world_model.tests.test_district_carver import fixture,report
 from world_model.tests.test_inland_execution import scope_for
@@ -43,7 +43,8 @@ class ScopedRequestedExecutionTests(unittest.TestCase):
             root=Path(directory);sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
             item=lambda rel:dict(path=rel,sha256=sha(root/rel))
             save=lambda rel,data:(root/rel).write_text(json.dumps(data))
-            for rel in REAL_BOUNDED_CODE_PATHS:
+            helper_rel='v3_new_world/modeling/scripts/l3_plains_stage_v141.py'
+            for rel in set(REAL_BOUNDED_CODE_PATHS)|{helper_rel}:
                 path=root/rel;path.parent.mkdir(parents=True,exist_ok=True);path.write_text('fixture identity')
             z,a,c,o=fixture(121);f=frame(z.shape);scope=scope_for(f)
             np.savez(root/'terrain.npz',height_m=z,authored_fixed=a,context_fixed=c,outlets=o)
@@ -86,6 +87,16 @@ class ScopedRequestedExecutionTests(unittest.TestCase):
                 for key in ('initial_witness_receiver','initial_witness_drop_m','witness_receiver','witness_drop_m'):
                     self.assertIn(key,fields.files)
             self.assertLessEqual(blob.stat().st_size,request['journal_blob_cap_bytes'])
+            # Called geometry must stay bound for fresh execution and resume.
+            helper=root/helper_rel;original=helper.read_bytes()
+            helper.write_bytes(original+b' changed')
+            with patch.object(scoped,'carve_reference_district_feasible',side_effect=AssertionError('changed helper reached constructor')):
+                for dest,resume in ((root/'changed_helper',False),(root/'out',True)):
+                    with self.assertRaisesRegex(ContractError,'Changed component code: '+helper_rel):
+                        execute(root/'profile.json',root,dest,resume=resume)
+            self.assertFalse((root/'changed_helper').exists())
+            self.assertEqual(hashlib.sha256(blob.read_bytes()).hexdigest(),commit['blob']['sha256'])
+            helper.write_bytes(original)
             save('bad_request.json',dict(request,raw_stage_bytes=68*z.size,journal_blob_cap_bytes=1024**3))
             save('bad_approval.json',dict(approval,request=item('bad_request.json')))
             save('bad_profile.json',dict(p,authority=dict(request=item('bad_request.json'),approval=item('bad_approval.json'))))
@@ -105,6 +116,40 @@ class ScopedRequestedExecutionTests(unittest.TestCase):
                 with self.assertRaisesRegex(ContractError,'Full-size construction held'):
                     execute(root/'big_profile.json',root,root/'big')
             self.assertFalse((root/'big').exists())
+            # Release validation is metadata-only: no large arrays/constructor.
+            release=dict(real_unit_v2_only=True,main_cells=11864181,chart_cells=12306987,
+                exact_author_approved_request_required=True,unchanged_default_component_max_cells=262144,
+                unchanged_default_chart_max_cells=1048576,legacy_real_unit_v1_stays_held=True,
+                full_lp_production_stays_held=True)
+            released=dict(big,requested_guard_amendment=release,terrain=item('terrain.npz'),support=item('support.npz'))
+            save('released_request.json',released)
+            released_approval=dict(approval,request=item('released_request.json'),scope_release=release,
+                full_suite_required_before_constructor=True)
+            save('released_approval.json',released_approval)
+            released_profile=dict(p,metric_frame=bigf,authority=dict(request=item('released_request.json'),approval=item('released_approval.json')))
+            _,_,accepted=validate_real_authority(released_profile,root)
+            self.assertEqual(accepted['main_shape'],[4179,2839])
+            self.assertEqual(accepted['chart_shape'],[4257,2891])
+            for bad in (None,dict(release,main_cells=11864180)):
+                save('released_approval.json',dict(released_approval,scope_release=bad))
+                changed=dict(released_profile,authority=dict(released_profile['authority'],approval=item('released_approval.json')))
+                with self.assertRaisesRegex(ContractError,'Full-size construction held'):validate_real_authority(changed,root)
+            save('released_approval.json',released_approval)
+            for key,value in (('real_unit_v2_only',1),('main_cells',11864181.0),('unchanged_default_component_max_cells',999999)):
+                bad_release=dict(release,**{key:value});bad_request=dict(released,requested_guard_amendment=bad_release)
+                save('invalid_release_request.json',bad_request)
+                save('invalid_release_approval.json',dict(released_approval,request=item('invalid_release_request.json'),scope_release=bad_release))
+                changed=dict(released_profile,authority=dict(request=item('invalid_release_request.json'),approval=item('invalid_release_approval.json')))
+                with self.assertRaisesRegex(ContractError,'scope release bounds'):validate_real_authority(changed,root)
+            with self.assertRaisesRegex(ContractError,'recipe'):validate_real_authority(dict(released_profile,seed=10),root)
+            with self.assertRaisesRegex(ContractError,'terrain/support'):
+                validate_real_authority(dict(released_profile,inputs=dict(p['inputs'],terrain=item('support.npz'))),root)
+            control_bytes=(root/'controls.npz').read_bytes();(root/'controls.npz').write_bytes(control_bytes+b'changed')
+            with self.assertRaisesRegex(ContractError,'identity'):validate_real_authority(released_profile,root)
+            (root/'controls.npz').write_bytes(control_bytes)
+            request_bytes=(root/'released_request.json').read_bytes();(root/'released_request.json').write_bytes(request_bytes+b' ')
+            with self.assertRaisesRegex(ContractError,'identity'):validate_real_authority(released_profile,root)
+            (root/'released_request.json').write_bytes(request_bytes)
             approval['execution_authorized']=False;save('approval.json',approval)
             p['authority']['approval']=item('approval.json');save('profile.json',p)
             with self.assertRaisesRegex(ContractError,'authority'):execute(root/'profile.json',root,root/'denied')
