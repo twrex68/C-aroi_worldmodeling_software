@@ -154,6 +154,15 @@ class BoundedL2SelectionTests(unittest.TestCase):
             result=execute(root/'profile.json',root,root/'out')
             self.assertEqual(result,execute(root/'profile.json',root,root/'out',resume=True))
             self.assertTrue(result['generation']['component_drainage_pass']);self.assertFalse(result['scientific_acceptance'])
+            self.assertEqual(result['status'],'COMPUTED_HELD_MORPHOLOGY')
+            self.assertFalse(result['all_reference_ranges_met'])
+            self.assertFalse(result['morphology_gate']['passed'])
+            self.assertEqual(set(result['reference_comparisons']),
+                {'slope_p50_deg','slope_p90_deg','relief_1km_mw_m','structure_hurst'})
+            self.assertTrue(all(not row['inside'] and row['reason']=='outside_reference_range'
+                for row in result['reference_comparisons'].values()))
+            self.assertEqual(result['reference_comparisons'],result['morphology_gate']['comparisons'])
+            self.assertEqual(result,json.loads((root/'out/REPORT.json').read_text()))
             commit=json.loads((root/'out/journal/commit-000001.json').read_text())
             blob=root/'out/journal'/commit['blob']['path']
             with np.load(blob,allow_pickle=False) as fields:

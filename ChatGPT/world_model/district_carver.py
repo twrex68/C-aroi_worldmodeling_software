@@ -9,6 +9,8 @@ from pathlib import Path
 import hashlib
 import io
 import json
+import math
+from numbers import Real
 
 import numpy as np
 from scipy import ndimage
@@ -101,6 +103,39 @@ def bounded_stage_budget(shape):
 def require(test,message):
     if not test:
         raise ContractError(message)
+
+
+def assess_generated_morphology(metrics, ranges, *, complete_support):
+    """Judge existing measurements without widening ranges or accepting terrain.
+
+    Invalid reference bounds are a contract error. Missing or unsupported
+    measurements hold a computed result so its stages remain available.
+    This scalar-only check allocates no terrain-sized arrays.
+    """
+    def finite_number(value):
+        return (isinstance(value, Real) and not isinstance(value, (bool, np.bool_))
+                and math.isfinite(value))
+
+    comparisons = {}
+    for key in METRICS:
+        bounds = ranges.get(key)
+        require(isinstance(bounds, (list, tuple)) and len(bounds) == 2
+                and all(finite_number(v) for v in bounds) and bounds[0] <= bounds[1],
+                'Invalid morphology comparison range: ' + key)
+        value = metrics.get(key)
+        available = finite_number(value)
+        in_range = available and bounds[0] <= value <= bounds[1]
+        reason = ('missing_or_nonfinite_measurement' if not available else
+                  'incomplete_support' if complete_support is not True else
+                  'outside_reference_range' if not in_range else None)
+        comparisons[key] = dict(value=float(value) if available else None,
+                                bounds=[float(v) for v in bounds],
+                                inside=reason is None, reason=reason)
+    passed = all(row['inside'] for row in comparisons.values())
+    return dict(schema='generated-morphology-gate-v1', passed=passed,
+                status='RANGES_MET_UNREVIEWED' if passed else 'HELD_MORPHOLOGY',
+                complete_support=complete_support is True, comparisons=comparisons,
+                scientific_acceptance=False, novelty_qualified=False)
 
 
 def condition_targets(report, seed):
@@ -461,15 +496,17 @@ def execute(profile_path, root, out, *, resume=False, on_phase=None):
             phases={name:summarize_frames([fm],[fm.mask]) for name,field in (
                 ('initial',stages['initial_m']),('carved',stages['carved_m']),('final',result))
                 for fm in [FrameMeasure(field,measure_mask,transform,spacing=p['spacing_m'])]}
-        comparisons={key:dict(value=phases['final'][key],bounds=mixture['comparison_ranges'][key],
-            inside=(phases['final'][key] is not None and mixture['comparison_ranges'][key][0]
-                    <=phases['final'][key]<=mixture['comparison_ranges'][key][1])) for key in METRICS}
+        morphology=assess_generated_morphology(phases['final'],mixture['comparison_ranges'],
+            complete_support=(physical_measures['final'].get('complete_contributor_support') is True
+                              if metric_route else True))
+        comparisons=morphology['comparisons']
         diagnostic_pass=generation['component_drainage_pass'] and all(c['reaches'] for c in checks)
         state=dict(schema='district-carver-component-result-v1',profile=p,signature=signature,
-            status='COMPUTED_UNREVIEWED' if diagnostic_pass else 'COMPUTED_FAILED_DIAGNOSTICS',
+            status=('COMPUTED_FAILED_DIAGNOSTICS' if not diagnostic_pass else
+                    'COMPUTED_HELD_MORPHOLOGY' if not morphology['passed'] else 'COMPUTED_UNREVIEWED'),
             generation=generation,mixture=mixture,measurements=phases,reference_comparisons=comparisons,
             prescribed_connections=checks,prescribed_connections_pass=all(c['reaches'] for c in checks),
-            all_reference_ranges_met=all(c['inside'] for c in comparisons.values()),
+            all_reference_ranges_met=morphology['passed'],morphology_gate=morphology,
             real_unit_generated=real_route,scientific_acceptance=False,novelty_qualified=False,
             source_array_inputs_to_generator=False,full_dependency_closure=False)
         if metric_route:

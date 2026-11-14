@@ -102,6 +102,8 @@ Regional and fine-context maps support review and extraction for later work. Sep
 
 ## Current capabilities
 
+The latest [morphology gate](ChatGPT/world_model/MORPHOLOGY_GATE_AND_FAN_CONSUMER_2026-11-14.md) makes failed or unsupported reference-range measurements an explicit held result in the existing carver. This changes the verdict, not terrain heights or the recipe. The saved inland candidate still fails median slope and Hurst; a draining result is not accepted terrain. The [D11 consumer draft](ChatGPT/world_model/D11_CONSUMER_CONTRACT_DRAFT_2026-11-14.md) now names the fan geometry and source-role measurements needed before further collection. It is not a qualified fan bank or implemented fan carver. The [standing test allowance](ChatGPT/world_model/SHORT_TEST_EXECUTION_POLICY_2026-11-14.md) permits intended-short local test jobs up to 600 seconds without repeated small time requests.
+
 **Progress updated 14 November 2026; setup review 11 November.** The project contains working modeling code, reusable utilities and substantial Cëaroi-specific results. Integration into a complete, portable workflow remains in progress. A fresh clone does not yet provide a complete world-generation run.
 
 The [13 November progress review](ChatGPT/world_model/DEATH_VALLEY_IMAGERY_RECOVERY_2026-11-13.md) separates source qualification from software readiness. Death Valley dated imagery and partial holds are verified and its review is inspected; no new bank is admitted. Eleven rosters are approved, but their banks remain unqualified. The first real inland 50 m candidate exists and fails drainage; the complete plate also needs the 50 m manifest, tiling/dispatch and marine/export proofs. The full LP hold remains.
