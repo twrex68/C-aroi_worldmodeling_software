@@ -1,0 +1,24 @@
+Traceback (most recent call last):
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\ChatGPT\world_model\evidence\br14\verify_saved.py", line 105, in <module>
+    np.testing.assert_allclose(np.quantile(slopes,[.5,.9]),[report['measurements']['final']['slope_p50_deg'],report['measurements']['final']['slope_p90_deg']],rtol=2e-7)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\ChatGPT\world_model\.venv\Lib\site-packages\numpy\testing\_private\utils.py", line 1780, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         verbose=verbose, header=header, equal_nan=equal_nan,
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         strict=strict)
+                         ^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\ChatGPT\world_model\.venv\Lib\site-packages\numpy\testing\_private\utils.py", line 988, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Not equal to tolerance rtol=2e-07, atol=0
+
+Mismatched elements: 2 / 2 (100%)
+Mismatch at indices:
+ [0]: 2.5426426323725733 (ACTUAL), 2.5438874881859093 (DESIRED)
+ [1]: 5.3169987172564905 (ACTUAL), 5.31757126055659 (DESIRED)
+Max absolute difference among violations: 0.00124486
+Max relative difference among violations: 0.00048935
+ ACTUAL: array([2.542643, 5.316999])
+ DESIRED: array([2.543887, 5.317571])
