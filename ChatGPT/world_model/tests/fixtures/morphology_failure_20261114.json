@@ -1,0 +1,25 @@
+{
+  "schema": "retained-morphology-regression-v1",
+  "source": {
+    "path": "ChatGPT/world_model/evidence/ia14/audit_r1/out/VERIFY.json",
+    "sha256": "4f380c7926b4415e2b595b6d974e8e034cfe9a64a288dd5585af37b1d29d8d1d",
+    "metrics_pointer": "/measurements/final",
+    "ranges_pointer_template": "/reference_ranges/{metric}/bounds",
+    "support_pointer": "/phases/final/complete_contributor_support"
+  },
+  "complete_support": true,
+  "metrics": {
+    "slope_p50_deg": 1.0193720678226907,
+    "slope_p90_deg": 5.2421618580283615,
+    "relief_1km_mw_m": 20.298797607421875,
+    "structure_hurst": 0.37106455236147873
+  },
+  "ranges": {
+    "slope_p50_deg": [1.085242444059251, 3.5071713704301732],
+    "slope_p90_deg": [3.0658540246687824, 9.332333027081525],
+    "relief_1km_mw_m": [18.784896850585938, 54.0],
+    "structure_hurst": [0.42106384436143396, 0.7298952535465739]
+  },
+  "expected_outside": ["slope_p50_deg", "structure_hurst"],
+  "limitation": "Audit measurements of retained arrays, not a completed producer report or a new terrain attempt."
+}

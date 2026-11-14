@@ -1,0 +1,8 @@
+{
+  "failed_job": "verify_r1",
+  "failure": "AssertionError at verify_adapter.py:22",
+  "diagnosis": "The retained audit stores each comparison as value/bounds/inside, while the regression fixture extracts the bounds array. The independent verifier compared these different structures directly. All fixture numbers are unchanged.",
+  "correction": "Compare each retained comparison's bounds array. Make the fixture provenance pointer template explicit.",
+  "retry": "verify_r2 using a new verifier file; original worker and failed owner retained",
+  "production_change": false
+}
