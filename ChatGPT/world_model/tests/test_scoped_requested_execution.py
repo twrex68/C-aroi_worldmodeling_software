@@ -25,6 +25,45 @@ class ScopedRequestedExecutionTests(unittest.TestCase):
             with self.assertRaisesRegex(ContractError,'cell limit'):
                 project_requested(z,z,a|c,o,g,down_m=0.,up_m=0.,minimum_grade=.005,cell_limit=limit)
 
+    def test_explicit_scope_reaches_final_witness_validation(self):
+        # Just above the ordinary guard, including the public projection's
+        # final witness validation, not only its internal flood kernel.
+        h,w=513,512
+        z=np.broadcast_to((100.+.5*(h-1-np.arange(h)))[:,None],(h,w)).astype(np.float32)
+        fixed=np.ones(z.shape,bool);fixed[1:-1,1:-1]=False
+        ports=np.zeros(z.shape,bool);ports[-1,:]=True
+        geometry={k:np.full(z.shape,v) for k,v in dict(gyy=.05,gxy=0.,gyx=0.,gxx=.031).items()}
+        args=dict(down_m=0.,up_m=0.,minimum_grade=.005)
+        with self.assertRaisesRegex(ContractError,'cell limit'):
+            project_requested(z,z,fixed,ports,geometry,**args)
+        result,lo,hi,receiver,drop,_=project_requested(z,z,fixed,ports,geometry,cell_limit=z.size,**args)
+        for field in (result,lo,hi):np.testing.assert_array_equal(field,z)
+        np.testing.assert_array_equal(receiver<0,ports.ravel())
+        ids=np.flatnonzero(receiver>=0);targets=receiver[ids]
+        dy=targets//w-ids//w;dx=targets%w-ids%w
+        self.assertTrue(np.all(np.maximum(abs(dy),abs(dx))==1))
+        length=np.hypot(dy*50.,dx*31.);fall=z.ravel()[ids].astype(float)-z.ravel()[targets]
+        np.testing.assert_allclose(drop[ids],np.minimum(.005*length,.5*fall),rtol=1e-14)
+        self.assertTrue(np.all(fall>=drop[ids]) and np.all(drop[ids]>0))
+        # Strict descent plus only ports as terminals proves every cell drains.
+
+    def test_complete_constructor_above_default_size(self):
+        z,a,c,o=fixture(513);a[:]=False;a[256,256]=True
+        f=frame(z.shape);scope=scope_for(f)
+        kwargs=dict(seed=9,taper_m=250.,enabled=True,metric_frame=f,construction=CONSTRUCTION)
+        with self.assertRaises(ValueError):
+            scoped.carve_reference_district_feasible(z,a,c,o,TARGETS,**kwargs)
+        result,stages,meta=scoped.carve_reference_district_feasible(z,a,c,o,TARGETS,execution_scope=scope,**kwargs)
+        np.testing.assert_array_equal(result[a|c],z[a|c])
+        self.assertTrue(np.all(abs(stages['initial_m'].astype(float)-z)<=CONSTRUCTION['max_initial_adjustment_m']))
+        self.assertTrue(np.all(result<=stages['initial_m']))
+        self.assertTrue(np.all(stages['initial_m'].astype(float)-result<=CONSTRUCTION['max_cut_m']))
+        receiver=stages['receiver'].ravel();edge=receiver>=0
+        np.testing.assert_array_equal(~edge,o.ravel())
+        self.assertTrue(np.all(result.ravel()[edge]>result.ravel()[receiver[edge]]))
+        self.assertTrue(meta['component_drainage_pass'])
+        self.assertFalse(stages['conditioning_delta_m'].any())
+
     def test_scoped_constructor_preserves_accepted_algorithm(self):
         z,a,c,o=fixture(121);f=frame(z.shape);scope=scope_for(f)
         kwargs=dict(seed=9,taper_m=250.,enabled=True,metric_frame=f,construction=CONSTRUCTION)

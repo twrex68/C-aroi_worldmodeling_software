@@ -150,10 +150,11 @@ def _select_witness(desired, lo, hi, receiver, order, drops):
     return z
 
 
-def _validate_witness(base, fixed, ports, receiver, order, drops):
+def _validate_witness(base, fixed, ports, receiver, order, drops, *, cell_limit=262144):
     z, locked, outlets = _inputs(base, fixed, ports)
-    _require(z.dtype == np.float32 and z.size <= 262144,
-             'Witness construction is limited to float32 component fixtures')
+    _require(type(cell_limit) is int and 0 < cell_limit <= 11864181
+             and z.dtype == np.float32 and z.size <= cell_limit,
+             'Witness construction exceeds its explicit float32 cell limit')
     r, seq, d = map(np.asarray, (receiver, order, drops))
     _require(r.shape == seq.shape == d.shape == (z.size,)
              and np.issubdtype(r.dtype, np.integer)
@@ -308,7 +309,7 @@ def project_requested(origin, desired, fixed, ports, geometry, *, down_m, up_m, 
     """
     z, locked, outlets = _inputs(origin, fixed, ports)
     # A producer may pass its already validated exact scope. This numerical
-    # limit supplies no author authority; the adapter retains the full-size hold.
+    # limit supplies no author authority; the adapter enforces the scope release.
     _require(type(cell_limit) is int and 0 < cell_limit <= 11864181
              and z.dtype == np.float32 and z.size <= cell_limit,
              'Requested construction exceeds its explicit float32 cell limit')
@@ -362,7 +363,7 @@ def project_requested(origin, desired, fixed, ports, geometry, *, down_m, up_m, 
             else:
                 right, best = middle, candidate
     (feasible, receiver, order, drops), lo, hi = best
-    _validate_witness(feasible.reshape(z.shape), locked, outlets, receiver, order, drops)
+    _validate_witness(feasible.reshape(z.shape), locked, outlets, receiver, order, drops, cell_limit=cell_limit)
     lo, hi = _close_witness_intervals(lo, hi, receiver, order, drops)
     result = _select_witness(wish, lo, hi, receiver, order, drops)
     edge = receiver >= 0
