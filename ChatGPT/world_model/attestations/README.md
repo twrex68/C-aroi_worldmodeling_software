@@ -12,7 +12,7 @@ For each software change:
 
 The JSON attestation binds the tested source revision or exact pre-run file identities rather than its own future commit ID, avoiding a self-reference. Verify the source relationship again at the final commit. Keep prior attestations; do not rewrite historical reports as if they tested later code. Record the actual tested platform, not a former hosted platform matrix. Local resource accounting and scientific/author gates are unchanged.
 
-Current evidence: [14 November pd14 carried local pass](20261114_pd14_local.json), 421 tests with zero skips under all 10,948 unchanged identities and complete input set. No production edit or fresh suite. Four analytical owners verify coordinate-equivalent results and an independent feasible optimum excluded by the selected forest on the existing small fixture. Real-frame applicability, morphology and production publication remain held. Prior ia14/il14/ib14/ft14/fu14/fm14 records remain unchanged.
+Current evidence: [14 November af14 carried local pass](20261114_af14_local.json), 421 tests with zero skips under all 10,948 unchanged identities and complete input set. No production edit or fresh suite. Three owned checks verify all retained binding-edge populations and controlled baseline-drop sensitivity, including exact feasible nulls. The external audit is preserved and its reported 34.15 seconds charged once. A real morphology repair remains unproved. Prior pd14/ia14/il14/ib14/ft14/fu14/fm14 records remain unchanged.
 
 Prior complete evidence: [14 November sv14 pass](20261114_sv14_local.json), 413 tests with zero skips on the preceding source; it does not cover the fm14 adapter/test edits.
 

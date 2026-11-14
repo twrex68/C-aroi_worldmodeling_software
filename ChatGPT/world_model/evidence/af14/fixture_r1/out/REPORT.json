@@ -1,0 +1,213 @@
+{
+  "passed": true,
+  "source_identities": {
+    "ChatGPT/world_model/evidence/af14/compare_baselines.py": "d10cfb72359a04f75a74d56156659447e813ee85f0f29089ed5723b5af4dc294",
+    "ChatGPT/world_model/evidence/af14/RUNBOOK.md": "ecb49b1e0b12a29fc58279c02e9828f7b4cde85d051fbeb222f202c28c96a4c8",
+    "ChatGPT/world_model/drainage_contracts.py": "133edccfde89bffd58656f9be44b609523afd241141a2de2411ccb7757580431",
+    "v3_new_world/modeling/scripts/cearoi_noise_v1.py": "c68a536c9b8107dde29d5061c5021b717eb93e53432d7e245347ea61379e1161",
+    "v3_new_world/modeling/scripts/cearoi_seeds_v1.py": "6a8b00124b199ecba9ade5e78a48520965e1bc31e566b346b8a271e67653a704",
+    "v3_new_world/modeling/scripts/cearoi_erosion_v4.py": "88ca67f597a9c5cb4a03d09a1c07fc089fe4dc661dfb9fcd46e4cdf4ddc58343"
+  },
+  "arrays_sha256": "11ea4beb83d564d77188f11a3c69dfe655f8cc7de8a7bdc70d0a91fd5c0a09b8",
+  "projector_calls": 4,
+  "cells": 1089,
+  "fixed_controls": 128,
+  "identical_absolute_requests": true,
+  "identical_controls_ports_geometry": true,
+  "identical_absolute_physical_intervals": true,
+  "nulls_bit_exact": 2,
+  "cases": [
+    {
+      "id": "flat_null",
+      "origin": "flat",
+      "request": "null",
+      "edges": 961,
+      "direction_counts": {
+        "(-1, -1)": 254,
+        "(-1, 0)": 65,
+        "(-1, 1)": 182,
+        "(0, -1)": 58,
+        "(0, 1)": 59,
+        "(1, -1)": 152,
+        "(1, 0)": 59,
+        "(1, 1)": 132
+      },
+      "southeast_fraction": 0.13735691987513007,
+      "normalized_direction_entropy": 0.9259476525909104,
+      "sse": 0.0,
+      "maximum_request_error_m": 0.0,
+      "metadata": {
+        "target_grade": 0.005,
+        "adaptive_edges": 0,
+        "minimum_witness_grade": 0.005,
+        "metric_edge_units": "metres",
+        "authored_river": false,
+        "universal_target_grade": false,
+        "baseline_directions_required": false,
+        "error_bracket_m": [
+          0.0,
+          0.0
+        ],
+        "error_search_iterations": 0,
+        "maximum_request_error_m": 0.0,
+        "request_reference": "float32 request with exact fixed controls",
+        "exact_optimizer": false,
+        "selection": "bounded_tree_l2",
+        "selection_objective": "unweighted squared request error on the selected forest",
+        "selection_continuous_blocks_pooled": 0,
+        "selection_max_rounding_adjustment_m": 0.0,
+        "selection_exact_float32_optimizer": false,
+        "selection_named_array_bytes_upper_bound": 78664
+      }
+    },
+    {
+      "id": "flat_noise",
+      "origin": "flat",
+      "request": "noise",
+      "edges": 961,
+      "direction_counts": {
+        "(-1, -1)": 0,
+        "(-1, 0)": 240,
+        "(-1, 1)": 0,
+        "(0, -1)": 242,
+        "(0, 1)": 239,
+        "(1, -1)": 0,
+        "(1, 0)": 240,
+        "(1, 1)": 0
+      },
+      "southeast_fraction": 0.0,
+      "normalized_direction_entropy": 0.6666617246422596,
+      "sse": 14273.811413052026,
+      "maximum_request_error_m": 10.216117858886719,
+      "metadata": {
+        "target_grade": 0.005,
+        "adaptive_edges": 0,
+        "minimum_witness_grade": 0.005,
+        "metric_edge_units": "metres",
+        "authored_river": false,
+        "universal_target_grade": false,
+        "baseline_directions_required": false,
+        "error_bracket_m": [
+          10.216117856508093,
+          10.216117858886719
+        ],
+        "error_search_iterations": 32,
+        "maximum_request_error_m": 10.216117858886719,
+        "request_reference": "float32 request with exact fixed controls",
+        "exact_optimizer": false,
+        "selection": "bounded_tree_l2",
+        "selection_objective": "unweighted squared request error on the selected forest",
+        "selection_continuous_blocks_pooled": 363,
+        "selection_max_rounding_adjustment_m": 3.814697265625e-06,
+        "selection_exact_float32_optimizer": false,
+        "selection_named_array_bytes_upper_bound": 78664
+      }
+    },
+    {
+      "id": "tilted_null",
+      "origin": "tilted",
+      "request": "null",
+      "edges": 961,
+      "direction_counts": {
+        "(-1, -1)": 254,
+        "(-1, 0)": 65,
+        "(-1, 1)": 182,
+        "(0, -1)": 58,
+        "(0, 1)": 59,
+        "(1, -1)": 152,
+        "(1, 0)": 59,
+        "(1, 1)": 132
+      },
+      "southeast_fraction": 0.13735691987513007,
+      "normalized_direction_entropy": 0.9259476525909104,
+      "sse": 0.0,
+      "maximum_request_error_m": 0.0,
+      "metadata": {
+        "target_grade": 0.005,
+        "adaptive_edges": 304,
+        "minimum_witness_grade": 1.7694932878813745e-05,
+        "metric_edge_units": "metres",
+        "authored_river": false,
+        "universal_target_grade": false,
+        "baseline_directions_required": false,
+        "error_bracket_m": [
+          0.0,
+          0.0
+        ],
+        "error_search_iterations": 0,
+        "maximum_request_error_m": 0.0,
+        "request_reference": "float32 request with exact fixed controls",
+        "exact_optimizer": false,
+        "selection": "bounded_tree_l2",
+        "selection_objective": "unweighted squared request error on the selected forest",
+        "selection_continuous_blocks_pooled": 0,
+        "selection_max_rounding_adjustment_m": 0.0,
+        "selection_exact_float32_optimizer": false,
+        "selection_named_array_bytes_upper_bound": 78664
+      }
+    },
+    {
+      "id": "tilted_noise",
+      "origin": "tilted",
+      "request": "noise",
+      "edges": 961,
+      "direction_counts": {
+        "(-1, -1)": 51,
+        "(-1, 0)": 34,
+        "(-1, 1)": 5,
+        "(0, -1)": 30,
+        "(0, 1)": 378,
+        "(1, -1)": 3,
+        "(1, 0)": 437,
+        "(1, 1)": 23
+      },
+      "southeast_fraction": 0.023933402705515087,
+      "normalized_direction_entropy": 0.5974388394585578,
+      "sse": 9050.19520483521,
+      "maximum_request_error_m": 8.442939758300781,
+      "metadata": {
+        "target_grade": 0.005,
+        "adaptive_edges": 838,
+        "minimum_witness_grade": 1.7694932878813745e-05,
+        "metric_edge_units": "metres",
+        "authored_river": false,
+        "universal_target_grade": false,
+        "baseline_directions_required": false,
+        "error_bracket_m": [
+          8.442939756488158,
+          8.442939758933985
+        ],
+        "error_search_iterations": 32,
+        "maximum_request_error_m": 8.442939758300781,
+        "request_reference": "float32 request with exact fixed controls",
+        "exact_optimizer": false,
+        "selection": "bounded_tree_l2",
+        "selection_objective": "unweighted squared request error on the selected forest",
+        "selection_continuous_blocks_pooled": 352,
+        "selection_max_rounding_adjustment_m": 2.288818359375e-05,
+        "selection_exact_float32_optimizer": false,
+        "selection_named_array_bytes_upper_bound": 78664
+      }
+    }
+  ],
+  "comparison": {
+    "null": {
+      "changed_height_cells": 0,
+      "changed_receiver_cells": 0,
+      "maximum_height_difference_m": 0.0
+    },
+    "noise": {
+      "changed_height_cells": 874,
+      "changed_receiver_cells": 468,
+      "maximum_height_difference_m": 5.580909729003906
+    }
+  },
+  "inference": "Only the origin supplied to the physical edge-drop rule differs. Any observed effect isolates that dependence on this fixture, not a real-frame remedy.",
+  "real_terrain_generated": false,
+  "production_change": false,
+  "morphology_qualified": false,
+  "limitations": [
+    "Fixed border is shared; tilted interior has a manufactured edge discontinuity.",
+    "No direction acceptance threshold or slope/Hurst bank qualification is inferred from this small fixture."
+  ]
+}
