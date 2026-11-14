@@ -43,4 +43,11 @@ The next useful step is bounded recovery of dated imagery, followed by local fan
 
 This round crosses the 50 GB prospective retention-audit cadence. The [completed audit](evidence/dq13/retention_r2/out/AUDIT.json) refreshes scoped inventory sizes and checks bounded duplicate opportunities. It retains active dependencies and useful failure evidence. The first audit worker exceeded its 12 MB output reservation while writing a complete 17.9 MB inventory; its successor validates and reuses that inventory. Both are charged. No file was deleted or moved. Historical creation accounting and its existing ASP caveat are preserved; the closing transaction establishes the next audit baseline without granting resources.
 
-Wall-clock: pending local-suite and ledger closure.
+## Closed local validation and resources
+
+All 19 owners are closed, including three retained failures. Nine provider-request failures remain recorded. The fresh complete local run passes **395 tests, zero skips**. The [attestation](attestations/20261113_dq13_local.json) binds all 10,934 pre/post source-scope identities. No hosted CI is used. **353.93 owned seconds and 3,247,332,257 output bytes remain.** The approved layout is unused; no further allowance is requested. The completed retention audit examined 51,175 inventoried paths, measuring 35,125,928,797 currently retained bytes in that scope and identifying 31,387,657 bytes of verified duplicate opportunities. These remain retained until reference-preserving consolidation is prepared. No files were deleted or moved. The historical prospective creation total through this close is 50,056,846,867 bytes; it is preserved in the audit baseline before the next interval starts.
+
+Wall-clock since reservation: 1087.036 seconds through this checkpoint.
+Compute and disk consumed: 287.636474800 owned seconds; 362,903,123 conservatively inventoried bytes; no pre-owner charge.
+Files added: 298 retained round files plus work record and attestation; shared metadata edits are inventoried.
+Product value: native terrain and source-quality masks are verified; missing imagery remains a qualification gate.
