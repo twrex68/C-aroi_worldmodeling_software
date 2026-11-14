@@ -1,0 +1,34 @@
+Traceback (most recent call last):
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\ChatGPT\world_model\evidence\fu14\candidate.py", line 29, in <module>
+    execute(profile,a.root,a.out,on_phase=phase)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\ChatGPT\world_model\district_carver.py", line 391, in execute
+    result,stages,generation=constructor(z,arrays['authored_fixed'],
+                             ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        arrays['context_fixed'],arrays['outlets'],targets,spacing_m=p['spacing_m'],seed=p['seed'],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        **({'construction':{k:v for k,v in p['connectivity'].items() if k!='method'}} if bounded else {}),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        **({'execution_scope':scope} if real_route else {}))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\v3_new_world\modeling\scripts\l3_plains_stage_v144.py", line 6245, in carve_reference_district_feasible
+    initial, initial_lower, initial_upper, initial_witness, initial_drop, initial_report = project_requested(
+                                                                                           ~~~~~~~~~~~~~~~~~^
+        base, base.astype(float)+desired, fixed, receiving, witness_geom,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        down_m=initial_budget, up_m=initial_budget, minimum_grade=construction['minimum_grade'],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        cell_limit=district_execution_limits(base.shape,metric_frame,execution_scope)[0])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\ChatGPT\world_model\drainage_contracts.py", line 365, in project_requested
+    _validate_witness(feasible.reshape(z.shape), locked, outlets, receiver, order, drops)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\ChatGPT\world_model\drainage_contracts.py", line 155, in _validate_witness
+    _require(z.dtype == np.float32 and z.size <= 262144,
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+             'Witness construction is limited to float32 component fixtures')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\ChatGPT\world_model\drainage_contracts.py", line 15, in _require
+    raise ContractError(message)
+world_model.contracts.ContractError: Witness construction is limited to float32 component fixtures

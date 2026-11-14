@@ -1,0 +1,38 @@
+Traceback (most recent call last):
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\ChatGPT\world_model\evidence\fm14\check_binding.py", line 17, in <module>
+    assert not before.wasSuccessful() and len(before.errors)==1 and 'changed helper reached constructor' in before.errors[0][1],log.getvalue()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: test_real_v2_stored_fields_resume_custody_and_full_size_hold (world_model.tests.test_scoped_requested_execution.ScopedRequestedExecutionTests.test_real_v2_stored_fields_resume_custody_and_full_size_hold) ... FAIL
+
+======================================================================
+FAIL: test_real_v2_stored_fields_resume_custody_and_full_size_hold (world_model.tests.test_scoped_requested_execution.ScopedRequestedExecutionTests.test_real_v2_stored_fields_resume_custody_and_full_size_hold)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\ChatGPT\world_model\tests\test_scoped_requested_execution.py", line 96, in test_real_v2_stored_fields_resume_custody_and_full_size_hold
+    execute(root/'profile.json',root,dest,resume=resume)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\ChatGPT\world_model\district_carver.py", line 375, in execute
+    result,stages,generation=constructor(z,arrays['authored_fixed'],
+                             ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        arrays['context_fixed'],arrays['outlets'],targets,spacing_m=p['spacing_m'],seed=p['seed'],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        **({'construction':{k:v for k,v in p['connectivity'].items() if k!='method'}} if bounded else {}),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        **({'execution_scope':scope} if real_route else {}))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py", line 1228, in _execute_mock_call
+    raise effect
+AssertionError: changed helper reached constructor
+
+----------------------------------------------------------------------
+Ran 1 test in 5.602s
+
+FAILED (failures=1)
+

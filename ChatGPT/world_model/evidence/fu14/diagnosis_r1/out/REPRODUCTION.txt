@@ -1,0 +1,25 @@
+test_explicit_scope_reaches_final_witness_validation (world_model.tests.test_scoped_requested_execution.ScopedRequestedExecutionTests.test_explicit_scope_reaches_final_witness_validation) ... ERROR
+
+======================================================================
+ERROR: test_explicit_scope_reaches_final_witness_validation (world_model.tests.test_scoped_requested_execution.ScopedRequestedExecutionTests.test_explicit_scope_reaches_final_witness_validation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\ChatGPT\world_model\tests\test_scoped_requested_execution.py", line 39, in test_explicit_scope_reaches_final_witness_validation
+    result,lo,hi,receiver,drop,_=project_requested(z,z,fixed,ports,geometry,cell_limit=z.size,**args)
+                                 ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\ChatGPT\world_model\drainage_contracts.py", line 365, in project_requested
+    _validate_witness(feasible.reshape(z.shape), locked, outlets, receiver, order, drops)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\ChatGPT\world_model\drainage_contracts.py", line 155, in _validate_witness
+    _require(z.dtype == np.float32 and z.size <= 262144,
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+             'Witness construction is limited to float32 component fixtures')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\ChatGPT\world_model\drainage_contracts.py", line 15, in _require
+    raise ContractError(message)
+world_model.contracts.ContractError: Witness construction is limited to float32 component fixtures
+
+----------------------------------------------------------------------
+Ran 1 test in 1.631s
+
+FAILED (errors=1)

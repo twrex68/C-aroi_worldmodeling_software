@@ -12,7 +12,9 @@ For each software change:
 
 The JSON attestation binds the tested source revision rather than its own future commit ID, avoiding a self-reference. Verify the source relationship again at the final commit. Keep prior attestations; do not rewrite historical reports as if they tested later code. Record the actual tested platform, not a former hosted platform matrix. Local resource accounting and scientific/author gates are unchanged.
 
-Current evidence: [14 November sv14 complete local pass](20261114_sv14_local.json), 413 tests with zero skips on the unchanged scoped-integration source. Both analytical memory checks pass. All 10,945 input identities and the file set match. Full-size release and complete per-profile dependency closure remain open.
+Current evidence: [14 November fu14 complete local pass](20261114_fu14_local.json), 415 tests with zero skips on the repaired scope propagation. Exact pre-run bytes/file set match; tests precede the verified source commit. The real attempt failed before checkpoint on the now-repaired inner guard; no retry or layout was run. Earlier fm14 partial evidence remains unchanged.
+
+Prior complete evidence: [14 November sv14 pass](20261114_sv14_local.json), 413 tests with zero skips on the preceding source; it does not cover the fm14 adapter/test edits.
 
 Retained prior failure: [14 November si14 incomplete record](20261114_si14_incomplete.json), preserving the earlier full/focused timeouts without a passing claim.
 
