@@ -228,6 +228,12 @@ def validate_real_authority(profile,root):
     import l3_plains_stage_v141 as real_plains
     limits=real_plains.district_execution_limits(scope['main_shape'],p['metric_frame'],scope)
     require(limits==(request['main_cells'],request['chart_cells']),'Execution scope differs from approved plan')
+    # The one full-size attempt exposed infeasible initialization. Keep the
+    # existing component ceiling until a replacement construction is proved;
+    # a new profile hash alone must not release another full-size attempt.
+    component_limits=real_plains.district_execution_limits(scope['main_shape'],p['metric_frame'],None)
+    require(limits[0]<=component_limits[0] and limits[1]<=component_limits[1],
+        'Full-size construction held pending finite-cut and fixed-outflow feasibility proof')
     return request,interface,scope
 
 

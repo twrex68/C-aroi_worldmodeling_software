@@ -93,6 +93,17 @@ class InlandExecutionTests(unittest.TestCase):
                 self.assertFalse(list((root/'blocked/journal').glob('commit-*')))
                 with self.assertRaisesRegex(ContractError,'Refused generation'):
                     execute(root/'profile.json',root,root/'blocked',resume=True)
+            # A newly bound large scope cannot bypass the scientific hold and
+            # reach construction. Reuse tiny files; mock only geometry limits.
+            large=dict(request,main_cells=11864181,chart_cells=12306987,raw_stage_bytes=68*11864181)
+            save('large_request.json',large)
+            save('large_approval.json',dict(approval,request=item('large_request.json')))
+            save('large_profile.json',dict(p,authority=dict(request=item('large_request.json'),approval=item('large_approval.json'))))
+            with patch.object(new,'district_execution_limits',side_effect=[(11864181,12306987),(262144,1048576)]), \
+                 patch.object(new,'carve_reference_district_feasible',side_effect=AssertionError('constructor must not run')):
+                with self.assertRaisesRegex(ContractError,'Full-size construction held'):
+                    execute(root/'large_profile.json',root,root/'large')
+                self.assertFalse((root/'large').exists())
             changed=z.copy();changed[0,0]+=1
             np.savez(root/'terrain.npz',height_m=changed,authored_fixed=a,context_fixed=c,outlets=o)
             p['inputs']['terrain']=item('terrain.npz');save('profile.json',p)
