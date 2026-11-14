@@ -1,0 +1,188 @@
+{
+  "schema": "bounded-full-run-proposal-v2",
+  "status": "PROPOSED_NOT_APPROVED",
+  "execution_authorized": false,
+  "world": "cearoi",
+  "scope": "One inland LP-E024 engineering candidate; not whole LP or marine terrain.",
+  "metric_frame": {
+    "H": 4179,
+    "W": 2839,
+    "lat_n": 40.270526427667654,
+    "lon_w": 83.48815649878924,
+    "dlat_deg": 0.00027252350021119917,
+    "dlon_deg": 0.0003513256757980168
+  },
+  "main_cells": 11864181,
+  "chart_shape": [
+    4257,
+    2891
+  ],
+  "chart_cells": 12306987,
+  "profile": {
+    "path": "ChatGPT/world_model/evidence/LP_R04_20261025/rss12/prepare_r1/out/PROFILE.json",
+    "sha256": "116446663bf820025dab823043f9cf05a7e7c5783eacd41690295daeccb5768b"
+  },
+  "controls": {
+    "path": "ChatGPT/world_model/evidence/LP_R04_20261025/rss12/prepare_r1/out/CONTROLS.npz",
+    "sha256": "110277c59491d03e5dd753bd5333d849f2b8be870ce45147f1610e53ec0ab141"
+  },
+  "interface_verification": {
+    "path": "ChatGPT/world_model/evidence/LP_R04_20261025/rss12/verify_r1/out/VERIFICATION.json",
+    "sha256": "77e3a7f29734b2cbe07456f9590753b492674b7c8107f6fdf9d77a3b69e0a968"
+  },
+  "scalar_measurements": {
+    "path": "ChatGPT/world_model/evidence/LP_R04_20261025/dqi12/measure_r1/out/DESCRIPTORS.json",
+    "sha256": "efd299d723bdf5d0c585c4c94fa23f291a5fe7ad0c0dd821b6298a35bac4530d"
+  },
+  "measurement_verification": {
+    "path": "ChatGPT/world_model/evidence/LP_R04_20261025/dqi12/verify_r1/out/REPORT.json",
+    "sha256": "87df9e7774a82fcbddcf4d9a5a1467cad14d35d81e085e62ed6cab8acab7d82f"
+  },
+  "terrain": {
+    "path": "ChatGPT/world_model/evidence/LP_R04_20261025/lp5012/prepare_r1/out/CONTROLS.npz",
+    "sha256": "deec8c7e647304e255c6ffe8e708f7d99b7e8cf8f15af269bd0e0d5331ac4dc9"
+  },
+  "support": {
+    "path": "ChatGPT/world_model/evidence/LP_R04_20261025/unit1_50m_support_20261111/out/read_support.npz",
+    "sha256": "95e5ef82cbe839e8210f886c37a2d0b1e99976636fe4c2212c28a0b5fb427681"
+  },
+  "recipe": {
+    "seed": 20261112,
+    "context_taper_m": 1000.0,
+    "connectivity": {
+      "method": "bounded_witness",
+      "max_initial_adjustment_m": 30.131328581968866,
+      "max_cut_m": 60.26265716393773,
+      "minimum_grade": 0.005
+    }
+  },
+  "raw_stage_bytes": 1186418100,
+  "journal_blob_cap_bytes": 1186483636,
+  "requested_guard_amendment": {
+    "real_unit_v2_only": true,
+    "main_cells": 11864181,
+    "chart_cells": 12306987,
+    "exact_author_approved_request_required": true,
+    "unchanged_default_component_max_cells": 262144,
+    "unchanged_default_chart_max_cells": 1048576,
+    "legacy_real_unit_v1_stays_held": true,
+    "full_lp_production_stays_held": true
+  },
+  "worker_memory_bytes": 17179869184,
+  "project_memory_ceiling_bytes": 34359738368,
+  "cpu_count": 4,
+  "numerical_threads": 1,
+  "require_available_host_memory_bytes": 25769803776,
+  "min_free_disk_bytes": 68719476736,
+  "serial_owners": true,
+  "generation_wall_seconds": 900,
+  "total_owned_envelope_seconds": 1500,
+  "additional_owned_seconds_requested": 1500,
+  "existing_output_reservation_bytes": 3000000000,
+  "additional_output_bytes_requested": 0,
+  "generation_logical_output_cap_bytes": 2500000000,
+  "additional_terrain_attempts_requested": 1,
+  "additional_layouts_requested": 1,
+  "automatic_retries": 0,
+  "layout_max_pixels": [
+    5000,
+    4000
+  ],
+  "layout_max_bytes": 30000000,
+  "source_geometry_input": false,
+  "earth_patch_inputs": false,
+  "complete_author_feature_census": false,
+  "complete_sea_connection": false,
+  "scientific_acceptance": false,
+  "novelty_qualified": false,
+  "stage_schema": "22 primitive fields, 100 bytes/cell, uncompressed file checkpoint",
+  "stages": [
+    {
+      "name": "identity_and_scope_preflight",
+      "max_seconds": 40
+    },
+    {
+      "name": "guard_integration_and_focused_regressions",
+      "max_seconds": 60
+    },
+    {
+      "name": "complete_local_suite",
+      "max_seconds": 180
+    },
+    {
+      "name": "one_candidate",
+      "max_seconds": 900
+    },
+    {
+      "name": "independent_verification",
+      "max_seconds": 180
+    },
+    {
+      "name": "one_review_layout",
+      "max_seconds": 60
+    },
+    {
+      "name": "retention_publication_checks",
+      "max_seconds": 40
+    },
+    {
+      "name": "diagnosis_no_extra_attempt",
+      "max_seconds": 40
+    }
+  ],
+  "prelaunch": [
+    "Author grants this exact request, one attempt/layout and the narrow v2 guard amendment.",
+    "Implement explicit release binding; prove default and v1 refusal plus changed request/control/recipe rejection.",
+    "Complete fresh local suite, zero unresolved skips; freeze exact final code identities before candidate.",
+    "Check all source identities, resources and real feasibility evidence; no new authored overlap.",
+    "No constructor if any prerequisite fails; no automatic timeout or failed-terrain retry."
+  ],
+  "acceptance": [
+    "All fixed heights/ports and registered anchor exact.",
+    "Every raw cell and both witness forests reach allowed ports with positive physical drops.",
+    "Every displacement/cut interval obeyed; no final conditioning raises.",
+    "All 22 saved fields and every measurement support cell independently read back.",
+    "Report descriptors without widening reference ranges; inspect full frame for stepped or parallel channels.",
+    "Novelty remains unqualified until calibrated; this candidate cannot certify full LP production."
+  ],
+  "evidence": [
+    {
+      "path": "ChatGPT/world_model/evidence/fm14/scale_r1/out/FULL_SCALE.json",
+      "sha256": "328a9a7f77bdd606abf67eb6c19f3b4486eebe199583a6a02676e796312af78a",
+      "bytes": 1264
+    },
+    {
+      "path": "ChatGPT/world_model/evidence/fm14/scale_r1_owner.result.json",
+      "sha256": "a6b9fb865b78e6e1c497ee9a39d51c41f114c8bf4ab40c355c74ab68ddf03975",
+      "bytes": 796
+    },
+    {
+      "path": "ChatGPT/world_model/evidence/LP_R04_20261025/fmp12/workspace_r1/out/WORKSPACE.json",
+      "sha256": "6b2acdb232614426520379eea2f74b9d2ad0f74b91ec633c9f8c0ca54cc6949a",
+      "bytes": 3405
+    },
+    {
+      "path": "ChatGPT/world_model/evidence/fp13/graded_controls_r2/out/REPORT.json",
+      "sha256": "9a0b8c3fcb6b5121f22be99b966269261f3b550b230cc06c100c33b488ad1d2a",
+      "bytes": 5276
+    },
+    {
+      "path": "ChatGPT/world_model/evidence/ca14/ACCEPTANCE.json",
+      "sha256": "8e253197b004de724e8422ff110b3d3b708abfe42da3cf9b5b18e9aaaa59685a",
+      "bytes": 981
+    },
+    {
+      "path": "ChatGPT/world_model/evidence/rp14/prepare_r1/out/PROPOSED_PROFILE.json",
+      "sha256": "9c648de83c6febf8acbcda5d19f305991593aa6ae5e2daf58dff1d8ff6ff6124",
+      "bytes": 4506
+    }
+  ],
+  "cost_basis": [
+    "Current full local suite owner123.606757s; reserve180s, below author300s cap.",
+    "Earlier real candidate178.200468s used a different algorithm and is not a prediction.",
+    "Full-frame single flood3.141455s includes compilation; whole owner6.087320s, peak4981506048B with touched caller reserve.",
+    "Two stages can invoke up to70 floods; relief/frontier/search cost differs.900s is a bounded planning allocation, not measured full runtime.",
+    "Earlier successful independent real verifier41.610s after fixing the unbounded-distance predicate; reserve180s for added fields and forests.",
+    "Peak logical publication includes staging/blob hardlink aliases; 2.5GB candidate cap covers two1.186GB names. Disk payload is not doubled by the hardlink."
+  ]
+}
