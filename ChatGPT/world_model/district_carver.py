@@ -57,7 +57,8 @@ METRIC_CODE_PATHS = PRECISION_CODE_PATHS + (
     'ChatGPT/world_model/district_descriptors_v4.py')
 REAL_CODE_PATHS = METRIC_CODE_PATHS + (
     'v3_new_world/modeling/scripts/l3_plains_stage_v141.py',
-    'ChatGPT/world_model/district_descriptors_v5.py')
+    'ChatGPT/world_model/district_descriptors_v5.py',
+    'ChatGPT/world_model/drainage_contracts.py')
 
 
 def require(test,message):
@@ -310,6 +311,8 @@ def execute(profile_path, root, out, *, resume=False, on_phase=None):
         if saved:
             require(resume,'Existing generation requires explicit resume')
             return saved[0]['state']
+        require(not (out/'REPAIR_REFUSAL.json').exists() and not (out/'REFUSED_STAGES.npz').exists(),
+            'Refused generation is retained; a new reviewed recipe and output are required')
         require(resume or not list((out/'journal').iterdir()),'Interrupted publication requires explicit resume')
         constructor=plains.carve_reference_district
         if feasible:
@@ -329,6 +332,20 @@ def execute(profile_path, root, out, *, resume=False, on_phase=None):
             taper_m=p['context_taper_m'],enabled=True,
             **({'metric_frame':p['metric_frame']} if metric_route else {}),
             **({'execution_scope':scope} if real_route else {}))
+        if real_route:
+            from .drainage_contracts import repair_preflight
+            preflight=repair_preflight(z,stages,fixed,arrays['outlets'],
+                max_cut_m=p['connectivity']['max_cut_m'])
+            # Refuse the diagnosed impossible repair before its repeated flood
+            # passes. Retain the constructed stages for diagnosis, never as a
+            # successful checkpoint or an automatically reusable terrain seed.
+            if not preflight['passed']:
+                with (out/'REFUSED_STAGES.npz').open('xb') as payload:
+                    np.savez(payload,height_m=result,baseline_m=z,**{k:v for k,v in arrays.items() if k!='height_m'},**stages)
+                refusal=dict(preflight,signature=signature,generation=generation,
+                    retained_stages=dict(path='REFUSED_STAGES.npz',**file_identity(out/'REFUSED_STAGES.npz')))
+                write_new_json(out/'REPAIR_REFUSAL.json',refusal)
+                raise ContractError('Cut-only preflight failed; retained stages and diagnosis require a new reviewed recipe')
         if repaired:
             if feasible:
                 if metric_route:
@@ -387,6 +404,7 @@ def execute(profile_path, root, out, *, resume=False, on_phase=None):
         if metric_route:
             state['physical_measurement_support']=physical_measures
         if real_route:
+            state['repair_preflight']=preflight
             state['real_unit_scope']=dict(execution_scope=scope,local_interfaces_preserved_by_fixed_collar=True,
                 complete_sea_connection=False,unavailable_author_fields=interface['unavailable_author_fields'],
                 global_hydrology_climate_feedback_complete=False)

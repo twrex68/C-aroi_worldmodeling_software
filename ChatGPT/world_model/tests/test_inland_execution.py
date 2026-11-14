@@ -1,6 +1,7 @@
 """Scoped real-profile custody, publication and unchanged component defaults."""
 from pathlib import Path
 import ast,hashlib,json,tempfile,unittest,zipfile
+from unittest.mock import patch
 import numpy as np
 import l3_plains_stage_v140 as old
 import l3_plains_stage_v141 as new
@@ -74,6 +75,24 @@ class InlandExecutionTests(unittest.TestCase):
             with zipfile.ZipFile(blob) as archive:self.assertTrue(all(x.compress_type==zipfile.ZIP_STORED for x in archive.infolist()))
             with np.load(blob,allow_pickle=False) as fields:
                 self.assertEqual(len(fields.files),16);np.testing.assert_array_equal(fields['height_m'][a|c],z[a|c])
+                stages={k:fields[k] for k in fields.files if k not in ('height_m','baseline_m',
+                    'authored_fixed','context_fixed','outlets','measurement_mask')}
+            # A deep editable pit is below the finite-cut path barrier. Neither
+            # the repair nor a successful checkpoint may run after this guard.
+            index=tuple(np.argwhere(~(a|c))[0])
+            stages['carved_m'][index]=-10000.
+            stages['feasibility_floor_m'][index]=-20000.
+            with patch.object(new,'carve_reference_district_feasible',return_value=(z,stages,{})), \
+                 patch.object(new,'repair_district_connectivity',side_effect=AssertionError('repair must not run')):
+                with self.assertRaisesRegex(ContractError,'preflight failed'):
+                    execute(root/'profile.json',root,root/'blocked')
+                self.assertTrue((root/'blocked/REFUSED_STAGES.npz').is_file())
+                refusal=json.loads((root/'blocked/REPAIR_REFUSAL.json').read_text())
+                self.assertFalse(refusal['passed'])
+                self.assertGreater(refusal['cut_infeasible_cells'],0)
+                self.assertFalse(list((root/'blocked/journal').glob('commit-*')))
+                with self.assertRaisesRegex(ContractError,'Refused generation'):
+                    execute(root/'profile.json',root,root/'blocked',resume=True)
             changed=z.copy();changed[0,0]+=1
             np.savez(root/'terrain.npz',height_m=changed,authored_fixed=a,context_fixed=c,outlets=o)
             p['inputs']['terrain']=item('terrain.npz');save('profile.json',p)
