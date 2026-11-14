@@ -1,0 +1,229 @@
+{
+  "passed": true,
+  "arrays_sha256": "92de28f5af1907fdf4cde30dde5d8d346ad5d963976ce1308f8f7d75bd1bad23",
+  "report_sha256": "3fee992daa6147f78bf59885a047ae0c6558c476d4fb0fcfb9fd8c24b37598a3",
+  "analytical": [
+    {
+      "id": "outlier_prior",
+      "sse": 9252.238309208013,
+      "edges": 1024,
+      "reached_cells": 1089,
+      "adaptive_edges": 929,
+      "minimum_grade": 0.0001999664306640625
+    },
+    {
+      "id": "outlier_guided",
+      "sse": 9216.0,
+      "edges": 1024,
+      "reached_cells": 1089,
+      "adaptive_edges": 1024,
+      "minimum_grade": 0.0001999664306640625
+    },
+    {
+      "id": "outlier_null_prior",
+      "sse": 0.0,
+      "edges": 1024,
+      "reached_cells": 1089,
+      "adaptive_edges": 1024,
+      "minimum_grade": 0.0001999664306640625
+    },
+    {
+      "id": "outlier_null_guided",
+      "sse": 0.0,
+      "edges": 1024,
+      "reached_cells": 1089,
+      "adaptive_edges": 1024,
+      "minimum_grade": 0.0001999664306640625
+    },
+    {
+      "id": "flat_noise_prior",
+      "sse": 14273.811413052026,
+      "edges": 961,
+      "reached_cells": 1089,
+      "adaptive_edges": 0,
+      "minimum_grade": 0.005
+    },
+    {
+      "id": "flat_noise_guided",
+      "sse": 13067.089988964144,
+      "edges": 961,
+      "reached_cells": 1089,
+      "adaptive_edges": 0,
+      "minimum_grade": 0.005
+    },
+    {
+      "id": "flat_null_prior",
+      "sse": 0.0,
+      "edges": 961,
+      "reached_cells": 1089,
+      "adaptive_edges": 0,
+      "minimum_grade": 0.005
+    },
+    {
+      "id": "flat_null_guided",
+      "sse": 0.0,
+      "edges": 961,
+      "reached_cells": 1089,
+      "adaptive_edges": 0,
+      "minimum_grade": 0.005
+    },
+    {
+      "id": "tilted_noise_prior",
+      "sse": 9050.19520483521,
+      "edges": 961,
+      "reached_cells": 1089,
+      "adaptive_edges": 838,
+      "minimum_grade": 1.7694932878813745e-05
+    },
+    {
+      "id": "tilted_noise_guided",
+      "sse": 8300.787673464394,
+      "edges": 961,
+      "reached_cells": 1089,
+      "adaptive_edges": 549,
+      "minimum_grade": 1.7694932878813745e-05
+    },
+    {
+      "id": "tilted_null_prior",
+      "sse": 0.0,
+      "edges": 961,
+      "reached_cells": 1089,
+      "adaptive_edges": 304,
+      "minimum_grade": 1.7694932878813745e-05
+    },
+    {
+      "id": "tilted_null_guided",
+      "sse": 0.0,
+      "edges": 961,
+      "reached_cells": 1089,
+      "adaptive_edges": 304,
+      "minimum_grade": 1.7694932878813745e-05
+    },
+    {
+      "id": "fixed_anchor_cut_prior",
+      "sse": 630.3598013278097,
+      "edges": 64,
+      "reached_cells": 81,
+      "adaptive_edges": 5,
+      "minimum_grade": 0.0025
+    },
+    {
+      "id": "fixed_anchor_cut_guided",
+      "sse": 630.3598013278097,
+      "edges": 64,
+      "reached_cells": 81,
+      "adaptive_edges": 5,
+      "minimum_grade": 0.0025
+    }
+  ],
+  "components": [
+    {
+      "id": "prior",
+      "cells": 66049,
+      "fixed_cells": 1279,
+      "stages": [
+        {
+          "edges": 65792,
+          "reached_cells": 66049,
+          "adaptive_edges": 19033,
+          "minimum_grade": 0.0025000000002500006
+        },
+        {
+          "edges": 65792,
+          "reached_cells": 66049,
+          "adaptive_edges": 29120,
+          "minimum_grade": 4.208661965962043e-06
+        }
+      ],
+      "independent_slope_quantiles": true,
+      "independent_haversine_budgets": true,
+      "metrics": {
+        "slope_p50_deg": 3.425595564279501,
+        "slope_p90_deg": 6.009131291864455,
+        "relief_1km_mw_m": 53.39407905474778,
+        "structure_hurst": 0.6939640145674871
+      },
+      "morphology_ranges_met": true,
+      "final_direction_counts": {
+        "(-1, -1)": 3559,
+        "(-1, 0)": 2581,
+        "(-1, 1)": 4773,
+        "(0, -1)": 4601,
+        "(0, 1)": 5749,
+        "(1, -1)": 4811,
+        "(1, 0)": 5562,
+        "(1, 1)": 5774
+      },
+      "baseline_direction_counts": {
+        "(-1, -1)": 0,
+        "(-1, 0)": 0,
+        "(-1, 1)": 0,
+        "(0, -1)": 18705,
+        "(0, 1)": 18705,
+        "(1, -1)": 0,
+        "(1, 0)": 0,
+        "(1, 1)": 0
+      },
+      "baseline_receiver_agreement": 0.24878374766105318
+    },
+    {
+      "id": "guided",
+      "cells": 66049,
+      "fixed_cells": 1279,
+      "stages": [
+        {
+          "edges": 65792,
+          "reached_cells": 66049,
+          "adaptive_edges": 20335,
+          "minimum_grade": 0.0025000000002500006
+        },
+        {
+          "edges": 65792,
+          "reached_cells": 66049,
+          "adaptive_edges": 26568,
+          "minimum_grade": 5.395548542246574e-07
+        }
+      ],
+      "independent_slope_quantiles": true,
+      "independent_haversine_budgets": true,
+      "metrics": {
+        "slope_p50_deg": 3.4564320255794447,
+        "slope_p90_deg": 6.140936999343253,
+        "relief_1km_mw_m": 53.673010819728404,
+        "structure_hurst": 0.690420713248574
+      },
+      "morphology_ranges_met": true,
+      "final_direction_counts": {
+        "(-1, -1)": 3295,
+        "(-1, 0)": 3102,
+        "(-1, 1)": 4309,
+        "(0, -1)": 4705,
+        "(0, 1)": 6336,
+        "(1, -1)": 4528,
+        "(1, 0)": 5566,
+        "(1, 1)": 5569
+      },
+      "baseline_direction_counts": {
+        "(-1, -1)": 0,
+        "(-1, 0)": 0,
+        "(-1, 1)": 0,
+        "(0, -1)": 18705,
+        "(0, 1)": 18705,
+        "(1, -1)": 0,
+        "(1, 0)": 0,
+        "(1, 1)": 0
+      },
+      "baseline_receiver_agreement": 0.26263031275060145
+    }
+  ],
+  "scientific_acceptance": false,
+  "real_terrain_attempt": false,
+  "shared_referee": "district_descriptors_v5.generated_metric_summary, intentionally reused; slope and support separately checked",
+  "referee_sha256": "3a986bd4aeb53b15501731b0e98c44211a58880cecef1a3e2071884183c61666",
+  "world_metric_constants_sha256": "ecab189e46f2d92b77585d6bc0f0dadc86689edfd3f30b577282882cc975e404",
+  "limitations": [
+    "Prototype accepted-forest adaptive-edge/grade/pooling metadata copied prior values; reconstructed values above are authoritative for these checks.",
+    "Both temporary components meet ranges; this fixture does not reproduce or repair the real inland morphology failure.",
+    "Direction counts are diagnostics, not a newly invented acceptance threshold."
+  ]
+}

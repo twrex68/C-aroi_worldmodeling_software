@@ -1,0 +1,18 @@
+{
+  "probe_r1": {
+    "state": "WORKER_FAILURE before output directory creation",
+    "observed": "The work directory and numba cache exist, while no output directory or retained traceback exists.",
+    "inference": "Numerical imports preceded work/output creation and could create the configured work/cache tree. The original ordering also prevented a startup exception receipt.",
+    "correction": "Create work/output before numerical imports and include imports inside the exception boundary. No numerical method changed."
+  },
+  "probe_r2": {
+    "state": "WORKER_FAILURE at component geometry preflight",
+    "failure": "ValueError: Metric cardinal spacing must be positive and at most 50 m",
+    "diagnosis": "Longitude spacing chosen at the north edge grows beyond 50 m toward the southern edge. All preceding analytical comparisons completed, but their arrays were not yet published.",
+    "correction": "Choose longitude spacing using the southernmost cell-centre latitude and a 1e-10 fractional inward margin; keep meridian spacing similarly inside 50 m. Reuse this exact corrected geometry for both comparisons.",
+    "unchanged": "controls, seed, target values, morphology ranges, taper, physical displacement/cut limits and method"
+  },
+  "scientific_method_failures": 0,
+  "real_terrain_attempts": 0,
+  "revised_grid_description": "Registered spherical frame with north-south and maximum east-west cardinal spacing just inside 50 m; east-west width varies with latitude."
+}

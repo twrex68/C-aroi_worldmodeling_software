@@ -76,6 +76,8 @@ L2_BOUNDED_CODE_PATHS = METRIC_CODE_PATHS + (
     'ChatGPT/world_model/drainage_contracts.py')
 REAL_L2_BOUNDED_CODE_PATHS = L2_BOUNDED_CODE_PATHS + (
     'ChatGPT/world_model/district_descriptors_v5.py',)
+GUIDED_CODE_PATHS = L2_BOUNDED_CODE_PATHS + (
+    'v3_new_world/modeling/scripts/l3_plains_stage_v146.py',)
 
 # Exact retained schema of requested-path construction. No compression ratio
 # is used for a real-unit budget. 64 KiB covers NPY/ZIP/ZIP64 member headers
@@ -342,8 +344,11 @@ def execute(profile_path, root, out, *, resume=False, on_phase=None):
     p=load_json(profile_path)
     real_bounded=p.get('schema')=='district-carver-real-unit-v2'
     real_route=real_bounded or p.get('schema')=='district-carver-real-unit-v1'
+    guided=p.get('connectivity',{}).get('method')=='request_guided_witness'
+    require(not guided or (not real_route and p.get('schema')=='district-carver-component-v3'),
+        'Request-guided construction remains manufactured-component only')
     l2=p.get('connectivity',{}).get('method')=='bounded_l2_witness'
-    bounded=(real_bounded or p.get('schema')=='district-carver-component-v3') and p.get('connectivity',{}).get('method') in ('bounded_witness','bounded_l2_witness')
+    bounded=(real_bounded or p.get('schema')=='district-carver-component-v3') and p.get('connectivity',{}).get('method') in ('bounded_witness','bounded_l2_witness','request_guided_witness')
     metric_route=real_route or p.get('schema')=='district-carver-component-v3'
     repaired=metric_route or p.get('schema')=='district-carver-component-v2'
     keys={'schema','generation_id','world_id','inputs','code','spacing_m','height_datum',
@@ -353,15 +358,15 @@ def execute(profile_path, root, out, *, resume=False, on_phase=None):
     require(not real_bounded or bounded,'Real-unit v2 requires requested-path construction')
     if repaired:
         exact_keys(p['connectivity'],{'method','max_initial_adjustment_m','max_cut_m','minimum_grade'} if bounded else {'method','max_cut_m','max_breach_m','minimum_grade','valley_slope_deg'},'connectivity')
-        require(p['connectivity']['method'] in ('bounded_breach','endpoint_graded_breach','feasible_endpoint_breach','feasible_representable_breach','local_feasible_breach','retained_precision_breach','bounded_witness','bounded_l2_witness'),'Explicit bounded connectivity method required')
-        require(p['connectivity']['method'] not in ('bounded_witness','bounded_l2_witness') or bounded,'Bounded construction requires an explicit supported route')
+        require(p['connectivity']['method'] in ('bounded_breach','endpoint_graded_breach','feasible_endpoint_breach','feasible_representable_breach','local_feasible_breach','retained_precision_breach','bounded_witness','bounded_l2_witness','request_guided_witness'),'Explicit bounded connectivity method required')
+        require(p['connectivity']['method'] not in ('bounded_witness','bounded_l2_witness','request_guided_witness') or bounded,'Bounded construction requires an explicit supported route')
     if metric_route:
         require(p['connectivity']['method']=='retained_precision_breach' or bounded,'Metric route requires retained-precision repair or bounded component construction')
     endpoint=repaired and p['connectivity']['method']=='endpoint_graded_breach'
     representable=repaired and p['connectivity']['method']=='feasible_representable_breach'
     precision=repaired and p['connectivity']['method']=='retained_precision_breach'
     local=repaired and p['connectivity']['method'] in ('local_feasible_breach','retained_precision_breach')
-    feasible=repaired and p['connectivity']['method'] in ('feasible_endpoint_breach','feasible_representable_breach','local_feasible_breach','retained_precision_breach','bounded_witness','bounded_l2_witness')
+    feasible=repaired and p['connectivity']['method'] in ('feasible_endpoint_breach','feasible_representable_breach','local_feasible_breach','retained_precision_breach','bounded_witness','bounded_l2_witness','request_guided_witness')
     require(p['control_role'] in ('manufactured_component_fixture','qualified_real_unit_controls'),
         'Explicit control authority required')
     # Real-unit entry stays closed until its course/receiving/domain contract is bound.
@@ -372,7 +377,7 @@ def execute(profile_path, root, out, *, resume=False, on_phase=None):
         require(p['control_role']=='manufactured_component_fixture',
             'Real-unit course, receiving continuation and edit-domain binding remain open')
     require(type(p['seed']) is int and p['height_datum'],'Explicit seed and datum required')
-    require(set(p['code'])==set(REAL_L2_BOUNDED_CODE_PATHS if real_bounded and l2 else L2_BOUNDED_CODE_PATHS if bounded and l2 else REAL_BOUNDED_CODE_PATHS if real_bounded else BOUNDED_CODE_PATHS if bounded else REAL_CODE_PATHS if real_route else METRIC_CODE_PATHS if metric_route else PRECISION_CODE_PATHS if precision else LOCAL_CODE_PATHS if local else REPRESENTABLE_CODE_PATHS if representable else FEASIBLE_CODE_PATHS if feasible else ENDPOINT_CODE_PATHS if endpoint else CONNECTIVITY_CODE_PATHS if repaired else CODE_PATHS),'Complete component code bindings required')
+    require(set(p['code'])==set(GUIDED_CODE_PATHS if guided else REAL_L2_BOUNDED_CODE_PATHS if real_bounded and l2 else L2_BOUNDED_CODE_PATHS if bounded and l2 else REAL_BOUNDED_CODE_PATHS if real_bounded else BOUNDED_CODE_PATHS if bounded else REAL_CODE_PATHS if real_route else METRIC_CODE_PATHS if metric_route else PRECISION_CODE_PATHS if precision else LOCAL_CODE_PATHS if local else REPRESENTABLE_CODE_PATHS if representable else FEASIBLE_CODE_PATHS if feasible else ENDPOINT_CODE_PATHS if endpoint else CONNECTIVITY_CODE_PATHS if repaired else CODE_PATHS),'Complete component code bindings required')
     sha=lambda f:file_identity(f)['sha256']
     for rel,expected in p['code'].items():
         require(sha(resolve_asset(root,rel))==expected,'Changed component code: '+rel)
@@ -395,7 +400,8 @@ def execute(profile_path, root, out, *, resume=False, on_phase=None):
     z=arrays['height_m']; fixed=arrays['authored_fixed']|arrays['context_fixed']
     if real_route:validate_real_arrays(arrays,root,request,interface)
     if metric_route:
-        if bounded and l2:import l3_plains_stage_v145 as metric_plains
+        if guided:import l3_plains_stage_v146 as metric_plains
+        elif bounded and l2:import l3_plains_stage_v145 as metric_plains
         elif real_bounded:import l3_plains_stage_v144 as metric_plains
         elif bounded:import l3_plains_stage_v143 as metric_plains
         elif real_route:import l3_plains_stage_v141 as metric_plains

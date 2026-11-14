@@ -382,7 +382,7 @@ def _rounded_interval(lower, upper):
 
 
 def project_requested(origin, desired, fixed, ports, geometry, *, down_m, up_m, minimum_grade,
-                      cell_limit=262144, selection="root_first"):
+                      cell_limit=262144, selection="root_first", path_guidance="none"):
     """Select a receiving forest within actual bounds, guided by the request.
 
     First prove existence using all allowed intervals. Then bisect a uniform
@@ -394,9 +394,21 @@ def project_requested(origin, desired, fixed, ports, geometry, *, down_m, up_m, 
     Explicit bounded_tree_l2 selects the continuous least-squares fit within
     that same forest/bracket, then restores exact float32 feasibility. The
     reported rounding adjustment separates it from an exact float32 optimum.
+
+    Explicit request_floor guidance first preserves an exactly feasible clipped
+    request. Otherwise it proposes one request-floor forest, closes it against
+    the unchanged minimax intervals and uses the same L2 fit. Only a strict
+    float32 squared-error improvement replaces the existing result. Provisional
+    flood levels are not terrain. This option remains component-size only.
     """
     _require(type(selection) is str and selection in ("root_first", "bounded_tree_l2"), "Unknown requested selection")
+    _require(type(path_guidance) is str and path_guidance in ("none", "request_floor"),
+             'Unknown requested path guidance')
+    _require(path_guidance == "none" or selection == "bounded_tree_l2",
+             'Request-guided paths require bounded tree L2 selection')
     z, locked, outlets = _inputs(origin, fixed, ports)
+    _require(path_guidance == "none" or z.size <= 262144,
+             'Request-guided construction remains component-size only')
     # A producer may pass its already validated exact scope. This numerical
     # limit supplies no author authority; the adapter enforces the scope release.
     _require(type(cell_limit) is int and 0 < cell_limit <= 11864181
@@ -453,6 +465,8 @@ def project_requested(origin, desired, fixed, ports, geometry, *, down_m, up_m, 
                 right, best = middle, candidate
     (feasible, receiver, order, drops), lo, hi = best
     _validate_witness(feasible.reshape(z.shape), locked, outlets, receiver, order, drops, cell_limit=cell_limit)
+    if path_guidance == "request_floor":
+        open_lo, open_hi = lo.copy(), hi.copy()
     lo, hi = _close_witness_intervals(lo, hi, receiver, order, drops)
     selection_report = {}
     if selection == "bounded_tree_l2":
@@ -467,6 +481,57 @@ def project_requested(origin, desired, fixed, ports, geometry, *, down_m, up_m, 
             selection_named_array_bytes_upper_bound=72*z.size+256)
     else:
         result = _select_witness(wish, lo, hi, receiver, order, drops)
+    if path_guidance == "request_floor":
+        # These additions are bounded linear arrays. The conservative extra
+        # named-array allowance is 256N+1024 bytes, excluding native workspace
+        # and the caller's existing arrays. No whole-producer bound is claimed.
+        del continuous, rounded
+        baseline_sse = float(np.sum((result.astype(float)-wish)**2))
+        baseline_error = float(np.max(abs(result.astype(float)-wish)))
+        guidance = dict(path_guidance=path_guidance, guidance_selected='baseline',
+            guidance_baseline_sse=baseline_sse, guidance_final_sse=baseline_sse,
+            guidance_additional_named_bytes_bound=256*z.size+1024,
+            guidance_pointwise_squared_error_bound_attained=False)
+        clipped = np.clip(wish, lower, upper)
+        exact = flood(clipped, clipped)
+        if len(exact[2]) == z.size:
+            result = clipped
+            _, receiver, order, drops = exact
+            lo, hi = _close_witness_intervals(lower, upper, receiver, order, drops)
+            guidance.update(guidance_selected='exact_clipped_request',
+                guidance_pointwise_squared_error_bound_attained=True)
+            selection_report.update(selection_continuous_blocks_pooled=0,
+                selection_max_rounding_adjustment_m=0.)
+        else:
+            del exact
+            proposal = flood(clipped, np.full(z.size, np.finfo(np.float32).max, np.float32))
+            if len(proposal[2]) != z.size or not np.isfinite(proposal[0]).all():
+                guidance['guidance_rejection'] = 'incomplete_provisional_forest'
+            else:
+                _, pr, po, pd = proposal
+                pl, ph = _close_witness_intervals(open_lo, open_hi, pr, po, pd)
+                if not np.all(pl <= ph):
+                    guidance['guidance_rejection'] = 'infeasible_topology_intervals'
+                    guidance['guidance_conflicting_cells'] = int(np.sum(pl > ph))
+                else:
+                    fitted, pooled = _least_squares_forest(wish, pl, ph, pr, po, pd)
+                    projected = _select_witness(np.clip(fitted, pl, ph).astype(np.float32), pl, ph, pr, po, pd)
+                    proposed_sse = float(np.sum((projected.astype(float)-wish)**2))
+                    proposed_error = float(np.max(abs(projected.astype(float)-wish)))
+                    guidance['guidance_proposed_sse'] = proposed_sse
+                    if proposed_sse < baseline_sse and proposed_error <= baseline_error:
+                        result, lo, hi, receiver, order, drops = projected, pl, ph, pr, po, pd
+                        guidance['guidance_selected'] = 'request_floor_topology'
+                        selection_report.update(selection_continuous_blocks_pooled=int(pooled),
+                            selection_max_rounding_adjustment_m=float(np.max(abs(result.astype(float)-fitted))))
+                    else:
+                        guidance['guidance_rejection'] = 'no_strict_error_improvement'
+        _require(float(np.max(abs(result.astype(float)-wish))) <= baseline_error,
+                 'Request-guided selection worsened the maximum error')
+        guidance['guidance_final_sse'] = float(np.sum((result.astype(float)-wish)**2))
+        _require(guidance['guidance_final_sse'] <= baseline_sse,
+                 'Request-guided selection worsened squared error')
+        selection_report.update(guidance)
     edge = receiver >= 0
     _require(np.all(result.astype(float) >= rawlo) and np.all(result.astype(float) <= rawhi)
              and np.array_equal(result[locked.ravel()], z.ravel()[locked.ravel()])

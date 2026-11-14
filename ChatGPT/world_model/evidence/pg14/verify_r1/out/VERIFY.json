@@ -1,0 +1,141 @@
+{
+  "passed": true,
+  "retained_fields_match_prototype": [
+    "height_m",
+    "baseline_m",
+    "authored_fixed",
+    "context_fixed",
+    "outlets",
+    "measurement_mask",
+    "initial_m",
+    "carved_m",
+    "conditioning_delta_m",
+    "receiver",
+    "feasibility_floor_m",
+    "requested_initial_delta_m",
+    "initial_bound_adjustment_m",
+    "requested_carved_m",
+    "cut_bound_adjustment_m",
+    "witness_receiver",
+    "witness_drop_m",
+    "initial_lower_m",
+    "initial_upper_m",
+    "initial_witness_receiver",
+    "initial_witness_drop_m",
+    "cut_upper_m"
+  ],
+  "cells": 66049,
+  "checkpoint_sha256": "e07b76cbc655799de4a1cc1bca3cc69e8022011096ca90a7fd34f6d9cf639d0f",
+  "profile_sha256": "ca70ccabe4327262cc65d1b4aaf9fb72ea4c44864e1fb3742af6944a4ce08cb8",
+  "resume_identical": true,
+  "morphology_gate": {
+    "schema": "generated-morphology-gate-v1",
+    "passed": true,
+    "status": "RANGES_MET_UNREVIEWED",
+    "complete_support": true,
+    "comparisons": {
+      "slope_p50_deg": {
+        "value": 3.4564320255794447,
+        "bounds": [
+          1.085242444059251,
+          3.5071713704301732
+        ],
+        "inside": true,
+        "reason": null
+      },
+      "slope_p90_deg": {
+        "value": 6.140936999343253,
+        "bounds": [
+          3.0658540246687824,
+          9.332333027081525
+        ],
+        "inside": true,
+        "reason": null
+      },
+      "relief_1km_mw_m": {
+        "value": 53.673010819728404,
+        "bounds": [
+          18.784896850585938,
+          54.0
+        ],
+        "inside": true,
+        "reason": null
+      },
+      "structure_hurst": {
+        "value": 0.690420713248574,
+        "bounds": [
+          0.42106384436143396,
+          0.7298952535465739
+        ],
+        "inside": true,
+        "reason": null
+      }
+    },
+    "scientific_acceptance": false,
+    "novelty_qualified": false
+  },
+  "initial_guidance": {
+    "target_grade": 0.005,
+    "adaptive_edges": 3548,
+    "minimum_witness_grade": 0.0024999999627470975,
+    "metric_edge_units": "metres",
+    "authored_river": false,
+    "universal_target_grade": false,
+    "baseline_directions_required": false,
+    "error_bracket_m": [
+      28.278930657162178,
+      28.278930677777367
+    ],
+    "error_search_iterations": 32,
+    "maximum_request_error_m": 28.2789306640625,
+    "request_reference": "float32 request with exact fixed controls",
+    "exact_optimizer": false,
+    "selection": "bounded_tree_l2",
+    "selection_objective": "unweighted squared request error on the selected forest",
+    "selection_continuous_blocks_pooled": 5634,
+    "selection_max_rounding_adjustment_m": 0.000537537856871495,
+    "selection_exact_float32_optimizer": false,
+    "selection_named_array_bytes_upper_bound": 4755784,
+    "path_guidance": "request_floor",
+    "guidance_selected": "request_floor_topology",
+    "guidance_baseline_sse": 491745.9367766612,
+    "guidance_final_sse": 418800.6291002534,
+    "guidance_additional_named_bytes_bound": 16909568,
+    "guidance_pointwise_squared_error_bound_attained": false,
+    "guidance_proposed_sse": 418800.6291002534
+  },
+  "final_guidance": {
+    "target_grade": 0.005,
+    "adaptive_edges": 12541,
+    "minimum_witness_grade": 5.395548416998722e-07,
+    "metric_edge_units": "metres",
+    "authored_river": false,
+    "universal_target_grade": false,
+    "baseline_directions_required": false,
+    "error_bracket_m": [
+      12.825630184141703,
+      12.825630188000225
+    ],
+    "error_search_iterations": 32,
+    "maximum_request_error_m": 12.825630187988281,
+    "request_reference": "float32 request with exact fixed controls",
+    "exact_optimizer": false,
+    "selection": "bounded_tree_l2",
+    "selection_objective": "unweighted squared request error on the selected forest",
+    "selection_continuous_blocks_pooled": 4292,
+    "selection_max_rounding_adjustment_m": 0.0001983642578125,
+    "selection_exact_float32_optimizer": false,
+    "selection_named_array_bytes_upper_bound": 4755784,
+    "path_guidance": "request_floor",
+    "guidance_selected": "baseline",
+    "guidance_baseline_sse": 65827.68039680581,
+    "guidance_final_sse": 65827.68039680581,
+    "guidance_additional_named_bytes_bound": 16909568,
+    "guidance_pointwise_squared_error_bound_attained": false,
+    "guidance_rejection": "infeasible_topology_intervals",
+    "guidance_conflicting_cells": 42
+  },
+  "real_terrain_attempt": false,
+  "scientific_acceptance": false,
+  "limitation": "Both old and new recipes pass the scalar ranges on this manufactured frame. This does not reproduce or resolve the held real morphology."
+}
