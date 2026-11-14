@@ -1,0 +1,320 @@
+{
+  "passed": true,
+  "scope": "Static allocation/header assessment, not full-size execution",
+  "candidate_blob_sha256": "4a5ee15b8d946757b9347478089a32056c4a17d3b10768ec27be2f3143dc64c2",
+  "code": {
+    "path": "ChatGPT/world_model/drainage_contracts.py",
+    "sha256": "6a01528a6f891c879e89b77f5597d9c6a8eb65f9d59e828f893bded701f9e439"
+  },
+  "fields": [
+    {
+      "name": "height_m.npy",
+      "dtype": "<f4",
+      "shape": [
+        256,
+        256
+      ],
+      "itemsize": 4,
+      "payload_bytes": 262144,
+      "header_bytes": 128
+    },
+    {
+      "name": "baseline_m.npy",
+      "dtype": "<f4",
+      "shape": [
+        256,
+        256
+      ],
+      "itemsize": 4,
+      "payload_bytes": 262144,
+      "header_bytes": 128
+    },
+    {
+      "name": "authored_fixed.npy",
+      "dtype": "|b1",
+      "shape": [
+        256,
+        256
+      ],
+      "itemsize": 1,
+      "payload_bytes": 65536,
+      "header_bytes": 128
+    },
+    {
+      "name": "context_fixed.npy",
+      "dtype": "|b1",
+      "shape": [
+        256,
+        256
+      ],
+      "itemsize": 1,
+      "payload_bytes": 65536,
+      "header_bytes": 128
+    },
+    {
+      "name": "outlets.npy",
+      "dtype": "|b1",
+      "shape": [
+        256,
+        256
+      ],
+      "itemsize": 1,
+      "payload_bytes": 65536,
+      "header_bytes": 128
+    },
+    {
+      "name": "measurement_mask.npy",
+      "dtype": "|b1",
+      "shape": [
+        256,
+        256
+      ],
+      "itemsize": 1,
+      "payload_bytes": 65536,
+      "header_bytes": 128
+    },
+    {
+      "name": "initial_m.npy",
+      "dtype": "<f4",
+      "shape": [
+        256,
+        256
+      ],
+      "itemsize": 4,
+      "payload_bytes": 262144,
+      "header_bytes": 128
+    },
+    {
+      "name": "carved_m.npy",
+      "dtype": "<f4",
+      "shape": [
+        256,
+        256
+      ],
+      "itemsize": 4,
+      "payload_bytes": 262144,
+      "header_bytes": 128
+    },
+    {
+      "name": "conditioning_delta_m.npy",
+      "dtype": "<f8",
+      "shape": [
+        256,
+        256
+      ],
+      "itemsize": 8,
+      "payload_bytes": 524288,
+      "header_bytes": 128
+    },
+    {
+      "name": "receiver.npy",
+      "dtype": "<i4",
+      "shape": [
+        256,
+        256
+      ],
+      "itemsize": 4,
+      "payload_bytes": 262144,
+      "header_bytes": 128
+    },
+    {
+      "name": "feasibility_floor_m.npy",
+      "dtype": "<f4",
+      "shape": [
+        256,
+        256
+      ],
+      "itemsize": 4,
+      "payload_bytes": 262144,
+      "header_bytes": 128
+    },
+    {
+      "name": "requested_initial_delta_m.npy",
+      "dtype": "<f8",
+      "shape": [
+        256,
+        256
+      ],
+      "itemsize": 8,
+      "payload_bytes": 524288,
+      "header_bytes": 128
+    },
+    {
+      "name": "initial_bound_adjustment_m.npy",
+      "dtype": "<f8",
+      "shape": [
+        256,
+        256
+      ],
+      "itemsize": 8,
+      "payload_bytes": 524288,
+      "header_bytes": 128
+    },
+    {
+      "name": "requested_carved_m.npy",
+      "dtype": "<f4",
+      "shape": [
+        256,
+        256
+      ],
+      "itemsize": 4,
+      "payload_bytes": 262144,
+      "header_bytes": 128
+    },
+    {
+      "name": "cut_bound_adjustment_m.npy",
+      "dtype": "<f8",
+      "shape": [
+        256,
+        256
+      ],
+      "itemsize": 8,
+      "payload_bytes": 524288,
+      "header_bytes": 128
+    },
+    {
+      "name": "witness_receiver.npy",
+      "dtype": "<i4",
+      "shape": [
+        256,
+        256
+      ],
+      "itemsize": 4,
+      "payload_bytes": 262144,
+      "header_bytes": 128
+    },
+    {
+      "name": "witness_drop_m.npy",
+      "dtype": "<f8",
+      "shape": [
+        256,
+        256
+      ],
+      "itemsize": 8,
+      "payload_bytes": 524288,
+      "header_bytes": 128
+    },
+    {
+      "name": "initial_lower_m.npy",
+      "dtype": "<f4",
+      "shape": [
+        256,
+        256
+      ],
+      "itemsize": 4,
+      "payload_bytes": 262144,
+      "header_bytes": 128
+    },
+    {
+      "name": "initial_upper_m.npy",
+      "dtype": "<f4",
+      "shape": [
+        256,
+        256
+      ],
+      "itemsize": 4,
+      "payload_bytes": 262144,
+      "header_bytes": 128
+    },
+    {
+      "name": "initial_witness_receiver.npy",
+      "dtype": "<i4",
+      "shape": [
+        256,
+        256
+      ],
+      "itemsize": 4,
+      "payload_bytes": 262144,
+      "header_bytes": 128
+    },
+    {
+      "name": "initial_witness_drop_m.npy",
+      "dtype": "<f8",
+      "shape": [
+        256,
+        256
+      ],
+      "itemsize": 8,
+      "payload_bytes": 524288,
+      "header_bytes": 128
+    },
+    {
+      "name": "cut_upper_m.npy",
+      "dtype": "<f4",
+      "shape": [
+        256,
+        256
+      ],
+      "itemsize": 4,
+      "payload_bytes": 262144,
+      "header_bytes": 128
+    }
+  ],
+  "field_count": 22,
+  "payload_bytes_per_cell": 100,
+  "main_shape": [
+    4179,
+    2839
+  ],
+  "main_cells": 11864181,
+  "projected_raw_payload_bytes": 1186418100,
+  "old_blob_cap_bytes": 1073741824,
+  "old_blob_cap_shortfall_bytes": 112676276,
+  "schema_storage_note": "Raw field storage only; NPZ headers, publication accounting, cache, verification and retained evidence are additional. No compression assumed.",
+  "heap": {
+    "slots": 106777629,
+    "bytes": 1281331548
+  },
+  "flood_named_allocation_bytes": 1577936073,
+  "flood_including_return_order_copy_bytes": 1672849521,
+  "allocation_scope": "Only arrays allocated by one interval flood: levels4N, receiver4N, drops8N, order8N, settled1N and heap108N; return adds8N. Excludes caller fields, expression temporaries and native/runtime workspace. Not RSS or a complete peak.",
+  "recorded_error_search_iterations": {
+    "initial_witness": 32,
+    "witness": 32
+  },
+  "max_flood_calls_per_stage": 35,
+  "max_flood_calls_two_stages": 70,
+  "call_count_note": "Full-interval certificate, zero-error trial, initial feasible bracket and up to32 bisections per stage; empty intervals can skip a flood.",
+  "current_component_owner": {
+    "schema": "owned-process-result-v1",
+    "state": "WORKER_EXITED",
+    "reason": "",
+    "exit_code": 0,
+    "elapsed_seconds": 8.101536799993482,
+    "logical_output_bytes": 3530642,
+    "accounting": {
+      "active_processes": 0,
+      "total_processes": 3,
+      "reported_peak_job_memory_bytes": 251609088,
+      "sampled_peak_private_bytes": 248074240,
+      "applied_memory_limit_bytes": 4294967296,
+      "applied_limit_flags": 9784,
+      "applied_affinity_mask": 15,
+      "cpu_seconds": 6.890625,
+      "io_read_bytes": 34937765,
+      "io_write_bytes": 3543226
+    },
+    "start_record": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\rr14\\candidate_r1_owner.start.json",
+    "scientific_completion": false,
+    "written_utc": "2026-11-14T17:01:16.363111+00:00"
+  },
+  "full_run_runtime_estimate": null,
+  "reason_no_runtime_estimate": "One small candidate plus historical different algorithm cannot establish a full-size duration; use representative bounded scale measurements first.",
+  "global_memory_ceiling_bytes": 34359738368,
+  "prior_full_run_job_ceiling_bytes": 17179869184,
+  "component_job_ceiling_bytes": 4294967296,
+  "global_cpu_count": 4,
+  "limits_note": "4 GiB was this component job allocation, not a new global ceiling. Do not ask to restore an already-authorized project memory limit.",
+  "pending_engineering": [
+    "Measure requested-path kernel scaling on analytic fixtures within current component support.",
+    "Inventory overlapping caller arrays and complete producer phases against the existing full-run memory plan.",
+    "Update scoped real-unit adapter/producer/descriptor and journal schema bindings only after scale proof; preserve historical defaults and full-size hold until validated.",
+    "Run full local suite after production changes, using a measured cap at or below the author300-second maximum.",
+    "Prepare a concrete next full-size candidate and review allowance request only after qualification and resource bounds are known."
+  ],
+  "terrain_generated": false,
+  "arrays_materialized": false,
+  "new_terrain_attempts": 0,
+  "new_layouts": 0,
+  "full_size_authorized": false
+}
