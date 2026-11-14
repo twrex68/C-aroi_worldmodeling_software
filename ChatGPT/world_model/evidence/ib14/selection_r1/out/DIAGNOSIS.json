@@ -1,0 +1,281 @@
+{
+  "schema": "fixed-forest-selection-diagnostic-v1",
+  "passed": true,
+  "stage": "complete",
+  "real_terrain_generated": false,
+  "saved_terrain": false,
+  "new_layouts": 0,
+  "scientific_acceptance": false,
+  "branch_designs": 1,
+  "grid_designs": 1,
+  "original_request_guidance_changed": false,
+  "branch": {
+    "receiver": [
+      -1,
+      0,
+      1,
+      1,
+      2
+    ],
+    "drops_m": [
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "lower_m": [
+      0.0,
+      1.0,
+      2.0,
+      2.0,
+      3.0
+    ],
+    "upper_m": [
+      0.0,
+      8.0,
+      9.0,
+      9.0,
+      10.0
+    ],
+    "request_m": [
+      0.0,
+      8.0,
+      3.0,
+      5.0,
+      5.0
+    ],
+    "historical_root_first_m": [
+      0.0,
+      8.0,
+      9.0,
+      9.0,
+      10.0
+    ],
+    "leaf_first_m": [
+      0.0,
+      2.0,
+      3.0,
+      5.0,
+      5.0
+    ],
+    "historical_checks": {
+      "cells": 5,
+      "witness_edges": 4,
+      "reached_cells": 5,
+      "fixed_cells": 1,
+      "bounds_exact": true,
+      "fixed_controls_exact": true,
+      "all_witness_drops_pass": true,
+      "minimum_witness_drop_margin_m": 0.0
+    },
+    "leaf_checks": {
+      "cells": 5,
+      "witness_edges": 4,
+      "reached_cells": 5,
+      "fixed_cells": 1,
+      "bounds_exact": true,
+      "fixed_controls_exact": true,
+      "all_witness_drops_pass": true,
+      "minimum_witness_drop_margin_m": 0.0
+    },
+    "upstream_requested_cells_preserved": 3,
+    "historical_upstream_raises_m": [
+      6.0,
+      4.0,
+      5.0
+    ],
+    "downstream_cut_m": 6.0,
+    "leaf_parent_updates": 1,
+    "exhaustive_integer_lattice_examined": 192,
+    "exhaustive_integer_lattice_feasible": 26,
+    "lattice_greatest_point_matches": true,
+    "lattice_is_not_all_float32_assignments": true,
+    "mathematical_forest_only": true,
+    "root_first_upstream_raise_reproduced": true
+  },
+  "elapsed_worker_seconds": 3.754833700004383,
+  "grid": {
+    "shape": [
+      33,
+      33
+    ],
+    "cells": 1089,
+    "spacing_m": 50.0,
+    "origin_formula": "100 + .02*(32-y) + .01*(32-x), float32",
+    "original_request_formula": "origin + 2*sin(2*pi*x/16)*sin(2*pi*y/16), float32; fixed cells exact",
+    "original_request_raw_sinks": 8,
+    "bound_violation_cells": 0,
+    "fixed_boundary": true,
+    "ports": "entire east column and south row",
+    "down_m": 4.0,
+    "up_m": 4.0,
+    "minimum_grade": 0.005,
+    "projector_calls": 1,
+    "projection_metadata": {
+      "target_grade": 0.005,
+      "adaptive_edges": 1022,
+      "minimum_witness_grade": 7.06718355830671e-05,
+      "metric_edge_units": "metres",
+      "authored_river": false,
+      "universal_target_grade": false,
+      "baseline_directions_required": false,
+      "error_bracket_m": [
+        1.900024413639244,
+        1.90002441420269
+      ],
+      "error_search_iterations": 32,
+      "maximum_request_error_m": 1.9000244140625,
+      "request_reference": "float32 request with exact fixed controls",
+      "exact_optimizer": false
+    },
+    "same_request": true,
+    "same_forest": true,
+    "same_closed_intervals": true,
+    "same_witness_drops": true,
+    "historical_reselection_bit_exact": true,
+    "leaf_parent_updates": 318,
+    "interval_clip_changed_request_cells": 585,
+    "leaf_above_interval_clipped_request_cells": 0,
+    "physical_checks": {
+      "historical": {
+        "cells": 1089,
+        "witness_edges": 1024,
+        "reached_cells": 1089,
+        "fixed_cells": 128,
+        "bounds_exact": true,
+        "fixed_controls_exact": true,
+        "all_witness_drops_pass": true,
+        "minimum_witness_drop_margin_m": 0.0,
+        "raw_oracle_reached_cells": 1089,
+        "physical_metric_units": "metres",
+        "independent_physical_drop_check": true,
+        "universal_0_005_grade_claim": false
+      },
+      "leaf_first": {
+        "cells": 1089,
+        "witness_edges": 1024,
+        "reached_cells": 1089,
+        "fixed_cells": 128,
+        "bounds_exact": true,
+        "fixed_controls_exact": true,
+        "all_witness_drops_pass": true,
+        "minimum_witness_drop_margin_m": 0.0,
+        "raw_oracle_reached_cells": 1089,
+        "physical_metric_units": "metres",
+        "independent_physical_drop_check": true,
+        "universal_0_005_grade_claim": false
+      }
+    },
+    "statistics": {
+      "origin": {
+        "cells": 961,
+        "height_mean_m": 100.47999999872975,
+        "height_variance_m2": 0.03999999889337906,
+        "mean_shift_from_origin_m": 0.0,
+        "perturbation_variance_m2": 0.0,
+        "perturbation_rms_m": 0.0,
+        "demeaned_perturbation_rms_m": 0.0,
+        "mean_error_from_original_request_m": 0.0,
+        "demeaned_error_from_original_request_rms_m": 1.0322582613950737,
+        "maximum_error_from_original_request_m": 2.0,
+        "raised_from_original_request_cells": 392,
+        "lowered_from_original_request_cells": 392,
+        "exact_original_request_cells": 177,
+        "slope_mean_deg": 0.025623453617786302,
+        "slope_p50_deg": 0.0256230589465994,
+        "slope_p90_deg": 0.025625013860414974
+      },
+      "original_request": {
+        "cells": 961,
+        "height_mean_m": 100.47999999872975,
+        "height_variance_m2": 1.105557072278172,
+        "mean_shift_from_origin_m": 0.0,
+        "perturbation_variance_m2": 1.0655571182183805,
+        "perturbation_rms_m": 1.0322582613950737,
+        "demeaned_perturbation_rms_m": 1.0322582613950737,
+        "mean_error_from_original_request_m": 0.0,
+        "demeaned_error_from_original_request_rms_m": 0.0,
+        "maximum_error_from_original_request_m": 0.0,
+        "raised_from_original_request_cells": 0,
+        "lowered_from_original_request_cells": 0,
+        "exact_original_request_cells": 961,
+        "slope_mean_deg": 0.5947372762739427,
+        "slope_p50_deg": 0.6188548990765259,
+        "slope_p90_deg": 0.7991052178100486
+      },
+      "interval_clipped_request": {
+        "cells": 961,
+        "height_mean_m": 100.66579762755522,
+        "height_variance_m2": 0.3939182120843588,
+        "mean_shift_from_origin_m": 0.18579762882546258,
+        "perturbation_variance_m2": 0.3799410524271553,
+        "perturbation_rms_m": 0.643787085381743,
+        "demeaned_perturbation_rms_m": 0.6163935856473162,
+        "mean_error_from_original_request_m": 0.18579762882546258,
+        "demeaned_error_from_original_request_rms_m": 0.6651380824101815,
+        "maximum_error_from_original_request_m": 1.9000244140625,
+        "raised_from_original_request_cells": 381,
+        "lowered_from_original_request_cells": 204,
+        "exact_original_request_cells": 376,
+        "slope_mean_deg": 0.3265196298005127,
+        "slope_p50_deg": 0.18975186222346016,
+        "slope_p90_deg": 0.9151392839031498
+      },
+      "historical_root_first": {
+        "cells": 961,
+        "height_mean_m": 100.91661536209789,
+        "height_variance_m2": 0.4722580610585774,
+        "mean_shift_from_origin_m": 0.4366153633681346,
+        "perturbation_variance_m2": 0.450401685853254,
+        "perturbation_rms_m": 0.8006464022165729,
+        "demeaned_perturbation_rms_m": 0.6711197254240513,
+        "mean_error_from_original_request_m": 0.4366153633681346,
+        "demeaned_error_from_original_request_rms_m": 0.808474821648657,
+        "maximum_error_from_original_request_m": 1.9000244140625,
+        "raised_from_original_request_cells": 604,
+        "lowered_from_original_request_cells": 204,
+        "exact_original_request_cells": 153,
+        "slope_mean_deg": 0.3488188164317262,
+        "slope_p50_deg": 0.1185934435059632,
+        "slope_p90_deg": 1.1198511020601334
+      },
+      "leaf_first": {
+        "cells": 961,
+        "height_mean_m": 100.51687545855758,
+        "height_variance_m2": 0.37033396902989413,
+        "mean_shift_from_origin_m": 0.03687545982781608,
+        "perturbation_variance_m2": 0.33530902734635715,
+        "perturbation_rms_m": 0.5802317010331907,
+        "demeaned_perturbation_rms_m": 0.5790587425696612,
+        "mean_error_from_original_request_m": 0.03687545982781608,
+        "demeaned_error_from_original_request_rms_m": 0.809917111086433,
+        "maximum_error_from_original_request_m": 1.9000244140625,
+        "raised_from_original_request_cells": 381,
+        "lowered_from_original_request_cells": 380,
+        "exact_original_request_cells": 200,
+        "slope_mean_deg": 0.28425910163227613,
+        "slope_p50_deg": 0.018105799134752944,
+        "slope_p90_deg": 1.1057308247051802
+      }
+    },
+    "changed_selector_cells": 754,
+    "mean_historical_minus_leaf_m": 0.3997399035403185,
+    "maximum_historical_minus_leaf_m": 1.8521194458007812,
+    "root_first_upward_selection_relative_to_leaf_reproduced": true
+  },
+  "source_sha256": {
+    "ChatGPT\\world_model\\evidence\\ib14\\diagnose_selection.py": "b46690659c140ef5724023359d934bc1d8d63c0f31c0dc2a83be64258bbee1b4",
+    "ChatGPT\\world_model\\drainage_contracts.py": "2af8aeeb5956ead19f465cb15aafa4fb4d6dc33ecd8c6da6ce4b94338de580ee",
+    "ChatGPT\\world_model\\tests\\test_witness_construction.py": "9affceca1c7be6895ffcb6917dd6504b1d54d65cd391f8c99becbe17c8d39c96"
+  },
+  "retained_arrays": false,
+  "prototype_integrated": false,
+  "limitations": [
+    "The original request is passed unchanged to the historical projector; this does not combine the outlier-guidance experiment.",
+    "The leaf prototype is greatest only below the interval-clipped request on this fixed forest, not globally optimal over other forests.",
+    "Closed intervals can themselves force a cell above the original request; leaf-first does not prove no original-request raises.",
+    "Lower mean or greater demeaned variation alone is not evidence of retained fine detail or accepted morphology.",
+    "No real-frame repair, saved terrain, layout, or scientific acceptance is claimed."
+  ]
+}

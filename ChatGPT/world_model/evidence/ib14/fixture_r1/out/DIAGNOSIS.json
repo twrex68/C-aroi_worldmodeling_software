@@ -1,0 +1,333 @@
+{
+  "schema": "initialization-outlier-fixture-v1",
+  "passed": true,
+  "stage": "complete",
+  "real_terrain_generated": false,
+  "saved_terrain": false,
+  "new_layouts": 0,
+  "scientific_acceptance": false,
+  "deterministic_designs": 1,
+  "fixture": {
+    "shape": [
+      33,
+      33
+    ],
+    "cells": 1089,
+    "spacing_m": 50.0,
+    "origin_formula": "100 + 0.02*(32-y) + 0.01*(32-x) + 2*sin(2*pi*x/32), float32",
+    "fixed_boundary": true,
+    "ports": "entire east column and south row",
+    "outlier_yx": [
+      16,
+      8
+    ],
+    "outlier_request_increase_m": 100.0,
+    "down_m": 4.0,
+    "up_m": 4.0,
+    "minimum_grade": 0.005,
+    "maximum_unavoidable_per_cell_request_error_m": 96.0,
+    "bounded_guidance_is_original_request": false,
+    "bound_clipping_changed_cells": 1
+  },
+  "source_sha256": {
+    "ChatGPT\\world_model\\evidence\\ib14\\diagnose_fixture.py": "62c368ed9aaf296a0c43368a2974ff60682695c826af9cd7ef6c7ff0bf9709bb",
+    "ChatGPT\\world_model\\drainage_contracts.py": "2af8aeeb5956ead19f465cb15aafa4fb4d6dc33ecd8c6da6ce4b94338de580ee",
+    "ChatGPT\\world_model\\tests\\test_witness_construction.py": "9affceca1c7be6895ffcb6917dd6504b1d54d65cd391f8c99becbe17c8d39c96"
+  },
+  "controls_shared_by_both_calls": true,
+  "baseline_oracle": {
+    "cells": 1089,
+    "reached_cells": 1089,
+    "edges": 1024,
+    "fixed_cells": 128,
+    "ports": 65,
+    "physical_edge_units": "metres",
+    "minimum_actual_fall_m": 0.01999664306640625,
+    "minimum_required_drop_m": 0.009998321533203125,
+    "minimum_drop_margin_m": 0.009998321533203125,
+    "minimum_actual_grade": 0.000399932861328125,
+    "fallback_edges": 1024,
+    "universal_0_005_grade_claim": false,
+    "independent_d8_reachability": true,
+    "existing_raw_oracle_passed": true
+  },
+  "bounded_request_oracle": {
+    "cells": 1089,
+    "reached_cells": 1089,
+    "edges": 1024,
+    "fixed_cells": 128,
+    "ports": 65,
+    "physical_edge_units": "metres",
+    "minimum_actual_fall_m": 0.01999664306640625,
+    "minimum_required_drop_m": 0.009998321533203125,
+    "minimum_drop_margin_m": 0.009998321533203125,
+    "minimum_actual_grade": 0.000399932861328125,
+    "fallback_edges": 1024,
+    "universal_0_005_grade_claim": false,
+    "independent_d8_reachability": true,
+    "existing_raw_oracle_passed": true
+  },
+  "input_statistics": {
+    "origin": {
+      "editable": {
+        "cells": 961,
+        "height_mean_m": 100.4800000146078,
+        "height_variance_m2": 2.314130004063796,
+        "mean_displacement_from_origin_m": 0.0,
+        "displacement_rms_m": 0.0,
+        "demeaned_displacement_rms_m": 0.0,
+        "mean_residual_from_bounded_request_m": -0.004162330905306972,
+        "demeaned_residual_from_bounded_request_rms_m": 0.12896510622126672,
+        "slope_mean_deg": 0.281573777550083,
+        "slope_p50_deg": 0.30555640653418775,
+        "slope_p90_deg": 0.4276715497853232
+      },
+      "away_from_outlier_5x5": {
+        "cells": 936,
+        "height_mean_m": 100.42648154853755,
+        "height_variance_m2": 2.2657034316919025,
+        "mean_displacement_from_origin_m": 0.0,
+        "displacement_rms_m": 0.0,
+        "demeaned_displacement_rms_m": 0.0,
+        "mean_residual_from_bounded_request_m": 0.0,
+        "demeaned_residual_from_bounded_request_rms_m": 0.0,
+        "slope_mean_deg": 0.28614908728899086,
+        "slope_p50_deg": 0.30555640653418775,
+        "slope_p90_deg": 0.4276715497853232
+      }
+    },
+    "original_request": {
+      "editable": {
+        "cells": 961,
+        "height_mean_m": 100.58405828724047,
+        "height_variance_m2": 13.142011046242695,
+        "mean_displacement_from_origin_m": 0.1040582726326743,
+        "displacement_rms_m": 3.225806451612903,
+        "demeaned_displacement_rms_m": 3.2241276555316687,
+        "mean_residual_from_bounded_request_m": 0.09989594172736732,
+        "demeaned_residual_from_bounded_request_rms_m": 3.0951625493104022,
+        "slope_mean_deg": 0.4687282443771646,
+        "slope_p50_deg": 0.30555640653418775,
+        "slope_p90_deg": 0.4505531954025045
+      },
+      "away_from_outlier_5x5": {
+        "cells": 936,
+        "height_mean_m": 100.42648154853755,
+        "height_variance_m2": 2.2657034316919025,
+        "mean_displacement_from_origin_m": 0.0,
+        "displacement_rms_m": 0.0,
+        "demeaned_displacement_rms_m": 0.0,
+        "mean_residual_from_bounded_request_m": 0.0,
+        "demeaned_residual_from_bounded_request_rms_m": 0.0,
+        "slope_mean_deg": 0.28614908728899086,
+        "slope_p50_deg": 0.30555640653418775,
+        "slope_p90_deg": 0.4276715497853232
+      }
+    },
+    "bounded_request": {
+      "editable": {
+        "cells": 961,
+        "height_mean_m": 100.4841623455131,
+        "height_variance_m2": 2.348077278807049,
+        "mean_displacement_from_origin_m": 0.004162330905306972,
+        "displacement_rms_m": 0.12903225806451613,
+        "demeaned_displacement_rms_m": 0.12896510622126672,
+        "mean_residual_from_bounded_request_m": 0.0,
+        "demeaned_residual_from_bounded_request_rms_m": 0.0,
+        "slope_mean_deg": 0.29104845387559825,
+        "slope_p50_deg": 0.30555640653418775,
+        "slope_p90_deg": 0.4505531954025045
+      },
+      "away_from_outlier_5x5": {
+        "cells": 936,
+        "height_mean_m": 100.42648154853755,
+        "height_variance_m2": 2.2657034316919025,
+        "mean_displacement_from_origin_m": 0.0,
+        "displacement_rms_m": 0.0,
+        "demeaned_displacement_rms_m": 0.0,
+        "mean_residual_from_bounded_request_m": 0.0,
+        "demeaned_residual_from_bounded_request_rms_m": 0.0,
+        "slope_mean_deg": 0.28614908728899086,
+        "slope_p50_deg": 0.30555640653418775,
+        "slope_p90_deg": 0.4276715497853232
+      }
+    }
+  },
+  "elapsed_worker_seconds": 4.423671399999876,
+  "projections": {
+    "original_high_outlier": {
+      "metadata": {
+        "target_grade": 0.005,
+        "adaptive_edges": 929,
+        "minimum_witness_grade": 0.0001999664306640625,
+        "metric_edge_units": "metres",
+        "authored_river": false,
+        "universal_target_grade": false,
+        "baseline_directions_required": false,
+        "error_bracket_m": [
+          95.99999997794089,
+          96.00000000174549
+        ],
+        "error_search_iterations": 32,
+        "maximum_request_error_m": 96.0,
+        "request_reference": "float32 request with exact fixed controls",
+        "exact_optimizer": false
+      },
+      "bounds_and_fixed_controls_pass": true,
+      "returned_interval_pass": true,
+      "independent_physical_oracle": {
+        "cells": 1089,
+        "reached_cells": 1089,
+        "edges": 1024,
+        "fixed_cells": 128,
+        "ports": 65,
+        "physical_edge_units": "metres",
+        "minimum_actual_fall_m": 0.01000213623046875,
+        "minimum_required_drop_m": 0.009998321533203125,
+        "minimum_drop_margin_m": 0.0,
+        "minimum_actual_grade": 0.000200042724609375,
+        "fallback_edges": 949,
+        "universal_0_005_grade_claim": false,
+        "independent_d8_reachability": true,
+        "existing_raw_oracle_passed": true
+      },
+      "statistics": {
+        "editable": {
+          "cells": 961,
+          "height_mean_m": 100.5316677907255,
+          "height_variance_m2": 2.5799075660978863,
+          "mean_displacement_from_origin_m": 0.05166777611771185,
+          "displacement_rms_m": 0.2815110192198999,
+          "demeaned_displacement_rms_m": 0.2767289194379165,
+          "mean_residual_from_bounded_request_m": 0.047505445212404886,
+          "demeaned_residual_from_bounded_request_rms_m": 0.24564682574006563,
+          "slope_mean_deg": 0.34848640841642403,
+          "slope_p50_deg": 0.361025188718567,
+          "slope_p90_deg": 0.4591359765725686
+        },
+        "away_from_outlier_5x5": {
+          "cells": 936,
+          "height_mean_m": 100.47041250701643,
+          "height_variance_m2": 2.4875171069895634,
+          "mean_displacement_from_origin_m": 0.04393095847887871,
+          "displacement_rms_m": 0.24847723476623831,
+          "demeaned_displacement_rms_m": 0.2445628898345032,
+          "mean_residual_from_bounded_request_m": 0.04393095847887871,
+          "demeaned_residual_from_bounded_request_rms_m": 0.2445628898345032,
+          "slope_mean_deg": 0.3434594256145066,
+          "slope_p50_deg": 0.361025188718567,
+          "slope_p90_deg": 0.4591359765725686
+        }
+      },
+      "supplied_witness_edges": 1024,
+      "supplied_witness_physical_drop_check": true,
+      "supplied_witness_minimum_drop_margin_m": 0.0,
+      "supplied_witness_origin_uphill_or_flat_edges": 95,
+      "changed_from_this_request_cells": 107,
+      "maximum_error_from_this_request_m": 96.0,
+      "exact_bounded_request": false
+    },
+    "nearest_per_cell_bounded": {
+      "metadata": {
+        "target_grade": 0.005,
+        "adaptive_edges": 1024,
+        "minimum_witness_grade": 0.0001999664306640625,
+        "metric_edge_units": "metres",
+        "authored_river": false,
+        "universal_target_grade": false,
+        "baseline_directions_required": false,
+        "error_bracket_m": [
+          0.0,
+          0.0
+        ],
+        "error_search_iterations": 0,
+        "maximum_request_error_m": 0.0,
+        "request_reference": "float32 request with exact fixed controls",
+        "exact_optimizer": false
+      },
+      "bounds_and_fixed_controls_pass": true,
+      "returned_interval_pass": true,
+      "independent_physical_oracle": {
+        "cells": 1089,
+        "reached_cells": 1089,
+        "edges": 1024,
+        "fixed_cells": 128,
+        "ports": 65,
+        "physical_edge_units": "metres",
+        "minimum_actual_fall_m": 0.01999664306640625,
+        "minimum_required_drop_m": 0.009998321533203125,
+        "minimum_drop_margin_m": 0.009998321533203125,
+        "minimum_actual_grade": 0.000399932861328125,
+        "fallback_edges": 1024,
+        "universal_0_005_grade_claim": false,
+        "independent_d8_reachability": true,
+        "existing_raw_oracle_passed": true
+      },
+      "statistics": {
+        "editable": {
+          "cells": 961,
+          "height_mean_m": 100.4841623455131,
+          "height_variance_m2": 2.348077278807049,
+          "mean_displacement_from_origin_m": 0.004162330905306972,
+          "displacement_rms_m": 0.12903225806451613,
+          "demeaned_displacement_rms_m": 0.12896510622126672,
+          "mean_residual_from_bounded_request_m": 0.0,
+          "demeaned_residual_from_bounded_request_rms_m": 0.0,
+          "slope_mean_deg": 0.29104845387559825,
+          "slope_p50_deg": 0.30555640653418775,
+          "slope_p90_deg": 0.4505531954025045
+        },
+        "away_from_outlier_5x5": {
+          "cells": 936,
+          "height_mean_m": 100.42648154853755,
+          "height_variance_m2": 2.2657034316919025,
+          "mean_displacement_from_origin_m": 0.0,
+          "displacement_rms_m": 0.0,
+          "demeaned_displacement_rms_m": 0.0,
+          "mean_residual_from_bounded_request_m": 0.0,
+          "demeaned_residual_from_bounded_request_rms_m": 0.0,
+          "slope_mean_deg": 0.28614908728899086,
+          "slope_p50_deg": 0.30555640653418775,
+          "slope_p90_deg": 0.4276715497853232
+        }
+      },
+      "supplied_witness_edges": 1024,
+      "supplied_witness_physical_drop_check": true,
+      "supplied_witness_minimum_drop_margin_m": 0.009998321533203125,
+      "supplied_witness_origin_uphill_or_flat_edges": 0,
+      "changed_from_this_request_cells": 0,
+      "maximum_error_from_this_request_m": 0.0,
+      "exact_bounded_request": true
+    }
+  },
+  "comparison": {
+    "editable": {
+      "changed_cells": 106,
+      "changed_fraction": 0.11030176899063475,
+      "mean_difference_m": 0.047505445212404886,
+      "maximum_absolute_difference_m": 1.1406173706054688,
+      "difference_rms_m": 0.25019818208971656,
+      "demeaned_difference_rms_m": 0.24564682574006563
+    },
+    "away_from_outlier_5x5": {
+      "changed_cells": 96,
+      "changed_fraction": 0.10256410256410256,
+      "mean_difference_m": 0.04393095847887871,
+      "maximum_absolute_difference_m": 1.1406173706054688,
+      "difference_rms_m": 0.24847723476623831,
+      "demeaned_difference_rms_m": 0.2445628898345032
+    }
+  },
+  "hypothesis_a_coupling_reproduced": true,
+  "bounded_request_returned_exactly": true,
+  "interpretation": "The single infeasible outlier changes unrelated cells under the original guidance; the same projector exactly preserves the independently feasible bounded guidance.",
+  "limitations": [
+    "The pair changes request guidance only; physical controls, bounds and grade are identical.",
+    "This is an analytical coupling diagnostic, not a repair or a real-frame morphology result.",
+    "It does not separate every effect of flood forest choice from subsequent root-first selection.",
+    "RMS including a nonzero mean is not a fine-detail retention measure.",
+    "The real-frame bracket may exceed its unavoidable per-cell bound floor; clipping alone is not proved sufficient."
+  ],
+  "retained_arrays": false,
+  "projection_calls": 2
+}
