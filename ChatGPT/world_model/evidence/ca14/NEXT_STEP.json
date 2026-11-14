@@ -1,0 +1,15 @@
+{
+  "status": "PREPARED_WITHIN_EXISTING_RESOURCES",
+  "purpose": "Measure unchanged requested-path interval-kernel scaling before real-size integration estimates.",
+  "reserved_existing_seconds": 20,
+  "reserved_existing_output_bytes": 10000000,
+  "additional_seconds": 0,
+  "additional_bytes": 0,
+  "new_terrain_attempts": 0,
+  "new_layouts": 0,
+  "production_changes": false,
+  "scope": "Temporary analytical lower/upper bounds and fixed/outlet masks at 128x128, 256x256 and 512x512, no source raster or real-unit terrain. Call the existing interval flood with physically unequal spacing. Retain timings, allocation observations and all-cell invariant summaries only.",
+  "checks": ["Every finite output lies inside its cell interval", "Every non-port has a strict lower adjacent witness", "Fixed singleton values remain exact", "All paths terminate at a declared port", "Source/input identities remain unchanged"],
+  "limitations": ["Single-flood timings do not prove full-producer peak memory or runtime", "No linear extrapolation is a production guarantee", "No lifting full-size holds or component guards", "No saved terrain, acquisition, admission or rendering"],
+  "limits": {"cpu_count": 4, "memory_bytes": 4294967296, "min_free_C_bytes": 68719476736}
+}
