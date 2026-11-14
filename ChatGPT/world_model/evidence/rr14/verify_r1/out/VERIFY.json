@@ -1,0 +1,136 @@
+{
+  "passed": true,
+  "candidate_blob_sha256": "4a5ee15b8d946757b9347478089a32056c4a17d3b10768ec27be2f3143dc64c2",
+  "prior_blob_sha256": "b3efd99a0e626333105b2127d28f7591cdfc30466852f75d8d19ec4bc99e6604",
+  "cells": 65536,
+  "fixed_cells": 1274,
+  "witness_checks": {
+    "initial": {
+      "edges": 65280,
+      "uphill_in_origin": 9903
+    },
+    "final": {
+      "edges": 65280,
+      "uphill_in_origin": 605
+    }
+  },
+  "identical_requested_initialization": true,
+  "stage_routing": {
+    "baseline": {
+      "reached_cells": 65536,
+      "interior_sinks": 0,
+      "common_interior_channel_cells": 28917,
+      "channel_east_west_fraction": 1.0,
+      "channel_cardinal_fraction": 1.0,
+      "channel_baseline_direction_fraction": 1.0,
+      "channel_straight_remaining_m_p50_p90_max": [
+        2699.25794005394,
+        4048.8778576254845,
+        4399.656504392624
+      ]
+    },
+    "initial": {
+      "reached_cells": 65536,
+      "interior_sinks": 0,
+      "common_interior_channel_cells": 4007,
+      "channel_east_west_fraction": 0.3351634639381083,
+      "channel_cardinal_fraction": 0.438981781881707,
+      "channel_baseline_direction_fraction": 0.33166957823808335,
+      "channel_straight_remaining_m_p50_p90_max": [
+        141.38367881602804,
+        565.6573716553362,
+        2474.6210007509003
+      ]
+    },
+    "requested_carved": {
+      "reached_cells": 3792,
+      "interior_sinks": 65,
+      "common_interior_channel_cells": 3069,
+      "channel_east_west_fraction": 0.3284457478005865,
+      "channel_cardinal_fraction": 0.45389377647442164,
+      "channel_baseline_direction_fraction": 0.3225806451612903,
+      "channel_straight_remaining_m_p50_p90_max": [
+        141.37291094393413,
+        424.2023918135581,
+        1626.164423442053
+      ]
+    },
+    "final": {
+      "reached_cells": 65536,
+      "interior_sinks": 0,
+      "common_interior_channel_cells": 3179,
+      "channel_east_west_fraction": 0.316766278703995,
+      "channel_cardinal_fraction": 0.43692985215476565,
+      "channel_baseline_direction_fraction": 0.3123623781063227,
+      "channel_straight_remaining_m_p50_p90_max": [
+        141.37159694582152,
+        424.1938868485875,
+        1838.3734877715895
+      ]
+    },
+    "prior_final": {
+      "reached_cells": 65536,
+      "interior_sinks": 0,
+      "common_interior_channel_cells": 3840,
+      "channel_east_west_fraction": 0.6622395833333333,
+      "channel_cardinal_fraction": 0.7078125,
+      "channel_baseline_direction_fraction": 0.6622395833333333,
+      "channel_straight_remaining_m_p50_p90_max": [
+        149.91699904203415,
+        849.8203836381435,
+        3252.186942295447
+      ]
+    }
+  },
+  "common_measurement_cells": 37059,
+  "maximum_initial_displacement_m": 30.131324768066406,
+  "maximum_total_cut_m": 16.572227478027344,
+  "maximum_relaxed_cut_m": 12.294090270996094,
+  "cut_relaxed_cells": 6724,
+  "requested_cut_cells": 43444,
+  "completely_cancelled_cut_cells": 11,
+  "realized_fraction_of_requested_cut_volume": 0.9272635538654879,
+  "retained_perturbation_rms_ratio": 0.8666365478757762,
+  "source_comparisons": {
+    "slope_p50_deg": {
+      "value": 3.223310546885352,
+      "bounds": [
+        1.085242444059251,
+        3.5071713704301732
+      ],
+      "inside": true
+    },
+    "slope_p90_deg": {
+      "value": 5.8025172764614785,
+      "bounds": [
+        3.0658540246687824,
+        9.332333027081525
+      ],
+      "inside": true
+    },
+    "relief_1km_mw_m": {
+      "value": 51.49053456115276,
+      "bounds": [
+        18.784896850585938,
+        54.0
+      ],
+      "inside": true
+    },
+    "structure_hurst": {
+      "value": 0.7066215768795724,
+      "bounds": [
+        0.42106384436143396,
+        0.7298952535465739
+      ],
+      "inside": true
+    }
+  },
+  "descriptor_readback": "Existing consumer repeated exactly; slope quantiles also checked independently. Relief/Hurst not a new independent measurement implementation.",
+  "limitations": [
+    "Raw routing of requested dissection may stop at pits; it is not complete hydrology.",
+    "Directional metrics reuse the prior review 0.1 km2 display threshold; no realism cutoff is asserted.",
+    "Prior v142 and new v143 use identical requested initialization; later requested cuts can differ because initialization changes.",
+    "No Earth morphology/novelty acceptance or full-size execution release."
+  ],
+  "scientific_acceptance": false
+}
