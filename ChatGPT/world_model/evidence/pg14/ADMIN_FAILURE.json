@@ -1,0 +1,9 @@
+{
+  "worker": "prepare_close.py",
+  "failure": "AssertionError at prepare_close.py:66: assert '428' not in source and 'mg14' not in source",
+  "measured_seconds": 0.2320487,
+  "tool_receipt": "bb3e1b",
+  "diagnosis": "The template guard also rejected the intentional historical phrase 'Prior mg14 and earlier evidence remain unchanged.' The prepared closure file did not yet exist and neither ledger nor pointer was changed by this failure.",
+  "correction": "Check obsolete evidence paths and test counts instead of forbidding the historical run name. Preserve the failed preparer and generate the close script with prepare_close_v2.py.",
+  "scientific_result_changed": false
+}

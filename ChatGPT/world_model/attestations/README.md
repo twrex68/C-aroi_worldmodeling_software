@@ -12,7 +12,7 @@ For each software change:
 
 The JSON attestation binds the tested source revision or exact pre-run file identities rather than its own future commit ID, avoiding a self-reference. Verify the source relationship again at the final commit. Keep prior attestations; do not rewrite historical reports as if they tested later code. Record the actual tested platform, not a former hosted platform matrix. Local resource accounting and scientific/author gates are unchanged.
 
-Current evidence: [14 November mg14 fresh local pass](20261114_mg14_local.json), 428 tests with zero skips under all 10950 pre-run identities and complete input set. Seven new morphology regressions and the existing actual adapter reject known range failures; all 22 temporary fields remain identical before/after the status change. No real terrain repair or scientific acceptance. Prior af14 and earlier evidence remain unchanged.
+Current evidence: [14 November pg14 fresh local pass](20261114_pg14_local.json), 435 tests with zero skips under all 10953 pre-run identities and complete input set. Seven new regressions cover request-guided component paths, exact defaults, guards and stored custody. Independent complete-field checks pass; all 22 adapter fields match the frozen prototype. Both old/new manufactured components meet unchanged scalar ranges; real morphology remains unproved. Prior mg14 and earlier evidence remain unchanged.
 
 Prior complete evidence: [14 November sv14 pass](20261114_sv14_local.json), 413 tests with zero skips on the preceding source; it does not cover the fm14 adapter/test edits.
 

@@ -1,0 +1,1172 @@
+{
+  "passed": true,
+  "real_terrain_attempt": false,
+  "scientific_acceptance": false,
+  "production_change": false,
+  "cases": [
+    {
+      "id": "outlier_prior",
+      "cells": 1089,
+      "changed_cells": 186,
+      "sse": 9252.238309208013,
+      "metadata": {
+        "target_grade": 0.005,
+        "adaptive_edges": 929,
+        "minimum_witness_grade": 0.0001999664306640625,
+        "metric_edge_units": "metres",
+        "authored_river": false,
+        "universal_target_grade": false,
+        "baseline_directions_required": false,
+        "error_bracket_m": [
+          95.99999997794089,
+          96.00000000174549
+        ],
+        "error_search_iterations": 32,
+        "maximum_request_error_m": 96.0,
+        "request_reference": "float32 request with exact fixed controls",
+        "exact_optimizer": false,
+        "selection": "bounded_tree_l2",
+        "selection_objective": "unweighted squared request error on the selected forest",
+        "selection_continuous_blocks_pooled": 151,
+        "selection_max_rounding_adjustment_m": 1.0354178286320348e-05,
+        "selection_exact_float32_optimizer": false,
+        "selection_named_array_bytes_upper_bound": 78664
+      },
+      "direction_counts": {
+        "(-1, -1)": 3,
+        "(-1, 0)": 0,
+        "(-1, 1)": 17,
+        "(0, -1)": 9,
+        "(0, 1)": 124,
+        "(1, -1)": 303,
+        "(1, 0)": 186,
+        "(1, 1)": 382
+      }
+    },
+    {
+      "id": "outlier_guided",
+      "cells": 1089,
+      "changed_cells": 1,
+      "sse": 9216.0,
+      "metadata": {
+        "target_grade": 0.005,
+        "adaptive_edges": 929,
+        "minimum_witness_grade": 0.0001999664306640625,
+        "metric_edge_units": "metres",
+        "authored_river": false,
+        "universal_target_grade": false,
+        "baseline_directions_required": false,
+        "error_bracket_m": [
+          95.99999997794089,
+          96.00000000174549
+        ],
+        "error_search_iterations": 32,
+        "maximum_request_error_m": 96.0,
+        "request_reference": "float32 request with exact fixed controls",
+        "exact_optimizer": false,
+        "selection": "bounded_tree_l2",
+        "selection_objective": "unweighted squared request error on the selected forest",
+        "selection_continuous_blocks_pooled": 151,
+        "selection_max_rounding_adjustment_m": 1.0354178286320348e-05,
+        "selection_exact_float32_optimizer": false,
+        "selection_named_array_bytes_upper_bound": 78664,
+        "path_guidance": "exact_clipped_request",
+        "prior_sse": 9252.238309208013,
+        "proposal": "request_floor_topology",
+        "accepted": true,
+        "sse": 9216.0
+      },
+      "direction_counts": {
+        "(-1, -1)": 0,
+        "(-1, 0)": 0,
+        "(-1, 1)": 0,
+        "(0, -1)": 0,
+        "(0, 1)": 0,
+        "(1, -1)": 448,
+        "(1, 0)": 64,
+        "(1, 1)": 512
+      }
+    },
+    {
+      "id": "outlier_null_prior",
+      "cells": 1089,
+      "changed_cells": 0,
+      "sse": 0.0,
+      "metadata": {
+        "target_grade": 0.005,
+        "adaptive_edges": 1024,
+        "minimum_witness_grade": 0.0001999664306640625,
+        "metric_edge_units": "metres",
+        "authored_river": false,
+        "universal_target_grade": false,
+        "baseline_directions_required": false,
+        "error_bracket_m": [
+          0.0,
+          0.0
+        ],
+        "error_search_iterations": 0,
+        "maximum_request_error_m": 0.0,
+        "request_reference": "float32 request with exact fixed controls",
+        "exact_optimizer": false,
+        "selection": "bounded_tree_l2",
+        "selection_objective": "unweighted squared request error on the selected forest",
+        "selection_continuous_blocks_pooled": 0,
+        "selection_max_rounding_adjustment_m": 0.0,
+        "selection_exact_float32_optimizer": false,
+        "selection_named_array_bytes_upper_bound": 78664
+      },
+      "direction_counts": {
+        "(-1, -1)": 0,
+        "(-1, 0)": 0,
+        "(-1, 1)": 0,
+        "(0, -1)": 0,
+        "(0, 1)": 0,
+        "(1, -1)": 448,
+        "(1, 0)": 64,
+        "(1, 1)": 512
+      }
+    },
+    {
+      "id": "outlier_null_guided",
+      "cells": 1089,
+      "changed_cells": 0,
+      "sse": 0.0,
+      "metadata": {
+        "target_grade": 0.005,
+        "adaptive_edges": 1024,
+        "minimum_witness_grade": 0.0001999664306640625,
+        "metric_edge_units": "metres",
+        "authored_river": false,
+        "universal_target_grade": false,
+        "baseline_directions_required": false,
+        "error_bracket_m": [
+          0.0,
+          0.0
+        ],
+        "error_search_iterations": 0,
+        "maximum_request_error_m": 0.0,
+        "request_reference": "float32 request with exact fixed controls",
+        "exact_optimizer": false,
+        "selection": "bounded_tree_l2",
+        "selection_objective": "unweighted squared request error on the selected forest",
+        "selection_continuous_blocks_pooled": 0,
+        "selection_max_rounding_adjustment_m": 0.0,
+        "selection_exact_float32_optimizer": false,
+        "selection_named_array_bytes_upper_bound": 78664,
+        "path_guidance": "exact_clipped_request",
+        "prior_sse": 0.0,
+        "proposal": "request_floor_topology",
+        "accepted": true,
+        "sse": 0.0
+      },
+      "direction_counts": {
+        "(-1, -1)": 0,
+        "(-1, 0)": 0,
+        "(-1, 1)": 0,
+        "(0, -1)": 0,
+        "(0, 1)": 0,
+        "(1, -1)": 448,
+        "(1, 0)": 64,
+        "(1, 1)": 512
+      }
+    },
+    {
+      "id": "flat_noise_prior",
+      "cells": 1089,
+      "changed_cells": 961,
+      "sse": 14273.811413052026,
+      "metadata": {
+        "target_grade": 0.005,
+        "adaptive_edges": 0,
+        "minimum_witness_grade": 0.005,
+        "metric_edge_units": "metres",
+        "authored_river": false,
+        "universal_target_grade": false,
+        "baseline_directions_required": false,
+        "error_bracket_m": [
+          10.216117856508093,
+          10.216117858886719
+        ],
+        "error_search_iterations": 32,
+        "maximum_request_error_m": 10.216117858886719,
+        "request_reference": "float32 request with exact fixed controls",
+        "exact_optimizer": false,
+        "selection": "bounded_tree_l2",
+        "selection_objective": "unweighted squared request error on the selected forest",
+        "selection_continuous_blocks_pooled": 363,
+        "selection_max_rounding_adjustment_m": 3.814697265625e-06,
+        "selection_exact_float32_optimizer": false,
+        "selection_named_array_bytes_upper_bound": 78664
+      },
+      "direction_counts": {
+        "(-1, -1)": 0,
+        "(-1, 0)": 240,
+        "(-1, 1)": 0,
+        "(0, -1)": 242,
+        "(0, 1)": 239,
+        "(1, -1)": 0,
+        "(1, 0)": 240,
+        "(1, 1)": 0
+      }
+    },
+    {
+      "id": "flat_noise_guided",
+      "cells": 1089,
+      "changed_cells": 961,
+      "sse": 13067.089988964144,
+      "metadata": {
+        "target_grade": 0.005,
+        "adaptive_edges": 0,
+        "minimum_witness_grade": 0.005,
+        "metric_edge_units": "metres",
+        "authored_river": false,
+        "universal_target_grade": false,
+        "baseline_directions_required": false,
+        "error_bracket_m": [
+          10.216117856508093,
+          10.216117858886719
+        ],
+        "error_search_iterations": 32,
+        "maximum_request_error_m": 10.216117858886719,
+        "request_reference": "float32 request with exact fixed controls",
+        "exact_optimizer": false,
+        "selection": "bounded_tree_l2",
+        "selection_objective": "unweighted squared request error on the selected forest",
+        "selection_continuous_blocks_pooled": 363,
+        "selection_max_rounding_adjustment_m": 3.814697265625e-06,
+        "selection_exact_float32_optimizer": false,
+        "selection_named_array_bytes_upper_bound": 78664,
+        "path_guidance": "request_floor_topology",
+        "prior_sse": 14273.811413052026,
+        "proposal": "request_floor_topology",
+        "accepted": true,
+        "pooled_blocks": 9,
+        "sse": 13067.089988964144
+      },
+      "direction_counts": {
+        "(-1, -1)": 120,
+        "(-1, 0)": 101,
+        "(-1, 1)": 169,
+        "(0, -1)": 139,
+        "(0, 1)": 66,
+        "(1, -1)": 125,
+        "(1, 0)": 152,
+        "(1, 1)": 89
+      }
+    },
+    {
+      "id": "flat_null_prior",
+      "cells": 1089,
+      "changed_cells": 961,
+      "sse": 0.0,
+      "metadata": {
+        "target_grade": 0.005,
+        "adaptive_edges": 0,
+        "minimum_witness_grade": 0.005,
+        "metric_edge_units": "metres",
+        "authored_river": false,
+        "universal_target_grade": false,
+        "baseline_directions_required": false,
+        "error_bracket_m": [
+          0.0,
+          0.0
+        ],
+        "error_search_iterations": 0,
+        "maximum_request_error_m": 0.0,
+        "request_reference": "float32 request with exact fixed controls",
+        "exact_optimizer": false,
+        "selection": "bounded_tree_l2",
+        "selection_objective": "unweighted squared request error on the selected forest",
+        "selection_continuous_blocks_pooled": 0,
+        "selection_max_rounding_adjustment_m": 0.0,
+        "selection_exact_float32_optimizer": false,
+        "selection_named_array_bytes_upper_bound": 78664
+      },
+      "direction_counts": {
+        "(-1, -1)": 254,
+        "(-1, 0)": 65,
+        "(-1, 1)": 182,
+        "(0, -1)": 58,
+        "(0, 1)": 59,
+        "(1, -1)": 152,
+        "(1, 0)": 59,
+        "(1, 1)": 132
+      }
+    },
+    {
+      "id": "flat_null_guided",
+      "cells": 1089,
+      "changed_cells": 961,
+      "sse": 0.0,
+      "metadata": {
+        "target_grade": 0.005,
+        "adaptive_edges": 0,
+        "minimum_witness_grade": 0.005,
+        "metric_edge_units": "metres",
+        "authored_river": false,
+        "universal_target_grade": false,
+        "baseline_directions_required": false,
+        "error_bracket_m": [
+          0.0,
+          0.0
+        ],
+        "error_search_iterations": 0,
+        "maximum_request_error_m": 0.0,
+        "request_reference": "float32 request with exact fixed controls",
+        "exact_optimizer": false,
+        "selection": "bounded_tree_l2",
+        "selection_objective": "unweighted squared request error on the selected forest",
+        "selection_continuous_blocks_pooled": 0,
+        "selection_max_rounding_adjustment_m": 0.0,
+        "selection_exact_float32_optimizer": false,
+        "selection_named_array_bytes_upper_bound": 78664,
+        "path_guidance": "exact_clipped_request",
+        "prior_sse": 0.0,
+        "proposal": "request_floor_topology",
+        "accepted": true,
+        "sse": 0.0
+      },
+      "direction_counts": {
+        "(-1, -1)": 254,
+        "(-1, 0)": 65,
+        "(-1, 1)": 182,
+        "(0, -1)": 58,
+        "(0, 1)": 59,
+        "(1, -1)": 152,
+        "(1, 0)": 59,
+        "(1, 1)": 132
+      }
+    },
+    {
+      "id": "tilted_noise_prior",
+      "cells": 1089,
+      "changed_cells": 961,
+      "sse": 9050.19520483521,
+      "metadata": {
+        "target_grade": 0.005,
+        "adaptive_edges": 838,
+        "minimum_witness_grade": 1.7694932878813745e-05,
+        "metric_edge_units": "metres",
+        "authored_river": false,
+        "universal_target_grade": false,
+        "baseline_directions_required": false,
+        "error_bracket_m": [
+          8.442939756488158,
+          8.442939758933985
+        ],
+        "error_search_iterations": 32,
+        "maximum_request_error_m": 8.442939758300781,
+        "request_reference": "float32 request with exact fixed controls",
+        "exact_optimizer": false,
+        "selection": "bounded_tree_l2",
+        "selection_objective": "unweighted squared request error on the selected forest",
+        "selection_continuous_blocks_pooled": 352,
+        "selection_max_rounding_adjustment_m": 2.288818359375e-05,
+        "selection_exact_float32_optimizer": false,
+        "selection_named_array_bytes_upper_bound": 78664
+      },
+      "direction_counts": {
+        "(-1, -1)": 51,
+        "(-1, 0)": 34,
+        "(-1, 1)": 5,
+        "(0, -1)": 30,
+        "(0, 1)": 378,
+        "(1, -1)": 3,
+        "(1, 0)": 437,
+        "(1, 1)": 23
+      }
+    },
+    {
+      "id": "tilted_noise_guided",
+      "cells": 1089,
+      "changed_cells": 961,
+      "sse": 8300.787673464394,
+      "metadata": {
+        "target_grade": 0.005,
+        "adaptive_edges": 838,
+        "minimum_witness_grade": 1.7694932878813745e-05,
+        "metric_edge_units": "metres",
+        "authored_river": false,
+        "universal_target_grade": false,
+        "baseline_directions_required": false,
+        "error_bracket_m": [
+          8.442939756488158,
+          8.442939758933985
+        ],
+        "error_search_iterations": 32,
+        "maximum_request_error_m": 8.442939758300781,
+        "request_reference": "float32 request with exact fixed controls",
+        "exact_optimizer": false,
+        "selection": "bounded_tree_l2",
+        "selection_objective": "unweighted squared request error on the selected forest",
+        "selection_continuous_blocks_pooled": 352,
+        "selection_max_rounding_adjustment_m": 2.288818359375e-05,
+        "selection_exact_float32_optimizer": false,
+        "selection_named_array_bytes_upper_bound": 78664,
+        "path_guidance": "request_floor_topology",
+        "prior_sse": 9050.19520483521,
+        "proposal": "request_floor_topology",
+        "accepted": true,
+        "pooled_blocks": 5,
+        "sse": 8300.787673464394
+      },
+      "direction_counts": {
+        "(-1, -1)": 137,
+        "(-1, 0)": 68,
+        "(-1, 1)": 72,
+        "(0, -1)": 92,
+        "(0, 1)": 64,
+        "(1, -1)": 68,
+        "(1, 0)": 233,
+        "(1, 1)": 227
+      }
+    },
+    {
+      "id": "tilted_null_prior",
+      "cells": 1089,
+      "changed_cells": 961,
+      "sse": 0.0,
+      "metadata": {
+        "target_grade": 0.005,
+        "adaptive_edges": 304,
+        "minimum_witness_grade": 1.7694932878813745e-05,
+        "metric_edge_units": "metres",
+        "authored_river": false,
+        "universal_target_grade": false,
+        "baseline_directions_required": false,
+        "error_bracket_m": [
+          0.0,
+          0.0
+        ],
+        "error_search_iterations": 0,
+        "maximum_request_error_m": 0.0,
+        "request_reference": "float32 request with exact fixed controls",
+        "exact_optimizer": false,
+        "selection": "bounded_tree_l2",
+        "selection_objective": "unweighted squared request error on the selected forest",
+        "selection_continuous_blocks_pooled": 0,
+        "selection_max_rounding_adjustment_m": 0.0,
+        "selection_exact_float32_optimizer": false,
+        "selection_named_array_bytes_upper_bound": 78664
+      },
+      "direction_counts": {
+        "(-1, -1)": 254,
+        "(-1, 0)": 65,
+        "(-1, 1)": 182,
+        "(0, -1)": 58,
+        "(0, 1)": 59,
+        "(1, -1)": 152,
+        "(1, 0)": 59,
+        "(1, 1)": 132
+      }
+    },
+    {
+      "id": "tilted_null_guided",
+      "cells": 1089,
+      "changed_cells": 961,
+      "sse": 0.0,
+      "metadata": {
+        "target_grade": 0.005,
+        "adaptive_edges": 304,
+        "minimum_witness_grade": 1.7694932878813745e-05,
+        "metric_edge_units": "metres",
+        "authored_river": false,
+        "universal_target_grade": false,
+        "baseline_directions_required": false,
+        "error_bracket_m": [
+          0.0,
+          0.0
+        ],
+        "error_search_iterations": 0,
+        "maximum_request_error_m": 0.0,
+        "request_reference": "float32 request with exact fixed controls",
+        "exact_optimizer": false,
+        "selection": "bounded_tree_l2",
+        "selection_objective": "unweighted squared request error on the selected forest",
+        "selection_continuous_blocks_pooled": 0,
+        "selection_max_rounding_adjustment_m": 0.0,
+        "selection_exact_float32_optimizer": false,
+        "selection_named_array_bytes_upper_bound": 78664,
+        "path_guidance": "exact_clipped_request",
+        "prior_sse": 0.0,
+        "proposal": "request_floor_topology",
+        "accepted": true,
+        "sse": 0.0
+      },
+      "direction_counts": {
+        "(-1, -1)": 254,
+        "(-1, 0)": 65,
+        "(-1, 1)": 182,
+        "(0, -1)": 58,
+        "(0, 1)": 59,
+        "(1, -1)": 152,
+        "(1, 0)": 59,
+        "(1, 1)": 132
+      }
+    },
+    {
+      "id": "fixed_anchor_cut_prior",
+      "cells": 81,
+      "changed_cells": 37,
+      "sse": 630.3598013278097,
+      "metadata": {
+        "target_grade": 0.005,
+        "adaptive_edges": 5,
+        "minimum_witness_grade": 0.0025,
+        "metric_edge_units": "metres",
+        "authored_river": false,
+        "universal_target_grade": false,
+        "baseline_directions_required": false,
+        "error_bracket_m": [
+          5.749999999243137,
+          5.7500000012153265
+        ],
+        "error_search_iterations": 32,
+        "maximum_request_error_m": 5.75,
+        "request_reference": "float32 request with exact fixed controls",
+        "exact_optimizer": false,
+        "selection": "bounded_tree_l2",
+        "selection_objective": "unweighted squared request error on the selected forest",
+        "selection_continuous_blocks_pooled": 7,
+        "selection_max_rounding_adjustment_m": 2.000859410600242e-06,
+        "selection_exact_float32_optimizer": false,
+        "selection_named_array_bytes_upper_bound": 6088
+      },
+      "direction_counts": {
+        "(-1, -1)": 0,
+        "(-1, 0)": 0,
+        "(-1, 1)": 0,
+        "(0, -1)": 0,
+        "(0, 1)": 8,
+        "(1, -1)": 0,
+        "(1, 0)": 5,
+        "(1, 1)": 51
+      }
+    },
+    {
+      "id": "fixed_anchor_cut_guided",
+      "cells": 81,
+      "changed_cells": 37,
+      "sse": 630.3598013278097,
+      "metadata": {
+        "target_grade": 0.005,
+        "adaptive_edges": 5,
+        "minimum_witness_grade": 0.0025,
+        "metric_edge_units": "metres",
+        "authored_river": false,
+        "universal_target_grade": false,
+        "baseline_directions_required": false,
+        "error_bracket_m": [
+          5.749999999243137,
+          5.7500000012153265
+        ],
+        "error_search_iterations": 32,
+        "maximum_request_error_m": 5.75,
+        "request_reference": "float32 request with exact fixed controls",
+        "exact_optimizer": false,
+        "selection": "bounded_tree_l2",
+        "selection_objective": "unweighted squared request error on the selected forest",
+        "selection_continuous_blocks_pooled": 7,
+        "selection_max_rounding_adjustment_m": 2.000859410600242e-06,
+        "selection_exact_float32_optimizer": false,
+        "selection_named_array_bytes_upper_bound": 6088,
+        "path_guidance": "rejected",
+        "prior_sse": 630.3598013278097,
+        "proposal": "request_floor_topology",
+        "accepted": false,
+        "reason": "no_strict_error_improvement",
+        "proposed_sse": 631.2057093279436
+      },
+      "direction_counts": {
+        "(-1, -1)": 0,
+        "(-1, 0)": 0,
+        "(-1, 1)": 0,
+        "(0, -1)": 0,
+        "(0, 1)": 8,
+        "(1, -1)": 0,
+        "(1, 0)": 5,
+        "(1, 1)": 51
+      }
+    }
+  ],
+  "component": [
+    {
+      "id": "prior",
+      "cells": 66049,
+      "frame": {
+        "H": 257,
+        "W": 257,
+        "lat_n": 40.0,
+        "lon_w": 80.0,
+        "dlat_deg": 0.00027252377270771947,
+        "dlon_deg": 0.00035539096192403345
+      },
+      "targets": {
+        "slope_p50_deg": 2.312702573080104,
+        "slope_p90_deg": 5.355552371153604,
+        "relief_1km_mw_m": 30.131328581968866,
+        "structure_hurst": 0.5545592000666999
+      },
+      "construction": {
+        "max_initial_adjustment_m": 30.131328581968866,
+        "max_cut_m": 60.26265716393773,
+        "minimum_grade": 0.005
+      },
+      "seed": 20261112,
+      "taper_m": 1000.0,
+      "measurements": {
+        "schema": "generated-metric-conditioning-summary-v1",
+        "metrics": {
+          "slope_p50_deg": 3.425595564279501,
+          "slope_p90_deg": 6.009131291864455,
+          "relief_1km_mw_m": 53.39407905474778,
+          "relief_1km_mw_m_centres": 1014,
+          "structure_hurst": 0.6939640145674871,
+          "structure_increments": {
+            "100.0": {
+              "pairs": 73182,
+              "mean_square_m2": 24.19137155110645
+            },
+            "200.0": {
+              "pairs": 71974,
+              "mean_square_m2": 70.89712377655044
+            },
+            "400.0": {
+              "pairs": 69558,
+              "mean_square_m2": 178.69244744113368
+            },
+            "800.0": {
+              "pairs": 64726,
+              "mean_square_m2": 433.7696929822469
+            },
+            "1600.0": {
+              "pairs": 55062,
+              "mean_square_m2": 1200.5632371126906
+            }
+          }
+        },
+        "complete_contributor_support": true,
+        "source_qualification": false,
+        "scientific_acceptance": false,
+        "metric_frame": {
+          "H": 257,
+          "W": 257,
+          "lat_n": 40.0,
+          "lon_w": 80.0,
+          "dlat_deg": 0.00027252377270771947,
+          "dlon_deg": 0.00035539096192403345
+        },
+        "slope_cells": 36210,
+        "detrend_chart": {
+          "projection": "local orthographic",
+          "minimum_radial_scale": 0.999999629427891,
+          "maximum_linear_distortion_fraction": 3.705721089986014e-07,
+          "nominal_wavelength_units": "chart metres"
+        },
+        "relief_definition": "1000 m meridian by centre-parallel angular box; bilinear clipped boundaries",
+        "segment_definition": "complete meridian and parallel segments; bilinear endpoints at physical lags",
+        "unmeasured": [
+          "drainage_density",
+          "spectral_beta",
+          "interfluve_shape",
+          "novelty",
+          "full_district_morphology"
+        ]
+      },
+      "morphology_gate": {
+        "schema": "generated-morphology-gate-v1",
+        "passed": true,
+        "status": "RANGES_MET_UNREVIEWED",
+        "complete_support": true,
+        "comparisons": {
+          "slope_p50_deg": {
+            "value": 3.425595564279501,
+            "bounds": [
+              1.085242444059251,
+              3.5071713704301732
+            ],
+            "inside": true,
+            "reason": null
+          },
+          "slope_p90_deg": {
+            "value": 6.009131291864455,
+            "bounds": [
+              3.0658540246687824,
+              9.332333027081525
+            ],
+            "inside": true,
+            "reason": null
+          },
+          "relief_1km_mw_m": {
+            "value": 53.39407905474778,
+            "bounds": [
+              18.784896850585938,
+              54.0
+            ],
+            "inside": true,
+            "reason": null
+          },
+          "structure_hurst": {
+            "value": 0.6939640145674871,
+            "bounds": [
+              0.42106384436143396,
+              0.7298952535465739
+            ],
+            "inside": true,
+            "reason": null
+          }
+        },
+        "scientific_acceptance": false,
+        "novelty_qualified": false
+      },
+      "generation": {
+        "enabled": true,
+        "terrain_changed": true,
+        "method": "requested_path_initialization_and_dissection",
+        "source_patch_inputs": false,
+        "seed": 20261112,
+        "seed_schema": "cearoi-seeds-v1",
+        "realized_seed": 16561094735302210380,
+        "targets": {
+          "slope_p50_deg": 2.312702573080104,
+          "slope_p90_deg": 5.355552371153604,
+          "relief_1km_mw_m": 30.131328581968866,
+          "structure_hurst": 0.5545592000666999
+        },
+        "spacing_m": 49.949001520872116,
+        "initial_amplitude_m": 17.84165355991595,
+        "context_taper_m": 1000.0,
+        "requested_initial_amplitude_m": 17.84165355991595,
+        "amplitude_feasibility_scale": 1.0,
+        "receiving_bound_method": "all_paths_interval_flood_then_request_error_bracket",
+        "negative_excursion_cells": 33041,
+        "maximum_initial_upward_adjustment_m": 25.00807791267882,
+        "mean_initial_upward_adjustment_m": -0.11624580099406599,
+        "retained_perturbation_rms_ratio": 0.9175849656792279,
+        "receiving_feasibility_drop_m": 0.0,
+        "feasibility_floor_is_terrain": false,
+        "dissection": [
+          {
+            "initiation_area_km2": 1.0,
+            "relief_depth_share": 0.4,
+            "channel_cells": 2404,
+            "maximum_cut_m": 12.052531432787546
+          },
+          {
+            "initiation_area_km2": 0.1,
+            "relief_depth_share": 0.15,
+            "channel_cells": 5639,
+            "maximum_cut_m": 4.51969928729533
+          }
+        ],
+        "conditioning_applied": false,
+        "conditioning_fixed_conflicts": 0,
+        "conditioning_cells": 0,
+        "maximum_conditioning_raise_m": 0.0,
+        "conditioning_volume_m3": 0.0,
+        "raw_interior_terminals": 0,
+        "raw_edges_downhill": true,
+        "fixed_cells": 1279,
+        "authored_fixed_cells": 257,
+        "context_boundary_is_authored_geography": false,
+        "physical_erosion_steps": 0,
+        "component_drainage_pass": true,
+        "production_authorized": false,
+        "scientific_acceptance": false,
+        "novelty_qualified": false,
+        "required_recomputation": [
+          "hydrology",
+          "climate",
+          "refinement",
+          "joins",
+          "morphology",
+          "gis_export"
+        ],
+        "metric_kind": "registered_latlon",
+        "metric_frame": {
+          "H": 257,
+          "W": 257,
+          "lat_n": 40.0,
+          "lon_w": 80.0,
+          "dlat_deg": 0.00027252377270771947,
+          "dlon_deg": 0.00035539096192403345
+        },
+        "noise_geometry": {
+          "projection": "local orthographic",
+          "minimum_radial_scale": 0.999999629427891,
+          "maximum_linear_distortion_fraction": 3.705721089986014e-07,
+          "nominal_wavelength_units": "chart metres",
+          "chart_pitch_m": 49.949001520872116,
+          "chart_shape": [
+            262,
+            262
+          ],
+          "nominal_largest_lattice_m": 4000.0,
+          "native_source_patch": false,
+          "normalization": "whole component zero mean and unit variance"
+        },
+        "relief_window": "1000 m meridian by centre-parallel angular box; bilinear clipped boundaries",
+        "complete_relief_centres": 1974,
+        "channel_width_units": "metres",
+        "initial_witness": {
+          "target_grade": 0.005,
+          "adaptive_edges": 2484,
+          "minimum_witness_grade": 0.0024999999627470975,
+          "metric_edge_units": "metres",
+          "authored_river": false,
+          "universal_target_grade": false,
+          "baseline_directions_required": false,
+          "error_bracket_m": [
+            28.278930657162178,
+            28.278930677777367
+          ],
+          "error_search_iterations": 32,
+          "maximum_request_error_m": 28.2789306640625,
+          "request_reference": "float32 request with exact fixed controls",
+          "exact_optimizer": false,
+          "selection": "bounded_tree_l2",
+          "selection_objective": "unweighted squared request error on the selected forest",
+          "selection_continuous_blocks_pooled": 15670,
+          "selection_max_rounding_adjustment_m": 0.00042917869373582107,
+          "selection_exact_float32_optimizer": false,
+          "selection_named_array_bytes_upper_bound": 4755784
+        },
+        "baseline_directions_required": false,
+        "construction": {
+          "max_initial_adjustment_m": 30.131328581968866,
+          "max_cut_m": 60.26265716393773,
+          "minimum_grade": 0.005
+        },
+        "witness": {
+          "target_grade": 0.005,
+          "adaptive_edges": 15930,
+          "minimum_witness_grade": 4.2086619709646265e-06,
+          "metric_edge_units": "metres",
+          "authored_river": false,
+          "universal_target_grade": false,
+          "baseline_directions_required": false,
+          "error_bracket_m": [
+            12.536758421132141,
+            12.536758424990664
+          ],
+          "error_search_iterations": 32,
+          "maximum_request_error_m": 12.536758422851562,
+          "request_reference": "float32 request with exact fixed controls",
+          "exact_optimizer": false,
+          "selection": "bounded_tree_l2",
+          "selection_objective": "unweighted squared request error on the selected forest",
+          "selection_continuous_blocks_pooled": 3269,
+          "selection_max_rounding_adjustment_m": 0.00011068543986425539,
+          "selection_exact_float32_optimizer": false,
+          "selection_named_array_bytes_upper_bound": 4755784
+        },
+        "final_conditioning_raises": 0,
+        "maximum_initial_downward_adjustment_m": 28.278927153704004,
+        "maximum_cut_relaxation_m": 12.536758422851562,
+        "maximum_added_cut_m": 6.236785888671875,
+        "maximum_total_cut_m": 16.572227478027344,
+        "requested_cut_volume_m3": 542523900.5032128,
+        "realized_cut_volume_m3": 531471912.36157745,
+        "witness_is_authored_geography": false,
+        "optimal_projection": false
+      }
+    },
+    {
+      "id": "guided",
+      "cells": 66049,
+      "frame": {
+        "H": 257,
+        "W": 257,
+        "lat_n": 40.0,
+        "lon_w": 80.0,
+        "dlat_deg": 0.00027252377270771947,
+        "dlon_deg": 0.00035539096192403345
+      },
+      "targets": {
+        "slope_p50_deg": 2.312702573080104,
+        "slope_p90_deg": 5.355552371153604,
+        "relief_1km_mw_m": 30.131328581968866,
+        "structure_hurst": 0.5545592000666999
+      },
+      "construction": {
+        "max_initial_adjustment_m": 30.131328581968866,
+        "max_cut_m": 60.26265716393773,
+        "minimum_grade": 0.005
+      },
+      "seed": 20261112,
+      "taper_m": 1000.0,
+      "measurements": {
+        "schema": "generated-metric-conditioning-summary-v1",
+        "metrics": {
+          "slope_p50_deg": 3.4564320255794447,
+          "slope_p90_deg": 6.140936999343253,
+          "relief_1km_mw_m": 53.673010819728404,
+          "relief_1km_mw_m_centres": 1014,
+          "structure_hurst": 0.690420713248574,
+          "structure_increments": {
+            "100.0": {
+              "pairs": 73182,
+              "mean_square_m2": 24.88088109501758
+            },
+            "200.0": {
+              "pairs": 71974,
+              "mean_square_m2": 72.78940963917478
+            },
+            "400.0": {
+              "pairs": 69558,
+              "mean_square_m2": 181.9464394137307
+            },
+            "800.0": {
+              "pairs": 64726,
+              "mean_square_m2": 440.8233206377419
+            },
+            "1600.0": {
+              "pairs": 55062,
+              "mean_square_m2": 1210.9912818353207
+            }
+          }
+        },
+        "complete_contributor_support": true,
+        "source_qualification": false,
+        "scientific_acceptance": false,
+        "metric_frame": {
+          "H": 257,
+          "W": 257,
+          "lat_n": 40.0,
+          "lon_w": 80.0,
+          "dlat_deg": 0.00027252377270771947,
+          "dlon_deg": 0.00035539096192403345
+        },
+        "slope_cells": 36210,
+        "detrend_chart": {
+          "projection": "local orthographic",
+          "minimum_radial_scale": 0.999999629427891,
+          "maximum_linear_distortion_fraction": 3.705721089986014e-07,
+          "nominal_wavelength_units": "chart metres"
+        },
+        "relief_definition": "1000 m meridian by centre-parallel angular box; bilinear clipped boundaries",
+        "segment_definition": "complete meridian and parallel segments; bilinear endpoints at physical lags",
+        "unmeasured": [
+          "drainage_density",
+          "spectral_beta",
+          "interfluve_shape",
+          "novelty",
+          "full_district_morphology"
+        ]
+      },
+      "morphology_gate": {
+        "schema": "generated-morphology-gate-v1",
+        "passed": true,
+        "status": "RANGES_MET_UNREVIEWED",
+        "complete_support": true,
+        "comparisons": {
+          "slope_p50_deg": {
+            "value": 3.4564320255794447,
+            "bounds": [
+              1.085242444059251,
+              3.5071713704301732
+            ],
+            "inside": true,
+            "reason": null
+          },
+          "slope_p90_deg": {
+            "value": 6.140936999343253,
+            "bounds": [
+              3.0658540246687824,
+              9.332333027081525
+            ],
+            "inside": true,
+            "reason": null
+          },
+          "relief_1km_mw_m": {
+            "value": 53.673010819728404,
+            "bounds": [
+              18.784896850585938,
+              54.0
+            ],
+            "inside": true,
+            "reason": null
+          },
+          "structure_hurst": {
+            "value": 0.690420713248574,
+            "bounds": [
+              0.42106384436143396,
+              0.7298952535465739
+            ],
+            "inside": true,
+            "reason": null
+          }
+        },
+        "scientific_acceptance": false,
+        "novelty_qualified": false
+      },
+      "generation": {
+        "enabled": true,
+        "terrain_changed": true,
+        "method": "requested_path_initialization_and_dissection",
+        "source_patch_inputs": false,
+        "seed": 20261112,
+        "seed_schema": "cearoi-seeds-v1",
+        "realized_seed": 16561094735302210380,
+        "targets": {
+          "slope_p50_deg": 2.312702573080104,
+          "slope_p90_deg": 5.355552371153604,
+          "relief_1km_mw_m": 30.131328581968866,
+          "structure_hurst": 0.5545592000666999
+        },
+        "spacing_m": 49.949001520872116,
+        "initial_amplitude_m": 17.84165355991595,
+        "context_taper_m": 1000.0,
+        "requested_initial_amplitude_m": 17.84165355991595,
+        "amplitude_feasibility_scale": 1.0,
+        "receiving_bound_method": "all_paths_interval_flood_then_request_error_bracket",
+        "negative_excursion_cells": 33041,
+        "maximum_initial_upward_adjustment_m": 25.00807791267882,
+        "mean_initial_upward_adjustment_m": 0.12735933203430452,
+        "retained_perturbation_rms_ratio": 0.9125907714499161,
+        "receiving_feasibility_drop_m": 0.0,
+        "feasibility_floor_is_terrain": false,
+        "dissection": [
+          {
+            "initiation_area_km2": 1.0,
+            "relief_depth_share": 0.4,
+            "channel_cells": 2389,
+            "maximum_cut_m": 12.052531432787546
+          },
+          {
+            "initiation_area_km2": 0.1,
+            "relief_depth_share": 0.15,
+            "channel_cells": 5856,
+            "maximum_cut_m": 4.51969928729533
+          }
+        ],
+        "conditioning_applied": false,
+        "conditioning_fixed_conflicts": 0,
+        "conditioning_cells": 0,
+        "maximum_conditioning_raise_m": 0.0,
+        "conditioning_volume_m3": 0.0,
+        "raw_interior_terminals": 0,
+        "raw_edges_downhill": true,
+        "fixed_cells": 1279,
+        "authored_fixed_cells": 257,
+        "context_boundary_is_authored_geography": false,
+        "physical_erosion_steps": 0,
+        "component_drainage_pass": true,
+        "production_authorized": false,
+        "scientific_acceptance": false,
+        "novelty_qualified": false,
+        "required_recomputation": [
+          "hydrology",
+          "climate",
+          "refinement",
+          "joins",
+          "morphology",
+          "gis_export"
+        ],
+        "metric_kind": "registered_latlon",
+        "metric_frame": {
+          "H": 257,
+          "W": 257,
+          "lat_n": 40.0,
+          "lon_w": 80.0,
+          "dlat_deg": 0.00027252377270771947,
+          "dlon_deg": 0.00035539096192403345
+        },
+        "noise_geometry": {
+          "projection": "local orthographic",
+          "minimum_radial_scale": 0.999999629427891,
+          "maximum_linear_distortion_fraction": 3.705721089986014e-07,
+          "nominal_wavelength_units": "chart metres",
+          "chart_pitch_m": 49.949001520872116,
+          "chart_shape": [
+            262,
+            262
+          ],
+          "nominal_largest_lattice_m": 4000.0,
+          "native_source_patch": false,
+          "normalization": "whole component zero mean and unit variance"
+        },
+        "relief_window": "1000 m meridian by centre-parallel angular box; bilinear clipped boundaries",
+        "complete_relief_centres": 1974,
+        "channel_width_units": "metres",
+        "initial_witness": {
+          "target_grade": 0.005,
+          "adaptive_edges": 2484,
+          "minimum_witness_grade": 0.0024999999627470975,
+          "metric_edge_units": "metres",
+          "authored_river": false,
+          "universal_target_grade": false,
+          "baseline_directions_required": false,
+          "error_bracket_m": [
+            28.278930657162178,
+            28.278930677777367
+          ],
+          "error_search_iterations": 32,
+          "maximum_request_error_m": 28.2789306640625,
+          "request_reference": "float32 request with exact fixed controls",
+          "exact_optimizer": false,
+          "selection": "bounded_tree_l2",
+          "selection_objective": "unweighted squared request error on the selected forest",
+          "selection_continuous_blocks_pooled": 15670,
+          "selection_max_rounding_adjustment_m": 0.00042917869373582107,
+          "selection_exact_float32_optimizer": false,
+          "selection_named_array_bytes_upper_bound": 4755784,
+          "path_guidance": "request_floor_topology",
+          "prior_sse": 491745.9367766612,
+          "proposal": "request_floor_topology",
+          "accepted": true,
+          "pooled_blocks": 5634,
+          "sse": 418800.6291002534
+        },
+        "baseline_directions_required": false,
+        "construction": {
+          "max_initial_adjustment_m": 30.131328581968866,
+          "max_cut_m": 60.26265716393773,
+          "minimum_grade": 0.005
+        },
+        "witness": {
+          "target_grade": 0.005,
+          "adaptive_edges": 12541,
+          "minimum_witness_grade": 5.395548416998722e-07,
+          "metric_edge_units": "metres",
+          "authored_river": false,
+          "universal_target_grade": false,
+          "baseline_directions_required": false,
+          "error_bracket_m": [
+            12.825630184141703,
+            12.825630188000225
+          ],
+          "error_search_iterations": 32,
+          "maximum_request_error_m": 12.825630187988281,
+          "request_reference": "float32 request with exact fixed controls",
+          "exact_optimizer": false,
+          "selection": "bounded_tree_l2",
+          "selection_objective": "unweighted squared request error on the selected forest",
+          "selection_continuous_blocks_pooled": 4292,
+          "selection_max_rounding_adjustment_m": 0.0001983642578125,
+          "selection_exact_float32_optimizer": false,
+          "selection_named_array_bytes_upper_bound": 4755784,
+          "path_guidance": "rejected",
+          "prior_sse": 65827.68039680581,
+          "proposal": "request_floor_topology",
+          "accepted": false,
+          "reason": "infeasible_topology_intervals",
+          "conflicting_cells": 42
+        },
+        "final_conditioning_raises": 0,
+        "maximum_initial_downward_adjustment_m": 28.278927153704004,
+        "maximum_cut_relaxation_m": 12.825630187988281,
+        "maximum_added_cut_m": 12.71575927734375,
+        "maximum_total_cut_m": 16.572227478027344,
+        "requested_cut_volume_m3": 481129628.43304086,
+        "realized_cut_volume_m3": 471779044.878392,
+        "witness_is_authored_geography": false,
+        "optimal_projection": false
+      }
+    }
+  ],
+  "arrays_sha256": "92de28f5af1907fdf4cde30dde5d8d346ad5d963976ce1308f8f7d75bd1bad23",
+  "source_profile_sha256": "40e8f1f4fc9575105aad80da09d6a59c8054e6f430f02e3c7be169de8bfd58c0",
+  "descriptor_source_sha256": "efd299d723bdf5d0c585c4c94fa23f291a5fe7ad0c0dd821b6298a35bac4530d",
+  "prototype_sha256": "596b11312b27a283ac00d06cbb64b09d275a9d91b49836371a9fa0a85faa8f88"
+}
