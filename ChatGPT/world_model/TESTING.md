@@ -37,6 +37,8 @@ To read back retained project evidence locally, add `--verify-local-assets` to t
 
 ## Coverage and limits
 
+`test_witness_construction.py` exercises the explicit v142 bounded-witness component route. Six regressions cover branching drainage and a fixed interior anchor, physical edge units and adaptive grades, infeasible inputs, exact v141 default behavior, bounded initial displacement/cut-only dissection, and journal retention/resume. Requested versus realized initialization and dissection remain separate arrays. Independent raw-neighbor routing checks every temporary fixture cell. The real-unit route and its pre-construction size hold are unchanged; no test result qualifies morphology, novelty, physical erosion or full-size execution. The new method is a greedy feasible projection onto a numerical witness forest, not an authored river network or an optimal terrain fit.
+
 | Risk / technique | Reusable coverage |
 |---|---|
 | Unit and contract checks | Existing geometry, units, cell areas, graph routing, water balances, identity and typed stage/completion contracts |
