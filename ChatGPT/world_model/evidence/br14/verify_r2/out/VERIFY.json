@@ -1,0 +1,126 @@
+{
+  "passed": true,
+  "candidate_blob_sha256": "b3efd99a0e626333105b2127d28f7591cdfc30466852f75d8d19ec4bc99e6604",
+  "prior_blob_sha256": "9b3a9eef43a616e463868ffe3608ce9bc2248275298edc6fc33c0a40ca1dcf2e",
+  "cells": 65536,
+  "fixed_cells": 1274,
+  "witness_edges": 65280,
+  "stage_routing": {
+    "baseline": {
+      "reached_cells": 65536,
+      "interior_sinks": 0,
+      "common_interior_channel_cells": 28917,
+      "channel_east_west_fraction": 1.0,
+      "channel_cardinal_fraction": 1.0,
+      "channel_baseline_direction_fraction": 1.0,
+      "channel_straight_remaining_m_p50_p90_max": [
+        2699.25794005394,
+        4048.8778576254845,
+        4399.656504392624
+      ]
+    },
+    "initial": {
+      "reached_cells": 65536,
+      "interior_sinks": 0,
+      "common_interior_channel_cells": 4838,
+      "channel_east_west_fraction": 0.6399338569656883,
+      "channel_cardinal_fraction": 0.6849937990905333,
+      "channel_baseline_direction_fraction": 0.6399338569656883,
+      "channel_straight_remaining_m_p50_p90_max": [
+        149.8994417488575,
+        749.7239671647549,
+        2898.680289281157
+      ]
+    },
+    "requested_carved": {
+      "reached_cells": 7809,
+      "interior_sinks": 94,
+      "common_interior_channel_cells": 3605,
+      "channel_east_west_fraction": 0.6188626907073509,
+      "channel_cardinal_fraction": 0.6807212205270458,
+      "channel_baseline_direction_fraction": 0.6185852981969486,
+      "channel_straight_remaining_m_p50_p90_max": [
+        141.40783512139086,
+        549.5358482003212,
+        1767.4518834750859
+      ]
+    },
+    "final": {
+      "reached_cells": 65536,
+      "interior_sinks": 0,
+      "common_interior_channel_cells": 3840,
+      "channel_east_west_fraction": 0.6622395833333333,
+      "channel_cardinal_fraction": 0.7078125,
+      "channel_baseline_direction_fraction": 0.6622395833333333,
+      "channel_straight_remaining_m_p50_p90_max": [
+        149.91699904203415,
+        849.8203836381435,
+        3252.186942295447
+      ]
+    },
+    "prior_final": {
+      "reached_cells": 65536,
+      "interior_sinks": 0,
+      "common_interior_channel_cells": 3062,
+      "channel_east_west_fraction": 0.3125408229915088,
+      "channel_cardinal_fraction": 0.49869366427171785,
+      "channel_baseline_direction_fraction": 0.30960156760287394,
+      "channel_straight_remaining_m_p50_p90_max": [
+        100.0,
+        300.0,
+        919.2388155425118
+      ]
+    }
+  },
+  "common_measurement_cells": 37059,
+  "maximum_initial_displacement_m": 30.131317138671875,
+  "maximum_total_cut_m": 16.572227478027344,
+  "maximum_relaxed_cut_m": 16.572235107421875,
+  "cut_relaxed_cells": 21520,
+  "requested_cut_cells": 43047,
+  "completely_cancelled_cut_cells": 5740,
+  "realized_fraction_of_requested_cut_volume": 0.6291599144369482,
+  "retained_perturbation_rms_ratio": 0.8012189004552364,
+  "source_comparisons": {
+    "slope_p50_deg": {
+      "value": 2.5438874881859093,
+      "bounds": [
+        1.085242444059251,
+        3.5071713704301732
+      ],
+      "inside": true
+    },
+    "slope_p90_deg": {
+      "value": 5.31757126055659,
+      "bounds": [
+        3.0658540246687824,
+        9.332333027081525
+      ],
+      "inside": true
+    },
+    "relief_1km_mw_m": {
+      "value": 47.334185601888976,
+      "bounds": [
+        18.784896850585938,
+        54.0
+      ],
+      "inside": true
+    },
+    "structure_hurst": {
+      "value": 0.7406334226942278,
+      "bounds": [
+        0.42106384436143396,
+        0.7298952535465739
+      ],
+      "inside": false
+    }
+  },
+  "descriptor_readback": "Existing consumer repeated exactly; slope quantiles also checked independently. Relief/Hurst not a new independent measurement implementation.",
+  "limitations": [
+    "Raw routing of requested dissection may stop at pits; it is not complete hydrology.",
+    "Directional metrics reuse the prior review 0.1 km2 display threshold; no realism cutoff is asserted.",
+    "Prior v136 uses square geometry/noise, new v142 uses a spherical chart: matching seed does not make requested noise fields identical.",
+    "No Earth morphology/novelty acceptance or full-size execution release."
+  ],
+  "scientific_acceptance": false
+}
