@@ -234,3 +234,147 @@ def project_witness(origin, desired, fixed, ports, receiver, order, drops, *, do
              and np.all(result[edge].astype(float)-result[r[edge]] >= d[edge]),
              'Witness selection violated declared bounds')
     return result.reshape(z.shape), lo.reshape(z.shape), hi.reshape(z.shape)
+
+
+@njit(cache=True)
+def _interval_flood(origin, lower, upper, ports, vectors, h, w, grade):
+    """Least feasible levels over all D8 paths, with hard per-cell ceilings.
+
+    Extend the existing erosion heap/metric kernel. Unlike fill_epsilon,
+    finalize on pop: unequal edge costs can improve a queued cell. Strict
+    positive, inward-rounded extensions make settled labels permanent.
+    Every edge is considered once from its settled parent (at most 8N).
+    """
+    n = origin.size
+    levels = np.full(n, np.inf, np.float32)
+    receiver = np.full(n, -1, np.int32)
+    drops = np.zeros(n, np.float64)
+    order = np.empty(n, np.int64)
+    settled = np.zeros(n, np.uint8)
+    hz = np.empty(9*n, np.float64)
+    hi = np.empty(9*n, np.int32)
+    size = count = 0
+    for i in range(n):
+        if ports[i]:
+            levels[i] = lower[i]
+            size = erosion._heap_push(hz, hi, size, float(levels[i]), i)
+    while size:
+        level, parent, size = erosion._heap_pop(hz, hi, size)
+        if settled[parent]:
+            continue
+        settled[parent] = 1
+        order[count] = parent
+        count += 1
+        py, px = parent//w, parent%w
+        for d in range(8):
+            dy, dx = erosion.D8_DY[d], erosion.D8_DX[d]
+            y, x = py+dy, px+dx
+            if not (0 <= y < h and 0 <= x < w):
+                continue
+            child = y*w+x
+            if settled[child] or ports[child]:
+                continue
+            length = erosion._step_len_m(vectors[0], vectors[1], vectors[2], vectors[3], child, -dy, -dx)
+            drop = grade*length
+            fall = float(origin[child])-float(origin[parent])
+            if fall > 0:
+                drop = min(drop, .5*fall)
+            value = max(lower[child], _inward_up(np.float32(level), drop))
+            if value <= upper[child] and value < levels[child]:
+                levels[child] = value
+                receiver[child] = parent
+                drops[child] = drop
+                size = erosion._heap_push(hz, hi, size, float(value), child)
+    return levels, receiver, order[:count][::-1].copy(), drops
+
+
+def _rounded_interval(lower, upper):
+    lo, hi = lower.astype(np.float32), upper.astype(np.float32)
+    lo = np.where(lo.astype(float) < lower, np.nextafter(lo, np.float32(np.inf)), lo)
+    hi = np.where(hi.astype(float) > upper, np.nextafter(hi, np.float32(-np.inf)), hi)
+    return lo, hi
+
+
+def project_requested(origin, desired, fixed, ports, geometry, *, down_m, up_m, minimum_grade):
+    """Select a receiving forest within actual bounds, guided by the request.
+
+    First prove existence using all allowed intervals. Then bisect a uniform
+    height-error bracket for 32 rounds, retaining only feasible certificates.
+    This is bounded minimax guidance, not an exact optimizer or morphology
+    claim. A feasible float32 request is returned exactly. Paths may go uphill
+    in the incidental origin. Its descending edges only supply local grade
+    fallbacks, as in baseline_witness; their directions are never compulsory.
+    """
+    z, locked, outlets = _inputs(origin, fixed, ports)
+    _require(z.dtype == np.float32 and z.size <= 262144,
+             'Requested construction is limited to float32 component fixtures')
+    wish = np.asarray(desired, dtype=np.float32)
+    _require(wish.shape == z.shape and np.isfinite(wish).all(), 'Finite requested stage required')
+    _require(type(minimum_grade) in (int, float) and np.isfinite(minimum_grade)
+             and minimum_grade > 0, 'Positive local grade target required')
+    vectors = tuple(np.asarray(geometry[k], dtype=float) for k in ('gyy','gxy','gyx','gxx'))
+    _require(all(v.shape == z.shape and np.isfinite(v).all() for v in vectors)
+             and np.all(abs(vectors[0]*vectors[3]-vectors[1]*vectors[2]) > 0),
+             'Registered nondegenerate metric geometry required')
+    vectors = tuple(v.ravel() for v in vectors)
+    caps = []
+    for cap in (down_m, up_m):
+        v = np.asarray(cap, dtype=float)
+        _require((v.ndim == 0 or v.shape == z.shape) and np.isfinite(v).all()
+                 and np.all(v >= 0), 'Nonnegative registered adjustment budget required')
+        caps.append(np.broadcast_to(v, z.shape).ravel())
+    rawlo, rawhi = z.ravel().astype(float)-caps[0], z.ravel().astype(float)+caps[1]
+    _require(np.isfinite(rawlo).all() and np.isfinite(rawhi).all(), 'Finite interval endpoints required')
+    lower, upper = _rounded_interval(rawlo, rawhi)
+    lower[locked.ravel()] = upper[locked.ravel()] = z.ravel()[locked.ravel()]
+    wish = wish.copy().ravel()
+    wish[locked.ravel()] = z.ravel()[locked.ravel()]
+    _require(np.isfinite(lower).all() and np.isfinite(upper).all() and np.all(lower <= upper),
+             'Infeasible requested intervals')
+    def flood(lo, hi):
+        return _interval_flood(z.ravel(), lo, hi, outlets.ravel(), vectors, *z.shape, minimum_grade)
+    certificate = flood(lower, upper)
+    _require(len(certificate[2]) == z.size, 'No drainage path within declared height intervals')
+    def trial(error):
+        lo, hi = _rounded_interval(np.maximum(lower.astype(float), wish.astype(float)-error),
+                                   np.minimum(upper.astype(float), wish.astype(float)+error))
+        if np.any(lo > hi):
+            return None
+        candidate = flood(lo, hi)
+        return (candidate, lo, hi) if len(candidate[2]) == z.size else None
+    best = trial(0.)
+    left = right = 0.
+    iterations = 0
+    if best is None:
+        right = float(np.max(abs(certificate[0].astype(float)-wish)))
+        best = trial(right)
+        _require(best is not None, 'Feasible error bracket lost')
+        for _ in range(32):
+            middle = .5*(left+right)
+            candidate = trial(middle)
+            iterations += 1
+            if candidate is None:
+                left = middle
+            else:
+                right, best = middle, candidate
+    (feasible, receiver, order, drops), lo, hi = best
+    _validate_witness(feasible.reshape(z.shape), locked, outlets, receiver, order, drops)
+    lo, hi = _close_witness_intervals(lo, hi, receiver, order, drops)
+    result = _select_witness(wish, lo, hi, receiver, order, drops)
+    edge = receiver >= 0
+    _require(np.all(result.astype(float) >= rawlo) and np.all(result.astype(float) <= rawhi)
+             and np.array_equal(result[locked.ravel()], z.ravel()[locked.ravel()])
+             and np.all(result[edge].astype(float)-result[receiver[edge]] >= drops[edge]),
+             'Requested selection violated declared bounds')
+    ids = np.flatnonzero(edge)
+    y, x = np.divmod(ids, z.shape[1]); py, px = np.divmod(receiver[ids], z.shape[1])
+    lengths = np.hypot((py-y)*vectors[0][ids]+(px-x)*vectors[2][ids],
+                       (py-y)*vectors[1][ids]+(px-x)*vectors[3][ids])*1000.
+    metadata = dict(target_grade=minimum_grade, adaptive_edges=int(np.sum(drops[ids] < minimum_grade*lengths)),
+        minimum_witness_grade=float(np.min(drops[ids]/lengths)), metric_edge_units='metres',
+        authored_river=False, universal_target_grade=False, baseline_directions_required=False,
+        error_bracket_m=[left,right], error_search_iterations=iterations,
+        maximum_request_error_m=float(np.max(abs(result.astype(float)-wish))),
+        request_reference='float32 request with exact fixed controls', exact_optimizer=False)
+    return (result.reshape(z.shape), lo.reshape(z.shape), hi.reshape(z.shape),
+            receiver, drops, metadata)

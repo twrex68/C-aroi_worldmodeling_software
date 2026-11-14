@@ -12,7 +12,9 @@ For each software change:
 
 The JSON attestation binds the tested source revision rather than its own future commit ID, avoiding a self-reference. Verify the source relationship again at the final commit. Keep prior attestations; do not rewrite historical reports as if they tested later code. Record the actual tested platform, not a former hosted platform matrix. Local resource accounting and scientific/author gates are unchanged.
 
-Current evidence: [14 November br14 evidence-only attestation](20261114_br14_local.json), carrying forward 405 tests with zero skips after all 10,939 inputs and the file set match. One saved component drains and preserves controls but is held for visible horizontal terracing. No fresh suite or production-code change.
+Current evidence: [14 November rp14 local pass](20261114_rp14_local.json), 410 tests, zero skips, bound to 10,942 unchanged inputs. Requested-terrain path selection and historical defaults pass; saved morphology review and full LP remain held.
+
+Earlier evidence: [14 November br14 evidence-only attestation](20261114_br14_local.json), carrying forward 405 tests with zero skips after all 10,939 inputs and the file set match. One saved component drains and preserves controls but is held for visible horizontal terracing. No fresh suite or production-code change.
 
 Earlier evidence: [13 November fi13 local pass](20261113_fi13_local.json), 405 tests, zero skips, bound to 10,939 unchanged inputs. Bounded-witness component integration and historical default custody pass; real terrain and morphology remain held.
 
