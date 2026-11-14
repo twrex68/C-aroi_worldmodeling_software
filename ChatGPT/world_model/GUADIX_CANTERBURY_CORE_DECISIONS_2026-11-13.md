@@ -26,7 +26,11 @@ The first verifier required identical sorted IDs at tied nearest-fault distances
 
 The eight A1 reference landscapes and all other qualification counts remain unchanged. Neither source completes a missing class bank, and the full 50 m Lishan/Palantine test plate remains held. No new resource increase or layout is requested for this completed pass.
 
-Wall-clock: pending closed owner checkpoint.
-Compute and disk consumed: pending closed owner and retained-output inventory.
-Files added: pending retained-output inventory.
-Product value: stops treating modified or undersized support as a qualified training landscape and identifies the next accepted source lead.
+## Closed local validation and resources
+
+All seven owners are closed, including the retained verifier failure. The fresh complete local run passes 395 tests, zero skips. The [attestation](attestations/20261113_gq13_local.json) binds all 10,934 pre/post input identities. No hosted CI is used. **360.02 owned seconds and 3,623,731,976 output bytes remain.** The approved 200 seconds were credited once. No further resource allowance, layout or terrain attempt is requested for this completed pass. The [next-action record](evidence/gq13/NEXT_ACTION.json) preserves the accepted backup lead and its uncompleted qualification/acquisition gates.
+
+Wall-clock since reservation: 740.011 seconds through this checkpoint.
+Compute and disk consumed: 107.332520700 owned seconds; 6,707,201 conservatively inventoried bytes; no pre-owner charge.
+Files added: 105 retained round files plus work record and attestation; shared metadata edits are inventoried.
+Product value: explicit source deferral and a bounded structural-core proposal prevent unreliable support from entering the 50 m district carvers.
