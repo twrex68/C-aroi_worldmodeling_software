@@ -1,0 +1,24 @@
+{
+  "status": "PREPARED_READ_ONLY_ORPHAN_AUDIT",
+  "next_action": "Audit the retained attempt20 arrays without regenerating terrain or promoting an orphan to a production checkpoint. Use the still-unused approved layout for a clearly labelled diagnostic review only after independent all-cell checks. This90-second,50MB pass fits existing resources and needs no new terrain attempt, layout allowance, processing time or storage. Production completion remains held because no commit/state record was published.",
+  "planning_owned_seconds": 90,
+  "planning_output_bytes": 50000000,
+  "additional_owned_seconds_requested": 0,
+  "additional_output_bytes_requested": 0,
+  "additional_terrain_attempts_requested": 0,
+  "additional_layouts_requested": 0,
+  "existing_unused_layout_approval": "ChatGPT/world_model/evidence/il14/APPROVAL.json",
+  "stages": [
+    {"name": "saved_identity_and_source_recheck", "seconds": 5},
+    {"name": "independent_orphan_array_audit", "seconds": 60},
+    {"name": "one_labelled_diagnostic_layout", "seconds": 20},
+    {"name": "close_and_report", "seconds": 5}
+  ],
+  "pass_condition": "Independently verify every field/control, raw and witnessed drainage, physical intervals, receiving crossings and unchanged descriptors from the saved arrays. Explicitly distinguish unavailable producer metadata from independently derived measurements. Only then render the one diagnostic layout.",
+  "fail_condition": "Retain the failed audit, state what could not be verified and stop. Do not fabricate REPORT.json, a commit record, recovered runtime metadata or scientific acceptance.",
+  "production_change": false,
+  "terrain_generation": false,
+  "automatic_resume": false,
+  "frozen_failed_run_modified": false,
+  "future_publication_note": "Existing commit_file intentionally creates two names for one payload before removing the staging alias. Any future approved generation must budget both logical names (the prior2.5GB per-job cap did so), while reporting unique retained bytes separately. The1.25GB il14 cap was a planning error, not a disk shortage."
+}
