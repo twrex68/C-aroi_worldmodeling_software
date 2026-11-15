@@ -1,0 +1,13 @@
+# Joint initialization and final path test
+
+Serves S1 and the reusable generator. The author continues the proposed bounded test. Preserve frozen bf14 controls/seed/geometry, cg14 initial and final error references and caps, physical limits, and morphology ranges. No production edit, real terrain attempt, layout or acquisition. A failed test is retained, not a reason to change those conditions.
+
+One prescribed construction: retain the existing generated incision field C=I0-F0 while changing both initial and final heights together, I=F+C. This is an internal generated witness, not Earth-height copying. Seek one new shared receiving forest, rather than freezing either old forest. For child-minus-parent incision difference c and final fall f, initial fall is f+c. Initial drainage needs f+c >= dI, with dI derived from the unchanged baseline/metric grade law. Final drainage then needs f >= min(gL, .5*(f+c)). Because the first inequality makes initial fall positive, the two reduce to:
+
+`f >= max(dI-c, min(gL,c))`.
+
+This derived edge drop is positive. Extend the existing all-path heap with this edge calculation, then reuse its existing interval closure and bounded forest selector. The final-height interval intersects original initial physical and error intervals shifted by C with the frozen final-reference error interval. Controls stay singleton. C must remain within the original cut budget. Exact stored float32 initial heights must equal F+C; refuse any representability or physical/drop violation rather than weaken it.
+
+The internal preference minimizing the unweighted sum of the two original squared errors is `(initial_reference-C+final_reference)/2`. This preference is not a replacement error reference. Report and gate each original squared error and maximum error separately. Mechanical success alone is not adoption. This restricted common-forest, fixed-incision family may be infeasible even when other joint constructions exist; report only that scoped conclusion.
+
+First check the edge equivalence and tiny exhaustive cases, including no incision, constant/variable incision, rotations/reflections, exact controls and narrow intervals. Then apply the same method once to the 177,317-cell fixture. Use complete independent saved-field/drop/route and Bellman checks. No parameter sweep or automatic retry. The expected total is 180 seconds, with 600 seconds maximum per intended-short job; four CPUs, one numerical thread, 4 GiB, 64 GiB disk floor and 80 MB retained output. Arrays are bounded to component size, with about 300 named bytes per cell plus heap/runtime; enforce the existing owner memory cap. Large per-cell evidence belongs in compressed arrays, not expanded JSON.

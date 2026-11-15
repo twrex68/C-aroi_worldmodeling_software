@@ -124,3 +124,6 @@ The hg14 guidance experiment retains both pre-guidance and frozen historical ref
 
 
 The sf14 evidence pass verifies four all-path cases and every boundary crossing for the 3034-cell obstruction. Shared-stage interval certificates preserve both original error references and all witness constraints. A zero-direction segment and a local corridor distinguish mechanical feasibility from morphology improvement; the complete fixture remains unchanged. Thirty generic cases check all 240 corridor corners. The 443-test cg14 pass carries under all 10956 source identities/file set. No fresh suite or production adoption. See SHARED_DRAINAGE_FEASIBILITY_2026-11-14.md.
+
+
+The jt14 fixed-incision joint-path prototype is checked against both original stage edge laws, not just its reduced formula. Exact rational tests and exhaustive represented-height cases verify the reduction. Complete original-reference errors and morphology remain separate acceptance gates; improved combined SSE cannot replace per-stage fidelity. Independent tree closure and a relaxed pointwise error bound exclude the selected tree only, not all joint methods. The unchanged 443-test pass carries under all 10956 identities/file set. No production adoption or fresh suite. See JOINT_DRAINAGE_TOPOLOGY_2026-11-14.md.
