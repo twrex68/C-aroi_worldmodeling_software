@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\ChatGPT\world_model\evidence\cg14\probe.py", line 60, in <module>
+    compare('unequal_ports_variable_metric',z,wish,fixed,ports,variable,4.,4.)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\ChatGPT\world_model\evidence\cg14\probe.py", line 28, in compare
+    old=ORIGINAL(z,wish,fixed,ports,g,down_m=down,up_m=up,minimum_grade=.005,selection='bounded_tree_l2',path_guidance='request_floor')
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\ChatGPT\world_model\drainage_contracts.py", line 467, in project_requested
+    _validate_witness(feasible.reshape(z.shape), locked, outlets, receiver, order, drops, cell_limit=cell_limit)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\ChatGPT\world_model\drainage_contracts.py", line 257, in _validate_witness
+    _require(np.isfinite(d).all() and np.all(d[ids] > 0)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+             and np.all(z.ravel()[ids].astype(float)-z.ravel()[r[ids]] >= d[ids]),
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+             'Positive feasible witness drops required')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\ChatGPT\world_model\drainage_contracts.py", line 15, in _require
+    raise ContractError(message)
+world_model.contracts.ContractError: Positive feasible witness drops required
