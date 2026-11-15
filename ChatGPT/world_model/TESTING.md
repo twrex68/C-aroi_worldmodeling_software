@@ -109,3 +109,6 @@ The former Windows/Linux hosted workflow remains in Git history. The current [lo
 
 
 The evidence-only bf14 shallow-baseline comparison freezes measured-gradient controls before running v145 and v146. It reproduces below-range slope/Hurst and long straight drainage; v146 falls back to identical failed heights. The 435-test pg14 pass is carried only under all 10953 unchanged identities and complete file set. Fresh independent saved-field checks are separate owned jobs, not a fresh full-suite claim. See SHALLOW_BASELINE_FAILURE_FIXTURE_2026-11-14.md.
+
+
+The evidence-only tc14 pass traces all 127 bf14 proposal conflicts to one request-error upper cap, verifies each path independently, and checks a derived single-cap threshold without selecting new heights. The original physical and minimax obligations remain unchanged. The 435-test pass carries under the exact 10953-input identity set; fresh diagnostic tests are separately recorded. See REQUEST_FLOOR_CONFLICT_DIAGNOSIS_2026-11-14.md.
