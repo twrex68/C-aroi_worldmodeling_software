@@ -1,0 +1,5 @@
+The new analytical construction chooses initialization and final drainage paths together while retaining the internally generated incision field. It changes over 60,000 paths at each stage, drains all 177,317 cells, and preserves exact controls, physical limits and both original maximum-error caps.
+
+The candidate remains held: final squared error worsens and three morphology measures fail. An independently certified lower bound proves that this particular closed shared tree cannot meet the old final squared-error gate, regardless of objective weights. That finding does not extend to all joint paths, separate stage forests or variable incision.
+
+Validation: 2,646 rational edge checks, all 3,000 represented fields across 24 tiny cases, complete original-law/raw-route checks on the larger analytical fixture, and independent tree closure/lower-bound verification. All five owners completed successfully. The 443-test zero-skip result carries under all 10,956 unchanged identities and the complete file set; no fresh full suite or hosted Actions. No production adoption, real terrain attempt or layout.
