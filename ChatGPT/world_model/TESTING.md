@@ -121,3 +121,6 @@ The sl14 evidence-only pass exactly replays v147 and separates physical clipping
 
 
 The hg14 guidance experiment retains both pre-guidance and frozen historical reference arrays. Per-call cap preservation cannot substitute for the original end-to-end error cap when initialization changes the later request. Independent fields, 21 transfer cases, full bound-source contradictions and all-path feasibility checks keep these claims separate. Extra conservative old-stage envelopes are distinguished from author requirements. The unchanged 443-test cg14 pass carries under all 10956 identities/file set; no production adoption or fresh suite. See DRAINAGE_HEADROOM_GUIDANCE_2026-11-14.md.
+
+
+The sf14 evidence pass verifies four all-path cases and every boundary crossing for the 3034-cell obstruction. Shared-stage interval certificates preserve both original error references and all witness constraints. A zero-direction segment and a local corridor distinguish mechanical feasibility from morphology improvement; the complete fixture remains unchanged. Thirty generic cases check all 240 corridor corners. The 443-test cg14 pass carries under all 10956 source identities/file set. No fresh suite or production adoption. See SHARED_DRAINAGE_FEASIBILITY_2026-11-14.md.
