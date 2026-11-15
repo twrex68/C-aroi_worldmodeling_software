@@ -1,0 +1,5 @@
+Drainage-aware guidance changes terrain structure, but the experiment fails the frozen final request error cap. The strict follow-up is also held. Separate complete feasibility checks distinguish extra conservative bounds from the original requirements and show that this initializer still leaves 3,034 cells unable to drain within the original error reference and cut limits.
+
+This PR records reproducible experiments and their failed acceptance conditions. No production, manifest, control, physical-limit or morphology-range change. No new real attempt or layout.
+
+Validation: independent checks of all 22 saved fields, 21 transfer cases, original-reference errors, 12 exact interval conflicts and three all-path certificates. The existing 443-test zero-skip pass carries only after all 10,956 identities and the complete file set match. No fresh full suite or hosted Actions. Three failed owner receipts remain retained, including one output-budget stop and a corrected diagnostic skip-list type assertion.
