@@ -127,3 +127,6 @@ The sf14 evidence pass verifies four all-path cases and every boundary crossing 
 
 
 The jt14 fixed-incision joint-path prototype is checked against both original stage edge laws, not just its reduced formula. Exact rational tests and exhaustive represented-height cases verify the reduction. Complete original-reference errors and morphology remain separate acceptance gates; improved combined SSE cannot replace per-stage fidelity. Independent tree closure and a relaxed pointwise error bound exclude the selected tree only, not all joint methods. The unchanged 443-test pass carries under all 10956 identities/file set. No production adoption or fresh suite. See JOINT_DRAINAGE_TOPOLOGY_2026-11-14.md.
+
+
+The er14 evidence-only path selector tests both original stage errors independently before fitting. 3000 exhaustive fields, 48 tiny proposals and 24 exact nulls pass; the larger fixture verifies conservative routing refusal and a certified selected-tree error exclusion. The all-path lower bound does not exclude every shared tree. All 10956 identities/file set preserve the 443-test pass; no fresh suite, fitted large pair or production adoption. See ORIGINAL_ERROR_PATH_SELECTION_2026-11-14.md.
