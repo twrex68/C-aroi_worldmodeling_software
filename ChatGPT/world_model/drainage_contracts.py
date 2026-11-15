@@ -106,6 +106,10 @@ def _inward_up(value, drop):
         rounded = np.nextafter(rounded, np.float32(np.inf))
     if rounded <= value:
         rounded = np.nextafter(value, np.float32(np.inf))
+    # The float64 sum can itself round away a sub-ULP part of drop.
+    # Judge the represented difference, not only the rounded sum.
+    if np.float64(rounded) - np.float64(value) < drop:
+        rounded = np.nextafter(rounded, np.float32(np.inf))
     return rounded
 
 
@@ -117,6 +121,8 @@ def _inward_down(value, drop):
         rounded = np.nextafter(rounded, np.float32(-np.inf))
     if rounded >= value:
         rounded = np.nextafter(value, np.float32(-np.inf))
+    if np.float64(value) - np.float64(rounded) < drop:
+        rounded = np.nextafter(rounded, np.float32(-np.inf))
     return rounded
 
 
@@ -399,10 +405,13 @@ def project_requested(origin, desired, fixed, ports, geometry, *, down_m, up_m, 
     request. Otherwise it proposes one request-floor forest, closes it against
     the unchanged minimax intervals and uses the same L2 fit. Only a strict
     float32 squared-error improvement replaces the existing result. Provisional
-    flood levels are not terrain. This option remains component-size only.
+    flood levels are not terrain. Explicit ceiling_guided additionally caps
+    its preference floor by the existing feasible upper witness. This proves
+    a new topology can fit inside the original error box, without privileging
+    any coordinate, world or baseline direction. Both options are component-only.
     """
     _require(type(selection) is str and selection in ("root_first", "bounded_tree_l2"), "Unknown requested selection")
-    _require(type(path_guidance) is str and path_guidance in ("none", "request_floor"),
+    _require(type(path_guidance) is str and path_guidance in ("none", "request_floor", "ceiling_guided"),
              'Unknown requested path guidance')
     _require(path_guidance == "none" or selection == "bounded_tree_l2",
              'Request-guided paths require bounded tree L2 selection')
@@ -465,7 +474,7 @@ def project_requested(origin, desired, fixed, ports, geometry, *, down_m, up_m, 
                 right, best = middle, candidate
     (feasible, receiver, order, drops), lo, hi = best
     _validate_witness(feasible.reshape(z.shape), locked, outlets, receiver, order, drops, cell_limit=cell_limit)
-    if path_guidance == "request_floor":
+    if path_guidance != "none":
         open_lo, open_hi = lo.copy(), hi.copy()
     lo, hi = _close_witness_intervals(lo, hi, receiver, order, drops)
     selection_report = {}
@@ -481,7 +490,7 @@ def project_requested(origin, desired, fixed, ports, geometry, *, down_m, up_m, 
             selection_named_array_bytes_upper_bound=72*z.size+256)
     else:
         result = _select_witness(wish, lo, hi, receiver, order, drops)
-    if path_guidance == "request_floor":
+    if path_guidance != "none":
         # These additions are bounded linear arrays. The conservative extra
         # named-array allowance is 256N+1024 bytes, excluding native workspace
         # and the caller's existing arrays. No whole-producer bound is claimed.
@@ -526,6 +535,50 @@ def project_requested(origin, desired, fixed, ports, geometry, *, down_m, up_m, 
                             selection_max_rounding_adjustment_m=float(np.max(abs(result.astype(float)-fitted))))
                     else:
                         guidance['guidance_rejection'] = 'no_strict_error_improvement'
+        if path_guidance == "ceiling_guided":
+            # The selected closed upper field H satisfies the retained forest.
+            # L <= G=clip(request,L,H) <= H <= U. Therefore [G,U] contains
+            # a feasible witness, and a complete flood must exist. Close its
+            # new forest against the ORIGINAL [L,U], not the preference G.
+            # Peak named arrays include retained proposal and L2 workspace:
+            # conservative extra allowance 512N+2048, native workspace excluded.
+            guidance['guidance_additional_named_bytes_bound'] = 512*z.size+2048
+            guidance['ceiling_guidance_attempted'] = False
+            if not guidance['guidance_pointwise_squared_error_bound_attained']:
+                edge = receiver >= 0
+                _require(np.all(hi >= open_lo) and np.all(hi <= open_hi)
+                         and np.array_equal(hi[locked.ravel()], z.ravel()[locked.ravel()])
+                         and np.all(hi[edge].astype(float)-hi[receiver[edge]] >= drops[edge]),
+                         'Ceiling guidance requires a feasible retained upper witness')
+                preference = np.minimum(np.maximum(wish, open_lo), hi)
+                proposal = flood(preference, open_hi)
+                _require(len(proposal[2]) == z.size and np.isfinite(proposal[0]).all(),
+                         'Ceiling-guided feasible topology lost')
+                _, pr, po, pd = proposal
+                pl, ph = _close_witness_intervals(open_lo, open_hi, pr, po, pd)
+                _require(np.all(pl <= ph), 'Ceiling-guided original intervals conflict')
+                fitted, pooled = _least_squares_forest(wish, pl, ph, pr, po, pd)
+                projected = _select_witness(np.clip(fitted, pl, ph).astype(np.float32), pl, ph, pr, po, pd)
+                prior_sse = float(np.sum((result.astype(float)-wish)**2))
+                prior_error = float(np.max(abs(result.astype(float)-wish)))
+                proposed_sse = float(np.sum((projected.astype(float)-wish)**2))
+                proposed_error = float(np.max(abs(projected.astype(float)-wish)))
+                accepted = proposed_sse < prior_sse and proposed_error <= prior_error
+                guidance.update(ceiling_guidance_attempted=True, ceiling_guidance_accepted=accepted,
+                    ceiling_prior_sse=prior_sse, ceiling_proposed_sse=proposed_sse,
+                    ceiling_prior_maximum_error_m=prior_error,
+                    ceiling_proposed_maximum_error_m=proposed_error,
+                    ceiling_complete_cells=int(len(po)), ceiling_conflicts=0)
+                if accepted:
+                    # Retain the first proposal's rejection under an unambiguous
+                    # historical name; it is not a rejection of this selection.
+                    for key in ('guidance_rejection', 'guidance_conflicting_cells'):
+                        if key in guidance:
+                            guidance['request_floor_'+key] = guidance.pop(key)
+                    result, lo, hi, receiver, order, drops = projected, pl, ph, pr, po, pd
+                    guidance['guidance_selected'] = 'ceiling_guided_topology'
+                    selection_report.update(selection_continuous_blocks_pooled=int(pooled),
+                        selection_max_rounding_adjustment_m=float(np.max(abs(result.astype(float)-fitted))))
         _require(float(np.max(abs(result.astype(float)-wish))) <= baseline_error,
                  'Request-guided selection worsened the maximum error')
         guidance['guidance_final_sse'] = float(np.sum((result.astype(float)-wish)**2))

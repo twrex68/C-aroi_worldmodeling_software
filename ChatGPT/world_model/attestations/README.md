@@ -12,7 +12,7 @@ For each software change:
 
 The JSON attestation binds the tested source revision or exact pre-run file identities rather than its own future commit ID, avoiding a self-reference. Verify the source relationship again at the final commit. Keep prior attestations; do not rewrite historical reports as if they tested later code. Record the actual tested platform, not a former hosted platform matrix. Local resource accounting and scientific/author gates are unchanged.
 
-Current evidence: [14 November tc14 carried local pass](20261114_tc14_local.json), 435 tests with zero skips under all 10953 unchanged identities and the complete input set. Fresh diagnostic checks localize all 127 proposal conflicts to one algorithmic cap; physical bounds and fixed controls remain unchanged. No fresh full suite, production edit or accepted morphology.
+Current evidence: [14 November cg14 fresh local pass](20261114_cg14_local.json), 443 tests with zero skips and all 10956 source identities/file set verified. Generic ceiling-guided routing improves the frozen failure fixture under its original cap. Complete independent readback passes; three morphology ranges still fail and real terrain remains held.
 
 Prior complete evidence: [14 November sv14 pass](20261114_sv14_local.json), 413 tests with zero skips on the preceding source; it does not cover the fm14 adapter/test edits.
 

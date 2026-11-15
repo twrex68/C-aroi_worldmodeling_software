@@ -112,3 +112,6 @@ The evidence-only bf14 shallow-baseline comparison freezes measured-gradient con
 
 
 The evidence-only tc14 pass traces all 127 bf14 proposal conflicts to one request-error upper cap, verifies each path independently, and checks a derived single-cap threshold without selecting new heights. The original physical and minimax obligations remain unchanged. The 435-test pass carries under the exact 10953-input identity set; fresh diagnostic tests are separately recorded. See REQUEST_FLOOR_CONFLICT_DIAGNOSIS_2026-11-14.md.
+
+
+`test_ceiling_guided_paths.py` adds eight reusable regressions: strict represented rounding/minimality, float64 variable geometry, dihedral exact nulls, a controlled shallow plane, cut-only anchor fallback, guards, byte-preserved producer nulls and actual component checkpoint/resume/custody with real-route refusal. The cg14 fresh suite passes 443 tests, zero skips. Independent checks cover all 22 saved fields and 21 transfer cases. The frozen bands fixture improves inside its original error box, but three of four morphology ranges still fail and long straight paths persist. See CEILING_GUIDED_ROUTING_2026-11-14.md.
