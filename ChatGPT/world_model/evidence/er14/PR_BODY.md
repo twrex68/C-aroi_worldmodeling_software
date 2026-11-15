@@ -1,0 +1,5 @@
+Joint path selection now checks each stage's original error requirement before fitting. The conservative per-cell proposal cannot route 106,731 fixture cells; prior-pair guidance routes every cell but its independently certified final-error lower bound exceeds the original budget by 3,993.63 m2. Both are refused before a new height fit.
+
+The broader all-path bound remains below the original budgets, so this excludes the selected tree without claiming that every shared tree is impossible. Controls, physical limits, references, incision and morphology ranges are unchanged. No production adoption or morphology improvement.
+
+Validation: 3,000 exhaustive represented fields across 24 tiny cases, 48 proposal checks and 24 exact nulls; complete independent Bellman, path, geometry and tree-closure checks on the 177,317-cell fixture. Four successful owned jobs. The 443-test zero-skip full-suite pass carries under all 10,956 unchanged identities and file set; no fresh suite or hosted Actions. No real terrain attempt, layout or source work.
