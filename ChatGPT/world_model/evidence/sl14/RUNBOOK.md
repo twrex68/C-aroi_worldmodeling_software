@@ -1,0 +1,11 @@
+# Frozen stage-loss diagnosis
+
+Serves S1, the generalized district carver. Read cg14's saved 177,317-cell fields and immutable bf14 configuration. Keep all controls, original error brackets, physical limits, targets, seed and morphology ranges. No production edit, new variant, real terrain attempt, layout or acquisition.
+
+1. Exact-replay the existing v147 fixture with observation wrappers only. Require every one of the 22 fields to match cg14 before using intermediate observations. Expected 60 seconds, 600-second maximum, four CPUs, 4 GiB, threads 1 and 64 GiB free-disk floor. Reserve 60 MB total retained output from the current allowance.
+2. Measure the original request, pointwise physical clipping, clipping to selected closed intervals, realized initialization, raw channel cuts, receiver-limited cuts, cumulative incision limits, requested carving and final projection with the same original referee/support. Intermediate unconstrained fields are diagnostics, not admissible terrain. Record complete population counts and physical units. Do not subtract quantiles as additive causal contributions.
+3. Diagnose selected-tree smoothing through near-binding edges, half-origin drops, reduced-height pools and gradient changes. Compare exact final cuts along raw straight paths with initialization route identity and both witness trees. Use the prior run-length distribution for comparison; no new scientific acceptance threshold.
+4. Independently reconstruct all saved operations/metrics and route summaries from arrays. Verify original controls/bounds and all saved source hashes. Capture local-test applicability by matching the complete 10,956-input set to the fresh 443-test cg14 pass. A full suite is only needed if production/test code changes.
+5. Report stage-specific findings, distinguish associations from causal proof, and identify the smallest next discriminating test. Close actual resources, update the four pointers/README and publish with a carried local attestation. No new full-size release.
+
+Array plan: linear fields only, no pairwise full-grid matrices. About 30 float arrays plus diagnostic masks/routes stay below 100 MB Python-visible persistent storage at this fixture size; temporary descriptor/native work remains under the 4 GiB owner cap. Retain compressed fields and JSON reports. No images or style layouts.
