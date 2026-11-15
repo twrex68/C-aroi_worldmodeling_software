@@ -1,0 +1,31 @@
+Traceback (most recent call last):
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\ChatGPT\world_model\evidence\bf14\verify_fields.py", line 356, in <module>
+    np.testing.assert_allclose(saved['distance_m'], np.r_[0., np.cumsum(length)], rtol=1e-12, atol=1e-8)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\ChatGPT\world_model\.venv\Lib\site-packages\numpy\testing\_private\utils.py", line 1780, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         verbose=verbose, header=header, equal_nan=equal_nan,
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         strict=strict)
+                         ^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\ChatGPT\world_model\.venv\Lib\site-packages\numpy\testing\_private\utils.py", line 988, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Not equal to tolerance rtol=1e-12, atol=1e-08
+
+Mismatched elements: 346 / 347 (99.7%)
+First 5 mismatches are at indices:
+ [1]: 70.13423817582039 (ACTUAL), 70.13423845994194 (DESIRED)
+ [2]: 181.57397688092794 (ACTUAL), 181.57397956564034 (DESIRED)
+ [3]: 251.70863042180005 (ACTUAL), 251.7086349386302 (DESIRED)
+ [4]: 363.14863218117 (ACTUAL), 363.14863842725384 (DESIRED)
+ [5]: 433.2837037020191 (ACTUAL), 433.28371070883065 (DESIRED)
+Max absolute difference among violations: 0.00059404
+Max relative difference among violations: 2.02783883e-08
+ ACTUAL: array([    0.      ,    70.134238,   181.573977,   251.70863 ,
+         363.148632,   433.283704,   544.723967,   614.859454,
+         726.29998 ,   796.435885,   907.876673,   978.012995,...
+ DESIRED: array([    0.      ,    70.134238,   181.57398 ,   251.708635,
+         363.148638,   433.283711,   544.723977,   614.859466,
+         726.299994,   796.4359  ,   907.876691,   978.013014,...

@@ -106,3 +106,6 @@ The former Windows/Linux hosted workflow remains in Git history. The current [lo
 
 
 `test_request_guided_paths.py` adds seven regressions for explicit request-floor guidance: exact physical clipping, controlled baseline comparisons, fixed-anchor fallback, unchanged defaults/nulls, invalid options and component-size refusal, and actual checkpoint/resume/custody with real-route refusal. The pg14 complete local pass is 435 tests, zero skips. Independent checks cover all saved edges and physical budgets; all 22 adapter fields match the prototype. Both old/new manufactured components already pass the original ranges, so this is not a regression reproduction or repair of real banding. Exact-clipped guidance returns physically closed intervals; other branches return minimax-closed intervals. The returned height still respects the previous maximum error in every case.
+
+
+The evidence-only bf14 shallow-baseline comparison freezes measured-gradient controls before running v145 and v146. It reproduces below-range slope/Hurst and long straight drainage; v146 falls back to identical failed heights. The 435-test pg14 pass is carried only under all 10953 unchanged identities and complete file set. Fresh independent saved-field checks are separate owned jobs, not a fresh full-suite claim. See SHALLOW_BASELINE_FAILURE_FIXTURE_2026-11-14.md.

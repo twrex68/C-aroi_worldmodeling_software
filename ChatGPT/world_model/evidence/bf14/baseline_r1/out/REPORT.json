@@ -1,0 +1,741 @@
+{
+  "passed": true,
+  "producer": "v145",
+  "cells": 177317,
+  "fixed_cells": 34273,
+  "config_sha256": "b5cb4e3ffbf169c94a9df84668fa863bb4938b34aeb8f358cfb87b5346278433",
+  "fields_sha256": "9f4274f0c0aaab0932a3c47bd65befc8ba5b3cf032fef4a53e35733eafbdc45f",
+  "sections_sha256": "20eefe2a78b86a38d9c3ed9a1862d9ee3d0c2640da2029434872bccf1bdc3bc7",
+  "generation": {
+    "enabled": true,
+    "terrain_changed": true,
+    "method": "requested_path_initialization_and_dissection",
+    "source_patch_inputs": false,
+    "seed": 20261112,
+    "seed_schema": "cearoi-seeds-v1",
+    "realized_seed": 16561094735302210380,
+    "targets": {
+      "slope_p50_deg": 2.312702573080104,
+      "slope_p90_deg": 5.355552371153604,
+      "relief_1km_mw_m": 30.131328581968866,
+      "structure_hurst": 0.5545592000666999
+    },
+    "spacing_m": 49.181465059518814,
+    "initial_amplitude_m": 17.060510662682535,
+    "context_taper_m": 1000.0,
+    "requested_initial_amplitude_m": 17.060510662682535,
+    "amplitude_feasibility_scale": 1.0,
+    "receiving_bound_method": "all_paths_interval_flood_then_request_error_bracket",
+    "negative_excursion_cells": 73453,
+    "maximum_initial_upward_adjustment_m": 66.17203588359864,
+    "mean_initial_upward_adjustment_m": 2.9789800999698572,
+    "retained_perturbation_rms_ratio": 0.42581359993192536,
+    "receiving_feasibility_drop_m": 0.0,
+    "feasibility_floor_is_terrain": false,
+    "dissection": [
+      {
+        "initiation_area_km2": 1.0,
+        "relief_depth_share": 0.4,
+        "channel_cells": 10230,
+        "maximum_cut_m": 12.052531432787546
+      },
+      {
+        "initiation_area_km2": 0.1,
+        "relief_depth_share": 0.15,
+        "channel_cells": 41906,
+        "maximum_cut_m": 4.51969928729533
+      }
+    ],
+    "conditioning_applied": false,
+    "conditioning_fixed_conflicts": 0,
+    "conditioning_cells": 0,
+    "maximum_conditioning_raise_m": 0.0,
+    "conditioning_volume_m3": 0.0,
+    "raw_interior_terminals": 0,
+    "raw_edges_downhill": true,
+    "fixed_cells": 34273,
+    "authored_fixed_cells": 1,
+    "context_boundary_is_authored_geography": false,
+    "physical_erosion_steps": 0,
+    "component_drainage_pass": true,
+    "production_authorized": false,
+    "scientific_acceptance": false,
+    "novelty_qualified": false,
+    "required_recomputation": [
+      "hydrology",
+      "climate",
+      "refinement",
+      "joins",
+      "morphology",
+      "gis_export"
+    ],
+    "metric_kind": "registered_latlon",
+    "metric_frame": {
+      "H": 511,
+      "W": 347,
+      "lat_n": 40.270526427667654,
+      "lon_w": 83.48815649878924,
+      "dlat_deg": 0.00027252350021119917,
+      "dlon_deg": 0.0003513256757980168
+    },
+    "noise_geometry": {
+      "projection": "local orthographic",
+      "minimum_radial_scale": 0.9999989358812115,
+      "maximum_linear_distortion_fraction": 1.0641187885296333e-06,
+      "nominal_wavelength_units": "chart metres",
+      "chart_pitch_m": 49.181465059518814,
+      "chart_shape": [
+        524,
+        352
+      ],
+      "nominal_largest_lattice_m": 4000.0,
+      "native_source_patch": false,
+      "normalization": "whole component zero mean and unit variance"
+    },
+    "relief_window": "1000 m meridian by centre-parallel angular box; bilinear clipped boundaries",
+    "complete_relief_centres": 4964,
+    "channel_width_units": "metres",
+    "initial_witness": {
+      "target_grade": 0.005,
+      "adaptive_edges": 176459,
+      "minimum_witness_grade": 5.651253739725847e-06,
+      "metric_edge_units": "metres",
+      "authored_river": false,
+      "universal_target_grade": false,
+      "baseline_directions_required": false,
+      "error_bracket_m": [
+        66.1720428312728,
+        66.17204284667969
+      ],
+      "error_search_iterations": 32,
+      "maximum_request_error_m": 66.17204284667969,
+      "request_reference": "float32 request with exact fixed controls",
+      "exact_optimizer": false,
+      "selection": "bounded_tree_l2",
+      "selection_objective": "unweighted squared request error on the selected forest",
+      "selection_continuous_blocks_pooled": 58618,
+      "selection_max_rounding_adjustment_m": 0.00025177001953125,
+      "selection_exact_float32_optimizer": false,
+      "selection_named_array_bytes_upper_bound": 12767080
+    },
+    "baseline_directions_required": false,
+    "construction": {
+      "max_initial_adjustment_m": 30.131328581968866,
+      "max_cut_m": 60.26265716393773,
+      "minimum_grade": 0.005
+    },
+    "witness": {
+      "target_grade": 0.005,
+      "adaptive_edges": 147054,
+      "minimum_witness_grade": 6.523953544130469e-07,
+      "metric_edge_units": "metres",
+      "authored_river": false,
+      "universal_target_grade": false,
+      "baseline_directions_required": false,
+      "error_bracket_m": [
+        16.52532958824898,
+        16.525329592107497
+      ],
+      "error_search_iterations": 32,
+      "maximum_request_error_m": 16.52532958984375,
+      "request_reference": "float32 request with exact fixed controls",
+      "exact_optimizer": false,
+      "selection": "bounded_tree_l2",
+      "selection_objective": "unweighted squared request error on the selected forest",
+      "selection_continuous_blocks_pooled": 12594,
+      "selection_max_rounding_adjustment_m": 0.000335693359375,
+      "selection_exact_float32_optimizer": false,
+      "selection_named_array_bytes_upper_bound": 12767080
+    },
+    "final_conditioning_raises": 0,
+    "maximum_initial_downward_adjustment_m": 60.783761141103135,
+    "maximum_cut_relaxation_m": 16.52532958984375,
+    "maximum_added_cut_m": 4.65386962890625,
+    "maximum_total_cut_m": 13.654510498046875,
+    "requested_cut_volume_m3": 1693520958.474654,
+    "realized_cut_volume_m3": 314431391.4884164,
+    "witness_is_authored_geography": false,
+    "optimal_projection": false
+  },
+  "diagnostics": {
+    "phases": {
+      "baseline": {
+        "measurements": {
+          "schema": "generated-metric-conditioning-summary-v1",
+          "metrics": {
+            "slope_p50_deg": 0.003921042449118518,
+            "slope_p90_deg": 0.003922001256608821,
+            "relief_1km_mw_m": 0.09551594911459915,
+            "relief_1km_mw_m_centres": 3746,
+            "structure_hurst": 0.7692598152023143,
+            "structure_increments": {
+              "100.0": {
+                "pairs": 222488,
+                "mean_square_m2": 1.4416356314907629e-11
+              },
+              "200.0": {
+                "pairs": 220936,
+                "mean_square_m2": 3.649952678163248e-11
+              },
+              "400.0": {
+                "pairs": 217832,
+                "mean_square_m2": 1.0303040035122954e-10
+              },
+              "800.0": {
+                "pairs": 211624,
+                "mean_square_m2": 3.1425221755207555e-10
+              },
+              "1600.0": {
+                "pairs": 199208,
+                "mean_square_m2": 1.0163955093100414e-09
+              }
+            }
+          },
+          "complete_contributor_support": true,
+          "source_qualification": false,
+          "scientific_acceptance": false,
+          "metric_frame": {
+            "H": 511,
+            "W": 347,
+            "lat_n": 40.270526427667654,
+            "lon_w": 83.48815649878924,
+            "dlat_deg": 0.00027252350021119917,
+            "dlon_deg": 0.0003513256757980168
+          },
+          "slope_cells": 110856,
+          "detrend_chart": {
+            "projection": "local orthographic",
+            "minimum_radial_scale": 0.9999989358812115,
+            "maximum_linear_distortion_fraction": 1.0641187885296333e-06,
+            "nominal_wavelength_units": "chart metres"
+          },
+          "relief_definition": "1000 m meridian by centre-parallel angular box; bilinear clipped boundaries",
+          "segment_definition": "complete meridian and parallel segments; bilinear endpoints at physical lags",
+          "unmeasured": [
+            "drainage_density",
+            "spectral_beta",
+            "interfluve_shape",
+            "novelty",
+            "full_district_morphology"
+          ]
+        },
+        "morphology": {
+          "schema": "generated-morphology-gate-v1",
+          "passed": false,
+          "status": "HELD_MORPHOLOGY",
+          "complete_support": true,
+          "comparisons": {
+            "slope_p50_deg": {
+              "value": 0.003921042449118518,
+              "bounds": [
+                1.085242444059251,
+                3.5071713704301732
+              ],
+              "inside": false,
+              "reason": "outside_reference_range"
+            },
+            "slope_p90_deg": {
+              "value": 0.003922001256608821,
+              "bounds": [
+                3.0658540246687824,
+                9.332333027081525
+              ],
+              "inside": false,
+              "reason": "outside_reference_range"
+            },
+            "relief_1km_mw_m": {
+              "value": 0.09551594911459915,
+              "bounds": [
+                18.784896850585938,
+                54.0
+              ],
+              "inside": false,
+              "reason": "outside_reference_range"
+            },
+            "structure_hurst": {
+              "value": 0.7692598152023143,
+              "bounds": [
+                0.42106384436143396,
+                0.7298952535465739
+              ],
+              "inside": false,
+              "reason": "outside_reference_range"
+            }
+          },
+          "scientific_acceptance": false,
+          "novelty_qualified": false
+        },
+        "raw_routes": {
+          "interior_edges": 111658,
+          "direction_counts": {
+            "(-1, -1)": 0,
+            "(-1, 0)": 0,
+            "(-1, 1)": 0,
+            "(0, -1)": 0,
+            "(0, 1)": 0,
+            "(1, -1)": 0,
+            "(1, 0)": 0,
+            "(1, 1)": 111658
+          },
+          "southeast_fraction": 1.0,
+          "no_descent_cells": 0,
+          "run_length_m": {
+            "0.5": 5962.933649739985,
+            "0.9": 14031.120930624484,
+            "0.99": 17894.056845823576,
+            "1.0": 18527.7765753869
+          }
+        }
+      },
+      "request": {
+        "measurements": {
+          "schema": "generated-metric-conditioning-summary-v1",
+          "metrics": {
+            "slope_p50_deg": 2.17885747102298,
+            "slope_p90_deg": 3.9786021809580143,
+            "relief_1km_mw_m": 29.90728784049955,
+            "relief_1km_mw_m_centres": 3746,
+            "structure_hurst": 0.6110901047542237,
+            "structure_increments": {
+              "100.0": {
+                "pairs": 222488,
+                "mean_square_m2": 10.432959450327997
+              },
+              "200.0": {
+                "pairs": 220936,
+                "mean_square_m2": 29.660621403548397
+              },
+              "400.0": {
+                "pairs": 217832,
+                "mean_square_m2": 69.97260804509602
+              },
+              "800.0": {
+                "pairs": 211624,
+                "mean_square_m2": 155.50743344221237
+              },
+              "1600.0": {
+                "pairs": 199208,
+                "mean_square_m2": 314.9100937121478
+              }
+            }
+          },
+          "complete_contributor_support": true,
+          "source_qualification": false,
+          "scientific_acceptance": false,
+          "metric_frame": {
+            "H": 511,
+            "W": 347,
+            "lat_n": 40.270526427667654,
+            "lon_w": 83.48815649878924,
+            "dlat_deg": 0.00027252350021119917,
+            "dlon_deg": 0.0003513256757980168
+          },
+          "slope_cells": 110856,
+          "detrend_chart": {
+            "projection": "local orthographic",
+            "minimum_radial_scale": 0.9999989358812115,
+            "maximum_linear_distortion_fraction": 1.0641187885296333e-06,
+            "nominal_wavelength_units": "chart metres"
+          },
+          "relief_definition": "1000 m meridian by centre-parallel angular box; bilinear clipped boundaries",
+          "segment_definition": "complete meridian and parallel segments; bilinear endpoints at physical lags",
+          "unmeasured": [
+            "drainage_density",
+            "spectral_beta",
+            "interfluve_shape",
+            "novelty",
+            "full_district_morphology"
+          ]
+        },
+        "morphology": {
+          "schema": "generated-morphology-gate-v1",
+          "passed": true,
+          "status": "RANGES_MET_UNREVIEWED",
+          "complete_support": true,
+          "comparisons": {
+            "slope_p50_deg": {
+              "value": 2.17885747102298,
+              "bounds": [
+                1.085242444059251,
+                3.5071713704301732
+              ],
+              "inside": true,
+              "reason": null
+            },
+            "slope_p90_deg": {
+              "value": 3.9786021809580143,
+              "bounds": [
+                3.0658540246687824,
+                9.332333027081525
+              ],
+              "inside": true,
+              "reason": null
+            },
+            "relief_1km_mw_m": {
+              "value": 29.90728784049955,
+              "bounds": [
+                18.784896850585938,
+                54.0
+              ],
+              "inside": true,
+              "reason": null
+            },
+            "structure_hurst": {
+              "value": 0.6110901047542237,
+              "bounds": [
+                0.42106384436143396,
+                0.7298952535465739
+              ],
+              "inside": true,
+              "reason": null
+            }
+          },
+          "scientific_acceptance": false,
+          "novelty_qualified": false
+        },
+        "raw_routes": {
+          "interior_edges": 110416,
+          "direction_counts": {
+            "(-1, -1)": 12118,
+            "(-1, 0)": 14641,
+            "(-1, 1)": 12424,
+            "(0, -1)": 15791,
+            "(0, 1)": 15251,
+            "(1, -1)": 12853,
+            "(1, 0)": 14981,
+            "(1, 1)": 12357
+          },
+          "southeast_fraction": 0.1119131285320968,
+          "no_descent_cells": 1507,
+          "run_length_m": {
+            "0.5": 70.19922272501671,
+            "0.9": 210.44022872850616,
+            "0.99": 350.9739116758767,
+            "1.0": 912.0160099307485
+          }
+        }
+      },
+      "initial": {
+        "measurements": {
+          "schema": "generated-metric-conditioning-summary-v1",
+          "metrics": {
+            "slope_p50_deg": 0.05176021702093331,
+            "slope_p90_deg": 11.31150026541895,
+            "relief_1km_mw_m": 14.052176153105762,
+            "relief_1km_mw_m_centres": 3746,
+            "structure_hurst": 0.09014910635493187,
+            "structure_increments": {
+              "100.0": {
+                "pairs": 222488,
+                "mean_square_m2": 50.66602844074337
+              },
+              "200.0": {
+                "pairs": 220936,
+                "mean_square_m2": 7.551249167486142
+              },
+              "400.0": {
+                "pairs": 217832,
+                "mean_square_m2": 15.73330832499171
+              },
+              "800.0": {
+                "pairs": 211624,
+                "mean_square_m2": 29.64173234027727
+              },
+              "1600.0": {
+                "pairs": 199208,
+                "mean_square_m2": 47.76945904932135
+              }
+            }
+          },
+          "complete_contributor_support": true,
+          "source_qualification": false,
+          "scientific_acceptance": false,
+          "metric_frame": {
+            "H": 511,
+            "W": 347,
+            "lat_n": 40.270526427667654,
+            "lon_w": 83.48815649878924,
+            "dlat_deg": 0.00027252350021119917,
+            "dlon_deg": 0.0003513256757980168
+          },
+          "slope_cells": 110856,
+          "detrend_chart": {
+            "projection": "local orthographic",
+            "minimum_radial_scale": 0.9999989358812115,
+            "maximum_linear_distortion_fraction": 1.0641187885296333e-06,
+            "nominal_wavelength_units": "chart metres"
+          },
+          "relief_definition": "1000 m meridian by centre-parallel angular box; bilinear clipped boundaries",
+          "segment_definition": "complete meridian and parallel segments; bilinear endpoints at physical lags",
+          "unmeasured": [
+            "drainage_density",
+            "spectral_beta",
+            "interfluve_shape",
+            "novelty",
+            "full_district_morphology"
+          ]
+        },
+        "morphology": {
+          "schema": "generated-morphology-gate-v1",
+          "passed": false,
+          "status": "HELD_MORPHOLOGY",
+          "complete_support": true,
+          "comparisons": {
+            "slope_p50_deg": {
+              "value": 0.05176021702093331,
+              "bounds": [
+                1.085242444059251,
+                3.5071713704301732
+              ],
+              "inside": false,
+              "reason": "outside_reference_range"
+            },
+            "slope_p90_deg": {
+              "value": 11.31150026541895,
+              "bounds": [
+                3.0658540246687824,
+                9.332333027081525
+              ],
+              "inside": false,
+              "reason": "outside_reference_range"
+            },
+            "relief_1km_mw_m": {
+              "value": 14.052176153105762,
+              "bounds": [
+                18.784896850585938,
+                54.0
+              ],
+              "inside": false,
+              "reason": "outside_reference_range"
+            },
+            "structure_hurst": {
+              "value": 0.09014910635493187,
+              "bounds": [
+                0.42106384436143396,
+                0.7298952535465739
+              ],
+              "inside": false,
+              "reason": "outside_reference_range"
+            }
+          },
+          "scientific_acceptance": false,
+          "novelty_qualified": false
+        },
+        "raw_routes": {
+          "interior_edges": 111619,
+          "direction_counts": {
+            "(-1, -1)": 0,
+            "(-1, 0)": 1408,
+            "(-1, 1)": 3290,
+            "(0, -1)": 11987,
+            "(0, 1)": 22281,
+            "(1, -1)": 6921,
+            "(1, 0)": 7023,
+            "(1, 1)": 58709
+          },
+          "southeast_fraction": 0.5259767602289933,
+          "no_descent_cells": 0,
+          "run_length_m": {
+            "0.5": 98.38631004095078,
+            "0.9": 2806.6136312523713,
+            "0.99": 6878.864233470719,
+            "1.0": 8914.190949634318
+          }
+        },
+        "baseline_receiver_agreement": 0.5269998576613765
+      },
+      "final": {
+        "measurements": {
+          "schema": "generated-metric-conditioning-summary-v1",
+          "metrics": {
+            "slope_p50_deg": 0.13995323473436158,
+            "slope_p90_deg": 9.494494805774359,
+            "relief_1km_mw_m": 11.764114060109165,
+            "relief_1km_mw_m_centres": 3746,
+            "structure_hurst": 0.08607304290771436,
+            "structure_increments": {
+              "100.0": {
+                "pairs": 222488,
+                "mean_square_m2": 36.26146096315671
+              },
+              "200.0": {
+                "pairs": 220936,
+                "mean_square_m2": 6.074331087527958
+              },
+              "400.0": {
+                "pairs": 217832,
+                "mean_square_m2": 12.438303325444
+              },
+              "800.0": {
+                "pairs": 211624,
+                "mean_square_m2": 22.064691487917468
+              },
+              "1600.0": {
+                "pairs": 199208,
+                "mean_square_m2": 34.550256447780946
+              }
+            }
+          },
+          "complete_contributor_support": true,
+          "source_qualification": false,
+          "scientific_acceptance": false,
+          "metric_frame": {
+            "H": 511,
+            "W": 347,
+            "lat_n": 40.270526427667654,
+            "lon_w": 83.48815649878924,
+            "dlat_deg": 0.00027252350021119917,
+            "dlon_deg": 0.0003513256757980168
+          },
+          "slope_cells": 110856,
+          "detrend_chart": {
+            "projection": "local orthographic",
+            "minimum_radial_scale": 0.9999989358812115,
+            "maximum_linear_distortion_fraction": 1.0641187885296333e-06,
+            "nominal_wavelength_units": "chart metres"
+          },
+          "relief_definition": "1000 m meridian by centre-parallel angular box; bilinear clipped boundaries",
+          "segment_definition": "complete meridian and parallel segments; bilinear endpoints at physical lags",
+          "unmeasured": [
+            "drainage_density",
+            "spectral_beta",
+            "interfluve_shape",
+            "novelty",
+            "full_district_morphology"
+          ]
+        },
+        "morphology": {
+          "schema": "generated-morphology-gate-v1",
+          "passed": false,
+          "status": "HELD_MORPHOLOGY",
+          "complete_support": true,
+          "comparisons": {
+            "slope_p50_deg": {
+              "value": 0.13995323473436158,
+              "bounds": [
+                1.085242444059251,
+                3.5071713704301732
+              ],
+              "inside": false,
+              "reason": "outside_reference_range"
+            },
+            "slope_p90_deg": {
+              "value": 9.494494805774359,
+              "bounds": [
+                3.0658540246687824,
+                9.332333027081525
+              ],
+              "inside": false,
+              "reason": "outside_reference_range"
+            },
+            "relief_1km_mw_m": {
+              "value": 11.764114060109165,
+              "bounds": [
+                18.784896850585938,
+                54.0
+              ],
+              "inside": false,
+              "reason": "outside_reference_range"
+            },
+            "structure_hurst": {
+              "value": 0.08607304290771436,
+              "bounds": [
+                0.42106384436143396,
+                0.7298952535465739
+              ],
+              "inside": false,
+              "reason": "outside_reference_range"
+            }
+          },
+          "scientific_acceptance": false,
+          "novelty_qualified": false
+        },
+        "raw_routes": {
+          "interior_edges": 111633,
+          "direction_counts": {
+            "(-1, -1)": 2,
+            "(-1, 0)": 2056,
+            "(-1, 1)": 4369,
+            "(0, -1)": 12559,
+            "(0, 1)": 25622,
+            "(1, -1)": 4877,
+            "(1, 0)": 5626,
+            "(1, 1)": 56522
+          },
+          "southeast_fraction": 0.5063198158250697,
+          "no_descent_cells": 0,
+          "run_length_m": {
+            "0.5": 98.39899092912674,
+            "0.9": 2665.926202848083,
+            "0.99": 6878.864233470719,
+            "1.0": 8914.190949634318
+          }
+        },
+        "baseline_receiver_agreement": 0.5072948544587574
+      }
+    },
+    "initial_witness": {
+      "interior_edges": 111795,
+      "direction_counts": {
+        "(-1, -1)": 0,
+        "(-1, 0)": 0,
+        "(-1, 1)": 0,
+        "(0, -1)": 0,
+        "(0, 1)": 32339,
+        "(1, -1)": 0,
+        "(1, 0)": 0,
+        "(1, 1)": 79456
+      },
+      "southeast_fraction": 0.7107294601726374,
+      "no_descent_cells": 0,
+      "run_length_m": {
+        "0.5": 70.19020209660536,
+        "0.9": 210.4989788838895,
+        "0.99": 210.5731083836876,
+        "1.0": 210.5972524149341
+      },
+      "near_binding_edges": 91867,
+      "near_binding_fraction": 0.8217451585491301,
+      "half_baseline_edges": 111795,
+      "half_baseline_fraction": 1.0,
+      "near_binding_half_baseline_edges": 91867,
+      "near_binding_half_share": 1.0
+    },
+    "final_witness": {
+      "interior_edges": 111811,
+      "direction_counts": {
+        "(-1, -1)": 2,
+        "(-1, 0)": 561,
+        "(-1, 1)": 2073,
+        "(0, -1)": 7720,
+        "(0, 1)": 28012,
+        "(1, -1)": 4943,
+        "(1, 0)": 5806,
+        "(1, 1)": 62694
+      },
+      "southeast_fraction": 0.5607140621226891,
+      "no_descent_cells": 0,
+      "run_length_m": {
+        "0.5": 70.18964782446668,
+        "0.9": 1052.467823303375,
+        "0.99": 2455.075703996262,
+        "1.0": 4910.743615062679
+      },
+      "near_binding_edges": 83175,
+      "near_binding_fraction": 0.7438892416667412,
+      "half_baseline_edges": 87469,
+      "half_baseline_fraction": 0.7822933342873242,
+      "near_binding_half_baseline_edges": 77896,
+      "near_binding_half_share": 0.936531409678389
+    },
+    "requested_witness_violations": {
+      "initial": 56051,
+      "final": 18449
+    }
+  },
+  "old_below_range_slope_and_hurst": true,
+  "scientific_acceptance": false,
+  "real_terrain_attempt": false,
+  "visual_identity_claimed": false,
+  "limitation": "Analytical shallow plane with measured datum/gradients/anchor fractions; domain, curvature and receiving pattern differ from the real frame."
+}

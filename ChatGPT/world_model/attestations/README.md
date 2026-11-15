@@ -12,7 +12,7 @@ For each software change:
 
 The JSON attestation binds the tested source revision or exact pre-run file identities rather than its own future commit ID, avoiding a self-reference. Verify the source relationship again at the final commit. Keep prior attestations; do not rewrite historical reports as if they tested later code. Record the actual tested platform, not a former hosted platform matrix. Local resource accounting and scientific/author gates are unchanged.
 
-Current evidence: [14 November pg14 fresh local pass](20261114_pg14_local.json), 435 tests with zero skips under all 10953 pre-run identities and complete input set. Seven new regressions cover request-guided component paths, exact defaults, guards and stored custody. Independent complete-field checks pass; all 22 adapter fields match the frozen prototype. Both old/new manufactured components meet unchanged scalar ranges; real morphology remains unproved. Prior mg14 and earlier evidence remain unchanged.
+Current evidence: [14 November bf14 carried local pass](20261114_bf14_local.json), 435 tests with zero skips under all 10953 unchanged identities and complete input set. No fresh full suite or production edit. Fresh independent checks verify the frozen banding failure comparison; v146 returns the same failed terrain as v145. The original pg14 fresh pass remains unchanged.
 
 Prior complete evidence: [14 November sv14 pass](20261114_sv14_local.json), 413 tests with zero skips on the preceding source; it does not cover the fm14 adapter/test edits.
 
