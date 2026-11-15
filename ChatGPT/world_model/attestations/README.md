@@ -12,7 +12,7 @@ For each software change:
 
 The JSON attestation binds the tested source revision or exact pre-run file identities rather than its own future commit ID, avoiding a self-reference. Verify the source relationship again at the final commit. Keep prior attestations; do not rewrite historical reports as if they tested later code. Record the actual tested platform, not a former hosted platform matrix. Local resource accounting and scientific/author gates are unchanged.
 
-Current evidence: [14 November er14 carried local pass](20261114_er14_local.json), 443 tests with zero skips under all 10956 unchanged identities and complete file set. Fresh exhaustive and full-field checks verify both original-error path refusals before fitting. No new morphology, production adoption or full-suite rerun.
+Current evidence: [14 November hf14 carried local pass](20261114_hf14_local.json), 443 tests with zero skips under all 10956 unchanged software identities and complete file set. Documentation links, historical preservation and er14 facts verify after one retained checker correction. No fresh full suite, numerical experiment or production change.
 
 Prior complete evidence: [14 November sv14 pass](20261114_sv14_local.json), 413 tests with zero skips on the preceding source; it does not cover the fm14 adapter/test edits.
 
