@@ -115,3 +115,6 @@ The evidence-only tc14 pass traces all 127 bf14 proposal conflicts to one reques
 
 
 `test_ceiling_guided_paths.py` adds eight reusable regressions: strict represented rounding/minimality, float64 variable geometry, dihedral exact nulls, a controlled shallow plane, cut-only anchor fallback, guards, byte-preserved producer nulls and actual component checkpoint/resume/custody with real-route refusal. The cg14 fresh suite passes 443 tests, zero skips. Independent checks cover all 22 saved fields and 21 transfer cases. The frozen bands fixture improves inside its original error box, but three of four morphology ranges still fail and long straight paths persist. See CEILING_GUIDED_ROUTING_2026-11-14.md.
+
+
+The sl14 evidence-only pass exactly replays v147 and separates physical clipping, original error-box clipping, selected-forest interval closure, edge selection and both carving passes. Independent complete raw routes and all-path Bellman certificates distinguish selected-tree constraints from necessary drainage floors. The 443-test cg14 pass carries only under all 10956 unchanged input identities and complete file set. No new production/test source, full suite or morphology acceptance. See STAGE_LOSS_AND_DRAINAGE_HEADROOM_2026-11-14.md.
