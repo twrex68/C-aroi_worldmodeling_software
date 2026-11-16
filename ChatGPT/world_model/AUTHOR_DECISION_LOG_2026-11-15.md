@@ -137,6 +137,16 @@ Author: **"Yes, do that"**
 
 Applied as: the complete suite through `tools/run_contract_tests_v5.py` in one owned worker at the committed revision (`tests_r23`); attestation `attestations/20261115_nf15_local.json` with the complete source snapshot; rounds bs14, rd15 and nf15 closed together in the shared ledger and the retention state by `evidence/nf15/close_round.py`; pointers in AGENTS.md and the current-state manifest; pushed to pull request 100. Not read as approval to merge.
 
+### D-14. Merge
+
+Question put: "Merge pull request 100 into main?" The closing message before it reported the attested 454-test pass, the ledger entries, and the one formatting mistake made and repaired while closing.
+
+Author: **"Yes, merge"**
+
+Applied as: the source identities of the attested run were rechecked at the final commit (documentation and evidence only changed after the run), then pull request 100 was merged into main with a merge commit, as earlier pull requests were. The branch is kept.
+
+Not read as: acceptance of any terrain, a release of a real inland attempt, or a handback to Codex. Claude remains primary code writer until the author says otherwise (D-5).
+
 ## Open decisions for the author
 
 1. Answered by D-6.
@@ -147,4 +157,4 @@ Applied as: the complete suite through `tools/run_contract_tests_v5.py` in one o
 6. **Raise limit for a plains component.** The registered limit equals the relief target (30.13 m) and passes three seeds of four. On the fixture, 37.7 m, 45.2 m and 60.3 m each pass all four, with margins growing with room and the mean rising from about +12.5 to +13.5, +14.2 and +15.0 m. My recommendation is 60.3 m (twice the relief target): closest to the four targets and equal to the cut limit already registered. This is a registered construction number, so it is the author's to set.
    Answered by D-9: 60 m (twice the relief target), in the network-first route.
 3. Integration is done (D-9). Remaining part of this item: when to spend one real inland attempt. Not before plan step 4 is complete. Original wording: Whether to integrate the constructor into the producer as an opt-in route and then spend one real inland attempt on it.
-4. Committed (D-10), pushed and pull request 100 opened (D-12). Attestation and ledger entries written (D-13). Open: when to merge pull request 100.
+4. Committed (D-10), pushed and pull request 100 opened (D-12). Attestation and ledger entries written (D-13). Merged on the author's word (D-14).
