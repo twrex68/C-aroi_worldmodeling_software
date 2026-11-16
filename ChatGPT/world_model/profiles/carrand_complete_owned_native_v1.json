@@ -1,0 +1,55 @@
+{
+  "worker_api": "profile",
+  "inputs": {
+    "runtime_probe": {
+      "sha256": "e5c34e70f0065a2d90fa878015229dcb69916fdea74ba66a6089e23af1260204",
+      "bytes": 12641,
+      "path": "ChatGPT/world_model/evidence/carrand_runtime_probe_v4.json"
+    },
+    "assembly_plan": {
+      "path": "ChatGPT/world_model/evidence/carrand_native_assembly_plan_v2.json",
+      "bytes": 211136,
+      "sha256": "23322c5e83526a939e7846ee32d251fc160c4b4f8d916542f3082bf17d522b79"
+    },
+    "terminal_returns_verified": {
+      "path": "ChatGPT/world_model/evidence/carrand_principal_region_012_return_v1_verified.work/CARRAND_LARGE_NATIVE_RETURN_VERIFIED_v1.json",
+      "sha256": "24dc0df65f97fc30a430ad8b478efc758c817c6095071714883ee05c9cd33913",
+      "bytes": 7604
+    },
+    "provenance_dependencies": {
+      "path": "ChatGPT/world_model/profiles/carrand_complete_owned_native_v1_dependencies.json",
+      "bytes": 43921,
+      "sha256": "8a7c9fb9102f40044a9be19fa36e4868d118bb7ebd6534638ffee7f29e3d7f21"
+    }
+  },
+  "execution": {
+    "scope_id": "carrand-northern-connected-group",
+    "phase": "policy-check",
+    "policy": {
+      "path": "ChatGPT/world_model/profiles/carrand_northern_execution_policy_v4.json",
+      "bytes": 1512,
+      "sha256": "a8ccd6e4e8bc99d8d4676a0b22d7eea2ba614f8f7725409fe9909dac406bca1c"
+    },
+    "prerequisites": [
+      {
+        "stage": "all_terminal_returns",
+        "receipt": {
+          "path": "ChatGPT/world_model/evidence/carrand_principal_region_012_return_v1_verified.json",
+          "bytes": 55107,
+          "sha256": "bd77f628040a948af645d799a29cf58232f6a075475f65395514f3ceaa48ed4a"
+        },
+        "control": {
+          "path": "ChatGPT/world_model/evidence/carrand_principal_region_012_return_v1_verified.work/CARRAND_LARGE_NATIVE_RETURN_VERIFIED_v1.json",
+          "sha256": "24dc0df65f97fc30a430ad8b478efc758c817c6095071714883ee05c9cd33913",
+          "bytes": 7604
+        }
+      }
+    ]
+  },
+  "worker_module": "assemble_carrand_owned_native_v1",
+  "worker_source": {
+    "path": "ChatGPT/model_update_review_20261009/tools/assemble_carrand_owned_native_v1.py",
+    "bytes": 5681,
+    "sha256": "a484123a7bfcebcfd1bc4d7790daf472847f0992f4fcdef7728f6e2ab8260011"
+  }
+}

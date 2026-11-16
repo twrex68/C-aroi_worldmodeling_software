@@ -1,0 +1,66 @@
+{
+  "worker_api": "profile",
+  "inputs": {
+    "runtime_probe": {
+      "sha256": "e5c34e70f0065a2d90fa878015229dcb69916fdea74ba66a6089e23af1260204",
+      "bytes": 12641,
+      "path": "ChatGPT/world_model/evidence/carrand_runtime_probe_v4.json"
+    },
+    "full_native_control": {
+      "path": "ChatGPT/world_model/evidence/carrand_full_native_rollout_verified_v1.work/CARRAND_FULL_NATIVE_ROLLOUT_VERIFIED_v1.json",
+      "sha256": "4f0038b66d8901304dbcfc1a937412d2888fbf756c04bd1e3cff2dfacbe9e73f",
+      "bytes": 155368
+    },
+    "driver_source": {
+      "path": "ChatGPT/model_update_review_20261009/terrain_candidates_v2/l3_mountain_lem_v48_saral.py",
+      "bytes": 347498,
+      "sha256": "bd05bb088c139e072cde8cb7930fddbcc8d9399c4229603750d0a5998c4232c8"
+    },
+    "sheet_geometry_source": {
+      "path": "v3_new_world/modeling/scripts/cearoi_s12_sheet_geom_v2.py",
+      "bytes": 5361,
+      "sha256": "1468c4c5bc7b60dc4037bf441bf3b5b35498f4775e83ecb68cb72d624cbef4e1"
+    },
+    "postpass_control": {
+      "path": "ChatGPT/world_model/evidence/carrand_large_owner_postpass_v1.work/CARRAND_LARGE_OWNER_POSTPASS_v1.json",
+      "sha256": "cc64d16cb16eb7e0ee0a1e43d03c52d72985942467bba96dbf232cbdcc65252d",
+      "bytes": 5498
+    },
+    "provenance_dependencies": {
+      "path": "ChatGPT/world_model/profiles/carrand_large_owner_postpass_verified_v1_dependencies.json",
+      "bytes": 49848,
+      "sha256": "e0420e30e86d3594e5f7cc4c8bd2b318fae9eebafd56f93b80a5c0f8e61e2341"
+    }
+  },
+  "execution": {
+    "scope_id": "carrand-northern-connected-group",
+    "phase": "policy-check",
+    "policy": {
+      "path": "ChatGPT/world_model/profiles/carrand_northern_execution_policy_v4.json",
+      "bytes": 1512,
+      "sha256": "a8ccd6e4e8bc99d8d4676a0b22d7eea2ba614f8f7725409fe9909dac406bca1c"
+    },
+    "prerequisites": [
+      {
+        "stage": "bounded_large_owner_postpass",
+        "receipt": {
+          "path": "ChatGPT/world_model/evidence/carrand_large_owner_postpass_v1.json",
+          "bytes": 62544,
+          "sha256": "1d2569fbd5f97ba388f0fdf0a6da8c8000ac6956cc6f91b65b9bdbff2b210111"
+        },
+        "control": {
+          "path": "ChatGPT/world_model/evidence/carrand_large_owner_postpass_v1.work/CARRAND_LARGE_OWNER_POSTPASS_v1.json",
+          "sha256": "cc64d16cb16eb7e0ee0a1e43d03c52d72985942467bba96dbf232cbdcc65252d",
+          "bytes": 5498
+        }
+      }
+    ]
+  },
+  "worker_module": "verify_carrand_large_owner_postpass_v1",
+  "worker_source": {
+    "path": "ChatGPT/model_update_review_20261009/tools/verify_carrand_large_owner_postpass_v1.py",
+    "bytes": 4666,
+    "sha256": "616e9b638defe5be59174dbc4baf743774127278ad64bad77fd2a6af740c925b"
+  },
+  "algorithm_signature": "carrand-large-owner-unchanged-whole-sheet-postpass-check-v1"
+}
