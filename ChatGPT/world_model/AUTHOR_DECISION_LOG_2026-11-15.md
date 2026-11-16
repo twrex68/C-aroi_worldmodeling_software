@@ -121,6 +121,14 @@ Applied as: a second commit on the same branch, not an amendment, so the constru
 
 Left out, and why: `carrand_small_region_042_full_c050_v2.json` and its `_dependencies.json` are entirely null bytes (dated 13 October, 8,306 and 39,842 bytes), most likely from a host crash. The repository guard refuses them and I did not bypass it. They are still on disk, untracked. `lp_verified_native_source_contract_v1.json` was not named and is left untracked.
 
+### D-12. Push and pull request
+
+Question put: "Push the branch and open a pull request?"
+
+Author: **"Yes, push and PR"**
+
+Applied as: branch pushed to the canonical repository and pull request 100 opened against main (https://github.com/twrex68/C-aroi_worldmodeling_software/pull/100). No hosted checks exist (13 November policy), and no local attestation file has been written for the 454-test pass, so the pull request is left open and unmerged. Not read as approval to merge.
+
 ## Open decisions for the author
 
 1. Answered by D-6.
@@ -131,4 +139,4 @@ Left out, and why: `carrand_small_region_042_full_c050_v2.json` and its `_depend
 6. **Raise limit for a plains component.** The registered limit equals the relief target (30.13 m) and passes three seeds of four. On the fixture, 37.7 m, 45.2 m and 60.3 m each pass all four, with margins growing with room and the mean rising from about +12.5 to +13.5, +14.2 and +15.0 m. My recommendation is 60.3 m (twice the relief target): closest to the four targets and equal to the cut limit already registered. This is a registered construction number, so it is the author's to set.
    Answered by D-9: 60 m (twice the relief target), in the network-first route.
 3. Integration is done (D-9). Remaining part of this item: when to spend one real inland attempt. Not before plan step 4 is complete. Original wording: Whether to integrate the constructor into the producer as an opt-in route and then spend one real inland attempt on it.
-4. Committed locally (D-10). Open: when to push and open a pull request.
+4. Committed (D-10), pushed and pull request 100 opened (D-12). Open: a local attestation for the test pass, the shared ledger entries, and when to merge.
