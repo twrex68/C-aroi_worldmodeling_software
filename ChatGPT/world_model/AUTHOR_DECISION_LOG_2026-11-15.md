@@ -113,6 +113,14 @@ Author: **"Yes, commit"**
 
 Applied as: branch `claude/network-first-constructor-20261115` from the merged PR 99 head, one local commit of this session's code, tests, records and whitelisted evidence text (scripts, reports, receipts). Arrays and plates stay local under the repository's ignore rules, as for earlier rounds. Not pushed and no pull request: the author asked for a commit only.
 
+### D-11. Add the author's other files
+
+Author: **"add those other files to the commit (the island gazetteer edit, the Ruthar direction note, the compendium, the Carrand profiles)"**
+
+Applied as: a second commit on the same branch, not an amendment, so the constructor commit keeps one subject. It holds `AUTHOR_ISLAND_GAZETTEER_v2.csv` (edited), `AUTHOR_DIRECTION_2026-11-14_RUTHAR_ISLANDS.md`, `CEAROI_WORLD_COMPENDIUM_2026-10-29.md` and 2,248 untracked `profiles/carrand_*.json` files (about 208 MB on disk; 5,438 Carrand profiles were already tracked). I did not write or review these files.
+
+Left out, and why: `carrand_small_region_042_full_c050_v2.json` and its `_dependencies.json` are entirely null bytes (dated 13 October, 8,306 and 39,842 bytes), most likely from a host crash. The repository guard refuses them and I did not bypass it. They are still on disk, untracked. `lp_verified_native_source_contract_v1.json` was not named and is left untracked.
+
 ## Open decisions for the author
 
 1. Answered by D-6.
