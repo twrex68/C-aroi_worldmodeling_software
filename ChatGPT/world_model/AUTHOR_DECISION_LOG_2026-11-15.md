@@ -129,6 +129,14 @@ Author: **"Yes, push and PR"**
 
 Applied as: branch pushed to the canonical repository and pull request 100 opened against main (https://github.com/twrex68/C-aroi_worldmodeling_software/pull/100). No hosted checks exist (13 November policy), and no local attestation file has been written for the 454-test pass, so the pull request is left open and unmerged. Not read as approval to merge.
 
+### D-13. Attestation and ledger
+
+Question put: "Write the local test attestation and ledger entries so the pull request can be merged?" The closing message said I would rerun the suite through the project's contract-test runner, write the attestation, enter the ledger seconds, push those to the same pull request, and not merge without the author's word.
+
+Author: **"Yes, do that"**
+
+Applied as: the complete suite through `tools/run_contract_tests_v5.py` in one owned worker at the committed revision (`tests_r23`); attestation `attestations/20261115_nf15_local.json` with the complete source snapshot; rounds bs14, rd15 and nf15 closed together in the shared ledger and the retention state by `evidence/nf15/close_round.py`; pointers in AGENTS.md and the current-state manifest; pushed to pull request 100. Not read as approval to merge.
+
 ## Open decisions for the author
 
 1. Answered by D-6.
@@ -139,4 +147,4 @@ Applied as: branch pushed to the canonical repository and pull request 100 opene
 6. **Raise limit for a plains component.** The registered limit equals the relief target (30.13 m) and passes three seeds of four. On the fixture, 37.7 m, 45.2 m and 60.3 m each pass all four, with margins growing with room and the mean rising from about +12.5 to +13.5, +14.2 and +15.0 m. My recommendation is 60.3 m (twice the relief target): closest to the four targets and equal to the cut limit already registered. This is a registered construction number, so it is the author's to set.
    Answered by D-9: 60 m (twice the relief target), in the network-first route.
 3. Integration is done (D-9). Remaining part of this item: when to spend one real inland attempt. Not before plan step 4 is complete. Original wording: Whether to integrate the constructor into the producer as an opt-in route and then spend one real inland attempt on it.
-4. Committed (D-10), pushed and pull request 100 opened (D-12). Open: a local attestation for the test pass, the shared ledger entries, and when to merge.
+4. Committed (D-10), pushed and pull request 100 opened (D-12). Attestation and ledger entries written (D-13). Open: when to merge pull request 100.

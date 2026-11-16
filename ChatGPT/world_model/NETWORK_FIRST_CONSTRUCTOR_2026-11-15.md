@@ -245,4 +245,14 @@ After D-8: no module or test change, so the 450-test pass stands for the same fi
 
 After D-9: eleven unit tests pass (seven constructor, four producer and adapter); the whole suite passes, **454 tests, zero skips, 144.51 s** (`tests_r22`), same plain discovery, no attestation. Changed or added source: `district_carver.py` (edited, so every profile that binds its hash needs fresh identities, as after each earlier adapter change), `l3_plains_stage_v148.py`, its patcher, `network_first.py`, two test files. Three more owner jobs, 169.22 owned test seconds. **nf15 total: 28 jobs, three retained failures and one superseded run, 1,023.59 s**, still not in the shared ledger.
 
+## Closed resources (after D-13)
+
+- **Attested test pass.** The complete suite ran through `tools/run_contract_tests_v5.py` in one owned worker at committed revision `90e58cd0a` (`tests_r23`): **454 tests, zero skips**, Clarabel imported, 154.81 s. All 10,961 source identities and the file set match before and after (10,956 earlier plus the five new files). Attestation: `attestations/20261115_nf15_local.json`. The four earlier plain-discovery runs are retained as evidence and are not the attestation.
+- **Ledger.** Rounds bs14, rd15 and nf15 are closed together by `evidence/nf15/close_round.py`: 37 owners, three retained failures, **1,792.873201 test seconds** under the standing 600-second authority (bs14 573.38, rd15 39.40, nf15 1,180.09 including the attested suite). Longest single job 557.57 s. Ordinary non-test balance stays 0.83 s.
+- **Not measured.** My non-owner tool time (file reads, patch scripts, report summaries) was not timed. It is disclosed and not charged.
+- **Storage.** 107,813,836 retained bytes charged; 240,144,779 remain. No deletion or move.
+- **Unchanged.** Attempts 20/20; layouts 197 against allowance 157 with the historical 40 overrun. The nine diagnostic plates of this session are not review layouts and are not counted as such.
+
+Mistake 15f: the close script's one run wrote the shared ledger and the retention state with correct content in the wrong text form (LF and ASCII escapes in place of CRLF and plain characters), because the edit meant to install the right writer failed and I had not chained the run to it. I restored the form afterwards, after proving the pre-close copies round-trip exactly through it; the diff against the earlier ledger is now only the intended entries. The script carries an erratum and is not to be run again.
+
 Evidence: `evidence/nf15/` (`probe.py`, `verify.py`, `run_tests.py`, `run_job.ps1`; `probe_r1` to `probe_r4`, `verify_r1`, `tests_r1`, `tests_r2`; each probe has `REPORT.json`, `FIELDS.npz`, `PLATE.png`). Nothing is committed or pushed.
