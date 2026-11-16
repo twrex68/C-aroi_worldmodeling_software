@@ -34,6 +34,10 @@ def build(parts, **kwargs):
     return nf.construct(*parts, **options)
 
 
+def _channel_rise_of(parts, **kwargs):
+    return build(parts, **kwargs)[1]['channel_rise_m']
+
+
 class NetworkFirstTests(unittest.TestCase):
     def test_drains_with_exact_controls_and_limits(self):
         parts = fixture()
@@ -105,6 +109,151 @@ class NetworkFirstTests(unittest.TestCase):
         for bad in (0., 41., '20'):
             with self.assertRaises(ValueError):
                 build(parts, max_raise_m=40., design_relief_m=bad)
+
+    def test_surface_mode_on_level_ground_keeps_every_obligation(self):
+        parts = fixture()
+        base, authored, context, ports = parts[:4]
+        height, stages, report = build(parts, floor_mode='surface')
+        self.assertTrue(np.array_equal(height[authored | context], base[authored | context]))
+        self.assertEqual(raw_oracle(height, ports), base.size)
+        self.assertFalse(stages['interior_minima'].any())
+        self.assertTrue(np.all(height <= stages['upper_m']) and np.all(height >= stages['lower_m']))
+        self.assertEqual(report['floor_mode'], 'surface')
+        plain, _, before = build(parts)
+        self.assertEqual((before['floor_mode'], before['free_grade']), ('root', None))
+        # The base falls far less than the free grade, so routing is the same and the layout with it.
+        self.assertEqual(report['channel_cells'], before['channel_cells'])
+        for bad in (dict(floor_mode='other'),):
+            with self.assertRaises(ValueError):
+                build(parts, **bad)
+
+    def test_surface_mode_follows_a_sloping_base_that_root_mode_refuses(self):
+        parts = list(fixture())
+        y, x = np.mgrid[:72, :60]
+        parts[0] = (400.-1.*(y+x)).astype(np.float32)                  # 2 percent fall along each axis
+        base, authored, context, ports = parts[:4]
+        # Root mode hangs each channel at the level of a collar cell that may be tens of metres away in height.
+        with self.assertRaises(ValueError):
+            build(tuple(parts), max_lower_m=5.)
+        height, stages, report = build(tuple(parts), floor_mode='surface', max_lower_m=5.)
+        self.assertTrue(np.array_equal(height[authored | context], base[authored | context]))
+        self.assertEqual(raw_oracle(height, ports), base.size)
+        self.assertTrue(np.all(height <= stages['upper_m']) and np.all(height >= stages['lower_m']))
+        self.assertLess(report['floor_above_base_m']['channel_median'], 1.)
+        # A floor may stand above the coarse surface by the channel relief (5 m here) plus its own designed rise (5 m).
+        self.assertLessEqual(report['floor_above_base_m']['channel_p95'], 10.)
+        again, _, _ = build(tuple(parts), floor_mode='surface', max_lower_m=5.)
+        self.assertTrue(np.array_equal(height, again))
+
+    def test_saturating_channels_lift_small_valleys_and_keep_every_obligation(self):
+        parts = fixture()
+        base, authored, context, ports = parts[:4]
+        plain, _, before = build(parts, channel_relief_share=.5)
+        height, stages, report = build(parts, channel_relief_share=.5, channel_profile='saturating')
+        self.assertTrue(np.array_equal(height[authored | context], base[authored | context]))
+        self.assertEqual(raw_oracle(height, ports), base.size)
+        self.assertTrue(np.all(height <= stages['upper_m']) and np.all(height >= stages['lower_m']))
+        self.assertEqual((before['channel_profile'], report['channel_profile']), ('scaled', 'saturating'))
+        self.assertEqual(report['channel_cells'], before['channel_cells'])          # same network, different climb
+        self.assertLessEqual(report['channel_rise_max_m'], .5*20.)                   # never above the channel relief
+        channels = stages['channel']
+        self.assertGreater(float(np.median(stages['channel_rise_m'][channels])),
+                           float(np.median(_channel_rise_of(parts, channel_relief_share=.5)[channels])))
+        with self.assertRaises(ValueError):
+            build(parts, channel_profile='other')
+
+    def test_upland_ratio_sets_the_level_off_height_apart_from_valley_density(self):
+        parts = fixture()
+        base, authored, context, ports = parts[:4]
+        kwargs = dict(max_raise_m=40., design_relief_m=30., channel_relief_share=2/3, channel_profile='saturating')
+        low, _, before = build(parts, **kwargs)
+        height, stages, report = build(parts, upland_ratio=.4, **kwargs)
+        self.assertTrue(np.array_equal(height[authored | context], base[authored | context]))
+        self.assertEqual(raw_oracle(height, ports), base.size)
+        self.assertTrue(np.all(height <= stages['upper_m']) and np.all(height >= stages['lower_m']))
+        self.assertEqual(report['channel_cells'], before['channel_cells'])          # density is unchanged
+        self.assertLessEqual(report['channel_rise_max_m'], .4*30.)
+        self.assertAlmostEqual(report['hillslope_budget_m'], .6*30.)
+        self.assertEqual((before['upland_ratio'], report['upland_ratio']), (None, .4))
+        for bad in (dict(upland_ratio=.4), dict(upland_ratio=1., **kwargs), dict(upland_ratio='x', **kwargs)):
+            with self.assertRaises(ValueError):
+                build(parts, **bad)
+
+    def test_envelope_form_is_one_continuous_surface(self):
+        parts = fixture()
+        base, authored, context, ports = parts[:4]
+        kwargs = dict(max_raise_m=40., design_relief_m=30., channel_relief_share=2/3, channel_profile='saturating', upland_ratio=.65)
+        joined, _, before = build(parts, **kwargs)
+        height, stages, report = build(parts, hillslope_form='envelope', **kwargs)
+        fixed = authored | context
+        self.assertTrue(np.array_equal(height[fixed], base[fixed]))
+        self.assertEqual(raw_oracle(height, ports), base.size)
+        self.assertTrue(np.all(height <= stages['upper_m']) and np.all(height >= stages['lower_m']))
+        self.assertEqual((before['hillslope_form'], report['hillslope_form']), ('joined', 'envelope'))
+        self.assertGreater(report['lowered_channel_cells'], 0)
+
+        def largest_step(z):                               # between neighbours that are both editable
+            free = ~fixed
+            z = z.astype(float)
+            return max(float(np.abs(np.diff(z, axis=0))[free[1:] & free[:-1]].max()),
+                       float(np.abs(np.diff(z, axis=1))[free[:, 1:] & free[:, :-1]].max()))
+        # No step can exceed one cell at the steepest local gradient; the joined form jumps where floors differ.
+        steepest = np.tan(np.radians(TARGETS['slope_p50_deg']))*float(np.exp(report['hillslope_log_sigma']*parts[5]).max())*50.
+        self.assertLessEqual(largest_step(height), steepest+1e-3)
+        self.assertGreater(largest_step(joined), largest_step(height))
+        again, _, _ = build(parts, hillslope_form='envelope', **kwargs)
+        self.assertTrue(np.array_equal(height, again))
+        for bad in (dict(hillslope_form='other'), dict(hillslope_form='envelope', floor_mode='surface')):
+            with self.assertRaises(ValueError):
+                build(parts, **bad)
+
+    def test_graded_form_keeps_the_joined_surface_and_removes_its_jumps(self):
+        parts = fixture()
+        base, authored, context, ports = parts[:4]
+        kwargs = dict(max_raise_m=40., design_relief_m=30., channel_relief_share=2/3, channel_profile='saturating', upland_ratio=.65)
+        joined, _, _ = build(parts, **kwargs)
+        height, stages, report = build(parts, hillslope_form='graded', **kwargs)
+        fixed = authored | context
+        self.assertTrue(np.array_equal(height[fixed], base[fixed]))
+        self.assertEqual(raw_oracle(height, ports), base.size)
+        self.assertTrue(np.all(height <= stages['upper_m']) and np.all(height >= stages['lower_m']))
+        self.assertEqual(report['hillslope_form'], 'graded')
+        self.assertGreater(report['ramped_cells'], 0)
+        # Nothing is raised (beyond float32 strictness), and cells that were not ramped keep their joined heights.
+        self.assertLessEqual(float((height.astype(float)-joined).max()), 1e-2)
+        kept = ~fixed & (np.abs(height.astype(float)-joined) <= 1e-2)
+        self.assertGreater(int(kept.sum()), int((~fixed).sum())//4)
+        gradient = np.tan(np.radians(TARGETS['slope_p50_deg']))*np.exp(report['hillslope_log_sigma']*parts[5])
+
+        def worst(z):                                       # largest step over what the local gradient allows
+            z = z.astype(float)
+            out = 0.
+            for a, b in (((slice(1, None),), (slice(None, -1),)), ((slice(None), slice(1, None)), (slice(None), slice(None, -1)))):
+                ok = ~fixed[a] & ~fixed[b]
+                out = max(out, float(((np.abs(z[a]-z[b])-np.maximum(gradient[a], gradient[b])*50.)[ok]).max()))
+            return out
+        self.assertLessEqual(worst(height), 1e-2)
+        self.assertGreater(worst(joined), 1.)
+        again, _, _ = build(parts, hillslope_form='graded', **kwargs)
+        self.assertTrue(np.array_equal(height, again))
+        with self.assertRaises(ValueError):
+            build(parts, hillslope_form='graded', floor_mode='surface')
+
+    def test_creep_step_keeps_every_obligation(self):
+        parts = fixture()
+        base, authored, context, ports = parts[:4]
+        sharp, _, _ = build(parts)
+        height, stages, report = build(parts, diffusion_m=60.)
+        fixed = authored | context
+        self.assertTrue(np.array_equal(height[fixed], base[fixed]))
+        self.assertEqual(raw_oracle(height, ports), base.size)
+        self.assertTrue(np.all(height <= stages['upper_m']) and np.all(height >= stages['lower_m']))
+        curve = lambda z: float(np.abs(np.diff(z.astype(float), 2, axis=0))[~fixed[1:-1]].mean())
+        self.assertLess(curve(height), curve(sharp))
+        self.assertEqual(report['diffusion_m'], 60.)
+        for bad in (0., 501., '60'):
+            with self.assertRaises(ValueError):
+                build(parts, diffusion_m=bad)
 
     def test_transposed_grid_gives_transposed_heights(self):
         parts = fixture()

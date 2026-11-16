@@ -73,6 +73,182 @@ def _grow(cost, root, usable, v0, v1, v2, v3, h, w):
 
 
 @njit(cache=True)
+def _grow_surface(cost, root, usable, v0, v1, v2, v3, h, w, surface, start_level, room):
+    """As _grow, with a bound on how far a valley floor may stand above the coarse surface.
+
+    Each settled cell carries the floor level its route implies: the higher of its own coarse height and
+    its receiver's level. A cell may join a receiver only if that level is within room[cell] of its coarse
+    height. Routes are otherwise free, so the network wanders as on level ground, but no route can run
+    far against a real slope or into a fixed cell that stands above it. (nf15 probe_r17 forbade every
+    step against the slope instead, which left three grid directions and drew straight lines.)
+    """
+    n = cost.size
+    best = np.full(n, np.inf)
+    level = np.zeros(n)
+    receiver = np.full(n, -1, np.int64)
+    step = np.zeros(n)
+    order = np.empty(n, np.int64)
+    settled = np.zeros(n, np.uint8)
+    hz = np.empty(9*n, np.float64)
+    hi = np.empty(9*n, np.int32)
+    size = count = 0
+    for i in range(n):
+        if root[i]:
+            best[i] = 0.
+            level[i] = start_level[i]
+            size = erosion._heap_push(hz, hi, size, 0., i)
+    while size:
+        value, parent, size = erosion._heap_pop(hz, hi, size)
+        if settled[parent]:
+            continue
+        settled[parent] = 1
+        order[count] = parent
+        count += 1
+        py, px = parent//w, parent % w
+        for d in range(8):
+            dy, dx = erosion.D8_DY[d], erosion.D8_DX[d]
+            y, x = py+dy, px+dx
+            if not (0 <= y < h and 0 <= x < w):
+                continue
+            child = y*w+x
+            if settled[child] or root[child] or not usable[child]:
+                continue
+            floor = level[parent] if level[parent] > surface[child] else surface[child]
+            if floor > surface[child]+room[child]:
+                continue
+            length = erosion._step_len_m(v0, v1, v2, v3, child, -dy, -dx)
+            total = value+length*cost[child]
+            if total < best[child]:
+                best[child] = total
+                level[child] = floor
+                receiver[child] = parent
+                step[child] = length
+                size = erosion._heap_push(hz, hi, size, total, child)
+    return receiver, order[:count].copy(), step, best
+
+
+@njit(cache=True)
+def _grow_levels(cost, root, usable, v0, v1, v2, v3, h, w, start):
+    """As _grow, but each root starts at its own height, so the result is one continuous surface.
+
+    best[cell] is the lowest height reachable by climbing from any root at the local gradient
+    (cost is a gradient here). Neighbouring cells can never differ by more than one gradient step,
+    whichever roots they come from. Any cell with a finite start is a source at that height; a source
+    that is not a root may still be lowered by lower ground beside it, so a small high valley floor
+    next to a large low one comes down to meet it (nf15 probe_r34: the jumps that were left). (The joined form adds each cell's climb to the floor of its
+    nearest root, which jumps where neighbouring roots sit at different levels: nf15 probe_r32.)
+    """
+    n = cost.size
+    best = np.full(n, np.inf)
+    receiver = np.full(n, -1, np.int64)
+    step = np.zeros(n)
+    order = np.empty(n, np.int64)
+    settled = np.zeros(n, np.uint8)
+    hz = np.empty(9*n, np.float64)
+    hi = np.empty(9*n, np.int32)
+    size = count = 0
+    for i in range(n):
+        if start[i] < np.inf:
+            best[i] = start[i]
+            size = erosion._heap_push(hz, hi, size, start[i], i)
+    while size:
+        value, parent, size = erosion._heap_pop(hz, hi, size)
+        if settled[parent] or value > best[parent]:
+            continue
+        settled[parent] = 1
+        order[count] = parent
+        count += 1
+        py, px = parent//w, parent % w
+        for d in range(8):
+            dy, dx = erosion.D8_DY[d], erosion.D8_DX[d]
+            y, x = py+dy, px+dx
+            if not (0 <= y < h and 0 <= x < w):
+                continue
+            child = y*w+x
+            if settled[child] or root[child] or not usable[child]:
+                continue
+            length = erosion._step_len_m(v0, v1, v2, v3, child, -dy, -dx)
+            total = value+length*cost[child]
+            if total < best[child]:
+                best[child] = total
+                receiver[child] = parent
+                step[child] = length
+                size = erosion._heap_push(hz, hi, size, total, child)
+    return receiver, order[:count].copy(), step, best
+
+
+@njit(cache=True)
+def _surface_heights(surface, root_level, is_root, receiver, order, channel_rise, hillslope, hill_receiver, hill_order, rolled):
+    """Heights that follow the coarse surface: never below it, and above the receiver by the designed step."""
+    height = np.empty(surface.size)
+    for node in order:
+        if is_root[node]:
+            height[node] = root_level[node]
+        elif not hillslope[node]:
+            parent = receiver[node]
+            height[node] = max(surface[node], height[parent]+channel_rise[node]-channel_rise[parent])
+    for node in hill_order:
+        if hillslope[node]:
+            parent = hill_receiver[node]
+            height[node] = max(surface[node], height[parent]+rolled[node]-(rolled[parent] if hillslope[parent] else 0.))
+    return height
+
+
+@njit(cache=True)
+def _lift_pits(z, upper, pits, h, w):
+    """Raise each cell that smoothing left without a lower neighbour to just above its lowest neighbour.
+
+    Such pits are centimetres deep. Lifting them is far gentler than lowering the route below them, which
+    cut a trench metres deep where the route's next cell happened to stand high (nf15 probe_r38).
+    Returns cells lifted and cells the upper limit would not let rise (left for _breach).
+    """
+    lifted = held = 0
+    for cell in pits:
+        y, x = cell//w, cell % w
+        lowest = np.inf
+        for dy in range(-1, 2):
+            for dx in range(-1, 2):
+                if (dy != 0 or dx != 0) and 0 <= y+dy < h and 0 <= x+dx < w:
+                    value = z[(y+dy)*w+x+dx]
+                    if value < lowest:
+                        lowest = value
+        if lowest < z[cell]:
+            continue                                   # an earlier lift already gave it a way down
+        target = np.nextafter(np.float32(lowest), np.float32(np.inf))
+        if target <= upper[cell]:
+            z[cell] = target
+            lifted += 1
+        else:
+            held += 1
+    return lifted, held
+
+
+@njit(cache=True)
+def _breach(z, parent_of, is_root, cells):
+    """From each cell left without a lower neighbour, lower its receivers until the route descends again.
+
+    Returns cells lowered and the number of routes that reach a fixed cell still too high (must be zero).
+    """
+    lowered = blocked = 0
+    for start in cells:
+        node = start
+        while True:
+            parent = parent_of[node]
+            if is_root[node] or parent < 0:
+                blocked += 1
+                break
+            if z[parent] < z[node]:
+                break
+            if is_root[parent]:
+                blocked += 1
+                break
+            z[parent] = np.nextafter(z[node], np.float32(-np.inf))
+            lowered += 1
+            node = parent
+    return lowered, blocked
+
+
+@njit(cache=True)
 def _accumulate(receiver, order, cell_area):
     area = cell_area.copy()
     for k in range(len(order)-1, -1, -1):
@@ -125,7 +301,9 @@ def interior_minima(z, ports):
 
 def construct(base, authored_fixed, context_fixed, ports, geometry, noise, control_distance_m, *,
               targets, max_raise_m, max_lower_m, taper_m, channel_relief_share=.25, concavity=.45,
-              cost_contrast=1., hillslope_quantile=.9, rollover_start=.6, hillslope_measure='straight', design_relief_m=None):
+              cost_contrast=1., hillslope_quantile=.9, rollover_start=.6, hillslope_measure='straight', design_relief_m=None,
+              floor_mode='root', free_grade=.001, channel_profile='scaled', upland_ratio=None,
+              hillslope_form='joined', diffusion_m=None):
     """Build one drainable fluvial component. Returns (height float32, stages, report).
 
     channel_relief_share, concavity, cost_contrast and hillslope_quantile are declared heuristics.
@@ -142,6 +320,45 @@ def construct(base, authored_fixed, context_fixed, ports, geometry, noise, contr
     (default) keeps the probe_r4 form, where the raise limit plays both parts. When given, channel
     relief and hillslope length come from design_relief_m and the roll-over uses the whole room left
     under max_raise_m, so extra room lets steep ground keep climbing in place of lengthening slopes.
+
+    floor_mode selects where valley floors sit. 'root' (default, the verified probe_r4 and probe_r13
+    form) gives every channel the level of the fixed cell it drains to; it needs a near-level base.
+    'surface' lets floors follow the coarse base: no floor is set below the base; a floor may stand above
+    it by at most the channel relief (channel_relief_share times the design relief) and never more than
+    the registered upper limit allows, which bounds how far any route can run against a real slope; each
+    cell stands above its receiver by the designed step; and where the upper limit leaves a cell without
+    a lower neighbour, its receivers are lowered until the route descends again. free_grade is unused
+    (kept so the probe_r17 call still parses) and no new constant is introduced.
+
+    channel_profile selects how channels climb. 'scaled' (default, the verified form) shrinks every
+    channel's rise by one factor so the longest fits the channel relief; small valleys then stay near
+    the floor of large ones and the ground is mostly valley (nf15 probe_r21, probe_r22). 'saturating'
+    lets each channel climb at its own area-dependent grade and level off smoothly at the channel
+    relief, so headwater valleys reach upland height within a short distance and only large valleys
+    stay low.
+
+    upland_ratio (saturating profile only) is the height at which headwater valleys level off, as a
+    share of the design relief. It is a measured quantity: on the qualified plains examples the ground
+    more than a kilometre from a valley floor sits at about two thirds of the top height (nf15
+    probe_r25). When given, hillslopes take the remaining share as their budget, with the existing
+    roll-over, and channel_relief_share keeps only its other job of setting hillslope length. None
+    leaves the level-off height tied to channel_relief_share (the probe_r23 form).
+
+    hillslope_form selects how hillsides are built. 'joined' (default, the verified form) adds each
+    cell's climb, with roll-over, to the floor of its nearest valley. 'envelope' builds one continuous
+    surface rising at the local gradient from every valley floor at once: a deep valley's side climbs
+    until it meets the ground of the higher valleys beside it, with no jump and no roll-over.
+    'graded' (nf15 probe_r49, author D-22) keeps the joined surface and removes only its jumps: it is
+    the highest surface that nowhere exceeds the joined one and nowhere climbs faster than the local
+    hillside gradient. Low ground is unchanged; the high side of each jump is cut back to a ramp, as a
+    valley side cuts back into an upland. Roll-over, upland height and small side valleys are kept.
+
+    diffusion_m, when given, smooths the finished surface with a Gaussian of that length, the usual
+    result of soil creep: it rounds crests and valley lines. Fixed cells and trunks keep their heights,
+    limits are re-applied and descent along the drainage forest is restored.
+    Tested on the fixture at 15, 30 and 75 m (nf15 probe_r35 to probe_r44) and NOT adopted: the envelope
+    form already brings crest sharpness into the range of the real examples, and 30 m or more
+    over-smooths. It stays as a tested option.
     """
     z0 = np.asarray(base)
     _require(z0.ndim == 2 and z0.dtype == np.float32 and np.isfinite(z0).all(), 'Finite float32 base required')
@@ -169,6 +386,19 @@ def construct(base, authored_fixed, context_fixed, ports, geometry, noise, contr
     _require(design_relief_m is None or (type(design_relief_m) in (int, float) and 0 < design_relief_m <= max_raise_m),
              'Design relief must be positive and within the raise limit')
     design = max_raise_m if design_relief_m is None else design_relief_m
+    _require(floor_mode in ('root', 'surface') and type(free_grade) in (int, float) and 0 <= free_grade < 1,
+             'Unsupported floor mode')
+    _require(channel_profile in ('scaled', 'saturating'), 'Unsupported channel profile')
+    _require(hillslope_form in ('joined', 'envelope', 'graded'), 'Unsupported hillslope form')
+    _require(diffusion_m is None or (type(diffusion_m) in (int, float) and 0 < diffusion_m <= 500), 'Unsupported diffusion length')
+    _require(upland_ratio is None or (channel_profile == 'saturating' and type(upland_ratio) in (int, float) and 0 < upland_ratio < 1
+             and upland_ratio*design <= max_raise_m), 'Upland ratio needs the saturating profile and must fit the raise limit')
+    follow = floor_mode == 'surface'
+    surface64 = np.ascontiguousarray(z0.astype(np.float64).ravel())
+    def grow(costs, roots, usable, start_level=None, room=None):
+        if follow and start_level is not None:
+            return _grow_surface(costs, roots, usable, *vectors, h, w, surface64, np.ascontiguousarray(start_level), room)
+        return _grow(costs, roots, usable, *vectors, h, w)
     vectors = [np.ascontiguousarray(np.asarray(geometry[k], float).ravel()) for k in ('gyy', 'gxy', 'gyx', 'gxx')]
     cell_area = np.ascontiguousarray(np.asarray(geometry['area_km2'], float).ravel())*1e6
     _require(all(v.size == n and np.isfinite(v).all() for v in vectors) and np.all(cell_area > 0), 'Registered metric required')
@@ -180,6 +410,7 @@ def construct(base, authored_fixed, context_fixed, ports, geometry, noise, contr
     lower = (z0.astype(float)-max_lower_m*taper).astype(np.float32)
     lower = np.where(lower.astype(float) < z0.astype(float)-max_lower_m*taper, np.nextafter(lower, np.float32(np.inf)), lower)
     upper[fixed] = lower[fixed] = z0[fixed]
+    floor_room = np.ascontiguousarray(np.minimum(channel_relief_share*design, max_raise_m*taper).ravel())
 
     cost = np.ascontiguousarray(np.exp(cost_contrast*field).ravel())
     free = np.ascontiguousarray((~fixed).ravel())
@@ -193,7 +424,10 @@ def construct(base, authored_fixed, context_fixed, ports, geometry, noise, contr
         eligible = is_root & (root_level < float(zf[cell])) & (np.arange(n) != cell)
         usable = free.copy()
         usable[cell] = True
-        receiver, _, step, _ = _grow(cost, np.ascontiguousarray(eligible), np.ascontiguousarray(usable & ~is_root | (np.arange(n) == cell)), *vectors, h, w)
+        receiver, _, step, _ = grow(cost, np.ascontiguousarray(eligible), np.ascontiguousarray(usable & ~is_root | (np.arange(n) == cell)),
+                                    np.where(eligible, root_level, 0.),
+                                    # The authored cell is the head of the trunk: its own fixed height stands, whatever level reaches it.
+                                    np.where(np.arange(n) == cell, np.inf, floor_room))
         _require(receiver[cell] >= 0, 'Authored fixed cell has no descending route to lower fixed support')
         path = [int(cell)]
         while receiver[path[-1]] >= 0:
@@ -203,8 +437,15 @@ def construct(base, authored_fixed, context_fixed, ports, geometry, noise, contr
         upstream = np.cumsum(lengths[::-1])[::-1]              # distance from each path cell to the end
         total = float(upstream[0])
         top, bottom = float(zf[cell]), float(root_level[end])
+        tiny = 4*float(np.spacing(np.float32(max(abs(top), abs(bottom)))))
+        previous = top
         for k, node in enumerate(path[1:-1], start=1):
-            value = np.float32(bottom+(top-bottom)*float(upstream[k])/total)
+            if follow:
+                # The trunk keeps to the coarse surface where that descends, and never dips under its own end.
+                value = np.float32(max(min(float(zf[node]), previous-tiny), bottom+(len(path)-1-k)*tiny))
+                previous = float(value)
+            else:
+                value = np.float32(bottom+(top-bottom)*float(upstream[k])/total)
             _require(lower.ravel()[node] <= value <= upper.ravel()[node], 'Trunk leaves the registered limits')
             root_level[node] = float(value)
             is_root[node] = True
@@ -214,7 +455,7 @@ def construct(base, authored_fixed, context_fixed, ports, geometry, noise, contr
         _require(np.all(np.diff(levels) < 0), 'Trunk is not strictly descending in float32')
         trunks.append(dict(start=int(cell), end=int(end), cells=len(path), length_m=total, fall_m=top-bottom))
 
-    receiver, order, step, _ = _grow(cost, is_root, free, *vectors, h, w)
+    receiver, order, step, _ = grow(cost, is_root, free, np.where(is_root, root_level, 0.), floor_room)
     _require(len(order) == n, 'Editable support is not connected to fixed support')
     area = _accumulate(receiver, order, cell_area)
     slope = float(np.tan(np.radians(targets['slope_p50_deg'])))
@@ -222,6 +463,8 @@ def construct(base, authored_fixed, context_fixed, ports, geometry, noise, contr
     local = np.exp(sigma*field.ravel())
     length_budget = (1-channel_relief_share)*design
     hill_budget = length_budget if design_relief_m is None else max_raise_m-channel_relief_share*design
+    if upland_ratio is not None:
+        hill_budget = (1-upland_ratio)*design
     wanted = length_budget/slope
     grown = free & ~is_root
     candidates = np.unique(np.geomspace(4*float(np.median(cell_area)), max(8*float(np.median(cell_area)), float(area[grown].max())/8), 40))
@@ -246,6 +489,11 @@ def construct(base, authored_fixed, context_fixed, ports, geometry, noise, contr
     channel_cells = grown & (area >= threshold)
     peak = float(channel[grown].max())
     scale = min(1., channel_relief_share*design/peak) if peak > 0 else 1.
+    if channel_profile == 'saturating':
+        ceiling = (channel_relief_share if upland_ratio is None else upland_ratio)*design
+        climbed = ceiling*-np.expm1(-channel/ceiling)
+    else:
+        climbed = scale*channel
     level = root_level.copy()
     for node in order:
         if receiver[node] >= 0 and not is_root[node]:
@@ -253,47 +501,105 @@ def construct(base, authored_fixed, context_fixed, ports, geometry, noise, contr
     _require(np.isfinite(level).all(), 'Unassigned root level')
     hillslope_cells = grown & (area < threshold)
     reach = float(scores[pick])/hillslope_quantile
-    base_level = level+scale*channel
+    base_level = level+climbed
     # Slope-weighted distance from channels and roots. The channel rise of the joined cell carries up.
-    hill_receiver, hill_order, _, travel = _grow(np.ascontiguousarray(slope*local), np.ascontiguousarray(~hillslope_cells),
-                                                 np.ascontiguousarray(hillslope_cells), *vectors, h, w)
+    envelope = hillslope_form == 'envelope'
+    graded = hillslope_form == 'graded'
+    _require(not (graded and follow), 'The graded form is not yet joined to floor_mode surface')
+    if envelope:
+        _require(not follow, 'The envelope form is not yet joined to floor_mode surface')
+        hill_receiver, hill_order, _, absolute = _grow_levels(np.ascontiguousarray(slope*local), is_root, np.ascontiguousarray(grown),
+            *vectors, h, w, np.ascontiguousarray(np.where(hillslope_cells, np.inf, base_level)))
+    else:
+        hill_receiver, hill_order, _, travel = grow(np.ascontiguousarray(slope*local), np.ascontiguousarray(~hillslope_cells),
+                                                    np.ascontiguousarray(hillslope_cells))
     _require(len(hill_order) == n, 'Hillslope cells are not connected to a channel')
+    climbs = (hill_receiver >= 0) if envelope else hillslope_cells       # cells whose height comes from the hillside solve
     joined = base_level.copy()
     for node in hill_order:
-        if hillslope_cells[node]:
+        if climbs[node]:
             joined[node] = joined[hill_receiver[node]]
     knee = rollover_start*hill_budget
     span = hill_budget-knee
-    rolled = np.where(travel <= knee, travel, knee+span*(1-np.exp(-(np.maximum(travel, knee)-knee)/span)))
-    raw = np.where(hillslope_cells, joined+rolled, base_level)
+    if envelope:
+        travel = np.where(climbs, absolute-joined, 0.)                 # climb above the floor it joins; no roll-over
+        rolled = travel
+    else:
+        rolled = np.where(travel <= knee, travel, knee+span*(1-np.exp(-(np.maximum(travel, knee)-knee)/span)))
+    if follow:
+        raw = _surface_heights(surface64, np.where(is_root, root_level, 0.), is_root, receiver, order, climbed,
+                               np.ascontiguousarray(hillslope_cells), hill_receiver, hill_order, np.where(hillslope_cells, rolled, 0.))
+    else:
+        raw = np.where(climbs, joined+rolled, base_level)
+    ramp_receiver = np.full(n, -1, np.int64)
+    if graded:
+        # Every cell is a source at its joined height; a cell is lowered where lower ground beside it
+        # would otherwise be more than one gradient step below. Roots keep their levels.
+        ramp_receiver, ramp_order, _, raw = _grow_levels(np.ascontiguousarray(slope*local), is_root, np.ascontiguousarray(grown),
+            *vectors, h, w, np.ascontiguousarray(raw))
+        _require(len(ramp_order) == n, 'Graded surface does not cover the support')
+    ramped = ramp_receiver >= 0
     height = np.minimum(raw, upper.ravel().astype(float)).astype(np.float32)
     height = np.minimum(height, upper.ravel())
     height[is_root] = root_level[is_root].astype(np.float32)
     height[fixed.ravel()] = zf[fixed.ravel()]
     capped = grown & (raw >= upper.ravel().astype(float))
-    adjusted = _strict(height, upper.ravel(), receiver, order, is_root, np.ascontiguousarray(channel_cells))
-    adjusted += _strict(height, upper.ravel(), hill_receiver, hill_order, np.ascontiguousarray(~hillslope_cells), np.ascontiguousarray(hillslope_cells))
+    own_floor = np.ascontiguousarray(channel_cells & ~climbs)          # channel cells still on their own profile
+    climbs = np.ascontiguousarray(climbs)
+    if graded:
+        ramp_parent = np.where(ramped, ramp_receiver, np.where(climbs, hill_receiver, receiver))
+        adjusted = _strict(height, upper.ravel(), ramp_parent, ramp_order, is_root, np.ascontiguousarray(grown))
+    else:
+        adjusted = _strict(height, upper.ravel(), receiver, order, is_root, own_floor)
+        adjusted += _strict(height, upper.ravel(), hill_receiver, hill_order, np.ascontiguousarray(~climbs), climbs)
+    breached = lifted = 0
+    if diffusion_m is not None:
+        # Creep: smooth, keep fixed cells and trunks, re-apply the limits, then restore descent along the forest.
+        smooth = ndimage.gaussian_filter(height.reshape(shape).astype(float), diffusion_m/spacing, mode='nearest').ravel()
+        smooth = np.minimum(np.maximum(smooth, lower.ravel().astype(float)), upper.ravel().astype(float)).astype(np.float32)
+        smooth = np.minimum(np.maximum(smooth, lower.ravel()), upper.ravel())
+        height = np.where(is_root, height, smooth).astype(np.float32)
+        adjusted += _strict(height, upper.ravel(), receiver, order, is_root, own_floor)
+        adjusted += _strict(height, upper.ravel(), hill_receiver, hill_order, np.ascontiguousarray(~climbs), climbs)
+    if follow or diffusion_m is not None or graded:
+        parent_of = np.where(ramped, ramp_receiver, np.where(climbs, hill_receiver, receiver))
+        parent_of[trunk_receiver >= 0] = trunk_receiver[trunk_receiver >= 0]
+        for attempt in range(64):
+            pits = np.flatnonzero(interior_minima(height.reshape(shape), outlets).ravel())
+            pits = pits[~is_root[pits]]
+            if not len(pits):
+                break
+            if (diffusion_m is not None or graded) and attempt < 48:
+                count, held = _lift_pits(height, upper.ravel(), pits, h, w)
+                lifted += count
+                if count:
+                    continue
+            count, blocked = _breach(height, parent_of, is_root, pits)
+            _require(blocked == 0, 'Registered limits leave no descending route to a fixed cell')
+            breached += count
     height = height.reshape(shape)
     _require(np.array_equal(height[fixed], z0[fixed]) and np.all(height >= lower) and np.all(height <= upper),
              'Constructed heights leave the registered limits')
     minima = interior_minima(height, outlets)
-    forest = np.where(hillslope_cells, hill_receiver, receiver)
+    forest = np.where(ramped, ramp_receiver, np.where(climbs, hill_receiver, receiver))
     forest[trunk_receiver >= 0] = trunk_receiver[trunk_receiver >= 0]
     report = dict(method='network_first_v1', cells=n, fixed_cells=int(fixed.sum()), trunk_cells=int(is_root.sum()-fixed.sum()), trunks=trunks,
         channel_threshold_m2=threshold, channel_threshold_candidates=len(candidates), channel_cells=int(channel_cells.sum()),
         hillslope_cells=int(hillslope_cells.sum()), hillslope_length_target_m=wanted, hillslope_length_quantile=hillslope_quantile,
-        design_relief_m=design_relief_m, hillslope_measure=hillslope_measure, threshold_score=scores[pick], threshold_goal=goal,
+        design_relief_m=design_relief_m, floor_mode=floor_mode, free_grade=free_grade if follow else None,
+        floor_above_base_m=(dict(channel_median=float(np.median((height.astype(float).ravel()-surface64)[channel_cells])), channel_p95=float(np.quantile((height.astype(float).ravel()-surface64)[channel_cells], .95))) if channel_cells.any() else None),
+        hillslope_measure=hillslope_measure, threshold_score=scores[pick], threshold_goal=goal,
         channel_distance_at_quantile_m=float(np.quantile((ndimage.distance_transform_edt(hillslope_cells.reshape(shape))*spacing)[hillslope_cells.reshape(shape)], hillslope_quantile)),
         hillslope_reach_m=reach, hillslope_slope=slope, hillslope_log_sigma=sigma, hillslope_budget_m=hill_budget, rollover_knee_m=knee,
         rolled_cells=int((hillslope_cells & (travel > knee)).sum()),
-        channel_rise_unscaled_max_m=peak, channel_scale=scale, channel_rise_max_m=scale*peak,
-        capped_cells=int(capped.sum()), capped_share_of_grown=float(capped.sum()/grown.sum()), strictness_adjusted_cells=int(adjusted),
+        channel_rise_unscaled_max_m=peak, channel_scale=scale, channel_profile=channel_profile, upland_ratio=upland_ratio, hillslope_form=hillslope_form, ramped_cells=int(ramped.sum()), diffusion_m=diffusion_m, lowered_channel_cells=int((channel_cells & climbs).sum()), channel_rise_max_m=float(climbed[grown].max()),
+        breached_cells=int(breached), lifted_pits=int(lifted), capped_cells=int(capped.sum()), capped_share_of_grown=float(capped.sum()/grown.sum()), strictness_adjusted_cells=int(adjusted),
         interior_minima=int(minima.sum()), drains_by_construction=bool(not minima.any()),
         heuristics=dict(channel_relief_share=channel_relief_share, concavity=concavity, cost_contrast=cost_contrast,
             hillslope_quantile=hillslope_quantile, rollover_start=rollover_start),
         physical_erosion_steps=0, error_reference=None, scientific_acceptance=False, production_authorized=False)
     stages = dict(receiver=forest.reshape(shape).astype(np.int32), drainage_area_m2=area.reshape(shape), channel=channel_cells.reshape(shape),
-        root=is_root.reshape(shape), root_level_m=level.reshape(shape).astype(np.float32), channel_rise_m=(scale*channel).reshape(shape).astype(np.float32),
+        root=is_root.reshape(shape), root_level_m=level.reshape(shape).astype(np.float32), channel_rise_m=climbed.reshape(shape).astype(np.float32),
         hillslope_cells=hillslope_cells.reshape(shape), hillslope_travel_m=np.where(hillslope_cells, travel, 0.).reshape(shape).astype(np.float32),
         upper_m=upper, lower_m=lower, capped=capped.reshape(shape), interior_minima=minima)
     return height, stages, report

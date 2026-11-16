@@ -153,6 +153,95 @@ class NetworkFirstProducerTests(unittest.TestCase):
                 execute(root/'wrong.json', root, root/'wrong')
             self.assertFalse((root/'wrong').exists())
 
+    def test_v149_adds_only_the_named_forms(self):
+        import l3_plains_stage_v148 as old
+        import l3_plains_stage_v149 as new
+        functions = lambda module: {node.name: ast.dump(node) for node in ast.parse(Path(module.__file__).read_text(encoding='utf-8')).body
+                                    if isinstance(node, ast.FunctionDef)}
+        before, after = functions(old), functions(new)
+        self.assertEqual(set(after)-set(before), {'carve_reference_district_network_first_form'})
+        self.assertTrue(all(before[key] == after[key] for key in before))
+        self.assertTrue(Path(new.__file__).read_bytes().startswith(Path(old.__file__).read_bytes()))
+        self.assertEqual(set(new.NETWORK_FIRST_PLAINS_FORMS), {'plains_feathered_graded_v1', 'plains_continuous_v1'})
+
+    def test_form_route_equals_the_constructor_and_refuses_free_settings(self):
+        import l3_plains_stage_v149 as producer
+        from world_model import network_first
+        z, a, c, o = level_component()
+        f = frame(z.shape)
+        call = lambda **kw: producer.carve_reference_district_network_first_form(z, a, c, o, TARGETS, seed=9, taper_m=250.,
+            metric_frame=f, enabled=True, **kw)
+        heights = {}
+        for name, settings in producer.NETWORK_FIRST_PLAINS_FORMS.items():
+            height, stages, generation = call(construction=dict(CONSTRUCTION, form=name))
+            np.testing.assert_array_equal(height[a | c], z[a | c])
+            self.assertEqual(raw_oracle(height, o), z.size)
+            self.assertTrue(generation['component_drainage_pass'])
+            self.assertEqual((generation['form'], generation['form_settings']), (name, settings))
+            self.assertEqual(generation['constructor']['hillslope_form'], settings['hillslope_form'])
+            self.assertEqual(generation['design_relief_m'], 1.5*TARGETS['relief_1km_mw_m'])
+            self.assertLessEqual((height.astype(float)-z).max(), 2*TARGETS['relief_1km_mw_m'])
+            self.assertFalse(generation['scientific_acceptance'] or generation['production_authorized'])
+            json.dumps(generation, allow_nan=False)
+            _, metric = producer.district_latlon_geometry(f, z.shape)
+            noise, _ = producer.district_metric_noise(f, 9, TARGETS['structure_hurst'])
+            extra = dict(settings)
+            direct, _, _ = network_first.construct(z, a, c, o, metric, noise, producer.district_control_distance(a, c, f), targets=TARGETS,
+                max_raise_m=2*TARGETS['relief_1km_mw_m'], max_lower_m=CONSTRUCTION['max_lower_m'], taper_m=250.,
+                design_relief_m=extra.pop('design_over_relief_target')*TARGETS['relief_1km_mw_m'], **extra)
+            np.testing.assert_array_equal(height, direct)
+            heights[name] = height
+        self.assertFalse(np.array_equal(*heights.values()))
+        for bad in (CONSTRUCTION, dict(CONSTRUCTION, form='other'), dict(CONSTRUCTION, form='plains_continuous_v1', upland_ratio=.5),
+                    dict(CONSTRUCTION, form=None)):
+            with self.assertRaises((ValueError, TypeError)):
+                call(construction=bad)
+
+    def test_adapter_runs_the_named_form_and_binds_v149(self):
+        from world_model.district_carver import NETWORK_FORM_CODE_PATHS, NETWORK_FIELD_DTYPES, execute
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            sha = lambda path: hashlib.sha256(path.read_bytes()).hexdigest()
+            item = lambda rel: dict(path=rel, sha256=sha(root/rel))
+            save = lambda rel, value: (root/rel).write_text(json.dumps(value))
+            for rel in NETWORK_FORM_CODE_PATHS:
+                path = root/rel
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text('fixture identity')
+            z, a, c, o = level_component()
+            np.savez(root/'terrain.npz', height_m=z, authored_fixed=a, context_fixed=c, outlets=o)
+            measurements = report()
+            for source in measurements['sources'].values():
+                source['conditioning_ranges']['relief_1km_mw_m']['observed_range'] = [4., 5.]
+            measurements.update(code=[], manifest=item(NETWORK_FORM_CODE_PATHS[0]), profile=item(NETWORK_FORM_CODE_PATHS[1]))
+            save('measure.json', measurements)
+            save('verify.json', dict(passed=True, report_sha256=sha(root/'measure.json')))
+            profile = dict(schema='district-carver-component-v3', generation_id='temporary-network-form-test', world_id='fixture',
+                inputs=dict(terrain=item('terrain.npz'), measurements=item('measure.json'), verification=item('verify.json')),
+                code={rel: sha(root/rel) for rel in NETWORK_FORM_CODE_PATHS}, spacing_m=50., height_datum='fixture',
+                metric_frame=frame(z.shape), control_role='manufactured_component_fixture', seed=9,
+                context_taper_m=250., required_connections=[],
+                connectivity=dict(method='network_first_form', form='plains_feathered_graded_v1', **CONSTRUCTION))
+            save('profile.json', profile)
+            state = execute(root/'profile.json', root, root/'out')
+            self.assertEqual(state, execute(root/'profile.json', root, root/'out', resume=True))
+            generation = state['generation']
+            self.assertTrue(generation['component_drainage_pass'])
+            self.assertEqual(generation['form'], 'plains_feathered_graded_v1')
+            self.assertFalse(state['scientific_acceptance'] or state['real_unit_generated'])
+            commit = json.loads((root/'out/journal/commit-000001.json').read_text())
+            with np.load(root/'out/journal'/commit['blob']['path'], allow_pickle=False) as fields:
+                self.assertEqual({k: str(fields[k].dtype) for k in fields.files}, NETWORK_FIELD_DTYPES)
+                self.assertEqual(raw_oracle(fields['height_m'], o), z.size)
+                np.testing.assert_array_equal(fields['height_m'][a | c], z[a | c])
+            for name, bad in (('noform', dict(profile, connectivity=dict(method='network_first_form', **CONSTRUCTION))),
+                              ('oldcode', dict(profile, connectivity=dict(method='network_first', **CONSTRUCTION))),
+                              ('real', dict(profile, schema='district-carver-real-unit-v2')),
+                              ('free', dict(profile, connectivity=dict(profile['connectivity'], form='anything')))):
+                save(name+'.json', bad)
+                with self.assertRaises((ContractError, ValueError)):
+                    execute(root/(name+'.json'), root, root/name)
+
 
 if __name__ == '__main__':
     unittest.main()
