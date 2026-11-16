@@ -1,0 +1,106 @@
+{
+  "passed": true,
+  "cells": 177317,
+  "ranges": {
+    "slope_p50_deg": [
+      1.085242444059251,
+      3.5071713704301732
+    ],
+    "slope_p90_deg": [
+      3.0658540246687824,
+      9.332333027081525
+    ],
+    "relief_1km_mw_m": [
+      18.784896850585938,
+      54.0
+    ],
+    "structure_hurst": [
+      0.42106384436143396,
+      0.7298952535465739
+    ]
+  },
+  "candidates": {
+    "hg14_probe_r1": {
+      "checks": {
+        "fixed_exact": true,
+        "initial_drainage": {
+          "interior_sinks": 0,
+          "cells_reaching_ports": 177317,
+          "complete": true
+        },
+        "final_drainage": {
+          "interior_sinks": 0,
+          "cells_reaching_ports": 177317,
+          "complete": true
+        },
+        "initial_scalar_limit": true,
+        "no_final_raises": true,
+        "cut_scalar_limit": true
+      },
+      "final_metrics": {
+        "slope_p50_deg": 1.450517988124573,
+        "slope_p90_deg": 3.1725764253262394,
+        "relief_1km_mw_m": 18.519221751942865,
+        "relief_1km_mw_m_centres": 3746,
+        "structure_hurst": 0.46183625319767024
+      },
+      "failed_ranges": [
+        "relief_1km_mw_m"
+      ],
+      "comparators": {
+        "initial_sse": 39020745.71555451,
+        "initial_max_m": 66.17204284667969,
+        "final_sse": 20060051.380780183,
+        "final_max_m": 46.719879150390625
+      },
+      "shortfalls": {
+        "relief_1km_mw_m": -0.26567509864307226
+      }
+    },
+    "rd15": {
+      "checks": {
+        "fixed_exact": true,
+        "initial_drainage": {
+          "interior_sinks": 0,
+          "cells_reaching_ports": 177317,
+          "complete": true
+        },
+        "final_drainage": {
+          "interior_sinks": 0,
+          "cells_reaching_ports": 177317,
+          "complete": true
+        },
+        "initial_scalar_limit": true,
+        "no_final_raises": true,
+        "cut_scalar_limit": true
+      },
+      "final_metrics": {
+        "slope_p50_deg": 4.899805564646177,
+        "slope_p90_deg": 12.885953165419785,
+        "relief_1km_mw_m": 20.90460205078125,
+        "relief_1km_mw_m_centres": 3746,
+        "structure_hurst": 0.014777821327165885
+      },
+      "failed_ranges": [
+        "slope_p50_deg",
+        "slope_p90_deg",
+        "structure_hurst"
+      ],
+      "comparators": {
+        "initial_sse": 37240110.18687203,
+        "initial_max_m": 66.30720520019531,
+        "final_sse": 12894803.762246057,
+        "final_max_m": 31.38519287109375
+      },
+      "shortfalls": {
+        "slope_p50_deg": 1.3926341942160034,
+        "slope_p90_deg": 3.5536201383382604,
+        "structure_hurst": -0.4062860230342681
+      }
+    }
+  },
+  "report_sha256": "edfc0962755bf699cea87f76ae69df4e856481806d646bbee53484ff7d5ccc40",
+  "conclusion": "Both saved candidates keep controls, drain completely and respect the scalar limits. hg14 probe_r1 fails only 1 km relief; the rd15 physical-box variant fails slope p50, slope p90 and Hurst.",
+  "production_adoption": false,
+  "scientific_acceptance": false
+}

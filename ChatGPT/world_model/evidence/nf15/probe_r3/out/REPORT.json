@@ -1,0 +1,129 @@
+{
+  "passed": true,
+  "all_gates_pass": false,
+  "gates": {
+    "fixed_exact": true,
+    "drains": true,
+    "within_raise_limit": true,
+    "within_lower_limit": true,
+    "morphology": false
+  },
+  "final_morphology": {
+    "metrics": {
+      "slope_p50_deg": 0.7869005275128426,
+      "slope_p90_deg": 4.163574760557861,
+      "relief_1km_mw_m": 26.46430348640382,
+      "relief_1km_mw_m_centres": 3746,
+      "structure_hurst": 0.5513584390551006
+    },
+    "passed": false,
+    "failed": [
+      "slope_p50_deg"
+    ]
+  },
+  "ranges": {
+    "slope_p50_deg": [
+      1.085242444059251,
+      3.5071713704301732
+    ],
+    "slope_p90_deg": [
+      3.0658540246687824,
+      9.332333027081525
+    ],
+    "relief_1km_mw_m": [
+      18.784896850585938,
+      54.0
+    ],
+    "structure_hurst": [
+      0.42106384436143396,
+      0.7298952535465739
+    ]
+  },
+  "targets": {
+    "slope_p50_deg": 2.312702573080104,
+    "slope_p90_deg": 5.355552371153604,
+    "relief_1km_mw_m": 30.131328581968866,
+    "structure_hurst": 0.5545592000666999
+  },
+  "construction": {
+    "max_initial_adjustment_m": 30.131328581968866,
+    "max_cut_m": 60.26265716393773,
+    "minimum_grade": 0.005
+  },
+  "seed": 20261112,
+  "constructor": {
+    "method": "network_first_v1",
+    "cells": 177317,
+    "fixed_cells": 34273,
+    "trunk_cells": 152,
+    "trunks": [
+      {
+        "start": 66765,
+        "end": 111754,
+        "cells": 154,
+        "length_m": 9609.369100062131,
+        "fall_m": 0.122894287109375
+      }
+    ],
+    "channel_threshold_m2": 155083.78169993198,
+    "channel_threshold_candidates": 40,
+    "channel_cells": 11299,
+    "hillslope_cells": 131593,
+    "hillslope_length_target_m": 559.5597175842839,
+    "hillslope_length_quantile": 0.9,
+    "channel_distance_at_quantile_m": 498.6192591203207,
+    "hillslope_reach_m": 554.0213990225785,
+    "hillslope_slope": 0.04038621031199006,
+    "hillslope_log_sigma": 0.6570879232528245,
+    "hillslope_curvature_per_m": 0.0001457929617276179,
+    "hillslope_solver_sweeps": 239,
+    "hillslope_solver_residual_m": 9.876078806314581e-06,
+    "channel_rise_unscaled_max_m": 104.36980334811469,
+    "channel_scale": 0.072174440344275,
+    "channel_rise_max_m": 7.532832145492217,
+    "capped_cells": 51138,
+    "capped_share_of_grown": 0.35787867760266495,
+    "strictness_adjusted_cells": 0,
+    "interior_minima": 0,
+    "drains_by_construction": true,
+    "heuristics": {
+      "channel_relief_share": 0.25,
+      "concavity": 0.45,
+      "cost_contrast": 1.0
+    },
+    "physical_erosion_steps": 0,
+    "error_reference": null,
+    "scientific_acceptance": false,
+    "production_authorized": false
+  },
+  "height_minus_base": {
+    "mean_measured_m": 16.529367899064976,
+    "median_measured_m": 14.260086059570312,
+    "minimum_m": -6.103515625e-05,
+    "maximum_m": 30.131317138671875
+  },
+  "raw_run_length_m": {
+    "0.5": 149.99984577298164,
+    "0.9": 1123.0199307878104,
+    "0.99": 3368.3115092137114,
+    "1.0": 5474.992748746136
+  },
+  "southeast_fraction": 0.36550451483445606,
+  "direction_counts": {
+    "(-1, -1)": 9462,
+    "(-1, 0)": 9386,
+    "(-1, 1)": 9994,
+    "(0, -1)": 10186,
+    "(0, 1)": 9961,
+    "(1, -1)": 11308,
+    "(1, 0)": 10533,
+    "(1, 1)": 40802
+  },
+  "module_sha256": "6657d3767c60231a48db2855884a6c6bfb5e7260e9ff5ba44d527480866385f3",
+  "fields_sha256": "11ce0ffdbf4221a8a8cfc3de729a649a74543fcfb5e76b87ed07acbf0178619a",
+  "plate_sha256": "5cf00016f5cbef58d82335a504112a52c62378c419e0a96711497c8eec252e2f",
+  "decision": "Author 2026-11-15: session approved to fix and repair; Claude primary code writer.",
+  "production_adoption": false,
+  "scientific_acceptance": false,
+  "real_terrain_attempt": false
+}

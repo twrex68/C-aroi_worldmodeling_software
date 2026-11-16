@@ -1,0 +1,75 @@
+{
+  "passed": true,
+  "cells": 177317,
+  "budgets": {
+    "initial": 21972210.57212999,
+    "final": 3589530.4949564757
+  },
+  "trees": {
+    "jt14_joint": {
+      "pointwise_bounds": {
+        "final": 3581959.2700941553,
+        "initial": 20272851.79015451
+      },
+      "fitted_errors": {
+        "initial": {
+          "sse": 21010358.802674927,
+          "maximum_m": 66.17204284667969
+        },
+        "final": {
+          "sse": 4182264.5926574795,
+          "maximum_m": 16.56005859375
+        }
+      },
+      "checks": {
+        "fixed_exact": true,
+        "cut_exact": true,
+        "within_closed_intervals": true,
+        "initial_box": true,
+        "initial_edges": true,
+        "final_edges": true,
+        "initial_sse_gate": true,
+        "initial_max_gate": true,
+        "final_sse_gate": false,
+        "final_max_gate": true
+      },
+      "final_sse_over_budget": 592734.0977010038,
+      "changed_receivers": 580
+    },
+    "er14_prior_pair_guided": {
+      "pointwise_bounds": {
+        "final": 3582142.2895681756,
+        "initial": 20361568.59041457
+      },
+      "fitted_errors": {
+        "initial": {
+          "sse": 20889226.53043175,
+          "maximum_m": 66.17204284667969
+        },
+        "final": {
+          "sse": 3934840.437119507,
+          "maximum_m": 16.56005859375
+        }
+      },
+      "checks": {
+        "fixed_exact": true,
+        "cut_exact": true,
+        "within_closed_intervals": true,
+        "initial_box": true,
+        "initial_edges": true,
+        "final_edges": true,
+        "initial_sse_gate": true,
+        "initial_max_gate": true,
+        "final_sse_gate": false,
+        "final_max_gate": true
+      },
+      "final_sse_over_budget": 345309.94216303155,
+      "changed_receivers": 456
+    }
+  },
+  "report_sha256": "ecafb2ed7351267f3ca6f15b1fe029c4f680762a842a9a35d42e8f8cd09950b5",
+  "arrays_sha256": "3ae82f98b1fc74c60dc4b698d8b704f31682b5b62da6f4c66b146a5c7e07d3cc",
+  "conclusion": "Both exchanged trees pass both pointwise lower bounds; both single original-objective fits satisfy every physical, control and maximum-error obligation and the initial SSE gate, and fail the final SSE gate.",
+  "production_adoption": false,
+  "scientific_acceptance": false
+}

@@ -80,6 +80,16 @@ GUIDED_CODE_PATHS = L2_BOUNDED_CODE_PATHS + (
     'v3_new_world/modeling/scripts/l3_plains_stage_v146.py',)
 CEILING_GUIDED_CODE_PATHS = GUIDED_CODE_PATHS + (
     'v3_new_world/modeling/scripts/l3_plains_stage_v147.py',)
+# Network-first component route (author 2026-11-15 D-5, D-8, D-9). No projector, so no drainage_contracts.
+NETWORK_FIRST_CODE_PATHS = METRIC_CODE_PATHS + (
+    'v3_new_world/modeling/scripts/l3_plains_stage_v148.py',
+    'ChatGPT/world_model/network_first.py')
+NETWORK_FIELD_DTYPES = {
+    **{k:'float32' for k in ('height_m','baseline_m','root_level_m','channel_rise_m','hillslope_travel_m','upper_m','lower_m')},
+    **{k:'bool' for k in ('authored_fixed','context_fixed','outlets','measurement_mask','channel','root','hillslope_cells','capped')},
+    **{k:'int32' for k in ('receiver','forest_receiver')},
+    'drainage_area_m2':'float64',
+}
 
 # Exact retained schema of requested-path construction. No compression ratio
 # is used for a real-unit budget. 64 KiB covers NPY/ZIP/ZIP64 member headers
@@ -350,6 +360,9 @@ def execute(profile_path, root, out, *, resume=False, on_phase=None):
     guided=ceiling_guided or p.get('connectivity',{}).get('method')=='request_guided_witness'
     require(not guided or (not real_route and p.get('schema')=='district-carver-component-v3'),
         'Request-guided construction remains manufactured-component only')
+    network=p.get('connectivity',{}).get('method')=='network_first'
+    require(not network or (not real_route and p.get('schema')=='district-carver-component-v3'),
+        'Network-first construction remains manufactured-component only')
     l2=p.get('connectivity',{}).get('method')=='bounded_l2_witness'
     bounded=(real_bounded or p.get('schema')=='district-carver-component-v3') and p.get('connectivity',{}).get('method') in ('bounded_witness','bounded_l2_witness','request_guided_witness','ceiling_guided_witness')
     metric_route=real_route or p.get('schema')=='district-carver-component-v3'
@@ -360,11 +373,11 @@ def execute(profile_path, root, out, *, resume=False, on_phase=None):
     require(p['schema'] in ('district-carver-component-v1','district-carver-component-v2','district-carver-component-v3','district-carver-real-unit-v1','district-carver-real-unit-v2'),'Carver profile schema')
     require(not real_bounded or bounded,'Real-unit v2 requires requested-path construction')
     if repaired:
-        exact_keys(p['connectivity'],{'method','max_initial_adjustment_m','max_cut_m','minimum_grade'} if bounded else {'method','max_cut_m','max_breach_m','minimum_grade','valley_slope_deg'},'connectivity')
-        require(p['connectivity']['method'] in ('bounded_breach','endpoint_graded_breach','feasible_endpoint_breach','feasible_representable_breach','local_feasible_breach','retained_precision_breach','bounded_witness','bounded_l2_witness','request_guided_witness','ceiling_guided_witness'),'Explicit bounded connectivity method required')
+        exact_keys(p['connectivity'],{'method','raise_relief_factor','max_lower_m'} if network else {'method','max_initial_adjustment_m','max_cut_m','minimum_grade'} if bounded else {'method','max_cut_m','max_breach_m','minimum_grade','valley_slope_deg'},'connectivity')
+        require(p['connectivity']['method'] in ('bounded_breach','endpoint_graded_breach','feasible_endpoint_breach','feasible_representable_breach','local_feasible_breach','retained_precision_breach','bounded_witness','bounded_l2_witness','request_guided_witness','ceiling_guided_witness','network_first'),'Explicit bounded connectivity method required')
         require(p['connectivity']['method'] not in ('bounded_witness','bounded_l2_witness','request_guided_witness','ceiling_guided_witness') or bounded,'Bounded construction requires an explicit supported route')
     if metric_route:
-        require(p['connectivity']['method']=='retained_precision_breach' or bounded,'Metric route requires retained-precision repair or bounded component construction')
+        require(p['connectivity']['method']=='retained_precision_breach' or bounded or network,'Metric route requires retained-precision repair or bounded component construction')
     endpoint=repaired and p['connectivity']['method']=='endpoint_graded_breach'
     representable=repaired and p['connectivity']['method']=='feasible_representable_breach'
     precision=repaired and p['connectivity']['method']=='retained_precision_breach'
@@ -380,7 +393,7 @@ def execute(profile_path, root, out, *, resume=False, on_phase=None):
         require(p['control_role']=='manufactured_component_fixture',
             'Real-unit course, receiving continuation and edit-domain binding remain open')
     require(type(p['seed']) is int and p['height_datum'],'Explicit seed and datum required')
-    require(set(p['code'])==set(CEILING_GUIDED_CODE_PATHS if ceiling_guided else GUIDED_CODE_PATHS if guided else REAL_L2_BOUNDED_CODE_PATHS if real_bounded and l2 else L2_BOUNDED_CODE_PATHS if bounded and l2 else REAL_BOUNDED_CODE_PATHS if real_bounded else BOUNDED_CODE_PATHS if bounded else REAL_CODE_PATHS if real_route else METRIC_CODE_PATHS if metric_route else PRECISION_CODE_PATHS if precision else LOCAL_CODE_PATHS if local else REPRESENTABLE_CODE_PATHS if representable else FEASIBLE_CODE_PATHS if feasible else ENDPOINT_CODE_PATHS if endpoint else CONNECTIVITY_CODE_PATHS if repaired else CODE_PATHS),'Complete component code bindings required')
+    require(set(p['code'])==set(NETWORK_FIRST_CODE_PATHS if network else CEILING_GUIDED_CODE_PATHS if ceiling_guided else GUIDED_CODE_PATHS if guided else REAL_L2_BOUNDED_CODE_PATHS if real_bounded and l2 else L2_BOUNDED_CODE_PATHS if bounded and l2 else REAL_BOUNDED_CODE_PATHS if real_bounded else BOUNDED_CODE_PATHS if bounded else REAL_CODE_PATHS if real_route else METRIC_CODE_PATHS if metric_route else PRECISION_CODE_PATHS if precision else LOCAL_CODE_PATHS if local else REPRESENTABLE_CODE_PATHS if representable else FEASIBLE_CODE_PATHS if feasible else ENDPOINT_CODE_PATHS if endpoint else CONNECTIVITY_CODE_PATHS if repaired else CODE_PATHS),'Complete component code bindings required')
     sha=lambda f:file_identity(f)['sha256']
     for rel,expected in p['code'].items():
         require(sha(resolve_asset(root,rel))==expected,'Changed component code: '+rel)
@@ -403,7 +416,8 @@ def execute(profile_path, root, out, *, resume=False, on_phase=None):
     z=arrays['height_m']; fixed=arrays['authored_fixed']|arrays['context_fixed']
     if real_route:validate_real_arrays(arrays,root,request,interface)
     if metric_route:
-        if ceiling_guided:import l3_plains_stage_v147 as metric_plains
+        if network:import l3_plains_stage_v148 as metric_plains
+        elif ceiling_guided:import l3_plains_stage_v147 as metric_plains
         elif guided:import l3_plains_stage_v146 as metric_plains
         elif bounded and l2:import l3_plains_stage_v145 as metric_plains
         elif real_bounded:import l3_plains_stage_v144 as metric_plains
@@ -442,11 +456,12 @@ def execute(profile_path, root, out, *, resume=False, on_phase=None):
             else:
                 import l3_plains_stage_v133 as connected
             constructor=connected.carve_reference_district_feasible
+        if network:constructor=metric_plains.carve_reference_district_network_first
         result,stages,generation=constructor(z,arrays['authored_fixed'],
             arrays['context_fixed'],arrays['outlets'],targets,spacing_m=p['spacing_m'],seed=p['seed'],
             taper_m=p['context_taper_m'],enabled=True,
             **({'metric_frame':p['metric_frame']} if metric_route else {}),
-            **({'construction':{k:v for k,v in p['connectivity'].items() if k!='method'}} if bounded else {}),
+            **({'construction':{k:v for k,v in p['connectivity'].items() if k!='method'}} if bounded or network else {}),
             **({'execution_scope':scope} if real_route else {}))
         if real_route and not bounded:
             from .drainage_contracts import repair_preflight
@@ -462,7 +477,7 @@ def execute(profile_path, root, out, *, resume=False, on_phase=None):
                     retained_stages=dict(path='REFUSED_STAGES.npz',**file_identity(out/'REFUSED_STAGES.npz')))
                 write_new_json(out/'REPAIR_REFUSAL.json',refusal)
                 raise ContractError('Cut-only preflight failed; retained stages and diagnosis require a new reviewed recipe')
-        if repaired and not bounded:
+        if repaired and not bounded and not network:
             if feasible:
                 if metric_route:
                     connected=metric_plains
@@ -500,7 +515,7 @@ def execute(profile_path, root, out, *, resume=False, on_phase=None):
             if real_route:from .district_descriptors_v5 import generated_metric_summary
             else:from .district_descriptors_v4 import generated_metric_summary
             physical_measures={name:generated_metric_summary(field,measure_mask,p['metric_frame'],**({'execution_scope':scope} if real_route else {}))
-                for name,field in (('initial',stages['initial_m']),('carved',stages['carved_m']),('final',result))}
+                for name,field in ((('final',result),) if network else (('initial',stages['initial_m']),('carved',stages['carved_m']),('final',result)))}
             phases={key:value['metrics'] for key,value in physical_measures.items()}
         else:
             phases={name:summarize_frames([fm],[fm.mask]) for name,field in (
@@ -536,6 +551,10 @@ def execute(profile_path, root, out, *, resume=False, on_phase=None):
                     for key,field in fields.items()), 'Requested-path retained field schema differs from budget')
                 require(sum(field.nbytes for field in fields.values())==bounded_stage_budget(list(z.shape))['raw_stage_bytes'],
                     'Requested-path retained field bytes differ from budget')
+            if network:
+                require(set(fields)==set(NETWORK_FIELD_DTYPES) and all(
+                    field.shape==z.shape and field.dtype==np.dtype(NETWORK_FIELD_DTYPES[key])
+                    for key,field in fields.items()), 'Network-first retained field schema differs from registration')
             staging=store.root/'staging';staging.mkdir(exist_ok=True)
             fd,name=tempfile.mkstemp(prefix='terrain-',suffix='.npz',dir=staging)
             with os.fdopen(fd,'wb') as payload:
