@@ -4,5 +4,370 @@
   },
   "probe_r11": {
     "no_anchor": true
+  },
+  "probe_r23": {
+    "channel_profile": "saturating",
+    "shares": [
+      0.5,
+      0.75
+    ]
+  },
+  "probe_r26": {
+    "channel_profile": "saturating",
+    "shares": [
+      0.5
+    ],
+    "construct": {
+      "upland_ratio": 0.65
+    },
+    "note": "upland_ratio 0.65: median over five examples of height beyond 1 km from a valley floor over the 95th percentile height (probe_r25: 0.71, 0.62, 0.64, 0.50, 0.70)"
+  },
+  "probe_r27": {
+    "forms": {
+      "saturating_050_upland_065": {
+        "channel_relief_share": 0.5,
+        "channel_profile": "saturating",
+        "upland_ratio": 0.65
+      }
+    }
+  },
+  "probe_r28": {
+    "channel_profile": "saturating",
+    "shares": [
+      0.6667
+    ],
+    "construct": {
+      "upland_ratio": 0.65,
+      "design_over_relief_target": 1.5
+    },
+    "note": "Repair form 2. Top height over 1 km relief measured on five examples (probe_r22: 1.52, 1.71, 1.40, 1.55, 1.39; median 1.52). Share 0.6667 keeps the hillslope length of the share 0.5 form."
+  },
+  "probe_r29": {
+    "forms": {
+      "saturating_upland_065_top_15": {
+        "channel_profile": "saturating",
+        "upland_ratio": 0.65,
+        "design_over_relief_target": 1.5,
+        "channel_relief_share": 0.6667
+      }
+    }
+  },
+  "probe_r30": {
+    "channel_profile": "saturating",
+    "shares": [
+      0.6667
+    ],
+    "construct": {
+      "upland_ratio": 0.65,
+      "design_over_relief_target": 1.5
+    },
+    "note": "Same settings as probe_r28; plate caption corrected. Also a determinism check.",
+    "label": "Generated, repaired form"
+  },
+  "probe_r33": {
+    "channel_profile": "saturating",
+    "shares": [
+      0.6667
+    ],
+    "construct": {
+      "upland_ratio": 0.65,
+      "design_over_relief_target": 1.5,
+      "hillslope_form": "envelope"
+    },
+    "label": "Generated, continuous hillsides"
+  },
+  "probe_r34": {
+    "construct": {
+      "upland_ratio": 0.65,
+      "design_over_relief_target": 1.5,
+      "channel_relief_share": 0.6667,
+      "channel_profile": "saturating",
+      "hillslope_form": "envelope"
+    }
+  },
+  "probe_r35": {
+    "channel_profile": "saturating",
+    "shares": [
+      0.6667
+    ],
+    "construct": {
+      "upland_ratio": 0.65,
+      "design_over_relief_target": 1.5,
+      "hillslope_form": "envelope",
+      "diffusion_m": 75.0
+    },
+    "label": "Generated, continuous hillsides, creep 75 m"
+  },
+  "probe_r36": {
+    "construct": {
+      "upland_ratio": 0.65,
+      "design_over_relief_target": 1.5,
+      "channel_relief_share": 0.6667,
+      "channel_profile": "saturating",
+      "hillslope_form": "envelope",
+      "diffusion_m": 75.0
+    }
+  },
+  "probe_r37": {
+    "channel_profile": "saturating",
+    "shares": [
+      0.6667
+    ],
+    "construct": {
+      "upland_ratio": 0.65,
+      "design_over_relief_target": 1.5,
+      "hillslope_form": "envelope",
+      "diffusion_m": 30.0
+    },
+    "label": "Generated: continuous surface, creep 30 m"
+  },
+  "probe_r38": {
+    "construct": {
+      "upland_ratio": 0.65,
+      "design_over_relief_target": 1.5,
+      "hillslope_form": "envelope",
+      "channel_relief_share": 0.6667,
+      "channel_profile": "saturating",
+      "diffusion_m": 30.0
+    }
+  },
+  "probe_r39": {
+    "channel_profile": "saturating",
+    "shares": [
+      0.6667
+    ],
+    "construct": {
+      "upland_ratio": 0.65,
+      "design_over_relief_target": 1.5,
+      "hillslope_form": "envelope",
+      "diffusion_m": 30.0,
+      "cost_contrast": 2.0
+    },
+    "label": "Generated: as left, routing contrast 2"
+  },
+  "probe_r40": {
+    "construct": {
+      "upland_ratio": 0.65,
+      "design_over_relief_target": 1.5,
+      "hillslope_form": "envelope",
+      "channel_relief_share": 0.6667,
+      "channel_profile": "saturating",
+      "diffusion_m": 30.0,
+      "cost_contrast": 2.0
+    }
+  },
+  "probe_r41": {
+    "channel_profile": "saturating",
+    "shares": [
+      0.6667
+    ],
+    "construct": {
+      "upland_ratio": 0.65,
+      "design_over_relief_target": 1.5,
+      "hillslope_form": "envelope",
+      "cost_contrast": 2.0
+    },
+    "label": "Generated: continuous surface, contrast 2, no creep"
+  },
+  "probe_r42": {
+    "construct": {
+      "upland_ratio": 0.65,
+      "design_over_relief_target": 1.5,
+      "hillslope_form": "envelope",
+      "cost_contrast": 2.0,
+      "channel_relief_share": 0.6667,
+      "channel_profile": "saturating"
+    }
+  },
+  "probe_r43": {
+    "channel_profile": "saturating",
+    "shares": [
+      0.6667
+    ],
+    "construct": {
+      "upland_ratio": 0.65,
+      "design_over_relief_target": 1.5,
+      "hillslope_form": "envelope",
+      "cost_contrast": 2.0,
+      "diffusion_m": 15.0
+    },
+    "label": "Generated: continuous surface, contrast 2, creep 15 m"
+  },
+  "probe_r44": {
+    "construct": {
+      "upland_ratio": 0.65,
+      "design_over_relief_target": 1.5,
+      "hillslope_form": "envelope",
+      "cost_contrast": 2.0,
+      "channel_relief_share": 0.6667,
+      "channel_profile": "saturating",
+      "diffusion_m": 15.0
+    }
+  },
+  "probe_r47": {
+    "aim": "campina_cordoba",
+    "earth_panels": [
+      "campina_cordoba",
+      "nebraska_loess"
+    ],
+    "tint_top_m": 90.0,
+    "note": "Top height over 1 km relief measured on Cordoba: 74.5/48 = 1.55; median over top 0.43.",
+    "variants": [
+      {
+        "label": "Plains form (D-19), fixture targets",
+        "construct": {
+          "channel_relief_share": 0.6667,
+          "channel_profile": "saturating",
+          "upland_ratio": 0.65,
+          "design_over_relief_target": 1.5
+        }
+      },
+      {
+        "label": "Same form, Cordoba targets",
+        "targets": {
+          "slope_p50_deg": 3.072532744769507,
+          "slope_p90_deg": 7.705361442908711,
+          "relief_1km_mw_m": 50.0,
+          "structure_hurst": 0.603912614773714
+        },
+        "construct": {
+          "channel_relief_share": 0.6667,
+          "channel_profile": "saturating",
+          "upland_ratio": 0.65,
+          "design_over_relief_target": 1.5
+        }
+      },
+      {
+        "label": "Cordoba targets, upland 0.45",
+        "targets": {
+          "slope_p50_deg": 3.072532744769507,
+          "slope_p90_deg": 7.705361442908711,
+          "relief_1km_mw_m": 50.0,
+          "structure_hurst": 0.603912614773714
+        },
+        "construct": {
+          "channel_relief_share": 0.6667,
+          "channel_profile": "saturating",
+          "upland_ratio": 0.45,
+          "design_over_relief_target": 1.5
+        }
+      }
+    ]
+  },
+  "probe_r48": {
+    "aim": "nebraska_loess",
+    "earth_panels": [
+      "nebraska_loess",
+      "kansas_west"
+    ],
+    "tint_top_m": 60.0,
+    "note": "The form the author prefers (D-19) with only the routing contrast changed, to see whether the main valley winds without losing the side valleys.",
+    "variants": [
+      {
+        "label": "Plains form (D-19), contrast 1",
+        "construct": {
+          "channel_relief_share": 0.6667,
+          "channel_profile": "saturating",
+          "upland_ratio": 0.65,
+          "design_over_relief_target": 1.5
+        }
+      },
+      {
+        "label": "Plains form (D-19), contrast 2",
+        "construct": {
+          "channel_relief_share": 0.6667,
+          "channel_profile": "saturating",
+          "upland_ratio": 0.65,
+          "design_over_relief_target": 1.5,
+          "cost_contrast": 2.0
+        }
+      }
+    ]
+  },
+  "probe_r49": {
+    "aim": "nebraska_loess",
+    "earth_panels": [
+      "nebraska_loess",
+      "kansas_west"
+    ],
+    "tint_top_m": 60.0,
+    "note": "Author D-22 (Fix the steps): the feathered form with its jumps cut back to ramps at the local hillside gradient.",
+    "variants": [
+      {
+        "label": "Feathered form (joined)",
+        "construct": {
+          "channel_relief_share": 0.6667,
+          "channel_profile": "saturating",
+          "upland_ratio": 0.65,
+          "design_over_relief_target": 1.5,
+          "cost_contrast": 2.0
+        }
+      },
+      {
+        "label": "Feathered form, steps graded",
+        "construct": {
+          "channel_relief_share": 0.6667,
+          "channel_profile": "saturating",
+          "upland_ratio": 0.65,
+          "design_over_relief_target": 1.5,
+          "cost_contrast": 2.0,
+          "hillslope_form": "graded"
+        }
+      },
+      {
+        "label": "Continuous surface (D-20 variant)",
+        "construct": {
+          "channel_relief_share": 0.6667,
+          "channel_profile": "saturating",
+          "upland_ratio": 0.65,
+          "design_over_relief_target": 1.5,
+          "cost_contrast": 2.0,
+          "hillslope_form": "envelope"
+        }
+      }
+    ]
+  },
+  "probe_r50": {
+    "aim": "nebraska_loess",
+    "earth_panels": [
+      "nebraska_loess",
+      "kansas_west"
+    ],
+    "tint_top_m": 60.0,
+    "note": "As probe_r49 with step statistics per axis.",
+    "variants": [
+      {
+        "label": "Feathered form (joined)",
+        "construct": {
+          "channel_relief_share": 0.6667,
+          "channel_profile": "saturating",
+          "upland_ratio": 0.65,
+          "design_over_relief_target": 1.5,
+          "cost_contrast": 2.0
+        }
+      },
+      {
+        "label": "Feathered form, steps graded",
+        "construct": {
+          "channel_relief_share": 0.6667,
+          "channel_profile": "saturating",
+          "upland_ratio": 0.65,
+          "design_over_relief_target": 1.5,
+          "cost_contrast": 2.0,
+          "hillslope_form": "graded"
+        }
+      },
+      {
+        "label": "Continuous surface (D-20 variant)",
+        "construct": {
+          "channel_relief_share": 0.6667,
+          "channel_profile": "saturating",
+          "upland_ratio": 0.65,
+          "design_over_relief_target": 1.5,
+          "cost_contrast": 2.0,
+          "hillslope_form": "envelope"
+        }
+      }
+    ]
   }
 }
