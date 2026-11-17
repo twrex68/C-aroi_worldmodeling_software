@@ -257,11 +257,79 @@ Scope as read: one document of lessons covering the whole plains carver repair, 
 
 Done: `ChatGPT/world_model/PLAINS_CARVER_LESSONS_2026-11-15.md`.
 
+### D-25. Continue toward viable terrain (16 November)
+
+Author: **"continue work towards viable terrain."**
+
+Scope as read: carry on with the next steps already inside the plan and named in open decision 16, starting with the join of the plains form to floors-follow mode. Not read as: release of a real terrain attempt, a change to the frame's edge treatment, a commit, push or merge.
+
+Done: the join, producer v150 with the form `plains_feathered_graded_follow_v1`, fixture proof on level and tilted ground (`probe_r56`), a scale measurement on an analytical plane (`probe_r57`). Two forms of the join failed first and were diagnosed. See the constructor record, section "After D-25".
+
+### D-26. Release of one real inland comparison (16 November)
+
+Question put: "Release one real inland comparison (one attempt, one review layout, 16 GiB job)?"
+
+Author: **"Yes, release it"**
+
+Scope as read: one terrain attempt of the form `plains_feathered_graded_follow_v1` on the registered inland frame through the adapter, one review layout, and a 16 GiB job for the attempt. No automatic retry, no replacement layout. Not read as: acceptance of terrain, release of the whole LP plate, a commit, push or merge, or any change to registered controls.
+
+### D-27. Storage for the saved fields (16 November)
+
+Question put: "The released inland attempt will save 617 MB of fields (heights, limits, drainage, masks for 11.86 million cells). The shared ledger shows only 240 MB of output allowance left. Release about 0.7 GB of storage for it?"
+
+Author: **"Yes, release 0.7 GB (Recommended)"**
+
+Scope as read: 0.7 GB of new output for this attempt's retained fields. Recorded in `evidence/ri16/CONTROL.json`. The shared ledger is charged at the close.
+
+### D-28. Second real inland attempt (16 November)
+
+Question put: "Release a second real inland attempt, reusing the unused layout and 0.7 GB?"
+
+Author: **"Yes, second attempt"**
+
+Scope as read: one more terrain attempt of the same recipe on the same frame (attempt 22), with the layout of D-26 and the storage of D-27 carried over. No automatic retry. Not read as: terrain acceptance, a commit, push or merge.
+
+### D-29. Diagnose the lifted plain (16 November)
+
+Question put: "Shall I diagnose why the plain is lifted 30 m with shallow valleys? It needs no new attempt."
+
+Author: **"Yes, diagnose it"**
+
+Scope as read: read-only diagnosis on the saved fields of attempt 22, the qualified examples and analytical fixtures. Not read as: a change to the form, a further attempt, a layout, an answer to decision 19 (a), a commit or push.
+
+### D-30. Test option A (16 November)
+
+Question put: "Shall I test option A, large channels on the coarse surface, on the 100 km plane?"
+
+Author: **"Yes, test A"**
+
+Scope as read: an opt-in constructor change with defaults unchanged, tested on analytical planes and the frozen fixture. Not read as: adoption, a producer change, a real attempt, a layout, a choice among B, C and D, a commit or push.
+
+### D-31. Integrate option A (16 November)
+
+Question put: "Shall I add option A to the producer as a new named form and bind it for a real run?"
+
+Author: **"Yes, integrate it"**
+
+Scope as read: a new producer version with one named form, the adapter and real-unit binding, tests. Not read as: release of a third real attempt, a layout, storage, or a choice among B, C and D.
+
+### D-32. Handoff, prompts, README, architecture and planning; commit and post (16 November)
+
+Author: **"after wards, write handoff, update code build prompt, audit prompt, and readme. ensure it includes all lessons learned, failures, mistakes, and successes. Make sure it includes an updated scope, goal, and direction for project based on this session. make sure the architecture and planning docs and sections are updated accordingly as well. then post and commit all"**
+
+Scope as read: after the integration, write a new dated handoff; issue the coding prompt and the recurring audit prompt as new dated versions (the earlier ones stay unchanged as history); update README, the interface guide, the path assessment, the plan section of the session record, the lessons file and the testing guide; write the local test attestation and charge round ri16 to the shared ledger; commit this session's work, push the branch and open a pull request. "All" is read as all work of this session. Not read as: a merge (that needs the author's word), committing unrelated untracked files left by earlier sessions or the two modified canon files, a real attempt, or a layout.
+
 ## Open decisions for the author
+
+21. Integration answered by D-31 (yes, done: producer v151). Still open: release of a third real attempt with one review layout and 0.7 GB. **After the option A test (D-30).** With the 0.9 setting the result no longer depends on frame size and every gate and registered range passes on the fixture, but valleys come out closer together than on real plains (1.3 to 1.5 km against 3.1 to 6.9). The real effect cannot be settled without the real frame. May I add option A to the producer as a new named form and bind it to the real-unit route, and do you then release a third real attempt with one review layout and 0.7 GB? Recommendation: yes to the integration; the attempt is yours to release after it.
 
 1. Answered by D-6.
 7. **Adjusted path (D-15).** Go ahead with trunk-rooted, overlapping tiles in place of the fixed 1 km collar on the real frame, and with district dispatch inside the frame? See `PATH_ASSESSMENT_2026-11-15.md`.
-16. **After D-23.** Next step toward the real frame: join the plains form to floors-follow mode (plan step 4a), then the real-unit binding. Both are inside the existing plan; the real attempt itself still needs the author's release.
+20. Option A tested under D-30; B, C and D are open. **After the diagnosis (D-29).** The form presses channel rise under a 29 m ceiling, and at real distances nearly all channels sit near it, so the plain rises as a whole and valleys are shallow. The real examples behind the relief target are tilted plains (0.9 to 4.6 m per km); this plain falls 0.06 m per km. Which way forward? A: I change the form so large channels run on the coarse surface and only small ones climb, tested on a 100 km analytical plane first (no geography changes). B: the raise limit grows with distance from rivers, so the interior stands 50 to 100 m above the coarse surface. C: you draw more through-rivers on the plain. D: a plain this level is a different, lower-relief district class. Recommendation: A first; D is worth your view whatever A shows. See the record, section After D-29.
+19. Part (b) answered by D-29 (yes); part (a) is open. **After attempt 22.** (a) Does the plain on the review layout (details A and B of `evidence/ri16/render_r1/out/REVIEW.png`) read as the plains you intend at real scale? (b) May I diagnose on the fixture and the saved fields why valley floors stand 23 m above the coarse surface at real scale and uplands are only 10 m above them, before any further real attempt? Recommendation for (b): yes; it needs no attempt.
+18. Answered by D-28 (yes). **After the refused attempt 21.** Release a second real inland attempt? The first was refused by my trunk search after 25 s with no terrain built. The cause is diagnosed and repaired, a unit test reproduces it, and a read-only check shows the repaired searches connect the whole real frame. The unused layout and the unused 0.7 GB carry over if the author agrees. The height stages have still never run on real ground, so a later refusal remains possible. Recommendation: release it.
+17. Answered by D-26 (yes) and D-27 (storage). **After D-25.** One real inland comparison of the plains form on the registered frame. It needs the author's release of: one terrain attempt, one review layout, and a job above the 4 GiB short-test limit (the constructor alone projects to about 4.3 GiB and 51 s for the whole frame, before noise, descriptors and publication; the 16 GiB job approved for earlier inland attempts would cover it). The run would use the existing fixed 1 km collar and the whole frame, including the 15 percent high block where the plains form is not the right module. Alternative: build trunk-rooted tiles and district dispatch first (more fixture work, no real picture until then). Recommendation: release the one comparison now; it is the first look at this route on real controls.
+16. First part done after D-25 (the join). **After D-23.** Next step toward the real frame: join the plains form to floors-follow mode (plan step 4a), then the real-unit binding. Both are inside the existing plan; the real attempt itself still needs the author's release.
 15. Answered by D-23 (yes). **After D-22.** Does the graded form (middle panel of `evidence/nf15/probe_r49/out/PLATE.png`) read as the plains you intend, so that it goes into a new producer version? Cost to weigh: softer valley sides and a thin slope margin on one seed.
 14. Part (a) answered by D-22; part (b), Cordoba, remains open. **After D-21.** (a) Carry the feathered form with the winding main valley (plate `evidence/nf15/probe_r48/out/PLATE.png`), and remove its steps without losing the side valleys? (b) Cordoba: build a separate rolling-hill district form now, or leave it until a district needs it? The real inland frame is 84 percent very level plain, so its first comparison does not need Cordoba.
 13. Answered by D-21 (the candidate is a variation, not the main form). **Candidate after D-20.** Plates `evidence/nf15/probe_r41/out/PLATE.png` (candidate) and `probe_r30/out/PLATE.png` (before). Is the candidate the form to carry forward, given softer valley sides and fewer fine side valleys?

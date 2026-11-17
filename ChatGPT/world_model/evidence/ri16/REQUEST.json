@@ -1,0 +1,103 @@
+{
+  "schema": "network-form-full-run-proposal-v1",
+  "world": "cearoi",
+  "scope": "One inland LP-E024 engineering comparison of the floors-follow plains form; not whole LP, not marine terrain, not accepted terrain.",
+  "metric_frame": {
+    "H": 4179,
+    "W": 2839,
+    "lat_n": 40.270526427667654,
+    "lon_w": 83.48815649878924,
+    "dlat_deg": 0.00027252350021119917,
+    "dlon_deg": 0.0003513256757980168
+  },
+  "main_cells": 11864181,
+  "chart_shape": [
+    4257,
+    2891
+  ],
+  "chart_cells": 12306987,
+  "profile": {
+    "path": "ChatGPT/world_model/evidence/LP_R04_20261025/rss12/prepare_r1/out/PROFILE.json",
+    "sha256": "116446663bf820025dab823043f9cf05a7e7c5783eacd41690295daeccb5768b"
+  },
+  "controls": {
+    "path": "ChatGPT/world_model/evidence/LP_R04_20261025/rss12/prepare_r1/out/CONTROLS.npz",
+    "sha256": "110277c59491d03e5dd753bd5333d849f2b8be870ce45147f1610e53ec0ab141"
+  },
+  "interface_verification": {
+    "path": "ChatGPT/world_model/evidence/LP_R04_20261025/rss12/verify_r1/out/VERIFICATION.json",
+    "sha256": "77e3a7f29734b2cbe07456f9590753b492674b7c8107f6fdf9d77a3b69e0a968"
+  },
+  "scalar_measurements": {
+    "path": "ChatGPT/world_model/evidence/LP_R04_20261025/dqi12/measure_r1/out/DESCRIPTORS.json",
+    "sha256": "efd299d723bdf5d0c585c4c94fa23f291a5fe7ad0c0dd821b6298a35bac4530d"
+  },
+  "measurement_verification": {
+    "path": "ChatGPT/world_model/evidence/LP_R04_20261025/dqi12/verify_r1/out/REPORT.json",
+    "sha256": "87df9e7774a82fcbddcf4d9a5a1467cad14d35d81e085e62ed6cab8acab7d82f"
+  },
+  "terrain": {
+    "path": "ChatGPT/world_model/evidence/LP_R04_20261025/lp5012/prepare_r1/out/CONTROLS.npz",
+    "sha256": "deec8c7e647304e255c6ffe8e708f7d99b7e8cf8f15af269bd0e0d5331ac4dc9"
+  },
+  "support": {
+    "path": "ChatGPT/world_model/evidence/LP_R04_20261025/unit1_50m_support_20261111/out/read_support.npz",
+    "sha256": "95e5ef82cbe839e8210f886c37a2d0b1e99976636fe4c2212c28a0b5fb427681"
+  },
+  "raw_stage_bytes": 616937412,
+  "journal_blob_cap_bytes": 617002948,
+  "requested_guard_amendment": {
+    "real_unit_v3_network_form_only": true,
+    "main_cells": 11864181,
+    "chart_cells": 12306987,
+    "exact_author_approved_request_required": true,
+    "unchanged_default_component_max_cells": 262144,
+    "unchanged_default_chart_max_cells": 1048576,
+    "legacy_real_unit_v1_stays_held": true,
+    "full_lp_production_stays_held": true
+  },
+  "recipe": {
+    "seed": 20261112,
+    "context_taper_m": 1000.0,
+    "connectivity": {
+      "method": "network_first_form",
+      "form": "plains_feathered_graded_follow_v1",
+      "raise_relief_factor": 2.0,
+      "max_lower_m": 46.703559302051744
+    }
+  },
+  "recipe_notes": [
+    "Seed and context taper as every earlier inland attempt.",
+    "Raise limit twice the 1 km relief target (author D-9).",
+    "Lower limit 1.55 times the relief target, the value of the nf15 fixture runs; in this form only trunks and pit repair go below the coarse surface.",
+    "Form settings are fixed in producer v150 (author D-19 to D-23, D-25)."
+  ],
+  "worker_memory_bytes": 17179869184,
+  "require_available_host_memory_bytes": 25769803776,
+  "min_free_disk_bytes": 68719476736,
+  "cpu_count": 4,
+  "numerical_threads": 1,
+  "generation_wall_seconds": 900,
+  "generation_logical_output_cap_bytes": 1400000000,
+  "automatic_retries": 0,
+  "replacement_layout": false,
+  "known_before_launch": [
+    "The fixed 1 km collar is the frame edge.",
+    "About 15 percent of the frame is a high block where the plains form is not the right district module (nf15 probe_r56).",
+    "A trunk cut into the coarse surface keeps a bank as high as its cut.",
+    "The constructor may refuse; a refusal uses the attempt."
+  ],
+  "pass_conditions": [
+    "Fixed heights, ports and the registered anchor exact.",
+    "Every cell drains to a port by strict descent on the saved heights.",
+    "Raise and lower limits obeyed.",
+    "Reference ranges reported as they fall; morphology is judged on the one review layout by the author."
+  ],
+  "failure_action": "Retain outputs, account actual use and stop. No automatic retry.",
+  "source_geometry_input": false,
+  "earth_patch_inputs": false,
+  "complete_sea_connection": false,
+  "scientific_acceptance": false,
+  "novelty_qualified": false,
+  "execution_authorized": false
+}

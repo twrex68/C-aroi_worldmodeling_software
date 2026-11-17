@@ -101,14 +101,40 @@ Apply these to every later district carver (river valley, mountain front, fan, c
 
 **D10. Tooling.** Shell heredocs with apostrophes fail on this host; write scripts to a file. Patch mixed line-ending files byte-exactly. The shared ledger and retention state are CRLF with plain characters; a writer that changes the text form corrupts them even when the content is right.
 
+**D11. Test on ground that undulates, not only on planes.** Every floors-follow fixture was an exact plane, level or tilted. The first real attempt was refused in 25 s because the trunk search keeps one route per cell and real ground undulates by decimetres; the defect cannot appear on a plane. A fixture with a gentle swell and an authored point costs seconds. (Record, "After D-26".)
+
+**D12. A search that keeps one route per cell is not complete under a second constraint.** Least cost with a carried level can leave a cell unjoined although a route exists. Either the search must be complete for the constraint, or the constraint must not apply where the result is fixed by another rule (the trunk, which is cut to descend).
+
+**D13. Give a real run a feasibility switch.** `network_only=True` runs the searches on real controls in 20 s and builds nothing. Had it existed, the refusal would have cost no attempt.
+
+**D14. Prove a layout on manufactured fields before the counted render, with overlap checks in code.** Two collisions were caught that way with no image saved.
+
+**D15. Run every form at two sizes before a real run.** Anything summed along a path and then capped depends on how long paths are. The plains form was calibrated on 25 km and lifted the 141 by 209 km plain as a whole. Three sizes of an analytical plane take 40 s and show the trend. Read every number a job prints, not only the one the job was run for: an earlier timing job had already printed it. (Record, "After D-29".)
+
+**D16. Check that a target belongs to the ground it is applied to.** The relief target came from tilted plains (0.9 to 4.6 m per km regional fall); the real plain is level (0.06). Compare the regional fall of the examples with the coarse surface before choosing the bank.
+
+**D17. Let the frame decide which channels climb.** A rise summed from fixed ground fits a small frame and overflows a large one. The repair that held at 25, 50 and 100 km was not a new constant: channels above the area at which the summed rise stops fitting the room run level, and the area is solved for each frame. A channel that runs level still needs a few float steps of rise per cell, or it cannot be made to descend (ri16 probe_r8).
+
 ## E. What is still not solved
 
-These are limits of the current result, not lessons:
+Updated 16 November, after the real attempts and option A. These are limits of the current result, not lessons:
 
-- The form has run on one frozen fixture only. It is not accepted terrain.
-- The 90th percentile slope margin is 0.05 degrees on one of four seeds.
-- Valley spacing is just below the real minimum on two of four seeds.
-- The named forms are refused with floors-follow mode, which the real frame needs.
-- The real-unit route, trunk-rooted tiles in place of the fixed collar, and district dispatch are not built.
-- Cordoba-type rolling hills need their own module.
-- About 1 percent of neighbouring cells exceed my nominal gradient bound; the cause is not diagnosed.
+- No generated field is accepted terrain. The form was chosen on fixture plates.
+- The level-channel form (`plains_feathered_graded_follow_level_v1`) has not run on the real frame.
+- With it, valleys stand closer together than on real plains (1.3 to 1.5 km on the fixture against 3.1 to 6.9 km).
+- The relief target comes from tilted plains; the inland plain is level. Whether it is another district class is the author's decision.
+- The high block and Cordoba-type rolling hills each need their own module; district dispatch is not built.
+- Trunk-rooted tiles in place of the fixed collar, and crossings between tiles, are not built.
+- Not diagnosed: the channel-start area on the real frame (three times that on planes); the level area on the fixture against the planes; about 1 percent of neighbouring cells over the nominal gradient bound.
+- Earth seeds (D-16) are not implemented.
+
+Resolved since the first version of this list: the named forms now run in floors-follow mode (v150), and the real-unit route exists (schema v3).
+
+## F. Lessons from the real frame (16 November)
+
+1. **A real run can be refused for a reason no exact plane shows.** Attempt 21: the trunk search kept one route per cell and those routes reached the anchor carrying a level its raise limit could not accept. Test searches on ground that bends, and keep a feasibility switch that builds no heights.
+2. **Drainage is proven on the saved raw surface, not on the construction forest.** A verifier that gates the forest fails on harmless raise-limit ties.
+3. **The first real-scale result showed what the fixture could not** (D15, D16, D17): a lifted plain, shallow valleys, and a target taken from the wrong kind of ground.
+4. **Read every number a job prints.** The size trend was already in a timing job.
+5. **A level reach needs a few float steps of rise per cell.** Reuse the trunk rule.
+6. **Say what a fix costs and what is unexplained in the same message as the fix.**

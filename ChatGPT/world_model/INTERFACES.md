@@ -24,6 +24,8 @@ The [current registration/numerical guide](<REGISTRATION_AND_NUMERICS.md>) addit
 | `supervisor.py` | `JobLimits`, `verify_dependencies`, `directory_usage`, `run_stage` | Explicit file bindings and attempts; time/disk are polled; complete dependency discovery remains caller responsibility. |
 | `tools/build_legacy_bindings_v1.py` | Explicit Cëaroi immediate/implicit read bindings and authorized cold relocations | No latest-version selection or model execution; full recursive closure and phase/vector schemas remain pending. |
 | `tools/run_legacy_binding_audit_v1.py` | Bounded supervisor integration for the read-only binding audit | Byte/header and profile gates only; no scientific or author acceptance. |
+| `network_first.py` | `construct`: one drainable fluvial component built network first (trunks, least-cost forest, area-scaled channels, slope-weighted hillsides); `interior_minima` | Opt-in arguments with bit-exact defaults. Scalar targets only, no Earth patches, no projector, no calibrated erosion. One landform (rolling dendritic plains). Fixed collar; no tile crossings or district dispatch. Not terrain acceptance. |
+| `district_carver.py` (methods `network_first`, `network_first_form`) | Adapter from a hashed profile to the producer: named plains forms only, 18 retained fields, checkpoint and resume; schema `district-carver-real-unit-v3` under explicit one-attempt authority | Runs only the forms listed in `REAL_NETWORK_FORMS` on the one approved inland scope. Every earlier method and schema is unchanged. |
 
 ## World profile v1
 
@@ -93,3 +95,11 @@ The [run-control guide](<RUN_CONTROL.md>) specifies journal schemas, module call
 Retain historical numerical producers. Introduce compatibility adapters that accept world/catalogue/stage contracts, extract one responsibility at a time, and compare promised null paths and intended repairs against independent fixtures. Numerical code must not import the Cëaroi catalogue builder, infer an input from the newest filename, or obtain a planetary value from an embedded constant. Keep existing R73 numerical-generation provenance and source closure until its equivalent is independently verified.
 
 For every migrated operator, document its public inputs/outputs, equations and units, assumptions, parameter authority, limits, allowed changes, failure modes, resource budget and replay evidence. A second world must run import → extraction → preview → test approval → topographic build → terrain/water reader without Cëaroi assets or engine edits. The present metadata fixture is preparation for that stage 3 proof, not its completion.
+
+## Network-first district construction (added 16 November 2026)
+
+Order of construction, which every later district carver should keep: (1) fixed cells and authored points with their levels; (2) a trunk from each authored point to lower fixed support; (3) a least-cost drainage forest over all editable cells, with noise as routing cost only; (4) drainage area and a channel threshold solved from the hillside length the targets imply; (5) channel floors from an area-scaled gradient, following the coarse surface where the form says so; (6) hillsides from a slope-weighted climb with a measured upland ratio; (7) limits, float32 strict descent and a final raw check that no interior cell is without a lower neighbour.
+
+Layering: `network_first.construct` owns the construction; the producer `l3_plains_stage_v151` owns registered noise, control distance, metric geometry and the table of named forms; `district_carver.execute` owns profiles, authority, custody and the retained fields. A new form is one table entry made by a patcher that appends to the previous producer. A new landform is a new module, not a setting.
+
+Known structural limits, each an open item in the [16 November handoff](../../CEAROI_TERRAIN_PRODUCTION_HANDOFF_2026-11-16.md): one district class per frame, a fixed 1 km collar in place of trunk-rooted overlapping tiles, no crossings between tiles, and no Earth-seed input.

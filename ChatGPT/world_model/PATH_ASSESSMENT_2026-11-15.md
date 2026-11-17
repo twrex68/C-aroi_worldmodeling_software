@@ -92,3 +92,22 @@ The author amended the no-copy rule: Earth forms may be used lightly, on up to 2
 ## Resources
 
 Two read-only jobs after the round was closed, 9.54 owned test seconds together (`probe_r15`, `probe_r16`); to be charged with the next round. Nothing committed since the merge of pull request 100.
+
+## Update, 16 November: what the real frame showed
+
+Written after decisions D-25 to D-31. The assessment above recommended floors that follow the coarse surface, then one real inland comparison. Both are done.
+
+| Recommended on 15 November | Outcome |
+|---|---|
+| Valley floors follow the coarse surface | Built and joined to the chosen plains form (producer v150). |
+| One real inland comparison on the plains part | Attempt 21 refused before terrain (trunk search defect, repaired). Attempt 22 completed: complete drainage, exact controls, dendritic network over the whole frame; 1 km relief 17.8 m against a minimum of 18.8 m. |
+| Trunk-rooted overlapping tiles in place of the collar | Not built. Still open decision 7. |
+| District dispatch inside the frame | Not built. The high block is confirmed as the first case: the plains module leaves it mostly on the coarse surface. |
+
+**What the assessment missed.** It treated the fixture form as size-independent. It is not: channel rise summed from fixed ground and pressed under a ceiling lifts a large plain as a whole. The repair (channels above a solved drainage area run on the coarse surface) holds at 25, 50 and 100 km on analytical planes and is integrated as a named form in producer v151, at the cost of closer valley spacing. It has not run on the real frame.
+
+**A second finding the assessment could not have made.** The relief target for this class comes from plains that fall 0.9 to 4.6 m per km; the inland plain falls 0.06 m per km. Either the form spends a fixed height room on a level base (option A, built), or the room grows away from rivers (B), or more through-rivers are authored (C), or a level plain is its own lower-relief class (D). B, C and D are the author's geography.
+
+**Adjusted order.** (1) Third real comparison with the level-channel form, on the author's release. (2) The class decision D. (3) A second district module for the high block, with dispatch. (4) Trunk-rooted tiles and crossings. (5) One bounded Earth-seed fixture test (D-16). The alternatives rejected above (landscape evolution at 50 m, noise projection, learned super-resolution) stay rejected; nothing in the real result argues for them.
+
+**Rabbit-hole check.** The real attempt was worth its cost: it showed in one run what no fixture could. The rule taken from it is the cheaper one, to run every form at two sizes on analytical planes first.

@@ -430,7 +430,203 @@ Author: "Yes, integrate it". Consuming step: README shortest path step 2 (integr
 
 Lessons from the whole plains carver repair are in `PLAINS_CARVER_LESSONS_2026-11-15.md` (author D-24).
 
+## After D-25: the plains form follows the coarse surface (producer v150)
+
+Author, 16 November: "continue work towards viable terrain." Consuming step: README shortest path step 2 (integrated proof), toward step 3 (one real inland comparison). This closes open decision 16, first part.
+
+**Why.** The real inland frame's coarse surface has real fall. In root mode 14 percent of its editable cells are refused (`probe_r16`). Floors-follow mode (`floor_mode='surface'`, D-17) was not joined to the graded form the author chose (D-22, D-23).
+
+**The join.** The graded pass (`_grow_levels`) takes a floor: no cell is cut below the coarse surface. In floors-follow mode the raise limit is applied before the grading. Root mode is unchanged, and the envelope form is still refused with floors-follow.
+
+**Two forms failed before the working one; I stopped and diagnosed (D-15).**
+
+- Form 1 (floor only). Unit test `tests_r15` failed: a 3.0 m step. Cause (`probe_r52`): the trunk from the authored point crosses a rise and is cut 3 m into the coarse surface; cells beside it are held at the surface.
+- Form 2 (ramp the bank down to the trunk at the local gradient). `tests_r16` failed. Cause (`probe_r54`): where the coarse surface is steeper than the local hillside gradient the ramp spreads uphill and cuts 152 cells below the surface, 47 of them to the lower limit. Rejected and removed.
+- Diagnosis. Form 1 was right as defined. My test claimed more than the form does: a trunk cut into the coarse surface keeps a bank as high as its cut, as the joined form in floors-follow mode already did. A second, separate cause was then visible (`tests_r17`, `probe_r55`): the raise limit clipped cells in the taper zone beside the upslope collar after grading, leaving steps up to 0.6 m over the bound. Fixed by applying the limit before grading. `tests_r18` passes.
+
+**Stated bound.** Between two cells that are not roots, a step is at most the larger of the local gradient step and the coarse step. Pairs that include a trunk cell are not claimed.
+
+**Fixture proof (`probe_r56`, script `evidence/nf15/follow_form.py`, form settings read from the producer table).**
+
+| Case | Seeds | All gates | Referee slope p50 | p90 | Relief 1 km | Hurst | Mean above coarse |
+|---|---|---|---|---|---|---|---|
+| Level fixture | 4 | 4 of 4, all four ranges | 1.58 to 1.67 | 3.11 to 3.32 | 20.03 to 21.82 | 0.52 to 0.56 | 23.52 to 26.48 m |
+| Tilted 9.5 m per km | 4 | 4 of 4 | 1.70 to 1.87 | 3.47 to 3.72 | 24.93 to 26.98 | 0.60 to 0.62 | 19.32 to 24.54 m |
+
+- Gates on every case: controls exact, every cell drains, raise and lower limits, no cell that is not a root below the coarse surface, every step between two non-root cells inside the bound. Level cases also carry the four registered ranges.
+- Level cases differ from root mode of the same form by 0.22 to 0.30 m RMS. Slope p90 margin on seed 20261114 is still thin (3.106 against 3.066), as in root mode.
+- Tilted 9.5 m per km (the 95th percentile on the real frame's high block): height above the coarse surface measured by the referee is inside all four ranges on four seeds (slope p50 1.60 to 1.82, p90 3.44 to 3.68, relief 23.38 to 25.83, Hurst 0.60 to 0.62). Tops reach the raise limit (60.3 m) and the valley floors are wider than on level ground. Trunks are cut up to 6.0 m into the coarse surface.
+- Tilted 29.4 m per km (the steepest measured): with the authored point it is refused ("Registered limits leave no descending route to a fixed cell"), as in D-17. With the anchor released (never a candidate) every gate holds, but most of the ground stays on the coarse surface and relief above it is 17.8 m, below the range. The plains form is not the right module for ground that steep; that block is 15 percent of the frame and needs district dispatch.
+- Plate: `evidence/nf15/probe_r56/out/PLATE.png` (root mode, floors-follow level, 9.5 and 29.4 m per km; tint is height above the coarse surface).
+
+**Producer v150.** `l3_plains_stage_v150` is v149 byte for byte plus one table entry, `plains_feathered_graded_follow_v1` (the chosen form with `floor_mode='surface'`). No function changes; patcher `_s12_patchers/make_plains_stage_v150.py`. The adapter's `network_first_form` method now binds v150 (v149 is no longer bound by any method). Tests: v150 adds only the entry; the new form builds on a base falling 120 m that the level form refuses, and equals a direct constructor call bit for bit.
+
+**Scale (`probe_r57`, script `evidence/nf15/scale.py`, analytical plane, no real control).** The largest size, 1,650,000 cells, took 7 s with a process peak of 0.75 GiB. A straight-line projection to the 11,864,181-cell inland frame is about 51 s and 4.3 GiB (371 bytes per cell) for the constructor alone; noise, descriptors, readback and publication are extra. This is a projection, not a measurement. It is above the 4 GiB limit of the short-test owner, so a whole-frame run needs either the 16 GiB job the author approved for earlier inland attempts or tiles.
+
+**Mistakes (15h, 15i).** 15h: the first unit test claimed a step bound over every editable pair; the form cannot give that beside a trunk cut into the coarse surface. 15i: form 2 was written without checking the case I had already named as a risk (coarse slope steeper than the local gradient). Three unit jobs failed and are retained (`tests_r15`, `tests_r16`, `tests_r17`).
+
+**Still held.** No real-unit binding: both real-unit schemas refuse the method. The fixed 1 km collar is still the frame's edge treatment (trunk-rooted tiles need the author). No district dispatch. `district_carver.py` and `network_first.py` changed again, so profiles binding their hashes need fresh identities. 467 local tests pass, zero skips, not attested.
+
+## After D-26: real-unit binding, and the first real attempt refused before any terrain (round ri16)
+
+Author, 16 November: "Yes, release it" (D-26: one attempt, one review layout, a 16 GiB job) and "Yes, release 0.7 GB (Recommended)" (D-27: storage for the saved fields). Consuming step: README shortest path step 3, one authorized real inland comparison.
+
+**Binding.** `district_carver.py` gains schema `district-carver-real-unit-v3`. It carries only the method `network_first_form` with the form `plains_feathered_graded_follow_v1`, under the same one-attempt authority, identity checks and scope release as real-unit v2, with its own request schema (`network-form-full-run-proposal-v1`), its own release flag (`real_unit_v3_network_form_only`), its own code bindings (`REAL_NETWORK_FORM_CODE_PATHS`) and its own storage arithmetic (`network_stage_budget`: 18 fields, 52 bytes per cell, 616,937,412 bytes on the inland frame). No projector, repair or cut-only preflight runs on this route. Real-unit v1 and v2 and every component route are unchanged. One new test covers execution, resume, custody of every bound file, the stored 18-field schema, refusal of the level forms, of free settings, of a v2 release flag, of a wrong budget, of the full-size frame without release, and of a denied approval.
+
+**Round `evidence/ri16`.** Its own launcher (`run_job.ps1`) counts one attempt and one layout in `CONTROL.json`, holds the candidate until storage is released and a preflight exists, and caps the candidate at 16 GiB and 900 s. `tests.py` runs the whole suite with a hash of all 10,965 tested input files before and after; the preflight and the candidate recheck that hash. Whole suite `tests_r1`: 468 tests, zero skips. Preflight on the registered controls (`preflight_r1`): passes; one authored cell (the anchor at row 1573, column 1156, 308.086 m); 292,992 context cells; 165,706 fixed cells lower than the anchor; coarse heights 141.3 to 597.7 m; largest coarse step between neighbours 1.31 m. The review layout was proven on manufactured fields with no image saved (`layoutcheck_r3`, after `r1` showed me a locator that would have covered the text column and `r2` caught a caption over a legend).
+
+**Attempt 21 (`candidate_r1`): refused by the constructor after 24.9 s, peak 3.50 GiB. No heights, no checkpoint, no layout.** Message: "Authored fixed cell has no descending route to lower fixed support". The attempt is used. No retry was made.
+
+**Diagnosis, read-only on the registered controls (no heights built).**
+
+- `probe_r1` (`why_refused.py`): the ground round the anchor is a smooth plane (within 5 km it differs from the anchor by less than 0.5 m) and a climbing-only route from lower fixed support reaches every one of its eight neighbours. So the controls allow a route.
+- `probe_r2` (`why_refused2.py`): the trunk search itself, same inputs. With the seed routing cost the anchor is not reached and exactly 8 editable cells stay unjoined, all within 100 m of the anchor. Cells 100 m to 1 km away were joined carrying a floor level about 0.97 m above the ground (their least-cost routes crossed a slight swell on the way). Within 100 m of the anchor the allowance is 0.43 to 1.69 m, because the raise limit closes to zero at every fixed cell. With uniform routing cost the same search reaches the anchor.
+- **Cause.** `_grow_surface` keeps one route per cell, the cheapest, with the level that route carries. It does not find a lower-level route once a cell is settled. On an exact plane (every fixture so far) the cheapest route never carries extra level, so the defect was invisible. On real ground, which undulates by decimetres, it was decisive at the one place where the allowance is smallest. This is a defect in my search, not in the controls and not in the binding.
+
+**Mistake 15j.** I tested floors-follow mode only on exact planes, level and tilted. A fixture with gentle undulation and an authored point would have shown this before the attempt. Lesson D8 (a unit fixture must exercise the limit being claimed) applies, and so does the path assessment's own finding that the real plain is not a plane.
+
+**Repair (opt-in paths only; verified cases bit-exact).** A trunk is given its levels by descending from the authored cell and cutting through any rise, inside the registered lower limit. Its route therefore does not need the floor bound. The trunk step now tries, in order: (1) the verified search, unchanged; (2) in floors-follow mode, a search by cost alone, then the cut; (3) the same to fixed cells lower than the authored cell by a clear margin, for a trunk too level to keep descending in float32. A plan is accepted only if the trunk stays inside the limits and strictly descends. The report names the search when it is not the verified one, with the deepest cut. Finding (3) came from the small fixture (`probe_r59`: "Trunk is not strictly descending in float32"), before the real frame could meet it.
+
+- Unit test: a 9 m ridge rings the anchor with one expensive gap on the downhill side. The verified search does not reach the anchor; the cost-only search does, and the trunk is cut 5 to 9 m through the ridge; controls, drainage and limits hold. An anchor that is the lowest fixed point is refused with a plain reason. Two earlier forms of this fixture (1 m and 6 m ridges) did not reproduce the failure because the unit fixture allows 4.2 to 7.8 m beside its anchor; the test said so (`tests_r32`, `tests_r33`, retained).
+- `network_first.construct(network_only=True)` is a new feasibility switch: it stops after the trunk and forest searches and returns only a report. It builds no heights.
+- **Read-only check on the real frame (`probe_r3`, `network_check.py`, 21 s, no heights built):** the repaired searches connect all 11,864,181 cells. One trunk, by plan (3): 2,839 cells, 171.7 km long, from the anchor to the east collar, falling 2.86 m, cut at most 0.70 m into the coarse surface. Its straight length is about 85 km, so it winds by a factor of two.
+- What this check does not cover: the height stages after the searches (hillsides, grading, pit repair) have not run on real ground. A later refusal there is still possible.
+
+**State.** 469 local tests pass, zero skips (`ri16/tests_r2`, input hash unchanged before and after), not attested. Attempts: 21 used of 21 released. The one released layout is unused. The 0.7 GB of storage is unused. A second attempt needs the author's release.
+
+## After D-28: attempt 22 completed, drains, morphology held (round ri16)
+
+Author, 16 November: "Yes, second attempt" (D-28). Same recipe, frame, seed and controls as attempt 21, on the repaired trunk search. Approval `evidence/ri16/APPROVAL_2.json`; preflight `preflight_r2` against the 469-test pass and its input hash.
+
+**Attempt 22 (`candidate_r2`).** Completed in 115 s, peak 5.07 GiB of the 16 GiB allowed, 617,667,139 bytes saved (18 fields, uncompressed). Adapter status `COMPUTED_HELD_MORPHOLOGY`. No pit was breached or lifted; 3,276,055 cells were graded; 0.48 percent of ground is on the raise limit.
+
+**Independent readback (`verify_r3`, saved fields only).** Passes: all 292,993 fixed cells and the anchor exact; baseline and masks equal the registered files; every one of 11,864,181 cells drains to a registered port by strict descent on the saved heights (0 cells without a lower neighbour, 0 not reaching a port); heights inside the saved limits and those inside the approved ones; the referee reproduces the numbers of the adapter exactly. `verify_r2` failed first and is retained: I had gated two things the constructor does not claim (strict descent along its construction forest, and forest ends only at ports). Reported instead: 11,358 of 11,571,189 forest edges (0.10 percent) do not descend, on raise-limit ties; drainage is proven on the raw surface, not the forest. Mistake 15k, the same kind as 15e.
+
+**Referee, whole measured area.** Median slope 1.58 degrees, 90th percentile 3.31, Hurst 0.50: inside. 1 km relief 17.8 m against a minimum of 18.8 m: outside. So morphology is held.
+
+**Where the height went.**
+
+| Ground | Share | Mean above coarse | Left on coarse surface | On raise limit |
+|---|---|---|---|---|
+| Plain (coarse below 340 m) | 86% | 29.7 m | 0.1% | 0.03% |
+| High block (340 m and above) | 14% | 18.2 m | 4.4% | 0.51% |
+
+**Plain, like for like with real plains** (one fully measured 51 km square, the routine of `nf15/variant.py`): valley-floor share 5.0 percent (real 0.5 to 7.9, inside); median height above valley floors 10.2 m (real 14.7 to 31.9, below; fixture 17); distance to a valley floor at the 90th percentile 2.6 km (real 3.1 to 6.9, below; fixture 2.9 to 3.9); slope 1.51 and 3.07 degrees; 1 km relief 17.3 m. Neighbouring cells more than 5 m apart: 0.45 to 0.48 percent, as on the fixture.
+
+**Finding at real scale (measured; cause not yet diagnosed).** The plain is lifted as a whole: mean 29.7 m above the coarse surface, with only 0.1 percent left on it, and channel floors stand a median 23.1 m above the coarse surface (95th percentile 31.8 m). The valleys are then cut only about 10 m into that lifted surface, where the fixture gave 17 m. Likely cause, to be tested before any change: the channel profile climbs toward its ceiling (0.65 of the 45 m design relief, 29 m) with distance from fixed support, and on a 141 by 209 km frame almost every channel is far from fixed support, so floors sit near the ceiling and little room is left for hillsides. The 25 km fixture cannot show this. It is the first thing a real-scale run has shown that the fixture could not.
+
+**The one review layout (`render_r1/out/REVIEW.png`, 4700 by 3560 pixels).** Saved once and inspected; no replacement. Three whole-frame panels (coarse surface, generated heights, height added), locator, drainage, three native details (anchor, mid-plain, high-block edge) and a Nebraska panel by the same tint. What I see: the network is dendritic over the whole frame with no bands, straight runs or grid directions; the main valley from the anchor winds east; the high block is mostly left on the coarse surface with a sharp scarp-like edge in detail C, as expected for the wrong module; detail B reads flatter and more finely cut than Nebraska. Layout faults: the lower third of the page is empty, and the magenta frame on the locator is very small.
+
+**Resources.** ri16: 15 jobs, 562.33 test seconds, one refused attempt and one failed verifier retained. Attempts 22 used of 22 released; layouts 198 against allowance 158 (the historical 40 overrun unchanged); 617 MB of the 0.7 GB written. Shared ledger not yet charged.
+
+## After D-29: why the real plain is lifted with shallow valleys (diagnosis, no attempt)
+
+Author, 16 November: "Yes, diagnose it" (D-29). Read-only work on the saved fields of attempt 22, the five qualified plains examples, and an analytical plane at three sizes. No constructor change, no real attempt, no layout. Consuming step: README shortest path step 3.
+
+**Cause, measured.** The form sums each channel's rise along its path from fixed ground or the trunk, then presses the sum under a ceiling of 29.4 m (0.65 of the 45.2 m design relief). On the real plain the sums are far larger than the ceiling: median 51 m, 95th percentile 98 m, largest 204 m. So 66 percent of channel cells sit within a quarter of the ceiling and the median channel is at 0.83 of it. Channels that are all near one level leave no height difference between a valley and the next larger valley; only the hillside share (15.8 m, with its roll-over) remains as local relief. That is the 10 m.
+
+Saved fields of attempt 22, plain only (`probe_r7`; 1,132,766 channel cells):
+
+| Distance from fixed ground or trunk, km | Share of plain | Channel floor above coarse, median m | All ground above coarse, median m |
+|---|---|---|---|
+| 0 to 0.5 | 1% | 2.6 | 3.5 |
+| 0.5 to 1 | 1% | 7.8 | 11.5 |
+| 1 to 2 | 3% | 13.7 | 20.6 |
+| 2 to 5 | 10% | 18.1 | 25.2 |
+| 5 to 10 | 15% | 21.0 | 27.1 |
+| 10 to 20 | 27% | 23.3 | 29.0 |
+| 20 to 40 | 38% | 26.1 | 31.9 |
+| 40 and more | 6% | 27.3 | 33.6 |
+
+Half the plain is more than 17.7 km from fixed ground or the trunk, and 86 percent is more than 5 km away. On the 25 km fixture the median distance is 3 km. That is why the fixture did not show it.
+
+| Drainage area, km2 | Channel cells | Rise over ceiling, median | Within a tenth of ceiling | Designed gradient, m per km | Floor above coarse, median m |
+|---|---|---|---|---|---|
+| 0.08 to 1 | 861971 | 0.85 | 33% | 28.0 | 24.5 |
+| 1 to 10 | 192617 | 0.77 | 17% | 9.2 | 22.3 |
+| 10 to 100 | 51489 | 0.70 | 6% | 3.2 | 20.1 |
+| 100 to 1000 | 24254 | 0.50 | 0% | 1.1 | 14.3 |
+| 1000 and more | 2435 | 0.19 | 0% | 0.5 | 5.7 |
+
+Only the few largest channels stay low. The pressing also falls hardest on the headwaters, which should be the steepest reaches and come out the flattest.
+
+**Reproduced by size alone (`probe_r6`).** Analytical plane falling 0.07 m per km, 1 km collar, one authored point, same form and targets, three sizes; fixed cells exact and complete drainage on all three.
+
+| Side | Distance from fixed, median km | Channel floor above plane, median m | Rise before ceiling, median m | Height above valley floors, median m | 1 km relief, median m | Distance to a valley floor, 90th percentile km |
+|---|---|---|---|---|---|---|
+| 25 km | 3.0 | 14.7 | 22.4 | 14.5 | 23.5 | 3.3 |
+| 50 km | 5.6 | 16.5 | 26.0 | 12.7 | 22.6 | 2.8 |
+| 100 km | 11.1 | 19.1 | 32.3 | 12.1 | 21.1 | 2.4 |
+| Real plain (attempt 22) | 17.7 | 23.1 | 51.5 | 10.2 | 17.3 | 2.6 |
+
+Every measure moves the way the real run moved, in step with size. The trend is reproduced; the size series does not reach the real magnitudes, and one difference is not explained: the area at which channels start is 82,132 m2 on the real frame and 26,000 to 31,000 m2 on the planes (the noise fields differ). Not diagnosed.
+
+**What real plains do instead (`probe_r7`, one plain routine on both sides, windows of 15 by 23 km).** The five examples (Nebraska, Kansas, Georgia, Cordoba, Iowa) are tilted: regional fall 0.9 to 4.6 m per km, and valley-floor level varies by 20 to 77 m inside one window (5th to 95th percentile). The real coarse plain here falls a median 0.06 m per km, and the generated valley floors vary by 8 to 24 m (median 12) over six such windows. So the relief target comes from plains that have tens of metres of valley-floor fall across a district, and this plain has a level base and 60 m of room in all. The form has no rule for spending a fixed room on a level base; it squeezes.
+
+**Mistake 15l.** I calibrated the saturating profile and its two ratios (D-18, D-19) on a 25 km fixture and never ran the form at a second size. A quantity summed along a path and then capped changes with frame size by its nature. probe_r57 (D-25) had already printed the sign of it (mean height above the plane 19.6, 21.5, 23.2 m at three sizes) and I read that job for time and memory only. Smaller: `probe_r5` failed on an edit of mine that commented out half a line; retained, rerun as `probe_r7`. `probe_r4` is the same script with only two of the five examples and is superseded by `probe_r7`.
+
+**Ways forward (none started).** A: change the form so large channels run on the coarse surface and only small channels climb, which keeps low ground within a few km everywhere and uses the room as valley depth; a constructor change of mine, to be tested on the 100 km plane first; main valleys would be nearly level, which is true of a level plain. B: let the raise limit grow with distance from rivers, about 1 m per km as on the real examples; the interior of the plain would then stand 50 to 100 m above the coarse surface. C: more authored through-rivers on the plain. D: treat a plain this level as a different, lower-relief district class with its own bank. B, C and D are the author's geography; A is not.
+
+**Resources.** ri16 now 19 jobs, 626.93 test seconds. No module change since the 469-test pass (not attested). Attempts 22/22, layouts 198/allowance 158. Shared ledger not yet charged.
+
+## After D-30: option A tested on analytical planes and the frozen fixture (no real attempt)
+
+Author, 16 November: "Yes, test A" (D-30), in answer to "Shall I test option A, large channels on the coarse surface, on the 100 km plane?". Consuming step: README shortest path step 3.
+
+**The change (opt-in; defaults unchanged).** `network_first.construct` gains `level_channel_quantile` (saturating profile only). Channels whose drainage area is at or above a level area do not climb: in floors-follow mode they run on the coarse surface, rising only by a few float32 steps per cell so the reach still descends. The level area is not a setting. It is found by bisection as the largest area for which the chosen quantile of the summed rise of the climbing channel cells still fits under the level-off height (0.65 of the design relief). With room to spare nothing runs level and the heights are those of the form without the option (unit test). The network, the hillsides, the grading and every limit are untouched.
+
+**Two settings were run, the stop limit of D-15: quantile 0.5 and 0.9.** Size series on the analytical plane of `probe_r6` (`probe_r9`, script `evidence/ri16/lift_level.py`; all nine cases keep fixed cells exact and drain completely):
+
+| Side | Quantile | Level area | Channel floor above plane | Height above valley floors | 1 km relief | Valley-floor share | Distance to a valley floor, p90 |
+|---|---|---|---|---|---|---|---|
+| 25 km | none | none | 14.7 m | 14.5 m | 23.5 m | 3.7% | 3.3 km |
+| 25 km | 0.5 | none | 14.7 m | 14.5 m | 23.5 m | 3.7% | 3.3 km |
+| 25 km | 0.9 | 13 km2 | 11.6 m | 15.3 m | 25.1 m | 5.8% | 2.3 km |
+| 50 km | none | none | 16.5 m | 12.7 m | 22.6 m | 3.0% | 2.8 km |
+| 50 km | 0.5 | none | 16.5 m | 12.7 m | 22.6 m | 3.0% | 2.8 km |
+| 50 km | 0.9 | 15 km2 | 10.9 m | 15.0 m | 25.5 m | 6.0% | 2.4 km |
+| 100 km | none | none | 19.1 m | 12.1 m | 21.1 m | 3.7% | 2.4 km |
+| 100 km | 0.5 | 272 km2 | 18.3 m | 12.6 m | 21.6 m | 3.5% | 2.6 km |
+| 100 km | 0.9 | 13 km2 | 10.2 m | 15.9 m | 25.8 m | 6.3% | 2.2 km |
+
+Quantile 0.5 does nothing at 25 and 50 km and little at 100 km: the median rise already fits. Quantile 0.9 removes the dependence on frame size: the level area lands at 13 to 15 km2 at every size, and floor height, valley depth and relief no longer drift.
+
+**Frozen 177,317-cell fixture, four seeds, quantile 0.9 against the form as merged** (`probe_r10`, script `evidence/ri16/level_fixture.py`). All gates pass on all eight cases: fixed exact, complete raw drainage, raise and lower limits, nothing but roots below the coarse surface, all four registered ranges.
+
+| Measure | Form as merged | Option A, quantile 0.9 |
+|---|---|---|
+| Slope p50, degrees | 1.58 to 1.67 | 1.69 to 1.80 |
+| Slope p90, degrees | 3.11 to 3.32 | 3.27 to 3.49 |
+| 1 km relief, m | 20.0 to 21.8 | 25.5 to 26.6 |
+| Hurst | 0.52 to 0.56 | 0.60 to 0.62 |
+| Channel floor above coarse, median m | 15.2 to 18.2 | 6.82 to 7.85 |
+| Mean above coarse, m | 23.5 to 26.5 | 17.3 to 17.7 |
+| Valley-floor share, percent (real 0.5 to 7.9) | 0.77 to 3.16 | 7.44 to 8.02 |
+| Median height above valley floors, m (real 14.7 to 31.9) | 18.0 to 19.2 | 16.5 to 17.2 |
+| Distance to a valley floor, p90, km (real 3.1 to 6.9) | 3.02 to 4.15 | 1.33 to 1.45 |
+| Neighbouring cells more than 5 m apart, percent | 0.33 to 0.39 | 0.31 to 0.44 |
+
+Level area on the fixture: 1.70 to 2.15 km2.
+
+**What it costs.** Valleys are closer together: the distance to a valley floor falls to 1.3 to 1.5 km on the fixture and 2.2 to 2.4 km on the planes, below the real minimum of 3.1 km (the form as merged was at or just under it). Valley-floor share rises to the top edge of the real range. The main valleys are broad and level. The diagnostic plate (`evidence/ri16/probe_r10/out/PLATE.png`, first seed, both forms) still reads as a branching rolling plain, with more low ground along the main valleys.
+
+**Limits of the claim.** Not run on the real frame. The planes did not reach the real magnitudes in `probe_r6` (channels start at about three times the drainage area on the real frame, undiagnosed), so the real effect is expected, not measured. The level area differs between the fixture (about 2 km2) and the planes (about 13 km2); I have not diagnosed why (different noise field and channel threshold are the likely reasons). The option is not in the producer: form table v150, `district_carver.py` and the real-unit binding are unchanged, so no real run can use it yet. The regional-fall mismatch of D-29 (the examples are tilted plains, this plain is level) is not addressed by option A; option D stays open.
+
+**Mistake 15m.** The first form gave level channels exactly zero rise (`probe_r8`, failed, retained): a long reach at one height cannot be made to descend by lifting pits one float step at a time, and the constructor refused ("Registered limits leave no descending route to a fixed cell"). The trunk code already carried the answer (a few float steps per cell); I should have reused it at once.
+
+**Tests and resources.** 470 local tests pass, zero skips (`tests_r3`, one new unit test), not attested. `network_first.py` and `tests/test_network_first.py` changed. ri16: 23 jobs, 948.91 test seconds, uncharged. No real attempt, layout, acquisition, commit or push. Attempts 22/22; layouts 198/allowance 158.
+
+## After D-31: option A integrated as a named form (producer v151)
+
+Author, 16 November: "Yes, integrate it" (D-31), then an instruction to write the handoff, update the prompts, README, architecture and planning documents, and commit and post everything (D-32).
+
+Producer `l3_plains_stage_v151` is v150 byte for byte plus one table entry, `plains_feathered_graded_follow_level_v1` (the floors-follow form with `level_channel_quantile` 0.9); patcher `_s12_patchers/make_plains_stage_v151.py`. No function changed. The adapter method `network_first_form` now binds v151, and `REAL_NETWORK_FORMS` lists both floors-follow forms, so schema `district-carver-real-unit-v3` accepts either under the same one-attempt authority. Two new tests: v151 adds only that entry; the producer route for the new form equals a direct constructor call bit for bit, and the older follow form gives the same heights through v151 as through v150. **472 local tests pass, zero skips** (`tests_r4`). `district_carver.py` changed, so profiles binding its hash need fresh identities; the saved request and approval of attempts 21 and 22 are history and are not reused.
+
+Not done: no real attempt, no request or approval files for a third attempt, no layout. The network searches (trunks and forest) are not changed by the option, so the feasibility result of `probe_r3` on the real controls stands.
+
 ## Not solved, and limits of the claim
+
+Items below date from the first fixture result; several are since resolved (see the later sections and the 16 November handoff, which carries the current list of limits).
 
 - **One fixture, four seeds, three of four pass.** Mirror images are covered; a true 90 degree rotation is covered only by the transposition unit test.
 - **Visual quality is unjudged.** In the plate I see dendritic valleys and broad uplands. I also see straight diagonal reaches on the larger valleys (eight-direction routing), smooth and nearly featureless upland tops, and valleys of rather uniform width. Whether this reads as the intended plains is the author's call.
@@ -449,6 +645,8 @@ Lessons from the whole plains carver repair are in `PLAINS_CARVER_LESSONS_2026-1
 3. Done, see "Producer integration". Opt-in route in producer v148 and the adapter; 454 tests.
 4. Toward the real frame, in this order: (a) measure the fall of the coarse heights across the inland frame and decide whether channel levels must follow the coarse surface; (b) replace the three per-cell Python loops and the 40-transform threshold search so 11.86 M cells are practical, and measure time and memory on an analytical frame of that size; (c) bind the route to the real-unit schema with the registered crossings as ports. No terrain on the real frame until the author releases an attempt.
 5. Tile-edge crossings (decision 2), then one real inland comparison when the author releases it.
+
+**Plan as it stands on 16 November (after D-31).** Steps 4 (a), (b) and (c) are done: the coarse fall was measured, the constructor runs the whole frame in about two minutes, and the real-unit route (schema v3) is bound. Step 5 has had two attempts. Next: (6) third real comparison with `plains_feathered_graded_follow_level_v1`, on the author's release; (7) the class decision for a level plain (decision 20 D); (8) a second district module for the high block, with dispatch; (9) trunk-rooted tiles and crossings (decision 7); (10) one bounded Earth-seed fixture test (D-16). Handoff: `CEAROI_TERRAIN_PRODUCTION_HANDOFF_2026-11-16.md`.
 
 The old projector stays available as a safety net. The noise-then-project constructor and its error gates should not be used for new work.
 
