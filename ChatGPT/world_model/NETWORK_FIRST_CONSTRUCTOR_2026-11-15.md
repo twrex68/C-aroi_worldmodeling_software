@@ -683,3 +683,7 @@ After D-19: fifteen constructor unit tests and four producer tests pass; the who
 After D-20: seventeen constructor unit tests and four producer tests pass; the whole suite passes, **460 tests, zero skips, 155.12 s** (`tests_r27`), plain discovery, not attested; defaults still reproduce the verified fixture heights bit for bit (`probe_r46`). 42 owner jobs since the round was closed, 1064.75 owned test seconds in all (retained failures: tests_r6, tests_r8), to be charged at the next close.
 
 Evidence: `evidence/nf15/` (`probe.py`, `verify.py`, `run_tests.py`, `run_job.ps1`; `probe_r1` to `probe_r4`, `verify_r1`, `tests_r1`, `tests_r2`; each probe has `REPORT.json`, `FIELDS.npz`, `PLATE.png`). Nothing is committed or pushed.
+
+## Closed resources (after D-32, 16 November)
+
+Round ri16 and the 73 nf15 jobs run after the first close are charged to the shared ledger by `evidence/ri16/close_round.py`: 98 owners, 14 retained failures, 3,092.28 owned seconds (2,952.59 under the standing 600-second test authority, 139.69 under the two released attempts). Terrain attempts 22 of 22; review layouts 198 against allowance 158, the historical overrun of 40 preserved. The 0.7 GB storage release of D-27 is credited once; new payload charged 740,192,733 bytes; 199,952,046 bytes of output allowance remain. Local attestation `attestations/20261116_ri16_local.json`: 472 tests, zero skips, at committed revision b2f35ccee, all 10,967 source identities and the file set matching before and after. Non-owner tool time was not measured and is disclosed, not charged.
