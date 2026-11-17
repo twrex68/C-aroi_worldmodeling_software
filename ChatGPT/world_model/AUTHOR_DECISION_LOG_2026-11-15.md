@@ -319,6 +319,20 @@ Author: **"after wards, write handoff, update code build prompt, audit prompt, a
 
 Scope as read: after the integration, write a new dated handoff; issue the coding prompt and the recurring audit prompt as new dated versions (the earlier ones stay unchanged as history); update README, the interface guide, the path assessment, the plan section of the session record, the lessons file and the testing guide; write the local test attestation and charge round ri16 to the shared ledger; commit this session's work, push the branch and open a pull request. "All" is read as all work of this session. Not read as: a merge (that needs the author's word), committing unrelated untracked files left by earlier sessions or the two modified canon files, a real attempt, or a layout.
 
+### D-33. Merge pull request 101 (16 November)
+
+Question put: "Shall I merge pull request 101 into main?"
+
+Author: **"Yes, merge"**
+
+Scope as read: merge of pull request 101 as posted. Done: merge commit fe7194266 on main. Not read as: release of a third real attempt, a layout, or any open decision.
+
+### D-34. Work continues in Codex (17 November)
+
+Author: **"I am continuing work in codex for the time being"**
+
+Scope as read: this is the hand back named in D-5. Codex is the primary code writer again from this message; Claude returns to the advisory role and makes no project edits unless the author approves a scoped task. Not read as: a release of a third real attempt, an answer to decisions 7, 19, 20 or 21, or an instruction to commit. State handed over: pull request 101 is merged (merge commit fe7194266 on main); the entries for D-33 and D-34 in this log and in AGENTS.md are written after the merge and are not committed; the two modified canon_final biology files and the older untracked files are not work of this session and were left alone. Start: CEAROI_TERRAIN_PRODUCTION_HANDOFF_2026-11-16.md.
+
 ## Open decisions for the author
 
 21. Integration answered by D-31 (yes, done: producer v151). Still open: release of a third real attempt with one review layout and 0.7 GB. **After the option A test (D-30).** With the 0.9 setting the result no longer depends on frame size and every gate and registered range passes on the fixture, but valleys come out closer together than on real plains (1.3 to 1.5 km against 3.1 to 6.9). The real effect cannot be settled without the real frame. May I add option A to the producer as a new named form and bind it to the real-unit route, and do you then release a third real attempt with one review layout and 0.7 GB? Recommendation: yes to the integration; the attempt is yours to release after it.
