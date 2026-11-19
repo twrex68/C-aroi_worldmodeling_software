@@ -20,7 +20,7 @@ import l3_plains_stage_v130 as plains
 from .checkpoint import CheckpointStore
 from .completion import canonical_bytes
 from .contracts import ContractError, exact_keys
-from .district_descriptors import FrameMeasure, summarize_frames
+from .district_descriptors import FrameMeasure, summarize_frames, hypsometric_comparison
 from .reference_use import validate_use_contract
 from .refinement_feedback import _writer_lock
 from .safe_io import load_json, resolve_asset, write_new_json, file_identity
@@ -563,6 +563,15 @@ def execute(profile_path, root, out, *, resume=False, on_phase=None):
             source_array_inputs_to_generator=False,full_dependency_closure=False)
         if metric_route:
             state['physical_measurement_support']=physical_measures
+        if network_form:
+            # Report-only companion: never feeds targets, status, or terrain.
+            # Preserve the full measurement population; application-specific
+            # plain/high-block subsets belong to the saved-result review.
+            _, geometry = metric_plains.district_latlon_geometry(p['metric_frame'], result.shape)
+            dy = float(np.hypot(geometry['gyy'][0, 0], geometry['gxy'][0, 0]))*1000.
+            dx = np.hypot(geometry['gyx'][:, 0], geometry['gxx'][:, 0])*1000.
+            state['shape_comparison'] = hypsometric_comparison(result, measure_mask, (dy, dx),
+                role='generated_measurement_support')
         if real_route:
             if not bounded and not network:state['repair_preflight']=preflight
             state['real_unit_scope']=dict(execution_scope=scope,local_interfaces_preserved_by_fixed_collar=True,

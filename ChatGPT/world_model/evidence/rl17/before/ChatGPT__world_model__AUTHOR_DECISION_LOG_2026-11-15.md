@@ -1,0 +1,380 @@
+# Author decision log, from 15 November 2026
+
+Running record of the author's instructions in working sessions, verbatim, with the scope each was read to have. Newest last. Kept by the current primary code writer. An entry here does not replace a ruling file; it records what was said and how it was applied, so that any session can see the decision history and the intent for each part of the project.
+
+## 15 November 2026 (session with Claude)
+
+### D-1. Start of session
+
+The author pasted three documents with no words of their own: the 14 November terrain production handoff, the 14 November coding master prompt, and the recurring terrain progress audit prompt, version 4.
+
+Then: **"audit then diagnosis and continuation"**
+
+Applied as: run the version 4 audit for the window since the last audit; carry out the handoff's next numerical task (the er14 bound-source diagnosis); state the continuation. Advisory pattern: evidence-only jobs, no ledger, no commit.
+
+Results: `ChatGPT/terrain_progress_audit_20261114_b/REPORT.md`; `consulting - claude/2026-11-15_er14_bound_source_diagnosis.md`; evidence `evidence/bs14/`.
+
+### D-2. Error against the original request
+
+Question put: "Make error against the original request a reported comparator instead of an acceptance gate on this fixture?"
+
+Author: **"Yes, comparator"**
+
+Scope as read: the frozen 177,317-cell fixture. Error against the original initial request and the historical final request is measured and reported, and no longer refuses a candidate. Controls, complete drainage, physical limits, seed, targets and the four morphology ranges unchanged.
+
+Intent as understood: closeness to a seeded noise surface is not a requirement of the terrain. It was a self-imposed engineering gate.
+
+Results: `consulting - claude/2026-11-15_rd15_request_datum_test.md`; evidence `evidence/rd15/`.
+
+### D-3. Boundary meaning
+
+Offered: A, keep the boundary and use the upper band better; B, decide what the fixed boundary height means. Recommendation at the time: B.
+
+Author: **"b"**
+
+Applied as: measure the overlap before any test (which cells, how far, effect on the join). No control changed. The measurement showed the simple form of B does nothing; see the rd15 record, section 6. No decision on tile-edge crossings has been made. That question remains open and belongs with tile mechanics.
+
+### D-4. Step back
+
+Author: **"determine what the actual problem is, if this is over engineering/a rabbit hole, and analyze more broadly what the solution is"**
+
+Answer given: the generator builds terrain in the wrong order (noise heights, channel stamp, then projection onto drainable fields); the work since hg14 was a rabbit hole; the solution is a network-first constructor, coarse height treated as a mean, tile edges that carry crossings, and judgement by drainage, controls, ranges and a look.
+
+### D-5. Role change and documentation duty
+
+Author: **"Approved for this session to fix and repair. codex work is paused until I decide to switch this will be primary code writer for the time being until I tell you to hand off back. document all findings, solutions, plans, and any errors, mistakes in architecture or process, or code bugs as well as my instructions during conversation as they inform the working sessions at any moment what my decision history has been and what my intent for specific portions of the project are."**
+
+Applied as:
+
+- Claude is the primary code writer until the author says to hand back. Codex is paused.
+- Approved: fix and repair, including the network-first constructor proposed under D-4 and the one diagnostic plate that answer said it needed.
+- Standing duty: this log, and a session record of findings, solutions, plans, mistakes in architecture or process, and code bugs.
+- Not read as approved: a real terrain attempt on the inland frame, new source acquisition, any change to authored geography or to the registered controls, commits or pushes (the author has not asked for them yet).
+
+Results: `NETWORK_FIRST_CONSTRUCTOR_2026-11-15.md`; code `network_first.py`, `tests/test_network_first.py`; evidence `evidence/nf15/`.
+
+### D-6. The nf15 plate
+
+Question put: "Does the nf15 plate read as the dissected plains you intend?" (buttons "Yes, continue plan" and "Needs changes"), after a closing message that listed what I saw wrong in the plate: straight diagonal reaches on the larger valleys, nearly featureless upland tops, valleys of rather uniform width.
+
+Author: **"Yes, continue plan"**
+
+Scope as read: the plate's direction is acceptable for the frozen fixture, and the plan in `NETWORK_FIRST_CONSTRUCTOR_2026-11-15.md` continues in order (second seed and rotated fixture; opt-in producer integration; real crossings and full-frame cost). The author asked for no change to valley spacing, upland texture or straight reaches, so none is made.
+
+Not read as: acceptance of terrain, a release of a real inland attempt, a decision on tile-edge crossings, or a request to commit or push.
+
+Results: `evidence/nf15/probe_r5` (transfer cases), section "Transfer cases" of the constructor record.
+
+### D-7. Relief below the coarse height, valleys across the tile edge
+
+Question put: "May plains relief extend below the coarse height, with valleys crossing tile edges?" (buttons "Yes, test it" and "No, integrate as is"). The closing message said what yes would mean: "I test the constructor with relief centred on the coarse height on the fixture (no real terrain)."
+
+Author: **"Yes, test it"**
+
+Scope as read: a test on the frozen analytical fixture. For this test only, the 21-cell context collar is no longer held at the coarse height: it becomes constructed ground, the outermost ring of cells is the receiving level below the coarse height, and terrain may lie within plus or minus 30.13 m of the coarse height (the registered adjustment limit, used symmetrically as the original request did). The authored anchor stays exact. Seed, targets, ranges and referee unchanged; the measured area is the original one so results compare like for like.
+
+Intent as understood: the coarse height is a mean for the district, not a floor, and a tile edge is not a wall. This follows the 2 November rule that numerical tile edges and coarse placeholder heights are not authored constraints.
+
+Not read as: a ruling that production tiles are built this way, a change to any registered control on the real frame, a real terrain attempt, or a commit.
+
+Results: `evidence/nf15/probe_r10`, section "Centred relief" of the constructor record.
+
+### D-8. Authored river level holds
+
+Question put: "Where fine relief separates them, which holds: the authored river level or the district mean height?" (buttons "River level holds" and "Mean height holds"). The closing message recommended the river level, said the district mean would then end about 12 m above the coarse height, and said: "To pass robustly it needs a raise limit above the 30.13 m relief target, which is a registered number I have not changed. I would test that on the fixture next."
+
+Author: **"River level holds"**
+
+Scope as read: an authored water level is fixed and valley floors meet it. Where generated fine relief and the coarse height disagree, the district mean may sit above the coarse height; the coarse height is not held as a mean at the cost of an authored level. The centred form of D-7 is therefore not the route for ground that drains to authored water. Approved next step: a fixture test of the upward-only form with a raise limit above the relief target (original collar and anchor exact).
+
+Intent as understood: authored hydrology outranks the coarse placeholder surface. Consistent with the 2 November joining rule.
+
+Not read as: a change to the registered raise limit in the producer or on the real frame, a statement about districts with no authored water (centred relief may still suit those; not decided), or a release of a real attempt or commit.
+
+Results: `evidence/nf15/probe_r12`, section "Raise room" of the constructor record.
+
+### D-9. Raise limit for a plains component
+
+Question put: "Which raise limit should a plains component carry when I integrate this into the producer?" (buttons "60 m (2x)" and "45 m (1.5x)"). The closing message recommended 60 m: closest to the four targets, equal to the cut limit already registered on the fixture; cost, district mean about +15 m above the coarse height and the highest ridges at the limit.
+
+Author: **"60 m (2x)"**
+
+Scope as read: in the network-first route, a plains component may rise up to twice its 1 km relief target above the coarse height (60.26 m on the fixture), with the valley layout designed for the relief target itself. This is the number the opt-in producer route carries. Approved step: integrate the constructor into a new opt-in producer version.
+
+Not read as: a change to the registered `max_initial_adjustment_m` of the existing routes (they keep 30.13 m and stay bit-exact), a rule for other terrain classes, a release of a real inland attempt, or a commit.
+
+Results: producer `l3_plains_stage_v148`, section "Producer integration" of the constructor record.
+
+### D-10. Commit
+
+Question put: "Commit this session's code, tests and records to a new branch now?" The closing message said only this session's files would go on a new branch and the author's other uncommitted files would stay untouched.
+
+Author: **"Yes, commit"**
+
+Applied as: branch `claude/network-first-constructor-20261115` from the merged PR 99 head, one local commit of this session's code, tests, records and whitelisted evidence text (scripts, reports, receipts). Arrays and plates stay local under the repository's ignore rules, as for earlier rounds. Not pushed and no pull request: the author asked for a commit only.
+
+### D-11. Add the author's other files
+
+Author: **"add those other files to the commit (the island gazetteer edit, the Ruthar direction note, the compendium, the Carrand profiles)"**
+
+Applied as: a second commit on the same branch, not an amendment, so the constructor commit keeps one subject. It holds `AUTHOR_ISLAND_GAZETTEER_v2.csv` (edited), `AUTHOR_DIRECTION_2026-11-14_RUTHAR_ISLANDS.md`, `CEAROI_WORLD_COMPENDIUM_2026-10-29.md` and 2,248 untracked `profiles/carrand_*.json` files (about 208 MB on disk; 5,438 Carrand profiles were already tracked). I did not write or review these files.
+
+Left out, and why: `carrand_small_region_042_full_c050_v2.json` and its `_dependencies.json` are entirely null bytes (dated 13 October, 8,306 and 39,842 bytes), most likely from a host crash. The repository guard refuses them and I did not bypass it. They are still on disk, untracked. `lp_verified_native_source_contract_v1.json` was not named and is left untracked.
+
+### D-12. Push and pull request
+
+Question put: "Push the branch and open a pull request?"
+
+Author: **"Yes, push and PR"**
+
+Applied as: branch pushed to the canonical repository and pull request 100 opened against main (https://github.com/twrex68/C-aroi_worldmodeling_software/pull/100). No hosted checks exist (13 November policy), and no local attestation file has been written for the 454-test pass, so the pull request is left open and unmerged. Not read as approval to merge.
+
+### D-13. Attestation and ledger
+
+Question put: "Write the local test attestation and ledger entries so the pull request can be merged?" The closing message said I would rerun the suite through the project's contract-test runner, write the attestation, enter the ledger seconds, push those to the same pull request, and not merge without the author's word.
+
+Author: **"Yes, do that"**
+
+Applied as: the complete suite through `tools/run_contract_tests_v5.py` in one owned worker at the committed revision (`tests_r23`); attestation `attestations/20261115_nf15_local.json` with the complete source snapshot; rounds bs14, rd15 and nf15 closed together in the shared ledger and the retention state by `evidence/nf15/close_round.py`; pointers in AGENTS.md and the current-state manifest; pushed to pull request 100. Not read as approval to merge.
+
+### D-14. Merge
+
+Question put: "Merge pull request 100 into main?" The closing message before it reported the attested 454-test pass, the ledger entries, and the one formatting mistake made and repaired while closing.
+
+Author: **"Yes, merge"**
+
+Applied as: the source identities of the attested run were rechecked at the final commit (documentation and evidence only changed after the run), then pull request 100 was merged into main with a merge commit, as earlier pull requests were. The branch is kept.
+
+Not read as: acceptance of any terrain, a release of a real inland attempt, or a handback to Codex. Claude remains primary code writer until the author says otherwise (D-5).
+
+### D-15. Path assessment
+
+Author: **"assess whether we are on the path to viable terrain production, check if alternate paths would be quicker and more effective. if they are architect how and present, if not proceed with current plan. Make sure not to pursue rabbit holes, and observe the master coding prompt and project readme goals throughout all work."**
+
+Applied as: README and the 14 November coding master prompt reread; one read-only measurement of the real inland frame's coarse surface; assessment written to `PATH_ASSESSMENT_2026-11-15.md`. Verdict: the method is on the path; the written sequence is not the quickest; three changes of order and shape are recommended and presented, not started, because two of them touch earlier rulings (the fixed collar on the real frame, district dispatch).
+
+Standing instruction taken from this: every task names the README step it serves; no rabbit holes; the coding master prompt and README goals govern.
+
+### D-16. Earth seeds, lightly, if valid
+
+Context: the author asked "what is the no copy rule" after the path assessment cited it against learned super-resolution. Then:
+
+Author: **"it is allowed to use earth tiling, lightly (up to 20%) if it is warped, combined in a way to be unique (so combining district types from remote areas, or twisting and rotating, combining with others, etc) if it will speed generation. Ideally use those forms as seeds in areas to extrapolate out from until seeded districts meet and the merger is stiched according to the naural combining of terrain fronts per the learning steps. IF THAT is a valid approach to the overarching project goals"**
+
+Scope as read: an amendment by the author to the no-copy rule, conditional twice over. Earth terrain forms may be used on up to 20 percent of generated ground, provided they are warped, rotated or combined so the result is unique, and provided this speeds generation. Preferred use: as seeds from which the generator extrapolates outward until seeded areas meet, joined the way terrain fronts naturally meet. The whole permission holds only if the approach is valid for the project goals; the author asked for that judgement.
+
+Assessment given: valid in principle, with conditions, and not as raw heights. Usable form: a seed contributes its drainage pattern and its relief above its own valley floors, re-levelled onto the coarse surface of Cëaroi so authored water levels and drainage hold by construction. It does not speed computing (the generator is already fast); it may speed reaching terrain that looks right, and it needs the floors-follow change first. Risks stated: a visible texture difference between seeded and generated ground; the source-use contract in code currently refuses `earth_patch_seed` and must be revised deliberately; qualified 50 m examples exist only for the plains class; the novelty check is not built; and this is close to the Earth-fitting work of 31 October to 12 November that was stopped. Details: `PATH_ASSESSMENT_2026-11-15.md`, section "Earth seeds".
+
+Not read as: permission for raw Earth-height mosaics, for more than 20 percent, for new source collection, or for skipping the novelty check.
+
+### D-17. Floors-follow, then one seeded test
+
+Question put: "Build the floors-follow change next, then run one seeded fixture test?" (buttons "Yes, both in order" and "Floors-follow only").
+
+Author: **"Yes, both in order"**
+
+Scope as read: (1) add to the constructor a mode in which valley floors follow the coarse surface, proved on the frozen fixture and on a sloping fixture; (2) then one bounded fixture test of Earth seeding under D-16, which includes the deliberate, tested revision of the source-use contract that the test needs. Stop rule for each: two failures, then diagnose.
+
+Not read as: an answer on replacing the fixed collar with trunk-rooted tiles (open decision 7), a real inland attempt, new source collection, or a commit.
+
+Outcome: (1) done as an opt-in mode after two forms, with limits recorded. (2) **The seeded test was not run.** A cheaper like-for-like look came first and showed that generated ground and real plains differ in shape so much that a seed would read as an island, which is the seeded test's own fail condition. My decision, reported to the author for redirection. See the constructor record, sections "Floors follow the coarse surface" and "Generated ground beside real plains".
+
+### D-18. Recalibrate the generator to shape
+
+Question put: "Add valley spacing and upland height as measured targets and recalibrate the generator next?" (buttons "Yes, recalibrate" and "Run seeds anyway").
+
+Author: **"Yes, recalibrate"**
+
+Scope as read: measure valley spacing and the height distribution above valley floors on the qualified plains examples, under the relative-comparison use already permitted, and bring the generator to them on the fixture. The seeded test stays unrun. The two measures are reported comparators; making them registered gates of the referee would be a separate author decision.
+
+Not read as: a change to the four registered ranges or the referee, new source collection, a real attempt, or a commit. Stop rule: two failed forms, then diagnose.
+
+Outcome: two forms tried, then stopped. The second (channels climb at their own grade and level off; opt-in, default unchanged) passes every gate and all four registered ranges on four seeds and brings valley-floor share and valley spacing inside the Earth range; upland height stays short (about 12 m against at least 14.7 m). Improvement, not a full pass. See the constructor record, section "Shape calibration".
+
+### D-19. Not close enough
+
+Question put: "Does the new form in the plate read closer to the plains you intend?" (buttons "Closer, carry it forward" and "Not close enough"), with the plate `evidence/nf15/probe_r23/out/PLATE.png`.
+
+Author: **"not close enough, diagnose and repair"**
+
+Scope as read: the saturating form is not accepted as the form to carry forward. Find by measurement where the generated plains depart from the real examples, then repair the generator on the fixture. The author's eye on the plate is the judge; the shape measures are aids. Stop rule restarts: after the diagnosis, at most two repair forms before stopping again.
+
+Not read as: a change to registered ranges, new source collection, a real attempt, or a commit.
+
+Outcome: diagnosed by measuring height against distance from valley floors on real and generated ground. Two ties between numbers were wrong (level-off height tied to valley density; total height set equal to the 1 km relief). Repaired with two ratios measured on the examples (upland at 0.65 of the top; top at 1.5 times the 1 km relief). On four seeds every gate, all four registered ranges and all three shape measures pass. The district mean rises to about 26 m above the coarse height. Awaiting the author's eye on `evidence/nf15/probe_r30/out/PLATE.png`. See the constructor record, section "Diagnosis and repair of the shape".
+
+### D-20. Fix the three visible defects first
+
+Question put: "Does the repaired form in the plate read as the plains you intend?" The closing message listed what still differed.
+
+Author: **"diagnose and fix these first"**, quoting three of the listed items: "Straight main valley: it still runs as a straight diagonal."; "Smooth uplands: they have a few sharp crest lines and less fine texture than the real ones."; "Unexplained notch: a blocky notch near the bottom edge of the generated panel, inside the collar zone."
+
+Scope as read: before the repaired form is judged or goes into the producer, find the cause of each of these three by measurement and fix it on the fixture. The other listed items (district mean about 26 m above the coarse height, thin Hurst and relief margins, narrow evidence base) were not quoted and are not in this task; they stay on record. Stop rule per item: two fix forms.
+
+Not read as: acceptance of the repaired form, a change to registered ranges, a real attempt, or a commit.
+
+Outcome: all three diagnosed by measurement and fixed on the fixture. Notch and sharp crests shared one cause (height taken from the nearest valley, so the surface stepped where valleys at different levels met); fixed by building hillsides and valley floors as one continuous surface, in two forms. Uplands: roughness already matched; sharpness now inside the real range; a separate creep step tested and not adopted. Main valley: routing contrast raised from 1 to 2. Every gate and registered range passes on four seeds with wider margins. Cost, stated to the author: softer valley sides and fewer fine side valleys, spacing just below the real minimum on two seeds, top height above four of five examples. See the constructor record, section "Three visible defects".
+
+### D-21. The earlier plates were closer; the candidate is a variation; Cordoba is missed
+
+Question put: "Is the candidate plate closer to the plains you intend than the one before?"
+
+Author: **"the initial plates were closer, the current plate isnt bad as a variation but still misses cordoba"**
+
+Scope as read (my reading, not the author's words): the feathered D-19 form is the main plains form; the D-20 continuous-surface form is kept as a variant, not discarded; the generated ground does not look like the Cordoba example and that is a shortfall. "Initial plates" is read as the plates before the D-20 candidate (`probe_r30` and the like); if the author meant the very first plates (`probe_r4`, `probe_r13`), this reading is wrong and should be corrected.
+
+Not read as: an instruction to build a Cordoba form, acceptance of any form as terrain, a change to registered targets or ranges, producer integration, or a commit.
+
+Done in response, on the fixture only: measured why Cordoba is missed and ran one bounded test with Cordoba's own numbers as targets (`probe_r47`); ran the preferred form with the winding-valley change (`probe_r48`). Outcome: Cordoba is the tall end of the bank (1 km relief 50 m against a 30 m target; top height 74.5 m against a 60 m limit); given its own targets the form moves about two thirds of the way in numbers and not at all in look, because it cannot make hill masses of unequal height in broad low ground. Cordoba needs its own district form. The preferred form at routing contrast 2 passes every gate on four seeds and winds; it still has the notch and step lines. See the constructor record, section "After D-21".
+
+### D-22. Fix the steps
+
+Question put: "Should I remove the steps from the feathered form next, or build a Cordoba hill form first?"
+
+Author: **"Fix the steps"**
+
+Scope as read: remove the step lines and notch from the feathered (D-19) form with the winding main valley, on the fixture, keeping the side valleys. The Cordoba form waits.
+
+Not read as: acceptance of the form as terrain, producer integration, a real attempt, or a commit.
+
+Done: new opt-in `hillslope_form='graded'` in `network_first.py`; four seeds pass every gate and registered range; step lines and notch are gone on the plate; the 90th percentile slope margin is thin on one seed (3.11 against 3.066). See the constructor record, section "After D-22".
+
+### D-23. Integrate the graded form
+
+Question put: "Does the middle panel read as the plains you intend, so it goes into a new producer version?"
+
+Author: **"Yes, integrate it"**
+
+Scope as read: the feathered form with graded steps is the plains form to carry, and it goes into a new producer version as an opt-in route. Not read as: acceptance of any terrain, a real attempt, release of the real-unit route, a commit or a merge.
+
+Done: producer v149 and adapter method `network_first_form`; bit-exact proof on the fixture (`probe_r51`). See the constructor record, section "After D-23".
+
+### D-24. Note all lessons learned
+
+Author (sent while the integration was running): **"note all lessons learned from building and fixing the plains carver to bring it to producing acceptable results."**
+
+Scope as read: one document of lessons covering the whole plains carver repair, old line and new. "Acceptable results" is read as the form the author chose on fixture plates; the document says it is not accepted terrain.
+
+Done: `ChatGPT/world_model/PLAINS_CARVER_LESSONS_2026-11-15.md`.
+
+### D-25. Continue toward viable terrain (16 November)
+
+Author: **"continue work towards viable terrain."**
+
+Scope as read: carry on with the next steps already inside the plan and named in open decision 16, starting with the join of the plains form to floors-follow mode. Not read as: release of a real terrain attempt, a change to the frame's edge treatment, a commit, push or merge.
+
+Done: the join, producer v150 with the form `plains_feathered_graded_follow_v1`, fixture proof on level and tilted ground (`probe_r56`), a scale measurement on an analytical plane (`probe_r57`). Two forms of the join failed first and were diagnosed. See the constructor record, section "After D-25".
+
+### D-26. Release of one real inland comparison (16 November)
+
+Question put: "Release one real inland comparison (one attempt, one review layout, 16 GiB job)?"
+
+Author: **"Yes, release it"**
+
+Scope as read: one terrain attempt of the form `plains_feathered_graded_follow_v1` on the registered inland frame through the adapter, one review layout, and a 16 GiB job for the attempt. No automatic retry, no replacement layout. Not read as: acceptance of terrain, release of the whole LP plate, a commit, push or merge, or any change to registered controls.
+
+### D-27. Storage for the saved fields (16 November)
+
+Question put: "The released inland attempt will save 617 MB of fields (heights, limits, drainage, masks for 11.86 million cells). The shared ledger shows only 240 MB of output allowance left. Release about 0.7 GB of storage for it?"
+
+Author: **"Yes, release 0.7 GB (Recommended)"**
+
+Scope as read: 0.7 GB of new output for this attempt's retained fields. Recorded in `evidence/ri16/CONTROL.json`. The shared ledger is charged at the close.
+
+### D-28. Second real inland attempt (16 November)
+
+Question put: "Release a second real inland attempt, reusing the unused layout and 0.7 GB?"
+
+Author: **"Yes, second attempt"**
+
+Scope as read: one more terrain attempt of the same recipe on the same frame (attempt 22), with the layout of D-26 and the storage of D-27 carried over. No automatic retry. Not read as: terrain acceptance, a commit, push or merge.
+
+### D-29. Diagnose the lifted plain (16 November)
+
+Question put: "Shall I diagnose why the plain is lifted 30 m with shallow valleys? It needs no new attempt."
+
+Author: **"Yes, diagnose it"**
+
+Scope as read: read-only diagnosis on the saved fields of attempt 22, the qualified examples and analytical fixtures. Not read as: a change to the form, a further attempt, a layout, an answer to decision 19 (a), a commit or push.
+
+### D-30. Test option A (16 November)
+
+Question put: "Shall I test option A, large channels on the coarse surface, on the 100 km plane?"
+
+Author: **"Yes, test A"**
+
+Scope as read: an opt-in constructor change with defaults unchanged, tested on analytical planes and the frozen fixture. Not read as: adoption, a producer change, a real attempt, a layout, a choice among B, C and D, a commit or push.
+
+### D-31. Integrate option A (16 November)
+
+Question put: "Shall I add option A to the producer as a new named form and bind it for a real run?"
+
+Author: **"Yes, integrate it"**
+
+Scope as read: a new producer version with one named form, the adapter and real-unit binding, tests. Not read as: release of a third real attempt, a layout, storage, or a choice among B, C and D.
+
+### D-32. Handoff, prompts, README, architecture and planning; commit and post (16 November)
+
+Author: **"after wards, write handoff, update code build prompt, audit prompt, and readme. ensure it includes all lessons learned, failures, mistakes, and successes. Make sure it includes an updated scope, goal, and direction for project based on this session. make sure the architecture and planning docs and sections are updated accordingly as well. then post and commit all"**
+
+Scope as read: after the integration, write a new dated handoff; issue the coding prompt and the recurring audit prompt as new dated versions (the earlier ones stay unchanged as history); update README, the interface guide, the path assessment, the plan section of the session record, the lessons file and the testing guide; write the local test attestation and charge round ri16 to the shared ledger; commit this session's work, push the branch and open a pull request. "All" is read as all work of this session. Not read as: a merge (that needs the author's word), committing unrelated untracked files left by earlier sessions or the two modified canon files, a real attempt, or a layout.
+
+### D-33. Merge pull request 101 (16 November)
+
+Question put: "Shall I merge pull request 101 into main?"
+
+Author: **"Yes, merge"**
+
+Scope as read: merge of pull request 101 as posted. Done: merge commit fe7194266 on main. Not read as: release of a third real attempt, a layout, or any open decision.
+
+### D-34. Work continues in Codex (17 November)
+
+Author: **"I am continuing work in codex for the time being"**
+
+Scope as read: this is the hand back named in D-5. Codex is the primary code writer again from this message; Claude returns to the advisory role and makes no project edits unless the author approves a scoped task. Not read as: a release of a third real attempt, an answer to decisions 7, 19, 20 or 21, or an instruction to commit. State handed over: pull request 101 is merged (merge commit fe7194266 on main); the entries for D-33 and D-34 in this log and in AGENTS.md are written after the merge and are not committed; the two modified canon_final biology files and the older untracked files are not work of this session and were left alone. Start: CEAROI_TERRAIN_PRODUCTION_HANDOFF_2026-11-16.md.
+
+### D-35. Repair shape measurements using local data (17 November)
+
+Author: **"Get back to the terrain work. Fix the shape-measurement issue from the audit using existing local data, correct the high-block description, and leave Drive and permissions alone. Do not ask for permissions excessively, explain to me first what you think you need and why and I will respond with questions, approval, or denial."**
+
+Scope as read: repair measurement support and its tests in the existing code, remeasure retained local sources, correct the high-block narrative against the saved verifier, and record actual use. Keep the named terrain form and registered ranges fixed. No terrain attempt, layout, acquisition, Drive investigation, account/permission-setting change, commit or push. The sandbox denied the existing project Python before a worker started. After the bounded execution request was explained, the author replied: **"Yes, run the focused tests, measurements on retained data and full suite outside the sandbox under the existing limits. Finish the repair and report the results."** Normal-host execution of those checks is authorized. Record: `SHAPE_MEASUREMENT_REPAIR_2026-11-17.md`, evidence `sm17`.
+
+### D-36. Implement and check local hypsometry (17 November)
+
+Author first requested: **"Find a scientifically justified shape comparator that works with the existing local data. Explain the method and proposed checks first, and keep the terrain form and registered ranges unchanged."** After the method and checks were presented: **"Yes, implement the hypsometric comparator and run the proposed checks on existing local data under the existing limits. Keep the terrain form and registered ranges unchanged, and report the results."**
+
+Scope as read: extend the existing descriptor code, test complete physical-window support and analytical shape discrimination, measure qualified retained sources and attempt 22, check tilt/scale/placement and run the complete local suite through the existing owned worker. Normal-host test execution follows the existing approval and limits. No new terrain, source acquisition, review layout, acceptance range, form adjustment, commit or publication. Record: `HYPSOMETRIC_COMPARATOR_2026-11-17.md`; evidence `hy17`. This comparator does not validate the historical floor-based calibration or answer the open real-attempt decision.
+
+### D-37. Proceed using the README (17 November)
+
+Author: **"using the readme [https://github.com/twrex68/C-aroi_worldmodeling_software#c%C3%ABaroi-world-modeling-software](https://github.com/twrex68/C-aroi_worldmodeling_software#c%C3%ABaroi-world-modeling-software) as a guide, proceed with work"**.
+
+Scope as read and explained before work: continue README step 3 by connecting the verified comparator to the selected named-form result/checkpoint, refreshing stale measurement-code identities by reproducing the unchanged reference summaries, testing the existing level-channel form on the frozen fixture, and preparing a concrete next real comparison. The existing form and ranges remain fixed. The README's specific next-attempt/layout/storage release is still required; no approval of attempt 23 is fabricated from this general continuation. Record: `LEVEL_CHANNEL_RUN_PREPARATION_2026-11-17.md`, evidence `hp17`.
+
+## Open decisions for the author
+
+21. Integration answered by D-31 (yes, done: producer v151). Still open: release of a third real attempt with one review layout and 0.7 GB. **After the option A test (D-30).** With the 0.9 setting the result no longer depends on frame size and every gate and registered range passes on the fixture, but valleys come out closer together than on real plains (1.3 to 1.5 km against 3.1 to 6.9). The real effect cannot be settled without the real frame. May I add option A to the producer as a new named form and bind it to the real-unit route, and do you then release a third real attempt with one review layout and 0.7 GB? Recommendation: yes to the integration; the attempt is yours to release after it.
+
+1. Answered by D-6.
+7. **Adjusted path (D-15).** Go ahead with trunk-rooted, overlapping tiles in place of the fixed 1 km collar on the real frame, and with district dispatch inside the frame? See `PATH_ASSESSMENT_2026-11-15.md`.
+20. Option A tested under D-30; B, C and D are open. **After the diagnosis (D-29).** The form presses channel rise under a 29 m ceiling, and at real distances nearly all channels sit near it, so the plain rises as a whole and valleys are shallow. The real examples behind the relief target are tilted plains (0.9 to 4.6 m per km); this plain falls 0.06 m per km. Which way forward? A: I change the form so large channels run on the coarse surface and only small ones climb, tested on a 100 km analytical plane first (no geography changes). B: the raise limit grows with distance from rivers, so the interior stands 50 to 100 m above the coarse surface. C: you draw more through-rivers on the plain. D: a plain this level is a different, lower-relief district class. Recommendation: A first; D is worth your view whatever A shows. See the record, section After D-29.
+19. Part (b) answered by D-29 (yes); part (a) is open. **After attempt 22.** (a) Does the plain on the review layout (details A and B of `evidence/ri16/render_r1/out/REVIEW.png`) read as the plains you intend at real scale? (b) May I diagnose on the fixture and the saved fields why valley floors stand 23 m above the coarse surface at real scale and uplands are only 10 m above them, before any further real attempt? Recommendation for (b): yes; it needs no attempt.
+18. Answered by D-28 (yes). **After the refused attempt 21.** Release a second real inland attempt? The first was refused by my trunk search after 25 s with no terrain built. The cause is diagnosed and repaired, a unit test reproduces it, and a read-only check shows the repaired searches connect the whole real frame. The unused layout and the unused 0.7 GB carry over if the author agrees. The height stages have still never run on real ground, so a later refusal remains possible. Recommendation: release it.
+17. Answered by D-26 (yes) and D-27 (storage). **After D-25.** One real inland comparison of the plains form on the registered frame. It needs the author's release of: one terrain attempt, one review layout, and a job above the 4 GiB short-test limit (the constructor alone projects to about 4.3 GiB and 51 s for the whole frame, before noise, descriptors and publication; the 16 GiB job approved for earlier inland attempts would cover it). The run would use the existing fixed 1 km collar and the whole frame, including the 15 percent high block where the plains form is not the right module. Alternative: build trunk-rooted tiles and district dispatch first (more fixture work, no real picture until then). Recommendation: release the one comparison now; it is the first look at this route on real controls.
+16. First part done after D-25 (the join). **After D-23.** Next step toward the real frame: join the plains form to floors-follow mode (plan step 4a), then the real-unit binding. Both are inside the existing plan; the real attempt itself still needs the author's release.
+15. Answered by D-23 (yes). **After D-22.** Does the graded form (middle panel of `evidence/nf15/probe_r49/out/PLATE.png`) read as the plains you intend, so that it goes into a new producer version? Cost to weigh: softer valley sides and a thin slope margin on one seed.
+14. Part (a) answered by D-22; part (b), Cordoba, remains open. **After D-21.** (a) Carry the feathered form with the winding main valley (plate `evidence/nf15/probe_r48/out/PLATE.png`), and remove its steps without losing the side valleys? (b) Cordoba: build a separate rolling-hill district form now, or leave it until a district needs it? The real inland frame is 84 percent very level plain, so its first comparison does not need Cordoba.
+13. Answered by D-21 (the candidate is a variation, not the main form). **Candidate after D-20.** Plates `evidence/nf15/probe_r41/out/PLATE.png` (candidate) and `probe_r30/out/PLATE.png` (before). Is the candidate the form to carry forward, given softer valley sides and fewer fine side valleys?
+12. **Repaired form (after D-19).** Does the repaired form (plate `evidence/nf15/probe_r30/out/PLATE.png`) read as the plains you intend? If yes it goes into a new producer version. Note the district mean at about 26 m above the coarse height.
+11. **Shape form (after D-18).** Does the saturating form at share 0.5 (plate `evidence/nf15/probe_r23/out/PLATE.png`) read closer to the plains you intend, and should it become the form carried forward? Separately: should the three shape measures become registered gates of the referee?
+10. **Generator shape (after D-17).** Add valley spacing and height distribution above valley floors as measured targets, and recalibrate the generator to them, before seeding or a real attempt?
+9. **Earth seeds (D-16).** Whether to run the one bounded fixture test of seeding after the floors-follow change. See `PATH_ASSESSMENT_2026-11-15.md`, section "Earth seeds".
+8. **Bank qualification grade (D-15).** Whether a lighter grade may serve scalar descriptors. Raised for judgement, no recommendation to weaken anything.
+2. Tile edges: may valleys cross a tile edge below the coarse height, with neighbouring tiles sharing the crossing heights? (Real form of option B.) The transfer cases add weight to this: inside a 30 m upward-only band the constructor passes three seeds of four, and the one correction tried traded slope for Hurst. A related, smaller question: may the raise limit on a plains component exceed the 30.13 m relief target? That is a registered construction number, so I have not changed it.
+   After D-7: tested on the fixture. Centred relief passes all four seeds with wide margins, and exposes decision 5.
+5. **Authored river level against district mean height.** At the fixture anchor the two are the same number (308.086 m), because the coarse surface has no valleys. Fine relief needs about 14 to 20 m between a valley floor and the district mean. Alternatives: (a) the authored level holds, valley floors sit at the coarse height near authored water, and the district mean ends above the coarse height (the upward-only form; it then needs a raise limit above the 30.13 m relief target to pass robustly, which is a registered number I have not changed); (b) the district mean holds and the authored level drops with the valley floors (changes an authored value); (c) keep both, which gives the raised table seen in `probe_r10` and is not acceptable. My recommendation is (a): the outlet level is an explicit authored control that downstream hydrology depends on, and the coarse mean is a placeholder.
+   Answered by D-8: (a), the authored river level holds.
+6. **Raise limit for a plains component.** The registered limit equals the relief target (30.13 m) and passes three seeds of four. On the fixture, 37.7 m, 45.2 m and 60.3 m each pass all four, with margins growing with room and the mean rising from about +12.5 to +13.5, +14.2 and +15.0 m. My recommendation is 60.3 m (twice the relief target): closest to the four targets and equal to the cut limit already registered. This is a registered construction number, so it is the author's to set.
+   Answered by D-9: 60 m (twice the relief target), in the network-first route.
+3. Integration is done (D-9). Remaining part of this item: when to spend one real inland attempt. Not before plan step 4 is complete. Original wording: Whether to integrate the constructor into the producer as an opt-in route and then spend one real inland attempt on it.
+4. Committed (D-10), pushed and pull request 100 opened (D-12). Attestation and ledger entries written (D-13). Merged on the author's word (D-14).

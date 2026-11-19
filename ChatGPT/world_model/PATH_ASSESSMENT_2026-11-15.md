@@ -102,7 +102,7 @@ Written after decisions D-25 to D-31. The assessment above recommended floors th
 | Valley floors follow the coarse surface | Built and joined to the chosen plains form (producer v150). |
 | One real inland comparison on the plains part | Attempt 21 refused before terrain (trunk search defect, repaired). Attempt 22 completed: complete drainage, exact controls, dendritic network over the whole frame; 1 km relief 17.8 m against a minimum of 18.8 m. |
 | Trunk-rooted overlapping tiles in place of the collar | Not built. Still open decision 7. |
-| District dispatch inside the frame | Not built. The high block is confirmed as the first case: the plains module leaves it mostly on the coarse surface. |
+| District dispatch inside the frame | Not built. Correction, 17 November: the high block was substantially raised, by a mean 18.221 m and median 15.597 m on the saved verifier's coarse-height-at-least-340 m population. Only 4.406% is less than 0.5 m above coarse height. It remains the first case needing its own district module. |
 
 **What the assessment missed.** It treated the fixture form as size-independent. It is not: channel rise summed from fixed ground and pressed under a ceiling lifts a large plain as a whole. The repair (channels above a solved drainage area run on the coarse surface) holds at 25, 50 and 100 km on analytical planes and is integrated as a named form in producer v151, at the cost of closer valley spacing. It has not run on the real frame.
 

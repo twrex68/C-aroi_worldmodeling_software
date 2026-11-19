@@ -582,6 +582,140 @@ def reference_measures(height, eligible, transform, contract, *, roles=None,
             for key, mask in masks.items() if mask.any()}
 
 
+def _hypsometric_values(samples, offsets_m):
+    """Internal complete-window statistics; no source patches are exported.
+
+    HI is Pike & Wilson (1971)'s elevation-relief ratio. Regular-window use
+    follows Perez-Pena et al. (2009), DOI 10.1029/2008JF001092. Plane removal
+    is a separately labelled sensitivity diagnostic, not a geomorphic datum.
+    """
+    values = np.asarray(samples, dtype=float)
+    y, x = np.meshgrid(offsets_m, offsets_m, indexing='ij')
+    x, y = x.ravel(), y.ravel()
+    centred = values - values.mean(axis=1, keepdims=True)
+    bx = (centred @ x) / (x @ x)
+    by = (centred @ y) / (y @ y)
+    residual = centred - bx[:, None]*x - by[:, None]*y
+    # Roundoff only, not a physical minimum-relief threshold.
+    tolerance = 64*np.finfo(float).eps*np.maximum(1., np.abs(values).max(axis=1))
+    result = {}
+    for name, z in (('raw', values), ('plane_removed', residual)):
+        low = z.min(axis=1)
+        relief = z.max(axis=1)-low
+        nonflat = relief > tolerance
+        u = (z-low[:, None])/np.where(nonflat, relief, 1.)[:, None]
+        hi = np.where(nonflat, u.mean(axis=1), np.nan)
+        curve = np.stack([(u >= t).mean(axis=1) for t in np.linspace(0, 1, 21)], axis=1)
+        curve[~nonflat] = np.nan
+        result[name] = (relief, hi, curve)
+    result['plane_slope_m_per_km'] = np.hypot(bx, by)*1000.
+    return result
+
+
+def hypsometric_comparison(height, eligible, spacing_m, *, window_m=1000.,
+                            sample_m=50., stride_m=1000., origin_m=(0., 0.),
+                            role='qualified_support'):
+    """Local area-height curves on complete metric windows, summaries only.
+
+    ``spacing_m`` is a scalar or (meridian_step, parallel_steps_by_row).
+    For the latter, each angular box has its declared width on the centre
+    parallel, as in the existing spherical relief referee. A regular 50 m
+    point lattice includes both window boundaries. Every native cell in the
+    enclosing interpolation rectangle must be eligible. No hole filling,
+    minimum-floor estimate, routing, reference qualification or gate change.
+
+    Equal weight per complete window and equal weight per lattice sample;
+    these are local geometric distributions, not complete-catchment metrics.
+    Spatial quarters and a separately requested second origin expose sample
+    sensitivity. They are descriptive subsets, not confidence intervals.
+    """
+    h, m = np.asarray(height), np.asarray(eligible)
+    if h.ndim != 2 or h.shape != m.shape or m.dtype != bool or min(h.shape) < 2:
+        raise ValueError('Matching 2D heights and boolean support required')
+    if not np.isfinite(h[m]).all():
+        raise ValueError('Eligible heights must be finite')
+    if np.isscalar(spacing_m):
+        dy, dx = float(spacing_m), np.full(h.shape[0], spacing_m, dtype=float)
+    else:
+        dy = float(spacing_m[0])
+        dx = np.broadcast_to(np.asarray(spacing_m[1], dtype=float), (h.shape[0],))
+    if (not np.isfinite([dy, window_m, sample_m, stride_m, *origin_m]).all()
+            or not np.isfinite(dx).all() or min(dy, dx.min(), window_m, sample_m, stride_m) <= 0
+            or max(dy, dx.max()) > sample_m*(1+1e-7)
+            or len(origin_m) != 2 or min(origin_m) < 0 or max(origin_m) >= stride_m
+            or not float(window_m/sample_m).is_integer()):
+        raise ValueError('Finite supported metric lattice and in-stride origin required')
+    n = int(round(window_m/sample_m))+1
+    if n < 3 or n > 81:
+        raise ValueError('Bounded windows need 3 to 81 samples per axis')
+    offsets = np.linspace(-window_m/2, window_m/2, n)
+    # Integral image counts all native cells, not only interpolation endpoints.
+    integral = np.pad(m.astype(np.int32).cumsum(0, dtype=np.int64).cumsum(1), ((1, 0), (1, 0)))
+    records = {'raw': [], 'plane_removed': []}
+    slopes, quarters = [], []
+    eligible_centres = complete = 0
+    rows = np.unique(np.rint(np.arange(origin_m[0], (h.shape[0]-1)*dy+1e-8, stride_m)/dy).astype(int))
+    for row in rows:
+        cols = np.unique(np.rint(np.arange(origin_m[1], (h.shape[1]-1)*dx[row]+1e-8, stride_m)/dx[row]).astype(int))
+        eligible_centres += int(m[row, cols].sum())
+        yp = row + offsets/dy
+        # Snap floating-point representations of exact native knots only.
+        yp = np.where(np.abs(yp-np.rint(yp)) < 1e-10, np.rint(yp), yp)
+        y0, y1 = np.floor(yp).astype(int), np.ceil(yp).astype(int)
+        if y0[0] < 0 or y1[-1] >= h.shape[0]:
+            continue
+        for start in range(0, len(cols), 128):
+            c = cols[start:start+128]
+            xp = c[:, None] + offsets[None, :]/dx[row]
+            xp = np.where(np.abs(xp-np.rint(xp)) < 1e-10, np.rint(xp), xp)
+            x0, x1 = np.floor(xp).astype(int), np.ceil(xp).astype(int)
+            inside = (x0[:, 0] >= 0) & (x1[:, -1] < h.shape[1])
+            c, xp, x0, x1 = c[inside], xp[inside], x0[inside], x1[inside]
+            lo, hi = x0[:, 0], x1[:, -1]+1
+            count = (integral[y1[-1]+1, hi]-integral[y0[0], hi]
+                     -integral[y1[-1]+1, lo]+integral[y0[0], lo])
+            good = count == (y1[-1]-y0[0]+1)*(hi-lo)
+            c, xp, x0, x1 = c[good], xp[good], x0[good], x1[good]
+            if not len(c):
+                continue
+            fy, fx = (yp-y0)[None, :, None], (xp-x0)[:, None, :]
+            a = h[y0[None, :, None], x0[:, None, :]].astype(float)
+            b = h[y0[None, :, None], x1[:, None, :]].astype(float)
+            cc = h[y1[None, :, None], x0[:, None, :]].astype(float)
+            d = h[y1[None, :, None], x1[:, None, :]].astype(float)
+            samples = ((1-fy)*((1-fx)*a+fx*b)+fy*((1-fx)*cc+fx*d)).reshape(len(c), -1)
+            measured = _hypsometric_values(samples, offsets)
+            for name in records:
+                records[name].append(measured[name])
+            slopes.extend(measured['plane_slope_m_per_km'].tolist())
+            quarters.extend((2*int(row >= h.shape[0]/2)+(c >= h.shape[1]/2)).tolist())
+            complete += len(c)
+    quarters = np.asarray(quarters)
+    quantiles = lambda a: np.quantile(a, [.1, .5, .9]).tolist() if len(a) else None
+    summaries = {}
+    for name, parts in records.items():
+        relief = np.concatenate([p[0] for p in parts]) if parts else np.empty(0)
+        hi = np.concatenate([p[1] for p in parts]) if parts else np.empty(0)
+        curves = np.concatenate([p[2] for p in parts]) if parts else np.empty((0, 21))
+        def summarize(selection):
+            valid = selection & np.isfinite(hi)
+            return dict(windows=int(selection.sum()), nonflat_windows=int(valid.sum()),
+                numerical_flat_windows=int((selection & ~np.isfinite(hi)).sum()),
+                relief_p10_p50_p90_m=quantiles(relief[selection]),
+                hi_p10_p50_p90=quantiles(hi[valid]),
+                mean_fraction_at_or_above=curves[valid].mean(axis=0).tolist() if valid.any() else None)
+        summaries[name] = dict(all=summarize(np.ones(complete, bool)),
+            quarters={str(q): summarize(quarters == q) for q in range(4)})
+    return dict(schema='local-hypsometric-comparison-v1', role=role,
+        window_m=float(window_m), sample_m=float(sample_m), samples_per_axis=n,
+        stride_m=float(stride_m), origin_m=list(origin_m), curve_levels=np.linspace(0, 1, 21).tolist(),
+        eligible_cells=int(m.sum()), eligible_centres=eligible_centres, complete_windows=complete,
+        spacing_dy_m=dy, spacing_dx_min_max_m=[float(dx.min()), float(dx.max())],
+        support='Every native cell in the closed interpolation rectangle; outside frame unknown',
+        plane_slope_p10_p50_p90_m_per_km=quantiles(np.asarray(slopes)), summaries=summaries,
+        acceptance_gate=False, raw_source_patch_exported=False)
+
+
 def conditioning_ranges(report):
     """Per-example ranges without imputing missing halves or routing targets."""
     parts = {"full": report["full"], **report["halves"]}

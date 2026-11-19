@@ -121,6 +121,7 @@ class NetworkFirstProducerTests(unittest.TestCase):
             self.assertTrue(generation['component_drainage_pass'])
             self.assertEqual(generation['method'], 'network_first_trunks_forest_channels_hillslopes')
             self.assertEqual(set(state['measurements']), {'final'})
+            self.assertNotIn('shape_comparison', state)  # Earlier unnamed route is unchanged.
             self.assertIn(state['status'], ('COMPUTED_HELD_MORPHOLOGY', 'COMPUTED_UNREVIEWED'))
             self.assertFalse(state['scientific_acceptance'])
             self.assertFalse(state['real_unit_generated'])
@@ -314,11 +315,20 @@ class NetworkFirstProducerTests(unittest.TestCase):
             self.assertTrue(generation['component_drainage_pass'])
             self.assertEqual(generation['form'], 'plains_feathered_graded_v1')
             self.assertFalse(state['scientific_acceptance'] or state['real_unit_generated'])
+            self.assertFalse(state['shape_comparison']['acceptance_gate'])
+            self.assertGreater(state['shape_comparison']['complete_windows'], 0)
             commit = json.loads((root/'out/journal/commit-000001.json').read_text())
+            self.assertEqual(commit['state']['shape_comparison'], state['shape_comparison'])
             with np.load(root/'out/journal'/commit['blob']['path'], allow_pickle=False) as fields:
                 self.assertEqual({k: str(fields[k].dtype) for k in fields.files}, NETWORK_FIELD_DTYPES)
                 self.assertEqual(raw_oracle(fields['height_m'], o), z.size)
                 np.testing.assert_array_equal(fields['height_m'][a | c], z[a | c])
+                import l3_plains_stage_v151 as producer
+                direct, _, _ = producer.carve_reference_district_network_first_form(z, a, c, o,
+                    generation['targets'], seed=profile['seed'], taper_m=profile['context_taper_m'],
+                    metric_frame=profile['metric_frame'], enabled=True,
+                    construction={k:v for k,v in profile['connectivity'].items() if k != 'method'})
+                np.testing.assert_array_equal(fields['height_m'], direct)
             for name, bad in (('noform', dict(profile, connectivity=dict(method='network_first_form', **CONSTRUCTION))),
                               ('oldcode', dict(profile, connectivity=dict(method='network_first', **CONSTRUCTION))),
                               ('real', dict(profile, schema='district-carver-real-unit-v2')),
@@ -391,6 +401,8 @@ class RealUnitNetworkFormTests(unittest.TestCase):
             self.assertEqual((generation['form'], generation['constructor']['floor_mode']), ('plains_feathered_graded_follow_v1', 'surface'))
             self.assertFalse(state['scientific_acceptance'])
             self.assertNotIn('repair_preflight', state)
+            self.assertFalse(state['shape_comparison']['acceptance_gate'])
+            self.assertEqual(state['shape_comparison']['role'], 'generated_measurement_support')
             self.assertEqual(state['real_unit_scope']['execution_scope'], scope)
             commit = json.loads((root/'out/journal/commit-000001.json').read_text())
             blob = root/'out/journal'/commit['blob']['path']
@@ -407,7 +419,7 @@ class RealUnitNetworkFormTests(unittest.TestCase):
                 self.assertLessEqual(rise.max(), 2*generation['targets']['relief_1km_mw_m'])
             # Every bound file, including the called geometry helper, is checked on fresh runs and on resume.
             for rel in ('v3_new_world/modeling/scripts/l3_plains_stage_v141.py', 'v3_new_world/modeling/scripts/l3_plains_stage_v151.py',
-                        'ChatGPT/world_model/network_first.py'):
+                        'ChatGPT/world_model/network_first.py', 'ChatGPT/world_model/district_descriptors.py'):
                 path = root/rel
                 original = path.read_bytes()
                 path.write_bytes(original+b' changed')

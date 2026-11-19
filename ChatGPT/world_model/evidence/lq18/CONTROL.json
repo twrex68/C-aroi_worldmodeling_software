@@ -1,0 +1,70 @@
+﻿{
+    "run_id":  "lq18",
+    "author":  "Release round",
+    "written_utc":  "2026-11-19T05:05:17.066462+00:00",
+    "terrain_attempts_authorized":  0,
+    "layouts_authorized":  2,
+    "attempts_started":  0,
+    "layouts_started":  2,
+    "storage_released":  false,
+    "storage_note":  "No new credit; draws on existing remaining allowance, round cap 2.0 GB retained",
+    "memory_bytes":  4294967296,
+    "round_owned_seconds_cap":  1800,
+    "retained_bytes_cap":  2000000000,
+    "jobs":  [
+                 {
+                     "id":  "fetch_r1",
+                     "wall_seconds":  600,
+                     "output_bytes":  400000000,
+                     "targets":  "",
+                     "sha256":  "f35e24f5335d8709e2140d8fbbd95b171483970efad039235fd9b504b6b4e32c",
+                     "worker":  "ChatGPT/world_model/evidence/lq18/fetch.py",
+                     "memory_bytes":  4294967296
+                 },
+                 {
+                     "id":  "mask_r1",
+                     "wall_seconds":  600,
+                     "output_bytes":  80000000,
+                     "targets":  "",
+                     "sha256":  "9917635f9161fb8f5a09fbfc98e9e5815c0a1b75b30b7a6c2442998046ebe7e7",
+                     "worker":  "ChatGPT/world_model/evidence/lq18/mask.py",
+                     "memory_bytes":  4294967296
+                 },
+                 {
+                     "id":  "probe_r1",
+                     "wall_seconds":  600,
+                     "output_bytes":  20000000,
+                     "targets":  "",
+                     "sha256":  "23c68e8891f625e103c31ebbc0c6b881c563f811a6bb7ffb0e60704b8078a3e0",
+                     "worker":  "ChatGPT/world_model/evidence/lq18/probe.py",
+                     "memory_bytes":  4294967296
+                 },
+                 {
+                     "id":  "render_r1",
+                     "wall_seconds":  600,
+                     "output_bytes":  80000000,
+                     "targets":  "us_redriver,us_delta,us_florida,ca_agassiz",
+                     "sha256":  "e2997a525ac342b64f58a9ba8e821749977f1f32567ef025a93b36788b393cdb",
+                     "worker":  "ChatGPT/world_model/evidence/lq18/render.py",
+                     "memory_bytes":  4294967296
+                 },
+                 {
+                     "id":  "render_r2",
+                     "wall_seconds":  600,
+                     "output_bytes":  80000000,
+                     "targets":  "sa_pampas,eu_alfold,au_riverine",
+                     "sha256":  "e2997a525ac342b64f58a9ba8e821749977f1f32567ef025a93b36788b393cdb",
+                     "worker":  "ChatGPT/world_model/evidence/lq18/render.py",
+                     "memory_bytes":  4294967296
+                 },
+                 {
+                     "id":  "verify_r1",
+                     "wall_seconds":  600,
+                     "output_bytes":  20000000,
+                     "targets":  "",
+                     "sha256":  "79cad844e37314a68ee488f13c18a9cfe5bae4f5e0e570cbec8028e6fdc16010",
+                     "worker":  "ChatGPT/world_model/evidence/lq18/verify.py",
+                     "memory_bytes":  4294967296
+                 }
+             ]
+}
