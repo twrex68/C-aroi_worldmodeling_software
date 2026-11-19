@@ -1,0 +1,5 @@
+# Superseded comparison window, probe_r1
+
+The job exited successfully and correctly refused unsupported shape statistics in the window it measured. Its claim that the window matched the original calibration is wrong. I copied the 305-row by 469-column window from ri16/lift_saved.py. The original nf15 calibration derives its window from the frozen fixture, H=511 and W=347, removing 21 cells at each edge: 469 rows by 305 columns. This accounts for the mismatch between the measured and historical eligibility fractions.
+
+The original worker and config are retained in ../probe_r1_code_before_window_fix and match probe_r1/out/INPUTS.json. The corrected worker derives dimensions from the hash-bound fixture config and refuses unless each original eligibility fraction is reproduced. It also verifies complete-footprint counts with an independent integral-image oracle. A fresh probe_r2 supplies the applicable comparison. The first receipt and all outputs remain, with their cost charged. No terrain or mask was changed.

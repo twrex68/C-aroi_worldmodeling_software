@@ -147,3 +147,128 @@ def relative_descriptors(height_m, eligible, source_spacing_m, contract, *,
                 **metadata, roles=results,
                 raw_source_patch_exported=False, calibrated_uncertainty=False,
                 meaning='Eligible relative-height differences; not drainage topology, process rates or complete bank fidelity.')
+
+
+def shape_descriptors(height_m, eligible, spacing_m, *, core=None,
+                      role='landscape_context'):
+    """Shape comparators on complete observed support, never filled exclusions.
+
+    Pass an already qualified metric grid and its selected role mask (for Earth,
+    use _comparison_support first). ``core`` is (row, column, height, width) in
+    that grid. Filters use the surrounding frame before selecting the core.
+    Results describe supported centers, not the entire requested rectangle.
+
+    Preserve the nf15 3 km minimum, 1.5 km Gaussian, four-sigma truncation and
+    2 m floor definition. Unknown floor classifications censor distance: an
+    observed floor gives an upper bound, the nearest unknown gives a lower
+    bound. Never estimate a population p90 from only short witnessed distances.
+    This does not qualify sources, tune terrain or change the four referee gates.
+    """
+    from scipy import ndimage
+
+    z, good = np.asarray(height_m), np.asarray(eligible)
+    _require(z.ndim == 2 and min(z.shape) > 0 and good.shape == z.shape
+             and good.dtype == np.dtype(bool), 'Matching nonempty 2D grid and boolean mask required')
+    _require(np.isfinite(z[good]).all(), 'Eligible heights must be finite')
+    spacing = np.asarray(spacing_m, dtype=float)
+    if spacing.ndim == 0:
+        spacing = np.repeat(spacing, 2)
+    _require(spacing.shape == (2,) and np.isfinite(spacing).all() and (spacing > 0).all(),
+             'Positive finite row and column spacing required')
+    _require(isinstance(role, str) and bool(role), 'Explicit measurement role required')
+    if core is None:
+        core = (0, 0, *z.shape)
+    _require(len(core) == 4 and all(type(v) is int for v in core), 'Integer core rectangle required')
+    row, col, h, w = core
+    _require(row >= 0 and col >= 0 and h > 0 and w > 0
+             and row+h <= z.shape[0] and col+w <= z.shape[1], 'Core must be inside the observed frame')
+    sl = (slice(row, row+h), slice(col, col+w))
+    window = tuple(max(1, int(round(3000. / step))) for step in spacing)
+    sigma = tuple(k / 2. for k in window)
+    radius = tuple(int(4. * s + .5) for s in sigma)
+    # Substitute only for safe arithmetic. No result depending on a substitute
+    # or boundary extension is eligible. Propagate the EXACT two footprints.
+    safe = np.where(good, z, 0.).astype(np.float64)
+    minimum = ndimage.minimum_filter(safe, size=window, mode='constant', cval=0.)
+    minimum_good = ndimage.minimum_filter(good.astype(np.uint8), size=window,
+                                         mode='constant', cval=0).astype(bool)
+    floor = ndimage.gaussian_filter(minimum, sigma=sigma, radius=radius,
+                                    mode='constant', cval=0.)
+    floor_good = ndimage.minimum_filter(minimum_good.astype(np.uint8),
+        size=tuple(2*r+1 for r in radius), mode='constant', cval=0).astype(bool) & good
+    above = safe - np.minimum(floor, safe)
+    low = floor_good & (above < 2.)
+    # Padding is essential: scipy's all-true EDT alone does not represent four
+    # unknown frame boundaries. Unknown classifications can be floors anywhere.
+    unknown_distance = ndimage.distance_transform_edt(
+        np.pad(floor_good, 1, constant_values=False), sampling=spacing)[1:-1, 1:-1]
+    distance = (ndimage.distance_transform_edt(~low, sampling=spacing)
+                if low.any() else np.full(z.shape, np.inf))
+    witnessed = floor_good & (distance < unknown_distance)
+    selected = floor_good[sl]
+    heights = above[sl][selected]
+    upper = distance[sl][selected & ~low[sl]]
+    lower = np.minimum(distance, unknown_distance)[sl][selected & ~low[sl]]
+
+    def quantile(values, fraction):
+        return float(np.quantile(values, fraction)) if values.size else None
+
+    # Handle infinity without numpy's inf-inf interpolation; only a genuinely
+    # finite bracketing pair can establish a finite quantile upper bound.
+    def bounded_quantile(values, fraction):
+        if not values.size:
+            return None
+        ordered = np.sort(values)
+        index = (ordered.size-1)*fraction
+        lo, hi = int(np.floor(index)), int(np.ceil(index))
+        if not np.isfinite(ordered[hi]):
+            return None
+        return float(ordered[lo] + (index-lo)*(ordered[hi]-ordered[lo]))
+
+    distance_lo, distance_hi = bounded_quantile(lower, .9), bounded_quantile(upper, .9)
+    exact_distance = (distance_lo if distance_hi is not None and distance_lo == distance_hi else None)
+    top, median = quantile(heights, .95), quantile(heights, .5)
+    krel = tuple(max(1, int(round(1000. / step))) for step in spacing)
+    relief_good = ndimage.minimum_filter(good.astype(np.uint8), size=krel,
+                                         mode='constant', cval=0).astype(bool)
+    relief = (ndimage.maximum_filter(safe, size=krel, mode='constant', cval=0.)
+              - ndimage.minimum_filter(safe, size=krel, mode='constant', cval=0.))
+    # Match the old 500 m lattice inside the requested comparison window, with
+    # a complete floor footprint as well as the smaller relief footprint.
+    sample = np.zeros((h, w), bool)
+    sample[krel[0]:h-krel[0]:max(1, krel[0]//2),
+           krel[1]:w-krel[1]:max(1, krel[1]//2)] = True
+    relief_values = relief[sl][sample & selected & relief_good[sl]]
+    rel = quantile(relief_values, .5)
+    bands = {}
+    edges = (0., 100., 250., 500., 1000., 2000., 4000., np.inf)
+    for lo, hi in zip(edges[:-1], edges[1:]):
+        take = (witnessed[sl] & selected & ~low[sl]
+                & (distance[sl] > lo) & (distance[sl] <= hi))
+        value = quantile(above[sl][take], .5)
+        bands[str(int(lo)) + ('+' if not np.isfinite(hi) else '-' + str(int(hi)))] = dict(
+            witnessed_cells=int(take.sum()), height_m=value,
+            height_over_top=value/top if value is not None and top else None)
+    cells = int(selected.sum())
+    metrics = dict(valley_floor_share=float(low[sl][selected].mean()) if cells else None,
+        height_above_floor_p50_m=median, height_above_floor_p95_m=top,
+        distance_to_valley_floor_p90_m=exact_distance, relief_1km_median_m=rel)
+    return dict(schema='complete-support-shape-v1', role=role, frame_shape=list(z.shape),
+        core=list(core), spacing_m=spacing.tolist(),
+        definition=dict(minimum_window_cells=list(window), gaussian_sigma_cells=list(sigma),
+            gaussian_radius_cells=list(radius), floor_threshold_m=2.,
+            relief_window_cells=list(krel), boundary='unknown, never padded observations'),
+        support=dict(requested_cells=h*w, eligible_core_cells=int(good[sl].sum()),
+            complete_floor_cells=cells, complete_floor_share=cells/(h*w),
+            nonfloor_cells=int(upper.size), witnessed_nonfloor_cells=int((witnessed[sl] & selected & ~low[sl]).sum()),
+            censored_nonfloor_cells=int((selected & ~low[sl] & ~witnessed[sl]).sum()),
+            relief_centres=int(relief_values.size)), metrics=metrics,
+        distance_p90_bounds_m=dict(lower=distance_lo, upper=distance_hi,
+            upper_unbounded=bool(upper.size and distance_hi is None),
+            status=('exact' if exact_distance is not None else
+                    'no_nonfloor_support' if not upper.size else 'censored_by_unknown_floor_support')),
+        ratios=dict(median_over_top=median/top if top else None,
+            top_over_relief=top/rel if top is not None and rel else None),
+        witnessed_distance_bands=bands, raw_source_patch_exported=False,
+        complete_contributor_support=True, scientific_acceptance=False,
+        meaning='Comparators on the explicitly supported subset; not whole-window or district acceptance.')

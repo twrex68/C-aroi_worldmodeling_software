@@ -1,0 +1,62 @@
+{
+  "run_id": "rl17",
+  "author": "Yes, release attempt 23, one review layout and 0.7 GB, with the 16 GiB and 900-second limits and no automatic retries. Run it, verify the saved results and show me the comparison.",
+  "written_utc": "2026-11-17T19:28:20.905947-07:00",
+  "terrain_attempts_authorized": 1,
+  "layouts_authorized": 1,
+  "attempts_started": 1,
+  "layouts_started": 1,
+  "storage_released": true,
+  "storage_author_verbatim": "Yes, release attempt 23, one review layout and 0.7 GB, with the 16 GiB and 900-second limits and no automatic retries. Run it, verify the saved results and show me the comparison.",
+  "memory_bytes": 17179869184,
+  "jobs": [
+    {
+      "memory_bytes": 4294967296,
+      "output_bytes": 10000000,
+      "id": "preflight_r1",
+      "wall_seconds": 600,
+      "sha256": "e6186d3e19b7b0e7391c43581cb202b8566437837ebdda50e40d74f61d1737b6",
+      "worker": "ChatGPT/world_model/evidence/rl17/preflight.py"
+    },
+    {
+      "output_bytes": 1400000000,
+      "id": "candidate_r1",
+      "wall_seconds": 900,
+      "worker": "ChatGPT/world_model/evidence/rl17/candidate.py",
+      "sha256": "36b237db14ab8a0381c8b5d8caeb3012a42d4d6fece849f522423c25b542a1b5",
+      "memory_bytes": 17179869184
+    },
+    {
+      "output_bytes": 12000000,
+      "id": "verify_r1",
+      "sha256": "3a7b160befa5c0090f5b9d68194439e7f02dd4416b11006a5a94e56f0ba3b874",
+      "memory_bytes": 4294967296,
+      "wall_seconds": 600,
+      "worker": "ChatGPT/world_model/evidence/rl17/verify.py"
+    },
+    {
+      "wall_seconds": 600,
+      "sha256": "fa361f8583de89195801612d17c6d068f3b3db7c39b668ad4323f714219fd092",
+      "memory_bytes": 4294967296,
+      "worker": "ChatGPT/world_model/evidence/rl17/render.py",
+      "id": "layoutcheck_r1",
+      "output_bytes": 12000000
+    },
+    {
+      "output_bytes": 12000000,
+      "id": "layoutcheck_r2",
+      "worker": "ChatGPT/world_model/evidence/rl17/render.py",
+      "memory_bytes": 4294967296,
+      "sha256": "066651b5512aab2fdce2ba96940112446a39a1cf693a7629660e84f5734e2d43",
+      "wall_seconds": 600
+    },
+    {
+      "sha256": "066651b5512aab2fdce2ba96940112446a39a1cf693a7629660e84f5734e2d43",
+      "id": "render_r1",
+      "wall_seconds": 600,
+      "output_bytes": 30000000,
+      "worker": "ChatGPT/world_model/evidence/rl17/render.py",
+      "memory_bytes": 4294967296
+    }
+  ]
+}

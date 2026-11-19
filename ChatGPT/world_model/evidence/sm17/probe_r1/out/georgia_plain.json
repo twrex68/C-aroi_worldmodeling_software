@@ -1,0 +1,338 @@
+{
+  "source": "georgia_plain",
+  "continent": "North America",
+  "source_frame": {
+    "source": {
+      "path": "ChatGPT/world_model/evidence/LP_R04_20261025/trio_widened_readback_20261109/georgia_plain.npz",
+      "sha256": "3bf17f2a817dce0bd03a75bbe310aec4e084a08c4db8cf19eef2bb96e773322a"
+    },
+    "height_key": "height_m",
+    "mask": {
+      "path": "ChatGPT/world_model/evidence/LP_R04_20261025/qualification_masks_20261110/out/proposed_masks.npz",
+      "sha256": "c31d135a057271598697c08d8856634f5cb3ecec27667425ff6f8a79cd1fa96d"
+    },
+    "mask_key": "georgia_plain_proposed",
+    "transform": [
+      25.0,
+      0.0,
+      -25000.0,
+      0.0,
+      -25.0,
+      25000.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "crs": "PROJCRS[\"unknown\",BASEGEOGCRS[\"unknown\",DATUM[\"World Geodetic System 1984\",ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1]],ID[\"EPSG\",6326]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8901]]],CONVERSION[\"unknown\",METHOD[\"Azimuthal Equidistant\",ID[\"EPSG\",1125]],PARAMETER[\"Latitude of natural origin\",32.5,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8801]],PARAMETER[\"Longitude of natural origin\",-82.5,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8802]],PARAMETER[\"False easting\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8806]],PARAMETER[\"False northing\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8807]]],CS[Cartesian,2],AXIS[\"(E)\",east,ORDER[1],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]],AXIS[\"(N)\",north,ORDER[2],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]]]",
+    "shape": [
+      2000,
+      2000
+    ]
+  },
+  "role": "landscape_context",
+  "role_core_measured": false,
+  "coarsening": {
+    "source_spacing_m": 25.0,
+    "target_spacing_m": 50,
+    "source_shape": [
+      2000,
+      2000
+    ],
+    "target_shape": [
+      1000,
+      1000
+    ],
+    "eligible_source_cells": 1985035,
+    "cropped_edge_source_cells": 0,
+    "complete_target_cells": 491856
+  },
+  "selection": "Same maximum raw-eligibility 305x469 core; no search for favorable new metrics",
+  "eligible_core_share": 0.9744066552483485,
+  "corrected_with_source_context": {
+    "schema": "complete-support-shape-v1",
+    "role": "landscape_context",
+    "frame_shape": [
+      1000,
+      1000
+    ],
+    "core": [
+      75,
+      209,
+      305,
+      469
+    ],
+    "spacing_m": [
+      50.0,
+      50.0
+    ],
+    "definition": {
+      "minimum_window_cells": [
+        60,
+        60
+      ],
+      "gaussian_sigma_cells": [
+        30.0,
+        30.0
+      ],
+      "gaussian_radius_cells": [
+        120,
+        120
+      ],
+      "floor_threshold_m": 2.0,
+      "relief_window_cells": [
+        20,
+        20
+      ],
+      "boundary": "unknown, never padded observations"
+    },
+    "support": {
+      "requested_cells": 143045,
+      "eligible_core_cells": 139384,
+      "complete_floor_cells": 0,
+      "complete_floor_share": 0.0,
+      "nonfloor_cells": 0,
+      "witnessed_nonfloor_cells": 0,
+      "censored_nonfloor_cells": 0,
+      "relief_centres": 0
+    },
+    "metrics": {
+      "valley_floor_share": null,
+      "height_above_floor_p50_m": null,
+      "height_above_floor_p95_m": null,
+      "distance_to_valley_floor_p90_m": null,
+      "relief_1km_median_m": null
+    },
+    "distance_p90_bounds_m": {
+      "lower": null,
+      "upper": null,
+      "upper_unbounded": false,
+      "status": "no_nonfloor_support"
+    },
+    "ratios": {
+      "median_over_top": null,
+      "top_over_relief": null
+    },
+    "witnessed_distance_bands": {
+      "0-100": {
+        "witnessed_cells": 0,
+        "height_m": null,
+        "height_over_top": null
+      },
+      "100-250": {
+        "witnessed_cells": 0,
+        "height_m": null,
+        "height_over_top": null
+      },
+      "250-500": {
+        "witnessed_cells": 0,
+        "height_m": null,
+        "height_over_top": null
+      },
+      "500-1000": {
+        "witnessed_cells": 0,
+        "height_m": null,
+        "height_over_top": null
+      },
+      "1000-2000": {
+        "witnessed_cells": 0,
+        "height_m": null,
+        "height_over_top": null
+      },
+      "2000-4000": {
+        "witnessed_cells": 0,
+        "height_m": null,
+        "height_over_top": null
+      },
+      "4000+": {
+        "witnessed_cells": 0,
+        "height_m": null,
+        "height_over_top": null
+      }
+    },
+    "raw_source_patch_exported": false,
+    "complete_contributor_support": true,
+    "scientific_acceptance": false,
+    "meaning": "Comparators on the explicitly supported subset; not whole-window or district acceptance."
+  },
+  "corrected_after_historical_crop": {
+    "schema": "complete-support-shape-v1",
+    "role": "landscape_context",
+    "frame_shape": [
+      305,
+      469
+    ],
+    "core": [
+      0,
+      0,
+      305,
+      469
+    ],
+    "spacing_m": [
+      50.0,
+      50.0
+    ],
+    "definition": {
+      "minimum_window_cells": [
+        60,
+        60
+      ],
+      "gaussian_sigma_cells": [
+        30.0,
+        30.0
+      ],
+      "gaussian_radius_cells": [
+        120,
+        120
+      ],
+      "floor_threshold_m": 2.0,
+      "relief_window_cells": [
+        20,
+        20
+      ],
+      "boundary": "unknown, never padded observations"
+    },
+    "support": {
+      "requested_cells": 143045,
+      "eligible_core_cells": 139384,
+      "complete_floor_cells": 0,
+      "complete_floor_share": 0.0,
+      "nonfloor_cells": 0,
+      "witnessed_nonfloor_cells": 0,
+      "censored_nonfloor_cells": 0,
+      "relief_centres": 0
+    },
+    "metrics": {
+      "valley_floor_share": null,
+      "height_above_floor_p50_m": null,
+      "height_above_floor_p95_m": null,
+      "distance_to_valley_floor_p90_m": null,
+      "relief_1km_median_m": null
+    },
+    "distance_p90_bounds_m": {
+      "lower": null,
+      "upper": null,
+      "upper_unbounded": false,
+      "status": "no_nonfloor_support"
+    },
+    "ratios": {
+      "median_over_top": null,
+      "top_over_relief": null
+    },
+    "witnessed_distance_bands": {
+      "0-100": {
+        "witnessed_cells": 0,
+        "height_m": null,
+        "height_over_top": null
+      },
+      "100-250": {
+        "witnessed_cells": 0,
+        "height_m": null,
+        "height_over_top": null
+      },
+      "250-500": {
+        "witnessed_cells": 0,
+        "height_m": null,
+        "height_over_top": null
+      },
+      "500-1000": {
+        "witnessed_cells": 0,
+        "height_m": null,
+        "height_over_top": null
+      },
+      "1000-2000": {
+        "witnessed_cells": 0,
+        "height_m": null,
+        "height_over_top": null
+      },
+      "2000-4000": {
+        "witnessed_cells": 0,
+        "height_m": null,
+        "height_over_top": null
+      },
+      "4000+": {
+        "witnessed_cells": 0,
+        "height_m": null,
+        "height_over_top": null
+      }
+    },
+    "raw_source_patch_exported": false,
+    "complete_contributor_support": true,
+    "scientific_acceptance": false,
+    "meaning": "Comparators on the explicitly supported subset; not whole-window or district acceptance."
+  },
+  "excluded_target_value_poison_invariant": true,
+  "historical": {
+    "shape": {
+      "slope_p50_deg": 1.5821702276193774,
+      "slope_p90_deg": 3.059997224556375,
+      "relief_1km_median_m": 19.490821838378906,
+      "height_above_floor_p50_m": 14.705176795361552,
+      "height_above_floor_p95_m": 27.26577527209672,
+      "valley_floor_share": 0.07863259813345451,
+      "distance_to_valley_floor_p90_m": 3070.0162866017504,
+      "used": true,
+      "eligible_share": 0.972372330385543,
+      "continent": "North America",
+      "raw_source_patch_exported": false
+    },
+    "profile": {
+      "top_p95_m": 27.26577527209672,
+      "median_over_top": 0.53932729396514,
+      "valley_floor_share": 0.07863259813345451,
+      "valley_floor_slope_deg": 0.20771094619499303,
+      "slope_p50_deg": 1.5821702276193774,
+      "bands": {
+        "0-100": {
+          "share": 0.03592575762871823,
+          "height_m": 3.5318331050663545,
+          "height_over_top": 0.12953356615833203,
+          "slope_deg": 2.2416224796432362
+        },
+        "100-250": {
+          "share": 0.05778601139501555,
+          "height_m": 7.746576078926022,
+          "height_over_top": 0.2841135453373197,
+          "slope_deg": 1.7492243886118106
+        },
+        "250-500": {
+          "share": 0.08827991191583068,
+          "height_m": 11.545821470573983,
+          "height_over_top": 0.4234547286975463,
+          "slope_deg": 1.5341306775702934
+        },
+        "500-1000": {
+          "share": 0.16997448355412634,
+          "height_m": 14.703525722767726,
+          "height_over_top": 0.5392667392008851,
+          "slope_deg": 1.5639228010698092
+        },
+        "1000-2000": {
+          "share": 0.2887482959907721,
+          "height_m": 17.34409276707527,
+          "height_over_top": 0.6361122173857601,
+          "slope_deg": 1.6342943788334585
+        },
+        "2000-4000": {
+          "share": 0.2632178685029187,
+          "height_m": 18.41398800744723,
+          "height_over_top": 0.6753517119423983,
+          "slope_deg": 1.7369610848053347
+        },
+        "4000+": {
+          "share": 0.0174350728791639,
+          "height_m": 21.23099668546859,
+          "height_over_top": 0.7786683662428623,
+          "slope_deg": 1.817876406069601
+        }
+      }
+    },
+    "top_over_relief": 1.398903314503052
+  },
+  "changes_include": [
+    "Complete filter support",
+    "Real source context outside the core",
+    "Explicitly supported center population",
+    "Censored floor-distance quantile"
+  ],
+  "projection_limit": "Physical lengths in the retained projected metric grid; no new datum or effective-detail claim"
+}
