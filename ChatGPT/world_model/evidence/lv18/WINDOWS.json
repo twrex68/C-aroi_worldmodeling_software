@@ -1,0 +1,78 @@
+{
+  "schema": "level-plain-discovery-windows-v1",
+  "note": "Candidate windows for the level interior plain class screen (D-40 to D-42). Boxes are WGS84 lon/lat; each is roughly 1,400 to 1,800 km2 and sits inside one provider tile where tiling applies. Netherlands is deliberately not fetched this round: engineered polder ground is expected to fail works screening; recorded, not silently skipped.",
+  "targets": {
+    "us_redriver": {
+      "title": "Red River Valley of the North (lake Agassiz bed, MN side)",
+      "bbox": [-96.95, 47.0, -96.45, 47.4],
+      "provider": "USGS 3DEP seamless 1/3 arc-second (TNM API, prod-tnm S3)",
+      "licence": "US public domain",
+      "native": "1/3 arc-second (about 10 m), bare-earth DEM",
+      "datum": "NAVD88"
+    },
+    "us_llano": {
+      "title": "Llano Estacado interior (south of Levelland TX)",
+      "bbox": [-102.75, 33.5, -102.25, 33.9],
+      "provider": "USGS 3DEP seamless 1/3 arc-second (TNM API, prod-tnm S3)",
+      "licence": "US public domain",
+      "native": "1/3 arc-second (about 10 m), bare-earth DEM",
+      "datum": "NAVD88"
+    },
+    "us_delta": {
+      "title": "Mississippi alluvial plain, Yazoo basin (Indianola MS)",
+      "bbox": [-90.85, 33.2, -90.35, 33.6],
+      "provider": "USGS 3DEP seamless 1/3 arc-second (TNM API, prod-tnm S3)",
+      "licence": "US public domain",
+      "native": "1/3 arc-second (about 10 m), bare-earth DEM",
+      "datum": "NAVD88"
+    },
+    "us_florida": {
+      "title": "Interior Florida flatwoods (Allapattah flats, west of Fort Pierce)",
+      "bbox": [-80.95, 27.35, -80.45, 27.75],
+      "provider": "USGS 3DEP seamless 1/3 arc-second (TNM API, prod-tnm S3)",
+      "licence": "US public domain",
+      "native": "1/3 arc-second (about 10 m), bare-earth DEM",
+      "datum": "NAVD88"
+    },
+    "ca_agassiz": {
+      "title": "Lake Agassiz plain, Manitoba (Morris/Red River south of Winnipeg)",
+      "bbox": [-97.45, 49.35, -96.95, 49.75],
+      "provider": "NRCan HRDEM mosaic (CCMEO datacube STAC, COG)",
+      "licence": "Open Government Licence - Canada",
+      "native": "1 to 2 m lidar DTM mosaic, read decimated",
+      "datum": "CGVD2013"
+    },
+    "sa_pampas": {
+      "title": "Inland Pampas, Buenos Aires province (Chivilcoy/Alberti)",
+      "bbox": [-61.55, -35.45, -61.05, -35.05],
+      "provider": "Copernicus GLO-30 DSM (AWS open bucket; fallback after IGN WCS found disabled, fetch_r9 retained)",
+      "licence": "Copernicus DEM licence: free use with attribution",
+      "native": "1 arc-second (about 30 m) DSM; vegetation-aware confidence marking required",
+      "datum": "EGM2008"
+    },
+    "eu_po": {
+      "title": "Po Valley interior (Mantova/Cremona plain)",
+      "bbox": [10.3, 45.05, 10.95, 45.35],
+      "provider": "INGV TINITALY 1.1, 10 m, CC BY 4.0 (direct tile attempt)",
+      "licence": "CC BY 4.0",
+      "native": "10 m DEM (mixed-source national model)",
+      "datum": "as published by INGV"
+    },
+    "eu_alfold": {
+      "title": "Great Hungarian Plain (Hortobagy/Hajdusag margin)",
+      "bbox": [20.45, 47.15, 20.95, 47.55],
+      "provider": "Copernicus GLO-30 DSM (AWS open bucket; fallback after the Lechner DEM.zip link returned 404, fetch_r8 retained)",
+      "licence": "Copernicus DEM licence: free use with attribution",
+      "native": "1 arc-second (about 30 m) DSM; vegetation-aware confidence marking required",
+      "datum": "EGM2008"
+    },
+    "au_riverine": {
+      "title": "Riverine Plain, northern Victoria (Echuca/Rochester)",
+      "bbox": [144.45, -36.4, 144.95, -36.0],
+      "provider": "Copernicus GLO-30 DSM (AWS open bucket; fallback after the DEA bucket showed no 1 s DEM product, fetch_r9 retained); ELVIS lidar left to qualification",
+      "licence": "Copernicus DEM licence: free use with attribution",
+      "native": "1 arc-second (about 30 m) DSM; vegetation-aware confidence marking required",
+      "datum": "EGM2008"
+    }
+  }
+}

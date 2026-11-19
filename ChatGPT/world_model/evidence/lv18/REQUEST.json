@@ -1,0 +1,18 @@
+{
+  "schema": "level-plain-discovery-request-v1",
+  "round": "lv18",
+  "purpose": "Bounded source acquisition and class screening for the level interior plain district class (D-40, D-41). One round, no terrain attempt.",
+  "proposal": "ChatGPT/world_model/LEVEL_PLAIN_SOURCE_DISCOVERY_2026-11-18.md, section Proposed bounded acquisition round",
+  "round_owned_seconds_cap": 1800,
+  "per_job_wall_seconds_cap": 600,
+  "per_job_memory_bytes_cap": 4294967296,
+  "retained_new_bytes_cap": 3000000000,
+  "review_layouts": 1,
+  "terrain_attempts": 0,
+  "providers_public_downloads_only": true,
+  "no_provider_contact_beyond_public_downloads": true,
+  "no_account_creation": true,
+  "restricted_products_not_pursued": true,
+  "stop_rule": "The round stops at the screening layout and findings record; admission of any mask waits for the author's confirmation of the screening sheet.",
+  "work_content": "For each READY/VERIFY roster entry: fetch a bounded window (about 1,000 to 2,500 km2) at native or decimated resolution respecting provider terms, record licence/datum/native-resolution lineage, run the class screen (least-squares regional fall, 1 km relief, complete-window support only, no gap filling), retain all raw responses and failures."
+}
