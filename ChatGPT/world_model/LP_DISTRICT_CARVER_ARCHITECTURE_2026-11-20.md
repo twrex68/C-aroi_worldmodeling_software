@@ -4,6 +4,8 @@
 
 ## Critical path
 
+**D-56, first real land contact.** Use Pallars, Bauges and Canterbury foothills for the front. Arthur's Pass is a hinterland lead. The D-55 front measures wide and shallow at all three mapped sites' median 4 km comparisons. The pilot crop has 118 protected margin samples. Forty-two fixed start-to-destination assignments violate downhill drainage on C2 under the provisional L8 contract. The next author decision is which routing record governs the real crop, with front qualification or explicit prototype diagnostic scope before execution. [Measured sections and real land pilot scope](evidence/fq21/REPORT.md)
+
 **21 November, first two-class join verified.** Step 2's manufactured proof passed for the west-dipping LP-E008 front and the adjacent LP-E024 A1 rolling plain. The two native receiver paths end in separate inland reservoirs. The real land pilot still needs measured D02 front geometry, elevation and protection controls on the actual footprint, and the real dispatch decision. For the coastal proof in step 3, choose a contact that drains to the designated sea. [Terrain, outlets and restart checks](evidence/mj21/REPORT.md)
 
 | Order | Work and owner | Exit evidence |
