@@ -4,6 +4,8 @@
 
 ## Critical path
 
+**D-59, real contact ready for a diagnostic decision.** The exact D09 mask has a complete height-free forest. The D02 route repair passed two bounded windows. The saved guided window delivered every seam donor to its required destination through the uncarved C2 plain. The next land milestone is independent readback on the two carved districts together, followed by matched-support morphology. The D02 structural reference bank still needs mapped cores and dated exclusions. [Diagnostic proposal](evidence/fc21/REPORT.md)
+
 **D-58, real land contact held.** The D09 forest stopped before covering its real input. The saved D02 front has 220 unintended sinks. The first land join now needs a height-free connectivity check on the exact D09 context and a front that can demonstrate strict routing beside fixed terrain. Attempt 24 and its layout have been consumed. [Pilot measurements and failure evidence](evidence/jp21/REPORT.md)
 
 **D-57, real land contact.** C2 resolves the D-56 routing decision. All 62 historical donor destinations and both D-55 witnesses reproduce at 50 m. One current C2 seam donor must recover its native outlet in the candidate. The next decision is a single diagnostic attempt with the frozen front and the two identified perimeter bindings. Structural qualification of D02 remains open. [Measured control differences and proposed release](evidence/rc21/REPORT.md)
