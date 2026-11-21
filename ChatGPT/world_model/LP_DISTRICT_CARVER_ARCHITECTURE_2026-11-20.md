@@ -4,6 +4,8 @@
 
 ## Critical path
 
+**D-61, bounded native D09 repair verified.** The frozen constructor reproduced the capped pit and uphill fixed receiver on both crops. All cells on the two repaired native surfaces drain through their declared exits. At full scale, only the original parent and registered port set have been checked. The proposed next diagnostic reuses the verified D02 front and measures the repaired D09 terrain and seam on the same C2 footprint. [Results and release scope](evidence/pr21/REPORT.md)
+
 **D-60, real front drainage improved and D09 height construction held.** The repaired full D02 panel has zero definite unintended sinks with all fixed elevations exact. Its mandatory donor reaches the prescribed west cell at the seam. The real D09 forest now covers the full panel. Pit repair subsequently stopped with 93 blocked descents. The land join now depends on the constructor producing a plain within its registered height and drainage limits, followed by physical readback across the contact. The southern front remains wider and shallower than its mapped comparisons. [Attempt 25 measurements](evidence/ja21/REPORT.md)
 
 **D-59, real contact ready for a diagnostic decision.** The exact D09 mask has a complete height-free forest. The D02 route repair passed two bounded windows. The saved guided window delivered every seam donor to its required destination through the uncarved C2 plain. The next land milestone is independent readback on the two carved districts together, followed by matched-support morphology. The D02 structural reference bank still needs mapped cores and dated exclusions. [Diagnostic proposal](evidence/fc21/REPORT.md)

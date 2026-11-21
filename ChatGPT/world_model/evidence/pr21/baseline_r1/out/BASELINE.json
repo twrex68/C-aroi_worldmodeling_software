@@ -1,0 +1,41 @@
+{
+  "schema": "pr21-d09-crop-run-v1",
+  "mode": "BASELINE",
+  "cases": [
+    {
+      "name": "east_small",
+      "receipt": "BASELINE_east_small.json",
+      "sha256": "65cbf03ba1b68d42c797babc767c8657ba81c8564aa29e0e0d566f4878c81da5",
+      "returned_height": false,
+      "blocked_routes": 14,
+      "error": {
+        "type": "ValueError",
+        "reason": "Registered limits leave no descending route to a fixed cell",
+        "constructor_line": 677,
+        "order_cells": 96000,
+        "hill_order_cells": 96000,
+        "ramp_order_cells": 96000,
+        "pits_cells": 14
+      }
+    },
+    {
+      "name": "east_large",
+      "receipt": "BASELINE_east_large.json",
+      "sha256": "2e77ee8bfefbfb946f87b5bbc8d16b0e17f539360731489539db42dca8d1f774",
+      "returned_height": false,
+      "blocked_routes": 14,
+      "error": {
+        "type": "ValueError",
+        "reason": "Registered limits leave no descending route to a fixed cell",
+        "constructor_line": 677,
+        "order_cells": 260000,
+        "hill_order_cells": 260000,
+        "ramp_order_cells": 260000,
+        "pits_cells": 14
+      }
+    }
+  ],
+  "constructor_sha256": "2a7b25bad1462f4bf0f2d0e926a34b48d932c7f1ea930a1a4427cfa45b3630b0",
+  "candidate_attempts_started": 0,
+  "full_real_generation": false
+}
