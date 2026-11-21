@@ -87,7 +87,7 @@ class NetworkFirstProducerTests(unittest.TestCase):
                 metric_frame=frame(v.shape), construction=CONSTRUCTION)
 
     def test_adapter_checkpoint_resume_custody_and_real_route_hold(self):
-        import l3_plains_stage_v148 as producer
+        import l3_plains_stage_v153 as producer
         from world_model.district_carver import NETWORK_FIRST_CODE_PATHS, NETWORK_FIELD_DTYPES, execute
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -134,7 +134,8 @@ class NetworkFirstProducerTests(unittest.TestCase):
                 rise = fields['height_m'].astype(float)-z
                 self.assertLessEqual(rise.max(), 2*generation['targets']['relief_1km_mw_m'])
                 self.assertTrue(np.all(fields['height_m'] <= fields['upper_m']) and np.all(fields['height_m'] >= fields['lower_m']))
-            for rel in ('v3_new_world/modeling/scripts/l3_plains_stage_v148.py', 'ChatGPT/world_model/network_first.py'):
+            for rel in ('v3_new_world/modeling/scripts/l3_plains_stage_v148.py',
+                        'v3_new_world/modeling/scripts/l3_plains_stage_v153.py', 'ChatGPT/world_model/network_first.py'):
                 path = root/rel
                 original = path.read_bytes()
                 path.write_bytes(original+b' changed')
@@ -322,9 +323,39 @@ class NetworkFirstProducerTests(unittest.TestCase):
         np.testing.assert_array_equal(height, direct)
         json.dumps(generation, allow_nan=False)
 
-    def test_adapter_runs_the_named_form_and_binds_v152(self):
+    def test_v153_reports_lifts_and_breaches_for_both_routes(self):
+        import l3_plains_stage_v153 as producer
+        from world_model import network_first
+        z, a, c, o = level_component()
+        for wrapper, recipe in (
+            (producer.carve_reference_district_network_first, CONSTRUCTION),
+            (producer.carve_reference_district_network_first_form, dict(CONSTRUCTION, form='plains_level_interior_v1')),
+        ):
+            call = dict(seed=9, taper_m=250., metric_frame=frame(z.shape), enabled=True, construction=recipe)
+            # Reuse one real construction per route to isolate the reporting truth table.
+            construct = network_first.construct
+            built = []
+
+            def capture(*args, **kwargs):
+                built.append(construct(*args, **kwargs))
+                return built[0]
+
+            with patch.object(network_first, 'construct', side_effect=capture):
+                original, _, _ = wrapper(z, a, c, o, TARGETS, **call)
+            height, fields, constructor = built[0]
+            for lifts, breaches in ((0, 0), (0, 4), (49, 0), (49, 4)):
+                with self.subTest(route=wrapper.__name__, lifts=lifts, breaches=breaches):
+                    reported = dict(constructor, lifted_pits=lifts, breached_cells=breaches)
+                    with patch.object(network_first, 'construct', return_value=(height, fields, reported)):
+                        result, _, generation = wrapper(z, a, c, o, TARGETS, **call)
+                    np.testing.assert_array_equal(result, original)
+                    self.assertEqual((generation['lifted_pits'], generation['breached_cells']), (lifts, breaches))
+                    self.assertIs(generation['conditioning_applied'], lifts + breaches > 0)
+                    self.assertEqual(generation['final_conditioning_raises'], lifts)
+
+    def test_adapter_runs_the_named_form_and_binds_v153(self):
         from world_model.district_carver import NETWORK_FORM_CODE_PATHS, NETWORK_FIELD_DTYPES, execute
-        self.assertIn('v3_new_world/modeling/scripts/l3_plains_stage_v152.py', NETWORK_FORM_CODE_PATHS)
+        self.assertIn('v3_new_world/modeling/scripts/l3_plains_stage_v153.py', NETWORK_FORM_CODE_PATHS)
         self.assertFalse(any('v149' in rel or 'v150' in rel or 'v151' in rel for rel in NETWORK_FORM_CODE_PATHS))
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -364,7 +395,7 @@ class NetworkFirstProducerTests(unittest.TestCase):
                 self.assertEqual({k: str(fields[k].dtype) for k in fields.files}, NETWORK_FIELD_DTYPES)
                 self.assertEqual(raw_oracle(fields['height_m'], o), z.size)
                 np.testing.assert_array_equal(fields['height_m'][a | c], z[a | c])
-                import l3_plains_stage_v152 as producer
+                import l3_plains_stage_v153 as producer
                 direct, _, _ = producer.carve_reference_district_network_first_form(z, a, c, o,
                     generation['targets'], seed=profile['seed'], taper_m=profile['context_taper_m'],
                     metric_frame=profile['metric_frame'], enabled=True,
@@ -384,7 +415,7 @@ class RealUnitNetworkFormTests(unittest.TestCase):
 
     def test_real_v3_runs_the_follow_form_with_authority_custody_and_full_size_hold(self):
         import zipfile
-        import l3_plains_stage_v152 as producer
+        import l3_plains_stage_v153 as producer
         from world_model.district_carver import (REAL_NETWORK_FORM_CODE_PATHS, NETWORK_FIELD_DTYPES, execute,
                                                  network_stage_budget, validate_real_authority)
         from world_model.tests.test_inland_execution import scope_for
@@ -459,7 +490,7 @@ class RealUnitNetworkFormTests(unittest.TestCase):
                 rise = fields['height_m'].astype(float)-z
                 self.assertLessEqual(rise.max(), 2*generation['targets']['relief_1km_mw_m'])
             # Every bound file, including the called geometry helper, is checked on fresh runs and on resume.
-            for rel in ('v3_new_world/modeling/scripts/l3_plains_stage_v141.py', 'v3_new_world/modeling/scripts/l3_plains_stage_v152.py',
+            for rel in ('v3_new_world/modeling/scripts/l3_plains_stage_v141.py', 'v3_new_world/modeling/scripts/l3_plains_stage_v153.py',
                         'ChatGPT/world_model/network_first.py', 'ChatGPT/world_model/district_descriptors.py'):
                 path = root/rel
                 original = path.read_bytes()

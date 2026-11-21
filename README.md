@@ -1,5 +1,7 @@
 # Cëaroi World Modeling Software
 
+**20 November, Codex follow-through.** Both network-first routes now report constructor lifts and breaches. The frozen 49-lift, four-breach witness preserves every height, stage and referee value. The working-tree suite passes 488 tests. The level interior plain still needs a wider measured plane and three more qualified bare-earth cores. [Results and two proposed releases](ChatGPT/world_model/evidence/tr20/WORK.md).
+
 **17 November real comparison and Claude handoff:** [Start with the Codex-to-Claude handoff](CEAROI_CODEX_TO_CLAUDE_HANDOFF_2026-11-17.md). Released attempt 23 completed once in 144.52 seconds at 5.08 GiB. Independent saved-field checks pass, every cell drains, and all four unchanged referee ranges are met; relief rises from 17.79 to 26.73 m. [The single comparison sheet](ChatGPT/world_model/evidence/rl17/render_r1/out/REVIEW.png) is ready for the author's assessment. Shape comparisons remain mixed after regional tilt is removed; the high block is substantially raised. No terrain is accepted. Attempts 23/23; layouts 199/159, preserving the historical overrun. No further attempt or layout is released.
 
 Cëaroi World Modeling Software is a toolkit in development for building scientifically grounded physical models of fictional worlds. It combines author-defined geography and planetary conditions with numerical and procedural methods to develop terrain, drainage, oceans, climate, and environmental hazards, and to make the results usable through GIS datasets and an interactive globe.

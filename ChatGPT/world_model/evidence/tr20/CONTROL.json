@@ -1,0 +1,52 @@
+{
+  "run_id": "tr20",
+  "author": "D-52 TA-033 and same-window audit repeat",
+  "purpose": "Reporting-only regression, frozen fixture and read-only verification of historical evidence.",
+  "terrain_attempts_authorized": 0,
+  "layouts_authorized": 0,
+  "attempts_started": 0,
+  "layouts_started": 0,
+  "memory_bytes": 4294967296,
+  "jobs": [
+    {
+      "wall_seconds": 180,
+      "memory_bytes": 4294967296,
+      "output_bytes": 20000000,
+      "sha256": "9222bc093e084b45b9ee326aa658891ed6c25514a042a22a5a58c5a9cfa4f7ec",
+      "id": "tests_r1",
+      "worker": "ChatGPT/world_model/evidence/lf20/tests_focused.py"
+    },
+    {
+      "output_bytes": 20000000,
+      "worker": "ChatGPT/world_model/evidence/tr20/verify.py",
+      "wall_seconds": 180,
+      "id": "verify_r1",
+      "memory_bytes": 4294967296,
+      "sha256": "6a197eda0b34e5c9ebef64340807e9b457aae6ac8940b36531dea0ac99dc0089"
+    },
+    {
+      "sha256": "88df1884521a95a849e6899bfaa343b85c428cda67ad9d66067239b16ea0201e",
+      "worker": "ChatGPT/world_model/evidence/si14/run_checks_progress.py",
+      "memory_bytes": 4294967296,
+      "output_bytes": 20000000,
+      "wall_seconds": 600,
+      "id": "tests_r2"
+    },
+    {
+      "sha256": "e8f637ae0f63562d9b3a00491a6e3d7228a1d2241b3bd786ff47dda2ae95a379",
+      "memory_bytes": 4294967296,
+      "id": "measure_r1",
+      "output_bytes": 20000000,
+      "wall_seconds": 180,
+      "worker": "ChatGPT/world_model/evidence/tr20/repeat_audit.py"
+    },
+    {
+      "id": "measure_r2",
+      "output_bytes": 20000000,
+      "sha256": "b18f7753609b6fbc15b86fbcf0f13f4f8ba09ac400c8ca3c7746925b95ac3ffe",
+      "wall_seconds": 180,
+      "worker": "ChatGPT/world_model/evidence/tr20/repeat_audit.py",
+      "memory_bytes": 4294967296
+    }
+  ]
+}
