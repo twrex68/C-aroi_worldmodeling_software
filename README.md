@@ -132,6 +132,8 @@ The [14 November audit](ChatGPT/terrain_progress_audit_20261114/REPORT.md) cover
 
 The [20 November district-carver architecture and data plan](ChatGPT/world_model/LP_DISTRICT_CARVER_ARCHITECTURE_2026-11-20.md) covers the twelve classes present across LP’s 105 mapped instances, names the first real contacts to test, and sets out the path through islands, final shorelines and bathymetry. Its [data index](ChatGPT/world_model/evidence/dp20/verify_r1/out/DATA_INDEX.json) identifies the new Ruby Valley and Wisconsin inputs plus retained assets for the build.
 
+On 21 November the level form passed the 50 km and 100 km analytical planes. The reference bank remains at four cores. The [scale results and first-join dependencies](ChatGPT/world_model/evidence/ds21/REPORT.md) identify the next D09/D02 integration proof and its native control requirements.
+
 The third real inland comparison is complete as attempt 23. The immediate task is the author's assessment of its existing review sheet and the evidence in the 17 November Claude handoff. The selected form and registered ranges remain fixed; further changes follow an actual scoped instruction. No additional real attempt or layout is released. The method is network-first construction; the earlier projector line is closed.
 
 1. **Done for plains: pass the frozen fixture and transfer cases for the registered checks.** Controls exact, complete drainage, limits and the four registered ranges pass on the established seeds and sizes. Local hypsometry is now reported on all four selected-form fixture seeds. Historical floor-based comparisons do not constitute validated shape calibration.

@@ -1,0 +1,288 @@
+{
+  "integrity": true,
+  "gate": {
+    "schema": "generated-morphology-gate-v1",
+    "passed": true,
+    "status": "RANGES_MET_UNREVIEWED",
+    "complete_support": true,
+    "comparisons": {
+      "slope_p50_deg": {
+        "value": 0.11858422833731977,
+        "bounds": [
+          0.06728725272016169,
+          0.13137296103413482
+        ],
+        "inside": true,
+        "reason": null
+      },
+      "slope_p90_deg": {
+        "value": 0.3175512924436836,
+        "bounds": [
+          0.20937604352502218,
+          0.5464557850278497
+        ],
+        "inside": true,
+        "reason": null
+      },
+      "relief_1km_mw_m": {
+        "value": 1.8049621588124865,
+        "bounds": [
+          0.8165436553955079,
+          2.0022555541992233
+        ],
+        "inside": true,
+        "reason": null
+      },
+      "structure_hurst": {
+        "value": 0.5163233362014554,
+        "bounds": [
+          0.19192217536355302,
+          0.5777295002428141
+        ],
+        "inside": true,
+        "reason": null
+      }
+    },
+    "scientific_acceptance": false,
+    "novelty_qualified": false
+  },
+  "summary": {
+    "schema": "generated-metric-conditioning-summary-v1",
+    "metrics": {
+      "slope_p50_deg": 0.11858422833731977,
+      "slope_p90_deg": 0.3175512924436836,
+      "relief_1km_mw_m": 1.8049621588124865,
+      "relief_1km_mw_m_centres": 34969,
+      "structure_hurst": 0.5163233362014554,
+      "structure_increments": {
+        "100.0": {
+          "pairs": 1833608,
+          "mean_square_m2": 0.05393069138085316
+        },
+        "200.0": {
+          "pairs": 1829772,
+          "mean_square_m2": 0.1421837817258318
+        },
+        "400.0": {
+          "pairs": 1822100,
+          "mean_square_m2": 0.30288343512586274
+        },
+        "800.0": {
+          "pairs": 1806756,
+          "mean_square_m2": 0.5826304105685489
+        },
+        "1600.0": {
+          "pairs": 1776068,
+          "mean_square_m2": 0.9546684288245745
+        }
+      }
+    },
+    "complete_contributor_support": true,
+    "source_qualification": false,
+    "scientific_acceptance": false,
+    "metric_frame": {
+      "H": 1001,
+      "W": 1001,
+      "lat_n": 40.270526427667654,
+      "lon_w": 84.0,
+      "dlat_deg": 0.00027252322768769893,
+      "dlon_deg": 0.0003557423411016798
+    },
+    "slope_cells": 915849,
+    "detrend_chart": {
+      "projection": "local orthographic",
+      "minimum_radial_scale": 0.9999943497592183,
+      "maximum_linear_distortion_fraction": 5.65024078169607e-06,
+      "nominal_wavelength_units": "chart metres"
+    },
+    "relief_definition": "1000 m meridian by centre-parallel angular box; bilinear clipped boundaries",
+    "segment_definition": "complete meridian and parallel segments; bilinear endpoints at physical lags",
+    "unmeasured": [
+      "drainage_density",
+      "spectral_beta",
+      "interfluve_shape",
+      "novelty",
+      "full_district_morphology"
+    ]
+  },
+  "generation": {
+    "enabled": true,
+    "terrain_changed": true,
+    "method": "network_first_trunks_forest_channels_hillslopes",
+    "form": "plains_level_interior_v1",
+    "form_settings": {
+      "channel_relief_share": 0.6667,
+      "channel_profile": "saturating",
+      "upland_ratio": 0.65,
+      "design_over_relief_target": 1.5,
+      "cost_contrast": 2.0,
+      "hillslope_form": "graded",
+      "floor_mode": "surface",
+      "level_channel_quantile": 0.9,
+      "texture_share": 0.2
+    },
+    "source_patch_inputs": false,
+    "seed": 20261119,
+    "seed_schema": "cearoi-seeds-v1",
+    "realized_seed": 9219268546937956313,
+    "targets": {
+      "slope_p50_deg": 0.09933010687714824,
+      "slope_p90_deg": 0.5,
+      "relief_1km_mw_m": 1.4093996047973656,
+      "structure_hurst": 0.28
+    },
+    "spacing_m": 49.79974403977394,
+    "context_taper_m": 1000.0,
+    "construction": {
+      "form": "plains_level_interior_v1",
+      "raise_relief_factor": 2.0,
+      "max_lower_m": 2.184569387435917
+    },
+    "raise_limit_m": 2.818799209594731,
+    "design_relief_m": 2.1140994071960484,
+    "constructor": {
+      "method": "network_first_v1",
+      "cells": 1002001,
+      "fixed_cells": 4000,
+      "trunk_cells": 0,
+      "trunks": [],
+      "channel_threshold_m2": 123988.35007562209,
+      "channel_threshold_candidates": 40,
+      "channel_cells": 80402,
+      "hillslope_cells": 917599,
+      "hillslope_length_target_m": 406.44521275243386,
+      "hillslope_length_quantile": 0.9,
+      "design_relief_m": 2.1140994071960484,
+      "floor_mode": "surface",
+      "free_grade": 0.001,
+      "floor_above_base_m": {
+        "channel_median": 0.280975341796875,
+        "channel_p95": 1.4106384277343746
+      },
+      "hillslope_measure": "straight",
+      "threshold_score": 353.19909064744127,
+      "threshold_goal": 365.80069147719047,
+      "channel_distance_at_quantile_m": 353.19909064744127,
+      "hillslope_reach_m": 392.4434340527125,
+      "hillslope_slope": 0.001733639148181168,
+      "hillslope_log_sigma": 1.2611148931261453,
+      "hillslope_budget_m": 0.7399347925186169,
+      "rollover_knee_m": 0.44396087551117014,
+      "rolled_cells": 324595,
+      "channel_rise_unscaled_max_m": 3.2917058288326873,
+      "channel_scale": 0.42818834612491335,
+      "channel_profile": "saturating",
+      "upland_ratio": 0.65,
+      "level_channel_quantile": 0.9,
+      "level_channel_area_m2": 2247833.8877466787,
+      "level_channel_cells": 18084,
+      "level_channel_fit_m": 1.374089888524893,
+      "hillslope_form": "graded",
+      "ramped_cells": 549159,
+      "diffusion_m": null,
+      "lowered_channel_cells": 0,
+      "channel_rise_max_m": 1.2489313581617287,
+      "texture_share": 0.2,
+      "texture_amplitude_m": 0.4228198814392097,
+      "textured_cells": 991421,
+      "breached_cells": 36,
+      "lifted_pits": 298,
+      "capped_cells": 38680,
+      "capped_share_of_grown": 0.03875747619491363,
+      "strictness_adjusted_cells": 266554,
+      "interior_minima": 0,
+      "drains_by_construction": true,
+      "heuristics": {
+        "channel_relief_share": 0.6667,
+        "concavity": 0.45,
+        "cost_contrast": 2.0,
+        "hillslope_quantile": 0.9,
+        "rollover_start": 0.6
+      },
+      "physical_erosion_steps": 0,
+      "error_reference": null,
+      "scientific_acceptance": false,
+      "production_authorized": false
+    },
+    "metric_kind": "registered_latlon",
+    "metric_frame": {
+      "H": 1001,
+      "W": 1001,
+      "lat_n": 40.270526427667654,
+      "lon_w": 84.0,
+      "dlat_deg": 0.00027252322768769893,
+      "dlon_deg": 0.0003557423411016798
+    },
+    "noise_geometry": {
+      "projection": "local orthographic",
+      "minimum_radial_scale": 0.9999943497592183,
+      "maximum_linear_distortion_fraction": 5.65024078169607e-06,
+      "nominal_wavelength_units": "chart metres",
+      "chart_pitch_m": 49.79974403977394,
+      "chart_shape": [
+        1010,
+        1010
+      ],
+      "nominal_largest_lattice_m": 4000.0,
+      "native_source_patch": false,
+      "normalization": "whole component zero mean and unit variance"
+    },
+    "noise_role": "routing cost and hillslope gradient factor; never a height",
+    "mean_rise_editable_m": 0.9674505750569607,
+    "maximum_rise_m": 2.81878662109375,
+    "maximum_lowering_m": -0.0,
+    "lifted_pits": 298,
+    "breached_cells": 36,
+    "conditioning_applied": true,
+    "final_conditioning_raises": 298,
+    "projection_applied": false,
+    "error_reference": null,
+    "raw_interior_terminals": 0,
+    "raw_edges_downhill": true,
+    "fixed_cells": 4000,
+    "authored_fixed_cells": 0,
+    "context_boundary_is_authored_geography": false,
+    "physical_erosion_steps": 0,
+    "component_drainage_pass": true,
+    "author_decisions": [
+      "2026-11-15 D-8 authored river level holds",
+      "2026-11-15 D-9 raise limit twice the relief target",
+      "2026-11-15 D-19 measured upland ratios",
+      "2026-11-15 D-22 steps removed",
+      "2026-11-15 D-23 integrate the form"
+    ],
+    "production_authorized": false,
+    "scientific_acceptance": false,
+    "novelty_qualified": false,
+    "required_recomputation": [
+      "hydrology",
+      "climate",
+      "refinement",
+      "joins",
+      "morphology",
+      "gis_export"
+    ]
+  },
+  "archive_sha256": "73382f1a6f5707ec771eb6dee15463ee6e5cb2ad544df46b28b85dd4fe31d534",
+  "fields": [
+    "height_m",
+    "baseline_m",
+    "authored_fixed",
+    "context_fixed",
+    "outlets",
+    "measurement_mask",
+    "receiver",
+    "forest_receiver",
+    "drainage_area_m2",
+    "channel",
+    "root",
+    "root_level_m",
+    "channel_rise_m",
+    "hillslope_cells",
+    "hillslope_travel_m",
+    "upper_m",
+    "lower_m",
+    "capped"
+  ],
+  "readback_exact": true
+}
