@@ -310,7 +310,8 @@ def construct(base, authored_fixed, context_fixed, ports, geometry, noise, contr
               targets, max_raise_m, max_lower_m, taper_m, channel_relief_share=.25, concavity=.45,
               cost_contrast=1., hillslope_quantile=.9, rollover_start=.6, hillslope_measure='straight', design_relief_m=None,
               floor_mode='root', free_grade=.001, channel_profile='scaled', upland_ratio=None,
-              hillslope_form='joined', diffusion_m=None, network_only=False, level_channel_quantile=None):
+              hillslope_form='joined', diffusion_m=None, network_only=False, level_channel_quantile=None,
+              texture_share=None):
     """Build one drainable fluvial component. Returns (height float32, stages, report).
 
     channel_relief_share, concavity, cost_contrast and hillslope_quantile are declared heuristics.
@@ -412,6 +413,8 @@ def construct(base, authored_fixed, context_fixed, ports, geometry, noise, contr
              and upland_ratio*design <= max_raise_m), 'Upland ratio needs the saturating profile and must fit the raise limit')
     _require(level_channel_quantile is None or (channel_profile == 'saturating' and type(level_channel_quantile) is float
              and 0 < level_channel_quantile < 1), 'Level channels need the saturating profile and a quantile inside (0, 1)')
+    _require(texture_share is None or (type(texture_share) in (int, float) and 0 < texture_share <= 1),
+             'Texture share must sit inside (0, 1]')
     follow = floor_mode == 'surface'
     surface64 = np.ascontiguousarray(z0.astype(np.float64).ravel())
     def grow(costs, roots, usable, start_level=None, room=None):
@@ -620,6 +623,20 @@ def construct(base, authored_fixed, context_fixed, ports, geometry, noise, contr
         ramp_receiver, ramp_order, _, raw = _grow_levels(np.ascontiguousarray(slope*local), is_root, np.ascontiguousarray(grown),
             *vectors, h, w, np.ascontiguousarray(raw), surface64 if follow else no_floor)
         _require(len(ramp_order) == n, 'Graded surface does not cover the support')
+    textured = 0
+    if texture_share is not None:
+        # Bounded zero-mean height texture from the REGISTERED noise field only, never a new random
+        # source; the noise gains a height role exclusively inside this opt-in. It is applied after
+        # grading, so the graded gradient bound describes the pre-texture surface; the existing
+        # strictness and pit repairs below restore complete descent. Nothing moves below the coarse
+        # surface in floor_mode surface, or below the pre-texture height where that already sits at
+        # or under the surface; nothing moves below the registered lower limit in root mode. Fixed
+        # cells and roots are untouched, and the taper closes the texture at fixed support.
+        bump = texture_share*design*field.ravel()*taper.ravel()
+        base_floor = np.minimum(raw, surface64) if follow else lower.ravel().astype(float)
+        before_texture = raw
+        raw = np.where(grown, np.maximum(raw+bump, base_floor), raw)
+        textured = int(np.count_nonzero(grown & (raw != before_texture)))
     ramped = ramp_receiver >= 0
     height = np.minimum(raw, upper.ravel().astype(float)).astype(np.float32)
     height = np.minimum(height, upper.ravel())
@@ -643,7 +660,7 @@ def construct(base, authored_fixed, context_fixed, ports, geometry, noise, contr
         height = np.where(is_root, height, smooth).astype(np.float32)
         adjusted += _strict(height, upper.ravel(), receiver, order, is_root, own_floor)
         adjusted += _strict(height, upper.ravel(), hill_receiver, hill_order, np.ascontiguousarray(~climbs), climbs)
-    if follow or diffusion_m is not None or graded:
+    if follow or diffusion_m is not None or graded or texture_share is not None:
         parent_of = np.where(ramped, ramp_receiver, np.where(climbs, hill_receiver, receiver))
         parent_of[trunk_receiver >= 0] = trunk_receiver[trunk_receiver >= 0]
         for attempt in range(64):
@@ -675,6 +692,7 @@ def construct(base, authored_fixed, context_fixed, ports, geometry, noise, contr
         hillslope_reach_m=reach, hillslope_slope=slope, hillslope_log_sigma=sigma, hillslope_budget_m=hill_budget, rollover_knee_m=knee,
         rolled_cells=int((hillslope_cells & (travel > knee)).sum()),
         channel_rise_unscaled_max_m=peak, channel_scale=scale, channel_profile=channel_profile, upland_ratio=upland_ratio, level_channel_quantile=level_channel_quantile, level_channel_area_m2=(None if np.isinf(level_area) else level_area), level_channel_cells=int((channel_cells & (area >= level_area)).sum()), level_channel_fit_m=level_fit, hillslope_form=hillslope_form, ramped_cells=int(ramped.sum()), diffusion_m=diffusion_m, lowered_channel_cells=int((channel_cells & climbs).sum()), channel_rise_max_m=float(climbed[grown].max()),
+        texture_share=texture_share, texture_amplitude_m=(None if texture_share is None else float(texture_share*design)), textured_cells=int(textured),
         breached_cells=int(breached), lifted_pits=int(lifted), capped_cells=int(capped.sum()), capped_share_of_grown=float(capped.sum()/grown.sum()), strictness_adjusted_cells=int(adjusted),
         interior_minima=int(minima.sum()), drains_by_construction=bool(not minima.any()),
         heuristics=dict(channel_relief_share=channel_relief_share, concavity=concavity, cost_contrast=cost_contrast,

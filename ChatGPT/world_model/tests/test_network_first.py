@@ -364,6 +364,39 @@ class NetworkFirstTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 build(parts, diffusion_m=bad)
 
+    def test_texture_keeps_every_obligation_and_the_null_path_is_exact(self):
+        parts = fixture()
+        base, authored, context, ports = parts[:4]
+        kwargs = dict(channel_relief_share=2/3, channel_profile='saturating', upland_ratio=.65,
+                      cost_contrast=2., hillslope_form='graded', floor_mode='surface', level_channel_quantile=.9)
+        plain, _, before = build(parts, **kwargs)
+        null, _, nothing = build(parts, texture_share=None, **kwargs)
+        self.assertTrue(np.array_equal(null, plain))
+        self.assertEqual((nothing['texture_share'], nothing['textured_cells'], nothing['texture_amplitude_m']), (None, 0, None))
+        height, stages, report = build(parts, texture_share=.2, **kwargs)
+        fixed = authored | context
+        self.assertTrue(np.array_equal(height[fixed], base[fixed]))
+        self.assertEqual(raw_oracle(height, ports), base.size)
+        self.assertTrue(np.all(height <= stages['upper_m']) and np.all(height >= stages['lower_m']))
+        self.assertFalse(np.array_equal(height, plain))
+        self.assertGreater(report['textured_cells'], 0)
+        self.assertEqual(report['texture_share'], .2)
+        self.assertAlmostEqual(report['texture_amplitude_m'], .2*20.)
+        self.assertEqual(report['channel_cells'], before['channel_cells'])           # the layout is untouched
+        # In floor_mode surface the texture is clamped at the coarse surface; descent is restored by
+        # lifting, so no editable non-trunk cell is cut below the base it follows.
+        editable = ~fixed & ~stages['root']
+        self.assertGreaterEqual(float((height.astype(float)-base)[editable].min()), -1e-4)
+        # Root mode clamps at the registered lower limit instead and keeps every obligation.
+        rooted, rstages, rreport = build(parts, texture_share=.2)
+        self.assertTrue(np.array_equal(rooted[fixed], base[fixed]))
+        self.assertEqual(raw_oracle(rooted, ports), base.size)
+        self.assertTrue(np.all(rooted >= rstages['lower_m']) and np.all(rooted <= rstages['upper_m']))
+        self.assertGreater(rreport['textured_cells'], 0)
+        for bad in (0., 1.5, '0.2', True):
+            with self.assertRaises(ValueError):
+                build(parts, texture_share=bad, **kwargs)
+
     def test_transposed_grid_gives_transposed_heights(self):
         parts = fixture()
         height, _, _ = build(parts)

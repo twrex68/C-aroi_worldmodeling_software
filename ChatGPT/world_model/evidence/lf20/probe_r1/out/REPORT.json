@@ -1,0 +1,522 @@
+{
+  "schema": "level-form-texture-window-v1",
+  "targets": {
+    "slope_p50_deg": 0.09933010687714824,
+    "slope_p90_deg": 0.5,
+    "relief_1km_mw_m": 1.4093996047973656,
+    "structure_hurst": 0.28
+  },
+  "registered_ranges": {
+    "slope_p50_deg": [
+      0.06728725272016169,
+      0.13137296103413482
+    ],
+    "slope_p90_deg": [
+      0.20937604352502218,
+      0.5464557850278497
+    ],
+    "relief_1km_mw_m": [
+      0.8165436553955079,
+      2.0022555541992233
+    ],
+    "structure_hurst": [
+      0.19192217536355302,
+      0.5777295002428141
+    ]
+  },
+  "registered_profile_sha256": "7166563779e6c1dfed7b663fd48127803d60415ef87582a04e87bec8e9990568",
+  "form_settings": {
+    "channel_relief_share": 0.6667,
+    "channel_profile": "saturating",
+    "upland_ratio": 0.65,
+    "cost_contrast": 2.0,
+    "hillslope_form": "graded",
+    "floor_mode": "surface",
+    "level_channel_quantile": 0.9
+  },
+  "design_relief_m": 2.1140994071960484,
+  "max_raise_m": 2.818799209594731,
+  "max_lower_m": 2.184569387435917,
+  "rows": [
+    {
+      "case": "fixture_null",
+      "seed": 20261112,
+      "texture": null,
+      "referee": {
+        "slope_p50_deg": 0.0680266616239831,
+        "slope_p90_deg": 0.20034728289420095,
+        "relief_1km_mw_m": 1.289764432850518,
+        "relief_1km_mw_m_centres": 3746,
+        "structure_hurst": 0.5785023160952512,
+        "structure_increments": {
+          "100.0": {
+            "pairs": 222488,
+            "mean_square_m2": 0.02145303332710659
+          },
+          "200.0": {
+            "pairs": 220936,
+            "mean_square_m2": 0.05866858560021775
+          },
+          "400.0": {
+            "pairs": 217832,
+            "mean_square_m2": 0.13795058522455766
+          },
+          "800.0": {
+            "pairs": 211624,
+            "mean_square_m2": 0.2978565877811137
+          },
+          "1600.0": {
+            "pairs": 199208,
+            "mean_square_m2": 0.5249928741094309
+          }
+        }
+      },
+      "wrapper_bit_exact": true,
+      "referee_equals_lb19": true,
+      "null_equals_lb19": true,
+      "gate_passed": false
+    },
+    {
+      "case": "fixture_25km",
+      "seed": 20261112,
+      "texture": 0.2,
+      "referee": {
+        "slope_p50_deg": 0.12086015423255933,
+        "slope_p90_deg": 0.3189525785192744,
+        "relief_1km_mw_m": 1.901585499787302,
+        "relief_1km_mw_m_centres": 3746,
+        "structure_hurst": 0.5334079137875989,
+        "structure_increments": {
+          "100.0": {
+            "pairs": 222488,
+            "mean_square_m2": 0.054220370851370416
+          },
+          "200.0": {
+            "pairs": 220936,
+            "mean_square_m2": 0.14554204051514338
+          },
+          "400.0": {
+            "pairs": 217832,
+            "mean_square_m2": 0.31760333529805973
+          },
+          "800.0": {
+            "pairs": 211624,
+            "mean_square_m2": 0.6319046947991168
+          },
+          "1600.0": {
+            "pairs": 199208,
+            "mean_square_m2": 1.0496602285853636
+          }
+        }
+      },
+      "gate_passed": true,
+      "checks": {
+        "controls": true,
+        "drains": true,
+        "limits": true,
+        "mean_rise_m": 0.8883580427798976,
+        "textured_cells": 141640,
+        "breached": 4,
+        "lifted": 49
+      }
+    },
+    {
+      "case": "fixture_25km",
+      "seed": 20261113,
+      "texture": 0.2,
+      "referee": {
+        "slope_p50_deg": 0.12929162811051922,
+        "slope_p90_deg": 0.3265531212127521,
+        "relief_1km_mw_m": 1.9480944134212734,
+        "relief_1km_mw_m_centres": 3746,
+        "structure_hurst": 0.525208033240223,
+        "structure_increments": {
+          "100.0": {
+            "pairs": 222488,
+            "mean_square_m2": 0.05789993020922046
+          },
+          "200.0": {
+            "pairs": 220936,
+            "mean_square_m2": 0.15435707639782742
+          },
+          "400.0": {
+            "pairs": 217832,
+            "mean_square_m2": 0.3316960361141287
+          },
+          "800.0": {
+            "pairs": 211624,
+            "mean_square_m2": 0.6427989798231194
+          },
+          "1600.0": {
+            "pairs": 199208,
+            "mean_square_m2": 1.081278188794952
+          }
+        }
+      },
+      "gate_passed": true,
+      "checks": {
+        "controls": true,
+        "drains": true,
+        "limits": true,
+        "mean_rise_m": 0.9462398786696156,
+        "textured_cells": 141915,
+        "breached": 0,
+        "lifted": 2
+      }
+    },
+    {
+      "case": "fixture_25km",
+      "seed": 20261114,
+      "texture": 0.2,
+      "referee": {
+        "slope_p50_deg": 0.11250805405238874,
+        "slope_p90_deg": 0.29969170696700764,
+        "relief_1km_mw_m": 1.7614746096887757,
+        "relief_1km_mw_m_centres": 3746,
+        "structure_hurst": 0.5304077110458145,
+        "structure_increments": {
+          "100.0": {
+            "pairs": 222488,
+            "mean_square_m2": 0.04821503330145165
+          },
+          "200.0": {
+            "pairs": 220936,
+            "mean_square_m2": 0.12736354906450617
+          },
+          "400.0": {
+            "pairs": 217832,
+            "mean_square_m2": 0.27296774564410264
+          },
+          "800.0": {
+            "pairs": 211624,
+            "mean_square_m2": 0.535591437806522
+          },
+          "1600.0": {
+            "pairs": 199208,
+            "mean_square_m2": 0.9289119374969952
+          }
+        }
+      },
+      "gate_passed": true,
+      "checks": {
+        "controls": true,
+        "drains": true,
+        "limits": true,
+        "mean_rise_m": 0.8828827481483295,
+        "textured_cells": 142270,
+        "breached": 4,
+        "lifted": 97
+      }
+    },
+    {
+      "case": "fixture_25km",
+      "seed": 20261115,
+      "texture": 0.2,
+      "referee": {
+        "slope_p50_deg": 0.1225403567326524,
+        "slope_p90_deg": 0.3310004154037973,
+        "relief_1km_mw_m": 1.8632252033437737,
+        "relief_1km_mw_m_centres": 3746,
+        "structure_hurst": 0.4876444828703264,
+        "structure_increments": {
+          "100.0": {
+            "pairs": 222488,
+            "mean_square_m2": 0.05829551774430341
+          },
+          "200.0": {
+            "pairs": 220936,
+            "mean_square_m2": 0.15238572416638554
+          },
+          "400.0": {
+            "pairs": 217832,
+            "mean_square_m2": 0.31760629164819487
+          },
+          "800.0": {
+            "pairs": 211624,
+            "mean_square_m2": 0.5901242667537897
+          },
+          "1600.0": {
+            "pairs": 199208,
+            "mean_square_m2": 0.8701452106458601
+          }
+        }
+      },
+      "gate_passed": true,
+      "checks": {
+        "controls": true,
+        "drains": true,
+        "limits": true,
+        "mean_rise_m": 0.9782664200121224,
+        "textured_cells": 142666,
+        "breached": 0,
+        "lifted": 0
+      }
+    },
+    {
+      "case": "plane_509",
+      "seed": 20261119,
+      "texture": 0.2,
+      "referee": {
+        "slope_p50_deg": 0.12740222282206204,
+        "slope_p90_deg": 0.3341675202714417,
+        "relief_1km_mw_m": 1.9045488379753692,
+        "relief_1km_mw_m_centres": 7921,
+        "structure_hurst": 0.509301656762741,
+        "structure_increments": {
+          "100.0": {
+            "pairs": 433376,
+            "mean_square_m2": 0.05959103208250881
+          },
+          "200.0": {
+            "pairs": 431508,
+            "mean_square_m2": 0.15685734668775866
+          },
+          "400.0": {
+            "pairs": 427772,
+            "mean_square_m2": 0.3325041790552426
+          },
+          "800.0": {
+            "pairs": 420300,
+            "mean_square_m2": 0.6322091237335701
+          },
+          "1600.0": {
+            "pairs": 405356,
+            "mean_square_m2": 1.0131032654423802
+          }
+        }
+      },
+      "gate_passed": true,
+      "checks": {
+        "drains": true,
+        "limits": true,
+        "mean_rise_m": 0.9460335265319308,
+        "textured_cells": 256241,
+        "breached": 0,
+        "lifted": 0
+      }
+    },
+    {
+      "case": "fixture_25km",
+      "seed": 20261112,
+      "texture": 0.35,
+      "referee": {
+        "slope_p50_deg": 0.1279982288986617,
+        "slope_p90_deg": 0.41177597581392267,
+        "relief_1km_mw_m": 2.20050048828125,
+        "relief_1km_mw_m_centres": 3746,
+        "structure_hurst": 0.5051210344089394,
+        "structure_increments": {
+          "100.0": {
+            "pairs": 222488,
+            "mean_square_m2": 0.08509302533767985
+          },
+          "200.0": {
+            "pairs": 220936,
+            "mean_square_m2": 0.2225729001920685
+          },
+          "400.0": {
+            "pairs": 217832,
+            "mean_square_m2": 0.4653943527926516
+          },
+          "800.0": {
+            "pairs": 211624,
+            "mean_square_m2": 0.8830081997356015
+          },
+          "1600.0": {
+            "pairs": 199208,
+            "mean_square_m2": 1.4164901754414332
+          }
+        }
+      },
+      "gate_passed": false,
+      "checks": {
+        "controls": true,
+        "drains": true,
+        "limits": true,
+        "mean_rise_m": 0.9753788635914168,
+        "textured_cells": 141640,
+        "breached": 0,
+        "lifted": 0
+      }
+    },
+    {
+      "case": "fixture_25km",
+      "seed": 20261113,
+      "texture": 0.35,
+      "referee": {
+        "slope_p50_deg": 0.13931319349450938,
+        "slope_p90_deg": 0.421436187855567,
+        "relief_1km_mw_m": 2.2539545131329817,
+        "relief_1km_mw_m_centres": 3746,
+        "structure_hurst": 0.49784184438648327,
+        "structure_increments": {
+          "100.0": {
+            "pairs": 222488,
+            "mean_square_m2": 0.09073803739350117
+          },
+          "200.0": {
+            "pairs": 220936,
+            "mean_square_m2": 0.23676425433030768
+          },
+          "400.0": {
+            "pairs": 217832,
+            "mean_square_m2": 0.4884491794881496
+          },
+          "800.0": {
+            "pairs": 211624,
+            "mean_square_m2": 0.9031294045254145
+          },
+          "1600.0": {
+            "pairs": 199208,
+            "mean_square_m2": 1.464622630675125
+          }
+        }
+      },
+      "gate_passed": false,
+      "checks": {
+        "controls": true,
+        "drains": true,
+        "limits": true,
+        "mean_rise_m": 1.047876823500767,
+        "textured_cells": 141915,
+        "breached": 0,
+        "lifted": 0
+      }
+    },
+    {
+      "case": "fixture_25km",
+      "seed": 20261114,
+      "texture": 0.35,
+      "referee": {
+        "slope_p50_deg": 0.11222381514800739,
+        "slope_p90_deg": 0.3818674063559459,
+        "relief_1km_mw_m": 1.975804156487527,
+        "relief_1km_mw_m_centres": 3746,
+        "structure_hurst": 0.4984505379353187,
+        "structure_increments": {
+          "100.0": {
+            "pairs": 222488,
+            "mean_square_m2": 0.0734063718168308
+          },
+          "200.0": {
+            "pairs": 220936,
+            "mean_square_m2": 0.1893890291621501
+          },
+          "400.0": {
+            "pairs": 217832,
+            "mean_square_m2": 0.3867247364667072
+          },
+          "800.0": {
+            "pairs": 211624,
+            "mean_square_m2": 0.718159589029161
+          },
+          "1600.0": {
+            "pairs": 199208,
+            "mean_square_m2": 1.1934007844201995
+          }
+        }
+      },
+      "gate_passed": true,
+      "checks": {
+        "controls": true,
+        "drains": true,
+        "limits": true,
+        "mean_rise_m": 0.9499527674180809,
+        "textured_cells": 142270,
+        "breached": 0,
+        "lifted": 0
+      }
+    },
+    {
+      "case": "fixture_25km",
+      "seed": 20261115,
+      "texture": 0.35,
+      "referee": {
+        "slope_p50_deg": 0.12331602573607746,
+        "slope_p90_deg": 0.4224528340062219,
+        "relief_1km_mw_m": 2.0787963870325257,
+        "relief_1km_mw_m_centres": 3746,
+        "structure_hurst": 0.4584072964298397,
+        "structure_increments": {
+          "100.0": {
+            "pairs": 222488,
+            "mean_square_m2": 0.08924407114579261
+          },
+          "200.0": {
+            "pairs": 220936,
+            "mean_square_m2": 0.22646734717793984
+          },
+          "400.0": {
+            "pairs": 217832,
+            "mean_square_m2": 0.44959644499839907
+          },
+          "800.0": {
+            "pairs": 211624,
+            "mean_square_m2": 0.797291320002869
+          },
+          "1600.0": {
+            "pairs": 199208,
+            "mean_square_m2": 1.1408199748574006
+          }
+        }
+      },
+      "gate_passed": false,
+      "checks": {
+        "controls": true,
+        "drains": true,
+        "limits": true,
+        "mean_rise_m": 1.0721538015111352,
+        "textured_cells": 142666,
+        "breached": 0,
+        "lifted": 0
+      }
+    },
+    {
+      "case": "plane_509",
+      "seed": 20261119,
+      "texture": 0.35,
+      "referee": {
+        "slope_p50_deg": 0.12963472257170724,
+        "slope_p90_deg": 0.43034643850207066,
+        "relief_1km_mw_m": 2.14508056640625,
+        "relief_1km_mw_m_centres": 7921,
+        "structure_hurst": 0.4796382982661165,
+        "structure_increments": {
+          "100.0": {
+            "pairs": 433376,
+            "mean_square_m2": 0.09235614401994074
+          },
+          "200.0": {
+            "pairs": 431508,
+            "mean_square_m2": 0.23639597791939118
+          },
+          "400.0": {
+            "pairs": 427772,
+            "mean_square_m2": 0.47893264293404275
+          },
+          "800.0": {
+            "pairs": 420300,
+            "mean_square_m2": 0.8662255158146328
+          },
+          "1600.0": {
+            "pairs": 405356,
+            "mean_square_m2": 1.3406811282435684
+          }
+        }
+      },
+      "gate_passed": false,
+      "checks": {
+        "drains": true,
+        "limits": true,
+        "mean_rise_m": 1.043367165672884,
+        "textured_cells": 256241,
+        "breached": 0,
+        "lifted": 0
+      }
+    }
+  ],
+  "cases_passed": 6,
+  "cases_total": 10,
+  "null_equals_lb19": true,
+  "meaning": "Window tests of the texture_share opt-in at the stop limit; no form entry written, no acceptance."
+}

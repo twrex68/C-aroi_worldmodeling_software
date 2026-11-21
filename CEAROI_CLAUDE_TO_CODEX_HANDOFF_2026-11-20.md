@@ -1,0 +1,63 @@
+# Claude to Codex handoff, 20 November 2026
+
+The author: "commit and write handoff for codex to continue work after initiating an audit on the last few days" (D-52). This hands the level-plain track back for continuation. Claude returns to the advisory role of D-34 unless the author scopes another task. A recurring terrain progress audit (prompt v5) over the window since the 16 November audit cutoff was initiated today and writes to `ChatGPT/terrain_progress_audit_20261120/`; read its REPORT.md when it lands, and treat its findings as proposals for the author, not new authority.
+
+## Read in this order
+
+1. This handoff.
+2. `AGENTS.md`, the dated entries from 17 November onward (attempt 23 and the level-plain track through D-51).
+3. `ChatGPT/world_model/AUTHOR_DECISION_LOG_2026-11-15.md`, decisions D-35 to D-52 and the open-decision list at its tail.
+4. `ChatGPT/world_model/LEVEL_PLAIN_REFEREE_BINDING_2026-11-19.md` (round lb19) and `ChatGPT/world_model/LEVEL_FORM_VARIANT_2026-11-20.md` (round lf20): the two records this handoff summarizes.
+5. `CEAROI_CODEX_TO_CLAUDE_HANDOFF_2026-11-17.md` and `CEAROI_TERRAIN_PRODUCTION_HANDOFF_2026-11-16.md` for the state they carried; both remain correct history.
+6. The coding master prompt (`consulting - claude/proposed_prompts/CEAROI_CODING_MASTER_PROMPT_2026-11-16.md`) and audit prompt v5 still govern.
+
+## What is true now
+
+**The level plain is its own district class (D-40) with a registered referee.** Attempt 23 was judged "Not yet" the intended plain; the inland frame's 0.06 m per km fall is a different, far gentler class than the tilted-plain references behind the rolling-plain ranges.
+
+**The bank** (D-41 to D-45, rounds lv18/lt18/lq18, merged in PR 103): seven confirmed windows, four referee-grade bare-earth (Red River Valley, Mississippi Delta, Florida flatwoods, Manitoba Lake Agassiz) and three screen-grade GLO-30 DSM (Alfold, Pampas, Riverine Plain; the DTM contract rule keeps them out of the referee). Llano and Po measured tilted and are kept as negative controls. Confirmed WorldCover exclusion masks; eligible shares 91.8 to 98.7 percent.
+
+**The registered ranges** (lb19 under D-49; registered under D-50): `ChatGPT/world_model/profiles/level_plain_registered_ranges_v1.json` (sha256 7166563779e6c1dfedb7663fd48127803d60415ef87582a04e87bec8e9990568) binds the measured four-example envelope as the level_interior_plain referee ranges: slope p50 [0.067287, 0.131373] degrees, p90 [0.209376, 0.546456], 1 km mw relief [0.816544, 2.002256] m, Hurst [0.191922, 0.577730]. These are registered numbers: they move only on the author's word. The 4 km keys stay observed context (Manitoba-only support: section-line roads defeat every US 4 km stencil). The file is classified world_policy in `profiles/INDEX.json` (a gap the lf20 full suite caught; rule added).
+
+**The calibrated form** (lf20 under D-51): `plains_level_interior_v1` in producer `l3_plains_stage_v152.py` (v151 byte for byte plus one table entry; patcher `_s12_patchers/make_plains_stage_v152.py`). It is the level-channel form plus the new opt-in constructor lever `texture_share=0.2` in `world_model/network_first.py`: a bounded zero-mean height texture from the EXISTING registered noise field (0.2 of the design relief), applied after grading, clamped at the coarse surface in floors-follow mode and at the lower limit in root mode, re-strictified by the existing descent and pit machinery. The noise gains a height role only inside the opt-in; the null path is bit-exact against the unchanged v151 wrapper and reproduces the lb19 referee exactly. Mechanism of the two margins it closes: the noise previously only modulated slope and routing cost, never height, so the surface was too coherent (Hurst over the registered ceiling) while grading compressed the slope tail (p90 under the floor). Window tests at the stop limit: 0.2 passes ALL FOUR registered ranges on the frozen bf14 fixture (four seeds) and the 509x509 analytical plane; 0.35 pushes relief above its ceiling and was rejected. The v152 producer route gives referees identical to the direct constructor on all five cases.
+
+**Adapter**: `district_carver.py` NETWORK_FORM_CODE_PATHS and the network_form import now bind v152 (profiles binding district_carver.py's hash need fresh identities). REAL_NETWORK_FORMS is unchanged: the new form has NO real-unit binding and no real scope.
+
+**Tests**: focused 32/32 in the two touched modules; full suite 487 tests, zero skips, through run_contract_tests_v5 in an owned worker (lf20 tests_r3). Not attested: the suite ran on the pre-commit tree whose in-scope hashes equal the committed content; writing a committed-revision attestation (the ri16 `attest.py` capture/check/attest pattern) is the first step if a PR is to be posted.
+
+**Independent verification**: lb19 verify_r1, 17 checks; lf20 verify_r2, 22 checks, including gates recomputed from the registered profile and the byte-prefix proof of v152.
+
+## What is committed
+
+The scoped commit of 20 November on `claude/network-first-constructor-20261115` (content on top of the PR-103 merge ead19fb7a) carries: the D-47 to D-52 record entries (AGENTS.md, the decision log), the lb19 round (text evidence; the four FRAME.npz window frames, about 214 MB, stay untracked and inventoried in `evidence/lb19/checkpoint/RETENTION.json`), the registered profile and its INDEX.json rule, the lb19 and lf20 records, the lf20 round (scripts, receipts, reports, checkpoint; work dirs excluded), `network_first.py`, `district_carver.py`, producer v152 and its patcher, the two test modules, the ledger and retention charges, and this handoff. Left out on purpose, as before: the two modified canon_final biology files and older sessions' untracked folders. No push or PR was requested; merge and any PR happen only on the author's word, with a committed local attestation per the 13 November policy.
+
+## Accounting
+
+Attempts 23/23 (none released). Layouts 202 against allowance 162; the historical 40 overrun is preserved. Output allowance remaining 2,191,997,989 bytes after the lf20 close (6,184,845 charged once, folding in the previously uncharged D-50 registration files). Ordinary non-test balance 0.83 seconds; the standing 600-second/4 GiB intended-short-test authority covers test-scope jobs with actual-use accounting. lb19: ten owners, 107.482341 s, five retained failures. lf20: seven owners, 288.581518 s, two retained failures (tests_r2, the INDEX gap; verify_r1, a verifier misread of the failure-entry pairs). Checkpoints: `evidence/lb19/checkpoint/CHECKPOINT.json`, `evidence/lf20/checkpoint/CHECKPOINT.json`.
+
+## Open for the author (do not start these without the word)
+
+1. **Wider-plane execution scope** (open decision 28 item 3): a 50 to 100 km analytical plane exceeds the registered 262,144-cell component guard. Required before producer integration on a real frame or any real attempt of the level form; the two-size rule is satisfied only up to 509x509 (12.7 km from support).
+2. **Three more bare-earth level-plain examples** (28 item 4): `condition_targets` needs seven qualified cores; the bank has four referee-grade. Candidate routes recorded in the lb19/lq18 records (more 3DEP/HRDEM regions; Hungary/Argentina/Victoria finer-support probes all failed and are retained with limitations). This also eases the flagged USGS concentration.
+3. **The C-supplement through-rivers** (27 c): the author draws one to three rivers across the inland plain as authored controls whose levels hold (D-8). They carry the large-scale structure the level class deliberately lacks.
+4. **The high-block district module** and **decision 7** (trunk-rooted tiles and dispatch) are unchanged.
+
+A real attempt of the level form would also need: a real-unit binding for `plains_level_interior_v1` (REAL_NETWORK_FORMS deliberately excludes it today), an author-released attempt, and level-plain targets from `condition_targets` once seven cores exist (until then the lb19 "aimed" targets are calibration inputs, not qualified conditioning).
+
+## Pitfalls carried forward
+
+- The planet is Cëaroi's: never Earth degree constants; derive analytical-plane frames from the bf14 fixture frame (`evidence/bf14/baseline_r1/out/CONFIG.json`), parallel step shrunk to stay under 50 m.
+- Non-ASCII project path: copy the certifi bundle to an ASCII temp path and set BOTH CURL_CA_BUNDLE and GDAL_CURL_CA_BUNDLE before importing rasterio; the model venv has PIL only (no matplotlib/rasterio); the GIS env is `gis_conversion_pilot_20261002_v1/.venv`.
+- TESTS.json failure entries are [name, traceback] pairs, not strings (the verify_r1 lesson).
+- Any new profile file needs a `profiles/INDEX.json` rule or the suite fails (the tests_r2 lesson).
+- The stop limit is two settings per experiment; registered numbers move only on the author's word; every form runs at two or more sizes before a real run; one new opt-in lever per change with a bit-exact null path proven on real construction, not only unit fixtures.
+- Style law: no em dashes anywhere.
+
+## Suggested order of work for Codex
+
+1. Read the 20 November audit report when it lands; present anything it asks the author.
+2. If the author wants the work published: write the committed-revision attestation (ri16 `attest.py` pattern, suite in one owned worker), then open the PR; merge only on the author's word.
+3. Put decision 28 items 3 and 4 to the author as concrete proposals with exact numbers (the lb19 record has the scope argument; the lq18 record has the source routes).
+4. On the author's releases, in this order: more bare-earth examples to seven cores, the wider-plane calibration, then the real-unit binding and a proposed real attempt of the level form on the inland plain, with the C-supplement rivers as authored controls when the author supplies them.
+
+No terrain is accepted; no source is admitted beyond the confirmed windows; the full LP plate stays held.
