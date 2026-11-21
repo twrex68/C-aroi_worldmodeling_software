@@ -4,6 +4,8 @@
 
 ## Critical path
 
+**21 November, first two-class join verified.** Step 2's manufactured proof passed for the west-dipping LP-E008 front and the adjacent LP-E024 A1 rolling plain. The two native receiver paths end in separate inland reservoirs. The real land pilot still needs measured D02 front geometry, elevation and protection controls on the actual footprint, and the real dispatch decision. For the coastal proof in step 3, choose a contact that drains to the designated sea. [Terrain, outlets and restart checks](evidence/mj21/REPORT.md)
+
 | Order | Work and owner | Exit evidence |
 |---|---|---|
 | 1. Bind the actual LP instances | The integrator uses the v9 district inventory and v4 boundary contracts. For each of 105 instances, bind the authored or supported subclass, receiving water, neighboring instances, controls, stage owner, example bank and remaining holds. Use D-40 for the interior level plain. Resolve the high block from its mapped structure and controls before dispatch. | Every selected pilot cell has one land, island, water or bed owner and an explained transition. A disputed assignment stays explicit. The current manifest v6 remains a 25 m planning identity until the actual 50 m runner is ready. |

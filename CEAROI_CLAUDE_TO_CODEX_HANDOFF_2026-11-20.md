@@ -1,5 +1,7 @@
 # Claude to Codex handoff, 20 November 2026
 
+**21 November, first manufactured join (D-55).** LP-E024 A1 and the new LP-E008 front join across two native L8 transfers to separate endorheic reservoirs. Two dispatch orders at two sizes and an interrupted larger run reproduced terrain and outlets exactly. The real front still requires geological reference qualification and native control levels. [Results and recovery evidence](ChatGPT/world_model/evidence/mj21/REPORT.md)
+
 **21 November follow-through (D-54).** Both approved wider planes passed. All three source routes were pursued and the bank remains at four bare-earth cores. [Verified results and first-join requirements](ChatGPT/world_model/evidence/ds21/REPORT.md).
 
 **District build and procurement (D-53).** The [LP-first architecture](ChatGPT/world_model/LP_DISTRICT_CARVER_ARCHITECTURE_2026-11-20.md) identifies class dependencies, worker assignments and the marine join. The [data index](ChatGPT/world_model/evidence/dp20/verify_r1/out/DATA_INDEX.json) locates the two new regional DTMs, their feature layers and the retained terrestrial and marine inputs.

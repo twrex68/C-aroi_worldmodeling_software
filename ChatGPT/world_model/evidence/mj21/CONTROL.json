@@ -1,0 +1,66 @@
+{
+  "run_id": "mj21",
+  "decision": "D-55",
+  "authority": "Manufactured LP-E024/LP-E008 join, native bindings, front operator, order and restart proof; standing supervised short tests under 600 s and 4 GiB each.",
+  "attempts_started": 0,
+  "layouts_started": 0,
+  "source_acquisition": false,
+  "jobs": [
+    {
+      "memory_bytes": 4294967296,
+      "output_bytes": 20000000,
+      "sha256": "c1bd2d76147ff3777c83c6f3da3757f195ccfff6f9f53089a7ccd27f4387abb9",
+      "id": "bind_r1",
+      "wall_seconds": 180,
+      "worker": "ChatGPT/world_model/evidence/mj21/bind.py"
+    },
+    {
+      "worker": "ChatGPT/world_model/evidence/mj21/route.py",
+      "wall_seconds": 180,
+      "sha256": "a9f651fba382ab7cc0967a06381e039135e7b18a00d9cbce1f04ccf7ba2c7dc9",
+      "id": "bind_r2",
+      "memory_bytes": 4294967296,
+      "output_bytes": 20000000
+    },
+    {
+      "output_bytes": 20000000,
+      "id": "probe_r1",
+      "worker": "ChatGPT/world_model/evidence/mj21/experiment.py",
+      "memory_bytes": 4294967296,
+      "sha256": "f4a4fed9126d5e23aef765a42e7f6dbc101b6d4befc28ca2ba798f71feb1f9ec",
+      "wall_seconds": 180
+    },
+    {
+      "output_bytes": 20000000,
+      "id": "interrupt_r1",
+      "memory_bytes": 4294967296,
+      "worker": "ChatGPT/world_model/evidence/mj21/experiment.py",
+      "sha256": "f4a4fed9126d5e23aef765a42e7f6dbc101b6d4befc28ca2ba798f71feb1f9ec",
+      "wall_seconds": 180
+    },
+    {
+      "memory_bytes": 4294967296,
+      "worker": "ChatGPT/world_model/evidence/mj21/experiment.py",
+      "sha256": "f4a4fed9126d5e23aef765a42e7f6dbc101b6d4befc28ca2ba798f71feb1f9ec",
+      "id": "resume_r1",
+      "wall_seconds": 180,
+      "output_bytes": 20000000
+    },
+    {
+      "sha256": "88df1884521a95a849e6899bfaa343b85c428cda67ad9d66067239b16ea0201e",
+      "worker": "ChatGPT/world_model/evidence/si14/run_checks_progress.py",
+      "id": "tests_r1",
+      "memory_bytes": 4294967296,
+      "wall_seconds": 600,
+      "output_bytes": 20000000
+    },
+    {
+      "memory_bytes": 4294967296,
+      "output_bytes": 20000000,
+      "id": "verify_r1",
+      "wall_seconds": 180,
+      "worker": "ChatGPT/world_model/evidence/mj21/verify.py",
+      "sha256": "77bbacb2effe95cc6332893b3f61dcd1f59679a658242decbeabc4fd11dd8b14"
+    }
+  ]
+}

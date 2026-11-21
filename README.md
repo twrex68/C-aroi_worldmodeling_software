@@ -1,5 +1,7 @@
 # Cëaroi World Modeling Software
 
+**21 November, first manufactured LP district join.** The LP-E008 collision front and the LP-E024 A1 rolling plain drain across two native transfers to inland reservoirs 5041 and 5064. Both dispatch orders at two sizes and a restart on the larger grid reproduce every height, receiver and outlet assignment. The next land step is D02 front qualification and real control binding. [Join results and remaining work](ChatGPT/world_model/evidence/mj21/REPORT.md)
+
 **20 November, Codex follow-through.** Both network-first routes now report constructor lifts and breaches. The frozen 49-lift, four-breach witness preserves every height, stage and referee value. The working-tree suite passes 488 tests. The level interior plain still needs a wider measured plane and three more qualified bare-earth cores. [Results and two proposed releases](ChatGPT/world_model/evidence/tr20/WORK.md).
 
 **17 November real comparison and Claude handoff:** [Start with the Codex-to-Claude handoff](CEAROI_CODEX_TO_CLAUDE_HANDOFF_2026-11-17.md). Released attempt 23 completed once in 144.52 seconds at 5.08 GiB. Independent saved-field checks pass, every cell drains, and all four unchanged referee ranges are met; relief rises from 17.79 to 26.73 m. [The single comparison sheet](ChatGPT/world_model/evidence/rl17/render_r1/out/REVIEW.png) is ready for the author's assessment. Shape comparisons remain mixed after regional tilt is removed; the high block is substantially raised. No terrain is accepted. Attempts 23/23; layouts 199/159, preserving the historical overrun. No further attempt or layout is released.
@@ -132,7 +134,7 @@ The [14 November audit](ChatGPT/terrain_progress_audit_20261114/REPORT.md) cover
 
 The [20 November district-carver architecture and data plan](ChatGPT/world_model/LP_DISTRICT_CARVER_ARCHITECTURE_2026-11-20.md) covers the twelve classes present across LP’s 105 mapped instances, names the first real contacts to test, and sets out the path through islands, final shorelines and bathymetry. Its [data index](ChatGPT/world_model/evidence/dp20/verify_r1/out/DATA_INDEX.json) identifies the new Ruby Valley and Wisconsin inputs plus retained assets for the build.
 
-On 21 November the level form passed the 50 km and 100 km analytical planes. The reference bank remains at four cores. The [scale results and first-join dependencies](ChatGPT/world_model/evidence/ds21/REPORT.md) identify the next D09/D02 integration proof and its native control requirements.
+On 21 November the level form passed the 50 km and 100 km analytical planes. Its reference bank remains at four cores. The first manufactured D09/D02 join used the rolling subtype. [Level-plain results](ChatGPT/world_model/evidence/ds21/REPORT.md) · [Two-class join proof](ChatGPT/world_model/evidence/mj21/REPORT.md)
 
 The third real inland comparison is complete as attempt 23. The immediate task is the author's assessment of its existing review sheet and the evidence in the 17 November Claude handoff. The selected form and registered ranges remain fixed; further changes follow an actual scoped instruction. No additional real attempt or layout is released. The method is network-first construction; the earlier projector line is closed.
 
