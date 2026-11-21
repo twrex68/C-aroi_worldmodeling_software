@@ -1,5 +1,7 @@
 # Claude to Codex handoff, 20 November 2026
 
+**21 November, C2 pilot controls (D-57).** The 62 historical LP-E008/LP-E024 seam donors have individual C2 sink assignments and retain their L8 IDs. Every cell of the 50 m input drains to a sanctioned sink. One of the 60 current C2 seam donors changes destination on that input and must recover its native outlet on the candidate. Attempt 24 awaits approval of a diagnostic with the unqualified D02 prototype and two fixed perimeter exceptions. [Verified controls and request](ChatGPT/world_model/evidence/rc21/REPORT.md)
+
 **21 November, real join preflight (D-56).** The three mapped front comparisons and native protection binding are complete at screening grade. The first real join request is conditional on resolving the L8/C2 drainage conflict and D02 reference-use scope. No attempt has been spent. [Results and exact proposal](ChatGPT/world_model/evidence/fq21/REPORT.md)
 
 **21 November, first manufactured join (D-55).** LP-E024 A1 and the new LP-E008 front join across two native L8 transfers to separate endorheic reservoirs. Two dispatch orders at two sizes and an interrupted larger run reproduced terrain and outlets exactly. The real front still requires geological reference qualification and native control levels. [Results and recovery evidence](ChatGPT/world_model/evidence/mj21/REPORT.md)

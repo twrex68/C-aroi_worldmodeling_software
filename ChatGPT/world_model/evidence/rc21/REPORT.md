@@ -1,0 +1,35 @@
+# C2 controls for the LP-E008 / LP-E024 pilot
+
+**21 November 2026, D-57.** C2 elevations and sanctioned sinks now govern this pilot. Each of the 62 historical seam donors has a verified C2 destination and retains its L8 port, receiver, reservoir and former terminal for lineage. The earlier 42 impossible uphill assignments are retired. The requested next decision is whether to spend attempt 24 on a diagnostic with the frozen D02 prototype. One current C2 seam donor needs to recover its native destination on the generated terrain. [Approval scope](APPROVAL_SCOPE.json) · [Sealed inputs, differences and verification](verify_r4/out/REQUEST.json)
+
+## The three ambiguous historical groups
+
+The assignments follow strict native descent on Cëaroi's sheet metric. Each table entry gives a native sink as (row, column) and the number of historical donors that reach it. Routing by reservoir ID alone would have lost these splits.
+
+| L8 reservoir | Former terminal | Donors | Sanctioned C2 destinations and counts |
+|---|---|---:|---|
+| 5041 | (4074, 3760) | 9 | (4069, 3745) × 3, (4118, 3757) × 6 |
+| 5064 | (4100, 3755) | 16 | (4084, 3745) × 3, (4086, 3744) × 2, (4088, 3744) × 3, (4091, 3744) × 3, (4093, 3746) × 1, (4096, 3745) × 4 |
+| 5064 | (4109, 3749) | 12 | (4100, 3744) × 3, (4108, 3748) × 9 |
+
+The two single-destination groups contribute another 19 and six donors, all draining to (4118, 3757). Of the 62 historical donors, 48 keep their L8 first receiver. At native resolution the C2 network itself has 60 seam crossings, 97 exterior entries and 38 exits. All 1,950 native cells reach one of 41 sanctioned destinations. The D-55 witnesses at (4056, 3743) and (4104, 3743) drain to (4118, 3757) outside the pilot at 175.678 m and (4108, 3748) inside at 266.047 m. Both destinations reproduce on the 50 m input. [Per-donor crosswalk, elevations, traces and lineage](bind_r1/out/C2.json)
+
+## What passed on the real input
+
+The 65 by 30 native rectangle covers rows 4048 through 4112 and columns 3734 through 3763 inclusive. Subdivision by 45 and 39 retains the native centers and gives a 2,925 by 1,170 chart. Whole native protection and perimeter areas remain fixed. Stages for the actual ports, sinks and two witnesses are fixed at their centers. The union is 412 fixed native centers, 481,008 fixed chart heights and 2,941,242 editable chart cells. The 118 structurally protected native samples occupy 207,090 chart cells. [Chart binding](chart_r2/out/CHART.json)
+
+The interpolation follows C2 native drainage diagonals, snapping a diagonal to the nearest chart column at each row. A quadrilateral without a prescribed diagonal uses the opposite corner pair with lower mean height. This is a pilot interpolation choice. The independent reconstruction agreed within 9.1e-13 m and all 82,082 designated chart steps strictly descend. Float32 absolute heights erased 868 steps on 22 native arcs, including an arc with just one float32 elevation increment across its entire native length. The verified interface carries absolute stages, final heights and checkpoints in float64, and adds the existing producers' elevation changes in metres. The zero-change path preserved every bit on the real input. Both dispatch orders at both manufactured sizes and recovery in a fresh process reproduced the clean heights, raw receivers and outlet identities. [Independent controls](verify_r1/out/VERIFY.json) · [Two-size carver runs and real null path](prepare_r1/out/TRANSPORT.json) · [Recovery](prepare_r3/out/RECOVERY.json)
+
+The independent readback traced the steepest physical D8 neighbor on the uncarved input from **all 3,422,250 cells** to **43 sanctioned sinks**. It followed 51,018 exterior samples, including paths that re-enter the pilot. There are zero unresolved exits or additional sinks. The earlier crop-only check left some exterior routes open and is superseded by this full trace. All 62 historical seam donors retain their native C2 destination. Across all 1,950 native centers, 1,921 retain that destination at the finer scale. [Exterior continuation](verify_r3/out/EXTERIOR.json) · [Independent all-cell readback and all 29 differences](verify_r4/out/REQUEST.json)
+
+## Conditions for attempt 24
+
+**Current seam.** Of the 60 actual C2 seam donors, 59 retain their native outcome on the fine input. The additional donor at (4111, 3743) drains to (4113, 3744) on that input. Its required native destination is (4108, 3748). Its path can be affected by editable terrain. Require the saved candidate to deliver 60 of 60 and all 62 historical donor destinations. Whether the frozen carvers achieve this is unproven.
+
+**Fixed perimeter.** From (4102, 3734) the fine input reaches (4104, 3732) in place of the native (4104, 3737). From (4112, 3734) it reaches (4113, 3734) in place of (4112, 3740). Every routing choice along these two paths is fixed within the pilot or belongs to the immutable exterior. The proposal asks the author to approve the two fine destinations. For the other 26 off-seam differences with an editable neighbor the proposal requires sanctioned drainage and reporting of the final, fine-input and native destinations. All other fixed-height and seam obligations still apply. [Proposed conditions](APPROVAL_SCOPE.json)
+
+**D02 qualification.** At a matched 4 km span the prototype valley is 2,166 m wide and 35 m deep. The mapped medians are 342 m / 274 m at Pallars, 1,176 m / 470 m at Bauges and 983 m / 121 m at Canterbury. Three of eight preferred landscapes have measured screening sections. Zero qualify as structural cores. The bank still needs mapped front, hinterland and foreland roles, dated water and works exclusions and sufficient eligible coverage. The normal target is 7 to 15 cores, typically 1,000 to 5,000 km² each and at least 10,000 km² eligible overall. These measurements support a diagnostic of the present join. Front qualification and terrain acceptance remain separate author decisions. [Measured reference sections and support limits](../fq21/REPORT.md)
+
+**Release requested.** One diagnostic attempt on this contact, one review layout, zero retries, 900 owned seconds (600 generation, 180 independent readback, 120 review), 8 GiB per worker, four CPUs and one numerical thread. Cap retained output at 350,000,000 bytes from the existing allowance with 64 GiB disk free. The real runner must validate the released scope and input identities before starting. Reopen the saved float64 terrain, check all 481,008 fixed heights, raw drainage including exterior routes, both seam sets, D09 gates and D02 width/incision. An unsuccessful candidate consumes the attempt and is retained. Attempt 24 awaits the author's word. [Machine-readable proposal](APPROVAL_SCOPE.json)
+
+Ten owned short jobs include the retained float32 failure and the deliberate interrupted checkpoint (exit 86). The existing 491-test suite applies to the D-55 production revision. This round tested the pilot interface and evidence workers. Attempts stand at 23/23 and layouts at 202/162. [Owner and storage close](checkpoint/CHECKPOINT.json)

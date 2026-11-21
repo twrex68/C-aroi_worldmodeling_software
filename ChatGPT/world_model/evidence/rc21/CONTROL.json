@@ -1,0 +1,89 @@
+{
+  "run_id": "rc21",
+  "decision": "D-57",
+  "authority": "Verify C2 catchments, actual outlet continuity, L8 donor lineage and projected real-pilot controls. Prepare scope for approval.",
+  "attempts_started": 0,
+  "layouts_started": 0,
+  "jobs": [
+    {
+      "output_bytes": 30000000,
+      "id": "bind_r1",
+      "wall_seconds": 120,
+      "worker": "ChatGPT/world_model/evidence/rc21/bind.py",
+      "memory_bytes": 4294967296,
+      "sha256": "451ffcc516cbfc9361e4924f33efff3d275b262cbf64cf5c53a90a30477d4c0b"
+    },
+    {
+      "id": "chart_r1",
+      "worker": "ChatGPT/world_model/evidence/rc21/chart.py",
+      "sha256": "4508741a66c0ad71ffa41f5a14026860acdb2995505201948f0268134626d09a",
+      "memory_bytes": 4294967296,
+      "wall_seconds": 120,
+      "output_bytes": 30000000
+    },
+    {
+      "output_bytes": 50000000,
+      "memory_bytes": 4294967296,
+      "worker": "ChatGPT/world_model/evidence/rc21/chart_f64.py",
+      "id": "chart_r2",
+      "wall_seconds": 120,
+      "sha256": "190c9e6b3d8193e788e7db93a25035cb86a27fd68222160c9ee03fbe4867fe15"
+    },
+    {
+      "output_bytes": 30000000,
+      "id": "verify_r1",
+      "wall_seconds": 120,
+      "sha256": "30f95026d180e1468e5697c7b1cb08293ee900d3be83dbff2aa17643d9e35243",
+      "worker": "ChatGPT/world_model/evidence/rc21/verify.py",
+      "memory_bytes": 4294967296
+    },
+    {
+      "sha256": "ec16da66333ffd24a3635cd87f700cf44c91ea68dc75a78e0c9a451f690b080e",
+      "worker": "ChatGPT/world_model/evidence/rc21/receivers.py",
+      "memory_bytes": 4294967296,
+      "wall_seconds": 120,
+      "id": "verify_r2",
+      "output_bytes": 30000000
+    },
+    {
+      "sha256": "2a07b8c9ec2e52026a34a9bf2443ee5272c6787f652436c36a4618ecb8ab8127",
+      "wall_seconds": 180,
+      "id": "verify_r3",
+      "worker": "ChatGPT/world_model/evidence/rc21/exterior.py",
+      "memory_bytes": 4294967296,
+      "output_bytes": 30000000
+    },
+    {
+      "sha256": "b55eefd18fb69a499137c4bf713a6681f852d1a2d02c66c144570ef69e715dad",
+      "id": "prepare_r1",
+      "worker": "ChatGPT/world_model/evidence/rc21/transport.py",
+      "wall_seconds": 180,
+      "memory_bytes": 4294967296,
+      "output_bytes": 30000000
+    },
+    {
+      "output_bytes": 30000000,
+      "memory_bytes": 4294967296,
+      "worker": "ChatGPT/world_model/evidence/rc21/transport.py",
+      "wall_seconds": 120,
+      "sha256": "b55eefd18fb69a499137c4bf713a6681f852d1a2d02c66c144570ef69e715dad",
+      "id": "prepare_r2"
+    },
+    {
+      "id": "prepare_r3",
+      "sha256": "b55eefd18fb69a499137c4bf713a6681f852d1a2d02c66c144570ef69e715dad",
+      "memory_bytes": 4294967296,
+      "wall_seconds": 120,
+      "worker": "ChatGPT/world_model/evidence/rc21/transport.py",
+      "output_bytes": 30000000
+    },
+    {
+      "worker": "ChatGPT/world_model/evidence/rc21/seal.py",
+      "id": "verify_r4",
+      "sha256": "a2c0b4ce10e99baacef0c47cacc578afb493c474dc750ad63ba07c6bdd54a312",
+      "output_bytes": 30000000,
+      "memory_bytes": 4294967296,
+      "wall_seconds": 180
+    }
+  ]
+}

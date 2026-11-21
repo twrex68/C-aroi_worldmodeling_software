@@ -1,5 +1,7 @@
 # Cëaroi World Modeling Software
 
+**21 November, C2 pilot controls (D-57).** The 62 historical LP-E008/LP-E024 seam donors have individual C2 sink assignments and retain their L8 IDs. Every cell of the 50 m input drains to a sanctioned sink. One of the 60 current C2 seam donors changes destination on that input and must recover its native outlet on the candidate. Attempt 24 awaits approval of a diagnostic with the unqualified D02 prototype and two fixed perimeter exceptions. [Verified controls and request](ChatGPT/world_model/evidence/rc21/REPORT.md)
+
 **21 November, first real join scoped.** Measurements from three mapped gorges show the manufactured collision front is wider and shallower at matched support. The LP-E008/LP-E024 native elevations and protections are bound. The earlier routing grid assigns 42 fixed starts to exits or terminals at equal or higher elevations. The real attempt awaits a routing ruling and a qualified front or an explicit diagnostic scope. [Qualification and approval proposal](ChatGPT/world_model/evidence/fq21/REPORT.md)
 
 **21 November, first manufactured LP district join.** The LP-E008 collision front and the LP-E024 A1 rolling plain drain across two native transfers to inland reservoirs 5041 and 5064. Both dispatch orders at two sizes and a restart on the larger grid reproduce every height, receiver and outlet assignment. The next land step is D02 front qualification and real control binding. [Join results and remaining work](ChatGPT/world_model/evidence/mj21/REPORT.md)
