@@ -4,6 +4,8 @@
 
 ## Critical path
 
+**D-58, real land contact held.** The D09 forest stopped before covering its real input. The saved D02 front has 220 unintended sinks. The first land join now needs a height-free connectivity check on the exact D09 context and a front that can demonstrate strict routing beside fixed terrain. Attempt 24 and its layout have been consumed. [Pilot measurements and failure evidence](evidence/jp21/REPORT.md)
+
 **D-57, real land contact.** C2 resolves the D-56 routing decision. All 62 historical donor destinations and both D-55 witnesses reproduce at 50 m. One current C2 seam donor must recover its native outlet in the candidate. The next decision is a single diagnostic attempt with the frozen front and the two identified perimeter bindings. Structural qualification of D02 remains open. [Measured control differences and proposed release](evidence/rc21/REPORT.md)
 
 **D-56, first real land contact.** Use Pallars, Bauges and Canterbury foothills for the front. Arthur's Pass is a hinterland lead. The D-55 front measures wide and shallow at all three mapped sites' median 4 km comparisons. The pilot crop has 118 protected margin samples. Forty-two fixed start-to-destination assignments violate downhill drainage on C2 under the provisional L8 contract. The next author decision is which routing record governs the real crop, with front qualification or explicit prototype diagnostic scope before execution. [Measured sections and real land pilot scope](evidence/fq21/REPORT.md)

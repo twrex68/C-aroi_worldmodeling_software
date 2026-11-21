@@ -1,5 +1,7 @@
 # Claude to Codex handoff, 20 November 2026
 
+**21 November, attempt 24 consumed (D-58).** LP-E008 saved its D02 front. The LP-E024 drainage forest stopped before it covered the editable plain, so the real join failed. All 296,669 fixed front heights and both perimeter exceptions passed. The saved front has 220 unintended sinks. The southern 4 km section measured 1,513 m wide and 31.1 m deep. Attempts are 24/24. [Readback and review sheet](ChatGPT/world_model/evidence/jp21/REPORT.md)
+
 **21 November, C2 pilot controls (D-57).** The 62 historical LP-E008/LP-E024 seam donors have individual C2 sink assignments and retain their L8 IDs. Every cell of the 50 m input drains to a sanctioned sink. One of the 60 current C2 seam donors changes destination on that input and must recover its native outlet on the candidate. Attempt 24 awaits approval of a diagnostic with the unqualified D02 prototype and two fixed perimeter exceptions. [Verified controls and request](ChatGPT/world_model/evidence/rc21/REPORT.md)
 
 **21 November, real join preflight (D-56).** The three mapped front comparisons and native protection binding are complete at screening grade. The first real join request is conditional on resolving the L8/C2 drainage conflict and D02 reference-use scope. No attempt has been spent. [Results and exact proposal](ChatGPT/world_model/evidence/fq21/REPORT.md)

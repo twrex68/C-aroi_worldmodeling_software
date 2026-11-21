@@ -1,0 +1,24 @@
+Traceback (most recent call last):
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\ChatGPT\world_model\evidence\jp21\candidate.py", line 125, in <module>
+    generate(a.root,a.out)
+    ~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\ChatGPT\world_model\evidence\jp21\candidate.py", line 92, in generate
+    raw, stages, report, noise_info = construct_plain(base[:,split:].astype(np.float32),
+                                      ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        np.zeros_like(ctx),ctx,ports,frame,scope,dist,cfg)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\ChatGPT\world_model\evidence\jp21\candidate.py", line 47, in construct_plain
+    result, stages, report = network_first.construct(
+                             ~~~~~~~~~~~~~~~~~~~~~~~^
+        base, authored & ~context, context, ports, geometry, noise, distance,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        targets=targets, max_raise_m=2.*relief, max_lower_m=1.55*relief,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        taper_m=cfg["taper_m"], design_relief_m=design, **form)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\ChatGPT\world_model\network_first.py", line 517, in construct
+    _require(len(order) == n, 'Editable support is not connected to fixed support')
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\ChatGPT\world_model\network_first.py", line 30, in _require
+    raise ValueError(message)
+ValueError: Editable support is not connected to fixed support
