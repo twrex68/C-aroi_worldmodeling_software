@@ -4,6 +4,8 @@
 
 ## Critical path
 
+**D-63, D02 valley placement limits the next land diagnostic.** The mapped references yield 30 visible comparisons and zero clean structural referee sections. Both bounded settings made the southern prototype section narrower and deeper, but the slot lies 7.02 km outside the area feeding the named crossing. The northern slot lies 5.02 km outside its catchment and sits on a C2 side slope. Reuse the attempt 26 join for drainage evidence. Before a new real run, identify a connected valley station with complete physical cross-section support and a matched structural reference. [Reference grades and bounded results](evidence/sq21/REPORT.md)
+
 **D-62, first real two-district drainage proof.** The saved LP-E008/LP-E024 diagnostic routed the entire footprint to 43 sanctioned sinks, including every required seam donor. The repaired D09 rolling plain passed all four registered morphology ranges. The D02 prototype has one measurable southern section, visible angular steps and zero qualified structural cores. The coastal, island and marine district joins still require their own evidence. [Attempt 26 measurements and review sheet](evidence/jn21/REPORT.md)
 
 **D-61, bounded native D09 repair verified.** The frozen constructor reproduced the capped pit and uphill fixed receiver on both crops. All cells on the two repaired native surfaces drain through their declared exits. At full scale, only the original parent and registered port set have been checked. The proposed next diagnostic reuses the verified D02 front and measures the repaired D09 terrain and seam on the same C2 footprint. [Results and release scope](evidence/pr21/REPORT.md)

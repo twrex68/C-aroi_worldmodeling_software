@@ -493,7 +493,15 @@ Author: "Approve attempt 26 as scoped. Reuse the saved D02 front from attempt 25
 
 One attempt and one review layout consumed. All 29 diagnostic checks passed on the saved join, including 3,422,250 cells to 43 sanctioned sinks, 481,008 exact fixed elevations, all 60 current and 62 historical donors, both fixed exceptions and the prescribed crossing. D09 passed slope p50 2.058227°, slope p90 3.983899°, 1 km relief 32.673085 m and Hurst 0.722957. At the southern D02 witness the 2 km and 4 km sections measured 730.05 m / 9.77 m and 1,512.95 m / 31.09 m (width / incision). The northern axis hit the search limit. D02 remains diagnostic, with zero qualified structural cores. Attempts 26/26. [Saved verification and review](evidence/jn21/REPORT.md)
 
+### D-63. Grade mapped D02 sections, diagnose the northern axis and test bounded corrections
+
+Author: "Proceed with D02 structural qualification. Qualify the mapped reference sections, diagnose the northern axis, and test the width and incision correction on bounded fixtures. Bring any real rerun back for approval." The separate "Release the bounded overlays" decision authorized at most 240 owned acquisition seconds and 48,000,000 existing bytes for official overlays at the three mapped reaches, with zero terrain attempts or layouts.
+
+Thirty of 36 span measurements support comparisons of visible relief, with zero clean structural sections. The original northern and southern stations lie 5.02 and 7.02 km outside their respective seam catchments. Two fractions of southern uplift release, 0.65 and 1.0, narrowed and deepened the fixed test section at both 2 and 4 km on two crop sizes. Every required seam crossing, sink assignment and fixed height held. Eight off-seam native centers changed to other sanctioned sinks. No real rerun was released or requested. [Source qualification, section diagnosis and bounded trials](evidence/sq21/REPORT.md)
+
 ## Open decisions for the author
+
+**D-63, D02 placement and evidence.** A real rerun remains held pending a connected transverse valley with complete cross-section support and a structurally matched calibration section. The verified attempt 26 drainage pilot remains available for engineering comparisons. [Bounded result and decision](evidence/sq21/REPORT.md)
 
 **D-61, attempt 26, answered by D-62.** The two-district drainage pilot passed. D02 structural reference qualification and review of its valley morphology remain open. The full LP land and bathymetry build is still held. [Pilot record](evidence/jn21/REPORT.md)
 
