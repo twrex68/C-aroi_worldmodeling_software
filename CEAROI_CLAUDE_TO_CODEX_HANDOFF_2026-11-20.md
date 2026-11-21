@@ -1,5 +1,7 @@
 # Claude to Codex handoff, 20 November 2026
 
+**District build and procurement (D-53).** The [LP-first architecture](ChatGPT/world_model/LP_DISTRICT_CARVER_ARCHITECTURE_2026-11-20.md) identifies class dependencies, worker assignments and the marine join. The [data index](ChatGPT/world_model/evidence/dp20/verify_r1/out/DATA_INDEX.json) locates the two new regional DTMs, their feature layers and the retained terrestrial and marine inputs.
+
 **Codex follow-through after this handoff.** D-52's reporting task is complete on both v153 routes. The original frozen witness and the working-tree suite pass. Decision 28.3 and 28.4 have concrete proposed scopes awaiting the author. [Results, proposals and receipts](ChatGPT/world_model/evidence/tr20/WORK.md).
 
 The author: "commit and write handoff for codex to continue work after initiating an audit on the last few days" (D-52). This hands the level-plain track back for continuation. Claude returns to the advisory role of D-34 unless the author scopes another task. A recurring terrain progress audit (prompt v5) over the window since the 16 November audit cutoff was initiated today and writes to `ChatGPT/terrain_progress_audit_20261120/`; read its REPORT.md when it lands, and treat its findings as proposals for the author, not new authority.
