@@ -1,0 +1,40 @@
+{
+  "run_id": "jn21",
+  "decision": "D-62",
+  "attempts_started": 1,
+  "layouts_started": 1,
+  "jobs": [
+    {
+      "sha256": "be35f94a9d1c5abd68239e9cc626302683973074b9e0beb92c8e1bf0078634a2",
+      "output_bytes": 60000000,
+      "id": "preflight_r1",
+      "wall_seconds": 240,
+      "worker": "ChatGPT/world_model/evidence/jn21/preflight.py",
+      "memory_bytes": 4294967296
+    },
+    {
+      "sha256": "78afee5948d58383c73cba5093ccb8e7e9725e8610388261cde99517584cc00b",
+      "wall_seconds": 600,
+      "output_bytes": 220000000,
+      "memory_bytes": 8589934592,
+      "worker": "ChatGPT/world_model/evidence/jn21/candidate.py",
+      "id": "candidate_r1"
+    },
+    {
+      "id": "verify_r1",
+      "sha256": "f9ad004ef6c0159eab59739d1ff092b6328e1b8946c367c71d390d21826d96d9",
+      "wall_seconds": 180,
+      "worker": "ChatGPT/world_model/evidence/jn21/verify.py",
+      "memory_bytes": 8589934592,
+      "output_bytes": 55000000
+    },
+    {
+      "output_bytes": 15000000,
+      "worker": "ChatGPT/world_model/evidence/jn21/render.py",
+      "wall_seconds": 120,
+      "memory_bytes": 8589934592,
+      "sha256": "4833034c1742b9e685af631293ada4398b9f54cbe33486c406fba6e23c6c562c",
+      "id": "render_r1"
+    }
+  ]
+}
