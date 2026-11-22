@@ -513,9 +513,13 @@ The author requested a transverse valley at a collision front with drainage comp
 
 The author directed Codex to proceed toward the fix after the D-65 request. The single-site IGN check used 23.602 of 180 owned seconds and 2,144,137 of 35,000,000 existing bytes. The two bounded bank settings improved depth and preserved the station catchment and every terminal. Width, abrupt bank steps and changed seam contributing area hold adoption. [D-66 record](evidence/cw21/REPORT.md)
 
+### D-67. Test a smoother bank at station 5064 with both catchments held
+
+The author requested both bounded fixtures, editable banks, exact fixed heights, seam routes and both catchments. Both settings passed independent saved-height and route readback under a 30 degree fixture ceiling. Full strength gives 80.97 and 81.91 m incision at 2 and 4 km. Both widths remain above the provisional Earth comparison. Attempt 27 remains held. [D-67 results](evidence/sb21/REPORT.md)
+
 ## Open decisions for the author
 
-**D-66, D02 bank geometry.** The D-65 overlay decision is closed. The next bounded test is a smoother transition across editable drainage divides, with both contributing areas verified. Attempt 27 stays held. [Fixture results and exact next test](evidence/cw21/REPORT.md)
+**D-67, D02 bank geometry.** The smoother-bank fixture preserves the exact floor and seam catchments. Width and reference-floor qualification remain open before production adoption. Attempt 27 remains held. [Current measurements](evidence/sb21/REPORT.md)
 
 **D-61, attempt 26, answered by D-62.** The two-district drainage pilot passed. D02 structural reference qualification and review of its valley morphology remain open. The full LP land and bathymetry build is still held. [Pilot record](evidence/jn21/REPORT.md)
 

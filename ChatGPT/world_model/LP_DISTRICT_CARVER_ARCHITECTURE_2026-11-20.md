@@ -4,6 +4,8 @@
 
 ## Critical path
 
+**21 November, smoother D02 bank at 5064 (D-67).** Both bounded settings preserve the exact 65-cell floor and 264-cell seam catchments, every fixed height, required seam route and terminal destination. The full setting measures 257.63/259.28 m wide and 80.97/81.91 m deep at 2/4 km. Its steepest step is 40.55 m over 70.24 m (30.00 degrees). Both settings remain wider than the visible reference. Attempt 27 is held. [Measurements and independent readback](evidence/sb21/REPORT.md)
+
 **21 November, bounded D02 bank correction (D-66).** At LP station 5064 the stronger setting gives widths of 255.42 and 257.00 m and incisions of 112.88 and 115.64 m on the 2 and 4 km spans. All chart sink destinations and the floor catchment hold. The protected bank is too wide, its steepest step is 66.23 degrees and the seam catchment grows. IGN confirms an intermittent stream at the reference floor and clear mapped bank brackets. Both settings and attempt 27 are held. [Verified results](evidence/cw21/REPORT.md)
 
 **D-65, a mapped small headwater now matches the LP drainage scale.** The Bauges site carries a frontal-thrust crossing and consistent basin areas at three resolutions. The short-span width is close to LP 5064, while its 4 km profile is much narrower and both spans are much deeper. Obtain the local exclusion evidence for the existing section before using either numerical result for calibration. Attempt 27 remains held. [Evidence and pending scope](evidence/cv21/REPORT.md)
