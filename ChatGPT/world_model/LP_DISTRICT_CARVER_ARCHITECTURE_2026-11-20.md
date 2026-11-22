@@ -4,7 +4,7 @@
 
 ## Critical path
 
-**Corprey into Kunis.** The first shelf cell reproduces on both fixtures. The face retains 0.168 m RMSE and 0.420 m maximum error. With two shoreward edge soundings, the sonar-covered interior gives 0.311 m RMSE and 2.254 m maximum error. The native outlet, stage and 199 missing bins are preserved. Production morphology, wider coastal geometry and Minith passage remain open. [Shoreward test](evidence/sw22/REPORT.md)
+**Corprey into Kunis.** Both fixtures reproduce the first shelf cell with 0.205 m RMSE and 1.136 m maximum error over the sonar-covered interior. The face retains 0.168 m RMSE and 0.420 m maximum error. The outlet, stage and 199 missing bins are preserved. Production morphology, wider coastal geometry and Minith passage remain open. [Wet-edge test](evidence/we22/REPORT.md)
 
 **21 November, D02 bank fits at 5064 with both catchments preserved (D-69).** An editable divide cell can use a different downhill neighbor in the same catchment. With the weak shoulders fitted to 65.30 m incision, both bounded fixtures measure 182.68 m wide at both spans. The steepest edge is 29.9999939 degrees. All fixed heights, required routes, catchment memberships and terminal assignments pass. Generalization of the fitted shape remains open. Attempt 27 is held. [Saved results and verification](evidence/rd21/REPORT.md)
 

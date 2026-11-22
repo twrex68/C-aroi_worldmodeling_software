@@ -577,9 +577,13 @@ The author directed Codex to proceed. The bounded follow-through isolated the di
 
 22 November. The author directed a two-fixture test preserving the face, all missing bins, outlet route and fixed stage. Two edge soundings reduced the full-interior discrepancy to 0.311 m RMSE and 2.254 m maximum. Attempt 27 and final sea polygons remain held. [Shoreward test](evidence/sw22/REPORT.md)
 
+### D-83. Diagnose and test the Corprey wet edge at 150 m
+
+22 November. The author directed a bounded test at the reported 2.254 m error on both fixtures. Two soundings inside the wet boundary reduced that error to 0.106 m. The full sonar-covered interior measures 0.205 m RMSE and 1.136 m maximum error. The face, gaps, outlet and stage pass. Attempt 27 and final sea polygons remain held. [Wet-edge test](evidence/we22/REPORT.md)
+
 ## Open decisions for the author
 
-**First Kunis shelf cell.** D-82 verified the shoreward strip on both fixture sizes. The largest remaining sonar discrepancy is 2.254 m at 150.31 m along and +174.98 m across the outlet. Production morphology and wider shelf construction remain open. [Shoreward test](evidence/sw22/REPORT.md)
+**First Kunis shelf cell.** D-83 verified the wet-edge correction on both fixture sizes. The largest remaining sonar discrepancy is 1.136 m at 139.65 m along and +37.46 m across the outlet. Production morphology and wider shelf construction remain open. [Wet-edge test](evidence/we22/REPORT.md)
 
 **D-69, D02 bank geometry.** The bounded 5064 fit meets the dimensional and hydraulic requirements. Generalization beyond the fitted station and production qualification remain open. Attempt 27 is held. [Saved fixture evidence](evidence/rd21/REPORT.md)
 

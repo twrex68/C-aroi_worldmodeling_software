@@ -1,3 +1,5 @@
+**22 November, Corprey outer wet edge tested (D-83).** Two inward-offset soundings reduce full-interior RMSE from 0.311 to 0.205 m and maximum error from 2.254 to 1.136 m. Both fixtures preserve the face, all gaps, the exact outlet and fixed stage. Attempt 27 and final sea polygons remain held. [Wet-edge test](ChatGPT/world_model/evidence/we22/REPORT.md)
+
 **22 November, Corprey shoreward correction tested (D-82).** Two edge soundings reduce full-interior RMSE from 0.400 to 0.311 m and maximum error from 2.555 to 2.254 m on both fixtures. The face, 199 gaps, six-step outlet and fixed 0 m stage pass. Attempt 27 and final sea polygons remain held. [Shoreward test](ChatGPT/world_model/evidence/sw22/REPORT.md)
 
 **22 November, Corprey shelf interior tested (D-81).** The original 2,499 bins now give 0.138 m RMSE and 0.351 m maximum error. Across all 28,255 sonar-covered interior bins the figures are 0.400 and 2.555 m. Both fixtures preserve the corrected face, native route, all missing bins and exact stage. Attempt 27 and final sea polygons remain held. [Interior measurements](ChatGPT/world_model/evidence/si22/REPORT.md)
