@@ -533,6 +533,10 @@ The author directed Codex to proceed. The bounded follow-through isolated the di
 
 21 November. The author released the scoped Blue Hill Bay shore survey and asked where it supports the LP join, holding attempt 27 and the final sea polygons. The round used one NOAA raster and one classified tile under 180 owned seconds and 100,000,000 existing bytes. At the selected transect, survey support extends 116 m inland and 116 m offshore. The bed reaches -4.608 m NAVD88. One on-line dry land cell differs from the existing DEM by -0.072 m. The nearshore reference is qualified for bounded comparison. Shelf continuation and production acceptance remain open. [Evidence and limits](evidence/bh21/REPORT.md)
 
+### D-72. Test the Corprey to Kunis nearshore join at 6 and 12 km
+
+21 November. The author requested both fixture sizes, comparison against Blue Hill Bay at 50 and 100 m, and verification of native water, the outlet and fixed stage. Both sizes preserved the native controls. The endpoint-fitted grade gave 0.070 and 0.106 m excess fall. Both stations are outside the registered Kunis fill, which begins 1,188.75 m along the test axis. The source outlet terminates inside the fill. Attempt 27 and final sea polygons stay held. [Comparison and registration readback](evidence/nj21/REPORT.md)
+
 ## Open decisions for the author
 
 **D-69, D02 bank geometry.** The bounded 5064 fit meets the dimensional and hydraulic requirements. Generalization beyond the fitted station and production qualification remain open. Attempt 27 is held. [Saved fixture evidence](evidence/rd21/REPORT.md)
