@@ -529,6 +529,10 @@ The author directed Codex to proceed. The bounded follow-through isolated the di
 
 21 November. The author reaffirmed the README goal of full LP terrain, including associated seas and islands. The bounded shore checks reused the existing stitch and native island controls. Corprey drains to Kunis and Sana Ger to Libera on the retained C2 elevations. Attempt 27 is held. [Coastal handoff and remaining scope](evidence/sh21/REPORT.md)
 
+### D-71. Release the Blue Hill Bay reference for the Corprey to Kunis pilot
+
+21 November. The author released the scoped Blue Hill Bay shore survey and asked where it supports the LP join, holding attempt 27 and the final sea polygons. The round used one NOAA raster and one classified tile under 180 owned seconds and 100,000,000 existing bytes. At the selected transect, survey support extends 116 m inland and 116 m offshore. The bed reaches -4.608 m NAVD88. One on-line dry land cell differs from the existing DEM by -0.072 m. The nearshore reference is qualified for bounded comparison. Shelf continuation and production acceptance remain open. [Evidence and limits](evidence/bh21/REPORT.md)
+
 ## Open decisions for the author
 
 **D-69, D02 bank geometry.** The bounded 5064 fit meets the dimensional and hydraulic requirements. Generalization beyond the fitted station and production qualification remain open. Attempt 27 is held. [Saved fixture evidence](evidence/rd21/REPORT.md)
