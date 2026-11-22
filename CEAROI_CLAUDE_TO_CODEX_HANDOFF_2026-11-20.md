@@ -1,6 +1,6 @@
 # Claude to Codex handoff, 20 November 2026
 
-**Current restart, 21 November.** TA-033 and the wider planes are complete. The level-interior bank needs three cores. Attempt 26 verified the rolling-plain land join. Both bounded Corprey fixtures preserve the native outlet and 0 m stage. The 50 and 100 m stations fall outside the registered Kunis fill, which begins 1,188.75 m from the C2 corner on this axis. The real shoreline join, attempt 27 and final sea polygons remain held. [Saved nearshore test](ChatGPT/world_model/evidence/nj21/REPORT.md)
+**Current restart, 21 November.** TA-033 and the wider planes are complete. The level-interior bank needs three cores. Attempt 26 verified the inland join. A bounded shoreline control connects the Corprey outlet to Kunis on both fixtures with exact stage and bed. Physical shoreline geometry and longer bed coverage remain open. Attempt 27 and final sea polygons stay held. [Local control](ChatGPT/world_model/evidence/ks21/REPORT.md)
 
 **21 November, D02 bank fits at 5064 with both catchments preserved (D-69).** An editable divide cell can use a different downhill neighbor in the same catchment. With the weak shoulders fitted to 65.30 m incision, both bounded fixtures measure 182.68 m wide at both spans. The steepest edge is 29.9999939 degrees. All fixed heights, required routes, catchment memberships and terminal assignments pass. Generalization of the fitted shape remains open. Attempt 27 is held. [Saved results and verification](ChatGPT/world_model/evidence/rd21/REPORT.md)
 

@@ -1,6 +1,6 @@
 # Cëaroi World Modeling Software
 
-**LP production restart, 21 November.** The inland join drains. Corprey’s nearshore join now preserves its native mask, outlet and 0 m stage on 6 and 12 km fixtures. The simple bed grade exceeds the Blue Hill Bay fall by 0.070 m at 50 m and 0.106 m at 100 m. Both sites are in the C2 ocean cell and outside the registered Kunis fill. Reconcile the local shoreline before binding a real join. Attempt 27 and final sea polygons remain held. [Nearshore comparison and geographic limit](ChatGPT/world_model/evidence/nj21/REPORT.md)
+**LP production restart, 21 November.** The inland join drains. Corprey’s outlet now connects to Kunis on both nearshore fixtures using one local sea-name control. Its 456 additional labels are confined to the native ocean receiver. The physical shoreline and bed beyond 116 m still require evidence. Attempt 27 and final sea polygons remain held. [Local control and measured offset](ChatGPT/world_model/evidence/ks21/REPORT.md)
 
 **21 November, D02 bank fits at 5064 with both catchments preserved (D-69).** An editable divide cell can use a different downhill neighbor in the same catchment. With the weak shoulders fitted to 65.30 m incision, both bounded fixtures measure 182.68 m wide at both spans. The steepest edge is 29.9999939 degrees. All fixed heights, required routes, catchment memberships and terminal assignments pass. Generalization of the fitted shape remains open. Attempt 27 is held. [Saved results and verification](ChatGPT/world_model/evidence/rd21/REPORT.md)
 

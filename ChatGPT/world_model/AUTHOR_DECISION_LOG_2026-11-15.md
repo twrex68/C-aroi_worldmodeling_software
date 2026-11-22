@@ -537,6 +537,10 @@ The author directed Codex to proceed. The bounded follow-through isolated the di
 
 21 November. The author requested both fixture sizes, comparison against Blue Hill Bay at 50 and 100 m, and verification of native water, the outlet and fixed stage. Both sizes preserved the native controls. The endpoint-fitted grade gave 0.070 and 0.106 m excess fall. Both stations are outside the registered Kunis fill, which begins 1,188.75 m along the test axis. The source outlet terminates inside the fill. Attempt 27 and final sea polygons stay held. [Comparison and registration readback](evidence/nj21/REPORT.md)
 
+### D-73. Diagnose the Kunis registration gap and test one local shoreline control
+
+21 November. The author requested an offset diagnosis and a bounded control on both fixtures while holding attempt 27 and final sea polygons. The C2 contact lies 0.104536 world pixel east of the fill edge. Allowing the terminal C2 ocean cell to inherit Kunis from its connected mapped water assigns 456 additional wet samples on both fixtures and preserves the route, stage and bed. Production use and shoreline geometry remain open. [Evidence](evidence/ks21/REPORT.md)
+
 ## Open decisions for the author
 
 **D-69, D02 bank geometry.** The bounded 5064 fit meets the dimensional and hydraulic requirements. Generalization beyond the fitted station and production qualification remain open. Attempt 27 is held. [Saved fixture evidence](evidence/rd21/REPORT.md)
