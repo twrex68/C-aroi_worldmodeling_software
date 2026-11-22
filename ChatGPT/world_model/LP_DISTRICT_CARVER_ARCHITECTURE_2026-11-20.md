@@ -4,7 +4,7 @@
 
 ## Critical path
 
-**Corprey into Kunis.** The near-axis two-bin correction gives 0.20450 m interior sonar RMSE and 0.83633 m maximum on both fixtures. The face retains 0.168 m RMSE and 0.420 m maximum. Native outlet, stage and all missing bins pass. Production morphology, wider coastal geometry and Minith passage remain open. [Near-axis test](evidence/ax22/REPORT.md)
+**Libera through Minith to Kunis.** Use the two verified offshore bed routes and archived 500 m sill for a bounded 250 m shelf to 1 km basin handoff. Both native island wet routes connect. Shore-to-offshore depths still need qualification. Use the LP-E001/LP-E041 face for landward grading with two existing ocean exits. Qualify the fjord form on an actual mapped fjord within D15. [Passage and land contact](evidence/mp22/REPORT.md) · [Corprey shelf comparison](evidence/ax22/REPORT.md)
 
 **21 November, D02 bank fits at 5064 with both catchments preserved (D-69).** An editable divide cell can use a different downhill neighbor in the same catchment. With the weak shoulders fitted to 65.30 m incision, both bounded fixtures measure 182.68 m wide at both spans. The steepest edge is 29.9999939 degrees. All fixed heights, required routes, catchment memberships and terminal assignments pass. Generalization of the fitted shape remains open. Attempt 27 is held. [Saved results and verification](evidence/rd21/REPORT.md)
 
