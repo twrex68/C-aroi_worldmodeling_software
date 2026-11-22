@@ -565,9 +565,13 @@ The author directed Codex to proceed. The bounded follow-through isolated the di
 
 22 November. The author directed that all 199 unsupported bins stay masked, the 116 and 137 m residuals be reported, and the original route and fixed stage be verified. Both saved shelf cells agree bit for bit. SHOALS minus the selected survey is -0.098 m and -0.173 m at the respective handoffs. All route and stage checks pass. Attempt 27 and final sea polygons remain held. [Fixture results](evidence/cj22/REPORT.md)
 
+### D-80. Diagnose and correct the Corprey far face on the bounded fixtures
+
+22 November. The author directed a bounded correction with all 199 gaps masked and the outlet and stage fixed. Flat extrapolation beyond the left strip center caused the 2.412 m error. Adding both surveyed edge heights reduced maximum error to 0.420 m on both fixtures. The 242 face samples outside the fit have 0.170 m RMSE. Attempt 27 and final sea polygons remain held. [Correction and readback](evidence/ff22/REPORT.md)
+
 ## Open decisions for the author
 
-**First Kunis shelf cell.** D-79 resolved the fixture treatment of gaps and survey handoffs. The bounded join is verified on two sizes. Broader shelf construction and morphology acceptance remain open. [Measured join and far face](evidence/cj22/REPORT.md)
+**First Kunis shelf cell.** D-80 verified the corrected face on both fixture sizes. The tapered interior retains a 4.431 m maximum discrepancy with sonar. Production morphology acceptance and wider shelf construction remain open. [Correction and readback](evidence/ff22/REPORT.md)
 
 **D-69, D02 bank geometry.** The bounded 5064 fit meets the dimensional and hydraulic requirements. Generalization beyond the fitted station and production qualification remain open. Attempt 27 is held. [Saved fixture evidence](evidence/rd21/REPORT.md)
 

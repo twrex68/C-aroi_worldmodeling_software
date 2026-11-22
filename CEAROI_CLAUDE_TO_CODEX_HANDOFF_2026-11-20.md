@@ -1,6 +1,6 @@
 # Claude to Codex handoff, 20 November 2026
 
-**Current restart, 22 November.** TA-033 and the wider planes are complete. The level-interior bank needs three cores. Attempt 26 verified the inland join. Corprey's first shelf cell now has a verified bounded join with 199 missing bins, exact route and stage, and reported survey residuals. Shelf morphology and wider integration remain open. Attempt 27 and final polygons stay held. [Masked shelf join](ChatGPT/world_model/evidence/cj22/REPORT.md)
+**Current restart, 22 November.** TA-033 and the wider planes are complete. The level-interior bank needs three cores. Attempt 26 verified the inland join. Both Corprey fixtures preserve the route, stage and missing bins with corrected shelf-face RMSE of 0.168 m. Interior morphology and wider integration remain open. Attempt 27 and final sea polygons stay held. [Correction and readback](ChatGPT/world_model/evidence/ff22/REPORT.md)
 
 **21 November, D02 bank fits at 5064 with both catchments preserved (D-69).** An editable divide cell can use a different downhill neighbor in the same catchment. With the weak shoulders fitted to 65.30 m incision, both bounded fixtures measure 182.68 m wide at both spans. The steepest edge is 29.9999939 degrees. All fixed heights, required routes, catchment memberships and terminal assignments pass. Generalization of the fitted shape remains open. Attempt 27 is held. [Saved results and verification](ChatGPT/world_model/evidence/rd21/REPORT.md)
 
