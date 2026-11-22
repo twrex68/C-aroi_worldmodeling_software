@@ -521,9 +521,13 @@ The author requested both bounded fixtures, editable banks, exact fixed heights,
 
 The author requested 181 to 183 m widths and at least 65.2 m incision at 2 km, with both fixtures, fixed heights, the 30 degree cap, seam routes and both catchments retained. Both ramps met every preservation check and the incision aim. The width aim failed at both spans. The 2 km lower bound is 229.78 m for this solver and footprint. Attempt 27 remains held. [D-68 results](evidence/br21/REPORT.md)
 
+### D-69. Continue bounded D02 qualification with the D-68 width and drainage requirements
+
+The author directed Codex to proceed. The bounded follow-through isolated the divide-receiver constraint, tested alternate downhill neighbors in the same catchment and verified the fit at both sizes. At 2 and 4 km the saved cross-sections are 182.68 m wide and 65.30 m deep. The exact floor and seam catchments and all registered routes still hold. This is one fitted station. Attempt 27 remains held. [D-69 results](evidence/rd21/REPORT.md)
+
 ## Open decisions for the author
 
-**D-68, D02 bank geometry.** Ramp narrowing at station 5064 is exhausted. The width target conflicts with the current local solver constraints at the requested incision. Production qualification and attempt 27 remain held. [Measured widths and feasibility bound](evidence/br21/REPORT.md)
+**D-69, D02 bank geometry.** The bounded 5064 fit meets the dimensional and hydraulic requirements. Generalization beyond the fitted station and production qualification remain open. Attempt 27 is held. [Saved fixture evidence](evidence/rd21/REPORT.md)
 
 **D-61, attempt 26, answered by D-62.** The two-district drainage pilot passed. D02 structural reference qualification and review of its valley morphology remain open. The full LP land and bathymetry build is still held. [Pilot record](evidence/jn21/REPORT.md)
 

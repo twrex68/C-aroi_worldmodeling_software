@@ -4,6 +4,8 @@
 
 ## Critical path
 
+**21 November, D02 bank fits at 5064 with both catchments preserved (D-69).** An editable divide cell can use a different downhill neighbor in the same catchment. With the weak shoulders fitted to 65.30 m incision, both bounded fixtures measure 182.68 m wide at both spans. The steepest edge is 29.9999939 degrees. All fixed heights, required routes, catchment memberships and terminal assignments pass. Generalization of the fitted shape remains open. Attempt 27 is held. [Saved results and verification](evidence/rd21/REPORT.md)
+
 **21 November, narrower D02 ramps at 5064 (D-68).** The 100 m and 50 m ramps meet the incision and drainage requirements. The 50 m ramp gives widths of 256.43/258.01 m and incisions of 80.97/81.91 m at 2/4 km. Both catchments, required routes, fixed heights and the 30 degree ceiling hold. Under the current solver and footprint, 65.2 m incision requires at least 229.78 m width. Attempt 27 remains held. [Ramp tests and width bound](evidence/br21/REPORT.md)
 
 **21 November, smoother D02 bank at 5064 (D-67).** Both bounded settings preserve the exact 65-cell floor and 264-cell seam catchments, every fixed height, required seam route and terminal destination. The full setting measures 257.63/259.28 m wide and 80.97/81.91 m deep at 2/4 km. Its steepest step is 40.55 m over 70.24 m (30.00 degrees). Both settings remain wider than the visible reference. Attempt 27 is held. [Measurements and independent readback](evidence/sb21/REPORT.md)
