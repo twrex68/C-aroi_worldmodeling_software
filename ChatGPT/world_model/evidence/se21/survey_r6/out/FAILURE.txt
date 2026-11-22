@@ -1,0 +1,28 @@
+Traceback (most recent call last):
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\ChatGPT\world_model\evidence\se21\vector.py", line 82, in <module>
+    main(args.out)
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\ChatGPT\world_model\evidence\se21\vector.py", line 67, in main
+    for line in paths(page.get_contents(),page['/Resources'],rd):
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\ChatGPT\world_model\evidence\se21\vector.py", line 36, in paths
+    yield from paths(obj,obj.get('/Resources',resources).get_object(),reader,selected)
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\ChatGPT\world_model\evidence\se21\vector.py", line 34, in paths
+    obj=resources['/XObject'][args[0]].get_object()
+        ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Zakalwe\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\site-packages\pypdf\generic\_data_structures.py", line 540, in __getitem__
+    return cast(PdfObject, dict.__getitem__(self, key).get_object())
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\site-packages\pypdf\generic\_base.py", line 396, in get_object
+    obj: Optional[PdfObject] = self.pdf.get_object(self)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\site-packages\pypdf\_reader.py", line 633, in get_object
+    retval = read_object(self.stream, self)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\site-packages\pypdf\generic\_data_structures.py", line 1704, in read_object
+    return DictionaryObject.read_from_stream(stream, pdf, forced_encoding, parsing_budget=parsing_budget)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\site-packages\pypdf\generic\_data_structures.py", line 706, in read_from_stream
+    DictionaryObject._read_stream_data(stream=stream, pdf=pdf, data=data)
+  File "C:\Users\Zakalwe\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\site-packages\pypdf\generic\_data_structures.py", line 756, in _read_stream_data
+    raise LimitReachedError(f"Declared stream length of {length} exceeds maximum allowed length.")
+pypdf.errors.LimitReachedError: Declared stream length of 116615141 exceeds maximum allowed length.

@@ -1,3 +1,5 @@
+**21 November, Corprey shoreline source audit (D-74).** The authored native LP drawing reproduces the water classes on both fixtures. Its 3,184.96 m donor-to-receiver interval cannot resolve the 50 m crossing. The route and 0 m stage remain exact. Attempt 27 and final sea polygons remain held. [Evidence](ChatGPT/world_model/evidence/se21/REPORT.md)
+
 **21 November, Corprey local shore control (D-73).** The C2 crossing lies 0.104536 world pixel east of the registered fill edge. A receiver-local sea-name control connects the outlet on both fixtures, preserving all stages, heights and routes. Attempt 27 and final sea polygons remain held. [Results](ChatGPT/world_model/evidence/ks21/REPORT.md)
 
 **21 November, Corprey nearshore join tested (D-72).** The 6 and 12 km fixtures retain the native water mask, the six-step outlet and the fixed stage. They give 2.135 and 4.271 m fall at 50 and 100 m. Both stations sit outside the registered Kunis fill. Its pixel boundary lies 1,188.75 m from the C2 crossing. Attempt 27 and final sea polygons remain held. [Comparison and registration](ChatGPT/world_model/evidence/nj21/REPORT.md)

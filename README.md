@@ -1,6 +1,6 @@
 # Cëaroi World Modeling Software
 
-**LP production restart, 21 November.** The inland join drains. Corprey’s outlet now connects to Kunis on both nearshore fixtures using one local sea-name control. Its 456 additional labels are confined to the native ocean receiver. The physical shoreline and bed beyond 116 m still require evidence. Attempt 27 and final sea polygons remain held. [Local control and measured offset](ChatGPT/world_model/evidence/ks21/REPORT.md)
+**LP production restart, 21 November.** The inland join drains. Corprey’s outlet reaches Kunis on both fixtures with a fixed 0 m stage. The finest registered LP drawing samples the diagonal crossing every 3.185 km, leaving its 50 m position unresolved. Attempt 27 and final sea polygons remain held. [Source and fixture results](ChatGPT/world_model/evidence/se21/REPORT.md)
 
 **21 November, D02 bank fits at 5064 with both catchments preserved (D-69).** An editable divide cell can use a different downhill neighbor in the same catchment. With the weak shoulders fitted to 65.30 m incision, both bounded fixtures measure 182.68 m wide at both spans. The steepest edge is 29.9999939 degrees. All fixed heights, required routes, catchment memberships and terminal assignments pass. Generalization of the fitted shape remains open. Attempt 27 is held. [Saved results and verification](ChatGPT/world_model/evidence/rd21/REPORT.md)
 

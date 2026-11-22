@@ -541,6 +541,10 @@ The author directed Codex to proceed. The bounded follow-through isolated the di
 
 21 November. The author requested an offset diagnosis and a bounded control on both fixtures while holding attempt 27 and final sea polygons. The C2 contact lies 0.104536 world pixel east of the fill edge. Allowing the terminal C2 ocean cell to inherit Kunis from its connected mapped water assigns 456 additional wet samples on both fixtures and preserves the route, stage and bed. Production use and shoreline geometry remain open. [Evidence](evidence/ks21/REPORT.md)
 
+### D-74. Find and test the finest existing shoreline evidence at Corprey
+
+21 November. The author requested source discovery and a test of 50 m positional support on both fixtures. The registered LP drawings agree on the native transition, with center samples 3,184.96 m apart along the route. The two fixtures preserve the outlet and zero stage, but the evidence leaves the 50 m position unresolved. Attempt 27 and final sea polygons stay held. [Source and fixture checks](evidence/se21/REPORT.md)
+
 ## Open decisions for the author
 
 **D-69, D02 bank geometry.** The bounded 5064 fit meets the dimensional and hydraulic requirements. Generalization beyond the fitted station and production qualification remain open. Attempt 27 is held. [Saved fixture evidence](evidence/rd21/REPORT.md)

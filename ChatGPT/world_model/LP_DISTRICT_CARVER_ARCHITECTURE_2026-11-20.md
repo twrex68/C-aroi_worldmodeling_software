@@ -4,7 +4,7 @@
 
 ## Critical path
 
-**Corprey into Kunis.** A local control links the terminal C2 ocean cell to its connected registered sea on both nearshore fixtures. It preserves the fixed stage, native water and 116 m bed profile. Choosing a physical shore and binding the shelf still require evidence. Minith passage remains open. [Local control](evidence/ks21/REPORT.md) · [Nearshore shape](evidence/nj21/REPORT.md)
+**Corprey into Kunis.** The connected native receiver identifies the sea on both fixtures. Original LP art independently reproduces their water classes, but its 2.25 km pixels leave the 50 m crossing unresolved. The nearshore bed has 116 m of reference support. Physical shoreline location, shelf geometry and Minith passage remain open. [Source support](evidence/se21/REPORT.md) · [Local ownership](evidence/ks21/REPORT.md)
 
 **21 November, D02 bank fits at 5064 with both catchments preserved (D-69).** An editable divide cell can use a different downhill neighbor in the same catchment. With the weak shoulders fitted to 65.30 m incision, both bounded fixtures measure 182.68 m wide at both spans. The steepest edge is 29.9999939 degrees. All fixed heights, required routes, catchment memberships and terminal assignments pass. Generalization of the fitted shape remains open. Attempt 27 is held. [Saved results and verification](evidence/rd21/REPORT.md)
 
