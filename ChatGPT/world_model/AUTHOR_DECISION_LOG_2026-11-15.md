@@ -569,9 +569,13 @@ The author directed Codex to proceed. The bounded follow-through isolated the di
 
 22 November. The author directed a bounded correction with all 199 gaps masked and the outlet and stage fixed. Flat extrapolation beyond the left strip center caused the 2.412 m error. Adding both surveyed edge heights reduced maximum error to 0.420 m on both fixtures. The 242 face samples outside the fit have 0.170 m RMSE. Attempt 27 and final sea polygons remain held. [Correction and readback](evidence/ff22/REPORT.md)
 
+### D-81. Diagnose and test the bounded Corprey shelf-interior correction
+
+22 November. The author directed testing on both fixtures with the face, missing bins, route and stage preserved. Two interior sonar cross-sections reduced the original 4.431 m maximum discrepancy to 0.351 m. The two fixture sizes agree exactly. Attempt 27 and final sea polygons remain held. [Interior measurements](evidence/si22/REPORT.md)
+
 ## Open decisions for the author
 
-**First Kunis shelf cell.** D-80 verified the corrected face on both fixture sizes. The tapered interior retains a 4.431 m maximum discrepancy with sonar. Production morphology acceptance and wider shelf construction remain open. [Correction and readback](evidence/ff22/REPORT.md)
+**First Kunis shelf cell.** D-81 verified the corrected interior on both fixture sizes. The largest remaining sonar discrepancy is 2.555 m near 100 m along the outlet and 125 m across it. Production morphology and wider shelf construction remain open. [Interior measurements](evidence/si22/REPORT.md)
 
 **D-69, D02 bank geometry.** The bounded 5064 fit meets the dimensional and hydraulic requirements. Generalization beyond the fitted station and production qualification remain open. Attempt 27 is held. [Saved fixture evidence](evidence/rd21/REPORT.md)
 
