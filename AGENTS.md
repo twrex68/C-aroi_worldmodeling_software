@@ -1,3 +1,5 @@
+**22 November, Corprey near-axis shallow pair tested (D-85).** The neighboring sonar return reduces the named error from 1.072 to 0.224 m too deep. Both saved fixtures give 0.20450 m full-interior RMSE and 0.83633 m maximum. The face, all 199 gaps, native outlet and fixed stage pass. Attempt 27 and final sea polygons remain held. [Near-axis test](ChatGPT/world_model/evidence/ax22/REPORT.md)
+
 **22 November, Corprey shallow sonar feature tested (D-84).** A correction from the adjacent western bin reduced the target error to 0.181 m too deep. Both fixtures give 0.20465 m RMSE and 1.07233 m maximum over the sonar interior, with the original face, masks, route and fixed stage exact. Attempt 27 and final sea polygons remain held. [Shallow-bin test](ChatGPT/world_model/evidence/bs22/REPORT.md)
 
 **22 November, Corprey outer wet edge tested (D-83).** Two inward-offset soundings reduce full-interior RMSE from 0.311 to 0.205 m and maximum error from 2.254 to 1.136 m. Both fixtures preserve the face, all gaps, the exact outlet and fixed stage. Attempt 27 and final sea polygons remain held. [Wet-edge test](ChatGPT/world_model/evidence/we22/REPORT.md)

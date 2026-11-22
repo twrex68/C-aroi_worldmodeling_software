@@ -585,9 +585,13 @@ The author directed Codex to proceed. The bounded follow-through isolated the di
 
 22 November. The author directed a bounded test on both fixtures. The adjacent sonar bin predicts the target to 0.181 m. Full-interior RMSE and maximum are 0.20465 and 1.07233 m. All required controls pass. Attempt 27 and final sea polygons remain held. [Shallow-bin test](evidence/bs22/REPORT.md)
 
+### D-85. Diagnose and test the Corprey shelf error at 140.01 m
+
+22 November. The author directed a bounded test on both fixtures while preserving the face, gaps, route and stage. Fitting the adjacent southwest bin reduced the target residual to 0.224 m too deep. The full-interior maximum fell to 0.83633 m. Attempt 27 and final sea polygons remain held. [Near-axis test](evidence/ax22/REPORT.md)
+
 ## Open decisions for the author
 
-**First Kunis shelf cell.** D-84 tested a two-bin shallow feature on both fixtures. The largest remaining discrepancy is 1.07233 m too deep at 140.01 m along and +2.45 m across the outlet. Production morphology and wider shelf construction remain open. [Shallow-bin test](evidence/bs22/REPORT.md)
+**First Kunis shelf cell.** D-85 tested the near-axis shallow pair. The largest remaining sonar discrepancy is 0.83633 m too deep at 169.25 m along and +22.60 m across the outlet. Production morphology and wider shelf construction remain open. [Near-axis test](evidence/ax22/REPORT.md)
 
 **D-69, D02 bank geometry.** The bounded 5064 fit meets the dimensional and hydraulic requirements. Generalization beyond the fitted station and production qualification remain open. Attempt 27 is held. [Saved fixture evidence](evidence/rd21/REPORT.md)
 
