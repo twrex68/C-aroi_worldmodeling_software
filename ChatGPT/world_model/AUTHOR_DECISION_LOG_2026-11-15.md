@@ -557,9 +557,13 @@ The author directed Codex to proceed. The bounded follow-through isolated the di
 
 22 November. The author released 180 owned seconds, 32,000,000 transfer bytes and 8,000,000 retained bytes to check H14187, stopping on unsupported datum or coverage. Sonar supplies the offset center, 137 to 250 m on the outlet line and 249/250 far-face samples. The 2017 lidar and 2025 sonar leave 20 centerline stations and 1,772 wet bins without elevations. Their vertical tie remains open. Attempt 27 and final sea polygons stay held. [Window and close](evidence/hs22/REPORT.md)
 
+### D-78. Release the bounded SHOALS check at Corprey
+
+22 November. The author released the station-first SHOALS check and the conditional wet-gap and datum comparisons. Twenty of 20 stations have bed support and elevations. SHOALS fills 1,573 of 1,772 wet gaps. NOAA VDatum was verified against the two survey overlaps, with residual differences quantified. The wet shelf still has 199 unsupported bins. Attempt 27 and final sea polygons remain held. [Measurements and limits](evidence/sl22/REPORT.md)
+
 ## Open decisions for the author
 
-**First Kunis shelf cell.** The remaining choice is a bounded SHOALS reference check or authored shelf controls for the unresolved wet area. The outer shelf now has sonar support. The gap between the surveys and their MLLW/NAVD88 tie still block construction. [Measured gaps](evidence/hs22/REPORT.md)
+**First Kunis shelf cell.** Decide how to treat 199 unsupported bins, including one on the far face, and the two survey transitions before a fixture join. The centerline has bed support and the MLLW conversion reproduces. SHOALS measures 0.098 m below Riegl at 116 m and 0.173 m below converted H14187 at 137 m. [Measured interfaces and missing bins](evidence/sl22/REPORT.md)
 
 **D-69, D02 bank geometry.** The bounded 5064 fit meets the dimensional and hydraulic requirements. Generalization beyond the fitted station and production qualification remain open. Attempt 27 is held. [Saved fixture evidence](evidence/rd21/REPORT.md)
 
