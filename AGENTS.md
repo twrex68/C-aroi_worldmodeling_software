@@ -1,3 +1,5 @@
+**21 November, authored Corprey crossing (D-75).** Both bounded fixtures bind (6614.5, 5911.5) and preserve the route, water stage and 116 m bed. The proposed next check covers the 15 wet native samples in the first shelf cell. Attempt 27 and final sea polygons remain held. [Verification and scope](ChatGPT/world_model/evidence/ac21/REPORT.md)
+
 **21 November, Corprey shoreline source audit (D-74).** The authored native LP drawing reproduces the water classes on both fixtures. Its 3,184.96 m donor-to-receiver interval cannot resolve the 50 m crossing. The route and 0 m stage remain exact. Attempt 27 and final sea polygons remain held. [Evidence](ChatGPT/world_model/evidence/se21/REPORT.md)
 
 **21 November, Corprey local shore control (D-73).** The C2 crossing lies 0.104536 world pixel east of the registered fill edge. A receiver-local sea-name control connects the outlet on both fixtures, preserving all stages, heights and routes. Attempt 27 and final sea polygons remain held. [Results](ChatGPT/world_model/evidence/ks21/REPORT.md)

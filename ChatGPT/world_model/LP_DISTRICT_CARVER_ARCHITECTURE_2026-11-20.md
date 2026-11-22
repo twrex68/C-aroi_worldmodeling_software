@@ -4,7 +4,7 @@
 
 ## Critical path
 
-**Corprey into Kunis.** The connected native receiver identifies the sea on both fixtures. Original LP art independently reproduces their water classes, but its 2.25 km pixels leave the 50 m crossing unresolved. The nearshore bed has 116 m of reference support. Physical shoreline location, shelf geometry and Minith passage remain open. [Source support](evidence/se21/REPORT.md) · [Local ownership](evidence/ks21/REPORT.md)
+**Corprey into Kunis.** D-75 fixes the shared C2 corner as the pilot crossing. Both fixtures bind that control and preserve the six-step route, native sea ownership and fixed 0 m stage. The shelf handoff needs bed constraints for the 134 m remaining to the first far face and for wet subcells away from the profile. Broader coastal geometry and Minith passage remain open. [Verified crossing and shelf proposal](evidence/ac21/REPORT.md)
 
 **21 November, D02 bank fits at 5064 with both catchments preserved (D-69).** An editable divide cell can use a different downhill neighbor in the same catchment. With the weak shoulders fitted to 65.30 m incision, both bounded fixtures measure 182.68 m wide at both spans. The steepest edge is 29.9999939 degrees. All fixed heights, required routes, catchment memberships and terminal assignments pass. Generalization of the fitted shape remains open. Attempt 27 is held. [Saved results and verification](evidence/rd21/REPORT.md)
 

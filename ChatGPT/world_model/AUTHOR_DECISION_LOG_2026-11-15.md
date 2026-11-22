@@ -545,6 +545,10 @@ The author directed Codex to proceed. The bounded follow-through isolated the di
 
 21 November. The author requested source discovery and a test of 50 m positional support on both fixtures. The registered LP drawings agree on the native transition, with center samples 3,184.96 m apart along the route. The two fixtures preserve the outlet and zero stage, but the evidence leaves the 50 m position unresolved. Attempt 27 and final sea polygons stay held. [Source and fixture checks](evidence/se21/REPORT.md)
 
+### D-75. Author the shared C2 corner for the Corprey pilot
+
+21 November. The author chose the shared C2 corner as the pilot's 50 m crossing and requested verification on both fixtures and a scope for the first 250 m shelf join. The exact corner at (6614.5, 5911.5), six-step route and 0 m stage pass. Existing reference support ends at 116 m. The first shelf cell includes 15 wet native samples and requires lateral bed support. Attempt 27 and final sea polygons remain held. [Binding and scoped shelf check](evidence/ac21/REPORT.md)
+
 ## Open decisions for the author
 
 **D-69, D02 bank geometry.** The bounded 5064 fit meets the dimensional and hydraulic requirements. Generalization beyond the fitted station and production qualification remain open. Attempt 27 is held. [Saved fixture evidence](evidence/rd21/REPORT.md)
