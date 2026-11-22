@@ -4,6 +4,8 @@
 
 ## Critical path
 
+**21 November, bounded D02 bank correction (D-66).** At LP station 5064 the stronger setting gives widths of 255.42 and 257.00 m and incisions of 112.88 and 115.64 m on the 2 and 4 km spans. All chart sink destinations and the floor catchment hold. The protected bank is too wide, its steepest step is 66.23 degrees and the seam catchment grows. IGN confirms an intermittent stream at the reference floor and clear mapped bank brackets. Both settings and attempt 27 are held. [Verified results](evidence/cw21/REPORT.md)
+
 **D-65, a mapped small headwater now matches the LP drainage scale.** The Bauges site carries a frontal-thrust crossing and consistent basin areas at three resolutions. The short-span width is close to LP 5064, while its 4 km profile is much narrower and both spans are much deeper. Obtain the local exclusion evidence for the existing section before using either numerical result for calibration. Attempt 27 remains held. [Evidence and pending scope](evidence/cv21/REPORT.md)
 
 **D-64, the southern 5064 valley is the connected D02 fixture.** Its two-bank sections close and its floor reaches the assigned D09 seam port. Use it to test the front carver alongside the existing attempt 26 drainage proof. The Chéran confirms the structural setting. Its floor, engineering and much larger catchment leave numerical targets open. Before another real join, test a comparable drainage-scale reference with defensible floor and bank heights. [Connected station, reference and limits](evidence/tv21/REPORT.md)
