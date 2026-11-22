@@ -1,5 +1,7 @@
 # Cëaroi World Modeling Software
 
+**21 November, narrower D02 ramps at 5064 (D-68).** The 100 m and 50 m ramps meet the incision and drainage requirements. The 50 m ramp gives widths of 256.43/258.01 m and incisions of 80.97/81.91 m at 2/4 km. Both catchments, required routes, fixed heights and the 30 degree ceiling hold. Under the current solver and footprint, 65.2 m incision requires at least 229.78 m width. Attempt 27 remains held. [Ramp tests and width bound](ChatGPT/world_model/evidence/br21/REPORT.md)
+
 **21 November, smoother D02 bank at 5064 (D-67).** Both bounded settings preserve the exact 65-cell floor and 264-cell seam catchments, every fixed height, required seam route and terminal destination. The full setting measures 257.63/259.28 m wide and 80.97/81.91 m deep at 2/4 km. Its steepest step is 40.55 m over 70.24 m (30.00 degrees). Both settings remain wider than the visible reference. Attempt 27 is held. [Measurements and independent readback](ChatGPT/world_model/evidence/sb21/REPORT.md)
 
 **21 November, bounded D02 bank correction (D-66).** At LP station 5064 the stronger setting gives widths of 255.42 and 257.00 m and incisions of 112.88 and 115.64 m on the 2 and 4 km spans. All chart sink destinations and the floor catchment hold. The protected bank is too wide, its steepest step is 66.23 degrees and the seam catchment grows. IGN confirms an intermittent stream at the reference floor and clear mapped bank brackets. Both settings and attempt 27 are held. [Verified results](ChatGPT/world_model/evidence/cw21/REPORT.md)

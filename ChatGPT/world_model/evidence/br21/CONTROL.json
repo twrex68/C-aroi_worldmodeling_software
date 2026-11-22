@@ -1,0 +1,42 @@
+{
+  "decision": "D-68",
+  "round": "br21",
+  "jobs": [
+    {
+      "worker": "ChatGPT/world_model/evidence/br21/fixture.py",
+      "sha256": "27b5d226f7cbc08a2ea693bec267aec9c90f7ce5fce8327e3b21cf1610ece2e1",
+      "memory_bytes": 4294967296,
+      "id": "fixture_r1",
+      "wall_seconds": 200,
+      "output_bytes": 4000000
+    },
+    {
+      "output_bytes": 4000000,
+      "worker": "ChatGPT/world_model/evidence/br21/check.py",
+      "wall_seconds": 200,
+      "id": "check_r1",
+      "sha256": "0bd5260f757264fad8d5a3a08dac931fb6c42f4f5c1b176b4a4a88fd6b0fe1c7",
+      "memory_bytes": 4294967296
+    },
+    {
+      "id": "check_r2",
+      "sha256": "e4ad414ecc606fd887e65c2bd9da2529da3d46c4439023c487bfc3f26cffeb3b",
+      "wall_seconds": 150,
+      "output_bytes": 3000000,
+      "worker": "ChatGPT/world_model/evidence/br21/width_bound.py",
+      "memory_bytes": 4294967296
+    }
+  ],
+  "attempts_started": 0,
+  "layouts_started": 0,
+  "scope": "Two saved D02 fixtures at station 5064. Full-strength smooth bank. Vary only cross-channel ramp length.",
+  "slope_ceiling_deg": 30,
+  "width_aim_each_span_m": [
+    181,
+    183
+  ],
+  "minimum_incision_at_2km_m": 65.2,
+  "saved_control_ramp_m": 200,
+  "first_trial_ramp_m": 100,
+  "second_trial": "If the first misses, use a secant to mean width 182 m, round to a metre and clip to 50..199 m. If narrowing is ineffective use 50 m. No third trial."
+}
