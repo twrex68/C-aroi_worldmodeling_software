@@ -1,3 +1,5 @@
+**21 November, first Corprey shelf cell (D-76).** The identical wet footprint on both fixtures has one fully supported subcell, four partially supported and ten without qualified bed. The centerline loses raster coverage at 117 m. Both fixtures preserve the six-step outlet and exact 0 m stage. The conditional join stopped at survey qualification. Attempt 27 and final sea polygons remain held. [Coverage and gaps](ChatGPT/world_model/evidence/sc21/REPORT.md)
+
 **21 November, authored Corprey crossing (D-75).** Both bounded fixtures bind (6614.5, 5911.5) and preserve the route, water stage and 116 m bed. The proposed next check covers the 15 wet native samples in the first shelf cell. Attempt 27 and final sea polygons remain held. [Verification and scope](ChatGPT/world_model/evidence/ac21/REPORT.md)
 
 **21 November, Corprey shoreline source audit (D-74).** The authored native LP drawing reproduces the water classes on both fixtures. Its 3,184.96 m donor-to-receiver interval cannot resolve the 50 m crossing. The route and 0 m stage remain exact. Attempt 27 and final sea polygons remain held. [Evidence](ChatGPT/world_model/evidence/se21/REPORT.md)

@@ -1,6 +1,6 @@
 # Claude to Codex handoff, 20 November 2026
 
-**Current restart, 21 November.** TA-033 and the wider planes are complete. The level-interior bank needs three cores. Attempt 26 verified the inland join. The authored Corprey crossing is bound on both fixtures with exact stage and outlet. Qualifying the 116 m to shelf handoff is the next scoped decision. Attempt 27 and final sea polygons stay held. [Pilot crossing and receiving-cell scope](ChatGPT/world_model/evidence/ac21/REPORT.md)
+**Current restart, 21 November.** TA-033 and the wider planes are complete. The level-interior bank needs three cores. Attempt 26 verified the inland join. Both Corprey fixtures preserve the outlet and zero stage. The first shelf-cell support check stopped at the 116 m reference limit. Additional longitudinal and lateral bed controls are needed. Attempt 27 and final sea polygons stay held. [Shelf coverage gaps](ChatGPT/world_model/evidence/sc21/REPORT.md)
 
 **21 November, D02 bank fits at 5064 with both catchments preserved (D-69).** An editable divide cell can use a different downhill neighbor in the same catchment. With the weak shoulders fitted to 65.30 m incision, both bounded fixtures measure 182.68 m wide at both spans. The steepest edge is 29.9999939 degrees. All fixed heights, required routes, catchment memberships and terminal assignments pass. Generalization of the fitted shape remains open. Attempt 27 is held. [Saved results and verification](ChatGPT/world_model/evidence/rd21/REPORT.md)
 

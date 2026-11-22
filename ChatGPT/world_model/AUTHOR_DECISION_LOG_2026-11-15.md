@@ -549,7 +549,13 @@ The author directed Codex to proceed. The bounded follow-through isolated the di
 
 21 November. The author chose the shared C2 corner as the pilot's 50 m crossing and requested verification on both fixtures and a scope for the first 250 m shelf join. The exact corner at (6614.5, 5911.5), six-step route and 0 m stage pass. Existing reference support ends at 116 m. The first shelf cell includes 15 wet native samples and requires lateral bed support. Attempt 27 and final sea polygons remain held. [Binding and scoped shelf check](evidence/ac21/REPORT.md)
 
+### D-76. Check support for the first Kunis shelf cell
+
+21 November. The author approved the scoped first-cell support check and made construction conditional on survey coverage. All 15 wet samples were checked against the existing Blue Hill Bay DEM and classified returns. Three centers have support. The outlet line has support at 116 m only, through the 250 m limit checked. Neither the offset shelf center nor any far-face sample has support. The round stopped after one owned worker. The two fixture routes and 0 m stages remain exact. Attempt 27 and final sea polygons remain held. [Coverage by wet sample](evidence/sc21/REPORT.md)
+
 ## Open decisions for the author
+
+**First Kunis shelf cell.** A bounded additional bed reference or author-supplied shelf controls must cover the 116 to 250 m continuation and constrain the wet area across the outlet, including its offset center and far face. [Measured gaps](evidence/sc21/REPORT.md)
 
 **D-69, D02 bank geometry.** The bounded 5064 fit meets the dimensional and hydraulic requirements. Generalization beyond the fitted station and production qualification remain open. Attempt 27 is held. [Saved fixture evidence](evidence/rd21/REPORT.md)
 
