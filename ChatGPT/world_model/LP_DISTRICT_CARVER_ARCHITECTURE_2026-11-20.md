@@ -4,7 +4,7 @@
 
 ## Critical path
 
-**Corprey into Kunis.** Both fixtures preserve the authored C2 crossing, outlet and 0 m stage. SHOALS bridges all 20 missing outlet stations. Reference coverage reaches 99.47% of the first wet shelf footprint. A continuous build needs a treatment for 199 missing bins, including one on the far face, and survey differences of 0.098 and 0.173 m at the two handoffs. Broader coastal geometry and Minith passage remain open. [Coverage and datum verification](evidence/sl22/REPORT.md)
+**Corprey into Kunis.** Both fixtures carry the first masked shelf bed with identical fields, exact native outlet and fixed 0 m stage. The 199 unsupported bins are explicit and the first terminal face has 249 supported samples. Far-face RMSE against sonar is 0.477 m with a maximum difference of 2.412 m. Production acceptance, wider coastal geometry and Minith passage remain open. [Masked shelf join](evidence/cj22/REPORT.md)
 
 **21 November, D02 bank fits at 5064 with both catchments preserved (D-69).** An editable divide cell can use a different downhill neighbor in the same catchment. With the weak shoulders fitted to 65.30 m incision, both bounded fixtures measure 182.68 m wide at both spans. The steepest edge is 29.9999939 degrees. All fixed heights, required routes, catchment memberships and terminal assignments pass. Generalization of the fitted shape remains open. Attempt 27 is held. [Saved results and verification](evidence/rd21/REPORT.md)
 

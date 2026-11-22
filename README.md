@@ -1,6 +1,6 @@
 # Cëaroi World Modeling Software
 
-**LP production restart, 22 November.** The inland join drains. The Corprey shelf reference now spans the 116 to 250 m outlet line, with three surveys covering 99.47% of the wet footprint. A first shelf build still needs a ruling on 199 missing bins and measured differences at both survey interfaces. Attempt 27 and final sea polygons remain held. [SHOALS coverage and datum tie](ChatGPT/world_model/evidence/sl22/REPORT.md)
+**LP production restart, 22 November.** The inland join drains. The first Corprey shelf join now reproduces on both bounded fixtures, with all 199 unsupported wet bins masked, the outlet route exact and marine stage fixed at 0 m. The largest far-face model difference from sonar is 2.412 m. Attempt 27 and final sea polygons remain held. [Masked shelf join](ChatGPT/world_model/evidence/cj22/REPORT.md)
 
 **21 November, D02 bank fits at 5064 with both catchments preserved (D-69).** An editable divide cell can use a different downhill neighbor in the same catchment. With the weak shoulders fitted to 65.30 m incision, both bounded fixtures measure 182.68 m wide at both spans. The steepest edge is 29.9999939 degrees. All fixed heights, required routes, catchment memberships and terminal assignments pass. Generalization of the fitted shape remains open. Attempt 27 is held. [Saved results and verification](ChatGPT/world_model/evidence/rd21/REPORT.md)
 

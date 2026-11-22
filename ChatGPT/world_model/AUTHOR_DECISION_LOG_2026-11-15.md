@@ -561,9 +561,13 @@ The author directed Codex to proceed. The bounded follow-through isolated the di
 
 22 November. The author released the station-first SHOALS check and the conditional wet-gap and datum comparisons. Twenty of 20 stations have bed support and elevations. SHOALS fills 1,573 of 1,772 wet gaps. NOAA VDatum was verified against the two survey overlaps, with residual differences quantified. The wet shelf still has 199 unsupported bins. Attempt 27 and final sea polygons remain held. [Measurements and limits](evidence/sl22/REPORT.md)
 
+### D-79. Test the masked Corprey shelf join on both fixtures
+
+22 November. The author directed that all 199 unsupported bins stay masked, the 116 and 137 m residuals be reported, and the original route and fixed stage be verified. Both saved shelf cells agree bit for bit. SHOALS minus the selected survey is -0.098 m and -0.173 m at the respective handoffs. All route and stage checks pass. Attempt 27 and final sea polygons remain held. [Fixture results](evidence/cj22/REPORT.md)
+
 ## Open decisions for the author
 
-**First Kunis shelf cell.** Decide how to treat 199 unsupported bins, including one on the far face, and the two survey transitions before a fixture join. The centerline has bed support and the MLLW conversion reproduces. SHOALS measures 0.098 m below Riegl at 116 m and 0.173 m below converted H14187 at 137 m. [Measured interfaces and missing bins](evidence/sl22/REPORT.md)
+**First Kunis shelf cell.** D-79 resolved the fixture treatment of gaps and survey handoffs. The bounded join is verified on two sizes. Broader shelf construction and morphology acceptance remain open. [Measured join and far face](evidence/cj22/REPORT.md)
 
 **D-69, D02 bank geometry.** The bounded 5064 fit meets the dimensional and hydraulic requirements. Generalization beyond the fitted station and production qualification remain open. Attempt 27 is held. [Saved fixture evidence](evidence/rd21/REPORT.md)
 
