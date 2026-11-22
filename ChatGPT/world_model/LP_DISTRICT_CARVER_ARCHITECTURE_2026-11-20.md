@@ -4,6 +4,8 @@
 
 ## Critical path
 
+**Next integrated pilot, Corprey into Kunis.** The six-step C2 route ends in a confirmed source-mask water cell. Sana Ger supplies a second route into Libera. At 6 and 12 km extent, native geometry preserved a one-cell island and distinguished a navigable inlet from its blocked control despite identical coarse fractions and bed samples. Carry native ownership through the mixed-resolution stitch. The next measurement is a reference-supported shore-to-shallow-bed profile. Continue class-bank qualification alongside it. Final shore polygons, Minith protection and actual shelf and basin production remain open. [Measured contacts and test evidence](evidence/sh21/REPORT.md)
+
 **21 November, D02 bank fits at 5064 with both catchments preserved (D-69).** An editable divide cell can use a different downhill neighbor in the same catchment. With the weak shoulders fitted to 65.30 m incision, both bounded fixtures measure 182.68 m wide at both spans. The steepest edge is 29.9999939 degrees. All fixed heights, required routes, catchment memberships and terminal assignments pass. Generalization of the fitted shape remains open. Attempt 27 is held. [Saved results and verification](evidence/rd21/REPORT.md)
 
 **21 November, narrower D02 ramps at 5064 (D-68).** The 100 m and 50 m ramps meet the incision and drainage requirements. The 50 m ramp gives widths of 256.43/258.01 m and incisions of 80.97/81.91 m at 2/4 km. Both catchments, required routes, fixed heights and the 30 degree ceiling hold. Under the current solver and footprint, 65.2 m incision requires at least 229.78 m width. Attempt 27 remains held. [Ramp tests and width bound](evidence/br21/REPORT.md)

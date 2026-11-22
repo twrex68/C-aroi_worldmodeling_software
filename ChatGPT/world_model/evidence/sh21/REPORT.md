@@ -1,0 +1,34 @@
+# LP island outlets and the land-to-bed interface
+
+**21 November 2026.** The retained native LP heights contain a strictly descending island route into each of the two accepted sea footprints. On two manufactured coast tiles the existing stitch code also retained a one-cell island, an open strait, and the distinct land, lake and marine elevations at the requested sample spacings. These results locate a coastal pilot and specify which fields its bathymetry consumer needs. [Island routes](check_r3/out/ROUTES.json) · [Mixed-resolution readback](check_r1/out/VERIFY.json)
+
+## Mapped island contacts
+
+| Island and receiving sea | Dry cells in the inventory component | C2 path to the first ocean cell | Along-path distance | Elevation drop |
+|---|---:|---|---:|---:|
+| Sana Ger, LP-ISL-004, Libera | 66,644 | (5724, 2289) to (5723, 2291), 3 steps | 6.671 km | 41.744 to 0 m |
+| Corprey, LP-ISL-030, Kunis | 16,652 | (6613, 5917) to (6615, 5911), 6 steps | 17.256 km | 215.018 to 0 m |
+
+The accepted water masks enclose 18 uniquely matched named LP inventory centroids in Libera and three in Kunis. I selected one per sea by closest area agreement between the enclosed map gap and the inventory component. On the older native partition the component bounds and cell counts reproduce for both islands. I then searched a 25 by 25 native-cell window around each land/ocean edge and followed strict steepest descent on the C2 parent to the first water or sanctioned sink. The tabulated paths end in class-0 ocean cells inside the respective accepted mask. All elevations along each path are saved. These are terrain-derived drainage examples. Authored river status and a final shoreline need separate evidence. [Source-map matches and selection rule](locator_r1/out/CONTACTS.json) · [Partition, transform and C2 identities](check_r2/out/NATIVE.json)
+
+**Selecting the pilot.** Start with Corprey. Its six-step route terminates in the same Kunis cell identified by the independent shoreline check, entering from a different dry neighbor. The Sana Ger route reaches a different Libera cell. Neither initially selected dry-to-wet face reproduces the actual C2 flow crossing. The nearest native faces satisfying both map-cell classifications are 28.46 and 49.19 source-image pixels from the arbitrary eastward map probes for Sana Ger and Corprey respectively. Those offsets describe the selection procedure. Use the saved flow crossing for a drainage diagnostic. P1f still requires the final coastal/fjord land before snapping sea polygons. Minith needs its own protected passage check. [Native edge pairs](check_r2/out/NATIVE.json) · [Actual receiving paths](check_r3/out/ROUTES.json)
+
+## What the shelf grid can carry
+
+Two manufactured charts use 120 by 120 and 240 by 240 native cells, nominally 6 and 12 km square. Both use the bf14 latitude and Cëaroi metric, with maximum native axis step below 50 m. The shelf and basin sample pitches are five and twenty native steps, nominally 250 m and 1 km. Each chart includes an island one native cell wide, a lake at 1.5 m, an open strait one cell wide through a five-cell barrier, and a blocked control. In the blocked case the gap moves sideways by two native columns partway across the barrier.
+
+For each size the **open and blocked cases have bit-identical shelf fractions and identical saved shelf and basin elevations**. Four- and eight-neighbor flood traces on the saved native water classes distinguish them in every case. The isolated island remains exactly one cell and occupies about 4% of its shelf cell. The stitched fractions reproduce an independent spherical-area calculation within 1.3 × 10⁻¹². Each wet native cell has exactly one marine bed source. Independently extrapolating the two sample grids to their shared face recovers the same prescribed linear bed within 5.4 × 10⁻¹⁵ m. The test prescribes that profile and the shelf break. A physical shore profile, island root and shelf break still need qualified reference support. [Saved tile identities](fixture_r1/out/TILES.json) · [Independent readback](check_r1/out/VERIFY.json)
+
+**Production implication.** Retain native land ownership and water classes with the corresponding shelf and basin fields. Use native classes for navigation and river endpoints. A mixed shelf fraction cannot determine which side of a barrier is connected. The installed stitch accumulator and atomic tile writer handled both grids. The proof used their existing entry points. A production-stage binding, real LP bathymetry and native-shore acceptance remain open. [Accumulator](../../../../v3_new_world/modeling/scripts/c1_world_stitch_v2.py) · [Tile writer](../../../../v3_new_world/modeling/scripts/cearoi_world_stitch_lib_v1.py)
+
+## Next coastal measurement
+
+The retained Blue Hill Bay grid supplies the dry-land comparison. NOAA's 2017 Blue Hill Bay survey adds the missing shallow-bed observations. Its product 8527 is a single 59.36 MB, 1 m topobathymetric raster delivered in NAVD88 (Geoid12B). The survey targeted the 0 to approximately -10 m zone. The accompanying point data and survey metadata can distinguish supported bed returns from gridded interpolation. Treat the datum and tidal shoreline separately. [Retained LP reference index](../dp20/verify_r1/out/DATA_INDEX.json) · [NOAA raster record](https://www.fisheries.noaa.gov/inport/item/52605) · [Survey points](https://www.fisheries.noaa.gov/inport/item/52597) · [Distribution and size](https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/dem/ME_Blue_Hill_Bay_RIEGL_DEM_2017_8527/index.html)
+
+Proposed acquisition scope is 180 owned seconds and 100,000,000 bytes of existing storage for this survey, metadata and a bounded support check. Zero layouts and terrain attempts. Use the raster with the existing dry DTM only where datum and occupied ground or bottom support are established. Stop at a gap or unclear support and retain that result. This one survey could test a shore-to-shallow-bed profile. The outer shelf and deep-basin operators have different evidence requirements.
+
+## Original handoff and resources
+
+TA-033 is committed on both active v153 routes. Its frozen witness reports 49 lifts and four breaches with identical terrain, 12 stage fields and all referee outcomes. D-54 completed the 50 and 100 km planes with all four registered gates passing. The three approved source routes added zero qualified cores. The level-interior bank remains at four of seven, and that subtype still lacks a real binding. The saved attempt 26 uses the rolling subtype. Attempt 27 and the full LP build remain held. [TA-033 replay](../tr20/verify_r1/out/VERIFY.json) · [D-54 planes and source receipts](../ds21/REPORT.md) · [Verified inland join](../jn21/REPORT.md)
+
+Five owned short tests used 7.492282 seconds. Their receipts and retained payloads are charged once. Publication requires a committed-revision full-suite attestation. [Round close](checkpoint/CHECKPOINT.json)

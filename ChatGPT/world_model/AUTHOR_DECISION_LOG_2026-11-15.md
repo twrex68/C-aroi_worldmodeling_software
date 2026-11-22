@@ -525,6 +525,10 @@ The author requested 181 to 183 m widths and at least 65.2 m incision at 2 km, w
 
 The author directed Codex to proceed. The bounded follow-through isolated the divide-receiver constraint, tested alternate downhill neighbors in the same catchment and verified the fit at both sizes. At 2 and 4 km the saved cross-sections are 182.68 m wide and 65.30 m deep. The exact floor and seam catchments and all registered routes still hold. This is one fitted station. Attempt 27 remains held. [D-69 results](evidence/rd21/REPORT.md)
 
+### D-70. Prioritize the quickest accurate path to full LP terrain production
+
+21 November. The author reaffirmed the README goal of full LP terrain, including associated seas and islands. The bounded shore checks reused the existing stitch and native island controls. Corprey drains to Kunis and Sana Ger to Libera on the retained C2 elevations. Attempt 27 is held. [Coastal handoff and remaining scope](evidence/sh21/REPORT.md)
+
 ## Open decisions for the author
 
 **D-69, D02 bank geometry.** The bounded 5064 fit meets the dimensional and hydraulic requirements. Generalization beyond the fitted station and production qualification remain open. Attempt 27 is held. [Saved fixture evidence](evidence/rd21/REPORT.md)

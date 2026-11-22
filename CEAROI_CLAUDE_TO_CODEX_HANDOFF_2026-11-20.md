@@ -1,5 +1,7 @@
 # Claude to Codex handoff, 20 November 2026
 
+**Current restart, 21 November.** TA-033 and the wider planes are complete. The level-interior bank still needs three cores. Attempt 26 verified the rolling-plain land join. The immediate LP coast work now has two native island outlets and a tested 50/250/1000 m field handoff. Corprey into Kunis is the first proposed coastal pilot. Attempt 27 remains held. [Island routes and next coastal measurement](ChatGPT/world_model/evidence/sh21/REPORT.md)
+
 **21 November, D02 bank fits at 5064 with both catchments preserved (D-69).** An editable divide cell can use a different downhill neighbor in the same catchment. With the weak shoulders fitted to 65.30 m incision, both bounded fixtures measure 182.68 m wide at both spans. The steepest edge is 29.9999939 degrees. All fixed heights, required routes, catchment memberships and terminal assignments pass. Generalization of the fitted shape remains open. Attempt 27 is held. [Saved results and verification](ChatGPT/world_model/evidence/rd21/REPORT.md)
 
 **21 November, narrower D02 ramps at 5064 (D-68).** The 100 m and 50 m ramps meet the incision and drainage requirements. The 50 m ramp gives widths of 256.43/258.01 m and incisions of 80.97/81.91 m at 2/4 km. Both catchments, required routes, fixed heights and the 30 degree ceiling hold. Under the current solver and footprint, 65.2 m incision requires at least 229.78 m width. Attempt 27 remains held. [Ramp tests and width bound](ChatGPT/world_model/evidence/br21/REPORT.md)
@@ -34,7 +36,7 @@
 
 **District build and procurement (D-53).** The [LP-first architecture](ChatGPT/world_model/LP_DISTRICT_CARVER_ARCHITECTURE_2026-11-20.md) identifies class dependencies, worker assignments and the marine join. The [data index](ChatGPT/world_model/evidence/dp20/verify_r1/out/DATA_INDEX.json) locates the two new regional DTMs, their feature layers and the retained terrestrial and marine inputs.
 
-**Codex follow-through after this handoff.** D-52's reporting task is complete on both v153 routes. The original frozen witness and the working-tree suite pass. Decision 28.3 and 28.4 have concrete proposed scopes awaiting the author. [Results, proposals and receipts](ChatGPT/world_model/evidence/tr20/WORK.md).
+**Codex follow-through after this handoff.** The v153 reporting fix and its frozen witness passed. D-54 later consumed both decision 28 releases. [TA-033 results](ChatGPT/world_model/evidence/tr20/WORK.md) · [Wider planes and three source results](ChatGPT/world_model/evidence/ds21/REPORT.md)
 
 The author: "commit and write handoff for codex to continue work after initiating an audit on the last few days" (D-52). This hands the level-plain track back for continuation. Claude returns to the advisory role of D-34 unless the author scopes another task. A recurring terrain progress audit (prompt v5) over the window since the 16 November audit cutoff was initiated today and writes to `ChatGPT/terrain_progress_audit_20261120/`; read its REPORT.md when it lands, and treat its findings as proposals for the author, not new authority.
 
@@ -47,7 +49,7 @@ The author: "commit and write handoff for codex to continue work after initiatin
 5. `CEAROI_CODEX_TO_CLAUDE_HANDOFF_2026-11-17.md` and `CEAROI_TERRAIN_PRODUCTION_HANDOFF_2026-11-16.md` for the state they carried; both remain correct history.
 6. The coding master prompt (`consulting - claude/proposed_prompts/CEAROI_CODING_MASTER_PROMPT_2026-11-16.md`) and audit prompt v5 still govern.
 
-## What is true now
+## State at the 20 November handoff
 
 **The level plain is its own district class (D-40) with a registered referee.** Attempt 23 was judged "Not yet" the intended plain; the inland frame's 0.06 m per km fall is a different, far gentler class than the tilted-plain references behind the rolling-plain ranges.
 
@@ -71,7 +73,7 @@ The scoped commit of 20 November on `claude/network-first-constructor-20261115` 
 
 Attempts 23/23 (none released). Layouts 202 against allowance 162; the historical 40 overrun is preserved. Output allowance remaining 2,191,997,989 bytes after the lf20 close (6,184,845 charged once, folding in the previously uncharged D-50 registration files). Ordinary non-test balance 0.83 seconds; the standing 600-second/4 GiB intended-short-test authority covers test-scope jobs with actual-use accounting. lb19: ten owners, 107.482341 s, five retained failures. lf20: seven owners, 288.581518 s, two retained failures (tests_r2, the INDEX gap; verify_r1, a verifier misread of the failure-entry pairs). Checkpoints: `evidence/lb19/checkpoint/CHECKPOINT.json`, `evidence/lf20/checkpoint/CHECKPOINT.json`.
 
-## Open for the author (do not start these without the word)
+## Decisions open at the 20 November handoff
 
 1. **Wider-plane execution scope** (open decision 28 item 3): a 50 to 100 km analytical plane exceeds the registered 262,144-cell component guard. Required before producer integration on a real frame or any real attempt of the level form; the two-size rule is satisfied only up to 509x509 (12.7 km from support).
 2. **Three more bare-earth level-plain examples** (28 item 4): `condition_targets` needs seven qualified cores; the bank has four referee-grade. Candidate routes recorded in the lb19/lq18 records (more 3DEP/HRDEM regions; Hungary/Argentina/Victoria finer-support probes all failed and are retained with limitations). This also eases the flagged USGS concentration.
@@ -89,7 +91,7 @@ A real attempt of the level form would also need: a real-unit binding for `plain
 - The stop limit is two settings per experiment; registered numbers move only on the author's word; every form runs at two or more sizes before a real run; one new opt-in lever per change with a bit-exact null path proven on real construction, not only unit fixtures.
 - Style law: no em dashes anywhere.
 
-## Suggested order of work for Codex
+## Original order of work at D-52
 
 1. Read the 20 November audit report when it lands; present anything it asks the author.
 2. If the author wants the work published: write the committed-revision attestation (ri16 `attest.py` pattern, suite in one owned worker), then open the PR; merge only on the author's word.
