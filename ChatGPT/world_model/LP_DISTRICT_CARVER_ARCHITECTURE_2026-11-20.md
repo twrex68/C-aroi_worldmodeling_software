@@ -4,6 +4,8 @@
 
 ## Critical path
 
+**D-65, a mapped small headwater now matches the LP drainage scale.** The Bauges site carries a frontal-thrust crossing and consistent basin areas at three resolutions. The short-span width is close to LP 5064, while its 4 km profile is much narrower and both spans are much deeper. Obtain the local exclusion evidence for the existing section before using either numerical result for calibration. Attempt 27 remains held. [Evidence and pending scope](evidence/cv21/REPORT.md)
+
 **D-64, the southern 5064 valley is the connected D02 fixture.** Its two-bank sections close and its floor reaches the assigned D09 seam port. Use it to test the front carver alongside the existing attempt 26 drainage proof. The Chéran confirms the structural setting. Its floor, engineering and much larger catchment leave numerical targets open. Before another real join, test a comparable drainage-scale reference with defensible floor and bank heights. [Connected station, reference and limits](evidence/tv21/REPORT.md)
 
 **D-63, D02 valley placement limits the next land diagnostic.** The mapped references yield 30 visible comparisons and zero clean structural referee sections. Both bounded settings made the southern prototype section narrower and deeper, but the slot lies 7.02 km outside the area feeding the named crossing. The northern slot lies 5.02 km outside its catchment and sits on a C2 side slope. Reuse the attempt 26 join for drainage evidence. Before a new real run, identify a connected valley station with complete physical cross-section support and a matched structural reference. [Reference grades and bounded results](evidence/sq21/REPORT.md)

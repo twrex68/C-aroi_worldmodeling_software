@@ -505,9 +505,13 @@ The author requested a transverse valley on saved attempt 26 that drains through
 
 The southern 5064 station at (2542,374) meets the placement requirement on both full spans. Two bounded crops reproduced its 167.19/4.78 m and 874.36/8.53 m width/incision pairs. The Chéran at the outer Bauges thrust qualifies for structural position. Its active water and mapped works hold numerical calibration. The existing front envelope permits at most 6.33/9.60 m incision at the two spans. The saved join retains all required routes. [Round report and resource close](evidence/tv21/REPORT.md)
 
+### D-65. Find a catchment-matched bare-earth valley on the collision front and test the two LP spans
+
+The author requested a transverse valley at a collision front with drainage comparable to 0.160 km² at LP 5064, qualification of the floor and both banks, and bounded tests at 2 and 4 km. Attempt 27 is held. An explicitly mapped Bauges frontal-thrust tributary drains 0.2050 km² at 50 m, 0.208125 km² at 25 m and 0.207025 km² at 5 m. Its floor and both bank brackets have laser survey provenance. Both LP fixtures reproduced the saved widths and incision. Local water and works coverage and dated imagery are pending. [D-65 record](evidence/cv21/REPORT.md)
+
 ## Open decisions for the author
 
-**D-64, D02 calibration.** Attempt 27 remains held. The connected fixture and structural reference are available. Transferable width and incision evidence at comparable drainage scale remains open. [Current result](evidence/tv21/REPORT.md)
+**D-65, D02 ground qualification.** The matched station is at 45.640061° N, 5.952475° E in the Bauges. The decision pending is 180 owned seconds and 35,000,000 existing bytes for official local water, works and dated imagery at this one headwater. The LP tests use saved fixtures. Attempt 27 remains held. [Current result](evidence/cv21/REPORT.md)
 
 **D-61, attempt 26, answered by D-62.** The two-district drainage pilot passed. D02 structural reference qualification and review of its valley morphology remain open. The full LP land and bathymetry build is still held. [Pilot record](evidence/jn21/REPORT.md)
 
