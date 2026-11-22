@@ -4,7 +4,7 @@
 
 ## Critical path
 
-**Corprey into Kunis.** D-75 fixes the shared C2 crossing. Both fixtures preserve the six-step route, native sea ownership and exact 0 m stage. D-76 checked all 15 wet samples. Blue Hill Bay supports the 116 m bed endpoint and leaves a 134 m centerline gap to the first shelf face. The offset center and far face require bed controls before fixture integration. Broader coastal geometry and Minith passage remain open. [First shelf-cell coverage](evidence/sc21/REPORT.md)
+**Corprey into Kunis.** Both fixtures preserve the authored C2 crossing, outlet and 0 m stage. The 2017 lidar and 2025 sonar together cover 95.27% of the first wet shelf footprint. On the outlet axis 20 one-metre stations still need bed coverage. The mixed vertical datums also need an independently checked tie. The concurrent SHOALS reference can be screened on this exact gap. Broader coastal geometry and Minith passage remain open. [Survey coverage](evidence/hs22/REPORT.md)
 
 **21 November, D02 bank fits at 5064 with both catchments preserved (D-69).** An editable divide cell can use a different downhill neighbor in the same catchment. With the weak shoulders fitted to 65.30 m incision, both bounded fixtures measure 182.68 m wide at both spans. The steepest edge is 29.9999939 degrees. All fixed heights, required routes, catchment memberships and terminal assignments pass. Generalization of the fitted shape remains open. Attempt 27 is held. [Saved results and verification](evidence/rd21/REPORT.md)
 

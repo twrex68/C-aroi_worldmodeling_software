@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "rasterio/_base.pyx", line 322, in rasterio._base.DatasetBase.__init__
+  File "rasterio/_base.pyx", line 234, in rasterio._base.open_dataset
+  File "rasterio/_err.pyx", line 359, in rasterio._err.exc_wrap_pointer
+rasterio._err.CPLE_OpenFailedError: /vsipythonfilelike/869f29cc-720e-4b1b-85d1-f1d80739dd20/H14187.bag: No such file or directory
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\ChatGPT\world_model\evidence\hs22\acquire.py", line 125, in <module>
+    extract(dest)
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\ChatGPT\world_model\evidence\hs22\acquire.py", line 103, in extract
+    with rasterio.open(vsi.name, driver='BAG', MODE='LOW_RES_GRID') as base:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\ChatGPT\gis_conversion_pilot_20261002_v1\.venv\Lib\site-packages\rasterio\env.py", line 464, in wrapper
+    return f(*args, **kwds)
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\ChatGPT\gis_conversion_pilot_20261002_v1\.venv\Lib\site-packages\rasterio\__init__.py", line 379, in open
+    dataset = DatasetReader(path, driver=driver, sharing=sharing, thread_safe=thread_safe, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "rasterio/_base.pyx", line 331, in rasterio._base.DatasetBase.__init__
+rasterio.errors.RasterioIOError: /vsipythonfilelike/869f29cc-720e-4b1b-85d1-f1d80739dd20/H14187.bag: No such file or directory

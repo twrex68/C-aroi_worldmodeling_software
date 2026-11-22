@@ -553,9 +553,13 @@ The author directed Codex to proceed. The bounded follow-through isolated the di
 
 21 November. The author approved the scoped first-cell support check and made construction conditional on survey coverage. All 15 wet samples were checked against the existing Blue Hill Bay DEM and classified returns. Three centers have support. The outlet line has support at 116 m only, through the 250 m limit checked. Neither the offset shelf center nor any far-face sample has support. The round stopped after one owned worker. The two fixture routes and 0 m stages remain exact. Attempt 27 and final sea polygons remain held. [Coverage by wet sample](evidence/sc21/REPORT.md)
 
+### D-77. Check NOAA H14187 on the Corprey shelf footprint
+
+22 November. The author released 180 owned seconds, 32,000,000 transfer bytes and 8,000,000 retained bytes to check H14187, stopping on unsupported datum or coverage. Sonar supplies the offset center, 137 to 250 m on the outlet line and 249/250 far-face samples. The 2017 lidar and 2025 sonar leave 20 centerline stations and 1,772 wet bins without elevations. Their vertical tie remains open. Attempt 27 and final sea polygons stay held. [Window and close](evidence/hs22/REPORT.md)
+
 ## Open decisions for the author
 
-**First Kunis shelf cell.** A bounded additional bed reference or author-supplied shelf controls must cover the 116 to 250 m continuation and constrain the wet area across the outlet, including its offset center and far face. [Measured gaps](evidence/sc21/REPORT.md)
+**First Kunis shelf cell.** The remaining choice is a bounded SHOALS reference check or authored shelf controls for the unresolved wet area. The outer shelf now has sonar support. The gap between the surveys and their MLLW/NAVD88 tie still block construction. [Measured gaps](evidence/hs22/REPORT.md)
 
 **D-69, D02 bank geometry.** The bounded 5064 fit meets the dimensional and hydraulic requirements. Generalization beyond the fitted station and production qualification remain open. Attempt 27 is held. [Saved fixture evidence](evidence/rd21/REPORT.md)
 

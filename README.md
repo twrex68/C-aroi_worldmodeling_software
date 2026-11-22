@@ -1,6 +1,6 @@
 # Cëaroi World Modeling Software
 
-**LP production restart, 21 November.** The inland join drains. Both coastal fixtures preserve Corprey's authored crossing, outlet route and exact 0 m Kunis stage. The qualified outlet bed ends at 116 m. Blue Hill Bay leaves the first shelf cell's center and entire far face unsupported. The pilot needs additional bed controls before a shelf join. Attempt 27 and final sea polygons remain held. [First shelf-cell coverage](ChatGPT/world_model/evidence/sc21/REPORT.md)
+**LP production restart, 22 November.** The inland join drains. At Corprey the Riegl shore line reaches 116 m and the Union River sonar constrains the outer shelf from 137 to 250 m. Twenty missing centerline stations and the vertical datum tie still block the coastal join. Attempt 27 and final sea polygons remain held. [Shelf reference and remaining gaps](ChatGPT/world_model/evidence/hs22/REPORT.md)
 
 **21 November, D02 bank fits at 5064 with both catchments preserved (D-69).** An editable divide cell can use a different downhill neighbor in the same catchment. With the weak shoulders fitted to 65.30 m incision, both bounded fixtures measure 182.68 m wide at both spans. The steepest edge is 29.9999939 degrees. All fixed heights, required routes, catchment memberships and terminal assignments pass. Generalization of the fitted shape remains open. Attempt 27 is held. [Saved results and verification](ChatGPT/world_model/evidence/rd21/REPORT.md)
 
