@@ -1,0 +1,50 @@
+{
+  "round": "bs22",
+  "authority": "D-84 bounded Corprey interior correction near 140 m, attempt 27 and final sea polygons held",
+  "max_seconds_per_owner": 75,
+  "max_retained_bytes": 8000000,
+  "attempts_started": 0,
+  "layouts_started": 0,
+  "jobs": [
+    {
+      "sha256": "65f7e2ff956fdab1f36d2fbfc89f187be6eae4586dbbd39b358da511667b4fc2",
+      "memory_bytes": 4294967296,
+      "worker": "ChatGPT/world_model/evidence/bs22/survey.py",
+      "id": "diagnose_r1",
+      "output_bytes": 120000,
+      "wall_seconds": 75
+    },
+    {
+      "output_bytes": 2200000,
+      "memory_bytes": 4294967296,
+      "sha256": "97113ad6e753ef0b628adfd679b3b9cb4ec1a06e9e58a48708cdc08ce59b1b6a",
+      "id": "build_r1",
+      "worker": "ChatGPT/world_model/evidence/bs22/bind_bin.py",
+      "wall_seconds": 75
+    },
+    {
+      "memory_bytes": 4294967296,
+      "id": "check_r1",
+      "output_bytes": 180000,
+      "sha256": "a8fe4b93e6540ec1be8b9e844129f43e9119f05384c4d43082c19e2ee94485c3",
+      "wall_seconds": 75,
+      "worker": "ChatGPT/world_model/evidence/bs22/check_bin.py"
+    },
+    {
+      "wall_seconds": 75,
+      "output_bytes": 2200000,
+      "sha256": "1681b2e565aafb3eb8947fd2342a608a28eb4a5a6ba2210fc71f0cb7e9efbe77",
+      "id": "build_r2",
+      "worker": "ChatGPT/world_model/evidence/bs22/bind_pair.py",
+      "memory_bytes": 4294967296
+    },
+    {
+      "sha256": "8892f91eb639c68831ea07b33f7e2bc60f9cfb9bd027343f33e1be87224f03aa",
+      "memory_bytes": 4294967296,
+      "id": "check_r2",
+      "wall_seconds": 75,
+      "worker": "ChatGPT/world_model/evidence/bs22/check_pair.py",
+      "output_bytes": 180000
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Cëaroi World Modeling Software
 
-**LP production restart, 22 November.** The inland join drains. Both Corprey fixtures reproduce the first shelf cell with 0.205 m RMSE across its sonar-covered interior. The largest difference is 1.136 m at 139.65 m along and +37.46 m across the outlet. The face, route, fixed 0 m stage and 199 masked bins pass. Attempt 27 and final sea polygons remain held. [Wet-edge test](ChatGPT/world_model/evidence/we22/REPORT.md)
+**LP production restart, 22 November.** The inland join drains. Both Corprey fixtures give 0.20465 m RMSE and 1.07233 m maximum error over the sonar-covered interior after a two-bin test. The face, route, 0 m stage and 199 masked bins pass. Attempt 27 and final sea polygons remain held. [Shallow-bin test](ChatGPT/world_model/evidence/bs22/REPORT.md)
 
 **21 November, D02 bank fits at 5064 with both catchments preserved (D-69).** An editable divide cell can use a different downhill neighbor in the same catchment. With the weak shoulders fitted to 65.30 m incision, both bounded fixtures measure 182.68 m wide at both spans. The steepest edge is 29.9999939 degrees. All fixed heights, required routes, catchment memberships and terminal assignments pass. Generalization of the fitted shape remains open. Attempt 27 is held. [Saved results and verification](ChatGPT/world_model/evidence/rd21/REPORT.md)
 
