@@ -4,7 +4,7 @@
 
 ## Critical path
 
-**Fjord mouths and receiving shelf.** Both natural-width mouths and -170 m sills join masked 250 m receiving profiles under exact 0 m water. Use the saved profiles through the earlier -8 m centers. The second profile has a large inner gap before regional estimates begin at 942 km. A qualified inner-shelf shape is still needed before continuous production. [Receiving controls and masked profiles](evidence/rs22/REPORT.md) · [Minith handoff](evidence/mb22/REPORT.md)
+**Coastal land and receiving shelf.** Two real D15/D01 ports now have bounded 50 m land and 250 m wet-area tests with verified native source-post assignments. Reuse those fixtures for future dispatch changes. Complete bank-shape and remaining terminal checks before using the grade as a carver. The R13 -170 m sills and exact 0 m stages are fixed. R117-3 excludes the v7 offshore depths from the new bed. Bind the new coast, shelf province and protected controls before testing fresh offshore geometry. Minith retains its authored passage function. [Coastal join and fresh control extracts](evidence/cb23/REPORT.md) · [Diagnostic shelf readback](evidence/rs22/REPORT.md)
 
 **21 November, D02 bank fits at 5064 with both catchments preserved (D-69).** An editable divide cell can use a different downhill neighbor in the same catchment. With the weak shoulders fitted to 65.30 m incision, both bounded fixtures measure 182.68 m wide at both spans. The steepest edge is 29.9999939 degrees. All fixed heights, required routes, catchment memberships and terminal assignments pass. Generalization of the fitted shape remains open. Attempt 27 is held. [Saved results and verification](evidence/rd21/REPORT.md)
 

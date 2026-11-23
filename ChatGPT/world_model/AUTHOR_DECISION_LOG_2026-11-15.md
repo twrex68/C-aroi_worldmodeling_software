@@ -605,9 +605,13 @@ Under the author's direction to advance LP production, the existing R117 width, 
 
 The author requested both 250 m approaches and held attempt 27 and final sea polygons. The first reachable retained centers below -8 m measure -53.93 m and -9.16 m at native ocean route distances of 123.09 and 970.57 km. Both sills and stages stayed exact on saved readback. The routes through the preceding -8 m centers reach the same endpoints. The shelf tiles retain depth gaps explicitly. [Evidence and close](evidence/rs22/REPORT.md)
 
+### D-90. Coastal contact and application of R117, 23 November
+
+Under the author's direction to advance production, bounded D15/D01 grading was tested at both existing ocean exits. Guarding a misrouted source restores all 23 comparable assigned posts on the 16 km fixture and all 12 on the 8 km fixture. Forty-two of all 70 comparable large-fixture terminals match C2. Bank steepness remains unqualified. Existing R117-3 excludes legacy shelf geometry. The new R13 extracts carry only the authored sill depths and fixed stage along the comparison routes. No terrain acceptance or real run was requested. [Results and evidence](evidence/cb23/REPORT.md)
+
 ## Open decisions for the author
 
-**R13 inner shelf and Minith shoulder.** Both R13 mouths now have measured offshore model controls. Their inner approaches still lack continuous bed evidence, particularly the second mouth. The Minith shoulder-fit morphology also remains open. [Regional coverage](evidence/rs22/REPORT.md) · [Minith handoff](evidence/mb22/REPORT.md)
+**R13 fresh shelf and coastal grade.** R117-3 requires fresh geometry. D-89's v7 depths provide comparison data only. The shelf province, fresh bed profile and Minith shoulder morphology remain open. The D15/D01 outlet regressions now pass, while the wider coastal grade needs reference and terminal checks. [D-90 readback and controls](evidence/cb23/REPORT.md)
 
 **D-69, D02 bank geometry.** The bounded 5064 fit meets the dimensional and hydraulic requirements. Generalization beyond the fitted station and production qualification remain open. Attempt 27 is held. [Saved fixture evidence](evidence/rd21/REPORT.md)
 
