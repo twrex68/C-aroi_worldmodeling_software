@@ -1,6 +1,6 @@
 # Cëaroi World Modeling Software
 
-**LP production restart, 22 November.** The R13 fjord mouths now connect land, fixed 0 m water and the -170 m sill at both native locations on bounded fixtures. The next integration step is the 250 m receiving shelf. The nearest modeled depths equal the 8 m minimum, 57.28 and 111.43 km offshore along water routes. Attempt 27 and final sea polygons stay held. [Measured mouths and shelf gaps](ChatGPT/world_model/evidence/fm22/REPORT.md)
+**LP production restart, 22 November.** The R13 fjords now have verified 250 m approach profiles that retain both -170 m sills and exact 0 m water. Offshore controls measure -53.93 and -9.16 m. On the second approach regional bed support begins at 942 km via the earlier -8 m control. Unknown depths remain masked. Attempt 27 and final sea polygons stay held. [Supported reaches and remaining gaps](ChatGPT/world_model/evidence/rs22/REPORT.md)
 
 **21 November, D02 bank fits at 5064 with both catchments preserved (D-69).** An editable divide cell can use a different downhill neighbor in the same catchment. With the weak shoulders fitted to 65.30 m incision, both bounded fixtures measure 182.68 m wide at both spans. The steepest edge is 29.9999939 degrees. All fixed heights, required routes, catchment memberships and terminal assignments pass. Generalization of the fitted shape remains open. Attempt 27 is held. [Saved results and verification](ChatGPT/world_model/evidence/rd21/REPORT.md)
 

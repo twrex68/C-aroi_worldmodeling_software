@@ -4,7 +4,7 @@
 
 ## Critical path
 
-**Fjord mouths and receiving shelf.** The two R13 mouths have verified natural-width openings, land grades, wall profiles and continuous -170 m sills. Their nearest retained ocean endpoints sit at the 8 m model minimum. Locate deeper controls on the regional shelf and test the 250 m receiving tiles across both mouths. The Minith archive remains the baseline for the separate shelf-to-basin handoff. [Mouth and shelf measurements](evidence/fm22/REPORT.md) · [Minith handoff](evidence/mb22/REPORT.md)
+**Fjord mouths and receiving shelf.** Both natural-width mouths and -170 m sills join masked 250 m receiving profiles under exact 0 m water. Use the saved profiles through the earlier -8 m centers. The second profile has a large inner gap before regional estimates begin at 942 km. A qualified inner-shelf shape is still needed before continuous production. [Receiving controls and masked profiles](evidence/rs22/REPORT.md) · [Minith handoff](evidence/mb22/REPORT.md)
 
 **21 November, D02 bank fits at 5064 with both catchments preserved (D-69).** An editable divide cell can use a different downhill neighbor in the same catchment. With the weak shoulders fitted to 65.30 m incision, both bounded fixtures measure 182.68 m wide at both spans. The steepest edge is 29.9999939 degrees. All fixed heights, required routes, catchment memberships and terminal assignments pass. Generalization of the fitted shape remains open. Attempt 27 is held. [Saved results and verification](evidence/rd21/REPORT.md)
 

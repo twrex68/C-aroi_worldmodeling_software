@@ -601,9 +601,13 @@ The author directed Codex to proceed. The bounded follow-through isolated the di
 
 Under the author's direction to advance LP production, the existing R117 width, walls and sill and the R119 channel-floor implementation were tested at both mapped locations. Independent saved readback passed on 16 and 24 km fixtures at 50 and 250 m. The second mouth required lowering 73 dry cells, with protected heights exact and no new dry sink. The offshore profiles run to the Stage B minimum at -8 m. The intervening bed still lacks local controls. [Evidence and one-time close](evidence/fm22/REPORT.md)
 
+### D-89. R13 offshore shelf controls, 22 November
+
+The author requested both 250 m approaches and held attempt 27 and final sea polygons. The first reachable retained centers below -8 m measure -53.93 m and -9.16 m at native ocean route distances of 123.09 and 970.57 km. Both sills and stages stayed exact on saved readback. The routes through the preceding -8 m centers reach the same endpoints. The shelf tiles retain depth gaps explicitly. [Evidence and close](evidence/rs22/REPORT.md)
+
 ## Open decisions for the author
 
-**R13 seaward shelf and Minith shoulder.** Both fjord mouths carry the authored bed to their seaward faces. Their 57.28 and 111.43 km offshore diagnostic routes have endpoint depths only. The receiving shelf still needs a supported bed profile. The shoulder-fit morphology at Minith also remains open. [Mouth readback](evidence/fm22/REPORT.md) · [Minith handoff](evidence/mb22/REPORT.md)
+**R13 inner shelf and Minith shoulder.** Both R13 mouths now have measured offshore model controls. Their inner approaches still lack continuous bed evidence, particularly the second mouth. The Minith shoulder-fit morphology also remains open. [Regional coverage](evidence/rs22/REPORT.md) · [Minith handoff](evidence/mb22/REPORT.md)
 
 **D-69, D02 bank geometry.** The bounded 5064 fit meets the dimensional and hydraulic requirements. Generalization beyond the fitted station and production qualification remain open. Attempt 27 is held. [Saved fixture evidence](evidence/rd21/REPORT.md)
 
