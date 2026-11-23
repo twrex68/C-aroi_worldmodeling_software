@@ -4,7 +4,7 @@
 
 ## Critical path
 
-**Marine handoff and the first fjord.** The 250 m shelf and 1 km basin meet at the archived -500 m Minith sill with exact shared heights on two fixtures. Retain the archive-only baseline. The fitted 60 km shoulder requires up to 428.62 m of bed change. Both R13 mouths have connected prototype masks. Start the physical land-to-seabed fixture at the lower, 81.1 m crossing. Preserve the second as the high-barrier case. [Shelf and mouth readback](evidence/mb22/REPORT.md) · [Regional approach controls](evidence/mp22/REPORT.md)
+**Fjord mouths and receiving shelf.** The two R13 mouths have verified natural-width openings, land grades, wall profiles and continuous -170 m sills. Their nearest retained ocean endpoints sit at the 8 m model minimum. Locate deeper controls on the regional shelf and test the 250 m receiving tiles across both mouths. The Minith archive remains the baseline for the separate shelf-to-basin handoff. [Mouth and shelf measurements](evidence/fm22/REPORT.md) · [Minith handoff](evidence/mb22/REPORT.md)
 
 **21 November, D02 bank fits at 5064 with both catchments preserved (D-69).** An editable divide cell can use a different downhill neighbor in the same catchment. With the weak shoulders fitted to 65.30 m incision, both bounded fixtures measure 182.68 m wide at both spans. The steepest edge is 29.9999939 degrees. All fixed heights, required routes, catchment memberships and terminal assignments pass. Generalization of the fitted shape remains open. Attempt 27 is held. [Saved results and verification](evidence/rd21/REPORT.md)
 
