@@ -593,9 +593,13 @@ The author directed Codex to proceed. The bounded follow-through isolated the di
 
 22 November. The author directed the quickest viable path toward full terrain production. Bounded integration checks connected the island outlets to Minith and both offshore approaches to the archived sill. The D01/D15 contact preflight found two existing ocean exits. Attempt 27 and final sea polygons stay held. [Passage and land contact](evidence/mp22/REPORT.md)
 
+### D-87. Continue toward integrated LP terrain production
+
+22 November. The author directed further work on the quickest viable path. Two bounded shelf and basin handoffs preserve the Minith sill and water masks. The R116-4 prototype mouth masks connect the two R13 bodies to the main ocean in bounded fixtures. Physical grading, submerged sills and production terrain remain open. Attempt 27 and final sea polygons stay held. [Measurements](evidence/mb22/REPORT.md)
+
 ## Open decisions for the author
 
-**Shelf and basin handoff.** The Corprey reference fixture retains 0.20450 m interior RMSE. Both named seas have depth-qualified approaches to the archived Minith sill. The next proof combines the shelf and basin beds at 250 m and 1 km under the existing controls. [Shelf comparison](evidence/ax22/REPORT.md) · [Integration](evidence/mp22/REPORT.md)
+**First physical fjord mouth.** The bounded Minith handoff is verified. The first R13 prototype mask connects across an 81.1 m barrier. Both mouths need physical grading and a submerged sill tied to the receiving shelf. The shoulder-fit morphology at Minith also remains open. [Handoff, costs and mouth measurements](evidence/mb22/REPORT.md)
 
 **D-69, D02 bank geometry.** The bounded 5064 fit meets the dimensional and hydraulic requirements. Generalization beyond the fitted station and production qualification remain open. Attempt 27 is held. [Saved fixture evidence](evidence/rd21/REPORT.md)
 

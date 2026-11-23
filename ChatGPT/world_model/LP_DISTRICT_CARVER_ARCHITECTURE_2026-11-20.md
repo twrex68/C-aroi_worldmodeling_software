@@ -4,7 +4,7 @@
 
 ## Critical path
 
-**Libera through Minith to Kunis.** Use the two verified offshore bed routes and archived 500 m sill for a bounded 250 m shelf to 1 km basin handoff. Both native island wet routes connect. Shore-to-offshore depths still need qualification. Use the LP-E001/LP-E041 face for landward grading with two existing ocean exits. Qualify the fjord form on an actual mapped fjord within D15. [Passage and land contact](evidence/mp22/REPORT.md) · [Corprey shelf comparison](evidence/ax22/REPORT.md)
+**Marine handoff and the first fjord.** The 250 m shelf and 1 km basin meet at the archived -500 m Minith sill with exact shared heights on two fixtures. Retain the archive-only baseline. The fitted 60 km shoulder requires up to 428.62 m of bed change. Both R13 mouths have connected prototype masks. Start the physical land-to-seabed fixture at the lower, 81.1 m crossing. Preserve the second as the high-barrier case. [Shelf and mouth readback](evidence/mb22/REPORT.md) · [Regional approach controls](evidence/mp22/REPORT.md)
 
 **21 November, D02 bank fits at 5064 with both catchments preserved (D-69).** An editable divide cell can use a different downhill neighbor in the same catchment. With the weak shoulders fitted to 65.30 m incision, both bounded fixtures measure 182.68 m wide at both spans. The steepest edge is 29.9999939 degrees. All fixed heights, required routes, catchment memberships and terminal assignments pass. Generalization of the fitted shape remains open. Attempt 27 is held. [Saved results and verification](evidence/rd21/REPORT.md)
 

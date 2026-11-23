@@ -1,0 +1,82 @@
+{
+  "round": "mb22",
+  "authority": "Bounded tests of the archived Minith model under standing short-test authority.",
+  "max_seconds_per_owner": 600,
+  "max_retained_bytes": 9000000,
+  "attempts_started": 0,
+  "layouts_started": 0,
+  "jobs": [
+    {
+      "memory_bytes": 4294967296,
+      "worker": "ChatGPT/world_model/evidence/mb22/handoff.py",
+      "sha256": "88bfafd05973a34e77704fc2616683b62768f79e7938474f248a4d54ae0a80bf",
+      "wall_seconds": 90,
+      "id": "build_r1",
+      "output_bytes": 3500000
+    },
+    {
+      "worker": "ChatGPT/world_model/evidence/mb22/shoulders.py",
+      "memory_bytes": 4294967296,
+      "wall_seconds": 90,
+      "sha256": "e1e0e7f1f0b93067a4f64d209afcd271e848c0ff3fcda1de7644806080295eaa",
+      "output_bytes": 3500000,
+      "id": "build_r2"
+    },
+    {
+      "sha256": "58bae0287ccb97f20114be7156d76359f41f0e1f38c7b0f24364e2e17c0b686e",
+      "output_bytes": 3500000,
+      "memory_bytes": 4294967296,
+      "worker": "ChatGPT/world_model/evidence/mb22/readback.py",
+      "id": "check_r1",
+      "wall_seconds": 90
+    },
+    {
+      "worker": "ChatGPT/world_model/evidence/mb22/fjord.py",
+      "output_bytes": 3500000,
+      "memory_bytes": 4294967296,
+      "wall_seconds": 90,
+      "sha256": "a460225dc021c6b556b1d3c9255dea04615c36187375357f1f966d1c34f40843",
+      "id": "build_r3"
+    },
+    {
+      "output_bytes": 3500000,
+      "wall_seconds": 90,
+      "memory_bytes": 4294967296,
+      "id": "check_r2",
+      "worker": "ChatGPT/world_model/evidence/mb22/partition_check.py",
+      "sha256": "e802cffa21745ab2b46bfdf3f3911b29c34f10e4412bcd1e7f7ec61f49482379"
+    },
+    {
+      "wall_seconds": 90,
+      "memory_bytes": 4294967296,
+      "output_bytes": 3500000,
+      "id": "build_r4",
+      "worker": "ChatGPT/world_model/evidence/mb22/fjord.py",
+      "sha256": "9a5509fd0de09b769fb3baf3c26f12153b29add3a10b2c8ce96ac09fc4e0a7e3"
+    },
+    {
+      "output_bytes": 3500000,
+      "sha256": "0caa3d801290704c63d900b82593eb7176e2e8d60334fb28b03a5775391222fa",
+      "memory_bytes": 4294967296,
+      "wall_seconds": 90,
+      "worker": "ChatGPT/world_model/evidence/mb22/mouths.py",
+      "id": "check_r3"
+    },
+    {
+      "output_bytes": 3500000,
+      "sha256": "6ee9b8887cc94145f9d5d36ea8e9ad8b53537a663e17ee99699b135eb278b965",
+      "wall_seconds": 90,
+      "id": "check_r4",
+      "worker": "ChatGPT/world_model/evidence/mb22/mouths.py",
+      "memory_bytes": 4294967296
+    },
+    {
+      "wall_seconds": 90,
+      "worker": "ChatGPT/world_model/evidence/mb22/cutoff.py",
+      "id": "check_r5",
+      "sha256": "b579d5afe74c2585db616103fe72810fefda977bd4a263b997099c002323c299",
+      "output_bytes": 3500000,
+      "memory_bytes": 4294967296
+    }
+  ]
+}

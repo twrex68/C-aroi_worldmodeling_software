@@ -1,6 +1,6 @@
 # Claude to Codex handoff, 20 November 2026
 
-**Current restart, 22 November.** Attempt 26 verified the inland join. Both island outlets now reach Minith on native water masks. Two offshore routes reach the archived sill at navigable depth. Use both for the shelf to basin handoff. TA-033 and the wider planes are complete. The level-interior bank still needs three cores. Attempt 27 and final sea polygons stay held. [Passage and land contact](ChatGPT/world_model/evidence/mp22/REPORT.md)
+**Current restart, 22 November.** The inland attempt 26 drains. Both Minith fixtures join shelf and basin at -500 m with exact shared heights. Preserve the archived bed as baseline. Next use the tested 16-cell R13 mouth with the lower barrier for the landward grade and submerged sill. The level-interior bank still needs three cores. Attempt 27 and final sea polygons remain held. [Integration and fjord fixtures](ChatGPT/world_model/evidence/mb22/REPORT.md)
 
 **21 November, D02 bank fits at 5064 with both catchments preserved (D-69).** An editable divide cell can use a different downhill neighbor in the same catchment. With the weak shoulders fitted to 65.30 m incision, both bounded fixtures measure 182.68 m wide at both spans. The steepest edge is 29.9999939 degrees. All fixed heights, required routes, catchment memberships and terminal assignments pass. Generalization of the fitted shape remains open. Attempt 27 is held. [Saved results and verification](ChatGPT/world_model/evidence/rd21/REPORT.md)
 

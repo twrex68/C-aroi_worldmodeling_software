@@ -1,6 +1,6 @@
 # Cëaroi World Modeling Software
 
-**LP production restart, 22 November.** Both island outlets reach Minith through their named seas on native water masks. The archived bed connects the two offshore approaches through the 500 m sill. Next comes the bounded 250 m shelf to 1 km basin handoff. Attempt 27 and final sea polygons stay held. [Routes, bed support and next build](ChatGPT/world_model/evidence/mp22/REPORT.md)
+**LP production restart, 22 November.** The 250 m shelf and 1 km basin meet at the Minith sill on two bounded fixtures. The archived bed remains the baseline. Both R13 fjords now have tested mouth footprints. The lower crossing, with 81.1 m of land on its centerline, is the next land-to-seabed fixture. Attempt 27 and final sea polygons stay held. [Handoff and mouth measurements](ChatGPT/world_model/evidence/mb22/REPORT.md)
 
 **21 November, D02 bank fits at 5064 with both catchments preserved (D-69).** An editable divide cell can use a different downhill neighbor in the same catchment. With the weak shoulders fitted to 65.30 m incision, both bounded fixtures measure 182.68 m wide at both spans. The steepest edge is 29.9999939 degrees. All fixed heights, required routes, catchment memberships and terminal assignments pass. Generalization of the fitted shape remains open. Attempt 27 is held. [Saved results and verification](ChatGPT/world_model/evidence/rd21/REPORT.md)
 
