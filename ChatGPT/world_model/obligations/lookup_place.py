@@ -1,0 +1,44 @@
+"""What has the author ruled about this place? (LP sheet, read-only)
+
+Usage: python lookup_place.py <project root> <place>
+  <place> is a name from the crosswalk (LP-E008, LP-R05, LP-7, P4, "Carrand Sea", LP-ISL-010, falls, ...)
+  or a coordinate: "61.15N 72.34E" or native pixels "4022,3546".
+Prints every current obligation that touches the place, the author's words where recorded,
+and whether the control surface carries it. Always exits 0: this is a lookup, not a gate.
+"""
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from registry_lib import Registry, parse_place  # noqa: E402
+
+
+def main():
+    sys.stdout.reconfigure(encoding='utf-8')
+    root, place = sys.argv[1], ' '.join(sys.argv[2:])
+    reg = Registry(root)
+    try:
+        spec, how = parse_place(reg, place)
+    except KeyError as e:
+        print(str(e).strip("'\""))
+        return
+    r = reg.check(spec)
+    print('Place: %s  [%s]' % (place, how))
+    print('%d current rulings touch it. %d are not carried by the control surface. '
+          '%d LP rulings have no locator and were not tested.' % (r['overlapping'], len(r['blocking']), r['untested_without_locator']))
+    label = {'BLOCK': 'NOT CARRIED', 'part': 'in base, in part', 'rule': 'standing rule', 'ok': 'in base', 'ACCEPTED': 'accepted'}
+    for h in r['hits']:
+        print('\n[%s] %s  (%s, %s)  covers %.1f%% of the place' % (label[h['flag']], h['source_id'], h['date'], h['carrier'],
+                                                                 100 * h['share_of_region']))
+        print('  ' + str(h['decision'])[:420])
+        if h['values']:
+            print('  values: ' + '; '.join(map(str, h['values']))[:300])
+        if h['author_verbatim']:
+            print('  author: "' + str(h['author_verbatim'])[:300] + '"')
+        if h['carrier_evidence']:
+            print('  state: ' + str(h['carrier_evidence'])[:300])
+        print('  source: %s line %s' % (h['source_file'], h['source_line']))
+
+
+if __name__ == '__main__':
+    main()
