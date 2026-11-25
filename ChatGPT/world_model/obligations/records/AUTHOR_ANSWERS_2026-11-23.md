@@ -287,4 +287,8 @@ The audit of 24 November found that two questions put to the author on 23 Novemb
 
 ### The 28 October core rule
 
-Context was requested and given; no answer yet.
+Context was requested and given.
+
+**Author, verbatim:** "keep the original cores dominant, shoulders can rise close, but there should still be a peak where it was drawn."
+
+**Reading.** The rule of 28 October stays and is sharpened. A lone mountain has its peak where it was drawn, and that core is the dominant summit. Shoulders may rise close to it in height. They do not overtop it and do not replace it.
