@@ -1,0 +1,85 @@
+# Build plan and architecture update, 24 November 2026
+
+Amends [the LP architecture of 20 November](LP_DISTRICT_CARVER_ARCHITECTURE_2026-11-20.md) after the author's answers of 23 and 24 November and [the audit of 24 November](../terrain_progress_audit_20261124/REPORT.md). Where the two documents differ, this one holds. Proposed by the advisory session; the integrator adopts or corrects it. It releases nothing.
+
+The production objective is unchanged: a reviewable, reproducible LP build with 50 m land and islands, Libera and Kunis and the rest of the shelf at 250 m to its break, deep basins at 1 km, authored geography and water levels preserved, then hydrology, climate and refinement, then the other sheets and the world.
+
+## 1. What changes in the architecture
+
+| Subject | 20 November architecture | Now |
+|---|---|---|
+| Parent surface | The 1 October LP surface supplies fixed heights and protected samples | It supplies geography only: position and class. Heights are placeholders unless a ruling gives one. A request that fixes a parent height without a registry row is refused |
+| Controls | Named in each request from the work front | Taken from the registry by place: levels, summits, tiers, floors, limits, fronts, routes. The request records the rows it carries |
+| Drainage targets | 43 sanctioned low points and coarse terminals of the old surface | Pilot only. A sheet-wide drainage skeleton is built first from the author's routing (R127, R128, R130), kept closed basins, R117-9 outlets, fixed courses and drawn rivers |
+| LP-E008 and LP-E024 contact | "West-dipping" front against a rolling plain | The front faces west (R89-1). The east face, which meets LP-E024, is hinterland. The front form built for attempts 24 to 26 does not apply to that face |
+| Step 1, instance bindings | 105 instances, each one subclass | Block-level binding table. The 15 large plains are mixtures. Roles (front, hinterland, margin, interior) are bound and passed to operators |
+| Class list | Twelve LP classes | Adds high lake and valley country around the interior lake system (no class, bank or operator yet) and the hinterland form as its own operator. LP-E021 is highland plains. Northern-coast high plains inside the fjord outlines are fjordland |
+| Fjord coast | D15 instances from the inventory | The author's nine outlined fjord districts (R121-6, R125) with the R94 upland profile and drawn strokes. On LP the district mask covers 13.5% of the sheet's cells |
+| Interior lakes | Levels as on the parent surface (84.5 m for the Carrand system) | 645, 605, 550 and 1,045 m, plains at surface plus 35 m and at least 500 m, with the connector, the five-step falls and the approved beds |
+| Tiles and dispatch | Open decision 7 | Answered yes: overlapping trunk-rooted tiles, district dispatch, valleys across tile edges at shared heights |
+| Sea floor | Sill and stage extracts; old depths measured for comparison | Fresh geometry from a province registry (R117-3). Old depths are never controls. Surveys are references for a profile class, not cells to reconstruct |
+| Shape checks | Envelopes plus review | Comparisons only. The author's eye on a like-for-like plate decides shape |
+| Bank grade | One grade | Full grade for shape or seed. A lighter grade for scalar measurements, once defined in writing and confirmed |
+| Fronts | By class | Sharp for collision, Andean and alpine; graded for eroded, upland and volcanic. The 2 October foothill-apron answer is unresolved against this |
+| Verification | Independent readback and referee ranges | Adds the ruling-test runner on every real unit and the gate record of declared regions |
+| Entry point | Evidence scripts for the real join | One supported entry point in `district_carver.py`. A round names its production consumer |
+
+Unchanged and still required: the shared district request interface, class-owned behaviour, the plains regression patterns, the bank law (7 to 15 regions, 1,000 to 5,000 km2, 10,000 km2, three continents), the worker and correction policy, and the first proof of completion.
+
+## 2. What survives from the work of 15 to 23 November
+
+| Result | Standing |
+|---|---|
+| Network-first plains constructor, forms v151 to v153, level form on planes to 100 km | Usable. The rolling form's four passing measures on the attempt 26 panel stand |
+| Attempt 26 drainage mechanics, native pit repair, dispatch order and restart proofs | Usable as software. Not a front-to-plain example |
+| D02 prototype front and the station 5064 valley fit (D-63 to D-69) | Not to be generalised: fitted to hinterland ground with a frontal-thrust reference |
+| Corprey shelf chain (D-71 to D-85) | Stopped. The authored shore crossing and the datum tie are usable references |
+| Minith masks, island outlet routes, R13 sill and stage extracts | Usable as checks of function. No old depth is a control |
+| D01 and D15 coastal grade (D-90) | Agreement with coarse terminals is a diagnostic only |
+| Level-interior bank and registered ranges | Four of seven cores. Three more need the lighter grade, a code change and a re-registration |
+| Instance ledger and D09 block proposals | The planning denominator; proposals until confirmed by ID |
+
+## 3. The route
+
+Stages are those of the [terrain build series](../../consulting%20-%20claude/proposed_prompts/terrain_build_series_20261124/00_README.md).
+
+| Stage | Usable now | Still to build | Still to prove | Smallest discriminating test | Stop | Registry rows it carries | Authority needed |
+|---|---|---|---|---|---|---|---|
+| S0 Guardrails | Registry, gate v2, short AGENTS, 38 tests | Supervisor check for a gate record; test of worker scripts; pointers | That a direct launch is refused | A job started with the supervisor alone into a new round | A caller's bytes change | None | Merge of pull request 104 |
+| S1 Registry | 280 current rows, LP locators | Sweep of about 140 ruling files; route rows; narrowed locators | Miss rate under 3% | Second independent miss check on ten files | Uncertain reading | All | Answers on conflicts |
+| S2 Ruling tests | The 13 raster checks as models | Test kinds, runner, binding of rows to tests | That the runner reports the LP-E008 front on attempt 26 | That run | A number the author did not give | All measurable | None |
+| S3 Bindings | Ledger, block proposals, region and district rasters | Block-level table with roles; island join | No ruled value contradicted | The confirmation plate | Conflicting ruled values | 19 | One layout; corrections by ID |
+| S4 Route | Constructor, adapter, journal, pilot wiring | Drainage skeleton; trunk-rooted tiles; dispatch; entry point; 50 m manifest | Bit-exact crops through the entry point | Two pr21 crops, both orders, one interruption | A route through an authored feature | 8 | P1 and P4 |
+| S5 Operators and banks | Rolling and level plains forms; rosters; 29 retained grids | Every other operator; every bank | Each class on a plate beside examples | One class at a time by land area | No route to a bank's count | 37 (lakes 25, mountains 12) | Acquisitions; a layout per class; front height budget |
+| S6 Coast and sea | Marine operator library; sill and stage extracts; staged fjord compositions | Province registry; fjord district operator; shelf and basin generator; final shore | A shelf strip from parameters alone | One R13 mouth | Unsupported shore position | 17 | Province registry; profile standard |
+| S7 LP plate | | Manifest, run, verification, review | The plate | Dry run of the tile plan | A failed ruling test | All LP | Plate release; acceptance |
+| S8 Other sheets | 141 unverified rows; September controls | Locators, verification, ledgers, bindings, extra classes | As LP, per sheet | Base verification of one sheet | Unlocatable row | Per sheet | Per-sheet confirmations |
+| S9 World | Stitch library | Seams, world ocean, feedback cycle, delivery | One consistent readback | Edited-district rebuild | Storage above headroom | All | Retention decision; release |
+
+**Immediate action:** S0 item 1, review of the audit's guardrail changes, and the merge on the author's word.
+**Next two:** S1 for LP together with S2; then S3 with its one plate.
+**In parallel from S3:** the S4 drainage skeleton, which needs no attempt, and bank qualification for plains subtypes and the hinterland.
+
+Order inside S5 is by land area from the ledger: plains (54.8%), collision range hinterland and front (10.8%), lake country (about 8.9%), plateau (6.5%), alpine (6.2%), lowlands, fjord coast, then the five small classes.
+
+## 4. Carry-over
+
+[The LP carry-over list](../terrain_progress_audit_20261124/CARRY_OVER_LP.md) assigns each of the 81 uncarried LP rows to a stage, an input and a ruling test: lake country 25, rough-country regions 16, mountain type and front 12, fjord districts 9, marine and shore 8, drainage 8, boundaries and classes 3. The assignments are proposals. A row leaves the list only when an input carries it and its test passes, or the author closes it.
+
+## 5. From LP to the world
+
+As the 20 November "Global completion after LP" table, with these additions: locators and base verification for the 141 rows on other sheets before any binding; a ledger and a drainage skeleton per sheet; the sheet-specific rulings named in stage S8; the retention decision before the world run (about 16 TB at 100 bytes per cell against about 11 TB free); the tuned second climate pass named and frozen as the baseline.
+
+## 6. How to tell the route is not converging
+
+Bring it to the author, with the evidence, if any of these holds:
+
+- After S5 on plains, the author's plate judgment is "not yet" on two successive forms for the same subtype, with the numbers passing.
+- A bank cannot reach its count at the required grade for a class that covers more than 5% of LP land.
+- The carry-over list grows between two audits, or a row is accepted in more than three rounds without being carried.
+- The ruling-test runner reports a failure that the operator cannot remove without breaking another ruling: that is a conflict between rulings and is the author's to resolve.
+- Measured whole-tile cost puts the LP run beyond the available disk or beyond a time the author accepts.
+
+## 7. Open with the author
+
+LP-ISL-097's group. Basins P1 and P4. The wording of LP-8. LP-E021 as A3 or A5. The extent of the lake country. Range fronts: the 2 October apron against the 23 November answer by type. Small plateaus: the 2 October core guard against "let them dissect". The core-dominance rule of 28 October. The lighter bank grade's definition and the level-plain re-registration. The front's height budget. The province registry and the shore-profile standard. The tuned climate pass to freeze. The through-rivers. The merge of pull request 104.

@@ -11,6 +11,8 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SHAPE = (7572, 8192)  # LP native sheet
+SHEETS = ('lp', 'alturasia', 'arisca_ulthwain', 'ela_tarem', 'farhold_group', 'kal_torith', 'kal_ushar', 'karas_guran', 'kethara',
+          'maris', 'polnaria', 'sironia', 'world')  # sheet names as the registry rows spell them
 RF1 = 'v3_new_world/modeling/intermediates/rf1/'
 UNCARRIED = {'NOT_CARRIED', 'STAGED_CONTROL', 'DESIGN_PAYLOAD', 'RULING_ONLY', 'HYDROLOGY_LAYER'}
 RULES = {'STANDING_RULE'}
@@ -130,12 +132,12 @@ class Registry:
         region, label = self.region_mask(spec)
         n = int(region.sum())
         accept = set(accept)
-        hits, untested = [], 0
+        hits, untested = [], []
         for o in self.rows:
             if o['status'] != 'CURRENT' or 'lp' not in o['sheets']:
                 continue
             if not o['locator']:
-                untested += 1
+                untested.append(o['obligation_id'])
                 continue
             c = int((self.locator_mask(o['locator']) & region).sum())
             if c:
@@ -159,7 +161,7 @@ class Registry:
         out.sort(key=lambda h: ({'BLOCK': 0, 'ACCEPTED': 1, 'part': 2, 'rule': 3, 'ok': 4}[h['flag']], h['date']))
         blocking = [h['obligation_id'] for h in out if h['flag'] == 'BLOCK']
         return dict(sheet='lp', region=label, cells=n, overlapping=len(out), blocking=blocking, accepted=sorted(accept),
-                    untested_without_locator=untested, passed=not blocking, hits=out)
+                    untested_without_locator=len(untested), untested_ids=untested, passed=not blocking, hits=out)
 
 
 def native_from_latlon(lat, lon):

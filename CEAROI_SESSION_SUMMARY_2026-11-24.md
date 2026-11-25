@@ -1,5 +1,7 @@
 # Summary of the 23 and 24 November session
 
+**Later the same day** the prescribed audit was run. It found the registry incomplete and the gate passable, repaired both as far as it reached, and produced the plan update and the prompt series. Its report is `ChatGPT/terrain_progress_audit_20261124/REPORT.md`; where its numbers differ from those below, the report holds.
+
 For the author. One page. The detail is in the [handoff to Codex](CEAROI_CLAUDE_TO_CODEX_HANDOFF_2026-11-24.md).
 
 ## What you asked for and what was done

@@ -64,7 +64,7 @@ class RecordIntegrity(unittest.TestCase):
     def test_no_em_dash_in_the_record(self):
         for name in ('REGISTRY.json', 'REGISTRY.csv', 'CROSSWALK.json'):
             with open(os.path.join(OBL, name), encoding='utf-8-sig') as f:
-                self.assertNotIn('—', f.read(), name)
+                self.assertNotIn(chr(0x2014), f.read(), name)
 
     def test_crosswalk_has_no_alias_claimed_twice(self):
         cw = read_json(os.path.join(OBL, 'CROSSWALK.json'))

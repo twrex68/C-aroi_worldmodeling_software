@@ -1,0 +1,242 @@
+{
+  "method_note": "AGENTS.md (92 lines, new standing-rules file) was read in full. AGENTS_LOG.md (1014 lines, the retired diary, byte-identical to the pre-split AGENTS.md) was read in large sliced chunks and by targeted grep over its full length, since individual lines run to several thousand characters. Line numbers below are AGENTS_LOG.md line numbers (each diary entry is one long line). Geography-specific authored facts (named places, heights, water levels) were checked for a matching row in ChatGPT/world_model/obligations/REGISTRY.csv before being marked POINTED; a bare pointer to AGENTS_LOG.md itself was never accepted as POINTED, per the task's instruction, since that file is not loaded automatically.",
+  "instructions_found": 24,
+  "counts": {
+    "CARRIED": 12,
+    "POINTED": 5,
+    "SUPERSEDED_IN_OLD": 4,
+    "DROPPED": 3
+  },
+  "items": [
+    {
+      "date": "2026-09-19",
+      "old_line": 935,
+      "instruction": "Rounded authored numbers carry about plus-or-minus 3 percent variance; this is a standing rule, not a one-off.",
+      "author_words": null,
+      "class": "CARRIED",
+      "new_file_section_or_pointer": "AGENTS.md section 2, bullet: 'Rounded authored numbers carry about 3% variance (R23).'",
+      "note": "Old text: 'AUTHOR_RULINGS_2026-09-19_R23.md (rounded authored numbers carry +/-3% variance, standing rule, propagated to the master prompt section 5...)'. Matches new file almost verbatim."
+    },
+    {
+      "date": "2026-11-17 (hand-back), restated 2026-11-15",
+      "old_line": 111,
+      "instruction": "Codex is the primary code writer; Claude is advisory and makes no project edits unless the author approves a scoped task.",
+      "author_words": "I am continuing work in codex for the time being",
+      "class": "CARRIED",
+      "new_file_section_or_pointer": "AGENTS.md section 5, 'Roles': 'Codex is the primary code writer (D-34). Claude is advisory and makes no project edits unless the author approves a scoped task.'",
+      "note": "Exact match of substance and near-exact wording."
+    },
+    {
+      "date": "2026-11-07",
+      "old_line": 405,
+      "instruction": "All future project work goes to the named GitHub repository: save reusable code, review diffs, test and commit in stages, merge completed work, run push/PR CI. Green CI is not scientific acceptance.",
+      "author_words": null,
+      "class": "CARRIED",
+      "new_file_section_or_pointer": "AGENTS.md section 5, 'Repository': 'All work goes to https://github.com/twrex68/C-aroi_worldmodeling_software... A green suite is software evidence, not terrain acceptance.'",
+      "note": "Carried, though the new file compresses out the CI-specific language (push/PR CI) in favor of the later 13 November local-attestation policy, which itself supersedes hosted CI in the old file (see SUPERSEDED_IN_OLD item below)."
+    },
+    {
+      "date": "2026-10-18",
+      "old_line": 427,
+      "instruction": "Use CEAROI_OPERATING_LAW.md as the active master working law for all work going forward.",
+      "author_words": null,
+      "class": "CARRIED",
+      "new_file_section_or_pointer": "AGENTS.md section 5, 'Working law': 'consulting - claude/proposed_prompts/CEAROI_OPERATING_LAW.md (adopted by the author, 18 October). For physical-model work, prompts/CEAROI_MASTER_PROMPT_physical.md.'",
+      "note": "Exact match."
+    },
+    {
+      "date": "2026-11-01",
+      "old_line": 416,
+      "instruction": "Cumulative file/path-event caps are retired; file counts are audit information only, never an execution stop. Protect actual memory, CPU and disk headroom. Audit retention after each 50 GB of new file payloads.",
+      "author_words": null,
+      "class": "CARRIED",
+      "new_file_section_or_pointer": "AGENTS.md section 5, 'Resources': 'File counts are audit information, not limits. Protect memory, CPU and disk headroom. Audit retention after each 50 GB of new payloads (1 November).'",
+      "note": "Exact match."
+    },
+    {
+      "date": "2026-11-14",
+      "old_line": 185,
+      "instruction": "Intended-short tests are presumptively authorized up to 600 seconds each without asking for small time increases.",
+      "author_words": "stop asking for small second approvals presume you have 600 seconds for a test presuming the test was meant to run in a short fashion",
+      "class": "CARRIED",
+      "new_file_section_or_pointer": "AGENTS.md section 5, 'Tests': 'Intended-short tests may run up to 600 seconds each without asking (14 November). Memory, storage, attempt and layout gates are separate.'",
+      "note": "Exact match."
+    },
+    {
+      "date": "2026-11-07",
+      "old_line": 407,
+      "instruction": "Do not use em dashes (U+2014) anywhere: not in wiki articles, briefs, rulings, prompts, code or conversation.",
+      "author_words": null,
+      "class": "CARRIED",
+      "new_file_section_or_pointer": "AGENTS.md section 5, 'Style': 'No em dashes anywhere (7 November).'",
+      "note": "Exact match (and I have followed it in writing this report)."
+    },
+    {
+      "date": "2026-11-01",
+      "old_line": 412,
+      "instruction": "25 m is the fine global limit for land resolution; bathymetry will likely be coarser, spacing TBD. Retain actual fine data through shaping, hydrology, assembly and export.",
+      "author_words": "25m is a fine global limit for land. we will likely do a coarser resolution on bathymetry as details are less important.",
+      "class": "CARRIED",
+      "new_file_section_or_pointer": "AGENTS.md section 4 table, row 'Land detail': '50 m horizontal cells globally... Author, 11 November 2026'",
+      "note": "Substance carried but the NUMBER changed between the old file's own entries: 1 November fixed land at 25 m (line 412-414); an 11 November entry (not located verbatim in AGENTS_LOG, evidently from the 23 November record) restates it as 50 m. This is a real discrepancy between two generations of the same rule; see new_file_unsupported for the 50 m figure."
+    },
+    {
+      "date": "2026-11-15",
+      "old_line": 153,
+      "instruction": "Authored water levels are fixed; valley floors must meet them; the district mean may sit above the coarse placeholder height.",
+      "author_words": "River level holds",
+      "class": "CARRIED",
+      "new_file_section_or_pointer": "AGENTS.md section 3: 'Authored water levels hold (D-8).'",
+      "note": "Exact match."
+    },
+    {
+      "date": "2026-10-02",
+      "old_line": 448,
+      "instruction": "Ask before any Opus work; use Sonnet at or below tier 5 via the pinned .claude/agents definitions.",
+      "author_words": null,
+      "class": "CARRIED",
+      "new_file_section_or_pointer": "AGENTS.md section 5, 'Models': 'Ask before any Opus work. Use the lowest capable model and fresh scoped agents (R118).'",
+      "note": "The model half of the R118/R119 bundle at this line is carried. The install half (R119-2) is not; see the DROPPED item below."
+    },
+    {
+      "date": "2026-10-02",
+      "old_line": 448,
+      "instruction": "The old sea floor is discarded except for the habitability controls; the medium-update rulings R121 to R125 refine district/interior treatment.",
+      "author_words": null,
+      "class": "CARRIED",
+      "new_file_section_or_pointer": "AGENTS.md section 4 table, row 'Sea floor': 'Built fresh from the province registry and authored controls. The old sea-floor geometry is discarded... R117-3'",
+      "note": "Matches the R117 entry (line referenced via S12-12 context) that 'the old sea floor is discarded except the habitability controls'."
+    },
+    {
+      "date": "2026-09-19",
+      "old_line": 965,
+      "instruction": "The project runs under a single-integrator arrangement.",
+      "author_words": null,
+      "class": "CARRIED",
+      "new_file_section_or_pointer": "AGENTS.md section 5, 'Roles': 'Root ruling files, this file and the state manifest are the integrator's.'",
+      "note": "Loosely carried: the new file assumes and names a singular integrator role but does not restate the arrangement as such."
+    },
+    {
+      "date": "2026-09-19",
+      "old_line": 958,
+      "instruction": "Map-authority tiers and the great-lakes rule govern how drawn map sources resolve conflicts; specific LP lake/strait facts follow from it.",
+      "author_words": null,
+      "class": "POINTED",
+      "new_file_section_or_pointer": "ChatGPT/world_model/obligations/REGISTRY.csv (AGENTS.md sections 1 and 6 name this file)",
+      "note": "Verified: REGISTRY.csv contains rows matching 'great lakes'/'map authority' content (3 case-insensitive hits) and 6 rows mentioning Minith."
+    },
+    {
+      "date": "2026-09-19",
+      "old_line": 962,
+      "instruction": "Illiriac-strengthened rock gives mountains their sharp-rise/wide-valley character; airship classes are limited to about 1,000 ft (small) or 300-500 ft (cargo/passenger/military) above base terrain, with climb-angle limits.",
+      "author_words": null,
+      "class": "POINTED",
+      "new_file_section_or_pointer": "ChatGPT/world_model/obligations/REGISTRY.csv, row OBL-R15-8",
+      "note": "Verified present nearly verbatim in REGISTRY.csv. The new AGENTS.md itself only keeps the numeric derivative (the 1,100 m sea-cliff limit in section 3); the airship/illiriac-character statement survives only via the registry pointer."
+    },
+    {
+      "date": "2026-09-18",
+      "old_line": 974,
+      "instruction": "Progressive polar flattening (15% at high latitude decaying to zero by a stated latitude) replaces the old hard polar cap; Polnaria instead takes a flat 20% reduction.",
+      "author_words": null,
+      "class": "POINTED",
+      "new_file_section_or_pointer": "ChatGPT/world_model/obligations/REGISTRY.csv",
+      "note": "5 rows match polar-flattening/polar-rim terms."
+    },
+    {
+      "date": "2026-09-19",
+      "old_line": 939,
+      "instruction": "Four lone-mountain height tiers (60/25/10/5 with stated caps) govern ungrouped stamps.",
+      "author_words": null,
+      "class": "POINTED",
+      "new_file_section_or_pointer": "ChatGPT/world_model/obligations/REGISTRY.csv",
+      "note": "4 rows match 'lone mountain'/'lone tier'. This ruling also explicitly supersedes an earlier one in the old file; see the SUPERSEDED_IN_OLD entry for R20's lone values."
+    },
+    {
+      "date": "2026-09-18",
+      "old_line": 988,
+      "instruction": "Coastline precedence: detail sheets win on the shape of contested coast; world-only islands on blank ocean survive.",
+      "author_words": null,
+      "class": "POINTED",
+      "new_file_section_or_pointer": "ChatGPT/world_model/obligations/REGISTRY.csv",
+      "note": "1 matching row found; treat as thin coverage, worth the author's spot check if this rule is invoked again."
+    },
+    {
+      "date": "2026-09-19",
+      "old_line": 940,
+      "instruction": "Four lone-mountain height tiers 60/25/10/5 with caps 3,185/3,800/4,300/5,000 m, replacing R20's lone values.",
+      "author_words": null,
+      "class": "SUPERSEDED_IN_OLD",
+      "new_file_section_or_pointer": null,
+      "note": "Old file says so explicitly: '...supersedes R20's lone values...' (R22 replaces R20). Correctly not restated as R20 in the new file; the surviving R22 value is covered under the POINTED item above."
+    },
+    {
+      "date": "2026-09-19",
+      "old_line": 947,
+      "instruction": "Hills/rough/badlands are random variance on the local mean (+-100/150/200 m); the old <=1,680 m absolute band and the plain+800 apron clip no longer apply.",
+      "author_words": null,
+      "class": "SUPERSEDED_IN_OLD",
+      "new_file_section_or_pointer": null,
+      "note": "Old file says so explicitly in the same entry: 'the <=1,680 m absolute band and the plain+800 apron clip are superseded'."
+    },
+    {
+      "date": "2026-10-31, superseded 2026-11-01",
+      "old_line": 422,
+      "instruction": "Actual retained terrain/map data at 250 m spacing (raised from 2 km).",
+      "author_words": null,
+      "class": "SUPERSEDED_IN_OLD",
+      "new_file_section_or_pointer": null,
+      "note": "The entry's own parenthetical says: '(Spacing superseded 1 November by retained 25 m land; the retention, reference and preservation requirements below still apply.)' The retention/preservation half survives and is carried via the 'Land detail' row."
+    },
+    {
+      "date": "2026-10-09",
+      "old_line": 431,
+      "instruction": "Codex becomes primary maintainer for the GitHub-based continuation, which supersedes the older workspace-only restriction for work the author explicitly authorizes.",
+      "author_words": null,
+      "class": "SUPERSEDED_IN_OLD",
+      "new_file_section_or_pointer": "AGENTS.md section 5, 'Roles' (the current Codex/Claude arrangement, several generations later, is what is carried)",
+      "note": "Explicit in the old text: 'this supersedes the older workspace-only restriction for work explicitly authorized by the author.' Itself later superseded again by the 15/17 November Claude-primary/Codex-primary swaps, which the new file reflects correctly."
+    },
+    {
+      "date": "2026-10-02 (restating 2026-09-19 R15-11)",
+      "old_line": 448,
+      "instruction": "Nothing is installed (no package, dependency or tool) without first surfacing it to the author.",
+      "author_words": "keep it, do not install anything without surfacing it to me first",
+      "class": "DROPPED",
+      "new_file_section_or_pointer": null,
+      "note": "AGENTS_LOG.md line 448 names 'installs R119-2' as a standing model/install rule alongside R118 (which IS carried). R119-2 itself (read directly from AUTHOR_RULINGS_2026-10-02_R119.md, root file, section R119-2) restates R15-11 explicitly as standing: 'nothing is installed without first surfacing it to the author... Every agent brief and agent definition carries this.' AGENTS.md section 5 carries the model-choice half of this bundle ('Models') but has no line at all about install approval. This happens to be enforced as a hard platform safety rule in this session's own operating instructions (citing R15-11/R119-2), but that is a coincidental external backstop, not a restatement in the project's own instruction file; a reader of AGENTS.md alone would not learn this rule exists."
+    },
+    {
+      "date": "2026-09-19",
+      "old_line": 962,
+      "instruction": "Every export carries provenance.",
+      "author_words": null,
+      "class": "DROPPED",
+      "new_file_section_or_pointer": null,
+      "note": "Named as one of the R15 bundle's standing items ('...illiriac terrain character and airship pass limits; export provenance; compute/install policy'). Zero matching rows in REGISTRY.csv ('provenance' search), and AGENTS.md has no statement that outputs must carry provenance (though the 'Honesty' bullet is adjacent in spirit, it does not say this)."
+    },
+    {
+      "date": "2026-09-25",
+      "old_line": 931,
+      "instruction": "Drawn/authored channel paths give general direction only; actual carved paths must meander in natural S-curves following geography, on ALL sheets, not just the one being worked.",
+      "author_words": null,
+      "class": "DROPPED",
+      "new_file_section_or_pointer": null,
+      "note": "Explicit standing rule in the old file ('R25-4 channel naturalness: drawn channel paths are general direction only...on ALL sheets'). Zero matching rows in REGISTRY.csv for 'channel naturalness'; the one 'meander' row found (R99) is a separate, place-specific canyon-trunk rule, not this general drafting rule. Not restated anywhere in AGENTS.md. This is a rule future district-carver work on any sheet needs and currently has no home."
+    }
+  ],
+  "new_file_unsupported": [
+    {
+      "statement": "Section 3 in full ('What the terrain is built from, author 23 and 24 November 2026') and three rows of the section 4 table ('Bank qualification', 'Climate baseline', 'Tiles') are dated 23 November 2026.",
+      "finding": "None of the distinctive phrasing from these (e.g. 'base for geography only', 'district carvers build the relief', 'full grade for anything used for shape or as a seed', 'tuned second pass is the baseline', 'rooted on river trunks') appears anywhere in AGENTS_LOG.md. They are not unsupported in an absolute sense: AGENTS.md itself cites its source as ChatGPT/world_model/obligations/records/AUTHOR_ANSWERS_2026-11-23.md, a file confirmed to exist (272 lines) outside AGENTS_LOG.md. This is expected (it is new work from the 23-24 November registry build) and not a defect, but it means these lines cannot be checked against the diary at all; they rest entirely on that one external record."
+    },
+    {
+      "statement": "AGENTS.md section 4, row 'Land detail': '50 m horizontal cells globally... Author, 11 November 2026'.",
+      "finding": "AGENTS_LOG.md's own 1 November entry (line 412-414) has the author fixing land at 25 m ('25m is a fine global limit for land'), quoted verbatim, and this is restated as the production standard repeatedly afterward (e.g. line 51 of the current AGENTS.md's own section 4 itself says 50 m, contradicting the 25 m figure). I could not find an 11 November entry in AGENTS_LOG.md stating 50 m; if it exists it is likely in the same 23 November external record and simply post-dates and revises the 25 m figure, but as written the new file does not flag that this is a change from the standing 25 m rule, and a reader would not know the two documents disagree on the number."
+    },
+    {
+      "statement": "AGENTS.md section 5, 'Honesty': 'Report failures with their output. Separate implemented, tested, scientifically validated and author-accepted.'",
+      "finding": "No single line in AGENTS_LOG.md states this as a rule in these terms. It is a reasonable synthesis of a practice that is visible throughout nearly every diary entry (which routinely distinguish 'not yet terrain accepted' from 'tested' from 'scientifically validated'), so I do not consider it contradicted, only unattested as a discrete instruction."
+    }
+  ]
+}

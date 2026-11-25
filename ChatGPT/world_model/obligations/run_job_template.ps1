@@ -3,6 +3,7 @@ param([string]$Round,[string]$Job,[string]$Worker,[int]$Wall,[long]$Bytes=350000
 # Copy to ChatGPT/world_model/evidence/<round>/run_job.ps1 and set the round's own limits below.
 # The round must carry OBLIGATIONS.json beside this file: the regions of the world its jobs touch,
 # or a statement that they touch none, with a reason. See ChatGPT/world_model/obligations/README.md.
+# A worker that reads or writes real cells calls declared.require_inside(sheet, box) before loading world data.
 $ErrorActionPreference='Stop'
 $taskRoot=(Get-Location).Path
 if($Round -notmatch '^[a-z0-9_]+$'){throw 'Named round required'}

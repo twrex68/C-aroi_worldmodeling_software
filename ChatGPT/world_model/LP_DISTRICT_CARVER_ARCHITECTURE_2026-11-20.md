@@ -1,5 +1,7 @@
 # District carvers and the first integrated Lishan/Palantine build
 
+**Amended 24 November 2026.** Read [the build plan and architecture update](LP_BUILD_PLAN_UPDATE_2026-11-24.md) with this document; where they differ, the update holds. In particular: the parent surface supplies geography only, the east face of LP-E008 is hinterland and not a "west-dipping" front, the sanctioned sinks of D-57 are pilot only, and old sea-floor depths are never controls. The dated entries below are kept as written.
+
 **Production objective.** Deliver a reviewable, reproducible LP build with 50 m land, the associated islands, Libera and Kunis seas, the rest of LP's continental shelf to its break at 250 m, and deep basins at 1 km. Preserve authored geography and water levels across resolution boundaries. The accepted initial build supplies hydrology and climate, followed by local terrain refinement, affected-layer recomputation and GIS/globe delivery. LP is the first full proof. World classes absent from LP enter the same pipeline when their first mapped region needs them. [Project goals](../../README.md) · [Marine controls](evidence/fm14/marine_r1/out/MARINE_CONTROLS.json)
 
 ## Critical path

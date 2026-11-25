@@ -1,0 +1,22 @@
+import io
+def patch(p, pairs):
+    s = io.open(p, encoding='utf-8', newline='').read()
+    nl = '\r\n' if '\r\n' in s else '\n'
+    for a, b in pairs:
+        a, b = a.replace('\n', nl), b.replace('\n', nl)
+        assert s.count(a) == 1, (p, a[:60], s.count(a))
+        s = s.replace(a, b)
+    io.open(p, 'w', encoding='utf-8', newline='').write(s)
+
+patch('AGENTS.md', [
+("3. **Every job passes the gate.** A new evidence round starts from `ChatGPT/world_model/obligations/run_job_template.ps1` and carries an `OBLIGATIONS.json` naming the regions it touches, or stating with a reason that it touches none. `obligations_gate.py` refuses a job whose region overlaps a ruling the inputs do not carry. An exception names the ruling, gives a reason and an authority, and is recorded. The test suite fails on a new launcher that goes around the gate.",
+ "3. **Every job passes the gate.** A new evidence round starts from `ChatGPT/world_model/obligations/run_job_template.ps1` and carries an `OBLIGATIONS.json` naming the regions it touches, or stating with a kind and a reason that it touches none. `obligations_gate.py` refuses a job whose region overlaps a ruling the inputs do not carry. An exception names one ruling that the region overlaps, gives a reason specific to the job and an authority (a ruling, a decision, or the author with a date), and is recorded. The test suite fails on a new launcher that goes around the gate.\n   - **A worker that reads or writes real cells calls `declared.require_inside(sheet, box)` before it loads world data.** The gate cannot see what a job does after it starts; this is how the job proves its window is the one declared.\n   - **Never change a carrier, widen an acceptance or shrink a declared region to make a refusal go away.** A refusal means an input is missing. Carry the ruling or take the conflict to the author.\n   - **A lookup that returns nothing is not proof the author has not ruled.** The 24 November audit found about one ruling in five missing from the files it checked, mostly sheet-wide rules. If the place matters and the lookup is thin, search the ruling files by the place's names before building."),
+("4. **When the author rules, write the registry row in the same turn and read it back** (`ChatGPT/world_model/obligations/REGISTRY.json`, and the CSV beside it). Say what it replaces, and whether that is a specific ruling or a general one.",
+ "4. **When the author rules, write the registry row in the same turn and read it back** (`ChatGPT/world_model/obligations/REGISTRY.json`, and the CSV beside it). Copy the author's words character for character. Say what it replaces, and whether that is a specific ruling or a general one. A sheet-wide rule gets a row too, marked STANDING_RULE.\n5. **Before asking the author anything, search the registry and the decision queue for the question's own identifier** (an ADQ number, a D number, the place). On 23 November two questions were put to the author as open that had been answered on 2 October, and the answers differ."),
+("5. **When the method or the working assistant changes, produce the carry-over list**",
+ "6. **When the method or the working assistant changes, produce the carry-over list**"),
+("- **A statement that a ruling \"does not gate this unit\" is about one region.** It never closes the ruling.",
+ "- **A statement that a ruling \"does not gate this unit\" is about one region.** It never closes the ruling.\n- **A drawn channel gives the general direction only.** The carved path follows a natural river or canyon course with S-curves and bends, honouring the drawn endpoints and authored connections, on all sheets (R25-4)."),
+("- **Tests.** Intended-short tests may run up to 600 seconds each without asking (14 November). Memory, storage, attempt and layout gates are separate.",
+ "- **Tests.** Intended-short tests may run up to 600 seconds each without asking (14 November). Memory, storage, attempt and layout gates are separate. Use `ChatGPT/world_model/.venv/Scripts/python.exe` and `tools/run_contract_tests_v5.py`; the solver must import or the run fails (10 November). The runner needs both `ChatGPT` and `v3_new_world/modeling/scripts` on `PYTHONPATH`; without the second it reports about 421 tests with load errors, which is a wrong invocation and not a result.\n- **Installs.** \"do not install anything without surfacing it to me first\" (R119-2, restating R15-11).\n- **Provenance.** Every producer runs through the tracked-run mechanism and every export carries its provenance (R15, R73-1)."),
+])

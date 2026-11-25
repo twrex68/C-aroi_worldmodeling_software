@@ -18,9 +18,13 @@ A place can be a district instance (LP-E008), a range (LP-R05), a region (LP-7),
 
 1. **Before proposing, generating or measuring anything on a region, run the lookup and work from what it returns.** State in your work record which rulings applied.
 2. **Before asking the author a question about a place, run the lookup.** If the author has ruled, use the ruling and say so. Do not ask again.
-3. **Every job passes the gate.** A new evidence round starts from `ChatGPT/world_model/obligations/run_job_template.ps1` and carries an `OBLIGATIONS.json` naming the regions it touches, or stating with a reason that it touches none. `obligations_gate.py` refuses a job whose region overlaps a ruling the inputs do not carry. An exception names the ruling, gives a reason and an authority, and is recorded. The test suite fails on a new launcher that goes around the gate.
-4. **When the author rules, write the registry row in the same turn and read it back** (`ChatGPT/world_model/obligations/REGISTRY.json`, and the CSV beside it). Say what it replaces, and whether that is a specific ruling or a general one.
-5. **When the method or the working assistant changes, produce the carry-over list** of what the old path carried, and have the author assign or drop each item.
+3. **Every job passes the gate.** A new evidence round starts from `ChatGPT/world_model/obligations/run_job_template.ps1` and carries an `OBLIGATIONS.json` naming the regions it touches, or stating with a kind and a reason that it touches none. `obligations_gate.py` refuses a job whose region overlaps a ruling the inputs do not carry. An exception names one ruling that the region overlaps, gives a reason specific to the job and an authority (a ruling, a decision, or the author with a date), and is recorded. The test suite fails on a new launcher that goes around the gate.
+   - **A worker that reads or writes real cells calls `declared.require_inside(sheet, box)` before it loads world data.** The gate cannot see what a job does after it starts; this is how the job proves its window is the one declared.
+   - **Never change a carrier, widen an acceptance or shrink a declared region to make a refusal go away.** A refusal means an input is missing. Carry the ruling or take the conflict to the author.
+   - **A lookup that returns nothing is not proof the author has not ruled.** The 24 November audit found about one ruling in five missing from the files it checked, mostly sheet-wide rules. If the place matters and the lookup is thin, search the ruling files by the place's names before building.
+4. **When the author rules, write the registry row in the same turn and read it back** (`ChatGPT/world_model/obligations/REGISTRY.json`, and the CSV beside it). Copy the author's words character for character. Say what it replaces, and whether that is a specific ruling or a general one. A sheet-wide rule gets a row too, marked STANDING_RULE.
+5. **Before asking the author anything, search the registry and the decision queue for the question's own identifier** (an ADQ number, a D number, the place). On 23 November two questions were put to the author as open that had been answered on 2 October, and the answers differ.
+6. **When the method or the working assistant changes, produce the carry-over list** of what the old path carried, and have the author assign or drop each item.
 
 The registry covers Lishan and Palantine in version 1. For other sheets it holds rows without locators: read the rows by sheet in `REGISTRY.csv` until locators exist.
 
@@ -31,6 +35,7 @@ The registry covers Lishan and Palantine in version 1. For other sheets it holds
 - **Rounded authored numbers carry about 3% variance** (R23).
 - **Bind the author's place-words as candidates.** Never flip a direction or move a feature on your own reading. Show the candidate and ask once.
 - **A statement that a ruling "does not gate this unit" is about one region.** It never closes the ruling.
+- **A drawn channel gives the general direction only.** The carved path follows a natural river or canyon course with S-curves and bends, honouring the drawn endpoints and authored connections, on all sheets (R25-4).
 
 ## 3. What the terrain is built from (author, 23 and 24 November 2026)
 
@@ -64,7 +69,9 @@ Source for this section: `ChatGPT/world_model/obligations/records/AUTHOR_ANSWERS
 - **Roles.** Codex is the primary code writer (D-34). Claude is advisory and makes no project edits unless the author approves a scoped task. Root ruling files, this file and the state manifest are the integrator's.
 - **Working law.** `consulting - claude/proposed_prompts/CEAROI_OPERATING_LAW.md` (adopted by the author, 18 October). For physical-model work, `prompts/CEAROI_MASTER_PROMPT_physical.md`.
 - **Repository.** All work goes to https://github.com/twrex68/C-aroi_worldmodeling_software. Local test attestations replace hosted checks (13 November). A green suite is software evidence, not terrain acceptance.
-- **Tests.** Intended-short tests may run up to 600 seconds each without asking (14 November). Memory, storage, attempt and layout gates are separate.
+- **Tests.** Intended-short tests may run up to 600 seconds each without asking (14 November). Memory, storage, attempt and layout gates are separate. Use `ChatGPT/world_model/.venv/Scripts/python.exe` and `tools/run_contract_tests_v5.py`; the solver must import or the run fails (10 November). The runner needs both `ChatGPT` and `v3_new_world/modeling/scripts` on `PYTHONPATH`; without the second it reports about 421 tests with load errors, which is a wrong invocation and not a result.
+- **Installs.** "do not install anything without surfacing it to me first" (R119-2, restating R15-11).
+- **Provenance.** Every producer runs through the tracked-run mechanism and every export carries its provenance (R15, R73-1).
 - **Resources.** File counts are audit information, not limits. Protect memory, CPU and disk headroom. Audit retention after each 50 GB of new payloads (1 November).
 - **Attempts.** Never use a real attempt to find a defect that a fixture or analytical plane can show. Run every form at two or more sizes first. After two failed fixes, stop and diagnose.
 - **Models.** Ask before any Opus work. Use the lowest capable model and fresh scoped agents (R118).

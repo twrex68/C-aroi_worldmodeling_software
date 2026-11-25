@@ -34,10 +34,10 @@ class GateTests(unittest.TestCase):
     def test_no_world_region_needs_a_reason(self):
         self.assertFalse(evaluate(ROOT, dict(no_world_region=True))[0])
         self.assertFalse(evaluate(ROOT, dict(no_world_region=True, reason='n/a'))[0])
-        self.assertTrue(evaluate(ROOT, dict(no_world_region=True, reason='analytical plane, no world cells'))[0])
+        self.assertTrue(evaluate(ROOT, dict(no_world_region=True, kind='analytical_plane', reason='analytical plane, no world cells'))[0])
 
     def test_cannot_claim_both(self):
-        d = dict(no_world_region=True, reason='analytical plane, no world cells', regions=[LAKE_LOWLAND])
+        d = dict(no_world_region=True, kind='analytical_plane', reason='analytical plane, no world cells', regions=[LAKE_LOWLAND])
         self.assertFalse(evaluate(ROOT, d)[0])
 
     def test_lake_lowland_is_refused_and_names_the_lake_rulings(self):
@@ -59,7 +59,7 @@ class GateTests(unittest.TestCase):
 
     def test_full_acceptance_passes_and_is_recorded(self):
         ok0, rec0 = evaluate(ROOT, dict(regions=[dict(sheet='lp', bbox=[4048, 3734, 4113, 3764])]))
-        acc = [dict(obligation_id=b, reason='hinterland form bound on this face', authority='test fixture')
+        acc = [dict(obligation_id=b, reason='hinterland form bound on this face', authority='author decision of 24 November 2026')
                for b in rec0['results'][0]['blocking']]
         ok, rec = evaluate(ROOT, dict(regions=[dict(sheet='lp', bbox=[4048, 3734, 4113, 3764])], accept=acc))
         self.assertTrue(ok)
@@ -68,7 +68,7 @@ class GateTests(unittest.TestCase):
     def test_other_sheet_does_not_pass_silently(self):
         ok, rec = evaluate(ROOT, dict(regions=[dict(sheet='kethara', bbox=[0, 0, 10, 10])]))
         self.assertFalse(ok)
-        acc = [dict(obligation_id='SHEET-NOT-COVERED:kethara', reason='registry version 1 covers LP only', authority='test fixture')]
+        acc = [dict(obligation_id='SHEET-NOT-COVERED:kethara', reason='registry version 1 covers LP only', authority='author decision of 24 November 2026')]
         self.assertTrue(evaluate(ROOT, dict(regions=[dict(sheet='kethara', bbox=[0, 0, 10, 10])], accept=acc))[0])
 
     def test_empty_ocean_region_passes(self):
@@ -99,7 +99,7 @@ class GateTests(unittest.TestCase):
             self.assertEqual(subprocess.call(cmd, stderr=subprocess.DEVNULL), REFUSED)
             self.assertFalse(os.path.exists(marker), 'the refused job must not run')
             self.assertFalse(json.load(open(rep + '.obligations.json'))['allowed'])
-            json.dump(dict(no_world_region=True, reason='analytical plane, no world cells'), open(d, 'w'))
+            json.dump(dict(no_world_region=True, kind='analytical_plane', reason='analytical plane, no world cells'), open(d, 'w'))
             self.assertEqual(subprocess.call(cmd), 0)
             self.assertTrue(os.path.exists(marker), 'the allowed job must run')
 

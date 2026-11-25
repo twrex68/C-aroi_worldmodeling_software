@@ -1,74 +1,190 @@
-"""Launcher gate: refuse a job whose declared region breaks an authored obligation. Candidate, not installed.
+"""Launcher gate: refuse a job whose declared region breaks an authored obligation.
 
-It sits in front of the existing supervisor. A round's run_job.ps1 would call
+It sits in front of the existing supervisor. A round's run_job.ps1 calls
 
   python obligations_gate.py --project <root> --declaration <file> --report <owner report prefix> -- <supervisor command...>
 
 in place of calling the supervisor directly. The gate reads the declaration, runs the registry check for each
 declared region, writes <report>.obligations.json, and then either runs the command unchanged or exits 3.
+The command runs with CEAROI_OBLIGATIONS_RECORD set to that record, so a worker can prove with declared.py that
+the window it works lies inside a declared region.
 
 Declaration (JSON), exactly one of:
-  {"no_world_region": true, "reason": "Earth reference download"}          a job that touches no part of the world
+  {"no_world_region": true, "kind": "analytical_plane", "reason": "509 by 509 plane, no world cells"}
   {"regions": [{"sheet": "lp", "bbox": [y0, x0, y1, x1]} or {"sheet": "lp", "instance": "LP-E024"}],
    "accept": [{"obligation_id": "OBL-...", "reason": "...", "authority": "author decision D-..."}]}
 
-Rules:
+Rules (version 2, after the 24 November audit):
   - No declaration: refused. A job cannot skip the gate by saying nothing.
-  - "no_world_region" needs a reason of at least 12 characters. It is recorded for the audit.
-  - A region on a sheet without locators yet (anything but lp in version 1) is refused unless accepted by name
-    as "SHEET-NOT-COVERED:<sheet>" with a reason. That keeps other sheets from passing silently.
-  - Every acceptance needs a reason and an authority. Acceptances are written to the report.
+  - "no_world_region" needs a kind from NO_WORLD_KINDS and a reason of at least three different words. It is recorded.
+    Worker scripts on the command line are scanned for names of world data; a match is recorded as a warning.
+  - A region names its sheet. A box has four numbers inside the sheet with y0 < y1 and x0 < x1; it is rounded outward.
+    An empty, reversed or off-sheet box is refused. A caller-supplied locator is refused.
+  - A region on a sheet without locators (anything but lp in version 1) is refused unless accepted by name
+    as "SHEET-NOT-COVERED:<sheet>". That keeps other sheets from passing silently.
+  - An acceptance names a current row that a declared region overlaps, gives a reason of at least three different
+    words and an authority that names a ruling (R117), a decision (D-57, ADQ-53) or the author with a date.
+    An acceptance of an unknown row, or of a row no declared region touches, is refused.
+  - A malformed declaration is refused, never a crash that the caller might ignore.
 """
 import argparse
+import hashlib
 import json
+import math
 import os
+import re
 import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from registry_lib import Registry, read_json  # noqa: E402
+from registry_lib import HERE, SHAPE, SHEETS, Registry, read_json  # noqa: E402
 
 REFUSED = 3
+NO_WORLD_KINDS = {'analytical_plane', 'manufactured_fixture', 'earth_reference_data', 'software_test', 'documentation'}
+WORLD_DATA_MARKERS = ('intermediates/rf1', 'rf1/', 'lp_elev', 'lp_partition', 'lp_districts', 'drainage_integrity_', 'CONTROL_50M',
+                      'S13_compositions', 'world_stitch')
+_ID = re.compile(r'\b(R\d+|D-\d+|ADQ-\d+)\b')
 
 
-def evaluate(project, declaration, registry_path=None):
-    """Return (allowed, record). Pure function of the declaration and the registry."""
-    rec = dict(schema='obligations-gate-v1', declaration=declaration, results=[], refusals=[])
+def reason_ok(text):
+    words = {w.lower() for w in re.findall(r'[A-Za-z]{2,}', str(text or ''))}
+    return len(str(text or '').strip()) >= 12 and len(words) >= 3
+
+
+def authority_ok(text):
+    t = str(text or '')
+    return bool(_ID.search(t)) or ('author' in t.lower() and bool(re.search(r'\d', t)))
+
+
+def normalise_region(spec):
+    """Return (region, None) or (None, problem). Rounds a box outward to whole native cells."""
+    if not isinstance(spec, dict):
+        return None, 'a region is not an object'
+    sheet = str(spec.get('sheet') or '').strip().lower()
+    if not sheet:
+        return None, 'a region names no sheet'
+    if sheet not in SHEETS:
+        return None, 'unknown sheet "%s"' % sheet
+    if 'locator' in spec:
+        return None, 'a region may be a box or an instance, not a caller-supplied locator'
+    if ('bbox' in spec) == ('instance' in spec):
+        return None, 'a region needs exactly one of bbox and instance'
+    if 'instance' in spec:
+        if not isinstance(spec['instance'], str) or not spec['instance'].strip():
+            return None, 'instance must be a name'
+        return dict(sheet=sheet, instance=spec['instance'].strip()), None
+    b = spec['bbox']
+    if not (isinstance(b, (list, tuple)) and len(b) == 4
+            and all(isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) for v in b)):
+        return None, 'bbox must be four numbers [y0, x0, y1, x1]'
+    y0, x0, y1, x1 = math.floor(b[0]), math.floor(b[1]), math.ceil(b[2]), math.ceil(b[3])
+    if sheet == 'lp' and not (0 <= y0 < y1 <= SHAPE[0] and 0 <= x0 < x1 <= SHAPE[1]):
+        return None, 'bbox %s is empty, reversed or outside the %d by %d sheet' % (list(b), SHAPE[0], SHAPE[1])
+    if y0 >= y1 or x0 >= x1 or y0 < 0 or x0 < 0:
+        return None, 'bbox %s is empty, reversed or negative' % (list(b),)
+    return dict(sheet=sheet, bbox=[y0, x0, y1, x1]), None
+
+
+def world_data_warnings(command):
+    out = []
+    for arg in command or []:
+        if str(arg).lower().endswith(('.py', '.ps1')) and os.path.isfile(arg):
+            try:
+                with open(arg, encoding='utf-8', errors='replace') as f:
+                    text = f.read()
+            except OSError:
+                continue
+            found = sorted(m for m in WORLD_DATA_MARKERS if m in text)
+            if found:
+                out.append('%s names world data (%s) while the declaration states no world region'
+                           % (os.path.basename(arg), ', '.join(found)))
+    return out
+
+
+def evaluate(project, declaration, registry_path=None, command=None):
+    """Return (allowed, record). Pure function of the declaration, the registry and the command's script text."""
+    rec = dict(schema='obligations-gate-v2', declaration=declaration, regions=[], results=[], refusals=[], warnings=[])
+    refuse = rec['refusals'].append
     if not isinstance(declaration, dict):
-        rec['refusals'].append('no declaration')
+        refuse('no declaration')
         return False, rec
     if declaration.get('no_world_region'):
-        if 'regions' in declaration:
-            rec['refusals'].append('declaration states both no_world_region and regions')
-        if len(str(declaration.get('reason', '')).strip()) < 12:
-            rec['refusals'].append('no_world_region needs a stated reason')
+        if 'regions' in declaration or declaration.get('accept'):
+            refuse('declaration states no_world_region together with regions or acceptances')
+        if declaration.get('kind') not in NO_WORLD_KINDS:
+            refuse('no_world_region needs a kind, one of: ' + ', '.join(sorted(NO_WORLD_KINDS)))
+        if not reason_ok(declaration.get('reason')):
+            refuse('no_world_region needs a stated reason of at least three different words')
+        rec['warnings'] = world_data_warnings(command)
         return not rec['refusals'], rec
     regions = declaration.get('regions')
-    if not regions:
-        rec['refusals'].append('declaration names no region and does not state no_world_region')
+    if not isinstance(regions, list) or not regions:
+        refuse('declaration names no region (a list) and does not state no_world_region')
         return False, rec
-    accept = {}
-    for a in declaration.get('accept', []):
-        if len(str(a.get('reason', '')).strip()) < 12 or not str(a.get('authority', '')).strip():
-            rec['refusals'].append('acceptance of %s lacks a reason or an authority' % a.get('obligation_id'))
-        else:
-            accept[a['obligation_id']] = a
-    reg = None
+    raw_accept = declaration.get('accept', [])
+    if not isinstance(raw_accept, list):
+        refuse('accept must be a list')
+        raw_accept = []
+    norm = []
     for spec in regions:
-        sheet = spec.get('sheet')
-        if sheet != 'lp':
-            key = 'SHEET-NOT-COVERED:%s' % sheet
-            if key not in accept:
-                rec['refusals'].append('sheet %s has no locators in registry version 1; accept "%s" with a reason to proceed' % (sheet, key))
-            rec['results'].append(dict(sheet=sheet, checked=False))
+        r, problem = normalise_region(spec)
+        if problem:
+            refuse(problem)
+        else:
+            norm.append(r)
+    rec['regions'] = norm
+    try:
+        reg = Registry(project, registry_path)
+    except (OSError, ValueError, KeyError) as e:
+        refuse('registry cannot be read: %s' % e)
+        return False, rec
+    current = {o['obligation_id'] for o in reg.rows if o['status'] == 'CURRENT'}
+    uncovered = {'SHEET-NOT-COVERED:%s' % r['sheet'] for r in norm if r['sheet'] != 'lp'}
+    accept = {}
+    for a in raw_accept:
+        if not isinstance(a, dict) or not isinstance(a.get('obligation_id'), str):
+            refuse('an acceptance is not an object naming an obligation_id')
             continue
-        reg = reg or Registry(project, registry_path)
-        r = reg.check(spec, accept)
-        r['hits'] = [dict(flag=h['flag'], obligation_id=h['obligation_id'], carrier=h['carrier'], share_of_region=h['share_of_region'])
-                     for h in r['hits']]
-        rec['results'].append(r)
-        for b in r['blocking']:
-            rec['refusals'].append('region %s overlaps %s, which the control surface does not carry' % (r['region'], b))
+        oid = a['obligation_id']
+        if oid not in current and oid not in uncovered:
+            refuse('acceptance of %s names no current row and no declared uncovered sheet' % oid)
+        elif not reason_ok(a.get('reason')) or not authority_ok(a.get('authority')):
+            refuse('acceptance of %s lacks a reason of three different words, or an authority that names a ruling, '
+                   'a decision or the author with a date' % oid)
+        else:
+            accept[oid] = a
+    used = set()
+    for r in norm:
+        if r['sheet'] != 'lp':
+            key = 'SHEET-NOT-COVERED:%s' % r['sheet']
+            if key in accept:
+                used.add(key)
+            else:
+                refuse('sheet %s has no locators in registry version 1; accept "%s" with a reason to proceed' % (r['sheet'], key))
+            rec['results'].append(dict(sheet=r['sheet'], checked=False))
+            continue
+        try:
+            res = reg.check({k: v for k, v in r.items() if k != 'sheet'}, accept)
+        except KeyError as e:
+            refuse('region cannot be resolved: %s' % e)
+            continue
+        except OSError as e:
+            refuse('registry data cannot be read, so the region cannot be checked: %s' % e)
+            continue
+        if not res['cells']:
+            refuse('region %s covers no cells' % res['region'])
+        used |= {h['obligation_id'] for h in res['hits'] if h['flag'] == 'ACCEPTED'}
+        if res['untested_ids']:
+            w = '%d current rows on this sheet have no locator and were not tested: %s' % (len(res['untested_ids']), ', '.join(res['untested_ids']))
+            if w not in rec['warnings']:
+                rec['warnings'].append(w)
+        res['hits'] = [dict(flag=h['flag'], obligation_id=h['obligation_id'], carrier=h['carrier'], share_of_region=h['share_of_region'])
+                       for h in res['hits']]
+        rec['results'].append(res)
+        for b in res['blocking']:
+            refuse('region %s overlaps %s, which the control surface does not carry' % (res['region'], b))
+    for oid in sorted(set(accept) - used):
+        refuse('acceptance of %s is not needed: no declared region overlaps it' % oid)
     return not rec['refusals'], rec
 
 
@@ -80,20 +196,28 @@ def main():
     ap.add_argument('--registry')
     ap.add_argument('command', nargs=argparse.REMAINDER)
     a = ap.parse_args()
+    cmd = a.command[1:] if a.command[:1] == ['--'] else a.command
     decl = None
     if a.declaration and os.path.exists(a.declaration):
-        decl = read_json(a.declaration)
-    ok, rec = evaluate(a.project, decl, a.registry)
+        try:
+            decl = read_json(a.declaration, 'utf-8-sig')
+        except ValueError:
+            decl = None
+    ok, rec = evaluate(a.project, decl, a.registry, cmd)
     rec['allowed'] = ok
-    with open(a.report + '.obligations.json', 'w', encoding='utf-8') as f:
+    with open(a.registry or os.path.join(HERE, 'REGISTRY.json'), 'rb') as f:
+        rec['registry_sha256'] = hashlib.sha256(f.read()).hexdigest()
+    record = os.path.abspath(a.report + '.obligations.json')
+    with open(record, 'w', encoding='utf-8') as f:
         json.dump(rec, f, indent=1)
+    for w in rec['warnings']:
+        sys.stderr.write('OBLIGATIONS GATE WARNING: ' + w + '\n')
     if not ok:
         sys.stderr.write('OBLIGATIONS GATE REFUSED:\n  ' + '\n  '.join(rec['refusals']) + '\n')
         sys.exit(REFUSED)
-    cmd = a.command[1:] if a.command[:1] == ['--'] else a.command
     if not cmd:
         return
-    sys.exit(subprocess.call(cmd))
+    sys.exit(subprocess.call(cmd, env=dict(os.environ, CEAROI_OBLIGATIONS_RECORD=record)))
 
 
 if __name__ == '__main__':
