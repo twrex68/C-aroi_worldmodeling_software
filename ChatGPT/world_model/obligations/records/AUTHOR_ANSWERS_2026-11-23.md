@@ -270,3 +270,21 @@ For P2 there is no conflict. For P1 and P4, the 4 October routing drains them an
 - Yesterday's general answers were already read this way: "plateaus may dissect" does not touch plateaus with stated heights, and "fronts by mountain type" does not touch ranges with their own ruled front.
 
 **Not covered by the rule, still open.** The author's message came in reply to the question about basins P1 and P4, and it settles the general-rule side only. P1 and P4 are a different case: two specific rulings against each other. R104-4 (27 September) accepted those valleys as closed; R127 (4 October) routed P1 east to a lake and P4 north to the Carrand; the author's answer of 24 November was "keep them". The registry carries P2 as closed (all three statements agree) and P1 and P4 as having two specific rulings in conflict. It was not re-asked.
+
+## Answers of 25 November to the conflicts the audit surfaced
+
+The audit of 24 November found that two questions put to the author on 23 November as open had been answered on 2 October (R121-2, R121-3), with different answers. Both pairs were put back.
+
+**Author, verbatim:** "1. ranges get modest apron. 2. split 604% dissected the rest guarded. 3. provide context here, what is being asked"
+
+### Range fronts
+
+**Reading.** Ranges get a modest foothill apron where they meet the plain, as ruled on 2 October (R121-2). The answer of 23 November stands beside it for the front itself: collision, Andean and alpine fronts sharp; eroded, upland and volcanic fronts graded. A sharp front rises sharply above a modest apron.
+
+### Small plateaus
+
+**Reading.** Small plateaus are split: a share dissect and the rest keep the guard of 2 October (R121-3: the seam ramp takes at most about 40% of a plateau's local width). The share was typed "604%". It was read as 60% dissected and 40% guarded, and the author confirmed that: "Yes, 60/40". Plateaus with stated heights keep them, as before.
+
+### The 28 October core rule
+
+Context was requested and given; no answer yet.
