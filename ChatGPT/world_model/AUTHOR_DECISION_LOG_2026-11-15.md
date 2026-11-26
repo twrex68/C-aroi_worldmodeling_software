@@ -739,6 +739,10 @@ LP-ISL-097 belongs to the Isles of Fain. In number order LP-R01 through LP-R06 a
 
 On 23 November the author released the instance ledger ("Yes, build it") and the D09 review plate ("Yes, one layout"). The [existing layout receipt](obligations/records/out/LAYOUT_USE.json) identifies that plate. On 24 November the author prioritized the registry and guardrails ("Yes, do them first") and scoped Claude's implementation ("Claude, on a branch"). On 25 November the author requested the handoff, "prepare handoff for codex to continue work according to the audits results and current architected plan to terrain production". The merge decision remains with the author. [Registry history](obligations/README.md) · [25 November handoff](../../CEAROI_CLAUDE_TO_CODEX_HANDOFF_2026-11-25.md)
 
+### D-105. Attest, publish and merge PR 104
+
+On 25 November the author directed Codex to "proceed on work toward full terrain production". Asked specifically whether to publish the verified commits and merge PR 104 after a committed-revision attestation passes, the author answered "Yes, attest, publish and merge". This covers publication of the S0 changes. Terrain attempts, layouts and source acquisition retain their existing release conditions.
+
 ## Open decisions for the author
 
 **R13 fresh shelf and coastal grade.** R117-3 requires fresh geometry. D-89's v7 depths provide comparison data only. The shelf province, fresh bed profile and Minith shoulder morphology remain open. The D15/D01 outlet regressions now pass, while the wider coastal grade needs reference and terminal checks. [D-90 readback and controls](evidence/cb23/REPORT.md)
