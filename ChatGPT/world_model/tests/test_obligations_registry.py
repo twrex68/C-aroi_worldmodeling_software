@@ -4,8 +4,11 @@ These tests need no world rasters. The checks on the real LP rasters are in
 world_model/obligations/check_on_lp_rasters.py and are run by hand with CEAROI_ROOT set.
 """
 import csv
+from collections import Counter
+from functools import lru_cache
 import json
 import os
+from pathlib import Path
 import sys
 import tempfile
 import unittest
@@ -16,7 +19,7 @@ if OBL not in sys.path:
 from registry_lib import RULES, SHAPE, UNCARRIED, Registry, native_from_latlon, parse_place, read_json  # noqa: E402
 
 CARRIERS = UNCARRIED | RULES | {'VERIFIED_IN_BASE', 'VERIFIED_PARTLY', 'BASE_UNVERIFIED', 'CURRENT_TRACK'}
-LOCATOR_TYPES = {'bbox', 'bboxes', 'npz_mask', 'npy_crop', 'partition_class', 'partition_lake', 'npz_label',
+LOCATOR_TYPES = {'any_of', 'bbox', 'bboxes', 'npz_mask', 'npy_crop', 'partition_class', 'partition_lake', 'npz_label',
                  'label_boundary', 'instance', 'courses_json', 'points_npz', 'cells_npz'}
 ROW_KEYS = {'obligation_id', 'source_id', 'date', 'source_file', 'source_line', 'sheets', 'place', 'decision', 'values',
             'author_verbatim', 'status', 'status_reason', 'carrier', 'carrier_evidence', 'locator'}
@@ -46,15 +49,40 @@ class RecordIntegrity(unittest.TestCase):
             if r['status'] == 'CURRENT':
                 self.assertIn(r['carrier'], CARRIERS, r['obligation_id'])
 
+    def test_registry_summary_and_exact_author_passages(self):
+        root = Path(OBL).parents[2]
+        counts = self.doc['meta']['counts']
+        self.assertEqual(counts['status'], Counter(r['status'] for r in self.rows))
+        self.assertEqual(counts['carrier'], Counter(r['carrier'] for r in self.rows if r['carrier']))
+        self.assertEqual(counts['with_machine_locator'], sum(bool(r['locator']) for r in self.rows))
+        self.assertEqual(counts['current_by_sheet'], Counter(s for r in self.rows if r['status'] == 'CURRENT' for s in r['sheets']))
+
+        @lru_cache(maxsize=None)
+        def source(path):
+            return (root / path).read_text(encoding='utf-8-sig')
+
+        for row in self.rows:
+            with self.subTest(row=row['obligation_id']):
+                if row['author_verbatim']:
+                    self.assertIn(row['author_verbatim'], source(row['source_file']))
+                for passage in row.get('author_quote_sources', []):
+                    lines = source(passage['source_file']).splitlines(keepends=True)
+                    at = sum(map(len, lines[:passage['source_line'] - 1])) + passage['column'] - 1
+                    self.assertTrue(''.join(lines).startswith(passage['text'], at))
+
     def test_locators_are_of_known_types_and_inside_the_sheet(self):
         for r in self.rows:
-            loc = r['locator']
-            if not loc:
-                continue
-            self.assertIn(loc['type'], LOCATOR_TYPES, r['obligation_id'])
-            boxes = [loc['yxyx']] if loc['type'] == 'bbox' else loc.get('yxyx_list', [])
-            for y0, x0, y1, x1 in boxes:
-                self.assertTrue(0 <= y0 < y1 <= SHAPE[0] and 0 <= x0 < x1 <= SHAPE[1], r['obligation_id'])
+            pending = [r['locator']] if r['locator'] else []
+            while pending:
+                loc = pending.pop()
+                self.assertIn(loc['type'], LOCATOR_TYPES, r['obligation_id'])
+                if loc['type'] == 'any_of':
+                    self.assertIsInstance(loc['locators'], list, r['obligation_id'])
+                    self.assertTrue(loc['locators'], r['obligation_id'])
+                    pending.extend(loc['locators'])
+                boxes = [loc['yxyx']] if loc['type'] == 'bbox' else loc.get('yxyx_list', [])
+                for y0, x0, y1, x1 in boxes:
+                    self.assertTrue(0 <= y0 < y1 <= SHAPE[0] and 0 <= x0 < x1 <= SHAPE[1], r['obligation_id'])
 
     def test_csv_and_json_hold_the_same_rows(self):
         with open(os.path.join(OBL, 'REGISTRY.csv'), encoding='utf-8-sig', newline='') as f:
@@ -143,7 +171,7 @@ class PlaceParsing(unittest.TestCase):
         a, _ = parse_place(None, 'lp-e008')
         b, _ = parse_place(None, 'E008')
         self.assertEqual(a['locator'], b['locator'])
-        self.assertEqual(parse_place(None, 'carrand   sea')[0]['locator']['type'], 'partition_lake')
+        self.assertEqual(parse_place(None, 'carrand   sea')[0], parse_place(None, 'Carrand Sea')[0])
 
     def test_unknown_place_and_point_off_the_sheet_are_errors(self):
         with self.assertRaises(KeyError):

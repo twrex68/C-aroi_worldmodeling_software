@@ -2,6 +2,7 @@
 
 Usage: python build_crosswalk.py <project root>   -> writes CROSSWALK.json beside this script
 """
+import hashlib
 import json
 import os
 import re
@@ -67,16 +68,31 @@ for key, v in route['continents'].items():
         add(b, v['name'] + ' basin ' + b, kind, loc, 'basin routing ledger (R127, R128)')
         add('BASIN ' + b, v['name'] + ' basin ' + b, kind, loc, 'basin routing ledger (R127, R128)')
 
-# lakes
-for alias, ids in (('Carrand system', [1]), ('Carrand Wuran Osul', [1]), ('LP-LAKE-01', [1]), ('Lake Saral', [3]), ('Saral', [3]),
+# The combined and numbered aliases refer to the original partition bodies, including connecting water.
+for alias, ids in (('Carrand system', [1]), ('Carrand Wuran Osul', [1]), ('LP-LAKE-01', [1]),
                    ('LP-LAKE-03', [3]), ('four lakes', [1, 3]), ('four-lake system', [1, 3])):
     add(alias, 'lake body ' + '+'.join(map(str, ids)), 'lake on the class raster', dict(type='partition_lake', path=PART, lake_ids=ids), 'partition v17d, R16-3')
-# The three lobes are one body on the class raster. Their separate outlines exist in the approved bed
-# design files, but those store cells in a local window whose origin is not recorded beside them, so the
-# names resolve to the whole body until that origin is bound.
-for alias in ('Carrand Sea', 'Carrand', 'Wuran Lake', 'Wuran', 'Osul Lake', 'Osul'):
-    add(alias, 'lake body 1', 'lake on the class raster; the three lobes are not separated (their outlines need binding)',
-        dict(type='partition_lake', path=PART, lake_ids=[1]), 'partition v17d, R16-3')
+
+# Each approved sparse bed has a separate native frame in its companion control JSON.
+approval_path = 'ChatGPT/world_model/profiles/carrand_named_lake_beds_approval_v1.json'
+approval = rd(approval_path)
+lake_names = {'carrand': 'Carrand Sea', 'wuran': 'Wuran Lake', 'osul': 'Osul Lake', 'saral': 'Lake Saral'}
+if not approval['approved'] or sorted(r['lake'] for r in approval['accepted_lakes']) != sorted(lake_names):
+    raise ValueError('expected the four approved named lake beds')
+for lake in approval['accepted_lakes']:
+    with open(os.path.join(ROOT, lake['control']['path']), 'rb') as f:
+        data = f.read()
+    if hashlib.sha256(data).hexdigest() != lake['control']['sha256']:
+        raise ValueError('lake bed control hash mismatch: ' + lake['control']['path'])
+    control = json.loads(data)
+    payload = lake['payload']
+    if control['lake'] != lake['lake'] or control['payload'] != payload:
+        raise ValueError('lake bed control and approval disagree: ' + lake['lake'])
+    loc = dict(type='cells_npz', path=payload['path'], sha256=payload['sha256'],
+               origin_yx=control['origin_native_yx'], shape=control['shape'])
+    name = lake_names[lake['lake']]
+    for alias in (name, lake['lake']):
+        add(alias, name, 'approved named lake bed footprint', loc, approval_path)
 add('raise mask', 'four-lake raise extent', "the author's red circle (R138)",
     dict(type='npy_crop', path='Review/overlays and ai output/S13_compositions/r138_raise_mask_native.npy', origin_yx=[1150, 2088]), 'R138-1.4')
 add('falls', 'Carrand falls site', "the author's yellow box (R138)", dict(type='bbox', yxyx=[1543, 4585, 1597, 4626]), 'R138-1.1')
@@ -103,6 +119,6 @@ for alias, g in (('Odar Set', 'LP-ISL-010'), ('Grand Fain', 'LP-ISL-003'), ('San
     if k in names:
         add(alias, g, names[k]['kind'], names[k]['locator'], 'gazetteer')
 
-json.dump(dict(schema='lp-place-crosswalk-v1', built='2026-11-24', names=names, links=links, problems=problems),
+json.dump(dict(schema='lp-place-crosswalk-v1', built='2026-11-25', names=names, links=links, problems=problems),
           open(os.path.join(HERE, 'CROSSWALK.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
 print(len(names), 'names;', len(problems), 'alias problems', problems[:5])

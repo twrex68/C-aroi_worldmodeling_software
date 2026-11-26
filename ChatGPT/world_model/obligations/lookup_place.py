@@ -26,6 +26,9 @@ def main():
     print('Place: %s  [%s]' % (place, how))
     print('%d current rulings touch it. %d are not carried by the control surface. '
           '%d LP rulings have no locator and were not tested.' % (r['overlapping'], len(r['blocking']), r['untested_without_locator']))
+    if r['unresolved_route_corridors']:
+        print('%d LP basin route records have unmapped corridors. Their origin and receiver locators leave the intervening ground untested.'
+              % len(r['unresolved_route_corridors']))
     label = {'BLOCK': 'NOT CARRIED', 'part': 'in base, in part', 'rule': 'standing rule', 'ok': 'in base', 'ACCEPTED': 'accepted'}
     for h in r['hits']:
         print('\n[%s] %s  (%s, %s)  covers %.1f%% of the place' % (label[h['flag']], h['source_id'], h['date'], h['carrier'],
@@ -33,8 +36,11 @@ def main():
         print('  ' + str(h['decision'])[:420])
         if h['values']:
             print('  values: ' + '; '.join(map(str, h['values']))[:300])
-        if h['author_verbatim']:
-            print('  author: "' + str(h['author_verbatim'])[:300] + '"')
+        if h['author_quote_sources']:
+            for passage in h['author_quote_sources']:
+                print('  author: "%s" (%s line %s)' % (passage['text'], passage['source_file'], passage['source_line']))
+        elif h['author_verbatim']:
+            print('  author: "' + h['author_verbatim'] + '"')
         if h['carrier_evidence']:
             print('  state: ' + str(h['carrier_evidence'])[:300])
         print('  source: %s line %s' % (h['source_file'], h['source_line']))

@@ -3,6 +3,8 @@
 Used by check_region.py (the check), lookup_place.py (what has the author said about this place)
 and obligations_gate.py (the launcher gate).
 """
+import hashlib
+import io
 import json
 import os
 import re
@@ -29,7 +31,7 @@ class Registry:
         self.root = root
         self.rows = read_json(registry_path or os.path.join(HERE, 'REGISTRY.json'))['obligations']
         self._cache = {}
-        self._masks = {}
+        self._packed_masks = {}
 
     # ---- file access ----
     def load(self, path):
@@ -37,6 +39,13 @@ class Registry:
         if p not in self._cache:
             self._cache[p] = np.load(p)
         return self._cache[p]
+
+    def _label_field(self, path, field):
+        # np.load caches the NPZ handle only. Multiple basins and classes share each field.
+        key = (path, field)
+        if key not in self._cache:
+            self._cache[key] = self.load(path)[field]
+        return self._cache[key]
 
     def districts(self):
         if 'dj' not in self._cache:
@@ -67,10 +76,61 @@ class Registry:
                 m[yb * bp:(yb + 1) * bp, xb * bp:(xb + 1) * bp] = True
         return m
 
+    def _place_sparse_cells(self, loc, mask):
+        """Place row/column pairs from a native sheet or a registered local crop."""
+        if ('origin_yx' in loc) != ('shape' in loc):
+            raise ValueError('sparse crop needs both origin_yx and shape')
+        origin = loc.get('origin_yx', (0, 0))
+        shape = loc.get('shape', SHAPE)
+        for pair in (origin, shape):
+            if not isinstance(pair, (list, tuple)) or len(pair) != 2 or any(type(v) is not int for v in pair):
+                raise ValueError('sparse crop origin and shape must be integer pairs')
+        for start, size, limit in zip(origin, shape, SHAPE):
+            if start < 0 or size <= 0 or start + size > limit:
+                raise ValueError('sparse crop outside LP sheet')
+
+        if 'sha256' in loc:
+            with open(os.path.join(self.root, loc['path']), 'rb') as f:
+                data = f.read()
+            if hashlib.sha256(data).hexdigest() != loc['sha256']:
+                raise ValueError('sparse cell payload hash mismatch: ' + loc['path'])
+            with np.load(io.BytesIO(data), allow_pickle=False) as z:
+                y, x = z['cell_y'], z['cell_x']
+        else:
+            z = self.load(loc['path'])
+            y, x = z['cell_y'], z['cell_x']
+        if y.ndim != 1 or x.shape != y.shape:
+            raise ValueError('sparse cell coordinates must be equal-length vectors')
+        for axis, limit in zip((y, x), shape):
+            if axis.dtype.kind not in 'iu' or (axis.size and (axis.min() < 0 or axis.max() >= limit)):
+                raise ValueError('sparse cell coordinates must be integers inside the crop')
+        y0, x0 = origin
+        window = mask[y0:y0 + shape[0], x0:x0 + shape[1]]
+        window[y, x] = True
+        if np.count_nonzero(window) != y.size:
+            raise ValueError('sparse cell payload contains duplicate coordinates')
+
     def locator_mask(self, loc):
+        return np.unpackbits(self._packed_locator(loc), axis=1, count=SHAPE[1]).view(np.bool_)
+
+    def _packed_locator(self, loc):
+        # A native mask is 62 million cells. Cache one bit per cell, including for unions.
         key = json.dumps(loc, sort_keys=True)
-        if key in self._masks:
-            return self._masks[key]
+        if key in self._packed_masks:
+            return self._packed_masks[key]
+        if loc['type'] == 'any_of':
+            members = loc['locators']
+            if not isinstance(members, list) or not members:
+                raise ValueError('any_of needs a nonempty list of locators')
+            packed = self._packed_locator(members[0]).copy()
+            for member in members[1:]:
+                packed |= self._packed_locator(member)
+        else:
+            packed = np.packbits(self._render_locator(loc), axis=1)
+        self._packed_masks[key] = packed
+        return packed
+
+    def _render_locator(self, loc):
         t = loc['type']
         m = np.zeros(SHAPE, bool)
         if t == 'bbox':
@@ -86,11 +146,13 @@ class Registry:
             y0, x0 = loc['origin_yx']
             m[y0:y0 + a.shape[0], x0:x0 + a.shape[1]] = a
         elif t == 'partition_class':
-            m = np.isin(self.load(loc['path'])['cls'], loc['classes'])
+            m = np.isin(self._label_field(loc['path'], 'cls'), loc['classes'])
         elif t == 'partition_lake':
-            m = np.isin(self.load(loc['path'])['lake_id'], loc['lake_ids'])
+            m = np.isin(self._label_field(loc['path'], 'lake_id'), loc['lake_ids'])
         elif t == 'npz_label':
-            m = np.isin(self.load(loc['path'])[loc['key']], loc['values'])
+            labels = self._label_field(loc['path'], loc['key'])
+            values = loc['values']
+            m = labels == values[0] if len(values) == 1 else np.isin(labels, values)
         elif t == 'label_boundary':
             a = self.load(loc['path'])
             e = np.zeros(SHAPE, bool)
@@ -106,11 +168,9 @@ class Registry:
         elif t == 'points_npz':
             m = self.stamp(np.asarray(self.load(loc['path'])[loc['key']], float), loc['buffer_px'])
         elif t == 'cells_npz':
-            z = self.load(loc['path'])
-            m[z['cell_y'], z['cell_x']] = True
+            self._place_sparse_cells(loc, m)
         else:
             raise ValueError('unknown locator type ' + t)
-        self._masks[key] = m
         return m
 
     # ---- regions ----
@@ -130,16 +190,25 @@ class Registry:
     def check(self, spec, accept=()):
         """Return a result dict. 'passed' is False when the region overlaps an uncarried current obligation."""
         region, label = self.region_mask(spec)
-        n = int(region.sum())
+        n = int(np.count_nonzero(region))
+        region_bits = np.packbits(region, axis=1)
+        del region
+        rows = np.flatnonzero(region_bits.any(axis=1))
+        cols = np.flatnonzero(region_bits.any(axis=0))
+        window = (slice(rows[0], rows[-1] + 1), slice(cols[0], cols[-1] + 1)) if n else (slice(0, 0), slice(0, 0))
+        region_bits = region_bits[window]
         accept = set(accept)
-        hits, untested = [], []
+        hits, untested, unresolved_routes = [], [], []
         for o in self.rows:
             if o['status'] != 'CURRENT' or 'lp' not in o['sheets']:
                 continue
+            if o.get('routing', {}).get('corridor_status') == 'unresolved':
+                unresolved_routes.append(o['obligation_id'])
             if not o['locator']:
                 untested.append(o['obligation_id'])
                 continue
-            c = int((self.locator_mask(o['locator']) & region).sum())
+            shared_bits = self._packed_locator(o['locator'])[window] & region_bits
+            c = int(np.bitwise_count(shared_bits).sum())
             if c:
                 hits.append((o, c))
         out = []
@@ -157,11 +226,13 @@ class Registry:
             out.append(dict(flag=flag, obligation_id=o['obligation_id'], source_id=o['source_id'], date=o['date'],
                             carrier=o['carrier'], share_of_region=round(c / max(n, 1), 4), decision=o['decision'],
                             values=o['values'], author_verbatim=o['author_verbatim'], carrier_evidence=o['carrier_evidence'],
-                            source_file=o['source_file'], source_line=o['source_line']))
+                            source_file=o['source_file'], source_line=o['source_line'],
+                            author_quote_sources=o.get('author_quote_sources', [])))
         out.sort(key=lambda h: ({'BLOCK': 0, 'ACCEPTED': 1, 'part': 2, 'rule': 3, 'ok': 4}[h['flag']], h['date']))
         blocking = [h['obligation_id'] for h in out if h['flag'] == 'BLOCK']
         return dict(sheet='lp', region=label, cells=n, overlapping=len(out), blocking=blocking, accepted=sorted(accept),
-                    untested_without_locator=len(untested), untested_ids=untested, passed=not blocking, hits=out)
+                    untested_without_locator=len(untested), untested_ids=untested,
+                    unresolved_route_corridors=unresolved_routes, passed=not blocking, hits=out)
 
 
 def native_from_latlon(lat, lon):

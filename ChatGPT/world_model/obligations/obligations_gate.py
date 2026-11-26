@@ -178,7 +178,7 @@ def evaluate(project, declaration, registry_path=None, command=None):
         except KeyError as e:
             refuse('region cannot be resolved: %s' % e)
             continue
-        except OSError as e:
+        except (OSError, ValueError) as e:
             refuse('registry data cannot be read, so the region cannot be checked: %s' % e)
             continue
         if not res['cells']:
@@ -186,6 +186,11 @@ def evaluate(project, declaration, registry_path=None, command=None):
         used |= {h['obligation_id'] for h in res['hits'] if h['flag'] == 'ACCEPTED'}
         if res['untested_ids']:
             w = '%d current rows on this sheet have no locator and were not tested: %s' % (len(res['untested_ids']), ', '.join(res['untested_ids']))
+            if w not in rec['warnings']:
+                rec['warnings'].append(w)
+        unresolved = res.get('unresolved_route_corridors', [])
+        if unresolved:
+            w = 'Physical route corridors with unresolved extent: ' + ', '.join(unresolved)
             if w not in rec['warnings']:
                 rec['warnings'].append(w)
         res['hits'] = [dict(flag=h['flag'], obligation_id=h['obligation_id'], carrier=h['carrier'], share_of_region=h['share_of_region'])

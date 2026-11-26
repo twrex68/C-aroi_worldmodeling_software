@@ -36,6 +36,9 @@ def main():
         print('  %-8s %-46s %-16s %5.1f%% of region  %s' % (h['flag'], h['obligation_id'][:46], h['carrier'],
                                                            100 * h['share_of_region'], str(h['decision'])[:90]))
     print('LP obligations with no machine locator yet (not tested): %d' % r['untested_without_locator'])
+    if r['unresolved_route_corridors']:
+        print('%d LP basin route records have unmapped corridors. Their origin and receiver locators leave the intervening ground untested.'
+              % len(r['unresolved_route_corridors']))
     print(json.dumps({k: v for k, v in r.items() if k != 'hits'}))
     sys.exit(0 if r['passed'] else 1)
 
