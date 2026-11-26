@@ -1,0 +1,65 @@
+{
+  "round": "sh21",
+  "scope": "Standing short tests for the LP coast interface. Two manufactured 50/250/1000 m grids, open passage and blocked control, existing stitch accumulator and tile writer. Review the source-map location of a real island for a subsequent pilot.",
+  "expected_seconds": {
+    "fixture": 15,
+    "check": 10,
+    "locator": 12
+  },
+  "attempts_started": 0,
+  "layouts_started": 0,
+  "jobs": [
+    {
+      "output_bytes": 3000000,
+      "memory_bytes": 4294967296,
+      "sha256": "b78c761408aa8a1a05b117eeb9b11e3c30d133b5080f979f519aae7c899be9e7",
+      "wall_seconds": 90,
+      "id": "fixture_r1",
+      "worker": "ChatGPT/world_model/evidence/sh21/fixture.py"
+    },
+    {
+      "memory_bytes": 4294967296,
+      "output_bytes": 1500000,
+      "wall_seconds": 90,
+      "id": "locator_r1",
+      "sha256": "c809d9809a7bb3ff29d94e631f47b166d130f6bc27ece101c98feec4ab70ac63",
+      "worker": "ChatGPT/world_model/evidence/sh21/locator.py"
+    },
+    {
+      "worker": "ChatGPT/world_model/evidence/sh21/check.py",
+      "id": "check_r1",
+      "memory_bytes": 4294967296,
+      "wall_seconds": 90,
+      "sha256": "ffa1b78dd96c869bfacf7785e7d464d5c77538500b2775e475740f946d3003c1",
+      "output_bytes": 1500000
+    },
+    {
+      "output_bytes": 1500000,
+      "id": "check_r2",
+      "memory_bytes": 4294967296,
+      "wall_seconds": 90,
+      "sha256": "ed2c3e31b16f97faf8cceb8794db90cbdffbdfe700be89834bf25970c05ee77e",
+      "worker": "ChatGPT/world_model/evidence/sh21/native.py"
+    },
+    {
+      "id": "check_r3",
+      "sha256": "976acbb8cf649a7415aa8ff9d2b40818d64538ca47a9da20cd1f2d3393784882",
+      "wall_seconds": 90,
+      "worker": "ChatGPT/world_model/evidence/sh21/routes.py",
+      "output_bytes": 1500000,
+      "memory_bytes": 4294967296
+    }
+  ],
+  "native_sizes": [
+    120,
+    240
+  ],
+  "source_sha256": {
+    "ChatGPT/world_model/runbooks/nine_class_20261112/PRODUCTION_POLICY_DRAFT.json": "918158007f5a7b92a43ef4858ca6022a481e56e801668849b9ab38c7598373e0",
+    "ChatGPT/world_model/evidence/bf14/baseline_r1/out/CONFIG.json": "b5cb4e3ffbf169c94a9df84668fa863bb4938b34aeb8f358cfb87b5346278433",
+    "v3_new_world/modeling/scripts/cearoi_world_stitch_lib_v1.py": "5a6be94cc28277a72d92143fddb642d035623974668254aba41c1fb40d5b1ddf",
+    "v3_new_world/modeling/scripts/c1_world_stitch_v2.py": "fa05c48cb0ee6cabd1e38499f3716a1ca7e69d07141c947f83111ed1e4461784",
+    "ChatGPT/world_model/evidence/fm14/marine_r1/out/MARINE_CONTROLS.json": "e80034e79064e5247a31268ad36fc9726b6f92c4587aa76a51e7130bc8408818",
+    "v3_new_world/modeling/intermediates/rf1/island_inventory_20260926_v2/inventory.json": "51e0db091623ce9cde4d20e0049341e5b96706c8a274e0d1999b0a893222ec48"
+  }
+}

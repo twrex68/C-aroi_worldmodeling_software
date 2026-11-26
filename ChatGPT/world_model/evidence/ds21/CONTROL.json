@@ -1,0 +1,75 @@
+{
+  "decision": "D-54",
+  "author": "Approve 28.3 and 28.4 as scoped. Run the 50 km and 100 km planes and pursue the three bare-earth cores.",
+  "source": "ChatGPT/world_model/evidence/tr20/WORK.md",
+  "scopes": {
+    "planes": {
+      "seconds": 1500,
+      "bytes": 360000000,
+      "layouts": 0
+    },
+    "cores": {
+      "seconds": 1800,
+      "bytes": 1500000000,
+      "layouts": 2
+    }
+  },
+  "memory": 4294967296,
+  "terrain_attempts": 0,
+  "seed": 20261119,
+  "form": "plains_level_interior_v1",
+  "sizes": {
+    "1001": 1100000,
+    "2001": 4400000
+  },
+  "jobs": {
+    "plane50": {
+      "scope": "planes",
+      "file": "plane.py",
+      "seconds": 600,
+      "bytes": 58000000
+    },
+    "plane100": {
+      "scope": "planes",
+      "file": "plane.py",
+      "seconds": 600,
+      "bytes": 216000000
+    },
+    "verify": {
+      "scope": "planes",
+      "file": "verify.py",
+      "seconds": 300,
+      "bytes": 1000000
+    },
+    "catalogue": {
+      "scope": "cores",
+      "file": "catalogue.py",
+      "seconds": 300,
+      "bytes": 5000000
+    },
+    "australia": {
+      "scope": "cores",
+      "file": "cores.py",
+      "seconds": 600,
+      "bytes": 700000000
+    },
+    "hungary": {
+      "scope": "cores",
+      "file": "cores.py",
+      "seconds": 300,
+      "bytes": 230000000
+    },
+    "argentina": {
+      "scope": "cores",
+      "file": "cores.py",
+      "seconds": 300,
+      "bytes": 230000000
+    },
+    "qualify": {
+      "scope": "cores",
+      "file": "qualify.py",
+      "seconds": 300,
+      "bytes": 280000000
+    }
+  }
+}

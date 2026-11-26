@@ -1,0 +1,65 @@
+{
+  "run_id": "pr21",
+  "decision": "D-61",
+  "authority": "Diagnose attempt 25, reproduce and fix the pit failure on bounded fixtures, verify native protected heights and strict descent, propose attempt 26.",
+  "attempts_started": 0,
+  "layouts_started": 0,
+  "jobs": [
+    {
+      "wall_seconds": 180,
+      "id": "baseline_r1",
+      "worker": "ChatGPT/world_model/evidence/pr21/fixtures.py",
+      "sha256": "d217004efd3ee95f82cf99e05dee6e277ae2d1a51b9556349ae149d005951ebc",
+      "memory_bytes": 4294967296,
+      "output_bytes": 60000000
+    },
+    {
+      "memory_bytes": 4294967296,
+      "worker": "ChatGPT/world_model/evidence/pr21/repair.py",
+      "id": "repair_r1",
+      "wall_seconds": 240,
+      "output_bytes": 60000000,
+      "sha256": "a89e304128504f9c3b94c7f9d8bbc332052df8ef9e38f52c0d83a575aa547e30"
+    },
+    {
+      "output_bytes": 16000000,
+      "wall_seconds": 180,
+      "worker": "ChatGPT/world_model/evidence/pr21/verify.py",
+      "id": "verify_r1",
+      "memory_bytes": 4294967296,
+      "sha256": "8e9fa7b3fa9b3b9c1197a080e5b0e6288ceb07754dfc703f27cc442bf96acd2e"
+    },
+    {
+      "sha256": "a03bf381fc011552449a2c83ae1b73d08690ff8cbc098a41c570dfa6b5269d64",
+      "output_bytes": 3000000,
+      "memory_bytes": 4294967296,
+      "worker": "ChatGPT/world_model/evidence/pr21/diagnose.py",
+      "id": "diagnose_r1",
+      "wall_seconds": 120
+    },
+    {
+      "memory_bytes": 4294967296,
+      "worker": "ChatGPT/world_model/evidence/pr21/repair.py",
+      "sha256": "a89e304128504f9c3b94c7f9d8bbc332052df8ef9e38f52c0d83a575aa547e30",
+      "output_bytes": 60000000,
+      "id": "repair_r2",
+      "wall_seconds": 240
+    },
+    {
+      "id": "verify_r2",
+      "memory_bytes": 4294967296,
+      "output_bytes": 16000000,
+      "wall_seconds": 180,
+      "worker": "ChatGPT/world_model/evidence/pr21/verify.py",
+      "sha256": "8e9fa7b3fa9b3b9c1197a080e5b0e6288ceb07754dfc703f27cc442bf96acd2e"
+    },
+    {
+      "sha256": "88df1884521a95a849e6899bfaa343b85c428cda67ad9d66067239b16ea0201e",
+      "worker": "ChatGPT/world_model/evidence/si14/run_checks_progress.py",
+      "output_bytes": 48000000,
+      "memory_bytes": 4294967296,
+      "id": "tests_r1",
+      "wall_seconds": 600
+    }
+  ]
+}

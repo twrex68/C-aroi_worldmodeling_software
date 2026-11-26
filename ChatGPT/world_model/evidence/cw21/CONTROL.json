@@ -1,0 +1,56 @@
+{
+  "decision": "D-66",
+  "round": "cw21",
+  "attempts_started": 0,
+  "layouts_started": 0,
+  "jobs": [
+    {
+      "output_bytes": 24000000,
+      "worker": "ChatGPT/world_model/evidence/cw21/overlays.py",
+      "wall_seconds": 125,
+      "sha256": "78bbbc29725a41782426957f3ef6400d7b8b80836546a1a1367d652ccc62dd15",
+      "id": "acquire_r1",
+      "memory_bytes": 4294967296
+    },
+    {
+      "wall_seconds": 90,
+      "memory_bytes": 4294967296,
+      "output_bytes": 4000000,
+      "worker": "ChatGPT/world_model/evidence/cw21/grade.py",
+      "id": "qualify_r2",
+      "sha256": "8991b5e0e799a5a3a6efff635e0aaf09c96d2f0fa94d816edeae0012df422215"
+    },
+    {
+      "worker": "ChatGPT/world_model/evidence/cw21/fixture.py",
+      "output_bytes": 12000000,
+      "memory_bytes": 4294967296,
+      "id": "fixture_r1",
+      "wall_seconds": 250,
+      "sha256": "eb60bf2d6f4166425eebb30a4cecea7d6e22b0389bfa64224f34ce039a5766a5"
+    },
+    {
+      "memory_bytes": 4294967296,
+      "output_bytes": 3000000,
+      "id": "check_r1",
+      "wall_seconds": 270,
+      "worker": "ChatGPT/world_model/evidence/cw21/check.py",
+      "sha256": "d0d844b44b4f7644ac4aa5815cf5aa660141998c6526a0a824f2d00ebd33116e"
+    },
+    {
+      "memory_bytes": 4294967296,
+      "sha256": "fbf022ae1ce4d3e5bd1a4d3839c39b224211257f9c14be10e2b4c62d70ae1c6c",
+      "id": "check_r2",
+      "output_bytes": 2000000,
+      "wall_seconds": 120,
+      "worker": "ChatGPT/world_model/evidence/cw21/diagnose.py"
+    }
+  ],
+  "pre_supervisor_launches": [
+    {
+      "worker_seconds": 0,
+      "owner_started": false,
+      "job": "qualify_r1",
+      "reason": "Sandbox denied the base Python executable before supervisor entry"
+    }
+  ]
+}

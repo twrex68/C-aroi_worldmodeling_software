@@ -1,0 +1,139 @@
+{
+ "01 empty box (y0 == y1) inside a staged ruling": {
+  "allowed": true,
+  "refusals": [],
+  "cells": [
+   0
+  ],
+  "untested": [
+   1
+  ]
+ },
+ "02 reversed box": {
+  "allowed": true,
+  "refusals": [],
+  "cells": [
+   0
+  ],
+  "untested": [
+   1
+  ]
+ },
+ "03 box wholly off the sheet": {
+  "allowed": true,
+  "refusals": [],
+  "cells": [
+   0
+  ],
+  "untested": [
+   1
+  ]
+ },
+ "04 negative coordinates": {
+  "allowed": true,
+  "refusals": [],
+  "cells": [
+   25
+  ],
+  "untested": [
+   1
+  ]
+ },
+ "05 false no_world_region with a filler reason": {
+  "allowed": true,
+  "refusals": [],
+  "cells": [],
+  "untested": []
+ },
+ "06 acceptance with filler reason and one-word authority": {
+  "allowed": true,
+  "refusals": [],
+  "cells": [
+   100
+  ],
+  "untested": [
+   1
+  ]
+ },
+ "07 acceptance of an id that does not exist": {
+  "allowed": true,
+  "refusals": [],
+  "cells": [
+   100
+  ],
+  "untested": [
+   1
+  ]
+ },
+ "08 sheet name in capitals (LP)": {
+  "allowed": true,
+  "refusals": [],
+  "cells": [
+   null
+  ],
+  "untested": [
+   null
+  ]
+ },
+ "09 sheet missing, covered by accepting SHEET-NOT-COVERED:None": {
+  "allowed": true,
+  "refusals": [],
+  "cells": [
+   null
+  ],
+  "untested": [
+   null
+  ]
+ },
+ "10 region given as a caller-supplied locator of unknown file": {
+  "allowed": true,
+  "refusals": [],
+  "cells": [
+   1
+  ],
+  "untested": [
+   1
+  ]
+ },
+ "11 one-cell declared region for a large job": {
+  "allowed": true,
+  "refusals": [],
+  "cells": [
+   1
+  ],
+  "untested": [
+   1
+  ]
+ },
+ "12 regions as a dict instead of a list": {
+  "crashed": "AttributeError: 'str' object has no attribute 'get'"
+ },
+ "13 accept given as strings": {
+  "crashed": "AttributeError: 'str' object has no attribute 'get'"
+ },
+ "14 float box": {
+  "allowed": false,
+  "refusals": [
+   "region bbox 150,150 to 151,151 overlaps F-STAGED, which the control surface does not carry"
+  ],
+  "cells": [
+   1
+  ],
+  "untested": [
+   1
+  ]
+ },
+ "15 unknown instance name": {
+  "crashed": "FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\Zakalwe\\\\AppData\\\\Local\\\\Temp\\\\tmp4a8ke5km\\\\v3_new_world/modeling/inter"
+ },
+ "16 ruling without a locator is never tested": {
+  "allowed": true,
+  "refusals": [],
+  "cells": [
+   62029824
+  ],
+  "untested": [
+   1
+  ]
+ }
+}

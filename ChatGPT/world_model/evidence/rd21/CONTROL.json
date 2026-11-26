@@ -1,0 +1,76 @@
+{
+  "decision": "D-69",
+  "round": "rd21",
+  "jobs": [
+    {
+      "wall_seconds": 220,
+      "output_bytes": 4000000,
+      "sha256": "37194b7a9a04626eb9d734f5eb72a7f141419b326a5e8e4f94a41a5b12ca4fae",
+      "id": "check_r1",
+      "memory_bytes": 4294967296,
+      "worker": "ChatGPT/world_model/evidence/rd21/diagnose.py"
+    },
+    {
+      "worker": "ChatGPT/world_model/evidence/rd21/route.py",
+      "id": "fixture_r1",
+      "output_bytes": 3000000,
+      "sha256": "b30fa83f8c888a242eb3b428a42613f4dc7e8e106eb41820d90319ae54d8d3c4",
+      "wall_seconds": 185,
+      "memory_bytes": 4294967296
+    },
+    {
+      "wall_seconds": 235,
+      "worker": "ChatGPT/world_model/evidence/rd21/route.py",
+      "output_bytes": 4000000,
+      "memory_bytes": 4294967296,
+      "sha256": "7122eb1b60d86e274ace46470db2dafcd4f5b821b217874c924c0846c0a6c27b",
+      "id": "fixture_r2"
+    },
+    {
+      "sha256": "17919bbe24894e5bfd78bde91edd4b68ebc159e81eb9dd0e54d1ebe5813b2854",
+      "worker": "ChatGPT/world_model/evidence/rd21/check.py",
+      "output_bytes": 4000000,
+      "memory_bytes": 4294967296,
+      "id": "check_r2",
+      "wall_seconds": 180
+    },
+    {
+      "sha256": "d4bcf6b914416d2d2ecb1d5294594096cce96ddfceb21e72ca7afd3c79bd8c70",
+      "wall_seconds": 235,
+      "memory_bytes": 4294967296,
+      "worker": "ChatGPT/world_model/evidence/rd21/route.py",
+      "output_bytes": 4000000,
+      "id": "fixture_r3"
+    },
+    {
+      "id": "check_r3",
+      "memory_bytes": 4294967296,
+      "wall_seconds": 180,
+      "worker": "ChatGPT/world_model/evidence/rd21/check.py",
+      "sha256": "c87fb5b45375021b38703f92189d28832d3ddfc655fb95d0ba20c925d15463ef",
+      "output_bytes": 4000000
+    }
+  ],
+  "attempts_started": 0,
+  "layouts_started": 0,
+  "scope": "Bounded 5064 feasibility under fixed heights, slope cap, required routes and both exact catchments. Test a same-catchment routing change only if warranted. Attempt 27 held.",
+  "width_aim_m": [
+    181,
+    183
+  ],
+  "incision_2km_min_m": 65.2,
+  "adjacent_slope_max_deg": 30,
+  "maximum_new_form_settings": 2,
+  "trial_extents": {
+    "fixture_r1": 6,
+    "fixture_r2": 6,
+    "fixture_r3": 6
+  },
+  "second_trial": "65.30 m weak shoulder medians at both spans. Search the same station patch for a minimum-error same-basin witness. Keep all fixed heights, routes, sinks and drainage membership.",
+  "reduced_depth_jobs": [
+    "fixture_r2",
+    "fixture_r3"
+  ],
+  "verify_trial": "fixture_r3",
+  "numerical_repeat": "Repeat the same 65.30 m setting with the inherited 0.00001 m edge safety margin. The saved first pass exceeded 30 degrees by 5.1e-13 degrees."
+}

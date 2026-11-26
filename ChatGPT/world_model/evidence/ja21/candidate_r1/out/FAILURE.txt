@@ -1,0 +1,41 @@
+Traceback (most recent call last):
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\ChatGPT\world_model\evidence\ja21\candidate.py", line 366, in <module>
+    generate(args.root.resolve(), args.out)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\ChatGPT\world_model\evidence\ja21\candidate.py", line 343, in generate
+    panels, reports, built = dispatch_saved(out, {FRONT: front_stage, PLAIN: plain_stage})
+                             ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\ChatGPT\world_model\evidence\ja21\candidate.py", line 228, in dispatch_saved
+    panel, record, extra = jobs[district]()
+                           ~~~~~~~~~~~~~~^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\ChatGPT\world_model\evidence\ja21\candidate.py", line 325, in plain_stage
+    plain, stages, report, noise, graft = run_plain(
+                                          ~~~~~~~~~^
+        prior, parent_plain, np.zeros_like(ctx), ctx, ports, frame, scope, dist, cfg,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        witness=witness, diagnosed=diagnosed
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\ChatGPT\world_model\evidence\ja21\candidate.py", line 199, in run_plain
+    raw, stages, report, noise = prior.construct_plain(
+                                 ~~~~~~~~~~~~~~~~~~~~~^
+        base.astype(np.float32), authored, context, ports, frame, scope, distance, cfg
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\ChatGPT\world_model\evidence\jp21\candidate.py", line 47, in construct_plain
+    result, stages, report = network_first.construct(
+                             ~~~~~~~~~~~~~~~~~~~~~~~^
+        base, authored & ~context, context, ports, geometry, noise, distance,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        targets=targets, max_raise_m=2.*relief, max_lower_m=1.55*relief,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        taper_m=cfg["taper_m"], design_relief_m=design, **form)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\ChatGPT\world_model\network_first.py", line 677, in construct
+    _require(blocked == 0, 'Registered limits leave no descending route to a fixed cell')
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\ChatGPT\world_model\network_first.py", line 30, in _require
+    raise ValueError(message)
+ValueError: Registered limits leave no descending route to a fixed cell

@@ -1,0 +1,81 @@
+{
+  "run_id": "fc21",
+  "decision": "D-59",
+  "authority": "Exact-mask height-free D09 check, bounded D02 repair and verification, proposed attempt 25.",
+  "attempts_started": 0,
+  "layouts_started": 0,
+  "jobs": [
+    {
+      "memory_bytes": 4294967296,
+      "wall_seconds": 120,
+      "sha256": "ed2410590e5a35a8b4b31e3d628d73af5db378b6c316e4749261ccc9f7121376",
+      "worker": "ChatGPT/world_model/evidence/fc21/diagnose.py",
+      "id": "diagnose_r1",
+      "output_bytes": 1000000
+    },
+    {
+      "id": "d09_r1",
+      "memory_bytes": 4294967296,
+      "sha256": "fee45690045b540bd20b3ddb99b0b21378b23c08e4af35df3a59b520e5a5ea36",
+      "wall_seconds": 240,
+      "output_bytes": 3000000,
+      "worker": "ChatGPT/world_model/evidence/fc21/d09.py"
+    },
+    {
+      "output_bytes": 18000000,
+      "id": "fixtures_r1",
+      "worker": "ChatGPT/world_model/evidence/fc21/fixtures.py",
+      "wall_seconds": 180,
+      "memory_bytes": 4294967296,
+      "sha256": "e5108469d95d762322252d29af3ef1244bf222509116a990e25e5c755e9d5f8c"
+    },
+    {
+      "output_bytes": 48000000,
+      "sha256": "88df1884521a95a849e6899bfaa343b85c428cda67ad9d66067239b16ea0201e",
+      "wall_seconds": 600,
+      "id": "tests_r1",
+      "memory_bytes": 4294967296,
+      "worker": "ChatGPT/world_model/evidence/si14/run_checks_progress.py"
+    },
+    {
+      "sha256": "88d77631f60f76a48ec4a5618fd5998fdd973bd0cbf1eac8e20fef661b1ce0c2",
+      "output_bytes": 16000000,
+      "wall_seconds": 180,
+      "worker": "ChatGPT/world_model/evidence/fc21/verify.py",
+      "memory_bytes": 4294967296,
+      "id": "verify_r1"
+    },
+    {
+      "output_bytes": 6000000,
+      "sha256": "5bb7d3665fa0c91ddcac873413eb9d0a2151f4c8a73db2b18709b548d5243d99",
+      "memory_bytes": 4294967296,
+      "wall_seconds": 180,
+      "id": "d09_r2",
+      "worker": "ChatGPT/world_model/evidence/fc21/witness.py"
+    },
+    {
+      "sha256": "d33d71255c12df7965f9c1bdf1a2c5cbad974dd6add8bb60b6f4024608e8bd79",
+      "worker": "ChatGPT/world_model/evidence/fc21/contact.py",
+      "id": "diagnose_r2",
+      "memory_bytes": 4294967296,
+      "wall_seconds": 180,
+      "output_bytes": 4500000
+    },
+    {
+      "id": "fixtures_r2",
+      "worker": "ChatGPT/world_model/evidence/fc21/guide.py",
+      "output_bytes": 20000000,
+      "memory_bytes": 4294967296,
+      "sha256": "9b685c8b73ba330d794b7fd0b8451e092cfa183913a3083ba19d25857952ea7b",
+      "wall_seconds": 180
+    },
+    {
+      "sha256": "d0f09a5b59e8e4ebdb512be676be45a5ec289bcc94c115afea4fd274dd808bd7",
+      "id": "verify_r2",
+      "wall_seconds": 180,
+      "output_bytes": 16000000,
+      "memory_bytes": 4294967296,
+      "worker": "ChatGPT/world_model/evidence/fc21/recover_guide.py"
+    }
+  ]
+}

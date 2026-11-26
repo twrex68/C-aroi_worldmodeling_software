@@ -82,11 +82,13 @@ CEILING_GUIDED_CODE_PATHS = GUIDED_CODE_PATHS + (
     'v3_new_world/modeling/scripts/l3_plains_stage_v147.py',)
 # Network-first component route (author 2026-11-15 D-5, D-8, D-9). No projector, so no drainage_contracts.
 NETWORK_FIRST_CODE_PATHS = METRIC_CODE_PATHS + (
+    # Preserve the original unnamed route's distinct recipe identity.
     'v3_new_world/modeling/scripts/l3_plains_stage_v148.py',
+    'v3_new_world/modeling/scripts/l3_plains_stage_v153.py',
     'ChatGPT/world_model/network_first.py')
 # Named plains forms of the same route (author 2026-11-15 D-21, D-22, D-23).
 NETWORK_FORM_CODE_PATHS = METRIC_CODE_PATHS + (
-    'v3_new_world/modeling/scripts/l3_plains_stage_v151.py',
+    'v3_new_world/modeling/scripts/l3_plains_stage_v153.py',
     'ChatGPT/world_model/network_first.py')
 # The floors-follow plains form on the one approved inland scope (author 2026-11-16 D-26).
 REAL_NETWORK_FORM_CODE_PATHS = NETWORK_FORM_CODE_PATHS + (
@@ -442,8 +444,7 @@ def execute(profile_path, root, out, *, resume=False, on_phase=None):
     z=arrays['height_m']; fixed=arrays['authored_fixed']|arrays['context_fixed']
     if real_route:validate_real_arrays(arrays,root,request,interface)
     if metric_route:
-        if network_form:import l3_plains_stage_v151 as metric_plains
-        elif network:import l3_plains_stage_v148 as metric_plains
+        if network:import l3_plains_stage_v153 as metric_plains
         elif ceiling_guided:import l3_plains_stage_v147 as metric_plains
         elif guided:import l3_plains_stage_v146 as metric_plains
         elif bounded and l2:import l3_plains_stage_v145 as metric_plains

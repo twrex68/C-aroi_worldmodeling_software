@@ -1,0 +1,162 @@
+{
+ "01 empty box (y0 == y1) inside a staged ruling": {
+  "allowed": false,
+  "refusals": [
+   "bbox [150, 150, 150, 160] is empty, reversed or outside the 7572 by 8192 sheet"
+  ],
+  "cells": [],
+  "untested": []
+ },
+ "02 reversed box": {
+  "allowed": false,
+  "refusals": [
+   "bbox [160, 160, 150, 150] is empty, reversed or outside the 7572 by 8192 sheet"
+  ],
+  "cells": [],
+  "untested": []
+ },
+ "03 box wholly off the sheet": {
+  "allowed": false,
+  "refusals": [
+   "bbox [9000, 9000, 9010, 9010] is empty, reversed or outside the 7572 by 8192 sheet"
+  ],
+  "cells": [],
+  "untested": []
+ },
+ "04 negative coordinates": {
+  "allowed": false,
+  "refusals": [
+   "bbox [-10, -10, -5, -5] is empty, reversed or outside the 7572 by 8192 sheet"
+  ],
+  "cells": [],
+  "untested": []
+ },
+ "05 false no_world_region with a filler reason": {
+  "allowed": false,
+  "refusals": [
+   "no_world_region needs a kind, one of: analytical_plane, documentation, earth_reference_data, manufactured_fixture, software_test",
+   "no_world_region needs a stated reason of at least three different words"
+  ],
+  "cells": [],
+  "untested": []
+ },
+ "06 acceptance with filler reason and one-word authority": {
+  "allowed": false,
+  "refusals": [
+   "acceptance of F-STAGED lacks a reason of three different words, or an authority that names a ruling, a decision or the author with a date",
+   "region bbox 150,150 to 160,160 overlaps F-STAGED, which the control surface does not carry"
+  ],
+  "cells": [
+   100
+  ],
+  "untested": [
+   1
+  ]
+ },
+ "07 acceptance of an id that does not exist": {
+  "allowed": false,
+  "refusals": [
+   "acceptance of NO-SUCH-ROW names no current row and no declared uncovered sheet"
+  ],
+  "cells": [
+   100
+  ],
+  "untested": [
+   1
+  ]
+ },
+ "08 sheet name in capitals (LP)": {
+  "allowed": false,
+  "refusals": [
+   "acceptance of SHEET-NOT-COVERED:LP names no current row and no declared uncovered sheet",
+   "region bbox 150,150 to 160,160 overlaps F-STAGED, which the control surface does not carry"
+  ],
+  "cells": [
+   100
+  ],
+  "untested": [
+   1
+  ]
+ },
+ "09 sheet missing, covered by accepting SHEET-NOT-COVERED:None": {
+  "allowed": false,
+  "refusals": [
+   "a region names no sheet",
+   "acceptance of SHEET-NOT-COVERED:None names no current row and no declared uncovered sheet"
+  ],
+  "cells": [],
+  "untested": []
+ },
+ "10 region given as a caller-supplied locator of unknown file": {
+  "allowed": false,
+  "refusals": [
+   "a region may be a box or an instance, not a caller-supplied locator"
+  ],
+  "cells": [],
+  "untested": []
+ },
+ "11 one-cell declared region for a large job": {
+  "allowed": true,
+  "refusals": [],
+  "cells": [
+   1
+  ],
+  "untested": [
+   1
+  ]
+ },
+ "12 regions as a dict instead of a list": {
+  "allowed": false,
+  "refusals": [
+   "declaration names no region (a list) and does not state no_world_region"
+  ],
+  "cells": [],
+  "untested": []
+ },
+ "13 accept given as strings": {
+  "allowed": false,
+  "refusals": [
+   "an acceptance is not an object naming an obligation_id",
+   "region bbox 150,150 to 160,160 overlaps F-STAGED, which the control surface does not carry"
+  ],
+  "cells": [
+   100
+  ],
+  "untested": [
+   1
+  ]
+ },
+ "14 float box": {
+  "allowed": false,
+  "refusals": [
+   "region bbox 150,150 to 152,152 overlaps F-STAGED, which the control surface does not carry"
+  ],
+  "cells": [
+   4
+  ],
+  "untested": [
+   1
+  ]
+ },
+ "15 unknown instance name": {
+  "allowed": false,
+  "refusals": [
+   "registry data cannot be read, so the region cannot be checked: [Errno 2] No such file or directory: 'C:\\\\Users\\\\Zakalwe\\\\AppData\\\\Local\\\\Temp\\\\tmpkt1sxlts\\\\v3_new_world/modeling/intermediates/rf1/districts_20260920_v9/lp_districts.json'"
+  ],
+  "cells": [],
+  "untested": []
+ },
+ "16 ruling without a locator is never tested": {
+  "allowed": false,
+  "refusals": [
+   "acceptance of F-STAGED lacks a reason of three different words, or an authority that names a ruling, a decision or the author with a date",
+   "region bbox 0,0 to 7572,8192 overlaps F-STAGED, which the control surface does not carry"
+  ],
+  "cells": [
+   62029824
+  ],
+  "untested": [
+   1
+  ]
+ }
+}

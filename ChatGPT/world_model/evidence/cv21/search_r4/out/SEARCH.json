@@ -1,0 +1,111 @@
+{
+  "status": "OUTER_FRONT_GEOMETRY_AND_AREA_CONFIRMED_EXCLUSIONS_HELD",
+  "sites": [
+    {
+      "site": "bauges",
+      "counts": {
+        "full_grid_size_matching_cells": 61569,
+        "near_explicit_front_size_matching_cells": 1909,
+        "explicit_front_segments": 65,
+        "named_front_features": 2,
+        "no_downstream_named_front_crossing": 1646,
+        "actual_downstream_named_front_crossing": 263,
+        "unmeasurable_both_spans": 161,
+        "oblique_or_longitudinal": 64,
+        "displaced_statistic_floor": 26,
+        "same_arm_centered_floor_both_bank_sides": 7,
+        "native_same_arm_or_area_veto": 6,
+        "native_same_arm_size_matched": 1,
+        "insufficient_tangent": 5
+      },
+      "structural_inputs": [
+        {
+          "archive": "ChatGPT/world_model/evidence/tv21/acquire_r3/out/charm_74.zip",
+          "sha256": "96e1ba3c8f4876275e3c2da7405f49a6344918e259d8f696998566fd9e761f1d",
+          "layer": "GEO050K_HARM_074_L_STRUCT_2154.shp",
+          "clipped_features": 791,
+          "original_source": "https://infoterre.brgm.fr/telechargements/BDCharm50/GEO050K_HARM_074.zip"
+        },
+        {
+          "archive": "ChatGPT/world_model/evidence/tv21/acquire_r4/out/charm_73.zip",
+          "sha256": "4293b09c8608c1f25b5218662b0c540ff7afd979ba968b6d5ae4f62ceb817e1c",
+          "layer": "GEO050K_HARM_073_L_STRUCT_2154.shp",
+          "clipped_features": 1612,
+          "original_source": "https://infoterre.brgm.fr/telechargements/BDCharm50/GEO050K_HARM_073.zip"
+        }
+      ],
+      "dem": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\district_france_mosaic_20261110\\out\\bauges.tif",
+      "dem_sha256": "76caa66b6e2bc744a22a62f6a219534a6ad7d41197da13faa7debadcdf92be56"
+    }
+  ],
+  "qualifier": null,
+  "qualified_reference_count": 0,
+  "candidate_attempts_started": 0,
+  "one_site_acquisition_candidate": "bauges:1060:422",
+  "kept_station_priority": [
+    {
+      "candidate_id": "bauges:1060:422",
+      "site": "bauges",
+      "source_crs": "EPSG:32632",
+      "projected_epsg": 32632,
+      "station_en": [
+        262500.0,
+        5058575.0
+      ],
+      "projected_50m_catchment_km2": 0.20500000000000002,
+      "area_25m_km2": 0.208125,
+      "role": "MAPPED_OUTER_FRONT_TRANSVERSE",
+      "missing_support": {
+        "physical_outer_front_role": false,
+        "matched_native_and_statistic_floor": false,
+        "missing_clean_dry_spans": [
+          2000,
+          4000
+        ]
+      },
+      "requested_bbox": {
+        "projected_epsg": 32632,
+        "bbox": [
+          261751.83917609902,
+          5056582.940924189,
+          263248.160823901,
+          5060567.059075811
+        ]
+      }
+    }
+  ],
+  "projected_50m_area_target_km2": 0.16034,
+  "projected_50m_area_limits_km2": [
+    0.08017,
+    0.32068
+  ],
+  "rule": "Enumerate all untruncated size-matched 50m cells near the explicit BRGM frontal description; check the exact first downstream crossing, both centered floors and both upstream half-depth brackets at both spans, and the dominant connected native 25m catchment. Rank eligible heads by absolute 50m area distance only.",
+  "witness_file_sha256": "cd0050c248c2716d24f4bd23a7d090587daa2da43de1ccd15c7884b76cab58a4",
+  "basis": [
+    {
+      "path": "ChatGPT/world_model/evidence/fq21/measure_r1/out/MEASURES.json",
+      "sha256": "22b1bf299ae03a95237815561c06cc13203e81222b283064cdfe7a2f042e384c"
+    },
+    {
+      "path": "ChatGPT/world_model/evidence/tv21/reference_r2/out/STRUCTURAL.json",
+      "sha256": "23737b869e48c6e682d22171ebf9c251103998d1f53f989fca2517f3eee7054a"
+    },
+    {
+      "path": "ChatGPT/world_model/evidence/tv21/acquire_r1/out/ACQUISITION.json",
+      "sha256": "05402d5a8609265691647338db503190ee5894acfd7cae1fa393671f0ed1f40b"
+    },
+    {
+      "path": "ChatGPT/world_model/evidence/tv21/acquire_r3/out/ACQUISITION.json",
+      "sha256": "e00bc9aa39e10a648a31f2011ddd692b2f9a31b84e50a4ad0ee919e3c00daf61"
+    },
+    {
+      "path": "ChatGPT/world_model/evidence/tv21/acquire_r4/out/ACQUISITION.json",
+      "sha256": "112bb3c9453e98323cdab1062e1ff71c7de4786f0ccb420480b90b1dc28bae0e"
+    },
+    {
+      "path": "ChatGPT/world_model/evidence/tv21/acquire_r5/out/ACQUISITION.json",
+      "sha256": "d4e047558ae23d22e3e1ae137b6a372075204cff10d51c7815e65610a39bb38f"
+    }
+  ],
+  "scientific_acceptance": false
+}

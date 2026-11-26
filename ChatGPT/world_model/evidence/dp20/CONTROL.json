@@ -1,0 +1,43 @@
+{
+  "run_id": "dp20",
+  "approved_by_author": "Release the bounded batch",
+  "authority": "600 additional owned seconds for first procurement, actual use only; up to 180000000 bytes of existing storage",
+  "owned_seconds_cap": 600,
+  "retained_bytes_cap": 180000000,
+  "memory_bytes": 4294967296,
+  "targets": [
+    "D06/ruby_humboldt",
+    "D13/wisconsin_lakes"
+  ],
+  "attempts_started": 0,
+  "layouts_started": 0,
+  "jobs": [
+    {
+      "memory_bytes": 4294967296,
+      "output_bytes": 35000000,
+      "sha256": "1b47e17f62bb297727d57f2265520d5dd162d923e980811517695eaa728cfc22",
+      "targets": "ruby_humboldt,wisconsin_lakes",
+      "wall_seconds": 265,
+      "id": "fetch_r1",
+      "worker": "ChatGPT/world_model/evidence/dp20/fetch.py"
+    },
+    {
+      "memory_bytes": 4294967296,
+      "sha256": "5557c6dfff60a59643d8064238905d3ea079c005240c9bc2b219002d71ce8e06",
+      "output_bytes": 80000000,
+      "id": "fetch_r2",
+      "wall_seconds": 230,
+      "targets": "ruby_humboldt,wisconsin_lakes",
+      "worker": "ChatGPT/world_model/evidence/dp20/roles.py"
+    },
+    {
+      "memory_bytes": 4294967296,
+      "sha256": "aa12ed5b23689cf5f0aa52715106266aaa8847692c93bbbe7154c0cdd084e00b",
+      "output_bytes": 65000000,
+      "id": "verify_r1",
+      "wall_seconds": 95,
+      "worker": "ChatGPT/world_model/evidence/dp20/verify.py",
+      "targets": "ruby_humboldt,wisconsin_lakes"
+    }
+  ]
+}

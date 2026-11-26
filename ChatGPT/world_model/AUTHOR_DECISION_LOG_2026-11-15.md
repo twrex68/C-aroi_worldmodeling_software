@@ -399,13 +399,359 @@ Author: **"Confirm all masks"**, on the two lq18 confirm plates (open decision 2
 
 Scope as read: the seven per-window exclusion masks are confirmed as shown. The level-plain bank now stands qualified at the screening tier: author-confirmed windows (D-43), dated land-cover exclusion masks (this decision), and measured provisional class targets (lt18). Still open before full qualification: finer works screening below the WorldCover grain, finer or bare-earth support for the three DSM entries when a public route opens, and referee-identical range binding through the existing reference code (a tested code task). The bare-earth sheet's cut Manitoba caption remains a retained defect; no replacement layout was requested. Not read as: a commit instruction, a form change, a range registration, or any new resource release.
 
+### D-49. Referee binding and form calibration assigned to the Claude session (19 November)
+
+Author: **"Do it here"**, on open decision 27 (b).
+
+Scope as read: the scoped task under D-34's exception. (1) Bind the seven confirmed level-plain windows through the existing reference code so the class measures are referee-identical, and measure the class ranges from the bank; range REGISTRATION stays an author decision on the measured proposal. (2) Calibrate the level-plain named form to the measured envelope on the fixture, at two or more sizes, as a new opt-in producer version with a bit-exact null path; no real attempt, no registered-range movement for the existing rolling-plain class, no acceptance. Work runs under the standing 600-second/4 GiB short-test authority with actual-use accounting; diagnostic fixture plates follow the nf15 probe precedent and consume no review layout. Round: lb19.
+
+### D-48. Pull request 103 merged (19 November)
+
+Author: **"Yes, merge"**.
+
+Done: merge commit `ead19fb7a` on main (2026-11-19T22:30:28Z) carries the 17 November terrain round, the level-plain track D-40 to D-46 and the three rounds' text evidence. No terrain is accepted and no source admitted by the merge. Open for the author: assignment of the referee-identical binding and level-plain form calibration (decision 27 b: Codex per D-34, or the Claude session under a scoped instruction); the C-supplement rivers (27 c); the high-block module and decision 7. This entry and the D-47/merge notes in AGENTS.md are written after the merge and land in the next commit.
+
+### D-47. Branch pushed and pull request 103 opened (19 November)
+
+Author: chose **Create PR** on the committed branch.
+
+Done: branch `claude/network-first-constructor-20261115` pushed (head `f1dcd4b84`, carrying `7eca92866`, `97358fcc9` and the D-46 entry) and posted as https://github.com/twrex68/C-aroi_worldmodeling_software/pull/103 against main, not draft. Hosted CI is removed (13 November policy); the applicable local pass is the 484-test zero-skip suite carried by exact source identities. Merge only on the word of the author; opening the pull request accepts no terrain and admits no source. This entry and the matching AGENTS.md note are written after the push and land in the next commit.
+
 ### D-46. Scoped commit of the terrain work (19 November)
 
 Author: **"Yes, commit"** (open decision 27 a).
 
 Done, on `claude/network-first-constructor-20261115`: commit `7eca92866` carries the 17 November Codex round (measurement code and tests, three records, text evidence of sm17/hy17/hp17/rl17; 183 files); commit `97358fcc9` carries the level-plain track (D-40 to D-45 records, both proposals, text evidence and closes of lv18/lt18/lq18, ledger and retention updates; 168 files). Excluded by scope: all .npy/.npz/.png/.bin/.zip payloads (grids, the 617 MB attempt-23 blob, packed masks, plates stay local per retention practice), the two modified canon_final biology files, and older sessions' untracked files, all preserved untouched. Not pushed; no pull request; merge and push stay on the author's word. The commit-stage entries for D-45 onward in this log and AGENTS.md land in the next commit, as before.
 
+### D-50. Level-plain class referee ranges registered (20 November)
+
+Author: **"Register ranges"**, on open decision 28 item 1.
+
+Done: `profiles/level_plain_registered_ranges_v1.json` (sha256 `7166563779e6c1dfed7b663fd48127803d60415ef87582a04e87bec8e9990568`, written by `evidence/lb19/register.py`) registers the exact measured envelope as the level_interior_plain referee ranges: slope_p50_deg [0.06728725272016169, 0.13137296103413482], slope_p90_deg [0.20937604352502218, 0.5464557850278497], relief_1km_mw_m [0.8165436553955079, 2.0022555541992233], structure_hurst [0.19192217536355302, 0.5777295002428141]; full lineage to the verified lb19 bank, calibration and measurement code. The 4 km keys stay observed context (Manitoba-only support), the DSM trio stays outside (DTM contract rule), the rolling-plain registered ranges are unchanged, and registration is not terrain acceptance. From now these ranges are registered numbers: they move only on the author's word. Open from decision 28: item 2 (the dedicated level-form variant for the slope-p90/Hurst margins), item 3 (the wider-plane execution scope), item 4 (three more bare-earth examples toward the seven-core minimum).
+
+### D-51. Level-form variant assigned to the Claude session (20 November)
+
+Author: **"Build variant"**, on open decision 28 item 2.
+
+Scope as read: close the two near-pass margins (slope p90 below its registered floor by up to 0.01 degrees; Hurst above its registered ceiling by up to 0.03) with a dedicated level-plain named form, under the house method: one new opt-in constructor lever with a bit-exact null path (texture_share: a bounded zero-mean height texture from the EXISTING registered noise field, applied after grading and re-strictified by the existing descent and pit machinery; the noise gains a height role only inside this opt-in), window-tested at two settings (the stop limit) against the REGISTERED level-plain ranges, then frozen as one table entry in producer v152 (v151 byte for byte plus the entry) with the adapter rebound, focused tests and a fresh full suite. Two sizes: the frozen fixture and the 509 by 509 plane under the 262,144-cell guard; the 50 to 100 km plane still needs the author's execution scope (28 item 3). No real attempt, no registered-range movement, no acceptance. Round: lf20.
+
+**Executed and closed, 20 November.** texture_share 0.2 passes ALL FOUR registered ranges on all five windows (fixture four seeds, 509x509 plane); 0.35 pushes relief above its ceiling and is rejected (the stop limit held). The null path is bit-exact against the unchanged v151 wrapper and reproduces the lb19 referee. The frozen form `plains_level_interior_v1` (producer v152, adapter rebound; no real-unit binding) gives referees identical to the direct constructor on all five cases. Focused tests 32/32; full suite 487 tests, zero skips. Two retained failures: tests_r2 (the D-50 profile was unclassified in profiles/INDEX.json; rule added) and verify_r1 (verifier misread a failure-entry pair; fixed, verify_r2 passes 22 checks). Seven owners, 288.58 owned seconds, 6,184,845 bytes charged once (2,191,997,989 remaining), folding in the previously uncharged D-50 registration files. district_carver.py changed, so profiles binding its hash need fresh identities. Record: `LEVEL_FORM_VARIANT_2026-11-20.md`; checkpoint: `evidence/lf20/checkpoint/CHECKPOINT.json`.
+
+### D-52. Audit initiated, scoped commit, handoff to Codex (20 November)
+
+Author: **"commit and write handoff for codex to continue work after initiating an audit on the last few days"**.
+
+Executed in order: (1) a recurring terrain progress audit (prompt v5) was initiated over the window since the 16 November audit cutoff (2026-11-17 06:25:32 UTC), covering the 17 November rounds, the level-plain track D-40 to D-51, PR 103, lb19, the D-50 registration and lf20; it is read-only and writes to `ChatGPT/terrain_progress_audit_20261120/`. The delivered audit: MEASURABLE ENGINEERING PROGRESS, TERRAIN UNPROVEN; all 58 owners and every byte reconciled exactly; TA-041 resolved with evidence; TA-031 superseded by D-40; TA-033 progressed with a demonstrated case (the producer wrapper's top-level `conditioning_applied=False, final_conditioning_raises=0` while the constructor's sub-report records nonzero lifted pits and breaches; a reporting-accuracy defect, not a terrain defect). **Author, after the audit: "Leave for Codex" - the TA-033 reporting fix is assigned to Codex** (surface the constructor's lifted_pits/breached_cells at top level wherever those fields are written, or obtain the author's ruling that construction-time pit lifting is categorically distinct from final conditioning; one small patch plus a focused test under standing short-test authority; the lf20 seed-20261112 row discriminates it with no new run). (2) The scoped commit of the post-merge work on `claude/network-first-constructor-20261115`: records D-47 to D-52, lb19 text evidence (the four FRAME.npz window frames stay untracked, inventoried in the lb19 retention), the registered profile and its INDEX.json rule, the lf20 round, network_first.py, district_carver.py, producer v152 and patcher, the two test modules, the ledger and retention charges, and the handoff. The two canon_final biology files and older sessions' untracked folders are left out as before. No push or PR; publication waits on the author and a committed-revision attestation per the 13 November policy. (3) Handoff: `CEAROI_CLAUDE_TO_CODEX_HANDOFF_2026-11-20.md`. Claude returns to the advisory role of D-34.
+
+### D-53. District-carver architecture and initial two-window procurement
+
+The author requested an efficient worker plan for all terrain classes, with LP, the associated islands and seas as the first integrated production proof, and directed procurement for measured data gaps. On the specific request for up to 600 additional owned seconds and 180,000,000 bytes from existing storage for the approved D06 Ruby Valley and D13 Wisconsin windows, the author replied **"Release the bounded batch"**. Zero terrain attempts and zero layouts. The release applies to this batch only. Its three owned jobs, source identities, saved data, independent readback and actual charges are recorded in `evidence/dp20/`. Decisions 28.3 and 28.4 remain outstanding. [Architecture and procurement](LP_DISTRICT_CARVER_ARCHITECTURE_2026-11-20.md).
+
+### D-54. Wider analytical planes and three level-plain source routes
+
+The author approved decisions 28.3 and 28.4 as scoped and asked what still blocks the first LP join. Both manufactured runs passed the four D-50 measures and independent saved-field checks. The single catalogue preflight established zero qualifying full-window upgrades, leaving four referee cores. Both releases are closed. A substitute roster, real binding, attempt, or real district dispatch remains a separate decision. [Results and join dependencies](evidence/ds21/REPORT.md).
+
+### D-55. Manufactured LP-E024/LP-E008 join and interrupted dispatch
+
+The author directed: "Proceed with the manufactured LP-E024/LP-E008 join. Bind the D09 subtype and native drainage ports, build the D02 front carver, and verify that both dispatch orders and an interrupted run reproduce the same terrain and outlets." The selected A1 rolling-plain contact uses two physical neighbor transfers from the native L8 receiver grid to reservoirs 5041 and 5064. The Phase 4 graph contains zero authored crossings or ports here. The manufactured front and plain pass both orders at two sizes. The larger interrupted run recovered exactly. Real dispatch under decision 7, physical calibration and real terrain review remain open. [D-55 measurements and evidence](evidence/mj21/REPORT.md)
+
+### D-56. D02 front qualification, native controls and a proposed first real join
+
+The author directed measurement of valley width and incision against mapped references, binding of native elevations and protected areas on the LP-E008/LP-E024 footprint, and preparation of a real join scope for approval. Three reaches have screening measurements, zero full cores qualify, and the first proposed native mask holds 118 structural margins. The conditional request covers 3,422,250 cells, one attempt, one layout and zero retries. The combined historical routing and elevation contract has 42 impossible fixed start-to-destination assignments. No attempt or layout was released. [Measurements, control binding and decision](evidence/fq21/REPORT.md)
+
+### D-57. C2 elevations and sanctioned sinks govern the real pilot
+
+The author approved C2 elevations and sanctioned sinks for the LP-E008/LP-E024 pilot, retained L8 IDs for lineage and requested verification and a revised attempt 24 proposal. Native C2 resolves the three ambiguous historical groups donor by donor. All 62 historical donor destinations reproduce on the verified 50 m input. Of 60 current C2 seam donors, one still needs its native outlet restored by the candidate. Two off-seam perimeter centers have immutable refined destinations that differ from the native trace. The D02 front has zero qualified cores. [Control evidence and remaining decisions](evidence/rc21/REPORT.md)
+
+### D-58. One diagnostic real join, attempt 24
+
+Author: "Approve attempt 24 as scoped, including the diagnostic D02 prototype and both fixed perimeter exceptions. Run it once, verify the saved terrain against all seam and sink requirements, and report the D02 width and incision."
+
+One generation ran. The D09 forest failed its connectivity condition before saving the plain. The D02 panel preserved every fixed height and both perimeter exceptions, but 220 unintended sinks captured 495,320 front cells. At the southern witness the 4 km section measured 1,513 m wide and 31.1 m deep. The northern section reached the floor-search limit. No integrated terrain was produced. Attempts 24/24, layouts 203/163. [Results and retained failure](evidence/jp21/REPORT.md)
+
+### D-59. Exact-mask D09 connectivity and bounded D02 drainage repair
+
+Author: "Run the height-free D09 connectivity check on the exact attempt 24 mask. Diagnose and fix the D02 sinks on bounded fixtures, verify the seam routes and fixed heights, and bring attempt 25 back for approval."
+
+The seeded D09 forest missed 92 cells. The sparse C2 path repair connected all 2,281,500 cells within the same bounds in network-only mode. At every one of the 220 saved D02 minima the original downhill step had been lost. The versioned front passed both bounded sink and fixed-height checks. Seven guide edges recovered the mandatory donor's native sink on the full-length contact fixture, which passed all 60 current and 62 historical assignments, both D-55 witnesses and both perimeter exceptions with the uncarved C2 plain. The 494-test suite passed, zero skips. One failed reporting job and its saved fixture were retained. Attempts stay 24/24 and layouts 203/163. [Verification and limits](evidence/fc21/REPORT.md)
+
+### D-60. One real LP-E008/LP-E024 join with the tested D02 guide and D09 graft
+
+Author: "Approve attempt 25 as scoped. Run the LP-E008/LP-E024 join once, verify the saved terrain against all seam, sink and fixed-height requirements, and report D02 width and incision and the four D09 gate results."
+
+The one attempt saved all 1,140,750 D02 cells. All 296,669 fixed heights and both perimeter exceptions passed, with zero definite unintended sinks. The mandatory donor reached chart (2856, 389). D09 covered 2,281,500 cells, then stopped with 93 blocked pit-repair routes. All 60 current and 62 historical seam terminal checks and the four D09 gates are held pending a returned plain. Southern D02 width/incision measured 730.05/9.77 m at 2 km and 1,512.95/31.09 m at 4 km. The northern witness reached its 400 m floor-search limit. A review worker saved the original sheet after the first renderer wrote zero bytes. Attempts 25/25 and layouts 204/164. [Release](evidence/ja21/APPROVAL.json) · [Saved-field readback and limits](evidence/ja21/REPORT.md)
+
+### D-61. Diagnose D09 pit repair, verify bounded fixtures and scope attempt 26
+
+Author: "Diagnose the 93 blocked D09 pit-repair routes from attempt 25. Reproduce and fix the failure on bounded fixtures, verify strict drainage within the registered height limits with fixed heights exact, and bring attempt 26 back for approval."
+
+Attempt 25 preserved the mechanism and counts but no route coordinates. The frozen constructor reproduced 14 blocked walks to higher fixed receivers on two nested crops. The first repair cleared the sinks but left four origins at one undeclared exit. The second setting restored native inward descent at fixed perimeter cells. All 96,000 and 260,000 cells then drained through the original exits, with 16,837 and 27,407 fixed samples exact and zero lower or upper violations. The dry full-parent check reached registered ports from all 2,280,039 nonports. D02 structural qualification, D09 real morphology and joined physical seam verification remain open. [Saved evidence and limitations](evidence/pr21/REPORT.md)
+
+### D-62. Run attempt 26 once with the attempt 25 front and native float64 D09 repair
+
+Author: "Approve attempt 26 as scoped. Reuse the saved D02 front from attempt 25 and run the repaired float64 D09 plain once. Verify all seam routes, sinks and fixed heights on the saved join. Report D02 width and incision and all four D09 gate results."
+
+One attempt and one review layout consumed. All 29 diagnostic checks passed on the saved join, including 3,422,250 cells to 43 sanctioned sinks, 481,008 exact fixed elevations, all 60 current and 62 historical donors, both fixed exceptions and the prescribed crossing. D09 passed slope p50 2.058227°, slope p90 3.983899°, 1 km relief 32.673085 m and Hurst 0.722957. At the southern D02 witness the 2 km and 4 km sections measured 730.05 m / 9.77 m and 1,512.95 m / 31.09 m (width / incision). The northern axis hit the search limit. D02 remains diagnostic, with zero qualified structural cores. Attempts 26/26. [Saved verification and review](evidence/jn21/REPORT.md)
+
+### D-63. Grade mapped D02 sections, diagnose the northern axis and test bounded corrections
+
+Author: "Proceed with D02 structural qualification. Qualify the mapped reference sections, diagnose the northern axis, and test the width and incision correction on bounded fixtures. Bring any real rerun back for approval." The separate "Release the bounded overlays" decision authorized at most 240 owned acquisition seconds and 48,000,000 existing bytes for official overlays at the three mapped reaches, with zero terrain attempts or layouts.
+
+Thirty of 36 span measurements support comparisons of visible relief, with zero clean structural sections. The original northern and southern stations lie 5.02 and 7.02 km outside their respective seam catchments. Two fractions of southern uplift release, 0.65 and 1.0, narrowed and deepened the fixed test section at both 2 and 4 km on two crop sizes. Every required seam crossing, sink assignment and fixed height held. Eight off-seam native centers changed to other sanctioned sinks. No real rerun was released or requested. [Source qualification, section diagnosis and bounded trials](evidence/sq21/REPORT.md)
+
+### D-64. Find a connected two-bank D02 valley, qualify a structural reference and hold attempt 27
+
+The author requested a transverse valley on saved attempt 26 that drains through its assigned seam with both banks inside D02, a structurally matched reference and bounded width/incision tests. The author separately answered "Release the bounded reference data" for one reach, up to 420 owned acquisition seconds and 180,000,000 bytes from the existing storage balance.
+
+The southern 5064 station at (2542,374) meets the placement requirement on both full spans. Two bounded crops reproduced its 167.19/4.78 m and 874.36/8.53 m width/incision pairs. The Chéran at the outer Bauges thrust qualifies for structural position. Its active water and mapped works hold numerical calibration. The existing front envelope permits at most 6.33/9.60 m incision at the two spans. The saved join retains all required routes. [Round report and resource close](evidence/tv21/REPORT.md)
+
+### D-65. Find a catchment-matched bare-earth valley on the collision front and test the two LP spans
+
+The author requested a transverse valley at a collision front with drainage comparable to 0.160 km² at LP 5064, qualification of the floor and both banks, and bounded tests at 2 and 4 km. Attempt 27 is held. An explicitly mapped Bauges frontal-thrust tributary drains 0.2050 km² at 50 m, 0.208125 km² at 25 m and 0.207025 km² at 5 m. Its floor and both bank brackets have laser survey provenance. Both LP fixtures reproduced the saved widths and incision. Local water and works coverage and dated imagery are pending. [D-65 record](evidence/cv21/REPORT.md)
+
+### D-66. Proceed with the bounded 5064 correction and single-site exclusions
+
+The author directed Codex to proceed toward the fix after the D-65 request. The single-site IGN check used 23.602 of 180 owned seconds and 2,144,137 of 35,000,000 existing bytes. The two bounded bank settings improved depth and preserved the station catchment and every terminal. Width, abrupt bank steps and changed seam contributing area hold adoption. [D-66 record](evidence/cw21/REPORT.md)
+
+### D-67. Test a smoother bank at station 5064 with both catchments held
+
+The author requested both bounded fixtures, editable banks, exact fixed heights, seam routes and both catchments. Both settings passed independent saved-height and route readback under a 30 degree fixture ceiling. Full strength gives 80.97 and 81.91 m incision at 2 and 4 km. Both widths remain above the provisional Earth comparison. Attempt 27 remains held. [D-67 results](evidence/sb21/REPORT.md)
+
+### D-68. Test narrower ramps at 5064 with both catchments held
+
+The author requested 181 to 183 m widths and at least 65.2 m incision at 2 km, with both fixtures, fixed heights, the 30 degree cap, seam routes and both catchments retained. Both ramps met every preservation check and the incision aim. The width aim failed at both spans. The 2 km lower bound is 229.78 m for this solver and footprint. Attempt 27 remains held. [D-68 results](evidence/br21/REPORT.md)
+
+### D-69. Continue bounded D02 qualification with the D-68 width and drainage requirements
+
+The author directed Codex to proceed. The bounded follow-through isolated the divide-receiver constraint, tested alternate downhill neighbors in the same catchment and verified the fit at both sizes. At 2 and 4 km the saved cross-sections are 182.68 m wide and 65.30 m deep. The exact floor and seam catchments and all registered routes still hold. This is one fitted station. Attempt 27 remains held. [D-69 results](evidence/rd21/REPORT.md)
+
+### D-70. Prioritize the quickest accurate path to full LP terrain production
+
+21 November. The author reaffirmed the README goal of full LP terrain, including associated seas and islands. The bounded shore checks reused the existing stitch and native island controls. Corprey drains to Kunis and Sana Ger to Libera on the retained C2 elevations. Attempt 27 is held. [Coastal handoff and remaining scope](evidence/sh21/REPORT.md)
+
+### D-71. Release the Blue Hill Bay reference for the Corprey to Kunis pilot
+
+21 November. The author released the scoped Blue Hill Bay shore survey and asked where it supports the LP join, holding attempt 27 and the final sea polygons. The round used one NOAA raster and one classified tile under 180 owned seconds and 100,000,000 existing bytes. At the selected transect, survey support extends 116 m inland and 116 m offshore. The bed reaches -4.608 m NAVD88. One on-line dry land cell differs from the existing DEM by -0.072 m. The nearshore reference is qualified for bounded comparison. Shelf continuation and production acceptance remain open. [Evidence and limits](evidence/bh21/REPORT.md)
+
+### D-72. Test the Corprey to Kunis nearshore join at 6 and 12 km
+
+21 November. The author requested both fixture sizes, comparison against Blue Hill Bay at 50 and 100 m, and verification of native water, the outlet and fixed stage. Both sizes preserved the native controls. The endpoint-fitted grade gave 0.070 and 0.106 m excess fall. Both stations are outside the registered Kunis fill, which begins 1,188.75 m along the test axis. The source outlet terminates inside the fill. Attempt 27 and final sea polygons stay held. [Comparison and registration readback](evidence/nj21/REPORT.md)
+
+### D-73. Diagnose the Kunis registration gap and test one local shoreline control
+
+21 November. The author requested an offset diagnosis and a bounded control on both fixtures while holding attempt 27 and final sea polygons. The C2 contact lies 0.104536 world pixel east of the fill edge. Allowing the terminal C2 ocean cell to inherit Kunis from its connected mapped water assigns 456 additional wet samples on both fixtures and preserves the route, stage and bed. Production use and shoreline geometry remain open. [Evidence](evidence/ks21/REPORT.md)
+
+### D-74. Find and test the finest existing shoreline evidence at Corprey
+
+21 November. The author requested source discovery and a test of 50 m positional support on both fixtures. The registered LP drawings agree on the native transition, with center samples 3,184.96 m apart along the route. The two fixtures preserve the outlet and zero stage, but the evidence leaves the 50 m position unresolved. Attempt 27 and final sea polygons stay held. [Source and fixture checks](evidence/se21/REPORT.md)
+
+### D-75. Author the shared C2 corner for the Corprey pilot
+
+21 November. The author chose the shared C2 corner as the pilot's 50 m crossing and requested verification on both fixtures and a scope for the first 250 m shelf join. The exact corner at (6614.5, 5911.5), six-step route and 0 m stage pass. Existing reference support ends at 116 m. The first shelf cell includes 15 wet native samples and requires lateral bed support. Attempt 27 and final sea polygons remain held. [Binding and scoped shelf check](evidence/ac21/REPORT.md)
+
+### D-76. Check support for the first Kunis shelf cell
+
+21 November. The author approved the scoped first-cell support check and made construction conditional on survey coverage. All 15 wet samples were checked against the existing Blue Hill Bay DEM and classified returns. Three centers have support. The outlet line has support at 116 m only, through the 250 m limit checked. Neither the offset shelf center nor any far-face sample has support. The round stopped after one owned worker. The two fixture routes and 0 m stages remain exact. Attempt 27 and final sea polygons remain held. [Coverage by wet sample](evidence/sc21/REPORT.md)
+
+### D-77. Check NOAA H14187 on the Corprey shelf footprint
+
+22 November. The author released 180 owned seconds, 32,000,000 transfer bytes and 8,000,000 retained bytes to check H14187, stopping on unsupported datum or coverage. Sonar supplies the offset center, 137 to 250 m on the outlet line and 249/250 far-face samples. The 2017 lidar and 2025 sonar leave 20 centerline stations and 1,772 wet bins without elevations. Their vertical tie remains open. Attempt 27 and final sea polygons stay held. [Window and close](evidence/hs22/REPORT.md)
+
+### D-78. Release the bounded SHOALS check at Corprey
+
+22 November. The author released the station-first SHOALS check and the conditional wet-gap and datum comparisons. Twenty of 20 stations have bed support and elevations. SHOALS fills 1,573 of 1,772 wet gaps. NOAA VDatum was verified against the two survey overlaps, with residual differences quantified. The wet shelf still has 199 unsupported bins. Attempt 27 and final sea polygons remain held. [Measurements and limits](evidence/sl22/REPORT.md)
+
+### D-79. Test the masked Corprey shelf join on both fixtures
+
+22 November. The author directed that all 199 unsupported bins stay masked, the 116 and 137 m residuals be reported, and the original route and fixed stage be verified. Both saved shelf cells agree bit for bit. SHOALS minus the selected survey is -0.098 m and -0.173 m at the respective handoffs. All route and stage checks pass. Attempt 27 and final sea polygons remain held. [Fixture results](evidence/cj22/REPORT.md)
+
+### D-80. Diagnose and correct the Corprey far face on the bounded fixtures
+
+22 November. The author directed a bounded correction with all 199 gaps masked and the outlet and stage fixed. Flat extrapolation beyond the left strip center caused the 2.412 m error. Adding both surveyed edge heights reduced maximum error to 0.420 m on both fixtures. The 242 face samples outside the fit have 0.170 m RMSE. Attempt 27 and final sea polygons remain held. [Correction and readback](evidence/ff22/REPORT.md)
+
+### D-81. Diagnose and test the bounded Corprey shelf-interior correction
+
+22 November. The author directed testing on both fixtures with the face, missing bins, route and stage preserved. Two interior sonar cross-sections reduced the original 4.431 m maximum discrepancy to 0.351 m. The two fixture sizes agree exactly. Attempt 27 and final sea polygons remain held. [Interior measurements](evidence/si22/REPORT.md)
+
+### D-82. Diagnose and test the bounded shoreward correction at Corprey
+
+22 November. The author directed a two-fixture test preserving the face, all missing bins, outlet route and fixed stage. Two edge soundings reduced the full-interior discrepancy to 0.311 m RMSE and 2.254 m maximum. Attempt 27 and final sea polygons remain held. [Shoreward test](evidence/sw22/REPORT.md)
+
+### D-83. Diagnose and test the Corprey wet edge at 150 m
+
+22 November. The author directed a bounded test at the reported 2.254 m error on both fixtures. Two soundings inside the wet boundary reduced that error to 0.106 m. The full sonar-covered interior measures 0.205 m RMSE and 1.136 m maximum error. The face, gaps, outlet and stage pass. Attempt 27 and final sea polygons remain held. [Wet-edge test](evidence/we22/REPORT.md)
+
+### D-84. Diagnose and test the local Corprey error at 139.65 m
+
+22 November. The author directed a bounded test on both fixtures. The adjacent sonar bin predicts the target to 0.181 m. Full-interior RMSE and maximum are 0.20465 and 1.07233 m. All required controls pass. Attempt 27 and final sea polygons remain held. [Shallow-bin test](evidence/bs22/REPORT.md)
+
+### D-85. Diagnose and test the Corprey shelf error at 140.01 m
+
+22 November. The author directed a bounded test on both fixtures while preserving the face, gaps, route and stage. Fitting the adjacent southwest bin reduced the target residual to 0.224 m too deep. The full-interior maximum fell to 0.83633 m. Attempt 27 and final sea polygons remain held. [Near-axis test](evidence/ax22/REPORT.md)
+
+### D-86. Proceed toward full LP production
+
+22 November. The author directed the quickest viable path toward full terrain production. Bounded integration checks connected the island outlets to Minith and both offshore approaches to the archived sill. The D01/D15 contact preflight found two existing ocean exits. Attempt 27 and final sea polygons stay held. [Passage and land contact](evidence/mp22/REPORT.md)
+
+### D-87. Continue toward integrated LP terrain production
+
+22 November. The author directed further work on the quickest viable path. Two bounded shelf and basin handoffs preserve the Minith sill and water masks. The R116-4 prototype mouth masks connect the two R13 bodies to the main ocean in bounded fixtures. Physical grading, submerged sills and production terrain remain open. Attempt 27 and final sea polygons stay held. [Measurements](evidence/mb22/REPORT.md)
+
+### D-88. Two R13 fjord mouths on bounded fixtures, 22 November
+
+Under the author's direction to advance LP production, the existing R117 width, walls and sill and the R119 channel-floor implementation were tested at both mapped locations. Independent saved readback passed on 16 and 24 km fixtures at 50 and 250 m. The second mouth required lowering 73 dry cells, with protected heights exact and no new dry sink. The offshore profiles run to the Stage B minimum at -8 m. The intervening bed still lacks local controls. [Evidence and one-time close](evidence/fm22/REPORT.md)
+
+### D-89. R13 offshore shelf controls, 22 November
+
+The author requested both 250 m approaches and held attempt 27 and final sea polygons. The first reachable retained centers below -8 m measure -53.93 m and -9.16 m at native ocean route distances of 123.09 and 970.57 km. Both sills and stages stayed exact on saved readback. The routes through the preceding -8 m centers reach the same endpoints. The shelf tiles retain depth gaps explicitly. [Evidence and close](evidence/rs22/REPORT.md)
+
+### D-90. Coastal contact and application of R117, 23 November
+
+Under the author's direction to advance production, bounded D15/D01 grading was tested at both existing ocean exits. Guarding a misrouted source restores all 23 comparable assigned posts on the 16 km fixture and all 12 on the 8 km fixture. Forty-two of all 70 comparable large-fixture terminals match C2. Bank steepness remains unqualified. Existing R117-3 excludes legacy shelf geometry. The new R13 extracts carry only the authored sill depths and fixed stage along the comparison routes. No terrain acceptance or real run was requested. [Results and evidence](evidence/cb23/REPORT.md)
+
+## Author answers, 23 to 25 November 2026
+
+Sources for the verbatim answers and their questions are the [answer record](obligations/records/AUTHOR_ANSWERS_2026-11-23.md) and [plate corrections](obligations/records/AUTHOR_CORRECTIONS_2026-11-23.md).
+
+### D-91. Geography and height controls
+
+> Yes, the base
+
+> Whole rebuild
+
+> rebuild all october base revealed insufficiency of that path
+
+> Base for geography only
+
+> Reuse parts as tools
+
+> Pilot only
+
+Preserve feature positions and classes from the 1 October candidates. Carvers rebuild relief around authored numerical controls. The late-October rebuild and 9 November heights are historical. September components may serve individual, fixture-tested jobs. D-57 sinks belong to the pilot.
+
+### D-92. Plate corrections and island interiors
+
+> purple high plains would be part of fjordlands,  these district classifications look mostly correct but e021 should be highland plains and the whole area around the interior lake system is high lake and valley country.
+
+> Island interiors
+
+Use the northern fjord outlines and the island rules where applicable. Twelve mainland blocks remain unlabelled. The block assignments are proposals. D-102 refines the lake and highland boundaries.
+
+### D-93. Through-rivers and the climate baseline
+
+> In addition
+
+> Adopt the tuned pass
+
+Drawn through-rivers supplement the R97 super river. Identify and replay the tuned second climate generation before using it.
+
+### D-94. Twelve older questions
+
+> List them first
+
+> Close all twelve
+
+Close the twelve entries enumerated in the answer record. Their underlying geographical rules still apply.
+
+### D-95. Shared tile crossings and bank grades
+
+> Yes to both
+
+> Lighter for numbers
+
+> Use the lighter check
+
+Overlapping trunk-rooted tiles dispatch districts and share valley heights. A lighter grade may support scalar measurements. The three level-plain surface models still need a written grade, tested support and author-approved ranges. Shape and seed uses require full qualification.
+
+### D-96. Range fronts, plateaus, Sana Ger and shape review
+
+> By mountain type
+
+> Let them dissect
+
+> Alpine sharp, volcanic graded
+
+> Both are Sana Ger
+
+> Comparison only
+
+Collision, Andean and alpine fronts are sharp. Eroded, upland and volcanic fronts grade into the plain. Stated plateau heights hold. The island and arc both bear the name Sana Ger. The author judges shape on a like-for-like plate.
+
+### D-97. Eastern face of LP-E008
+
+> Yes, hinterland
+
+The face adjoining LP-E024 is hinterland. The front faces west. Attempts 24 to 26 and the frontal-thrust fit at station 5064 used the wrong role.
+
+### D-98. Named closed valleys
+
+> No, keep them
+
+On 24 November the three named valleys were retained against the general outlet rule. D-102 resolves the conflict with the specific P1 and P4 routing.
+
+### D-99. Precedence of specific rulings
+
+> specfic rulings over take general unless clarified. so if I clarfiy specific exceptions, and later state a general rule, surface the specfics for confirmation but it's presumed that the specifics survive the general.
+
+A later general rule preserves specific exceptions. Surface the pair for confirmation.
+
+### D-100. Range aprons and the plateau split
+
+> 1. ranges get modest apron. 2. split 604% dissected the rest guarded. 3. provide context here, what is being asked
+
+> Yes, 60/40
+
+Ranges get a modest apron. Sixty percent of ordinary small plateaus dissect and forty percent retain the 2 October seam guard. Individual assignments and apron dimensions remain open.
+
+### D-101. Summits and ridge shoulders
+
+> keep the original cores dominant, shoulders can rise close, but there should still be a peak where it was drawn.
+
+> correct, this is the interpretation. A peak can have a long ridge shoulder that branches or connects to another peak but the ridge shoulder should be lower then the peaks.
+
+Keep a peak at its drawn core. Each shoulder stays below the peaks it joins.
+
+### D-102. Basin routes, raised sea bed and lake-country extent
+
+> for p1 and p4 follow the 10/4 routing.
+
+> If LP-8 is Kav Alar or Num Ista then the west side is the collision front where lishan and palantine are colliding. the area between them and Kav oritha is a risen sea floor plain like you find in utah/nevada/colorado (geologically not climactically), where the base elevation is 3000-5000 feet with mountains and plains rising from that. if lp-8 is kav oritha, then the western side is the hinterlands.
+
+> if this is referring to the area south of carrand between kav orith and kav alar/num ista then see above for the description. it is a large area, so even with the general form being a raised sea bed, it should be geographically varied across it.
+
+> high lake and valley country should be anything within ~125 miles of the shores of lake osul, wuran, carrand, or saral.
+
+P1 drains east to the lake, P4 north to the Carrand and P2 stays closed. Kav Alar and Num Ista have western fronts. Kav Oritha has western hinterland. Between these ranges the base is 3,000 to 5,000 feet. LP-E021 shares that varied raised sea bed where it falls between the ranges. Its northern extent is unresolved. Measure lake country about 125 miles from the shores of Osul, Wuran, Carrand or Saral.
+
+### D-103. Island groups and range names
+
+> the farhold islands are between the libera and jenti. the isles of fain are what divide the palan, kunis, and runiric see picture.
+
+> these are the range names
+
+> Kav Caslia is the correct spelling, Num Granshi and Num Anasia are also the correctr ones.
+
+> Kav Lasi is correct
+
+LP-ISL-097 belongs to the Isles of Fain. In number order LP-R01 through LP-R06 are Num Anasia, Num Ri, Kav Oritha, Kav Alar, Num Ista and Kav Lasi. On the southern sheet Num Granshi and Kav Caslia await range numbers. Kav Ziem is AU-R03.
+
+### D-104. Scope of the ledger, layout and branch work
+
+On 23 November the author released the instance ledger ("Yes, build it") and the D09 review plate ("Yes, one layout"). The [existing layout receipt](obligations/records/out/LAYOUT_USE.json) identifies that plate. On 24 November the author prioritized the registry and guardrails ("Yes, do them first") and scoped Claude's implementation ("Claude, on a branch"). On 25 November the author requested the handoff, "prepare handoff for codex to continue work according to the audits results and current architected plan to terrain production". The merge decision remains with the author. [Registry history](obligations/README.md) · [25 November handoff](../../CEAROI_CLAUDE_TO_CODEX_HANDOFF_2026-11-25.md)
+
+### D-105. Attest, publish and merge PR 104
+
+On 25 November the author directed Codex to "proceed on work toward full terrain production". Asked specifically whether to publish the verified commits and merge PR 104 after a committed-revision attestation passes, the author answered "Yes, attest, publish and merge". This covers publication of the S0 changes. Terrain attempts, layouts and source acquisition retain their existing release conditions.
+
 ## Open decisions for the author
+
+**R13 fresh shelf and coastal grade.** R117-3 requires fresh geometry. D-89's v7 depths provide comparison data only. The shelf province, fresh bed profile and Minith shoulder morphology remain open. The D15/D01 outlet regressions now pass, while the wider coastal grade needs reference and terminal checks. [D-90 readback and controls](evidence/cb23/REPORT.md)
+
+**D-69 closed for this site by D-97.** The 5064 front fit lies on hinterland. Its dimensions are historical pilot measurements. An appropriate hinterland bank and operator remain open.
+
+**D-61, attempt 26, answered by D-62.** The two-district drainage pilot passed. D02 structural reference qualification and review of its valley morphology remain open. The full LP land and bathymetry build is still held. [Pilot record](evidence/jn21/REPORT.md)
+
+28. **Update D-54.** Item 3 passed at both sizes. The item 4 public-route search closed with zero additions and a three-core shortfall. [Result](evidence/ds21/REPORT.md). Earlier wording follows. Item 1 **answered by D-50** (ranges registered); item 2 **answered by D-51** (the variant plains_level_interior_v1 is built, calibrated and frozen in producer v152; round lf20, record `LEVEL_FORM_VARIANT_2026-11-20.md`). Items 3 and 4 open. Original: **Level-plain range registration and the near-pass margins (after D-49, round lb19 closed).** The four bare-earth windows are referee-bound through the existing reference code; the measured class envelope is slope p50 0.0673 to 0.1314 degrees, slope p90 0.2094 to 0.5465, 1 km mw relief 0.8165 to 2.0023 m, Hurst 0.1919 to 0.5777 (`evidence/lb19/measure_r2/out/LEVEL_BANK.json`; record `LEVEL_PLAIN_REFEREE_BINDING_2026-11-19.md`). The unchanged v151 level form, calibrated at two sizes and two target settings (the stop limit), lands slope p50 and relief inside the envelope on every run, slope p90 within 0.01 degrees below its floor and Hurst within 0.002 to 0.03 above its ceiling, with controls, drainage and limits exact. Decisions: (1) register the envelope as the level-plain referee ranges, or set adjusted bounds; (2) close the two 2-percent margins with a dedicated level-form variant (next scoped code task) or leave the form as is for now; (3) release an execution scope for a 50 to 100 km analytical plane (above the 262,144-cell guard) before producer integration; (4) three more bare-earth examples toward condition_targets' seven-core minimum (more 3DEP/HRDEM regions, raising the flagged USGS concentration). The DSM trio stays screen-grade (DTM contract rule); the 4 km keys have support only in Manitoba (section roads, recorded).
 
 27. Part (a) **answered by D-46** (committed, not pushed). Parts (b) and (c) open. Original: **Next scoped task and commit (after D-45).** (a) The level-plain work from D-40 through D-45 (decision entries, the two proposals, rounds lv18/lt18/lq18, ledger and retention updates) sits uncommitted on `claude/network-first-constructor-20261115` beside unrelated older changes; a scoped commit that leaves the two canon_final biology files and older untracked session work alone is recommended before further work. (b) Assign the referee-identical binding and level-plain form calibration (code with tests, measured against the lt18 envelope): Codex per D-34, or the Claude session under a scoped instruction. (c) The one to three drawn C-supplement rivers remain with the author at the author's pace.
 
@@ -422,7 +768,7 @@ Done, on `claude/network-first-constructor-20261115`: commit `7eca92866` carries
 21. **Answered:** integration by D-31; real attempt 23, one review layout and 0.7 GB by D-38. The run is complete and independently verified. The four unchanged ranges pass; morphology/appearance and terrain acceptance remain distinct author decisions. The older floor-based shape ranges quoted in historical option-A records were invalidated by D-35's support repair, not validated by this real run.
 
 1. Answered by D-6.
-7. **Adjusted path (D-15).** Go ahead with trunk-rooted, overlapping tiles in place of the fixed 1 km collar on the real frame, and with district dispatch inside the frame? See `PATH_ASSESSMENT_2026-11-15.md`.
+7. **Answered by D-95.** Original question (D-15). Go ahead with trunk-rooted, overlapping tiles in place of the fixed 1 km collar on the real frame, and with district dispatch inside the frame? See `PATH_ASSESSMENT_2026-11-15.md`.
 20. **Answered by D-40:** D chosen, with C as the supplement; B set aside; A had been tested under D-30 and run real under D-38. Original framing. **After the diagnosis (D-29).** The form presses channel rise under a 29 m ceiling, and at real distances nearly all channels sit near it, so the plain rises as a whole and valleys are shallow. The real examples behind the relief target are tilted plains (0.9 to 4.6 m per km); this plain falls 0.06 m per km. Which way forward? A: I change the form so large channels run on the coarse surface and only small ones climb, tested on a 100 km analytical plane first (no geography changes). B: the raise limit grows with distance from rivers, so the interior stands 50 to 100 m above the coarse surface. C: you draw more through-rivers on the plain. D: a plain this level is a different, lower-relief district class. Recommendation: A first; D is worth your view whatever A shows. See the record, section After D-29.
 19. Part (b) answered by D-29 (yes); part (a) answered by D-40 ("Not yet", judged on the attempt-23 comparison; the level plain goes to its own class). **After attempt 22.** (a) Does the plain on the review layout (details A and B of `evidence/ri16/render_r1/out/REVIEW.png`) read as the plains you intend at real scale? (b) May I diagnose on the fixture and the saved fields why valley floors stand 23 m above the coarse surface at real scale and uplands are only 10 m above them, before any further real attempt? Recommendation for (b): yes; it needs no attempt.
 18. Answered by D-28 (yes). **After the refused attempt 21.** Release a second real inland attempt? The first was refused by my trunk search after 25 s with no terrain built. The cause is diagnosed and repaired, a unit test reproduces it, and a read-only check shows the repaired searches connect the whole real frame. The unused layout and the unused 0.7 GB carry over if the author agrees. The height stages have still never run on real ground, so a later refusal remains possible. Recommendation: release it.
@@ -435,8 +781,8 @@ Done, on `claude/network-first-constructor-20261115`: commit `7eca92866` carries
 11. **Shape form (after D-18).** Does the saturating form at share 0.5 (plate `evidence/nf15/probe_r23/out/PLATE.png`) read closer to the plains you intend, and should it become the form carried forward? Separately: should the three shape measures become registered gates of the referee?
 10. **Generator shape (after D-17).** Add valley spacing and height distribution above valley floors as measured targets, and recalibrate the generator to them, before seeding or a real attempt?
 9. **Earth seeds (D-16).** Whether to run the one bounded fixture test of seeding after the floors-follow change. See `PATH_ASSESSMENT_2026-11-15.md`, section "Earth seeds".
-8. **Bank qualification grade (D-15).** Whether a lighter grade may serve scalar descriptors. Raised for judgement, no recommendation to weaken anything.
-2. Tile edges: may valleys cross a tile edge below the coarse height, with neighbouring tiles sharing the crossing heights? (Real form of option B.) The transfer cases add weight to this: inside a 30 m upward-only band the constructor passes three seeds of four, and the one correction tried traded slope for Hurst. A related, smaller question: may the raise limit on a plains component exceed the 30.13 m relief target? That is a registered construction number, so I have not changed it.
+8. **Answered by D-95.** Original bank qualification question (D-15). Whether a lighter grade may serve scalar descriptors. Raised for judgement, no recommendation to weaken anything.
+2. **Shared crossings answered by D-95.** Original question about tile edges: may valleys cross a tile edge below the coarse height, with neighbouring tiles sharing the crossing heights? (Real form of option B.) The transfer cases add weight to this: inside a 30 m upward-only band the constructor passes three seeds of four, and the one correction tried traded slope for Hurst. A related, smaller question: may the raise limit on a plains component exceed the 30.13 m relief target? That is a registered construction number, so I have not changed it.
    After D-7: tested on the fixture. Centred relief passes all four seeds with wide margins, and exposes decision 5.
 5. **Authored river level against district mean height.** At the fixture anchor the two are the same number (308.086 m), because the coarse surface has no valleys. Fine relief needs about 14 to 20 m between a valley floor and the district mean. Alternatives: (a) the authored level holds, valley floors sit at the coarse height near authored water, and the district mean ends above the coarse height (the upward-only form; it then needs a raise limit above the 30.13 m relief target to pass robustly, which is a registered number I have not changed); (b) the district mean holds and the authored level drops with the valley floors (changes an authored value); (c) keep both, which gives the raised table seen in `probe_r10` and is not acceptable. My recommendation is (a): the outlet level is an explicit authored control that downstream hydrology depends on, and the coarse mean is a placeholder.
    Answered by D-8: (a), the authored river level holds.

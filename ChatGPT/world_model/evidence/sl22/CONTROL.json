@@ -1,0 +1,68 @@
+{
+  "round": "sl22",
+  "authority": "D-78. Release the bounded SHOALS check at Corprey.",
+  "scope": "Check 117 to 136 m first by class 40. Only on a complete bridge check the lateral gaps and MLLW/NAVD88 tie. No construction.",
+  "wall_seconds": 180,
+  "transfer_bytes": 32000000,
+  "storage_bytes": 8000000,
+  "attempts_started": 0,
+  "layouts_started": 0,
+  "jobs": [
+    {
+      "id": "stations_r1",
+      "output_bytes": 1600000,
+      "memory_bytes": 4294967296,
+      "worker": "ChatGPT/world_model/evidence/sl22/stations.py",
+      "wall_seconds": 60,
+      "sha256": "a6d31d418a22a9fd1cd4aa31edf2ee7f3b6dfa237e5ea19bb977c01e5362526b"
+    },
+    {
+      "memory_bytes": 4294967296,
+      "output_bytes": 450000,
+      "worker": "ChatGPT/world_model/evidence/sl22/stations.py",
+      "wall_seconds": 40,
+      "sha256": "878667a1f9a0962a5d8c8c39cd2c084acb039f01f2b602b3e512d165b3dad9ab",
+      "id": "stations_r2"
+    },
+    {
+      "id": "gaps_r1",
+      "sha256": "67d8304872bdfc6756dc61eb25c3a5e3b43efa7a16b2dc90786f32f1df966536",
+      "output_bytes": 2300000,
+      "worker": "ChatGPT/world_model/evidence/sl22/gaps.py",
+      "wall_seconds": 85,
+      "memory_bytes": 4294967296
+    },
+    {
+      "output_bytes": 200000,
+      "worker": "ChatGPT/world_model/evidence/sl22/verify.py",
+      "wall_seconds": 82,
+      "id": "verify_r1",
+      "sha256": "307ef649ac79388769b4181fc341fd2fe88ed4c6cd0e203b9d8269238a1652d0",
+      "memory_bytes": 4294967296
+    },
+    {
+      "memory_bytes": 4294967296,
+      "output_bytes": 150000,
+      "wall_seconds": 45,
+      "sha256": "d169c1db4f38d34e2665852cb2300541c1b0bedf9bd6471f9f6b7b76cc3df9dd",
+      "worker": "ChatGPT/world_model/evidence/sl22/readback.py",
+      "id": "readback_r1"
+    },
+    {
+      "sha256": "d64119f0e9ee8d0ac817628b81dc4785fc7c712eba5566e26f9761c27c152aec",
+      "memory_bytes": 4294967296,
+      "id": "missing_r1",
+      "wall_seconds": 20,
+      "output_bytes": 200000,
+      "worker": "ChatGPT/world_model/evidence/sl22/missing.py"
+    },
+    {
+      "memory_bytes": 4294967296,
+      "output_bytes": 200000,
+      "wall_seconds": 20,
+      "sha256": "4e42167c024346ae933ee56f0f5f4cad78034e1501c62291e5fcf61cf310a3e2",
+      "worker": "ChatGPT/world_model/evidence/sl22/missing.py",
+      "id": "missing_r2"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "round": "bh21",
+  "authority": "D-71. Release the Blue Hill Bay reference as scoped.",
+  "scope": "One NOAA Riegl 8527 DEM, metadata, bounded 8525 ground and bed support against the retained Blue Hill Bay land DEM. Corprey and Kunis reference only.",
+  "wall_seconds": 180,
+  "storage_bytes": 100000000,
+  "attempts_started": 0,
+  "layouts_started": 0,
+  "jobs": [
+    {
+      "wall_seconds": 85,
+      "memory_bytes": 4294967296,
+      "output_bytes": 65000000,
+      "worker": "ChatGPT/world_model/evidence/bh21/acquire.py",
+      "id": "acquire_r1",
+      "sha256": "8fbae16811e920c10214427c883b42d72e63689bddf749f848407f39c2d5ccc6"
+    },
+    {
+      "sha256": "d4a8e232b24dc0f0d73f5eb355a35b8efa43ab054c04fcd1257130453f210036",
+      "worker": "ChatGPT/world_model/evidence/bh21/acquire.py",
+      "wall_seconds": 86,
+      "memory_bytes": 4294967296,
+      "output_bytes": 65000000,
+      "id": "acquire_r2"
+    },
+    {
+      "sha256": "6b5a4d8ed05766b8692b4c97149234a3b01f1cbe6485ad224b56bda8d9e8b0ee",
+      "worker": "ChatGPT/world_model/evidence/bh21/support.py",
+      "memory_bytes": 4294967296,
+      "output_bytes": 20500000,
+      "wall_seconds": 48,
+      "id": "support_r1"
+    },
+    {
+      "worker": "ChatGPT/world_model/evidence/bh21/support.py",
+      "id": "support_r2",
+      "memory_bytes": 4294967296,
+      "output_bytes": 20500000,
+      "sha256": "3b4d4e87e3fe76eca9e512a2b512ca8f24e9616d7bd9e74519390806287be73d",
+      "wall_seconds": 56
+    },
+    {
+      "memory_bytes": 4294967296,
+      "id": "measure_r1",
+      "output_bytes": 3000000,
+      "sha256": "c6fa66c5c78469eb9527721aac41afebedb1ef29b6592aae868bb8efe8d39038",
+      "wall_seconds": 49,
+      "worker": "ChatGPT/world_model/evidence/bh21/measure.py"
+    },
+    {
+      "wall_seconds": 49,
+      "memory_bytes": 4294967296,
+      "worker": "ChatGPT/world_model/evidence/bh21/measure.py",
+      "id": "measure_r2",
+      "output_bytes": 3000000,
+      "sha256": "30b155fdca5a5cd3d5600e22bf012b34e8df00990dc9ee48737d2a31e2e464d0"
+    },
+    {
+      "worker": "ChatGPT/world_model/evidence/bh21/verify.py",
+      "sha256": "3fba2d89ba717b25fc0a7e3543a3465ce177a3b712c433c6dcb987b5a0759d14",
+      "id": "verify_r1",
+      "output_bytes": 2500000,
+      "wall_seconds": 35,
+      "memory_bytes": 4294967296
+    },
+    {
+      "worker": "ChatGPT/world_model/evidence/bh21/verify.py",
+      "memory_bytes": 4294967296,
+      "output_bytes": 2500000,
+      "wall_seconds": 30,
+      "sha256": "a670bdc15dd75132a666ae177b12aa4ecbe347cdcedcd67bfd0870092544ecfb",
+      "id": "verify_r2"
+    }
+  ]
+}

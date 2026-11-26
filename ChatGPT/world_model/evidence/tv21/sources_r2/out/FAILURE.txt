@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\ChatGPT\world_model\evidence\tv21\sources.py", line 835, in <module>
+    audit(a.root.resolve(), a.out)
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\ChatGPT\world_model\evidence\tv21\sources.py", line 793, in audit
+    structure = ({p["section"]: contact_readback(root, dem, site, p, inventory) for p in placed}
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\ChatGPT\world_model\evidence\tv21\sources.py", line 616, in contact_readback
+    return mapped_readback(root, dem, site, matched, inventory)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\ChatGPT\world_model\evidence\tv21\sources.py", line 523, in mapped_readback
+    np.testing.assert_array_equal(med, anchors["terrain_upstream_direction_witness_m"])
+  File "C:\Users\Zakalwe\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\site-packages\numpy\testing\_private\utils.py", line 1054, in assert_array_equal
+    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,
+  File "C:\Users\Zakalwe\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\site-packages\numpy\testing\_private\utils.py", line 806, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Arrays are not equal
+
+(shapes (7,), (2,) mismatch)
+ ACTUAL: array([466.231045, 464.448647, 468.010128, 470.358784, 485.786182,
+       471.69025 , 473.951496])
+ DESIRED: array([496.073441, 444.210197])

@@ -1,0 +1,102 @@
+{
+  "schema": "level-plain-registered-ranges-v1",
+  "registered_utc": "2026-11-20T22:02:47.884052+00:00",
+  "authority": "Author D-50: \"Register ranges\" (20 November 2026), on open decision 28 item 1",
+  "district_class": "level_interior_plain",
+  "referee_ranges": {
+    "slope_p50_deg": [
+      0.06728725272016169,
+      0.13137296103413482
+    ],
+    "slope_p90_deg": [
+      0.20937604352502218,
+      0.5464557850278497
+    ],
+    "relief_1km_mw_m": [
+      0.8165436553955079,
+      2.0022555541992233
+    ],
+    "structure_hurst": [
+      0.19192217536355302,
+      0.5777295002428141
+    ]
+  },
+  "construction": "Observed ranges over full frames and halves of the four referee-bound bare-earth examples, by the same reference code, floors, windows, Hurst lags and stability rule as the registered rolling-plain ranges (describe FLOORS_V2, conditioning_ranges).",
+  "examples": {
+    "us_redriver": {
+      "frame": {
+        "path": "ChatGPT/world_model/evidence/lb19/frame_r1/out/us_redriver/FRAME.npz",
+        "sha256": "e1a2debcf7bd8396ace8fdf6c1a897498fced16ce1c8995cb8d2c3351143e5d1"
+      },
+      "area_km2": 1650.1837
+    },
+    "us_delta": {
+      "frame": {
+        "path": "ChatGPT/world_model/evidence/lb19/frame_r1/out/us_delta/FRAME.npz",
+        "sha256": "fd429c8d5bd7dfb64732260bfaea6e86a7e8a795b8cef63556d07f02f0ab33c2"
+      },
+      "area_km2": 1924.265
+    },
+    "us_florida": {
+      "frame": {
+        "path": "ChatGPT/world_model/evidence/lb19/frame_r1/out/us_florida/FRAME.npz",
+        "sha256": "de67c910f97fd3234f79f653ca804a70462cb094ca10493eb2fd9c37ef1aab6d"
+      },
+      "area_km2": 1993.5312
+    },
+    "ca_agassiz": {
+      "frame": {
+        "path": "ChatGPT/world_model/evidence/lb19/frame_r1/out/ca_agassiz/FRAME.npz",
+        "sha256": "59cbac24c4939d5741aa38c99729f3821a85b9379587e1e98fdf0d11ec686d8b"
+      },
+      "area_km2": 1655.474
+    }
+  },
+  "lineage": {
+    "bank": {
+      "path": "ChatGPT/world_model/evidence/lb19/measure_r2/out/LEVEL_BANK.json",
+      "sha256": "22da746df0c7246eec6a2c1cacd6997152d2dbf264d99c5f0fec741a07bd62c3"
+    },
+    "verification": {
+      "path": "ChatGPT/world_model/evidence/lb19/verify_r1/out/VERIFY.json",
+      "sha256": "ce8245bb1af67358c7fa58bf0f638a6ce0d2b90c1529fada8ce68c887aa8accb"
+    },
+    "calibration": {
+      "path": "ChatGPT/world_model/evidence/lb19/probe_r6/out/REPORT.json",
+      "sha256": "b21f177de7efe11f2d28db23ae1817e85c2b756b693d5601582fbf8aaf8fca86"
+    },
+    "measurement_code": [
+      {
+        "path": "ChatGPT/world_model/reference_use.py",
+        "sha256": "998abda53176bd90329aa3760782a07012aff6b0b679438a0de083060d6e65c7"
+      },
+      {
+        "path": "ChatGPT/world_model/district_descriptors.py",
+        "sha256": "5e09d222b7dc6a0fc5b941b1da41b54ad1c1ff133045476a60c4fc5b0296af4e"
+      },
+      {
+        "path": "ChatGPT/world_model/evidence/lb19/measure.py",
+        "sha256": "e5dc2abf6f07ebbf64f05730c4380fa31a1303de0206f81d4062d94b0c195d6d"
+      }
+    ]
+  },
+  "observed_not_registered": {
+    "relief_4km_mw_m": [
+      1.9386859130859477,
+      1.9386859130859477
+    ],
+    "hypsometric_4km_mw": [
+      0.4016886969158052,
+      0.4016886969158052
+    ],
+    "note": "Single-example (Manitoba) support only: section-line road exclusions defeat every US 4 km stencil; observed context, not a gate."
+  },
+  "limitations": [
+    "Four referee-grade examples; district_carver.condition_targets requires 7 to 15 qualified cores, so seeded target mixing stays unavailable until at least three more bare-earth examples qualify.",
+    "The three GLO-30 DSM windows (Alfold, Pampas, Riverine) are screen-grade and outside this registration: the reference-use contract requires ground-model lineage.",
+    "These ranges bind the level_interior_plain class only; the rolling_dendritic_plains registered ranges are unchanged.",
+    "Registration is not terrain acceptance; the form calibration (lb19 probe_r6) stands at slope p90 up to 0.01 degrees below the floor and Hurst up to 0.03 above the ceiling."
+  ],
+  "rolling_plain_ranges_unchanged": true,
+  "scientific_acceptance": false
+}

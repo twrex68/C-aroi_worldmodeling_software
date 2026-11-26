@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\ChatGPT\world_model\evidence\cv21\search.py", line 497, in <module>
+    run(args.root.resolve(),args.out.resolve())
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\ChatGPT\world_model\evidence\cv21\search.py", line 455, in run
+    summary,kept=search_site(root,site,records,locus)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\ChatGPT\world_model\evidence\cv21\search.py", line 395, in search_site
+    lines, trace_inputs=traces(grid,records,root)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\ChatGPT\world_model\evidence\cv21\search.py", line 131, in traces
+    datasets = [(name, feats, src) for name, feats, src, role in tv.charm_layers(path,grid) if role=="faults"]
+                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\ChatGPT\world_model\evidence\tv21\reference_r1_source.py", line 226, in charm_layers
+    yield name, [feature for feature, _ in shape_records(archive, name, box)], crs, role
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\ChatGPT\world_model\evidence\sq21\references.py", line 215, in shape_records
+    geometry = esri_geometry({"rings": rings}) if shape_type in (5, 15, 25) else esri_geometry({"paths": rings})
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\ChatGPT\world_model\evidence\sq21\references.py", line 140, in esri_geometry
+    raise ValueError("Unpaired ArcGIS polygon hole")
+ValueError: Unpaired ArcGIS polygon hole

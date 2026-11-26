@@ -1,0 +1,66 @@
+{
+  "run_id": "fq21",
+  "decision": "D-56",
+  "authority": "Read-only D02 reference morphology and native control preflight, bounded tests of numeric support, section geometry, native routing and protection contracts. Estimate under 90 seconds per job. The real join is a proposal.",
+  "attempts_started": 0,
+  "layouts_started": 0,
+  "source_acquisition": false,
+  "jobs": [
+    {
+      "id": "native_r1",
+      "wall_seconds": 120,
+      "worker": "ChatGPT/world_model/evidence/fq21/native.py",
+      "sha256": "20b71ab4d2a55c7c619b1dc0378e9d738e3abc49273d18ee22dd080a6cf2b3c4",
+      "memory_bytes": 4294967296,
+      "output_bytes": 12000000
+    },
+    {
+      "wall_seconds": 120,
+      "memory_bytes": 4294967296,
+      "sha256": "9cdb40d32701ef819af9207e47377b1a523be80eecf4299ee095763df8a5aebb",
+      "id": "native_r2",
+      "worker": "ChatGPT/world_model/evidence/fq21/native_r2.py",
+      "output_bytes": 12000000
+    },
+    {
+      "sha256": "86b1926d70a96fe0856ce433c66fd6f4e5b3d40709d50ebb2315cf337a1d012a",
+      "memory_bytes": 4294967296,
+      "wall_seconds": 120,
+      "id": "measure_r1",
+      "worker": "ChatGPT/world_model/evidence/fq21/measure.py",
+      "output_bytes": 12000000
+    },
+    {
+      "output_bytes": 12000000,
+      "wall_seconds": 120,
+      "id": "verify_r1",
+      "sha256": "99ba07b98b63e6173ca5d8b97e70b92ff614ff0dff50377846cab873ab9ada57",
+      "worker": "ChatGPT/world_model/evidence/fq21/verify.py",
+      "memory_bytes": 4294967296
+    },
+    {
+      "sha256": "ec47fa08d08f60e2d7ed866a837e98229c73a70cdf25426219c966bb75a936a6",
+      "output_bytes": 12000000,
+      "id": "verify_r2",
+      "wall_seconds": 120,
+      "worker": "ChatGPT/world_model/evidence/fq21/scope.py",
+      "memory_bytes": 4294967296
+    },
+    {
+      "output_bytes": 12000000,
+      "worker": "ChatGPT/world_model/evidence/fq21/compare_routes.py",
+      "wall_seconds": 120,
+      "id": "native_r3",
+      "memory_bytes": 4294967296,
+      "sha256": "2fec766e388c89f7ddd805c5b728069458e97dba1e5aafc192e582265f6c52da"
+    },
+    {
+      "worker": "ChatGPT/world_model/evidence/fq21/crosswalk.py",
+      "id": "native_r4",
+      "sha256": "0a7e783c9c5b48fa5d14ca07519556c070076255ef1ed8976bbf24ea9ee3db6b",
+      "output_bytes": 12000000,
+      "memory_bytes": 4294967296,
+      "wall_seconds": 120
+    }
+  ]
+}

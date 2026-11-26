@@ -1,0 +1,4081 @@
+{
+  "status": "HELD_STRUCTURAL_SECTION",
+  "selection": {
+    "lp_target": {
+      "witness": "L8 5064",
+      "chart_yx": [
+        2542,
+        374
+      ],
+      "upstream_distance_m": 741.0,
+      "angle_to_front_strike_deg": 85.61
+    },
+    "half_spans_m": [
+      1000,
+      2000
+    ],
+    "prespecified_rule": "Linear-reference 741 m upstream from the nearest verified typed thrust crossing by the IGN mapped Chéran. Retain an explicitly contextual geosite fallback if the thrust line is unresolved. Select no station by measured width or incision.",
+    "branch_rule": "Use the named IGN line for the matched wet reach and terrain levels to identify its upstream direction. Elsewhere use strict 50 m projected D8 with the largest contributing upstream branch and stable local cell ID as tie. Sample perpendicular to a chord formed at ±250 m along the channel.",
+    "alternatives_rule": "Evaluate 500–1250 m at 50 m intervals on that same upstream line and prefer the closest station to 741 m where both limited-use spans qualify. Hold all actual exclusions and numeric refusals. No candidate is ranked by width or depth.",
+    "dry_screen": "All bracketed valley stations in the retained query domains, using mapped water and works as positive holds. Lack of mapped intersection is a lead; complete mapped roles and dated coverage are required to qualify."
+  },
+  "old_fixed_span_grade": {
+    "VISIBLE_PROFILE_WITH_MAPPED_EXCLUSIONS": 30,
+    "HELD_NUMERIC_GEOMETRY": 6
+  },
+  "old_fixed_span_count": 36,
+  "matched_reference_scope": "Section-support evidence only; no source bank admission or registered target changes",
+  "sites": [
+    {
+      "id": "pallars_prepyrenees",
+      "source": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\district_spain_samples_20261110\\out\\pallars_prepyrenees.tif",
+      "sha256": "e775872e05987217f2334698fa9e98194881c8ff7320fe717dc8f9ab3f97c8fe",
+      "crs": "EPSG:25830",
+      "working_bounds": [
+        830075.0,
+        4687925.0,
+        835475.0,
+        4691625.0
+      ],
+      "working_50m_shape": [
+        74,
+        108
+      ],
+      "finite_groups": 7992,
+      "structural_stratum": {
+        "context": "Collegats tectonically controlled gorge in the southern Pyrenean fold-and-thrust belt",
+        "documented_elements": "Lower Cretaceous exposures, structure of the gorge, and travertines",
+        "source": "https://info.igme.es/ielig/LIGInfo.aspx?codigo=CAT11902"
+      },
+      "station_search_bounds": [
+        830516.6254549514,
+        4688364.275130295,
+        835072.263225746,
+        4691181.053299596
+      ],
+      "source_records": [
+        {
+          "site": "pallars_prepyrenees",
+          "key": "icgc_units",
+          "semantic": "geology_map",
+          "format": "wms_png",
+          "bbox": [
+            335746,
+            4682181,
+            340484,
+            4685309
+          ],
+          "dimensions": [
+            948,
+            626
+          ],
+          "epsg": 25831,
+          "layer": "unitats-geologiques-50000",
+          "edition": "ICGC territorial geology 1:50,000, service update March 2026",
+          "url": "https://geoserveis.icgc.cat/servei/catalunya/geologia-territorial/wms?service=WMS&request=GetMap&version=1.3.0&layers=unitats-geologiques-50000&styles=&format=image%2Fpng&transparent=true&crs=EPSG%3A25831&bbox=335746%2C4682181%2C340484%2C4685309&width=948&height=626",
+          "status": "RETAINED",
+          "content_type": "image/png",
+          "effective_url": "https://geoserveis.icgc.cat/servei/catalunya/geologia-territorial/wms?service=WMS&request=GetMap&version=1.3.0&layers=unitats-geologiques-50000&styles=&format=image%2Fpng&transparent=true&crs=EPSG%3A25831&bbox=335746%2C4682181%2C340484%2C4685309&width=948&height=626",
+          "path": "ChatGPT/world_model/evidence/sq21/acquire_r1/out/icgc_units/response.bin",
+          "sha256": "4a219c2677b8298f71bca1219c54b6000d2fa6226f5604046b95fa4209f4b4d5",
+          "bytes": 49949,
+          "result": "MAPPED_IMAGE",
+          "working_groups_intersected": 5937
+        },
+        {
+          "site": "pallars_prepyrenees",
+          "key": "icgc_faults",
+          "semantic": "fault_map",
+          "format": "wms_png",
+          "bbox": [
+            335746,
+            4682181,
+            340484,
+            4685309
+          ],
+          "dimensions": [
+            948,
+            626
+          ],
+          "epsg": 25831,
+          "layer": "falles-50000",
+          "edition": "ICGC territorial geology 1:50,000, service update March 2026",
+          "url": "https://geoserveis.icgc.cat/servei/catalunya/geologia-territorial/wms?service=WMS&request=GetMap&version=1.3.0&layers=falles-50000&styles=&format=image%2Fpng&transparent=true&crs=EPSG%3A25831&bbox=335746%2C4682181%2C340484%2C4685309&width=948&height=626",
+          "status": "RETAINED",
+          "content_type": "image/png",
+          "effective_url": "https://geoserveis.icgc.cat/servei/catalunya/geologia-territorial/wms?service=WMS&request=GetMap&version=1.3.0&layers=falles-50000&styles=&format=image%2Fpng&transparent=true&crs=EPSG%3A25831&bbox=335746%2C4682181%2C340484%2C4685309&width=948&height=626",
+          "path": "ChatGPT/world_model/evidence/sq21/acquire_r1/out/icgc_faults/response.bin",
+          "sha256": "a5e3203846ceb961116a468318715ae6a9922c1b6119cfbdd7eaa8585ea9e556",
+          "bytes": 12459,
+          "result": "MAPPED_IMAGE",
+          "working_groups_intersected": 455
+        },
+        {
+          "site": "pallars_prepyrenees",
+          "key": "icgc_water",
+          "semantic": "water",
+          "format": "wms_png",
+          "bbox": [
+            335746,
+            4682181,
+            340484,
+            4685309
+          ],
+          "dimensions": [
+            948,
+            626
+          ],
+          "epsg": 25831,
+          "layer": "130_hidrografia_p,160_hidrografia_eixos_l",
+          "edition": "RTT v1.0 (2024)",
+          "url": "https://geoserveis.icgc.cat/servei/catalunya/topografia-territorial/wms?service=WMS&request=GetMap&version=1.3.0&layers=130_hidrografia_p%2C160_hidrografia_eixos_l&styles=&format=image%2Fpng&transparent=true&crs=EPSG%3A25831&bbox=335746%2C4682181%2C340484%2C4685309&width=948&height=626",
+          "status": "RETAINED",
+          "content_type": "image/png",
+          "effective_url": "https://geoserveis.icgc.cat/servei/catalunya/topografia-territorial/wms?service=WMS&request=GetMap&version=1.3.0&layers=130_hidrografia_p%2C160_hidrografia_eixos_l&styles=&format=image%2Fpng&transparent=true&crs=EPSG%3A25831&bbox=335746%2C4682181%2C340484%2C4685309&width=948&height=626",
+          "path": "ChatGPT/world_model/evidence/sq21/acquire_r1/out/icgc_water/response.bin",
+          "sha256": "43c131d0eb24404c3b82d51f1221e3128adfd320d6857f47008071f98ba124d7",
+          "bytes": 16251,
+          "result": "MAPPED_IMAGE",
+          "working_groups_intersected": 179
+        },
+        {
+          "site": "pallars_prepyrenees",
+          "key": "icgc_works",
+          "semantic": "works",
+          "format": "wms_png",
+          "bbox": [
+            335746,
+            4682181,
+            340484,
+            4685309
+          ],
+          "dimensions": [
+            948,
+            626
+          ],
+          "epsg": 25831,
+          "layer": "110_transports_p,230_transports_eixos_l,100_construccions_p,140_construccions_passarel-la_p",
+          "edition": "RTT v1.0 (2024)",
+          "url": "https://geoserveis.icgc.cat/servei/catalunya/topografia-territorial/wms?service=WMS&request=GetMap&version=1.3.0&layers=110_transports_p%2C230_transports_eixos_l%2C100_construccions_p%2C140_construccions_passarel-la_p&styles=&format=image%2Fpng&transparent=true&crs=EPSG%3A25831&bbox=335746%2C4682181%2C340484%2C4685309&width=948&height=626",
+          "status": "RETAINED",
+          "content_type": "image/png",
+          "effective_url": "https://geoserveis.icgc.cat/servei/catalunya/topografia-territorial/wms?service=WMS&request=GetMap&version=1.3.0&layers=110_transports_p%2C230_transports_eixos_l%2C100_construccions_p%2C140_construccions_passarel-la_p&styles=&format=image%2Fpng&transparent=true&crs=EPSG%3A25831&bbox=335746%2C4682181%2C340484%2C4685309&width=948&height=626",
+          "path": "ChatGPT/world_model/evidence/sq21/acquire_r1/out/icgc_works/response.bin",
+          "sha256": "20f20e81ed875ac5a5d347545b714bb1a384afeddf7f1ed53067478f0f9bb6ea",
+          "bytes": 18802,
+          "result": "MAPPED_IMAGE",
+          "working_groups_intersected": 484
+        },
+        {
+          "site": "pallars_prepyrenees",
+          "key": "igme_geosite",
+          "format": "arcgis_json",
+          "epsg": 25831,
+          "semantic": "geosite_extent",
+          "edition": "IGME IELIG, frozen CAT11902 inventory response",
+          "url": "https://mapas.igme.es/gis/rest/services/BasesDatos/IGME_IELIG/MapServer/0/query?where=CODIGO%3D%27CAT11902%27&returnGeometry=true&outSR=25831&outFields=%2A&f=json",
+          "status": "RETAINED",
+          "path": "ChatGPT/world_model/evidence/sq21/acquire_r3/out/igme_geosite/response.bin",
+          "sha256": "d9400812ff5aadc49963ff8272ba1e76dc454b68b23508b82cc53d9304ac1a9a",
+          "bytes": 6091,
+          "mapped_layer": "igme_geosite",
+          "result": "MAPPED_VECTOR",
+          "response_complete": true,
+          "feature_count": 1,
+          "working_groups_intersected": 95
+        }
+      ],
+      "search_counts": {
+        "route_nodes_examined": 2278,
+        "tangent_refusals": 1142,
+        "profiles_evaluated": 1136,
+        "profiles_with_measured_span": 209,
+        "profiles_with_both_spans_measured": 16,
+        "profiles_with_any_mapped_clean_screen": 0,
+        "profiles_with_both_spans_mapped_clean_screen": 0,
+        "profiles_with_any_no_mapped_intersections": 137,
+        "profiles_with_both_spans_no_mapped_intersections": 0,
+        "dry_structurally_qualified_spans": 0,
+        "2000m_incomplete_numeric_support": 395,
+        "2000m_incomplete_structural_roles": 1136,
+        "4000m_incomplete_numeric_support": 1014,
+        "4000m_incomplete_structural_roles": 1136,
+        "4000m_mapped_water": 646,
+        "4000m_mapped_works": 830,
+        "2000m_mapped_works": 543,
+        "2000m_mapped_water": 228,
+        "2000m_uncertain_axis_at_search_limit": 342,
+        "2000m_no_bilateral_relief": 207,
+        "4000m_uncertain_axis_at_search_limit": 70,
+        "4000m_no_bilateral_relief": 19
+      },
+      "mapped_crossing": null,
+      "kept_profiles": 8,
+      "limited_visible_matches": 0,
+      "clean_structural_matches": 0
+    },
+    {
+      "id": "bauges",
+      "source": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\district_france_mosaic_20261110\\out\\bauges.tif",
+      "sha256": "76caa66b6e2bc744a22a62f6a219534a6ad7d41197da13faa7debadcdf92be56",
+      "crs": "EPSG:32632",
+      "working_bounds": [
+        267325.0,
+        5068350.0,
+        274875.0,
+        5075900.0
+      ],
+      "working_50m_shape": [
+        151,
+        151
+      ],
+      "finite_groups": 22801,
+      "structural_stratum": {
+        "context": "Chéran canyon at the western outer thrust of the Bauges",
+        "documented_elements": "Cross-section through a ramp anticline, outer thrust and the boundary of the Albanais molasse basin",
+        "source": "https://geoparc.parcdesbauges.com/geosite/canyon-du-cheran-au-pont-de-labime/",
+        "role_source": "https://geoparc.parcdesbauges.com/geosite/cluse-de-bange/",
+        "inventory": "https://carmen.carmencarto.fr/IHM/metadata/RHA/Publication/GEOLOGIE/RHA-74441.pdf"
+      },
+      "station_search_bounds": [
+        267744.838536297,
+        5068787.406635292,
+        274457.182495534,
+        5075473.915514245
+      ],
+      "source_records": [
+        {
+          "site": "bauges",
+          "key": "brgm_geology",
+          "semantic": "geology_map",
+          "format": "wms_png",
+          "bbox": [
+            671067,
+            5739633,
+            677299,
+            5745843
+          ],
+          "dimensions": [
+            1247,
+            1242
+          ],
+          "epsg": 3857,
+          "layer": "SCAN_D_GEOL50",
+          "edition": "BRGM geological map sheets 1:50,000; individual sheet edition varies",
+          "url": "https://geoservices.brgm.fr/geologie?service=WMS&request=GetMap&version=1.3.0&layers=SCAN_D_GEOL50&styles=&format=image%2Fpng&transparent=true&crs=EPSG%3A3857&bbox=671067%2C5739633%2C677299%2C5745843&width=1247&height=1242",
+          "status": "RETAINED",
+          "content_type": "text/html; charset=utf-8",
+          "effective_url": "https://geoservices.brgm.fr/geologie?service=WMS&request=GetMap&version=1.3.0&layers=SCAN_D_GEOL50&styles=&format=image%2Fpng&transparent=true&crs=EPSG%3A3857&bbox=671067%2C5739633%2C677299%2C5745843&width=1247&height=1242",
+          "path": "ChatGPT/world_model/evidence/sq21/acquire_r1/out/brgm_geology/response.bin",
+          "sha256": "c585ed2db872e582e2c551b59441126c49f39d840e3b77bef0dc06443d296ab0",
+          "bytes": 246,
+          "result": "HELD_SOURCE",
+          "reason": "RasterioIOError: 'C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\ChatGPT\\world_model\\evidence\\sq21\\acquire_r1\\out\\brgm_geology\\response.bin' not recognized as being in a supported file format."
+        },
+        {
+          "site": "bauges",
+          "key": "ign_water",
+          "semantic": "water",
+          "format": "wfs_json",
+          "bbox": [
+            935236.578,
+            6520714.486,
+            939738.88,
+            6525188.431
+          ],
+          "epsg": 2154,
+          "layer": "BDTOPO_V3:surface_hydrographique",
+          "edition": "IGN BD TOPO v3 live service",
+          "url": "https://data.geopf.fr/wfs/ows?service=WFS&request=GetFeature&version=2.0.0&typeNames=BDTOPO_V3%3Asurface_hydrographique&bbox=935236.578%2C6520714.486%2C939738.88%2C6525188.431%2CEPSG%3A2154&srsName=EPSG%3A2154&outputFormat=application%2Fjson&count=2500",
+          "status": "RETAINED",
+          "content_type": "application/json;charset=UTF-8",
+          "effective_url": "https://data.geopf.fr/wfs/ows?service=WFS&request=GetFeature&version=2.0.0&typeNames=BDTOPO_V3%3Asurface_hydrographique&bbox=935236.578%2C6520714.486%2C939738.88%2C6525188.431%2CEPSG%3A2154&srsName=EPSG%3A2154&outputFormat=application%2Fjson&count=2500",
+          "path": "ChatGPT/world_model/evidence/sq21/acquire_r1/out/ign_water/response.bin",
+          "sha256": "ce7476c193509e0e1490157bf698a4966486535bd2863909581c580755eacbc1",
+          "bytes": 391351,
+          "mapped_layer": "ign_water",
+          "result": "MAPPED_VECTOR",
+          "response_complete": true,
+          "feature_count": 27,
+          "working_groups_intersected": 370
+        },
+        {
+          "site": "bauges",
+          "key": "ign_water_lines",
+          "semantic": "water",
+          "format": "wfs_json",
+          "bbox": [
+            935236.578,
+            6520714.486,
+            939738.88,
+            6525188.431
+          ],
+          "epsg": 2154,
+          "layer": "BDTOPO_V3:cours_d_eau",
+          "edition": "IGN BD TOPO v3 live service",
+          "url": "https://data.geopf.fr/wfs/ows?service=WFS&request=GetFeature&version=2.0.0&typeNames=BDTOPO_V3%3Acours_d_eau&bbox=935236.578%2C6520714.486%2C939738.88%2C6525188.431%2CEPSG%3A2154&srsName=EPSG%3A2154&outputFormat=application%2Fjson&count=2500",
+          "status": "RETAINED",
+          "content_type": "application/json;charset=UTF-8",
+          "effective_url": "https://data.geopf.fr/wfs/ows?service=WFS&request=GetFeature&version=2.0.0&typeNames=BDTOPO_V3%3Acours_d_eau&bbox=935236.578%2C6520714.486%2C939738.88%2C6525188.431%2CEPSG%3A2154&srsName=EPSG%3A2154&outputFormat=application%2Fjson&count=2500",
+          "path": "ChatGPT/world_model/evidence/sq21/acquire_r1/out/ign_water_lines/response.bin",
+          "sha256": "31e2aa4835b383d67804042ef2c7ec73bc71ece6b490bf777c05137083a4311d",
+          "bytes": 894171,
+          "mapped_layer": "ign_water_lines",
+          "result": "MAPPED_VECTOR",
+          "response_complete": true,
+          "feature_count": 5,
+          "working_groups_intersected": 357
+        },
+        {
+          "site": "bauges",
+          "key": "ign_road",
+          "semantic": "works",
+          "format": "wfs_json",
+          "bbox": [
+            935236.578,
+            6520714.486,
+            939738.88,
+            6525188.431
+          ],
+          "epsg": 2154,
+          "layer": "BDTOPO_V3:troncon_de_route",
+          "edition": "IGN BD TOPO v3 live service",
+          "url": "https://data.geopf.fr/wfs/ows?service=WFS&request=GetFeature&version=2.0.0&typeNames=BDTOPO_V3%3Atroncon_de_route&bbox=935236.578%2C6520714.486%2C939738.88%2C6525188.431%2CEPSG%3A2154&srsName=EPSG%3A2154&outputFormat=application%2Fjson&count=2500",
+          "status": "REQUEST_FAILED",
+          "failure": "HTTPError: HTTP Error 200: Verified Windows HTTPS request failed: 28",
+          "path": "ChatGPT/world_model/evidence/sq21/acquire_r1/out/ign_road/response.bin",
+          "sha256": "a7a76b810496626938f1dd12ec0caa1548098fcf1731f9d4b0ad156957459374",
+          "bytes": 1865896
+        },
+        {
+          "site": "bauges",
+          "key": "ign_buildings",
+          "semantic": "works",
+          "format": "wfs_json",
+          "bbox": [
+            935236.578,
+            6520714.486,
+            939738.88,
+            6525188.431
+          ],
+          "epsg": 2154,
+          "layer": "BDTOPO_V3:batiment",
+          "edition": "IGN BD TOPO v3 live service",
+          "url": "https://data.geopf.fr/wfs/ows?service=WFS&request=GetFeature&version=2.0.0&typeNames=BDTOPO_V3%3Abatiment&bbox=935236.578%2C6520714.486%2C939738.88%2C6525188.431%2CEPSG%3A2154&srsName=EPSG%3A2154&outputFormat=application%2Fjson&count=2500",
+          "status": "RETAINED",
+          "content_type": "application/json;charset=UTF-8",
+          "effective_url": "https://data.geopf.fr/wfs/ows?service=WFS&request=GetFeature&version=2.0.0&typeNames=BDTOPO_V3%3Abatiment&bbox=935236.578%2C6520714.486%2C939738.88%2C6525188.431%2CEPSG%3A2154&srsName=EPSG%3A2154&outputFormat=application%2Fjson&count=2500",
+          "path": "ChatGPT/world_model/evidence/sq21/acquire_r1/out/ign_buildings/response.bin",
+          "sha256": "9ecc6ca5ac47a83ed30bad295036acfab5a6c1babc751cd3133b0b01d9191124",
+          "bytes": 1915338,
+          "mapped_layer": "ign_buildings",
+          "result": "MAPPED_VECTOR",
+          "response_complete": true,
+          "feature_count": 1470,
+          "working_groups_intersected": 754
+        },
+        {
+          "site": "bauges",
+          "key": "ign_linear_works",
+          "semantic": "works",
+          "format": "wfs_json",
+          "bbox": [
+            935236.578,
+            6520714.486,
+            939738.88,
+            6525188.431
+          ],
+          "epsg": 2154,
+          "layer": "BDTOPO_V3:construction_lineaire",
+          "edition": "IGN BD TOPO v3 live service",
+          "url": "https://data.geopf.fr/wfs/ows?service=WFS&request=GetFeature&version=2.0.0&typeNames=BDTOPO_V3%3Aconstruction_lineaire&bbox=935236.578%2C6520714.486%2C939738.88%2C6525188.431%2CEPSG%3A2154&srsName=EPSG%3A2154&outputFormat=application%2Fjson&count=2500",
+          "status": "RETAINED",
+          "content_type": "application/json;charset=UTF-8",
+          "effective_url": "https://data.geopf.fr/wfs/ows?service=WFS&request=GetFeature&version=2.0.0&typeNames=BDTOPO_V3%3Aconstruction_lineaire&bbox=935236.578%2C6520714.486%2C939738.88%2C6525188.431%2CEPSG%3A2154&srsName=EPSG%3A2154&outputFormat=application%2Fjson&count=2500",
+          "path": "ChatGPT/world_model/evidence/sq21/acquire_r1/out/ign_linear_works/response.bin",
+          "sha256": "568ae9db15bd16afdbf4538679a00b86d80296cb7100870d05714c197b59360e",
+          "bytes": 5943,
+          "mapped_layer": "ign_linear_works",
+          "result": "MAPPED_VECTOR",
+          "response_complete": true,
+          "feature_count": 7,
+          "working_groups_intersected": 13
+        },
+        {
+          "site": "bauges",
+          "key": "ign_surface_works",
+          "semantic": "works",
+          "format": "wfs_json",
+          "bbox": [
+            935236.578,
+            6520714.486,
+            939738.88,
+            6525188.431
+          ],
+          "epsg": 2154,
+          "layer": "BDTOPO_V3:construction_surfacique",
+          "edition": "IGN BD TOPO v3 live service",
+          "url": "https://data.geopf.fr/wfs/ows?service=WFS&request=GetFeature&version=2.0.0&typeNames=BDTOPO_V3%3Aconstruction_surfacique&bbox=935236.578%2C6520714.486%2C939738.88%2C6525188.431%2CEPSG%3A2154&srsName=EPSG%3A2154&outputFormat=application%2Fjson&count=2500",
+          "status": "RETAINED",
+          "content_type": "application/json;charset=UTF-8",
+          "effective_url": "https://data.geopf.fr/wfs/ows?service=WFS&request=GetFeature&version=2.0.0&typeNames=BDTOPO_V3%3Aconstruction_surfacique&bbox=935236.578%2C6520714.486%2C939738.88%2C6525188.431%2CEPSG%3A2154&srsName=EPSG%3A2154&outputFormat=application%2Fjson&count=2500",
+          "path": "ChatGPT/world_model/evidence/sq21/acquire_r1/out/ign_surface_works/response.bin",
+          "sha256": "ffcf5f35f37e8243f71d5d90573b4f9faaa93099f412f6f30cf23ac8e5e38f81",
+          "bytes": 147,
+          "mapped_layer": "ign_surface_works",
+          "result": "MAPPED_VECTOR",
+          "response_complete": true,
+          "feature_count": 0,
+          "working_groups_intersected": 0
+        },
+        {
+          "site": "bauges",
+          "key": "ign_road_recovered",
+          "semantic": "works",
+          "format": "wfs_json",
+          "bbox": [
+            935236.578,
+            6520714.486,
+            939738.88,
+            6525188.431
+          ],
+          "epsg": 2154,
+          "layer": "BDTOPO_V3:troncon_de_route",
+          "edition": "IGN BD TOPO v3 live service",
+          "url": "https://data.geopf.fr/wfs/ows?service=WFS&request=GetFeature&version=2.0.0&typeNames=BDTOPO_V3%3Atroncon_de_route&bbox=935236.578%2C6520714.486%2C939738.88%2C6525188.431%2CEPSG%3A2154&srsName=EPSG%3A2154&outputFormat=application%2Fjson&count=2500&propertyName=cleabs%2Cgeometrie%2Cnature%2Cdate_creation%2Cdate_modification%2Clargeur_de_chaussee%2Cposition_par_rapport_au_sol",
+          "byte_limit": 5000000,
+          "status": "RETAINED",
+          "content_type": "application/json;charset=UTF-8",
+          "effective_url": "https://data.geopf.fr/wfs/ows?service=WFS&request=GetFeature&version=2.0.0&typeNames=BDTOPO_V3%3Atroncon_de_route&bbox=935236.578%2C6520714.486%2C939738.88%2C6525188.431%2CEPSG%3A2154&srsName=EPSG%3A2154&outputFormat=application%2Fjson&count=2500&propertyName=cleabs%2Cgeometrie%2Cnature%2Cdate_creation%2Cdate_modification%2Clargeur_de_chaussee%2Cposition_par_rapport_au_sol",
+          "path": "ChatGPT/world_model/evidence/sq21/acquire_r2/out/ign_road_recovered/response.bin",
+          "sha256": "7fb5f2254b49f840cfbfbb91e56b16902a072ba05caf59497d96b7fddba8138a",
+          "bytes": 683747,
+          "mapped_layer": "ign_road_recovered",
+          "result": "MAPPED_VECTOR",
+          "response_complete": true,
+          "feature_count": 752,
+          "working_groups_intersected": 3010
+        },
+        {
+          "site": "bauges",
+          "key": "aura_geosite",
+          "semantic": "structural_context",
+          "format": "official_pdf",
+          "edition": "National geologic inventory fiche RHA-74441",
+          "url": "https://carmen.carmencarto.fr/IHM/metadata/RHA/Publication/GEOLOGIE/RHA-74441.pdf",
+          "byte_limit": 2000000,
+          "status": "REQUEST_FAILED",
+          "failure": "HTTPError: HTTP Error 0: Verified Windows HTTPS request failed: 7"
+        },
+        {
+          "site": "bauges",
+          "key": "brgm_charm_74",
+          "semantic": "geology_units",
+          "format": "charm_archive",
+          "catalogue": "https://data.europa.eu/data/datasets/94636790-8615-11dc-9e02-0050568151b7?locale=fr",
+          "edition": "BRGM BD Charm-50 1:50,000, department 74",
+          "url": "https://infoterre.brgm.fr/telechargements/BDCharm50/GEO050K_HARM_074.zip",
+          "byte_limit": 18000000,
+          "status": "REQUEST_FAILED",
+          "failure": "HTTPError: HTTP Error 200: Verified Windows HTTPS request failed: 63"
+        },
+        {
+          "site": "bauges",
+          "key": "brgm_charm_73",
+          "semantic": "geology_units",
+          "format": "charm_archive",
+          "catalogue": "https://data.europa.eu/data/datasets/94636790-8615-11dc-9e02-0050568151b7?locale=fr",
+          "edition": "BRGM BD Charm-50 1:50,000, department 73",
+          "url": "https://infoterre.brgm.fr/telechargements/BDCharm50/GEO050K_HARM_073.zip",
+          "byte_limit": 18000000,
+          "status": "REQUEST_FAILED",
+          "failure": "HTTPError: HTTP Error 200: Verified Windows HTTPS request failed: 63"
+        },
+        {
+          "site": "bauges",
+          "key": "dreal_geosite",
+          "format": "wfs_json",
+          "epsg": 4326,
+          "semantic": "geosite_extent",
+          "edition": "DREAL AuRA 2025 regional public geosite inventory, RHA0325",
+          "url": "https://www.auvergne-rhone-alpes.developpement-durable.gouv.fr/IMG/zip/sites_geol_publics_dreal_ara202505.zip",
+          "status": "RETAINED",
+          "path": "ChatGPT/world_model/evidence/sq21/acquire_r3/out/RHA0325.geojson",
+          "sha256": "aec02328c8bb686b3bce87f272022a4112b264510e37790ca5b8d33444794852",
+          "bytes": 1604,
+          "mapped_layer": "dreal_geosite",
+          "result": "MAPPED_VECTOR",
+          "response_complete": true,
+          "feature_count": 1,
+          "working_groups_intersected": 50
+        },
+        {
+          "site": "bauges",
+          "key": "water_areas",
+          "semantic": "water",
+          "format": "wfs_json",
+          "bbox": [
+            934361,
+            6519839,
+            940614,
+            6526064
+          ],
+          "epsg": 2154,
+          "url": "https://data.geopf.fr/wfs/ows?service=WFS&request=GetFeature&version=2.0.0&typeNames=BDTOPO_V3%3Asurface_hydrographique&bbox=934361%2C6519839%2C940614%2C6526064%2CEPSG%3A2154&srsName=EPSG%3A2154&outputFormat=application%2Fjson&count=6000&propertyName=cleabs%2Cgeometrie%2Cnature%2Cdate_creation%2Cdate_modification%2Cdate_d_apparition%2Cdate_de_confirmation%2Cpersistance",
+          "layer": "BDTOPO_V3:surface_hydrographique",
+          "edition": "IGN BD TOPO v3 live",
+          "status": "RETAINED",
+          "content_type": "application/json;charset=UTF-8",
+          "effective_url": "https://data.geopf.fr/wfs/ows?service=WFS&request=GetFeature&version=2.0.0&typeNames=BDTOPO_V3%3Asurface_hydrographique&bbox=934361%2C6519839%2C940614%2C6526064%2CEPSG%3A2154&srsName=EPSG%3A2154&outputFormat=application%2Fjson&count=6000&propertyName=cleabs%2Cgeometrie%2Cnature%2Cdate_creation%2Cdate_modification%2Cdate_d_apparition%2Cdate_de_confirmation%2Cpersistance",
+          "path": "ChatGPT/world_model/evidence/tv21/acquire_r1/out/water_areas/response.bin",
+          "sha256": "f59ceb39b7353c187e541bcead7b263324c92007da657e4320198bbb97cbc534",
+          "bytes": 430052,
+          "mapped_layer": "water_areas",
+          "result": "MAPPED_VECTOR",
+          "response_complete": true,
+          "feature_count": 47,
+          "working_groups_intersected": 465
+        },
+        {
+          "site": "bauges",
+          "key": "water_axes",
+          "semantic": "water",
+          "format": "wfs_json",
+          "bbox": [
+            934361,
+            6519839,
+            940614,
+            6526064
+          ],
+          "epsg": 2154,
+          "url": "https://data.geopf.fr/wfs/ows?service=WFS&request=GetFeature&version=2.0.0&typeNames=BDTOPO_V3%3Acours_d_eau&bbox=934361%2C6519839%2C940614%2C6526064%2CEPSG%3A2154&srsName=EPSG%3A2154&outputFormat=application%2Fjson&count=6000&propertyName=cleabs%2Cgeometrie%2Ctoponyme%2Cdate_creation%2Cdate_modification%2Cdate_d_apparition%2Cdate_de_confirmation%2Ccaractere_permanent",
+          "layer": "BDTOPO_V3:cours_d_eau",
+          "edition": "IGN BD TOPO v3 live",
+          "status": "RETAINED",
+          "content_type": "application/json;charset=UTF-8",
+          "effective_url": "https://data.geopf.fr/wfs/ows?service=WFS&request=GetFeature&version=2.0.0&typeNames=BDTOPO_V3%3Acours_d_eau&bbox=934361%2C6519839%2C940614%2C6526064%2CEPSG%3A2154&srsName=EPSG%3A2154&outputFormat=application%2Fjson&count=6000&propertyName=cleabs%2Cgeometrie%2Ctoponyme%2Cdate_creation%2Cdate_modification%2Cdate_d_apparition%2Cdate_de_confirmation%2Ccaractere_permanent",
+          "path": "ChatGPT/world_model/evidence/tv21/acquire_r1/out/water_axes/response.bin",
+          "sha256": "966f1ff1dc73fbb2b091a1bc16f91f8c79cfc26e816c85f00f023d807eb39f8d",
+          "bytes": 1206558,
+          "mapped_layer": "water_axes",
+          "result": "MAPPED_VECTOR",
+          "response_complete": true,
+          "feature_count": 10,
+          "working_groups_intersected": 443
+        },
+        {
+          "site": "bauges",
+          "key": "roads",
+          "semantic": "works",
+          "format": "wfs_json",
+          "bbox": [
+            934361,
+            6519839,
+            940614,
+            6526064
+          ],
+          "epsg": 2154,
+          "url": "https://data.geopf.fr/wfs/ows?service=WFS&request=GetFeature&version=2.0.0&typeNames=BDTOPO_V3%3Atroncon_de_route&bbox=934361%2C6519839%2C940614%2C6526064%2CEPSG%3A2154&srsName=EPSG%3A2154&outputFormat=application%2Fjson&count=6000&propertyName=cleabs%2Cgeometrie%2Cnature%2Cdate_creation%2Cdate_modification%2Cdate_d_apparition%2Cdate_de_confirmation%2Clargeur_de_chaussee%2Cposition_par_rapport_au_sol",
+          "layer": "BDTOPO_V3:troncon_de_route",
+          "edition": "IGN BD TOPO v3 live",
+          "status": "RETAINED",
+          "content_type": "application/json;charset=UTF-8",
+          "effective_url": "https://data.geopf.fr/wfs/ows?service=WFS&request=GetFeature&version=2.0.0&typeNames=BDTOPO_V3%3Atroncon_de_route&bbox=934361%2C6519839%2C940614%2C6526064%2CEPSG%3A2154&srsName=EPSG%3A2154&outputFormat=application%2Fjson&count=6000&propertyName=cleabs%2Cgeometrie%2Cnature%2Cdate_creation%2Cdate_modification%2Cdate_d_apparition%2Cdate_de_confirmation%2Clargeur_de_chaussee%2Cposition_par_rapport_au_sol",
+          "path": "ChatGPT/world_model/evidence/tv21/acquire_r1/out/roads/response.bin",
+          "sha256": "c286c44a82a9113f31c751cd7d3abac63a940bfc5f2e383d0dfb9036f120e2c6",
+          "bytes": 1404772,
+          "mapped_layer": "roads",
+          "result": "MAPPED_VECTOR",
+          "response_complete": true,
+          "feature_count": 1457,
+          "working_groups_intersected": 5449
+        },
+        {
+          "site": "bauges",
+          "key": "buildings",
+          "semantic": "works",
+          "format": "wfs_json",
+          "bbox": [
+            934361,
+            6519839,
+            940614,
+            6526064
+          ],
+          "epsg": 2154,
+          "url": "https://data.geopf.fr/wfs/ows?service=WFS&request=GetFeature&version=2.0.0&typeNames=BDTOPO_V3%3Abatiment&bbox=934361%2C6519839%2C940614%2C6526064%2CEPSG%3A2154&srsName=EPSG%3A2154&outputFormat=application%2Fjson&count=6000&propertyName=cleabs%2Cgeometrie%2Cnature%2Cdate_creation%2Cdate_modification%2Cdate_d_apparition%2Cdate_de_confirmation",
+          "layer": "BDTOPO_V3:batiment",
+          "edition": "IGN BD TOPO v3 live",
+          "status": "RETAINED",
+          "content_type": "application/json;charset=UTF-8",
+          "effective_url": "https://data.geopf.fr/wfs/ows?service=WFS&request=GetFeature&version=2.0.0&typeNames=BDTOPO_V3%3Abatiment&bbox=934361%2C6519839%2C940614%2C6526064%2CEPSG%3A2154&srsName=EPSG%3A2154&outputFormat=application%2Fjson&count=6000&propertyName=cleabs%2Cgeometrie%2Cnature%2Cdate_creation%2Cdate_modification%2Cdate_d_apparition%2Cdate_de_confirmation",
+          "path": "ChatGPT/world_model/evidence/tv21/acquire_r1/out/buildings/response.bin",
+          "sha256": "79132c6f65e6bc38d45ce9bd8ff8207a0dad1c3b335d13ac3df1dc99cc14cc93",
+          "bytes": 1956415,
+          "mapped_layer": "buildings",
+          "result": "MAPPED_VECTOR",
+          "response_complete": true,
+          "feature_count": 3043,
+          "working_groups_intersected": 1521
+        },
+        {
+          "site": "bauges",
+          "key": "linear_works",
+          "semantic": "works",
+          "format": "wfs_json",
+          "bbox": [
+            934361,
+            6519839,
+            940614,
+            6526064
+          ],
+          "epsg": 2154,
+          "url": "https://data.geopf.fr/wfs/ows?service=WFS&request=GetFeature&version=2.0.0&typeNames=BDTOPO_V3%3Aconstruction_lineaire&bbox=934361%2C6519839%2C940614%2C6526064%2CEPSG%3A2154&srsName=EPSG%3A2154&outputFormat=application%2Fjson&count=6000&propertyName=cleabs%2Cgeometrie%2Cnature%2Cdate_creation%2Cdate_modification%2Cdate_d_apparition%2Cdate_de_confirmation",
+          "layer": "BDTOPO_V3:construction_lineaire",
+          "edition": "IGN BD TOPO v3 live",
+          "status": "RETAINED",
+          "content_type": "application/json;charset=UTF-8",
+          "effective_url": "https://data.geopf.fr/wfs/ows?service=WFS&request=GetFeature&version=2.0.0&typeNames=BDTOPO_V3%3Aconstruction_lineaire&bbox=934361%2C6519839%2C940614%2C6526064%2CEPSG%3A2154&srsName=EPSG%3A2154&outputFormat=application%2Fjson&count=6000&propertyName=cleabs%2Cgeometrie%2Cnature%2Cdate_creation%2Cdate_modification%2Cdate_d_apparition%2Cdate_de_confirmation",
+          "path": "ChatGPT/world_model/evidence/tv21/acquire_r1/out/linear_works/response.bin",
+          "sha256": "60cddb99380c693da05ea2e8c90aeffe13179979d801dcab7686621547aaaf79",
+          "bytes": 12869,
+          "mapped_layer": "linear_works",
+          "result": "MAPPED_VECTOR",
+          "response_complete": true,
+          "feature_count": 26,
+          "working_groups_intersected": 35
+        },
+        {
+          "site": "bauges",
+          "key": "surface_works",
+          "semantic": "works",
+          "format": "wfs_json",
+          "bbox": [
+            934361,
+            6519839,
+            940614,
+            6526064
+          ],
+          "epsg": 2154,
+          "url": "https://data.geopf.fr/wfs/ows?service=WFS&request=GetFeature&version=2.0.0&typeNames=BDTOPO_V3%3Aconstruction_surfacique&bbox=934361%2C6519839%2C940614%2C6526064%2CEPSG%3A2154&srsName=EPSG%3A2154&outputFormat=application%2Fjson&count=6000&propertyName=cleabs%2Cgeometrie%2Cnature%2Cdate_creation%2Cdate_modification%2Cdate_d_apparition%2Cdate_de_confirmation",
+          "layer": "BDTOPO_V3:construction_surfacique",
+          "edition": "IGN BD TOPO v3 live",
+          "status": "RETAINED",
+          "content_type": "application/json;charset=UTF-8",
+          "effective_url": "https://data.geopf.fr/wfs/ows?service=WFS&request=GetFeature&version=2.0.0&typeNames=BDTOPO_V3%3Aconstruction_surfacique&bbox=934361%2C6519839%2C940614%2C6526064%2CEPSG%3A2154&srsName=EPSG%3A2154&outputFormat=application%2Fjson&count=6000&propertyName=cleabs%2Cgeometrie%2Cnature%2Cdate_creation%2Cdate_modification%2Cdate_d_apparition%2Cdate_de_confirmation",
+          "path": "ChatGPT/world_model/evidence/tv21/acquire_r1/out/surface_works/response.bin",
+          "sha256": "6573f3bf87db134e8336668c2bc67ddd221f9f1732477a5b20e540abb3d5e064",
+          "bytes": 147,
+          "mapped_layer": "surface_works",
+          "result": "MAPPED_VECTOR",
+          "response_complete": true,
+          "feature_count": 0,
+          "working_groups_intersected": 0
+        },
+        {
+          "site": "bauges",
+          "key": "current_orthophoto",
+          "semantic": "dated_imagery",
+          "format": "ortho_jpeg",
+          "bbox": [
+            934361,
+            6519839,
+            940614,
+            6526064
+          ],
+          "epsg": 2154,
+          "url": "https://data.geopf.fr/wms-r/wms?service=WMS&version=1.3.0&request=GetMap&layers=ORTHOIMAGERY.ORTHOPHOTOS&styles=&crs=EPSG%3A2154&bbox=934361%2C6519839%2C940614%2C6526064&width=3574&height=3558&format=image%2Fjpeg",
+          "dimensions": [
+            3574,
+            3558
+          ],
+          "edition": "IGN BD ORTHO, dates depend on the matching mosaic graph",
+          "status": "RETAINED",
+          "content_type": "image/jpeg",
+          "effective_url": "https://data.geopf.fr/wms-r/wms?service=WMS&version=1.3.0&request=GetMap&layers=ORTHOIMAGERY.ORTHOPHOTOS&styles=&crs=EPSG%3A2154&bbox=934361%2C6519839%2C940614%2C6526064&width=3574&height=3558&format=image%2Fjpeg",
+          "path": "ChatGPT/world_model/evidence/tv21/acquire_r1/out/current_orthophoto/response.bin",
+          "sha256": "84553359d7a3635bfa4706729c2e922c706615eb1a1d507b677c6d3edf9183f0",
+          "bytes": 2252128,
+          "result": "MAPPED_IMAGE",
+          "working_groups_intersected": 15593
+        },
+        {
+          "site": "bauges",
+          "key": "ign_wfs_capabilities",
+          "semantic": "source_metadata",
+          "format": "xml",
+          "bbox": [
+            934361,
+            6519839,
+            940614,
+            6526064
+          ],
+          "epsg": 2154,
+          "url": "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetCapabilities&sections=FeatureTypeList",
+          "status": "RETAINED",
+          "content_type": "application/xml",
+          "effective_url": "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetCapabilities&sections=FeatureTypeList",
+          "path": "ChatGPT/world_model/evidence/tv21/acquire_r1/out/ign_wfs_capabilities/response.bin",
+          "sha256": "79e93c5dace16d5ed12985100cba10ee49b5f5745bef7658c149b7a7b0a9c489",
+          "bytes": 5302090,
+          "result": "SOURCE_CONTEXT",
+          "format_signature": "b'<?xm'"
+        },
+        {
+          "site": "bauges",
+          "key": "ortho_mosaic_dates",
+          "semantic": "imagery_flight_footprints",
+          "format": "wfs_json",
+          "bbox": [
+            934361,
+            6519839,
+            940614,
+            6526064
+          ],
+          "epsg": 2154,
+          "url": "https://data.geopf.fr/wfs/ows?service=WFS&request=GetFeature&version=2.0.0&typeNames=ORTHOIMAGERY.ORTHOPHOTOS.GRAPHE-MOSAIQUAGE%3Agraphe_bdortho&bbox=934361%2C6519839%2C940614%2C6526064%2CEPSG%3A2154&srsName=EPSG%3A2154&outputFormat=application%2Fjson&count=6000",
+          "layer": "ORTHOIMAGERY.ORTHOPHOTOS.GRAPHE-MOSAIQUAGE:graphe_bdortho",
+          "edition": "IGN BD ORTHO current mosaic graph, capture dates are retained feature attributes",
+          "status": "REQUEST_FAILED",
+          "failure": "HTTPError: HTTP Error 200: Verified Windows HTTPS request failed: 63",
+          "path": "ChatGPT/world_model/evidence/tv21/acquire_r1/out/ortho_mosaic_dates/response.bin",
+          "sha256": "adba142c4f624190793aa50fbd397a4432178403d5b2244124f7c7929a02a88f",
+          "bytes": 5000000
+        },
+        {
+          "site": "bauges",
+          "key": "charm_74",
+          "semantic": "geology_units",
+          "format": "charm_archive",
+          "bbox": [
+            934361,
+            6519839,
+            940614,
+            6526064
+          ],
+          "epsg": 2154,
+          "url": "https://infoterre.brgm.fr/telechargements/BDCharm50/GEO050K_HARM_074.zip",
+          "edition": "BRGM harmonized 1:50,000 geological formations and structures, department 74",
+          "catalogue": "https://data.europa.eu/data/datasets/94636790-8615-11dc-9e02-0050568151b7?locale=fr",
+          "status": "REQUEST_FAILED",
+          "failure": "HTTPError: HTTP Error 200: Verified Windows HTTPS request failed: 28",
+          "path": "ChatGPT/world_model/evidence/tv21/acquire_r1/out/charm_74/response.bin",
+          "sha256": "a24319bf52b3e53807d588963d432bbddc365057cee4117c9746fbcf445c9de7",
+          "bytes": 26202112
+        },
+        {
+          "site": "bauges",
+          "key": "charm_73",
+          "semantic": "geology_units",
+          "format": "charm_archive",
+          "bbox": [
+            934361,
+            6519839,
+            940614,
+            6526064
+          ],
+          "epsg": 2154,
+          "url": "https://infoterre.brgm.fr/telechargements/BDCharm50/GEO050K_HARM_073.zip",
+          "edition": "BRGM harmonized 1:50,000 geological formations and structures, department 73",
+          "catalogue": "https://data.europa.eu/data/datasets/94636790-8615-11dc-9e02-0050568151b7?locale=fr",
+          "status": "REQUEST_FAILED",
+          "failure": "HTTPError: HTTP Error 200: Verified Windows HTTPS request failed: 63"
+        },
+        {
+          "site": "bauges",
+          "key": "thrustrha0325_fiche",
+          "semantic": "structural_context",
+          "format": "official_pdf",
+          "bbox": [
+            934361,
+            6519839,
+            940614,
+            6526064
+          ],
+          "epsg": 2154,
+          "url": "https://carmen.carmencarto.fr/IHM/metadata/RHA/Publication/GEOLOGIE/RHA-74441.pdf",
+          "edition": "DREAL Auvergne-Rhône-Alpes geological inventory fiche",
+          "status": "REQUEST_FAILED",
+          "failure": "HTTPError: HTTP Error 0: Verified Windows HTTPS request failed: 7"
+        },
+        {
+          "site": "bauges",
+          "key": "rumilly_sheet_notice",
+          "semantic": "structural_context",
+          "format": "official_pdf",
+          "bbox": [
+            934361,
+            6519839,
+            940614,
+            6526064
+          ],
+          "epsg": 2154,
+          "url": "https://boutique.brgm.fr/sites/default/files/media/documents/GEO050K_CART_0701_NOTICE.pdf",
+          "edition": "BRGM Rumilly, 1:50,000, sheet 701 explanatory notice",
+          "status": "RETAINED",
+          "content_type": "application/pdf",
+          "effective_url": "https://boutique.brgm.fr/sites/default/files/media/documents/GEO050K_CART_0701_NOTICE.pdf",
+          "path": "ChatGPT/world_model/evidence/tv21/acquire_r1/out/rumilly_sheet_notice/response.bin",
+          "sha256": "e0cc52b2c9e7ea2caece42207ca2791115adff47529c26723f9f8c611f39921f",
+          "bytes": 1088816,
+          "result": "SOURCE_CONTEXT",
+          "format_signature": "b'%PDF'"
+        },
+        {
+          "site": "bauges",
+          "key": "ortho_mosaic_dates",
+          "semantic": "imagery_flight_footprints",
+          "format": "acquisition_date_table",
+          "bbox": [
+            934361,
+            6519839,
+            940614,
+            6526064
+          ],
+          "epsg": 2154,
+          "url": "https://data.geopf.fr/wfs/ows?service=WFS&request=GetFeature&version=2.0.0&typeNames=ORTHOIMAGERY.ORTHOPHOTOS.GRAPHE-MOSAIQUAGE%3Agraphe_bdortho&bbox=934361%2C6519839%2C940614%2C6526064%2CEPSG%3A2154&srsName=EPSG%3A2154&outputFormat=application%2Fjson&count=6000&propertyName=pva%2Cdate_vol",
+          "layer": "ORTHOIMAGERY.ORTHOPHOTOS.GRAPHE-MOSAIQUAGE:graphe_bdortho",
+          "edition": "IGN BD ORTHO current mosaic graph, capture dates are retained feature attributes",
+          "editions": [
+            {
+              "pva": 2024,
+              "date_vol": "2024-08-06Z"
+            },
+            {
+              "pva": 2024,
+              "date_vol": "2024-08-11Z"
+            },
+            {
+              "pva": 2025,
+              "date_vol": "2025-06-29Z"
+            },
+            {
+              "pva": 2025,
+              "date_vol": "2025-07-11Z"
+            },
+            {
+              "pva": 2024,
+              "date_vol": "2024-07-30Z"
+            },
+            {
+              "pva": 2024,
+              "date_vol": "2024-08-10Z"
+            },
+            {
+              "pva": 2024,
+              "date_vol": "2024-08-10Z"
+            },
+            {
+              "pva": 2024,
+              "date_vol": "2024-08-11Z"
+            },
+            {
+              "pva": 2025,
+              "date_vol": "2025-06-29Z"
+            },
+            {
+              "pva": 2025,
+              "date_vol": "2025-07-11Z"
+            },
+            {
+              "pva": 2024,
+              "date_vol": "2024-08-06Z"
+            },
+            {
+              "pva": 2024,
+              "date_vol": "2024-07-30Z"
+            }
+          ],
+          "meaning": "Dates of all mosaic units intersecting the one reach query; no claim of point-local identification across differing dates.",
+          "status": "RETAINED",
+          "path": "ChatGPT/world_model/evidence/tv21/acquire_r3/out/mosaic_dates.json",
+          "bytes": 1499,
+          "sha256": "5719d2069594c956a3e5504a3185052bf670c434cbc2ea19449abd65d13905e3",
+          "result": "REGIONAL_FLIGHT_DATE_WINDOW",
+          "retained_dates": [
+            {
+              "date_vol": "2024-08-06Z"
+            },
+            {
+              "date_vol": "2024-08-11Z"
+            },
+            {
+              "date_vol": "2025-06-29Z"
+            },
+            {
+              "date_vol": "2025-07-11Z"
+            },
+            {
+              "date_vol": "2024-07-30Z"
+            },
+            {
+              "date_vol": "2024-08-10Z"
+            },
+            {
+              "date_vol": "2024-08-10Z"
+            },
+            {
+              "date_vol": "2024-08-11Z"
+            },
+            {
+              "date_vol": "2025-06-29Z"
+            },
+            {
+              "date_vol": "2025-07-11Z"
+            },
+            {
+              "date_vol": "2024-08-06Z"
+            },
+            {
+              "date_vol": "2024-07-30Z"
+            }
+          ],
+          "local_capture_date_geometry": false
+        },
+        {
+          "site": "bauges",
+          "key": "charm_74",
+          "semantic": "geology_units",
+          "format": "charm_archive",
+          "bbox": [
+            934361,
+            6519839,
+            940614,
+            6526064
+          ],
+          "epsg": 2154,
+          "url": "https://infoterre.brgm.fr/telechargements/BDCharm50/GEO050K_HARM_074.zip",
+          "edition": "BRGM harmonized 1:50,000 geological formations and structures, department 74",
+          "catalogue": "https://data.europa.eu/data/datasets/94636790-8615-11dc-9e02-0050568151b7?locale=fr",
+          "original_archive_bytes": 48076056,
+          "members_crc_checked": [
+            {
+              "name": "GEO050K_HARM_074_L_FGEOL_2154.dbf",
+              "header_offset": 741604,
+              "provider_crc32": 510044093,
+              "uncompressed": 15678529
+            },
+            {
+              "name": "GEO050K_HARM_074_L_FGEOL_2154.prj",
+              "header_offset": 1018803,
+              "provider_crc32": 2163610549,
+              "uncompressed": 449
+            },
+            {
+              "name": "GEO050K_HARM_074_L_FGEOL_2154.shp",
+              "header_offset": 1020040,
+              "provider_crc32": 2940124137,
+              "uncompressed": 21567172
+            },
+            {
+              "name": "GEO050K_HARM_074_L_FGEOL_2154.shx",
+              "header_offset": 16524154,
+              "provider_crc32": 441490324,
+              "uncompressed": 364708
+            },
+            {
+              "name": "GEO050K_HARM_074_L_STRUCT_2154.dbf",
+              "header_offset": 16715711,
+              "provider_crc32": 2417203779,
+              "uncompressed": 2231548
+            },
+            {
+              "name": "GEO050K_HARM_074_L_STRUCT_2154.prj",
+              "header_offset": 16753213,
+              "provider_crc32": 2163610549,
+              "uncompressed": 449
+            },
+            {
+              "name": "GEO050K_HARM_074_L_STRUCT_2154.shp",
+              "header_offset": 16754667,
+              "provider_crc32": 1322345012,
+              "uncompressed": 1791276
+            },
+            {
+              "name": "GEO050K_HARM_074_L_STRUCT_2154.shx",
+              "header_offset": 17965259,
+              "provider_crc32": 690001461,
+              "uncompressed": 52444
+            },
+            {
+              "name": "GEO050K_HARM_074_P_STRUCT_2154.dbf",
+              "header_offset": 18045213,
+              "provider_crc32": 1101038414,
+              "uncompressed": 2339283
+            },
+            {
+              "name": "GEO050K_HARM_074_P_STRUCT_2154.prj",
+              "header_offset": 18091518,
+              "provider_crc32": 2163610549,
+              "uncompressed": 449
+            },
+            {
+              "name": "GEO050K_HARM_074_P_STRUCT_2154.shp",
+              "header_offset": 18092952,
+              "provider_crc32": 1179897036,
+              "uncompressed": 108880
+            },
+            {
+              "name": "GEO050K_HARM_074_P_STRUCT_2154.shx",
+              "header_offset": 18158265,
+              "provider_crc32": 2094750706,
+              "uncompressed": 31180
+            },
+            {
+              "name": "GEO050K_HARM_074_S_FGEOL_2154.dbf",
+              "header_offset": 18167143,
+              "provider_crc32": 513825109,
+              "uncompressed": 7657877
+            },
+            {
+              "name": "GEO050K_HARM_074_S_FGEOL_2154.prj",
+              "header_offset": 18530910,
+              "provider_crc32": 2163610549,
+              "uncompressed": 449
+            },
+            {
+              "name": "GEO050K_HARM_074_S_FGEOL_2154.shp",
+              "header_offset": 18551796,
+              "provider_crc32": 1307234036,
+              "uncompressed": 37791284
+            },
+            {
+              "name": "GEO050K_HARM_074_S_FGEOL_2154.shx",
+              "header_offset": 47229644,
+              "provider_crc32": 3122016329,
+              "uncompressed": 135628
+            }
+          ],
+          "range_blocks": 95,
+          "read_bytes_including_local": 46278069,
+          "status": "RETAINED",
+          "path": "ChatGPT/world_model/evidence/tv21/acquire_r3/out/charm_74.zip",
+          "bytes": 46275877,
+          "sha256": "96e1ba3c8f4876275e3c2da7405f49a6344918e259d8f696998566fd9e761f1d",
+          "mapped_layer": "charm_74/GEO050K_HARM_074_L_FGEOL_2154.shp",
+          "result": "MAPPED_VECTOR",
+          "response_complete": true,
+          "feature_count": 159,
+          "working_groups_intersected": 3161
+        },
+        {
+          "site": "bauges",
+          "key": "charm_74",
+          "semantic": "geology_units",
+          "format": "charm_archive",
+          "bbox": [
+            934361,
+            6519839,
+            940614,
+            6526064
+          ],
+          "epsg": 2154,
+          "url": "https://infoterre.brgm.fr/telechargements/BDCharm50/GEO050K_HARM_074.zip",
+          "edition": "BRGM harmonized 1:50,000 geological formations and structures, department 74",
+          "catalogue": "https://data.europa.eu/data/datasets/94636790-8615-11dc-9e02-0050568151b7?locale=fr",
+          "original_archive_bytes": 48076056,
+          "members_crc_checked": [
+            {
+              "name": "GEO050K_HARM_074_L_FGEOL_2154.dbf",
+              "header_offset": 741604,
+              "provider_crc32": 510044093,
+              "uncompressed": 15678529
+            },
+            {
+              "name": "GEO050K_HARM_074_L_FGEOL_2154.prj",
+              "header_offset": 1018803,
+              "provider_crc32": 2163610549,
+              "uncompressed": 449
+            },
+            {
+              "name": "GEO050K_HARM_074_L_FGEOL_2154.shp",
+              "header_offset": 1020040,
+              "provider_crc32": 2940124137,
+              "uncompressed": 21567172
+            },
+            {
+              "name": "GEO050K_HARM_074_L_FGEOL_2154.shx",
+              "header_offset": 16524154,
+              "provider_crc32": 441490324,
+              "uncompressed": 364708
+            },
+            {
+              "name": "GEO050K_HARM_074_L_STRUCT_2154.dbf",
+              "header_offset": 16715711,
+              "provider_crc32": 2417203779,
+              "uncompressed": 2231548
+            },
+            {
+              "name": "GEO050K_HARM_074_L_STRUCT_2154.prj",
+              "header_offset": 16753213,
+              "provider_crc32": 2163610549,
+              "uncompressed": 449
+            },
+            {
+              "name": "GEO050K_HARM_074_L_STRUCT_2154.shp",
+              "header_offset": 16754667,
+              "provider_crc32": 1322345012,
+              "uncompressed": 1791276
+            },
+            {
+              "name": "GEO050K_HARM_074_L_STRUCT_2154.shx",
+              "header_offset": 17965259,
+              "provider_crc32": 690001461,
+              "uncompressed": 52444
+            },
+            {
+              "name": "GEO050K_HARM_074_P_STRUCT_2154.dbf",
+              "header_offset": 18045213,
+              "provider_crc32": 1101038414,
+              "uncompressed": 2339283
+            },
+            {
+              "name": "GEO050K_HARM_074_P_STRUCT_2154.prj",
+              "header_offset": 18091518,
+              "provider_crc32": 2163610549,
+              "uncompressed": 449
+            },
+            {
+              "name": "GEO050K_HARM_074_P_STRUCT_2154.shp",
+              "header_offset": 18092952,
+              "provider_crc32": 1179897036,
+              "uncompressed": 108880
+            },
+            {
+              "name": "GEO050K_HARM_074_P_STRUCT_2154.shx",
+              "header_offset": 18158265,
+              "provider_crc32": 2094750706,
+              "uncompressed": 31180
+            },
+            {
+              "name": "GEO050K_HARM_074_S_FGEOL_2154.dbf",
+              "header_offset": 18167143,
+              "provider_crc32": 513825109,
+              "uncompressed": 7657877
+            },
+            {
+              "name": "GEO050K_HARM_074_S_FGEOL_2154.prj",
+              "header_offset": 18530910,
+              "provider_crc32": 2163610549,
+              "uncompressed": 449
+            },
+            {
+              "name": "GEO050K_HARM_074_S_FGEOL_2154.shp",
+              "header_offset": 18551796,
+              "provider_crc32": 1307234036,
+              "uncompressed": 37791284
+            },
+            {
+              "name": "GEO050K_HARM_074_S_FGEOL_2154.shx",
+              "header_offset": 47229644,
+              "provider_crc32": 3122016329,
+              "uncompressed": 135628
+            }
+          ],
+          "range_blocks": 95,
+          "read_bytes_including_local": 46278069,
+          "status": "RETAINED",
+          "path": "ChatGPT/world_model/evidence/tv21/acquire_r3/out/charm_74.zip",
+          "bytes": 46275877,
+          "sha256": "96e1ba3c8f4876275e3c2da7405f49a6344918e259d8f696998566fd9e761f1d",
+          "mapped_layer": "charm_74/GEO050K_HARM_074_L_STRUCT_2154.shp",
+          "result": "MAPPED_VECTOR",
+          "response_complete": true,
+          "feature_count": 11,
+          "working_groups_intersected": 168
+        },
+        {
+          "site": "bauges",
+          "key": "charm_74",
+          "semantic": "geology_units",
+          "format": "charm_archive",
+          "bbox": [
+            934361,
+            6519839,
+            940614,
+            6526064
+          ],
+          "epsg": 2154,
+          "url": "https://infoterre.brgm.fr/telechargements/BDCharm50/GEO050K_HARM_074.zip",
+          "edition": "BRGM harmonized 1:50,000 geological formations and structures, department 74",
+          "catalogue": "https://data.europa.eu/data/datasets/94636790-8615-11dc-9e02-0050568151b7?locale=fr",
+          "original_archive_bytes": 48076056,
+          "members_crc_checked": [
+            {
+              "name": "GEO050K_HARM_074_L_FGEOL_2154.dbf",
+              "header_offset": 741604,
+              "provider_crc32": 510044093,
+              "uncompressed": 15678529
+            },
+            {
+              "name": "GEO050K_HARM_074_L_FGEOL_2154.prj",
+              "header_offset": 1018803,
+              "provider_crc32": 2163610549,
+              "uncompressed": 449
+            },
+            {
+              "name": "GEO050K_HARM_074_L_FGEOL_2154.shp",
+              "header_offset": 1020040,
+              "provider_crc32": 2940124137,
+              "uncompressed": 21567172
+            },
+            {
+              "name": "GEO050K_HARM_074_L_FGEOL_2154.shx",
+              "header_offset": 16524154,
+              "provider_crc32": 441490324,
+              "uncompressed": 364708
+            },
+            {
+              "name": "GEO050K_HARM_074_L_STRUCT_2154.dbf",
+              "header_offset": 16715711,
+              "provider_crc32": 2417203779,
+              "uncompressed": 2231548
+            },
+            {
+              "name": "GEO050K_HARM_074_L_STRUCT_2154.prj",
+              "header_offset": 16753213,
+              "provider_crc32": 2163610549,
+              "uncompressed": 449
+            },
+            {
+              "name": "GEO050K_HARM_074_L_STRUCT_2154.shp",
+              "header_offset": 16754667,
+              "provider_crc32": 1322345012,
+              "uncompressed": 1791276
+            },
+            {
+              "name": "GEO050K_HARM_074_L_STRUCT_2154.shx",
+              "header_offset": 17965259,
+              "provider_crc32": 690001461,
+              "uncompressed": 52444
+            },
+            {
+              "name": "GEO050K_HARM_074_P_STRUCT_2154.dbf",
+              "header_offset": 18045213,
+              "provider_crc32": 1101038414,
+              "uncompressed": 2339283
+            },
+            {
+              "name": "GEO050K_HARM_074_P_STRUCT_2154.prj",
+              "header_offset": 18091518,
+              "provider_crc32": 2163610549,
+              "uncompressed": 449
+            },
+            {
+              "name": "GEO050K_HARM_074_P_STRUCT_2154.shp",
+              "header_offset": 18092952,
+              "provider_crc32": 1179897036,
+              "uncompressed": 108880
+            },
+            {
+              "name": "GEO050K_HARM_074_P_STRUCT_2154.shx",
+              "header_offset": 18158265,
+              "provider_crc32": 2094750706,
+              "uncompressed": 31180
+            },
+            {
+              "name": "GEO050K_HARM_074_S_FGEOL_2154.dbf",
+              "header_offset": 18167143,
+              "provider_crc32": 513825109,
+              "uncompressed": 7657877
+            },
+            {
+              "name": "GEO050K_HARM_074_S_FGEOL_2154.prj",
+              "header_offset": 18530910,
+              "provider_crc32": 2163610549,
+              "uncompressed": 449
+            },
+            {
+              "name": "GEO050K_HARM_074_S_FGEOL_2154.shp",
+              "header_offset": 18551796,
+              "provider_crc32": 1307234036,
+              "uncompressed": 37791284
+            },
+            {
+              "name": "GEO050K_HARM_074_S_FGEOL_2154.shx",
+              "header_offset": 47229644,
+              "provider_crc32": 3122016329,
+              "uncompressed": 135628
+            }
+          ],
+          "range_blocks": 95,
+          "read_bytes_including_local": 46278069,
+          "status": "RETAINED",
+          "path": "ChatGPT/world_model/evidence/tv21/acquire_r3/out/charm_74.zip",
+          "bytes": 46275877,
+          "sha256": "96e1ba3c8f4876275e3c2da7405f49a6344918e259d8f696998566fd9e761f1d",
+          "mapped_layer": "charm_74/GEO050K_HARM_074_S_FGEOL_2154.shp",
+          "result": "MAPPED_VECTOR",
+          "response_complete": true,
+          "feature_count": 82,
+          "working_groups_intersected": 18471
+        },
+        {
+          "site": "bauges",
+          "key": "charm_73",
+          "semantic": "geology_units",
+          "format": "charm_archive",
+          "bbox": [
+            934361,
+            6519839,
+            940614,
+            6526064
+          ],
+          "epsg": 2154,
+          "url": "https://infoterre.brgm.fr/telechargements/BDCharm50/GEO050K_HARM_073.zip",
+          "edition": "BRGM harmonized 1:50,000 geological formations and structures, department 73",
+          "catalogue": "https://data.europa.eu/data/datasets/94636790-8615-11dc-9e02-0050568151b7?locale=fr",
+          "status": "REQUEST_FAILED",
+          "failure": "OSError: Source member set of 80561493 compressed bytes exceeds remaining ceiling"
+        },
+        {
+          "site": "bauges",
+          "key": "charm_73",
+          "semantic": "geology_units",
+          "format": "charm_archive",
+          "bbox": [
+            934361,
+            6519839,
+            940614,
+            6526064
+          ],
+          "epsg": 2154,
+          "url": "https://infoterre.brgm.fr/telechargements/BDCharm50/GEO050K_HARM_073.zip",
+          "edition": "BRGM harmonized 1:50,000 geological formations and structures, department 73",
+          "catalogue": "https://data.europa.eu/data/datasets/94636790-8615-11dc-9e02-0050568151b7?locale=fr",
+          "original_archive_bytes": 84779142,
+          "members_crc_checked": [
+            {
+              "name": "GEO050K_HARM_073_L_STRUCT_2154.dbf",
+              "header_offset": 30079856,
+              "provider_crc32": 3573530113,
+              "uncompressed": 2939123
+            },
+            {
+              "name": "GEO050K_HARM_073_L_STRUCT_2154.prj",
+              "header_offset": 30125454,
+              "provider_crc32": 2163610549,
+              "uncompressed": 449
+            },
+            {
+              "name": "GEO050K_HARM_073_L_STRUCT_2154.shp",
+              "header_offset": 30125789,
+              "provider_crc32": 2569139795,
+              "uncompressed": 3156292
+            },
+            {
+              "name": "GEO050K_HARM_073_L_STRUCT_2154.shx",
+              "header_offset": 32353319,
+              "provider_crc32": 1817276781,
+              "uncompressed": 69044
+            },
+            {
+              "name": "GEO050K_HARM_073_S_FGEOL_2154.dbf",
+              "header_offset": 32589814,
+              "provider_crc32": 4241534931,
+              "uncompressed": 12168837
+            },
+            {
+              "name": "GEO050K_HARM_073_S_FGEOL_2154.prj",
+              "header_offset": 33007715,
+              "provider_crc32": 2163610549,
+              "uncompressed": 449
+            },
+            {
+              "name": "GEO050K_HARM_073_S_FGEOL_2154.shp",
+              "header_offset": 33008049,
+              "provider_crc32": 2339681867,
+              "uncompressed": 65849692
+            },
+            {
+              "name": "GEO050K_HARM_073_S_FGEOL_2154.shx",
+              "header_offset": 83145288,
+              "provider_crc32": 2410587196,
+              "uncompressed": 215468
+            }
+          ],
+          "range_blocks": 79,
+          "read_bytes_including_local": 52780865,
+          "status": "RETAINED",
+          "path": "ChatGPT/world_model/evidence/tv21/acquire_r4/out/charm_73.zip",
+          "bytes": 52733149,
+          "sha256": "4293b09c8608c1f25b5218662b0c540ff7afd979ba968b6d5ae4f62ceb817e1c",
+          "mapped_layer": "charm_73/GEO050K_HARM_073_L_STRUCT_2154.shp",
+          "result": "MAPPED_VECTOR",
+          "response_complete": true,
+          "feature_count": 2,
+          "working_groups_intersected": 22
+        },
+        {
+          "site": "bauges",
+          "key": "charm_73",
+          "semantic": "geology_units",
+          "format": "charm_archive",
+          "bbox": [
+            934361,
+            6519839,
+            940614,
+            6526064
+          ],
+          "epsg": 2154,
+          "url": "https://infoterre.brgm.fr/telechargements/BDCharm50/GEO050K_HARM_073.zip",
+          "edition": "BRGM harmonized 1:50,000 geological formations and structures, department 73",
+          "catalogue": "https://data.europa.eu/data/datasets/94636790-8615-11dc-9e02-0050568151b7?locale=fr",
+          "original_archive_bytes": 84779142,
+          "members_crc_checked": [
+            {
+              "name": "GEO050K_HARM_073_L_STRUCT_2154.dbf",
+              "header_offset": 30079856,
+              "provider_crc32": 3573530113,
+              "uncompressed": 2939123
+            },
+            {
+              "name": "GEO050K_HARM_073_L_STRUCT_2154.prj",
+              "header_offset": 30125454,
+              "provider_crc32": 2163610549,
+              "uncompressed": 449
+            },
+            {
+              "name": "GEO050K_HARM_073_L_STRUCT_2154.shp",
+              "header_offset": 30125789,
+              "provider_crc32": 2569139795,
+              "uncompressed": 3156292
+            },
+            {
+              "name": "GEO050K_HARM_073_L_STRUCT_2154.shx",
+              "header_offset": 32353319,
+              "provider_crc32": 1817276781,
+              "uncompressed": 69044
+            },
+            {
+              "name": "GEO050K_HARM_073_S_FGEOL_2154.dbf",
+              "header_offset": 32589814,
+              "provider_crc32": 4241534931,
+              "uncompressed": 12168837
+            },
+            {
+              "name": "GEO050K_HARM_073_S_FGEOL_2154.prj",
+              "header_offset": 33007715,
+              "provider_crc32": 2163610549,
+              "uncompressed": 449
+            },
+            {
+              "name": "GEO050K_HARM_073_S_FGEOL_2154.shp",
+              "header_offset": 33008049,
+              "provider_crc32": 2339681867,
+              "uncompressed": 65849692
+            },
+            {
+              "name": "GEO050K_HARM_073_S_FGEOL_2154.shx",
+              "header_offset": 83145288,
+              "provider_crc32": 2410587196,
+              "uncompressed": 215468
+            }
+          ],
+          "range_blocks": 79,
+          "read_bytes_including_local": 52780865,
+          "status": "RETAINED",
+          "path": "ChatGPT/world_model/evidence/tv21/acquire_r4/out/charm_73.zip",
+          "bytes": 52733149,
+          "sha256": "4293b09c8608c1f25b5218662b0c540ff7afd979ba968b6d5ae4f62ceb817e1c",
+          "mapped_layer": "charm_73/GEO050K_HARM_073_S_FGEOL_2154.shp",
+          "result": "MAPPED_VECTOR",
+          "response_complete": true,
+          "feature_count": 39,
+          "working_groups_intersected": 4694
+        }
+      ],
+      "search_counts": {
+        "route_nodes_examined": 9432,
+        "profiles_evaluated": 6143,
+        "profiles_with_measured_span": 1010,
+        "profiles_with_both_spans_measured": 188,
+        "profiles_with_any_mapped_clean_screen": 0,
+        "profiles_with_both_spans_mapped_clean_screen": 0,
+        "profiles_with_any_no_mapped_intersections": 7,
+        "profiles_with_both_spans_no_mapped_intersections": 0,
+        "dry_structurally_qualified_spans": 0,
+        "2000m_incomplete_numeric_support": 1204,
+        "2000m_mapped_water": 1393,
+        "2000m_incomplete_structural_roles": 6143,
+        "4000m_incomplete_numeric_support": 3391,
+        "4000m_mapped_water": 2985,
+        "4000m_incomplete_structural_roles": 6143,
+        "2000m_mapped_works": 6089,
+        "4000m_mapped_works": 6130,
+        "tangent_refusals": 3289,
+        "2000m_uncertain_axis_at_search_limit": 2360,
+        "2000m_no_bilateral_relief": 1656,
+        "4000m_uncertain_axis_at_search_limit": 1476,
+        "4000m_no_bilateral_relief": 1001
+      },
+      "mapped_crossing": {
+        "status": "MAPPED_NAMED_RIVER_GEOSITE_OVERLAP_THRUST_UNRESOLVED",
+        "node": 11249,
+        "center_en": [
+          271118.67034152575,
+          5072190.809584427
+        ],
+        "candidate_footprints": 18,
+        "named_river_feature_ids": [
+          {
+            "layer": "ign_water_lines",
+            "id": "cours_d_eau.23306"
+          },
+          {
+            "layer": "water_axes",
+            "id": "cours_d_eau.23306"
+          }
+        ],
+        "mapped_thrust_feature_ids": [
+          {
+            "layer": "charm_73/GEO050K_HARM_073_L_STRUCT_2154.shp",
+            "id": "GEO050K_HARM_073_L_STRUCT_2154:2374",
+            "properties": {
+              "MI_PRINX": "568761.000000000000000",
+              "CARTE": "1762",
+              "CODE": "2",
+              "DESCR": "Faille ou chevauchement supposés ou masqués",
+              "ARCGIS_COD": "L_STRUCT_002",
+              "NOM_SYMB": "L01_002",
+              "WT_SYMB": "0.30",
+              "C_SYMB": "0",
+              "M_SYMB": "0",
+              "J_SYMB": "0",
+              "N_SYMB": "100"
+            }
+          },
+          {
+            "layer": "charm_73/GEO050K_HARM_073_L_STRUCT_2154.shp",
+            "id": "GEO050K_HARM_073_L_STRUCT_2154:2508",
+            "properties": {
+              "MI_PRINX": "568724.000000000000000",
+              "CARTE": "1762",
+              "CODE": "2",
+              "DESCR": "Faille ou chevauchement supposés ou masqués",
+              "ARCGIS_COD": "L_STRUCT_002",
+              "NOM_SYMB": "L01_002",
+              "WT_SYMB": "0.30",
+              "C_SYMB": "0",
+              "M_SYMB": "0",
+              "J_SYMB": "0",
+              "N_SYMB": "100"
+            }
+          }
+        ],
+        "structural_trace": null,
+        "interpretation": "This is a 50 m map footprint witness; feature geometry separation within a footprint may remain unresolved.",
+        "river_feature_id": "cours_d_eau.23306",
+        "river_part_index": 0,
+        "prespecified_alternative_schedule_m": [
+          500,
+          550,
+          600,
+          650,
+          700,
+          750,
+          800,
+          850,
+          900,
+          950,
+          1000,
+          1050,
+          1100,
+          1150,
+          1200,
+          1250
+        ],
+        "alternatives": [
+          {
+            "upstream_m": 500,
+            "station_en": [
+              271325.6808211265,
+              5071825.539014611
+            ],
+            "orientation": null,
+            "span_reports": [
+              {
+                "full_span_m": 2000,
+                "half_span_m": 1000,
+                "measurement": {
+                  "status": "measured",
+                  "width_m": 700.5636009081944,
+                  "incision_m": 284.1197204589844,
+                  "floor_offset_m": 0.0,
+                  "floor_m": 487.65782928466797,
+                  "shoulders_m": [
+                    771.7775497436523,
+                    882.7846984863281
+                  ],
+                  "half_height_m": 629.7176895141602
+                },
+                "samples_required": 41,
+                "inside_dem_samples": 41,
+                "exact_finite_50m_groups": 41,
+                "mapped_water_groups": 5,
+                "mapped_works_groups": 9,
+                "water_query_coverage_groups": 41,
+                "works_query_coverage_groups": 41,
+                "dated_image_coverage_groups": 0,
+                "mapped_structural_role_groups": 0,
+                "mapped_wet_floor": true,
+                "rough_clean_screen": false,
+                "no_mapped_intersections_in_retained_support": false,
+                "floor_sample_index": 40,
+                "width_bracketing_sample_indices": [
+                  31,
+                  32,
+                  45,
+                  46
+                ],
+                "critical_metric_support_groups": 28,
+                "critical_works_groups": 6,
+                "critical_dated_imagery_groups": 0,
+                "mapped_water_bank_bracket_groups": 0,
+                "critical_bounded_imagery_date_window_groups": 28,
+                "mapped_formation_groups_at_shoulders": [
+                  6,
+                  6
+                ],
+                "mapped_bilateral_formation_evidence": true,
+                "dry_structural_qualified": false,
+                "mapped_active_gorge_surface_qualified": false,
+                "mapped_outer_thrust_role_for_station": false,
+                "status": "MAPPED_OR_NUMERIC_CONTEXT_ONLY",
+                "vetoes": [
+                  "Mapped water intersects the section contributor footprints",
+                  "Mapped road or engineered works intersects the section contributor footprints",
+                  "No complete verified front, hinterland and foreland role support across the full section",
+                  "No verified dated aerial footprint across all contributors"
+                ],
+                "limited_visible_use_vetoes": [
+                  "No independently mapped Chéran outer-thrust role on the physical branch",
+                  "Mapped works touch the floor-to-bank or shoulder contributors"
+                ],
+                "mapped_contact_role": null
+              },
+              {
+                "full_span_m": 4000,
+                "half_span_m": 2000,
+                "measurement": {
+                  "status": "measured",
+                  "width_m": 1787.987204547293,
+                  "incision_m": 743.0307693481445,
+                  "floor_offset_m": 0.0,
+                  "floor_m": 487.65782928466797,
+                  "shoulders_m": [
+                    1244.3865966796875,
+                    1230.6885986328125
+                  ],
+                  "half_height_m": 859.1732139587402
+                },
+                "samples_required": 81,
+                "inside_dem_samples": 81,
+                "exact_finite_50m_groups": 81,
+                "mapped_water_groups": 5,
+                "mapped_works_groups": 21,
+                "water_query_coverage_groups": 81,
+                "works_query_coverage_groups": 81,
+                "dated_image_coverage_groups": 0,
+                "mapped_structural_role_groups": 0,
+                "mapped_wet_floor": true,
+                "rough_clean_screen": false,
+                "no_mapped_intersections_in_retained_support": false,
+                "floor_sample_index": 40,
+                "width_bracketing_sample_indices": [
+                  20,
+                  21,
+                  55,
+                  56
+                ],
+                "critical_metric_support_groups": 59,
+                "critical_works_groups": 18,
+                "critical_dated_imagery_groups": 0,
+                "mapped_water_bank_bracket_groups": 0,
+                "critical_bounded_imagery_date_window_groups": 59,
+                "mapped_formation_groups_at_shoulders": [
+                  11,
+                  11
+                ],
+                "mapped_bilateral_formation_evidence": true,
+                "dry_structural_qualified": false,
+                "mapped_active_gorge_surface_qualified": false,
+                "mapped_outer_thrust_role_for_station": false,
+                "status": "MAPPED_OR_NUMERIC_CONTEXT_ONLY",
+                "vetoes": [
+                  "Mapped water intersects the section contributor footprints",
+                  "Mapped road or engineered works intersects the section contributor footprints",
+                  "No complete verified front, hinterland and foreland role support across the full section",
+                  "No verified dated aerial footprint across all contributors"
+                ],
+                "limited_visible_use_vetoes": [
+                  "No independently mapped Chéran outer-thrust role on the physical branch",
+                  "Mapped works touch the floor-to-bank or shoulder contributors"
+                ],
+                "mapped_contact_role": null
+              }
+            ]
+          },
+          {
+            "upstream_m": 550,
+            "station_en": [
+              271369.04299802624,
+              5071839.388253856
+            ],
+            "orientation": null,
+            "span_reports": [
+              {
+                "full_span_m": 2000,
+                "half_span_m": 1000,
+                "measurement": {
+                  "status": "measured",
+                  "width_m": 683.6884882546343,
+                  "incision_m": 265.2377395629883,
+                  "floor_offset_m": -50.0,
+                  "floor_m": 487.65782928466797,
+                  "shoulders_m": [
+                    752.8955688476562,
+                    894.2821044921875
+                  ],
+                  "half_height_m": 620.2766990661621
+                },
+                "samples_required": 41,
+                "inside_dem_samples": 41,
+                "exact_finite_50m_groups": 41,
+                "mapped_water_groups": 4,
+                "mapped_works_groups": 7,
+                "water_query_coverage_groups": 41,
+                "works_query_coverage_groups": 41,
+                "dated_image_coverage_groups": 0,
+                "mapped_structural_role_groups": 0,
+                "mapped_wet_floor": true,
+                "rough_clean_screen": false,
+                "no_mapped_intersections_in_retained_support": false,
+                "floor_sample_index": 39,
+                "width_bracketing_sample_indices": [
+                  30,
+                  31,
+                  44,
+                  45
+                ],
+                "critical_metric_support_groups": 28,
+                "critical_works_groups": 6,
+                "critical_dated_imagery_groups": 0,
+                "mapped_water_bank_bracket_groups": 0,
+                "critical_bounded_imagery_date_window_groups": 28,
+                "mapped_formation_groups_at_shoulders": [
+                  6,
+                  6
+                ],
+                "mapped_bilateral_formation_evidence": true,
+                "dry_structural_qualified": false,
+                "mapped_active_gorge_surface_qualified": false,
+                "mapped_outer_thrust_role_for_station": false,
+                "status": "MAPPED_OR_NUMERIC_CONTEXT_ONLY",
+                "vetoes": [
+                  "Mapped water intersects the section contributor footprints",
+                  "Mapped road or engineered works intersects the section contributor footprints",
+                  "No complete verified front, hinterland and foreland role support across the full section",
+                  "No verified dated aerial footprint across all contributors"
+                ],
+                "limited_visible_use_vetoes": [
+                  "No independently mapped Chéran outer-thrust role on the physical branch",
+                  "Mapped works touch the floor-to-bank or shoulder contributors"
+                ],
+                "mapped_contact_role": null
+              },
+              {
+                "full_span_m": 4000,
+                "half_span_m": 2000,
+                "measurement": {
+                  "status": "measured",
+                  "width_m": 1821.7336943628104,
+                  "incision_m": 753.377326965332,
+                  "floor_offset_m": -50.0,
+                  "floor_m": 487.65782928466797,
+                  "shoulders_m": [
+                    1241.03515625,
+                    1249.2764892578125
+                  ],
+                  "half_height_m": 864.346492767334
+                },
+                "samples_required": 81,
+                "inside_dem_samples": 81,
+                "exact_finite_50m_groups": 81,
+                "mapped_water_groups": 4,
+                "mapped_works_groups": 18,
+                "water_query_coverage_groups": 81,
+                "works_query_coverage_groups": 81,
+                "dated_image_coverage_groups": 0,
+                "mapped_structural_role_groups": 0,
+                "mapped_wet_floor": true,
+                "rough_clean_screen": false,
+                "no_mapped_intersections_in_retained_support": false,
+                "floor_sample_index": 39,
+                "width_bracketing_sample_indices": [
+                  19,
+                  20,
+                  55,
+                  56
+                ],
+                "critical_metric_support_groups": 60,
+                "critical_works_groups": 15,
+                "critical_dated_imagery_groups": 0,
+                "mapped_water_bank_bracket_groups": 0,
+                "critical_bounded_imagery_date_window_groups": 60,
+                "mapped_formation_groups_at_shoulders": [
+                  11,
+                  11
+                ],
+                "mapped_bilateral_formation_evidence": true,
+                "dry_structural_qualified": false,
+                "mapped_active_gorge_surface_qualified": false,
+                "mapped_outer_thrust_role_for_station": false,
+                "status": "MAPPED_OR_NUMERIC_CONTEXT_ONLY",
+                "vetoes": [
+                  "Mapped water intersects the section contributor footprints",
+                  "Mapped road or engineered works intersects the section contributor footprints",
+                  "No complete verified front, hinterland and foreland role support across the full section",
+                  "No verified dated aerial footprint across all contributors"
+                ],
+                "limited_visible_use_vetoes": [
+                  "No independently mapped Chéran outer-thrust role on the physical branch",
+                  "Mapped works touch the floor-to-bank or shoulder contributors"
+                ],
+                "mapped_contact_role": null
+              }
+            ]
+          },
+          {
+            "upstream_m": 600,
+            "station_en": [
+              271411.6754160465,
+              5071825.546315469
+            ],
+            "orientation": null,
+            "span_reports": [
+              {
+                "full_span_m": 2000,
+                "half_span_m": 1000,
+                "measurement": {
+                  "status": "measured",
+                  "width_m": 650.004254178559,
+                  "incision_m": 272.4168014526367,
+                  "floor_offset_m": 0.0,
+                  "floor_m": 480.47876739501953,
+                  "shoulders_m": [
+                    752.8955688476562,
+                    906.1144409179688
+                  ],
+                  "half_height_m": 616.6871681213379
+                },
+                "samples_required": 41,
+                "inside_dem_samples": 41,
+                "exact_finite_50m_groups": 41,
+                "mapped_water_groups": 1,
+                "mapped_works_groups": 10,
+                "water_query_coverage_groups": 41,
+                "works_query_coverage_groups": 41,
+                "dated_image_coverage_groups": 0,
+                "mapped_structural_role_groups": 0,
+                "mapped_wet_floor": true,
+                "rough_clean_screen": false,
+                "no_mapped_intersections_in_retained_support": false,
+                "floor_sample_index": 40,
+                "width_bracketing_sample_indices": [
+                  30,
+                  31,
+                  43,
+                  44
+                ],
+                "critical_metric_support_groups": 27,
+                "critical_works_groups": 6,
+                "critical_dated_imagery_groups": 0,
+                "mapped_water_bank_bracket_groups": 0,
+                "critical_bounded_imagery_date_window_groups": 27,
+                "mapped_formation_groups_at_shoulders": [
+                  6,
+                  6
+                ],
+                "mapped_bilateral_formation_evidence": true,
+                "dry_structural_qualified": false,
+                "mapped_active_gorge_surface_qualified": false,
+                "mapped_outer_thrust_role_for_station": false,
+                "status": "MAPPED_OR_NUMERIC_CONTEXT_ONLY",
+                "vetoes": [
+                  "Mapped water intersects the section contributor footprints",
+                  "Mapped road or engineered works intersects the section contributor footprints",
+                  "No complete verified front, hinterland and foreland role support across the full section",
+                  "No verified dated aerial footprint across all contributors"
+                ],
+                "limited_visible_use_vetoes": [
+                  "No independently mapped Chéran outer-thrust role on the physical branch",
+                  "Mapped works touch the floor-to-bank or shoulder contributors"
+                ],
+                "mapped_contact_role": null
+              },
+              {
+                "full_span_m": 4000,
+                "half_span_m": 2000,
+                "measurement": {
+                  "status": "measured",
+                  "width_m": 1796.2555796211523,
+                  "incision_m": 763.907829284668,
+                  "floor_offset_m": 0.0,
+                  "floor_m": 480.47876739501953,
+                  "shoulders_m": [
+                    1244.3865966796875,
+                    1276.259765625
+                  ],
+                  "half_height_m": 862.4326820373535
+                },
+                "samples_required": 81,
+                "inside_dem_samples": 81,
+                "exact_finite_50m_groups": 81,
+                "mapped_water_groups": 1,
+                "mapped_works_groups": 22,
+                "water_query_coverage_groups": 81,
+                "works_query_coverage_groups": 81,
+                "dated_image_coverage_groups": 0,
+                "mapped_structural_role_groups": 0,
+                "mapped_wet_floor": true,
+                "rough_clean_screen": false,
+                "no_mapped_intersections_in_retained_support": false,
+                "floor_sample_index": 40,
+                "width_bracketing_sample_indices": [
+                  19,
+                  20,
+                  54,
+                  55
+                ],
+                "critical_metric_support_groups": 59,
+                "critical_works_groups": 20,
+                "critical_dated_imagery_groups": 0,
+                "mapped_water_bank_bracket_groups": 0,
+                "critical_bounded_imagery_date_window_groups": 59,
+                "mapped_formation_groups_at_shoulders": [
+                  11,
+                  11
+                ],
+                "mapped_bilateral_formation_evidence": true,
+                "dry_structural_qualified": false,
+                "mapped_active_gorge_surface_qualified": false,
+                "mapped_outer_thrust_role_for_station": false,
+                "status": "MAPPED_OR_NUMERIC_CONTEXT_ONLY",
+                "vetoes": [
+                  "Mapped water intersects the section contributor footprints",
+                  "Mapped road or engineered works intersects the section contributor footprints",
+                  "No complete verified front, hinterland and foreland role support across the full section",
+                  "No verified dated aerial footprint across all contributors"
+                ],
+                "limited_visible_use_vetoes": [
+                  "No independently mapped Chéran outer-thrust role on the physical branch",
+                  "Mapped works touch the floor-to-bank or shoulder contributors"
+                ],
+                "mapped_contact_role": null
+              }
+            ]
+          },
+          {
+            "upstream_m": 650,
+            "station_en": [
+              271434.8537381818,
+              5071784.6833229195
+            ],
+            "orientation": null,
+            "span_reports": [
+              {
+                "full_span_m": 2000,
+                "half_span_m": 1000,
+                "measurement": {
+                  "status": "measured",
+                  "width_m": 842.1006763013143,
+                  "incision_m": 292.4953918457031,
+                  "floor_offset_m": 0.0,
+                  "floor_m": 494.6022720336914,
+                  "shoulders_m": [
+                    787.0976638793945,
+                    902.7900543212891
+                  ],
+                  "half_height_m": 640.849967956543
+                },
+                "samples_required": 41,
+                "inside_dem_samples": 41,
+                "exact_finite_50m_groups": 41,
+                "mapped_water_groups": 2,
+                "mapped_works_groups": 12,
+                "water_query_coverage_groups": 41,
+                "works_query_coverage_groups": 41,
+                "dated_image_coverage_groups": 0,
+                "mapped_structural_role_groups": 0,
+                "mapped_wet_floor": true,
+                "rough_clean_screen": false,
+                "no_mapped_intersections_in_retained_support": false,
+                "floor_sample_index": 40,
+                "width_bracketing_sample_indices": [
+                  27,
+                  28,
+                  44,
+                  45
+                ],
+                "critical_metric_support_groups": 31,
+                "critical_works_groups": 8,
+                "critical_dated_imagery_groups": 0,
+                "mapped_water_bank_bracket_groups": 0,
+                "critical_bounded_imagery_date_window_groups": 31,
+                "mapped_formation_groups_at_shoulders": [
+                  6,
+                  6
+                ],
+                "mapped_bilateral_formation_evidence": true,
+                "dry_structural_qualified": false,
+                "mapped_active_gorge_surface_qualified": false,
+                "mapped_outer_thrust_role_for_station": false,
+                "status": "MAPPED_OR_NUMERIC_CONTEXT_ONLY",
+                "vetoes": [
+                  "Mapped water intersects the section contributor footprints",
+                  "Mapped road or engineered works intersects the section contributor footprints",
+                  "No complete verified front, hinterland and foreland role support across the full section",
+                  "No verified dated aerial footprint across all contributors"
+                ],
+                "limited_visible_use_vetoes": [
+                  "No independently mapped Chéran outer-thrust role on the physical branch",
+                  "Mapped works touch the floor-to-bank or shoulder contributors"
+                ],
+                "mapped_contact_role": null
+              },
+              {
+                "full_span_m": 4000,
+                "half_span_m": 2000,
+                "measurement": {
+                  "status": "measured",
+                  "width_m": 1731.5346752278856,
+                  "incision_m": 762.1434555053711,
+                  "floor_offset_m": 0.0,
+                  "floor_m": 494.6022720336914,
+                  "shoulders_m": [
+                    1261.5433044433594,
+                    1256.7457275390625
+                  ],
+                  "half_height_m": 875.673999786377
+                },
+                "samples_required": 81,
+                "inside_dem_samples": 81,
+                "exact_finite_50m_groups": 81,
+                "mapped_water_groups": 2,
+                "mapped_works_groups": 17,
+                "water_query_coverage_groups": 81,
+                "works_query_coverage_groups": 81,
+                "dated_image_coverage_groups": 0,
+                "mapped_structural_role_groups": 0,
+                "mapped_wet_floor": true,
+                "rough_clean_screen": false,
+                "no_mapped_intersections_in_retained_support": false,
+                "floor_sample_index": 40,
+                "width_bracketing_sample_indices": [
+                  21,
+                  22,
+                  55,
+                  56
+                ],
+                "critical_metric_support_groups": 58,
+                "critical_works_groups": 15,
+                "critical_dated_imagery_groups": 0,
+                "mapped_water_bank_bracket_groups": 0,
+                "critical_bounded_imagery_date_window_groups": 58,
+                "mapped_formation_groups_at_shoulders": [
+                  11,
+                  11
+                ],
+                "mapped_bilateral_formation_evidence": true,
+                "dry_structural_qualified": false,
+                "mapped_active_gorge_surface_qualified": false,
+                "mapped_outer_thrust_role_for_station": false,
+                "status": "MAPPED_OR_NUMERIC_CONTEXT_ONLY",
+                "vetoes": [
+                  "Mapped water intersects the section contributor footprints",
+                  "Mapped road or engineered works intersects the section contributor footprints",
+                  "No complete verified front, hinterland and foreland role support across the full section",
+                  "No verified dated aerial footprint across all contributors"
+                ],
+                "limited_visible_use_vetoes": [
+                  "No independently mapped Chéran outer-thrust role on the physical branch",
+                  "Mapped works touch the floor-to-bank or shoulder contributors"
+                ],
+                "mapped_contact_role": null
+              }
+            ]
+          },
+          {
+            "upstream_m": 700,
+            "station_en": [
+              271438.2080847714,
+              5071734.8887765985
+            ],
+            "orientation": null,
+            "span_reports": [
+              {
+                "full_span_m": 2000,
+                "half_span_m": 1000,
+                "measurement": {
+                  "status": "measured",
+                  "width_m": 784.9412575421443,
+                  "incision_m": 297.8419876098633,
+                  "floor_offset_m": 0.0,
+                  "floor_m": 491.81005859375,
+                  "shoulders_m": [
+                    789.6520462036133,
+                    881.2728424072266
+                  ],
+                  "half_height_m": 640.7310523986816
+                },
+                "samples_required": 41,
+                "inside_dem_samples": 41,
+                "exact_finite_50m_groups": 41,
+                "mapped_water_groups": 1,
+                "mapped_works_groups": 5,
+                "water_query_coverage_groups": 41,
+                "works_query_coverage_groups": 41,
+                "dated_image_coverage_groups": 0,
+                "mapped_structural_role_groups": 0,
+                "mapped_wet_floor": true,
+                "rough_clean_screen": false,
+                "no_mapped_intersections_in_retained_support": false,
+                "floor_sample_index": 40,
+                "width_bracketing_sample_indices": [
+                  29,
+                  30,
+                  45,
+                  46
+                ],
+                "critical_metric_support_groups": 30,
+                "critical_works_groups": 3,
+                "critical_dated_imagery_groups": 0,
+                "mapped_water_bank_bracket_groups": 0,
+                "critical_bounded_imagery_date_window_groups": 30,
+                "mapped_formation_groups_at_shoulders": [
+                  6,
+                  6
+                ],
+                "mapped_bilateral_formation_evidence": true,
+                "dry_structural_qualified": false,
+                "mapped_active_gorge_surface_qualified": false,
+                "mapped_outer_thrust_role_for_station": false,
+                "status": "MAPPED_OR_NUMERIC_CONTEXT_ONLY",
+                "vetoes": [
+                  "Mapped water intersects the section contributor footprints",
+                  "Mapped road or engineered works intersects the section contributor footprints",
+                  "No complete verified front, hinterland and foreland role support across the full section",
+                  "No verified dated aerial footprint across all contributors"
+                ],
+                "limited_visible_use_vetoes": [
+                  "No independently mapped Chéran outer-thrust role on the physical branch",
+                  "Mapped works touch the floor-to-bank or shoulder contributors"
+                ],
+                "mapped_contact_role": null
+              },
+              {
+                "full_span_m": 4000,
+                "half_span_m": 2000,
+                "measurement": {
+                  "status": "measured",
+                  "width_m": 1795.6390907487553,
+                  "incision_m": 728.6054382324219,
+                  "floor_offset_m": 0.0,
+                  "floor_m": 491.81005859375,
+                  "shoulders_m": [
+                    1220.4154968261719,
+                    1227.9862670898438
+                  ],
+                  "half_height_m": 856.1127777099609
+                },
+                "samples_required": 81,
+                "inside_dem_samples": 81,
+                "exact_finite_50m_groups": 81,
+                "mapped_water_groups": 1,
+                "mapped_works_groups": 15,
+                "water_query_coverage_groups": 81,
+                "works_query_coverage_groups": 81,
+                "dated_image_coverage_groups": 0,
+                "mapped_structural_role_groups": 0,
+                "mapped_wet_floor": true,
+                "rough_clean_screen": false,
+                "no_mapped_intersections_in_retained_support": false,
+                "floor_sample_index": 40,
+                "width_bracketing_sample_indices": [
+                  20,
+                  21,
+                  56,
+                  57
+                ],
+                "critical_metric_support_groups": 60,
+                "critical_works_groups": 13,
+                "critical_dated_imagery_groups": 0,
+                "mapped_water_bank_bracket_groups": 0,
+                "critical_bounded_imagery_date_window_groups": 60,
+                "mapped_formation_groups_at_shoulders": [
+                  11,
+                  11
+                ],
+                "mapped_bilateral_formation_evidence": true,
+                "dry_structural_qualified": false,
+                "mapped_active_gorge_surface_qualified": false,
+                "mapped_outer_thrust_role_for_station": false,
+                "status": "MAPPED_OR_NUMERIC_CONTEXT_ONLY",
+                "vetoes": [
+                  "Mapped water intersects the section contributor footprints",
+                  "Mapped road or engineered works intersects the section contributor footprints",
+                  "No complete verified front, hinterland and foreland role support across the full section",
+                  "No verified dated aerial footprint across all contributors"
+                ],
+                "limited_visible_use_vetoes": [
+                  "No independently mapped Chéran outer-thrust role on the physical branch",
+                  "Mapped works touch the floor-to-bank or shoulder contributors"
+                ],
+                "mapped_contact_role": null
+              }
+            ]
+          },
+          {
+            "upstream_m": 750,
+            "station_en": [
+              271460.7101088531,
+              5071690.756358976
+            ],
+            "orientation": null,
+            "span_reports": [
+              {
+                "full_span_m": 2000,
+                "half_span_m": 1000,
+                "measurement": {
+                  "status": "measured",
+                  "width_m": 764.7677947263815,
+                  "incision_m": 274.67240142822266,
+                  "floor_offset_m": 0.0,
+                  "floor_m": 498.7613754272461,
+                  "shoulders_m": [
+                    773.4337768554688,
+                    847.3807525634766
+                  ],
+                  "half_height_m": 636.0975761413574
+                },
+                "samples_required": 41,
+                "inside_dem_samples": 41,
+                "exact_finite_50m_groups": 41,
+                "mapped_water_groups": 1,
+                "mapped_works_groups": 12,
+                "water_query_coverage_groups": 41,
+                "works_query_coverage_groups": 41,
+                "dated_image_coverage_groups": 0,
+                "mapped_structural_role_groups": 0,
+                "mapped_wet_floor": true,
+                "rough_clean_screen": false,
+                "no_mapped_intersections_in_retained_support": false,
+                "floor_sample_index": 40,
+                "width_bracketing_sample_indices": [
+                  30,
+                  31,
+                  45,
+                  46
+                ],
+                "critical_metric_support_groups": 29,
+                "critical_works_groups": 10,
+                "critical_dated_imagery_groups": 0,
+                "mapped_water_bank_bracket_groups": 0,
+                "critical_bounded_imagery_date_window_groups": 29,
+                "mapped_formation_groups_at_shoulders": [
+                  6,
+                  6
+                ],
+                "mapped_bilateral_formation_evidence": true,
+                "dry_structural_qualified": false,
+                "mapped_active_gorge_surface_qualified": false,
+                "mapped_outer_thrust_role_for_station": false,
+                "status": "MAPPED_OR_NUMERIC_CONTEXT_ONLY",
+                "vetoes": [
+                  "Mapped water intersects the section contributor footprints",
+                  "Mapped road or engineered works intersects the section contributor footprints",
+                  "No complete verified front, hinterland and foreland role support across the full section",
+                  "No verified dated aerial footprint across all contributors"
+                ],
+                "limited_visible_use_vetoes": [
+                  "No independently mapped Chéran outer-thrust role on the physical branch",
+                  "Mapped works touch the floor-to-bank or shoulder contributors"
+                ],
+                "mapped_contact_role": null
+              },
+              {
+                "full_span_m": 4000,
+                "half_span_m": 2000,
+                "measurement": {
+                  "status": "measured",
+                  "width_m": 1769.849225319031,
+                  "incision_m": 655.5795364379883,
+                  "floor_offset_m": 0.0,
+                  "floor_m": 498.7613754272461,
+                  "shoulders_m": [
+                    1154.3409118652344,
+                    1222.883544921875
+                  ],
+                  "half_height_m": 826.5511436462402
+                },
+                "samples_required": 81,
+                "inside_dem_samples": 81,
+                "exact_finite_50m_groups": 81,
+                "mapped_water_groups": 1,
+                "mapped_works_groups": 18,
+                "water_query_coverage_groups": 81,
+                "works_query_coverage_groups": 81,
+                "dated_image_coverage_groups": 0,
+                "mapped_structural_role_groups": 0,
+                "mapped_wet_floor": true,
+                "rough_clean_screen": false,
+                "no_mapped_intersections_in_retained_support": false,
+                "floor_sample_index": 40,
+                "width_bracketing_sample_indices": [
+                  20,
+                  21,
+                  55,
+                  56
+                ],
+                "critical_metric_support_groups": 59,
+                "critical_works_groups": 14,
+                "critical_dated_imagery_groups": 0,
+                "mapped_water_bank_bracket_groups": 0,
+                "critical_bounded_imagery_date_window_groups": 59,
+                "mapped_formation_groups_at_shoulders": [
+                  11,
+                  11
+                ],
+                "mapped_bilateral_formation_evidence": true,
+                "dry_structural_qualified": false,
+                "mapped_active_gorge_surface_qualified": false,
+                "mapped_outer_thrust_role_for_station": false,
+                "status": "MAPPED_OR_NUMERIC_CONTEXT_ONLY",
+                "vetoes": [
+                  "Mapped water intersects the section contributor footprints",
+                  "Mapped road or engineered works intersects the section contributor footprints",
+                  "No complete verified front, hinterland and foreland role support across the full section",
+                  "No verified dated aerial footprint across all contributors"
+                ],
+                "limited_visible_use_vetoes": [
+                  "No independently mapped Chéran outer-thrust role on the physical branch",
+                  "Mapped works touch the floor-to-bank or shoulder contributors"
+                ],
+                "mapped_contact_role": null
+              }
+            ]
+          },
+          {
+            "upstream_m": 800,
+            "station_en": [
+              271486.94598854036,
+              5071648.224366529
+            ],
+            "orientation": null,
+            "span_reports": [
+              {
+                "full_span_m": 2000,
+                "half_span_m": 1000,
+                "measurement": {
+                  "status": "measured",
+                  "width_m": 736.618012053127,
+                  "incision_m": 271.48866271972656,
+                  "floor_offset_m": 0.0,
+                  "floor_m": 496.0734405517578,
+                  "shoulders_m": [
+                    767.5621032714844,
+                    843.0197982788086
+                  ],
+                  "half_height_m": 631.8177719116211
+                },
+                "samples_required": 41,
+                "inside_dem_samples": 41,
+                "exact_finite_50m_groups": 41,
+                "mapped_water_groups": 1,
+                "mapped_works_groups": 9,
+                "water_query_coverage_groups": 41,
+                "works_query_coverage_groups": 41,
+                "dated_image_coverage_groups": 0,
+                "mapped_structural_role_groups": 0,
+                "mapped_wet_floor": true,
+                "rough_clean_screen": false,
+                "no_mapped_intersections_in_retained_support": false,
+                "floor_sample_index": 40,
+                "width_bracketing_sample_indices": [
+                  30,
+                  31,
+                  45,
+                  46
+                ],
+                "critical_metric_support_groups": 29,
+                "critical_works_groups": 6,
+                "critical_dated_imagery_groups": 0,
+                "mapped_water_bank_bracket_groups": 0,
+                "critical_bounded_imagery_date_window_groups": 29,
+                "mapped_formation_groups_at_shoulders": [
+                  6,
+                  6
+                ],
+                "mapped_bilateral_formation_evidence": true,
+                "dry_structural_qualified": false,
+                "mapped_active_gorge_surface_qualified": false,
+                "mapped_outer_thrust_role_for_station": false,
+                "status": "MAPPED_OR_NUMERIC_CONTEXT_ONLY",
+                "vetoes": [
+                  "Mapped water intersects the section contributor footprints",
+                  "Mapped road or engineered works intersects the section contributor footprints",
+                  "No complete verified front, hinterland and foreland role support across the full section",
+                  "No verified dated aerial footprint across all contributors"
+                ],
+                "limited_visible_use_vetoes": [
+                  "No independently mapped Chéran outer-thrust role on the physical branch",
+                  "Mapped works touch the floor-to-bank or shoulder contributors"
+                ],
+                "mapped_contact_role": null
+              },
+              {
+                "full_span_m": 4000,
+                "half_span_m": 2000,
+                "measurement": {
+                  "status": "measured",
+                  "width_m": 1778.5495191638606,
+                  "incision_m": 653.1944427490234,
+                  "floor_offset_m": 0.0,
+                  "floor_m": 496.0734405517578,
+                  "shoulders_m": [
+                    1149.2678833007812,
+                    1218.7674560546875
+                  ],
+                  "half_height_m": 822.6706619262695
+                },
+                "samples_required": 81,
+                "inside_dem_samples": 81,
+                "exact_finite_50m_groups": 81,
+                "mapped_water_groups": 1,
+                "mapped_works_groups": 17,
+                "water_query_coverage_groups": 81,
+                "works_query_coverage_groups": 81,
+                "dated_image_coverage_groups": 0,
+                "mapped_structural_role_groups": 0,
+                "mapped_wet_floor": true,
+                "rough_clean_screen": false,
+                "no_mapped_intersections_in_retained_support": false,
+                "floor_sample_index": 40,
+                "width_bracketing_sample_indices": [
+                  20,
+                  21,
+                  56,
+                  57
+                ],
+                "critical_metric_support_groups": 60,
+                "critical_works_groups": 13,
+                "critical_dated_imagery_groups": 0,
+                "mapped_water_bank_bracket_groups": 0,
+                "critical_bounded_imagery_date_window_groups": 60,
+                "mapped_formation_groups_at_shoulders": [
+                  11,
+                  11
+                ],
+                "mapped_bilateral_formation_evidence": true,
+                "dry_structural_qualified": false,
+                "mapped_active_gorge_surface_qualified": false,
+                "mapped_outer_thrust_role_for_station": false,
+                "status": "MAPPED_OR_NUMERIC_CONTEXT_ONLY",
+                "vetoes": [
+                  "Mapped water intersects the section contributor footprints",
+                  "Mapped road or engineered works intersects the section contributor footprints",
+                  "No complete verified front, hinterland and foreland role support across the full section",
+                  "No verified dated aerial footprint across all contributors"
+                ],
+                "limited_visible_use_vetoes": [
+                  "No independently mapped Chéran outer-thrust role on the physical branch",
+                  "Mapped works touch the floor-to-bank or shoulder contributors"
+                ],
+                "mapped_contact_role": null
+              }
+            ]
+          },
+          {
+            "upstream_m": 850,
+            "station_en": [
+              271502.47998336726,
+              5071601.174546989
+            ],
+            "orientation": null,
+            "span_reports": [
+              {
+                "full_span_m": 2000,
+                "half_span_m": 1000,
+                "measurement": {
+                  "status": "measured",
+                  "width_m": 1021.9532718836746,
+                  "incision_m": 331.0346984863281,
+                  "floor_offset_m": 0.0,
+                  "floor_m": 496.0734405517578,
+                  "shoulders_m": [
+                    832.6328353881836,
+                    827.1081390380859
+                  ],
+                  "half_height_m": 661.5907897949219
+                },
+                "samples_required": 41,
+                "inside_dem_samples": 41,
+                "exact_finite_50m_groups": 41,
+                "mapped_water_groups": 1,
+                "mapped_works_groups": 8,
+                "water_query_coverage_groups": 41,
+                "works_query_coverage_groups": 41,
+                "dated_image_coverage_groups": 0,
+                "mapped_structural_role_groups": 0,
+                "mapped_wet_floor": true,
+                "rough_clean_screen": false,
+                "no_mapped_intersections_in_retained_support": false,
+                "floor_sample_index": 40,
+                "width_bracketing_sample_indices": [
+                  27,
+                  28,
+                  47,
+                  48
+                ],
+                "critical_metric_support_groups": 34,
+                "critical_works_groups": 6,
+                "critical_dated_imagery_groups": 0,
+                "mapped_water_bank_bracket_groups": 0,
+                "critical_bounded_imagery_date_window_groups": 34,
+                "mapped_formation_groups_at_shoulders": [
+                  6,
+                  6
+                ],
+                "mapped_bilateral_formation_evidence": true,
+                "dry_structural_qualified": false,
+                "mapped_active_gorge_surface_qualified": false,
+                "mapped_outer_thrust_role_for_station": false,
+                "status": "MAPPED_OR_NUMERIC_CONTEXT_ONLY",
+                "vetoes": [
+                  "Mapped water intersects the section contributor footprints",
+                  "Mapped road or engineered works intersects the section contributor footprints",
+                  "No complete verified front, hinterland and foreland role support across the full section",
+                  "No verified dated aerial footprint across all contributors"
+                ],
+                "limited_visible_use_vetoes": [
+                  "No independently mapped Chéran outer-thrust role on the physical branch",
+                  "Mapped works touch the floor-to-bank or shoulder contributors"
+                ],
+                "mapped_contact_role": null
+              },
+              {
+                "full_span_m": 4000,
+                "half_span_m": 2000,
+                "measurement": {
+                  "status": "measured",
+                  "width_m": 1703.7613999762436,
+                  "incision_m": 657.4063262939453,
+                  "floor_offset_m": 0.0,
+                  "floor_m": 496.0734405517578,
+                  "shoulders_m": [
+                    1153.4797668457031,
+                    1198.1444702148438
+                  ],
+                  "half_height_m": 824.7766036987305
+                },
+                "samples_required": 81,
+                "inside_dem_samples": 81,
+                "exact_finite_50m_groups": 81,
+                "mapped_water_groups": 1,
+                "mapped_works_groups": 16,
+                "water_query_coverage_groups": 81,
+                "works_query_coverage_groups": 81,
+                "dated_image_coverage_groups": 0,
+                "mapped_structural_role_groups": 0,
+                "mapped_wet_floor": true,
+                "rough_clean_screen": false,
+                "no_mapped_intersections_in_retained_support": false,
+                "floor_sample_index": 40,
+                "width_bracketing_sample_indices": [
+                  23,
+                  24,
+                  57,
+                  58
+                ],
+                "critical_metric_support_groups": 58,
+                "critical_works_groups": 13,
+                "critical_dated_imagery_groups": 0,
+                "mapped_water_bank_bracket_groups": 0,
+                "critical_bounded_imagery_date_window_groups": 58,
+                "mapped_formation_groups_at_shoulders": [
+                  11,
+                  11
+                ],
+                "mapped_bilateral_formation_evidence": true,
+                "dry_structural_qualified": false,
+                "mapped_active_gorge_surface_qualified": false,
+                "mapped_outer_thrust_role_for_station": false,
+                "status": "MAPPED_OR_NUMERIC_CONTEXT_ONLY",
+                "vetoes": [
+                  "Mapped water intersects the section contributor footprints",
+                  "Mapped road or engineered works intersects the section contributor footprints",
+                  "No complete verified front, hinterland and foreland role support across the full section",
+                  "No verified dated aerial footprint across all contributors"
+                ],
+                "limited_visible_use_vetoes": [
+                  "No independently mapped Chéran outer-thrust role on the physical branch",
+                  "Mapped works touch the floor-to-bank or shoulder contributors"
+                ],
+                "mapped_contact_role": null
+              }
+            ]
+          },
+          {
+            "upstream_m": 900,
+            "station_en": [
+              271528.21482544043,
+              5071559.6275280565
+            ],
+            "orientation": null,
+            "span_reports": [
+              {
+                "full_span_m": 2000,
+                "half_span_m": 1000,
+                "measurement": {
+                  "status": "measured",
+                  "width_m": 1125.1231476136768,
+                  "incision_m": 323.66234588623047,
+                  "floor_offset_m": -50.0,
+                  "floor_m": 503.43448638916016,
+                  "shoulders_m": [
+                    859.9294891357422,
+                    827.0968322753906
+                  ],
+                  "half_height_m": 665.2656593322754
+                },
+                "samples_required": 41,
+                "inside_dem_samples": 41,
+                "exact_finite_50m_groups": 41,
+                "mapped_water_groups": 3,
+                "mapped_works_groups": 10,
+                "water_query_coverage_groups": 41,
+                "works_query_coverage_groups": 41,
+                "dated_image_coverage_groups": 0,
+                "mapped_structural_role_groups": 0,
+                "mapped_wet_floor": true,
+                "rough_clean_screen": false,
+                "no_mapped_intersections_in_retained_support": false,
+                "floor_sample_index": 39,
+                "width_bracketing_sample_indices": [
+                  26,
+                  27,
+                  49,
+                  50
+                ],
+                "critical_metric_support_groups": 37,
+                "critical_works_groups": 8,
+                "critical_dated_imagery_groups": 0,
+                "mapped_water_bank_bracket_groups": 0,
+                "critical_bounded_imagery_date_window_groups": 37,
+                "mapped_formation_groups_at_shoulders": [
+                  6,
+                  6
+                ],
+                "mapped_bilateral_formation_evidence": true,
+                "dry_structural_qualified": false,
+                "mapped_active_gorge_surface_qualified": false,
+                "mapped_outer_thrust_role_for_station": false,
+                "status": "MAPPED_OR_NUMERIC_CONTEXT_ONLY",
+                "vetoes": [
+                  "Mapped water intersects the section contributor footprints",
+                  "Mapped road or engineered works intersects the section contributor footprints",
+                  "No complete verified front, hinterland and foreland role support across the full section",
+                  "No verified dated aerial footprint across all contributors"
+                ],
+                "limited_visible_use_vetoes": [
+                  "No independently mapped Chéran outer-thrust role on the physical branch",
+                  "Mapped works touch the floor-to-bank or shoulder contributors"
+                ],
+                "mapped_contact_role": null
+              },
+              {
+                "full_span_m": 4000,
+                "half_span_m": 2000,
+                "measurement": {
+                  "status": "measured",
+                  "width_m": 1752.2340109834017,
+                  "incision_m": 671.2611312866211,
+                  "floor_offset_m": -50.0,
+                  "floor_m": 503.43448638916016,
+                  "shoulders_m": [
+                    1185.7116088867188,
+                    1174.6956176757812
+                  ],
+                  "half_height_m": 839.0650520324707
+                },
+                "samples_required": 81,
+                "inside_dem_samples": 81,
+                "exact_finite_50m_groups": 81,
+                "mapped_water_groups": 3,
+                "mapped_works_groups": 20,
+                "water_query_coverage_groups": 81,
+                "works_query_coverage_groups": 81,
+                "dated_image_coverage_groups": 0,
+                "mapped_structural_role_groups": 0,
+                "mapped_wet_floor": true,
+                "rough_clean_screen": false,
+                "no_mapped_intersections_in_retained_support": false,
+                "floor_sample_index": 39,
+                "width_bracketing_sample_indices": [
+                  23,
+                  24,
+                  58,
+                  59
+                ],
+                "critical_metric_support_groups": 59,
+                "critical_works_groups": 18,
+                "critical_dated_imagery_groups": 0,
+                "mapped_water_bank_bracket_groups": 0,
+                "critical_bounded_imagery_date_window_groups": 59,
+                "mapped_formation_groups_at_shoulders": [
+                  11,
+                  11
+                ],
+                "mapped_bilateral_formation_evidence": true,
+                "dry_structural_qualified": false,
+                "mapped_active_gorge_surface_qualified": false,
+                "mapped_outer_thrust_role_for_station": false,
+                "status": "MAPPED_OR_NUMERIC_CONTEXT_ONLY",
+                "vetoes": [
+                  "Mapped water intersects the section contributor footprints",
+                  "Mapped road or engineered works intersects the section contributor footprints",
+                  "No complete verified front, hinterland and foreland role support across the full section",
+                  "No verified dated aerial footprint across all contributors"
+                ],
+                "limited_visible_use_vetoes": [
+                  "No independently mapped Chéran outer-thrust role on the physical branch",
+                  "Mapped works touch the floor-to-bank or shoulder contributors"
+                ],
+                "mapped_contact_role": null
+              }
+            ]
+          },
+          {
+            "upstream_m": 950,
+            "station_en": [
+              271540.1441417451,
+              5071513.409814578
+            ],
+            "orientation": null,
+            "span_reports": [
+              {
+                "full_span_m": 2000,
+                "half_span_m": 1000,
+                "measurement": {
+                  "status": "measured",
+                  "width_m": 1087.274690469395,
+                  "incision_m": 322.9070510864258,
+                  "floor_offset_m": 0.0,
+                  "floor_m": 504.18978118896484,
+                  "shoulders_m": [
+                    872.4832382202148,
+                    827.0968322753906
+                  ],
+                  "half_height_m": 665.6433067321777
+                },
+                "samples_required": 41,
+                "inside_dem_samples": 41,
+                "exact_finite_50m_groups": 41,
+                "mapped_water_groups": 1,
+                "mapped_works_groups": 10,
+                "water_query_coverage_groups": 41,
+                "works_query_coverage_groups": 41,
+                "dated_image_coverage_groups": 0,
+                "mapped_structural_role_groups": 0,
+                "mapped_wet_floor": true,
+                "rough_clean_screen": false,
+                "no_mapped_intersections_in_retained_support": false,
+                "floor_sample_index": 40,
+                "width_bracketing_sample_indices": [
+                  27,
+                  28,
+                  49,
+                  50
+                ],
+                "critical_metric_support_groups": 36,
+                "critical_works_groups": 9,
+                "critical_dated_imagery_groups": 0,
+                "mapped_water_bank_bracket_groups": 0,
+                "critical_bounded_imagery_date_window_groups": 36,
+                "mapped_formation_groups_at_shoulders": [
+                  6,
+                  6
+                ],
+                "mapped_bilateral_formation_evidence": true,
+                "dry_structural_qualified": false,
+                "mapped_active_gorge_surface_qualified": false,
+                "mapped_outer_thrust_role_for_station": false,
+                "status": "MAPPED_OR_NUMERIC_CONTEXT_ONLY",
+                "vetoes": [
+                  "Mapped water intersects the section contributor footprints",
+                  "Mapped road or engineered works intersects the section contributor footprints",
+                  "No complete verified front, hinterland and foreland role support across the full section",
+                  "No verified dated aerial footprint across all contributors"
+                ],
+                "limited_visible_use_vetoes": [
+                  "No independently mapped Chéran outer-thrust role on the physical branch",
+                  "Mapped works touch the floor-to-bank or shoulder contributors"
+                ],
+                "mapped_contact_role": null
+              },
+              {
+                "full_span_m": 4000,
+                "half_span_m": 2000,
+                "measurement": {
+                  "status": "measured",
+                  "width_m": 1766.4242073125886,
+                  "incision_m": 673.9509658813477,
+                  "floor_offset_m": 0.0,
+                  "floor_m": 504.18978118896484,
+                  "shoulders_m": [
+                    1219.1353149414062,
+                    1178.1407470703125
+                  ],
+                  "half_height_m": 841.1652641296387
+                },
+                "samples_required": 81,
+                "inside_dem_samples": 81,
+                "exact_finite_50m_groups": 81,
+                "mapped_water_groups": 1,
+                "mapped_works_groups": 21,
+                "water_query_coverage_groups": 81,
+                "works_query_coverage_groups": 81,
+                "dated_image_coverage_groups": 0,
+                "mapped_structural_role_groups": 0,
+                "mapped_wet_floor": true,
+                "rough_clean_screen": false,
+                "no_mapped_intersections_in_retained_support": false,
+                "floor_sample_index": 40,
+                "width_bracketing_sample_indices": [
+                  23,
+                  24,
+                  58,
+                  59
+                ],
+                "critical_metric_support_groups": 59,
+                "critical_works_groups": 18,
+                "critical_dated_imagery_groups": 0,
+                "mapped_water_bank_bracket_groups": 0,
+                "critical_bounded_imagery_date_window_groups": 59,
+                "mapped_formation_groups_at_shoulders": [
+                  11,
+                  11
+                ],
+                "mapped_bilateral_formation_evidence": true,
+                "dry_structural_qualified": false,
+                "mapped_active_gorge_surface_qualified": false,
+                "mapped_outer_thrust_role_for_station": false,
+                "status": "MAPPED_OR_NUMERIC_CONTEXT_ONLY",
+                "vetoes": [
+                  "Mapped water intersects the section contributor footprints",
+                  "Mapped road or engineered works intersects the section contributor footprints",
+                  "No complete verified front, hinterland and foreland role support across the full section",
+                  "No verified dated aerial footprint across all contributors"
+                ],
+                "limited_visible_use_vetoes": [
+                  "No independently mapped Chéran outer-thrust role on the physical branch",
+                  "Mapped works touch the floor-to-bank or shoulder contributors"
+                ],
+                "mapped_contact_role": null
+              }
+            ]
+          },
+          {
+            "upstream_m": 1000,
+            "station_en": [
+              271576.70456324494,
+              5071482.069417063
+            ],
+            "orientation": null,
+            "span_reports": [
+              {
+                "full_span_m": 2000,
+                "half_span_m": 1000,
+                "measurement": {
+                  "status": "measured",
+                  "width_m": 1099.0119519431023,
+                  "incision_m": 322.43321228027344,
+                  "floor_offset_m": 0.0,
+                  "floor_m": 502.4773483276367,
+                  "shoulders_m": [
+                    837.4264984130859,
+                    824.9105606079102
+                  ],
+                  "half_height_m": 663.6939544677734
+                },
+                "samples_required": 41,
+                "inside_dem_samples": 41,
+                "exact_finite_50m_groups": 41,
+                "mapped_water_groups": 2,
+                "mapped_works_groups": 18,
+                "water_query_coverage_groups": 41,
+                "works_query_coverage_groups": 41,
+                "dated_image_coverage_groups": 0,
+                "mapped_structural_role_groups": 0,
+                "mapped_wet_floor": true,
+                "rough_clean_screen": false,
+                "no_mapped_intersections_in_retained_support": false,
+                "floor_sample_index": 40,
+                "width_bracketing_sample_indices": [
+                  26,
+                  27,
+                  48,
+                  49
+                ],
+                "critical_metric_support_groups": 36,
+                "critical_works_groups": 15,
+                "critical_dated_imagery_groups": 0,
+                "mapped_water_bank_bracket_groups": 0,
+                "critical_bounded_imagery_date_window_groups": 36,
+                "mapped_formation_groups_at_shoulders": [
+                  6,
+                  6
+                ],
+                "mapped_bilateral_formation_evidence": true,
+                "dry_structural_qualified": false,
+                "mapped_active_gorge_surface_qualified": false,
+                "mapped_outer_thrust_role_for_station": false,
+                "status": "MAPPED_OR_NUMERIC_CONTEXT_ONLY",
+                "vetoes": [
+                  "Mapped water intersects the section contributor footprints",
+                  "Mapped road or engineered works intersects the section contributor footprints",
+                  "No complete verified front, hinterland and foreland role support across the full section",
+                  "No verified dated aerial footprint across all contributors"
+                ],
+                "limited_visible_use_vetoes": [
+                  "No independently mapped Chéran outer-thrust role on the physical branch",
+                  "Mapped works touch the floor-to-bank or shoulder contributors"
+                ],
+                "mapped_contact_role": null
+              },
+              {
+                "full_span_m": 4000,
+                "half_span_m": 2000,
+                "measurement": {
+                  "status": "measured",
+                  "width_m": 1869.2474482013893,
+                  "incision_m": 695.667121887207,
+                  "floor_offset_m": 0.0,
+                  "floor_m": 502.4773483276367,
+                  "shoulders_m": [
+                    1240.8764343261719,
+                    1198.1444702148438
+                  ],
+                  "half_height_m": 850.3109092712402
+                },
+                "samples_required": 81,
+                "inside_dem_samples": 81,
+                "exact_finite_50m_groups": 81,
+                "mapped_water_groups": 2,
+                "mapped_works_groups": 28,
+                "water_query_coverage_groups": 81,
+                "works_query_coverage_groups": 81,
+                "dated_image_coverage_groups": 0,
+                "mapped_structural_role_groups": 0,
+                "mapped_wet_floor": true,
+                "rough_clean_screen": false,
+                "no_mapped_intersections_in_retained_support": false,
+                "floor_sample_index": 40,
+                "width_bracketing_sample_indices": [
+                  22,
+                  23,
+                  59,
+                  60
+                ],
+                "critical_metric_support_groups": 61,
+                "critical_works_groups": 26,
+                "critical_dated_imagery_groups": 0,
+                "mapped_water_bank_bracket_groups": 0,
+                "critical_bounded_imagery_date_window_groups": 61,
+                "mapped_formation_groups_at_shoulders": [
+                  11,
+                  11
+                ],
+                "mapped_bilateral_formation_evidence": true,
+                "dry_structural_qualified": false,
+                "mapped_active_gorge_surface_qualified": false,
+                "mapped_outer_thrust_role_for_station": false,
+                "status": "MAPPED_OR_NUMERIC_CONTEXT_ONLY",
+                "vetoes": [
+                  "Mapped water intersects the section contributor footprints",
+                  "Mapped road or engineered works intersects the section contributor footprints",
+                  "No complete verified front, hinterland and foreland role support across the full section",
+                  "No verified dated aerial footprint across all contributors"
+                ],
+                "limited_visible_use_vetoes": [
+                  "No independently mapped Chéran outer-thrust role on the physical branch",
+                  "Mapped works touch the floor-to-bank or shoulder contributors"
+                ],
+                "mapped_contact_role": null
+              }
+            ]
+          },
+          {
+            "upstream_m": 1050,
+            "station_en": [
+              271620.1568900642,
+              5071460.776839042
+            ],
+            "orientation": null,
+            "span_reports": [
+              {
+                "full_span_m": 2000,
+                "half_span_m": 1000,
+                "measurement": {
+                  "status": "measured",
+                  "width_m": 1054.5512280206822,
+                  "incision_m": 323.9235382080078,
+                  "floor_offset_m": 0.0,
+                  "floor_m": 502.4773483276367,
+                  "shoulders_m": [
+                    826.4008865356445,
+                    837.6855697631836
+                  ],
+                  "half_height_m": 664.4391174316406
+                },
+                "samples_required": 41,
+                "inside_dem_samples": 41,
+                "exact_finite_50m_groups": 41,
+                "mapped_water_groups": 3,
+                "mapped_works_groups": 21,
+                "water_query_coverage_groups": 41,
+                "works_query_coverage_groups": 41,
+                "dated_image_coverage_groups": 0,
+                "mapped_structural_role_groups": 0,
+                "mapped_wet_floor": true,
+                "rough_clean_screen": false,
+                "no_mapped_intersections_in_retained_support": false,
+                "floor_sample_index": 40,
+                "width_bracketing_sample_indices": [
+                  26,
+                  27,
+                  47,
+                  48
+                ],
+                "critical_metric_support_groups": 35,
+                "critical_works_groups": 17,
+                "critical_dated_imagery_groups": 0,
+                "mapped_water_bank_bracket_groups": 0,
+                "critical_bounded_imagery_date_window_groups": 35,
+                "mapped_formation_groups_at_shoulders": [
+                  6,
+                  6
+                ],
+                "mapped_bilateral_formation_evidence": true,
+                "dry_structural_qualified": false,
+                "mapped_active_gorge_surface_qualified": false,
+                "mapped_outer_thrust_role_for_station": false,
+                "status": "MAPPED_OR_NUMERIC_CONTEXT_ONLY",
+                "vetoes": [
+                  "Mapped water intersects the section contributor footprints",
+                  "Mapped road or engineered works intersects the section contributor footprints",
+                  "No complete verified front, hinterland and foreland role support across the full section",
+                  "No verified dated aerial footprint across all contributors"
+                ],
+                "limited_visible_use_vetoes": [
+                  "No independently mapped Chéran outer-thrust role on the physical branch",
+                  "Mapped works touch the floor-to-bank or shoulder contributors"
+                ],
+                "mapped_contact_role": null
+              },
+              {
+                "full_span_m": 4000,
+                "half_span_m": 2000,
+                "measurement": {
+                  "status": "measured",
+                  "width_m": 1829.792234034365,
+                  "incision_m": 695.667121887207,
+                  "floor_offset_m": 0.0,
+                  "floor_m": 502.4773483276367,
+                  "shoulders_m": [
+                    1261.5433044433594,
+                    1198.1444702148438
+                  ],
+                  "half_height_m": 850.3109092712402
+                },
+                "samples_required": 81,
+                "inside_dem_samples": 81,
+                "exact_finite_50m_groups": 81,
+                "mapped_water_groups": 3,
+                "mapped_works_groups": 30,
+                "water_query_coverage_groups": 81,
+                "works_query_coverage_groups": 81,
+                "dated_image_coverage_groups": 0,
+                "mapped_structural_role_groups": 0,
+                "mapped_wet_floor": true,
+                "rough_clean_screen": false,
+                "no_mapped_intersections_in_retained_support": false,
+                "floor_sample_index": 40,
+                "width_bracketing_sample_indices": [
+                  21,
+                  22,
+                  58,
+                  59
+                ],
+                "critical_metric_support_groups": 61,
+                "critical_works_groups": 27,
+                "critical_dated_imagery_groups": 0,
+                "mapped_water_bank_bracket_groups": 0,
+                "critical_bounded_imagery_date_window_groups": 61,
+                "mapped_formation_groups_at_shoulders": [
+                  11,
+                  11
+                ],
+                "mapped_bilateral_formation_evidence": true,
+                "dry_structural_qualified": false,
+                "mapped_active_gorge_surface_qualified": false,
+                "mapped_outer_thrust_role_for_station": false,
+                "status": "MAPPED_OR_NUMERIC_CONTEXT_ONLY",
+                "vetoes": [
+                  "Mapped water intersects the section contributor footprints",
+                  "Mapped road or engineered works intersects the section contributor footprints",
+                  "No complete verified front, hinterland and foreland role support across the full section",
+                  "No verified dated aerial footprint across all contributors"
+                ],
+                "limited_visible_use_vetoes": [
+                  "No independently mapped Chéran outer-thrust role on the physical branch",
+                  "Mapped works touch the floor-to-bank or shoulder contributors"
+                ],
+                "mapped_contact_role": null
+              }
+            ]
+          },
+          {
+            "upstream_m": 1100,
+            "station_en": [
+              271660.52596620406,
+              5071431.71589736
+            ],
+            "orientation": null,
+            "span_reports": [
+              {
+                "full_span_m": 2000,
+                "half_span_m": 1000,
+                "measurement": {
+                  "status": "measured",
+                  "width_m": 1087.3359138164228,
+                  "incision_m": 333.62530517578125,
+                  "floor_offset_m": 0.0,
+                  "floor_m": 504.06026458740234,
+                  "shoulders_m": [
+                    883.3564529418945,
+                    837.6855697631836
+                  ],
+                  "half_height_m": 670.872917175293
+                },
+                "samples_required": 41,
+                "inside_dem_samples": 41,
+                "exact_finite_50m_groups": 41,
+                "mapped_water_groups": 1,
+                "mapped_works_groups": 19,
+                "water_query_coverage_groups": 41,
+                "works_query_coverage_groups": 41,
+                "dated_image_coverage_groups": 0,
+                "mapped_structural_role_groups": 0,
+                "mapped_wet_floor": true,
+                "rough_clean_screen": false,
+                "no_mapped_intersections_in_retained_support": false,
+                "floor_sample_index": 40,
+                "width_bracketing_sample_indices": [
+                  26,
+                  27,
+                  48,
+                  49
+                ],
+                "critical_metric_support_groups": 36,
+                "critical_works_groups": 15,
+                "critical_dated_imagery_groups": 0,
+                "mapped_water_bank_bracket_groups": 0,
+                "critical_bounded_imagery_date_window_groups": 36,
+                "mapped_formation_groups_at_shoulders": [
+                  6,
+                  6
+                ],
+                "mapped_bilateral_formation_evidence": true,
+                "dry_structural_qualified": false,
+                "mapped_active_gorge_surface_qualified": false,
+                "mapped_outer_thrust_role_for_station": false,
+                "status": "MAPPED_OR_NUMERIC_CONTEXT_ONLY",
+                "vetoes": [
+                  "Mapped water intersects the section contributor footprints",
+                  "Mapped road or engineered works intersects the section contributor footprints",
+                  "No complete verified front, hinterland and foreland role support across the full section",
+                  "No verified dated aerial footprint across all contributors"
+                ],
+                "limited_visible_use_vetoes": [
+                  "No independently mapped Chéran outer-thrust role on the physical branch",
+                  "Mapped works touch the floor-to-bank or shoulder contributors"
+                ],
+                "mapped_contact_role": null
+              },
+              {
+                "full_span_m": 4000,
+                "half_span_m": 2000,
+                "measurement": {
+                  "status": "measured",
+                  "width_m": 1864.937686095664,
+                  "incision_m": 716.3287734985352,
+                  "floor_offset_m": 0.0,
+                  "floor_m": 504.06026458740234,
+                  "shoulders_m": [
+                    1261.2873229980469,
+                    1220.3890380859375
+                  ],
+                  "half_height_m": 862.2246513366699
+                },
+                "samples_required": 81,
+                "inside_dem_samples": 81,
+                "exact_finite_50m_groups": 81,
+                "mapped_water_groups": 1,
+                "mapped_works_groups": 32,
+                "water_query_coverage_groups": 81,
+                "works_query_coverage_groups": 81,
+                "dated_image_coverage_groups": 0,
+                "mapped_structural_role_groups": 0,
+                "mapped_wet_floor": true,
+                "rough_clean_screen": false,
+                "no_mapped_intersections_in_retained_support": false,
+                "floor_sample_index": 40,
+                "width_bracketing_sample_indices": [
+                  23,
+                  24,
+                  60,
+                  61
+                ],
+                "critical_metric_support_groups": 61,
+                "critical_works_groups": 24,
+                "critical_dated_imagery_groups": 0,
+                "mapped_water_bank_bracket_groups": 0,
+                "critical_bounded_imagery_date_window_groups": 61,
+                "mapped_formation_groups_at_shoulders": [
+                  11,
+                  11
+                ],
+                "mapped_bilateral_formation_evidence": true,
+                "dry_structural_qualified": false,
+                "mapped_active_gorge_surface_qualified": false,
+                "mapped_outer_thrust_role_for_station": false,
+                "status": "MAPPED_OR_NUMERIC_CONTEXT_ONLY",
+                "vetoes": [
+                  "Mapped water intersects the section contributor footprints",
+                  "Mapped road or engineered works intersects the section contributor footprints",
+                  "No complete verified front, hinterland and foreland role support across the full section",
+                  "No verified dated aerial footprint across all contributors"
+                ],
+                "limited_visible_use_vetoes": [
+                  "No independently mapped Chéran outer-thrust role on the physical branch",
+                  "Mapped works touch the floor-to-bank or shoulder contributors"
+                ],
+                "mapped_contact_role": null
+              }
+            ]
+          },
+          {
+            "upstream_m": 1150,
+            "station_en": [
+              271684.250910974,
+              5071388.022376004
+            ],
+            "orientation": null,
+            "span_reports": [
+              {
+                "full_span_m": 2000,
+                "half_span_m": 1000,
+                "measurement": {
+                  "status": "measured",
+                  "width_m": 1066.4311817798557,
+                  "incision_m": 349.3604049682617,
+                  "floor_offset_m": 0.0,
+                  "floor_m": 503.46988677978516,
+                  "shoulders_m": [
+                    887.4697036743164,
+                    852.8302917480469
+                  ],
+                  "half_height_m": 678.150089263916
+                },
+                "samples_required": 41,
+                "inside_dem_samples": 41,
+                "exact_finite_50m_groups": 41,
+                "mapped_water_groups": 3,
+                "mapped_works_groups": 22,
+                "water_query_coverage_groups": 41,
+                "works_query_coverage_groups": 41,
+                "dated_image_coverage_groups": 0,
+                "mapped_structural_role_groups": 0,
+                "mapped_wet_floor": true,
+                "rough_clean_screen": false,
+                "no_mapped_intersections_in_retained_support": false,
+                "floor_sample_index": 40,
+                "width_bracketing_sample_indices": [
+                  26,
+                  27,
+                  48,
+                  49
+                ],
+                "critical_metric_support_groups": 36,
+                "critical_works_groups": 18,
+                "critical_dated_imagery_groups": 0,
+                "mapped_water_bank_bracket_groups": 0,
+                "critical_bounded_imagery_date_window_groups": 36,
+                "mapped_formation_groups_at_shoulders": [
+                  6,
+                  6
+                ],
+                "mapped_bilateral_formation_evidence": true,
+                "dry_structural_qualified": false,
+                "mapped_active_gorge_surface_qualified": false,
+                "mapped_outer_thrust_role_for_station": false,
+                "status": "MAPPED_OR_NUMERIC_CONTEXT_ONLY",
+                "vetoes": [
+                  "Mapped water intersects the section contributor footprints",
+                  "Mapped road or engineered works intersects the section contributor footprints",
+                  "No complete verified front, hinterland and foreland role support across the full section",
+                  "No verified dated aerial footprint across all contributors"
+                ],
+                "limited_visible_use_vetoes": [
+                  "No independently mapped Chéran outer-thrust role on the physical branch",
+                  "Mapped works touch the floor-to-bank or shoulder contributors"
+                ],
+                "mapped_contact_role": null
+              },
+              {
+                "full_span_m": 4000,
+                "half_span_m": 2000,
+                "measurement": {
+                  "status": "measured",
+                  "width_m": 1670.1629773915233,
+                  "incision_m": 694.6745834350586,
+                  "floor_offset_m": 0.0,
+                  "floor_m": 503.46988677978516,
+                  "shoulders_m": [
+                    1271.0173950195312,
+                    1198.1444702148438
+                  ],
+                  "half_height_m": 850.8071784973145
+                },
+                "samples_required": 81,
+                "inside_dem_samples": 81,
+                "exact_finite_50m_groups": 81,
+                "mapped_water_groups": 3,
+                "mapped_works_groups": 37,
+                "water_query_coverage_groups": 81,
+                "works_query_coverage_groups": 81,
+                "dated_image_coverage_groups": 0,
+                "mapped_structural_role_groups": 0,
+                "mapped_wet_floor": true,
+                "rough_clean_screen": false,
+                "no_mapped_intersections_in_retained_support": false,
+                "floor_sample_index": 40,
+                "width_bracketing_sample_indices": [
+                  23,
+                  24,
+                  56,
+                  57
+                ],
+                "critical_metric_support_groups": 57,
+                "critical_works_groups": 24,
+                "critical_dated_imagery_groups": 0,
+                "mapped_water_bank_bracket_groups": 0,
+                "critical_bounded_imagery_date_window_groups": 57,
+                "mapped_formation_groups_at_shoulders": [
+                  11,
+                  11
+                ],
+                "mapped_bilateral_formation_evidence": true,
+                "dry_structural_qualified": false,
+                "mapped_active_gorge_surface_qualified": false,
+                "mapped_outer_thrust_role_for_station": false,
+                "status": "MAPPED_OR_NUMERIC_CONTEXT_ONLY",
+                "vetoes": [
+                  "Mapped water intersects the section contributor footprints",
+                  "Mapped road or engineered works intersects the section contributor footprints",
+                  "No complete verified front, hinterland and foreland role support across the full section",
+                  "No verified dated aerial footprint across all contributors"
+                ],
+                "limited_visible_use_vetoes": [
+                  "No independently mapped Chéran outer-thrust role on the physical branch",
+                  "Mapped works touch the floor-to-bank or shoulder contributors"
+                ],
+                "mapped_contact_role": null
+              }
+            ]
+          },
+          {
+            "upstream_m": 1200,
+            "station_en": [
+              271711.5923845764,
+              5071346.166529244
+            ],
+            "orientation": null,
+            "span_reports": [
+              {
+                "full_span_m": 2000,
+                "half_span_m": 1000,
+                "measurement": {
+                  "status": "measured",
+                  "width_m": 1080.3987372605666,
+                  "incision_m": 356.3659439086914,
+                  "floor_offset_m": 0.0,
+                  "floor_m": 510.57312774658203,
+                  "shoulders_m": [
+                    895.127197265625,
+                    866.9390716552734
+                  ],
+                  "half_height_m": 688.7560997009277
+                },
+                "samples_required": 41,
+                "inside_dem_samples": 41,
+                "exact_finite_50m_groups": 41,
+                "mapped_water_groups": 2,
+                "mapped_works_groups": 17,
+                "water_query_coverage_groups": 41,
+                "works_query_coverage_groups": 41,
+                "dated_image_coverage_groups": 0,
+                "mapped_structural_role_groups": 0,
+                "mapped_wet_floor": true,
+                "rough_clean_screen": false,
+                "no_mapped_intersections_in_retained_support": false,
+                "floor_sample_index": 40,
+                "width_bracketing_sample_indices": [
+                  26,
+                  27,
+                  48,
+                  49
+                ],
+                "critical_metric_support_groups": 36,
+                "critical_works_groups": 13,
+                "critical_dated_imagery_groups": 0,
+                "mapped_water_bank_bracket_groups": 0,
+                "critical_bounded_imagery_date_window_groups": 36,
+                "mapped_formation_groups_at_shoulders": [
+                  6,
+                  6
+                ],
+                "mapped_bilateral_formation_evidence": true,
+                "dry_structural_qualified": false,
+                "mapped_active_gorge_surface_qualified": false,
+                "mapped_outer_thrust_role_for_station": false,
+                "status": "MAPPED_OR_NUMERIC_CONTEXT_ONLY",
+                "vetoes": [
+                  "Mapped water intersects the section contributor footprints",
+                  "Mapped road or engineered works intersects the section contributor footprints",
+                  "No complete verified front, hinterland and foreland role support across the full section",
+                  "No verified dated aerial footprint across all contributors"
+                ],
+                "limited_visible_use_vetoes": [
+                  "No independently mapped Chéran outer-thrust role on the physical branch",
+                  "Mapped works touch the floor-to-bank or shoulder contributors"
+                ],
+                "mapped_contact_role": null
+              },
+              {
+                "full_span_m": 4000,
+                "half_span_m": 2000,
+                "measurement": {
+                  "status": "measured",
+                  "width_m": 1705.49794263079,
+                  "incision_m": 709.3306198120117,
+                  "floor_offset_m": 0.0,
+                  "floor_m": 510.57312774658203,
+                  "shoulders_m": [
+                    1269.2208251953125,
+                    1219.9037475585938
+                  ],
+                  "half_height_m": 865.2384376525879
+                },
+                "samples_required": 81,
+                "inside_dem_samples": 81,
+                "exact_finite_50m_groups": 81,
+                "mapped_water_groups": 2,
+                "mapped_works_groups": 35,
+                "water_query_coverage_groups": 81,
+                "works_query_coverage_groups": 81,
+                "dated_image_coverage_groups": 0,
+                "mapped_structural_role_groups": 0,
+                "mapped_wet_floor": true,
+                "rough_clean_screen": false,
+                "no_mapped_intersections_in_retained_support": false,
+                "floor_sample_index": 40,
+                "width_bracketing_sample_indices": [
+                  23,
+                  24,
+                  57,
+                  58
+                ],
+                "critical_metric_support_groups": 58,
+                "critical_works_groups": 26,
+                "critical_dated_imagery_groups": 0,
+                "mapped_water_bank_bracket_groups": 0,
+                "critical_bounded_imagery_date_window_groups": 58,
+                "mapped_formation_groups_at_shoulders": [
+                  11,
+                  11
+                ],
+                "mapped_bilateral_formation_evidence": true,
+                "dry_structural_qualified": false,
+                "mapped_active_gorge_surface_qualified": false,
+                "mapped_outer_thrust_role_for_station": false,
+                "status": "MAPPED_OR_NUMERIC_CONTEXT_ONLY",
+                "vetoes": [
+                  "Mapped water intersects the section contributor footprints",
+                  "Mapped road or engineered works intersects the section contributor footprints",
+                  "No complete verified front, hinterland and foreland role support across the full section",
+                  "No verified dated aerial footprint across all contributors"
+                ],
+                "limited_visible_use_vetoes": [
+                  "No independently mapped Chéran outer-thrust role on the physical branch",
+                  "Mapped works touch the floor-to-bank or shoulder contributors"
+                ],
+                "mapped_contact_role": null
+              }
+            ]
+          },
+          {
+            "upstream_m": 1250,
+            "station_en": [
+              271737.72808658,
+              5071303.616940015
+            ],
+            "orientation": null,
+            "span_reports": [
+              {
+                "full_span_m": 2000,
+                "half_span_m": 1000,
+                "measurement": {
+                  "status": "measured",
+                  "width_m": 1134.4440014435108,
+                  "incision_m": 370.2410583496094,
+                  "floor_offset_m": 0.0,
+                  "floor_m": 517.228645324707,
+                  "shoulders_m": [
+                    887.4697036743164,
+                    911.5958023071289
+                  ],
+                  "half_height_m": 702.3491744995117
+                },
+                "samples_required": 41,
+                "inside_dem_samples": 41,
+                "exact_finite_50m_groups": 41,
+                "mapped_water_groups": 1,
+                "mapped_works_groups": 18,
+                "water_query_coverage_groups": 41,
+                "works_query_coverage_groups": 41,
+                "dated_image_coverage_groups": 0,
+                "mapped_structural_role_groups": 0,
+                "mapped_wet_floor": true,
+                "rough_clean_screen": false,
+                "no_mapped_intersections_in_retained_support": false,
+                "floor_sample_index": 40,
+                "width_bracketing_sample_indices": [
+                  26,
+                  27,
+                  49,
+                  50
+                ],
+                "critical_metric_support_groups": 37,
+                "critical_works_groups": 17,
+                "critical_dated_imagery_groups": 0,
+                "mapped_water_bank_bracket_groups": 0,
+                "critical_bounded_imagery_date_window_groups": 37,
+                "mapped_formation_groups_at_shoulders": [
+                  6,
+                  6
+                ],
+                "mapped_bilateral_formation_evidence": true,
+                "dry_structural_qualified": false,
+                "mapped_active_gorge_surface_qualified": false,
+                "mapped_outer_thrust_role_for_station": false,
+                "status": "MAPPED_OR_NUMERIC_CONTEXT_ONLY",
+                "vetoes": [
+                  "Mapped water intersects the section contributor footprints",
+                  "Mapped road or engineered works intersects the section contributor footprints",
+                  "No complete verified front, hinterland and foreland role support across the full section",
+                  "No verified dated aerial footprint across all contributors"
+                ],
+                "limited_visible_use_vetoes": [
+                  "No independently mapped Chéran outer-thrust role on the physical branch",
+                  "Mapped works touch the floor-to-bank or shoulder contributors"
+                ],
+                "mapped_contact_role": null
+              },
+              {
+                "full_span_m": 4000,
+                "half_span_m": 2000,
+                "measurement": {
+                  "status": "measured",
+                  "width_m": 1647.6932521093656,
+                  "incision_m": 727.0614547729492,
+                  "floor_offset_m": 0.0,
+                  "floor_m": 517.228645324707,
+                  "shoulders_m": [
+                    1258.9902038574219,
+                    1244.2901000976562
+                  ],
+                  "half_height_m": 880.7593727111816
+                },
+                "samples_required": 81,
+                "inside_dem_samples": 81,
+                "exact_finite_50m_groups": 81,
+                "mapped_water_groups": 1,
+                "mapped_works_groups": 34,
+                "water_query_coverage_groups": 81,
+                "works_query_coverage_groups": 81,
+                "dated_image_coverage_groups": 0,
+                "mapped_structural_role_groups": 0,
+                "mapped_wet_floor": true,
+                "rough_clean_screen": false,
+                "no_mapped_intersections_in_retained_support": false,
+                "floor_sample_index": 40,
+                "width_bracketing_sample_indices": [
+                  22,
+                  23,
+                  55,
+                  56
+                ],
+                "critical_metric_support_groups": 57,
+                "critical_works_groups": 22,
+                "critical_dated_imagery_groups": 0,
+                "mapped_water_bank_bracket_groups": 0,
+                "critical_bounded_imagery_date_window_groups": 57,
+                "mapped_formation_groups_at_shoulders": [
+                  11,
+                  11
+                ],
+                "mapped_bilateral_formation_evidence": true,
+                "dry_structural_qualified": false,
+                "mapped_active_gorge_surface_qualified": false,
+                "mapped_outer_thrust_role_for_station": false,
+                "status": "MAPPED_OR_NUMERIC_CONTEXT_ONLY",
+                "vetoes": [
+                  "Mapped water intersects the section contributor footprints",
+                  "Mapped road or engineered works intersects the section contributor footprints",
+                  "No complete verified front, hinterland and foreland role support across the full section",
+                  "No verified dated aerial footprint across all contributors"
+                ],
+                "limited_visible_use_vetoes": [
+                  "No independently mapped Chéran outer-thrust role on the physical branch",
+                  "Mapped works touch the floor-to-bank or shoulder contributors"
+                ],
+                "mapped_contact_role": null
+              }
+            ]
+          }
+        ]
+      },
+      "kept_profiles": 8,
+      "limited_visible_matches": 0,
+      "clean_structural_matches": 0
+    },
+    {
+      "id": "canterbury_foothills",
+      "source": "ChatGPT\\world_model\\evidence\\LP_R04_20261025\\district_linz_cog_20261110\\out\\canterbury_foothills.tif",
+      "sha256": "8b8d391c7406dfc9c9d86d3e2b794da9495095a30159fdafdf0df1bfb3a35085",
+      "crs": "EPSG:32759",
+      "working_bounds": [
+        551750.0,
+        5178850.0,
+        554550.0,
+        5184050.0
+      ],
+      "working_50m_shape": [
+        104,
+        56
+      ],
+      "finite_groups": 5824,
+      "structural_stratum": {
+        "context": "Foothill bedrock gorge and glacial/fluvial terrace complex, Rakaia River",
+        "documented_elements": "Volcanic exposures and river/glacial terraces; a mixed setting for front comparison",
+        "source": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/canterbury/places/mount-hutt-area/things-to-do/rakaia-gorge-walkway/",
+        "mapped_geoconservation": "https://www.ashburtondc.govt.nz/__data/assets/pdf_file/0024/24684/03-Rural-Zones.pdf"
+      },
+      "station_search_bounds": [
+        552157.8277268701,
+        5179263.205929789,
+        554138.4316716082,
+        5183627.366051058
+      ],
+      "source_records": [
+        {
+          "site": "canterbury_foothills",
+          "key": "gns_units_2023",
+          "semantic": "geology_units",
+          "format": "arcgis_json",
+          "bbox": [
+            1490464.454,
+            5178574.57,
+            1492549.61,
+            5182985.56
+          ],
+          "epsg": 2193,
+          "layer": "55",
+          "edition": "Heron 2023, 4th edition 1:250,000",
+          "url": "https://gis.gns.cri.nz/server/rest/services/NZL_GNS_250K_Geology_2023/NZL_GNS_250K_geology_FeatureService_NZ/FeatureServer/55/query?f=json&where=1%3D1&geometry=1490464.454%2C5178574.57%2C1492549.61%2C5182985.56&geometryType=esriGeometryEnvelope&inSR=2193&outSR=2193&outFields=%2A&returnGeometry=true&spatialRel=esriSpatialRelIntersects&resultRecordCount=2500",
+          "status": "RETAINED",
+          "content_type": "application/json; charset=UTF-8",
+          "effective_url": "https://gis.gns.cri.nz/server/rest/services/NZL_GNS_250K_Geology_2023/NZL_GNS_250K_geology_FeatureService_NZ/FeatureServer/55/query?f=json&where=1%3D1&geometry=1490464.454%2C5178574.57%2C1492549.61%2C5182985.56&geometryType=esriGeometryEnvelope&inSR=2193&outSR=2193&outFields=%2A&returnGeometry=true&spatialRel=esriSpatialRelIntersects&resultRecordCount=2500",
+          "path": "ChatGPT/world_model/evidence/sq21/acquire_r1/out/gns_units_2023/response.bin",
+          "sha256": "8ac89f0795d5ada432668709af248be0e37a398e1772bf53cad5ed64d60c0a79",
+          "bytes": 137319,
+          "mapped_layer": "gns_units_2023",
+          "result": "MAPPED_VECTOR",
+          "response_complete": true,
+          "feature_count": 14,
+          "working_groups_intersected": 5711
+        },
+        {
+          "site": "canterbury_foothills",
+          "key": "gns_faults_2023",
+          "semantic": "faults",
+          "format": "arcgis_json",
+          "bbox": [
+            1490464.454,
+            5178574.57,
+            1492549.61,
+            5182985.56
+          ],
+          "epsg": 2193,
+          "layer": "18",
+          "edition": "Heron 2023, 4th edition 1:250,000",
+          "url": "https://gis.gns.cri.nz/server/rest/services/NZL_GNS_250K_Geology_2023/NZL_GNS_250K_geology_FeatureService_NZ/FeatureServer/18/query?f=json&where=1%3D1&geometry=1490464.454%2C5178574.57%2C1492549.61%2C5182985.56&geometryType=esriGeometryEnvelope&inSR=2193&outSR=2193&outFields=%2A&returnGeometry=true&spatialRel=esriSpatialRelIntersects&resultRecordCount=2500",
+          "status": "RETAINED",
+          "content_type": "application/json; charset=UTF-8",
+          "effective_url": "https://gis.gns.cri.nz/server/rest/services/NZL_GNS_250K_Geology_2023/NZL_GNS_250K_geology_FeatureService_NZ/FeatureServer/18/query?f=json&where=1%3D1&geometry=1490464.454%2C5178574.57%2C1492549.61%2C5182985.56&geometryType=esriGeometryEnvelope&inSR=2193&outSR=2193&outFields=%2A&returnGeometry=true&spatialRel=esriSpatialRelIntersects&resultRecordCount=2500",
+          "path": "ChatGPT/world_model/evidence/sq21/acquire_r1/out/gns_faults_2023/response.bin",
+          "sha256": "1e82122ed9a2f4572012a62a3945c55c67a1159794673ecdb7266ad5e6696a37",
+          "bytes": 14940,
+          "mapped_layer": "gns_faults_2023",
+          "result": "MAPPED_VECTOR",
+          "response_complete": true,
+          "feature_count": 5,
+          "working_groups_intersected": 80
+        },
+        {
+          "site": "canterbury_foothills",
+          "key": "ecan_water",
+          "semantic": "water",
+          "format": "arcgis_json",
+          "bbox": [
+            1490464.454,
+            5178574.57,
+            1492549.61,
+            5182985.56
+          ],
+          "epsg": 2193,
+          "layer": "5",
+          "edition": "ECan / LINZ Topomap 1:50,000, publication date unconfirmed",
+          "url": "https://gis1.ecan.govt.nz/arcgis/rest/services/Public/Hydrology/MapServer/5/query?f=json&where=1%3D1&geometry=1490464.454%2C5178574.57%2C1492549.61%2C5182985.56&geometryType=esriGeometryEnvelope&inSR=2193&outSR=2193&outFields=%2A&returnGeometry=true&spatialRel=esriSpatialRelIntersects&resultRecordCount=2500",
+          "status": "RETAINED",
+          "content_type": "application/json; charset=UTF-8",
+          "effective_url": "https://gis1.ecan.govt.nz/arcgis/rest/services/Public/Hydrology/MapServer/5/query?f=json&where=1%3D1&geometry=1490464.454%2C5178574.57%2C1492549.61%2C5182985.56&geometryType=esriGeometryEnvelope&inSR=2193&outSR=2193&outFields=%2A&returnGeometry=true&spatialRel=esriSpatialRelIntersects&resultRecordCount=2500",
+          "path": "ChatGPT/world_model/evidence/sq21/acquire_r1/out/ecan_water/response.bin",
+          "sha256": "4ae3e0c5fb7a42c88b94aa3c45f05396065903a1247e14feb7a9a3a3c92501a1",
+          "bytes": 797478,
+          "mapped_layer": "ecan_water",
+          "result": "MAPPED_VECTOR",
+          "response_complete": true,
+          "feature_count": 2,
+          "working_groups_intersected": 493
+        },
+        {
+          "site": "canterbury_foothills",
+          "key": "ecan_water_lines",
+          "semantic": "water",
+          "format": "arcgis_json",
+          "bbox": [
+            1490464.454,
+            5178574.57,
+            1492549.61,
+            5182985.56
+          ],
+          "epsg": 2193,
+          "layer": "6",
+          "edition": "ECan / LINZ Topomap 1:50,000, publication date unconfirmed",
+          "url": "https://gis1.ecan.govt.nz/arcgis/rest/services/Public/Hydrology/MapServer/6/query?f=json&where=1%3D1&geometry=1490464.454%2C5178574.57%2C1492549.61%2C5182985.56&geometryType=esriGeometryEnvelope&inSR=2193&outSR=2193&outFields=%2A&returnGeometry=true&spatialRel=esriSpatialRelIntersects&resultRecordCount=2500",
+          "status": "RETAINED",
+          "content_type": "application/json; charset=UTF-8",
+          "effective_url": "https://gis1.ecan.govt.nz/arcgis/rest/services/Public/Hydrology/MapServer/6/query?f=json&where=1%3D1&geometry=1490464.454%2C5178574.57%2C1492549.61%2C5182985.56&geometryType=esriGeometryEnvelope&inSR=2193&outSR=2193&outFields=%2A&returnGeometry=true&spatialRel=esriSpatialRelIntersects&resultRecordCount=2500",
+          "path": "ChatGPT/world_model/evidence/sq21/acquire_r1/out/ecan_water_lines/response.bin",
+          "sha256": "78217407c739f9896990c8945810e4b38b8511c516f300961b3cf71b7defe45f",
+          "bytes": 14463,
+          "mapped_layer": "ecan_water_lines",
+          "result": "MAPPED_VECTOR",
+          "response_complete": true,
+          "feature_count": 7,
+          "working_groups_intersected": 248
+        },
+        {
+          "site": "canterbury_foothills",
+          "key": "linz_water_pilot",
+          "semantic": "water",
+          "format": "arcgis_json",
+          "bbox": [
+            1490464.454,
+            5178574.57,
+            1492549.61,
+            5182985.56
+          ],
+          "epsg": 2193,
+          "layer": "0",
+          "edition": "LINZ pilot river-name polygons, frozen pilot catalogue",
+          "url": "https://services.arcgis.com/xdsHIIxuCWByZiCB/arcgis/rest/services/LINZ_NZ_River_Name_Polygons_Pilot/FeatureServer/0/query?f=json&where=1%3D1&geometry=1490464.454%2C5178574.57%2C1492549.61%2C5182985.56&geometryType=esriGeometryEnvelope&inSR=2193&outSR=2193&outFields=%2A&returnGeometry=true&spatialRel=esriSpatialRelIntersects&resultRecordCount=2500",
+          "status": "RETAINED",
+          "content_type": "application/json; charset=utf-8",
+          "effective_url": "https://services.arcgis.com/xdsHIIxuCWByZiCB/arcgis/rest/services/LINZ_NZ_River_Name_Polygons_Pilot/FeatureServer/0/query?f=json&where=1%3D1&geometry=1490464.454%2C5178574.57%2C1492549.61%2C5182985.56&geometryType=esriGeometryEnvelope&inSR=2193&outSR=2193&outFields=%2A&returnGeometry=true&spatialRel=esriSpatialRelIntersects&resultRecordCount=2500",
+          "path": "ChatGPT/world_model/evidence/sq21/acquire_r1/out/linz_water_pilot/response.bin",
+          "sha256": "b4602c0fef8b328e52e2b4a4b58cfc0deee5e39f0c1f816a0e83c7b1eee786df",
+          "bytes": 690215,
+          "mapped_layer": "linz_water_pilot",
+          "result": "MAPPED_VECTOR",
+          "response_complete": true,
+          "feature_count": 2,
+          "working_groups_intersected": 587
+        },
+        {
+          "site": "canterbury_foothills",
+          "key": "linz_buildings",
+          "semantic": "works",
+          "format": "arcgis_json",
+          "bbox": [
+            1490464.454,
+            5178574.57,
+            1492549.61,
+            5182985.56
+          ],
+          "epsg": 2193,
+          "layer": "0",
+          "edition": "LINZ NZ Building Outlines live service",
+          "url": "https://services.arcgis.com/xdsHIIxuCWByZiCB/arcgis/rest/services/LINZ_NZ_Building_Outlines/FeatureServer/0/query?f=json&where=1%3D1&geometry=1490464.454%2C5178574.57%2C1492549.61%2C5182985.56&geometryType=esriGeometryEnvelope&inSR=2193&outSR=2193&outFields=%2A&returnGeometry=true&spatialRel=esriSpatialRelIntersects&resultRecordCount=2500",
+          "status": "RETAINED",
+          "content_type": "application/json; charset=utf-8",
+          "effective_url": "https://services.arcgis.com/xdsHIIxuCWByZiCB/arcgis/rest/services/LINZ_NZ_Building_Outlines/FeatureServer/0/query?f=json&where=1%3D1&geometry=1490464.454%2C5178574.57%2C1492549.61%2C5182985.56&geometryType=esriGeometryEnvelope&inSR=2193&outSR=2193&outFields=%2A&returnGeometry=true&spatialRel=esriSpatialRelIntersects&resultRecordCount=2500",
+          "path": "ChatGPT/world_model/evidence/sq21/acquire_r1/out/linz_buildings/response.bin",
+          "sha256": "b395a1447222daacd84b6610cf03e26f66d480128a1edbbbb5bdd9f214a2e7ab",
+          "bytes": 60726,
+          "mapped_layer": "linz_buildings",
+          "result": "MAPPED_VECTOR",
+          "response_complete": true,
+          "feature_count": 64,
+          "working_groups_intersected": 73
+        },
+        {
+          "site": "canterbury_foothills",
+          "key": "nzta_carriageways",
+          "semantic": "works",
+          "format": "arcgis_json",
+          "bbox": [
+            1490464.454,
+            5178574.57,
+            1492549.61,
+            5182985.56
+          ],
+          "epsg": 2193,
+          "layer": "0",
+          "edition": "NZ Transport Agency state highway carriageway live service",
+          "url": "https://services.arcgis.com/CXBb7LAjgIIdcsPt/arcgis/rest/services/GEO_MASTER_GIS_Carriageway/FeatureServer/0/query?f=json&where=1%3D1&geometry=1490464.454%2C5178574.57%2C1492549.61%2C5182985.56&geometryType=esriGeometryEnvelope&inSR=2193&outSR=2193&outFields=%2A&returnGeometry=true&spatialRel=esriSpatialRelIntersects&resultRecordCount=2500",
+          "status": "RETAINED",
+          "content_type": "application/json; charset=utf-8",
+          "effective_url": "https://services.arcgis.com/CXBb7LAjgIIdcsPt/arcgis/rest/services/GEO_MASTER_GIS_Carriageway/FeatureServer/0/query?f=json&where=1%3D1&geometry=1490464.454%2C5178574.57%2C1492549.61%2C5182985.56&geometryType=esriGeometryEnvelope&inSR=2193&outSR=2193&outFields=%2A&returnGeometry=true&spatialRel=esriSpatialRelIntersects&resultRecordCount=2500",
+          "path": "ChatGPT/world_model/evidence/sq21/acquire_r1/out/nzta_carriageways/response.bin",
+          "sha256": "5975f27f5c5edd954c2edf144ea1bf207462a9ba61b645e96104097c3696d49f",
+          "bytes": 23145,
+          "mapped_layer": "nzta_carriageways",
+          "result": "MAPPED_VECTOR",
+          "response_complete": true,
+          "feature_count": 5,
+          "working_groups_intersected": 87
+        },
+        {
+          "id": "canterbury_geology_wfs",
+          "url": "https://maps.gns.cri.nz/geology/wfs?service=WFS&request=GetFeature&version=1.0.0&typeName=gns%3ANZL_GNS_250K_geological_units_scale500k&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=171.3394766448204%2C-43.77501105012447%2C171.96052335517965%2C-43.32456361915685%2CEPSG%3A4326&maxFeatures=3000",
+          "status": "RETAINED",
+          "path": "ChatGPT/world_model/evidence/sa13/nz_sources_r1/out/canterbury_geology_wfs/response.bin",
+          "sha256": "fbbafddfbf9146f6c2d2ebb372392383529dbec202e5a9ff34e82d692cf9442e",
+          "bytes": 2628652,
+          "site": "canterbury_foothills",
+          "key": "retained_canterbury_geology_wfs",
+          "semantic": "geology_units",
+          "format": "wfs_json",
+          "epsg": 4326,
+          "mapped_layer": "retained_canterbury_geology_wfs",
+          "result": "MAPPED_VECTOR",
+          "response_complete": true,
+          "feature_count": 490,
+          "working_groups_intersected": 5824
+        },
+        {
+          "id": "faults",
+          "url": "https://maps.gns.cri.nz/geology/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=gns%3ANZL_GNS_250K_faults&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=171.3394766448204%2C-43.77501105012447%2C171.96052335517965%2C-43.32456361915685%2CEPSG%3A4326&maxFeatures=3000",
+          "status": "RETAINED",
+          "path": "ChatGPT/world_model/evidence/cq13/context_r1/out/faults/response.bin",
+          "sha256": "fcfdde7b488a161747800fece38edc56c12f5376ef8a6d17225c5fe73114bb6a",
+          "bytes": 173767,
+          "feature_count": 201,
+          "total_features": 201,
+          "fields": [
+            "accuracy",
+            "activity",
+            "age",
+            "dip",
+            "dip_dir",
+            "dom_sense",
+            "down_quad",
+            "gid",
+            "identifier",
+            "length",
+            "name",
+            "plot_rank",
+            "qmap_name",
+            "qmap_numbe",
+            "rdom_sense",
+            "rsub_sense",
+            "rtype",
+            "sub_sense",
+            "total_slip",
+            "type",
+            "zone"
+          ],
+          "complete": true,
+          "site": "canterbury_foothills",
+          "key": "retained_faults",
+          "semantic": "faults",
+          "format": "wfs_json",
+          "epsg": 4326,
+          "mapped_layer": "retained_faults",
+          "result": "MAPPED_VECTOR",
+          "response_complete": true,
+          "working_groups_intersected": 80
+        },
+        {
+          "id": "folds",
+          "url": "https://maps.gns.cri.nz/geology/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=gns%3ANZL_GNS_250K_folds&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=171.3394766448204%2C-43.77501105012447%2C171.96052335517965%2C-43.32456361915685%2CEPSG%3A4326&maxFeatures=3000",
+          "status": "RETAINED",
+          "path": "ChatGPT/world_model/evidence/cq13/context_r1/out/folds/response.bin",
+          "sha256": "627443ba2c6f409dbe9d746faa59838d4b5bc75b057a42ac3fb14f5b16ab2f8e",
+          "bytes": 73767,
+          "feature_count": 106,
+          "total_features": 106,
+          "fields": [
+            "accuracy",
+            "activity",
+            "age",
+            "dip",
+            "dip_dir",
+            "facing",
+            "gid",
+            "identifier",
+            "length",
+            "name",
+            "plot_rank",
+            "plunge",
+            "qmap_name",
+            "qmap_numbe",
+            "surface",
+            "trend",
+            "type",
+            "vergence"
+          ],
+          "complete": true,
+          "site": "canterbury_foothills",
+          "key": "retained_folds",
+          "semantic": "faults",
+          "format": "wfs_json",
+          "epsg": 4326,
+          "mapped_layer": "retained_folds",
+          "result": "MAPPED_VECTOR",
+          "response_complete": true,
+          "working_groups_intersected": 1
+        },
+        {
+          "id": "boundaries",
+          "url": "https://maps.gns.cri.nz/geology/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=gns%3ANZL-GNS_250K_geological_boundaries&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=171.3394766448204%2C-43.77501105012447%2C171.96052335517965%2C-43.32456361915685%2CEPSG%3A4326&maxFeatures=3000",
+          "status": "RETAINED",
+          "path": "ChatGPT/world_model/evidence/cq13/context_r1/out/boundaries/response.bin",
+          "sha256": "cfc25bd99d542b1d29a8d7ac491fe2c71befbb2c038fb0e536b4183396a78241",
+          "bytes": 1082611,
+          "feature_count": 1369,
+          "total_features": 1369,
+          "fields": [
+            "accuracy",
+            "geol_uni_1",
+            "geol_units",
+            "gid",
+            "identifier",
+            "length",
+            "plot_rank",
+            "qmap_name",
+            "qmap_numbe",
+            "type"
+          ],
+          "complete": true,
+          "site": "canterbury_foothills",
+          "key": "retained_boundaries",
+          "semantic": "faults",
+          "format": "wfs_json",
+          "epsg": 4326,
+          "mapped_layer": "retained_boundaries",
+          "result": "MAPPED_VECTOR",
+          "response_complete": true,
+          "working_groups_intersected": 971
+        }
+      ],
+      "search_counts": {
+        "route_nodes_examined": 1376,
+        "profiles_evaluated": 739,
+        "profiles_with_measured_span": 124,
+        "profiles_with_both_spans_measured": 23,
+        "profiles_with_any_mapped_clean_screen": 0,
+        "profiles_with_both_spans_mapped_clean_screen": 0,
+        "profiles_with_any_no_mapped_intersections": 4,
+        "profiles_with_both_spans_no_mapped_intersections": 0,
+        "dry_structurally_qualified_spans": 0,
+        "2000m_incomplete_numeric_support": 364,
+        "2000m_incomplete_structural_roles": 739,
+        "4000m_incomplete_numeric_support": 694,
+        "4000m_incomplete_structural_roles": 739,
+        "2000m_mapped_works": 290,
+        "4000m_mapped_water": 733,
+        "4000m_mapped_works": 505,
+        "tangent_refusals": 637,
+        "2000m_mapped_water": 694,
+        "2000m_uncertain_axis_at_search_limit": 167,
+        "2000m_no_bilateral_relief": 86,
+        "4000m_uncertain_axis_at_search_limit": 20
+      },
+      "mapped_crossing": null,
+      "kept_profiles": 8,
+      "limited_visible_matches": 0,
+      "clean_structural_matches": 0
+    }
+  ],
+  "provenance": {
+    "sq21/references_r1/out/QUALIFICATION.json": "9a1dc0551a2860d0f852e08327ca816f70be404405441ec1db952b41a5c751e3",
+    "sq21/acquire_r1/out/ACQUISITION.json": "bfa4b618657c68457d46c326ff9254d909c443cc347b3c419d442d22c2924dbd",
+    "sq21/acquire_r2/out/ACQUISITION.json": "4d495a99a96464cd147a222090751de182e235e49ce128a75ecb3fe12829e680",
+    "sq21/acquire_r3/out/ACQUISITION.json": "bd4f8906b7a59348567886b08e3f386f45a5aa825d798ce9c18408c6b134bc0e",
+    "fq21/measure_r1/out/MEASURES.json": "22b1bf299ae03a95237815561c06cc13203e81222b283064cdfe7a2f042e384c"
+  },
+  "new_acquisitions": [
+    {
+      "path": "ChatGPT/world_model/evidence/tv21/acquire_r1/out/ACQUISITION.json",
+      "sha256": "05402d5a8609265691647338db503190ee5894acfd7cae1fa393671f0ed1f40b"
+    },
+    {
+      "path": "ChatGPT/world_model/evidence/tv21/acquire_r3/out/ACQUISITION.json",
+      "sha256": "e00bc9aa39e10a648a31f2011ddd692b2f9a31b84e50a4ad0ee919e3c00daf61"
+    },
+    {
+      "path": "ChatGPT/world_model/evidence/tv21/acquire_r4/out/ACQUISITION.json",
+      "sha256": "112bb3c9453e98323cdab1062e1ff71c7de4786f0ccb420480b90b1dc28bae0e"
+    }
+  ],
+  "profiles_sha256": "e00c7320dd53358959782b7d35557bd147b2cf4c6a7c35d521ff1f5ef63156ad",
+  "qualified_clean_structural_spans": 0,
+  "qualified_limited_visible_spans": 0,
+  "regionally_qualified": null,
+  "terrain_acceptance": false
+}

@@ -1,0 +1,58 @@
+{
+  "round": "cb23",
+  "authority": "Existing standing short-test authority for bounded LP coastal contact fixtures",
+  "max_seconds_per_owner": 600,
+  "max_retained_bytes": 12000000,
+  "attempts_started": 0,
+  "layouts_started": 0,
+  "jobs": [
+    {
+      "id": "build_r1",
+      "memory_bytes": 4294967296,
+      "worker": "ChatGPT/world_model/evidence/cb23/contact.py",
+      "output_bytes": 3500000,
+      "sha256": "a3b15a9a7402216febe474830c8fcd9e98d51a656dbc93e8e2c2847cb161dce1",
+      "wall_seconds": 120
+    },
+    {
+      "memory_bytes": 4294967296,
+      "worker": "ChatGPT/world_model/evidence/cb23/readback.py",
+      "sha256": "9185f71c955cca673c0655177b0baee0f41520489e37c3031633bcf296cead7d",
+      "wall_seconds": 120,
+      "id": "check_r1",
+      "output_bytes": 3500000
+    },
+    {
+      "wall_seconds": 120,
+      "worker": "ChatGPT/world_model/evidence/cb23/qualify.py",
+      "id": "check_r2",
+      "output_bytes": 3500000,
+      "sha256": "e0d1ad1a9081b3193f7cdd6770815f3e742471821ad2dacfcb11a9080f9c8338",
+      "memory_bytes": 4294967296
+    },
+    {
+      "output_bytes": 3500000,
+      "sha256": "3d89f2c7214bea74f39b96359a7458da81610822fe5e52453b32a605fc9ae797",
+      "id": "check_r3",
+      "wall_seconds": 120,
+      "worker": "ChatGPT/world_model/evidence/cb23/catchments.py",
+      "memory_bytes": 4294967296
+    },
+    {
+      "wall_seconds": 120,
+      "sha256": "75210976a875ccc6ba8a4ee8d6601c15d8640ef62fbfab60ca7c1a77f225a141",
+      "output_bytes": 3500000,
+      "id": "build_r2",
+      "worker": "ChatGPT/world_model/evidence/cb23/protect.py",
+      "memory_bytes": 4294967296
+    },
+    {
+      "wall_seconds": 120,
+      "memory_bytes": 4294967296,
+      "id": "check_r4",
+      "output_bytes": 3500000,
+      "sha256": "5e822ce01f1781d427b5b619e83c486b57e05b85019333d3ce12f7f027b96660",
+      "worker": "ChatGPT/world_model/evidence/cb23/final_check.py"
+    }
+  ]
+}

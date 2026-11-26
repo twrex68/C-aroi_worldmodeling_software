@@ -1,0 +1,257 @@
+{
+  "comp_spatialreference": "COMPD_CS[\"NAD83(2011) / UTM zone 19N + NAVD88 height\",PROJCS[\"NAD83(2011) / UTM zone 19N\",GEOGCS[\"NAD83(2011)\",DATUM[\"NAD83_National_Spatial_Reference_System_2011\",SPHEROID[\"GRS 1980\",6378137,298.257222101],AUTHORITY[\"EPSG\",\"1116\"]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"6318\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-69],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"6348\"]],VERT_CS[\"NAVD88 height\",VERT_DATUM[\"North American Vertical Datum 1988\",2005],UNIT[\"metre\",1],AXIS[\"Gravity-related height\",UP],AUTHORITY[\"EPSG\",\"5703\"]]]",
+  "compressed": true,
+  "copc": true,
+  "copc_info": {
+    "center_x": 535250.0023,
+    "center_y": 4905749.991,
+    "center_z": 105.479165,
+    "gpstime_maximum": 183313000.2,
+    "gpstime_minimum": 183311992.3,
+    "halfsize": 250.0052545,
+    "root_hier_offset": 14473872,
+    "root_hier_size": 4576,
+    "spacing": 3.401432034
+  },
+  "count": 2749909,
+  "creation_doy": 272,
+  "creation_year": 2017,
+  "dataformat_id": 6,
+  "dataoffset": 1516,
+  "filesource_id": 0,
+  "global_encoding": 17,
+  "global_encoding_base64": "EQA=",
+  "header_size": 375,
+  "major_version": 1,
+  "maxx": 535500.0076,
+  "maxy": 4905999.984,
+  "maxz": 170.4567122,
+  "minor_version": 4,
+  "minx": 534999.9971,
+  "miny": 4905499.986,
+  "minz": -144.5260894,
+  "offset_x": 535250.002337254,
+  "offset_y": 4905749.98463753,
+  "offset_z": 12.9653113856869,
+  "pdal_pipeline": {
+    "pipeline": [
+      {
+        "filename": "/san1/lidar1_p/data/8525/20170705_tile_535000_4905500_classified.copc.laz",
+        "tag": "readers_las1",
+        "type": "readers.las"
+      },
+      {
+        "in_srs": "GEOGCRS[\"NAD83(2011)\",DATUM[\"NAD83 (National Spatial Reference System 2011)\",ELLIPSOID[\"GRS 1980\",6378137,298.257222101,LENGTHUNIT[\"metre\",1]]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"degree\",0.0174532925199433]],CS[ellipsoidal,3],AXIS[\"geodetic latitude (Lat)\",north,ORDER[1],ANGLEUNIT[\"degree\",0.0174532925199433]],AXIS[\"geodetic longitude (Lon)\",east,ORDER[2],ANGLEUNIT[\"degree\",0.0174532925199433]],AXIS[\"ellipsoidal height (h)\",up,ORDER[3],LENGTHUNIT[\"metre\",1]],USAGE[SCOPE[\"Geodesy.\"],AREA[\"Puerto Rico - onshore and offshore. United States (USA) onshore and offshore - Alabama; Alaska; Arizona; Arkansas; California; Colorado; Connecticut; Delaware; Florida; Georgia; Idaho; Illinois; Indiana; Iowa; Kansas; Kentucky; Louisiana; Maine; Maryland; Massachusetts; Michigan; Minnesota; Mississippi; Missouri; Montana; Nebraska; Nevada; New Hampshire; New Jersey; New Mexico; New York; North Carolina; North Dakota; Ohio; Oklahoma; Oregon; Pennsylvania; Rhode Island; South Carolina; South Dakota; Tennessee; Texas; Utah; Vermont; Virginia; Washington; West Virginia; Wisconsin; Wyoming. US Virgin Islands - onshore and offshore.\"],BBOX[14.92,167.65,74.71,-63.88]],ID[\"EPSG\",6319]]",
+        "inputs": [
+          "readers_las1"
+        ],
+        "out_srs": "+init=EPSG:6318 +geoidgrids=/tmp/tmpwu7awacz/warpedgeoid18grid.gtx",
+        "tag": "filters_reprojection1",
+        "type": "filters.reprojection"
+      },
+      {
+        "in_srs": "EPSG:6318+5703",
+        "inputs": [
+          "filters_reprojection1"
+        ],
+        "out_srs": "COMPD_CS[\"NAD83(2011) / UTM zone 19N + NAVD88 height\",PROJCS[\"NAD83(2011) / UTM zone 19N\",GEOGCS[\"NAD83(2011)\",DATUM[\"NAD83_National_Spatial_Reference_System_2011\",SPHEROID[\"GRS 1980\",6378137,298.257222101]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"6318\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-69],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"6348\"]],VERT_CS[\"NAVD88 height\",VERT_DATUM[\"North American Vertical Datum 1988\",2005],UNIT[\"metre\",1],AXIS[\"Gravity-related height\",UP],AUTHORITY[\"EPSG\",\"5703\"]]]",
+        "tag": "filters_reprojection2",
+        "type": "filters.reprojection"
+      },
+      {
+        "extra_dims": "all",
+        "filename": "/san1/reef/lidar1_z/geoid18/data/8525/20170705_tile_535000_4905500_classified.copc.laz",
+        "forward": "header, vlr",
+        "inputs": [
+          "filters_reprojection2"
+        ],
+        "offset_x": "auto",
+        "offset_y": "auto",
+        "offset_z": "auto",
+        "pipeline": "true",
+        "tag": "writers_copc1",
+        "type": "writers.copc"
+      }
+    ]
+  },
+  "point_length": 30,
+  "project_id": "00000000-0000-0000-0000-000000000000",
+  "scale_x": 0.01,
+  "scale_y": 0.01,
+  "scale_z": 0.01,
+  "software_id": "datum_shift (9658 2017-12-07)",
+  "spatialreference": "COMPD_CS[\"NAD83(2011) / UTM zone 19N + NAVD88 height\",PROJCS[\"NAD83(2011) / UTM zone 19N\",GEOGCS[\"NAD83(2011)\",DATUM[\"NAD83_National_Spatial_Reference_System_2011\",SPHEROID[\"GRS 1980\",6378137,298.257222101],AUTHORITY[\"EPSG\",\"1116\"]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"6318\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-69],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"6348\"]],VERT_CS[\"NAVD88 height\",VERT_DATUM[\"North American Vertical Datum 1988\",2005],UNIT[\"metre\",1],AXIS[\"Gravity-related height\",UP],AUTHORITY[\"EPSG\",\"5703\"]]]",
+  "srs": {
+    "compoundwkt": "COMPD_CS[\"NAD83(2011) / UTM zone 19N + NAVD88 height\",PROJCS[\"NAD83(2011) / UTM zone 19N\",GEOGCS[\"NAD83(2011)\",DATUM[\"NAD83_National_Spatial_Reference_System_2011\",SPHEROID[\"GRS 1980\",6378137,298.257222101],AUTHORITY[\"EPSG\",\"1116\"]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"6318\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-69],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"6348\"]],VERT_CS[\"NAVD88 height\",VERT_DATUM[\"North American Vertical Datum 1988\",2005],UNIT[\"metre\",1],AXIS[\"Gravity-related height\",UP],AUTHORITY[\"EPSG\",\"5703\"]]]",
+    "horizontal": "PROJCS[\"NAD83(2011) / UTM zone 19N\",GEOGCS[\"NAD83(2011)\",DATUM[\"NAD83_National_Spatial_Reference_System_2011\",SPHEROID[\"GRS 1980\",6378137,298.257222101],AUTHORITY[\"EPSG\",\"1116\"]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"6318\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-69],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"6348\"]]",
+    "isgeocentric": false,
+    "isgeographic": false,
+    "json": {
+      "type": "CompoundCRS",
+      "name": "NAD83(2011) / UTM zone 19N + NAVD88 height",
+      "components": [
+        {
+          "type": "ProjectedCRS",
+          "name": "NAD83(2011) / UTM zone 19N",
+          "base_crs": {
+            "type": "GeographicCRS",
+            "name": "NAD83(2011)",
+            "datum": {
+              "type": "GeodeticReferenceFrame",
+              "name": "NAD83_National_Spatial_Reference_System_2011",
+              "ellipsoid": {
+                "name": "GRS 1980",
+                "semi_major_axis": 6378137,
+                "inverse_flattening": 298.257222101
+              }
+            },
+            "coordinate_system": {
+              "subtype": "ellipsoidal",
+              "axis": [
+                {
+                  "name": "Longitude",
+                  "abbreviation": "lon",
+                  "direction": "east",
+                  "unit": "degree"
+                },
+                {
+                  "name": "Latitude",
+                  "abbreviation": "lat",
+                  "direction": "north",
+                  "unit": "degree"
+                }
+              ]
+            },
+            "id": {
+              "authority": "EPSG",
+              "code": 6318
+            }
+          },
+          "conversion": {
+            "name": "UTM zone 19N",
+            "method": {
+              "name": "Transverse Mercator",
+              "id": {
+                "authority": "EPSG",
+                "code": 9807
+              }
+            },
+            "parameters": [
+              {
+                "name": "Latitude of natural origin",
+                "value": 0,
+                "unit": "degree",
+                "id": {
+                  "authority": "EPSG",
+                  "code": 8801
+                }
+              },
+              {
+                "name": "Longitude of natural origin",
+                "value": -69,
+                "unit": "degree",
+                "id": {
+                  "authority": "EPSG",
+                  "code": 8802
+                }
+              },
+              {
+                "name": "Scale factor at natural origin",
+                "value": 0.9996,
+                "unit": "unity",
+                "id": {
+                  "authority": "EPSG",
+                  "code": 8805
+                }
+              },
+              {
+                "name": "False easting",
+                "value": 500000,
+                "unit": "metre",
+                "id": {
+                  "authority": "EPSG",
+                  "code": 8806
+                }
+              },
+              {
+                "name": "False northing",
+                "value": 0,
+                "unit": "metre",
+                "id": {
+                  "authority": "EPSG",
+                  "code": 8807
+                }
+              }
+            ]
+          },
+          "coordinate_system": {
+            "subtype": "Cartesian",
+            "axis": [
+              {
+                "name": "Easting",
+                "abbreviation": "",
+                "direction": "east",
+                "unit": "metre"
+              },
+              {
+                "name": "Northing",
+                "abbreviation": "",
+                "direction": "north",
+                "unit": "metre"
+              }
+            ]
+          },
+          "id": {
+            "authority": "EPSG",
+            "code": 6348
+          }
+        },
+        {
+          "type": "VerticalCRS",
+          "name": "NAVD88 height",
+          "datum": {
+            "type": "VerticalReferenceFrame",
+            "name": "North American Vertical Datum 1988"
+          },
+          "coordinate_system": {
+            "subtype": "vertical",
+            "axis": [
+              {
+                "name": "Gravity-related height",
+                "abbreviation": "",
+                "direction": "up",
+                "unit": "metre"
+              }
+            ]
+          },
+          "id": {
+            "authority": "EPSG",
+            "code": 5703
+          }
+        }
+      ]
+    },
+    "prettycompoundwkt": "COMPD_CS[\"NAD83(2011) / UTM zone 19N + NAVD88 height\",\n    PROJCS[\"NAD83(2011) / UTM zone 19N\",\n        GEOGCS[\"NAD83(2011)\",\n            DATUM[\"NAD83_National_Spatial_Reference_System_2011\",\n                SPHEROID[\"GRS 1980\",6378137,298.257222101],\n                AUTHORITY[\"EPSG\",\"1116\"]],\n            PRIMEM[\"Greenwich\",0],\n            UNIT[\"degree\",0.0174532925199433,\n                AUTHORITY[\"EPSG\",\"9122\"]],\n            AUTHORITY[\"EPSG\",\"6318\"]],\n        PROJECTION[\"Transverse_Mercator\"],\n        PARAMETER[\"latitude_of_origin\",0],\n        PARAMETER[\"central_meridian\",-69],\n        PARAMETER[\"scale_factor\",0.9996],\n        PARAMETER[\"false_easting\",500000],\n        PARAMETER[\"false_northing\",0],\n        UNIT[\"metre\",1],\n        AXIS[\"Easting\",EAST],\n        AXIS[\"Northing\",NORTH],\n        AUTHORITY[\"EPSG\",\"6348\"]],\n    VERT_CS[\"NAVD88 height\",\n        VERT_DATUM[\"North American Vertical Datum 1988\",2005],\n        UNIT[\"metre\",1],\n        AXIS[\"Gravity-related height\",UP],\n        AUTHORITY[\"EPSG\",\"5703\"]]]",
+    "prettywkt": "PROJCS[\"NAD83(2011) / UTM zone 19N\",\n    GEOGCS[\"NAD83(2011)\",\n        DATUM[\"NAD83_National_Spatial_Reference_System_2011\",\n            SPHEROID[\"GRS 1980\",6378137,298.257222101],\n            AUTHORITY[\"EPSG\",\"1116\"]],\n        PRIMEM[\"Greenwich\",0],\n        UNIT[\"degree\",0.0174532925199433,\n            AUTHORITY[\"EPSG\",\"9122\"]],\n        AUTHORITY[\"EPSG\",\"6318\"]],\n    PROJECTION[\"Transverse_Mercator\"],\n    PARAMETER[\"latitude_of_origin\",0],\n    PARAMETER[\"central_meridian\",-69],\n    PARAMETER[\"scale_factor\",0.9996],\n    PARAMETER[\"false_easting\",500000],\n    PARAMETER[\"false_northing\",0],\n    UNIT[\"metre\",1],\n    AXIS[\"Easting\",EAST],\n    AXIS[\"Northing\",NORTH],\n    AUTHORITY[\"EPSG\",\"6348\"]]",
+    "proj4": "+proj=utm +zone=19 +ellps=GRS80 +units=m +vunits=m +no_defs",
+    "units": {
+      "horizontal": "metre",
+      "vertical": "metre"
+    },
+    "vertical": "VERT_CS[\"NAVD88 height\",VERT_DATUM[\"North American Vertical Datum 1988\",2005],UNIT[\"metre\",1],AXIS[\"Gravity-related height\",UP],AUTHORITY[\"EPSG\",\"5703\"]]",
+    "wkt": "PROJCS[\"NAD83(2011) / UTM zone 19N\",GEOGCS[\"NAD83(2011)\",DATUM[\"NAD83_National_Spatial_Reference_System_2011\",SPHEROID[\"GRS 1980\",6378137,298.257222101],AUTHORITY[\"EPSG\",\"1116\"]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"6318\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-69],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"6348\"]]"
+  },
+  "system_id": "NOAA OCM",
+  "vlr_0": {
+    "data": "Q09NUERfQ1NbIk5BRDgzKDIwMTEpIC8gVVRNIHpvbmUgMTlOICsgTkFWRDg4IGhlaWdodCIsUFJPSkNTWyJOQUQ4MygyMDExKSAvIFVUTSB6b25lIDE5TiIsR0VPR0NTWyJOQUQ4MygyMDExKSIsREFUVU1bIk5BRDgzX05hdGlvbmFsX1NwYXRpYWxfUmVmZXJlbmNlX1N5c3RlbV8yMDExIixTUEhFUk9JRFsiR1JTIDE5ODAiLDYzNzgxMzcsMjk4LjI1NzIyMjEwMV0sQVVUSE9SSVRZWyJFUFNHIiwiMTExNiJdXSxQUklNRU1bIkdyZWVud2ljaCIsMF0sVU5JVFsiZGVncmVlIiwwLjAxNzQ1MzI5MjUxOTk0MzMsQVVUSE9SSVRZWyJFUFNHIiwiOTEyMiJdXSxBVVRIT1JJVFlbIkVQU0ciLCI2MzE4Il1dLFBST0pFQ1RJT05bIlRyYW5zdmVyc2VfTWVyY2F0b3IiXSxQQVJBTUVURVJbImxhdGl0dWRlX29mX29yaWdpbiIsMF0sUEFSQU1FVEVSWyJjZW50cmFsX21lcmlkaWFuIiwtNjldLFBBUkFNRVRFUlsic2NhbGVfZmFjdG9yIiwwLjk5OTZdLFBBUkFNRVRFUlsiZmFsc2VfZWFzdGluZyIsNTAwMDAwXSxQQVJBTUVURVJbImZhbHNlX25vcnRoaW5nIiwwXSxVTklUWyJtZXRyZSIsMV0sQVhJU1siRWFzdGluZyIsRUFTVF0sQVhJU1siTm9ydGhpbmciLE5PUlRIXSxBVVRIT1JJVFlbIkVQU0ciLCI2MzQ4Il1dLFZFUlRfQ1NbIk5BVkQ4OCBoZWlnaHQiLFZFUlRfREFUVU1bIk5vcnRoIEFtZXJpY2FuIFZlcnRpY2FsIERhdHVtIDE5ODgiLDIwMDVdLFVOSVRbIm1ldHJlIiwxXSxBWElTWyJHcmF2aXR5LXJlbGF0ZWQgaGVpZ2h0IixVUF0sQVVUSE9SSVRZWyJFUFNHIiwiNTcwMyJdXV0=",
+    "description": "",
+    "record_id": 2112,
+    "user_id": "LASF_Projection"
+  },
+  "vlr_1": {
+    "data": "AwAAAAMEAwAAAAAA//////////////////////////8BAAoAHgADAA==",
+    "description": "lazperf variant",
+    "record_id": 22204,
+    "user_id": "laszip encoded"
+  }
+}

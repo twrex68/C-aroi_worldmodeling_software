@@ -1,0 +1,50 @@
+{
+  "round": "rs22",
+  "authority": "Requested two bounded 250 m R13 receiving approaches under standing short-test authority",
+  "max_seconds_per_owner": 600,
+  "max_retained_bytes": 9000000,
+  "attempts_started": 0,
+  "layouts_started": 0,
+  "jobs": [
+    {
+      "sha256": "76648d2fa702474616d470bc637a4ad4959e90483c19323479f8189fff895e06",
+      "wall_seconds": 180,
+      "worker": "ChatGPT/world_model/evidence/rs22/approach.py",
+      "id": "build_r1",
+      "memory_bytes": 4294967296,
+      "output_bytes": 3500000
+    },
+    {
+      "worker": "ChatGPT/world_model/evidence/rs22/verify.py",
+      "output_bytes": 3500000,
+      "sha256": "79da7dc44f8eaa950f11be92ea75d79356ffed33862773dcb4a010c4b2fae204",
+      "id": "check_r1",
+      "wall_seconds": 180,
+      "memory_bytes": 4294967296
+    },
+    {
+      "worker": "ChatGPT/world_model/evidence/rs22/support.py",
+      "id": "check_r2",
+      "output_bytes": 3500000,
+      "wall_seconds": 180,
+      "memory_bytes": 4294967296,
+      "sha256": "8eb6de14f095fe59261864d651f4ad311180de530d180825349914d4afe20524"
+    },
+    {
+      "sha256": "b8485abf866265fffeee1b6b4d95e0c38091db584211ede45b87ddfd723abb3e",
+      "memory_bytes": 4294967296,
+      "output_bytes": 3500000,
+      "worker": "ChatGPT/world_model/evidence/rs22/support.py",
+      "id": "check_r3",
+      "wall_seconds": 180
+    },
+    {
+      "sha256": "e8d394b9c9ec8f1527098a82aff91a033461a18518c67bc5d97850320e6f52ae",
+      "worker": "ChatGPT/world_model/evidence/rs22/assemble.py",
+      "wall_seconds": 180,
+      "output_bytes": 3500000,
+      "id": "build_r2",
+      "memory_bytes": 4294967296
+    }
+  ]
+}
