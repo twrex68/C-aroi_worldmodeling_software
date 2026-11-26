@@ -1,6 +1,6 @@
 # D09 plains subtype proposals, 23 November 2026
 
-Drafted on the author's word ("Yes, draft them"). **These are proposals for correction by instance ID. Nothing is bound.** No plate was rendered, because a review layout needs its own release. Rows: [D09_PROPOSALS.json](D09_PROPOSALS.json), [D09_PROPOSALS.csv](D09_PROPOSALS.csv). Block-level results: [D09_BLOCKS.json](D09_BLOCKS.json). Code: [../propose_d09.py](../propose_d09.py).
+Drafted on the author's word ("Yes, draft them"). **These are proposals for correction by instance ID. Nothing is bound.** This draft predates the released review plate. The [revised block proposals](D09_BLOCKS_r2.json) include the plate corrections. The original tables and script are in the main checkout under `ChatGPT/lp_instance_ledger_20261123/`.
 
 ## Result in one paragraph
 
