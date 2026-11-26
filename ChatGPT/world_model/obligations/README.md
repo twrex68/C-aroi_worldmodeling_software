@@ -86,4 +86,4 @@ The suite fails if a round created after 24 November has a `run_job.ps1` that do
 - The gate tests overlap of place. It does not test that the output honours the ruling; that needs ruling tests, which are not written.
 - A job started without the launcher is not gated. The supervisor does not yet require a gate record.
 - Rulings about drainage routes are located by their basins, not by the route between a basin and its receiving water. Several rows about one fjord sub-district are located by the whole fjord district mask and over-refuse.
-- Open with the author: the group of LP-ISL-097; basins P1 and P4 (R104-4 against R127); the wording of LP-8.
+- Answered by the author on 25 November (records/AUTHOR_ANSWERS_2026-11-23.md): LP-ISL-097 is one of the Isles of Fain; P1 and P4 follow the 4 October routing; LP-8 is on the collision-front side. The six large LP ranges are named from the author's labelled picture (LP-R03 Kav Oritha, LP-R04 Kav Alar, LP-R05 Num Ista). Open: the northern part of LP-E021.

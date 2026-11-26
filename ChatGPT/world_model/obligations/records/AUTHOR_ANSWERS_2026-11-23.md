@@ -292,3 +292,76 @@ Context was requested and given.
 **Author, verbatim:** "keep the original cores dominant, shoulders can rise close, but there should still be a peak where it was drawn."
 
 **Reading.** The rule of 28 October stays and is sharpened. A lone mountain has its peak where it was drawn, and that core is the dominant summit. Shoulders may rise close to it in height. They do not overtop it and do not replace it.
+
+## Answers of 25 November to the remaining open questions
+
+Six questions were put to the author on 25 November. Each answer is copied exactly. The picture the author attached is kept at `records/author_picture_20261125_island_groups.webp`.
+
+### 1. Basins P1 and P4
+
+**Author, verbatim (1):** "for p1 and p4 follow the 10/4 routing."
+
+**Reading.** P1 and P4 follow the routing of 4 October (R127): P1 drains east into the lake, P4 drains north to the Carrand. P2 stays closed and is Palantine's one closed basin. The acceptance of 27 September (R104-4) now covers P2 on LP and the three Ela Tarëm valleys. The answer "No, keep them" of 24 November is narrowed by this later, specific answer.
+
+### 2. LP-8 and the land west of the collision ranges
+
+**Author, verbatim (2):** "If LP-8 is Kav Alar or Num Ista then the west side is the collision front where lishan and palantine are colliding. the area between them and Kav oritha is a risen sea floor plain like you find in utah/nevada/colorado (geologically not climactically), where the base elevation is 3000-5000 feet with mountains and plains rising from that. if lp-8 is kav oritha, then the western side is the hinterlands."
+
+**Reading.** Two things are ruled without condition. The Kav Alar and the Num Ista have their collision front on the west side. The land between them and the Kav Oritha is a risen sea floor plain of the Utah, Nevada and Colorado kind in its geology, not its climate: base elevation 3,000 to 5,000 feet (914 to 1,524 m), with mountains and plains rising from that base. The Kav Oritha has its hinterland on its western side.
+
+**Candidate, to confirm.** The range names are not tied to range numbers in any record. Measured on the range raster: LP-R03 lies west (columns 2173 to 3027), LP-R05 and LP-R04 lie east of it (columns 3179 to 3771 and 3833 to 4754), and region LP-8 lies between (rows 3259 to 4759, columns 2892 to 4043). The 26 September binding places LP-8 on the west of LP-R05 and LP-R04 "before the Utah-like canyons and rough lands near LP-R03". Read together: LP-R05 and LP-R04 are the Kav Alar and the Num Ista, LP-R03 is the Kav Oritha, and LP-8 is the collision-front side of LP-R05 and LP-R04 and the eastern edge of the risen sea floor plain. This agrees with the fronts facing west (R89-1, and the author on 25 October). It is held as a candidate until the author confirms which numbered range carries which name.
+
+### 3. LP-E021
+
+**Author, verbatim (3):** "if this is referring to the area south of carrand between kav orith and kav alar/num ista then see above for the description. it is a large area, so even with the general form being a raised sea bed, it should be geographically varied across it."
+
+**Reading.** The answer is conditional on where LP-E021 lies. Measured: LP-E021 covers native rows 1728 to 3744 and columns 1920 to 3552 (mean latitude 46.6 N). Region LP-8, between the ranges, covers rows 3259 to 4759. So LP-E021 reaches into the land between the ranges only in its southern part and lies mostly north and north-west of it. Where it lies between the ranges, the description of answer 2 applies: a raised sea bed at 3,000 to 5,000 feet, geographically varied across its extent, not one uniform form. The A3 or A5 question is replaced by that description for that land. Whether the northern part of LP-E021 is the same country is not answered and is held as a candidate.
+
+### 4. High lake and valley country
+
+**Author, verbatim (4):** "high lake and valley country should be anything within ~125 miles of the shores of lake osul, wuran, carrand, or saral."
+
+**Reading.** The extent is a distance rule, not a list of instances: all land within about 125 miles (about 201 km) of the shore of Lake Osul, Lake Wuran, the Carrand or Lake Saral. Instances are cut by that line, not taken whole. The seven-instance candidate list of 23 November is replaced. The line has not been drawn on the grid yet; the registry row carries an enclosing box only.
+
+### 5. LP-ISL-097
+
+**Author, verbatim (5):** "the farhold islands are between the libera and jenti. the isles of fain are what divide the palan, kunis, and runiric see picture."
+
+**Reading.** The groups are set by position. The Farhold Islands lie in the west, between the Libera and the Jenti. The Isles of Fain lie in the east and divide the Palan, the Kunis and the Runiric. Measured: LP-ISL-097 is at native row 5248, column 7890 (17.4 N, 114.4 E), about 350 pixels north of Grand Fain (LP-ISL-003, row 5594, column 7949). Odar Set of the Farhold Islands is at column 833, on the other side of the sheet. LP-ISL-097 belongs to the Isles of Fain, as R44-2 ruled. The gazetteer and island inventory v3 still list it under the Farhold Islands and are the stale side. The picture is not georeferenced, so the island was placed by its coordinates and its neighbours, not by the drawn circle.
+
+### 6. The core rule
+
+**Author, verbatim (6):** "correct, this is the interpretation. A peak can have a long ridge shoulder that branches or connects to another peak but the ridge shoulder should be lower then the peaks."
+
+**Reading.** Confirmed, with one addition. A peak may have a long ridge shoulder that branches, or that connects to another peak. The ridge shoulder is lower than the peaks it joins.
+
+## Range names, picture of 25 November
+
+The author answered the binding question with a labelled picture, kept at `records/author_picture_20261125_range_names.png`.
+
+**Author, verbatim (names):** "these are the range names"
+
+**Reading.** The picture labels each range on the world map. Compared with the range raster of the LP sheet (`v3_new_world/modeling/intermediates/rf1/ranges_20260918_v3/lp_ranges.npz`), the six large ranges match by position and shape:
+
+| Range | High Cëaran name | Common name | Extent on the native grid |
+|---|---|---|---|
+| LP-R01 | Num Anasia | Shieldwall Mountains | rows 1886 to 3512, columns 1614 to 2849 |
+| LP-R02 | Num Ri | Ristvan Mountains | rows 2108 to 3145, columns 4665 to 6045 |
+| LP-R03 | Kav Oritha | Dragontail Mountains | rows 2570 to 4185, columns 2173 to 3027 |
+| LP-R04 | Kav Alar | Breakmounts | rows 2830 to 3843, columns 3833 to 4754 |
+| LP-R05 | Num Ista | Southern Breakmounts | rows 3779 to 5153, columns 3179 to 3771 |
+| LP-R06 | Kav Lasi | Mask Mountains | rows 5320 to 6009, columns 3497 to 3957 |
+
+The candidate of answer 2 is confirmed. LP-R03 is the Kav Oritha, LP-R04 the Kav Alar and LP-R05 the Num Ista. Region LP-8 lies on the western, collision-front side of the Kav Alar and the Num Ista, on the risen sea floor plain. LP-R05 is also LP-E008, the range raised where Lishan goes under Palantine (R35), which agrees.
+
+**Held.** The picture also labels three ranges of the southern land, which are not on the LP sheet: the Kav Ziem (Ice Mountains, already bound to AU-R03), the Num Granshi (Endless Mountains) and a range read as "Kav Casla" (Mistral Mountains). The last two are not bound to range numbers here. The small lettering was read from a reduced picture: "Kav Lasi" and "Kav Casla" are new to the records and their spelling is held until the author confirms it. The Shieldwall and the Endless Mountains are written here in their canon spelling, Num Anasia and Num Granshi.
+
+### Spellings, 25 November
+
+**Author, verbatim (spellings):** "Kav Caslia is the correct spelling, Num Granshi and Num Anasia are also the correctr ones."
+
+**Reading.** The Mistral Mountains are the Kav Caslia; the reading "Kav Casla" above was wrong. Num Granshi (Endless Mountains) and Num Anasia (Shieldwall Mountains) are confirmed. The author did not speak to "Kav Lasi" (Mask Mountains); that spelling stays held.
+
+**Author, verbatim (Kav Lasi):** "Kav Lasi is correct"
+
+**Reading.** The Mask Mountains are the Kav Lasi. No spelling of the picture is held any longer.
