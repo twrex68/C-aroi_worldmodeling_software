@@ -12,7 +12,9 @@ For each software change:
 
 The JSON attestation binds the tested source revision or exact pre-run file identities rather than its own future commit ID, avoiding a self-reference. Verify the source relationship again at the final commit. Keep prior attestations; do not rewrite historical reports as if they tested later code. Record the actual tested platform, not a former hosted platform matrix. Local resource accounting and scientific/author gates are unchanged.
 
-Current evidence: [16 November ri16 fresh local pass](20261116_ri16_local.json), 472 tests with zero skips at a committed revision, all 10967 source identities and the file set verified before and after. Network-first plains forms in producers v149 to v151 and real-unit schema v3; every earlier route is unchanged. Real attempt 22 drains the inland frame with exact controls and is held on relief. No accepted terrain.
+Current evidence is the [25 November S0 attestation](20261125_s0_local.json). All 542 tests passed with zero skips on committed revision `2821e4a69`. All 11,101 pre-run input identities matched after the run. [Owner and verification record](../evidence/ap25/REPORT.md)
+
+Earlier evidence: [16 November ri16 fresh local pass](20261116_ri16_local.json), 472 tests with zero skips at a committed revision, all 10967 source identities and the file set verified before and after. Network-first plains forms in producers v149 to v151 and real-unit schema v3; every earlier route is unchanged. Real attempt 22 drains the inland frame with exact controls and is held on relief. No accepted terrain.
 
 Earlier evidence: [15 November nf15 fresh local pass](20261115_nf15_local.json), 454 tests with zero skips at a committed revision, all 10961 source identities and the file set verified before and after. Network-first plains construction is an opt-in component route (producer v148); every earlier route is unchanged. On the frozen fixture it reproduces independently verified heights on four seeds. No real-frame terrain.
 
