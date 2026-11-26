@@ -1,5 +1,7 @@
 # D09 pit repair and attempt 26 proposal
 
+**25 November S0 annotation.** R89-1 and D-97 place the LP-E008 front on the west and its hinterland at the eastern LP-E024 contact. D-91 limits the 1 October base to geography. Fixed parent heights and coarse sink assignments in this pilot describe the test fixture. Production heights and drainage follow authored controls. [Decision log](../../AUTHOR_DECISION_LOG_2026-11-15.md)
+
 **21 November 2026, D-61.** Both bounded crops reproduced the attempt 25 constructor refusal. The repaired native float64 fields drain from every cell through a declared exit, preserve every fixed elevation bit for bit and meet the original per-cell height limits. The complete D09 terrain and the real D02/D09 join still require an authorized attempt. [Independent readback](verify_r2/out/VERIFY.json) · [Proposed release](APPROVAL_SCOPE.json)
 
 ## Why 93 routes stopped

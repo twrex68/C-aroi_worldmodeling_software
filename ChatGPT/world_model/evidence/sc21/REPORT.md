@@ -1,5 +1,7 @@
 # Blue Hill Bay coverage of the first Kunis shelf cell
 
+**25 November S0 annotation.** The 24 November audit closed Corprey bin fitting at TA-044. These stations describe one surveyed cell. Shelf production needs a qualified shore-normal profile class and a marine province assignment. [Production route](../../LP_BUILD_PLAN_UPDATE_2026-11-24.md)
+
 **21 November 2026, D-76.** Blue Hill Bay supports the Corprey outlet profile to 116 m. It leaves the entire remaining centerline, the offset shelf center and the wet far face without qualified elevations. The 6 and 12 km fixtures have the same 15 wet subcells in their first receiving shelf cell. The conditional join stopped at the coverage check. [Approved scope and footprint](../ac21/REPORT.md)
 
 ## Coverage of all 15 wet subcells

@@ -4,7 +4,15 @@
 
 **Production objective.** Deliver a reviewable, reproducible LP build with 50 m land, the associated islands, Libera and Kunis seas, the rest of LP's continental shelf to its break at 250 m, and deep basins at 1 km. Preserve authored geography and water levels across resolution boundaries. The accepted initial build supplies hydrology and climate, followed by local terrain refinement, affected-layer recomputation and GIS/globe delivery. LP is the first full proof. World classes absent from LP enter the same pipeline when their first mapped region needs them. [Project goals](../../README.md) · [Marine controls](evidence/fm14/marine_r1/out/MARINE_CONTROLS.json)
 
-## Critical path
+## Current production route
+
+Use the [25 November decisions](AUTHOR_DECISION_LOG_2026-11-15.md) with the [updated route table](LP_BUILD_PLAN_UPDATE_2026-11-24.md). The production inputs are the authored feature positions and classes, authored numerical controls, and the sheet drainage skeleton. R89-1 places the east-dipping Lishan slab beneath Palantine. LP-E008 presents its eastern hinterland to LP-E024. Stop the 5064 fits and keep coarse outlet matches as diagnostics.
+
+The [105-instance planning ledger](obligations/records/LP_INSTANCE_LEDGER_README.md) supplies the area denominator. Bind by block and face before dispatch. The four lake surfaces are approximately 645 m (Carrand), 605 m (Wuran), 550 m (Osul) and 1,045 m (Saral). Use the approved precise levels and beds at the lake interfaces. Measure the lake-country boundary from the four shores. Between Kav Oritha and the Breakmounts, the raised sea bed has a base of 3,000 to 5,000 feet. Its extent and northern LP-E021 await a drawn proposal. Fresh marine geometry needs the province registry, authored sills and stages. The plan proceeds through S1 to S4 before another real terrain attempt can be considered.
+
+## Historical queue and results through 23 November
+
+The entries below preserve what each round tested and proposed at the time. The route table above governs new work.
 
 **Coastal land and receiving shelf.** Two real D15/D01 ports now have bounded 50 m land and 250 m wet-area tests with verified native source-post assignments. Reuse those fixtures for future dispatch changes. Complete bank-shape and remaining terminal checks before using the grade as a carver. The R13 -170 m sills and exact 0 m stages are fixed. R117-3 excludes the v7 offshore depths from the new bed. Bind the new coast, shelf province and protected controls before testing fresh offshore geometry. Minith retains its authored passage function. [Coastal join and fresh control extracts](evidence/cb23/REPORT.md) · [Diagnostic shelf readback](evidence/rs22/REPORT.md)
 
@@ -48,7 +56,7 @@
 
 The boundary IDs above come from the current LP relationship file. Block-face crossings guide the native check. They do not authorize turning a numerical collar or incidental coarse receiver into a river. [District inventory](../../v3_new_world/modeling/intermediates/rf1/districts_20260920_v9/lp_districts.json) · [Boundary contracts](../../v3_new_world/modeling/intermediates/rf1/boundary_contracts_20260920_v4.json) · [Prior integration plan](LP_PRODUCTION_INTEGRATION_PLAN_2026-11-07.md)
 
-## Shared interface and class-owned behavior
+## Historical interface and class plan (20 November)
 
 Keep the existing runner, district adapter, descriptor functions, seed derivation, journal, supervisor, tests and GIS products. The common interface is the identity-bound district request. It specifies class/instance, physical frame and halo, seed, approved mask, fixed heights, authored water levels, boundary/port IDs and roles, displacement limits, qualified source report, separately pinned referee ranges, and the applicable release. Each operator returns the generated heights or depths, stage fields required to reproduce them, raw connectivity, measured changes, and construction/repair counts. A missing class binding refuses before construction. A tile writes only its owned interior. Neighboring tiles read a versioned shared edge and ports. Journals permit replay of that tile and its dependents. Cross-tile hydrology must assemble to named terminal waters before the tile is considered connected. [Adapter](district_carver.py) · [File journal](checkpoint_v2.py) · [Testing contract](TESTING.md)
 
@@ -56,7 +64,7 @@ Reuse the plains **construction order** only where it matches the terrain mechan
 
 The plains work supplies three regression patterns. First, repeat the actual generating request with fixed seed and controls and compare retained arrays byte for byte when changing only a report. Second, run a small fixture and a second physical size, then measure the input as well as the result. The nominal 0.06 m/km plane actually measured about 0.043. Third, verify with an independent saved-surface walk or other class-specific oracle. Attempt 23 passed four scalar ranges and the author still rejected its appearance. For each family retain a same-scale, same-render comparison of whole features, transitions and at least one discriminating negative example. Envelopes and author acceptance remain separate. [Attempt 23](evidence/rl17/verify_r1/out/VERIFY.json) · [Repeat audit measurements](evidence/tr20/measure_r2/out/OBSERVATIONS.json)
 
-## LP build queue and data gaps
+## Historical LP build queue and data gaps (20 November)
 
 “Supported” below counts preferred leads that cleared the earlier screen of 1,000 projected km² of numerical data. Qualification still needs eligible core area, works and water exclusions, datum, imagery, regional independence and complete measurement support. Use 7-15 distinct regions of 1,000-5,000 km² each, at least 10,000 km² total and three continents where possible. Only the eleven named no-fill banks can invoke documented T6 shortage at five or more. Do not count a tile, crop or second use of the same region as another landscape. [Retained grids and hashes](evidence/nq13/retained_r1/out/RETAINED_QUALIFICATION.json) · [Approved rosters](evidence/ncr13/BATCH_REVIEW.md)
 

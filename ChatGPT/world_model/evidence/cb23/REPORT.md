@@ -1,5 +1,7 @@
 # Two D15 land outlets join the D01 coastal water grid
 
+**25 November S0 annotation.** R117-3 requires fresh shelf geometry from authored sills, stages and marine provinces. The model wet-depth floor, v7 bed and incidental coarse destinations below are diagnostic references. [Updated marine route](../../LP_BUILD_PLAN_UPDATE_2026-11-24.md)
+
 23 November 2026. On saved 8 and 16 km fixtures, both LP-E041/D15 outlets descend through 23 steps of the 50 m terrain to their mapped LP-E001/D01 ocean cells at exactly 0 m. The two receiving 250 m cells each contain 25 wet subcells. The guarded 2 km landward grade reproduces the expected outlet for all comparable native source posts feeding those two cells. The bank shape and the other local drainage destinations still need qualification.
 
 | Guarded 2 km grade | 8 km fixture | 16 km fixture |

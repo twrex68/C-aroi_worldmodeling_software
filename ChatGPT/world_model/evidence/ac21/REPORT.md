@@ -1,5 +1,7 @@
 # Authored Corprey crossing and first Kunis shelf cell
 
+**25 November S0 annotation.** The 24 November audit closed Corprey bin fitting at TA-044. These stations describe one surveyed cell. Shelf production needs a qualified shore-normal profile class and a marine province assignment. [Production route](../../LP_BUILD_PLAN_UPDATE_2026-11-24.md)
+
 **21 November 2026, D-75.** The author selected C2 corner **(6614.5, 5911.5)** as the Corprey pilot's land–sea crossing at 50 m spacing. The last dry cell is (6614, 5912) and the first Kunis receiver is (6615, 5911). The rule pins the LP transform, native partition, C2 heights and 0 m stage. It applies to this outlet. The broader sea-map registration and the original drawings retain their prior evidence status. [Authored crossing](CROSSING.json)
 
 ## Verification

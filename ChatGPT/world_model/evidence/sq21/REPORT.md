@@ -1,5 +1,7 @@
 # D02 structural qualification and bounded valley correction
 
+**25 November S0 annotation.** D-97 identifies the station 5064 face as eastern hinterland. The frontal-thrust fit stops at this pilot. The reference and fitted dimensions below cannot qualify a hinterland operator. Parent elevations and coarse sink labels describe the historical fixture. [Decisions D-91 and D-97](../../AUTHOR_DECISION_LOG_2026-11-15.md)
+
 **21 November 2026, D-63.** The three mapped reaches support 30 visible width/incision comparisons out of 36 section spans. Zero qualify as clean structural calibration sections. On saved Cëaroi fixtures, reducing the uplift at the southern valley floor narrowed and deepened the prototype at both scales. Its section and the northern section both fall outside the upstream areas feeding their named seam crossings. **Attempt 27 is held.** A real rerun with these straight axes would leave the placement problem unresolved. [Qualification matrix](references_r1/out/QUALIFICATION.json) · [Axis traces](axis_r1/out/AXIS.json) · [Independent fixture readback](verify_r1/out/VERIFY.json)
 
 ## What the mapped sections can support

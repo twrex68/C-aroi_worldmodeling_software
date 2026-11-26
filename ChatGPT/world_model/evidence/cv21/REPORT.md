@@ -1,5 +1,7 @@
 # Catchment-matched D02 valley at the western subalpine front
 
+**25 November S0 annotation.** D-97 identifies the station 5064 face as eastern hinterland. The frontal-thrust fit stops at this pilot. The reference and fitted dimensions below cannot qualify a hinterland operator. Parent elevations and coarse sink labels describe the historical fixture. [Decisions D-91 and D-97](../../AUTHOR_DECISION_LOG_2026-11-15.md)
+
 **21 November 2026, D-65.** The Bauges headwater at **45.640061° N, 5.952475° E** drains through the frontal thrust independently mapped by BRGM. At matched 50 m support it drains 0.2050 km², 28% more than the 0.16034 km² contributing to LP station 5064. The French station is east 262500, north 5058575 in EPSG:32632. Both measured floors coincide with the routed channel, and both pairs of half-depth bank brackets lie on its upstream side. **Attempt 27 is held.**
 
 ## Geology and drainage

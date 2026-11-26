@@ -1,5 +1,7 @@
 # Smoother D02 banks at LP station 5064
 
+**25 November S0 annotation.** D-97 identifies the station 5064 face as eastern hinterland. The frontal-thrust fit stops at this pilot. The reference and fitted dimensions below cannot qualify a hinterland operator. Parent elevations and coarse sink labels describe the historical fixture. [Decisions D-91 and D-97](../../AUTHOR_DECISION_LOG_2026-11-15.md)
+
 **21 November 2026, D-67.** Both tested bank strengths preserve the exact floor and seam catchments, fixed heights, required routes and terminal sinks. Both bring the steepest adjacent slope down to 30.00° from D-66's 66.23°. At full strength the 2 km section is 257.63 m wide and 80.97 m deep. The 4 km section is 259.28 m wide and 81.91 m deep. Attempt 27 is held.
 
 ## Measurements on the saved fixtures

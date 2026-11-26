@@ -1,5 +1,7 @@
 # R13 fjord mouths on the LP land and shelf fixtures
 
+**25 November S0 annotation.** R117-3 requires fresh shelf geometry from authored sills, stages and marine provinces. The model wet-depth floor, v7 bed and incidental coarse destinations below are diagnostic references. [Updated marine route](../../LP_BUILD_PLAN_UPDATE_2026-11-24.md)
+
 Both mapped mouths carry a continuous bed at -170 m between the original fjord and ocean, with water fixed at 0 m. Independent readback passed on 16 and 24 km fixtures at both 50 and 250 m. The unresolved part of the land-to-basin join starts seaward of the sills. The nearest two coarse shelf controls both sit at the model's minimum wet depth.
 
 ## Land, stage and bed

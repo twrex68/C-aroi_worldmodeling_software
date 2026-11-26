@@ -1,4 +1,4 @@
-param([string]$Round,[string]$Job,[string]$Worker,[int]$Wall,[long]$Bytes=3500000,[long]$Memory=4294967296)
+param([string]$Round,[string]$Job,[string]$Worker,[int]$Wall,[long]$Bytes=3500000,[long]$Memory=4294967296,[string]$Python)
 # Launcher for a new evidence round, with the obligations gate in front of the supervisor.
 # Copy to ChatGPT/world_model/evidence/<round>/run_job.ps1 and set the round's own limits below.
 # The round must carry OBLIGATIONS.json beside this file: the regions of the world its jobs touch,
@@ -9,6 +9,7 @@ $taskRoot=(Get-Location).Path
 if($Round -notmatch '^[a-z0-9_]+$'){throw 'Named round required'}
 $taskRound=Join-Path $taskRoot ('ChatGPT/world_model/evidence/'+$Round)
 $taskPython=Join-Path $taskRoot 'ChatGPT/world_model/.venv/Scripts/python.exe'
+if($Python){$taskPython=(Resolve-Path -LiteralPath $Python).Path}
 $taskGate=Join-Path $taskRoot 'ChatGPT/world_model/obligations/obligations_gate.py'
 $taskDeclaration=Join-Path $taskRound 'OBLIGATIONS.json'
 $taskWorker=Join-Path $taskRoot $Worker
@@ -35,6 +36,8 @@ $taskCtl.jobs+=@{id=$Job;worker=$Worker;sha256=(Get-FileHash -LiteralPath $taskW
 $taskCtl|ConvertTo-Json -Depth 30|Set-Content -LiteralPath $taskCtlPath -Encoding utf8
 $env:OPENBLAS_NUM_THREADS=$env:OMP_NUM_THREADS=$env:MKL_NUM_THREADS=$env:NUMBA_NUM_THREADS='1'
 $env:NUMBA_CACHE_DIR=(Join-Path $taskJob 'w/n')
+# Keep compiler cache files inside the owned tree on long Windows worktree paths.
+if($env:NUMBA_CACHE_DIR -match '^[A-Za-z]:\\'){$env:NUMBA_CACHE_DIR='\\?\'+$env:NUMBA_CACHE_DIR}
 $taskInterp=$taskPython
-& $taskPython -B $taskGate --project $taskRoot --declaration $taskDeclaration --report (Join-Path $taskRound ($Job+'_owner')) -- $taskPython -B -m world_model.owned_process_v3 --project $taskRoot --cwd $taskRoot --work (Join-Path $taskJob 'w') --out (Join-Path $taskJob 'out') --report (Join-Path $taskRound ($Job+'_owner')) --memory-bytes $Memory --output-bytes $Bytes --min-free-bytes 68719476736 --wall-seconds $Wall --cpu-count 4 -- $taskInterp -B $taskWorker --root $taskRoot --work (Join-Path $taskJob 'w') --out (Join-Path $taskJob 'out')
+& $taskPython -B $taskGate --project $taskRoot --declaration $taskDeclaration --report (Join-Path $taskRound ($Job+'_owner')) -- $taskPython -B -m world_model.owned_process_v4 --project $taskRoot --cwd $taskRoot --work (Join-Path $taskJob 'w') --out (Join-Path $taskJob 'out') --report (Join-Path $taskRound ($Job+'_owner')) --memory-bytes $Memory --output-bytes $Bytes --min-free-bytes 68719476736 --wall-seconds $Wall --cpu-count 4 -- $taskInterp -B $taskWorker --root $taskRoot --work (Join-Path $taskJob 'w') --out (Join-Path $taskJob 'out')
 exit $LASTEXITCODE

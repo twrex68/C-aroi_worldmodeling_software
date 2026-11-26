@@ -1,5 +1,7 @@
 # Attempt 24 saved the LP-E008 front and stopped in the LP-E024 plain
 
+**25 November S0 annotation.** R89-1 and D-97 place the LP-E008 front on the west and its hinterland at the eastern LP-E024 contact. D-91 limits the 1 October base to geography. Fixed parent heights and coarse sink assignments in this pilot describe the test fixture. Production heights and drainage follow authored controls. [Decision log](../../AUTHOR_DECISION_LOG_2026-11-15.md)
+
 **21 November 2026, D-58.** The single diagnostic attempt stopped during construction of the D09 rolling plain. The frozen drainage forest did not reach every editable cell from fixed support under its floor-height limits. The D02 panel had already been saved. The joined terrain, D09 panel, D09 morphology and whole-footprint outlet verification are unavailable. The failure and front are retained. No retry was made. [Generation receipt](candidate_r1_owner.result.json) · [Exact refusal](candidate_r1/out/FAILURE.txt) · [Saved front](candidate_r1/out/FRONT.npy)
 
 ## Saved D02 drainage

@@ -1,5 +1,7 @@
 # D02 front repair and D09 connectivity for attempt 25
 
+**25 November S0 annotation.** R89-1 and D-97 place the LP-E008 front on the west and its hinterland at the eastern LP-E024 contact. D-91 limits the 1 October base to geography. Fixed parent heights and coarse sink assignments in this pilot describe the test fixture. Production heights and drainage follow authored controls. [Decision log](../../AUTHOR_DECISION_LOG_2026-11-15.md)
+
 **21 November 2026, D-59.** The attempt 24 D09 routing search misses 92 cells under its frozen settings. A height-free forest now connects them under the same bounds. The new D02 front removed the observed sink failure on both bounded fixtures. Each fixture was traced into the uncarved C2 plain and through the pinned exterior. Attempt 25 awaits an author decision. [Proposed scope](APPROVAL_SCOPE.json)
 
 ## What stopped the D09 forest

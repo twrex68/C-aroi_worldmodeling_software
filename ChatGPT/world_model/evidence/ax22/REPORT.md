@@ -1,5 +1,7 @@
 # Corprey shelf bed beside the outlet centerline
 
+**25 November S0 annotation.** The 24 November audit closed Corprey bin fitting at TA-044. These stations describe one surveyed cell. Shelf production needs a qualified shore-normal profile class and a marine province assignment. [Production route](../../LP_BUILD_PLAN_UPDATE_2026-11-24.md)
+
 **22 November 2026, D-85.** The 6 and 12 km fixtures produced identical corrected shelf beds. Both give **0.20450 m RMSE and 0.83633 m maximum absolute error** across all 28,255 H14187-covered interior bins. The previous values were 0.20465 and 1.07233 m. [Saved tile identities](build_r1/out/JOINS.json) · [Independent readback](check_r1/out/VERIFY.json)
 
 ## Diagnosis

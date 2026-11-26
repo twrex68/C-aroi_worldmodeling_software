@@ -77,12 +77,19 @@ def normalise_region(spec):
     if not (isinstance(b, (list, tuple)) and len(b) == 4
             and all(isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) for v in b)):
         return None, 'bbox must be four numbers [y0, x0, y1, x1]'
+    if b[0] >= b[2] or b[1] >= b[3]:
+        return None, 'bbox has empty or reversed extent'
     y0, x0, y1, x1 = math.floor(b[0]), math.floor(b[1]), math.ceil(b[2]), math.ceil(b[3])
     if sheet == 'lp' and not (0 <= y0 < y1 <= SHAPE[0] and 0 <= x0 < x1 <= SHAPE[1]):
         return None, 'bbox %s is empty, reversed or outside the %d by %d sheet' % (list(b), SHAPE[0], SHAPE[1])
     if y0 >= y1 or x0 >= x1 or y0 < 0 or x0 < 0:
         return None, 'bbox %s is empty, reversed or negative' % (list(b),)
     return dict(sheet=sheet, bbox=[y0, x0, y1, x1]), None
+
+
+def world_data_names(text):
+    normalized = text.lower().replace('\\', '/')
+    return sorted(marker for marker in WORLD_DATA_MARKERS if marker.lower() in normalized)
 
 
 def world_data_warnings(command):
@@ -94,7 +101,7 @@ def world_data_warnings(command):
                     text = f.read()
             except OSError:
                 continue
-            found = sorted(m for m in WORLD_DATA_MARKERS if m in text)
+            found = world_data_names(text)
             if found:
                 out.append('%s names world data (%s) while the declaration states no world region'
                            % (os.path.basename(arg), ', '.join(found)))
@@ -108,10 +115,13 @@ def evaluate(project, declaration, registry_path=None, command=None):
     if not isinstance(declaration, dict):
         refuse('no declaration')
         return False, rec
+    if 'no_world_region' in declaration and type(declaration['no_world_region']) is not bool:
+        refuse('no_world_region must be a JSON boolean')
+        return False, rec
     if declaration.get('no_world_region'):
         if 'regions' in declaration or declaration.get('accept'):
             refuse('declaration states no_world_region together with regions or acceptances')
-        if declaration.get('kind') not in NO_WORLD_KINDS:
+        if not isinstance(declaration.get('kind'), str) or declaration['kind'] not in NO_WORLD_KINDS:
             refuse('no_world_region needs a kind, one of: ' + ', '.join(sorted(NO_WORLD_KINDS)))
         if not reason_ok(declaration.get('reason')):
             refuse('no_world_region needs a stated reason of at least three different words')

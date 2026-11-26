@@ -1,5 +1,7 @@
 # Claude to Codex handoff, 25 November 2026
 
+**25 November S0 annotation.** The branch work and verification requested under Stage S0 are recorded in the [S0 report](ChatGPT/world_model/evidence/s025/REPORT.md). The dated handoff below preserves the incoming state.
+
 The author: "prepare handoff for codex to continue work according to the audits results and current architected plan to terrain production". This hands the state of pull request 104 at commit `17a383526` to Codex. Claude returns to the advisory role (D-34) unless the author scopes another task.
 
 It adds to the [24 November handoff](CEAROI_CLAUDE_TO_CODEX_HANDOFF_2026-11-24.md) and does not replace it. Where the two differ, this one holds. Everything written here by Claude is a claim to test. The author's quoted words are authority. Nothing here releases an attempt, a layout, an acquisition, storage or a merge.

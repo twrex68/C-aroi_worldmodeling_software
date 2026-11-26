@@ -1,5 +1,7 @@
 # First manufactured LP mountain-front and rolling-plain join
 
+**25 November S0 annotation.** R89-1 and D-97 place the LP-E008 front on the west and its hinterland at the eastern LP-E024 contact. D-91 limits the 1 October base to geography. Fixed parent heights and coarse sink assignments in this pilot describe the test fixture. Production heights and drainage follow authored controls. [Decision log](../../AUTHOR_DECISION_LOG_2026-11-15.md)
+
 **21 November 2026, decision D-55.** On LP boundary `1e63a35e7984`, the new D02 front and existing D09 A1 rolling-plain producer compose in either order. An independent worker reconstructed the flow direction of every saved cell. Heights, directions and terminal assignments were byte-identical for both orders at both sizes. A fresh process recovered the larger grid after interruption and matched the uninterrupted result. [Saved-field verification](verify_r1/out/VERIFY.json)
 
 ## Which plain and which outlets

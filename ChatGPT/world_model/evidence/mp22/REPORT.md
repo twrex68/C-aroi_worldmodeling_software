@@ -1,5 +1,7 @@
 # LP island outlets, Minith passage and the next land contact
 
+**25 November S0 annotation.** R117-3 requires fresh shelf geometry from authored sills, stages and marine provinces. The model wet-depth floor, v7 bed and incidental coarse destinations below are diagnostic references. [Updated marine route](../../LP_BUILD_PLAN_UPDATE_2026-11-24.md)
+
 22 November 2026. The two island outlets connect across both named seas to Minith on the authored map and the native water partitions. The archived Cëaroi bed also supports a continuous passage at least 20 m deep between the two offshore approaches through the sill. The shallow ends and the LP production-resolution seabed still need construction. The earlier Corprey fixture retains its 199 masked bins and its 0.20450 m sonar-covered interior RMSE. [Corprey fixture](../ax22/REPORT.md)
 
 ## What connects

@@ -16,7 +16,7 @@ A place is a district instance (LP-E008), a range (LP-R05), a region (LP-7), a b
 
 | File | What it is |
 |---|---|
-| `REGISTRY.json`, `REGISTRY.csv` | The rows. 328 decisions taken in, 280 current obligations. The two files hold the same rows; edit the JSON and regenerate or edit both |
+| `REGISTRY.json`, `REGISTRY.csv` | The rows. 334 decisions recorded, 289 current obligations. The two files hold the same rows; edit the JSON and regenerate or edit both |
 | `CROSSWALK.json` | 479 names for places on the Lishan and Palantine sheet, each resolved to one locator. Rebuilt by `build_crosswalk.py` |
 | `lookup_place.py` | "What has the author ruled about this place?" Always exits 0 |
 | `check_region.py` | The same check for a box or instance, as a pass or fail |
@@ -74,16 +74,16 @@ or
 - The job runs with `CEAROI_OBLIGATIONS_RECORD` set. A worker on real cells calls `declared.require_inside(sheet, box)` so that a window outside the declared region stops the job.
 - A sheet without locators is refused unless accepted by name as `SHEET-NOT-COVERED:<sheet>`.
 
-The suite fails if a round created after 24 November has a `run_job.ps1` that does not call the gate, or lacks its declaration (`tests/test_obligations_gate.py`).
+For a new evidence round, the v4 owner checks its own affirmative gate receipt before it creates the job lock or starts a worker. The gate passes the matching receipt path to the worker. The suite checks each new launcher and the source identified by each new CONTROL.json job. A worker that names world data must declare a region and call declared.require_inside. The static check covers recognizable paths and calls. A worker that calculates paths at runtime still needs independent review of its actual window.
 
 ## Limits
 
-- Locators exist for the Lishan and Palantine sheet only. 141 obligations on other sheets are expected in the base and not yet verified.
-- 10 obligations on that sheet have no locator and are not tested by the gate. The lookup reports the count.
+- Locators exist for the Lishan and Palantine sheet only. The outstanding obligations on other sheets are expected in the base and not yet verified.
+- 11 current obligations on that sheet have no locator and are not tested by the gate. The lookup reports the count.
 - The three Carrand lobes resolve to the whole lake body: their separate outlines are stored in a local frame whose origin is not recorded beside them.
 - A false "no world region" is recorded, not prevented. The audit checks those statements.
 - **The registry is incomplete.** An independent check on 24 November read six ruling files and the decision log from D-35: of 84 geography decisions, 16 had no row and 7 were recorded in part, mostly sheet-wide rules and individual basin routes. Fourteen rows were added. Files not yet checked should be assumed to have the same gaps. A 40-row sample against sources found no wrong row and nine with small citation or quotation faults.
 - The gate tests overlap of place. It does not test that the output honours the ruling; that needs ruling tests, which are not written.
-- A job started without the launcher is not gated. The supervisor does not yet require a gate record.
+- The v4 owner checks new evidence jobs. The closed launcher list preserves the historical v1 to v3 calls.
 - Rulings about drainage routes are located by their basins, not by the route between a basin and its receiving water. Several rows about one fjord sub-district are located by the whole fjord district mask and over-refuse.
 - Answered by the author on 25 November (records/AUTHOR_ANSWERS_2026-11-23.md): LP-ISL-097 is one of the Isles of Fain; P1 and P4 follow the 4 October routing; LP-8 is on the collision-front side. The six large LP ranges are named from the author's labelled picture (LP-R03 Kav Oritha, LP-R04 Kav Alar, LP-R05 Num Ista). Open: the northern part of LP-E021.

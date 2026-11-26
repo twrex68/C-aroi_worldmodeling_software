@@ -1,5 +1,7 @@
 # LP island outlets and the land-to-bed interface
 
+**25 November S0 annotation.** The 24 November audit closed Corprey bin fitting at TA-044. These stations describe one surveyed cell. Shelf production needs a qualified shore-normal profile class and a marine province assignment. [Production route](../../LP_BUILD_PLAN_UPDATE_2026-11-24.md)
+
 **21 November 2026.** The retained native LP heights contain a strictly descending island route into each of the two accepted sea footprints. On two manufactured coast tiles the existing stitch code also retained a one-cell island, an open strait, and the distinct land, lake and marine elevations at the requested sample spacings. These results locate a coastal pilot and specify which fields its bathymetry consumer needs. [Island routes](check_r3/out/ROUTES.json) · [Mixed-resolution readback](check_r1/out/VERIFY.json)
 
 ## Mapped island contacts

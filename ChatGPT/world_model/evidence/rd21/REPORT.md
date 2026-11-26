@@ -1,5 +1,7 @@
 # Catchment-preserving D02 bank at station 5064
 
+**25 November S0 annotation.** D-97 identifies the station 5064 face as eastern hinterland. The frontal-thrust fit stops at this pilot. The reference and fitted dimensions below cannot qualify a hinterland operator. Parent elevations and coarse sink labels describe the historical fixture. [Decisions D-91 and D-97](../../AUTHOR_DECISION_LOG_2026-11-15.md)
+
 **21 November 2026, D-69.** Independent readback on both bounded fixtures gives **182.68 m width and 65.30 m incision at both 2 and 4 km**. The steepest eight-neighbor edge is **29.9999938824°**, a 40.5547 m elevation change over 70.2428 m. The fixed heights, required routes, contributing cells and terminal assignments pass on the saved fields. Attempt 27 remains held.
 
 | Saved 5064 section | 2 km width | 2 km incision | 4 km width | 4 km incision |

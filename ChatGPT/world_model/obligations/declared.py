@@ -9,11 +9,12 @@ before it loads world data. It raises when the job was not started through the g
 or when the box is not wholly inside one declared region on that sheet. A region declared by instance covers the
 block footprint of that instance, which needs the project root to resolve.
 """
-import math
 import os
 import sys
+from numbers import Real
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from obligations_gate import normalise_region  # noqa: E402
 from registry_lib import Registry, read_json  # noqa: E402
 
 
@@ -22,17 +23,20 @@ def record():
     if not path or not os.path.isfile(path):
         raise RuntimeError('this job was not started through the obligations gate (no CEAROI_OBLIGATIONS_RECORD)')
     rec = read_json(path)
-    if not rec.get('allowed'):
+    if not isinstance(rec, dict) or rec.get('allowed') is not True:
         raise RuntimeError('the obligations gate did not allow this job')
     return rec
 
 
 def require_inside(sheet, bbox, root=None):
     rec = record()
-    sheet = str(sheet).strip().lower()
-    y0, x0, y1, x1 = math.floor(bbox[0]), math.floor(bbox[1]), math.ceil(bbox[2]), math.ceil(bbox[3])
-    if y0 >= y1 or x0 >= x1:
-        raise ValueError('empty window')
+    # A worker can obtain its bounds from a NumPy index array.
+    bounds = [float(v) if isinstance(v, Real) and not isinstance(v, bool) else v for v in bbox]
+    window, problem = normalise_region(dict(sheet=sheet, bbox=bounds))
+    if problem:
+        raise ValueError(problem)
+    sheet = window['sheet']
+    y0, x0, y1, x1 = window['bbox']
     for r in rec.get('regions', []):
         if r['sheet'] != sheet:
             continue

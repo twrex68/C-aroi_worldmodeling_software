@@ -1,5 +1,7 @@
 # D02 front qualification and first real LP land join scope
 
+**25 November S0 annotation.** R89-1 and D-97 place the LP-E008 front on the west and its hinterland at the eastern LP-E024 contact. D-91 limits the 1 October base to geography. Fixed parent heights and coarse sink assignments in this pilot describe the test fixture. Production heights and drainage follow authored controls. [Decision log](../../AUTHOR_DECISION_LOG_2026-11-15.md)
+
 **21 November 2026, D-56.** The manufactured front is wider and shallower than each of the three retained mapped reaches at the 4 km section span. The measurements support a diagnostic comparison. The D02 bank still has zero qualified front cores. The real patch now has pinned native heights and protected areas, but its provisional drainage grid conflicts with those heights. Spending attempt 24 on the existing rules would require water to run uphill. [Conditional approval scope](APPROVAL_SCOPE.json)
 
 ## What the terrain measurements show

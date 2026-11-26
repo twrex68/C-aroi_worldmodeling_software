@@ -1,5 +1,7 @@
 # Attempt 25 reached the intended D02 seam cell and stopped during D09 pit repair
 
+**25 November S0 annotation.** R89-1 and D-97 place the LP-E008 front on the west and its hinterland at the eastern LP-E024 contact. D-91 limits the 1 October base to geography. Fixed parent heights and coarse sink assignments in this pilot describe the test fixture. Production heights and drainage follow authored controls. [Decision log](../../AUTHOR_DECISION_LOG_2026-11-15.md)
+
 **21 November 2026, D-60.** LP-E008 saved a finite float64 collision front. LP-E024 built the approved connected forest, then stopped when 93 pit-repair routes were blocked. Attempt 25 ran once. The saved front resolves its internal drainage and the two fixed perimeter exceptions. The joined terrain, downstream seam destinations and four D09 morphology values remain unverified. [Author release](APPROVAL.json) · [Saved-field verification](verify_r1/out/VERIFY.json)
 
 ## The D09 stopping point

@@ -1,5 +1,7 @@
 # Minith shelf to basin handoff and LP's two fjord mouths
 
+**25 November S0 annotation.** R117-3 requires fresh shelf geometry from authored sills, stages and marine provinces. The model wet-depth floor, v7 bed and incidental coarse destinations below are diagnostic references. [Updated marine route](../../LP_BUILD_PLAN_UPDATE_2026-11-24.md)
+
 22 November 2026. Two bounded Minith fixtures now join a 250 m Libera shelf grid to a 1 km Kunis basin grid at the archived -500 m sill. The grids share exact bed and water values at their common nodes. Their exchange areas agree. Carry the archived bed and the existing passage-area rule forward. The alternative shoulder fit meets the authored width but raises the modeled bed locally by up to 428.62 m. Its bank shape still needs independent support.
 
 ## Marine handoff

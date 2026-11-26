@@ -609,11 +609,141 @@ The author requested both 250 m approaches and held attempt 27 and final sea pol
 
 Under the author's direction to advance production, bounded D15/D01 grading was tested at both existing ocean exits. Guarding a misrouted source restores all 23 comparable assigned posts on the 16 km fixture and all 12 on the 8 km fixture. Forty-two of all 70 comparable large-fixture terminals match C2. Bank steepness remains unqualified. Existing R117-3 excludes legacy shelf geometry. The new R13 extracts carry only the authored sill depths and fixed stage along the comparison routes. No terrain acceptance or real run was requested. [Results and evidence](evidence/cb23/REPORT.md)
 
+## Author answers, 23 to 25 November 2026
+
+Sources for the verbatim answers and their questions are the [answer record](obligations/records/AUTHOR_ANSWERS_2026-11-23.md) and [plate corrections](obligations/records/AUTHOR_CORRECTIONS_2026-11-23.md).
+
+### D-91. Geography and height controls
+
+> Yes, the base
+
+> Whole rebuild
+
+> rebuild all october base revealed insufficiency of that path
+
+> Base for geography only
+
+> Reuse parts as tools
+
+> Pilot only
+
+Preserve feature positions and classes from the 1 October candidates. Carvers rebuild relief around authored numerical controls. The late-October rebuild and 9 November heights are historical. September components may serve individual, fixture-tested jobs. D-57 sinks belong to the pilot.
+
+### D-92. Plate corrections and island interiors
+
+> purple high plains would be part of fjordlands,  these district classifications look mostly correct but e021 should be highland plains and the whole area around the interior lake system is high lake and valley country.
+
+> Island interiors
+
+Use the northern fjord outlines and the island rules where applicable. Twelve mainland blocks remain unlabelled. The block assignments are proposals. D-102 refines the lake and highland boundaries.
+
+### D-93. Through-rivers and the climate baseline
+
+> In addition
+
+> Adopt the tuned pass
+
+Drawn through-rivers supplement the R97 super river. Identify and replay the tuned second climate generation before using it.
+
+### D-94. Twelve older questions
+
+> List them first
+
+> Close all twelve
+
+Close the twelve entries enumerated in the answer record. Their underlying geographical rules still apply.
+
+### D-95. Shared tile crossings and bank grades
+
+> Yes to both
+
+> Lighter for numbers
+
+> Use the lighter check
+
+Overlapping trunk-rooted tiles dispatch districts and share valley heights. A lighter grade may support scalar measurements. The three level-plain surface models still need a written grade, tested support and author-approved ranges. Shape and seed uses require full qualification.
+
+### D-96. Range fronts, plateaus, Sana Ger and shape review
+
+> By mountain type
+
+> Let them dissect
+
+> Alpine sharp, volcanic graded
+
+> Both are Sana Ger
+
+> Comparison only
+
+Collision, Andean and alpine fronts are sharp. Eroded, upland and volcanic fronts grade into the plain. Stated plateau heights hold. The island and arc both bear the name Sana Ger. The author judges shape on a like-for-like plate.
+
+### D-97. Eastern face of LP-E008
+
+> Yes, hinterland
+
+The face adjoining LP-E024 is hinterland. The front faces west. Attempts 24 to 26 and the frontal-thrust fit at station 5064 used the wrong role.
+
+### D-98. Named closed valleys
+
+> No, keep them
+
+On 24 November the three named valleys were retained against the general outlet rule. D-102 resolves the conflict with the specific P1 and P4 routing.
+
+### D-99. Precedence of specific rulings
+
+> specfic rulings over take general unless clarified. so if I clarfiy specific exceptions, and later state a general rule, surface the specfics for confirmation but it's presumed that the specifics survive the general.
+
+A later general rule preserves specific exceptions. Surface the pair for confirmation.
+
+### D-100. Range aprons and the plateau split
+
+> 1. ranges get modest apron. 2. split 604% dissected the rest guarded. 3. provide context here, what is being asked
+
+> Yes, 60/40
+
+Ranges get a modest apron. Sixty percent of ordinary small plateaus dissect and forty percent retain the 2 October seam guard. Individual assignments and apron dimensions remain open.
+
+### D-101. Summits and ridge shoulders
+
+> keep the original cores dominant, shoulders can rise close, but there should still be a peak where it was drawn.
+
+> correct, this is the interpretation. A peak can have a long ridge shoulder that branches or connects to another peak but the ridge shoulder should be lower then the peaks.
+
+Keep a peak at its drawn core. Each shoulder stays below the peaks it joins.
+
+### D-102. Basin routes, raised sea bed and lake-country extent
+
+> for p1 and p4 follow the 10/4 routing.
+
+> If LP-8 is Kav Alar or Num Ista then the west side is the collision front where lishan and palantine are colliding. the area between them and Kav oritha is a risen sea floor plain like you find in utah/nevada/colorado (geologically not climactically), where the base elevation is 3000-5000 feet with mountains and plains rising from that. if lp-8 is kav oritha, then the western side is the hinterlands.
+
+> if this is referring to the area south of carrand between kav orith and kav alar/num ista then see above for the description. it is a large area, so even with the general form being a raised sea bed, it should be geographically varied across it.
+
+> high lake and valley country should be anything within ~125 miles of the shores of lake osul, wuran, carrand, or saral.
+
+P1 drains east to the lake, P4 north to the Carrand and P2 stays closed. Kav Alar and Num Ista have western fronts. Kav Oritha has western hinterland. Between these ranges the base is 3,000 to 5,000 feet. LP-E021 shares that varied raised sea bed where it falls between the ranges. Its northern extent is unresolved. Measure lake country about 125 miles from the shores of Osul, Wuran, Carrand or Saral.
+
+### D-103. Island groups and range names
+
+> the farhold islands are between the libera and jenti. the isles of fain are what divide the palan, kunis, and runiric see picture.
+
+> these are the range names
+
+> Kav Caslia is the correct spelling, Num Granshi and Num Anasia are also the correctr ones.
+
+> Kav Lasi is correct
+
+LP-ISL-097 belongs to the Isles of Fain. In number order LP-R01 through LP-R06 are Num Anasia, Num Ri, Kav Oritha, Kav Alar, Num Ista and Kav Lasi. On the southern sheet Num Granshi and Kav Caslia await range numbers. Kav Ziem is AU-R03.
+
+### D-104. Scope of the ledger, layout and branch work
+
+On 23 November the author released the instance ledger ("Yes, build it") and the D09 review plate ("Yes, one layout"). The [existing layout receipt](obligations/records/out/LAYOUT_USE.json) identifies that plate. On 24 November the author prioritized the registry and guardrails ("Yes, do them first") and scoped Claude's implementation ("Claude, on a branch"). On 25 November the author requested the handoff, "prepare handoff for codex to continue work according to the audits results and current architected plan to terrain production". The merge decision remains with the author. [Registry history](obligations/README.md) · [25 November handoff](../../CEAROI_CLAUDE_TO_CODEX_HANDOFF_2026-11-25.md)
+
 ## Open decisions for the author
 
 **R13 fresh shelf and coastal grade.** R117-3 requires fresh geometry. D-89's v7 depths provide comparison data only. The shelf province, fresh bed profile and Minith shoulder morphology remain open. The D15/D01 outlet regressions now pass, while the wider coastal grade needs reference and terminal checks. [D-90 readback and controls](evidence/cb23/REPORT.md)
 
-**D-69, D02 bank geometry.** The bounded 5064 fit meets the dimensional and hydraulic requirements. Generalization beyond the fitted station and production qualification remain open. Attempt 27 is held. [Saved fixture evidence](evidence/rd21/REPORT.md)
+**D-69 closed for this site by D-97.** The 5064 front fit lies on hinterland. Its dimensions are historical pilot measurements. An appropriate hinterland bank and operator remain open.
 
 **D-61, attempt 26, answered by D-62.** The two-district drainage pilot passed. D02 structural reference qualification and review of its valley morphology remain open. The full LP land and bathymetry build is still held. [Pilot record](evidence/jn21/REPORT.md)
 
@@ -634,7 +764,7 @@ Under the author's direction to advance production, bounded D15/D01 grading was 
 21. **Answered:** integration by D-31; real attempt 23, one review layout and 0.7 GB by D-38. The run is complete and independently verified. The four unchanged ranges pass; morphology/appearance and terrain acceptance remain distinct author decisions. The older floor-based shape ranges quoted in historical option-A records were invalidated by D-35's support repair, not validated by this real run.
 
 1. Answered by D-6.
-7. **Adjusted path (D-15).** Go ahead with trunk-rooted, overlapping tiles in place of the fixed 1 km collar on the real frame, and with district dispatch inside the frame? See `PATH_ASSESSMENT_2026-11-15.md`.
+7. **Answered by D-95.** Original question (D-15). Go ahead with trunk-rooted, overlapping tiles in place of the fixed 1 km collar on the real frame, and with district dispatch inside the frame? See `PATH_ASSESSMENT_2026-11-15.md`.
 20. **Answered by D-40:** D chosen, with C as the supplement; B set aside; A had been tested under D-30 and run real under D-38. Original framing. **After the diagnosis (D-29).** The form presses channel rise under a 29 m ceiling, and at real distances nearly all channels sit near it, so the plain rises as a whole and valleys are shallow. The real examples behind the relief target are tilted plains (0.9 to 4.6 m per km); this plain falls 0.06 m per km. Which way forward? A: I change the form so large channels run on the coarse surface and only small ones climb, tested on a 100 km analytical plane first (no geography changes). B: the raise limit grows with distance from rivers, so the interior stands 50 to 100 m above the coarse surface. C: you draw more through-rivers on the plain. D: a plain this level is a different, lower-relief district class. Recommendation: A first; D is worth your view whatever A shows. See the record, section After D-29.
 19. Part (b) answered by D-29 (yes); part (a) answered by D-40 ("Not yet", judged on the attempt-23 comparison; the level plain goes to its own class). **After attempt 22.** (a) Does the plain on the review layout (details A and B of `evidence/ri16/render_r1/out/REVIEW.png`) read as the plains you intend at real scale? (b) May I diagnose on the fixture and the saved fields why valley floors stand 23 m above the coarse surface at real scale and uplands are only 10 m above them, before any further real attempt? Recommendation for (b): yes; it needs no attempt.
 18. Answered by D-28 (yes). **After the refused attempt 21.** Release a second real inland attempt? The first was refused by my trunk search after 25 s with no terrain built. The cause is diagnosed and repaired, a unit test reproduces it, and a read-only check shows the repaired searches connect the whole real frame. The unused layout and the unused 0.7 GB carry over if the author agrees. The height stages have still never run on real ground, so a later refusal remains possible. Recommendation: release it.
@@ -647,8 +777,8 @@ Under the author's direction to advance production, bounded D15/D01 grading was 
 11. **Shape form (after D-18).** Does the saturating form at share 0.5 (plate `evidence/nf15/probe_r23/out/PLATE.png`) read closer to the plains you intend, and should it become the form carried forward? Separately: should the three shape measures become registered gates of the referee?
 10. **Generator shape (after D-17).** Add valley spacing and height distribution above valley floors as measured targets, and recalibrate the generator to them, before seeding or a real attempt?
 9. **Earth seeds (D-16).** Whether to run the one bounded fixture test of seeding after the floors-follow change. See `PATH_ASSESSMENT_2026-11-15.md`, section "Earth seeds".
-8. **Bank qualification grade (D-15).** Whether a lighter grade may serve scalar descriptors. Raised for judgement, no recommendation to weaken anything.
-2. Tile edges: may valleys cross a tile edge below the coarse height, with neighbouring tiles sharing the crossing heights? (Real form of option B.) The transfer cases add weight to this: inside a 30 m upward-only band the constructor passes three seeds of four, and the one correction tried traded slope for Hurst. A related, smaller question: may the raise limit on a plains component exceed the 30.13 m relief target? That is a registered construction number, so I have not changed it.
+8. **Answered by D-95.** Original bank qualification question (D-15). Whether a lighter grade may serve scalar descriptors. Raised for judgement, no recommendation to weaken anything.
+2. **Shared crossings answered by D-95.** Original question about tile edges: may valleys cross a tile edge below the coarse height, with neighbouring tiles sharing the crossing heights? (Real form of option B.) The transfer cases add weight to this: inside a 30 m upward-only band the constructor passes three seeds of four, and the one correction tried traded slope for Hurst. A related, smaller question: may the raise limit on a plains component exceed the 30.13 m relief target? That is a registered construction number, so I have not changed it.
    After D-7: tested on the fixture. Centred relief passes all four seeds with wide margins, and exposes decision 5.
 5. **Authored river level against district mean height.** At the fixture anchor the two are the same number (308.086 m), because the coarse surface has no valleys. Fine relief needs about 14 to 20 m between a valley floor and the district mean. Alternatives: (a) the authored level holds, valley floors sit at the coarse height near authored water, and the district mean ends above the coarse height (the upward-only form; it then needs a raise limit above the 30.13 m relief target to pass robustly, which is a registered number I have not changed); (b) the district mean holds and the authored level drops with the valley floors (changes an authored value); (c) keep both, which gives the raised table seen in `probe_r10` and is not acceptable. My recommendation is (a): the outlet level is an explicit authored control that downstream hydrology depends on, and the coarse mean is a placeholder.
    Answered by D-8: (a), the authored river level holds.

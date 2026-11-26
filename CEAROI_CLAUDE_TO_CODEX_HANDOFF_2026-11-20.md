@@ -1,5 +1,7 @@
 # Claude to Codex handoff, 20 November 2026
 
+**25 November S0 annotation.** The 25 November handoff supplies the current production route and D-91 to D-103 record the governing geography. The next steps and pilot controls below are historical. [Current handoff](CEAROI_CLAUDE_TO_CODEX_HANDOFF_2026-11-25.md)
+
 **Current restart, 23 November.** The bounded D15/D01 land-water join preserves both outlets, their native source-post assignments and the 250 m wet fractions. The wider coastal grade still needs bank and drainage qualification. D-89 measured legacy shelf depths. Under R117-3 use the new sill-and-stage extracts for the fresh shelf and bind the applicable province before construction. Attempt 26 remains the verified inland join. The level-interior bank still needs three cores. Attempt 27 and final sea polygons stay held. [Join and source correction](ChatGPT/world_model/evidence/cb23/REPORT.md)
 
 **21 November, D02 bank fits at 5064 with both catchments preserved (D-69).** An editable divide cell can use a different downhill neighbor in the same catchment. With the weak shoulders fitted to 65.30 m incision, both bounded fixtures measure 182.68 m wide at both spans. The steepest edge is 29.9999939 degrees. All fixed heights, required routes, catchment memberships and terminal assignments pass. Generalization of the fitted shape remains open. Attempt 27 is held. [Saved results and verification](ChatGPT/world_model/evidence/rd21/REPORT.md)

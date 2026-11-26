@@ -1,5 +1,7 @@
 # Narrower D02 bank ramps at LP station 5064
 
+**25 November S0 annotation.** D-97 identifies the station 5064 face as eastern hinterland. The frontal-thrust fit stops at this pilot. The reference and fitted dimensions below cannot qualify a hinterland operator. Parent elevations and coarse sink labels describe the historical fixture. [Decisions D-91 and D-97](../../AUTHOR_DECISION_LOG_2026-11-15.md)
+
 **21 November 2026, D-68.** The 100 m and 50 m bank ramps each pass the 65.2 m incision minimum at 2 km, the 30° slope ceiling and every hydraulic and fixed-height requirement. Both miss the requested 181 to 183 m width at both spans. With the saved floor and current solver constraints, a 2 km section at least 65.2 m deep must be at least **229.78 m wide** within this footprint. Attempt 27 is held.
 
 ## Saved cross-sections

@@ -2,10 +2,12 @@
 
 Released by the author on 23 November ("Yes, build it") after the readiness audit recommended it. One row for each of the 105 mapped Lishan/Palantine district instances. It is a read-only join of existing inventories. **It binds nothing**: no subtype is assigned, no source is admitted and no gate changes.
 
-- D09 subtype proposals: [out/D09_PROPOSALS.md](out/D09_PROPOSALS.md) · review plate: [out/PLATE_D09_SUBTYPES.png](out/PLATE_D09_SUBTYPES.png) · [layout record](out/LAYOUT_USE.json)
-- Table: [out/LEDGER.md](out/LEDGER.md) · rows: [out/LEDGER.json](out/LEDGER.json), [out/LEDGER.csv](out/LEDGER.csv) · contract check: [out/CONTRACT_GAPS.json](out/CONTRACT_GAPS.json)
-- Author corrections of 23 November: [AUTHOR_CORRECTIONS_2026-11-23.md](AUTHOR_CORRECTIONS_2026-11-23.md)
-- Code: [build_ledger.py](build_ledger.py), [render_md.py](render_md.py)
+**25 November planning use.** The 105 IDs and 111 contacts are the denominator for scheduling LP work. The source JSON retains its historical contract descriptions and author notes. The CSV presents the same IDs and measurements, with the source-note text available in the JSON. The LP-E008 face at LP-E024 is eastern hinterland. The old front prototype tested drainage mechanics there. Its front shape and the 5064 fits cannot qualify this face.
+
+The [revised block table](out/D09_BLOCKS_r2.json) records proposals from the [author's corrections](AUTHOR_CORRECTIONS_2026-11-23.md). The later [answers](AUTHOR_ANSWERS_2026-11-23.md) put island interiors under their island rules, leave twelve mainland blocks unlabelled, and define lake country by distance from four shores. Southern LP-E021 between the ranges has a raised sea bed. Its northern extent is open. Use these rulings when preparing S3. The seven-instance list and the parent elevation columns are historical.
+
+- [Planning table](out/LEDGER.md), [full records and input hashes](out/LEDGER.json), [CSV](out/LEDGER.csv) and [contract counts](out/CONTRACT_GAPS.json).
+- [Original proposals](out/D09_PROPOSALS.md) and [layout receipt](out/LAYOUT_USE.json). The plate is retained in the main checkout under `ChatGPT/lp_instance_ledger_20261123/out/PLATE_D09_SUBTYPES.png`.
 
 ## What it joins
 
@@ -63,9 +65,9 @@ What the table changes about the plan:
 
 The 23 November audit said the architecture's instance-binding step "has no artifact". That overstated it. Manifest v6 already lists all 105 instances with class, legacy area and a `subclass_status` field, 104 of them `needs_binding`. What did not exist was the joined view with land area, neighbours, water contact, bank state and operator state. The audit's conclusion (one instance bound, step not done) stands.
 
-## Questions this raises for the author
+## Questions as recorded on 23 November
 
-These are batched here and not acted on.
+These were the questions at the time of the ledger. Consult D-91 to D-104 and the current lookup before using them.
 
 1. **D09 subtypes.** 43 plains instances are unbound. Do you want a proposal per instance (A1 to A5 or level interior, with sub-instance splits for the largest), built from the hints in this table and shown on plates for your correction?
 2. **D17 split.** May the two instances that touch both lake and ocean be proposed as river-mouth and the eight lake-only instances as lake-margin, for your confirmation?

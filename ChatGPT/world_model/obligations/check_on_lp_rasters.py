@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -57,13 +58,13 @@ class GateTests(unittest.TestCase):
                  accept=[dict(obligation_id='OBL-R89-1', reason='x')])
         self.assertFalse(evaluate(ROOT, d)[0])
 
-    def test_full_acceptance_passes_and_is_recorded(self):
-        ok0, rec0 = evaluate(ROOT, dict(regions=[dict(sheet='lp', bbox=[4048, 3734, 4113, 3764])]))
-        acc = [dict(obligation_id=b, reason='hinterland form bound on this face', authority='author decision of 24 November 2026')
-               for b in rec0['results'][0]['blocking']]
-        ok, rec = evaluate(ROOT, dict(regions=[dict(sheet='lp', bbox=[4048, 3734, 4113, 3764])], accept=acc))
-        self.assertTrue(ok)
-        self.assertEqual(sorted(rec['results'][0]['accepted']), sorted(a['obligation_id'] for a in acc))
+    def test_eastern_contact_reports_both_unbound_controls(self):
+        ok, rec = evaluate(ROOT, dict(regions=[dict(sheet='lp', bbox=[4048, 3734, 4113, 3764])]))
+        self.assertFalse(ok)
+        result = rec['results'][0]
+        self.assertIn('OBL-R89-1', result['blocking'])
+        self.assertIn('OBL-R43-1', result['blocking'])
+        self.assertEqual(result['accepted'], [])
 
     def test_other_sheet_does_not_pass_silently(self):
         ok, rec = evaluate(ROOT, dict(regions=[dict(sheet='kethara', bbox=[0, 0, 10, 10])]))
@@ -91,15 +92,16 @@ class GateTests(unittest.TestCase):
     def test_cli_refusal_exit_code_and_report(self):
         with tempfile.TemporaryDirectory() as t:
             d = os.path.join(t, 'decl.json')
-            json.dump(dict(regions=[LAKE_LOWLAND]), open(d, 'w'))
+            Path(d).write_text(json.dumps(dict(regions=[LAKE_LOWLAND])), encoding='utf-8')
             rep = os.path.join(t, 'job_owner')
             marker = os.path.join(t, 'ran.txt')
             cmd = [sys.executable, os.path.join(HERE, 'obligations_gate.py'), '--project', ROOT, '--declaration', d, '--report', rep,
                    '--', sys.executable, '-c', 'open(r"%s","w").write("ran")' % marker]
             self.assertEqual(subprocess.call(cmd, stderr=subprocess.DEVNULL), REFUSED)
             self.assertFalse(os.path.exists(marker), 'the refused job must not run')
-            self.assertFalse(json.load(open(rep + '.obligations.json'))['allowed'])
-            json.dump(dict(no_world_region=True, kind='analytical_plane', reason='analytical plane, no world cells'), open(d, 'w'))
+            self.assertFalse(json.loads(Path(rep + '.obligations.json').read_bytes())['allowed'])
+            Path(d).write_text(json.dumps(dict(no_world_region=True, kind='analytical_plane',
+                                              reason='analytical plane, no world cells')), encoding='utf-8')
             self.assertEqual(subprocess.call(cmd), 0)
             self.assertTrue(os.path.exists(marker), 'the allowed job must run')
 

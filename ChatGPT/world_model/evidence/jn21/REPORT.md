@@ -1,5 +1,7 @@
 # Attempt 26 verifies the LP-E008 collision front and LP-E024 rolling plain join
 
+**25 November S0 annotation.** R89-1 and D-97 place the LP-E008 front on the west and its hinterland at the eastern LP-E024 contact. D-91 limits the 1 October base to geography. Fixed parent heights and coarse sink assignments in this pilot describe the test fixture. Production heights and drainage follow authored controls. [Decision log](../../AUTHOR_DECISION_LOG_2026-11-15.md)
+
 **21 November 2026, D-62.** Attempt 26 reused the exact D02 panel saved by attempt 25 and constructed the float64 D09 panel once. Independent tracing of the saved join found that all 3,422,250 cells drain to 43 sanctioned sinks and all 481,008 protected heights retain their original C2 bits. All 29 diagnostic checks passed, including the four registered D09 morphology gates. D02 remains a prototype with one measurable valley section and zero qualified structural reference cores. [Saved join](candidate_r1/out/TERRAIN.npy) · [Independent readback](verify_r1/out/VERIFY.json) · [Review sheet](render_r1/out/REVIEW.png)
 
 ## Physical drainage and the district boundary

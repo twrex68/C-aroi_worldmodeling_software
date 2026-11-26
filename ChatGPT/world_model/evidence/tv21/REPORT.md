@@ -1,5 +1,7 @@
 # A connected transverse valley on the saved LP-E008 front
 
+**25 November S0 annotation.** D-97 identifies the station 5064 face as eastern hinterland. The frontal-thrust fit stops at this pilot. The reference and fitted dimensions below cannot qualify a hinterland operator. Parent elevations and coarse sink labels describe the historical fixture. [Decisions D-91 and D-97](../../AUTHOR_DECISION_LOG_2026-11-15.md)
+
 **21 November 2026, D-64.** The southern 5064 valley on attempt 26 passes the drainage and two-bank placement checks. The Chéran in the Cluse de Bange qualifies as a structural reference for an upstream transverse valley at an outer thrust front. Its present-day dimensions support a diagnostic comparison. Water, mapped works and the difference in contributing area prevent using them as D02 calibration targets. **Attempt 27 is held.**
 
 ## Placement on Cëaroi

@@ -58,8 +58,17 @@ class RecordIntegrity(unittest.TestCase):
 
     def test_csv_and_json_hold_the_same_rows(self):
         with open(os.path.join(OBL, 'REGISTRY.csv'), encoding='utf-8-sig', newline='') as f:
-            csv_ids = [r['obligation_id'] for r in csv.DictReader(f)]
-        self.assertEqual(sorted(csv_ids), sorted(r['obligation_id'] for r in self.rows))
+            table = list(csv.DictReader(f))
+        source = {r['obligation_id']: r for r in self.rows}
+        self.assertCountEqual([row['obligation_id'] for row in table], source.keys())
+        for csv_row in table:
+            row = source[csv_row['obligation_id']]
+            projected = dict(row, sheets=' '.join(row['sheets']), values='; '.join(map(str, row['values'])),
+                             has_locator=bool(row['locator']))
+            with self.subTest(row=row['obligation_id']):
+                for key, value in csv_row.items():
+                    expected = projected[key]
+                    self.assertEqual(value, '' if expected is None else str(expected), key)
 
     def test_no_em_dash_in_the_record(self):
         for name in ('REGISTRY.json', 'REGISTRY.csv', 'CROSSWALK.json'):

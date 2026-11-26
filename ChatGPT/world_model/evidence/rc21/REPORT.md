@@ -1,5 +1,7 @@
 # C2 controls for the LP-E008 / LP-E024 pilot
 
+**25 November S0 annotation.** R89-1 and D-97 place the LP-E008 front on the west and its hinterland at the eastern LP-E024 contact. D-91 limits the 1 October base to geography. Fixed parent heights and coarse sink assignments in this pilot describe the test fixture. Production heights and drainage follow authored controls. [Decision log](../../AUTHOR_DECISION_LOG_2026-11-15.md)
+
 **21 November 2026, D-57.** C2 elevations and sanctioned sinks now govern this pilot. Each of the 62 historical seam donors has a verified C2 destination and retains its L8 port, receiver, reservoir and former terminal for lineage. The earlier 42 impossible uphill assignments are retired. The requested next decision is whether to spend attempt 24 on a diagnostic with the frozen D02 prototype. One current C2 seam donor needs to recover its native destination on the generated terrain. [Approval scope](APPROVAL_SCOPE.json) · [Sealed inputs, differences and verification](verify_r4/out/REQUEST.json)
 
 ## The three ambiguous historical groups

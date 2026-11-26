@@ -1,5 +1,7 @@
 # First deeper shelf controls at the two R13 mouths
 
+**25 November S0 annotation.** R117-3 requires fresh shelf geometry from authored sills, stages and marine provinces. The model wet-depth floor, v7 bed and incidental coarse destinations below are diagnostic references. [Updated marine route](../../LP_BUILD_PLAN_UPDATE_2026-11-24.md)
+
 Both 250 m approaches reach a retained Stage B v7 cell center deeper than 8 m through native LP ocean. Both preserve the authored -170 m sill and exact 0 m water stage. The first mouth has regional depth support over much of its outer approach when the existing -8 m control is retained. The second has only a short supported reach near its far end.
 
 | Measurement | R13 first mouth | R13 second mouth |

@@ -3,6 +3,8 @@
 Fixture registry only; no world rasters. The checks on the real LP rasters are in
 world_model/obligations/check_on_lp_rasters.py.
 """
+import ast
+import hashlib
 import json
 import os
 import subprocess
@@ -15,7 +17,7 @@ PACKAGE = Path(__file__).resolve().parents[1]
 OBL = str(PACKAGE / 'obligations')
 if OBL not in sys.path:
     sys.path.insert(0, OBL)
-from obligations_gate import REFUSED, evaluate  # noqa: E402
+from obligations_gate import REFUSED, evaluate, world_data_names  # noqa: E402
 from registry_lib import read_json  # noqa: E402
 
 REPO = PACKAGE.parents[1]
@@ -67,6 +69,8 @@ class GateDecisions(unittest.TestCase):
 
     def test_cannot_state_both_no_region_and_regions(self):
         self.assertFalse(self.gate(dict(NO_WORLD, regions=[CARRIED]))[0])
+        for bad in (dict(NO_WORLD, no_world_region='false'), dict(NO_WORLD, kind=[])):
+            self.assertFalse(self.gate(bad)[0])
 
     def test_carried_region_is_allowed(self):
         ok, rec = self.gate(dict(regions=[CARRIED]))
@@ -141,6 +145,8 @@ class GateDecisions(unittest.TestCase):
         self.assertEqual(rec['results'][0]['blocking'], ['F-STAGED'])
 
     def test_a_box_is_rounded_outward(self):
+        for end in (148.2, 148.1):
+            self.assertFalse(self.gate(dict(regions=[dict(sheet='lp', bbox=[148.2, 100, end, 101])]))[0])
         ok, rec = self.gate(dict(regions=[dict(sheet='lp', bbox=[148.2, 148.9, 148.9, 149.1])]))
         self.assertEqual(rec['regions'][0]['bbox'], [148, 148, 149, 150])
         self.assertTrue(ok, rec['refusals'])
@@ -217,6 +223,8 @@ class WorkerProvesItsWindow(unittest.TestCase):
             require_inside('lp', [100, 100, 110, 110])
         self.write()
         self.assertEqual(require_inside('LP', [100, 100, 200, 200])['bbox'], [100, 100, 200, 200])
+        import numpy as np
+        self.assertEqual(require_inside('lp', np.array([100, 100, 110, 110]))['sheet'], 'lp')
         for box, sheet in (([99, 100, 110, 110], 'lp'), ([150, 150, 201, 160], 'lp'), ([100, 100, 110, 110], 'kethara')):
             with self.assertRaises(RuntimeError):
                 require_inside(sheet, box)
@@ -241,6 +249,7 @@ class GateIsInTheLauncher(unittest.TestCase):
         launch = [line for line in text.splitlines() if 'world_model.owned_process_v' in line and not line.lstrip().startswith('#')]
         self.assertTrue(launch, name + ' does not launch the supervisor')
         for line in launch:
+            self.assertIn('world_model.owned_process_v4 ', line, name)
             self.assertIn('obligations_gate.py', text, name)
             self.assertIn('$taskGate', line.split('world_model.owned_process_v')[0], name + ' launches the supervisor outside the gate')
             self.assertIn('--declaration', line, name)
@@ -271,6 +280,84 @@ class GateIsInTheLauncher(unittest.TestCase):
         old = (PACKAGE / 'evidence' / 'cb23' / 'run_job.ps1').read_text(encoding='utf-8-sig')
         with self.assertRaises(AssertionError):
             self.assert_gated(old, 'cb23 as a new round')
+
+    def test_each_new_control_names_workers_with_consistent_declarations(self):
+        before = {REPO / Path(p).parent for p in read_json(Path(OBL) / 'ROUNDS_BEFORE_GATE.json')['launchers']}
+        for control in (PACKAGE / 'evidence').rglob('CONTROL.json'):
+            if control.parent in before:
+                continue
+            declaration = read_json(control.with_name('OBLIGATIONS.json'), 'utf-8-sig')
+            for job in read_json(control, 'utf-8-sig')['jobs']:
+                with self.subTest(control=control, job=job['id']):
+                    worker = REPO / job['worker']
+                    if hashlib.sha256(worker.read_bytes()).hexdigest() != job['sha256']:
+                        worker = control.parent / (job['id'] + '_source.py')
+                    self.assertEqual(hashlib.sha256(worker.read_bytes()).hexdigest(), job['sha256'])
+                    self.assert_worker(worker.read_text(encoding='utf-8-sig'), declaration)
+
+    def assert_worker(self, source, declaration):
+        if not world_data_names(source):
+            return
+        self.assertTrue(declaration.get('regions') and not declaration.get('no_world_region'),
+                        'worker names world data but has no declared region')
+        tree = list(ast.walk(ast.parse(source)))
+        functions = {a.asname or a.name for n in tree if isinstance(n, ast.ImportFrom)
+                     and (n.module or '').split('.')[-1] == 'declared'
+                     for a in n.names if a.name == 'require_inside'}
+        modules = {a.asname or a.name for n in tree if isinstance(n, (ast.Import, ast.ImportFrom))
+                   for a in n.names if a.name.split('.')[-1] == 'declared'}
+        calls = {ast.unparse(n.func) for n in tree if isinstance(n, ast.Call)}
+        self.assertTrue(calls & (functions | {m + '.require_inside' for m in modules}),
+                        'worker names world data without calling declared.require_inside')
+
+    def test_worker_declaration_check_on_fixtures(self):
+        data = 'path = "RF1/fixture"\n'
+        call = 'from declared import require_inside as prove\nprove("lp", [1, 1, 2, 2])\n'
+        self.assert_worker(data + call, dict(regions=[CARRIED]))
+        for source, declaration in ((data + call, NO_WORLD), (data + '# require_inside()', dict(regions=[CARRIED]))):
+            with self.assertRaises(AssertionError):
+                self.assert_worker(source, declaration)
+
+
+class OwnerGateTests(unittest.TestCase):
+    def test_maker_preserves_all_other_v3_bytes(self):
+        from world_model.make_owned_process_v4 import build, CHECK
+        generated = (PACKAGE / 'owned_process_v4.py').read_bytes()
+        self.assertEqual(generated, build())
+        self.assertEqual(generated.count(CHECK), 1)
+        self.assertEqual(generated.replace(CHECK, b''), (PACKAGE / 'owned_process_v3.py').read_bytes())
+
+    def test_direct_launch_refused_before_owner_or_worker_state(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            folder = root / 'ChatGPT/world_model/evidence/new_round'
+            job = folder / 'job'
+            job.mkdir(parents=True)
+            stem = folder / 'job_owner'
+            cmd = [sys.executable, '-B', '-m', 'world_model.owned_process_v4', '--project', str(root),
+                   '--cwd', str(root), '--work', str(job / 'w'), '--out', str(job / 'out'),
+                   '--report', str(stem), '--memory-bytes', '100000000', '--output-bytes', '4096',
+                   '--min-free-bytes', '1', '--wall-seconds', '5', '--', sys.executable, '-V']
+            receipt = stem.with_suffix('.obligations.json')
+            for value in (None, '{', '{"allowed": false}', '{"allowed": "true"}', '{"allowed": true}'):
+                if value is not None:
+                    receipt.write_text(value, encoding='utf-8')
+                result = subprocess.run(cmd, capture_output=True, text=True)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn('obligations gate', result.stderr)
+                self.assertFalse(stem.with_suffix('.start.json').exists())
+                self.assertFalse(stem.with_suffix('.lock').exists())
+                self.assertEqual(list(job.iterdir()), [])
+
+    def test_instance_window_must_fit_the_sheet_before_mask_slicing(self):
+        from declared import require_inside
+        from unittest.mock import patch
+        rec = dict(allowed=True, regions=[dict(sheet='lp', instance='LP-E008')])
+        with patch('declared.record', return_value=rec), patch('declared.Registry') as registry:
+            for box in ([-1, 5, 2, 8], [7571, 0, 7573, 1], [1.2, 0, 1.1, 1]):
+                with self.assertRaises(ValueError):
+                    require_inside('lp', box, root=REPO)
+            registry.assert_not_called()
 
 
 if __name__ == '__main__':

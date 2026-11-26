@@ -1,5 +1,7 @@
 # D02 bank relief at station 5064
 
+**25 November S0 annotation.** D-97 identifies the station 5064 face as eastern hinterland. The frontal-thrust fit stops at this pilot. The reference and fitted dimensions below cannot qualify a hinterland operator. Parent elevations and coarse sink labels describe the historical fixture. [Decisions D-91 and D-97](../../AUTHOR_DECISION_LOG_2026-11-15.md)
+
 **21 November 2026, D-66.** The strongest bounded bank correction gives 112.88 m of incision at 2 km and 115.64 m at 4 km. Width at 4 km falls from 874.36 to 257.00 m, but width at 2 km increases from 167.19 to 255.42 m. Both sizes reproduce the same heights. All required seam routes and every chart cell's sink destination hold. Both settings are held from production. Attempt 26 remains the verified join and attempt 27 stays held.
 
 ## What the Bauges section supports
