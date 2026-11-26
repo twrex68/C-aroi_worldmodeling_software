@@ -64,7 +64,7 @@ Order inside S5 is by land area from the ledger: plains (54.8%), collision range
 
 ## 4. Carry-over
 
-[The LP carry-over list](../terrain_progress_audit_20261124/CARRY_OVER_LP.md) records the 81 LP rows uncarried at its cutoff and assigns each to a stage, an input and a ruling test: lake country 25, rough-country regions 16, mountain type and front 12, fjord districts 9, marine and shore 8, drainage 8, boundaries and classes 3. The live registry now has 85 uncarried LP rows. S1 will regenerate these proposed assignments. A row leaves the list only when an input carries it and its test passes, or the author closes it.
+The 25 November inventory assigns all 110 current uncarried LP rows to production stages. It retains the 81 earlier assignments and includes the new individual basin and lake controls. The 15 routed basin records still need physical corridors. A row leaves the list when an input carries it and its test passes, or the author closes it. [Current LP carry-over](../terrain_registry_review_20261125/CARRY_OVER_LP.md) · [24 November inventory](../terrain_progress_audit_20261124/CARRY_OVER_LP.md)
 
 ## 5. From LP to the world
 

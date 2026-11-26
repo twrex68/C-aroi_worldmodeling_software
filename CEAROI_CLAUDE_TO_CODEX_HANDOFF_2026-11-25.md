@@ -1,6 +1,6 @@
 # Claude to Codex handoff, 25 November 2026
 
-**25 November S0 annotation.** The branch work and verification requested under Stage S0 are recorded in the [S0 report](ChatGPT/world_model/evidence/s025/REPORT.md). The dated handoff below preserves the incoming state.
+**25 November update.** PR 104 merged at `f50416349` after the committed-revision suite passed 542 tests. Local S1 and S2 work continues from that merge. The dated handoff below preserves the incoming state. [Attestation](ChatGPT/world_model/evidence/ap25/REPORT.md) · [Current production checks](ChatGPT/world_model/evidence/sv25/REPORT.md)
 
 The author: "prepare handoff for codex to continue work according to the audits results and current architected plan to terrain production". This hands the state of pull request 104 at commit `17a383526` to Codex. Claude returns to the advisory role (D-34) unless the author scopes another task.
 

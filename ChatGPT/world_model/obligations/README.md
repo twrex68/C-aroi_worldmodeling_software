@@ -6,6 +6,8 @@ Why it exists: for three and a half months rulings were written as prose in date
 
 ## Use
 
+The four named lake lookups use their approved individual bed footprints. Basin lookups include the ruled source and receiving ground. The October routing arrows establish direction and immediate receivers. The 15 physical corridors remain unresolved, so a lookup between the ends cannot clear the intervening ground. [Routing evidence](../../terrain_registry_review_20261125/ROUTING_SOURCES.md) · [Current LP carry-over](../../terrain_registry_review_20261125/CARRY_OVER_LP.md)
+
 Run from the repository root.
 
 ```powershell
@@ -16,7 +18,7 @@ A place is a district instance (LP-E008), a range (LP-R05), a region (LP-7), a b
 
 | File | What it is |
 |---|---|
-| `REGISTRY.json`, `REGISTRY.csv` | The rows. 334 decisions recorded, 289 current obligations. The two files hold the same rows; edit the JSON and regenerate or edit both |
+| `REGISTRY.json`, `REGISTRY.csv` | Authored decisions and their source references. Edit the JSON and regenerate the CSV projection. Current counts are in the JSON metadata. |
 | `CROSSWALK.json` | 479 names for places on the Lishan and Palantine sheet, each resolved to one locator. Rebuilt by `build_crosswalk.py` |
 | `lookup_place.py` | "What has the author ruled about this place?" Always exits 0 |
 | `check_region.py` | The same check for a box or instance, as a pass or fail |
