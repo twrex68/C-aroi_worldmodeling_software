@@ -1,0 +1,17 @@
+# Individual geographic review of the 225 proposed level-plain blocks
+
+All 225 proposed blocks across 16 LP districts have individual records. Together they contain 1,791,460 dry native cells classified as plain. The signed geography and existing river work reserve 232,260 of those cells. The remaining **1,559,200 cells** are eligible for an individual level-texture ruling. No block received approval under D-114. [All block records](blocks_r2/out/BLOCK_REVIEW.json) · [Exact native cell masks](blocks_r2/out/BLOCK_MASKS.npz)
+
+| Review result | Blocks | Geographic meaning |
+|---|---:|---|
+| All current dry plain eligible | 167 | Every class-12 land cell can receive the proposed texture. Water and other native terrain classes in the same block retain their own controls. |
+| Mixed plain | 37 | The proposal applies only to the remaining plain shown in the cell mask. The record gives the count for each exclusion. |
+| Fully governed | 21 | Existing terrain or water controls cover every current dry plain cell. There is no ordinary plain area to assign. |
+
+For example, **12/59, LP-E025**, has 7,167 dry plain cells, all within the detailed fjord outline. **24/74, LP-E025**, has 4,552 dry plain cells. The river guide takes priority on 25 and the built outlet terrain reserves 20 more, leaving 4,507 for review. **15/7, LP-E020**, has 9,216 ordinary plain cells. Each record includes the neighbouring block IDs and their current terrain or historical proposal, native cell bounds and geographic centre. [Geographic inventory](blocks_r2/out/BLOCK_REVIEW.json)
+
+The inventory first identifies dry native class-12 ground. It then reads the signed detailed rift and fjord outlines, painted seabed and surrounding high plains, authored local mountain and plain patches, mapped ranges, rough country, islands, the four lake beds and their raised ground and surrounding lake country. The local 30 km R124 mountain-share guard reserves marginal mountain-interior cells for the range builder. Each cell is counted once in the exclusion total, in the recorded priority order. Separate overlap counts identify all applicable controls on each cell. The geographic mask stores a bit for every applicable control. [Native landform, lake and decision checks](check_r1/out/CHECK.json)
+
+River, cargo and basin search locations touch 26 blocks. A search hit carries a requirement to resolve local drainage when constructing the block. It reserves no cells by itself. Actual authored river guides occupy 1,147 dry plain cells on 14 blocks. The modeled outlet valleys, their channel branches and the intervening divide occupy 142 on three blocks. These footprints overlap other controls. The disjoint totals are 1,142 and 20 respectively. The guides preserve the regional course while the final meanders and grades are fitted. Eleven registry rulings lack a machine locator, and several basin corridors still require physical construction. [Independent course, candidate and search-area verification](rivers_r1/out/RIVER_CHECK.json)
+
+The first export established the complete mask. The final export added counts to individual proposals, named the lake and rough-region fields, and documented overlaps. Two independent readbacks verified the final record identities, native masks, limits, category counts and the hydrographic overlays. [Final inventory](blocks_r2/out/BLOCK_REVIEW.json) · [Control sources](OBLIGATIONS.json)
