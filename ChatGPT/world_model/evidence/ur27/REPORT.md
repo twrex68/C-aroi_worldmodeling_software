@@ -1,0 +1,9 @@
+# Accepted proposals in the LP reviewer
+
+All 225 reviewed proposals are recorded under D-115. Seven blocks already had individual disk entries and 218 gained a disk entry from the author’s acceptance of the complete review. Every one of the eight earlier revisions remains available, including the initial words for block 20/60. This block now also carries the accepted transition to its four rolling neighbours. The live database contained 227 revision rows at readback. [Accepted manifest](../pa27/accept_r1/out/ACCEPTED.json) · [Independent database and HTTP readback](read_r1/out/CHECK.json)
+
+[Open the accepted reviewer](http://127.0.0.1:18765/). After a computer restart use [Open LP block review.cmd](Open%20LP%20block%20review.cmd). The page displays the author’s accepted text, the origin of each record and the current working revision. The existing port, API, local queue and SQLite database carry forward. Reload an already-open review tab to see the accepted page once any edits have a disk receipt. Future working corrections and clears keep the recorded acceptance and previous words accessible.
+
+The prior database was backed up through SQLite before applying the complete manifest in one transaction. The backup is `LP-review-data/LP_BLOCK_DRAFTS.before-D115.sqlite3` in the main workspace. A fresh independent reader matched every prior history row, every accepted text and all 225 live entries. It verified the deployed page against the checked file. The original reviewer round and its signed page remain reproducible. [Adoption receipt](adopt_r1/out/CHECK.json)
+
+The final five disposable tests covered historical wording, idempotent restart, edits arriving after the review snapshot, a later correction, rollback on a failed write, invalid manifests and a real accepted HTTP launch. [Tests](test_r2/out/CHECK.json)
