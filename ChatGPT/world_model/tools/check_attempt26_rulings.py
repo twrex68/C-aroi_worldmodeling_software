@@ -5,13 +5,14 @@ A completed diagnostic may contain ruling failures. Missing custody evidence exi
 """
 import argparse
 from pathlib import Path
+from zipfile import BadZipFile, ZipFile
 
 import numpy as np
 
 from world_model.obligations import declared
 from world_model.obligations.registry_lib import Registry, read_json
 from world_model.ruling_tests import FrontContact, TileEvidence, verify_tile
-from world_model.safe_io import file_identity, write_new_json
+from world_model.safe_io import _npy_header, file_identity, write_new_json
 
 
 PACKAGE = Path(__file__).resolve().parents[1]
@@ -31,6 +32,31 @@ def verify_identity(path, expected):
     actual = file_identity(path)["sha256"]
     require(actual == expected, f"File identity mismatch for {path.name}")
     return actual
+
+
+def count_front_edits(chart_path, shape, front):
+    """Compare the saved mountain with its parent inside the declared footprint."""
+    height, width = shape
+    require(front.ndim == 2 and front.shape[0] == height and 0 < front.shape[1] < width,
+            "Front shape disagrees with the archived chart")
+    dtype = np.dtype(np.float64)
+    stride = (width + 2) * dtype.itemsize
+    row_bytes = front.shape[1] * dtype.itemsize
+    with ZipFile(chart_path) as archive:
+        member = archive.getinfo("parent_halo_m.npy")
+        with archive.open(member) as stream:
+            header = _npy_header(stream, member.file_size, (height + 2) * stride)
+            require(header["shape"] == [height + 2, width + 2] and not header["fortran_order"]
+                    and np.dtype(header["dtype"]) == dtype, "Unexpected parent chart shape, layout or dtype")
+            # Skip the top and left halo. Only front columns become numeric samples.
+            first_row = stream.tell() + stride + dtype.itemsize
+            changed = 0
+            for index, row in enumerate(front):
+                stream.seek(first_row + index * stride)
+                raw = stream.read(row_bytes)
+                require(len(raw) == row_bytes, "Truncated parent row")
+                changed += int(np.count_nonzero(row != np.frombuffer(raw, dtype=dtype)))
+    return changed
 
 
 def read(root):
@@ -78,11 +104,10 @@ def read(root):
     front = np.load(data / "FRONT.npy", mmap_mode="r", allow_pickle=False)
     with np.load(root / CHART, allow_pickle=False) as chart:
         owner = chart["owner"]
-        parent = chart["parent_halo_m"][1:-1, 1:-1]
     split = pre["plain_first_col"]
     frame = pre["full_frame"]
     sy, sx = chart_info["subdivisions"]
-    require(terrain.shape == owner.shape == parent.shape == ((y1 - y0) * sy, (x1 - x0) * sx)
+    require(terrain.shape == owner.shape == ((y1 - y0) * sy, (x1 - x0) * sx)
             == (frame["H"], frame["W"]) and terrain.dtype == np.float64 and np.isfinite(terrain).all(),
             "Terrain, ownership, parent or frame mismatch")
     require(0 < split < terrain.shape[1] and np.all(owner[:, :split] == 8) and np.all(owner[:, split:] == 24),
@@ -90,7 +115,7 @@ def read(root):
     require(front.shape == terrain[:, :split].shape and front.dtype == terrain.dtype
             and np.array_equal(front.view(np.uint64), terrain[:, :split].view(np.uint64)),
             "The front component is not bit-exact to the joined terrain")
-    changed = int(np.count_nonzero(front != parent[:, :split]))
+    changed = count_front_edits(root / CHART, terrain.shape, front)
     toe = receipt["toe_col"]
     require(changed > 0 and changed == receipt["changed"] == verify["d02"]["fixed"]["edited_cells"]
             and verify["d02"]["local_producer_report_consistent"] is True
@@ -111,7 +136,7 @@ def main(argv=None):
     args = p.parse_args(argv)
     try:
         report = read(args.root)
-    except (OSError, KeyError, ValueError, RuntimeError) as exc:
+    except (OSError, KeyError, ValueError, RuntimeError, BadZipFile, EOFError) as exc:
         write_new_json(args.out, dict(schema="terrain-ruling-checks-v1", attempt=26, status="untested",
                                       passed=False, reason=str(exc)))
         return 2

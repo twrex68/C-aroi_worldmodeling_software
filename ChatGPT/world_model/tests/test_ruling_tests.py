@@ -1,10 +1,12 @@
 """Manufactured terrain and archive refusal fixtures. No world rasters are loaded."""
 import json
+import io
 import math
 from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
+from zipfile import ZipFile
 
 import numpy as np
 from cearoi_metric_v1 import RADIUS_KM
@@ -118,6 +120,28 @@ class TestRangeFront(unittest.TestCase):
         self.assertEqual(result["results"][0]["status"], "untested")
         with self.assertRaisesRegex(ValueError, "footprint"):
             verify_tile(reg, "lp", [0, 1, 1, 6], tile, registration=Registration())
+
+    def test_archived_parent_decodes_only_interior_front_columns(self):
+        with tempfile.TemporaryDirectory() as td:
+            chart = Path(td) / "chart.npz"
+            data = np.arange(5 * 9, dtype=np.float64).reshape(5, 9)
+            np.savez_compressed(chart, parent_halo_m=data)
+            front = data[1:4, 1:4].copy()
+            front[0, 0] -= 1
+            front[-1, -1] += 1
+            expected_bytes = [row.tobytes() for row in data[1:4, 1:4]]
+            with patch.object(check_attempt26_rulings.np, "frombuffer", wraps=np.frombuffer) as decode:
+                changed = check_attempt26_rulings.count_front_edits(chart, (3, 7), front)
+            self.assertEqual(changed, 2)
+            self.assertEqual([c.args[0] for c in decode.call_args_list], expected_bytes)
+            with self.assertRaises(ValueError):
+                check_attempt26_rulings.count_front_edits(chart, (3, 6), front)
+            raw = io.BytesIO()
+            np.save(raw, data)
+            with ZipFile(chart, "w") as archive:
+                archive.writestr("parent_halo_m.npy", raw.getvalue()[:-1])
+            with self.assertRaisesRegex(ValueError, "payload"):
+                check_attempt26_rulings.count_front_edits(chart, (3, 7), front)
 
     def test_archive_command_refuses_unverified_input_and_preserves_record(self):
         with tempfile.TemporaryDirectory() as td, patch.dict("os.environ", {"CEAROI_OBLIGATIONS_RECORD": ""}):

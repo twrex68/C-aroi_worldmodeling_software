@@ -790,3 +790,11 @@ On 25 November the author directed Codex to "proceed on work toward full terrain
    Answered by D-9: 60 m (twice the relief target), in the network-first route.
 3. Integration is done (D-9). Remaining part of this item: when to spend one real inland attempt. Not before plan step 4 is complete. Original wording: Whether to integrate the constructor into the producer as an opt-in route and then spend one real inland attempt on it.
 4. Committed (D-10), pushed and pull request 100 opened (D-12). Attestation and ledger entries written (D-13). Merged on the author's word (D-14).
+
+## Decisions of 26 November
+
+### D-106. Repair the ruling registry, inspect attempt 26 and prepare the northern boundary for review
+
+The author wrote: "Repair the registry from my existing rulings. Proceed with the scoped read-only check on attempt 26, then show me the proposed northern boundary of the risen sea floor plain in LP-E021 for review."
+
+The archive authorization covers R43-1 and R89-1 for the saved attempt 26 footprint, native LP rows 4048 to 4112 and columns 3734 to 3763. Report the measured front placement and the limits of the saved crop. The request releases one LP-E021 review layout from existing geography. The proposed boundary awaits the author's review. Attempt 27, production elevation changes and publication require separate decisions.
