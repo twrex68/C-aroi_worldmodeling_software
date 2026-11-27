@@ -1,0 +1,128 @@
+{
+  "schema": "lp-fjord-full-width-dry-head-gaps-v1",
+  "terrain": "terrain/fjords/s13/exposed-head-final-gaps-50m-v1.npz",
+  "base": "terrain/fjords/s13/exposed-thalwegs-50m-v4.npz",
+  "base_identity": {
+    "sha256": "15ae9bc614a505ee1ab96a1051d7088af4832021468e2f3d868b2ff43969eeaf",
+    "bytes": 2696251
+  },
+  "atlas_correction": "restart/fjords/s13/f4-f5-canonical-wet-v1.json",
+  "scope": "Add only the newly certified dry samples. Saved downstream global coordinates lead without an uphill step to the existing v4 terrain and its proved water terminal.",
+  "regions": [
+    {
+      "primary": "LP_trunk_125",
+      "root": 770,
+      "source_feature_ids": [
+        "LP_branch_LP_trunk_125_r9",
+        "LP_branch_o470_s3",
+        "LP_gentert_LP_branch_LP_trunk_125_r9_3",
+        "LP_gentert_LP_branch_o470_s2_2",
+        "LP_gentert_LP_branch_o470_s3_3"
+      ],
+      "requested_centers": 174,
+      "qualified_center_cells": 129,
+      "additional_support_cells": 282,
+      "field_cells": 17399,
+      "affected_full_grid": [
+        181,
+        108
+      ],
+      "canonical_v4_anchors": 3426,
+      "remaining_centers": 45,
+      "signed_chainage_m_remaining": 1800.0,
+      "remaining_chainage_m_per_feature": {
+        "LP_gentert_LP_branch_o470_s2_2": 1110.0,
+        "LP_gentert_LP_branch_o470_s3_3": 0.0,
+        "LP_branch_LP_trunk_125_r9": 430.0,
+        "LP_branch_o470_s3": 0.0,
+        "LP_gentert_LP_branch_LP_trunk_125_r9_3": 260.0
+      },
+      "largest_lateral_distance_m": 243.59593200683594,
+      "maximum_grade_adjustment_m": 0.6912422180175781,
+      "grade_range": [
+        0.3333350121974945,
+        0.49960607290267944
+      ]
+    },
+    {
+      "primary": "LP_trunk_989",
+      "root": 5218,
+      "source_feature_ids": [
+        "LP_branch_o3226_s2",
+        "LP_branch_o3316_s1",
+        "LP_gentert_LP_branch_o3226_1",
+        "LP_gentert_LP_branch_o3226_s2_1"
+      ],
+      "requested_centers": 183,
+      "qualified_center_cells": 49,
+      "additional_support_cells": 56,
+      "field_cells": 554866,
+      "affected_full_grid": [
+        2822,
+        1314
+      ],
+      "canonical_v4_anchors": 53153,
+      "remaining_centers": 134,
+      "signed_chainage_m_remaining": 5782.65072324872,
+      "remaining_chainage_m_per_feature": {
+        "LP_gentert_LP_branch_o3226_s2_1": 930.0,
+        "LP_branch_o3316_s1": 0.0,
+        "LP_branch_o3226_s2": 280.0,
+        "LP_gentert_LP_branch_o3226_1": 4572.65072324872
+      },
+      "largest_lateral_distance_m": 200.66310119628906,
+      "maximum_grade_adjustment_m": 0.16916656494140625,
+      "grade_range": [
+        0.3333483934402466,
+        0.6249855756759644
+      ]
+    },
+    {
+      "primary": "LP_trunk_1077",
+      "root": 5826,
+      "source_feature_ids": [
+        "LP_branch_LP_trunk_1077_r1",
+        "LP_branch_o3513",
+        "LP_branch_o3513_s1",
+        "LP_gentert_LP_branch_o3513_1",
+        "LP_gentert_LP_branch_o3513_2",
+        "LP_gentert_LP_branch_o3513_3",
+        "LP_gentert_LP_branch_o3513_s1_1",
+        "LP_gentert_LP_branch_o3513_s1_2"
+      ],
+      "requested_centers": 732,
+      "qualified_center_cells": 371,
+      "additional_support_cells": 620,
+      "field_cells": 27629,
+      "affected_full_grid": [
+        221,
+        149
+      ],
+      "canonical_v4_anchors": 2821,
+      "remaining_centers": 361,
+      "signed_chainage_m_remaining": 18227.878181632608,
+      "remaining_chainage_m_per_feature": {
+        "LP_branch_LP_trunk_1077_r1": 3930.0,
+        "LP_branch_o3513": 1690.0,
+        "LP_branch_o3513_s1": 440.0,
+        "LP_gentert_LP_branch_o3513_1": 8397.878181632608,
+        "LP_gentert_LP_branch_o3513_2": 1730.0,
+        "LP_gentert_LP_branch_o3513_3": 1770.0,
+        "LP_gentert_LP_branch_o3513_s1_1": 250.0,
+        "LP_gentert_LP_branch_o3513_s1_2": 20.0
+      },
+      "largest_lateral_distance_m": 430.6540832519531,
+      "maximum_grade_adjustment_m": 2.8492393493652344,
+      "grade_range": [
+        0.33335381746292114,
+        0.6249844431877136
+      ]
+    }
+  ],
+  "prior_held": 1089,
+  "new_cells": 1507,
+  "newly_supported_centers": 549,
+  "remaining_centers": 540,
+  "full_width_rule": "Actual interpolated signed waterline half-width less the ruled 100 m bank on each side, preserving other waters and established terrain.",
+  "source_mouth_band": "Every generated dry step remains in the authored 5 m per 8\u201315 km interval; its level also lies within this interval accumulated from its own source receiving-floor control."
+}
