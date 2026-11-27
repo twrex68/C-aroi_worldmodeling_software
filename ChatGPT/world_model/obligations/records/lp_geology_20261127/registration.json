@@ -1,0 +1,105 @@
+{
+  "source_sha256": "d3c30c81fea38bb5f8680b04de1f55b628a57919f67030e555a212b3c51702f3",
+  "reference": "Review/Cearoi reference images/Lishan and Palantine V2 flat.png",
+  "reference_sha256": "735f044063774ba70ca83211375e5bf211238bb7e3fb26f028d2b90342020787",
+  "source_size_wh": [
+    1519,
+    1146
+  ],
+  "native_size_wh": [
+    8192,
+    7572
+  ],
+  "screenshot_center_to_native_center_xy": [
+    [
+      6.292676149815663,
+      0.0,
+      -1361.0913562213375
+    ],
+    [
+      0.0,
+      6.294710034759735,
+      -116.98205417751879
+    ]
+  ],
+  "pixel_convention": "Source and native integer XY coordinates denote pixel centres. Apply the affine matrix to [x,y,1].",
+  "method": "Independent X/Y scale and translation from blue shoreline transitions on the two original map illustrations. Coarse pan/zoom search initialized robust nearest-contour least squares. No terrain raster read.",
+  "validation": "Fit uses unmarked coast in the southern, western and eastern parts of the screenshot with one in four 76-by-73-pixel blocks held out. Screen edges outside the shared field of view and editor controls are excluded. Residuals are distances from withheld screen-water edges to the nearest native water edge. The northern and lake overlays are independently checked against their local shores.",
+  "fit_edges": 10102,
+  "held_out": {
+    "edges": 23422,
+    "native_px": {
+      "p50": 5.072,
+      "p90": 8.047,
+      "p95": 8.791,
+      "p99": 10.289
+    }
+  },
+  "held_out_unmarked_control_shore": {
+    "edges": 3891,
+    "native_px": {
+      "p50": 1.4,
+      "p90": 3.367,
+      "p95": 3.821,
+      "p99": 4.555
+    }
+  },
+  "held_out_regions": {
+    "Wuran and Osul": {
+      "edges": 1452,
+      "native_px": {
+        "p50": 6.151,
+        "p90": 9.146,
+        "p95": 10.754,
+        "p99": 17.494
+      }
+    },
+    "Carrand": {
+      "edges": 2117,
+      "native_px": {
+        "p50": 5.328,
+        "p90": 8.054,
+        "p95": 8.704,
+        "p99": 9.726
+      }
+    },
+    "Saral": {
+      "edges": 208,
+      "native_px": {
+        "p50": 6.101,
+        "p90": 8.735,
+        "p95": 9.162,
+        "p99": 9.759
+      }
+    },
+    "northern fjords": {
+      "edges": 14162,
+      "native_px": {
+        "p50": 5.79,
+        "p90": 8.248,
+        "p95": 8.939,
+        "p99": 10.206
+      }
+    },
+    "southwest coast": {
+      "edges": 1029,
+      "native_px": {
+        "p50": 1.395,
+        "p90": 3.351,
+        "p95": 3.795,
+        "p99": 4.514
+      }
+    },
+    "southeast coast": {
+      "edges": 1411,
+      "native_px": {
+        "p50": 1.433,
+        "p90": 3.359,
+        "p95": 3.87,
+        "p99": 4.615
+      }
+    }
+  },
+  "locator_margin_native_px": 20,
+  "margin_basis": "Ceiling of the larger of regional held-out p95 and overall held-out p99, plus one screenshot-pixel diagonal in native units. Screening margin, not a bound on artistic or geological accuracy."
+}

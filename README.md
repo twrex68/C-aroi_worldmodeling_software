@@ -1,5 +1,7 @@
 # Cëaroi World Modeling Software
 
+**27 November 2026.** The author's geological map settles the LP-E021 extent and identifies surrounding high plains, the depressed rift bed and northern fjord country. Fjord terrain overlaps uplifted sea bed near Wuran and Osul. [Map and regional ruling](ChatGPT/world_model/obligations/records/lp_geology_20261127/RULING.md)
+
 **25 November 2026.** PR 104 merged after the committed S0 suite passed 542 tests. The first 50 m LP join demonstrated drainage across two districts. Its eastern LP-E008 face used a collision-front operator on the authored hinterland. Production now has individual basin destinations and four named lake-level controls. Physical outlet corridors, remaining ruling tests and full-sheet terrain are still open. Attempt 27 and the full LP plate remain held. [S0 attestation](ChatGPT/world_model/evidence/ap25/REPORT.md) · [Current production checks](ChatGPT/world_model/evidence/sv25/REPORT.md)
 
 Cëaroi World Modeling Software is a toolkit in development for building scientifically grounded physical models of fictional worlds. It combines author-defined geography and planetary conditions with numerical and procedural methods to develop terrain, drainage, oceans, climate, and environmental hazards, and to make the results usable through GIS datasets and an interactive globe.

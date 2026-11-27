@@ -798,3 +798,9 @@ On 25 November the author directed Codex to "proceed on work toward full terrain
 The author wrote: "Repair the registry from my existing rulings. Proceed with the scoped read-only check on attempt 26, then show me the proposed northern boundary of the risen sea floor plain in LP-E021 for review."
 
 The archive authorization covers R43-1 and R89-1 for the saved attempt 26 footprint, native LP rows 4048 to 4112 and columns 3734 to 3763. Report the measured front placement and the limits of the saved crop. The request releases one LP-E021 review layout from existing geography. The proposed boundary awaits the author's review. Attempt 27, production elevation changes and publication require separate decisions.
+
+## Decisions of 27 November
+
+### D-107. The author's map defines the uplifted sea bed, surrounding plains, rift bed and northern fjord overlap
+
+The [author's words and drawing](obligations/records/lp_geology_20261127/RULING.md) settle the review requested in D-106. The yellow 30% fill is the uplifted bed and the orange fill is surrounding high plains. Yellow diagonals identify the trapped, depressed rift bed. Red diagonals identify fjord country, including the slight overlap with uplifted sea bed near Wuran and Osul. This map supersedes the proposed LP-E021 diagonal.

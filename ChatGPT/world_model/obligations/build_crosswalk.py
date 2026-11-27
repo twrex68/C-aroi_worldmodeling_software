@@ -137,6 +137,15 @@ for alias, g in (('Odar Set', 'LP-ISL-010'), ('Grand Fain', 'LP-ISL-003'), ('San
     if k in names:
         add(alias, g, names[k]['kind'], names[k]['locator'], 'gazetteer')
 
-json.dump(dict(schema='lp-place-crosswalk-v1', built='2026-11-26', names=names, links=links, problems=problems),
+# The map locators belong to the versioned registry in the running checkout.
+# ROOT can point at a different checkout containing the larger historical rasters.
+with open(os.path.join(HERE, 'REGISTRY.json'), encoding='utf-8') as registry_file:
+    for row in json.load(registry_file)['obligations']:
+        if row['status'] == 'CURRENT' and 'lp' in row['sheets']:
+            for alias in row.get('lookup_aliases', []):
+                add(alias, row['place'], 'authored regional map, conservative search footprint',
+                    row['locator'], row['obligation_id'])
+
+json.dump(dict(schema='lp-place-crosswalk-v1', built='2026-11-27', names=names, links=links, problems=problems),
           open(os.path.join(HERE, 'CROSSWALK.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
 print(len(names), 'names;', len(problems), 'alias problems', problems[:5])
