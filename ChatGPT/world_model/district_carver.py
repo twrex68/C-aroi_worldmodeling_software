@@ -379,6 +379,12 @@ def validate_real_arrays(arrays,root,request,interface):
 def execute(profile_path, root, out, *, resume=False, on_phase=None):
     root,out=Path(root).resolve(),Path(out).resolve()
     p=load_json(profile_path)
+    if p.get('schema') == 'district-carver-lp-river-course-v1':
+        from .lp_river_meanders import execute_course
+        return execute_course(p, root, out, resume=resume, on_phase=on_phase)
+    if p.get('schema') == 'district-carver-lake-divergence-v1':
+        from .lake_divergence import execute_divergence
+        return execute_divergence(p, root, out, resume=resume, on_phase=on_phase)
     if p.get('schema') == 'district-carver-lp-waterway-v1':
         from .lp_waterway import execute_waterway
         return execute_waterway(p, root, out, resume=resume, on_phase=on_phase)

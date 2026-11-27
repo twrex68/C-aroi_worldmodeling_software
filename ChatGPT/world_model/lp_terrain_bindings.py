@@ -4,6 +4,7 @@ from pathlib import Path
 import numpy as np
 
 from .contracts import ContractError
+from . import lp_mega_rivers
 from .safe_io import file_identity, load_json, resolve_asset
 
 
@@ -104,6 +105,7 @@ class LPGeologyMap:
                         navigation['connector_hierarchy']['saral_specific_control']):
             sources[binding['path']] = checked_sha(resolve_asset(root,binding['path']),binding['sha256'])
         controls['navigation'] = {**hydro['navigation'], **navigation}
+        controls['mega_rivers'] = lp_mega_rivers.REFERENCE
         orange.update(orange_target)
         provenance = dict(map_authority='D-107', **MAP_DIGESTS,
                           height_controls_sha256=file_identity(CONTROLS)['sha256'],

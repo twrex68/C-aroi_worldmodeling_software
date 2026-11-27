@@ -1,5 +1,7 @@
 # Cëaroi World Modeling Software
 
+**27 November 2026, authored mega-river systems.** Seven river systems on Lishan–Palantine and eight on Arisca–Ulthwain follow the author's marked courses. Two lakes each discharge toward two separate coasts. Native terrain trials reproduce both downhill outlets and the higher ground between them. [Authored map and native systems](ChatGPT/world_model/evidence/ms27/REPORT.md) · [Terrain checks](ChatGPT/world_model/evidence/mr27/REPORT.md)
+
 **27 November 2026, LP waterway construction.** The 50 m Saral–Carrand bed gives two loaded ships at least 1,200 m of continuous width at the 5 m trial depth along the 1,718 km course. The northern branches now carry bed and water heights at 1,090 native locations. Block 35/55 blends the detailed southern rift edge into its adjoining plain. [Built waterways, land transition and remaining terrain decisions](ChatGPT/world_model/evidence/wy27/REPORT.md)
 
 **27 November 2026, LP terrain and inland shipping.** The eight reviewed patches now have authored mountain, hill-country and Riftlands-edge terrain. The five earlier plain transitions and detailed geological outlines remain in use. The inland route accommodates opposing loaded ships up to 80 ft by 30 ft, with the 35 ft cabin cruiser as the propulsion reference. Saral–Carrand is the narrowest connector. The registered design reaches 1.60 km at its narrowest. [Eight native bindings and channel measurements](ChatGPT/world_model/evidence/xp27/REPORT.md) · [Earlier five transitions](ChatGPT/world_model/evidence/pc27/REPORT.md)
