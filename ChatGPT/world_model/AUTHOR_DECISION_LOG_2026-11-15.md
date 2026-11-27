@@ -846,3 +846,11 @@ The 225 proposed locations retain separate review items by district, native bloc
 > all proposals accepted on review.
 
 The author completed the D-114 placement review. Apply the accepted treatments and transitions on 1,559,200 eligible native plain cells. More specific terrain and water controls govern 232,260 original plain cells. All original plain cells are eligible in 167 blocks, part of the plain is eligible in 37, and the specific controls cover all of it in 21. The approval covers placement and leaves generated elevations for their terrain checks. [Author's ruling](evidence/ra27/RULING.md) · [All accepted treatments](evidence/pa27/accept_r1/out/ACCEPTED.json)
+
+### D-116. Full LP construction and water levels in 24/74
+
+Build the LP terrain at 50 m. Derive the remaining channel levels in 24/74 from the river grades and fixed sea level. The R12-2 shore-plain relation sets the head of the unnamed lake feeding these routes. [Author’s ruling](evidence/rg28/RULING.md)
+
+### D-117. LP production volume
+
+Use F:\LP-terrain with a 1 TB ceiling. Retain terrain, water, drainage controls and restart data. Regenerate temporary work as needed. [Production policy](evidence/rg28/EXTERNAL_RETENTION.json)
