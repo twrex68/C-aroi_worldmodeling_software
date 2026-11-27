@@ -26,6 +26,9 @@ from .refinement_feedback import _writer_lock
 from .safe_io import load_json, resolve_asset, write_new_json, file_identity
 
 METRICS = ('slope_p50_deg','slope_p90_deg','relief_1km_mw_m','structure_hurst')
+LEVEL_PLAIN_FORM = 'plains_level_interior_v1'
+LEVEL_PLAIN_PROFILE = 'ChatGPT/world_model/profiles/level_plain_registered_ranges_v2.json'
+LEVEL_PLAIN_PROFILE_SHA256 = 'b2a0b4c68b676707243840ac13b87d25b26a6eff38dffd7d187744a2bfa1e9bf'
 CODE_PATHS = tuple('v3_new_world/modeling/scripts/'+p+'.py' for p in (
     'l3_plains_stage_v130','c1_s12_medium_chain_v64','cearoi_noise_v1','cearoi_seeds_v1',
     'cearoi_erosion_v4','cearoi_erosion_v6')) + tuple('ChatGPT/world_model/'+p+'.py' for p in (
@@ -200,6 +203,35 @@ def condition_targets(report, seed):
     return targets,dict(examples=draws,source_geometry_consumed=False,
         uncertainty_weighting=False,mixture_method='seeded simplex weights over per-example ranges',
         comparison_ranges={key:[min(v),max(v)] for key,v in limits.items()})
+
+
+def registered_level_targets(profile):
+    """Apply D-113 site confidence to typical scalars, comparing to the full observed ranges."""
+    require(profile['schema'] == 'level-plain-registered-ranges-v2'
+            and profile['decision_id'] == 'D-113' and profile['district_class'] == 'level_interior_plain',
+            'Registered level-interior scalar measurements required')
+    sites = profile['examples']
+    kinds = [site['source_kind'] for site in sites.values()]
+    require(len(sites) == 7 and kinds.count('DTM') == 4 and kinds.count('DSM') == 3,
+            'D-113 requires four bare-earth and three tree-screened sites')
+    weights = {name: site['weight'] for name, site in sites.items()}
+    require(all(weights[name] == (1.0 if site['source_kind'] == 'DTM' else 0.5)
+                for name, site in sites.items()), 'Incorrect D-113 site confidence weights')
+    total = math.fsum(weights.values())
+    observed = profile['typical_values']
+    ranges = profile['referee_ranges']
+    exact_keys(observed, set(METRICS), 'registered typical level-plain measurements')
+    exact_keys(ranges, set(METRICS), 'registered level-plain comparison ranges')
+    for key in METRICS:
+        weighted = math.fsum(weights[name] * site['measurements'][key] for name, site in sites.items()) / total
+        require(math.isclose(weighted, observed[key], rel_tol=1e-12, abs_tol=1e-14)
+                and ranges[key][0] <= observed[key] <= ranges[key][1],
+                'Typical level-plain target disagrees with its sites or limits: ' + key)
+    provenance = dict(decision_id=profile['decision_id'], district_class=profile['district_class'],
+                      profile_sha256=LEVEL_PLAIN_PROFILE_SHA256, site_weights=weights,
+                      mixture_method='confidence-weighted mean of seven full-frame scalar measurements',
+                      source_geometry_consumed=False, comparison_ranges=ranges)
+    return dict(observed), provenance
 
 
 def reaches(receiver, source, target):
@@ -379,6 +411,9 @@ def validate_real_arrays(arrays,root,request,interface):
 def execute(profile_path, root, out, *, resume=False, on_phase=None):
     root,out=Path(root).resolve(),Path(out).resolve()
     p=load_json(profile_path)
+    if p.get('schema') == 'district-carver-lp-isthmus-valley-v1':
+        from .lp_isthmus_valley import execute_isthmus
+        return execute_isthmus(p, root, out, resume=resume, on_phase=on_phase)
     if p.get('schema') == 'district-carver-lp-rough-valley-v1':
         from .lp_rough_valley import execute_rough_valley
         return execute_rough_valley(p, root, out, resume=resume, on_phase=on_phase)
@@ -443,19 +478,33 @@ def execute(profile_path, root, out, *, resume=False, on_phase=None):
     sha=lambda f:file_identity(f)['sha256']
     for rel,expected in p['code'].items():
         require(sha(resolve_asset(root,rel))==expected,'Changed component code: '+rel)
-    exact_keys(p['inputs'],{'terrain','measurements','verification'},'carver inputs')
+    level_plain = network_form and p['connectivity']['form'] == LEVEL_PLAIN_FORM
+    if level_plain:
+        exact_keys(p['inputs'], {'terrain', 'level_plain'}, 'level-plain inputs')
+        required_profile = dict(path=LEVEL_PLAIN_PROFILE, sha256=LEVEL_PLAIN_PROFILE_SHA256)
+        require(p['inputs']['level_plain'] == required_profile, 'D-113 registered scalar profile identity required')
+    else:
+        exact_keys(p['inputs'], {'terrain', 'measurements', 'verification'}, 'carver inputs')
     paths={}
     for name,item in p['inputs'].items():
         exact_keys(item,{'path','sha256'},'input identity')
         f=resolve_asset(root,item['path'])
         require(not f.is_relative_to(out) and sha(f)==item['sha256'],'Input identity/ownership mismatch')
         paths[name]=f
-    measurements=load_json(paths['measurements']); verifier=load_json(paths['verification'])
-    require(verifier.get('passed') is True and verifier.get('report_sha256')==sha(paths['measurements']),
-        'Independently verified measurement identity required')
-    for item in measurements['code']+[measurements['manifest'],measurements['profile']]:
-        require(sha(resolve_asset(root,item['path']))==item['sha256'],'Changed reference dependency')
-    targets,mixture=condition_targets(measurements,p['seed'])
+    if level_plain:
+        registered = load_json(paths['level_plain'])
+        for item in registered['lineage'].values():
+            dependency = resolve_asset(root, item['path'])
+            require(not dependency.is_relative_to(out) and sha(dependency) == item['sha256'],
+                    'Changed level-plain reference dependency: ' + item['path'])
+        targets, mixture = registered_level_targets(registered)
+    else:
+        measurements=load_json(paths['measurements']); verifier=load_json(paths['verification'])
+        require(verifier.get('passed') is True and verifier.get('report_sha256')==sha(paths['measurements']),
+            'Independently verified measurement identity required')
+        for item in measurements['code']+[measurements['manifest'],measurements['profile']]:
+            require(sha(resolve_asset(root,item['path']))==item['sha256'],'Changed reference dependency')
+        targets,mixture=condition_targets(measurements,p['seed'])
     with np.load(paths['terrain'],allow_pickle=False) as f:
         require(set(f.files)=={'height_m','authored_fixed','context_fixed','outlets'},'Terrain fields')
         arrays={key:f[key] for key in f.files}
