@@ -18,7 +18,7 @@
   },
   "counts": {
    "status": {
-    "CURRENT": 354,
+    "CURRENT": 355,
     "DUPLICATE": 2,
     "RELEASE_CHECKLIST": 2,
     "SUPERSEDED": 22,
@@ -36,16 +36,16 @@
     "NOT_CARRIED": 6,
     "VERIFIED_IN_BASE": 6,
     "DESIGN_PAYLOAD": 23,
-    "STANDING_RULE": 31,
+    "STANDING_RULE": 32,
     "VERIFIED_PARTLY": 7,
     "HYDROLOGY_LAYER": 3,
     "CURRENT_TRACK": 2
    },
-   "with_machine_locator": 177,
+   "with_machine_locator": 178,
    "current_by_sheet": {
     "alturasia": 42,
     "arisca_ulthwain": 55,
-    "lp": 179,
+    "lp": 180,
     "world": 30,
     "ela_tarem": 49,
     "farhold_group": 42,
@@ -36412,6 +36412,52 @@
    ],
    "cited_in_governing": [
     "ADQ-117"
+   ]
+  },
+  {
+   "obligation_id": "OBL-D113-LEVEL-PLAIN-SCALARS",
+   "source_id": "D-113",
+   "date": "2026-11-27",
+   "sheets": [
+    "lp"
+   ],
+   "place": "LP land bound to the level interior plain class",
+   "decision": "Use the seven-site class limits. Give each tree-screened survey half the influence of each bare-earth survey when computing typical values.",
+   "values": [
+    "slope_p50_deg 0.06728725272016169 to 0.22822489974888197",
+    "slope_p90_deg 0.20937604352502218 to 0.705448029549758",
+    "relief_1km_mw_m 0.8165436553955079 to 2.366270294189448",
+    "structure_hurst 0.19192217536355302 to 0.6071151332648198",
+    "DTM weight 1.0",
+    "tree-screened DSM weight 0.5"
+   ],
+   "source_file": "ChatGPT/world_model/evidence/lp27/RULING.md",
+   "source_line": 3,
+   "author_verbatim": "Adopt the seven-site limits for the level plains, with the three tree-screened surveys at half weight. Proceed toward the full LP terrain build and surface any further terrain decisions you need from me.",
+   "status": "CURRENT",
+   "amended_by": null,
+   "status_reason": "Supersedes the D-50 four-site numeric limits for this class. D-40 class scope and D-95 shape and seed qualification continue.",
+   "carrier": "STANDING_RULE",
+   "carrier_evidence": "ChatGPT/world_model/profiles/level_plain_registered_ranges_v2.json",
+   "locator": {
+    "type": "bbox",
+    "yxyx": [
+     0,
+     0,
+     7572,
+     8192
+    ],
+    "note": "LP-wide lookup for a class-conditional rule. Apply only to level interior plain."
+   },
+   "named_artifacts": [
+    "ChatGPT/world_model/profiles/level_plain_registered_ranges_v2.json",
+    "ChatGPT/world_model/evidence/sg27/verify_r1/out/CHECK.json"
+   ],
+   "cited_in_governing": [
+    "D-40",
+    "D-50",
+    "D-95",
+    "D-113"
    ]
   }
  ]

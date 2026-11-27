@@ -830,3 +830,7 @@ Ships with Illiriac engines of equivalent power per unit of vessel weight to the
 ### D-112. Required mega-river systems and the terrain of divergent lake outlets
 
 Every yellow main branch on the supplied map must exist, follow the drawn geography and take natural bends at fine scale. The drawing follows the connected trunks from their coasts inland. The terrain supplies other rivers and tributaries. Large lakes can feed divergent rivers. Each marked outlet must descend from its lake to its own coast, with hills, raised plains or plateaus between the outlet valleys. The geographic registrations identify seven systems on Lishan–Palantine and eight on Arisca–Ulthwain. The existing freshwater, four-lake cargo and separate super-river rulings continue. [Author's three statements and map](obligations/records/lp_mega_rivers_20261127/RULING.md) · [Native river systems](evidence/ms27/REPORT.md)
+
+### D-113. Seven-site limits and weighted measurements for level interior plains
+
+On 27 November the author adopted the seven-site scalar limits. Four bare-earth surveys receive unit weight and the tree-screened Alföld, Pampas and Riverine surveys each receive half weight. The weighted typical 1 km relief is 1.4760 m and the approved interval is 0.8165 to 2.3663 m. The new profile supersedes the D-50 numeric limits for LP level interior plain. The D-95 full qualification for shape or seed use continues. [Author's exact words](evidence/lp27/RULING.md) · [All four limits, targets and site weights](profiles/level_plain_registered_ranges_v2.json)
