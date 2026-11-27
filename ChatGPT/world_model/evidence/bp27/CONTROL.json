@@ -1,0 +1,34 @@
+{
+  "round": "bp27",
+  "authority": "D-109, author on 27 November 2026: Yes, render one review map",
+  "attempts_started": 0,
+  "layouts_authorized": 1,
+  "layouts_started": 1,
+  "jobs": [
+    {
+      "output_bytes": 3500000,
+      "worker": "ChatGPT/world_model/evidence/bp27/plan.py",
+      "id": "plan_r1",
+      "wall_seconds": 300,
+      "memory_bytes": 4294967296,
+      "sha256": "6c978670b6891969c3c1c2a7114581ef492d2fa2aaaeb44bcc17c1b981f613da"
+    },
+    {
+      "sha256": "2802e441c1e855dcef11d2e4c712f35c0bde65ca2495e2e45f31d55828a9aa97",
+      "wall_seconds": 300,
+      "output_bytes": 3500000,
+      "memory_bytes": 4294967296,
+      "id": "render_r1",
+      "worker": "ChatGPT/world_model/evidence/bp27/render.py"
+    },
+    {
+      "additional_layouts": 0,
+      "wall_seconds": 300,
+      "output_bytes": 3500000,
+      "worker": "ChatGPT/world_model/evidence/bp27/annotate.py",
+      "id": "annotate_r1",
+      "memory_bytes": 4294967296,
+      "sha256": "72b7d0dd542eed3883b6654351ada4ea55ac081ac5f53e268fc0b408f42f9797"
+    }
+  ]
+}
