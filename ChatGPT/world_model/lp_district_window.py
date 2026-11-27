@@ -13,6 +13,7 @@ from .contracts import ContractError, exact_keys
 from .lp_named_lake_controls import LAKE_IDS, named_lake_window
 from .lp_plain_blends import EXPECTED_CODES, WEIGHT_TOTAL, PlainBlends
 from .lp_ruled_terrain import FORM_NAMES, RuledTerrainPatches
+from . import lp_channel_spine, lp_rift_edge
 from .lp_terrain_bindings import (FJORD, LAYERS, MODEL, NATIVE_SHAPE, OVERLAP, UPLIFT,
                                   LPGeologyMap, checked_sha)
 from .obligations import declared
@@ -107,7 +108,12 @@ def native_controls(root, box, stages):
 
 
 def execute_binding(profile, root, out, *, resume=False, on_phase=None):
-    exact_keys(profile, {'schema', 'operation', 'native_bbox'}, 'LP terrain binding request')
+    keys = {'schema', 'operation', 'native_bbox'}
+    if 'include_northern_guide' in profile:
+        keys.add('include_northern_guide')
+        if type(profile['include_northern_guide']) is not bool:
+            raise ContractError('include_northern_guide must be a boolean')
+    exact_keys(profile, keys, 'LP terrain binding request')
     if profile['operation'] not in ('bind','carve'):
         raise ContractError('LP binding request operation must be bind or carve')
     box = profile['native_bbox']
@@ -122,6 +128,10 @@ def execute_binding(profile, root, out, *, resume=False, on_phase=None):
     fields = atlas.bind(yy, xx, land=native['land'], rift_floor=native['rift_floor'],
                         fjord_district=native['fjord_district'])
     fields.update(native)
+    if profile.get('include_northern_guide'):
+        channel, sources['northern_guide'] = lp_channel_spine.native_window(
+            MODEL.parents[1], box, native['named_lake_id'])
+        fields.update(channel)
     blend_source = atlas.controls['adjoining_plain_blends']
     blends = PlainBlends.load(MODEL.parents[1], blend_source)
     fields.update(blends.window(box,native['land'],fields['bound_bits']))
@@ -131,6 +141,13 @@ def execute_binding(profile, root, out, *, resume=False, on_phase=None):
     forms = patches.window(box,native['land'],fields['bound_bits'],fields['adjoining_plain_blend'])
     fields['ruled_terrain_form'] = forms
     sources['ruled_terrain_patches'] = patch_source
+    if (forms == 4).any():
+        share = lp_rift_edge.window(MODEL.parents[1],lp_rift_edge.REFERENCE,
+                                    patches.blocks[lp_rift_edge.BLOCK],box,forms)
+        sources['rift_edge_plain_share'] = lp_rift_edge.REFERENCE
+    else:
+        share = np.full(forms.shape,lp_rift_edge.OUTSIDE,np.uint16)
+    fields['rift_edge_plain_share'] = share
     form_counts = {name:int(np.count_nonzero(forms == int(code))) for code,name in FORM_NAMES.items()}
     layers = dict(LAYERS, **{OVERLAP: UPLIFT | FJORD})
     counts = {field: {name:int(np.count_nonzero((fields[field] & bit) == bit))
@@ -146,7 +163,9 @@ def execute_binding(profile, root, out, *, resume=False, on_phase=None):
     # depend on the same signature, so resume cannot reuse different bindings.
     code = {name:file_identity(MODEL/name)['sha256']
             for name in ('district_carver.py','lp_terrain_bindings.py','lp_district_window.py',
-                         'lp_named_lake_controls.py','lp_plain_blends.py','lp_ruled_terrain.py')}
+                         'lp_named_lake_controls.py','lp_plain_blends.py','lp_ruled_terrain.py','lp_rift_edge.py')}
+    if profile.get('include_northern_guide'):
+        code['lp_channel_spine.py'] = file_identity(MODEL/'lp_channel_spine.py')['sha256']
     state = dict(schema='lp-terrain-binding-result-v1', status='REGIONAL_BINDINGS_COMPUTED',
         request=profile, map=atlas.provenance, geography=sources, code=code, counts=counts,
         land_cells=int(native['land'].sum()), water_cells=int((~native['land']).sum()),
@@ -156,6 +175,8 @@ def execute_binding(profile, root, out, *, resume=False, on_phase=None):
         adjoining_plain_cells=int(fields['adjoining_plain_blend'].sum()), adjoining_plain_codes=EXPECTED_CODES,
         adjoining_plain_weight_total=WEIGHT_TOTAL,
         ruled_terrain_codes=FORM_NAMES, ruled_terrain_cells=form_counts,
+        rift_edge_plain_share=dict(scale=lp_rift_edge.SCALE,outside=lp_rift_edge.OUTSIDE,
+                                   cells=int((share != lp_rift_edge.OUTSIDE).sum())),
         layer_controls=atlas.controls, height_dispatch='HELD_PENDING_QUALIFIED_OPERATORS_AND_CONTROLS',
         real_unit_generated=False, scientific_acceptance=False)
     signature = hashlib.sha256(canonical_bytes(state)).hexdigest()
