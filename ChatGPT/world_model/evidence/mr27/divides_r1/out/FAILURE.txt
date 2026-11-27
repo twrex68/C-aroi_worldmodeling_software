@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\.claude\worktrees\obligations-registry\ChatGPT\world_model\evidence\mg27\check_divides.py", line 100, in <module>
+    run(args)
+    ~~~^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\.claude\worktrees\obligations-registry\ChatGPT\world_model\evidence\mg27\check_divides.py", line 55, in run
+    state,full=build(profile,tag)
+               ~~~~~^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\.claude\worktrees\obligations-registry\ChatGPT\world_model\evidence\mg27\check_divides.py", line 35, in build
+    state=execute(request,data,folder)
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\.claude\worktrees\obligations-registry\ChatGPT\world_model\district_carver.py", line 387, in execute
+    return execute_divergence(p, root, out, resume=resume, on_phase=on_phase)
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\.claude\worktrees\obligations-registry\ChatGPT\world_model\lake_divergence.py", line 246, in execute_divergence
+    fields=grade_terrain(lines,land,box,distance,profile['lake_stage_m'],
+                         profile['channel_depth_m'],profile['valley_side_grade'],profile['upland_grade'])
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\.claude\worktrees\obligations-registry\ChatGPT\world_model\lake_divergence.py", line 130, in grade_terrain
+    require(not np.any(~land[p][3:-3]),'A marked outlet crosses protected water away from its shore ports')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\.claude\worktrees\obligations-registry\ChatGPT\world_model\lake_divergence.py", line 33, in require
+    raise ContractError(message)
+world_model.contracts.ContractError: A marked outlet crosses protected water away from its shore ports
