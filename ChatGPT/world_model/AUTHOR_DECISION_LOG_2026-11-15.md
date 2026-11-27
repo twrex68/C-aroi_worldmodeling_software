@@ -834,3 +834,9 @@ Every yellow main branch on the supplied map must exist, follow the drawn geogra
 ### D-113. Seven-site limits and weighted measurements for level interior plains
 
 On 27 November the author adopted the seven-site scalar limits. Four bare-earth surveys receive unit weight and the tree-screened Alföld, Pampas and Riverine surveys each receive half weight. The weighted typical 1 km relief is 1.4760 m and the approved interval is 0.8165 to 2.3663 m. The new profile supersedes the D-50 numeric limits for LP level interior plain. The D-95 full qualification for shape or seed use continues. [Author's exact words](evidence/lp27/RULING.md) · [All four limits, targets and site weights](profiles/level_plain_registered_ranges_v2.json)
+
+### D-114. Review the 225 LP level-plain proposals individually
+
+> Review blocks individually
+
+The 225 proposed locations retain separate review items by district, native block row and column. This decision approves zero block assignments. D-113 governs the level-plain texture once a location is selected. Existing terrain, lake and waterway rulings continue to govern each block. [Question and answer](evidence/pr27/RULING.md) · [Proposed block list](evidence/ls27/places_r1/out/PLACES.json)
