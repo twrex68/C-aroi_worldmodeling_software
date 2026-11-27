@@ -858,3 +858,7 @@ Use F:\LP-terrain with a 1 TB ceiling. Retain terrain, water, drainage controls 
 ### D-118 through D-120. Northern fjord systems and the two cleared crossings
 
 D-118 confirms that main fjords and their drawn branches span the northern LP coast. D-119 directs both previously circled R13 mouths to continue into submerged valleys. D-120 supplies the replacement shoreline through both Inkarnate blockers. The upper circle identifies the head of the passage into open sea. The lower-right circle identifies the junction with the passage leading east. Both registered outlet faces fall within their corresponding circles after independent coastline registration. [Author’s words and both maps](evidence/fr28/RULING.md) · [Registered positions](evidence/fr28/locate_r1/out/REGISTRATION.json)
+
+### D-121. The short inlet on LP-F4 and its inland dry valley
+
+“Keep my revised bank. Let the short inlet end there and continue inland as a dry glacial valley.” This applies to the red branch leaving the west bank southwest of the upper circled opening and its tributary family. The revised shore permits an inlet of about 2 km. Farther inland, water on the valley floor drains back to the head of that inlet. Both R13 passages retain their approved shorelines, sills and submerged offshore valleys. [Question and author response](evidence/rv29/RULING.md) · [50 m terrain and receivers](evidence/fd29/REPORT.md)
