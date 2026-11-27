@@ -67,6 +67,21 @@ class Course:
     sources: dict
 
 
+def registered_frame(document, path, root):
+    world = WorldSpec.from_dict(document(WORLD))
+    registration = document(REGISTRATION)
+    lp = registration['references']['lp']
+    original = load_json(path(lp['original'],root))
+    require(original == lp['metadata'], 'LP native registration differs from the signed frame')
+    grid = GridSpec('native-lp', world.world_id, tuple(lp['shape']), 'geographic_degrees',
+                    lp['registration_asset_id'], 'center')
+    bounds = registration['world_bounds_deg']
+    frame = degree_cell_frame_from_world_pixels(NativeRegistrationChain.from_dict(original).world_pixels(grid),
+        world_shape=tuple(original['world_shape']), north_deg=bounds['north'], south_deg=bounds['south'],
+        west_deg=bounds['west'], east_deg=bounds['east'])
+    return world.planet.radius_m, frame.transform
+
+
 def load_course(root):
     """Gate all source geography, including the two complete signed lake beds."""
     declared.require_inside('lp',[0,0,*NATIVE_SHAPE],root=root)
@@ -112,17 +127,7 @@ def load_course(root):
             and [width.min(),width.max()] == hierarchy['saral_carrand_design_width_range_km'],
             'Invalid signed water levels, width or central/mean depth relationship')
 
-    world = WorldSpec.from_dict(document(WORLD))
-    registration = document(REGISTRATION)
-    lp = registration['references']['lp']
-    original = load_json(path(lp['original'],root))
-    require(original == lp['metadata'], 'LP native registration differs from the signed frame')
-    grid = GridSpec('native-lp', world.world_id, tuple(lp['shape']), 'geographic_degrees',
-                    lp['registration_asset_id'], 'center')
-    bounds = registration['world_bounds_deg']
-    frame = degree_cell_frame_from_world_pixels(NativeRegistrationChain.from_dict(original).world_pixels(grid),
-        world_shape=tuple(original['world_shape']), north_deg=bounds['north'], south_deg=bounds['south'],
-        west_deg=bounds['west'], east_deg=bounds['east'])
+    radius_m, affine = registered_frame(document, path, root)
 
     # Keep sparse signed native cells. Their exact values take precedence at the
     # mouths, including lake cells lying outside the main-channel section width.
@@ -133,7 +138,7 @@ def load_course(root):
                 'Mouth must bind the same bed as the D-109 lake: '+name)
         lakes[name] = (tuple(record['origin_native_yx']), tuple(record['shape']), path(record['payload'],root))
     return Course(points, chain*1000, width*1000, centre, mean, old_stage, f,
-                  world.planet.radius_m, frame.transform,
+                  radius_m, affine,
                   {name:stages[name]['design_surface_m'] for name in lakes}, nav['cargo_passing'],
                   hierarchy['strict_water_width_lower_bound_m'], lakes, sources)
 
@@ -284,6 +289,9 @@ def sectional_clearance(fields, cargo, width_floor):
 
 
 def execute_waterway(profile, root, out, *, resume=False, on_phase=None):
+    if profile.get('waterway') in ('northern','northern_lake_approach','northern_turn'):
+        from .lp_north_waterway import execute_northern
+        return execute_northern(profile, root, out, resume=resume, on_phase=on_phase)
     exact_keys(profile,{'schema','waterway','station_cells'},'LP waterway request')
     span = profile['station_cells']
     require(profile['schema'] == SCHEMA and profile['waterway'] == 'saral_carrand'
@@ -303,6 +311,10 @@ def execute_waterway(profile, root, out, *, resume=False, on_phase=None):
                  footprint='Georeferenced spherical cross sections. Wet main bed and signed lake cells only. Dry banks, swept bends, tributary confluences and flow remain open.',
                  stage_basis='D-109 lake endpoints with the signed section guide fractional fall.',
                  source_course_stations=len(course.chainage_m),scientific_acceptance=False)
+    return save_sections(fields, state, out, course.cargo, course.width_floor_m, resume, on_phase)
+
+
+def save_sections(fields, state, out, cargo, width_floor_m, resume, on_phase):
     signature = hashlib.sha256(canonical_bytes(state)).hexdigest()
     out = Path(out)
     out.mkdir(parents=True,exist_ok=True)
@@ -318,6 +330,6 @@ def execute_waterway(profile, root, out, *, resume=False, on_phase=None):
                 np.savez_compressed(buffer,**fields)
                 record = journal.commit(buffer.getvalue(),state,on_phase=on_phase)
         with np.load(resolve_asset(journal.root,record['blob']['path']),allow_pickle=False) as saved:
-            readback = sectional_clearance(saved,course.cargo,course.width_floor_m)
+            readback = sectional_clearance(saved,cargo,width_floor_m)
         require(readback == record['state']['cargo'], 'Saved waterway failed sectional cargo readback')
     return record['state']
