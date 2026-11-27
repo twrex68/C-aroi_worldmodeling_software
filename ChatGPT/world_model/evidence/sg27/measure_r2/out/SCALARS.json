@@ -1,0 +1,613 @@
+{
+  "schema": "level-plain-scalar-grade-comparison-v1",
+  "sites": {
+    "eu_alfold": {
+      "title": "Great Hungarian Plain (Hortobagy/Hajdusag margin)",
+      "source_window_area_km2": 1676.3442582762898,
+      "contract": {
+        "schema": "surface-scalar-reference-v1",
+        "source_kind": "DSM",
+        "permitted_uses": [
+          "level_plain_scalar_comparison"
+        ],
+        "no_raw_patch_export": true,
+        "confidence": "canopy_sensitive",
+        "absolute_error_sigma_m": null,
+        "mask_rule": "all_contributing_cells_eligible",
+        "licence": "Copernicus DEM licence: free use with attribution",
+        "datum": "EGM2008",
+        "attribution": "Copernicus GLO-30 DSM (AWS open bucket; fallback after the Lechner DEM.zip link returned 404, fetch_r8 retained)",
+        "works_limit": "Field-scale grading, ditches and levees are below this screen grain; finer works screening stays open.",
+        "cover_date": "ESA WorldCover 2021 v200",
+        "source_evidence": [
+          {
+            "path": "ChatGPT/world_model/evidence/lv18/fetch_r10/out/eu_alfold/GRID.npy",
+            "sha256": "e126d6552321f080a4d8c993f3ec9f8e506105e2da621e8a3d2cc7ca395ce70d"
+          },
+          {
+            "path": "ChatGPT/world_model/evidence/lq18/fetch_r1/out/eu_alfold/LC.npy",
+            "sha256": "81fc755ad2dcdf33cbc4326822380519ae8659b8a991123c473209d9ae7a56ee"
+          },
+          {
+            "path": "ChatGPT/world_model/evidence/lv18/fetch_r10/out/eu_alfold/GRID.json",
+            "sha256": "36ca33cfe164caa93bafa2659ffe49cfbd7d43981190c381a347a7d7bf0ce3fe"
+          },
+          {
+            "path": "ChatGPT/world_model/evidence/lq18/mask_r1/out/MASKS.json",
+            "sha256": "d86bf764ff88af8ff6a692028f37584c8e1098f037b3ef4a01062ec0ba00f21b"
+          }
+        ],
+        "acceptance_evidence": [
+          {
+            "path": "ChatGPT/world_model/obligations/records/AUTHOR_ANSWERS_2026-11-23.md",
+            "sha256": "b5cef38b5bd1915c38a3b90aaf6f8611e475b5b0434855058563f83cfbe571ee"
+          },
+          {
+            "path": "ChatGPT/world_model/evidence/lq18/APPROVAL.json",
+            "sha256": "2110081e20ab766ebe8fe104866451bcb351f8374627039d3a7f37bcbc229a96"
+          }
+        ]
+      },
+      "metric_transform": [
+        50.0,
+        0.0,
+        -18850,
+        0.0,
+        -50.0,
+        22160
+      ],
+      "shape": [
+        885,
+        753
+      ],
+      "screened": {
+        "slope_p50_deg": {
+          "parts": {
+            "full": 0.22764511117949957,
+            "west": 0.253381267223288,
+            "east": 0.2061443872709136,
+            "south": 0.19116690114380114,
+            "north": 0.2808116709750235
+          },
+          "observed_range": [
+            0.19116690114380114,
+            0.2808116709750235
+          ],
+          "missing_parts": [],
+          "complete_split_support": true
+        },
+        "slope_p90_deg": {
+          "parts": {
+            "full": 1.108494529413083,
+            "west": 1.3773145874570436,
+            "east": 0.855974524699971,
+            "south": 0.7038427969314713,
+            "north": 1.4692395106910032
+          },
+          "observed_range": [
+            0.7038427969314713,
+            1.4692395106910032
+          ],
+          "missing_parts": [],
+          "complete_split_support": true
+        },
+        "relief_1km_mw_m": {
+          "parts": {
+            "full": 3.8534463500976557,
+            "west": 4.212857818603517,
+            "east": 3.441545715332026,
+            "south": 2.740954284667964,
+            "north": 5.328265991210941
+          },
+          "observed_range": [
+            2.740954284667964,
+            5.328265991210941
+          ],
+          "missing_parts": [],
+          "complete_split_support": true
+        },
+        "structure_hurst": {
+          "parts": {
+            "full": 0.22630714453261377,
+            "west": 0.22752359271688863,
+            "east": 0.22379536524122207,
+            "south": 0.21080101373289775,
+            "north": 0.22989055169090838
+          },
+          "observed_range": [
+            0.21080101373289775,
+            0.22989055169090838
+          ],
+          "missing_parts": [],
+          "complete_split_support": true
+        },
+        "eligible_area_km2": 1492.3275
+      },
+      "treeless": {
+        "slope_p50_deg": {
+          "parts": {
+            "full": 0.18891062451130122,
+            "west": 0.20052181221452356,
+            "east": 0.17815330904117394,
+            "south": 0.166096827802793,
+            "north": 0.21912300518718478
+          },
+          "observed_range": [
+            0.166096827802793,
+            0.21912300518718478
+          ],
+          "missing_parts": [],
+          "complete_split_support": true
+        },
+        "slope_p90_deg": {
+          "parts": {
+            "full": 0.5515050564318755,
+            "west": 0.6042592792459375,
+            "east": 0.5060792475626333,
+            "south": 0.4217076846795312,
+            "north": 0.705448029549758
+          },
+          "observed_range": [
+            0.4217076846795312,
+            0.705448029549758
+          ],
+          "missing_parts": [],
+          "complete_split_support": true
+        },
+        "relief_1km_mw_m": {
+          "parts": {
+            "full": 1.9431979370117176,
+            "west": 2.2395755004882716,
+            "east": 1.767949523925779,
+            "south": 1.8237933349609392,
+            "north": 2.3135260009765517
+          },
+          "observed_range": [
+            1.767949523925779,
+            2.3135260009765517
+          ],
+          "missing_parts": [],
+          "complete_split_support": true
+        },
+        "structure_hurst": {
+          "parts": {
+            "full": 0.2517547930138927,
+            "west": 0.2532031215046716,
+            "east": 0.26317992196009815,
+            "south": 0.3086702596944081,
+            "north": 0.23797884809733666
+          },
+          "observed_range": [
+            0.23797884809733666,
+            0.3086702596944081
+          ],
+          "missing_parts": [],
+          "complete_split_support": true
+        },
+        "eligible_area_km2": 1281.69
+      }
+    },
+    "sa_pampas": {
+      "title": "Inland Pampas, Buenos Aires province (Chivilcoy/Alberti)",
+      "source_window_area_km2": 2020.5695272383814,
+      "contract": {
+        "schema": "surface-scalar-reference-v1",
+        "source_kind": "DSM",
+        "permitted_uses": [
+          "level_plain_scalar_comparison"
+        ],
+        "no_raw_patch_export": true,
+        "confidence": "canopy_sensitive",
+        "absolute_error_sigma_m": null,
+        "mask_rule": "all_contributing_cells_eligible",
+        "licence": "Copernicus DEM licence: free use with attribution",
+        "datum": "EGM2008",
+        "attribution": "Copernicus GLO-30 DSM (AWS open bucket; fallback after IGN WCS found disabled, fetch_r9 retained)",
+        "works_limit": "Field-scale grading, ditches and levees are below this screen grain; finer works screening stays open.",
+        "cover_date": "ESA WorldCover 2021 v200",
+        "source_evidence": [
+          {
+            "path": "ChatGPT/world_model/evidence/lv18/fetch_r10/out/sa_pampas/GRID.npy",
+            "sha256": "71f8f72fcfa14fa64bef41d7f8e177c54b8f185800b3ebcf711504c611257d64"
+          },
+          {
+            "path": "ChatGPT/world_model/evidence/lq18/fetch_r1/out/sa_pampas/LC.npy",
+            "sha256": "eb3b3e37d65feed1db926945a184fd68a8db3545ab418e919e76dac5d6a7c133"
+          },
+          {
+            "path": "ChatGPT/world_model/evidence/lv18/fetch_r10/out/sa_pampas/GRID.json",
+            "sha256": "99b0480ff162db7597c153e60ca5903ffdca36e97b25da99f25c6633b6694665"
+          },
+          {
+            "path": "ChatGPT/world_model/evidence/lq18/mask_r1/out/MASKS.json",
+            "sha256": "d86bf764ff88af8ff6a692028f37584c8e1098f037b3ef4a01062ec0ba00f21b"
+          }
+        ],
+        "acceptance_evidence": [
+          {
+            "path": "ChatGPT/world_model/obligations/records/AUTHOR_ANSWERS_2026-11-23.md",
+            "sha256": "b5cef38b5bd1915c38a3b90aaf6f8611e475b5b0434855058563f83cfbe571ee"
+          },
+          {
+            "path": "ChatGPT/world_model/evidence/lq18/APPROVAL.json",
+            "sha256": "2110081e20ab766ebe8fe104866451bcb351f8374627039d3a7f37bcbc229a96"
+          }
+        ]
+      },
+      "metric_transform": [
+        50.0,
+        0.0,
+        -22700,
+        0.0,
+        -50.0,
+        22080
+      ],
+      "shape": [
+        883,
+        907
+      ],
+      "screened": {
+        "slope_p50_deg": {
+          "parts": {
+            "full": 0.23048888114009375,
+            "west": 0.2152423634025999,
+            "east": 0.24721723263211057,
+            "south": 0.23187223615934652,
+            "north": 0.22900216999884426
+          },
+          "observed_range": [
+            0.2152423634025999,
+            0.24721723263211057
+          ],
+          "missing_parts": [],
+          "complete_split_support": true
+        },
+        "slope_p90_deg": {
+          "parts": {
+            "full": 0.6743606555123836,
+            "west": 0.6074728706180543,
+            "east": 0.7400144232484583,
+            "south": 0.6214957606631742,
+            "north": 0.7350575471577157
+          },
+          "observed_range": [
+            0.6074728706180543,
+            0.7400144232484583
+          ],
+          "missing_parts": [],
+          "complete_split_support": true
+        },
+        "relief_1km_mw_m": {
+          "parts": {
+            "full": 4.558280944824219,
+            "west": 4.44957214355469,
+            "east": 4.704407348632813,
+            "south": 4.621419677734366,
+            "north": 4.500520629882814
+          },
+          "observed_range": [
+            4.44957214355469,
+            4.704407348632813
+          ],
+          "missing_parts": [],
+          "complete_split_support": true
+        },
+        "structure_hurst": {
+          "parts": {
+            "full": 0.20657003747809002,
+            "west": 0.20270368092700758,
+            "east": 0.21082119195779223,
+            "south": 0.20954517322771735,
+            "north": 0.20403743332359148
+          },
+          "observed_range": [
+            0.20270368092700758,
+            0.21082119195779223
+          ],
+          "missing_parts": [],
+          "complete_split_support": true
+        },
+        "eligible_area_km2": 1884.46
+      },
+      "treeless": {
+        "slope_p50_deg": {
+          "parts": {
+            "full": 0.21481408533068594,
+            "west": 0.20279018963143405,
+            "east": 0.22822489974888197,
+            "south": 0.21730276496692624,
+            "north": 0.2122402262419451
+          },
+          "observed_range": [
+            0.20279018963143405,
+            0.22822489974888197
+          ],
+          "missing_parts": [],
+          "complete_split_support": true
+        },
+        "slope_p90_deg": {
+          "parts": {
+            "full": 0.5329182860421284,
+            "west": 0.49621154306295445,
+            "east": 0.571520895254791,
+            "south": 0.5095780405439978,
+            "north": 0.5605518982881548
+          },
+          "observed_range": [
+            0.49621154306295445,
+            0.571520895254791
+          ],
+          "missing_parts": [],
+          "complete_split_support": true
+        },
+        "relief_1km_mw_m": {
+          "parts": {
+            "full": 2.3635203552246082,
+            "west": 2.366270294189448,
+            "east": 2.3577671813964898,
+            "south": 2.361509552001955,
+            "north": 2.36408279418945
+          },
+          "observed_range": [
+            2.3577671813964898,
+            2.366270294189448
+          ],
+          "missing_parts": [],
+          "complete_split_support": true
+        },
+        "structure_hurst": {
+          "parts": {
+            "full": 0.3038350762182475,
+            "west": 0.32300060787976587,
+            "east": 0.2910432626250839,
+            "south": 0.31451904787374546,
+            "north": 0.2947808070614064
+          },
+          "observed_range": [
+            0.2910432626250839,
+            0.32300060787976587
+          ],
+          "missing_parts": [],
+          "complete_split_support": true
+        },
+        "eligible_area_km2": 1787.3700000000001
+      }
+    },
+    "au_riverine": {
+      "title": "Riverine Plain, northern Victoria (Echuca/Rochester)",
+      "source_window_area_km2": 1996.6157809416495,
+      "contract": {
+        "schema": "surface-scalar-reference-v1",
+        "source_kind": "DSM",
+        "permitted_uses": [
+          "level_plain_scalar_comparison"
+        ],
+        "no_raw_patch_export": true,
+        "confidence": "canopy_sensitive",
+        "absolute_error_sigma_m": null,
+        "mask_rule": "all_contributing_cells_eligible",
+        "licence": "Copernicus DEM licence: free use with attribution",
+        "datum": "EGM2008",
+        "attribution": "Copernicus GLO-30 DSM (AWS open bucket; fallback after the DEA bucket showed no 1 s DEM product, fetch_r9 retained); ELVIS lidar left to qualification",
+        "works_limit": "Field-scale grading, ditches and levees are below this screen grain; finer works screening stays open.",
+        "cover_date": "ESA WorldCover 2021 v200",
+        "source_evidence": [
+          {
+            "path": "ChatGPT/world_model/evidence/lv18/fetch_r10/out/au_riverine/GRID.npy",
+            "sha256": "ee582ed865e4adbd48bd1241838cbb9d65a8ef8de7b4655fd9b04d116f484089"
+          },
+          {
+            "path": "ChatGPT/world_model/evidence/lq18/fetch_r1/out/au_riverine/LC.npy",
+            "sha256": "0119c24d97b2dac4551f900494e4ef98579bff4cb74086eb159a4314724d51cf"
+          },
+          {
+            "path": "ChatGPT/world_model/evidence/lv18/fetch_r10/out/au_riverine/GRID.json",
+            "sha256": "537c20ee46b9c8a24b5d72141da8c81582f205841287120e689c6ff1cc1ca8d8"
+          },
+          {
+            "path": "ChatGPT/world_model/evidence/lq18/mask_r1/out/MASKS.json",
+            "sha256": "d86bf764ff88af8ff6a692028f37584c8e1098f037b3ef4a01062ec0ba00f21b"
+          }
+        ],
+        "acceptance_evidence": [
+          {
+            "path": "ChatGPT/world_model/obligations/records/AUTHOR_ANSWERS_2026-11-23.md",
+            "sha256": "b5cef38b5bd1915c38a3b90aaf6f8611e475b5b0434855058563f83cfbe571ee"
+          },
+          {
+            "path": "ChatGPT/world_model/evidence/lq18/APPROVAL.json",
+            "sha256": "2110081e20ab766ebe8fe104866451bcb351f8374627039d3a7f37bcbc229a96"
+          }
+        ]
+      },
+      "metric_transform": [
+        50.0,
+        0.0,
+        -22430,
+        0.0,
+        -50.0,
+        22080
+      ],
+      "shape": [
+        883,
+        896
+      ],
+      "screened": {
+        "slope_p50_deg": {
+          "parts": {
+            "full": 0.20176311169623704,
+            "west": 0.18401386936966135,
+            "east": 0.22968480655460974,
+            "south": 0.19078824208258754,
+            "north": 0.21663479766522017
+          },
+          "observed_range": [
+            0.18401386936966135,
+            0.22968480655460974
+          ],
+          "missing_parts": [],
+          "complete_split_support": true
+        },
+        "slope_p90_deg": {
+          "parts": {
+            "full": 1.0682368807020715,
+            "west": 0.809096080572543,
+            "east": 1.3279468642135146,
+            "south": 0.8452805571700727,
+            "north": 1.2977640892251172
+          },
+          "observed_range": [
+            0.809096080572543,
+            1.3279468642135146
+          ],
+          "missing_parts": [],
+          "complete_split_support": true
+        },
+        "relief_1km_mw_m": {
+          "parts": {
+            "full": 4.2564453124999915,
+            "west": 3.712807159423825,
+            "east": 5.304945983886711,
+            "south": 4.294036254882812,
+            "north": 4.241949157714849
+          },
+          "observed_range": [
+            3.712807159423825,
+            5.304945983886711
+          ],
+          "missing_parts": [],
+          "complete_split_support": true
+        },
+        "structure_hurst": {
+          "parts": {
+            "full": 0.2754473644898299,
+            "west": 0.1446162027752978,
+            "east": 0.31858711544848717,
+            "south": 0.36147280201421683,
+            "north": 0.21060090320418257
+          },
+          "observed_range": [
+            0.1446162027752978,
+            0.36147280201421683
+          ],
+          "missing_parts": [],
+          "complete_split_support": true
+        },
+        "eligible_area_km2": 1877.38
+      },
+      "treeless": {
+        "slope_p50_deg": {
+          "parts": {
+            "full": 0.15316854208824476,
+            "west": 0.15422721859826102,
+            "east": 0.15192598187587608,
+            "south": 0.16013094093257652,
+            "north": 0.14636072322437088
+          },
+          "observed_range": [
+            0.14636072322437088,
+            0.16013094093257652
+          ],
+          "missing_parts": [],
+          "complete_split_support": true
+        },
+        "slope_p90_deg": {
+          "parts": {
+            "full": 0.44172016178035073,
+            "west": 0.3987696419103045,
+            "east": 0.49323844345595785,
+            "south": 0.46296815472568126,
+            "north": 0.41910987295389857
+          },
+          "observed_range": [
+            0.3987696419103045,
+            0.49323844345595785
+          ],
+          "missing_parts": [],
+          "complete_split_support": true
+        },
+        "relief_1km_mw_m": {
+          "parts": {
+            "full": 1.7466506958007812,
+            "west": 1.716890716552733,
+            "east": 1.7959683227539074,
+            "south": 1.819672241210938,
+            "north": 1.705891723632817
+          },
+          "observed_range": [
+            1.705891723632817,
+            1.819672241210938
+          ],
+          "missing_parts": [],
+          "complete_split_support": true
+        },
+        "structure_hurst": {
+          "parts": {
+            "full": 0.4669857762788806,
+            "west": 0.28992413982297194,
+            "east": 0.52966142688173,
+            "south": 0.6071151332648198,
+            "north": 0.2813346323392041
+          },
+          "observed_range": [
+            0.2813346323392041,
+            0.6071151332648198
+          ],
+          "missing_parts": [],
+          "complete_split_support": true
+        },
+        "eligible_area_km2": 1519.1000000000001
+      }
+    }
+  },
+  "bare_earth_sites": [
+    "us_redriver",
+    "us_delta",
+    "us_florida",
+    "ca_agassiz"
+  ],
+  "measured_sources": {
+    "lq18/mask_r1/out/MASKS.json": "d86bf764ff88af8ff6a692028f37584c8e1098f037b3ef4a01062ec0ba00f21b",
+    "lv18/screen_r1/out/SCREEN.json": "c79b5808cd249203df7b604e691b70f979c481131aa52a53d8208cc7dab1dee8",
+    "lv18/WINDOWS.json": "3b7f85a0ef96e07077487760fae834c11a7b771b3108f40740f636283dd13af2",
+    "lb19/measure_r2/out/LEVEL_BANK.json": "22da746df0c7246eec6a2c1cacd6997152d2dbf264d99c5f0fec741a07bd62c3"
+  },
+  "registered": {
+    "slope_p50_deg": [
+      0.06728725272016169,
+      0.13137296103413482
+    ],
+    "slope_p90_deg": [
+      0.20937604352502218,
+      0.5464557850278497
+    ],
+    "relief_1km_mw_m": [
+      0.8165436553955079,
+      2.0022555541992233
+    ],
+    "structure_hurst": [
+      0.19192217536355302,
+      0.5777295002428141
+    ]
+  },
+  "seven_site_observed_ranges": {
+    "slope_p50_deg": [
+      0.06728725272016169,
+      0.22822489974888197
+    ],
+    "slope_p90_deg": [
+      0.20937604352502218,
+      0.705448029549758
+    ],
+    "relief_1km_mw_m": [
+      0.8165436553955079,
+      2.366270294189448
+    ],
+    "structure_hurst": [
+      0.19192217536355302,
+      0.6071151332648198
+    ]
+  },
+  "scientific_acceptance": false,
+  "ranges_registered": false
+}

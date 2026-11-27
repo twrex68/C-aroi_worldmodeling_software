@@ -286,8 +286,9 @@ class FrameMeasure:
     """All per-cell and per-block quantities of one frame at analysis spacing,
     kept so any subset of the mask (full, halves) can be summarized.
 
-    Low-level manufactured-surface interface. Earth inputs must enter through
-    reference_measures, which validates the use contract and role boundaries.
+    Low-level manufactured-surface interface. Ground models enter through
+    reference_measures; screened surface models use level_plain_scalars, which
+    exports only the four authorised level-plain measurements.
     Halves assign windows by centre and pairs by start; all physical support
     still stays in the same eligible role, including across a split axis.
     """
