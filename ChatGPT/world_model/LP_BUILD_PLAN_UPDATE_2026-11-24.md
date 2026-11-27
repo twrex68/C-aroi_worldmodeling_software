@@ -64,7 +64,7 @@ Order inside S5 is by land area from the ledger: plains (54.8%), collision range
 
 ## 4. Carry-over
 
-The current inventory assigns 137 outstanding LP obligations to production stages, including the eight land rulings, three navigation requirements, authored river systems and their terrain grades. R102-1 supplies regional relief in bound hill country. D-113 supplies the level-plain texture. D-114 keeps geographic assignments open for individual review. A row leaves the production list when an input carries it and its terrain test passes, or the author closes it. [Current LP carry-over](evidence/pr27/CARRY_OVER_LP.json) · [Current block table](evidence/xp27/current_r1/out/BLOCK_BINDINGS.json)
+The carry-over inventory lists 137 LP obligations, including the eight land rulings, three navigation requirements and the authored river systems. R102-1 supplies regional relief in bound hill country. D-113 supplies the level-plain texture. D-115 completed individual review for all 225 proposed block placements. D-116 directs 50 m construction, with D-117 supplying the production volume. D-118 through D-120 bind the coast-wide marked fjord network, both submerged continuations and the corrected shoreline through both former blockers. An obligation stays on the list until a passing terrain test demonstrates its control or the author closes it. [Retained LP carry-over](evidence/fx28/CARRY_OVER_LP.json) · [Current construction bindings](evidence/fx28/BINDING_INPUTS.json) · [Current block table](evidence/xp27/current_r1/out/BLOCK_BINDINGS.json)
 
 ## 5. From LP to the world
 
@@ -80,7 +80,13 @@ Bring it to the author, with the evidence, if any of these holds:
 - The ruling-test runner reports a failure that the operator cannot remove without breaking another ruling: that is a conflict between rulings and is the author's to resolve.
 - Measured whole-tile cost puts the LP run beyond the available disk or beyond a time the author accepts.
 
-## 7. Open with the author
+## 7. Terrain decisions and construction status
+
+The D-117 production store at `F:\LP-terrain` accepts independently checked terrain and water, drainage controls and restart files, up to 1,000,000,000,000 bytes. The dry-sheet inventory covers 3,849 native work windows and approximately 36.63 billion 50 m land samples. Current district and island assignments now cover the 723 windows previously missing block ownership. [Capacity](evidence/wh27/REPORT.md) · [District and island dispatch](evidence/io28/REPORT.md) · [Production releases](evidence/st28/REPORT.md)
+
+Both R13 openings follow the replacement shoreline in D-120 and continue into submarine valleys under D-119. The earlier 11.30 and 12.10 km trial crossings identify the two sites. The blue water in the revised plan sets the banks through both passages. Marine water is at 0 m and both sills are at −170 m. [Maps and registration](evidence/fr28/REPORT.md) · [Constructed mouths and submarine valleys](evidence/of28/REPORT.md) · [Coast-wide construction controls](evidence/fj28/REPORT.md)
+
+The northeastern split-outlet lake has a regional water elevation of 258.08775 m from the complete rebuilt shore-plain mean of 293.08775 m. The 55 outstanding 24/74 cells now have individual stages between 0.34250 and 26.26493 m and a descending path to 0 m sea. Five low dry-bank positions have individual shoreline fits. The assigned level concerns the unnamed northeastern lake. The four named inland lakes retain their own stages. [Regional grades and checks](evidence/ro28/REPORT.md) · [Absolute channel table](F:/LP-terrain/water/24-74/channel-levels-metres.csv)
 
 **D-112 closes the through-river placement question.** The marked map supplies seven mandatory systems on LP and eight on Arisca–Ulthwain. Preserve every drawn branch and fit local meanders to the terrain. Additional tributaries grow from drainage. Both marked divergent lakes need descending outlet valleys to their separate coasts and intervening higher land. [Author's directions](obligations/records/lp_mega_rivers_20261127/RULING.md) · [Registered networks](evidence/ms27/REPORT.md) · [Terrain and routing evidence](evidence/mr27/REPORT.md)
 
