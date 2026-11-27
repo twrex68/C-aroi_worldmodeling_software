@@ -1,0 +1,79 @@
+{
+  "schema": "lp-f4-795-present-dry-flanks-v1",
+  "decision": "D-121",
+  "area": "LP-F4 revised bank and LP_trunk_795 dry tributary family",
+  "terrain": "terrain/fjords/s13/revised-795-dry-flanks-50m.npz",
+  "crs": "+proj=lcc +lat_0=70.0 +lat_1=70.0 +lon_0=68.0 +R=10512070.0 +units=m +no_defs",
+  "pitch_m": 50,
+  "grid_bbox": [
+    -32625,
+    21054,
+    -31021,
+    21809
+  ],
+  "fields": "grid_rc and raw_receiver_grid_rc are global atlas row/column. height_m is present-day terrain in metres above the fixed marine datum. first_fixed_index >=0 indexes the certified dry floor; values <=-2 select the inlet array at -2-index. outer_join flags a cell adjoining unbuilt or separately controlled terrain.",
+  "local_cross_section": "Preserve the valley floor. Move outward from its 100 m setback to the old full-width edge using the inherited local ice-trough relief as wall height. The dry bed supplies the vertical datum. At abutting strokes the deepest inboard cross section supplies the setback. Apply the smallest outward elevation adjustments that keep the existing floor and tidal raw descent exact.",
+  "outer_upland": "The immediate 100 m sidewall belt provides fixed inner margins for the later R94 regional Scandinavian upland. Upland mean and peak targets apply at regional spans. No final outside-upland surface is certified by this release.",
+  "source_profiles": {
+    "sha256": "ef4effce395a499715f4dfece6af02e614f62f0530e7d40ca4315ef8e641b354",
+    "bytes": 53008265
+  },
+  "fixed_floor": {
+    "sha256": "7bd1aaf68633a288f86c890dba880fc88fd6641dbf6d8d7b447d201b3c59db08",
+    "bytes": 1157072
+  },
+  "protected_heads": {
+    "sha256": "3200a8f264ec4962e96e9e18f0fe651ffb7b96bb236ce9b3579d1519c2e17e88",
+    "bytes": 808004
+  },
+  "cells": 8808,
+  "height_m_range": [
+    0.9102761745452881,
+    107.61967468261719
+  ],
+  "target_residual_m": {
+    "median": 0.0,
+    "p99": 0.0,
+    "max": 0.027278900146484375,
+    "previous_floor_continuity_raises": 4,
+    "least_grade_raises": 0
+  },
+  "raw_drainage": {
+    "all_dry_to_inlet": 129897,
+    "maximum_raw_steps": 1552,
+    "upper_flank_raw_sinks": 0,
+    "old_floor_heights_and_raw_receivers_unchanged": 121089,
+    "wet_stage_unchanged": 472,
+    "direct_to_certified_dry": 4321,
+    "direct_to_inlet": 2,
+    "outer_join_cells": 5556
+  },
+  "original_bank_candidates": 8808,
+  "already_certified_at_inlet": 0,
+  "foreign_inland_or_river": 0,
+  "registered_upper_head_cell_hits": 0,
+  "registered_upper_head_neighbor_hits": 0,
+  "eligible": 8808,
+  "offshore_or_registered_wet_excluded": 479,
+  "hold_fine_inland_caps": {
+    "authored_mega_river_native_band": 0
+  },
+  "dry_floor_cells": 121089,
+  "inlet_cells": 472,
+  "bank_relief_m": [
+    0.00869940035045147,
+    41.499305725097656,
+    106.06318664550781
+  ],
+  "target_bank_height_m": [
+    0.9102761745452881,
+    61.301963806152344,
+    107.61967468261719
+  ],
+  "nearest_certified_floor_distance_cells_max": 2.23606797749979,
+  "first_source_floor_reference_m": [
+    0.02152102068066597,
+    38.81142807006836
+  ],
+  "valley_floor_and_flank_owners": 52
+}
