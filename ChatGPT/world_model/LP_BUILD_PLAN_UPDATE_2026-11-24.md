@@ -64,7 +64,7 @@ Order inside S5 is by land area from the ledger: plains (54.8%), collision range
 
 ## 4. Carry-over
 
-The 25 November inventory assigns all 110 current uncarried LP rows to production stages. It retains the 81 earlier assignments and includes the new individual basin and lake controls. The 15 routed basin records still need physical corridors. A row leaves the list when an input carries it and its test passes, or the author closes it. [Current LP carry-over](../terrain_registry_review_20261125/CARRY_OVER_LP.md) · [24 November inventory](../terrain_progress_audit_20261124/CARRY_OVER_LP.md)
+The 26 November inventory assigns all 114 current uncarried LP rows to production stages. It retains the 110 earlier assignments and adds cold lake-district glaciation, Eversummer membership, raised-interior lake stages and the Farhold floor exemption. The 15 routed basin records still need physical corridors. A row leaves the list when an input carries it and its test passes, or the author closes it. [Current LP carry-over](../terrain_registry_review_20261126/CARRY_OVER_LP.md) · [25 November inventory](../terrain_registry_review_20261125/CARRY_OVER_LP.md)
 
 ## 5. From LP to the world
 

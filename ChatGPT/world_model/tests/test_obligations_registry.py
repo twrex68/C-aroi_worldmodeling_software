@@ -12,6 +12,9 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
+
+import numpy as np
 
 OBL = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'obligations')
 if OBL not in sys.path:
@@ -20,7 +23,8 @@ from registry_lib import RULES, SHAPE, UNCARRIED, Registry, native_from_latlon, 
 
 CARRIERS = UNCARRIED | RULES | {'VERIFIED_IN_BASE', 'VERIFIED_PARTLY', 'BASE_UNVERIFIED', 'CURRENT_TRACK'}
 LOCATOR_TYPES = {'any_of', 'bbox', 'bboxes', 'npz_mask', 'npy_crop', 'partition_class', 'partition_lake', 'npz_label',
-                 'label_boundary', 'instance', 'courses_json', 'points_npz', 'cells_npz'}
+                 'label_boundary', 'instance', 'courses_json', 'points_npz', 'cells_npz',
+                 'cold_district_blocks', 'island_footprints'}
 ROW_KEYS = {'obligation_id', 'source_id', 'date', 'source_file', 'source_line', 'sheets', 'place', 'decision', 'values',
             'author_verbatim', 'status', 'status_reason', 'carrier', 'carrier_evidence', 'locator'}
 
@@ -178,6 +182,51 @@ class PlaceParsing(unittest.TestCase):
             parse_place(None, 'Mordor')
         with self.assertRaises(KeyError):
             parse_place(None, '10N 10E')
+
+
+class SourceRepair(unittest.TestCase):
+    def test_exact_island_excludes_neighbor_water_and_holes(self):
+        reg = Registry('.')
+        classes = np.zeros((8, 8), dtype=np.uint8)
+        lakes = np.zeros_like(classes)
+        classes[1:5, 1:5] = 6
+        classes[2, 2] = 0
+        lakes[2, 3] = 1
+        classes[5, 5] = 6  # diagonal connectivity
+        classes[5, 1] = 0
+        classes[1, 5] = 0
+        classes[1, 6] = 6  # distinct dry neighbor in halo
+        reg._cache['fixture', 'cls'] = classes
+        reg._cache['fixture', 'lake_id'] = lakes
+        loc = dict(type='island_footprints', path='fixture', islands=[dict(id='one', bbox=[1, 1, 6, 6], pixels=15)])
+        with patch('registry_lib.SHAPE', classes.shape):
+            mask = reg.locator_mask(loc)
+            self.assertEqual(np.count_nonzero(mask), 15)
+            self.assertTrue(mask[5, 5])
+            self.assertFalse(mask[2, 2] or mask[2, 3] or mask[1, 6])
+            loc['islands'][0]['pixels'] = 14
+            with self.assertRaisesRegex(ValueError, 'native inventory'):
+                reg.locator_mask(loc)
+
+    def test_cold_denominator_keeps_unselected_cells_and_strict_latitude(self):
+        reg = Registry('.')
+        reg._cache[os.path.join('.', 'fixture')] = {
+            'instance': np.array([[37, 38], [39, 41]]), 'lat_blk': np.array([[55.1, -60], [55, 80]])}
+        loc = dict(type='cold_district_blocks', path='fixture', values=[37, 38, 39, 40], abs_lat_gt=55, block_px=2)
+        with patch('registry_lib.SHAPE', (4, 4)):
+            expected = np.zeros((4, 4), bool)
+            expected[:2] = True
+            np.testing.assert_array_equal(reg.locator_mask(loc), expected)
+
+    def test_repaired_group_members_and_historical_spelling(self):
+        rows = {r['obligation_id']: r for r in Registry('.').rows}
+        eus = rows['OBL-R108-3']['members_by_sheet']
+        self.assertEqual({s: len(set(ids)) for s, ids in eus.items()}, {'lp': 40, 'arisca_ulthwain': 44})
+        farhold = rows['OBL-R123-3']['members_by_sheet']
+        self.assertEqual({s: len(set(ids)) for s, ids in farhold.items()}, {'lp': 15, 'farhold_group': 6})
+        self.assertNotIn('LP-ISL-097', farhold['lp'])
+        self.assertIn('LP-ISL-097', {i['id'] for i in parse_place(None, 'Isles of Fain')[0]['locator']['islands']})
+        self.assertEqual(parse_place(None, 'Eversummer Islands')[0], parse_place(None, 'Eversummser Islands')[0])
 
 
 if __name__ == '__main__':

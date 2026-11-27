@@ -6,7 +6,7 @@ Why it exists: for three and a half months rulings were written as prose in date
 
 ## Use
 
-The four named lake lookups use their approved individual bed footprints. Basin lookups include the ruled source and receiving ground. The October routing arrows establish direction and immediate receivers. The 15 physical corridors remain unresolved, so a lookup between the ends cannot clear the intervening ground. [Routing evidence](../../terrain_registry_review_20261125/ROUTING_SOURCES.md) · [Current LP carry-over](../../terrain_registry_review_20261125/CARRY_OVER_LP.md)
+The four named lake lookups use their approved individual bed footprints. Basin lookups include the ruled source and receiving ground. The October routing arrows establish direction and immediate receivers. The 15 physical corridors remain unresolved, so a lookup between the ends cannot clear the intervening ground. The November 26 index adds the cold LP lake-district denominator and the native outlines of the Eversummer, Farhold and Fain members. [Routing evidence](../../terrain_registry_review_20261125/ROUTING_SOURCES.md) · [Current LP carry-over](../../terrain_registry_review_20261126/CARRY_OVER_LP.md)
 
 Run from the repository root.
 

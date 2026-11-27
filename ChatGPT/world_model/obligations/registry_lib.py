@@ -113,6 +113,26 @@ class Registry:
     def locator_mask(self, loc):
         return np.unpackbits(self._packed_locator(loc), axis=1, count=SHAPE[1]).view(np.bool_)
 
+    def _place_islands(self, loc, mask):
+        """Recover inventory v3's 8-connected dry components within their native bounds."""
+        from scipy import ndimage
+
+        classes = self._label_field(loc['path'], 'cls')
+        lakes = self._label_field(loc['path'], 'lake_id')
+        for island in loc['islands']:
+            y0, x0, y1, x1 = island['bbox']
+            # A halo distinguishes the inventoried island from a larger body crossing the box.
+            top, left = max(0, y0 - 1), max(0, x0 - 1)
+            window = np.s_[top:y1 + 1, left:x1 + 1]
+            dry = ~np.isin(classes[window], (0, 1, 2, 3)) & (lakes[window] == 0)
+            labels, _ = ndimage.label(dry, structure=np.ones((3, 3), bool))
+            bounds = (slice(y0 - top, y1 - top), slice(x0 - left, x1 - left))
+            hits = [i for i, box in enumerate(ndimage.find_objects(labels), 1)
+                    if box == bounds and np.count_nonzero(labels[box] == i) == island['pixels']]
+            if len(hits) != 1:
+                raise ValueError('island geometry differs from native inventory: ' + island['id'])
+            mask[y0:y1, x0:x1] |= labels[bounds] == hits[0]
+
     def _packed_locator(self, loc):
         # A native mask is 62 million cells. Cache one bit per cell, including for unions.
         key = json.dumps(loc, sort_keys=True)
@@ -161,6 +181,14 @@ class Registry:
             m = self.stamp(np.argwhere(e), loc['buffer_px'])
         elif t == 'instance':
             m = self.instance_mask(loc['ids'])
+        elif t == 'cold_district_blocks':
+            blocks = self.load(loc['path'])
+            eligible = np.isin(blocks['instance'], loc['values']) & (np.abs(blocks['lat_blk']) > loc['abs_lat_gt'])
+            size = loc['block_px']
+            for by, bx in zip(*np.nonzero(eligible)):
+                m[by * size:(by + 1) * size, bx * size:(bx + 1) * size] = True
+        elif t == 'island_footprints':
+            self._place_islands(loc, m)
         elif t == 'courses_json':
             d = read_json(os.path.join(self.root, loc['path']))
             pts = np.concatenate([np.asarray(f['course_native_yx'], float) for f in d['features'] if f.get('course_native_yx')])

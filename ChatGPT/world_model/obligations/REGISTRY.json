@@ -18,7 +18,7 @@
   },
   "counts": {
    "status": {
-    "CURRENT": 319,
+    "CURRENT": 327,
     "DUPLICATE": 2,
     "RELEASE_CHECKLIST": 2,
     "SUPERSEDED": 17,
@@ -32,34 +32,35 @@
    "carrier": {
     "BASE_UNVERIFIED": 142,
     "RULING_ONLY": 17,
-    "STAGED_CONTROL": 90,
+    "STAGED_CONTROL": 92,
     "NOT_CARRIED": 6,
     "VERIFIED_IN_BASE": 6,
     "DESIGN_PAYLOAD": 23,
-    "STANDING_RULE": 23,
+    "STANDING_RULE": 29,
     "VERIFIED_PARTLY": 7,
     "HYDROLOGY_LAYER": 3,
     "CURRENT_TRACK": 2
    },
-   "with_machine_locator": 137,
+   "with_machine_locator": 147,
    "current_by_sheet": {
-    "alturasia": 33,
-    "arisca_ulthwain": 43,
-    "lp": 144,
+    "alturasia": 40,
+    "arisca_ulthwain": 51,
+    "lp": 154,
     "world": 30,
-    "ela_tarem": 40,
-    "farhold_group": 35,
-    "kal_torith": 29,
-    "sironia": 29,
-    "maris": 28,
-    "kal_ushar": 21,
-    "karas_guran": 38,
-    "kethara": 45,
-    "polnaria": 26,
+    "ela_tarem": 47,
+    "farhold_group": 41,
+    "kal_torith": 36,
+    "sironia": 36,
+    "maris": 34,
+    "kal_ushar": 28,
+    "karas_guran": 45,
+    "kethara": 52,
+    "polnaria": 33,
     "unassigned": 11
    }
   },
-  "audit_2026_11_24": "14 rows added and 6 corrected after an independent check of six ruling files and a 40-row sample. Of 84 geography decisions in the files checked, 16 had no row and 7 were recorded in part. The registry is known to be incomplete for sheet-wide rules."
+  "audit_2026_11_24": "14 rows added and 6 corrected after an independent check of six ruling files and a 40-row sample. Of 84 geography decisions in the files checked, 16 had no row and 7 were recorded in part. The registry is known to be incomplete for sheet-wide rules.",
+  "last_source_review": "2026-11-26"
  },
  "obligations": [
   {
@@ -550,13 +551,13 @@
    "sheets": [
     "arisca_ulthwain"
    ],
-   "place": "Arisca Ulthwain, Eversummser ISL-007; Southern Polar ISL-001",
-   "decision": "Terrain characters: Arisca Ulthwain Eversummser ISL-007 is interior highlands; AU Southern Polar ISL-001 is sharply rising southern mountains with extreme cliffs from mountains to sea on the south.",
+   "place": "Arisca Ulthwain, Eversummer ISL-007; Southern Polar ISL-001",
+   "decision": "Terrain characters: Arisca Ulthwain Eversummer ISL-007 is interior highlands; AU Southern Polar ISL-001 is sharply rising southern mountains with extreme cliffs from mountains to sea on the south.",
    "values": [],
    "author_verbatim": null,
    "status": "CURRENT",
-   "status_reason": null,
-   "amended_by": null,
+   "status_reason": "R108-3 corrects the group spelling. The two terrain characters remain current.",
+   "amended_by": "R108-3",
    "carrier": "BASE_UNVERIFIED",
    "carrier_evidence": null,
    "locator": null,
@@ -1631,14 +1632,20 @@
    "carrier": "NOT_CARRIED",
    "carrier_evidence": "the gazetteer and island inventory v3 still list LP-ISL-097 under the Farhold Islands; author answer and picture: ChatGPT/world_model/obligations/records/AUTHOR_ANSWERS_2026-11-23.md:328",
    "locator": {
-    "type": "bbox",
-    "yxyx": [
-     5219,
-     7863,
-     5277,
-     7913
-    ],
-    "note": "LP-ISL-097"
+    "type": "island_footprints",
+    "path": "v3_new_world/modeling/intermediates/rf1/partition_20260924_v17d_lp/lp_partition.npz",
+    "islands": [
+     {
+      "id": "LP-ISL-097",
+      "bbox": [
+       5219,
+       7863,
+       5276,
+       7912
+      ],
+      "pixels": 1972
+     }
+    ]
    },
    "named_artifacts": [
     "island_gazetteer_authored_v2.json",
@@ -2142,9 +2149,10 @@
    "source_file": "AUTHOR_RULINGS_2026-10-02_R123.md",
    "source_line": 15,
    "sheets": [
-    "farhold_group"
+    "farhold_group",
+    "lp"
    ],
-   "place": "Farhold islands",
+   "place": "Farhold group, world and LP members",
    "decision": "The Farhold islands are exempt from the mountain-interior floor rule (R121-2); their shields are authored low (R45).",
    "values": [],
    "author_verbatim": "3. a",
@@ -2152,10 +2160,209 @@
    "status_reason": null,
    "amended_by": null,
    "carrier": "RULING_ONLY",
-   "carrier_evidence": null,
-   "locator": null,
-   "named_artifacts": [],
-   "cited_in_governing": []
+   "carrier_evidence": "The floor exemption remains a ruling. The group identity uses the November 25 correction moving LP-ISL-097 to the Isles of Fain. W-ISL-04 is the southern lobe of W-ISL-03 under R107-1.",
+   "locator": {
+    "type": "island_footprints",
+    "path": "v3_new_world/modeling/intermediates/rf1/partition_20260924_v17d_lp/lp_partition.npz",
+    "islands": [
+     {
+      "id": "LP-ISL-010",
+      "bbox": [
+       5442,
+       695,
+       5701,
+       962
+      ],
+      "pixels": 44646
+     },
+     {
+      "id": "LP-ISL-011",
+      "bbox": [
+       6220,
+       23,
+       6454,
+       277
+      ],
+      "pixels": 34101
+     },
+     {
+      "id": "LP-ISL-020",
+      "bbox": [
+       6743,
+       57,
+       6937,
+       234
+      ],
+      "pixels": 23931
+     },
+     {
+      "id": "LP-ISL-021",
+      "bbox": [
+       6002,
+       323,
+       6264,
+       541
+      ],
+      "pixels": 23480
+     },
+     {
+      "id": "LP-ISL-028",
+      "bbox": [
+       6502,
+       36,
+       6668,
+       205
+      ],
+      "pixels": 16890
+     },
+     {
+      "id": "LP-ISL-031",
+      "bbox": [
+       5720,
+       1030,
+       5877,
+       1203
+      ],
+      "pixels": 15909
+     },
+     {
+      "id": "LP-ISL-039",
+      "bbox": [
+       7137,
+       99,
+       7319,
+       210
+      ],
+      "pixels": 13484
+     },
+     {
+      "id": "LP-ISL-048",
+      "bbox": [
+       6224,
+       669,
+       6362,
+       789
+      ],
+      "pixels": 9387
+     },
+     {
+      "id": "LP-ISL-056",
+      "bbox": [
+       5753,
+       685,
+       5860,
+       783
+      ],
+      "pixels": 6581
+     },
+     {
+      "id": "LP-ISL-057",
+      "bbox": [
+       5354,
+       1047,
+       5440,
+       1162
+      ],
+      "pixels": 6001
+     },
+     {
+      "id": "LP-ISL-072",
+      "bbox": [
+       6017,
+       616,
+       6083,
+       678
+      ],
+      "pixels": 3042
+     },
+     {
+      "id": "LP-ISL-080",
+      "bbox": [
+       5887,
+       775,
+       5951,
+       827
+      ],
+      "pixels": 2444
+     },
+     {
+      "id": "LP-ISL-084",
+      "bbox": [
+       5421,
+       952,
+       5469,
+       1015
+      ],
+      "pixels": 2300
+     },
+     {
+      "id": "LP-ISL-093",
+      "bbox": [
+       5585,
+       1039,
+       5634,
+       1098
+      ],
+      "pixels": 2043
+     },
+     {
+      "id": "LP-ISL-105",
+      "bbox": [
+       5883,
+       486,
+       5926,
+       542
+      ],
+      "pixels": 1752
+     }
+    ]
+   },
+   "named_artifacts": [
+    "v3_new_world/modeling/intermediates/rf1/island_gazetteer_authored_v4.json",
+    "v3_new_world/modeling/intermediates/rf1/island_inventory_20261001_v3/inventory.json",
+    "v3_new_world/modeling/intermediates/rf1/world_island_outline_20261001_v2_farhold_group/outline.npz"
+   ],
+   "cited_in_governing": [],
+   "members_by_sheet": {
+    "lp": [
+     "LP-ISL-010",
+     "LP-ISL-011",
+     "LP-ISL-020",
+     "LP-ISL-021",
+     "LP-ISL-028",
+     "LP-ISL-031",
+     "LP-ISL-039",
+     "LP-ISL-048",
+     "LP-ISL-056",
+     "LP-ISL-057",
+     "LP-ISL-072",
+     "LP-ISL-080",
+     "LP-ISL-084",
+     "LP-ISL-093",
+     "LP-ISL-105"
+    ],
+    "farhold_group": [
+     "W-ISL-01",
+     "W-ISL-02",
+     "W-ISL-03",
+     "W-ISL-04",
+     "W-ISL-05",
+     "W-ISL-06"
+    ]
+   },
+   "other_sheet_geography": {
+    "farhold_group": {
+     "path": "v3_new_world/modeling/intermediates/rf1/world_island_outline_20261001_v2_farhold_group/outline.npz",
+     "outline_keys": [
+      "island_pre",
+      "island_post"
+     ],
+     "south_lobe_keys": [
+      "lobe_pre",
+      "lobe_post"
+     ]
+    }
+   }
   },
   {
    "obligation_id": "OBL-R31-1e",
@@ -7301,9 +7508,19 @@
    "source_file": "AUTHOR_RULINGS_2026-10-02_R123.md",
    "source_line": 10,
    "sheets": [
-    "maris"
+    "lp",
+    "alturasia",
+    "arisca_ulthwain",
+    "ela_tarem",
+    "kal_torith",
+    "kal_ushar",
+    "karas_guran",
+    "kethara",
+    "maris",
+    "polnaria",
+    "sironia"
    ],
-   "place": "Maris, Lakes 1, 4, 6",
+   "place": "Maris lakes 1, 4 and 6 and other authored lakes inside raised mountain interiors",
    "decision": "Maris lakes 1, 4 and 6 (surfaces 755, 738 and 694 m) rise with the raised ground under the new mountain-interior floor rule; each is re-set by the R12 rule (surface 35 m below the mean of the land around it). The same applies to any other authored lake inside a raised interior.",
    "values": [
     "Lake 1 old surface 755 m",
@@ -7316,8 +7533,71 @@
    "status_reason": null,
    "amended_by": null,
    "carrier": "RULING_ONLY",
-   "carrier_evidence": null,
-   "locator": null,
+   "carrier_evidence": "The LP locator conservatively includes mapped freshwater and the four later approved bed footprints. Only lakes inside an actually raised interior qualify. Test the R124 extent and exemptions, including Farhold. Respect the selected named stages and refer a conflicting fit to the author.",
+   "locator": {
+    "type": "any_of",
+    "locators": [
+     {
+      "type": "partition_class",
+      "path": "v3_new_world/modeling/intermediates/rf1/partition_20260924_v17d_lp/lp_partition.npz",
+      "classes": [
+       2
+      ]
+     },
+     {
+      "type": "cells_npz",
+      "path": "ChatGPT/world_model/evidence/carrand_named_lake_bed_carrand_v3.work/CARRAND_CARRAND_BED_v3.npz",
+      "sha256": "a48e34de889d9983a96a402a981eaefca5014d4075de0ae56606e8e65c18f3b7",
+      "origin_yx": [
+       2021,
+       3226
+      ],
+      "shape": [
+       1329,
+       1564
+      ]
+     },
+     {
+      "type": "cells_npz",
+      "path": "ChatGPT/world_model/evidence/carrand_named_lake_bed_wuran_v3.work/CARRAND_WURAN_BED_v3.npz",
+      "sha256": "74fca985266ff4efbb075d8f53b647b49f913d9a40eb4a82ce6286cff7129fc3",
+      "origin_yx": [
+       1372,
+       3337
+      ],
+      "shape": [
+       475,
+       696
+      ]
+     },
+     {
+      "type": "cells_npz",
+      "path": "ChatGPT/world_model/evidence/carrand_named_lake_bed_osul_v3.work/CARRAND_OSUL_BED_v3.npz",
+      "sha256": "c791119b08131d732c4b085675464f17d546ee127e60f4979195564282db325e",
+      "origin_yx": [
+       1192,
+       3714
+      ],
+      "shape": [
+       421,
+       551
+      ]
+     },
+     {
+      "type": "cells_npz",
+      "path": "ChatGPT/world_model/evidence/carrand_named_lake_bed_saral_v3.work/CARRAND_SARAL_BED_v3.npz",
+      "sha256": "36243ede75fdfbc7146eaa51b7a3171560fc5840d127599b45df6d806d80774a",
+      "origin_yx": [
+       2281,
+       2180
+      ],
+      "shape": [
+       285,
+       356
+      ]
+     }
+    ]
+   },
    "named_artifacts": [],
    "cited_in_governing": []
   },
@@ -9382,7 +9662,7 @@
     "sironia"
    ],
    "place": "valleys and basins inside mountains, all sheets",
-   "decision": "Mountain interiors are raised. Valleys and basins inside mountains are raised plains with some hill character, with floors no lower than about 1,000 to 1,500 m, and in the larger, higher ranges no lower than about 2,500 to 3,500 m. It is a minimum, not a flattening. Exit valleys descend continuously to the foothills. Exempt: the Riftlands, the Sil craters, the fjord districts and authored water levels. A conflict with an authored lake level comes back to the author with a plate.",
+   "decision": "Mountain interiors are raised. Valleys and basins inside mountains are raised plains with some hill character, with floors no lower than about 1,000 to 1,500 m, and in the larger, higher ranges no lower than about 2,500 to 3,500 m. It is a minimum, not a flattening. Exit valleys descend continuously to the foothills. Exempt: the Riftlands, the Sil craters, the fjord districts and authored water levels. A conflict with an authored lake level comes back to the author with a plate. R123-2 governs authored lakes inside raised interiors, subject to later specific stages. R123-3 exempts the Farhold Islands and R124-2 exempts the marked Alturasia basin.",
    "values": [
     "floors not below 1,000 to 1,500 m",
     "not below 2,500 to 3,500 m in larger, higher ranges"
@@ -9761,12 +10041,340 @@
    "carrier": "STANDING_RULE",
    "carrier_evidence": "",
    "locator": {
-    "type": "bbox",
-    "yxyx": [
-     0,
-     0,
-     7572,
-     8192
+    "type": "any_of",
+    "locators": [
+     {
+      "type": "island_footprints",
+      "path": "v3_new_world/modeling/intermediates/rf1/partition_20260924_v17d_lp/lp_partition.npz",
+      "islands": [
+       {
+        "id": "LP-ISL-010",
+        "bbox": [
+         5442,
+         695,
+         5701,
+         962
+        ],
+        "pixels": 44646
+       },
+       {
+        "id": "LP-ISL-011",
+        "bbox": [
+         6220,
+         23,
+         6454,
+         277
+        ],
+        "pixels": 34101
+       },
+       {
+        "id": "LP-ISL-020",
+        "bbox": [
+         6743,
+         57,
+         6937,
+         234
+        ],
+        "pixels": 23931
+       },
+       {
+        "id": "LP-ISL-021",
+        "bbox": [
+         6002,
+         323,
+         6264,
+         541
+        ],
+        "pixels": 23480
+       },
+       {
+        "id": "LP-ISL-028",
+        "bbox": [
+         6502,
+         36,
+         6668,
+         205
+        ],
+        "pixels": 16890
+       },
+       {
+        "id": "LP-ISL-031",
+        "bbox": [
+         5720,
+         1030,
+         5877,
+         1203
+        ],
+        "pixels": 15909
+       },
+       {
+        "id": "LP-ISL-039",
+        "bbox": [
+         7137,
+         99,
+         7319,
+         210
+        ],
+        "pixels": 13484
+       },
+       {
+        "id": "LP-ISL-048",
+        "bbox": [
+         6224,
+         669,
+         6362,
+         789
+        ],
+        "pixels": 9387
+       },
+       {
+        "id": "LP-ISL-056",
+        "bbox": [
+         5753,
+         685,
+         5860,
+         783
+        ],
+        "pixels": 6581
+       },
+       {
+        "id": "LP-ISL-057",
+        "bbox": [
+         5354,
+         1047,
+         5440,
+         1162
+        ],
+        "pixels": 6001
+       },
+       {
+        "id": "LP-ISL-072",
+        "bbox": [
+         6017,
+         616,
+         6083,
+         678
+        ],
+        "pixels": 3042
+       },
+       {
+        "id": "LP-ISL-080",
+        "bbox": [
+         5887,
+         775,
+         5951,
+         827
+        ],
+        "pixels": 2444
+       },
+       {
+        "id": "LP-ISL-084",
+        "bbox": [
+         5421,
+         952,
+         5469,
+         1015
+        ],
+        "pixels": 2300
+       },
+       {
+        "id": "LP-ISL-093",
+        "bbox": [
+         5585,
+         1039,
+         5634,
+         1098
+        ],
+        "pixels": 2043
+       },
+       {
+        "id": "LP-ISL-105",
+        "bbox": [
+         5883,
+         486,
+         5926,
+         542
+        ],
+        "pixels": 1752
+       }
+      ]
+     },
+     {
+      "type": "island_footprints",
+      "path": "v3_new_world/modeling/intermediates/rf1/partition_20260924_v17d_lp/lp_partition.npz",
+      "islands": [
+       {
+        "id": "LP-ISL-003",
+        "bbox": [
+         5378,
+         7798,
+         5810,
+         8119
+        ],
+        "pixels": 77105
+       },
+       {
+        "id": "LP-ISL-017",
+        "bbox": [
+         6478,
+         7400,
+         6693,
+         7607
+        ],
+        "pixels": 26789
+       },
+       {
+        "id": "LP-ISL-032",
+        "bbox": [
+         6857,
+         7079,
+         7036,
+         7272
+        ],
+        "pixels": 15900
+       },
+       {
+        "id": "LP-ISL-037",
+        "bbox": [
+         4893,
+         7602,
+         5042,
+         7762
+        ],
+        "pixels": 13765
+       },
+       {
+        "id": "LP-ISL-041",
+        "bbox": [
+         6012,
+         7532,
+         6149,
+         7660
+        ],
+        "pixels": 11050
+       },
+       {
+        "id": "LP-ISL-065",
+        "bbox": [
+         5098,
+         7673,
+         5179,
+         7762
+        ],
+        "pixels": 4431
+       },
+       {
+        "id": "LP-ISL-069",
+        "bbox": [
+         6025,
+         7909,
+         6084,
+         8010
+        ],
+        "pixels": 3773
+       },
+       {
+        "id": "LP-ISL-076",
+        "bbox": [
+         7212,
+         7141,
+         7272,
+         7203
+        ],
+        "pixels": 2763
+       },
+       {
+        "id": "LP-ISL-081",
+        "bbox": [
+         6582,
+         7022,
+         6637,
+         7085
+        ],
+        "pixels": 2424
+       },
+       {
+        "id": "LP-ISL-087",
+        "bbox": [
+         5870,
+         7762,
+         5933,
+         7810
+        ],
+        "pixels": 2194
+       },
+       {
+        "id": "LP-ISL-091",
+        "bbox": [
+         6656,
+         7226,
+         6713,
+         7279
+        ],
+        "pixels": 2102
+       },
+       {
+        "id": "LP-ISL-097",
+        "bbox": [
+         5219,
+         7863,
+         5276,
+         7912
+        ],
+        "pixels": 1972
+       },
+       {
+        "id": "LP-ISL-098",
+        "bbox": [
+         6330,
+         7729,
+         6385,
+         7782
+        ],
+        "pixels": 1864
+       },
+       {
+        "id": "LP-ISL-101",
+        "bbox": [
+         6831,
+         7448,
+         6879,
+         7498
+        ],
+        "pixels": 1790
+       },
+       {
+        "id": "LP-ISL-106",
+        "bbox": [
+         6217,
+         8082,
+         6264,
+         8131
+        ],
+        "pixels": 1751
+       },
+       {
+        "id": "LP-ISL-107",
+        "bbox": [
+         5248,
+         7665,
+         5299,
+         7715
+        ],
+        "pixels": 1729
+       },
+       {
+        "id": "LP-ISL-108",
+        "bbox": [
+         6218,
+         7434,
+         6269,
+         7484
+        ],
+        "pixels": 1722
+       }
+      ]
+     }
     ]
    },
    "named_artifacts": [],
@@ -11416,6 +12024,865 @@
    "locator": null,
    "named_artifacts": [],
    "cited_in_governing": []
+  },
+  {
+   "obligation_id": "OBL-R12-2",
+   "source_id": "R12-2",
+   "date": "2026-09-18",
+   "source_file": "AUTHOR_RULINGS_2026-09-18_R12.md",
+   "source_line": 20,
+   "sheets": [
+    "lp",
+    "alturasia",
+    "arisca_ulthwain",
+    "ela_tarem",
+    "farhold_group",
+    "kal_torith",
+    "kal_ushar",
+    "karas_guran",
+    "kethara",
+    "maris",
+    "polnaria",
+    "sironia"
+   ],
+   "place": "Freshwater lakes and their surrounding plain rings, all sheets",
+   "decision": "Set lake stage 35 m below the mean plain elevation in the ring of land around that body. R13 marine openings use sea stage. R123-2 governs raised-interior lakes. The four named LP lakes retain their selected middle-family stages and corresponding surrounding plain means.",
+   "values": [
+    "lake stage = surrounding plain-ring mean minus 35 m"
+   ],
+   "author_verbatim": null,
+   "status": "CURRENT",
+   "status_reason": null,
+   "amended_by": null,
+   "carrier": "STANDING_RULE",
+   "carrier_evidence": "Standing conditional instruction; evaluate on relevant production features.",
+   "locator": {
+    "type": "bbox",
+    "yxyx": [
+     0,
+     0,
+     7572,
+     8192
+    ]
+   },
+   "named_artifacts": [],
+   "cited_in_governing": []
+  },
+  {
+   "obligation_id": "OBL-R19-1",
+   "source_id": "R19-1",
+   "date": "2026-09-19",
+   "source_file": "AUTHOR_RULINGS_2026-09-19_R19.md",
+   "source_line": 6,
+   "sheets": [
+    "lp",
+    "alturasia",
+    "arisca_ulthwain",
+    "ela_tarem",
+    "farhold_group",
+    "kal_torith",
+    "kal_ushar",
+    "karas_guran",
+    "kethara",
+    "maris",
+    "polnaria",
+    "sironia"
+   ],
+   "place": "Hills, rough country and badlands, all sheets",
+   "decision": "Vary hills, rough country and badlands randomly about their local elevation mean. R19-2 supersedes the earlier 1,680 m hill cap or assignment. Mountain anchors and tapers remain in force.",
+   "values": [
+    "hills +/-100 m",
+    "rough country +/-150 m",
+    "badlands +/-200 m"
+   ],
+   "author_verbatim": null,
+   "status": "CURRENT",
+   "status_reason": null,
+   "amended_by": null,
+   "carrier": "STANDING_RULE",
+   "carrier_evidence": "Standing conditional instruction; evaluate on relevant production features.",
+   "locator": {
+    "type": "bbox",
+    "yxyx": [
+     0,
+     0,
+     7572,
+     8192
+    ]
+   },
+   "named_artifacts": [],
+   "cited_in_governing": []
+  },
+  {
+   "obligation_id": "OBL-R23-1",
+   "source_id": "R23-1",
+   "date": "2026-09-19",
+   "source_file": "AUTHOR_RULINGS_2026-09-19_R23.md",
+   "source_line": 6,
+   "sheets": [
+    "lp",
+    "alturasia",
+    "arisca_ulthwain",
+    "ela_tarem",
+    "farhold_group",
+    "kal_torith",
+    "kal_ushar",
+    "karas_guran",
+    "kethara",
+    "maris",
+    "polnaria",
+    "sironia"
+   ],
+   "place": "Rounded authored magnitudes, all sheets",
+   "decision": "Allow reproducible natural variation up to 3% either side of a rounded authored magnitude unless explicitly ruled tighter. Preserve specific exact controls, including the 0 m marine stage, and registered measurement ranges.",
+   "values": [
+    "default variance +/-3%"
+   ],
+   "author_verbatim": null,
+   "status": "CURRENT",
+   "status_reason": null,
+   "amended_by": null,
+   "carrier": "STANDING_RULE",
+   "carrier_evidence": "Standing conditional instruction; evaluate on relevant production features.",
+   "locator": {
+    "type": "bbox",
+    "yxyx": [
+     0,
+     0,
+     7572,
+     8192
+    ]
+   },
+   "named_artifacts": [],
+   "cited_in_governing": []
+  },
+  {
+   "obligation_id": "OBL-R23-2",
+   "source_id": "R23-2",
+   "date": "2026-09-19",
+   "source_file": "AUTHOR_RULINGS_2026-09-19_R23.md",
+   "source_line": 14,
+   "sheets": [
+    "lp",
+    "alturasia",
+    "arisca_ulthwain",
+    "ela_tarem",
+    "farhold_group",
+    "kal_torith",
+    "kal_ushar",
+    "karas_guran",
+    "kethara",
+    "maris",
+    "polnaria",
+    "sironia"
+   ],
+   "place": "Selected non-mountain continental interiors",
+   "decision": "Some continental interiors receive elevated base plains between 800 and 1,500 m before erosion. Their local terrain and lakes ride the base. Extent is an implementation choice reviewed on renders. Apply more specific authored geography and heights where they exist.",
+   "values": [
+    "selected interior base 800 to 1,500 m before erosion"
+   ],
+   "author_verbatim": null,
+   "status": "CURRENT",
+   "status_reason": null,
+   "amended_by": null,
+   "carrier": "STANDING_RULE",
+   "carrier_evidence": "Standing conditional instruction; evaluate on relevant production features.",
+   "locator": {
+    "type": "bbox",
+    "yxyx": [
+     0,
+     0,
+     7572,
+     8192
+    ]
+   },
+   "named_artifacts": [],
+   "cited_in_governing": []
+  },
+  {
+   "obligation_id": "OBL-R23-3",
+   "source_id": "R23-3",
+   "date": "2026-09-19",
+   "source_file": "AUTHOR_RULINGS_2026-09-19_R23.md",
+   "source_line": 22,
+   "sheets": [
+    "lp",
+    "alturasia",
+    "arisca_ulthwain",
+    "ela_tarem",
+    "farhold_group",
+    "kal_torith",
+    "kal_ushar",
+    "karas_guran",
+    "kethara",
+    "maris",
+    "polnaria",
+    "sironia"
+   ],
+   "place": "Eligible continental cliff coasts",
+   "decision": "Distribute cliff arcs randomly along 3 to 5% of each ordinary continental coastline, with drops of 100 to 300 m to sea. Exclude coast adjacent to fjords, channel mouths and lake seals. R96 replaces the shares for islands and three named continental coasts. R107-7 governs the world islands.",
+   "values": [
+    "ordinary continental cliff share 3 to 5%",
+    "ordinary drop 100 to 300 m"
+   ],
+   "author_verbatim": null,
+   "status": "CURRENT",
+   "status_reason": null,
+   "amended_by": null,
+   "carrier": "STANDING_RULE",
+   "carrier_evidence": "Standing conditional instruction; evaluate on relevant production features.",
+   "locator": {
+    "type": "bbox",
+    "yxyx": [
+     0,
+     0,
+     7572,
+     8192
+    ]
+   },
+   "named_artifacts": [],
+   "cited_in_governing": []
+  },
+  {
+   "obligation_id": "OBL-R96",
+   "source_id": "R96",
+   "date": "2026-09-25",
+   "source_file": "AUTHOR_RULINGS_2026-09-25_R95_R97.md",
+   "source_line": 65,
+   "sheets": [
+    "lp",
+    "alturasia",
+    "arisca_ulthwain",
+    "ela_tarem",
+    "farhold_group",
+    "kal_torith",
+    "kal_ushar",
+    "karas_guran",
+    "kethara",
+    "maris",
+    "polnaria",
+    "sironia"
+   ],
+   "place": "Island coasts and the continental coasts of Karas Guran, Kethara and Kal Ushar",
+   "decision": "Use 20% cliff coast on islands of every sheet, 10% on the continental coasts of Karas Guran and Kethara, and 15% on Kal Ushar. R23-3 supplies the ordinary drops and exclusions. Under R107-7 the world islands place cliffs on windward (east) headlands. Titha has a 450 to 650 m southern plateau-edge cliff. The 1,100 m rock-strength maximum applies to every sheet.",
+   "values": [
+    "island 20%",
+    "Karas Guran 10%",
+    "Kethara 10%",
+    "Kal Ushar 15%"
+   ],
+   "author_verbatim": "with islands up the cliff factor on coasts to 20%, for karis guran and kethara, give them 10% cliffs",
+   "status": "CURRENT",
+   "status_reason": null,
+   "amended_by": null,
+   "carrier": "STANDING_RULE",
+   "carrier_evidence": "Standing conditional instruction; evaluate on relevant production features.",
+   "locator": {
+    "type": "bbox",
+    "yxyx": [
+     0,
+     0,
+     7572,
+     8192
+    ]
+   },
+   "named_artifacts": [],
+   "cited_in_governing": [],
+   "author_quote_sources": [
+    {
+     "source_file": "AUTHOR_RULINGS_2026-09-25_R95_R97.md",
+     "source_line": 19,
+     "column": 5,
+     "text": "with islands up the cliff factor on coasts to 20%, for karis guran and kethara, give them 10% cliffs"
+    },
+    {
+     "source_file": "AUTHOR_RULINGS_2026-09-25_R95_R97.md",
+     "source_line": 20,
+     "column": 5,
+     "text": "for kal ushar, give it 15%"
+    }
+   ]
+  },
+  {
+   "obligation_id": "OBL-R33-1",
+   "source_id": "R33-1",
+   "date": "2026-09-20",
+   "source_file": "AUTHOR_RULINGS_2026-09-20_R33.md",
+   "source_line": 6,
+   "sheets": [
+    "lp"
+   ],
+   "place": "Cold LP D13 lake districts including LP-E037 and LP-E038",
+   "decision": "Count the designated cold blocks of LP-E038 first (v1 E035). Add stable-seeded connected chunks of cold LP-E037 (v6 E036) to approach 50% of total cold D13 area as closely as possible. Use absolute latitude greater than 55 degrees. The locator covers the eligible denominator, including unselected ground.",
+   "values": [
+    "target closest to 50% of cold lake-district area",
+    "absolute latitude >55 degrees"
+   ],
+   "author_verbatim": "ADQ17 option c accepted, as well as fix on ADQ18 proceed.",
+   "status": "CURRENT",
+   "status_reason": null,
+   "amended_by": null,
+   "carrier": "STAGED_CONTROL",
+   "carrier_evidence": "The archived v1 LP overlay selects 4 of 9 E037 chunks and reports 50.67% of the cold area. Production consumption remains unverified.",
+   "locator": {
+    "type": "cold_district_blocks",
+    "path": "v3_new_world/modeling/intermediates/rf1/districts_20260920_v7/lp_districts.npz",
+    "block_px": 96,
+    "values": [
+     37,
+     38,
+     39,
+     40
+    ],
+    "abs_lat_gt": 55
+   },
+   "named_artifacts": [
+    "v3_new_world/modeling/intermediates/rf1/districts_20260920_v7/lp_districts.json",
+    "v3_new_world/modeling/intermediates/rf1/districts_20260920_v7/lp_districts.npz",
+    "v3_new_world/modeling/intermediates/rf1/glacial_overlay_20260920_v1/glacial_overlay_v1.json",
+    "v3_new_world/modeling/intermediates/rf1/glacial_overlay_20260920_v1/lp_glacial.npz"
+   ],
+   "cited_in_governing": [],
+   "author_quote_sources": [
+    {
+     "source_file": "AUTHOR_RULINGS_2026-09-20_R33.md",
+     "source_line": 4,
+     "column": 16,
+     "text": "ADQ17 option c accepted, as well as fix on ADQ18 proceed."
+    }
+   ]
+  },
+  {
+   "obligation_id": "OBL-R108-3",
+   "source_id": "R108-3",
+   "date": "2026-10-01",
+   "source_file": "AUTHOR_RULINGS_2026-10-01_R108.md",
+   "source_line": 34,
+   "sheets": [
+    "arisca_ulthwain",
+    "lp"
+   ],
+   "place": "Eversummer Islands across LP and Arisca-Ulthwain",
+   "decision": "Use the name Eversummer Islands for all 84 recorded group members. The R41 and round-1 spelling Eversummser Islands remains a historical alias.",
+   "values": [
+    "44 Arisca-Ulthwain members",
+    "40 LP members"
+   ],
+   "author_verbatim": "Eversummer is correct",
+   "status": "CURRENT",
+   "status_reason": null,
+   "amended_by": null,
+   "carrier": "STAGED_CONTROL",
+   "carrier_evidence": "Gazetteer v4 records all member IDs. LP native dry footprints use inventory v3. Production identity consumption remains unverified.",
+   "locator": {
+    "type": "island_footprints",
+    "path": "v3_new_world/modeling/intermediates/rf1/partition_20260924_v17d_lp/lp_partition.npz",
+    "islands": [
+     {
+      "id": "LP-ISL-016",
+      "bbox": [
+       7336,
+       1604,
+       7570,
+       1809
+      ],
+      "pixels": 27847
+     },
+     {
+      "id": "LP-ISL-024",
+      "bbox": [
+       6801,
+       2204,
+       6964,
+       2442
+      ],
+      "pixels": 21504
+     },
+     {
+      "id": "LP-ISL-026",
+      "bbox": [
+       6157,
+       2687,
+       6381,
+       2851
+      ],
+      "pixels": 20530
+     },
+     {
+      "id": "LP-ISL-027",
+      "bbox": [
+       7134,
+       1899,
+       7284,
+       2079
+      ],
+      "pixels": 16986
+     },
+     {
+      "id": "LP-ISL-033",
+      "bbox": [
+       6766,
+       1280,
+       6903,
+       1482
+      ],
+      "pixels": 15788
+     },
+     {
+      "id": "LP-ISL-036",
+      "bbox": [
+       7073,
+       1550,
+       7272,
+       1675
+      ],
+      "pixels": 14676
+     },
+     {
+      "id": "LP-ISL-038",
+      "bbox": [
+       6838,
+       1895,
+       6982,
+       2047
+      ],
+      "pixels": 13661
+     },
+     {
+      "id": "LP-ISL-040",
+      "bbox": [
+       6424,
+       1919,
+       6570,
+       2093
+      ],
+      "pixels": 13018
+     },
+     {
+      "id": "LP-ISL-042",
+      "bbox": [
+       6438,
+       2417,
+       6602,
+       2581
+      ],
+      "pixels": 11042
+     },
+     {
+      "id": "LP-ISL-044",
+      "bbox": [
+       6460,
+       2222,
+       6602,
+       2361
+      ],
+      "pixels": 10788
+     },
+     {
+      "id": "LP-ISL-052",
+      "bbox": [
+       5899,
+       3161,
+       6016,
+       3264
+      ],
+      "pixels": 7433
+     },
+     {
+      "id": "LP-ISL-054",
+      "bbox": [
+       6993,
+       2456,
+       7130,
+       2550
+      ],
+      "pixels": 6901
+     },
+     {
+      "id": "LP-ISL-055",
+      "bbox": [
+       7201,
+       2200,
+       7302,
+       2302
+      ],
+      "pixels": 6586
+     },
+     {
+      "id": "LP-ISL-060",
+      "bbox": [
+       5737,
+       2720,
+       5840,
+       2826
+      ],
+      "pixels": 5563
+     },
+     {
+      "id": "LP-ISL-067",
+      "bbox": [
+       7374,
+       2175,
+       7448,
+       2266
+      ],
+      "pixels": 3983
+     },
+     {
+      "id": "LP-ISL-068",
+      "bbox": [
+       6857,
+       2614,
+       6970,
+       2692
+      ],
+      "pixels": 3825
+     },
+     {
+      "id": "LP-ISL-070",
+      "bbox": [
+       6782,
+       2899,
+       6861,
+       2975
+      ],
+      "pixels": 3480
+     },
+     {
+      "id": "LP-ISL-071",
+      "bbox": [
+       6667,
+       1854,
+       6736,
+       1921
+      ],
+      "pixels": 3081
+     },
+     {
+      "id": "LP-ISL-077",
+      "bbox": [
+       6944,
+       2092,
+       7026,
+       2160
+      ],
+      "pixels": 2691
+     },
+     {
+      "id": "LP-ISL-078",
+      "bbox": [
+       6562,
+       2619,
+       6624,
+       2682
+      ],
+      "pixels": 2679
+     },
+     {
+      "id": "LP-ISL-079",
+      "bbox": [
+       5610,
+       2971,
+       5671,
+       3032
+      ],
+      "pixels": 2589
+     },
+     {
+      "id": "LP-ISL-082",
+      "bbox": [
+       6044,
+       2901,
+       6115,
+       2944
+      ],
+      "pixels": 2353
+     },
+     {
+      "id": "LP-ISL-085",
+      "bbox": [
+       6703,
+       2082,
+       6758,
+       2145
+      ],
+      "pixels": 2242
+     },
+     {
+      "id": "LP-ISL-086",
+      "bbox": [
+       6689,
+       2332,
+       6748,
+       2403
+      ],
+      "pixels": 2197
+     },
+     {
+      "id": "LP-ISL-088",
+      "bbox": [
+       6366,
+       2183,
+       6427,
+       2233
+      ],
+      "pixels": 2191
+     },
+     {
+      "id": "LP-ISL-089",
+      "bbox": [
+       6049,
+       3055,
+       6107,
+       3108
+      ],
+      "pixels": 2177
+     },
+     {
+      "id": "LP-ISL-090",
+      "bbox": [
+       6167,
+       2464,
+       6222,
+       2524
+      ],
+      "pixels": 2169
+     },
+     {
+      "id": "LP-ISL-092",
+      "bbox": [
+       5523,
+       2787,
+       5579,
+       2839
+      ],
+      "pixels": 2054
+     },
+     {
+      "id": "LP-ISL-094",
+      "bbox": [
+       5672,
+       2884,
+       5725,
+       2937
+      ],
+      "pixels": 2029
+     },
+     {
+      "id": "LP-ISL-095",
+      "bbox": [
+       6327,
+       2353,
+       6377,
+       2415
+      ],
+      "pixels": 2025
+     },
+     {
+      "id": "LP-ISL-099",
+      "bbox": [
+       5947,
+       2778,
+       6004,
+       2821
+      ],
+      "pixels": 1834
+     },
+     {
+      "id": "LP-ISL-103",
+      "bbox": [
+       5884,
+       3031,
+       5926,
+       3088
+      ],
+      "pixels": 1754
+     },
+     {
+      "id": "LP-ISL-109",
+      "bbox": [
+       5325,
+       2686,
+       5372,
+       2734
+      ],
+      "pixels": 1699
+     },
+     {
+      "id": "LP-ISL-110",
+      "bbox": [
+       7028,
+       2321,
+       7075,
+       2381
+      ],
+      "pixels": 1649
+     },
+     {
+      "id": "LP-ISL-114",
+      "bbox": [
+       6124,
+       3161,
+       6175,
+       3204
+      ],
+      "pixels": 1493
+     },
+     {
+      "id": "LP-ISL-115",
+      "bbox": [
+       6578,
+       2353,
+       6624,
+       2397
+      ],
+      "pixels": 1465
+     },
+     {
+      "id": "LP-ISL-116",
+      "bbox": [
+       6390,
+       2621,
+       6435,
+       2664
+      ],
+      "pixels": 1429
+     },
+     {
+      "id": "LP-ISL-117",
+      "bbox": [
+       6699,
+       2447,
+       6733,
+       2524
+      ],
+      "pixels": 1377
+     },
+     {
+      "id": "LP-ISL-138",
+      "bbox": [
+       6566,
+       2808,
+       6595,
+       2846
+      ],
+      "pixels": 765
+     },
+     {
+      "id": "LP-ISL-153",
+      "bbox": [
+       6877,
+       2060,
+       6882,
+       2073
+      ],
+      "pixels": 37
+     }
+    ]
+   },
+   "named_artifacts": [
+    "v3_new_world/modeling/intermediates/rf1/island_gazetteer_authored_v4.json",
+    "v3_new_world/modeling/intermediates/rf1/island_inventory_20261001_v3/inventory.json"
+   ],
+   "cited_in_governing": [],
+   "author_quote_sources": [
+    {
+     "source_file": "AUTHOR_RULINGS_2026-10-01_R108.md",
+     "source_line": 35,
+     "column": 5,
+     "text": "Eversummer is correct"
+    }
+   ],
+   "members_by_sheet": {
+    "arisca_ulthwain": [
+     "ARISCA_ULTHWAIN-ISL-007",
+     "ARISCA_ULTHWAIN-ISL-008",
+     "ARISCA_ULTHWAIN-ISL-010",
+     "ARISCA_ULTHWAIN-ISL-011",
+     "ARISCA_ULTHWAIN-ISL-012",
+     "ARISCA_ULTHWAIN-ISL-013",
+     "ARISCA_ULTHWAIN-ISL-014",
+     "ARISCA_ULTHWAIN-ISL-015",
+     "ARISCA_ULTHWAIN-ISL-016",
+     "ARISCA_ULTHWAIN-ISL-017",
+     "ARISCA_ULTHWAIN-ISL-019",
+     "ARISCA_ULTHWAIN-ISL-024",
+     "ARISCA_ULTHWAIN-ISL-030",
+     "ARISCA_ULTHWAIN-ISL-031",
+     "ARISCA_ULTHWAIN-ISL-034",
+     "ARISCA_ULTHWAIN-ISL-036",
+     "ARISCA_ULTHWAIN-ISL-039",
+     "ARISCA_ULTHWAIN-ISL-040",
+     "ARISCA_ULTHWAIN-ISL-041",
+     "ARISCA_ULTHWAIN-ISL-042",
+     "ARISCA_ULTHWAIN-ISL-043",
+     "ARISCA_ULTHWAIN-ISL-044",
+     "ARISCA_ULTHWAIN-ISL-045",
+     "ARISCA_ULTHWAIN-ISL-046",
+     "ARISCA_ULTHWAIN-ISL-047",
+     "ARISCA_ULTHWAIN-ISL-048",
+     "ARISCA_ULTHWAIN-ISL-050",
+     "ARISCA_ULTHWAIN-ISL-051",
+     "ARISCA_ULTHWAIN-ISL-052",
+     "ARISCA_ULTHWAIN-ISL-053",
+     "ARISCA_ULTHWAIN-ISL-054",
+     "ARISCA_ULTHWAIN-ISL-055",
+     "ARISCA_ULTHWAIN-ISL-056",
+     "ARISCA_ULTHWAIN-ISL-057",
+     "ARISCA_ULTHWAIN-ISL-058",
+     "ARISCA_ULTHWAIN-ISL-059",
+     "ARISCA_ULTHWAIN-ISL-060",
+     "ARISCA_ULTHWAIN-ISL-061",
+     "ARISCA_ULTHWAIN-ISL-062",
+     "ARISCA_ULTHWAIN-ISL-064",
+     "ARISCA_ULTHWAIN-ISL-065",
+     "ARISCA_ULTHWAIN-ISL-066",
+     "ARISCA_ULTHWAIN-ISL-067",
+     "ARISCA_ULTHWAIN-ISL-068"
+    ],
+    "lp": [
+     "LP-ISL-016",
+     "LP-ISL-024",
+     "LP-ISL-026",
+     "LP-ISL-027",
+     "LP-ISL-033",
+     "LP-ISL-036",
+     "LP-ISL-038",
+     "LP-ISL-040",
+     "LP-ISL-042",
+     "LP-ISL-044",
+     "LP-ISL-052",
+     "LP-ISL-054",
+     "LP-ISL-055",
+     "LP-ISL-060",
+     "LP-ISL-067",
+     "LP-ISL-068",
+     "LP-ISL-070",
+     "LP-ISL-071",
+     "LP-ISL-077",
+     "LP-ISL-078",
+     "LP-ISL-079",
+     "LP-ISL-082",
+     "LP-ISL-085",
+     "LP-ISL-086",
+     "LP-ISL-088",
+     "LP-ISL-089",
+     "LP-ISL-090",
+     "LP-ISL-092",
+     "LP-ISL-094",
+     "LP-ISL-095",
+     "LP-ISL-099",
+     "LP-ISL-103",
+     "LP-ISL-109",
+     "LP-ISL-110",
+     "LP-ISL-114",
+     "LP-ISL-115",
+     "LP-ISL-116",
+     "LP-ISL-117",
+     "LP-ISL-138",
+     "LP-ISL-153"
+    ]
+   }
   }
  ]
 }

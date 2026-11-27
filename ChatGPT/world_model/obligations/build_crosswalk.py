@@ -106,19 +106,37 @@ add('Angrathan Peninsula', 'Angrathan Peninsula', 'box from R16-5', dict(type='b
 
 # islands
 inv = rd(RF1 + 'island_inventory_20261001_v3/inventory.json')
+gaz = rd(RF1 + 'island_gazetteer_authored_v4.json')
+groups = {i['id']: i['group'] for i in gaz['islands']}
+groups['LP-ISL-097'] = 'Isles of Fain'  # R44-2 and the November 25 author answer and map
+island_groups = {g: [] for g in ('Eversummer Islands', 'Isles of Fain', 'Farhold Islands')}
 for x in inv['islands']:
     if x.get('sheet') != 'lp' or not x.get('gazetteer_id'):
         continue
     y0, x0, y1, x1 = x['bbox_yxyx']
     loc = dict(type='bbox', yxyx=[y0, x0, y1 + 1, x1 + 1])
-    kind = 'island, %s, group %s' % (x.get('size_bin'), x.get('group'))
+    identifier = x['gazetteer_id']
+    group = groups.get(identifier, x.get('group'))
+    if group in island_groups:
+        # inventory stores scipy slice.stop, so its upper native coordinates are exclusive.
+        member = dict(id=identifier, bbox=[y0, x0, y1, x1], pixels=x['px'])
+        island_groups[group].append(member)
+        loc = dict(type='island_footprints', path=PART, islands=[member])
+    kind = 'island, %s, group %s' % (x.get('size_bin'), group)
     add(x['gazetteer_id'], x['gazetteer_id'], kind, loc, 'island inventory v3')
+for group, members in island_groups.items():
+    members.sort(key=lambda m: m['id'])
+    if [m['id'] for m in members] != sorted(k for k, g in groups.items() if k.startswith('LP-') and g == group):
+        raise ValueError('missing or duplicate LP inventory footprint for ' + group)
+    loc = dict(type='island_footprints', path=PART, islands=members)
+    for alias in ([group, 'Eversummser Islands'] if group == 'Eversummer Islands' else [group]):
+        add(alias, group, 'LP members of island group', loc, 'gazetteer v4, inventory v3, R44-2, R108-3 and November 25 answer')
 for alias, g in (('Odar Set', 'LP-ISL-010'), ('Grand Fain', 'LP-ISL-003'), ('Sana Ger', 'LP-ISL-004'), ('Murtal', 'LP-ISL-017'),
                  ('Corprey', 'LP-ISL-030')):
     k = g.upper()
     if k in names:
         add(alias, g, names[k]['kind'], names[k]['locator'], 'gazetteer')
 
-json.dump(dict(schema='lp-place-crosswalk-v1', built='2026-11-25', names=names, links=links, problems=problems),
+json.dump(dict(schema='lp-place-crosswalk-v1', built='2026-11-26', names=names, links=links, problems=problems),
           open(os.path.join(HERE, 'CROSSWALK.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
 print(len(names), 'names;', len(problems), 'alias problems', problems[:5])
