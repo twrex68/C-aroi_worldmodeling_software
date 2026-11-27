@@ -854,3 +854,7 @@ Build the LP terrain at 50 m. Derive the remaining channel levels in 24/74 from 
 ### D-117. LP production volume
 
 Use F:\LP-terrain with a 1 TB ceiling. Retain terrain, water, drainage controls and restart data. Regenerate temporary work as needed. [Production policy](evidence/rg28/EXTERNAL_RETENTION.json)
+
+### D-118 through D-120. Northern fjord systems and the two cleared crossings
+
+D-118 confirms that main fjords and their drawn branches span the northern LP coast. D-119 directs both previously circled R13 mouths to continue into submerged valleys. D-120 supplies the replacement shoreline through both Inkarnate blockers. The upper circle identifies the head of the passage into open sea. The lower-right circle identifies the junction with the passage leading east. Both registered outlet faces fall within their corresponding circles after independent coastline registration. [Author’s words and both maps](evidence/fr28/RULING.md) · [Registered positions](evidence/fr28/locate_r1/out/REGISTRATION.json)
