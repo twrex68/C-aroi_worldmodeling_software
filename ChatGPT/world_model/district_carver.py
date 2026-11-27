@@ -379,6 +379,9 @@ def validate_real_arrays(arrays,root,request,interface):
 def execute(profile_path, root, out, *, resume=False, on_phase=None):
     root,out=Path(root).resolve(),Path(out).resolve()
     p=load_json(profile_path)
+    if p.get('schema') == 'district-carver-lp-bindings-v1':
+        from .lp_district_window import execute_binding
+        return execute_binding(p, root, out, resume=resume, on_phase=on_phase)
     real_bounded=p.get('schema')=='district-carver-real-unit-v2'
     real_network=p.get('schema')=='district-carver-real-unit-v3'
     real_route=real_bounded or real_network or p.get('schema')=='district-carver-real-unit-v1'
@@ -468,6 +471,11 @@ def execute(profile_path, root, out, *, resume=False, on_phase=None):
         if saved:
             require(resume,'Existing generation requires explicit resume')
             return saved[0]['state']
+        if real_route:
+            from .lp_terrain_bindings import legacy_frame_layers
+            mapped = legacy_frame_layers(p['metric_frame'])
+            require(not mapped, 'Legacy plains pilot cannot generate on D-107 mapped ground; '
+                    'use the LP terrain binding request: ' + ', '.join(mapped))
         require(not (out/'REPAIR_REFUSAL.json').exists() and not (out/'REFUSED_STAGES.npz').exists(),
             'Refused generation is retained; a new reviewed recipe and output are required')
         require(resume or not list((out/'journal').iterdir()),'Interrupted publication requires explicit resume')

@@ -804,3 +804,9 @@ The archive authorization covers R43-1 and R89-1 for the saved attempt 26 footpr
 ### D-107. The author's map defines the uplifted sea bed, surrounding plains, rift bed and northern fjord overlap
 
 The [author's words and drawing](obligations/records/lp_geology_20261127/RULING.md) settle the review requested in D-106. The yellow 30% fill is the uplifted bed and the orange fill is surrounding high plains. Yellow diagonals identify the trapped, depressed rift bed. Red diagonals identify fjord country, including the slight overlap with uplifted sea bed near Wuran and Osul. This map supersedes the proposed LP-E021 diagonal.
+
+### D-108. Use the author's map for the LP production bindings
+
+The author wrote: "proceed with the LP terrain production work using this map for the terrain bindings, and surface any remaining decisions you need from me".
+
+Use D-107 on the normal terrain request path and in the 96-native-pixel LP block inventory. Carry the existing fine geography, authored elevations, routes and exceptions. The block inventory and binding readbacks may read the sheet and record unresolved production obligations. Height construction remains subject to its feature, routing and attempt releases.

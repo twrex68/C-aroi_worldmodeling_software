@@ -1,0 +1,51 @@
+{
+  "schema": "lp-geology-controls-v1",
+  "map_authority": "D-107",
+  "vertical_datum": "planet_mean_sea_level",
+  "layers": {
+    "uplifted_seabed": {
+      "obligation": "OBL-D107-UPLIFTED-SEABED",
+      "regional_base_ft": [3000, 5000],
+      "regional_base_m": [914.4, 1524.0],
+      "scope": "Inter-range country identified in the 25 November ruling, with mountains and varied plains rising from its base. Northern painted land has a ruled substrate. The elevation extension is pending.",
+      "source_ids": ["OBL-FRONT-SEAFLOOR-2026-11-25", "OBL-E021-2026-11-25"]
+    },
+    "high_plains": {
+      "obligation": "OBL-D107-HIGH-PLAINS",
+      "regional_base_m": null,
+      "scope": "Surrounding high plains shown in orange. R23-2 has an 800 to 1,500 m pre-erosion range in selected continental interiors. Which ground uses that range remains a distinct binding.",
+      "source_ids": ["OBL-R23-2"]
+    },
+    "rift_seabed": {
+      "obligation": "OBL-D107-RIFT-SEABED",
+      "ordinary_floor_m": [-300, -200],
+      "scope": "Cracked ordinary rift floor within the detailed R78-2 footprint. The four deeper Sil craters, canyon cuts, horst, rim and mountains need separate feature masks before constructing or testing a floor. Negative elevation here can be dry land.",
+      "floor_source": {"path": "canon_final/CEAROI_STAR_AND_CLIMATE_v13.md", "line": 177, "sha256": "d83f9e97d1cf561a5d8e6b5ce767cd26c895274d6937fdd77ed7a82ac686f5c7"},
+      "source_ids": ["OBL-R35-1", "OBL-R78-2", "OBL-R80-1", "OBL-R80-2", "OBL-R80-3"]
+    },
+    "fjord_country": {
+      "obligation": "OBL-D107-FJORD-COUNTRY",
+      "ew_profile_m": {
+        "centre": {"mean": 2000, "high_points": 2500},
+        "one_third_out": {"mean": 1500, "high_points": 2000},
+        "ends": {"mean": 700, "high_points": 1000}
+      },
+      "inland_transition_km": 150,
+      "scope": "Apply the smooth regional upland profile inside the confirmed fjord district. Drawn ranges can rise above the regional base.",
+      "source_ids": ["OBL-R94-1", "OBL-R122-1", "OBL-R125-1"]
+    },
+    "fjord_uplift_overlap": {
+      "obligation": "OBL-D107-FJORD-UPLIFT-OVERLAP",
+      "substrate": "uplifted_seabed",
+      "surface": "fjord_country",
+      "scope": "Retain the two assignments near Wuran and Osul. Bind inherited surface controls once. This overlap supplies no additive height offset."
+    }
+  },
+  "named_lakes": {
+    "profile": "ChatGPT/world_model/profiles/carrand_middle_elevation_approval_v1.json",
+    "sha256": "1500cbd1efc3607706f681a1f688440ce0e6d995f96d3d9b8cb93aa14b5b67a7",
+    "value_fields": ["design_surface_m", "required_plain_mean_m"],
+    "scope": "Preserve the selected underlying water levels and their local plain means. The independent lake-country treatment spans about 125 miles from the four shores.",
+    "source_ids": ["OBL-LAKE-COUNTRY-2026-11-25", "OBL-carrand-middle-elevation-approval-v1", "OBL-R12-2"]
+  }
+}
