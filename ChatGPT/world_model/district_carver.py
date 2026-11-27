@@ -473,8 +473,8 @@ def execute(profile_path, root, out, *, resume=False, on_phase=None):
             return saved[0]['state']
         if real_route:
             from .lp_terrain_bindings import legacy_frame_layers
-            mapped = legacy_frame_layers(p['metric_frame'])
-            require(not mapped, 'Legacy plains pilot cannot generate on D-107 mapped ground; '
+            mapped = legacy_frame_layers(p['metric_frame'],root)
+            require(not mapped, 'Legacy plains pilot cannot generate on ruled LP ground; '
                     'use the LP terrain binding request: ' + ', '.join(mapped))
         require(not (out/'REPAIR_REFUSAL.json').exists() and not (out/'REFUSED_STAGES.npz').exists(),
             'Refused generation is retained; a new reviewed recipe and output are required')

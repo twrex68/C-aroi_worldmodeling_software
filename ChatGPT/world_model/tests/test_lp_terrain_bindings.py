@@ -10,13 +10,21 @@ import numpy as np
 from world_model.contracts import ContractError
 from world_model.district_carver import execute
 from world_model.lp_district_window import grid_window, rift_window
+from world_model.lp_plain_blends import EXPECTED_CODES, PlainBlends
 from world_model.lp_terrain_bindings import FJORD, HIGH_PLAINS, RIFT, UPLIFT, LPGeologyMap, legacy_frame_layers
 
 
 def fixture():
     paint = np.array([[UPLIFT, HIGH_PLAINS, RIFT, FJORD, UPLIFT | FJORD],
                       [0, 0, UPLIFT, RIFT, FJORD]], dtype=np.uint8)
-    return LPGeologyMap(paint, np.eye(3), {'map_authority':'test'}, {'layers':{}, 'named_lakes':{'lakes':{}}})
+    return LPGeologyMap(paint, np.eye(3), {'map_authority':'test'},
+        {'layers':{}, 'named_lakes':{'lakes':{}}, 'adjoining_plain_blends':{'path':'fixture','sha256':'fixture'}})
+
+
+def plain_fixture(blocks=None):
+    return PlainBlends(dict(schema='lp-adjoining-plain-blends-v1',authority='D-110',
+                            codes=EXPECTED_CODES,blocks=blocks or [],block_width=96,weight_scale=10000,
+                            native_shape=[7572,8192],native_cells=sum(b['cells'] for b in blocks or [])))
 
 
 class LPBindingTests(unittest.TestCase):
@@ -36,15 +44,31 @@ class LPBindingTests(unittest.TestCase):
         fine_fjord = np.array([False,False,False,False,True])
         bound = atlas.bind(0, x, land=land, fjord_district=fine_fjord)
         np.testing.assert_array_equal(bound['bound_bits'],[0,HIGH_PLAINS,0,0,UPLIFT|FJORD])
-        np.testing.assert_array_equal(bound['held_bits'],[0,0,RIFT,FJORD,0])
+        np.testing.assert_array_equal(bound['held_bits'],[0,0,RIFT,0,0])
+        np.testing.assert_array_equal(bound['disagreement_bits'],[0,0,0,FJORD,0])
         fine_fjord[-1] = False
         # Losing the fjord match leaves the same northern substrate.
         bound = atlas.bind(0,x,land=land,rift_floor=np.array([True,False,True,False,False]),
                            fjord_district=fine_fjord)
         np.testing.assert_array_equal(bound['bound_bits'],[0,HIGH_PLAINS,RIFT,0,UPLIFT])
-        np.testing.assert_array_equal(bound['held_bits'],[0,0,0,FJORD,FJORD])
+        np.testing.assert_array_equal(bound['held_bits'],0)
+        np.testing.assert_array_equal(bound['disagreement_bits'],[0,0,0,FJORD,FJORD])
         with self.assertRaises(ContractError):
             atlas.bind(0,x,land=land.astype(np.uint8))
+
+    def test_fine_outline_owns_unpainted_land_and_crosses_the_artwork_edge(self):
+        atlas = fixture()
+        x = np.array([2,4,5,6])
+        land = np.array([True,True,True,False])
+        # Retain independent raised bed on a northern disagreement. Bind the
+        # authoritative rift outside the artwork. Protected water stays clear.
+        assigned = atlas.bind(0,x,land=land,rift_floor=np.array([False,False,True,True]),
+                              fjord_district=np.array([True,True,False,True]))
+        np.testing.assert_array_equal(assigned['source_bits'],[RIFT,UPLIFT|FJORD,0,0])
+        np.testing.assert_array_equal(assigned['bound_bits'],[FJORD,UPLIFT|FJORD,RIFT,0])
+        np.testing.assert_array_equal(assigned['disagreement_bits'],[RIFT|FJORD,0,0,0])
+        np.testing.assert_array_equal(assigned['covered'],[True,True,False,False])
+        np.testing.assert_array_equal(assigned['held_bits'],0)
 
     def test_district_execute_requires_gate_and_roundtrips_cell_bindings(self):
         with TemporaryDirectory() as tmp:
@@ -62,18 +86,26 @@ class LPBindingTests(unittest.TestCase):
             native = dict(land=np.ones((2,5),bool),named_lake_id=np.zeros((2,5),np.uint8),rift_floor=(atlas.artwork & RIFT)!=0,
                           fjord_district=(atlas.artwork & FJORD)!=0)
             native['land'][0,0] = False
+            blend = plain_fixture([dict(block_y=0,block_x=0,cells=1,spans=[[1,0,1]],weights=[[8500,1500,0,0,0,0]])])
+            native['fjord_district'][0,4] = False
             with patch('world_model.lp_district_window.declared.require_inside') as gate, \
+                 patch.object(PlainBlends,'load',return_value=blend), \
                  patch('world_model.lp_district_window.LPGeologyMap.load',return_value=atlas), \
                  patch('world_model.lp_district_window.native_controls',return_value=(native,{})):
                 result = execute(profile,root,out)
                 gate.assert_called_once_with('lp',request['native_bbox'],root=root)
                 self.assertFalse(result['real_unit_generated'])
-                self.assertEqual(result['counts']['bound_bits']['fjord_uplift_overlap'],1)
+                self.assertEqual(result['counts']['bound_bits']['fjord_uplift_overlap'],0)
+                self.assertEqual(result['fine_control_disagreement_cells'],1)
+                self.assertEqual(result['adjoining_plain_cells'],1)
                 record = json.loads((out/'journal/commit-000001.json').read_bytes())
                 with np.load(out/'journal'/record['blob']['path']) as fields:
-                    self.assertEqual(int(fields['bound_bits'][0,-1]),UPLIFT|FJORD)
+                    self.assertEqual(int(fields['bound_bits'][0,-1]),UPLIFT)
+                    self.assertEqual(int(fields['disagreement_bits'][0,-1]),FJORD)
+                    self.assertEqual(int(fields['held_bits'][0,-1]),0)
                     self.assertEqual(int(fields['source_bits'][0,0]),UPLIFT)
                     self.assertEqual(int(fields['bound_bits'][0,0]),0)
+                    np.testing.assert_array_equal(fields['adjoining_plain_weights'][1,0],[8500,1500,0,0,0,0])
                 self.assertEqual(execute(profile,root,out,resume=True), result)
                 request['operation'] = 'carve'
                 profile.write_text(json.dumps(request))
@@ -106,11 +138,23 @@ class LPBindingTests(unittest.TestCase):
         north,west = reg.latlon(10.,10.)
         south,east = reg.latlon(30.,30.)
         terrain = np.zeros((50,50),np.uint8)
-        terrain[20,20] = UPLIFT|FJORD
+        terrain[20,20] = UPLIFT
         frame = dict(H=20,W=20,lat_n=float(north),lon_w=float(west),dlat_deg=float(north-south)/20,
                      dlon_deg=float(east-west)/20)
-        with patch.object(LPGeologyMap,'load',return_value=LPGeologyMap(terrain,np.eye(3),{},{})):
-            self.assertEqual(legacy_frame_layers(frame),['uplifted_seabed','fjord_country'])
+        def native(data,box,stages):
+            a,b,c,d=box
+            land=np.ones((c-a,d-b),bool)
+            fjord=np.zeros_like(land)
+            fjord[20-a,20-b]=True
+            return dict(land=land,rift_floor=np.zeros_like(land),fjord_district=fjord),{}
+        blend = plain_fixture([dict(block_y=0,block_x=0,cells=1,spans=[[25,25,26]],weights=[[10000,0,0,0,0,0]])])
+        with patch.object(LPGeologyMap,'load',return_value=LPGeologyMap(terrain,np.eye(3),{},fixture().controls)), \
+             patch.object(PlainBlends,'load',return_value=blend), \
+             patch('world_model.lp_terrain_bindings.legacy_box_may_have_bindings',return_value=True), \
+             patch('world_model.lp_district_window.declared.require_inside') as gate, \
+             patch('world_model.lp_district_window.native_controls',side_effect=native):
+            self.assertEqual(legacy_frame_layers(frame),['adjoining plain blend','uplifted_seabed','fjord_country'])
+            gate.assert_called_once()
 
 
 if __name__ == '__main__':

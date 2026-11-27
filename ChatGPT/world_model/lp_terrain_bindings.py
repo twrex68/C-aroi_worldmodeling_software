@@ -129,11 +129,10 @@ class LPGeologyMap:
         return self._sample_with_coverage(native_y, native_x)[0]
 
     def bind(self, native_y, native_x, *, land, rift_floor=None, fjord_district=None):
-        """Retain the original map and qualify land assignments with finer native controls.
+        """Use the D-107 substrate and D-110 detailed dry rift/fjord outlines.
 
-        Missing or differing feature outlines hold that feature at the queried
-        sample. At a northern disagreement the independently ruled substrate
-        survives. Water never receives land relief.
+        Disagreement is measured only where both sources cover the land cell.
+        A missing fine control leaves the painted feature unbound.
         """
         source, covered = self._sample_with_coverage(native_y, native_x)
         land = np.asarray(land)
@@ -142,6 +141,7 @@ class LPGeologyMap:
         dry = np.where(land, source, np.uint8(0))
         bound = dry & np.uint8(UPLIFT | HIGH_PLAINS)
         held = np.zeros_like(dry)
+        disagreement = np.zeros_like(dry)
         for bit, finer in ((RIFT, rift_floor), (FJORD, fjord_district)):
             depicted = (dry & bit) != 0
             if finer is None:
@@ -150,19 +150,18 @@ class LPGeologyMap:
             finer = np.asarray(finer)
             if finer.dtype != bool or finer.shape != dry.shape:
                 raise ContractError('Native feature outline must match the sampled coordinates')
-            bound |= np.where(finer & depicted, np.uint8(bit), np.uint8(0))
-            held |= np.where(covered & land & (depicted != finer), np.uint8(bit), np.uint8(0))
-        return dict(source_bits=source, bound_bits=bound, held_bits=held, covered=covered)
+            bound |= np.where(land & finer, np.uint8(bit), np.uint8(0))
+            disagreement |= np.where(covered & land & (depicted != finer), np.uint8(bit), np.uint8(0))
+        return dict(source_bits=source, bound_bits=bound, held_bits=held,
+                    disagreement_bits=disagreement, covered=covered)
 
 
-def legacy_frame_layers(frame):
-    """Check the complete footprint of a validated legacy LP height profile against D-107.
-
-    LP's native registration and screenshot are both north-up. The four frame
-    corners bound the source pixels exactly; even a small interior feature is
-    detected. Include shared border pixels conservatively at a map edge.
-    """
+def legacy_frame_layers(frame, root=None):
+    """Find current authored bindings anywhere in the approved legacy height footprint."""
     from cearoi_native_geom_v1 import NativeTransform
+    from .lp_district_window import native_controls
+    from .lp_plain_blends import PlainBlends
+    from .obligations import declared
 
     route = 'v3_new_world/modeling/intermediates/rf1/c1/refit_drymatched_20260918/lp/candidate_transform.json'
     path = MODEL.parents[1]/route
@@ -176,11 +175,41 @@ def legacy_frame_layers(frame):
     wrap = 360*round((origin[1]-centre)/360)
     corners = np.array([[ns, ew+wrap] for ns in (north,south) for ew in (west,east)])
     native_xy = np.linalg.solve(transform,(corners-origin).T)
+    x,y = np.floor(native_xy+.5).astype(int)
+    y0,x0 = max(0,int(y.min())), max(0,int(x.min()))
+    y1,x1 = min(NATIVE_SHAPE[0], int(y.max())+1), min(NATIVE_SHAPE[1], int(x.max())+1)
+    if y0 >= y1 or x0 >= x1:
+        return []
+    box = [y0,x0,y1,x1]
+    if not legacy_box_may_have_bindings(box):
+        return []
+    data = Path(root) if root is not None else MODEL.parents[1]
+    declared.require_inside('lp',box,root=data)
     atlas = LPGeologyMap.load()
-    source_xy = atlas.inverse @ np.vstack((native_xy,np.ones(4)))
-    x, y = np.floor(source_xy[:2] + .5).astype(int)
-    h,w = atlas.artwork.shape
-    region = atlas.artwork[max(0,y.min()):max(0,min(h,y.max()+1)),
-                           max(0,x.min()):max(0,min(w,x.max()+1))]
-    combined = int(np.bitwise_or.reduce(region, axis=None, initial=np.uint8(0)))
-    return [name for name,bit in LAYERS.items() if combined & bit]
+    blends = PlainBlends.load(MODEL.parents[1],atlas.controls['adjoining_plain_blends'])
+    groups = ['adjoining plain blend'] if next(blends.intersect(box),None) is not None else []
+    fields,_ = native_controls(data,box,atlas.controls['named_lakes']['lakes'])
+    assigned = atlas.bind(np.arange(y0,y1)[:,None],np.arange(x0,x1)[None,:],land=fields['land'],
+                          rift_floor=fields['rift_floor'],fjord_district=fields['fjord_district'])
+    bits = int(np.bitwise_or.reduce(assigned['bound_bits'],axis=None,initial=np.uint8(0)))
+    groups.extend(name for name,bit in LAYERS.items() if bits & bit)
+    return groups
+
+
+def legacy_box_may_have_bindings(box):
+    """Use the checked dry-cell counts to skip native I/O for entirely unbound blocks."""
+    table = MODEL/'evidence/bd27/blocks_r1/out/BLOCK_BINDINGS.json'
+    checked_sha(table,'cb7357fdccf97689d9e9df5eae0ba1ed3d29167b7e35616224e7216cd9979d29')
+    doc = load_json(table)
+    width = doc['block_width']
+    column = {key:i for i,key in enumerate(doc['columns'])}
+    top,left,bottom,right = box
+    blend_blocks = {(r['block_y'],r['block_x']) for r in doc['residual_high_plain_blocks'] if r['unresolved_cells']}
+    for row in doc['rows']:
+        by,bx = row[column['block_y']],row[column['block_x']]
+        if not (top//width <= by <= (bottom-1)//width and left//width <= bx <= (right-1)//width):
+            continue
+        if ((by,bx) in blend_blocks or row[column['fine_fjord_cells']] or row[column['fine_rift_cells']]
+                or any(word & (UPLIFT|HIGH_PLAINS) and n for word,n in row[column['source_geology']])):
+            return True
+    return False
