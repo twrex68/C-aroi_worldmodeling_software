@@ -7,7 +7,7 @@ from scipy.sparse.linalg import spsolve
 
 from .contracts import ContractError
 from .lake_plain_ring import measure_stage
-from .safe_io import file_identity
+from .safe_io import file_identity, load_json
 
 
 SOURCE_RING = Path(__file__).resolve().parent/'evidence/lk28/ring_r1/out/RING.npz'
@@ -15,6 +15,10 @@ SOURCE_RING_SHA256 = 'c863699505f0aca038eddfc6137c2a61a2892376b1fade19095772eebc
 NETWORK = Path(__file__).resolve().parent/'evidence/cg27/stages_r2/out/NETWORK.npz'
 NETWORK_SHA256 = '41b6a43b8ee2406a4c26d2304016d3af09c159feb701ae362856d2fe158aaf16'
 NETWORK_BOX = (2278,6651,2369,7131)
+REGIONAL_DATUM = Path(__file__).resolve().parent/'evidence/ro28/region_r1/out/REGIONAL_STAGE.json'
+DATUM_SHA256 = 'd4cc08181eedfa9d92a8fff0e02912e4ef5800020388e640ddd972c06f3506c8'
+BANK_TARGETS = REGIONAL_DATUM.parents[2]/'check_r2/out/BANK_CONTROLS.json'
+BANK_SHA256 = '1753bf859a6edb37ce4141851cbb5fefeeaf4c3300160753760ed4363f7d27b4'
 
 
 def require(condition, message):
@@ -45,6 +49,30 @@ def water_levels_from_ring(stage_fraction, native_yx, rebuilt_mean_height_m):
     lake_stage=measure['lake_stage_m']
     require(lake_stage is not None and lake_stage>0,'Complete rebuilt lake-ring heights must place the lake above sea')
     return lake_stage*fraction
+
+
+def regional_lake_head_m():
+    """Use the measured R12-2 datum for LP lake 2 on the current regional build."""
+    require(file_identity(REGIONAL_DATUM)['sha256']==DATUM_SHA256, 'Regional lake datum changed')
+    report=load_json(REGIONAL_DATUM)
+    head=report['lake_stage_m']
+    require(report['status']=='PASS' and report['ring_sha256']==SOURCE_RING_SHA256 and
+            head==report['regional_plain_mean_m']-35 and head>0, 'Invalid regional R12-2 datum')
+    return head
+
+
+def dry_bank_targets(box):
+    """Dry-centre minimums at banks that the local regional grade would submerge."""
+    require(file_identity(BANK_TARGETS)['sha256']==BANK_SHA256, 'Changed dry-bank controls')
+    controls=load_json(BANK_TARGETS)
+    require(controls['regional_stage_sha256']==DATUM_SHA256, 'Dry-bank datum mismatch')
+    y,x,bottom,right=box
+    targets=np.full((bottom-y,right-x),np.nan)
+    for entry in controls['affected_dry_native_cells']:
+        r,c=entry['dry_native_yx']
+        if y<=r<bottom and x<=c<right:
+            targets[r-y,c-x]=entry['native_dry_centre_target_m']
+    return targets
 
 
 def stage_window(box):

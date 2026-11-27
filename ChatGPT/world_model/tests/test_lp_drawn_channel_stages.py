@@ -3,10 +3,13 @@ import unittest
 import numpy as np
 
 from world_model.contracts import ContractError
-from world_model.lp_drawn_channel_stages import SOURCE_RING, stage_network, water_levels_from_ring
+from world_model.lp_drawn_channel_stages import SOURCE_RING, regional_lake_head_m, stage_network, water_levels_from_ring
 
 
 class DrawnChannelWaterTests(unittest.TestCase):
+    def test_regional_head_reproduces_the_current_shore_plain_datum(self):
+        self.assertAlmostEqual(regional_lake_head_m()+35.,293.0877533341884,places=8)
+
     @staticmethod
     def line(n):
         water=np.zeros((5,n+2),bool)

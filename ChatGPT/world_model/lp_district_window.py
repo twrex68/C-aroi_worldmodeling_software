@@ -131,16 +131,26 @@ def execute_binding(profile, root, out, *, resume=False, on_phase=None):
     fields.update(native)
     north,west,south,east=lp_drawn_channel_stages.NETWORK_BOX
     if box[0]<south and box[1]<east and box[2]>north and box[3]>west:
+        banks=lp_drawn_channel_stages.dry_bank_targets(box)
+        if np.isfinite(banks).any():
+            if np.any(np.isfinite(banks) & ~native['land']):
+                raise ContractError('Dry-bank elevation control crossed a native water cell')
+            fields['northeastern_dry_bank_minimum_m']=banks
+            sources['northeastern_dry_bank_sha256']=lp_drawn_channel_stages.BANK_SHA256
         stages=lp_drawn_channel_stages.stage_window(box)
         if np.isfinite(stages).any():
             if np.any(native['land'] & np.isfinite(stages)):
                 raise ContractError('Drawn-channel water surface crossed a native land cell')
             fields['northeastern_drawn_drain_stage_fraction']=stages
+            lake_head=lp_drawn_channel_stages.regional_lake_head_m()
+            fields['northeastern_drawn_drain_water_surface_m']=stages*lake_head
             sources['northeastern_drawn_drain']=dict(
                 network_sha256=lp_drawn_channel_stages.NETWORK_SHA256,
                 ring_sha256=lp_drawn_channel_stages.SOURCE_RING_SHA256,
                 stage_fraction_units='dimensionless fraction of source lake head above 0 m ocean',
-                fixed_marine_stage_m=0.,absolute_lake_stage_m=None,
+                fixed_marine_stage_m=0.,absolute_lake_stage_m=lake_head,
+                regional_datum_sha256=lp_drawn_channel_stages.DATUM_SHA256,
+                vertical_reference='metres above planet mean sea level on the current regional terrain',
                 ring_rule='R12-2 weighted complete rebuilt plain-ring mean minus 35 m')
     if 'mega_rivers' in atlas.controls:
         guide, sources['mega_rivers'] = lp_mega_rivers.native_window(
@@ -191,7 +201,7 @@ def execute_binding(profile, root, out, *, resume=False, on_phase=None):
                          'lp_level_plain_bindings.py')}
     if profile.get('include_northern_guide'):
         code['lp_channel_spine.py'] = file_identity(MODEL/'lp_channel_spine.py')['sha256']
-    if 'northeastern_drawn_drain' in sources:
+    if 'northeastern_drawn_drain' in sources or 'northeastern_dry_bank_sha256' in sources:
         for name in ('lp_drawn_channel_stages.py','lake_plain_ring.py'):
             code[name]=file_identity(MODEL/name)['sha256']
     if 'mega_rivers' in atlas.controls:
