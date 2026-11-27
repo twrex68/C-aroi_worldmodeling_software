@@ -66,6 +66,9 @@ def resolve_basin_routes(registry_rows):
             _require(route.get('corridor_status') == 'unresolved', f'{basin} lacks the schematic corridor status')
         by_basin[basin] = dict(native_label=label, source_obligation=oid, status=status, legs=deepcopy(legs),
                               corridor_status=route.get('corridor_status'))
+        for evidence in ('checked_native_candidate','confirmed_bay','rough_valley_trials'):
+            if evidence in route:
+                by_basin[basin][evidence] = deepcopy(route[evidence])
         by_label[label] = basin
 
     # The two aggregate geography rulings give independent native-label rosters.
