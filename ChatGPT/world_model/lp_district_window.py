@@ -10,6 +10,7 @@ from numpy.lib import format as npformat
 from .checkpoint import CheckpointStore
 from .completion import canonical_bytes
 from .contracts import ContractError, exact_keys
+from .lp_named_lake_controls import LAKE_IDS, named_lake_window
 from .lp_terrain_bindings import (FJORD, LAYERS, MODEL, NATIVE_SHAPE, OVERLAP, UPLIFT,
                                   LPGeologyMap, checked_sha)
 from .obligations import declared
@@ -65,7 +66,7 @@ def rift_window(path, box):
     return result
 
 
-def native_controls(root, box):
+def native_controls(root, box, stages):
     paths, sources = {}, {}
     for name, (rel, expected) in INPUTS.items():
         path = resolve_asset(root, rel)
@@ -81,19 +82,26 @@ def native_controls(root, box):
     proof = load_json(evidence)['source_records']
     if proof['partition']['sha256'] != sources['partition']['sha256']:
         raise ContractError('Named lake containment is for a different partition')
-    lakes = {}
+    lakes, signed_beds = {}, {}
     for lake in load_json(approval)['accepted_lakes']:
         item = lake['payload']
         control = proof[lake['lake']]
         if item['path'] != control['path'] or item['sha256'] != control['sha256'] or control['older_partition_nonlake_cells'] != 0:
             raise ContractError('Named lake needs a separate qualified water mask')
-        lakes[lake['lake']] = checked_sha(resolve_asset(root,item['path']), item['sha256'])
+        target_bed = stages[lake['lake']]['bed_payload']
+        if (target_bed['path'], target_bed['sha256']) != (item['path'], item['sha256']):
+            raise ContractError('Current stage refers to a different signed bed: ' + lake['lake'])
+        path = resolve_asset(root,item['path'])
+        lakes[lake['lake']] = checked_sha(path, item['sha256'])
+        signed_beds[lake['lake']] = (path, control)
     sources['named_lake_bed_sha256'] = lakes
     classes = grid_window(paths['partition'], 'cls', box)
     lake_id = grid_window(paths['partition'], 'lake_id', box)
     land = (classes >= 4) & (lake_id == 0)
-    return dict(land=land, rift_floor=rift_window(paths['rift_floor'],box),
-                fjord_district=grid_window(paths['fjord_district'],'lp',box) != 0), sources
+    fields = named_lake_window(box, land, signed_beds, stages)
+    fields.update(land=land, rift_floor=rift_window(paths['rift_floor'],box),
+                  fjord_district=grid_window(paths['fjord_district'],'lp',box) != 0)
+    return fields, sources
 
 
 def execute_binding(profile, root, out, *, resume=False, on_phase=None):
@@ -106,10 +114,11 @@ def execute_binding(profile, root, out, *, resume=False, on_phase=None):
         raise ContractError('Exact half-open native LP pixel bounds required')
     declared.require_inside('lp', box, root=root)
     atlas = LPGeologyMap.load()
-    native, sources = native_controls(root, box)
+    native, sources = native_controls(root, box, atlas.controls['named_lakes']['lakes'])
     yy = np.arange(box[0],box[2])[:,None]
     xx = np.arange(box[1],box[3])[None,:]
-    fields = atlas.bind(yy, xx, **native)
+    fields = atlas.bind(yy, xx, land=native['land'], rift_floor=native['rift_floor'],
+                        fjord_district=native['fjord_district'])
     fields.update(native)
     layers = dict(LAYERS, **{OVERLAP: UPLIFT | FJORD})
     counts = {field: {name:int(np.count_nonzero((fields[field] & bit) == bit))
@@ -122,10 +131,12 @@ def execute_binding(profile, root, out, *, resume=False, on_phase=None):
     # Hash the active adapter alongside the controls. All public destinations
     # depend on the same signature, so resume cannot reuse different bindings.
     code = {name:file_identity(MODEL/name)['sha256']
-            for name in ('district_carver.py','lp_terrain_bindings.py','lp_district_window.py')}
+            for name in ('district_carver.py','lp_terrain_bindings.py','lp_district_window.py','lp_named_lake_controls.py')}
     state = dict(schema='lp-terrain-binding-result-v1', status='REGIONAL_BINDINGS_COMPUTED',
         request=profile, map=atlas.provenance, geography=sources, code=code, counts=counts,
         land_cells=int(native['land'].sum()), water_cells=int((~native['land']).sum()),
+        named_lake_codes=LAKE_IDS,
+        named_lake_cells={name:int(np.count_nonzero(native['named_lake_id']==code)) for name,code in LAKE_IDS.items()},
         fine_control_disagreement_cells=int(np.count_nonzero(fields['held_bits'])),
         layer_controls=atlas.controls, height_dispatch='HELD_PENDING_QUALIFIED_OPERATORS_AND_CONTROLS',
         real_unit_generated=False, scientific_acceptance=False)

@@ -15,7 +15,7 @@ The production objective is unchanged: a reviewable, reproducible LP build with 
 | Step 1, instance bindings | 105 instances, each one subclass | Block-level binding table. The 15 large plains are mixtures. Roles (front, hinterland, margin, interior) are bound and passed to operators |
 | Class list | Twelve LP classes | Adds high lake and valley country around the interior lake system (no class, bank or operator yet) and the hinterland form as its own operator. The part of LP-E021 between Kav Oritha and Kav Alar/Num Ista is varied raised sea bed. The D-107 map supplies the geographic extent, surrounding high plains, eastern rift bed and northern fjord overlap. Northern-coast high plains inside the fjord outlines are fjordland |
 | Fjord coast | D15 instances from the inventory | The author's nine outlined fjord districts (R121-6, R125) with the R94 upland profile and drawn strokes. On LP the district mask covers 13.5% of the sheet's cells |
-| Interior lakes | Levels as on the parent surface (84.5 m for the Carrand system) | 645, 605, 550 and 1,045 m, plains at surface plus 35 m and at least 500 m, with the connector, the five-step falls and the approved beds |
+| Interior lakes | Levels as on the parent surface (84.5 m for the Carrand system) | D-109 individual water targets are Osul 853.440 m, Wuran 874.776 m, Carrand 914.400 m and Saral 1,280.160 m. The local plain-ring means sit 35 m above each lake and exceed the 500 m plain minimum. Preserve approved bed depths and two-way powered navigation on the inland system. The five-step falls into the sea require transfer to airships. [Current targets](profiles/lp_d109_water_and_high_plains_v1.json) |
 | Tiles and dispatch | Open decision 7 | Answered yes: overlapping trunk-rooted tiles, district dispatch, valleys across tile edges at shared heights |
 | Sea floor | Sill and stage extracts; old depths measured for comparison | Fresh geometry from a province registry (R117-3). Old depths are never controls. Surveys are references for a profile class, not cells to reconstruct |
 | Shape checks | Envelopes plus review | Comparisons only. The author's eye on a like-for-like plate decides shape |
@@ -56,15 +56,13 @@ Stages are those of the [terrain build series](../../consulting%20-%20claude/pro
 | S8 Other sheets | 141 unverified rows; September controls | Locators, verification, ledgers, bindings, extra classes | As LP, per sheet | Base verification of one sheet | Unlocatable row | Per sheet | Per-sheet confirmations |
 | S9 World | Stitch library | Seams, world ocean, feedback cycle, delivery | One consistent readback | Edited-district rebuild | Storage above headroom | All | Retention decision; release |
 
-**Immediate action.** Complete the committed-revision attestation and merge under D-105. The branch verification is recorded in [the S0 report](evidence/s025/REPORT.md).
-**Next two:** S1 for LP together with S2; then S3 with its one plate.
-**In parallel from S3:** the S4 drainage skeleton, which needs no attempt, and bank qualification for plains subtypes and the hinterland.
+PR 104 merged under D-105. The S3 inventory now covers 3,907 native blocks and all 105 districts. The author released one confirmation plate. Review corrections by block row and column, then use the confirmed bindings in S4 and S5. The basin graph carries all 16 routed legs. Fifteen source basins still need physical corridors and two-size tile readbacks. Bank qualification for plains and the collision hinterland continues alongside S4. [Block verification](evidence/bd27/REPORT.md) · [Current water and terrain bindings](evidence/hv27/REPORT.md) · [S3 confirmation plate](evidence/bp27/REPORT.md)
 
 Order inside S5 is by land area from the ledger: plains (54.8%), collision range hinterland and front (10.8%), lake country (area to measure within about 125 miles of the four shores), plateau (6.5%), alpine (6.2%), lowlands, fjord coast, then the five small classes.
 
 ## 4. Carry-over
 
-The 27 November inventory assigns all 119 current uncarried LP rows to production stages. It retains the 114 earlier assignments and adds the four D-107 map classes and their northern overlap. The 15 routed basin records still need physical corridors. A row leaves the list when an input carries it and its test passes, or the author closes it. [Current LP carry-over](obligations/records/lp_geology_20261127/CARRY_OVER_LP.json) · [25 November inventory](../terrain_registry_review_20261125/CARRY_OVER_LP.md)
+The current inventory assigns 121 LP obligations to production stages. D-109 replaces five earlier lake-stage rows and adds two obligations for powered inland navigation and the orange high plains. The D-107 map, the detailed regional outlines and their differences are traceable in the block table. A row leaves the production list when an input carries it and its terrain test passes, or the author closes it. [Current LP carry-over](evidence/hv27/CURRENT_CARRY_OVER_LP.json) · [D-107 inventory](obligations/records/lp_geology_20261127/CARRY_OVER_LP.json)
 
 ## 5. From LP to the world
 

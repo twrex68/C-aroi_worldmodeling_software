@@ -1,0 +1,76 @@
+{
+  "scope": "Length-based feasibility of a continuous water surface on the existing guides. The two junction levels are numerical examples. Actual depths, local currents, locks, vessel performance and powered passage have not been modelled.",
+  "inputs": {
+    "CARRAND_POOL_PROFILE_STUDY_v1.json": "dfc4ddcb18491a38bf3c6c3a46bdf7b202bff756106c74e4c05196b00d46b27a",
+    "carrand_intermediate_basins_approval_v1.json": "72d774b0ffa5e9fbf156b7bc13be84c0a9c4081b637d7376cbeca3ad5170b15d",
+    "SARAL_CONNECTION_PLANFORM_v3.json": "8b07a9407e9a54047bf05d287a34c9bbde9fefa9084e5cffafbe313f4bf14bcf"
+  },
+  "profile_sha256": "d746cad388c089fbbcb448c5cd7ac59537ce2dad6a765065950eb780f39a14a8",
+  "optimum_max_water_grade_m_per_km": 0.7032103202370464,
+  "limiting_path": "osul",
+  "analytic_lower_bounds_m_per_km": {
+    "osul": 0.7032103202370464,
+    "wuran": 0.5362941985938687,
+    "carrand": 0.4951432977884004,
+    "saral": 0.21293281417864898
+  },
+  "downstream_falls_excluded": true,
+  "flat_intermediate_pools": 4,
+  "reaches": [
+    {
+      "upstream": "carrand",
+      "downstream": "carrand_main_confluence",
+      "course_km": 1031.8267599730984,
+      "flowing_km": 637.3048947252598,
+      "possible_stage_start_m": 914.4,
+      "possible_stage_end_m": 682.3996132997513,
+      "flowing_grade_m_per_km": 0.36403358678150954
+    },
+    {
+      "upstream": "carrand_main_confluence",
+      "downstream": "falls_head",
+      "course_km": 401.58627536148333,
+      "flowing_km": 401.5862753614833,
+      "possible_stage_start_m": 682.3996132997513,
+      "possible_stage_end_m": 400,
+      "flowing_grade_m_per_km": 0.7032103202370463
+    },
+    {
+      "upstream": "osul",
+      "downstream": "wuran_osul_confluence",
+      "course_km": 162.85677202428639,
+      "flowing_km": 162.8567720242864,
+      "possible_stage_start_m": 853.44,
+      "possible_stage_end_m": 738.91743719203,
+      "flowing_grade_m_per_km": 0.7032103202370462
+    },
+    {
+      "upstream": "wuran",
+      "downstream": "wuran_osul_confluence",
+      "course_km": 403.3327752417241,
+      "flowing_km": 403.332775241724,
+      "possible_stage_start_m": 874.776,
+      "possible_stage_end_m": 738.91743719203,
+      "flowing_grade_m_per_km": 0.3368398780053213
+    },
+    {
+      "upstream": "wuran_osul_confluence",
+      "downstream": "carrand_main_confluence",
+      "course_km": 80.37115250701507,
+      "flowing_km": 80.37115250701515,
+      "possible_stage_start_m": 738.91743719203,
+      "possible_stage_end_m": 682.3996132997513,
+      "flowing_grade_m_per_km": 0.703210320237047
+    },
+    {
+      "upstream": "saral",
+      "downstream": "carrand",
+      "course_km": 1717.7249143625666,
+      "flowing_km": 1717.7249143625666,
+      "possible_stage_start_m": 1280.16,
+      "possible_stage_end_m": 914.4,
+      "flowing_grade_m_per_km": 0.21293281417864898
+    }
+  ],
+  "navigability_physically_verified": false
+}

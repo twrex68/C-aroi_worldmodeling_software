@@ -53,6 +53,28 @@ class RecordIntegrity(unittest.TestCase):
             if r['status'] == 'CURRENT':
                 self.assertIn(r['carrier'], CARRIERS, r['obligation_id'])
 
+    def test_active_lp_map_and_registered_water_rulings_use_the_same_per_lake_stages(self):
+        from world_model.lp_terrain_bindings import LPGeologyMap
+
+        controls = LPGeologyMap.load().controls
+        rows = {r['obligation_id']: r for r in self.rows}
+        expected_ft = {'osul': 2800, 'wuran': 2870, 'carrand': 3000, 'saral': 4200}
+        for name, feet in expected_ft.items():
+            lake = controls['named_lakes']['lakes'][name]
+            row = rows[lake['obligation_id']]
+            self.assertEqual(row['status'], 'CURRENT')
+            self.assertEqual(row['ruling_test']['body_id'], name)
+            self.assertAlmostEqual(row['ruling_test']['level_m'], feet * 0.3048)
+            self.assertEqual(lake['design_surface_m'], row['ruling_test']['level_m'])
+            self.assertAlmostEqual(lake['required_plain_mean_m'] - lake['design_surface_m'], 35.0)
+        route = controls['navigation']
+        self.assertEqual(route['itinerary'], ['wuran', 'osul', 'carrand', 'saral'])
+        self.assertTrue(route['both_directions'])
+        self.assertEqual(route['boat_barrier'], 'sea_facing_falls')
+        orange = controls['layers']['high_plains']
+        self.assertEqual(orange['near_saral_reference_m'], 4800.0)
+        self.assertIsNone(orange['regional_base_m'])
+
     def test_registry_summary_and_exact_author_passages(self):
         root = Path(OBL).parents[2]
         counts = self.doc['meta']['counts']

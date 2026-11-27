@@ -810,3 +810,9 @@ The [author's words and drawing](obligations/records/lp_geology_20261127/RULING.
 The author wrote: "proceed with the LP terrain production work using this map for the terrain bindings, and surface any remaining decisions you need from me".
 
 Use D-107 on the normal terrain request path and in the 96-native-pixel LP block inventory. Carry the existing fine geography, authored elevations, routes and exceptions. The block inventory and binding readbacks may read the sheet and record unresolved production obligations. Height construction remains subject to its feature, routing and attempt releases.
+
+### D-109. One LP binding review map, four shoreline elevations, inland navigation and the Saral high plains
+
+The author released one S3 layout with “Yes, render one review map”. The [two terrain rulings in the author's words](evidence/hv27/RULING.md) give Osul about 2,800 ft, Wuran about 2,870 ft, Carrand 3,000 ft and Saral 4,200 ft. The signed footprints place Osul farthest north by both northern edge and centre. D-109 supersedes the October middle-family stages. Approved lake footprints, relative depths, local shore-ring means 35 m above water and broad confluence order still apply.
+
+Design for powered passage from Wuran through Osul and Carrand to Saral and back. The sole transfer to airship is at the sea-facing falls. Fit the orange high plains near Saral to about 4,800 metres. Moving away from the uplifted sea bed, including southward, they must grade into each neighbouring terrain class. The 3,000 to 5,000 ft base has its original inter-range scope. The author supplied four shoreline targets for the northern fit.

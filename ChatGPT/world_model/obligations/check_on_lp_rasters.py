@@ -46,7 +46,7 @@ class GateTests(unittest.TestCase):
         self.assertFalse(ok)
         blocking = rec['results'][0]['blocking']
         self.assertIn('OBL-R138-1-4', blocking)                             # the raise extent
-        self.assertIn('OBL-carrand-middle-elevation-approval-v1', blocking)  # the four lake levels
+        self.assertIn('OBL-D109-SHORELINES', blocking)                       # the four lake levels
 
     def test_join_pilot_window_is_refused_on_front_direction(self):
         ok, rec = evaluate(ROOT, dict(regions=[dict(sheet='lp', bbox=[4048, 3734, 4113, 3764])]))

@@ -16,7 +16,7 @@ from world_model.lp_terrain_bindings import FJORD, HIGH_PLAINS, RIFT, UPLIFT, LP
 def fixture():
     paint = np.array([[UPLIFT, HIGH_PLAINS, RIFT, FJORD, UPLIFT | FJORD],
                       [0, 0, UPLIFT, RIFT, FJORD]], dtype=np.uint8)
-    return LPGeologyMap(paint, np.eye(3), {'map_authority':'test'}, {'layers':{}})
+    return LPGeologyMap(paint, np.eye(3), {'map_authority':'test'}, {'layers':{}, 'named_lakes':{'lakes':{}}})
 
 
 class LPBindingTests(unittest.TestCase):
@@ -59,7 +59,7 @@ class LPBindingTests(unittest.TestCase):
                     execute(profile,root,out)
                 self.assertFalse(out.exists())
             atlas = fixture()
-            native = dict(land=np.ones((2,5),bool),rift_floor=(atlas.artwork & RIFT)!=0,
+            native = dict(land=np.ones((2,5),bool),named_lake_id=np.zeros((2,5),np.uint8),rift_floor=(atlas.artwork & RIFT)!=0,
                           fjord_district=(atlas.artwork & FJORD)!=0)
             native['land'][0,0] = False
             with patch('world_model.lp_district_window.declared.require_inside') as gate, \

@@ -81,6 +81,21 @@ class LPGeologyMap:
         lakes = controls['named_lakes']
         sources = {rel:checked_sha(resolve_asset(root,rel),expected) for rel,expected in (
             (floor['path'], floor['sha256']), (lakes['profile'], lakes['sha256']))}
+        hydro = load_json(resolve_asset(root, lakes['profile']))
+        for binding in (hydro['source'], hydro['approved_relative_beds']):
+            rel = binding['path']
+            sources[rel] = checked_sha(resolve_asset(root, rel), binding['sha256'])
+        orange = controls['layers']['high_plains']
+        orange_target = hydro['orange_high_plains']
+        if (hydro['schema'] != 'lp-d109-water-and-high-plains-v1'
+                or hydro['authority'] != 'D-109' or hydro['datum'] != controls['vertical_datum']
+                or set(hydro['lakes']) != {'osul', 'wuran', 'carrand', 'saral'}
+                or any(orange[k] != orange_target[k] for k in ('near_saral_reference_m', 'transition'))):
+            raise ContractError('Inconsistent D-109 lake or high-plains controls')
+        lakes['lakes'] = hydro['lakes']
+        lakes['shore_plain_mean_above_water_m'] = hydro['shore_plain_mean_above_water_m']
+        controls['navigation'] = hydro['navigation']
+        orange.update(orange_target)
         provenance = dict(map_authority='D-107', **MAP_DIGESTS,
                           height_controls_sha256=file_identity(CONTROLS)['sha256'],
                           height_controls=CONTROLS.relative_to(root).as_posix(),

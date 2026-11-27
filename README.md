@@ -1,5 +1,7 @@
 # Cëaroi World Modeling Software
 
+**27 November 2026, LP binding review.** The author's terrain drawing is registered across 3,907 blocks and all 105 LP districts. The current district entry point reads Osul at about 2,800 ft, Wuran at about 2,870 ft, Carrand at 3,000 ft and Saral at 4,200 ft. The orange plains near Saral have a separate 4,800 m target and blend outward. Inland powered passage in both directions is a production requirement. [Review map](ChatGPT/world_model/evidence/bp27/REPORT.md) · [Current controls and verification](ChatGPT/world_model/evidence/hv27/REPORT.md)
+
 **27 November 2026.** The author's geological map settles the LP-E021 extent and identifies surrounding high plains, the depressed rift bed and northern fjord country. Fjord terrain overlaps uplifted sea bed near Wuran and Osul. [Map and regional ruling](ChatGPT/world_model/obligations/records/lp_geology_20261127/RULING.md)
 
 **25 November 2026.** PR 104 merged after the committed S0 suite passed 542 tests. The first 50 m LP join demonstrated drainage across two districts. Its eastern LP-E008 face used a collision-front operator on the authored hinterland. Production now has individual basin destinations and four named lake-level controls. Physical outlet corridors, remaining ruling tests and full-sheet terrain are still open. Attempt 27 and the full LP plate remain held. [S0 attestation](ChatGPT/world_model/evidence/ap25/REPORT.md) · [Current production checks](ChatGPT/world_model/evidence/sv25/REPORT.md)

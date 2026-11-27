@@ -18,10 +18,10 @@
   },
   "counts": {
    "status": {
-    "CURRENT": 332,
+    "CURRENT": 334,
     "DUPLICATE": 2,
     "RELEASE_CHECKLIST": 2,
-    "SUPERSEDED": 17,
+    "SUPERSEDED": 22,
     "CLOSED_QUESTION": 2,
     "OPEN_QUESTION": 3,
     "NOT_AN_OBLIGATION": 1,
@@ -32,7 +32,7 @@
    "carrier": {
     "BASE_UNVERIFIED": 142,
     "RULING_ONLY": 17,
-    "STAGED_CONTROL": 97,
+    "STAGED_CONTROL": 104,
     "NOT_CARRIED": 6,
     "VERIFIED_IN_BASE": 6,
     "DESIGN_PAYLOAD": 23,
@@ -41,11 +41,11 @@
     "HYDROLOGY_LAYER": 3,
     "CURRENT_TRACK": 2
    },
-   "with_machine_locator": 152,
+   "with_machine_locator": 159,
    "current_by_sheet": {
     "alturasia": 40,
     "arisca_ulthwain": 51,
-    "lp": 159,
+    "lp": 161,
     "world": 30,
     "ela_tarem": 47,
     "farhold_group": 41,
@@ -4353,9 +4353,6 @@
     "left rim above water 40.221522916721014 m",
     "right rim above water 46.95923935895752 m",
     "outer join at head 4.0 km",
-    "head water level 720.049301908454 m",
-    "dry land range 687.2680730278655-767.589067074424 m",
-    "mainward section highest land 760.1674816806097 m",
     "bank adjustment taper 8.0 km"
    ],
    "author_verbatim": "use the broader shoulder",
@@ -4363,7 +4360,7 @@
    "status_reason": null,
    "amended_by": null,
    "carrier": "DESIGN_PAYLOAD",
-   "carrier_evidence": null,
+   "carrier_evidence": "Preserve approved relative head rims, terrace, land joins and taper. The archived absolute elevations used the older guide and must be checked against the refitted local water datum.",
    "locator": {
     "type": "courses_json",
     "path": "ChatGPT/world_model/evidence/saral_connection_design_v3.work/SARAL_CONNECTION_PLANFORM_v3.json",
@@ -6544,18 +6541,18 @@
    "place": "Carrand northern arm, basins C1-C5 (native yx locators given per basin)",
    "decision": "The author accepted that, on Carrand's northern arm, C1, C2, C3 and C5 are lake basins and C4 remains a wider flowing reach, with the reviewed vertical design direction for each.",
    "values": [
-    "C1 design surface 627.3289929126898 m (display 625 m), guide length 76.39 km, study area 3477.07 km2",
-    "C2 design surface 599.3902353793161 m (display 600 m), guide length 128.99 km, study area 6413.09 km2",
-    "C3 design surface 567.3564135849992 m (display 565 m), guide length 99.29 km, study area 5091.93 km2",
-    "C4 design surface range 545.9648985887715-552.8868964915573 m (display 550 m), wide flowing reach, guide length 71.23 km, study area 2883.54 km2",
-    "C5 design surface 537.0293575686691 m (display 535 m), guide length 89.86 km, study area 5088.52 km2"
+    "C1 guide length 76.39 km, study area 3477.07 km2",
+    "C2 guide length 128.99 km, study area 6413.09 km2",
+    "C3 guide length 99.29 km, study area 5091.93 km2",
+    "C4 wide flowing reach, guide length 71.23 km, study area 2883.54 km2",
+    "C5 guide length 89.86 km, study area 5088.52 km2"
    ],
    "author_verbatim": "that works",
    "status": "CURRENT",
    "status_reason": null,
    "amended_by": null,
    "carrier": "DESIGN_PAYLOAD",
-   "carrier_evidence": null,
+   "carrier_evidence": "October absolute stage guides are attached to the superseded middle-family endpoints. Reconcile intermediate grades with D-109 stages, broad flow order, preserved depth families and bidirectional navigation.",
    "locator": {
     "type": "partition_lake",
     "path": "v3_new_world/modeling/intermediates/rf1/partition_20260924_v17d_lp/lp_partition.npz",
@@ -6590,9 +6587,9 @@
     "gradient_multiplier 1.5"
    ],
    "author_verbatim": "lets take the middle family on elevation",
-   "status": "CURRENT",
-   "status_reason": null,
-   "amended_by": null,
+   "status": "SUPERSEDED",
+   "status_reason": "D-109 replaces the October lake-stage selection and its derived guide datum.",
+   "amended_by": "OBL-D109-SHORELINES",
    "carrier": "DESIGN_PAYLOAD",
    "carrier_evidence": "base has Carrand system at 84.5 m and Saral at 287.4 m; ruled 645 / 605 / 550 / 1,045 m",
    "locator": {
@@ -6622,8 +6619,6 @@
    "place": "Osul lake shore",
    "decision": "The author kept the steeper, locally varied Osul shore-to-inland-plain approach grade (over the shallower alternative), with existing widths and fresh generated-feature ownership retained.",
    "values": [
-    "Osul lake surface 550.0 m",
-    "Osul required plain mean 585.0 m",
     "Osul typical width 18.0 km",
     "fresh typical grade 7.451497440916992 m/km (vs original 4.066275704860936 m/km)",
     "rise_scale 1.832511610565233"
@@ -6633,7 +6628,7 @@
    "status_reason": null,
    "amended_by": null,
    "carrier": "DESIGN_PAYLOAD",
-   "carrier_evidence": null,
+   "carrier_evidence": "Retain the accepted shore widths and varying local approach grade. Anchor to D-109 Osul water and the plain-ring mean.",
    "locator": {
     "type": "partition_lake",
     "path": "v3_new_world/modeling/intermediates/rf1/partition_20260924_v17d_lp/lp_partition.npz",
@@ -6730,17 +6725,17 @@
    "place": "Carrand, Wuran, Osul, Saral lake beds",
    "decision": "The author accepted the exact new four-lake bed shapes and depth targets on the newly separated lake geometry.",
    "values": [
-    "Carrand: surface 644.5996153878111 m, mean depth 700 m, maximum depth 1500 m, bed minimum -855.4003846121889 m, area 3,260,370.74 km2, volume 2,282,259.52 km3",
-    "Wuran: surface 605.9407663302295 m, mean depth 500 m, maximum depth 1100 m, bed minimum -494.0592336697705 m, area 334,624.90 km2, volume 167,312.45 km3",
-    "Osul: surface 550.0 m, mean depth 500 m, maximum depth 1300 m, bed minimum -750.0 m, area 238,312.44 km2, volume 119,156.22 km3",
-    "Saral: surface 1044.1856313242267 m, mean depth 300 m, maximum depth 800 m, bed minimum 244.18563132422673 m, area 165,518.67 km2, volume 49,655.60 km3"
+    "Osul: mean depth 500.0 m, maximum 1300.0 m, area 238312.44221538468 km2, volume 119156.22110769236 km3, rebased bed minimum -446.56 m",
+    "Wuran: mean depth 500.0 m, maximum 1100.0 m, area 334624.8985741305 km2, volume 167312.4492870648 km3, rebased bed minimum -225.224 m",
+    "Carrand: mean depth 700.0 m, maximum 1500.0 m, area 3260370.7424194794 km2, volume 2282259.5196936307 km3, rebased bed minimum -585.6 m",
+    "Saral: mean depth 300.0 m, maximum 800.0 m, area 165518.66796532762 km2, volume 49655.6003895982 km3, rebased bed minimum 480.16 m"
    ],
    "author_verbatim": "accepted continue",
    "status": "CURRENT",
    "status_reason": null,
    "amended_by": null,
    "carrier": "DESIGN_PAYLOAD",
-   "carrier_evidence": null,
+   "carrier_evidence": "Retain approved bed shape, relative depth, area and volume. The signed payload absolute heights use the October datum; derive current bed as D-109 surface minus approved depth.",
    "locator": {
     "type": "partition_lake",
     "path": "v3_new_world/modeling/intermediates/rf1/partition_20260924_v17d_lp/lp_partition.npz",
@@ -11715,9 +11710,9 @@
     "644.5996153878111 m above planet mean sea level"
    ],
    "author_verbatim": "lets take the middle family on elevation",
-   "status": "CURRENT",
-   "status_reason": null,
-   "amended_by": null,
+   "status": "SUPERSEDED",
+   "status_reason": "D-109 replaces the October lake-stage selection and its derived guide datum.",
+   "amended_by": "OBL-D109-SHORE-CARRAND",
    "carrier": "DESIGN_PAYLOAD",
    "carrier_evidence": "Selected middle-family design level and approved individual bed footprint.",
    "locator": {
@@ -11759,9 +11754,9 @@
     "605.9407663302295 m above planet mean sea level"
    ],
    "author_verbatim": "lets take the middle family on elevation",
-   "status": "CURRENT",
-   "status_reason": null,
-   "amended_by": null,
+   "status": "SUPERSEDED",
+   "status_reason": "D-109 replaces the October lake-stage selection and its derived guide datum.",
+   "amended_by": "OBL-D109-SHORE-WURAN",
    "carrier": "DESIGN_PAYLOAD",
    "carrier_evidence": "Selected middle-family design level and approved individual bed footprint.",
    "locator": {
@@ -11803,9 +11798,9 @@
     "550.0 m above planet mean sea level"
    ],
    "author_verbatim": "lets take the middle family on elevation",
-   "status": "CURRENT",
-   "status_reason": null,
-   "amended_by": null,
+   "status": "SUPERSEDED",
+   "status_reason": "D-109 replaces the October lake-stage selection and its derived guide datum.",
+   "amended_by": "OBL-D109-SHORE-OSUL",
    "carrier": "DESIGN_PAYLOAD",
    "carrier_evidence": "Selected middle-family design level and approved individual bed footprint.",
    "locator": {
@@ -11847,9 +11842,9 @@
     "1044.1856313242267 m above planet mean sea level"
    ],
    "author_verbatim": "lets take the middle family on elevation",
-   "status": "CURRENT",
-   "status_reason": null,
-   "amended_by": null,
+   "status": "SUPERSEDED",
+   "status_reason": "D-109 replaces the October lake-stage selection and its derived guide datum.",
+   "amended_by": "OBL-D109-SHORE-SARAL",
    "carrier": "DESIGN_PAYLOAD",
    "carrier_evidence": "Selected middle-family design level and approved individual bed footprint.",
    "locator": {
@@ -12046,7 +12041,7 @@
     "sironia"
    ],
    "place": "Freshwater lakes and their surrounding plain rings, all sheets",
-   "decision": "Set lake stage 35 m below the mean plain elevation in the ring of land around that body. R13 marine openings use sea stage. R123-2 governs raised-interior lakes. The four named LP lakes retain their selected middle-family stages and corresponding surrounding plain means.",
+   "decision": "Set lake stage 35 m below the mean plain elevation in the ring of land around that body. R13 marine openings use sea stage. R123-2 governs raised-interior lakes. The four named LP lakes use the D-109 stages and resulting local plain-ring means.",
    "values": [
     "lake stage = surrounding plain-ring mean minus 35 m"
    ],
@@ -14456,7 +14451,7 @@
     "lp"
    ],
    "place": "Surrounding high plains",
-   "decision": "Orange 30% fill identifies the high plains surrounding the uplifted sea bed. Keep this regional belt distinct when binding LP terrain, including its western arm around Saral. No separate elevation for the belt is specified here.",
+   "decision": "The orange 30% fill marks high plains surrounding the uplifted sea bed, including its western arm around Saral. D-109 supplies the near-Saral elevation and the outward transition.",
    "values": [
     "Surrounding high plains"
    ],
@@ -14465,7 +14460,7 @@
    "source_line": 5,
    "status": "CURRENT",
    "status_reason": "Specific map ruling in response to the D-106 geographic proposal.",
-   "amended_by": null,
+   "amended_by": "OBL-D109-SARAL-HIGH-PLAINS",
    "carrier": "STAGED_CONTROL",
    "carrier_evidence": "Author artwork and registered search footprint are retained. Production must bind and verify the mapped relationship.",
    "locator": {
@@ -22803,6 +22798,1156 @@
    "map_source_sha256": "d3c30c81fea38bb5f8680b04de1f55b628a57919f67030e555a212b3c51702f3",
    "mask_record_sha256": "4721ef8f02af71e97fba96c1536108a4c0e07c9e6d541db4fd3de3ac9682c7f0",
    "registration_sha256": "b39fc2fab9318cbd50ec3161ef10922c1fa0c3428f2867031f6da8d8bf922f35"
+  },
+  {
+   "obligation_id": "OBL-D109-SHORELINES",
+   "source_id": "D-109",
+   "date": "2026-11-27",
+   "sheets": [
+    "lp"
+   ],
+   "place": "Four individual LP shorelines",
+   "source_file": "ChatGPT/world_model/evidence/hv27/RULING.md",
+   "source_line": 5,
+   "author_verbatim": "the northernmost lake should have a shoreline of ~2800 feet above sea level, the second northernmost ~2870, carrand 3000, and saral 4200. the grade of the connecting rivers/waterways/lakes/etc should be such that it's possible to navigate a boat up them, so a boat can sail under power from wuran to osul to carrand to saral and back. the one point that can't be crossed without switching to airships is the falls into the sea.",
+   "decision": "Use four distinct level pools at the author’s shoreline targets. Preserve the local mean shore-ring rule and the approved relative bed depths. Osul is the northernmost named lake and Wuran the second northernmost.",
+   "values": [
+    "Osul: 2800 ft = 853.44 m",
+    "Wuran: 2870 ft = 874.776 m",
+    "Carrand: 3000 ft = 914.4 m",
+    "Saral: 4200 ft = 1280.16 m"
+   ],
+   "locator": {
+    "type": "any_of",
+    "locators": [
+     {
+      "type": "cells_npz",
+      "path": "ChatGPT/world_model/evidence/carrand_named_lake_bed_osul_v3.work/CARRAND_OSUL_BED_v3.npz",
+      "sha256": "c791119b08131d732c4b085675464f17d546ee127e60f4979195564282db325e",
+      "origin_yx": [
+       1192,
+       3714
+      ],
+      "shape": [
+       421,
+       551
+      ]
+     },
+     {
+      "type": "cells_npz",
+      "path": "ChatGPT/world_model/evidence/carrand_named_lake_bed_wuran_v3.work/CARRAND_WURAN_BED_v3.npz",
+      "sha256": "74fca985266ff4efbb075d8f53b647b49f913d9a40eb4a82ce6286cff7129fc3",
+      "origin_yx": [
+       1372,
+       3337
+      ],
+      "shape": [
+       475,
+       696
+      ]
+     },
+     {
+      "type": "cells_npz",
+      "path": "ChatGPT/world_model/evidence/carrand_named_lake_bed_carrand_v3.work/CARRAND_CARRAND_BED_v3.npz",
+      "sha256": "a48e34de889d9983a96a402a981eaefca5014d4075de0ae56606e8e65c18f3b7",
+      "origin_yx": [
+       2021,
+       3226
+      ],
+      "shape": [
+       1329,
+       1564
+      ]
+     },
+     {
+      "type": "cells_npz",
+      "path": "ChatGPT/world_model/evidence/carrand_named_lake_bed_saral_v3.work/CARRAND_SARAL_BED_v3.npz",
+      "sha256": "36243ede75fdfbc7146eaa51b7a3171560fc5840d127599b45df6d806d80774a",
+      "origin_yx": [
+       2281,
+       2180
+      ],
+      "shape": [
+       285,
+       356
+      ]
+     }
+    ]
+   },
+   "status": "CURRENT",
+   "status_reason": "27 November author direction.",
+   "amended_by": null,
+   "carrier": "STAGED_CONTROL",
+   "carrier_evidence": "Current D-109 production controls. Verify the constructed surface and reaches.",
+   "named_artifacts": [
+    "ChatGPT/world_model/profiles/lp_d109_water_and_high_plains_v1.json"
+   ],
+   "cited_in_governing": []
+  },
+  {
+   "obligation_id": "OBL-D109-SHORE-OSUL",
+   "source_id": "D-109",
+   "date": "2026-11-27",
+   "sheets": [
+    "lp"
+   ],
+   "place": "Osul",
+   "source_file": "ChatGPT/world_model/evidence/hv27/RULING.md",
+   "source_line": 5,
+   "author_verbatim": "the northernmost lake should have a shoreline of ~2800 feet above sea level, the second northernmost ~2870, carrand 3000, and saral 4200. the grade of the connecting rivers/waterways/lakes/etc should be such that it's possible to navigate a boat up them, so a boat can sail under power from wuran to osul to carrand to saral and back. the one point that can't be crossed without switching to airships is the falls into the sea.",
+   "decision": "Osul has its own level inland water surface. Use the D-109 rounded target above planet mean sea level with the R12 local shore-ring mean.",
+   "values": [
+    "2800 feet = 853.44 m above mean sea level",
+    "required local ring mean 888.44 m"
+   ],
+   "locator": {
+    "type": "cells_npz",
+    "path": "ChatGPT/world_model/evidence/carrand_named_lake_bed_osul_v3.work/CARRAND_OSUL_BED_v3.npz",
+    "sha256": "c791119b08131d732c4b085675464f17d546ee127e60f4979195564282db325e",
+    "origin_yx": [
+     1192,
+     3714
+    ],
+    "shape": [
+     421,
+     551
+    ]
+   },
+   "status": "CURRENT",
+   "status_reason": "27 November author direction.",
+   "amended_by": null,
+   "carrier": "STAGED_CONTROL",
+   "carrier_evidence": "Current D-109 production controls. Verify the constructed surface and reaches.",
+   "named_artifacts": [
+    "ChatGPT/world_model/profiles/lp_d109_water_and_high_plains_v1.json"
+   ],
+   "cited_in_governing": [],
+   "ruling_test": {
+    "kind": "water_level",
+    "body_id": "osul",
+    "level_m": 853.44
+   }
+  },
+  {
+   "obligation_id": "OBL-D109-SHORE-WURAN",
+   "source_id": "D-109",
+   "date": "2026-11-27",
+   "sheets": [
+    "lp"
+   ],
+   "place": "Wuran",
+   "source_file": "ChatGPT/world_model/evidence/hv27/RULING.md",
+   "source_line": 5,
+   "author_verbatim": "the northernmost lake should have a shoreline of ~2800 feet above sea level, the second northernmost ~2870, carrand 3000, and saral 4200. the grade of the connecting rivers/waterways/lakes/etc should be such that it's possible to navigate a boat up them, so a boat can sail under power from wuran to osul to carrand to saral and back. the one point that can't be crossed without switching to airships is the falls into the sea.",
+   "decision": "Wuran has its own level inland water surface. Use the D-109 rounded target above planet mean sea level with the R12 local shore-ring mean.",
+   "values": [
+    "2870 feet = 874.776 m above mean sea level",
+    "required local ring mean 909.776 m"
+   ],
+   "locator": {
+    "type": "cells_npz",
+    "path": "ChatGPT/world_model/evidence/carrand_named_lake_bed_wuran_v3.work/CARRAND_WURAN_BED_v3.npz",
+    "sha256": "74fca985266ff4efbb075d8f53b647b49f913d9a40eb4a82ce6286cff7129fc3",
+    "origin_yx": [
+     1372,
+     3337
+    ],
+    "shape": [
+     475,
+     696
+    ]
+   },
+   "status": "CURRENT",
+   "status_reason": "27 November author direction.",
+   "amended_by": null,
+   "carrier": "STAGED_CONTROL",
+   "carrier_evidence": "Current D-109 production controls. Verify the constructed surface and reaches.",
+   "named_artifacts": [
+    "ChatGPT/world_model/profiles/lp_d109_water_and_high_plains_v1.json"
+   ],
+   "cited_in_governing": [],
+   "ruling_test": {
+    "kind": "water_level",
+    "body_id": "wuran",
+    "level_m": 874.776
+   }
+  },
+  {
+   "obligation_id": "OBL-D109-SHORE-CARRAND",
+   "source_id": "D-109",
+   "date": "2026-11-27",
+   "sheets": [
+    "lp"
+   ],
+   "place": "Carrand",
+   "source_file": "ChatGPT/world_model/evidence/hv27/RULING.md",
+   "source_line": 5,
+   "author_verbatim": "the northernmost lake should have a shoreline of ~2800 feet above sea level, the second northernmost ~2870, carrand 3000, and saral 4200. the grade of the connecting rivers/waterways/lakes/etc should be such that it's possible to navigate a boat up them, so a boat can sail under power from wuran to osul to carrand to saral and back. the one point that can't be crossed without switching to airships is the falls into the sea.",
+   "decision": "Carrand has its own level inland water surface. Use the D-109 rounded target above planet mean sea level with the R12 local shore-ring mean.",
+   "values": [
+    "3000 feet = 914.4 m above mean sea level",
+    "required local ring mean 949.4 m"
+   ],
+   "locator": {
+    "type": "cells_npz",
+    "path": "ChatGPT/world_model/evidence/carrand_named_lake_bed_carrand_v3.work/CARRAND_CARRAND_BED_v3.npz",
+    "sha256": "a48e34de889d9983a96a402a981eaefca5014d4075de0ae56606e8e65c18f3b7",
+    "origin_yx": [
+     2021,
+     3226
+    ],
+    "shape": [
+     1329,
+     1564
+    ]
+   },
+   "status": "CURRENT",
+   "status_reason": "27 November author direction.",
+   "amended_by": null,
+   "carrier": "STAGED_CONTROL",
+   "carrier_evidence": "Current D-109 production controls. Verify the constructed surface and reaches.",
+   "named_artifacts": [
+    "ChatGPT/world_model/profiles/lp_d109_water_and_high_plains_v1.json"
+   ],
+   "cited_in_governing": [],
+   "ruling_test": {
+    "kind": "water_level",
+    "body_id": "carrand",
+    "level_m": 914.4
+   }
+  },
+  {
+   "obligation_id": "OBL-D109-SHORE-SARAL",
+   "source_id": "D-109",
+   "date": "2026-11-27",
+   "sheets": [
+    "lp"
+   ],
+   "place": "Saral",
+   "source_file": "ChatGPT/world_model/evidence/hv27/RULING.md",
+   "source_line": 5,
+   "author_verbatim": "the northernmost lake should have a shoreline of ~2800 feet above sea level, the second northernmost ~2870, carrand 3000, and saral 4200. the grade of the connecting rivers/waterways/lakes/etc should be such that it's possible to navigate a boat up them, so a boat can sail under power from wuran to osul to carrand to saral and back. the one point that can't be crossed without switching to airships is the falls into the sea.",
+   "decision": "Saral has its own level inland water surface. Use the D-109 rounded target above planet mean sea level with the R12 local shore-ring mean.",
+   "values": [
+    "4200 feet = 1280.16 m above mean sea level",
+    "required local ring mean 1315.16 m"
+   ],
+   "locator": {
+    "type": "cells_npz",
+    "path": "ChatGPT/world_model/evidence/carrand_named_lake_bed_saral_v3.work/CARRAND_SARAL_BED_v3.npz",
+    "sha256": "36243ede75fdfbc7146eaa51b7a3171560fc5840d127599b45df6d806d80774a",
+    "origin_yx": [
+     2281,
+     2180
+    ],
+    "shape": [
+     285,
+     356
+    ]
+   },
+   "status": "CURRENT",
+   "status_reason": "27 November author direction.",
+   "amended_by": null,
+   "carrier": "STAGED_CONTROL",
+   "carrier_evidence": "Current D-109 production controls. Verify the constructed surface and reaches.",
+   "named_artifacts": [
+    "ChatGPT/world_model/profiles/lp_d109_water_and_high_plains_v1.json"
+   ],
+   "cited_in_governing": [],
+   "ruling_test": {
+    "kind": "water_level",
+    "body_id": "saral",
+    "level_m": 1280.16
+   }
+  },
+  {
+   "obligation_id": "OBL-D109-POWERED-NAVIGATION",
+   "source_id": "D-109",
+   "date": "2026-11-27",
+   "sheets": [
+    "lp"
+   ],
+   "place": "Connected inland route, Wuran–Osul–Carrand–Saral and the sea falls",
+   "source_file": "ChatGPT/world_model/evidence/hv27/RULING.md",
+   "source_line": 5,
+   "author_verbatim": "the northernmost lake should have a shoreline of ~2800 feet above sea level, the second northernmost ~2870, carrand 3000, and saral 4200. the grade of the connecting rivers/waterways/lakes/etc should be such that it's possible to navigate a boat up them, so a boat can sail under power from wuran to osul to carrand to saral and back. the one point that can't be crossed without switching to airships is the falls into the sea.",
+   "decision": "Provide powered-boat passage Wuran to Osul to Carrand to Saral and back through the connected waters. Only the falls into the sea require transfer to airships. Keep the established broad flow topology. Verify the physical route and both travel directions.",
+   "values": [
+    "two-way powered navigation on all three inland itinerary legs",
+    "sole boat barrier: falls into the sea"
+   ],
+   "locator": {
+    "type": "any_of",
+    "locators": [
+     {
+      "type": "any_of",
+      "locators": [
+       {
+        "type": "cells_npz",
+        "path": "ChatGPT/world_model/evidence/carrand_named_lake_bed_osul_v3.work/CARRAND_OSUL_BED_v3.npz",
+        "sha256": "c791119b08131d732c4b085675464f17d546ee127e60f4979195564282db325e",
+        "origin_yx": [
+         1192,
+         3714
+        ],
+        "shape": [
+         421,
+         551
+        ]
+       },
+       {
+        "type": "cells_npz",
+        "path": "ChatGPT/world_model/evidence/carrand_named_lake_bed_wuran_v3.work/CARRAND_WURAN_BED_v3.npz",
+        "sha256": "74fca985266ff4efbb075d8f53b647b49f913d9a40eb4a82ce6286cff7129fc3",
+        "origin_yx": [
+         1372,
+         3337
+        ],
+        "shape": [
+         475,
+         696
+        ]
+       },
+       {
+        "type": "cells_npz",
+        "path": "ChatGPT/world_model/evidence/carrand_named_lake_bed_carrand_v3.work/CARRAND_CARRAND_BED_v3.npz",
+        "sha256": "a48e34de889d9983a96a402a981eaefca5014d4075de0ae56606e8e65c18f3b7",
+        "origin_yx": [
+         2021,
+         3226
+        ],
+        "shape": [
+         1329,
+         1564
+        ]
+       },
+       {
+        "type": "cells_npz",
+        "path": "ChatGPT/world_model/evidence/carrand_named_lake_bed_saral_v3.work/CARRAND_SARAL_BED_v3.npz",
+        "sha256": "36243ede75fdfbc7146eaa51b7a3171560fc5840d127599b45df6d806d80774a",
+        "origin_yx": [
+         2281,
+         2180
+        ],
+        "shape": [
+         285,
+         356
+        ]
+       }
+      ]
+     },
+     {
+      "type": "courses_json",
+      "path": "ChatGPT/world_model/evidence/saral_connection_design_v3.work/SARAL_CONNECTION_PLANFORM_v3.json",
+      "buffer_px": 6,
+      "note": "approved Saral to Carrand planform v3, 78 courses, buffered about 13 km"
+     },
+     {
+      "type": "partition_lake",
+      "path": "v3_new_world/modeling/intermediates/rf1/partition_20260924_v17d_lp/lp_partition.npz",
+      "lake_ids": [
+       1
+      ],
+      "note": "Carrand, Wuran and Osul are one connected body on the class raster"
+     },
+     {
+      "type": "bbox",
+      "yxyx": [
+       1543,
+       4585,
+       1597,
+       4626
+      ],
+      "note": "the yellow box (R138-1.1)"
+     }
+    ],
+    "note": "Search footprint for the four approved lakes, northern connected water, established Saral reaches and separate sea-facing falls site."
+   },
+   "status": "CURRENT",
+   "status_reason": "27 November author direction.",
+   "amended_by": null,
+   "carrier": "STAGED_CONTROL",
+   "carrier_evidence": "Current D-109 production controls. Verify the constructed surface and reaches.",
+   "named_artifacts": [
+    "ChatGPT/world_model/profiles/lp_d109_water_and_high_plains_v1.json"
+   ],
+   "cited_in_governing": []
+  },
+  {
+   "obligation_id": "OBL-D109-SARAL-HIGH-PLAINS",
+   "source_id": "D-109",
+   "date": "2026-11-27",
+   "sheets": [
+    "lp"
+   ],
+   "place": "Orange high plains near Saral and their outward transition",
+   "source_file": "ChatGPT/world_model/evidence/hv27/RULING.md",
+   "source_line": 9,
+   "author_verbatim": "1, but have it start grading back to normal average terrain height as it recedes from the uplifted seabed. so near saral its ~ 4800 meters, fading back as it goes south and blending into what the terrain elevation would be in neighboring classes of foothills/canyonlanda/hinterlands/river valleys/lowland plains/coastal/mountain/etc.",
+   "decision": "Start around 4,800 metres on the orange high plains near Saral. As distance from the uplifted sea bed increases, including southward, blend into normal neighbouring foothills, canyonlands, hinterlands, river valleys, lowland plains, coastal and mountain terrain.",
+   "values": [
+    "near-Saral orange upland reference approximately 4,800 m",
+    "outward taper to normal adjoining terrain"
+   ],
+   "locator": {
+    "type": "bboxes",
+    "yxyx_list": [
+     [
+      1874,
+      3001,
+      1941,
+      3157
+     ],
+     [
+      1899,
+      2957,
+      1966,
+      3150
+     ],
+     [
+      1924,
+      2901,
+      1991,
+      3119
+     ],
+     [
+      1949,
+      2857,
+      2016,
+      3100
+     ],
+     [
+      1974,
+      2831,
+      2042,
+      3081
+     ],
+     [
+      2000,
+      2812,
+      2067,
+      3062
+     ],
+     [
+      2025,
+      2800,
+      2092,
+      3037
+     ],
+     [
+      2050,
+      2787,
+      2117,
+      3024
+     ],
+     [
+      2075,
+      2756,
+      2142,
+      3024
+     ],
+     [
+      2100,
+      2706,
+      2167,
+      3024
+     ],
+     [
+      2125,
+      2554,
+      2193,
+      3024
+     ],
+     [
+      2151,
+      2234,
+      2218,
+      2332
+     ],
+     [
+      2151,
+      2504,
+      2218,
+      3031
+     ],
+     [
+      2176,
+      2171,
+      2243,
+      3031
+     ],
+     [
+      2201,
+      2127,
+      2268,
+      3024
+     ],
+     [
+      2226,
+      2089,
+      2293,
+      3018
+     ],
+     [
+      2251,
+      2051,
+      2319,
+      3024
+     ],
+     [
+      2277,
+      2026,
+      2344,
+      2357
+     ],
+     [
+      2277,
+      2353,
+      2344,
+      2408
+     ],
+     [
+      2277,
+      2391,
+      2344,
+      3037
+     ],
+     [
+      2277,
+      3102,
+      2344,
+      3207
+     ],
+     [
+      2302,
+      2013,
+      2369,
+      2345
+     ],
+     [
+      2302,
+      2397,
+      2369,
+      3232
+     ],
+     [
+      2327,
+      2007,
+      2394,
+      2320
+     ],
+     [
+      2327,
+      2416,
+      2394,
+      3257
+     ],
+     [
+      2352,
+      1994,
+      2419,
+      2232
+     ],
+     [
+      2352,
+      2196,
+      2419,
+      2307
+     ],
+     [
+      2352,
+      2441,
+      2419,
+      3282
+     ],
+     [
+      2377,
+      1976,
+      2444,
+      2206
+     ],
+     [
+      2377,
+      2466,
+      2444,
+      3282
+     ],
+     [
+      2402,
+      1957,
+      2470,
+      2219
+     ],
+     [
+      2402,
+      2473,
+      2470,
+      3282
+     ],
+     [
+      2428,
+      1944,
+      2495,
+      2276
+     ],
+     [
+      2428,
+      2479,
+      2495,
+      3282
+     ],
+     [
+      2453,
+      1938,
+      2520,
+      2376
+     ],
+     [
+      2453,
+      2504,
+      2520,
+      3276
+     ],
+     [
+      2478,
+      1932,
+      2545,
+      2414
+     ],
+     [
+      2478,
+      2504,
+      2545,
+      3257
+     ],
+     [
+      2503,
+      1932,
+      2570,
+      2420
+     ],
+     [
+      2503,
+      2410,
+      2570,
+      2521
+     ],
+     [
+      2503,
+      2485,
+      2570,
+      3219
+     ],
+     [
+      2528,
+      1932,
+      2596,
+      3175
+     ],
+     [
+      2554,
+      1938,
+      2621,
+      3144
+     ],
+     [
+      2579,
+      1957,
+      2646,
+      2873
+     ],
+     [
+      2579,
+      2901,
+      2646,
+      3125
+     ],
+     [
+      2604,
+      1988,
+      2671,
+      2810
+     ],
+     [
+      2604,
+      2907,
+      2671,
+      3106
+     ],
+     [
+      2629,
+      2208,
+      2696,
+      2534
+     ],
+     [
+      2629,
+      2913,
+      2696,
+      3087
+     ],
+     [
+      2654,
+      2913,
+      2721,
+      3087
+     ],
+     [
+      2679,
+      2913,
+      2747,
+      3075
+     ],
+     [
+      2705,
+      2913,
+      2772,
+      3068
+     ],
+     [
+      2730,
+      2913,
+      2797,
+      3068
+     ],
+     [
+      2755,
+      2913,
+      2822,
+      3062
+     ],
+     [
+      2780,
+      2913,
+      2847,
+      3062
+     ],
+     [
+      2805,
+      2913,
+      2872,
+      3062
+     ],
+     [
+      2830,
+      2919,
+      2898,
+      3062
+     ],
+     [
+      2856,
+      2919,
+      2923,
+      3068
+     ],
+     [
+      2881,
+      2926,
+      2948,
+      3075
+     ],
+     [
+      2906,
+      2926,
+      2973,
+      3081
+     ],
+     [
+      2931,
+      2932,
+      2998,
+      3094
+     ],
+     [
+      2956,
+      2932,
+      3024,
+      3100
+     ],
+     [
+      2982,
+      2932,
+      3049,
+      3112
+     ],
+     [
+      3007,
+      2932,
+      3074,
+      3125
+     ],
+     [
+      3032,
+      2932,
+      3099,
+      3138
+     ],
+     [
+      3032,
+      4411,
+      3099,
+      4478
+     ],
+     [
+      3057,
+      2938,
+      3124,
+      3157
+     ],
+     [
+      3057,
+      4354,
+      3124,
+      4484
+     ],
+     [
+      3082,
+      2938,
+      3149,
+      3175
+     ],
+     [
+      3082,
+      4323,
+      3149,
+      4484
+     ],
+     [
+      3107,
+      2938,
+      3175,
+      3194
+     ],
+     [
+      3107,
+      4304,
+      3175,
+      4484
+     ],
+     [
+      3133,
+      2945,
+      3200,
+      3207
+     ],
+     [
+      3133,
+      4291,
+      3200,
+      4478
+     ],
+     [
+      3158,
+      2964,
+      3225,
+      3226
+     ],
+     [
+      3158,
+      4272,
+      3225,
+      4478
+     ],
+     [
+      3183,
+      2964,
+      3250,
+      3245
+     ],
+     [
+      3183,
+      4260,
+      3250,
+      4478
+     ],
+     [
+      3208,
+      2970,
+      3275,
+      3264
+     ],
+     [
+      3208,
+      4241,
+      3275,
+      4478
+     ],
+     [
+      3233,
+      2970,
+      3301,
+      3276
+     ],
+     [
+      3233,
+      4222,
+      3301,
+      4491
+     ],
+     [
+      3259,
+      2976,
+      3326,
+      3301
+     ],
+     [
+      3259,
+      4197,
+      3326,
+      4509
+     ],
+     [
+      3284,
+      2970,
+      3351,
+      3326
+     ],
+     [
+      3284,
+      4140,
+      3351,
+      4509
+     ],
+     [
+      3309,
+      2932,
+      3376,
+      3358
+     ],
+     [
+      3309,
+      4046,
+      3376,
+      4365
+     ],
+     [
+      3309,
+      4379,
+      3376,
+      4516
+     ],
+     [
+      3334,
+      2869,
+      3401,
+      3377
+     ],
+     [
+      3334,
+      4021,
+      3401,
+      4327
+     ],
+     [
+      3334,
+      4398,
+      3401,
+      4509
+     ],
+     [
+      3359,
+      2838,
+      3426,
+      3396
+     ],
+     [
+      3359,
+      3996,
+      3426,
+      4233
+     ],
+     [
+      3359,
+      4417,
+      3426,
+      4497
+     ],
+     [
+      3384,
+      2838,
+      3452,
+      3408
+     ],
+     [
+      3384,
+      3970,
+      3452,
+      4163
+     ],
+     [
+      3410,
+      2844,
+      3477,
+      3433
+     ],
+     [
+      3410,
+      3933,
+      3477,
+      4138
+     ],
+     [
+      3435,
+      2863,
+      3502,
+      3465
+     ],
+     [
+      3435,
+      3889,
+      3502,
+      4113
+     ],
+     [
+      3460,
+      2901,
+      3527,
+      3503
+     ],
+     [
+      3460,
+      3813,
+      3527,
+      4094
+     ],
+     [
+      3485,
+      2938,
+      3552,
+      3547
+     ],
+     [
+      3485,
+      3681,
+      3552,
+      4069
+     ],
+     [
+      3510,
+      2989,
+      3577,
+      4050
+     ],
+     [
+      3535,
+      2982,
+      3603,
+      4038
+     ],
+     [
+      3561,
+      2964,
+      3628,
+      4012
+     ],
+     [
+      3586,
+      2951,
+      3653,
+      3987
+     ],
+     [
+      3611,
+      2945,
+      3678,
+      3956
+     ],
+     [
+      3636,
+      2945,
+      3703,
+      3931
+     ],
+     [
+      3661,
+      2938,
+      3729,
+      3918
+     ],
+     [
+      3687,
+      2932,
+      3754,
+      3905
+     ],
+     [
+      3712,
+      2932,
+      3779,
+      3886
+     ],
+     [
+      3737,
+      2932,
+      3804,
+      3868
+     ],
+     [
+      3762,
+      2938,
+      3829,
+      3811
+     ],
+     [
+      3787,
+      2945,
+      3854,
+      3685
+     ],
+     [
+      3812,
+      2964,
+      3880,
+      3635
+     ],
+     [
+      3838,
+      2989,
+      3905,
+      3572
+     ],
+     [
+      3863,
+      3008,
+      3930,
+      3553
+     ],
+     [
+      3888,
+      3045,
+      3955,
+      3534
+     ],
+     [
+      3913,
+      3096,
+      3980,
+      3496
+     ],
+     [
+      3938,
+      3196,
+      4006,
+      3345
+     ],
+     [
+      3938,
+      3360,
+      4006,
+      3465
+     ]
+    ],
+    "note": "Conservative place lookup from four-row bands of the authored screenshot, expanded by the measured registration allowance. Consult the original marks and existing finer controls at edges and shores."
+   },
+   "status": "CURRENT",
+   "status_reason": "27 November author direction.",
+   "amended_by": null,
+   "carrier": "STAGED_CONTROL",
+   "carrier_evidence": "Current D-109 production controls. Verify the constructed surface and reaches.",
+   "named_artifacts": [
+    "ChatGPT/world_model/profiles/lp_d109_water_and_high_plains_v1.json"
+   ],
+   "cited_in_governing": []
   }
  ]
 }
