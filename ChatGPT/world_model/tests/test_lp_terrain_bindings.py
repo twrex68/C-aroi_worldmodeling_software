@@ -11,6 +11,7 @@ from world_model.contracts import ContractError
 from world_model.district_carver import execute
 from world_model.lp_district_window import grid_window, rift_window
 from world_model.lp_plain_blends import EXPECTED_CODES, PlainBlends
+from world_model.lp_ruled_terrain import FORM_NAMES, RuledTerrainPatches
 from world_model.lp_terrain_bindings import FJORD, HIGH_PLAINS, RIFT, UPLIFT, LPGeologyMap, legacy_frame_layers
 
 
@@ -18,13 +19,20 @@ def fixture():
     paint = np.array([[UPLIFT, HIGH_PLAINS, RIFT, FJORD, UPLIFT | FJORD],
                       [0, 0, UPLIFT, RIFT, FJORD]], dtype=np.uint8)
     return LPGeologyMap(paint, np.eye(3), {'map_authority':'test'},
-        {'layers':{}, 'named_lakes':{'lakes':{}}, 'adjoining_plain_blends':{'path':'fixture','sha256':'fixture'}})
+        {'layers':{}, 'named_lakes':{'lakes':{}}, 'adjoining_plain_blends':{'path':'fixture','sha256':'fixture'},
+         'ruled_terrain_patches':{'path':'patch_fixture','sha256':'patch_fixture'}})
 
 
 def plain_fixture(blocks=None):
     return PlainBlends(dict(schema='lp-adjoining-plain-blends-v1',authority='D-110',
                             codes=EXPECTED_CODES,blocks=blocks or [],block_width=96,weight_scale=10000,
                             native_shape=[7572,8192],native_cells=sum(b['cells'] for b in blocks or [])))
+
+
+def terrain_fixture(blocks):
+    return RuledTerrainPatches(dict(schema='lp-ruled-terrain-patches-v1',authority='D-111',
+        codes=FORM_NAMES,block_width=96,native_shape=[7572,8192],blocks=blocks,
+        native_cells=sum(b['cells'] for b in blocks)))
 
 
 class LPBindingTests(unittest.TestCase):
@@ -87,9 +95,11 @@ class LPBindingTests(unittest.TestCase):
                           fjord_district=(atlas.artwork & FJORD)!=0)
             native['land'][0,0] = False
             blend = plain_fixture([dict(block_y=0,block_x=0,cells=1,spans=[[1,0,1]],weights=[[8500,1500,0,0,0,0]])])
+            forms = terrain_fixture([dict(block_y=0,block_x=0,cells=1,rows=[[1,[[1,2]]]],form_code=2)])
             native['fjord_district'][0,4] = False
             with patch('world_model.lp_district_window.declared.require_inside') as gate, \
                  patch.object(PlainBlends,'load',return_value=blend), \
+                 patch.object(RuledTerrainPatches,'load',return_value=forms), \
                  patch('world_model.lp_district_window.LPGeologyMap.load',return_value=atlas), \
                  patch('world_model.lp_district_window.native_controls',return_value=(native,{})):
                 result = execute(profile,root,out)
@@ -98,6 +108,7 @@ class LPBindingTests(unittest.TestCase):
                 self.assertEqual(result['counts']['bound_bits']['fjord_uplift_overlap'],0)
                 self.assertEqual(result['fine_control_disagreement_cells'],1)
                 self.assertEqual(result['adjoining_plain_cells'],1)
+                self.assertEqual(result['ruled_terrain_cells']['lone mountain/hill country'],1)
                 record = json.loads((out/'journal/commit-000001.json').read_bytes())
                 with np.load(out/'journal'/record['blob']['path']) as fields:
                     self.assertEqual(int(fields['bound_bits'][0,-1]),UPLIFT)
@@ -106,10 +117,11 @@ class LPBindingTests(unittest.TestCase):
                     self.assertEqual(int(fields['source_bits'][0,0]),UPLIFT)
                     self.assertEqual(int(fields['bound_bits'][0,0]),0)
                     np.testing.assert_array_equal(fields['adjoining_plain_weights'][1,0],[8500,1500,0,0,0,0])
+                    np.testing.assert_array_equal(fields['ruled_terrain_form'],[[0]*5,[0,2,0,0,0]])
                 self.assertEqual(execute(profile,root,out,resume=True), result)
                 request['operation'] = 'carve'
                 profile.write_text(json.dumps(request))
-                with self.assertRaisesRegex(ContractError,'height dispatch held'):
+                with self.assertRaisesRegex(ContractError,'height dispatch held.*lone mountain/hill country'):
                     execute(profile,root,root/'unqualified')
                 self.assertFalse((root/'unqualified').exists())
 
@@ -148,13 +160,37 @@ class LPBindingTests(unittest.TestCase):
             fjord[20-a,20-b]=True
             return dict(land=land,rift_floor=np.zeros_like(land),fjord_district=fjord),{}
         blend = plain_fixture([dict(block_y=0,block_x=0,cells=1,spans=[[25,25,26]],weights=[[10000,0,0,0,0,0]])])
+        forms = terrain_fixture([dict(block_y=0,block_x=0,cells=1,rows=[[22,[[22,23]]]],form_code=4)])
         with patch.object(LPGeologyMap,'load',return_value=LPGeologyMap(terrain,np.eye(3),{},fixture().controls)), \
              patch.object(PlainBlends,'load',return_value=blend), \
+             patch.object(RuledTerrainPatches,'load',return_value=forms), \
              patch('world_model.lp_terrain_bindings.legacy_box_may_have_bindings',return_value=True), \
              patch('world_model.lp_district_window.declared.require_inside') as gate, \
              patch('world_model.lp_district_window.native_controls',side_effect=native):
-            self.assertEqual(legacy_frame_layers(frame),['adjoining plain blend','uplifted_seabed','fjord_country'])
+            self.assertEqual(legacy_frame_layers(frame),['adjoining plain blend','southern edge of Riftlands turning to plains',
+                                                        'uplifted_seabed','fjord_country'])
             gate.assert_called_once()
+
+    def test_ruled_form_crops_preserve_sparse_edges_and_protected_ground(self):
+        blocks = [
+            dict(block_y=0,block_x=0,cells=3,form_code=1,rows=[[20,[[92,93],[94,96]]]]),
+            dict(block_y=0,block_x=1,cells=2,form_code=3,rows=[[20,[[0,2]]]])]
+        forms = terrain_fixture(blocks)
+        box = [19,91,21,100]
+        land = np.ones((2,9),bool)
+        geology = np.zeros(land.shape,np.uint8)
+        blend = np.zeros_like(land)
+        outer = forms.window(box,land,geology,blend)
+        np.testing.assert_array_equal(outer[1],[0,1,0,1,1,3,3,0,0])
+        inner = forms.window([20,93,21,98],land[1:,2:7],geology[1:,2:7],blend[1:,2:7])
+        np.testing.assert_array_equal(inner,outer[1:,2:7])
+        # An old water, rift or D-110 plain control must survive a conflicting patch.
+        for field,value in [(land,False),(geology,RIFT),(blend,True)]:
+            old = field[1,3]
+            field[1,3] = value
+            with self.assertRaisesRegex(ContractError,'conflicts'):
+                forms.window(box,land,geology,blend)
+            field[1,3] = old
 
 
 if __name__ == '__main__':

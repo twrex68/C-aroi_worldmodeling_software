@@ -94,7 +94,16 @@ class LPGeologyMap:
             raise ContractError('Inconsistent D-109 lake or high-plains controls')
         lakes['lakes'] = hydro['lakes']
         lakes['shore_plain_mean_above_water_m'] = hydro['shore_plain_mean_above_water_m']
-        controls['navigation'] = hydro['navigation']
+        navigation_ref = controls['navigation_profile']
+        nav_path = resolve_asset(root,navigation_ref['path'])
+        sources[navigation_ref['path']] = checked_sha(nav_path,navigation_ref['sha256'])
+        navigation = load_json(nav_path)
+        if navigation['schema'] != 'lp-inland-navigation-v1' or navigation['authority'] != 'D-111':
+            raise ContractError('Inconsistent LP inland navigation controls')
+        for binding in (navigation['source'],navigation['propulsion_reference']['particulars'],
+                        navigation['connector_hierarchy']['saral_specific_control']):
+            sources[binding['path']] = checked_sha(resolve_asset(root,binding['path']),binding['sha256'])
+        controls['navigation'] = {**hydro['navigation'], **navigation}
         orange.update(orange_target)
         provenance = dict(map_authority='D-107', **MAP_DIGESTS,
                           height_controls_sha256=file_identity(CONTROLS)['sha256'],
@@ -161,6 +170,7 @@ def legacy_frame_layers(frame, root=None):
     from cearoi_native_geom_v1 import NativeTransform
     from .lp_district_window import native_controls
     from .lp_plain_blends import PlainBlends
+    from .lp_ruled_terrain import FORM_NAMES, RuledTerrainPatches
     from .obligations import declared
 
     route = 'v3_new_world/modeling/intermediates/rf1/c1/refit_drymatched_20260918/lp/candidate_transform.json'
@@ -188,6 +198,9 @@ def legacy_frame_layers(frame, root=None):
     atlas = LPGeologyMap.load()
     blends = PlainBlends.load(MODEL.parents[1],atlas.controls['adjoining_plain_blends'])
     groups = ['adjoining plain blend'] if next(blends.intersect(box),None) is not None else []
+    patches = RuledTerrainPatches.load(MODEL.parents[1],atlas.controls['ruled_terrain_patches'])
+    present = {code for code,_,_ in patches.intersect(box)}
+    groups.extend(FORM_NAMES[str(code)] for code in sorted(present))
     fields,_ = native_controls(data,box,atlas.controls['named_lakes']['lakes'])
     assigned = atlas.bind(np.arange(y0,y1)[:,None],np.arange(x0,x1)[None,:],land=fields['land'],
                           rift_floor=fields['rift_floor'],fjord_district=fields['fjord_district'])
@@ -205,11 +218,14 @@ def legacy_box_may_have_bindings(box):
     column = {key:i for i,key in enumerate(doc['columns'])}
     top,left,bottom,right = box
     blend_blocks = {(r['block_y'],r['block_x']) for r in doc['residual_high_plain_blocks'] if r['unresolved_cells']}
+    review = MODEL/'evidence/pc27/steep_r1/out/STEEP_REVIEW.json'
+    checked_sha(review,'5680b3c13bb8778b976f27ad4cb58c79236587918e2f5fbf56021b013f204cdb')
+    patch_blocks = {(r['block_y'],r['block_x']) for r in load_json(review)['blocks'] if r['remaining_plain_cells']}
     for row in doc['rows']:
         by,bx = row[column['block_y']],row[column['block_x']]
         if not (top//width <= by <= (bottom-1)//width and left//width <= bx <= (right-1)//width):
             continue
-        if ((by,bx) in blend_blocks or row[column['fine_fjord_cells']] or row[column['fine_rift_cells']]
+        if ((by,bx) in blend_blocks or (by,bx) in patch_blocks or row[column['fine_fjord_cells']] or row[column['fine_rift_cells']]
                 or any(word & (UPLIFT|HIGH_PLAINS) and n for word,n in row[column['source_geology']])):
             return True
     return False

@@ -820,3 +820,9 @@ Design for powered passage from Wuran through Osul and Carrand to Saral and back
 ### D-110. Blend the five purple blocks into adjoining plains and keep the detailed fjord and rift outlines
 
 The author assigned the residual dry portions of the five reviewed blocks to their adjoining plains and retained the detailed R122 fjord and R78-2 rift outlines. Uplifted sea bed continues beneath the fjord surface where the two overlap near Wuran and Osul. The author requested a reference boat proposal for the powered round trip. The proposed vessel and clearance margins await selection. [Author's words and five block addresses](evidence/pc27/RULING.md) · [Terrain and passage checks](evidence/pc27/REPORT.md)
+
+### D-111. Eight terrain assignments, Illiriac propulsion and opposing loaded cargo ships
+
+Block 16/25 is lone mountain. Blocks 19/58, 19/59 and 43/32 are lone mountain/hill country. Blocks 19/63, 22/53 and 35/65 are hill country. Block 35/55 is the southern edge of the Riftlands turning to plains. These decisions apply to the eight exact reviewed footprints.
+
+Ships with Illiriac engines of equivalent power per unit of vessel weight to the 35 ft cabin cruiser can make headway upstream. Multiple ships up to 80 ft long by 30 ft wide can readily pass each other while loaded with cargo. Saral–Carrand exceeds one kilometre at its narrowest and remains the narrowest connector. The system connecting Osul, Wuran and Carrand is much wider and deeper. The D-109 lake stages, inland itinerary and sea-facing falls remain in force. [Author's exact words](evidence/xp27/RULING.md) · [Bound terrain and measured waterways](evidence/xp27/REPORT.md)

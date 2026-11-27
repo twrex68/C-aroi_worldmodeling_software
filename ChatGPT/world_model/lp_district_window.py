@@ -12,6 +12,7 @@ from .completion import canonical_bytes
 from .contracts import ContractError, exact_keys
 from .lp_named_lake_controls import LAKE_IDS, named_lake_window
 from .lp_plain_blends import EXPECTED_CODES, WEIGHT_TOTAL, PlainBlends
+from .lp_ruled_terrain import FORM_NAMES, RuledTerrainPatches
 from .lp_terrain_bindings import (FJORD, LAYERS, MODEL, NATIVE_SHAPE, OVERLAP, UPLIFT,
                                   LPGeologyMap, checked_sha)
 from .obligations import declared
@@ -125,6 +126,12 @@ def execute_binding(profile, root, out, *, resume=False, on_phase=None):
     blends = PlainBlends.load(MODEL.parents[1], blend_source)
     fields.update(blends.window(box,native['land'],fields['bound_bits']))
     sources['adjoining_plain_blends'] = blend_source
+    patch_source = atlas.controls['ruled_terrain_patches']
+    patches = RuledTerrainPatches.load(MODEL.parents[1],patch_source)
+    forms = patches.window(box,native['land'],fields['bound_bits'],fields['adjoining_plain_blend'])
+    fields['ruled_terrain_form'] = forms
+    sources['ruled_terrain_patches'] = patch_source
+    form_counts = {name:int(np.count_nonzero(forms == int(code))) for code,name in FORM_NAMES.items()}
     layers = dict(LAYERS, **{OVERLAP: UPLIFT | FJORD})
     counts = {field: {name:int(np.count_nonzero((fields[field] & bit) == bit))
                       for name,bit in layers.items()} for field in ('source_bits','bound_bits','held_bits','disagreement_bits')}
@@ -132,13 +139,14 @@ def execute_binding(profile, root, out, *, resume=False, on_phase=None):
         counts[field].pop(OVERLAP)
     if profile['operation'] == 'carve':
         present = [k for k,v in counts['bound_bits'].items() if v]
+        present.extend(name for name,count in form_counts.items() if count)
         raise ContractError('LP height dispatch held: regional map groups require a qualified relief operator, '
                             'fine feature roles, heights and drainage controls. Window groups: ' + ', '.join(present))
     # Hash the active adapter alongside the controls. All public destinations
     # depend on the same signature, so resume cannot reuse different bindings.
     code = {name:file_identity(MODEL/name)['sha256']
             for name in ('district_carver.py','lp_terrain_bindings.py','lp_district_window.py',
-                         'lp_named_lake_controls.py','lp_plain_blends.py')}
+                         'lp_named_lake_controls.py','lp_plain_blends.py','lp_ruled_terrain.py')}
     state = dict(schema='lp-terrain-binding-result-v1', status='REGIONAL_BINDINGS_COMPUTED',
         request=profile, map=atlas.provenance, geography=sources, code=code, counts=counts,
         land_cells=int(native['land'].sum()), water_cells=int((~native['land']).sum()),
@@ -147,6 +155,7 @@ def execute_binding(profile, root, out, *, resume=False, on_phase=None):
         outline_authority='D-110', fine_control_disagreement_cells=int(np.count_nonzero(fields['disagreement_bits'])),
         adjoining_plain_cells=int(fields['adjoining_plain_blend'].sum()), adjoining_plain_codes=EXPECTED_CODES,
         adjoining_plain_weight_total=WEIGHT_TOTAL,
+        ruled_terrain_codes=FORM_NAMES, ruled_terrain_cells=form_counts,
         layer_controls=atlas.controls, height_dispatch='HELD_PENDING_QUALIFIED_OPERATORS_AND_CONTROLS',
         real_unit_generated=False, scientific_acceptance=False)
     signature = hashlib.sha256(canonical_bytes(state)).hexdigest()

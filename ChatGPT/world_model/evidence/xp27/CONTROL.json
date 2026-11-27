@@ -1,0 +1,56 @@
+{
+  "round": "xp27",
+  "authority": "D-111, 27 November 2026. Apply the eight geographic rulings and cargo navigation controls.",
+  "attempts_started": 0,
+  "layouts_started": 0,
+  "jobs": [
+    {
+      "id": "patches_r1",
+      "worker": "ChatGPT/world_model/evidence/xp27/build_patches.py",
+      "output_bytes": 3500000,
+      "wall_seconds": 300,
+      "sha256": "658405ecdb0b62a6f7648670f8188f53053af8d887e45f36760c111d6d554065",
+      "memory_bytes": 4294967296
+    },
+    {
+      "output_bytes": 3500000,
+      "memory_bytes": 4294967296,
+      "worker": "ChatGPT/world_model/evidence/xp27/navigation.py",
+      "id": "nav_r1",
+      "sha256": "c9a590a46457d52fa266a97b96d411dd28b16c554e3c44eff7ee8644f8ab0416",
+      "wall_seconds": 300
+    },
+    {
+      "id": "raster_r1",
+      "output_bytes": 3500000,
+      "sha256": "694b118320ba86bd9fa142d0fae8c07714509c8ec02704e84469a5b3303f7313",
+      "memory_bytes": 4294967296,
+      "worker": "ChatGPT/world_model/evidence/xp27/raster_check.py",
+      "wall_seconds": 300
+    },
+    {
+      "worker": "ChatGPT/world_model/evidence/xp27/current_table.py",
+      "wall_seconds": 300,
+      "output_bytes": 3500000,
+      "id": "current_r1",
+      "memory_bytes": 4294967296,
+      "sha256": "f89f1c66d2f0fbe6c6bee38a749daeaba66724701dda1bc6afdd6f2aa067a2db"
+    },
+    {
+      "id": "entry_r1",
+      "memory_bytes": 4294967296,
+      "output_bytes": 3500000,
+      "wall_seconds": 300,
+      "worker": "ChatGPT/world_model/evidence/xp27/verify_entry.py",
+      "sha256": "0d159f94606042cf417a0c9661a8236f8183de969b3ba425e183497ed34efec8"
+    },
+    {
+      "id": "nav_r2",
+      "sha256": "90b81ebb99d19c689abac8bb691ee6fca864ceb8e6a2e62d6e9d96d4ff6c229a",
+      "output_bytes": 3500000,
+      "wall_seconds": 300,
+      "worker": "ChatGPT/world_model/evidence/xp27/navigation.py",
+      "memory_bytes": 4294967296
+    }
+  ]
+}
