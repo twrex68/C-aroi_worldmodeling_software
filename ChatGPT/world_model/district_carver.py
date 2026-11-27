@@ -411,6 +411,9 @@ def validate_real_arrays(arrays,root,request,interface):
 def execute(profile_path, root, out, *, resume=False, on_phase=None):
     root,out=Path(root).resolve(),Path(out).resolve()
     p=load_json(profile_path)
+    if p.get('schema') == 'district-carver-lp-seaward-plain-v1':
+        from .lp_seaward_plain import execute_seaward
+        return execute_seaward(p, root, out, resume=resume, on_phase=on_phase)
     if p.get('schema') == 'district-carver-lp-isthmus-valley-v1':
         from .lp_isthmus_valley import execute_isthmus
         return execute_isthmus(p, root, out, resume=resume, on_phase=on_phase)
