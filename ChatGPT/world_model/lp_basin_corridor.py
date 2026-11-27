@@ -164,6 +164,10 @@ def execute_corridor(profile, root, out, *, resume=False, on_phase=None):
         keys.add('leg_index')
     if 'reach' in profile:
         keys.add('reach')
+    if 'tile_plan' in profile:
+        keys.add('tile_plan')
+        exact_keys(profile['tile_plan'], {'span_km','halo_cells'}, 'trunk-rooted native tiles')
+        require(profile['native_bbox'] is None, 'Trunk ownership requires the whole drainage strip')
     exact_keys(profile, keys, 'LP basin corridor')
     basin = profile['basin']
     require(profile['schema']==SCHEMA and isinstance(basin,str), 'Unsupported physical basin outlet')
@@ -301,6 +305,13 @@ def execute_corridor(profile, root, out, *, resume=False, on_phase=None):
                  'cell at receiving-water level. Channel bathymetry, whole-basin grading and terrain outside '
                  'the corridor require the district build.', production_height_application=False)
     require(state['wet_contacts']==1, 'Trial changed the receiving water footprint')
+    if 'tile_plan' in profile:
+        from .trunk_tiles import plan_trunk_tiles
+        raw = steepest_receivers(surface, box, distance)
+        owners, stations, tiles = plan_trunk_tiles(surface, raw, route-origin, run, **profile['tile_plan'])
+        fields.update(tile_owner=owners, first_trunk_station=stations)
+        state['trunk_tiles'] = tiles
+        state['code']['trunk_tiles.py'] = file_identity(MODEL/'trunk_tiles.py')['sha256']
     signature = hashlib.sha256(canonical_bytes(state)).hexdigest()
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
