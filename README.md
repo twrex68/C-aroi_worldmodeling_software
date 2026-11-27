@@ -1,6 +1,6 @@
 # Cëaroi World Modeling Software
 
-**27 November 2026, authored mega-river systems.** Seven river systems on Lishan–Palantine and eight on Arisca–Ulthwain follow the author's marked courses. Two lakes each discharge toward two separate coasts. Native terrain trials reproduce both downhill outlets and the higher ground between them. [Authored map and native systems](ChatGPT/world_model/evidence/ms27/REPORT.md) · [Terrain checks](ChatGPT/world_model/evidence/mr27/REPORT.md)
+**27 November 2026, authored mega-river systems.** Seven river systems on Lishan–Palantine and eight on Arisca–Ulthwain follow the author's marked courses. Two lakes each discharge toward two separate coasts. Native terrain trials reproduce all four descending valleys, the dividing hills and tributaries growing from the surrounding ground. [Authored map and native systems](ChatGPT/world_model/evidence/ms27/REPORT.md) · [Terrain checks](ChatGPT/world_model/evidence/mr27/REPORT.md) · [Tributaries and their catchments](ChatGPT/world_model/evidence/tf27/REPORT.md)
 
 **27 November 2026, LP waterway construction.** The 50 m Saral–Carrand bed gives two loaded ships at least 1,200 m of continuous width at the 5 m trial depth along the 1,718 km course. The northern branches now carry bed and water heights at 1,090 native locations. Block 35/55 blends the detailed southern rift edge into its adjoining plain. [Built waterways, land transition and remaining terrain decisions](ChatGPT/world_model/evidence/wy27/REPORT.md)
 

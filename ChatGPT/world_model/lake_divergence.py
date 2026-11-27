@@ -13,7 +13,7 @@ from cearoi_metric_v1 import gc_km
 
 from .checkpoint import CheckpointStore
 from .completion import canonical_bytes
-from .contracts import ContractError, exact_keys
+from .contracts import ContractError, exact_keys, number
 from .lp_district_window import INPUTS, grid_window
 from .lp_terrain_bindings import MODEL
 from .obligations import declared
@@ -203,9 +203,8 @@ def grade_terrain(lines,land,box,distance,head,depth,side_grade,upland_grade):
                 **{f'outlet_{i}':path for i,path in enumerate(paths,1)})
 
 
-def drainage(fields,box,distance,*,diagnose=False):
-    """Route raw terrain by its steepest downward D8 edge; report the separating ridge."""
-    surface=fields['surface_m']
+def steepest_receivers(surface,box,distance):
+    """First strictly steepest D8 receiver as a crop-local flat index per cell."""
     y,x=np.nonzero(np.isfinite(surface))
     h,w=surface.shape
     receivers=np.arange(h*w,dtype=np.int32).reshape(h,w)
@@ -223,6 +222,15 @@ def drainage(fields,box,distance,*,diagnose=False):
         aa,bb=a[keep],b[keep]
         steepest[aa,bb]=slope[keep]
         receivers[aa,bb]=c[keep]*w+d[keep]
+    return receivers
+
+
+def drainage(fields,box,distance,*,diagnose=False):
+    """Route raw terrain by its steepest downward D8 edge; report the separating ridge."""
+    surface=fields['surface_m']
+    h,w=surface.shape
+    y,x=np.nonzero(np.isfinite(surface))
+    receivers=steepest_receivers(surface,box,distance)
     dest=receivers.ravel()
     for _ in range((h*w).bit_length()):
         dest=dest[dest]
@@ -272,8 +280,17 @@ def drainage(fields,box,distance,*,diagnose=False):
 
 
 def execute_divergence(profile,root,out,*,resume=False,on_phase=None):
-    exact_keys(profile,{'schema','sheet','network','water_body','lake_stage_m','stage_basis',
-        'channel_depth_m','valley_side_grade','upland_grade','native_bbox'},'Lake divergence terrain request')
+    keys={'schema','sheet','network','water_body','lake_stage_m','stage_basis',
+          'channel_depth_m','valley_side_grade','upland_grade','native_bbox'}
+    want_feeders='tributary_thresholds_km2' in profile
+    if want_feeders:
+        keys.add('tributary_thresholds_km2')
+    exact_keys(profile,keys,'Lake divergence terrain request')
+    if want_feeders:
+        thresholds=profile['tributary_thresholds_km2']
+        require(isinstance(thresholds,list) and thresholds,'Expected tributary initiation areas in km2')
+        thresholds=[number(v,'tributary_thresholds_km2',positive=True) for v in thresholds]
+        require(all(a<b for a,b in zip(thresholds,thresholds[1:])),'Tributary thresholds must increase')
     sheet=profile['sheet']
     require(sheet in SHAPES,'Unknown divergent lake sheet')
     declared.require_inside(sheet,[0,0,*SHAPES[sheet]],root=root)
@@ -317,6 +334,10 @@ def execute_divergence(profile,root,out,*,resume=False,on_phase=None):
         cut=box
     require(isinstance(cut,list) and len(cut)==4 and all(type(v) is int for v in cut) and
             box[0]<=cut[0]<cut[2]<=box[2] and box[1]<=cut[1]<cut[3]<=box[3],'Invalid divergence window')
+    if want_feeders:
+        from .lake_tributaries import build_tributaries
+        network,measurements=build_tributaries(fields,box,transform,thresholds)
+        fields.update({'tributary_'+name:value for name,value in network.items()})
     window=(slice(cut[0]-box[0],cut[2]-box[0]),slice(cut[1]-box[1],cut[3]-box[1]))
     for key in ('surface_m','channel_id','eligible_land','catchment','raised_divide'):
         fields[key]=fields[key][window]
@@ -331,6 +352,15 @@ def execute_divergence(profile,root,out,*,resume=False,on_phase=None):
                      'R12-2 shore-plain mean and all protected local heights, including any existing summits, passes '
                      'or structural margins. Wet endpoint elevations are boundary witnesses; lake and sea keep their own beds.',
         scientific_acceptance=False)
+    if want_feeders:
+        state['code']['lake_tributaries.py']=file_identity(MODEL/'lake_tributaries.py')['sha256']
+        state['tributaries']=dict(schema='terrain-feeder-network-v1',scope='complete_native_system',
+            system_bbox=box,array_prefix='tributary_',coordinate_order='native_yx',thresholds_km2=thresholds,
+            threshold_basis='Requested engineering stream-initiation areas in square kilometres of dry catchment.',
+            encoding='For threshold index i, t{i}_path_offsets partitions t{i}_path_node. Each node index '
+                     'addresses node_yx, receiver_yx, first_contact_yx, contributing_km2 and outlet_code. '
+                     'Follow the receiver on the last node to the next confluence, main channel or coastal mouth.',
+            measurements=measurements)
     signature=hashlib.sha256(canonical_bytes(state)).hexdigest()
     out=Path(out)
     out.mkdir(parents=True,exist_ok=True)

@@ -1,0 +1,948 @@
+{
+  "schema": "terrain-feeder-networks-v1",
+  "authority": "D-112",
+  "source_revision": "fa235503dc8c04de83ddd4269e580a057ee1d8de",
+  "source_retention_sha256": "a100449926be18c7cc5a4d7246ddcf96b5359c9725a4ebe9888e2834b405bcdf",
+  "source_registry_sha256": "249021f3e5a4fdd97f081e697513a9128ba2f5226c417ff20afff53840afadf1",
+  "code": {
+    "lake_tributaries.py": "58178ff6edd61e7bb609d77738088cf540a324e8180579429338ced2243bc13c",
+    "lake_divergence.py": "f7928e9a7ccb1e9ce20f8e7fa5bc2863d55401ddb7a6075a4727b72141944031",
+    "build_feeders.py": "f30657e0d585f22d174ac2554e070cab5262e6bbd715f508a5bf7ba7f8880d87"
+  },
+  "row_order": "native y, x",
+  "contributing_area_unit": "km2",
+  "area_basis": "Finite eligible dry land outside the existing main channels, counted to first contact. Native affine footprints integrated on the registered sphere.",
+  "thresholds_km2": [
+    250.0,
+    1000.0,
+    5000.0
+  ],
+  "threshold_basis": "Engineering stream-initiation sensitivity, 250, 1000 and 5000 square kilometres.",
+  "path_encoding": "For threshold index i, partition t{i}_path_node by t{i}_path_offsets. Each member indexes node_yx in upstream-to-downstream order. Follow the last receiver_yx into the next reach or the exact channel or coast cell. All distinct last dry cells and deliveries before thresholding are also saved.",
+  "cases": [
+    {
+      "case": "d000",
+      "sheet": "lp",
+      "water_body": "lake-4",
+      "lake_stage_trial_m": 35.0,
+      "native_bbox": [
+        1766,
+        6403,
+        2346,
+        7145
+      ],
+      "transform": {
+        "path": "v3_new_world/modeling/intermediates/rf1/c1/refit_drymatched_20260918/lp/candidate_transform.json",
+        "sha256": "c1a587a302b455bed745782a77c9c60e351343d1ccc171893a08de6f600ecf7d"
+      },
+      "journal": {
+        "path": "ChatGPT/world_model/evidence/mr27/divlow_r1/out/d000/journal/commit-000001.json",
+        "sha256": "9b7f616f0e42f4c3c5678de8583ccd5710a232567d61514c365db46a289c50ea"
+      },
+      "source_blob": {
+        "path": "ChatGPT/world_model/evidence/mr27/divlow_r1/out/d000/journal/blobs/a3867ff69e11cad6b78ffec929befff883ad26481e6e0a263b33775e2205ea2e.bin",
+        "sha256": "a3867ff69e11cad6b78ffec929befff883ad26481e6e0a263b33775e2205ea2e"
+      },
+      "archive": {
+        "path": "d000.npz",
+        "sha256": "0569b946fb67f4c726d8409ac99409b64f72b5589847e6baa9554071d6100d80"
+      },
+      "terrain_cells": 233784,
+      "contributing_dry_cells": 232407,
+      "native_dry_pixel_km2_min_max": [
+        2.5436837428542036,
+        3.051076515778656
+      ],
+      "dry_area_km2": 650976.5260286332,
+      "dry_area_delivered_km2": 650976.526028635,
+      "independent_coastal_outlets": 0,
+      "grades_modified": 0,
+      "raw_unintended_sinks": 0,
+      "raw_cross_divide_cells": 0,
+      "scales": [
+        {
+          "threshold_km2": 250.0,
+          "stream_cells": 36609,
+          "reaches": 1472,
+          "outlets": [
+            {
+              "outlet_code": 1,
+              "mouth_yx": [
+                1778,
+                6895
+              ],
+              "outlet_kind": "authored_mouth",
+              "dry_area_km2": 372128.4862854454,
+              "accounted_area_km2": 372128.48628545593,
+              "selected_area_km2": 303143.6882373664,
+              "feeder_count": 178,
+              "directly_at_mouth": 0,
+              "channel_above_mouth": 178,
+              "stream_cells": 18632,
+              "headwaters": 586,
+              "confluences": 408,
+              "largest_feeder": {
+                "area_km2": 88999.16901173112,
+                "last_dry_yx": [
+                  1943,
+                  6694
+                ],
+                "first_contact_yx": [
+                  1943,
+                  6693
+                ]
+              }
+            },
+            {
+              "outlet_code": 2,
+              "mouth_yx": [
+                2336,
+                7136
+              ],
+              "outlet_kind": "authored_mouth",
+              "dry_area_km2": 278848.03974318434,
+              "accounted_area_km2": 278848.0397431791,
+              "selected_area_km2": 220070.45536489415,
+              "feeder_count": 186,
+              "directly_at_mouth": 0,
+              "channel_above_mouth": 186,
+              "stream_cells": 17977,
+              "headwaters": 332,
+              "confluences": 146,
+              "largest_feeder": {
+                "area_km2": 37935.21179199087,
+                "last_dry_yx": [
+                  2241,
+                  6928
+                ],
+                "first_contact_yx": [
+                  2242,
+                  6929
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "threshold_km2": 1000.0,
+          "stream_cells": 3221,
+          "reaches": 92,
+          "outlets": [
+            {
+              "outlet_code": 1,
+              "mouth_yx": [
+                1778,
+                6895
+              ],
+              "outlet_kind": "authored_mouth",
+              "dry_area_km2": 372128.4862854454,
+              "accounted_area_km2": 372128.48628545593,
+              "selected_area_km2": 241083.8397660618,
+              "feeder_count": 24,
+              "directly_at_mouth": 0,
+              "channel_above_mouth": 24,
+              "stream_cells": 1417,
+              "headwaters": 35,
+              "confluences": 11,
+              "largest_feeder": {
+                "area_km2": 88999.16901173112,
+                "last_dry_yx": [
+                  1943,
+                  6694
+                ],
+                "first_contact_yx": [
+                  1943,
+                  6693
+                ]
+              }
+            },
+            {
+              "outlet_code": 2,
+              "mouth_yx": [
+                2336,
+                7136
+              ],
+              "outlet_kind": "authored_mouth",
+              "dry_area_km2": 278848.03974318434,
+              "accounted_area_km2": 278848.0397431791,
+              "selected_area_km2": 143035.8121214888,
+              "feeder_count": 14,
+              "directly_at_mouth": 0,
+              "channel_above_mouth": 14,
+              "stream_cells": 1804,
+              "headwaters": 30,
+              "confluences": 16,
+              "largest_feeder": {
+                "area_km2": 37935.21179199087,
+                "last_dry_yx": [
+                  2241,
+                  6928
+                ],
+                "first_contact_yx": [
+                  2242,
+                  6929
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "threshold_km2": 5000.0,
+          "stream_cells": 1082,
+          "reaches": 26,
+          "outlets": [
+            {
+              "outlet_code": 1,
+              "mouth_yx": [
+                1778,
+                6895
+              ],
+              "outlet_kind": "authored_mouth",
+              "dry_area_km2": 372128.4862854454,
+              "accounted_area_km2": 372128.48628545593,
+              "selected_area_km2": 208902.7201549821,
+              "feeder_count": 8,
+              "directly_at_mouth": 0,
+              "channel_above_mouth": 8,
+              "stream_cells": 668,
+              "headwaters": 11,
+              "confluences": 3,
+              "largest_feeder": {
+                "area_km2": 88999.16901173112,
+                "last_dry_yx": [
+                  1943,
+                  6694
+                ],
+                "first_contact_yx": [
+                  1943,
+                  6693
+                ]
+              }
+            },
+            {
+              "outlet_code": 2,
+              "mouth_yx": [
+                2336,
+                7136
+              ],
+              "outlet_kind": "authored_mouth",
+              "dry_area_km2": 278848.03974318434,
+              "accounted_area_km2": 278848.0397431791,
+              "selected_area_km2": 127955.71413708082,
+              "feeder_count": 8,
+              "directly_at_mouth": 0,
+              "channel_above_mouth": 8,
+              "stream_cells": 414,
+              "headwaters": 10,
+              "confluences": 2,
+              "largest_feeder": {
+                "area_km2": 37935.21179199087,
+                "last_dry_yx": [
+                  2241,
+                  6928
+                ],
+                "first_contact_yx": [
+                  2242,
+                  6929
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "d001",
+      "sheet": "lp",
+      "water_body": "lake-4",
+      "lake_stage_trial_m": 105.0,
+      "native_bbox": [
+        1766,
+        6403,
+        2346,
+        7145
+      ],
+      "transform": {
+        "path": "v3_new_world/modeling/intermediates/rf1/c1/refit_drymatched_20260918/lp/candidate_transform.json",
+        "sha256": "c1a587a302b455bed745782a77c9c60e351343d1ccc171893a08de6f600ecf7d"
+      },
+      "journal": {
+        "path": "ChatGPT/world_model/evidence/mr27/divlow_r1/out/d001/journal/commit-000001.json",
+        "sha256": "11014fad38da0f23df49cf10b7e3df91168773e5a0cfcf9d8398c73de42b378f"
+      },
+      "source_blob": {
+        "path": "ChatGPT/world_model/evidence/mr27/divlow_r1/out/d001/journal/blobs/9e2f3cf2875a3ce13885676317d63925498fdce4bc0bb82e2239a4f6ac3307d5.bin",
+        "sha256": "9e2f3cf2875a3ce13885676317d63925498fdce4bc0bb82e2239a4f6ac3307d5"
+      },
+      "archive": {
+        "path": "d001.npz",
+        "sha256": "d38b337c2f267f6ec47da9fcd7c4c1355d577c348a9ed547a5ba78b582daa6c6"
+      },
+      "terrain_cells": 233784,
+      "contributing_dry_cells": 232407,
+      "native_dry_pixel_km2_min_max": [
+        2.5436837428542036,
+        3.051076515778656
+      ],
+      "dry_area_km2": 650976.5260286332,
+      "dry_area_delivered_km2": 650976.5260286354,
+      "independent_coastal_outlets": 0,
+      "grades_modified": 0,
+      "raw_unintended_sinks": 0,
+      "raw_cross_divide_cells": 0,
+      "scales": [
+        {
+          "threshold_km2": 250.0,
+          "stream_cells": 32723,
+          "reaches": 1546,
+          "outlets": [
+            {
+              "outlet_code": 1,
+              "mouth_yx": [
+                1778,
+                6895
+              ],
+              "outlet_kind": "authored_mouth",
+              "dry_area_km2": 376035.73722302297,
+              "accounted_area_km2": 376035.7372230328,
+              "selected_area_km2": 292402.2447207257,
+              "feeder_count": 134,
+              "directly_at_mouth": 0,
+              "channel_above_mouth": 134,
+              "stream_cells": 21476,
+              "headwaters": 629,
+              "confluences": 495,
+              "largest_feeder": {
+                "area_km2": 73462.46523365688,
+                "last_dry_yx": [
+                  1943,
+                  6694
+                ],
+                "first_contact_yx": [
+                  1943,
+                  6693
+                ]
+              }
+            },
+            {
+              "outlet_code": 2,
+              "mouth_yx": [
+                2336,
+                7136
+              ],
+              "outlet_kind": "authored_mouth",
+              "dry_area_km2": 274940.7888056009,
+              "accounted_area_km2": 274940.7888056027,
+              "selected_area_km2": 212323.73843002706,
+              "feeder_count": 128,
+              "directly_at_mouth": 0,
+              "channel_above_mouth": 128,
+              "stream_cells": 11247,
+              "headwaters": 275,
+              "confluences": 147,
+              "largest_feeder": {
+                "area_km2": 37904.65196432136,
+                "last_dry_yx": [
+                  2241,
+                  7005
+                ],
+                "first_contact_yx": [
+                  2242,
+                  7004
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "threshold_km2": 1000.0,
+          "stream_cells": 3147,
+          "reaches": 97,
+          "outlets": [
+            {
+              "outlet_code": 1,
+              "mouth_yx": [
+                1778,
+                6895
+              ],
+              "outlet_kind": "authored_mouth",
+              "dry_area_km2": 376035.73722302297,
+              "accounted_area_km2": 376035.7372230328,
+              "selected_area_km2": 245389.06600320293,
+              "feeder_count": 17,
+              "directly_at_mouth": 0,
+              "channel_above_mouth": 17,
+              "stream_cells": 1450,
+              "headwaters": 33,
+              "confluences": 16,
+              "largest_feeder": {
+                "area_km2": 73462.46523365688,
+                "last_dry_yx": [
+                  1943,
+                  6694
+                ],
+                "first_contact_yx": [
+                  1943,
+                  6693
+                ]
+              }
+            },
+            {
+              "outlet_code": 2,
+              "mouth_yx": [
+                2336,
+                7136
+              ],
+              "outlet_kind": "authored_mouth",
+              "dry_area_km2": 274940.7888056009,
+              "accounted_area_km2": 274940.7888056027,
+              "selected_area_km2": 169151.9661982675,
+              "feeder_count": 16,
+              "directly_at_mouth": 0,
+              "channel_above_mouth": 16,
+              "stream_cells": 1697,
+              "headwaters": 32,
+              "confluences": 16,
+              "largest_feeder": {
+                "area_km2": 37904.65196432136,
+                "last_dry_yx": [
+                  2241,
+                  7005
+                ],
+                "first_contact_yx": [
+                  2242,
+                  7004
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "threshold_km2": 5000.0,
+          "stream_cells": 1182,
+          "reaches": 26,
+          "outlets": [
+            {
+              "outlet_code": 1,
+              "mouth_yx": [
+                1778,
+                6895
+              ],
+              "outlet_kind": "authored_mouth",
+              "dry_area_km2": 376035.73722302297,
+              "accounted_area_km2": 376035.7372230328,
+              "selected_area_km2": 233029.61333317455,
+              "feeder_count": 11,
+              "directly_at_mouth": 0,
+              "channel_above_mouth": 11,
+              "stream_cells": 649,
+              "headwaters": 13,
+              "confluences": 2,
+              "largest_feeder": {
+                "area_km2": 73462.46523365688,
+                "last_dry_yx": [
+                  1943,
+                  6694
+                ],
+                "first_contact_yx": [
+                  1943,
+                  6693
+                ]
+              }
+            },
+            {
+              "outlet_code": 2,
+              "mouth_yx": [
+                2336,
+                7136
+              ],
+              "outlet_kind": "authored_mouth",
+              "dry_area_km2": 274940.7888056009,
+              "accounted_area_km2": 274940.7888056027,
+              "selected_area_km2": 146985.8744562329,
+              "feeder_count": 7,
+              "directly_at_mouth": 0,
+              "channel_above_mouth": 7,
+              "stream_cells": 533,
+              "headwaters": 9,
+              "confluences": 2,
+              "largest_feeder": {
+                "area_km2": 37904.65196432136,
+                "last_dry_yx": [
+                  2241,
+                  7005
+                ],
+                "first_contact_yx": [
+                  2242,
+                  7004
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "d100",
+      "sheet": "arisca_ulthwain",
+      "water_body": "lake-9",
+      "lake_stage_trial_m": 35.0,
+      "native_bbox": [
+        701,
+        464,
+        1151,
+        1319
+      ],
+      "transform": {
+        "path": "v3_new_world/modeling/intermediates/rf1/c1/refit_drymatched_20260918/arisca_ulthwain/candidate_transform.json",
+        "sha256": "4e4e3e940fecfc180e7c608c544e0629c4e9769caf656c8128f8c751323ef4bd"
+      },
+      "journal": {
+        "path": "ChatGPT/world_model/evidence/mr27/divlow_r1/out/d100/journal/commit-000001.json",
+        "sha256": "9875d74c28b11ce96c13e95024bb07b0eac501e4b84683181a4220a6e0193f58"
+      },
+      "source_blob": {
+        "path": "ChatGPT/world_model/evidence/mr27/divlow_r1/out/d100/journal/blobs/32feae27412248b1caad9fbf8dceb68cab6c81c9d3a2fc29d7507e901b0ad2dc.bin",
+        "sha256": "32feae27412248b1caad9fbf8dceb68cab6c81c9d3a2fc29d7507e901b0ad2dc"
+      },
+      "archive": {
+        "path": "d100.npz",
+        "sha256": "d91d54557c0e938fa0f41253e203617649d7dc7a0d826ae4efea8ae1941804c3"
+      },
+      "terrain_cells": 114251,
+      "contributing_dry_cells": 113098,
+      "native_dry_pixel_km2_min_max": [
+        5.231140828557651,
+        5.456853943557013
+      ],
+      "dry_area_km2": 604598.3037949605,
+      "dry_area_delivered_km2": 604598.3037949604,
+      "independent_coastal_outlets": 0,
+      "grades_modified": 0,
+      "raw_unintended_sinks": 0,
+      "raw_cross_divide_cells": 0,
+      "scales": [
+        {
+          "threshold_km2": 250.0,
+          "stream_cells": 17385,
+          "reaches": 863,
+          "outlets": [
+            {
+              "outlet_code": 1,
+              "mouth_yx": [
+                709,
+                1303
+              ],
+              "outlet_kind": "authored_mouth",
+              "dry_area_km2": 325886.36434675456,
+              "accounted_area_km2": 325886.3643467029,
+              "selected_area_km2": 221228.77748450136,
+              "feeder_count": 251,
+              "directly_at_mouth": 0,
+              "channel_above_mouth": 251,
+              "stream_cells": 8807,
+              "headwaters": 336,
+              "confluences": 85,
+              "largest_feeder": {
+                "area_km2": 18917.19522437238,
+                "last_dry_yx": [
+                  879,
+                  931
+                ],
+                "first_contact_yx": [
+                  879,
+                  932
+                ]
+              }
+            },
+            {
+              "outlet_code": 2,
+              "mouth_yx": [
+                1003,
+                475
+              ],
+              "outlet_kind": "authored_mouth",
+              "dry_area_km2": 278711.9394483129,
+              "accounted_area_km2": 278711.9394482575,
+              "selected_area_km2": 219546.9597365201,
+              "feeder_count": 233,
+              "directly_at_mouth": 0,
+              "channel_above_mouth": 233,
+              "stream_cells": 8578,
+              "headwaters": 338,
+              "confluences": 104,
+              "largest_feeder": {
+                "area_km2": 29005.826612162167,
+                "last_dry_yx": [
+                  938,
+                  678
+                ],
+                "first_contact_yx": [
+                  938,
+                  677
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "threshold_km2": 1000.0,
+          "stream_cells": 1983,
+          "reaches": 83,
+          "outlets": [
+            {
+              "outlet_code": 1,
+              "mouth_yx": [
+                709,
+                1303
+              ],
+              "outlet_kind": "authored_mouth",
+              "dry_area_km2": 325886.36434675456,
+              "accounted_area_km2": 325886.3643467029,
+              "selected_area_km2": 125087.0878445985,
+              "feeder_count": 25,
+              "directly_at_mouth": 0,
+              "channel_above_mouth": 25,
+              "stream_cells": 988,
+              "headwaters": 38,
+              "confluences": 13,
+              "largest_feeder": {
+                "area_km2": 18917.19522437238,
+                "last_dry_yx": [
+                  879,
+                  931
+                ],
+                "first_contact_yx": [
+                  879,
+                  932
+                ]
+              }
+            },
+            {
+              "outlet_code": 2,
+              "mouth_yx": [
+                1003,
+                475
+              ],
+              "outlet_kind": "authored_mouth",
+              "dry_area_km2": 278711.9394483129,
+              "accounted_area_km2": 278711.9394482575,
+              "selected_area_km2": 133057.9175622926,
+              "feeder_count": 22,
+              "directly_at_mouth": 0,
+              "channel_above_mouth": 22,
+              "stream_cells": 995,
+              "headwaters": 27,
+              "confluences": 5,
+              "largest_feeder": {
+                "area_km2": 29005.826612162167,
+                "last_dry_yx": [
+                  938,
+                  678
+                ],
+                "first_contact_yx": [
+                  938,
+                  677
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "threshold_km2": 5000.0,
+          "stream_cells": 434,
+          "reaches": 14,
+          "outlets": [
+            {
+              "outlet_code": 1,
+              "mouth_yx": [
+                709,
+                1303
+              ],
+              "outlet_kind": "authored_mouth",
+              "dry_area_km2": 325886.36434675456,
+              "accounted_area_km2": 325886.3643467029,
+              "selected_area_km2": 82673.20131460768,
+              "feeder_count": 7,
+              "directly_at_mouth": 0,
+              "channel_above_mouth": 7,
+              "stream_cells": 204,
+              "headwaters": 7,
+              "confluences": 0,
+              "largest_feeder": {
+                "area_km2": 18917.19522437238,
+                "last_dry_yx": [
+                  879,
+                  931
+                ],
+                "first_contact_yx": [
+                  879,
+                  932
+                ]
+              }
+            },
+            {
+              "outlet_code": 2,
+              "mouth_yx": [
+                1003,
+                475
+              ],
+              "outlet_kind": "authored_mouth",
+              "dry_area_km2": 278711.9394483129,
+              "accounted_area_km2": 278711.9394482575,
+              "selected_area_km2": 92476.7860570987,
+              "feeder_count": 7,
+              "directly_at_mouth": 0,
+              "channel_above_mouth": 7,
+              "stream_cells": 230,
+              "headwaters": 7,
+              "confluences": 0,
+              "largest_feeder": {
+                "area_km2": 29005.826612162167,
+                "last_dry_yx": [
+                  938,
+                  678
+                ],
+                "first_contact_yx": [
+                  938,
+                  677
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "d101",
+      "sheet": "arisca_ulthwain",
+      "water_body": "lake-9",
+      "lake_stage_trial_m": 105.0,
+      "native_bbox": [
+        701,
+        464,
+        1151,
+        1319
+      ],
+      "transform": {
+        "path": "v3_new_world/modeling/intermediates/rf1/c1/refit_drymatched_20260918/arisca_ulthwain/candidate_transform.json",
+        "sha256": "4e4e3e940fecfc180e7c608c544e0629c4e9769caf656c8128f8c751323ef4bd"
+      },
+      "journal": {
+        "path": "ChatGPT/world_model/evidence/mr27/divlow_r1/out/d101/journal/commit-000001.json",
+        "sha256": "3b5006a5f9c56254622fec88f3c659a8b7741603f8832c840a7b58fd44134a7a"
+      },
+      "source_blob": {
+        "path": "ChatGPT/world_model/evidence/mr27/divlow_r1/out/d101/journal/blobs/dae0aa122faa5808cb83b5c538e7d50a4668feb8a4cc4967809fdf77897f49f4.bin",
+        "sha256": "dae0aa122faa5808cb83b5c538e7d50a4668feb8a4cc4967809fdf77897f49f4"
+      },
+      "archive": {
+        "path": "d101.npz",
+        "sha256": "b174ca7c2aed79db7d04f8224687a0288ea5d5585ea3026a346d2f4e02c6dd32"
+      },
+      "terrain_cells": 114251,
+      "contributing_dry_cells": 113098,
+      "native_dry_pixel_km2_min_max": [
+        5.231140828557651,
+        5.456853943557013
+      ],
+      "dry_area_km2": 604598.3037949605,
+      "dry_area_delivered_km2": 604598.3037949608,
+      "independent_coastal_outlets": 0,
+      "grades_modified": 0,
+      "raw_unintended_sinks": 0,
+      "raw_cross_divide_cells": 0,
+      "scales": [
+        {
+          "threshold_km2": 250.0,
+          "stream_cells": 17532,
+          "reaches": 868,
+          "outlets": [
+            {
+              "outlet_code": 1,
+              "mouth_yx": [
+                709,
+                1303
+              ],
+              "outlet_kind": "authored_mouth",
+              "dry_area_km2": 318399.87899523525,
+              "accounted_area_km2": 318399.8789951892,
+              "selected_area_km2": 210227.32974943984,
+              "feeder_count": 227,
+              "directly_at_mouth": 0,
+              "channel_above_mouth": 227,
+              "stream_cells": 8746,
+              "headwaters": 300,
+              "confluences": 73,
+              "largest_feeder": {
+                "area_km2": 18137.38086761301,
+                "last_dry_yx": [
+                  879,
+                  931
+                ],
+                "first_contact_yx": [
+                  879,
+                  932
+                ]
+              }
+            },
+            {
+              "outlet_code": 2,
+              "mouth_yx": [
+                1003,
+                475
+              ],
+              "outlet_kind": "authored_mouth",
+              "dry_area_km2": 286198.4247998252,
+              "accounted_area_km2": 286198.42479977163,
+              "selected_area_km2": 229555.60241450422,
+              "feeder_count": 244,
+              "directly_at_mouth": 0,
+              "channel_above_mouth": 244,
+              "stream_cells": 8786,
+              "headwaters": 370,
+              "confluences": 125,
+              "largest_feeder": {
+                "area_km2": 34386.79859065216,
+                "last_dry_yx": [
+                  938,
+                  678
+                ],
+                "first_contact_yx": [
+                  938,
+                  677
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "threshold_km2": 1000.0,
+          "stream_cells": 2009,
+          "reaches": 99,
+          "outlets": [
+            {
+              "outlet_code": 1,
+              "mouth_yx": [
+                709,
+                1303
+              ],
+              "outlet_kind": "authored_mouth",
+              "dry_area_km2": 318399.87899523525,
+              "accounted_area_km2": 318399.8789951892,
+              "selected_area_km2": 119338.53910111426,
+              "feeder_count": 25,
+              "directly_at_mouth": 0,
+              "channel_above_mouth": 25,
+              "stream_cells": 947,
+              "headwaters": 38,
+              "confluences": 13,
+              "largest_feeder": {
+                "area_km2": 18137.38086761301,
+                "last_dry_yx": [
+                  879,
+                  931
+                ],
+                "first_contact_yx": [
+                  879,
+                  932
+                ]
+              }
+            },
+            {
+              "outlet_code": 2,
+              "mouth_yx": [
+                1003,
+                475
+              ],
+              "outlet_kind": "authored_mouth",
+              "dry_area_km2": 286198.4247998252,
+              "accounted_area_km2": 286198.42479977163,
+              "selected_area_km2": 145063.36544851877,
+              "feeder_count": 28,
+              "directly_at_mouth": 0,
+              "channel_above_mouth": 28,
+              "stream_cells": 1062,
+              "headwaters": 38,
+              "confluences": 10,
+              "largest_feeder": {
+                "area_km2": 34386.79859065216,
+                "last_dry_yx": [
+                  938,
+                  678
+                ],
+                "first_contact_yx": [
+                  938,
+                  677
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "threshold_km2": 5000.0,
+          "stream_cells": 430,
+          "reaches": 14,
+          "outlets": [
+            {
+              "outlet_code": 1,
+              "mouth_yx": [
+                709,
+                1303
+              ],
+              "outlet_kind": "authored_mouth",
+              "dry_area_km2": 318399.87899523525,
+              "accounted_area_km2": 318399.8789951892,
+              "selected_area_km2": 75369.6686483853,
+              "feeder_count": 7,
+              "directly_at_mouth": 0,
+              "channel_above_mouth": 7,
+              "stream_cells": 177,
+              "headwaters": 7,
+              "confluences": 0,
+              "largest_feeder": {
+                "area_km2": 18137.38086761301,
+                "last_dry_yx": [
+                  879,
+                  931
+                ],
+                "first_contact_yx": [
+                  879,
+                  932
+                ]
+              }
+            },
+            {
+              "outlet_code": 2,
+              "mouth_yx": [
+                1003,
+                475
+              ],
+              "outlet_kind": "authored_mouth",
+              "dry_area_km2": 286198.4247998252,
+              "accounted_area_km2": 286198.42479977163,
+              "selected_area_km2": 98770.53184152106,
+              "feeder_count": 7,
+              "directly_at_mouth": 0,
+              "channel_above_mouth": 7,
+              "stream_cells": 253,
+              "headwaters": 7,
+              "confluences": 0,
+              "largest_feeder": {
+                "area_km2": 34386.79859065216,
+                "last_dry_yx": [
+                  938,
+                  678
+                ],
+                "first_contact_yx": [
+                  938,
+                  677
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
