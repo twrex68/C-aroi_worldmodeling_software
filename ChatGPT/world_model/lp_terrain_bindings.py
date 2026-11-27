@@ -171,6 +171,7 @@ def legacy_frame_layers(frame, root=None):
     """Find current authored bindings anywhere in the approved legacy height footprint."""
     from cearoi_native_geom_v1 import NativeTransform
     from .lp_district_window import native_controls
+    from .lp_level_plain_bindings import AcceptedPlains
     from .lp_plain_blends import PlainBlends
     from .lp_ruled_terrain import FORM_NAMES, RuledTerrainPatches
     from .obligations import declared
@@ -193,7 +194,9 @@ def legacy_frame_layers(frame, root=None):
     if y0 >= y1 or x0 >= x1:
         return []
     box = [y0,x0,y1,x1]
-    if not legacy_box_may_have_bindings(box):
+    level = AcceptedPlains()
+    may_have_level = any(row['ordinary_cells'] for row in level.intersect(box))
+    if not may_have_level and not legacy_box_may_have_bindings(box):
         return []
     data = Path(root) if root is not None else MODEL.parents[1]
     declared.require_inside('lp',box,root=data)
@@ -208,6 +211,8 @@ def legacy_frame_layers(frame, root=None):
                           rift_floor=fields['rift_floor'],fjord_district=fields['fjord_district'])
     bits = int(np.bitwise_or.reduce(assigned['bound_bits'],axis=None,initial=np.uint8(0)))
     groups.extend(name for name,bit in LAYERS.items() if bits & bit)
+    if may_have_level and level.window(box)[0]['accepted_level_plain'].any():
+        groups.append('accepted D-115 level plain')
     return groups
 
 

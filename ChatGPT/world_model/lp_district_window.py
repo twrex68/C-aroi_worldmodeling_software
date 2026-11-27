@@ -11,6 +11,7 @@ from .checkpoint import CheckpointStore
 from .completion import canonical_bytes
 from .contracts import ContractError, exact_keys
 from .lp_named_lake_controls import LAKE_IDS, named_lake_window
+from .lp_level_plain_bindings import AcceptedPlains, require_compatible
 from .lp_plain_blends import EXPECTED_CODES, WEIGHT_TOTAL, PlainBlends
 from .lp_ruled_terrain import FORM_NAMES, RuledTerrainPatches
 from . import lp_channel_spine, lp_mega_rivers, lp_rift_edge
@@ -145,6 +146,10 @@ def execute_binding(profile, root, out, *, resume=False, on_phase=None):
     forms = patches.window(box,native['land'],fields['bound_bits'],fields['adjoining_plain_blend'])
     fields['ruled_terrain_form'] = forms
     sources['ruled_terrain_patches'] = patch_source
+    level_fields, level_source = AcceptedPlains().window(box)
+    require_compatible(level_fields['accepted_level_plain'], fields)
+    fields.update(level_fields)
+    sources['level_plain'] = level_source
     if (forms == 4).any():
         share = lp_rift_edge.window(MODEL.parents[1],lp_rift_edge.REFERENCE,
                                     patches.blocks[lp_rift_edge.BLOCK],box,forms)
@@ -161,13 +166,16 @@ def execute_binding(profile, root, out, *, resume=False, on_phase=None):
     if profile['operation'] == 'carve':
         present = [k for k,v in counts['bound_bits'].items() if v]
         present.extend(name for name,count in form_counts.items() if count)
+        if fields['accepted_level_plain'].any():
+            present.append(level_source['form'] + ' with D-115 placement and D-113 scalar targets')
         raise ContractError('LP height dispatch held: regional map groups require a qualified relief operator, '
                             'fine feature roles, heights and drainage controls. Window groups: ' + ', '.join(present))
     # Hash the active adapter alongside the controls. All public destinations
     # depend on the same signature, so resume cannot reuse different bindings.
     code = {name:file_identity(MODEL/name)['sha256']
             for name in ('district_carver.py','lp_terrain_bindings.py','lp_district_window.py',
-                         'lp_named_lake_controls.py','lp_plain_blends.py','lp_ruled_terrain.py','lp_rift_edge.py')}
+                         'lp_named_lake_controls.py','lp_plain_blends.py','lp_ruled_terrain.py','lp_rift_edge.py',
+                         'lp_level_plain_bindings.py')}
     if profile.get('include_northern_guide'):
         code['lp_channel_spine.py'] = file_identity(MODEL/'lp_channel_spine.py')['sha256']
     if 'mega_rivers' in atlas.controls:
@@ -181,6 +189,8 @@ def execute_binding(profile, root, out, *, resume=False, on_phase=None):
         adjoining_plain_cells=int(fields['adjoining_plain_blend'].sum()), adjoining_plain_codes=EXPECTED_CODES,
         adjoining_plain_weight_total=WEIGHT_TOTAL,
         ruled_terrain_codes=FORM_NAMES, ruled_terrain_cells=form_counts,
+        accepted_level_plain_cells=int(fields['accepted_level_plain'].sum()),
+        reserved_level_plain_cells=int(fields['reserved_level_plain'].sum()),
         rift_edge_plain_share=dict(scale=lp_rift_edge.SCALE,outside=lp_rift_edge.OUTSIDE,
                                    cells=int((share != lp_rift_edge.OUTSIDE).sum())),
         layer_controls=atlas.controls, height_dispatch='HELD_PENDING_QUALIFIED_OPERATORS_AND_CONTROLS',
