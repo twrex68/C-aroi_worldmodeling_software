@@ -1,0 +1,69 @@
+{
+  "schema": "lp-fjord-network-active-v2",
+  "geometry_index": "restart/fjords/s13/network.json",
+  "shoreline_index": "restart/fjords/s13/network-d120.json",
+  "active_coast_faces": "drainage/fjords/s13/shore-faces-d120.npz",
+  "directed_parent_stations": "drainage/fjords/s13/directed-parent-stations.npz",
+  "receiving_datum": "drainage/fjords/s13/current-receiving-datum.npz",
+  "lake_directed_root_details": "drainage/fjords/s13/lake-directed-roots.json",
+  "source_registry_sha256": "bbe92dc8ce1463c893caa558742a55c45b44ebb2de6c9c13950cefef16dcaab9",
+  "active_registry_sha256": "cdab3058148a5d2ba6472ef8088de83dea26fdc84203f6c7266948499db95526",
+  "d109_profile_sha256": "d746cad388c089fbbcb448c5cd7ac59537ce2dad6a765065950eb780f39a14a8",
+  "named_lake_codes": {
+    "carrand": 1,
+    "wuran": 2,
+    "osul": 3,
+    "saral": 4
+  },
+  "named_lake_provenance": "Separate approved wet-cell footprints at their latest D109 fixed stages. The partition body 1 combines named lakes and their channels. Stage is recorded only for a source-supported receiving water.",
+  "discard_archived_values": "The historical 84.5 m text and baseline absolute floor on lake-directed features are superseded. Use current-receiving-datum.npz. A NaN stage denotes pending receiver reconciliation; keep it unassigned.",
+  "directed_junction": "Use each child last vertex, its archived parent ID, and the archived junction_arc_km. Reconstruct source stationing using its recorded mean native step. Prefer an original vertex within source rounding, else interpolate on the named parent. status 0 is supported, 1 is no stored arc, 2 is an arc outside the preserved parent. Source endpoints remain unchanged.",
+  "historical_symmetric_gap_lookup": "drainage/fjords/s13/parent-gap-targets.json.gz",
+  "archived_symmetric_gaps": 4440,
+  "resolved_directed_stations": 117311,
+  "station_outcomes": {
+    "original_parent_vertex": 117311
+  },
+  "last_endpoint_over_one_pixel_by_order": {
+    "branch": 7979
+  },
+  "directed_links": 117311,
+  "directed_gap_km_p50_p95_max": [
+    0.0,
+    1.970257924206392,
+    44.29255258272324
+  ],
+  "roots_by_stage": {
+    "mapped_marine": 1205,
+    "adjacent_marine": 8,
+    "signed_lake": 28,
+    "needs_reach_or_stage": 6,
+    "source_sea_requires_shore_connection": 22
+  },
+  "lake_roots_by_stage": {
+    "osul": 28,
+    "needs_reach_or_stage": 6
+  },
+  "lake_directed_roots": 34,
+  "descendants_and_roots_of_lake_marked": 3941,
+  "finite_stage_in_lake_marked_families": 3074,
+  "missing_receiver_stages": 1117,
+  "complete_geometry_stage_policy": "Archived widths, relative depths, course and parent identities remain available. Absolute bed derived here applies the inherited current receiving level to source depth; it is a construction control, not a measured final terrain elevation.",
+  "active_files": {
+    "drainage/fjords/s13/current-receiving-datum.npz": {
+      "sha256": "154ab2d056a295d6f028a5b373208f7b5bbb49b052be70a6177ad61673100fcc",
+      "bytes": 503787
+    },
+    "drainage/fjords/s13/directed-parent-stations.npz": {
+      "sha256": "c611aff98fe395034812a9700049e7127bb22eeb9a9ea31c6f4cb141def95d9a",
+      "bytes": 3861467
+    },
+    "drainage/fjords/s13/lake-directed-roots.json": {
+      "sha256": "f6633349cfa72a647261deeb3cad525987938647d0f3a141f56e9c5208c9144b",
+      "bytes": 15995
+    }
+  },
+  "status": "PASS",
+  "release": "releases/lp-fjord-network-production-v2.json",
+  "sha256": "44c21a7e2edbdbe11a972ee347598ee92212e8873d2932767fd6aef84ecd3468"
+}
