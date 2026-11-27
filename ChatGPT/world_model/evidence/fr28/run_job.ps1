@@ -13,6 +13,7 @@ if($Python){$taskPython=(Resolve-Path -LiteralPath $Python).Path}
 $taskDataRoot=if($env:CEAROI_ROOT){(Resolve-Path -LiteralPath $env:CEAROI_ROOT).Path}else{$taskRoot}
 $taskGate=Join-Path $taskRoot 'ChatGPT/world_model/obligations/obligations_gate.py'
 $taskDeclaration=Join-Path $taskRound 'OBLIGATIONS.json'
+if($Worker.EndsWith('/register.py')){$taskDeclaration=Join-Path $taskRound 'SOFTWARE_ONLY.json'}
 if($Worker.EndsWith('/locate.py')){$taskDeclaration=Join-Path $taskRound 'PREVIOUS_REGION.json'}
 if($Worker.EndsWith('/check.py')){$taskDeclaration=Join-Path $taskRound 'OBLIGATIONS_READBACK.json'}
 $taskWorker=Join-Path $taskRoot $Worker
