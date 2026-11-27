@@ -840,3 +840,9 @@ On 27 November the author adopted the seven-site scalar limits. Four bare-earth 
 > Review blocks individually
 
 The 225 proposed locations retain separate review items by district, native block row and column. This decision approves zero block assignments. D-113 governs the level-plain texture once a location is selected. Existing terrain, lake and waterway rulings continue to govern each block. [Question and answer](evidence/pr27/RULING.md) · [Proposed block list](evidence/ls27/places_r1/out/PLACES.json)
+
+### D-115. Acceptance of all 225 reviewed LP block treatments
+
+> all proposals accepted on review.
+
+The author completed the D-114 placement review. Apply the accepted treatments and transitions on 1,559,200 eligible native plain cells. More specific terrain and water controls govern 232,260 original plain cells. All original plain cells are eligible in 167 blocks, part of the plain is eligible in 37, and the specific controls cover all of it in 21. The approval covers placement and leaves generated elevations for their terrain checks. [Author's ruling](evidence/ra27/RULING.md) · [All accepted treatments](evidence/pa27/accept_r1/out/ACCEPTED.json)
