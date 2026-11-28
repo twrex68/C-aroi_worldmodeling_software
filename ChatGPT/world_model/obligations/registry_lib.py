@@ -275,6 +275,14 @@ def parse_place(reg, text):
     if key in cw:
         e = cw[key]
         return dict(locator=e['locator'], label=e['canonical']), 'name: ' + e['canonical'] + ' (' + e['kind'] + ')'
+    block = re.fullmatch(r'(?:LP\s*)?(\d+)\s*/\s*(\d+)', t, re.I)
+    if block:
+        row, column = map(int, block.groups())
+        top, left = row * 96, column * 96
+        if top >= SHAPE[0] or left >= SHAPE[1]:
+            raise KeyError('that block is outside the LP sheet')
+        return dict(bbox=[top, left, min(top + 96, SHAPE[0]), min(left + 96, SHAPE[1])]), \
+            'native review block %d/%d (up to 96 by 96 cells)' % (row, column)
     m = re.fullmatch(r'\s*(-?\d+(?:\.\d+)?)\s*([NS])?\s*[, ]\s*(-?\d+(?:\.\d+)?)\s*([EW])?\s*', t, re.I)
     if m:
         a, ns, b, ew = float(m.group(1)), m.group(2), float(m.group(3)), m.group(4)
@@ -291,4 +299,4 @@ def parse_place(reg, text):
             raise KeyError('that point is outside the LP sheet')
         return dict(bbox=[max(y - 2, 0), max(x - 2, 0), y + 3, x + 3]), how + ' (5 by 5 cell box)'
     raise KeyError('no place named "%s" in the crosswalk; try an instance (LP-E024), range (LP-R05), region (LP-7), '
-                   'basin (P4), lake name, island (LP-ISL-010), or coordinates' % text)
+                   'basin (P4), lake name, island (LP-ISL-010), review block (16/25), or coordinates' % text)

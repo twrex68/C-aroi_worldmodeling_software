@@ -35,6 +35,30 @@ def row(oid, carrier, yxyx, status='CURRENT', sheets=('lp',)):
                 carrier=carrier, carrier_evidence='', locator=dict(type='bbox', yxyx=yxyx) if yxyx else None)
 
 
+class BlockPlaceParsing(unittest.TestCase):
+    def test_review_block_resolves_its_full_native_extent(self):
+        spec, description = parse_place(None, "16/25")
+        self.assertEqual(spec, {"bbox": [1536, 2400, 1632, 2496]})
+        self.assertIn("16/25", description)
+
+    def test_lp_prefix_and_whitespace_are_supported(self):
+        spec, _ = parse_place(None, "  LP 19 / 58  ")
+        self.assertEqual(spec["bbox"], [1824, 5568, 1920, 5664])
+
+    def test_partial_edge_block_is_clipped_to_native_sheet(self):
+        spec, _ = parse_place(None, "78/85")
+        self.assertEqual(spec["bbox"], [7488, 8160, SHAPE[0], SHAPE[1]])
+
+    def test_outside_blocks_are_rejected(self):
+        for place in ("79/25", "16/86"):
+            with self.subTest(place=place), self.assertRaises(KeyError):
+                parse_place(None, place)
+
+    def test_native_point_keeps_its_existing_window(self):
+        spec, _ = parse_place(None, "1584,2448")
+        self.assertEqual(spec["bbox"], [1582, 2446, 1587, 2451])
+
+
 class RecordIntegrity(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

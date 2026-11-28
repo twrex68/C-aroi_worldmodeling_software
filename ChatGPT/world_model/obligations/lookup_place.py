@@ -2,6 +2,7 @@
 
 Usage: python lookup_place.py <project root> <place>
   <place> is a name from the crosswalk (LP-E008, LP-R05, LP-7, P4, "Carrand Sea", LP-ISL-010, falls, ...)
+  or a review block: "16/25" (the full native block, including its adjoining terrain),
   or a coordinate: "61.15N 72.34E" or native pixels "4022,3546".
 Prints every current obligation that touches the place, the author's words where recorded,
 and whether the control surface carries it. Always exits 0: this is a lookup, not a gate.

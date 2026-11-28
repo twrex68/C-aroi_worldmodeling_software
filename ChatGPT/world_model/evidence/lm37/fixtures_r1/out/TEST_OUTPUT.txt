@@ -1,0 +1,46 @@
+test_lp_prefix_and_whitespace_are_supported (world_model.tests.test_obligations_registry.BlockPlaceParsing.test_lp_prefix_and_whitespace_are_supported) ... ERROR
+test_native_point_keeps_its_existing_window (world_model.tests.test_obligations_registry.BlockPlaceParsing.test_native_point_keeps_its_existing_window) ... ok
+test_outside_blocks_are_rejected (world_model.tests.test_obligations_registry.BlockPlaceParsing.test_outside_blocks_are_rejected) ... ok
+test_partial_edge_block_is_clipped_to_native_sheet (world_model.tests.test_obligations_registry.BlockPlaceParsing.test_partial_edge_block_is_clipped_to_native_sheet) ... ERROR
+test_review_block_resolves_its_full_native_extent (world_model.tests.test_obligations_registry.BlockPlaceParsing.test_review_block_resolves_its_full_native_extent) ... ERROR
+
+======================================================================
+ERROR: test_lp_prefix_and_whitespace_are_supported (world_model.tests.test_obligations_registry.BlockPlaceParsing.test_lp_prefix_and_whitespace_are_supported)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\.claude\worktrees\obligations-registry\ChatGPT\world_model\tests\test_obligations_registry.py", line 45, in test_lp_prefix_and_whitespace_are_supported
+    spec, _ = parse_place(None, "  LP 19 / 58  ")
+              ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\.claude\worktrees\obligations-registry\ChatGPT\world_model\obligations\registry_lib.py", line 293, in parse_place
+    raise KeyError('no place named "%s" in the crosswalk; try an instance (LP-E024), range (LP-R05), region (LP-7), '
+                   'basin (P4), lake name, island (LP-ISL-010), or coordinates' % text)
+KeyError: 'no place named "  LP 19 / 58  " in the crosswalk; try an instance (LP-E024), range (LP-R05), region (LP-7), basin (P4), lake name, island (LP-ISL-010), or coordinates'
+
+======================================================================
+ERROR: test_partial_edge_block_is_clipped_to_native_sheet (world_model.tests.test_obligations_registry.BlockPlaceParsing.test_partial_edge_block_is_clipped_to_native_sheet)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\.claude\worktrees\obligations-registry\ChatGPT\world_model\tests\test_obligations_registry.py", line 49, in test_partial_edge_block_is_clipped_to_native_sheet
+    spec, _ = parse_place(None, "78/85")
+              ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\.claude\worktrees\obligations-registry\ChatGPT\world_model\obligations\registry_lib.py", line 293, in parse_place
+    raise KeyError('no place named "%s" in the crosswalk; try an instance (LP-E024), range (LP-R05), region (LP-7), '
+                   'basin (P4), lake name, island (LP-ISL-010), or coordinates' % text)
+KeyError: 'no place named "78/85" in the crosswalk; try an instance (LP-E024), range (LP-R05), region (LP-7), basin (P4), lake name, island (LP-ISL-010), or coordinates'
+
+======================================================================
+ERROR: test_review_block_resolves_its_full_native_extent (world_model.tests.test_obligations_registry.BlockPlaceParsing.test_review_block_resolves_its_full_native_extent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\.claude\worktrees\obligations-registry\ChatGPT\world_model\tests\test_obligations_registry.py", line 40, in test_review_block_resolves_its_full_native_extent
+    spec, description = parse_place(None, "16/25")
+                        ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\.claude\worktrees\obligations-registry\ChatGPT\world_model\obligations\registry_lib.py", line 293, in parse_place
+    raise KeyError('no place named "%s" in the crosswalk; try an instance (LP-E024), range (LP-R05), region (LP-7), '
+                   'basin (P4), lake name, island (LP-ISL-010), or coordinates' % text)
+KeyError: 'no place named "16/25" in the crosswalk; try an instance (LP-E024), range (LP-R05), region (LP-7), basin (P4), lake name, island (LP-ISL-010), or coordinates'
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.013s
+
+FAILED (errors=3)

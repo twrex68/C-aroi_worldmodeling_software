@@ -1,0 +1,81 @@
+"""Retired report aliases must reproduce exact evidence and reject changed data."""
+import gzip
+import hashlib
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from world_model.evidence_retention import retained_bytes
+from world_model.tools.compact_lp_reports import compact
+from world_model.tools.close_lp_production import owner_usage
+
+class RetainedReportTests(unittest.TestCase):
+    def fixture(self,folder,encoding='raw'):
+        data=b'{"allowed": true, "original": 123}\n'
+        target=folder/'canonical'
+        target.write_bytes(gzip.compress(data,mtime=0) if encoding=='gzip' else data)
+        record=dict(retained='canonical',encoding=encoding,sha256=hashlib.sha256(data).hexdigest(),bytes=len(data))
+        (folder/'REPORT_ALIASES.json').write_text(json.dumps(dict(aliases={'owner.obligations.json':record})))
+        return data,target
+
+    def test_exact_duplicate(self):
+        with tempfile.TemporaryDirectory() as name:
+            folder=Path(name);data,_=self.fixture(folder)
+            self.assertEqual(retained_bytes(folder/'owner.obligations.json'),data)
+
+    def test_lossless_compressed(self):
+        with tempfile.TemporaryDirectory() as name:
+            folder=Path(name);data,_=self.fixture(folder,'gzip')
+            self.assertEqual(retained_bytes(folder/'owner.obligations.json'),data)
+
+    def test_corrupt_canonical_rejected(self):
+        with tempfile.TemporaryDirectory() as name:
+            folder=Path(name);_,target=self.fixture(folder);target.write_bytes(b'changed')
+            with self.assertRaises(ValueError):retained_bytes(folder/'owner.obligations.json')
+
+    def test_alias_outside_round_rejected(self):
+        with tempfile.TemporaryDirectory() as name:
+            folder=Path(name);self.fixture(folder)
+            doc=json.loads((folder/'REPORT_ALIASES.json').read_bytes())
+            doc['aliases']['owner.obligations.json']['retained']='../elsewhere'
+            (folder/'REPORT_ALIASES.json').write_text(json.dumps(doc))
+            with self.assertRaises(ValueError):retained_bytes(folder/'owner.obligations.json')
+
+    def test_repeated_compaction_keeps_original_canonical(self):
+        with tempfile.TemporaryDirectory() as name:
+            folder=Path(name)
+            (folder/'CONTROL.json').write_text('{"jobs": []}')
+            data=b'{"allowed":true}'
+            for stem in ('z','zz'):
+                (folder/(stem+'_owner.obligations.json')).write_bytes(data)
+            compact(folder)
+            (folder/'a_owner.obligations.json').write_bytes(data)
+            compact(folder)
+            for stem in ('a','z','zz'):
+                self.assertEqual(retained_bytes(folder/(stem+'_owner.obligations.json')),data)
+
+    def test_active_owner_blocks_compaction(self):
+        with tempfile.TemporaryDirectory() as name:
+            folder=Path(name)
+            (folder/'CONTROL.json').write_text('{"jobs":[{"id":"carve_r1"}]}')
+            (folder/'carve_r1_owner.result.json').write_text('{"accounting":{"active_processes":1}}')
+            with self.assertRaises(ValueError):compact(folder)
+
+class OwnerUsageTests(unittest.TestCase):
+    def test_measured_owner(self):
+        self.assertEqual(owner_usage(dict(elapsed_seconds=12.5),{}),(12.5,12.5,None))
+
+    def test_interrupted_is_reserved_without_invented_measurement(self):
+        result=dict(elapsed_seconds=None,state='HOST_INTERRUPTED',reconciled_after_host_event=True,accounting=dict(active_processes=0))
+        actual,charged,reason=owner_usage(result,dict(limits=dict(wall_seconds=590)))
+        self.assertEqual((actual,charged),(0.,590.))
+        self.assertIn('unavailable',reason)
+        self.assertIsNone(result['elapsed_seconds'])
+
+    def test_unqualified_missing_time_rejected(self):
+        with self.assertRaises(ValueError):
+            owner_usage(dict(elapsed_seconds=None,state='WORKER_FAILURE'),{})
+
+    def test_unbounded_interruption_rejected(self):
+        result=dict(elapsed_seconds=None,state='HOST_INTERRUPTED',reconciled_after_host_event=True,accounting=dict(active_processes=0))
+        with self.assertRaises(ValueError):owner_usage(result,dict(limits=dict(wall_seconds=601)))
