@@ -142,7 +142,12 @@ def sample_wet_depth(depth, water, y, x):
     return wet, interpolated
 
 
-def north_sections(course, first, stop):
+def north_sections(course, first, stop, *, outer_flanks=False):
+    """Sample the central strip or its contiguous 4 to 7 km outer flanks.
+
+    Each flank includes the original 4 km face for a measured handoff. The
+    intervening 8 km between those faces belongs to the original strip.
+    """
     chain = course.chainage_m
     require(0<=first<stop<=math.ceil(chain[-1]/SPACING_M)+1 and stop-first<=MAX_ROWS,
             'Invalid northern waterway station range')
@@ -150,7 +155,11 @@ def north_sections(course, first, stop):
     distance = np.minimum(index.astype(float)*SPACING_M,chain[-1])
     segment = np.clip(np.searchsorted(chain,distance,side='right')-1,0,len(chain)-2)
     fraction = (distance-chain[segment])/(chain[segment+1]-chain[segment])
-    offset = np.arange(-HALF_WINDOW_M,HALF_WINDOW_M+1,SPACING_M,dtype=float)
+    if outer_flanks:
+        flank = np.arange(HALF_WINDOW_M, 7000 + 1, SPACING_M, dtype=float)
+        offset = np.concatenate((-flank[::-1], flank))
+    else:
+        offset = np.arange(-HALF_WINDOW_M,HALF_WINDOW_M+1,SPACING_M,dtype=float)
     y, x = section_locations(course,segment,fraction,offset)
     mask, depth = sample_wet_depth(course.depth_m,course.source_wet,y-course.origin[0],x-course.origin[1])
     wet = np.isfinite(depth)
