@@ -18,7 +18,7 @@ A place is a district instance (LP-E008), a range (LP-R05), a region (LP-7), a b
 
 | File | What it is |
 |---|---|
-| `REGISTRY.json`, `REGISTRY.csv` | Authored decisions and their source references. Edit the JSON and regenerate the CSV projection. Current counts are in the JSON metadata. |
+| `REGISTRY.json`, `REGISTRY.csv` | Authored decisions and their source references. Edit the JSON and regenerate the CSV projection. Its trailing `author_verbatim` column holds the quoted text recorded in the JSON, including line breaks. Current counts are in the JSON metadata. |
 | `CROSSWALK.json` | 488 names for places on the Lishan and Palantine sheet, each resolved to one locator. Rebuilt by `build_crosswalk.py` |
 | `lookup_place.py` | "What has the author ruled about this place?" Always exits 0 |
 | `check_region.py` | The same check for a box or instance, as a pass or fail |

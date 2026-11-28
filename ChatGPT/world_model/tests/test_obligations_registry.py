@@ -112,7 +112,9 @@ class RecordIntegrity(unittest.TestCase):
 
     def test_csv_and_json_hold_the_same_rows(self):
         with open(os.path.join(OBL, 'REGISTRY.csv'), encoding='utf-8-sig', newline='') as f:
-            table = list(csv.DictReader(f))
+            reader = csv.DictReader(f)
+            self.assertIn('author_verbatim', reader.fieldnames)
+            table = list(reader)
         source = {r['obligation_id']: r for r in self.rows}
         self.assertCountEqual([row['obligation_id'] for row in table], source.keys())
         for csv_row in table:
