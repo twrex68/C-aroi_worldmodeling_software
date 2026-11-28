@@ -29,3 +29,14 @@ def retained_bytes(path):
 
 def retained_json(path):
     return json.loads(retained_bytes(path))
+
+def verified_worker_bytes(worker,snapshot,expected_sha256):
+    try:
+        data=Path(worker).read_bytes()
+    except FileNotFoundError:
+        data=None
+    if data is None or hashlib.sha256(data).hexdigest()!=expected_sha256:
+        data=retained_bytes(snapshot)
+    if hashlib.sha256(data).hexdigest()!=expected_sha256:
+        raise ValueError('Worker and retained snapshot do not match the recorded source')
+    return data

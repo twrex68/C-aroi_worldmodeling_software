@@ -9,7 +9,7 @@ ROOT=Path(__file__).resolve().parents[3]
 sys.path.insert(0,str(ROOT/'ChatGPT'))
 from world_model.evidence_retention import retained_bytes,retained_json
 
-def compact(folder,archive_checks=False,keep_checks=(),archive_builds=False):
+def compact(folder,archive_checks=False,keep_checks=(),archive_builds=False,dedupe_sources=False,compress_gates=False):
     folder=Path(folder).resolve()
     if (folder/'checkpoint/CHECKPOINT.json').exists():
         raise ValueError('Closed evidence is immutable')
@@ -46,6 +46,19 @@ def compact(folder,archive_checks=False,keep_checks=(),archive_builds=False):
         if target is not None:
             assert target.read_bytes()==data
             alias(file,target,data)
+    if dedupe_sources:
+        copies={}
+        for job in control['jobs']:
+            file=folder/(job['id']+'_source.py')
+            if file.exists():
+                data=file.read_bytes()
+                copies.setdefault(hashlib.sha256(data).hexdigest(),[]).append(file)
+        for files in copies.values():
+            first=next((p for p in files if p in protected),files[0]);data=first.read_bytes()
+            for file in files:
+                if file!=first and file not in protected:
+                    assert file.read_bytes()==data
+                    alias(file,first,data)
     if archive_checks:
         checks=sorted(folder.glob('check_r*/out/CHECK.json'),key=lambda p:int(p.parents[1].name.split('_r')[1]))
         for file in checks[:-2]:
@@ -77,6 +90,19 @@ def compact(folder,archive_checks=False,keep_checks=(),archive_builds=False):
             if not archive.exists():archive.write_bytes(gzip.compress(data,mtime=0))
             assert gzip.decompress(archive.read_bytes())==data
             alias(file,archive,data,'gzip')
+    if compress_gates:
+        for file in folder.glob('*_owner.obligations.json'):
+            if file in retire:
+                continue
+            data=file.read_bytes();digest=hashlib.sha256(data).hexdigest()
+            archive=folder/'archived-reports'/(digest+'.json.gz')
+            archive.parent.mkdir(exist_ok=True)
+            if not archive.exists():archive.write_bytes(gzip.compress(data,mtime=0))
+            assert gzip.decompress(archive.read_bytes())==data
+            alias(file,archive,data,'gzip')
+            for value in doc['aliases'].values():
+                if value['sha256']==digest and value['bytes']==len(data):
+                    value.update(retained=archive.relative_to(folder).as_posix(),encoding='gzip')
     tmp=index.with_suffix('.tmp')
     tmp.write_text(json.dumps(doc,indent=2)+'\n',encoding='utf-8')
     tmp.replace(index)
@@ -96,7 +122,9 @@ if __name__=='__main__':
     parser.add_argument('--archive-checks',action='store_true')
     parser.add_argument('--keep-checks',type=int,nargs='*',default=[])
     parser.add_argument('--archive-builds',action='store_true')
+    parser.add_argument('--dedupe-sources',action='store_true')
+    parser.add_argument('--compress-gates',action='store_true')
     args=parser.parse_args()
     if not args.round.isalnum():
         raise ValueError('Named evidence round required')
-    print(json.dumps(compact(ROOT/'ChatGPT/world_model/evidence'/args.round,args.archive_checks,args.keep_checks,args.archive_builds)))
+    print(json.dumps(compact(ROOT/'ChatGPT/world_model/evidence'/args.round,args.archive_checks,args.keep_checks,args.archive_builds,args.dedupe_sources,args.compress_gates)))

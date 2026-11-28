@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
-from world_model.evidence_retention import retained_bytes
+from world_model.evidence_retention import retained_bytes,verified_worker_bytes
 from world_model.tools.compact_lp_reports import compact
 from world_model.tools.close_lp_production import owner_usage
 
@@ -84,6 +84,43 @@ class RetainedReportTests(unittest.TestCase):
                 file.parent.mkdir(parents=True);file.write_text('{"built":"exact"}')
             compact(folder,archive_builds=True)
             self.assertTrue((folder/'regional_r1/out/BUILT.json').exists())
+
+    def test_identical_stopped_source_copies_are_lossless(self):
+        with tempfile.TemporaryDirectory() as name:
+            folder=Path(name);jobs=[dict(id=f'a_r{i}') for i in (1,2,3)]
+            (folder/'CONTROL.json').write_text(json.dumps(dict(jobs=jobs)))
+            worker=folder/'worker.py';worker.write_bytes(b'current worker')
+            for i,job in enumerate(jobs):
+                (folder/(job['id']+'_owner.result.json')).write_text('{"accounting":{"active_processes":0}}')
+                (folder/(job['id']+'_source.py')).write_bytes(b'identical' if i<2 else b'distinct')
+            compact(folder,dedupe_sources=True)
+            self.assertEqual(retained_bytes(folder/'a_r2_source.py'),b'identical')
+            self.assertEqual(retained_bytes(folder/'a_r3_source.py'),b'distinct')
+            self.assertEqual(worker.read_bytes(),b'current worker')
+
+    def test_canonical_gate_compression_flattens_older_aliases(self):
+        with tempfile.TemporaryDirectory() as name:
+            folder=Path(name);(folder/'CONTROL.json').write_text('{"jobs":[]}')
+            data=b'{"allowed":true}'
+            for stem in ('a','b'):(folder/(stem+'_owner.obligations.json')).write_bytes(data)
+            compact(folder)
+            compact(folder,compress_gates=True)
+            for stem in ('a','b'):
+                self.assertEqual(retained_bytes(folder/(stem+'_owner.obligations.json')),data)
+            compact(folder,compress_gates=True)
+
+    def test_renamed_worker_uses_exact_snapshot(self):
+        with tempfile.TemporaryDirectory() as name:
+            folder=Path(name);snapshot=folder/'snapshot.py';data=b'original worker'
+            snapshot.write_bytes(data)
+            self.assertEqual(verified_worker_bytes(folder/'renamed.py',snapshot,hashlib.sha256(data).hexdigest()),data)
+
+    def test_changed_worker_requires_matching_snapshot(self):
+        with tempfile.TemporaryDirectory() as name:
+            folder=Path(name);worker=folder/'worker.py';snapshot=folder/'snapshot.py'
+            worker.write_bytes(b'changed');snapshot.write_bytes(b'also changed')
+            with self.assertRaises(ValueError):
+                verified_worker_bytes(worker,snapshot,hashlib.sha256(b'original').hexdigest())
 
 class OwnerUsageTests(unittest.TestCase):
     def test_measured_owner(self):

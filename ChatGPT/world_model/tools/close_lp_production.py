@@ -54,7 +54,7 @@ def close(round_id,base,extra):
         assert str(r) not in existing and start['limits']['wall_seconds']<=600
         actual,sec,note=owner_usage(rec,start);hours+=sec;measured_hours+=actual;stamps.append(rec['written_utc'])
         if note:unmeasured.append(dict(result=str(r),reserved_seconds=sec,reason=note))
-        test=job.startswith(('suite_','fixtures_'))
+        test=job.startswith(('suite_','fixtures_','fixture_'))
         tests+=sec if test else 0.
         auth='standing_short_test_20261114' if test else 'D116_D117_full_LP_production_20261127'
         row=dict(result=str(r),seconds=rec['elapsed_seconds'],state=rec['state'],exit_code=rec['exit_code'],active_processes=0,peak_memory_bytes=rec['accounting'].get('reported_peak_job_memory_bytes'),source='codex_'+round_id,authority=auth)

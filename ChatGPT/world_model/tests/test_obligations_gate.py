@@ -292,10 +292,11 @@ class GateIsInTheLauncher(unittest.TestCase):
             for job in jobs:
                 with self.subTest(control=control, job=job['id']):
                     worker = REPO / job['worker']
-                    if hashlib.sha256(worker.read_bytes()).hexdigest() != job['sha256']:
-                        worker = control.parent / (job['id'] + '_source.py')
-                    self.assertEqual(hashlib.sha256(worker.read_bytes()).hexdigest(), job['sha256'])
-                    self.assert_worker(worker.read_text(encoding='utf-8-sig'), declaration, control.parent, jobs)
+                    from world_model.evidence_retention import verified_worker_bytes
+                    snapshot=control.parent/(job['id']+'_source.py')
+                    data=verified_worker_bytes(worker,snapshot,job['sha256'])
+                    self.assertEqual(hashlib.sha256(data).hexdigest(), job['sha256'])
+                    self.assert_worker(data.decode('utf-8-sig'), declaration, control.parent, jobs)
 
     def assert_worker(self, source, declaration, directory=None, sibling_jobs=()):
         if not world_data_names(source):
