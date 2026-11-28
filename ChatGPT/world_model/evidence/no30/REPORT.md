@@ -1,0 +1,5 @@
+# Northern fjord valley and shelf
+
+The submarine valley bends around the land 1.5 km ahead of the earlier chart. Its scour starts fading 11 km beyond the inherited face and disappears into the undulating shelf 33 km beyond it, about **55.5 km along the designed course from the original sill**. The last 879 shelf grid positions carry zero glacial incision. At the centre of the completed fade the surrounding shelf is 239.21 m below sea level. The native shoreline, the −170 m sill and 0 m marine surface remain in place.
+
+The 250 m patch adds 10,148 submerged samples. All connect to the inherited face and preserve all 31 transverse control heights. An independent GIS occupancy mask protected adjoining finished terrain, and the nearest occupied bed to the 34 km checked centreline was at most 172.36 m away. Two different crop sizes produced identical overlapping elevations. The precise fade length, shelf dip and local bedforms are construction choices under the author's northern/southeastern distinction. [Installed shelf and restart](F:/LP-terrain/restart/fjords/r13-1/northern-shelf-blend.json) · [Independent measurements](check_r1/out/VERIFIED.json)
