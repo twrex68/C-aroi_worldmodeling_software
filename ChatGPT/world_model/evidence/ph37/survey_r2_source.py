@@ -1,0 +1,218 @@
+"""Bind the exact paired D-111 patches, stamp 133 and an unoccupied coast approach."""
+
+import csv
+import os
+from pathlib import Path
+import tempfile
+
+import numpy as np
+from scipy import ndimage as nd
+from scipy.spatial import cKDTree
+
+from cearoi_metric_v1 import plains_height_m
+from cearoi_native_geom_v1 import NativeTransform
+from world_model.evidence.hd35.survey import course, leaves
+from world_model.evidence.hm33.survey import global_coast
+from world_model.evidence.ro28.region import RANGES, ROUGH, km, sphere, stable
+from world_model.evidence.wa33.common import POLICY, dispatch, write
+from world_model.lp_district_window import INPUTS, RF, rift_window
+from world_model.lp_level_plain_bindings import AcceptedPlains
+from world_model.lp_mega_rivers import REFERENCE, native_window
+from world_model.lp_production_store import publish
+from world_model.lp_river_meanders import TRANSFORM, TRANSFORM_SHA
+from world_model.lp_ruled_terrain import RuledTerrainPatches
+from world_model.lp_terrain_bindings import LPGeologyMap, checked_sha
+from world_model.obligations import declared
+from world_model.safe_io import file_identity, load_json
+
+
+HERE = Path(__file__).resolve().parent
+EVIDENCE = HERE.parent
+BOX = np.array([1080, 4880, 2200, 6550])
+CATALOG = 'restart/whole-LP/catalog-c83b7fb8984c/BUILD.json'
+PATCHES = EVIDENCE / 'xp27/patches_r1/out/PATCHES.json'
+STAMP_BOX = [1864, 5617, 1935, 5711]
+
+
+def mark(mask, box, value=True):
+    a, b = np.maximum(box[:2], BOX[:2]) - BOX[:2]
+    c, d = np.minimum(box[2:], BOX[2:]) - BOX[:2]
+    if a < c and b < d:
+        mask[a:c, b:d] = value
+
+
+def protected(root, shape, sub):
+    result = np.zeros(shape, bool)
+    groups = {}
+    registry = load_json(EVIDENCE.parent / 'obligations/REGISTRY.json')
+    for row in registry['obligations']:
+        if row['status'] != 'CURRENT' or not row['obligation_id'].startswith(('OBL-R127-1-P', 'OBL-R127-1-L', 'OBL-R128-1-L')):
+            continue
+        for identity in leaves(row['locator']):
+            if identity['type'] == 'bbox':
+                mark(result, identity['yxyx'])
+            if identity['type'] == 'npz_label':
+                groups.setdefault((identity['path'], identity['key']), set()).update(identity['values'])
+    for (name, key), values in groups.items():
+        with np.load(root / name) as packet:
+            result |= np.isin(packet[key][sub], list(values))
+    river = native_window(HERE.parents[3], REFERENCE, BOX.tolist())[0]['mega_river_guide'].astype(bool)
+    return result | nd.binary_dilation(river, iterations=6)
+
+
+def occupied_blocks(store, build, shape):
+    occupied = np.zeros(shape, bool)
+    with (store / build['land_coverage_table']).open(encoding='utf8', newline='') as source:
+        for row in csv.DictReader(source):
+            if not int(row['distinct_50m_dry_samples']):
+                continue
+            by, bx = map(int, row['block'].split('/'))
+            mark(occupied, [by * 96, bx * 96, (by + 1) * 96, (bx + 1) * 96])
+    for group in ('cj30/survey_r2', 'nj30/survey_r1', 'la33/survey_r1', 'ln33/survey_r1'):
+        for row in load_json(EVIDENCE / group / 'out/CONTACTS.json')['contacts']:
+            mark(occupied, row.get('owner_box', row.get('owner')))
+    return occupied
+
+
+def peak_control(data, transform, stamp, coast_tree):
+    source_ranges = data / (RF + 'ranges_20260918_v3/lp_ranges.json')
+    source_tiers = data / (RF + 'lone_tier_thresholds_v1.json')
+    source_overrides = data / (RF + 'authored_lone_classes_v1.json')
+    width = load_json(source_ranges)['characteristic_stamp_px']
+    tiers = load_json(source_tiers)
+    overrides = load_json(source_overrides)
+    norm = int(stamp.sum()) / width
+    assert '133' not in overrides['lp'] and tiers['q85'] <= norm < tiers['q95']
+    weights = nd.distance_transform_edt(stamp, sampling=transform.mean_step_km(64.))
+    summit = np.asarray(np.unravel_index(weights.argmax(), stamp.shape)) + BOX[:2]
+    lat, lon = transform.latlon(*summit)
+    coast_distance = km(coast_tree.query(sphere(transform, *summit))[0])
+    local_base = float(plains_height_m(coast_distance))
+    source_summit = []
+    for block in ('19-58', '19-59'):
+        packet = EVIDENCE / 'hm33/survey_r1/out' / (block + '.npz')
+        with np.load(packet) as saved:
+            source_summit.append(float(np.nanmedian(saved['source_summit_m'][saved['stamp_id'] == 133])))
+    cap = overrides['tiers_cap_m']['large']
+    # R22 gives a cap. The existing normalized-size rule provides a reproducible target under it.
+    target = cap * stable('lp', 'tier', 133, 'large') * (.88 + .12 * (norm - tiers['q85']) / (tiers['q95'] - tiers['q85']))
+    return dict(stamp=133, source_cells=int(stamp.sum()), norm=norm, tier='large', cap_m=cap,
+                matched_historical_support_m=source_summit, peak_target_m=min(cap, target),
+                regional_base_m=local_base, peak_yx=summit.tolist(), latlon=[lat, lon],
+                inputs={p.name: file_identity(p) for p in (source_ranges, source_tiers, source_overrides)})
+
+
+def main(args):
+    root = Path(os.environ['CEAROI_ROOT'])
+    declared.require_inside('lp', [0, 0, 7572, 8192], root=root)
+    declared.require_inside('lp', BOX.tolist(), root=root)
+    policy = load_json(POLICY)
+    store = Path(policy['destination'])
+    build = load_json(store / CATALOG)
+    sub = np.s_[BOX[0]:BOX[2], BOX[1]:BOX[3]]
+    shape = tuple(BOX[2:] - BOX[:2])
+    checked_sha(root / TRANSFORM, TRANSFORM_SHA)
+    tr = NativeTransform.from_json(root / TRANSFORM)
+    part = root / INPUTS['partition'][0]
+    checked_sha(part, INPUTS['partition'][1])
+    with np.load(part) as packet:
+        classes = packet['cls']
+        lakes = packet['lake_id']
+    labs, _ = nd.label((classes <= 1) & (lakes == 0))
+    ocean = labs == np.bincount(labs.ravel())[1:].argmax() + 1
+    del labs
+    coast_tree = cKDTree(sphere(tr, *global_coast(ocean).T))
+    water = ocean[sub].copy()
+    landclass = classes[sub].copy()
+    valid = (landclass == 12) & (lakes[sub] == 0)
+    del ocean, classes, lakes
+    with np.load(root / RANGES) as packet:
+        ranges = packet['range_id'][sub].copy()
+        mountains = (packet['lone_mnt'] | packet['amb_mnt'])[sub].copy()
+    with np.load(root / ROUGH) as packet:
+        rough = packet['region_id'][sub].copy()
+    original = np.zeros(shape, bool)
+    mark(original, STAMP_BOX)
+    stamp = original & mountains & (landclass == 5) & (ranges == 0)
+    assert int(stamp.sum()) == 4897 and nd.label(stamp, structure=np.ones((3, 3)))[1] == 1
+    source = RuledTerrainPatches(load_json(PATCHES))
+    signed = np.zeros(shape, np.uint8)
+    for x in (58, 59):
+        code, mask = source.blocks[19, x]
+        assert code == 2
+        start = np.array([19, x]) * 96 - BOX[:2]
+        view = signed[start[0]:start[0] + 96, start[1]:start[1] + 96]
+        view[mask] = x
+    owners = occupied_blocks(store, build, shape)
+    control = protected(root, shape, sub)
+    rift = rift_window(root / INPUTS['rift_floor'][0], BOX.tolist())
+    by, bx = np.ogrid[BOX[0]:BOX[2], BOX[1]:BOX[3]]
+    bits = LPGeologyMap.load().sample(by, bx)
+    level, _ = AcceptedPlains().window(BOX.tolist())
+    hard_reserve = control | rift | (bits != 0) | level['accepted_level_plain'].astype(bool)
+    site = (signed != 0) | stamp
+    guard_counts = {k: int((site & v).sum()) for k, v in {'prior': owners, 'fixed': control, 'rift': rift,
+        'geology': bits != 0, 'accepted_plain': level['accepted_level_plain'].astype(bool), 'rough': rough != 0}.items()}
+    assert not (site & (owners | hard_reserve | (ranges != 0))).any(), guard_counts
+    assert np.all(rough[stamp] == 1) and not np.any(rough[signed != 0])
+    assert np.all(valid[signed != 0]) and not (stamp & (signed != 0)).any()
+    shore_eligibility = water & ~owners & ~control & (bits == 0)
+    step = np.asarray(tr.mean_step_km(float(tr.latlon(1870, 5670)[0])))
+    stamp_clearance = nd.distance_transform_edt(~stamp, sampling=step)
+    # Include a bounded LP-1 flank around the mapped mountain. The model will carry
+    # its raised datum, canyons and benches. Leave the rest of LP-1 to its region.
+    workable_rough = (rough == 1) & (stamp_clearance <= 52.)
+    reserve = hard_reserve | ((rough != 0) & ~workable_rough)
+    valid = (valid | stamp) & ~(owners | reserve | (ranges != 0))
+    clear = nd.distance_transform_edt(valid, sampling=step)
+    price = 1. + 3. * np.exp(-clear / 7.)
+    # Seek an exterior receiver from the union. Keep both patches and the entire ridge complex together.
+    route = course(valid, shore_eligibility, site, price, *step)
+    y, x = np.unravel_index(route, shape)
+    path = np.zeros(shape, bool)
+    path[y[:-1], x[:-1]] = True
+    from_site = nd.distance_transform_edt(~site, sampling=step)
+    from_path = nd.distance_transform_edt(~path, sampling=step)
+    dry = valid & ((from_site <= 12.) | (from_path <= 4.4) | workable_rough)
+    wet = shore_eligibility & nd.binary_dilation(dry)
+    labels, _ = nd.label(dry | wet)
+    main_id = labels[y[-1], x[-1]]
+    assert main_id and np.all(labels[site] == main_id)
+    dry &= labels == main_id
+    wet &= labels == main_id
+    assert not np.any(dry & (owners | reserve))
+    active = dry | wet
+    lo = np.argwhere(active).min(axis=0) - 5
+    hi = np.argwhere(active).max(axis=0) + 6
+    local = np.s_[lo[0]:hi[0], lo[1]:hi[1]]
+    box = np.r_[lo + BOX[:2], hi + BOX[:2]]
+    yy, xx = np.indices(dry[local].shape) + box[:2, None, None]
+    shore = km(coast_tree.query(sphere(tr, yy, xx))[0])
+    base = plains_height_m(shore) * np.minimum(1., shore / 90.)
+    hill_share = np.exp(-np.square(nd.distance_transform_edt(signed == 0, sampling=step)[local] / 5.2))
+    path = np.column_stack((y, x)) + BOX[:2]
+    peak = peak_control(root, tr, stamp, coast_tree)
+    seam_faces = int(np.sum((signed[:, 5663 - BOX[1]] == 58) & (signed[:, 5664 - BOX[1]] == 59)))
+    assert seam_faces == 5
+    with tempfile.TemporaryDirectory(dir=args.work) as folder:
+        payload = Path(folder) / 'GEOGRAPHY.npz'
+        np.savez_compressed(payload, bbox=box, signed=signed[local], stamp=stamp[local], background=base,
+                            coast_km=shore, hill_share=hill_share, dry=dry[local], marine=wet[local], course=path,
+                            peak_yx=peak['peak_yx'], peak_target_m=peak['peak_target_m'], step_km=step, rough=rough[local])
+        ident = file_identity(payload)
+        name = f'restart/hill-country/19-58-and-19-59-{ident["sha256"][:12]}/geography.npz'
+        receipt = publish(store, f'lp-d111-paired-hills-geography-{ident["sha256"][:12]}', {name: (payload, ident)},
+                          dict(stamp=peak, source=file_identity(PATCHES)), policy, Path(folder))
+        assert ident == file_identity(store / name)
+    write(args.out / 'SURVEY.json', dict(status='PASS', bbox=box.tolist(), control=peak,
+          footprint=file_identity(PATCHES), catalog=file_identity(store / CATALOG), geography=ident, restart=name, release=receipt,
+          dry_native=int(dry.sum()), wet_native=int(wet.sum()), signed_native=int(np.count_nonzero(signed)),
+          adjoining_native=int((dry & ~site).sum()), rough_lp1_flank_native=int((dry & (rough == 1) & ~stamp).sum()),
+          signed_seam_faces=seam_faces, protected_site_overlap=guard_counts,
+          marine_yx=(np.argwhere(wet) + BOX[:2]).tolist(), native_course_length=len(path),
+          native_course_km=float(np.sum(np.linalg.norm(np.diff(path, axis=0) * step, axis=1))),
+          registry=declared.record()['registry_sha256']))
+
+
+if __name__ == '__main__':
+    dispatch(main)
