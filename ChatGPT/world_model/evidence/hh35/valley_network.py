@@ -1,0 +1,115 @@
+"""Build curved tributary valleys on irregular supports linked to the actual open ocean."""
+import numpy as np
+from scipy import ndimage
+from scipy.sparse import csr_matrix
+from scipy.sparse.csgraph import dijkstra
+from scipy.spatial import Delaunay,cKDTree
+from form import eased
+from realism import gradnoise,rock
+
+
+def river_tree(p,marine,hill,spacing,regional):
+    lo=p.min(axis=0);size=p.max(axis=0)-lo+1
+    owner=np.full(size,-1,int);owner[tuple((p-lo).T)]=np.arange(len(p))
+    rng=np.random.default_rng(2101963)
+    corners=np.array([[-.25,-.25],[-.25,.25],[.25,-.25],[.25,.25]])
+    loc=(p[:,None,:]+corners+rng.uniform(-.19,.19,(len(p),4,2))).reshape(-1,2)
+    xy=loc*spacing
+    triang=Delaunay(xy).simplices
+    edges=np.unique(np.sort(np.concatenate([triang[:,[0,1]],triang[:,[0,2]],triang[:,[1,2]]]),axis=1),axis=0)
+    a,b=edges.T;delta=xy[b]-xy[a];length=np.hypot(*delta.T)
+    keep=length<2.45
+    for f in (.15,.38,.61,.84):
+        cells=np.floor(loc[a]*(1-f)+loc[b]*f+.5).astype(int)-lo
+        keep&=owner[tuple(cells.T)]>=0
+    a,b,length=a[keep],b[keep],length[keep]
+    mid=(xy[a]+xy[b])*.5;y,x=mid.T
+    resistance=np.exp(1.05*gradnoise(y,x,6.3,.61,77)+.66*gradnoise(y,x,2.8,-.54,291)+.37*gradnoise(y,x,14.5,-.9,55))
+    # Irregular edges follow regional weaknesses, linking every source physically to the mapped sea.
+    n=len(loc);sea=np.repeat(marine,4);seeds=np.flatnonzero(sea)
+    weights=length*resistance
+    graph=csr_matrix((np.r_[weights,weights,np.full(len(seeds),1.e-9)],(np.r_[a,b,np.full(len(seeds),n)],np.r_[b,a,seeds])),shape=(n+1,n+1))
+    cost,parent=dijkstra(graph,directed=True,indices=n,return_predecessors=True)
+    assert np.isfinite(cost).all()
+    parent=parent[:n];parent[sea]=-1
+    order=np.argsort(cost[:n]);chain=np.zeros(n);area=np.full(n,np.prod(spacing)*.25)
+    for k in order:
+        j=parent[k]
+        if j>=0:chain[k]=chain[j]+np.linalg.norm(xy[k]-xy[j])
+    for k in order[::-1]:
+        j=parent[k]
+        if j>=0:area[j]+=area[k]
+    marked=area>5.8;marked[sea]=True
+    # Direction at a junction follows its largest contributing branch. Smaller tributaries join tangentially.
+    upper=np.full(n,-1,int)
+    for k in np.flatnonzero(marked&~sea):
+        j=parent[k]
+        if upper[j]<0 or area[k]>area[upper[j]]:upper[j]=k
+    gate=float(np.min(chain[np.repeat(hill,4)>.97]))
+    at_gate=float(np.median(regional[hill>.97]))-34.
+    def bed(dist):
+        return np.where(dist<=gate,at_gate*dist/gate,at_gate+68.*np.tanh(.62*(dist-gate)/68.))
+    def unit(v):
+        return v/max(1.e-9,np.linalg.norm(v))
+    aa=[];bb=[];za=[];zb=[]
+    for k in np.flatnonzero(marked&~sea):
+        j=parent[k];d=xy[j]-xy[k];L=np.linalg.norm(d);direct=unit(d);perp=direct[::-1]*[1.,-1.]
+        v0=unit(direct+unit(xy[k]-xy[upper[k]])) if upper[k]>=0 else direct
+        v1=unit(direct+unit(xy[parent[j]]-xy[j])) if parent[j]>=0 else direct
+        t=np.linspace(0,1,max(3,int(np.ceil(L/.13))+1));u=t[:,None]
+        curve=(2*u**3-3*u**2+1)*xy[k]+(u**3-2*u**2+u)*L*v0+(-2*u**3+3*u**2)*xy[j]+(u**3-u**2)*L*v1
+        curve+=perp[None,:]*L*.11*np.sin(k*13.419)*np.sin(np.pi*u)**2
+        stage=bed(chain[k]+t*(chain[j]-chain[k]))
+        aa.extend(curve[:-1]);bb.extend(curve[1:]);za.extend(stage[:-1]);zb.extend(stage[1:])
+    A=np.asarray(aa);B=np.asarray(bb);Z=np.asarray(za);Zend=np.asarray(zb)
+    return A,B,Z,Zend,dict(irregular_supports=n,channels=int((marked&~sea).sum()),river_curve_segments=len(Z),
+                catchment_area_threshold_km2=5.8,regional_gate_km=gate,regional_gate_height_m=at_gate,
+                native_channel_height_range_m=[float(Z.min()),float(Z.max())])
+
+
+def terrain(p,marine,region,base,coast,step,bbox,h,w):
+    loc=p-bbox[:2]
+    hv=region[tuple(loc.T)];bg=base[tuple(loc.T)]
+    A,B,za,zb,proof=river_tree(p,marine,hv,step,bg)
+    mid=(A+B)*.5;tree=cKDTree(mid);v=B-A;v2=np.sum(v*v,axis=1);dz=zb-za
+    rr,cc=np.indices((h,w));rr=(rr+.5)/h-.5;cc=(cc+.5)/w-.5
+    z=np.empty((len(p),h,w))
+    grade_lower=np.zeros_like(z)
+    for k,q in enumerate(p):
+        if marine[k]:
+            z[k]=0.;continue
+        y,x=(q[0]+rr)*step[0],(q[1]+cc)*step[1]
+        ty,tx=loc[k,0]+rr,loc[k,1]+cc
+        hill=ndimage.map_coordinates(region,[ty,tx],order=1)
+        background=ndimage.map_coordinates(base,[ty,tx],order=1)
+        shore=ndimage.map_coordinates(coast,[ty,tx],order=1)
+        points=np.column_stack((y.ravel(),x.ravel()))
+        near=tree.query(points)[0].max()
+        ids=tree.query_ball_point(q*step,near+np.linalg.norm(step)*.55+2.1)
+        if not len(ids):raise ValueError('No tributary segment for actual hill cell')
+        resistance=np.clip(1.+.53*gradnoise(y,x,4.2,-.25,765,1.41)+.22*gradnoise(y,x,1.9,.75,531),.65,1.35).ravel()
+        hillflat=hill.ravel();lowest=np.full(len(points),np.inf);reach=np.zeros(len(points))
+        for first in range(0,len(ids),64):
+            ix=np.array(ids[first:first+64],int);sa=A[ix];dv=v[ix]
+            d0=points[:,None,0]-sa[:,0];d1=points[:,None,1]-sa[:,1]
+            t=np.clip((d0*dv[:,0]+d1*dv[:,1])/v2[ix],0,1)
+            distance=np.hypot(d0-dv[:,0]*t,d1-dv[:,1]*t)
+            inside=13.*distance+12.*np.log1p((distance/.72)**1.75)
+            ordinary=1.15*distance+2.1*np.log1p((distance/.82)**1.55)
+            relief=(hillflat[:,None]*88.*np.tanh(inside/88.)+(1.-hillflat[:,None])*ordinary)*resistance[:,None]
+            total=za[ix]+t*dz[ix]+relief
+            ii=np.argmin(total,axis=1);ii0=np.arange(len(points));values=total[ii0,ii];smaller=values<lowest
+            reach[smaller]=distance[ii0,ii][smaller];lowest[smaller]=values[smaller]
+        dist=reach.reshape((h,w))
+        relief=(.019+.15*hill)*rock(y,x)+(.75+1.8*hill)*gradnoise(y,x,.53,-.56,851)
+        candidate=lowest.reshape((h,w))+eased(dist/.96)*relief
+        # Uplands retain rounded positive and negative relief within R19.
+        # A smooth ceiling only matters at remote interfluves.
+        signed_offset=candidate-background
+        excess=np.maximum(0.,signed_offset-66.)
+        candidate-=hill*(excess-29.*np.tanh(excess/29.))
+        floor=np.maximum(.003,(background-99.5)*hill-.3)
+        coast_fade=eased(shore/2.2)
+        z[k]=np.maximum(.006,np.maximum(floor,candidate*coast_fade))
+        grade_lower[k]=np.maximum(.003,floor)
+    return z,grade_lower,proof
