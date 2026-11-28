@@ -1,11 +1,12 @@
 """Fit the actual opposing alluvial terrain while preserving the surveyed eastern coastal approach."""
-import sys
+import os,sys
 from pathlib import Path
 import numpy as np
 from scipy.ndimage import gaussian_filter1d,grey_erosion
 from world_model.evidence.la33.alluvium import cut_connected,measures
 from world_model.safe_io import load_json
-from world_model.evidence.la33.location import write
+from world_model.evidence.la33.location import WHOLE,write
+from world_model.obligations import declared
 
 def fit(z,west,frame):
     h,w=z.shape
@@ -38,6 +39,7 @@ def fit(z,west,frame):
     return terrain,windows,failed,reach
 
 if __name__=='__main__':
+    declared.require_inside('lp',WHOLE,root=Path(os.environ['CEAROI_ROOT']))
     tmp=Path(sys.argv[1]);f=load_json(tmp/'frame.json')
     with np.load(tmp/'input.npz') as p:z,w,fail,reach=fit(p['z'],p['west'],f)
     np.save(tmp/'fitted.npy',z);write(tmp/'fit.json',dict(windows=w,failed=fail,reach=reach))
