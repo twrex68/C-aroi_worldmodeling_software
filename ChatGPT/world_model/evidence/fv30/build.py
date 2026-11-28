@@ -9,6 +9,7 @@ from rasterio.transform import rowcol
 from rasterio.windows import from_bounds
 from world_model.lp_production_store import publish
 from scout import *
+from world_model.obligations import declared
 
 FAMILY='LP_trunk_531'
 ORANGE='LP_branch_o1605'
@@ -74,7 +75,9 @@ def close_range(t,bb):
     return np.s_[iy.min():iy.max()+1,ix.min():ix.max()+1]
 
 def build(a):
-    base=gate();tf=NativeTransform.from_json(base/FRAME)
+    base=Path(os.environ["CEAROI_ROOT"])
+    declared.require_inside("lp",[0,0,7572,8192],root=base)
+    tf=NativeTransform.from_json(base/FRAME)
     with np.load(STORE/PRO) as f:p={k:f[k] for k in KEYS}
     with rasterio.open(STORE/VRT) as ds:
         win=from_bounds(*BOUNDS,ds.transform).round_offsets().round_lengths()

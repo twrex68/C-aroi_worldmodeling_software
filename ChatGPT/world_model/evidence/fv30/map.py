@@ -3,6 +3,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from scipy import ndimage
 from scout import *
+from world_model.obligations import declared
 
 def colors(v,stops,rgb):
     return np.stack([np.interp(v,stops,np.asarray(rgb)[:,k]) for k in range(3)],axis=-1)
@@ -33,7 +34,7 @@ def paint(data,marine,fresh):
     return Image.fromarray(np.uint8(np.clip(image,0,255)))
 
 def main(a):
-    gate()
+    declared.require_inside("lp",[0,0,7572,8192],root=Path(os.environ["CEAROI_ROOT"]))
     rec=load_json(sorted(HERE.glob('build_r*/out/BUILD.json'))[-1])
     chk=load_json(sorted(HERE.glob('check_r*/out/CHECK.json'))[-1]);assert chk['release']==rec['release']
     prod=rec['paths'];palette={'paper':(247,246,239),'ink':(36,51,53),'muted':(81,95,94),'line':(186,191,175)}

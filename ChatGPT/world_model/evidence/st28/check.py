@@ -16,7 +16,7 @@ def check(out):
     with store_lock(root/'.lp-writer.lock'):
         verify(out,policy,root)
 
-def verify(out,policy,root):
+def verify(out,policy,root,display_statistics=None):
     receipts={}
     named=set()
     for release in sorted((root/'releases').glob('*.json')):
@@ -41,6 +41,10 @@ def verify(out,policy,root):
         record=load_json(audit)
         assert record['interval_bytes']==policy['audit_interval_bytes'] and record['interval_number']>0
         expected.add(audit.relative_to(root).as_posix())
+    for name,identity in (display_statistics or {}).items():
+        assert name.endswith('.tif.aux.xml') and name[:-8] in named,name
+        assert file_identity(checked_path(root,name))==identity,name
+        expected.add(name)
     assert actual==expected,actual^expected
     for key,release in receipts.items():
         if not key.startswith('build-catalog-'):

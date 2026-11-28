@@ -3,6 +3,7 @@ import numpy as np
 from scipy import ndimage
 from rasterio.windows import from_bounds
 from scout import *
+from world_model.obligations import declared
 
 def reference(base):
     path=base/'v3_new_world/modeling/intermediates/rf1/etopo2022_windows_20260924_v1/norway_fjords.npz'
@@ -44,7 +45,8 @@ def crossing(mask,z,at):
     return hi-lo+1,ratios
 
 def run(a):
-    base=gate()
+    base=Path(os.environ["CEAROI_ROOT"])
+    declared.require_inside("lp",[0,0,7572,8192],root=base)
     candidates=sorted(HERE.glob('build_r*/out/BUILD.json'))
     rec=load_json(candidates[-1]);release=load_json(STORE/rec['release'])
     assert all(file_identity(STORE/path)==identity for path,identity in release['files'].items())
