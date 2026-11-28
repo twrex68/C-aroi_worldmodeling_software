@@ -61,12 +61,34 @@ def crosses(a,b,c,d):
     return hit & (side(b-a,c-a)*side(b-a,d-a)<=0) & (side(d-c,a-c)*side(d-c,b-c)<=0)
 
 
-def self_crosses(line):
+def crossing_pairs(line):
     a,b = line[:-1],line[1:]
     mids = (a+b)*.5
     pairs = cKDTree(mids).query_pairs(np.linalg.norm(b-a,axis=1).max(),output_type='ndarray')
-    i,j = pairs[pairs[:,1]>pairs[:,0]+1].T
-    return bool(crosses(a[i],b[i],a[j],b[j]).any())
+    pairs = pairs[pairs[:,1]>pairs[:,0]+1]
+    i,j = pairs.T
+    return pairs[crosses(a[i],b[i],a[j],b[j])]
+
+
+def self_crosses(line):
+    return bool(len(crossing_pairs(line)))
+
+
+def fit_inside_tight_turns(guide, proposed, bend_m):
+    """Taper offsets back onto the guide only around intersecting meander arms."""
+    pairs = crossing_pairs(proposed)
+    if not len(pairs):
+        return proposed
+    # Stations are regularly spaced along the guide. Leave one bend amplitude
+    # on each side of the conflict, then ease back into the original curve.
+    span = max(2, int(np.ceil(bend_m/STEP_M)))
+    weights = np.ones(len(proposed))
+    for k in np.unique(pairs):
+        lo,hi = max(0,k-3*span), min(len(weights),k+2+3*span)
+        distance = np.minimum(abs(np.arange(lo,hi)-k),abs(np.arange(lo,hi)-(k+1)))
+        t = np.clip((distance-span)/(2.*span),0.,1.)
+        weights[lo:hi] = np.minimum(weights[lo:hi],t*t*(3.-2.*t))
+    return guide+(proposed-guide)*weights[:,None]
 
 
 def terrain_context(root, box, *, protect_rift_rim=False):
@@ -87,7 +109,7 @@ def terrain_context(root, box, *, protect_rift_rim=False):
     return valid,high,sources
 
 
-def fit(edge, graph, transform, valid, high, origin, bend_m, seed):
+def fit(edge, graph, transform, valid, high, origin, bend_m, seed, *, fit_tight_turns=False):
     from cearoi_channels_v1 import meander_course
     guide=np.asarray(edge['native_yx'],dtype=float)
     guide_s, base=stations(guide,transform)
@@ -121,6 +143,9 @@ def fit(edge, graph, transform, valid, high, origin, bend_m, seed):
     cross=(proposed[:,0]-radius)*STEP_M
     candidate=base+cross[:,None]*normal
     candidate[[0,-1]]=guide[[0,-1]]
+    if fit_tight_turns:
+        candidate=fit_inside_tight_turns(base,candidate,bend_m)
+        cross=np.sum(((candidate-base)*scale)*(normal*scale),axis=1)
     s, line=stations(candidate,transform)
     cells=crossed_cells(line)
     local_cells=cells-origin

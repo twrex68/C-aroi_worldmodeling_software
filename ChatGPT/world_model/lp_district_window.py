@@ -110,6 +110,11 @@ def native_controls(root, box, stages):
 
 def execute_binding(profile, root, out, *, resume=False, on_phase=None):
     keys = {'schema', 'operation', 'native_bbox'}
+    for optional in ('include_fitted_rivers','include_lake_plain_grades'):
+        if optional in profile:
+            keys.add(optional)
+            if type(profile[optional]) is not bool:
+                raise ContractError(optional+' must be a boolean')
     if 'include_northern_guide' in profile:
         keys.add('include_northern_guide')
         if type(profile['include_northern_guide']) is not bool:
@@ -156,6 +161,14 @@ def execute_binding(profile, root, out, *, resume=False, on_phase=None):
         guide, sources['mega_rivers'] = lp_mega_rivers.native_window(
             MODEL.parents[1], atlas.controls['mega_rivers'], box)
         fields.update(guide)
+    if profile.get('include_lake_plain_grades'):
+        from . import lp_named_lake_plain_grades
+        regional, sources['named_lake_plain_grades'] = lp_named_lake_plain_grades.window(box,native['land'])
+        fields.update(regional)
+    if profile.get('include_fitted_rivers'):
+        from . import lp_fitted_river_courses
+        fitted, sources['fitted_rivers'] = lp_fitted_river_courses.window(box)
+        fields.update(fitted)
     if profile.get('include_northern_guide'):
         channel, sources['northern_guide'] = lp_channel_spine.native_window(
             MODEL.parents[1], box, native['named_lake_id'])
@@ -201,6 +214,10 @@ def execute_binding(profile, root, out, *, resume=False, on_phase=None):
                          'lp_level_plain_bindings.py')}
     if profile.get('include_northern_guide'):
         code['lp_channel_spine.py'] = file_identity(MODEL/'lp_channel_spine.py')['sha256']
+    if 'named_lake_plain_grades' in sources:
+        code['lp_named_lake_plain_grades.py'] = file_identity(MODEL/'lp_named_lake_plain_grades.py')['sha256']
+    if 'fitted_rivers' in sources:
+        code['lp_fitted_river_courses.py'] = file_identity(MODEL/'lp_fitted_river_courses.py')['sha256']
     if 'northeastern_drawn_drain' in sources or 'northeastern_dry_bank_sha256' in sources:
         for name in ('lp_drawn_channel_stages.py','lake_plain_ring.py'):
             code[name]=file_identity(MODEL/name)['sha256']
