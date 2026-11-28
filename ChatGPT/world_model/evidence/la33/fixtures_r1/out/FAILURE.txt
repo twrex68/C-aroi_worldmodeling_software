@@ -1,0 +1,25 @@
+Traceback (most recent call last):
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\.claude\worktrees\obligations-registry\ChatGPT\world_model\evidence\la33\fixtures.py", line 41, in <module>
+    try:main(args.out)
+        ~~~~^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\.claude\worktrees\obligations-registry\ChatGPT\world_model\evidence\la33\fixtures.py", line 25, in main
+    z,fr,panels,checks,dy,dx=build_surface(case,edge,lat,frame)
+                             ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\.claude\worktrees\obligations-registry\ChatGPT\world_model\evidence\la33\relief.py", line 92, in build_surface
+    z,p=carve_panel(regional[:,l:r+1].copy(),fr,f"{site['id']}/{b}/{l}",dy,dx)
+        ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\.claude\worktrees\obligations-registry\ChatGPT\world_model\evidence\la33\relief.py", line 51, in carve_panel
+    terrain,_,r=plains.carve_reference_district_network_first_form(
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        base,np.zeros_like(fixed),fixed,receive,typical,metric_frame=frame,spacing_m=50.,seed=seed,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        taper_m=1000.,enabled=True,construction=dict(form=LEVEL_PLAIN_FORM,raise_relief_factor=2.,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            max_lower_m=1.55*typical['relief_1km_mw_m']))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\.claude\worktrees\obligations-registry\v3_new_world\modeling\scripts\l3_plains_stage_v153.py", line 6787, in carve_reference_district_network_first_form
+    metric_geometry, metric = district_latlon_geometry(metric_frame, base.shape)
+                              ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\.claude\worktrees\obligations-registry\v3_new_world\modeling\scripts\l3_plains_stage_v153.py", line 6381, in district_latlon_geometry
+    raise ValueError('Finite metric coordinates required')
+ValueError: Finite metric coordinates required
