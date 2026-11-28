@@ -1,0 +1,9 @@
+# Plateau-island valley refinement
+
+All 31 islands in this refinement census now have checked replacement valleys. LP-ISL-087 keeps its independently built four-block plateau. The replacement terrain retains each island’s exact dry mask, marine stage, plateau controls and strict drainage to sea. The native comparisons show the affected coastal valley floors before and after the change. [Final construction census](SITES.json) · [Last physical readback](check_r20/out/CHECK.json) · [All native refinement windows](../rt36/review_r1/out/31-refined-island-native-windows.png)
+
+The refinement uses the existing bedrock and terrain controls with downhill valleys through the lowlands. It replaces artificial filled floors with varied grades while retaining every island’s geographic footprint. Each construction batch has its own fresh physical and geographic reader. The 31 checked replacements contribute zero new dry area. Their terrain and relief can supersede the same 31 entries in the regional catalogue.
+
+The native review finds improved valley relief and fewer broad flat surfaces. Some shoulder segments remain angular and some lowlands still need more landform detail for the approved F3 standard. These versions are selected for continued production refinement. F3 remains the author-approved visual reference. [Recorded visual assessment](../rt36/ISLAND_REVIEW.json)
+
+The host stopped after registering build_r15, before it created an owner, lock or payload. The original pending control and source were retained. The recovery removed that unstarted control entry and changed the driver to skip all allocated job directories. A legacy PowerShell launch failed before acquiring an owner at build_r16. The installed PowerShell runtime resumed at fresh build_r17 and completed the remaining census through build_r20 and check_r20. All 44 owned jobs have closed resource records.
