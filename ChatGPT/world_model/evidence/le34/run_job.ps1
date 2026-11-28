@@ -14,7 +14,7 @@ $taskDataRoot=(Resolve-Path -LiteralPath $env:CEAROI_ROOT).Path
 $taskGate=Join-Path $taskRoot 'ChatGPT/world_model/obligations/obligations_gate.py'
 $taskDeclaration=Join-Path $taskRound 'OBLIGATIONS.json'
 $taskWorker=Join-Path $taskRoot $Worker
-if($Round -cne 'le34' -or $Worker -cnotin @('ChatGPT/world_model/evidence/le34/survey.py','ChatGPT/world_model/evidence/le34/carve.py','ChatGPT/world_model/evidence/le34/verify.py')){throw 'Outside signed eastern inland source scope'}
+if($Round -cne 'le34' -or $Worker -cnotin @('ChatGPT/world_model/evidence/le34/survey.py','ChatGPT/world_model/evidence/le34/carve.py','ChatGPT/world_model/evidence/le34/edge_plan.py','ChatGPT/world_model/evidence/le34/edge_verify.py','ChatGPT/world_model/evidence/le34/edge_install.py','ChatGPT/world_model/evidence/le34/verify.py')){throw 'Outside signed eastern inland source scope'}
 $taskJob=Join-Path $taskRound $Job
 if(Test-Path -LiteralPath (Join-Path $taskRound 'checkpoint/CHECKPOINT.json')){throw 'Closed round'}
 if(-not (Test-Path -LiteralPath $taskDeclaration)){throw 'OBLIGATIONS.json required'}
@@ -44,6 +44,6 @@ $env:NUMBA_CACHE_DIR=(Join-Path $taskJob 'w/n')
 # Keep compiler cache files inside the owned tree on long Windows worktree paths.
 if($env:NUMBA_CACHE_DIR -match '^[A-Za-z]:\\'){$env:NUMBA_CACHE_DIR='\\?\'+$env:NUMBA_CACHE_DIR}
 $taskInterp=$taskPython
-if($Worker -like '*/verify.py'){$taskInterp=Join-Path $taskDataRoot 'ChatGPT/gis_conversion_pilot_20261002_v1/.venv/Scripts/python.exe'}
+if($Worker -like '*/verify.py' -or $Worker -like '*/edge_*.py'){$taskInterp=Join-Path $taskDataRoot 'ChatGPT/gis_conversion_pilot_20261002_v1/.venv/Scripts/python.exe'}
 & $taskPython -B $taskGate --project $taskDataRoot --declaration $taskDeclaration --report (Join-Path $taskRound ($Job+'_owner')) -- $taskPython -B -m world_model.owned_process_v4 --project $taskRoot --cwd $taskRoot --work (Join-Path $taskJob 'w') --out (Join-Path $taskJob 'out') --report (Join-Path $taskRound ($Job+'_owner')) --memory-bytes $Memory --output-bytes $Bytes --min-free-bytes 68719476736 --wall-seconds $Wall --cpu-count 4 -- $taskInterp -B $taskWorker --root $taskRoot --work (Join-Path $taskJob 'w') --out (Join-Path $taskJob 'out')
 exit $LASTEXITCODE

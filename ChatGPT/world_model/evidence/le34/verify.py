@@ -18,6 +18,8 @@ def main(work,out):
     root=Path(os.environ['CEAROI_ROOT']);declared.require_inside('lp',WHOLE,root=root)
     policy=load_json(POLICY);store=Path(policy['destination'])
     roster={r['id']:r for r in load_json(HERE/'survey_r1/out/CONTACTS.json')['contacts']}
+    from edge_plan import gather
+    _,_,fractional=gather(store)
     existing={};fresh={};done=set();held={};counts=Counter();areas=Counter();manifestids={}
     lim=load_json(EV.parent/'profiles/level_plain_registered_ranges_v2.json')['referee_ranges']
     for mf in sorted((store/'releases').glob('*.json')):
@@ -34,6 +36,9 @@ def main(work,out):
         for row in load_json(store/cat):
             if not ours:existing[row['tile']]=row;continue
             b=load_json(store/row['construction']);site=roster[b['id']]
+            if row['tile'] in fractional:
+                held[b['id']]='Fractional overlap with an earlier terrain face requires a geographic and elevation correction'
+                continue
             assert site['fine_samples']==row['dry_samples']==b['dry_samples']
             assert row['independent']==check(store,store/row['terrain'],store/row['receiver_and_restart'],b)
             for w in b['windows']:assert all(lo<=w['measures'][k]<=hi for k,(lo,hi) in lim.items())
@@ -41,13 +46,18 @@ def main(work,out):
             counts[row['block']]+=b['dry_samples'];areas[row['block']]+=b['dry_area_km2'];fresh[row['tile']]=row
     assert len(fresh)+len(held)==len(done)
     edges={n:bounds(r['frame']) for n,r in (existing|fresh).items()}
+    overlaps=[]
     for n in fresh:
         a=edges[n]
         for other,b in edges.items():
             if n==other:continue
             overlap_x=min(a['E'],b['E'])-max(a['W'],b['W'])
             overlap_y=min(a['N'],b['N'])-max(a['S'],b['S'])
-            assert overlap_x<=PREC or overlap_y<=PREC,(n,other,overlap_x,overlap_y)
+            if overlap_x>PREC and overlap_y>PREC:
+                f=fresh[n]['frame'];area=[max(a['W'],b['W']),max(a['S'],b['S']),min(a['E'],b['E']),min(a['N'],b['N'])]
+                overlaps.append(dict(tile=n,adjacent=other,intersection=area,overlap_fine_xy=[overlap_x/f['dlon_deg'],overlap_y/f['dlat_deg']]))
+    write(out/'OVERLAPS.json',dict(total=len(overlaps),contacts=overlaps))
+    assert not overlaps,'A physical raster edge overlaps an earlier terrain owner; see OVERLAPS.json'
     views=[]
     for key,row in sorted(fresh.items()):
         if not key.startswith('plain-interior-east-001-'):continue
