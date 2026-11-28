@@ -39,6 +39,17 @@ def _channel_rise_of(parts, **kwargs):
 
 
 class NetworkFirstTests(unittest.TestCase):
+    def test_breach_reports_receiver_cycle_and_continues_with_a_draining_path(self):
+        heights = np.array([10., 10., 10., 8., 8., 0.], dtype=np.float32)
+        parents = np.array([1, 2, 0, 4, 5, -1], dtype=np.int64)
+        fixed = np.array([False, False, False, False, False, True])
+        lowered, blocked = nf._breach(heights, parents, fixed, np.array([0, 3], dtype=np.int64))
+        self.assertEqual(blocked, 1)
+        self.assertEqual(lowered, 4)
+        self.assertGreater(heights[3], heights[4])
+        self.assertGreater(heights[4], heights[5])
+        self.assertEqual(heights[5], 0.)
+
     def test_drains_with_exact_controls_and_limits(self):
         parts = fixture()
         base, authored, context, ports = parts[:4]

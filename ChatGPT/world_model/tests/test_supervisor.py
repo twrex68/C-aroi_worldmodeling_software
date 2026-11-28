@@ -8,6 +8,7 @@ import sys
 import tempfile
 import time
 import unittest
+from unittest.mock import patch
 
 from world_model.checkpoint import CheckpointStore
 from world_model.completion import StageContract
@@ -324,6 +325,21 @@ class SupervisorTests(unittest.TestCase):
             controller.communicate(timeout=3)
             for handle in witnesses:
                 api.CloseHandle(handle)
+
+    def test_expired_temporary_directory_between_usage_samples(self):
+        assets = self.roots["assets"]
+        staging = assets / "temporary"
+        staging.mkdir()
+        expected = sum(p.stat().st_size for p in assets.iterdir() if p.is_file())
+        scandir = os.scandir
+
+        def retire_on_visit(directory):
+            if Path(directory) == staging:
+                staging.rmdir()
+            return scandir(directory)
+
+        with patch("world_model.supervisor.os.scandir", side_effect=retire_on_visit):
+            self.assertEqual(directory_usage(assets, max_files=4096), expected)
 
     def test_file_counts_are_audit_only_and_bad_byte_limits_refused(self):
         with self.assertRaises(ContractError):
