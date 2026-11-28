@@ -1,0 +1,5 @@
+# Four geological plateau blocks on LP-ISL-087
+
+The Isles of Fain island covers 10,978.46 km². Its previous four candidate centres produced two substantial connected plateau areas. The replacement builds four separate plateau regions around centres distributed across the island. Upland suitability and distance from the shore and adjoining regions control how each plateau grows. The four regions together cover the signed 50% design footprint. Erosion leaves 37.66% of the island as qualifying plateau. The island reaches 1,157.86 m. Both independent drainage tests reach the sea and every original native shore centre retains its class. [Numerical comparison](check_r1/out/CHECK.json) · [Native relief](check_r1/out/LP-ISL-087-native.png)
+
+The two manufactured fixtures verify four distinct connected regions and the exact design area on different grids. The numerical elevation and shoreline stages are preserved with immutable drainage controls. [Fixture results](fixtures_r1/out/TESTS.json) · [F-drive release](F:/LP-terrain/releases/lp-plateau-island-91b2306bd7-lp-isl-087.json)
