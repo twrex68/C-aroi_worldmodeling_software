@@ -18,7 +18,15 @@ def close(round_id,base,extra):
     folder=ROOT/'ChatGPT/world_model/evidence'/round_id
     ctl=json.loads((folder/'CONTROL.json').read_bytes())
     checkpoint=folder/'checkpoint/CHECKPOINT.json';inventory=checkpoint.with_name('RETENTION.json')
-    assert not checkpoint.exists() and ctl['layouts_started']==ctl['attempts_started']==0
+    assert not checkpoint.exists() and ctl['attempts_started']==0
+    layouts=ctl['layouts_started']
+    if layouts:
+        use=json.loads((folder/'LAYOUT_USE.json').read_bytes())
+        assert layouts==use['layouts_rendered']==1 and use['new_layout_allowance']==0
+        receipt=json.loads((folder/use['receipt']).read_bytes())
+        plate=folder/use['revisions'][-1]
+        assert use['inspected_at_native_scale'] and receipt['status']=='PASS' and receipt['review_only']
+        assert receipt['image']==plate.name and sha256(plate.read_bytes()).hexdigest()==receipt['sha256']
     docs=[ROOT/LEDGER,ROOT/RETENTION];old=[git('show',base+':'+p.relative_to(ROOT).as_posix()) for p in docs]
     le,ret=map(json.loads,old)
     assert all(encode(obj,src)==src for obj,src in zip((le,ret),old))
@@ -40,6 +48,7 @@ def close(round_id,base,extra):
     le['new_owned_seconds']+=hours;le['new_execution_seconds_charged']+=hours
     le['new_execution_seconds_remaining']-=hours
     plan=le['production_focused_plan_20261106'];policy=plan['allowance_replacement_20261108'];balance=policy['close_20261109']
+    balance['comparison_layouts_used_cumulative']+=layouts
     plan['charged_seconds_this_cycle']+=hours;plan['execution_remaining_seconds']=le['new_execution_seconds_remaining']
     balance['charged_seconds_receiving_join_cycle']=round(balance['charged_seconds_receiving_join_cycle']+hours,2)
     policy['charged_since_approval_seconds']=round(policy['charged_since_approval_seconds']+hours,2)
@@ -61,7 +70,7 @@ def close(round_id,base,extra):
         entries.append(dict(path=rel,sha256=sha256(data).hexdigest(),bytes=len(data),growth=max(0,len(data)-before.get(rel,0)),new=rel not in before))
     iv=encode(dict(base=base,written_utc=stamp,files=entries));minimum=sum(e['growth'] for e in entries)+len(iv)
     ret['reconciled_run_records'].append(dict(inventory=str(inventory),sha256=sha256(iv).hexdigest(),written_utc=stamp,new_file_count=sum(e['new'] for e in entries)+2,included_in_audit_closing_baseline=False))
-    summary=dict(state='CLOSED',written_utc=stamp,owners=len(ids),owned_seconds=hours,production_seconds=hours-tests,short_test_seconds=tests,attempts_used=le['candidate_attempts_used'],new_attempts=0,new_layouts=0,layouts_used=balance['comparison_layouts_used_cumulative'],layouts_allowed=policy['comparison_layouts_cumulative_ceiling'],publication_attestation=False,new_storage_credit_bytes=0)
+    summary=dict(state='CLOSED',written_utc=stamp,owners=len(ids),owned_seconds=hours,production_seconds=hours-tests,short_test_seconds=tests,attempts_used=le['candidate_attempts_used'],new_attempts=0,new_layouts=layouts,layouts_used=balance['comparison_layouts_used_cumulative'],layouts_allowed=policy['comparison_layouts_cumulative_ceiling'],publication_attestation=False,new_storage_credit_bytes=0)
     used=balance['new_output_bytes_this_cycle'];free=balance['new_output_bytes_remaining'];rem=policy['new_output_bytes_remaining_at_record']
     total=le['new_cycle_payload_bytes'];retained=ret['new_payload_bytes_since_audit'];charge=minimum
     for _ in range(12):
