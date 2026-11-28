@@ -73,7 +73,7 @@ def main(work,out,*,round_dir=HERE,group_name='la33'):
     ranges=load_json(EV.parent/'profiles/level_plain_registered_ranges_v2.json')['referee_ranges']
     for mf in sorted((store/'releases').glob('*.json')):
         fresh=mf.name.startswith('plain-interior-v2-'+group_name+'-')
-        if not fresh and not mf.name.startswith(('plain-interior-v2-la33-','plain-interior-v2-ln33-','coastal-plain-', 'coastal-catchments-', 'inland-plain-42-19-')):
+        if not fresh and not mf.name.startswith(('plain-interior-v2-la33-','plain-interior-v2-ln33-','plain-interior-east-','coastal-plain-', 'coastal-catchments-', 'inland-plain-42-19-')):
             continue
         batch=load_json(mf);s=batch['summary']
         if 'catalog' not in s:

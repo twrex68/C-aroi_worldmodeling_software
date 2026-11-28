@@ -114,7 +114,7 @@ def publish_checked(tmp, *, reader, round_dir, extra_sources):
     from world_model.evidence.la33.verify import neighbour_faces
     existing={}
     for mf in sorted((store/'releases').glob('*.json')):
-        if not mf.name.startswith(('plain-interior-v2-la33-', 'plain-interior-v2-ln33-', 'coastal-plain-', 'coastal-catchments-', 'inland-plain-42-19-')):
+        if not mf.name.startswith(('plain-interior-v2-la33-', 'plain-interior-v2-ln33-', 'plain-interior-east-', 'coastal-plain-', 'coastal-catchments-', 'inland-plain-42-19-')):
             continue
         man=load_json(mf)
         old_cat=man['summary'].get('catalog')
