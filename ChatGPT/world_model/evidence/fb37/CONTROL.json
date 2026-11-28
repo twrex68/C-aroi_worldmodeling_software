@@ -1,0 +1,64 @@
+{
+  "round": "fb37",
+  "authority": "D-110, D-117, D-119 through D-123, and D-126. Compose a versioned ArcGIS view from existing verified terrain. Diagnose one separately deferred native LP-F2 source square.",
+  "attempts_started": 0,
+  "layouts_started": 0,
+  "jobs": [
+    {
+      "wall_seconds": 540,
+      "memory_bytes": 4294967296,
+      "id": "mosaic_r2",
+      "output_bytes": 250000,
+      "sha256": "c7e97dc330b10ecd7796424e92b053533ea0cebb10308d6b3550b3b6dfdf8354",
+      "worker": "ChatGPT/world_model/evidence/fb37/mosaic.py"
+    },
+    {
+      "worker": "ChatGPT/world_model/evidence/fb37/arcgis.py",
+      "memory_bytes": 4294967296,
+      "sha256": "55feb3050d2c4dc238270e6ce35cd1e248b77167893e1909de6f0688e148ebea",
+      "wall_seconds": 260,
+      "output_bytes": 625000,
+      "id": "arcgis_r1"
+    },
+    {
+      "memory_bytes": 4294967296,
+      "worker": "ChatGPT/world_model/evidence/fb37/arcgis.py",
+      "output_bytes": 625000,
+      "sha256": "28f13ad310c628e3101ef069c9302c49f7b057952ff2e48b92aef1303e99fa37",
+      "wall_seconds": 260,
+      "id": "arcgis_r2"
+    },
+    {
+      "worker": "ChatGPT/world_model/evidence/fb37/diagnose.py",
+      "sha256": "cfae93d081a0905ea39560821f5f9e8105a2a7b7491c5ff660895777fac24611",
+      "memory_bytes": 4294967296,
+      "wall_seconds": 220,
+      "id": "diagnose_r1",
+      "output_bytes": 180000
+    },
+    {
+      "id": "readback_r1",
+      "output_bytes": 350000,
+      "wall_seconds": 180,
+      "memory_bytes": 4294967296,
+      "sha256": "a832ac92cb88e5808f7820c66fde7aa7efbb664c0a211773e801fef264c41756",
+      "worker": "ChatGPT/world_model/evidence/fb37/readback.py"
+    },
+    {
+      "output_bytes": 75000,
+      "memory_bytes": 4294967296,
+      "id": "paired_r1",
+      "wall_seconds": 220,
+      "worker": "ChatGPT/world_model/evidence/fb37/paired.py",
+      "sha256": "4183501552f0ceeebcb35bdf2bfe8f33cd02bea258ca199c8e1e431f93f31753"
+    },
+    {
+      "id": "paired_r2",
+      "memory_bytes": 4294967296,
+      "worker": "ChatGPT/world_model/evidence/fb37/paired.py",
+      "output_bytes": 75000,
+      "wall_seconds": 220,
+      "sha256": "7327c8c42c323e13e87eea0fd710427bc17fbb9f1ce92d20ec681d14fb6480e7"
+    }
+  ]
+}
