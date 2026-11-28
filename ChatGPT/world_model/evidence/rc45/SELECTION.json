@@ -1,0 +1,47 @@
+{
+  "sources": {
+    "south_readback": "lh37/readback_r3/out/CHECK.json",
+    "south_installation": "lh37/export_r3/out/PUBLISHED.json",
+    "fjord_map": "fm44/arcmap_r1/out/ARCGIS.json",
+    "fjord_assembly": "fm44/assemble_r3/out/ASSEMBLY.json",
+    "lone_readback": "ls45/verify_r1/out/VERIFIED.json",
+    "lone_installation": "ls45/export_r1/out/PUBLISHED.json",
+    "paired_readback": "ph37/overlap_r1/out/INTEGRABLE.json",
+    "paired_installation": "ph37/overlap_r1/out/INTEGRABLE.json",
+    "paired_gis_reader": "ph37/partialview_r1/out/CHECK.json",
+    "fjord_queue": "fa34/check_r38/out/CHECK.json"
+  },
+  "land": [
+    {
+      "readback": "south_readback",
+      "installation": "south_installation",
+      "feature": "lone_mountain_and_hills_43_32",
+      "appearance": "Original summit, signed hills and coastal drainage independently checked. Conspicuous western filled hollows and paired straight incisions removed. Short incision edges and the unfinished northeast plain margin still require refinement. F3 remains the author-approved reference."
+    },
+    {
+      "appearance": "Original summit and fine coastline exact; broad filled hollows corrected through terrain-following outlets. Short incision edges remain for further F3 refinement; author acceptance not inferred.",
+      "readback": "lone_readback",
+      "installation": "lone_installation",
+      "feature": "lone_mountain_16_25"
+    },
+    {
+      "appearance": "Both signed hill parcels and ordinary receiving terrain only. Raised LP-1 and original stamp133 remain unbuilt in this selection; all exported cells reach the inherited fjord route.",
+      "readback": "paired_readback",
+      "installation": "paired_installation",
+      "overlap_report": "paired_readback",
+      "feature": "signed_hills_19_58_and_19_59"
+    }
+  ],
+  "excluded_shape_candidates": [
+    {
+      "evidence": "lm37/REPORT.md",
+      "scope": "LM37 pre-LS45 assembled and generic spill candidates; independently verified LS45 is selected separately",
+      "reason": "Visible dry fill patches and short angular incision artifacts; no selected GIS release."
+    },
+    {
+      "evidence": "ph37",
+      "scope": "Raised LP-1 and original stamp 133 candidates from the first grade and three broad spill/guide corrections",
+      "reason": "Excessive fill or excavation and faceted gashes. Signed hills may be selected separately only after independent verification."
+    }
+  ]
+}

@@ -7,9 +7,9 @@ from pathlib import Path
 import sys
 ROOT=Path(__file__).resolve().parents[3]
 sys.path.insert(0,str(ROOT/'ChatGPT'))
-from world_model.evidence_retention import retained_bytes
+from world_model.evidence_retention import retained_bytes,retained_json
 
-def compact(folder,archive_checks=False,keep_checks=()):
+def compact(folder,archive_checks=False,keep_checks=(),archive_builds=False):
     folder=Path(folder).resolve()
     if (folder/'checkpoint/CHECKPOINT.json').exists():
         raise ValueError('Closed evidence is immutable')
@@ -60,6 +60,23 @@ def compact(folder,archive_checks=False,keep_checks=()):
                 archive.write_bytes(gzip.compress(data,mtime=0))
             assert gzip.decompress(archive.read_bytes())==data
             alias(file,archive,data,'gzip')
+    if archive_builds:
+        builds=sorted(folder.glob('regional_r*/out/BUILT.json'),key=lambda p:int(p.parents[1].name.split('_r')[1]))
+        for file in builds[:-2]:
+            number=int(file.parents[1].name.split('_r')[1])
+            try:
+                checked=retained_json(folder/f'check_r{number}/out/CHECK.json')
+                stopped=json.loads((folder/f'check_r{number}_owner.result.json').read_bytes())
+            except FileNotFoundError:
+                continue
+            if checked.get('status')!='PASS' or stopped['exit_code']!=0 or stopped['accounting']['active_processes']!=0:
+                continue
+            data=file.read_bytes()
+            archive=folder/'archived-reports'/(hashlib.sha256(data).hexdigest()+'.json.gz')
+            archive.parent.mkdir(exist_ok=True)
+            if not archive.exists():archive.write_bytes(gzip.compress(data,mtime=0))
+            assert gzip.decompress(archive.read_bytes())==data
+            alias(file,archive,data,'gzip')
     tmp=index.with_suffix('.tmp')
     tmp.write_text(json.dumps(doc,indent=2)+'\n',encoding='utf-8')
     tmp.replace(index)
@@ -78,7 +95,8 @@ if __name__=='__main__':
     parser.add_argument('round')
     parser.add_argument('--archive-checks',action='store_true')
     parser.add_argument('--keep-checks',type=int,nargs='*',default=[])
+    parser.add_argument('--archive-builds',action='store_true')
     args=parser.parse_args()
     if not args.round.isalnum():
         raise ValueError('Named evidence round required')
-    print(json.dumps(compact(ROOT/'ChatGPT/world_model/evidence'/args.round,args.archive_checks,args.keep_checks)))
+    print(json.dumps(compact(ROOT/'ChatGPT/world_model/evidence'/args.round,args.archive_checks,args.keep_checks,args.archive_builds)))

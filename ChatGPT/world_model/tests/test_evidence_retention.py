@@ -61,6 +61,30 @@ class RetainedReportTests(unittest.TestCase):
             (folder/'carve_r1_owner.result.json').write_text('{"accounting":{"active_processes":1}}')
             with self.assertRaises(ValueError):compact(folder)
 
+    def test_archived_build_requires_successful_independent_check(self):
+        with tempfile.TemporaryDirectory() as name:
+            folder=Path(name);(folder/'CONTROL.json').write_text('{"jobs":[]}')
+            data=b'{"built":"exact"}'
+            for number in (1,2,3):
+                file=folder/f'regional_r{number}/out/BUILT.json'
+                file.parent.mkdir(parents=True);file.write_bytes(data)
+            checked=folder/'check_r1/out/CHECK.json';checked.parent.mkdir(parents=True)
+            checked.write_text('{"status":"PASS"}')
+            (folder/'check_r1_owner.result.json').write_text('{"exit_code":0,"accounting":{"active_processes":0}}')
+            compact(folder,archive_builds=True)
+            self.assertFalse((folder/'regional_r1/out/BUILT.json').exists())
+            self.assertEqual(retained_bytes(folder/'regional_r1/out/BUILT.json'),data)
+            self.assertTrue((folder/'regional_r2/out/BUILT.json').exists())
+
+    def test_unverified_build_is_kept(self):
+        with tempfile.TemporaryDirectory() as name:
+            folder=Path(name);(folder/'CONTROL.json').write_text('{"jobs":[]}')
+            for number in (1,2,3):
+                file=folder/f'regional_r{number}/out/BUILT.json'
+                file.parent.mkdir(parents=True);file.write_text('{"built":"exact"}')
+            compact(folder,archive_builds=True)
+            self.assertTrue((folder/'regional_r1/out/BUILT.json').exists())
+
 class OwnerUsageTests(unittest.TestCase):
     def test_measured_owner(self):
         self.assertEqual(owner_usage(dict(elapsed_seconds=12.5),{}),(12.5,12.5,None))
