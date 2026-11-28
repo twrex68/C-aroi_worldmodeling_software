@@ -1,0 +1,219 @@
+"""Generate an independently versioned dry 795 floor, talus and upland on the native square."""
+import hashlib
+import heapq
+import tempfile
+from fjord_site import *
+from carve_site import regional_raw,nearest_field,smoothstep
+from world_model.evidence.fs34.view import render
+from build import HALO
+
+def native_diagnostic(path,bed):
+    from PIL import Image
+    dy,dx=np.gradient(bed.astype(float),50.,50.);light=(.42*dx+.57*dy+.70)/np.sqrt(1+dx*dx+dy*dy)
+    intensity=np.clip(1+.64*(light-.70),.58,1.27)
+    colours=np.array([[190,188,154],[169,170,138],[146,153,125],[143,143,124],[160,154,138],[187,179,160],[218,211,191]])
+    rgb=np.stack([np.clip(np.interp(bed,[0,80,200,330,500,675,900],colours[:,k])*intensity,0,255).astype(np.uint8) for k in range(3)],axis=-1)
+    Image.fromarray(rgb).save(path)
+
+
+def verified_controls():
+    floor=check.signed_valley('lp-fjord-revised-795-dry-valley-v1','revised-795-dry-valley-50m.npz')
+    flanks=check.signed_valley('lp-fjord-revised-795-dry-flanks-v1','revised-795-dry-flanks-50m.npz')
+    return floor,flanks
+
+
+def coords_in(points,rc):
+    co=points-np.array(rc)*SIZE
+    return co,((co>=0)&(co<SIZE)).all(axis=1)
+
+
+def physical_axes(raw,tf,af,shape):
+    root=int(np.flatnonzero(raw['feature_id']=='LP_trunk_795')[0])
+    fam=np.flatnonzero(raw['root_index']==root);assert len(fam)==76
+    centres=np.zeros(shape,bool);used={}
+    offsets=raw['feature_offsets']
+    for feat in fam:
+        lo,hi=offsets[feat:feat+2]
+        ys,xs,_=project(*tf.latlon(*raw['native_yx'][lo:hi].T));length=raw['chainage_m'][lo:hi]
+        s=np.unique(np.r_[length,np.arange(0.,length[-1],18.)]);xx=np.interp(s,length,xs)-af.c/50.;yy=np.interp(s,length,ys)+af.f/50.
+        if len(xx)<3:continue
+        # Fair the hand-drawn intervals; their bend positions and end junctions
+        # remain at their original physical scale.
+        q=np.minimum(np.arange(len(xx)),np.arange(len(xx))[::-1])
+        taper=smoothstep(q/25.)
+        xx+=(nd.gaussian_filter1d(xx,7)-xx)*taper
+        yy+=(nd.gaussian_filter1d(yy,7)-yy)*taper
+        y,x=np.floor(yy).astype(int),np.floor(xx).astype(int)
+        on=(y>=0)&(y<shape[0])&(x>=0)&(x<shape[1])
+        if on.any():
+            centres[y[on],x[on]]=True;used[str(raw['feature_id'][feat])]=int(on.sum())
+    if not centres.any():raise ValueError('No author-family grading axes')
+    return centres,used
+
+
+def entry_channels(floor,flanks,rc):
+    f=floor['dry_grid_rc'];b=flanks['grid_rc'];idx=floor['dry_receiver_index']
+    steps=f[np.maximum(idx,0)].copy();steps[idx<0]=floor['terminal_wet_grid_rc']
+    cells=np.vstack([f,b]);nexts=np.vstack([steps,flanks['raw_receiver_grid_rc']])
+    heights=np.r_[floor['dry_height_m'],flanks['height_m']]
+    positions={tuple(pos):i for i,pos in enumerate(cells)}
+    inside,valid=coords_in(cells,rc)
+    edges=valid&(np.min(np.column_stack([inside,SIZE-1-inside]),axis=1)<=1)
+    guide=np.zeros((SIZE,SIZE),bool);height=np.full((SIZE,SIZE),NO)
+    for i in np.flatnonzero(edges):
+        while valid[i]:
+            y,x=inside[i]
+            if guide[y,x]:break
+            guide[y,x]=True;height[y,x]=heights[i]
+            j=positions.get(tuple(nexts[i]))
+            if j is None:break
+            i=j
+    return guide,height
+
+
+def drain_core(terrain,floor,flanks,rc,eligible,external):
+    # Every seed already descends from this square to a physical downstream
+    # dry floor/bank immediately outside it. The global verifier follows the
+    # resulting unconstrained eight-neighbour grades all the way to the inlet.
+    seeds=np.zeros(terrain.shape,bool)
+    parents=floor['dry_receiver_index'];target=floor['dry_grid_rc'][np.maximum(parents,0)].copy()
+    target[parents<0]=floor['terminal_wet_grid_rc']
+    for pos,dest,height in [(floor['dry_grid_rc'],target,floor['dry_height_m']),
+        (flanks['grid_rc'],flanks['raw_receiver_grid_rc'],flanks['height_m'])]:
+        here,inside=coords_in(pos,rc);_,other_in=coords_in(dest,rc)
+        passed=inside&~other_in;yy,xx=here[passed].T;seeds[yy,xx]=True;terrain[yy,xx]=height[passed]
+    if not seeds.any():raise ValueError('No secured outflow from the dry valley square')
+    h=terrain.copy();visited=seeds|external;parent=np.full((SIZE,SIZE),-1,int);heap=[(float(h[y,x]),int(y),int(x)) for y,x in np.argwhere(visited)];heapq.heapify(heap)
+    while heap:
+        level,y,x=heapq.heappop(heap)
+        for dy,dx in ((-1,-1),(-1,0),(-1,1),(0,-1),(0,1),(1,-1),(1,0),(1,1)):
+            sy,sx=y+dy,x+dx
+            if sy<0 or sx<0 or sy>=SIZE or sx>=SIZE or visited[sy,sx] or not eligible[sy,sx]:continue
+            visited[sy,sx]=True
+            now=max(float(h[sy,sx]),level+.012*(1.41421356 if dx and dy else 1.))
+            parent[sy,sx]=y*SIZE+x;h[sy,sx]=now;heapq.heappush(heap,(float(h[sy,sx]),sy,sx))
+    if not np.all(visited[eligible]):raise ValueError('A part of this terrain has no route to the dry valley')
+    return h,seeds,parent
+
+
+def main(a):
+    recs,raw,canonical,cid,tf,region,current=sources();floor,flanks=verified_controls()
+    rec=recs['795'];rc=tuple(rec['tile']);d,aff,crs,base,ref,land,detail,m=slice_chart(rec,region)
+    root=Path(os.environ['CEAROI_ROOT']);_,omitted,_=canonical_profiles();geo=mixed.ExactGeography(root,canonical);geo.denied=omitted
+    with rasterio.open(STORE/MASTER) as master,rasterio.open(load_json(APPROVED)['terrain']) as app:
+        native,previous,large=regional_raw(geo,master,app,rec)
+    _,fl=coords_in(floor['dry_grid_rc'],rc);yn,inside=coords_in(flanks['grid_rc'],rc)
+    inherited=np.zeros_like(d[0],bool)
+    for coords in [floor['dry_grid_rc'],flanks['grid_rc']]:
+        yy,valid=coords_in(coords,rc);inherited[tuple(yy[valid].T)]=True
+    all_old=base[0]!=NO;protected=(all_old&~inherited)|(ref[0]!=NO)|(land&~detail)|m['drawn_pins']|m['shelf']
+    assert np.array_equal(inherited,all_old) and not np.any(protected)
+    assert not np.any(base[1]!=NO) and (land&detail).all()
+    axis,used=physical_axes(raw,tf,large,previous.shape[1:])
+    natural=nearest_field(native[0],native[0]!=NO)
+    # The longitudinal reference was generated from D-121's one true outlet;
+    # preserve its overall inland ascent while removing flattened patch boundaries.
+    shape=axis.shape;offset=np.array([rc[0]*SIZE-HALO,rc[1]*SIZE-HALO])
+    floor_yx=floor['dry_grid_rc']-offset
+    present=((floor_yx>=0)&(floor_yx<np.array(shape))).all(1)
+    samples=np.zeros(shape,bool);samples[tuple(floor_yx[present].T)]=True
+    h=np.zeros(shape);h[tuple(floor_yx[present].T)]=floor['dry_height_m'][present]
+    lo=nd.gaussian_filter(nearest_field(h,samples),11.)
+    lateral=50.*nd.distance_transform_edt(~axis)
+    # Rounded U-sections widen where neighbouring tributaries converge.
+    distance=np.maximum(0.,.22*lateral+.78*(nd.gaussian_filter(lateral,5.)-80.))
+    rock=natural-nd.gaussian_filter(natural,18.)
+    lithology=nd.gaussian_filter(natural,11.)-nd.gaussian_filter(natural,45.)
+    shoulder=distance*(.052+.34*(-np.expm1(-distance/1220.)))
+    z=lo+shoulder+(.58*rock+.32*lithology)*smoothstep(distance/570.)
+    z=np.maximum(lo-.3,z)
+    share=smoothstep((distance-750.)/2600.)
+    z=(1.-share)*z+share*natural
+    g=np.s_[HALO:HALO+SIZE,HALO:HALO+SIZE];surface=np.maximum(.1,z[g])
+    rr,cc=np.indices(surface.shape);boundary=np.minimum.reduce([rr,cc,SIZE-1-rr,SIZE-1-cc])*50.
+    # Tie the unbuilt neighbouring portion of the old sparse floor at its geographic
+    # face, carrying the offset on a smooth band into the new alluvial floor.
+    edge=inherited&(boundary<=50.)
+    differences=np.where(edge,base[0]-surface,0.)
+    extrap=nearest_field(differences,edge)
+    edge_distance=50.*nd.distance_transform_edt(~edge)
+    surface+=extrap*(1.-smoothstep(boundary/875.))*np.exp(-.5*(edge_distance/265.)**2)
+    surface[edge]=base[0,edge]
+    native_diagnostic(a.out/'raw-geology.png',natural[g]);native_diagnostic(a.out/'graded-valleys.png',z[g]);native_diagnostic(a.out/'existing-edge-fit.png',surface)
+    surface=np.maximum(.1,surface).astype('float32')
+    guide,measured=entry_channels(floor,flanks,rc)
+    rdist=50.*nd.distance_transform_edt(~guide);channel=nearest_field(measured,guide)
+    # Keep the pre-existing upstream cells outside this window connected through
+    # the new trough. Bedrock and alluvium rise continuously away from its grade.
+    rim=channel+.085*rdist+.00012*rdist**2
+    cap=surface-np.logaddexp(0.,(surface-rim)/6.)*6.
+    surface=np.maximum(.1,cap).astype('float32');surface[guide]=measured[guide]
+    margin=50.*nd.distance_transform_edt(~inherited)
+    external=np.zeros(surface.shape,bool);outside_rc=[];outz=[]
+    for y,x in np.argwhere((boundary==0)&~inherited&(margin>700.)):
+        destinations=[]
+        for dy,dx in [(-1,0),(1,0),(0,-1),(0,1)]:
+            ny,nx=y+dy,x+dx
+            if 0<=ny<SIZE and 0<=nx<SIZE:continue
+            zz=float(z[HALO+ny,HALO+nx])
+            if zz<surface[y,x]-.001:destinations.append((zz,ny,nx))
+        if destinations:
+            zz,ny,nx=min(destinations);external[y,x]=True;outside_rc.append([ny,nx]);outz.append(zz)
+    # Where a bedrock sill dams a new tributary, cut a graded outlet through
+    # the sill before raising the bed. Filling every depression to its spill level
+    # produces flat terraces at the margins of otherwise steep cirques.
+    initial=surface.copy();eligible=np.ones(surface.shape,bool);passes=[];openings=0
+    for cycle in range(3):
+        filled,seeds,parent=drain_core(surface,floor,flanks,rc,eligible,external)
+        storage=filled-surface
+        pockets,n=nd.label(storage>.7);cuts=np.zeros_like(surface)
+        for j,rect in enumerate(nd.find_objects(pockets),1):
+            member=pockets[rect]==j
+            if member.sum()<5 or np.max(storage[rect][member])<2.:continue
+            candidates=np.where(member,surface[rect],np.inf)
+            a0,b0=np.unravel_index(np.argmin(candidates),candidates.shape)
+            current=(rect[0].start+a0)*SIZE+rect[1].start+b0;path=[current]
+            initial_level=float(surface.flat[current]);low=initial_level;distance=0.
+            while parent.flat[current]>=0:
+                next_id=int(parent.flat[current])
+                distance+=50.*np.hypot(next_id//SIZE-current//SIZE,next_id%SIZE-current%SIZE)
+                path.append(next_id);current=next_id
+                if surface.flat[current]<initial_level-distance*.0007 or guide.flat[current]:break
+            terminal=float(surface.flat[current]);up=max(initial_level,terminal+distance*.0007)
+            if len(path)<3 or up>=np.max(filled[rect][member])-.2:continue
+            points=np.array(path)
+            fall=np.cumsum(np.r_[0.,50.*np.hypot(np.diff(points//SIZE),np.diff(points%SIZE))])
+            profile=up+(terminal-up)*fall/max(fall[-1],1.)
+            delta=surface.flat[points]-profile
+            cuts.flat[points]=np.maximum(cuts.flat[points],delta.astype('float32'))
+            openings+=1
+        cuts[guide|seeds|external]=0.;line=cuts>.08
+        if not line.any():break
+        dd,near=nd.distance_transform_edt(~line,return_indices=True)
+        amount=cuts[tuple(near)];width=np.clip(2.+amount/17.,2.,18.)
+        relief=amount*np.exp(-.5*(dd/width)**2)
+        smooth=nd.gaussian_filter(relief,2.)
+        affected=~guide&~seeds&~external
+        surface[affected]=np.maximum(.05,surface-np.maximum(cuts,smooth))[affected]
+        passes.append(float(storage.max()))
+    prefill=surface.copy();surface,seeds,parent=drain_core(surface,floor,flanks,rc,eligible,external)
+    native_diagnostic(a.out/'lowered-outlets.png',prefill)
+    native_diagnostic(a.out/'pre-drainage.png',initial);native_diagnostic(a.out/'conditioned-drainage.png',surface)
+    out=np.stack([surface,np.full_like(surface,NO)])
+    np.testing.assert_array_equal(out[:,protected],d[:,protected])
+    with tempfile.TemporaryDirectory(dir=a.work) as tmp:
+        work=Path(tmp);p=work/'terrain.tif';write(p,out,crs,aff);ident=file_identity(p)
+        key='fjords/v6/dry-795-'+ident['sha256'][:14]+'-'+file_identity(HERE/'rebuild795.py')['sha256'][:8]
+        raster='terrain/'+key+'/terrain.tif';restart='restart/'+key+'/source.json';mask='restart/'+key+'/source-mask.npz'
+        contract=work/'r.json';ownership=work/'s.npz';np.savez_compressed(ownership,derivative=inherited,protected=protected,exit_seeds=seeds,retained_entry_channels=guide,upland_edge=external,outside_rc=np.asarray(outside_rc,int),outside_target_m=np.asarray(outz,float))
+        origins={k:file_identity(EV/path) for k,path in [('present_day_graph','fd29/inlet.py'),('immediate_flank','fl29/banks.py')]}
+        doc=dict(terrain=raster,ownership=mask,identity=ident,original_stage='exact dry',source_record=rec['candidate_restart'],tile=list(rc),
+            registry=declared.record()['registry_sha256'],protected_cells=int(protected.sum()),superseded_dry_floor=int(fl.sum()),superseded_sidewall=int(inside.sum()),
+            original_dry_samples=len(floor['dry_grid_rc']),source_water_samples=len(floor['inlet_grid_rc']),applied_axes=used,
+            ordinary_frontier_connections=int(seeds.sum()),old_face_ties=int(edge.sum()),conditioned_cells=int((surface!=initial).sum()),
+            fill_p50_p99_max=np.percentile(surface-prefill,[50,99,100]).tolist(),breached_outlets=openings,pre_breach_storage_max=passes,source_provenance=origins)
+        save(contract,doc);files={name:(src,file_identity(src)) for name,src in [(raster,p),(mask,ownership),(restart,contract)]}
+        release=publish(STORE,'candidate-795-dry-ground-'+ident['sha256'][:14]+'-'+file_identity(contract)['sha256'][:9],files,dict(registry=doc['registry'],scope='Versioned replacement for generated local dry 795 heights pending complete raw-drainage and relief review'),load_json(POLICY),work)
+        doc.update(candidate_restart=restart,release=release['manifest'])
+        save(a.out/'VALLEY.json',doc)
+if __name__=='__main__':dispatch(main)

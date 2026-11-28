@@ -1,0 +1,120 @@
+{
+  "polar_vrt": "terrain/fjords/v6/dry-795-eda6334c713656-2bc8e52a/regional-e10bba1c36fc-and-shelves/LP-northern-fjords-with-795-50m.vrt",
+  "underlying_regional": "terrain/fjords/v5/northern-e10bba1c36fc/LP-northern-fjords-50m.vrt",
+  "geographic_readback": {
+    "base_vrt": "terrain/fjords/v5/northern-e10bba1c36fc/LP-northern-fjords-50m.vrt",
+    "base_sha256": "42e5e8b268a03f0b837c7d24811d15bca90563aa2a2d30030506520907bc6520",
+    "base_queue": "restart/fjords/v5/northern-e10bba1c36fc/fork-queue.json",
+    "base_ordinary_squares": 434,
+    "shelf_support": {
+      "proxy": "terrain/fjords/v6/regional-support-bddb8c33583b1aa3/regional-mask.vrt",
+      "shelves": [
+        "terrain/fjords/v6/regional-support-bddb8c33583b1aa3/shelf-1.vrt",
+        "terrain/fjords/v6/regional-support-bddb8c33583b1aa3/shelf-2.vrt"
+      ],
+      "release": "releases/northern-shelf-display-support-bddb8c33583b1aa3.json",
+      "sources": {
+        "1": {
+          "source": "terrain/fjords/r13-1/northern-shelf-blend-250m.tif",
+          "identity": {
+            "sha256": "5b424820326c3cb7f6d46b3812a73ba88f806912df365f67084ccdd8d8731a71",
+            "bytes": 52994
+          },
+          "release": "releases/r13-northern-shelf-gis-v1.json"
+        },
+        "2": {
+          "source": "terrain/fjords/r13-2/southeastern-trough-and-shelf-edge-250m.tif",
+          "identity": {
+            "sha256": "70f9f794875d1e6e8725d9a3773af120707d2d2212e490b3c037113d1d38bc23",
+            "bytes": 3270590
+          },
+          "release": "releases/r13-southeastern-shelf-edge-v1.json"
+        }
+      }
+    },
+    "replacement_shape": [
+      384,
+      320
+    ],
+    "replacement_bounds": [
+      1072000.0,
+      1552000.0,
+      1088000.0,
+      1571200.0
+    ],
+    "approved_native_reference_cells": 228800,
+    "checked_inlet_samples": 472,
+    "both_revised_mouths": {
+      "1": {
+        "stage_zero": 13709,
+        "retained_samples": 13709,
+        "authorized_sill_m": -170.0,
+        "measured_center": [
+          -170.0,
+          0.0
+        ],
+        "bed_range_m": [
+          -173.1999969482422,
+          -40.78700637817383
+        ]
+      },
+      "2": {
+        "stage_zero": 14641,
+        "retained_samples": 14641,
+        "authorized_sill_m": -170.0,
+        "measured_center": [
+          -170.0,
+          0.0
+        ],
+        "bed_range_m": [
+          -173.75,
+          -162.91285705566406
+        ]
+      }
+    },
+    "regional_outer_shelf": {
+      "releases/r13-northern-shelf-gis-v1.json": {
+        "source": "terrain/fjords/r13-1/northern-shelf-blend-250m.tif",
+        "warped_source": "terrain/fjords/v6/regional-support-bddb8c33583b1aa3/shelf-1.vrt",
+        "checked_samples": 11875,
+        "regional_samples_exact": 0,
+        "supplied_bed_and_stage_samples": 11100
+      },
+      "releases/r13-southeastern-shelf-edge-v1.json": {
+        "source": "terrain/fjords/r13-2/southeastern-trough-and-shelf-edge-250m.tif",
+        "warped_source": "terrain/fjords/v6/regional-support-bddb8c33583b1aa3/shelf-2.vrt",
+        "checked_samples": 11875,
+        "regional_samples_exact": 0,
+        "supplied_bed_and_stage_samples": 11625
+      }
+    }
+  },
+  "scope": "Replacement for the generated LP-F4 795 dry floor, sidewall and adjoining northern ground within the recorded native bounds.",
+  "terrain": "terrain/fjords/v6/dry-795-eda6334c713656-2bc8e52a/terrain.tif",
+  "registry": "2c85fc83f635f2602fe44d0b21826661360014f47afedd576e98c36d1461d20e",
+  "tile": [
+    -98,
+    67
+  ],
+  "source_identity": {
+    "sha256": "eda6334c713656ec20a26189d023ad4e9e1ecc4db6de1cded0b25e254baf738d",
+    "bytes": 415429
+  },
+  "ownership": "restart/fjords/v6/dry-795-eda6334c713656-2bc8e52a/source-mask.npz",
+  "governing_controls": "D-121 dry valley and revised bank; 472 exact inlet bed/stage controls; preserved R13 geography and approved F3 heights.",
+  "terrain_bands": [
+    "Terrain or bed elevation (m)",
+    "Water surface (m)"
+  ],
+  "drainage": "drainage/fjords/v6/dry-795-eda6334c713656-2bc8e52a/receiver-graph.npz",
+  "native_relief": "restart/fjords/v6/dry-795-eda6334c713656-2bc8e52a/native-relief.png",
+  "independent_readback": "restart/fjords/v6/dry-795-eda6334c713656-2bc8e52a/verified.json",
+  "priority": "Both 50 m bands cover the corrected 795 working rectangle and its northern continuation. The rest of the VRT reads from the independently checked regional chart.",
+  "source_candidate": "releases/candidate-795-dry-ground-eda6334c713656-67dc2ca8f.json",
+  "source_restart": "restart/fjords/v6/dry-795-eda6334c713656-2bc8e52a/source.json",
+  "raw_receiver_semantics": "receiver_index identifies a lower adjacent physical point, or -1 at the authoritative inlet and verified outward upland boundary.",
+  "dry_origins_to_ruled_inlet": 129897,
+  "new_upland_downstream_handoffs": 42492,
+  "release": "releases/qualified-795-local-valley-eda6334c713656-ec2ae297d.json",
+  "installation": "restart/fjords/v6/dry-795-eda6334c713656-2bc8e52a/regional-e10bba1c36fc-and-shelves/installation.json"
+}
