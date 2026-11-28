@@ -14,6 +14,14 @@ from world_model.obligations import declared
 from world_model.safe_io import file_identity,load_json
 from world_model.evidence.la33.location import HERE,EV,POLICY,WHOLE,write
 
+def release_order(path):
+    """An unsuffixed first correction precedes v2, even when the filesystem sorts '-' before '.'."""
+    name=path.stem
+    if '-zrepair-' not in name:return (0,name,0)
+    base,sep,number=name.rpartition('-v')
+    if sep and number.isdecimal():return (1,base,int(number))
+    return (1,name,1)
+
 
 def neighbour_faces(new, rows, store):
     edges={n:bounds(r['frame']) for n,r in rows.items()}
@@ -71,7 +79,7 @@ def main(work,out,*,round_dir=HERE,group_name='la33'):
     byname={r['id']:r for r in sites}
     old={};new={};holds={};processed=set();manifests={};totals=Counter();areas=Counter()
     ranges=load_json(EV.parent/'profiles/level_plain_registered_ranges_v2.json')['referee_ranges']
-    for mf in sorted((store/'releases').glob('*.json')):
+    for mf in sorted((store/'releases').glob('*.json'),key=release_order):
         fresh=mf.name.startswith('plain-interior-v2-'+group_name+'-')
         if not fresh and not mf.name.startswith(('plain-interior-v2-la33-','plain-interior-v2-ln33-','plain-interior-east-','coastal-plain-', 'coastal-catchments-', 'inland-plain-42-19-')):
             continue
