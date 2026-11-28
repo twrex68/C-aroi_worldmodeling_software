@@ -21,6 +21,8 @@ def adjust(dry,frame,coast,records,controls,approach_cells=3.2):
         cross=(np.arange(h) if coast=='N' else np.arange(h)[::-1])[:,None]
     locked=np.broadcast_to(cross==0,z.shape).copy()
     sides=np.zeros_like(locked);applied=[]
+    combined=np.zeros_like(z);votes=np.zeros_like(z);strength=np.zeros_like(z)
+    hard_sum=np.zeros_like(z);hard_count=np.zeros_like(z)
     for face in ('N','S','W','E'):
         take=[(n,f) for n,f in enumerate(records) if f['face']==face]
         if not take:continue
@@ -31,19 +33,28 @@ def adjust(dry,frame,coast,records,controls,approach_cells=3.2):
         valid=np.isfinite(desired);delta=np.where(valid,desired-edge,0.)
         if not valid.any():continue
         sides[outer]|=valid
+        hard_sum[outer][valid]+=desired[valid];hard_count[outer][valid]+=1.
         spread=gaussian_filter1d(delta,4.)
         delta[~valid]=spread[~valid]
         reach=min(45,(h if along else w)//2)
         for i in range(reach):
             sl={'N':np.s_[i,:],'S':np.s_[-1-i,:],'W':np.s_[:,i],'E':np.s_[:,-1-i]}[face]
             t=i/reach
-            z[sl]+=delta*(1.-t*t*(3.-2.*t))
+            smooth=1.-t*t*(3.-2.*t)
+            vote=1./(1.+i)**2
+            applicable=np.abs(delta)>1.e-12
+            combined[sl]+=vote*delta
+            votes[sl]+=vote*applicable
+            strength[sl]=np.maximum(strength[sl],smooth*applicable)
         applied.append(dict(face=face,contacts=len(take),max_adjustment_m=float(np.max(np.abs(delta)))))
     assert applied
     # The earlier shore receiver and its minimum fall stay unchanged. The terrain
     # immediately inland grades into the matched lateral margins over several cells.
     shoulder=-np.expm1(-(cross/approach_cells)**2)
-    z=dry+shoulder*(z-dry);z[locked]=dry[locked]
+    z=dry+shoulder*strength*np.divide(combined,votes,out=np.zeros_like(z),where=votes>0)
+    # Where two sides meet, each pixel represents one height. Fix the actual
+    # boundary once and blend its two smooth interior adjustments without doubling.
+    z[sides]=hard_sum[sides]/hard_count[sides];z[locked]=dry[locked]
     sides[locked]=False
     candidate=cut_connected(z,locked,sides)
     deep=np.where(z-candidate>.035,candidate,1.e6)
@@ -65,7 +76,8 @@ def pending(store):
                 tries[r['id']]=tries.get(r['id'],0)+1
                 if r['status']=='VERIFIED':repaired.add(r['id'])
             elif r['status'] in ('SIDE_JOIN_HELD','MORPHOLOGY_HELD'):held[r['id']]=(m.name,r)
-    return {k:(*v,tries.get(k,0)) for k,v in held.items() if k not in repaired and tries.get(k,0)<2}
+    return {k:(*v,tries.get(k,0)) for k,v in held.items() if k not in repaired and
+            tries.get(k,0)<(3 if v[1]['status']=='SIDE_JOIN_HELD' else 2)}
 
 def main(work,out):
     data=Path(os.environ['CEAROI_ROOT']);declared.require_inside('lp',WHOLE,root=data)
@@ -78,7 +90,7 @@ def main(work,out):
     work.mkdir(parents=True,exist_ok=True)
     for name,(parent,outcome,prior_fits) in pending(store).items():
         rnd,s=registry[name];coast=s.get('shore','W');key=f'plain-interior-v2-{rnd}-zrepair-{name}'
-        if prior_fits:key+='-v2'
+        if prior_fits:key+='-v'+str(prior_fits+1)
         declared.require_inside('lp',s['owner'],root=data)
         with tempfile.TemporaryDirectory(dir=work) as tmp:
             tmp=Path(tmp);write(tmp/'site.json',s)

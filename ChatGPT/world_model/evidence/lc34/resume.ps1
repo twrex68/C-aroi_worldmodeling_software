@@ -46,7 +46,10 @@ try {
             }
             foreach($batch in $repairs){
                 $s=(Get-Content -Raw $batch.FullName|ConvertFrom-Json).summary
-                foreach($r in $s.outcomes){if($r.status -eq 'VERIFIED' -or $batch.BaseName -like '*-v2'){[void]$outstanding.Remove($r.id)}}
+                foreach($r in $s.outcomes){
+                    $lastFit=$batch.BaseName -like '*-v3' -or ($batch.BaseName -like '*-v2' -and $r.status -eq 'MORPHOLOGY_HELD')
+                    if($r.status -eq 'VERIFIED' -or $lastFit){[void]$outstanding.Remove($r.id)}
+                }
             }
             if($outstanding.Count){[void](Run-Slice 'repair');continue}
             if($planned -eq 586){
