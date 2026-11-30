@@ -54,6 +54,64 @@ class RegistryEpochTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             epoch.validate_batch_epoch(dict(registry='old',products=[dict(registry='restored')]),'old')
 
+    def test_process_policy_append_preserves_geography_and_rejects_other_changes(self):
+        _,previous=self.documents()
+        current=copy.deepcopy(previous)
+        current['obligations'].append(dict(obligation_id=epoch.POLICY_IDENTIFIER,
+            source_id='AUTHOR-20261129-CARVER-READINESS',date='2026-11-29',sheets=['world','lp'],
+            source_file=epoch.POLICY_SOURCE,source_line=3,author_verbatim=epoch.POLICY_QUOTE,
+            status='CURRENT',carrier='STANDING_RULE',preserves_specific_terrain_rulings=True,
+            locator=dict(type='bbox',yxyx=[0,0,7572,8192])))
+        self.assertEqual(epoch.qualify_reference_policy_append(previous,current)['obligation_id'],epoch.POLICY_IDENTIFIER)
+        for mutation in ('geography','quote','extra','metadata'):
+            changed=copy.deepcopy(current)
+            if mutation=='geography':changed['obligations'][0]['locator']={}
+            elif mutation=='quote':changed['obligations'][-1]['author_verbatim']='Different advice'
+            elif mutation=='extra':changed['obligations'].append(copy.deepcopy(changed['obligations'][-1]))
+            else:changed['meta']['other']='changed'
+            with self.subTest(mutation=mutation),self.assertRaises(ValueError):
+                epoch.qualify_reference_policy_append(previous,changed)
+
+    def test_policy_epoch_is_one_way_and_does_not_rewrite_batch_origins(self):
+        record=dict(current_registry_sha256=epoch.REFERENCE_POLICY,
+            compatible_epochs=[epoch.LEGACY,epoch.RESTORED,epoch.REFERENCE_POLICY])
+        with patch.object(epoch,'bridge',return_value=record):
+            for prior in (epoch.LEGACY,epoch.RESTORED):
+                self.assertTrue(epoch.permits_fjord_checkpoint(prior,epoch.REFERENCE_POLICY))
+                self.assertFalse(epoch.permits_fjord_checkpoint(epoch.REFERENCE_POLICY,prior))
+            self.assertTrue(epoch.permits_fjord_checkpoint(epoch.LEGACY,epoch.RESTORED))
+            self.assertFalse(epoch.permits_fjord_checkpoint(epoch.RESTORED,'unknown'))
+            with self.assertRaises(ValueError):epoch.require_fjord_epoch('unknown')
+
+    def test_live_policy_transition_recovers_exact_previous_registry(self):
+        record=json.loads((epoch.HERE/'records/CARVER_READINESS_REGISTRY_APPEND_2026-11-29.json').read_text(encoding='utf-8'))
+        raw=(epoch.HERE/'REGISTRY.json').read_bytes()
+        raw,_=epoch.recovery_predecessor(raw)
+        previous=epoch.reference_policy_predecessor(raw,record)
+        self.assertEqual(len(previous['obligations']),430)
+        changed=json.loads(raw);changed['obligations'][0]['locator']={}
+        with self.assertRaises(ValueError):epoch.reference_policy_predecessor(json.dumps(changed).encode(),record)
+
+    def test_live_recovery_chain_preserves_policy_and_is_one_way(self):
+        raw=(epoch.HERE/'REGISTRY.json').read_bytes()
+        recovered,epochs=epoch.recovery_predecessor(raw)
+        self.assertEqual(hashlib.sha256(recovered).hexdigest(),epoch.REFERENCE_POLICY)
+        self.assertEqual(len(json.loads(recovered)['obligations']),431)
+        live=hashlib.sha256(raw).hexdigest()
+        self.assertEqual(epoch.bridge()['current_registry_sha256'],live)
+        for prior in epochs[:-1]:
+            self.assertTrue(epoch.permits_fjord_checkpoint(prior,live))
+            self.assertFalse(epoch.permits_fjord_checkpoint(live,prior))
+        changed=json.loads(raw);changed['obligations'][0]['locator']={}
+        with self.assertRaises(ValueError):epoch.recovery_predecessor(json.dumps(changed).encode())
+
+    def test_recovery_source_tamper_cannot_be_compatibility(self):
+        raw=(epoch.HERE/'REGISTRY.json').read_bytes()
+        steps=epoch.recovery_steps()
+        with tempfile.TemporaryDirectory() as root:
+            with self.assertRaises((OSError,ValueError)):
+                epoch.recovery_predecessor(raw,steps,root)
+
     def test_unbridged_local_wave_cannot_shadow_or_defer(self):
         with patch.object(epoch,'bridge',return_value=dict(current_registry_sha256='restored')):
             wave=dict(registry='future',products=[dict(registry='future',tile=[1,2])],deferred=[dict(tile=[3,4])])

@@ -63,10 +63,11 @@ def _bound_evidence(records):
 
 
 def reference_bank_status(bank: dict) -> dict:
-    """Check declared representative samples, not donor capacity or scientific truth.
+    """Report long-term library targets, not a universal carver release gate.
 
     Reuse the manifest's bound-evidence contract. Historical examples without
-    this metadata remain readable but cannot complete a generator bank.
+    this metadata remain readable but cannot complete the library target. The
+    author's 29 November policy qualifies actual uses and carver behavior.
     """
     samples, regions, physical_areas, continents = [], set(), set(), set()
     area = 0.0
@@ -154,6 +155,8 @@ def reference_bank_status(bank: dict) -> dict:
     if not continental_target_met and not documented_exception:
         gaps.append("three_continents_or_evidenced_feasibility_exception_required")
     return {"bank_id": bank["id"], "metadata_meets_targets": not gaps,
+            "requirements_role": BANK_REQUIREMENTS["requirements_role"],
+            "collection_targets_block_carver_development": False,
             "metadata_eligible_examples": count, "metadata_eligible_area_km2": area,
             "continents": sorted(continents), "continental_target_met": continental_target_met,
             "size_screen": {
@@ -200,7 +203,9 @@ def validate_manifest(doc: dict) -> None:
     bank_scope = {}
     for bank in doc["reference_banks"]:
         examples = _unique(bank["examples"], "id")
-        _require(7 <= len(examples) <= 15, "Each district category needs 7-15 distinct examples")
+        # Counts belong to the library progress report. A development manifest
+        # can carry an incomplete bank; its actual evidence and production
+        # gates still have to be demonstrated independently.
         _require(set(bank["district_ids"]) <= ids, "Bank district not in inventory")
         bank_scope[bank["id"]] = set(bank["district_ids"])
         for example in bank["examples"]:
@@ -360,14 +365,21 @@ def audit_manifest(doc: dict, root: Path, *, verify_local_assets=False) -> dict:
     # production integration path, not another self-declared manifest boolean.
     blockers.append('scientific_evidence_semantics_unverified')
     blockers.append('terrain_hydrology_climate_feedback_unverified')
-    if not bank_checks or any(not check["metadata_meets_targets"] for check in bank_checks):
-        blockers.append('district_reference_bank_requirements_unmet')
+    # Collection shortfalls remain visible. They do not replace the actual
+    # source-use, construction, scientific, author and feedback gates above.
+    library_targets_met = bool(bank_checks) and all(
+        check["metadata_meets_targets"] for check in bank_checks)
+    collection_gaps = [check["bank_id"] for check in bank_checks
+                       if not check["metadata_meets_targets"]]
     return {"manifest_valid": True, "production_ready": False,
             "global_land_goal_m": GLOBAL_LAND_GOAL_M,
             "plan_land_spacing_m": doc["land_spacing_m"],
             "maximum_representative_source_resolution_m": MAX_REPRESENTATIVE_SOURCE_RESOLUTION_M,
             "district_reference_bank_requirements": BANK_REQUIREMENTS,
             "reference_bank_checks": bank_checks,
+            "reference_library_targets_met": library_targets_met,
+            "reference_library_gaps": collection_gaps,
+            "reference_readiness_basis": BANK_REQUIREMENTS["readiness_basis"],
             "build_cycle_requirement": _POLICY["build_cycle"],
             "terrain_policy": {"path": "ChatGPT/world_model/profiles/worlds/cearoi/policy_v1.json",
                                "sha256": file_identity(Path(__file__).parent / "profiles/worlds/cearoi/policy_v1.json")["sha256"]},

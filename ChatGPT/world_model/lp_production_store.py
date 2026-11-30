@@ -114,6 +114,8 @@ def audit_growth(root, scratch, used, policy):
 
 def publish(root, batch, files, summary, policy, work):
     """Files map portable names to (source path, expected SHA256/length)."""
+    from .terrain_quality import check_publication_sources
+    check_publication_sources(files, summary)
     root = Path(root)
     if root.is_symlink() or root.resolve() != root.absolute():
         raise ValueError('Production root resolves elsewhere')

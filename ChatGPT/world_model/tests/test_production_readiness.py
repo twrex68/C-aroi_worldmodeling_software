@@ -24,7 +24,11 @@ class ProductionReadinessTests(unittest.TestCase):
         self.assertFalse(report["local_assets_verified"])
         self.assertEqual(report["district_count"], 105)
         self.assertIn("fine_stage_integration", report["blockers"])
-        self.assertIn("district_reference_bank_requirements_unmet", report["blockers"])
+        self.assertNotIn("district_reference_bank_requirements_unmet", report["blockers"])
+        self.assertFalse(report["reference_library_targets_met"])
+        self.assertTrue(report["reference_library_gaps"])
+        self.assertEqual(report["reference_readiness_basis"], "scoped_carver_evidence")
+        self.assertIn("scientific_evidence_semantics_unverified", report["blockers"])
         self.assertEqual(report["reference_bank_checks"][0]["metadata_eligible_examples"], 0)
 
     def representative_bank(self, count=7, area=1500):
@@ -35,6 +39,18 @@ class ProductionReadinessTests(unittest.TestCase):
                 physical_area_id=f'landscape-{i}', continent=('Asia', 'Europe', 'North America')[i % 3],
                 qualification_status='qualified', qualification_evidence=[proof],
                 landscape_context_evidence=[proof])) for i in range(count)])
+
+    def test_incomplete_library_does_not_invalidate_development_manifest(self):
+        for count in (0,2):
+            document=deepcopy(self.doc)
+            document['reference_banks'][0]['examples']=document['reference_banks'][0]['examples'][:count]
+            with self.subTest(count=count):
+                report=audit_manifest(document,ROOT)
+                self.assertTrue(report['manifest_valid'])
+                self.assertFalse(report['reference_library_targets_met'])
+                self.assertFalse(report['production_ready'])
+                self.assertIn('fine_stage_integration',report['blockers'])
+                self.assertIn('scientific_evidence_semantics_unverified',report['blockers'])
 
     def test_confirmed_study_inventory_preserves_historical_runner_and_open_gates(self):
         current = json.loads((MANIFEST.parent / 'lp_production_manifest_v4.json').read_text(encoding='utf-8'))
@@ -276,23 +292,23 @@ class ProductionReadinessTests(unittest.TestCase):
         self.assertEqual(report['terrain_policy']['sha256'],
                          file_identity(ROOT / report['terrain_policy']['path'])['sha256'])
 
-    def test_bank_reference_count_boundaries_and_duplicates(self):
+    def test_library_counts_do_not_gate_schema_but_duplicate_ids_still_fail(self):
         original = self.doc["reference_banks"][0]["examples"]
-        for count, accepted in ((0, False), (6, False), (7, True), (15, True), (16, False)):
+        for count in (0,2,6,7,15,16):
             changed = deepcopy(self.doc)
             changed["reference_banks"][0]["examples"] = [dict(original[0], id=f"synthetic-{i}") for i in range(count)]
-            if accepted:
-                validate_manifest(changed)  # Schema only; distinct names do not qualify GIS.
-            else:
-                with self.assertRaises(ContractError): validate_manifest(changed)
+            validate_manifest(changed)  # Schema only; distinct names do not qualify GIS.
         self.doc["reference_banks"][0]["examples"][1]["id"] = original[0]["id"]
         with self.assertRaises(ContractError): validate_manifest(self.doc)
 
-    def test_historical_six_area_manifests_fail_current_count_law(self):
+    def test_historical_six_area_manifests_are_readable_without_production_release(self):
         for version in (1, 2):
             historical = MANIFEST.with_name(f"lp_production_manifest_v{version}.json")
-            with self.subTest(version=version), self.assertRaisesRegex(ContractError, "7-15"):
-                validate_manifest(json.loads(historical.read_text(encoding="utf-8")))
+            with self.subTest(version=version):
+                report=audit_manifest(json.loads(historical.read_text(encoding="utf-8")),ROOT)
+                self.assertTrue(report['manifest_valid'])
+                self.assertFalse(report['production_ready'])
+                self.assertIn('scientific_evidence_semantics_unverified',report['blockers'])
 
     def test_absent_evidence_and_unbound_subclasses_cannot_pass(self):
         self.doc["gates"][0]["status"] = "passed"
