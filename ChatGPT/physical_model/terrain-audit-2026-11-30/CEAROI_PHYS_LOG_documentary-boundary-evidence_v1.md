@@ -41,3 +41,5 @@ Precise remaining debt: no complete semantic crosswalk of all1,162 historical ro
 
 Metadata recording correction: an initial PowerShell list-concatenation expression produced one invalid joined path and an empty six-source map. It ran no historical command or numeric producer. The recording was immediately rerun with six explicit paths and strict error handling; the final maps contain all six exact hashes and zero uncovered derivation-selector hashes. The error is not hidden as a successful body capture.
 
+
+Metadata erratum after exact snapshot custody: the notes scan copied catalog byte lengths/mtime from earlier inventory while hashing fresh content. Its504,159,368 total is catalog-reported, not independently verified fresh-byte length. The frozen wiki current hash matches967,652 actual bytes versus962,638 catalog bytes; all580wiki actual bytes total387,167,674. See CEAROI_PHYS_LOG_document-snapshot-evidence_v1.md for the retained failed length check, corrected diagnosis, all820 exact reconstructions and remaining semantic debt. Original notes outputs remain unchanged.

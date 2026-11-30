@@ -106,8 +106,10 @@ uplift-erosion synthesis. Access dates in the individual records are
 Primary access logs and downloaded originals are retained under
 `F:/LP-terrain/ChatGPT/world_model/evidence/au121/` with hashes. Failed
 publisher, repository and author routes are recorded alongside successful
-routes. Braun and Willett 2013, Tucker and Hancock 2010, Strahler's original
-1952 text, and the two super-resolution methods retain the precise access
+routes. The SoftwareX Badlands 2016 original was subsequently recovered as
+indexed author-uploaded full text and read through its references; its separate
+Computers & Geosciences companion remains partial. Braun and Willett 2013,
+Tucker and Hancock 2010, Strahler's original 1952 text, and the two super-resolution methods retain the precise access
 limitations stated in their annotations. Accessible later explanations are
 identified separately and do not masquerade as readings of those originals.
 

@@ -20,8 +20,9 @@ finer local work where required, differentiated landforms and every authored
 feature preserved. A 50 m transform alone is not effective detail. Terrain,
 water, geology and L5-L8 must agree so location and route queries give
 consistent seasonal answers. The product includes an offline globe, persistent
-feature identities, GIS delivery, land/boat/airship routes and sixteen model
-phases. ArcGIS precedes QGIS; launch hazard work covers tropical cyclone,
+feature identities, GIS delivery, land/boat/airship route solving and sixteen model
+phases. Route solving is a later product stage; launch includes point queries,
+pins, great-circle/polyline tools, profiles and a seasonal slider. ArcGIS precedes QGIS; launch hazard work covers tropical cyclone,
 convection and monsoon likelihood/frequency. These are existing product
 choices, not fresh decisions. Primary-message citations are in the
 [conversation evidence](CEAROI_PHYS_LOG_conversation-evidence_v1.md).
@@ -53,7 +54,10 @@ Local audit evidence checkpoint:
 Phase A remains open. Three credential-bearing raw conversation exports are
 retained locally and excluded from Git. No remote publication or terrain
 generation accompanies this checkpoint. Subsequent source-review ledgers can
-have newer working-tree identities than this commit.
+have newer working-tree identities than this commit. Subsequent audit-only
+preservation commits include `62aa8e64dc03fba34d3c1ad65bf748a79fecda8c`
+and `36403eba8824b646ddb05ae4f303511665c8b6ad`. These do not publish or
+approve terrain. Later checkpoint notes identify their own exact scope.
 
 Production/restart/reference storage is `F:/LP-terrain`, authorized up to
 1 TB. Retain final terrain and water, controls and restart data. Existing
@@ -289,12 +293,43 @@ other districts. This is an evidence distinction, not an architecture choice.
 The [documentary reconciliation](CEAROI_PHYS_LOG_documentary-boundary-evidence_v1.md)
 closes all 79 exact identities in the case-insensitive derivation, VERSION_LOG
 and risk selector, across 239 catalog paths. The older 233/77 extraction
-snapshot remains intact. Large cumulative plans, handoffs, decision queues,
-report bodies and wiki-ruling snapshot changes still have explicit reading
-debt. Source inventories and allowed-call syntax classifications do not
+snapshot remains intact. The selected 47 cumulative plan/progress, 128
+state/handoff and 65 queue identities now have contextual body-review closure
+in their separate exact maps. Other report bodies and the mixed-topic wiki
+snapshot changes retain explicit reading debt. Source inventories and allowed-call syntax classifications do not
 establish semantic review; the audit corrected that overclaim in its own
 administrative-role screen. Neither zero unmatched filename hints nor the
 number of passed custody checks establishes complete Phase A coverage.
+
+The [plan history](CEAROI_PHYS_LOG_plan-semantic-evidence_v1.md),
+[state/handoff history](CEAROI_PHYS_LOG_state-handoff-semantic-evidence_v1.md)
+and [queue history](CEAROI_PHYS_LOG_queue-semantic-evidence_v1.md) preserve
+specific prior successes as well as failures. Primary replies explicitly accept
+the bounded F75 fitted 25 m pilot and the later r6 detail/drainage repair, with
+regional integration, novelty and rollout held separately. Later rejection of
+the full LP rebuild does not erase those historical bounded acceptances or
+authorize adopting their heights today. The old west-dipping R35/R87 wording
+is historical: R89 records Lishan west, subducting east beneath Palantine,
+with western fronts. Current geographical bindings still govern actual use.
+
+The [wiki review](CEAROI_PHYS_LOG_wiki-ruling-semantic-evidence_v1.md) keeps
+full body reading separate from row-title screening and primary ratification.
+Its combined scope reads all first 800 unique lines and 320 relevant late
+lines, with 508 unrelated late lines explicitly screened only; the exact
+custody retains all 580 source snapshots.
+It recovers answered pass-direction corrections, the Pirasian's main navigable
+system and non-returning Riftlands branches, and dated material/airship rules.
+General river-placement flexibility never silently cancels later specific
+mandatory systems. No new erodibility, weathering or sediment parameter is
+derived from stronger material or biological prose without the author checkpoint.
+
+The [eight physical helpers](CEAROI_PHYS_LOG_physical-helper-evidence_v1.md)
+add actual district-loader, rough-membership, sheet-geometry, routing and
+thermal-tuning body evidence. Their numerical/control operations and dated
+inputs remain distinct from current adoption. A broader symbolic import
+index can match the wrong module; its candidates are search leads rather
+than certified runtime dependencies. Both readable-source semantic debt and
+exact unavailable-source debt remain explicit.
 
 All full-LP production, attempt 27 and final sea polygons remain held. No
 new architecture or final suspicion verdict belongs in this context until

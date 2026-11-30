@@ -99,6 +99,38 @@ DIRECT_EXTRA.update({'inventory_carrand_postgrowth_symbols_v2.py','prepare_carra
  'prepare_carrand_remaining_noise_v1.py','prepare_saral_grade_checks_v1.py','prepare_carrand_bounded_preservation_v3.py','verify_delivery.py',
  'run_carrand_remaining_water_v1.py','run_carrand_growth_preparation_support_v1.py','stage_carrand_growth_fine_v2.py','prepare_carrand_native195_segment_v2.py',
  'inventory_carrand_saved_noise_v2.py'})
+DIRECT_EXTRA.update({'stage_carrand_growth_fine_v1.py','repair_carrand_pass19_profile_v2.py','prepare_carrand_northern_segment_v2.py',
+ 'measure_carrand_remaining_geometry_v1.py','measure_carrand_growth_working_geometry_v1.py','prepare_carrand_northern_segment_v3.py',
+ 'measure_carrand_texture_geometry_v1.py','prepare_carrand_remaining_context_v1.py'})
+DIRECT_EXTRA.update({'prepare_carrand_texture_water_v1.py','prepare_carrand_remaining_context_v2.py','prepare_carrand_texture_extensions_v1.py',
+ 'repair_carrand_texture_requirements_v1.py','verify_bounded.py','inspect_carrand_remaining_preparation_v1.py',
+ 'make_carrand_region121_context_v1.py','launch_carrand_scoped_worker_v1.py','launch_carrand_scoped_worker_v2.py',
+ 'prepare_carrand_texture_extensions_v2.py','prepare_carrand_texture_dependencies_v1.py','run_carrand_remaining_water_v2.py',
+ 'repair_carrand_context_reference_v5.py','repair_carrand_seal_verifier_v3.py','publish_carrand_native_returns_v1.py',
+ 'prepare_carrand_type3_screen_completion_v1.py','prepare_carrand_complete_native_assembly_v1.py','publish_carrand_prepared_membership_v1.py'})
+DIRECT_EXTRA.update({'prepare_carrand_type3_raw_overlay_v1.py','plan_carrand_postfit_passes_v1.py','prepare_carrand_continuation_repair_v1.py',
+ 'repair_carrand_receiving_admission_v2.py','prepare_carrand_pass19_state_workers_v1.py','prepare_carrand_prepared_columns_v1.py'})
+DIRECT_EXTRA.update({'prepare_carrand_terminal_large_return_v%d.py'%v for v in range(1,6)})
+DIRECT_EXTRA.update({'prepare_carrand_region121_fine_v%d.py'%v for v in range(1,4)})
+DIRECT_EXTRA.update({'audit_carrand_preservation_bounded_v%d.py'%v for v in range(1,4)})
+DIRECT_EXTRA.update({'prepare_carrand_native195_growth_v1.py','prepare_carrand_native195_growth_v2.py'})
+DIRECT_EXTRA.update({'prepare_carrand_incremental_returns_v%d.py'%v for v in range(1,4)})
+DIRECT_EXTRA.update({'prepare_carrand_large_native_return_v1.py','prepare_carrand_large_native_return_v2.py',
+ 'prepare_carrand_profile_setup_recovery_v1.py','prepare_carrand_profile_setup_recovery_v2.py',
+ 'record_carrand_texture_growth_v1.py','record_carrand_texture_growth_v2.py',
+ 'run_carrand_texture_preparation_v1.py','run_carrand_growth_preparation_v1.py','run_carrand_remaining_preparation_v1.py','run_carrand_remaining_preparation_v2.py',
+ 'prepare_carrand_type3_screen_completion_v2.py'})
+DIRECT_EXTRA.update({
+ 'run_carrand_remaining_fine_v1.py','run_carrand_texture_fine_v1.py','run_carrand_growth_fine_v1.py','run_carrand_growth_rows_fine_v1.py',
+ 'verify_carrand_remaining_numeric_sources_v1.py','plan_carrand_prepared_columns_v1.py','stage_carrand_context_scope_v1.py','survey_carrand_remaining_context_v1.py',
+ 'prepare_carrand_region121_donors_v1.py','plan_carrand_remaining_fit_columns_v1.py','verify_carrand_growth_source_batch_v1.py','prepare_carrand_texture_source_gap_v1.py',
+ 'commit_carrand_growth_sources_v1.py','commit_carrand_saddle_components_v1.py','publish_carrand_small_growth_v2.py','prepare_carrand_continuation_repair_v2.py',
+ 'carrand_bounded_job_v2.py','verify_carrand_local_inputs_v1.py','stage_carrand_growth_preparation_v1.py','prepare_carrand_raw_context_overlap_v1.py',
+ 'run_receiver_cycle_audit_v1.py','verify_receiver_cycle_delivery_v1.py','verify_foundation_v1.py','verify_portable_delivery_v1.py','verify_cell_area_delivery_v1.py',
+ 'verify_numerical_delivery_v1.py','prepare_carrand_pass19_record_workers_v1.py','prepare_carrand_texture_admission_v1.py','run_portable_tests_v1.py',
+ 'prepare_carrand_v6_recovery_v1.py','prepare_carrand_v7_recovery_v1.py','record_saral_source_completion_v1.py','record_saral_grade_integration_v1.py',
+ 'record_carrand_unowned_context_v1.py','record_carrand_uncovered_source_v1.py','verify_lake_delivery_v1.py','record_carrand_texture_preparation_v1.py',
+ 'run_discharge_recovery_v1.py','verify_run_control_v1.py','trace_pass1_pilot_v1.py','record_carrand_time_and_context_progress_v1.py'})
 TEMPLATES={
  'c8de769ba5b98f70':'commit and release bookkeeping',
  'b91fd1a4ca8acbc2':'commit and release bookkeeping with git subprocess',
@@ -260,6 +292,12 @@ def main(a):
         grammar=dict(imports=sorted(IMPORTS),calls=sorted(CALLS),methods=sorted(METHODS)),
         state_policy=dict(path=str(STATE_PATH),sha256=hashlib.sha256(STATE_PATH.read_bytes()).hexdigest()))
     (a.out/'CEAROI_PHYS_LOG_lake-wrapper-residual_v1.json').write_text(json.dumps(dict(summary=summary,residual=residual),ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    for name,selected in (
+        ('actual-unread',[r for r in residual if r['state']=='SOURCE_CAPTURED_PENDING_SEMANTIC_REVIEW']),
+        ('syntax-role-unproven',[r for r in residual if r['state'].endswith('ROLE_UNPROVEN')])):
+        (a.out/('CEAROI_PHYS_LOG_lake-wrapper-'+name+'_v1.json')).write_text(json.dumps(dict(
+            state='EXACT_RESIDUAL_ROSTER_NOT_SEMANTIC_CLOSURE',count=len(selected),
+            unique_sha256=len({r['sha256'] for r in selected}),team_map=summary['team_map'],identities=selected),ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(summary),flush=True)
 
 
