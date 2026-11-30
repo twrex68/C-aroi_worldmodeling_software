@@ -18,8 +18,8 @@ The [graphics annotations](CEAROI_PHYS_REF_graphics-literature-evidence_v1.md)
 contain fifteen records, fourteen substantive primary-method readings and
 one explicitly partial super-resolution reading. The
 [process reference](CEAROI_PHYS_REF_geomorphology-erosion_v1.md) indexes
-thirty-two process, framework, routing and validation records. The review
-below adds the field map. These counts identify records, not forty-eight
+thirty-three process, framework, routing and validation records. The review
+below adds the field map. These counts identify records, not forty-nine
 independent proofs that a planetary terrain generator works.
 
 ## L00. Field map

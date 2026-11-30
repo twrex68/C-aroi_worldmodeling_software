@@ -58,6 +58,11 @@ have newer working-tree identities than this commit. Subsequent audit-only
 preservation commits include `62aa8e64dc03fba34d3c1ad65bf748a79fecda8c`
 and `36403eba8824b646ddb05ae4f303511665c8b6ad`. These do not publish or
 approve terrain. Later checkpoint notes identify their own exact scope.
+Further audit-only preservation commits are
+`1338954f9cecccfd73e66be6e7d6fb7858d85641` and
+`2d95092c3da20a102ddde4a4e0036cb443c680c5`. The latter preserves 36 completed
+source-role, historical and literature contributions, leaving then-active
+reviews and all production changes outside its staging scope.
 
 Production/restart/reference storage is `F:/LP-terrain`, authorized up to
 1 TB. Retain final terrain and water, controls and restart data. Existing
@@ -319,8 +324,33 @@ body review, with their exact baseline/delta and source-position maps. The
 retains bounded rr14 component acceptance, the explicit generator-versus-mosaic
 goal correction, source-use restrictions, resolution and feedback chronology.
 It does not treat historical receipt quotations as fresh primary verification.
-The other ten historical audit/handoff snapshots in that capture remain
-separately assigned, without a premature forty-document closure claim.
+The other nine historical topography audit/handoff snapshots and the single
+Saral integration audit have since completed their assigned body reading.
+Root read both complete evidence notes, with the truncated first Saral-note
+display's middle explicitly reread in bounded chunks. The full forty-identity
+capture is now contextually reviewed, without promoting secondary quoted
+measurements or approvals to fresh primary verification. See the
+[topography history](CEAROI_PHYS_LOG_historical-topography-semantic-evidence_v1.md)
+and [Saral history](CEAROI_PHYS_LOG_saral-history-evidence_v1.md).
+
+The subsequent r24 source union adds root's twelve climate/mask controls and
+48 physical-track script bodies, all sixty freshly rehashed: 3,595 scoped
+identities, still with 59 limited templates separately labelled. Root checked
+the count and CSV SHA
+`3297659208eb1d94f15dd252e005c9c625caebb8500f5c58f307812463c066bc`
+and read the complete physical-track note. Source proposals, art segmentation,
+numerical audit probes, status writers and actual physical models have distinct
+roles. Old source headers sometimes describe operations the executable body
+has explicitly removed. Neither a metadata label nor directory placement
+settles those roles. See [physical-track evidence](CEAROI_PHYS_LOG_physical-track-source-evidence_v1.md).
+
+Saral's final historical boundary preserves a substantive distinction: complete
+accepted native lake beds already existed separately, while the bespoke sparse
+raw decomposition left an uncovered evolution complement and lacked whole
+ordered fitting/physical handoff. Five later generic sample packs were not
+the complete lake-bed dataset or a new missing-geography discovery. Their
+historical tooling hold, exact currentness and later author choices remain
+separate from present terrain authority.
 
 The [plan history](CEAROI_PHYS_LOG_plan-semantic-evidence_v1.md),
 [state/handoff history](CEAROI_PHYS_LOG_state-handoff-semantic-evidence_v1.md)
@@ -351,6 +381,35 @@ inputs remain distinct from current adoption. A broader symbolic import
 index can match the wrong module; its candidates are search leads rather
 than certified runtime dependencies. Both readable-source semantic debt and
 exact unavailable-source debt remain explicit.
+
+The r25 union subsequently reaches 3,751 scoped source identities, with the
+same 59 limited templates separately marked; CSV SHA-256
+`aaf3f7e530193f6a79682532e848c0cd0e8f9e60b5d5a432f723058005b9fa35`.
+Its 156 fresh hash matches add nine historical geography-control sources and
+147 terrain patchers, including their complete embedded code. Root read the
+full patcher evidence note and the geography bodies. Proposed interpretations,
+confirmed fronts, fraction controls, caller changes and actual process code
+remain distinct. Other 270 assigned patchers and the direct-v3 complement are
+not promoted by this cutoff. See
+[geography controls](CEAROI_PHYS_LOG_geography-control-source-evidence_v1.md) and
+[lineage patchers](CEAROI_PHYS_LOG_s12-lineage-source-evidence_v1.md).
+
+The later r32 source union closes4,321 scoped hashes, including4,262 complete
+body/transition readings and59 separately limited templates. Root independently
+checked its CSV count, state histogram and SHA-256
+`bb8d6adbed55eecba40cc914a9082f8a2b2677f1892171367f0ed4ea85e32b59`.
+The assigned S12 extension417, direct-v3 complement212 and all-alias S10 set93
+are each exactly reconciled under complete-body states. Root read all their
+complete evidence notes. Source operations and actual tests differ materially
+from some names, headers and completion captions. The later completed legacy82
+and three explicit linked code payloads have separate fresh hash maps and await
+the next coordinated union. See the [current preservation checkpoint](CEAROI_PHYS_LOG_evidence-checkpoint_v5.md).
+
+The literature package additionally includes the complete historical Badlands
+v1.0 manual as P33. It does not replace a missing journal original or establish
+current installed solver behavior. It adds no adopted material parameter,
+architecture or new terrain run. Broader source and documentary reading,
+lineage/currentness and original-paper access debts remain explicit.
 
 All full-LP production, attempt 27 and final sea polygons remain held. No
 new architecture or final suspicion verdict belongs in this context until

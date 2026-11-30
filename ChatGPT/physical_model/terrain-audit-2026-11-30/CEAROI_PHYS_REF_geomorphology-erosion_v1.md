@@ -43,6 +43,8 @@ The [process literature evidence](<C:/Users/Zakalwe/Documents/Claude/Projects/CÃ
 | P29 | Hoonhout and de Vries (2016), *A process-based model for aeolian sediment transport and spatiotemporal varying sediment availability*, [full primary article](https://agupubs.onlinelibrary.wiley.com/doi/full/10.1002/2015JF003692) | F; official AeoLiS description also D |
 | P30 | Ashton, Murray and Arnoult (2001), *Formation of coastline features by large-scale instabilities induced by high-angle waves*, [primary reprint](https://glaciers.pdx.edu/fountain/readings/TopicsInGeomorphology/AshtonEtAl2001_Large-scaleInstabilitiesShoreline.pdf), [name-correction erratum](https://www.nature.com/articles/415666a) | F |
 | P31 | Dreybrodt (1996), *Principles of Early Development of Karst Conduits*, [primary abstract](https://agupubs.onlinelibrary.wiley.com/doi/abs/10.1029/96wr01332) | A |
+| P32 | Temme and colleagues, *Quantitative Modeling of Landscape Evolution*, [university-hosted primary chapter](https://ris.utwente.nl/ws/portalfiles/portal/276880233/3_s2.0_B9780128182345001401_main.pdf) | F main text; figure screenshots unavailable |
+| P33 | *Badlands: Basin & Landscape Dynamics, Documentation & Examples*, historical v1.0, [CSDMS manual](https://csdms.colorado.edu/w/images/Badlands.pdf) | D; complete42-page text and selected figure/equation inspection |
 
 ## Equation register
 

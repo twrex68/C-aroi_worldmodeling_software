@@ -233,6 +233,16 @@ These are relationships to preserve in the audit, not accepted Cëaroi parameter
 | Thermal diffusivity and frost criteria | P20: conductive temperature penetration and water access set a cracking proxy. | Thermal/chemical properties and the material's fracture response must be distinguished from ordinary erosion resistance. No Earth temperature window is adopted for illiriac rock. |
 | Dissolution and fractures | P31: water chemistry, solubility, aperture and head control conduit development. | The existence of ordinary soluble lithology and its response must be established before transferring a karst process. |
 
+### P33. Badlands v1.0 documentation and examples, historical manual
+
+*Badlands: Basin & Landscape Dynamics, Documentation & Examples*, v1.0, undated in the inspected title page, [CSDMS-hosted primary manual](https://csdms.colorado.edu/w/images/Badlands.pdf). **D**, complete42-page text reading with eight selected rendered pages inspected. This is not either P10 journal original or documentation of the installed contemporary framework.
+
+The manual describes finite-volume fluxes on a Delaunay/Voronoi mesh, steepest-neighbor routing, explicit evolution and optional flexure/compaction. Mesh partitioning and ordered sub-basin partitioning exchange state through ghost cells, with timestep and local flux restrictions. Examples range from a2km crater below10m sampling to100m mountain-belt sampling and a256km tectonic domain at1km. Inputs include initial heights, rainfall, cumulative displacement, base-level history, material coefficients and boundary conditions. This informs evaluation of terrain/L8 coupling and scalability, without proving fixed authored outlines, divergent lake outlets or F3 fidelity.
+
+Algorithm sketch: update cell-average material from edge flux divergence and sources, synchronize network transfers, remesh for displacement, constrain explicit steps. Example coefficients are scenario choices, not Cëaroi or illiriac calibrations. The printed nonlinear timestep expression and some flux/incision notation require independent derivation; they are not copied as validated formulas. No installation, example execution or framework adoption occurred.
+
+Exact PDF SHA-256 `2771f7b37921dbc6f3d16b63739563b5f6f6310abb6ea1c719e1241e2eda570f`,26,028,517bytes. Custody and page-reading boundaries are in [the recovery record](CEAROI_PHYS_LOG_badlands-manual-recovery_v1.md).
+
 ## Interpretation boundaries carried forward to Phase C
 
 The following are evidence boundaries rather than architecture recommendations:

@@ -100,3 +100,42 @@ The actual complete F3/helper bodies are recorded in [exact helper evidence](CEA
 
 
 [Process-followup101](CEAROI_PHYS_LOG_process-followup-source-evidence_v1.md) supplies the exact A45 version mechanisms. Documentary acceptance must also retain the bounded F75 and later r6 successes recorded in [plan semantics](CEAROI_PHYS_LOG_plan-semantic-evidence_v1.md); those bounded approvals must not be erased by a claim that all older terrain was unaccepted, nor expanded into current full-build or scientific acceptance.
+
+## Further exact source corroboration, not a Phase C verdict
+
+The [direct-v3 lineage](CEAROI_PHYS_LOG_direct-v3-source-evidence_v1.md),
+[direct-v3 review/tests](CEAROI_PHYS_LOG_direct-conversation-source-evidence_v1.md)
+and [S10 maker bodies](CEAROI_PHYS_LOG_s10-source-evidence_v1.md) close their
+finite source cohorts. They distinguish real numerical changes from status
+writers, routing-copy connectivity from physical bed descent, changed scoring
+criteria from unchanged acceptance, and successful process exit from passing
+assertions. Source statements about historical execution remain documentary
+claims until matched with actual receipts. These facts refine A27-A30 and
+A38 without attributing every old output to a specific failure mechanism.
+
+The [world-model test lineage](CEAROI_PHYS_LOG_world-tests-lineage-source-evidence_v1.md)
+and [conversation-side tests](CEAROI_PHYS_LOG_world-tests-conversation-source-evidence_v1.md)
+provide exact assertion evidence for A14-A17 and A20-A26. The four-descriptor
+checker deliberately reports RANGES_MET_UNREVIEWED, denies scientific and
+novelty qualification, and does not test complete valley organization. Several
+network-form tests intentionally preserve channel layout as shape parameters
+change. This explains their tested contract, not whether that invariant is
+physically justified for every intended use. Cargo fixtures carry actual
+80-foot/30-foot dimensions, two-vessel passing geometry and positive-depth
+checks while explicitly denying proof of the powered round trip. No test was
+executed as part of these body readings.
+
+The [legacy59](CEAROI_PHYS_LOG_legacy-model-source-evidence_v1.md) and
+[legacy23](CEAROI_PHYS_LOG_legacy-conversation-source-evidence_v1.md) notes
+preserve earlier physical-layer implementation changes and inconsistent
+default selectors. Global heat rescaling, a capped tracer field and an
+uncapped mass diagnostic are different source operations. No fresh historical
+climate failure, author ruling or current field adoption follows from this
+reading. The [linked payloads](CEAROI_PHYS_LOG_linked-payload-source-evidence_v1.md)
+also separate a host-retry patch from changed terrain equations and document
+the historical plateau/trunk initialization's actual limits.
+
+These are scoped additions to the evidence registry. Every-attempt and
+whole-project completeness, prevalence of the suspected pattern and final
+sound/salvageable/unviable conclusions remain subject to the A+B author
+checkpoint and subsequent Phase C.
