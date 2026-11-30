@@ -479,3 +479,6 @@ new architecture or final suspicion verdict belongs in this context until
 the required evidence review and later phase gates are satisfied. Stale
 materials will be archived only after identity, authority and retained
 dependency checks; nothing is moved merely because it is old.
+# Audit source checkpoint, 30 November2026
+
+The completed REPORT cohort is366 exact documents. Source map union_r62 now contains6038 unique complete-body/baseline-plus-all-literal-transition readings, zero limited states, SHA256 bb8f7e7f602715165eb0a4a429ab1038de91c15f334a156ffc3ad67a8b21d36c. Exact1094scratch/401shell scopes overlap by10 identities, counted once. The former59 limited proofs were upgraded only after actual complete reading. Original catalog coverage6027/12496 is an accounting boundary, not scientific or production completion. New bounded153/168 source cohorts are active and not credited. See CEAROI_PHYS_LOG_evidence-checkpoint_v8.md for fresh custody, retained failures, availability corrections, substantive distinctions and remaining debt. Phase A/B author checkpoint remains pending; terrain is paused, no Phase C verdict/Phase D architecture adopted.
