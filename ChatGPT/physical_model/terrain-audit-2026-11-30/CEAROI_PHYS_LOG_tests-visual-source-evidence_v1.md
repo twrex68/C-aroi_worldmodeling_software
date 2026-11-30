@@ -1,6 +1,6 @@
 # Test and review-render source evidence
 
-Phase A source only, 30 November 2026. Exact70-file roster was selected from the shared remaining-hint CSV:34 test/test-helper identities and36 visualization/review identities. This file is partial until the companion coverage ledger marks the individual pending rows read. All34 tests are now reviewed:32 literal whole bodies and winds-v9/v10 as the full v8 baseline plus complete all-line comparisons. Their188,190 bytes are source review, not executed tests. All36 visual sources remain pending at this checkpoint. No test, renderer or numerical producer was imported or run; no test arrays were loaded.
+Current standing, 30 November 2026: all 70 selected source identities are body-reviewed: 34 tests/test helpers and 36 visualization/review sources, 459,685 source bytes. Thirteen additional helper/fixture sources (153,087 bytes) are also body-reviewed. Full-body versus exact baseline/delta methods are recorded in the companion ledgers. No tests, renderers or numerical producers were imported or run; no test arrays were loaded. Later checkpoint paragraphs preserve the order of this review and do not describe current pending status. Remaining named numerical dependencies are delegated to the process agent and separately bounded.
 
 Full paths, SHA-256, byte/line counts, imports and status are in CEAROI_PHYS_LOG_tests-visual-source-coverage_v1.json. The category names are heuristics used to choose the roster, not proof of harmlessness. Many legacy test files perform numerical work at import rather than only inside a main guard.
 
@@ -33,7 +33,7 @@ Full paths, SHA-256, byte/line counts, imports and status are in CEAROI_PHYS_LOG
 | test_cearoi_erosion_v5/v6 | Null parity against v4, optional real1024-square LP check, analytic n1 uplift/incision equilibrium, hard ceiling, exact held/outlet, initiation cutoff and stop callback. v6 adds per-cell initiation parity/protected cutoff. The inherited v5 wording in the v6 docstring is stale; actual import points at v6. |
 | test_c1_l5_winds_v8/v9/v10 | Down-pressure momentum balance in both hemispheres/equator, reference turning/speed, thermal-low convergence, blocking deflection and bounded speed, cell-center regrid versus deliberately shifted edge control. v9/v10 differ from v8 only in header/command/import module lines according to complete line comparisons. The tests check pure functions, not a whole new climate run. |
 
-## Pending at this checkpoint
+## Historical checkpoint, 30 November 2026: visual review not yet started
 
 36 visualization/review source bodies, their distinct numerical mutations versus rendering roles, exact source dependencies and unclosed test fixture helpers remain to review. No source-hash catalog or the table above substitutes for those reads. Source presence also does not establish historical test execution, all tests passing on the current commit, scientific validity or author acceptance. The parent audit must bind exact receipts separately.
 

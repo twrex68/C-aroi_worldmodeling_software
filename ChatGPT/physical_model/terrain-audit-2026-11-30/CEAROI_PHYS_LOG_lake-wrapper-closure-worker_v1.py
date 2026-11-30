@@ -9,6 +9,9 @@ from world_model.evidence.wa33.common import dispatch
 from world_model.obligations import declared
 
 BASE='F:/LP-terrain/ChatGPT/world_model/evidence/au120/lakewrappers_r1/out'
+STATE_PATH=Path(__file__).with_name('CEAROI_PHYS_LOG_source-review-states_v1.json')
+STATE_POLICY=json.loads(STATE_PATH.read_text(encoding='utf-8'))
+FULL_STATES=set(STATE_POLICY['full_body_aliases'])
 PREFIXES=('prepare','configure','record','deliver','launch','run','inspect','map','preflight','survey','render','verify','derive')
 SHARED={'carrand_bounded_job_v1.py','carrand_durable_metadata_v1.py','launch_carrand_scoped_worker_v3.py','launch_carrand_scoped_worker_v4.py','launch_carrand_scoped_worker_v5.py','launch_carrand_source_worker_v3.py'}
 DIRECT_EXTRA={
@@ -63,6 +66,39 @@ DIRECT_EXTRA.update({'carrand_native_preparation_v%d.py'%v for v in range(1,5)})
 DIRECT_EXTRA.update({'build_carrand_native_preparation_v%d.py'%v for v in range(1,6)})
 DIRECT_EXTRA.update({'carrand_postfit_pass_records_v1.py','export_carrand_postfit_passes_v1.py','export_carrand_postfit_passes_v2.py',
  'verify_carrand_postfit_passes_v1.py','verify_carrand_postfit_passes_v2.py'})
+DIRECT_EXTRA.update({'build_carrand_fit_region_noise_v%d.py'%v for v in range(1,3)})
+DIRECT_EXTRA.update({'complete_carrand_fit_region_water_donors_v%d.py'%v for v in range(1,5)})
+DIRECT_EXTRA.update({'inspect_carrand_fit_region_preparation_v%d.py'%v for v in range(1,4)})
+DIRECT_EXTRA.update({'plan_carrand_fit_region_source_v%d.py'%v for v in range(1,5)})
+DIRECT_EXTRA.update({'verify_carrand_fit_region_context_v%d.py'%v for v in range(1,6)})
+DIRECT_EXTRA.update({'verify_carrand_fit_region_preparation_v%d.py'%v for v in range(1,7)})
+DIRECT_EXTRA.update({'verify_carrand_fit_region_source_v%d.py'%v for v in range(1,6)})
+DIRECT_EXTRA.update({'verify_carrand_fit_region_return_rounding_v1.py','verify_carrand_fit_region_return_rounding_v2.py','verify_carrand_floor_recovery_v1.py'})
+DIRECT_EXTRA.update({'resume_carrand_evolution_v1.py','resume_carrand_evolution_v2.py','interrupt_carrand_evolution_v1.py','interrupt_carrand_evolution_v2.py',
+ 'prove_carrand_evolution_v1.py','prove_carrand_evolution_v2.py','build_carrand_contact_stamp_textures_v1.py','build_carrand_contact_upland_textures_v1.py',
+ 'build_carrand_contact_carry_1_v1.py','build_carrand_contact_carry_2_v1.py','prepare_carrand_glacial_width_v1.py','correct_carrand_catalogue82_label_v1.py',
+ 'inspect_carrand_preparation_table_v1.py','inspect_carrand_class_writes_v1.py','run_saral_immutable_resume_v1.py','run_saral_immutable_interrupt_v1.py',
+ 'run_saral_immutable_reference_v1.py','prepare_carrand_glacial_v11.py','prepare_carrand_estuary_verify_v1.py','inspect_carrand_global_geometry_inputs_v1.py',
+ 'prepare_saral_margin_noise_v1.py','prepare_carrand_link_protection_v1.py','prepare_carrand_link_contacts_v1.py','prepare_saral_source_core_v1.py',
+ 'prepare_saral_margin_checks_v1.py','prepare_saral_margin_fields_v1.py','prepare_saral_source_design_v1.py','prepare_saral_source_design_checks_v1.py',
+ 'prepare_saral_range_fields_v1.py','prepare_saral_source_neighbours_v1.py','summarize_carrand_texture_fine_v1.py','prepare_carrand_receiving_seals_v1.py',
+ 'prepare_carrand_postfit_class_diagnostic_v1.py','prepare_saral_margin_context_v1.py','prepare_carrand_texture_fine_sources_v1.py',
+ 'close_carrand_remaining_context_v1.py','check_carrand_native_admission_v1.py','carrand_native_scope_validation_v1.py','launch_carrand_native_worker_v1.py',
+ 'build_audit_crosswalk.py','build_registration_profile_v1.py','extract_document_findings.py'})
+DIRECT_EXTRA.update({'prepare_carrand_receiving_seal_verify_v1.py','summarize_carrand_growth_noise_v1.py','inspect_carrand_prepared_column_schema_v1.py',
+ 'summarize_carrand_texture_preparation_v1.py','inspect_carrand_assembly_inputs_v1.py','inspect_carrand_restart_20261016_v1.py',
+ 'repair_carrand_full_growth_builder_v1.py','prepare_carrand_assembly_record_v2.py','prepare_saral_margin_noise_v2.py','make_carrand_glacial_v12.py',
+ 'inspect_carrand_texture_context_results_v1.py','prepare_carrand_estuary_review_v1.py','prepare_carrand_estuary_review_v2.py',
+ 'prepare_carrand_receiving_rasters_v1.py','prepare_carrand_bounded_preservation_v1.py','prepare_carrand_local_equivalence_v1.py',
+ 'prepare_saral_source_design_v2.py','prepare_carrand_growth_record_v2.py'})
+DIRECT_EXTRA.update({'inventory_carrand_postgrowth_symbols_v2.py','prepare_carrand_boundary_recovery_v1.py',
+ 'repair_carrand_remaining_preparation_profile_v1.py','create_carrand_pass_commit_v1.py','create_carrand_context_commit_v1.py','create_carrand_lone_commit_v1.py',
+ 'inspect_carrand_receiver_profiles_v1.py','inspect_carrand_large_native_layout_v1.py','prepare_carrand_context_batches_v1.py',
+ 'summarize_carrand_growth_requirements_v1.py','prepare_carrand_native195_segment_v1.py','prepare_carrand_bounded_preservation_v2.py',
+ 'repair_carrand_pass19_stage_names_v3.py','stage_carrand_growth_rows_fine_v1.py','repair_carrand_texture_preparation_profile_v1.py',
+ 'prepare_carrand_remaining_noise_v1.py','prepare_saral_grade_checks_v1.py','prepare_carrand_bounded_preservation_v3.py','verify_delivery.py',
+ 'run_carrand_remaining_water_v1.py','run_carrand_growth_preparation_support_v1.py','stage_carrand_growth_fine_v2.py','prepare_carrand_native195_segment_v2.py',
+ 'inventory_carrand_saved_noise_v2.py'})
 TEMPLATES={
  'c8de769ba5b98f70':'commit and release bookkeeping',
  'b91fd1a4ca8acbc2':'commit and release bookkeeping with git subprocess',
@@ -77,8 +113,15 @@ TEMPLATES={
 IMPORTS={'argparse','copy','json','hashlib','datetime','pathlib',
  'prepare_carrand_region143_context_v3','carrand_durable_metadata_v1',
  'launch_carrand_scoped_worker_v3','launch_carrand_scoped_worker_v4','launch_carrand_scoped_worker_v5'}
+IMPORTS.update({'carrand_bounded_job_v1','carrand_bounded_job_v2','carrand_bounded_job_v3','collections','carrand_controller_identity_v2','carrand_process_identity_v2','sys'})
 CALLS={'read','ref','passed','save','validate_policy','dict','sorted','set','int','float','len','print','any','all','str','list','tuple','enumerate','range','zip','isinstance','ValueError','AssertionError','FileExistsError','Path','argparse.ArgumentParser','copy.deepcopy'}
+CALLS.update({'load_json','file_identity','write_new_json','bound','bool','max','min','sum','next','abs','round',
+ 'SystemExit','RuntimeError','KeyError','NotImplementedError','json.dumps','json.loads','hashlib.sha256',
+ 'datetime.now','datetime.datetime.now','collections.Counter','collections.defaultdict'})
+CALLS.update({'held','current','process_identity','require_quiescent','Counter','defaultdict','type','UnicodeError'})
 METHODS={'items','values','keys','get','update','append','extend','copy','add','setdefault','add_argument','parse_args','startswith','endswith','split','join','format'}
+METHODS.update({'relative_to','as_posix','resolve','isoformat','hexdigest','encode','lower','replace','strip','pop','sort','count','upper','issubset'})
+METHODS.update({'exists','is_file','is_absolute','is_relative_to','glob','rglob','stat','with_name','with_suffix','parse_known_args','isalnum'})
 
 
 def call_name(n):
@@ -87,9 +130,10 @@ def call_name(n):
     return ast.dump(n,include_attributes=False)
 
 
-def profile_grammar(source):
+def profile_grammar(source, json_io=False):
     try: tree=ast.parse(source)
     except SyntaxError:return False,['syntax error']
+    parents={child:parent for parent in ast.walk(tree) for child in ast.iter_child_nodes(parent)}
     imports=set()
     for n in ast.walk(tree):
         if isinstance(n,ast.Import): imports.update(x.name for x in n.names)
@@ -100,9 +144,25 @@ def profile_grammar(source):
     if any(isinstance(n,(ast.ClassDef,ast.AsyncFunctionDef,ast.Await,ast.Yield,ast.YieldFrom)) for n in ast.walk(tree)):
         reasons.append('class or asynchronous/generator body')
     for n in ast.walk(tree):
+        if isinstance(n,ast.Constant) and isinstance(n.value,str) and any(token in n.value for token in ('\ndef ','\nclass ','\nimport ','\nfrom ')):
+            reasons.append('possible embedded code string')
         if isinstance(n,ast.Call):
             name=call_name(n.func)
             allowed=name in CALLS or name in names or isinstance(n.func,ast.Attribute) and n.func.attr in METHODS
+            if json_io and name=='json.dump':allowed=True
+            if json_io and isinstance(n.func,ast.Attribute):
+                attr=n.func.attr
+                if attr=='open':
+                    mode=n.args[0] if n.args else next((x.value for x in n.keywords if x.arg=='mode'),None)
+                    allowed=isinstance(mode,ast.Constant) and mode.value in ('x','xb')
+                elif attr=='write':
+                    allowed=len(n.args)==1 and isinstance(n.args[0],ast.Constant) and n.args[0].value in ('\n','\\n','')
+                elif attr in ('read_text','read_bytes'):
+                    parent=parents.get(n)
+                    if isinstance(parent,ast.Attribute) and parent.attr=='decode':parent=parents.get(parents.get(parent))
+                    allowed=isinstance(parent,ast.Call) and call_name(parent.func) in ('json.loads','hashlib.sha256')
+                elif attr=='decode':
+                    allowed=isinstance(n.func.value,ast.Call) and isinstance(n.func.value.func,ast.Attribute) and n.func.value.func.attr=='read_bytes'
             if not allowed:reasons.append('unreviewed call '+name)
     return not reasons, sorted(set(reasons))
 
@@ -149,7 +209,7 @@ def main(a):
     team_path=Path(__file__).with_name('CEAROI_PHYS_LOG_code-coverage-map_v1.csv')
     team_raw=team_path.read_bytes()
     with team_path.open(encoding='utf-8-sig',newline='') as stream:
-        team=[r for r in csv.DictReader(stream) if r['semantic_review'] in {'COMPLETE_SOURCE_BODY_READ','COMPLETE_EXECUTABLE_BODY_READ','OPERATION_BASELINE_AND_TRANSITIONS_READ','OPERATIVE_BASELINE_AND_REPLACEMENTS_READ'}]
+        team=[r for r in csv.DictReader(stream) if r['semantic_review'] in FULL_STATES]
     team_by_hash={}
     for r in team:team_by_hash.setdefault(r['sha256'],[]).append(r)
     rows=[]
@@ -168,31 +228,37 @@ def main(a):
         elif path.suffix=='.py':
             ok,reasons=profile_grammar(path.read_text(encoding='utf-8-sig'))
             if ok:
-                row.update(state='ADMINISTRATIVE_PROFILE_BODY_CLASSIFIED_BY_EXPLICIT_AST_GRAMMAR',
-                    role='Metadata profile/configuration binder only; allowed imports and calls exhaustively checked',
-                    qualification='No numerical, subprocess, importlib, eval/exec/compile, arbitrary I/O method or array-library call. Exact literals and complete source retained. Imported helper semantics and author adoption remain separate.')
+                row.update(state='ALLOWED_CALL_SYNTAX_ONLY_ROLE_UNPROVEN',
+                    role='Allowed import/call syntax screen only; actual role remains unproved',
+                    qualification='This screen does not restrict arbitrary arithmetic, indexing, comprehensions or loop dataflow. Pure Python numerical transformations could pass. It is not semantic closure, a metadata-only proof or author acceptance.')
             else:row['grammar_residual_reasons']=reasons
             if not ok:
+                json_ok,json_reasons=profile_grammar(path.read_text(encoding='utf-8-sig'),json_io=True)
+                if json_ok:
+                    row.update(state='JSON_IO_SYNTAX_ONLY_ROLE_UNPROVEN',
+                        role='Restricted JSON I/O syntax only; actual computational role remains unproved',
+                        qualification='Additional reads enter JSON parsing or SHA-256, output opens use exclusive creation and direct writes contain newline variants. Arbitrary pure Python arithmetic/dataflow is not excluded. This is not semantic closure or a metadata-only proof.')
                 thin=thin_dispatch(path.read_text(encoding='utf-8-sig'))
                 if thin:row.update(state='THIN_BOUNDED_DISPATCH_BODY_CLASSIFIED_BY_EXPLICIT_AST_GRAMMAR',role='No local numerical operator; actual delegated call and bindings retained',dispatch=thin)
         if record.get('error'):row['syntax_error']=record['error']
         matches=team_by_hash.get(record['sha256'],[])
         if matches:
-            row['team_review_matches']=[dict(path=r['path'],sha256=r['sha256'],state=r['semantic_review'],basis=r['coverage_basis']) for r in matches]
-            if row['state']=='SOURCE_CAPTURED_PENDING_SEMANTIC_REVIEW':
+            row['team_review_matches']=[dict(path=r['path'],sha256=r['sha256'],state=r['semantic_review'],normalized_state=STATE_POLICY['full_body_aliases'][r['semantic_review']],basis=r['coverage_basis']) for r in matches]
+            if row['state']=='SOURCE_CAPTURED_PENDING_SEMANTIC_REVIEW' or row['state'].endswith('ROLE_UNPROVEN'):
                 row.update(local_state=row['state'],state='TEAM_EXACT_SOURCE_BODY_REVIEW_IN_SHARED_MAP',
                     qualification='Exact source bytes reviewed by team; context-dependent imports/data bindings, execution and author acceptance remain separate. No matching filename inference.')
         rows.append(row)
     with (a.out/'CEAROI_PHYS_LOG_lake-wrapper-source-coverage_v1.jsonl').open('w',encoding='utf-8') as stream:
         for row in rows:stream.write(json.dumps(row,ensure_ascii=False)+'\n')
-    residual=[r for r in rows if r['state']=='SOURCE_CAPTURED_PENDING_SEMANTIC_REVIEW']
+    residual=[r for r in rows if r['state']=='SOURCE_CAPTURED_PENDING_SEMANTIC_REVIEW' or r['state'].endswith('ROLE_UNPROVEN')]
     summary=dict(files=len(rows),states=dict(Counter(r['state'] for r in rows)),
         hint_states=dict(Counter(r['state'] for r in rows if r['hint'])),residual=len(residual),
         residual_hint_count=sum(r['hint'] for r in residual),
         residual_dynamic=sum(bool(next(c for c in catalog if c['path']==r['path']).get('dynamic_code_calls')) for r in residual),
         world_cells_read=0,target_executions=0,complete_semantic_audit=False,
         team_map=dict(path=str(team_path),sha256=hashlib.sha256(team_raw).hexdigest(),reviewed_rows=len(team),source_hash_matches=sum(bool(r.get('team_review_matches')) for r in rows)),
-        grammar=dict(imports=sorted(IMPORTS),calls=sorted(CALLS),methods=sorted(METHODS)))
+        grammar=dict(imports=sorted(IMPORTS),calls=sorted(CALLS),methods=sorted(METHODS)),
+        state_policy=dict(path=str(STATE_PATH),sha256=hashlib.sha256(STATE_PATH.read_bytes()).hexdigest()))
     (a.out/'CEAROI_PHYS_LOG_lake-wrapper-residual_v1.json').write_text(json.dumps(dict(summary=summary,residual=residual),ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(summary),flush=True)
 

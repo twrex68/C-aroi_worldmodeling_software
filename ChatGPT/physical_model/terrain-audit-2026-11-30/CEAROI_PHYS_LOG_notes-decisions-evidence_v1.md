@@ -114,3 +114,7 @@ The following rows are copied from the manually reviewed case ledger. Source sho
 
 
 
+
+## Subsequent exact documentary boundary reconciliation
+
+The fresh case-insensitive selector and six-body closure are documented in CEAROI_PHYS_LOG_documentary-boundary-evidence_v1.md. The original233/77 snapshot above remains unchanged; the fresh239/79 selector includes two additional s12v2 derivation hashes, and all79 selected hashes now have exact complete-body evidence. The larger4,212-text catalog remains explicitly partial semantically; its580 distinct wiki-ruling snapshots account for387,162,660bytes and cannot be treated as machine receipts or independent physical evidence. The companion role CSV identifies finite residual prose candidates without claiming them read.

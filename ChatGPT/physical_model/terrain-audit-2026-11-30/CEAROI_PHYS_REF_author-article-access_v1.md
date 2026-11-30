@@ -37,3 +37,12 @@ transport and accumulation. Their coupling is a later audit comparison, not
 proof that a particular implementation correctly models them. The access
 failures above remain in the evidence backlog, with no fabricated quotations,
 equations or numerical scale claims.
+
+A further 30 November retrieval pass again found only indexed publisher
+metadata connecting the expired ScienceDirect PII `B9780124095489059030`
+to H. Sinclair and the 2014 Reference Module. Opening its stable chapter
+endpoint still returned a cache miss. No full-text recovery or exact title
+is claimed. Separately, the Tucker and Hancock publisher PDF route redirected
+to the [abstract and references](https://onlinelibrary.wiley.com/doi/abs/10.1002/esp.1952),
+so P04 retains abstract-only status. Repeated search results citing a paper
+do not close its primary-text access debt.

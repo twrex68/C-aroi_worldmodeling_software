@@ -1,0 +1,30 @@
+{
+  "schema": "source-review-state-aliases-v1",
+  "scope": "Audit reading-state normalization only. Source syntax, runtime dependency closure, execution and author acceptance remain separate.",
+  "unknown_state_policy": "Do not infer closure from a prefix, filename, extraction roster or a newly invented spelling. Retain unknown states explicitly until their exact ledger meaning is reviewed.",
+  "full_body_aliases": {
+    "COMPLETE_SOURCE_BODY_READ": "SOURCE_BODY_REVIEWED",
+    "COMPLETE_EXECUTABLE_BODY_READ": "SOURCE_BODY_REVIEWED",
+    "FULL_LITERAL_SOURCE_BODY_READ": "SOURCE_BODY_REVIEWED",
+    "COMPLETE_LITERAL_BODY_READ": "SOURCE_BODY_REVIEWED",
+    "DIRECT_BODY_REVIEW": "SOURCE_BODY_REVIEWED",
+    "COMPLETE_BASELINE_AND_ALL_LINE_DIFF_READ": "BASELINE_AND_ALL_DELTAS_REVIEWED",
+    "COMPLETE_LITERAL_BASELINE_AND_ALL_DELTAS_READ": "BASELINE_AND_ALL_DELTAS_REVIEWED",
+    "FULL_BASELINE_PLUS_COMPLETE_DELTA_READ": "BASELINE_AND_ALL_DELTAS_REVIEWED",
+    "FULL_LITERAL_BASELINE_AND_ALL_DELTAS_READ": "BASELINE_AND_ALL_DELTAS_REVIEWED",
+    "OPERATION_BASELINE_AND_TRANSITIONS_READ": "BASELINE_AND_ALL_DELTAS_REVIEWED",
+    "OPERATIVE_BASELINE_AND_REPLACEMENTS_READ": "BASELINE_AND_ALL_DELTAS_REVIEWED",
+    "COMPLETE_SOURCE_BODY_OR_ALL_LITERAL_DELTAS_READ": "SOURCE_BODY_OR_BASELINE_AND_ALL_DELTAS_REVIEWED"
+  },
+  "role_only_aliases": {
+    "EXACT_TYPED_LITERAL_TEMPLATE_BODY_REVIEW": "TYPED_LITERAL_TEMPLATE_REVIEW_WITH_PER_FILE_CONSTANTS",
+    "THIN_BOUNDED_DISPATCH_BODY_CLASSIFIED_BY_EXPLICIT_AST_GRAMMAR": "DISPATCH_ROLE_PROVEN_BY_RECORDED_GRAMMAR"
+  },
+  "syntax_screen_only_aliases": {
+    "ADMINISTRATIVE_PROFILE_BODY_CLASSIFIED_BY_EXPLICIT_AST_GRAMMAR": "HISTORICAL_ALLOWED_CALL_SYNTAX_ONLY_ROLE_UNPROVEN",
+    "JSON_METADATA_IO_BODY_CLASSIFIED_BY_EXPLICIT_AST_GRAMMAR": "HISTORICAL_IO_SYNTAX_ONLY_ROLE_UNPROVEN",
+    "ALLOWED_CALL_SYNTAX_ONLY_ROLE_UNPROVEN": "ALLOWED_CALL_SYNTAX_ONLY_ROLE_UNPROVEN",
+    "JSON_IO_SYNTAX_ONLY_ROLE_UNPROVEN": "JSON_IO_SYNTAX_ONLY_ROLE_UNPROVEN"
+  },
+  "basis": "Explicit completed reading-state meanings used in the team's exact hash ledgers and shared coverage CSV as of 30 November 2026. Role-only aliases are never silently promoted to full body reading. Multiple paths and repeated reads of one SHA-256 identity count once."
+}

@@ -265,6 +265,37 @@ an elevation source.
   unique terrain-bearing texts and 21,492 exact event passages. Extraction is
   not a semantic review or proof that every decision was recovered.
 
+Additional bounded source evidence now distinguishes legacy lake source
+assembly, geometric designs, numerical preparation, actual erosion callbacks,
+native-return transformations, fitting and hydraulic work. Their separate
+completion flags matter. A top-level diagnostic `passed` can coexist with
+unequal sources, missing support or unfinished terrain. Read the individual
+predicate and its scope before using a report as a gate. See the
+[root numerical bodies](CEAROI_PHYS_LOG_lake-root-numeric-evidence_v1.md),
+[dynamic sources](CEAROI_PHYS_LOG_carrand-dynamic-source-evidence_v1.md),
+[numerical continuation](CEAROI_PHYS_LOG_numeric-next-evidence_v1.md) and
+[source/proof/presentation continuation](CEAROI_PHYS_LOG_lake-next-source-evidence_v1.md).
+Their source checks were not rerun as terrain jobs in this audit. An old
+proposal or awaiting-review flag does not annul a later exact author ruling.
+
+The [exact F3 helper reading](CEAROI_PHYS_LOG_f3-helper-source-evidence_v1.md)
+recovers the coupled course fairing, implicit corridor union, shoreline,
+floor/wall relief, accumulated-area incision, recut and depression handling.
+The accepted sample is a complete reproducible hybrid construction. Its
+appearance approval is preserved; its procedural design operations do not
+by themselves establish a calibrated long-term physical history or approve
+other districts. This is an evidence distinction, not an architecture choice.
+
+The [documentary reconciliation](CEAROI_PHYS_LOG_documentary-boundary-evidence_v1.md)
+closes all 79 exact identities in the case-insensitive derivation, VERSION_LOG
+and risk selector, across 239 catalog paths. The older 233/77 extraction
+snapshot remains intact. Large cumulative plans, handoffs, decision queues,
+report bodies and wiki-ruling snapshot changes still have explicit reading
+debt. Source inventories and allowed-call syntax classifications do not
+establish semantic review; the audit corrected that overclaim in its own
+administrative-role screen. Neither zero unmatched filename hints nor the
+number of passed custody checks establishes complete Phase A coverage.
+
 All full-LP production, attempt 27 and final sea polygons remain held. No
 new architecture or final suspicion verdict belongs in this context until
 the required evidence review and later phase gates are satisfied. Stale
