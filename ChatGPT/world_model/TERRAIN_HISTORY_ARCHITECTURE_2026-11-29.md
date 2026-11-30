@@ -198,6 +198,40 @@ the terrain must support their descending routes and intervening divides.
 
 ## Implementation and review sequence
 
+### Concrete source and integration boundaries
+
+The complete F3 contract lives in `fv31/form.py::network_surface` and `carve`,
+with authored attachments in `fv31/build.py::paths_and_forks`, contextual
+geography and ownership in that builder, and its specific correction in
+`fv32/relief.py::recut`. The latter removes a known contribution from the v4
+construction before rebuilding its incision. It cannot polish an arbitrary
+new terrain surface. Keep that correction and `drain_new_depressions` inside
+the frozen historical recipe.
+
+| Existing code | Integration role and boundary |
+|---|---|
+| `evidence/ph115/process.py::EvolvingTerrain` | Reuse the separation of rock, cover, displacement, bank feed and solid-volume accounting. Its hexagonal prototype grid is not a native raster production interface. Do not conceal a hex-to-raster interpolation inside the adapter. |
+| `evidence/ph115/integrated_column.py` | Reuse the local cover/transport equations where their assumptions hold. The local analytic update does not remove the explicit landscape incision-wave step limit. |
+| `landscape_incision.py` | Existing implicit receiver-ordered incision candidate. Integrate it with persistent material, current routing and sediment custody; it is not a complete terrain engine or a qualified source of shapes. |
+| `evidence/ph115/water.py::fill_spill` | Finite water storage rather than dry-bed filling. Water and its effect on subsequent erosion must join the persistent state. The present diagnostic water event alone does not provide that feedback. |
+| `coupled_landform.py::solve` | Fit compatible structural/control relationships. Harmonic interpolation provides neither erosion nor qualification of a whole landform. |
+| `checkpoint_v2.py::FileCheckpointStore` | Existing bounded checkpoint machinery. Extend the retained state with material contacts, episodes and water custody rather than create another persistence system. |
+| `lp_district_window.py::execute_binding` | Preserve its refusal of unqualified carving. Add the history route only after the complete family construction earns qualification; legacy network-first profiles are not the new state interface. |
+
+The native raster state needs a visible crop separate from its physical solved
+domain. Retain bedrock, mobile cover, material coordinates/contacts, displacement,
+current water and sediment storage, authored control roles, process history and
+bank undercut credit. Recompute incidental receivers on the current terrain.
+Deformation moves the material coordinates with the rock; exposure is evaluated
+in those coordinates, so uplift does not silently change a unit's identity.
+
+Implement and verify that state and the efficient incision coupling before
+dispatching real cells. The old prototype's three fixed folds are not a universal
+structural initializer. Test class-appropriate structural bodies at two extents
+and orientations before binding actual ruled neighbourhoods. This is an
+implementation sequence, not a reason to reopen source collection or introduce
+another bank-count gate.
+
 **Recovered and verified:** complete F3 source/input preservation, its unchanged
 approved view, and a fresh bit-exact numerical reconstruction. Preservation
 code rejects silent source/input changes and does not approve descendants.
