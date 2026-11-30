@@ -301,6 +301,27 @@ establish semantic review; the audit corrected that overclaim in its own
 administrative-role screen. Neither zero unmatched filename hints nor the
 number of passed custody checks establishes complete Phase A coverage.
 
+The later exact source union reaches 3,535 scoped identities, including 59
+separately classified literal templates. It adds full reading of the frozen
+164 actual-unread lake bodies, the 258 formerly syntax-only paths (257 hashes)
+and two additional physical helpers. Root read their complete evidence notes;
+the union freshly rehashed all 424 paths. The shared CSV SHA is
+`66485789bab604928dc8cc236d7ca73d9242b439e5c2e053336358f85de3f3bd`.
+These closures replace the old syntax-role debt for that exact cohort, not
+the unresolved broader source complement. See
+[actual bodies](CEAROI_PHYS_LOG_actual164-source-evidence_v1.md),
+[former syntax cohort](CEAROI_PHYS_LOG_syntax-body-evidence_v1.md) and
+[helper extension](CEAROI_PHYS_LOG_physical-helper-extension-evidence_v1.md).
+
+Thirty additional historical LP production handoffs have complete contextual
+body review, with their exact baseline/delta and source-position maps. The
+[handoff review](CEAROI_PHYS_LOG_historical-production-handoff-semantic-evidence_v1.md)
+retains bounded rr14 component acceptance, the explicit generator-versus-mosaic
+goal correction, source-use restrictions, resolution and feedback chronology.
+It does not treat historical receipt quotations as fresh primary verification.
+The other ten historical audit/handoff snapshots in that capture remain
+separately assigned, without a premature forty-document closure claim.
+
 The [plan history](CEAROI_PHYS_LOG_plan-semantic-evidence_v1.md),
 [state/handoff history](CEAROI_PHYS_LOG_state-handoff-semantic-evidence_v1.md)
 and [queue history](CEAROI_PHYS_LOG_queue-semantic-evidence_v1.md) preserve

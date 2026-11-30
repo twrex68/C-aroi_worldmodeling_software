@@ -15,11 +15,11 @@ An access limitation is evidence debt, not permission to fill in a method from
 memory. Bibliographic verification is not numerical reproduction.
 
 The [graphics annotations](CEAROI_PHYS_REF_graphics-literature-evidence_v1.md)
-contain fifteen records, thirteen substantive primary-method readings and
-two explicitly partial super-resolution readings. The
+contain fifteen records, fourteen substantive primary-method readings and
+one explicitly partial super-resolution reading. The
 [process reference](CEAROI_PHYS_REF_geomorphology-erosion_v1.md) indexes
-thirty-one process, framework, routing and validation records. The review
-below adds the field map. These counts identify records, not forty-seven
+thirty-two process, framework, routing and validation records. The review
+below adds the field map. These counts identify records, not forty-eight
 independent proofs that a planetary terrain generator works.
 
 ## L00. Field map
@@ -73,7 +73,7 @@ Both owned jobs exited successfully with no terrain generation.
 | G09 | Guérin et al., conditional GAN authoring, 2017 | [Full annotation file, G09](CEAROI_PHYS_REF_graphics-literature-evidence_v1.md) |
 | G10 | Argudo et al., orometry-based synthesis, 2019 | [Full annotation file, G10](CEAROI_PHYS_REF_graphics-literature-evidence_v1.md) |
 | G11 | Zhou et al., DEM patch synthesis, 2007 | [Full annotation file, G11](CEAROI_PHYS_REF_graphics-literature-evidence_v1.md) |
-| G12 | Argudo et al., imagery-conditioned super-resolution, 2018 | [Partial-access annotation, G12](CEAROI_PHYS_REF_graphics-literature-evidence_v1.md) |
+| G12 | Argudo et al., imagery-conditioned super-resolution, 2018 | [Full author-paper annotation, G12](CEAROI_PHYS_REF_graphics-literature-evidence_v1.md) |
 | G13 | Hu et al., multiple-point-statistics super-resolution, 2024 | [Partial-access annotation, G13](CEAROI_PHYS_REF_graphics-literature-evidence_v1.md) |
 | G14 | Tzathas et al., analytical erosion, 2024 | [Full annotation file, G14](CEAROI_PHYS_REF_graphics-literature-evidence_v1.md) |
 | G15 | Yang et al., Arenite sandstone mechanics, 2025 | [Full annotation file, G15](CEAROI_PHYS_REF_graphics-literature-evidence_v1.md) |
@@ -109,9 +109,15 @@ publisher, repository and author routes are recorded alongside successful
 routes. The SoftwareX Badlands 2016 original was subsequently recovered as
 indexed author-uploaded full text and read through its references; its separate
 Computers & Geosciences companion remains partial. Braun and Willett 2013,
-Tucker and Hancock 2010, Strahler's original 1952 text, and the two super-resolution methods retain the precise access
+Tucker and Hancock 2010, Strahler's original 1952 text, and the Hu 2024 super-resolution method retain the precise access
 limitations stated in their annotations. Accessible later explanations are
 identified separately and do not masquerade as readings of those originals.
+
+The later G12 recovery used the public author-linked download, retained its
+exact PDF and read all ten pages. Its rendered architecture, comparison
+figures and results tables were inspected separately from text extraction.
+The [recovery record](CEAROI_PHYS_LOG_primary-paper-recovery_v1.md) records
+custody and unsuccessful checks without changing the remaining access grades.
 
 ## Interpretation boundaries for subsequent audit phases
 
