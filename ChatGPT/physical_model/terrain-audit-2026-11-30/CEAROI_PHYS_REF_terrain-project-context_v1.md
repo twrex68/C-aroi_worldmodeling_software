@@ -48,6 +48,13 @@ Baseline audit intake HEAD:
 Earlier approved-construction preservation commit:
 `1d0b2de5c2e73b2f4dc6657a2e45a07b0e51dae4`.
 
+Local audit evidence checkpoint:
+`fe1648e2a5c0f30998050dcd7d6171d9a86099a3`, preserving 121 files while
+Phase A remains open. Three credential-bearing raw conversation exports are
+retained locally and excluded from Git. No remote publication or terrain
+generation accompanies this checkpoint. Subsequent source-review ledgers can
+have newer working-tree identities than this commit.
+
 Production/restart/reference storage is `F:/LP-terrain`, authorized up to
 1 TB. Retain final terrain and water, controls and restart data. Existing
 unrelated dirty work and failed/interrupted evidence remain intact. No broad
