@@ -451,6 +451,29 @@ See [first reports](CEAROI_PHYS_LOG_report-first20-source-evidence_v1.md),
 [following five](CEAROI_PHYS_LOG_report-next5-source-evidence_v1.md) and
 [following seven](CEAROI_PHYS_LOG_report-next7-source-evidence_v1.md).
 
+The fixed REPORT capture is now completely read: root000-031 plus the three
+disjoint assignments032-139,140-249 and250-365. Root read their full substantive
+notes, with any truncated displays recovered in bounded sections. The exact
+366-record documentary union is
+[report coverage](CEAROI_PHYS_LOG_report-coverage-union_v1.json), SHA256
+`492075d4bbc7de09a32a3ed0d49b32bcd239d698d1c528760dd17050155651df`.
+This supersedes the partial-report reading checkpoint above, not the limits
+on reported scientific claims, currentness or linked payloads. No source-code
+credit follows from documentary reading.
+
+Direct core39 complete readings are freshly hash-bound. Stable source union
+r46 reaches4,874 unique hashes:4,815 full bodies/complete literal transitions
+and59 separately limited typed-literal proofs. Root checked the counts,
+uniqueness and CSV SHA256
+`66e477780570ceeb4d24e95af544b94dbe2c80e8f59d038f77fc64fb600d45c0`.
+Delta inspection order does not establish historical chronology, especially
+when comparing MAIN and other-worktree alternates against the active checkout.
+The next482 scratch identities and401 shell identities have frozen scopes;
+their captured status does not close unread bodies. See
+[checkpoint7](CEAROI_PHYS_LOG_evidence-checkpoint_v7.md) for exact boundaries.
+Commit `b0f209eeb2421fefaa75a77ae41ffd03e1e030d3` preserves the preceding
+45-file audit increment. No push or terrain publication occurred.
+
 All full-LP production, attempt 27 and final sea polygons remain held. No
 new architecture or final suspicion verdict belongs in this context until
 the required evidence review and later phase gates are satisfied. Stale

@@ -1,0 +1,23 @@
+# Remaining shell-source review
+
+30 November 2026. Source only, no historical command executed. Frozen shell scope401 exact hashes,1,438,957original bytes. All aliases were considered, including retained source stores, without assuming source role from location. Core39 full readings were excluded. `au122/shellscope_r1` and `shellcapture_r1` both exited0; the latter captures138 full baselines and263 complete literal transitions into70 packets,964,795reading characters. Selection by size and literal similarity is not chronology, authority or semantic equivalence. Every original raw body is retained separately, and normalized delta reconstruction was checked. Capture itself earns no semantic credit.
+
+## Packets000-001 read completely
+
+These two packets were displayed fully without truncation. The last source f2dc6e4f is only started and remains incomplete. No body-reading map is yet issued for this partial cohort.
+
+- 78767e97 waits without a bound for PF2_D_DONE in a log, then runs a continuation. Marker appearance does not certify successful StageD.
+- bbe63e14 dot-sources the isolated GIS environment and disables PROJ network and bytecode. This changes a shell environment, not terrain.
+- fb53ed45 is the actual environment deactivate batch file, restoring prompt, PATH and PYTHONHOME. bc5bb246 is its activation counterpart with code-page restoration and concrete F environment path. Neither is a terrain algorithm or evidence of an install occurring in this audit.
+- 9ad07bf5 deletes named historical scratch outputs, retries driver10 four times, then prints PROTO_D_DONE without asserting success. b5c740d9 retries driver12 up to six times and stops its inner retry on REFUSED, but its outer PF2_D_DONE still prints even if run returned1.
+- 3725e761 opens the draft reviewer only after the drafts API responds, starting a hidden local server if needed. d7068432 instead checks the accepted-review page text and starts launch.py. These actual UI launchers neither save every draft themselves nor establish that earlier lost in-memory rulings were recovered.
+- acf6fff6 retries StageC8 and driver9 with explicit historical partitions and window; directories are deleted on failed preparation. Final FINE_DONE prints regardless of loop exhaustion. Exact source/receipt identity remains independent.
+- 747ab5d2 invokes untracked historical StageC17 with LP controls and caller-provided fjord/region paths. Final echo prints child exit but returns echo status. c6bd2f42 and14ebd988 similarly dispatch actual fjord-region2/3 null or extended branches, retaining source parameters and the same printed-status limit.
+- bcb1c98c watchdog uses LOOP_DONE presence or matching Python process command text to avoid relaunch; otherwise starts a hidden recarve process with redirected logs. Presence/process detection is narrower than verified completion and is not atomic launch exclusion.
+- fc4a0d78 sequentially reads job lines, skips an existing output directory, waits while reported free memory is below15million kB, then runs an untracked helper. It records child status but does not refuse later jobs on failure. Its jobfile is expanded into shell positional arguments, not a scoped dependency manifest.
+- 27703b4d chooses driver23 or a scratch driver24 adapter, applies caller window/flags and records duration/child code through tee. Recorded exit is not propagated by the final echo pipeline. 98efb3ee is the earlier hardcoded ElaTarem driver18, despite generic field/window arguments; f2463907 changes to explicit caller slug and shifted window positions. Actual parameters are read rather than inferred from similar comments.
+- 52ca3f20 and28cebaf7 run historical ElaTarem uplift11/12 plus driver12 canyon prototypes with distinct scratch paths. They retry, extract log snippets and unconditionally print completion labels. They do not establish present author approval or F3 fidelity.
+- 3583ea76 is a preparation-suite launcher using owned_process_v3,300seconds,4GiB,64GiB free floor and run_contract_tests_v5. It actually launches tests if invoked; its preparation label is not a claim of no computation. It does not dispatch roster generation.
+- 26911848 retries a Kethara driver window three times and skips if its output directory exists. Explicit historical kind-set and process arguments are preserved; successful directory creation can terminate retries without checked physical outputs.
+
+Next required reading is packet002, completing f2dc6e4f. Whole-project review remains open. No live file deletion, process launch, software installation, tests, terrain arrays or world-cell calculation occurred by reading these scripts.
