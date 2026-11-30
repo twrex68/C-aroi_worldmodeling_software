@@ -1,0 +1,17 @@
+# Evidence review checkpoint
+
+30 November 2026. Phase A remains in progress. Phase B references are written with explicit original-access limits. The A+B author checkpoint has not been held. Phase C, architecture candidates, the final verdict and the production plan are not authorized yet. Terrain generation remains paused.
+
+This checkpoint preserves the audit work alongside the previously committed complete F3 construction. It is not an all-source completion or a new terrain acceptance. Exact source hashes, captured-body review states and unresolved cohorts are in the source coverage maps and family evidence notes. Administrative source roles, source capture, original execution, scientific validity and author approval remain separate.
+
+The first local commit was refused by the repository credential hook because three raw conversation JSON exports contain temporary signed-URL credentials pasted in the source conversation. The exports are preserved locally, excluded from Git staging and not rewritten. Their exact custody remains in the conversation evidence. The hook is not bypassed; the checkpoint commits summaries and review ledgers instead. No remote publication is part of this checkpoint.
+
+Root completed 73 exact historical PowerShell identities across 59 families and all 42 assigned bodies from the other-source capture. The process agent separately closed the delivery/preservation PowerShell cohort and eight historical source bodies. The conversation agent's remaining PowerShell recorder cohort and the data agent's remaining historical source/preparation cohort are still being integrated. The Carrand residual roster is substantially larger than the name-based hint roster; zero remaining hints would not establish that all accessible relevant code was read.
+
+The additional full main-text literature reading P32 is recorded in the process reference. It does not replace the expired original ScienceDirect article. The latter now has an indexed publisher lead to H. Sinclair, 2014, but its exact title and full text remain unrecovered. These limits remain visible rather than being counted as full readings.
+
+The documentation-only `au122/doccheck_r1` job parsed 122 audit artifacts, checked Python/JSON/CSV syntax and the style rule, and passed with no syntax errors or em-dash locations. It exited zero in 0.515 seconds with zero active processes. It did not import a terrain producer, read world cells or execute a landscape model. Its exact artifact hashes are in `F:/LP-terrain/ChatGPT/world_model/evidence/au122/doccheck_r1/out/CEAROI_PHYS_LOG_document-check_v1.json`. Files edited later have later identities and are not covered by that snapshot.
+
+The focused registry tests previously passed 19 tests with zero failures/errors/skips under `au122/registry_r1`. That evidence is separate from the documentation check and is not a full working-tree test attestation. The whole-file author-source recovery fix, its focused tests, registry append and earlier three-family work remain separately scoped changes; no broad staging of unrelated production changes or preexisting deletions is justified by this checkpoint.
+
+Before the A+B review, finish the finite body/dependency review, reconcile current input authority and fold the source evidence into the context/failure references. Keep the hypothesis verdict and architecture recommendations for their required later phases. Do not treat this checkpoint commit as permission to restart generation or silently archive active source dependencies.

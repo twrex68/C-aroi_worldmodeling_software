@@ -1,0 +1,28 @@
+# Carrand record PowerShell sources: bounded evidence
+
+Read-only Phase A source review. Frozen42 original source identities,618946source bytes, excluding record_carrand_complete_source and record_carrand_regional_runtime_fault already assigned root. No script run, producer import or numerical job. Exact source identity/version matters; contract status text and literal counts are assertions emitted by these recorders and require underlying receipts/arrays for independent verification.
+
+## Checkpoint: source indices0–4 read whole,37pending
+
+Common mechanism is .NET UTF8 JSON/reference/hash I/O; new contract writes use CreateNew, but four current-status Markdown documents are overwritten after exact marker-count checks, and audit/run-control files are appended. Record scripts do not themselves construct numerical terrain. ErrorAction Stop and terminal receipt checks do not turn them into scientific validators. Many literal numbers are preserved commentary, while selected receipt fields are checked. They have top-level mutating I/O, so should never be imported/executed casually.
+
+| Index | Actual mutation and bounded documentary claims |
+|---|---|
+|0 contact_carry v1 | Checks seven successful terminal jobs, preservation476/470 and75checks plus zero driver_ready groups; v61→62 namespace6–13 and flowing lakeID0, source-core datum carry384908cells,38pass-ceiling dependencies, groups reach unknown support and terrain_adopted=false. Writes current statuses and SI108–111. No whole-system migration/driver clearance claim. |
+|1 contact_fields v1 | Eight successful receipts and51checkprefix, v59→60; source global moments/warp replay, complete global components and exact9752overlap, but before-island/pass/base-rise/carry fields, explicitly never StageD input.13new assets449→462; SI98–102. |
+|2 contact_finish v1 | Ten terminal receipts with three expected normal failures (sourcecores1/2 and verifier1),37checks and462→470retention. v60→61; complete islands106/109 and pass31, corrected support donor proof,38passstart>ceiling dependency up to603.82m held for real driver. v3 source equation preservation distinct from final pass safety. SI103–107; no native fault claimed. |
+|3 contact_support v1 | Four good/two expected exit1receipts, v58→59 maps nine contacts to whole lones100/103/108, accepted group52andtwo domains,128→256water-search guarantee correction,31-gap/74hill/364passlaterwork;440→449retention. SI94–97; original extrema not current summit approval. |
+|4 continuation v1 | Validates current controller PID/FILETIME and START, absence ofRUN_RELEASE, successful unchanged preflight; v104→105 preserves otherkeys exactly. Records exited four heldcontrollers with unverified interruption cause, new10996initialheld and59smaller+fourlarge schedules1676remainingjobs. SI282–283, old holds history, no retry and release only after metadata/commit. This recorder writes documents, not RUN_RELEASE or numerical compute; literal livePID prose is dated and must not be used as present execution authority. |
+
+## Checkpoint extension: indices5–10
+
+|Index|Actual operations and documentary limits|
+|---|---|
+|5fine_progress|v78→79; validates complete native/fine/floor witnesses and one actual growth timeout exit124/Wall limit/zero active/nochanges, records zero completed steps. Writes inactive120→600s proposal with alternative phase checkpointing; CPU/RAM already resolved. Literal diagnostics include298water/islandpriority,124570pregrowth ceiling exceedances deferred tofinal fit,22,995,828fine cells486diffusion substeps6.568GBpeak. These are receipt-consumed/literal claims, not audit reruns. SI179–185.|
+|6fit_dependency_progress|v82→83; checks/pins three controls/payloads, entire preservation and live samecontroller PID/start/sources, advancedSTEP012. Maps5,069,775sourcefit members initially67regions, four physicalFallswater excluded yielding2,949,664cells66regions; Region12planner explicitly unexecuted. Stable catalogue throughstep11 excludes later live outputs. SI196–198.|
+|7fit_fields|v107→108; exact held boundary beforeRegion27, four terminalstage receipts andnew300stepgrowth; full raw core5,069,771fields lossless mixedprecision promotion, native-return disjointness and constraints counted ratherthanemptyproof. v1export uniformdtypefalse assumption,verifierKeyError andquoteparsefailure retained. Atomic.pending+flush+move newJSON.51group fieldsnotactualfit. SI287–288.|
+|8fit_followersv1|v108→109; currentcontrollerheld, completedresultterminal, four follower/spreadreceipts; expands51→55groups5,300,166cells through externaldonors and15km graph, checks exactoriginal10kmfollowoperatorprobes. Sourcefields are operands, not physicalfittedterrain. Literaloldworkers14provenanceonly. FILETIMEvsCIMprecisionmismatch explained. SI289.|
+|9fit_followersv2|Completev1baseline plus entirelinecomparison. Adds boundeddiagnostic/preservationreceipts and changesv56→57afterPowerShell0xC0000005auditfault; recordsunderlyingcauseunproven and successfulalternateboundedPythonroute. It doesnotrelabel faultasnominalsuccess, retryterrainorcertifyhoststability.|
+|10full_fit_support|v64→65; tenpassingterminaljobs,498→509catalogue,44independentchecks;257holes11756cells,160islandeligible87plainpool36selected,all10029passdonors,179postpassgroups,28direct→51transitive15kmfitgroups. Actualpositiveu_shape/sourcefields/prepareddomainnotclosedbyidentitygraph. SI121–124.|
+
+All eleven identities0–10 read;31remaining. Exactsource counts and hashes remain in JSON. Historical runtime recommendations, live process IDs and inactive proposals have no present execution authority.

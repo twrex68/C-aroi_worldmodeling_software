@@ -1,0 +1,200 @@
+"""Write source-role coverage with conservative AST grammar and explicit review."""
+import ast
+import csv
+import hashlib
+import json
+from collections import Counter
+from pathlib import Path
+from world_model.evidence.wa33.common import dispatch
+from world_model.obligations import declared
+
+BASE='F:/LP-terrain/ChatGPT/world_model/evidence/au120/lakewrappers_r1/out'
+PREFIXES=('prepare','configure','record','deliver','launch','run','inspect','map','preflight','survey','render','verify','derive')
+SHARED={'carrand_bounded_job_v1.py','carrand_durable_metadata_v1.py','launch_carrand_scoped_worker_v3.py','launch_carrand_scoped_worker_v4.py','launch_carrand_scoped_worker_v5.py','launch_carrand_source_worker_v3.py'}
+DIRECT_EXTRA={
+ 'prepare_carrand_region143_context_v3.py','carrand_bounded_job_v3.py',
+ 'prepare_carrand_local_growth_v1.py','prepare_carrand_local_growth_v2.py',
+ 'prepare_carrand_final_tile106_growth_v1.py','prepare_carrand_type3_owner_growth_v1.py','prepare_carrand_type3_owner_growth_v2.py',
+ 'prepare_carrand_tile138_growth_v1.py','prepare_carrand_tile14_growth_v1.py',
+ 'prepare_carrand_tile28_growth_v1.py','prepare_carrand_tile28_growth_v2.py','prepare_carrand_tile32_growth_v1.py',
+ 'carrand_source_context_v1.py','carrand_source_noise_v1.py','carrand_source_noise_v2.py','carrand_source_noise_v3.py',
+ 'carrand_family_warp_v1.py','carrand_gap_source_v1.py','carrand_preparation_noise_contract_v1.py',
+ 'carrand_driver_context_reader_v1.py','carrand_small_region_context_v1.py',
+ 'carrand_native_return_v1.py','carrand_local_native_return_v1.py',
+ 'build_carrand_source_context_v1.py','verify_carrand_source_context_v1.py','carrand_controller_identity_v2.py',
+ 'render_saral_headwater_review_v1.py','carrand_process_identity_v2.py','carrand_held_saddles_v1.py',
+ 'carrand_driver_water_priority_v1.py','carrand_controller_identity_v1.py',
+ 'stage_carrand_growth_requirements_v1.py','repair_carrand_growth_requirements_v2.py',
+ 'repair_carrand_growth_source_profile_v2.py','stage_carrand_growth_source_v1.py',
+ 'stage_carrand_local_fine_start_v1.py','stage_carrand_local_return_comparison_v1.py',
+ 'stage_carrand_local_segments_v1.py','stage_carrand_local_segments_v2.py'}
+DIRECT_EXTRA.update({'carrand_segmented_growth_v1.py','carrand_segmented_growth_v2.py','carrand_segmented_growth_v3.py',
+ 'saral_driver_growth_state_v1.py','record_carrand_native_assembly_plan_v1.py','record_carrand_native_assembly_plan_v2.py',
+ 'check_carrand_assembly_admission_v1.py','check_carrand_large_return_admission_v1.py',
+ 'plan_carrand_native_assembly_v1.py','assemble_carrand_owned_native_v1.py','verify_carrand_owned_native_v1.py'})
+DIRECT_EXTRA.update({'carrand_original_postgrowth_v1.py','carrand_postgrowth_text_packet_v1.py','verify_carrand_postgrowth_packet_v1.py'})
+DIRECT_EXTRA.update({'plan_carrand_whole_fit_v1.py','plan_carrand_whole_fit_v2.py','plan_carrand_whole_fit_v3.py','plan_carrand_whole_fit_v4.py',
+ 'inspect_carrand_postgrowth_state_v1.py','inspect_carrand_postgrowth_packet_v1.py','inspect_carrand_postgrowth_groups_v1.py',
+ 'inventory_carrand_postgrowth_inputs_v3.py','inventory_carrand_postgrowth_symbols_v3.py','inventory_carrand_current_region_payloads_v1.py',
+ 'extend_carrand_postfit_context_v6.py','summarize_carrand_postfit_context_v6.py',
+ 'export_carrand_fit_fields_v1.py','export_carrand_fit_fields_v2.py',
+ 'record_carrand_whole_fit_preparation_v1.py','repair_carrand_postgrowth_packet_v1.py','read_carrand_source_slice_v1.py'})
+DIRECT_EXTRA.update({'survey_carrand_postfit_context_v%d.py'%v for v in range(1,7)})
+DIRECT_EXTRA.update({'verify_carrand_postfit_context_v%d.py'%v for v in range(1,7)})
+DIRECT_EXTRA.update({'adopt_saral_valley_grade_v1.py','adopt_saral_valley_grade_v2.py','export_carrand_fjord_source_support_v1.py',
+ 'integrate_carrand_falls_terrain_v1.py','integrate_carrand_water_terrain_v1.py','make_saral_driver_v45.py','make_saral_driver_v46.py','make_saral_driver_v48.py',
+ 'repair_carrand_valley_links_v1.py','saral_driver_recovery_v1.py','study_saral_valley_grade_v1.py',
+ 'export_carrand_fit_followers_v1.py','export_carrand_fit_followers_v2.py','build_carrand_expanded_spread_v1.py','build_carrand_prepared_spread_v1.py',
+ 'verify_carrand_fit_followers_v1.py','verify_carrand_fit_followers_v2.py','verify_carrand_expanded_spread_v1.py','verify_carrand_prepared_spread_v1.py',
+ 'return_carrand_large_region_v1.py','return_carrand_large_region_v2.py','verify_carrand_large_native_return_v1.py','verify_carrand_large_native_return_v2.py',
+ 'carrand_fit_region_native_source_v1.py','carrand_fit_region_native_source_v2.py','verify_carrand_fit_fields_v1.py','verify_carrand_fit_fields_v2.py','verify_carrand_fit_fields_v3.py'})
+DIRECT_EXTRA.update({'grow_carrand_fit_region_step_v%d.py'%v for v in range(1,5)})
+DIRECT_EXTRA.update({'grow_carrand_fit_region_segment_v%d.py'%v for v in range(1,6)})
+DIRECT_EXTRA.update({'carrand_fit_region_native_preparation_v%d.py'%v for v in range(1,7)})
+DIRECT_EXTRA.update({'carrand_fit_region_context_reader_v%d.py'%v for v in range(1,4)})
+DIRECT_EXTRA.update({'carrand_growth_bank_checks_v1.py','grow_carrand_small_region_full_v1.py','grow_carrand_small_region_full_v2.py',
+ 'grow_carrand_local_region_full_v1.py','grow_carrand_northern_segment_v1.py','grow_carrand_native195_segment_v1.py',
+ 'grow_carrand_northern_step_v1.py','grow_carrand_native195_v1.py','carrand_fit_region_land_context_v1.py',
+ 'carrand_growth_preparation_context_v1.py','carrand_texture_preparation_context_v1.py'})
+DIRECT_EXTRA.update({'build_carrand_fit_region_fine_start_v%d.py'%v for v in range(1,6)})
+DIRECT_EXTRA.update({'build_carrand_fit_region_preparation_v%d.py'%v for v in range(1,7)})
+DIRECT_EXTRA.add('build_carrand_fit_region_fine_parameters_v1.py')
+DIRECT_EXTRA.update({'carrand_native_preparation_v%d.py'%v for v in range(1,5)})
+DIRECT_EXTRA.update({'build_carrand_native_preparation_v%d.py'%v for v in range(1,6)})
+DIRECT_EXTRA.update({'carrand_postfit_pass_records_v1.py','export_carrand_postfit_passes_v1.py','export_carrand_postfit_passes_v2.py',
+ 'verify_carrand_postfit_passes_v1.py','verify_carrand_postfit_passes_v2.py'})
+TEMPLATES={
+ 'c8de769ba5b98f70':'commit and release bookkeeping',
+ 'b91fd1a4ca8acbc2':'commit and release bookkeeping with git subprocess',
+ 'eeb131d28153c522':'commit-helper string-replacement generator; generated bodies separately open',
+ '0cb001882a57529c':'verified-context profile binding',
+ '7c32130995fdd5c3':'tile-context profile binding',
+ 'b7997549e3105e8a':'regional dispatch to carrand_regions_v2',
+ 'bc4d808b119dd858':'regional dispatch to carrand_regions_v1',
+ '52a33889bb21547c':'named-lake dispatch to design v3',
+ '6975d713d638f70a':'named-lake dispatch to design v1',
+ '9a59b8f5282baa7c':'named-lake dispatch to design v2'}
+IMPORTS={'argparse','copy','json','hashlib','datetime','pathlib',
+ 'prepare_carrand_region143_context_v3','carrand_durable_metadata_v1',
+ 'launch_carrand_scoped_worker_v3','launch_carrand_scoped_worker_v4','launch_carrand_scoped_worker_v5'}
+CALLS={'read','ref','passed','save','validate_policy','dict','sorted','set','int','float','len','print','any','all','str','list','tuple','enumerate','range','zip','isinstance','ValueError','AssertionError','FileExistsError','Path','argparse.ArgumentParser','copy.deepcopy'}
+METHODS={'items','values','keys','get','update','append','extend','copy','add','setdefault','add_argument','parse_args','startswith','endswith','split','join','format'}
+
+
+def call_name(n):
+    if isinstance(n,ast.Name):return n.id
+    if isinstance(n,ast.Attribute):return call_name(n.value)+'.'+n.attr
+    return ast.dump(n,include_attributes=False)
+
+
+def profile_grammar(source):
+    try: tree=ast.parse(source)
+    except SyntaxError:return False,['syntax error']
+    imports=set()
+    for n in ast.walk(tree):
+        if isinstance(n,ast.Import): imports.update(x.name for x in n.names)
+        elif isinstance(n,ast.ImportFrom): imports.add(n.module or '')
+    reasons=[]
+    if not imports<=IMPORTS:reasons.append('unreviewed import: '+','.join(sorted(imports-IMPORTS)))
+    names={n.name for n in ast.walk(tree) if isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef))}
+    if any(isinstance(n,(ast.ClassDef,ast.AsyncFunctionDef,ast.Await,ast.Yield,ast.YieldFrom)) for n in ast.walk(tree)):
+        reasons.append('class or asynchronous/generator body')
+    for n in ast.walk(tree):
+        if isinstance(n,ast.Call):
+            name=call_name(n.func)
+            allowed=name in CALLS or name in names or isinstance(n.func,ast.Attribute) and n.func.attr in METHODS
+            if not allowed:reasons.append('unreviewed call '+name)
+    return not reasons, sorted(set(reasons))
+
+
+def thin_dispatch(source):
+    """Exhaustive syntax classification only; delegated worker stays open."""
+    try:tree=ast.parse(source)
+    except SyntaxError:return None
+    bindings={}; imported={};mains=[]
+    for n in tree.body:
+        if isinstance(n,ast.Expr) and isinstance(n.value,ast.Constant) and isinstance(n.value.value,str):continue
+        if isinstance(n,ast.Import):
+            imported.update({x.asname or x.name.split('.')[0]:x.name for x in n.names});continue
+        if isinstance(n,ast.ImportFrom):
+            imported.update({x.asname or x.name:(n.module or '')+'.'+x.name for x in n.names});continue
+        if isinstance(n,ast.Assign):
+            if any(isinstance(x,(ast.Lambda,ast.ListComp,ast.DictComp,ast.SetComp,ast.GeneratorExp)) for x in ast.walk(n.value)):return None
+            calls=[call_name(x.func) for x in ast.walk(n.value) if isinstance(x,ast.Call)]
+            if any(c!='Path' and not c.endswith('.resolve') for c in calls):return None
+            bindings.update({ast.unparse(t):ast.unparse(n.value) for t in n.targets});continue
+        if isinstance(n,ast.If) and ast.unparse(n.test)=="__name__ == '__main__'" and not n.orelse:
+            mains.append(n);continue
+        return None
+    if len(mains)!=1 or len(mains[0].body)!=1:return None
+    statement=mains[0].body[0]
+    if not isinstance(statement,ast.Raise) or not isinstance(statement.exc,ast.Call) or call_name(statement.exc.func)!='SystemExit' or len(statement.exc.args)!=1:return None
+    run=statement.exc.args[0]
+    if not isinstance(run,ast.Call):return None
+    name=call_name(run.func);base=name.split('.')[0]
+    origin=imported.get(base,'')
+    if not (name=='run' and origin.startswith('carrand_bounded_job_v') or name.endswith('.run') and origin.startswith('carrand_bounded_job_v')):return None
+    for call in (x for x in ast.walk(run) if isinstance(x,ast.Call)):
+        cname=call_name(call.func)
+        if cname in (name,'Path','tuple'):continue
+        if isinstance(call.func,ast.Attribute) and call.func.attr=='worker' and call_name(call.func.value) in imported:continue
+        return None
+    return dict(run_call=ast.unparse(run),imports=imported,bindings=bindings,
+        limitation='Syntax proves this body only binds metadata and dispatches. Imported worker/runtime/source body and execution/approval remain separate; no numerical equivalence claim.')
+
+
+def main(a):
+    assert declared.record()['declaration']['no_world_region']
+    catalog=[json.loads(s) for s in (Path(BASE)/'CEAROI_PHYS_LOG_lake-wrapper-catalog_v1.jsonl').read_text(encoding='utf-8').splitlines()]
+    team_path=Path(__file__).with_name('CEAROI_PHYS_LOG_code-coverage-map_v1.csv')
+    team_raw=team_path.read_bytes()
+    with team_path.open(encoding='utf-8-sig',newline='') as stream:
+        team=[r for r in csv.DictReader(stream) if r['semantic_review'] in {'COMPLETE_SOURCE_BODY_READ','COMPLETE_EXECUTABLE_BODY_READ','OPERATION_BASELINE_AND_TRANSITIONS_READ','OPERATIVE_BASELINE_AND_REPLACEMENTS_READ'}]
+    team_by_hash={}
+    for r in team:team_by_hash.setdefault(r['sha256'],[]).append(r)
+    rows=[]
+    for record in catalog:
+        path=Path(record['path']);hint=record['hint'];template=record.get('literal_template_sha256','')
+        direct=path.name in SHARED|DIRECT_EXTRA or bool(hint and hint['family'].split('_',1)[0] in PREFIXES)
+        template_role=next((role for prefix,role in TEMPLATES.items() if template.startswith(prefix)),None)
+        row=dict(path=str(path),sha256=record['sha256'],hint=bool(hint),template=template,
+            state='SOURCE_CAPTURED_PENDING_SEMANTIC_REVIEW',role=None,
+            target_execution='NOT_ESTABLISHED_BY_THIS_AUDIT',numerical_acceptance='NOT_IMPLIED')
+        if direct:
+            row.update(state='DIRECT_BODY_REVIEW',role='Interface, verifier, preparation, record, review or shared launcher; see evidence note')
+        elif template_role:
+            row.update(state='EXACT_TYPED_LITERAL_TEMPLATE_BODY_REVIEW',role=template_role,
+                qualification='Shared operators/identifiers/AST structure proven; all individual literal mappings retained. Generated numerical bodies and consumer dependencies remain separate.')
+        elif path.suffix=='.py':
+            ok,reasons=profile_grammar(path.read_text(encoding='utf-8-sig'))
+            if ok:
+                row.update(state='ADMINISTRATIVE_PROFILE_BODY_CLASSIFIED_BY_EXPLICIT_AST_GRAMMAR',
+                    role='Metadata profile/configuration binder only; allowed imports and calls exhaustively checked',
+                    qualification='No numerical, subprocess, importlib, eval/exec/compile, arbitrary I/O method or array-library call. Exact literals and complete source retained. Imported helper semantics and author adoption remain separate.')
+            else:row['grammar_residual_reasons']=reasons
+            if not ok:
+                thin=thin_dispatch(path.read_text(encoding='utf-8-sig'))
+                if thin:row.update(state='THIN_BOUNDED_DISPATCH_BODY_CLASSIFIED_BY_EXPLICIT_AST_GRAMMAR',role='No local numerical operator; actual delegated call and bindings retained',dispatch=thin)
+        if record.get('error'):row['syntax_error']=record['error']
+        matches=team_by_hash.get(record['sha256'],[])
+        if matches:
+            row['team_review_matches']=[dict(path=r['path'],sha256=r['sha256'],state=r['semantic_review'],basis=r['coverage_basis']) for r in matches]
+            if row['state']=='SOURCE_CAPTURED_PENDING_SEMANTIC_REVIEW':
+                row.update(local_state=row['state'],state='TEAM_EXACT_SOURCE_BODY_REVIEW_IN_SHARED_MAP',
+                    qualification='Exact source bytes reviewed by team; context-dependent imports/data bindings, execution and author acceptance remain separate. No matching filename inference.')
+        rows.append(row)
+    with (a.out/'CEAROI_PHYS_LOG_lake-wrapper-source-coverage_v1.jsonl').open('w',encoding='utf-8') as stream:
+        for row in rows:stream.write(json.dumps(row,ensure_ascii=False)+'\n')
+    residual=[r for r in rows if r['state']=='SOURCE_CAPTURED_PENDING_SEMANTIC_REVIEW']
+    summary=dict(files=len(rows),states=dict(Counter(r['state'] for r in rows)),
+        hint_states=dict(Counter(r['state'] for r in rows if r['hint'])),residual=len(residual),
+        residual_hint_count=sum(r['hint'] for r in residual),
+        residual_dynamic=sum(bool(next(c for c in catalog if c['path']==r['path']).get('dynamic_code_calls')) for r in residual),
+        world_cells_read=0,target_executions=0,complete_semantic_audit=False,
+        team_map=dict(path=str(team_path),sha256=hashlib.sha256(team_raw).hexdigest(),reviewed_rows=len(team),source_hash_matches=sum(bool(r.get('team_review_matches')) for r in rows)),
+        grammar=dict(imports=sorted(IMPORTS),calls=sorted(CALLS),methods=sorted(METHODS)))
+    (a.out/'CEAROI_PHYS_LOG_lake-wrapper-residual_v1.json').write_text(json.dumps(dict(summary=summary,residual=residual),ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    print(json.dumps(summary),flush=True)
+
+
+if __name__=='__main__':dispatch(main)
