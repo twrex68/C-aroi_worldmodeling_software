@@ -63,6 +63,13 @@ Further audit-only preservation commits are
 `2d95092c3da20a102ddde4a4e0036cb443c680c5`. The latter preserves 36 completed
 source-role, historical and literature contributions, leaving then-active
 reviews and all production changes outside its staging scope.
+The later local audit commit
+`5760b9d83d957e67d1b2b33b14bea6f1461deda7` preserves91 completed source,
+documentary and literature artifacts. Repository guard and whitespace checks
+passed; syntax/style had passed across341 then-present audit artifacts.
+Six trailing-blank-line corrections are formatting only; immutable executed
+worker snapshots remain on F. The commit excludes active scratch reviews,
+private raw conversation exports and production changes. No push accompanied it.
 
 Production/restart/reference storage is `F:/LP-terrain`, authorized up to
 1 TB. Retain final terrain and water, controls and restart data. Existing
@@ -405,11 +412,44 @@ from some names, headers and completion captions. The later completed legacy82
 and three explicit linked code payloads have separate fresh hash maps and await
 the next coordinated union. See the [current preservation checkpoint](CEAROI_PHYS_LOG_evidence-checkpoint_v5.md).
 
+The subsequent r39 union has4,598 scoped hashes:4,539 complete body/transition
+readings and59 separately limited templates. Root independently checked its
+count, unique hashes, limited-state count and CSV SHA-256
+`2244e1d4b6c087f5432dfb482980550a9a2f00b9c5a39ee5840e8f1afebb5987`.
+It adds277 freshly rehashed identities: legacy82, test85 plus the authentic
+recovered epoch test, root's three explicitly linked code payloads and the
+completed106-body scratch batch000. Root read all complete evidence notes.
+The three linked non-Python-suffix payloads are outside the frozen code-extension catalog
+selector's denominator. Partial later scratch batches and completed but
+unmerged maps do not silently change this cutoff.
+
+Unionr42 adds the later237 fully read scratch identities after root reviewed
+both complete evidence notes and fresh source hashes passed. Its4,835 scoped
+hashes comprise4,776 full-body/transition readings and59 limited proofs.
+Root independently checked count, uniqueness, limited-state count and SHA-256
+`e564ad2478d272a040a82fd2d8a68f5432025e34415b9b98aa24a172dd70195f`.
+These finite scratch cohorts total343 of the1,094 previously unread hashes,
+leaving751 outside their body closure. The broader source remainder is much
+larger and separately inventoried. See the [later checkpoint](CEAROI_PHYS_LOG_evidence-checkpoint_v6.md)
+and [all-alias remainder boundary](CEAROI_PHYS_LOG_source-remainder-location-evidence_v1.md).
+
 The literature package additionally includes the complete historical Badlands
 v1.0 manual as P33. It does not replace a missing journal original or establish
 current installed solver behavior. It adds no adopted material parameter,
 architecture or new terrain run. Broader source and documentary reading,
 lineage/currentness and original-paper access debts remain explicit.
+
+A further all-alias report selector captures366 exact REPORT.md identities,
+388paths and2,066,840bytes from the frozen note catalog, with zero hash errors.
+Root completely read capture IDs000-031, with separate exact maps for the
+first20, nextfive and nextseven. Report028's333lines were read in four bounded
+contiguous ranges. Capture alone is not semantic closure; remaining reports
+retain separate assignments and debt. Historical numerical claims, proposed
+releases and previous audit conclusions are documentary evidence rather than
+new execution, present permission or this audit's final pattern verdict.
+See [first reports](CEAROI_PHYS_LOG_report-first20-source-evidence_v1.md),
+[following five](CEAROI_PHYS_LOG_report-next5-source-evidence_v1.md) and
+[following seven](CEAROI_PHYS_LOG_report-next7-source-evidence_v1.md).
 
 All full-LP production, attempt 27 and final sea polygons remain held. No
 new architecture or final suspicion verdict belongs in this context until

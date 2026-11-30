@@ -14,7 +14,7 @@ The source observations include numerical physical operators, controls, test ass
 
 Both fixed legacy cohorts are complete:59 retained and23 delegated identities, the full82 previously unread hashes in the118-identity recursive selection. Root read both complete evidence notes. The82 total552,048source bytes; fresh per-cohort hashes passed. They expose changing input selectors, optional feedback and actual operator changes beneath stale headers. Their numerical/currentness limitations are historical source properties, not freshly measured climate failures. They await the next coordinated union.
 
-Root also read three explicitly linked non-Python-suffix code payloads completely: the11,094-byte v34 host-restart patch and10,339/14,481-byte canyon blocks. The metadata-only `payloadcov_r1` fresh source/capture equality check passed3/3. The unavailable temporary binder generator was not reconstructed as authentic. These three linked identities remain separate from the Python-source selector's denominator. No patch or emitted target ran.
+Root also read three explicitly linked non-Python-suffix code payloads completely: the11,094-byte v34 host-restart patch and10,339/14,481-byte canyon blocks. The metadata-only `payloadcov_r1` fresh source/capture equality check passed3/3. The unavailable temporary binder generator was not reconstructed as authentic. These three linked identities remain separate from the code-extension selector's denominator. No patch or emitted target ran.
 
 ## Documentary and literature closure
 
