@@ -1,5 +1,9 @@
 # Terrain lineage continuation ledger
 
+## Later closure of the ten size-bound metadata omissions
+
+All ten exact oversized records listed below have now been strictly parsed and their declared references indexed,1019423299 original JSON bytes. Seven completed in au121/code_r68 and three LP retries in code_r71, with exact original hashes and bounded streaming. The original omission receipt remains unchanged. None supplies a new exact first-order edge for the551 unmatched datasets, so resolved0/remaining551 and currentness states are unchanged. The25 prior malformed/unreadable metadata records remain open. See CEAROI_PHYS_LOG_oversized-metadata-lineage-evidence_v1.md for schemas, source-versus-writer distinctions, lossless compressed indexes and retained failures. Statements below that the ten records were not ingested describe the earlier generic pass only; that specific size omission is now closed. No terrain payload was read or produced by this continuation.
+
 30 November 2026. This ledger separates located origin evidence from current byte identity, author authority, scientific qualification and effective resolution. A file can have a documented historical producer while remaining unsuitable for current terrain. No terrain payload is read, hashed or decoded by this continuation.
 
 ## Evidence artifacts

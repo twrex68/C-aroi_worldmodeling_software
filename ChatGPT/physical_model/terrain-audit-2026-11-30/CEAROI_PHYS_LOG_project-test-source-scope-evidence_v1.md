@@ -1,0 +1,9 @@
+# Direct project-test source reconciliation
+
+The parent-authorized metadata scope finds117 original-catalog exact byte identities with normalized PROJECT aliases directly in `ChatGPT/world_model/tests`, totaling886801 original bytes. All117 are already in the current shared6038 full-body/complete-transition ledger. There are zero remaining hashes, zero remaining bytes and zero source-reading chunks in this exact directory scope. Installed vendor tests are not selected. This finite result does not declare all project tests physically meaningful, passed, complete for every claim or currently adopted.
+
+Owned source-only metadata job au121/code_r65 exited0. It pins the original all-alias catalog, shared cutoff SHA256 `bb8f7e7f602715165eb0a4a429ab1038de91c15f334a156ffc3ad67a8b21d36c`, completed maps and exact assigned scratch, shell, lineage153 and conversation168 rosters. A separate direct metadata comparison confirms every117 selected hash is actually in that shared CSV, rather than only an unmerged map. Original aliases and explicit version-family names remain in the output, including excluded full predecessor context.
+
+The immutable scope output is `F:/LP-terrain/ChatGPT/world_model/evidence/au121/code_r65/out/CEAROI_PHYS_LOG_project-test-source-scope_v1.json`, SHA256 `a60c4064743c260656265f7510022295b4ec0cadb8ce888782749bc4570bb0f5`. Its selector is `CEAROI_PHYS_LOG_project-test-source-scope_v1.py`. It normalizes worktree aliases and case for matching and uses actual complete semantic states, not AST or filename role proofs. There is no newly unread target body to capture in this directory.
+
+No test, producer, imported target, terrain array or numerical fixture was run. No world cell was decoded and no shared coverage state changed. Existing per-test body evidence must still distinguish software assertions, runtime evidence, physical validation and author acceptance. Overall Phase A/B gates remain held by the parent.

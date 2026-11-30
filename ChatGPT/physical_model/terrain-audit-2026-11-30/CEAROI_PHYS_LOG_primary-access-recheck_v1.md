@@ -1,0 +1,9 @@
+# Bounded original-paper access recheck
+
+30 November2026. Web search repeated exact title/DOI queries for Braun/Willett2013, Tucker/Hancock2010 and Dreybrodt1996. This bounded pass recovered no original full text and does not change any ingestion grade, bibliography count, parameter or audit conclusion. No provider contact, credential use, paywall bypass, package install or numerical job occurred.
+
+- [ETH Braun/Willett record](https://www.research-collection.ethz.ch/items/6c13ed83-705c-46c3-9743-d5c8f51e0d8c) explicitly displays METADATA ONLY. Its abstract and DOI do not recover the original methods. Other search results were references to the paper or the already separately ingested2023 follow-up.
+- [CSDMS Tucker/Hancock record](https://csdms.colorado.edu/wiki/Reference%3AReference-000064) reports closed access and no download location. [UC Davis course page](https://pasternack.ucdavis.edu/teaching/hyd252/syllabus/week-8) lists the citation but provides no paper link for it. This does not count as reading the original review. Search results quoting it in later papers were not used as substitutes.
+- [USF Karst Information Portal Dreybrodt record](https://digitalcommons.usf.edu/kip_articles/4243/) contains abstract/metadata and a full-text link to the same DOI, not a local PDF link in the retrieved page. Its April1999 catalog date conflicts with the primary1996 citation already verified; no bibliographic date was changed from that secondary repository label. Displayed Download Full Text text without an accessible manuscript does not establish full-text ingestion. Identifier SFS0055772_00001 is retained as a lead only, not proof an archival paper is available or read.
+
+Existing P01/P04/P31 access debt remains explicit. No repeated broad search expansion followed these negative checks. The remaining original-paper limits stay available for the author's A+B review.
