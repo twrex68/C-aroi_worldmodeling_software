@@ -1,6 +1,68 @@
 Terrain code models tests and datasets
 Bounded continuation review on 30 November 2026
 
+Second continuation on 1 December 2026: superseded tf111 experiments
+
+This slice was limited to tf111, its selected va112 consumers and directly
+related tests. It distinguishes failed generators from useful helpers and
+failure witnesses. No registry work, model run, numerical test or deletion
+occurred. TIFF bytes were streamed without raster or terrain-array decoding.
+
+Useful code/tests, despite a superseded whole-model approach
+
+The current tf111 build entry selects continuous.py. Its older terrain.py
+generator is superseded for that selected route, but continuous.py still
+imports its forest helper. The failed growth.py approach is not the selected
+builder, yet test_native_terrain_growth imports erosion_step and topology
+from it. Those tests protect the simultaneous-deepening/old-bed regression
+and topology behavior. landscape_incision and its tests also remain direct
+dependencies. A failed generator's appearance does not establish that all
+functions in its module are dead. Retain these helpers and tests. Separating
+them would be a possible small prerequisite to whole-file removal, not a new
+architecture task or a requirement to advance terrain production.
+
+Historical evidence worth retaining
+
+tf111's own REPORT explicitly records that its three-family construction is
+not F3-qualified: repeated trunk/branch forms and large final dry-hollow fills
+remain. Keep its final continuous_r5 surfaces, producer snapshots and export_r2
+diagnostic package as the exact failed comparison, not as an accepted LP seed.
+The 745-test count in that old report is historical, not a fresh test result.
+
+continuous_r4 is not simply valueless because r5 is newer. The independent
+va112/twig_audit.py defaults to r4 and reads the affected subordinate reaches.
+It supplies a concrete failure witness for the later missing-tributary fix.
+Retain r4 and the independent audit source/receipts. Earlier r3 and growth
+arrays were not shown unnecessary by this limited consumer check; no removal
+of those arrays is proposed here. Approved F3 and real reference data are
+outside the removal scope.
+
+D04: six exact duplicate export TIFFs, approval pending
+
+For canyon_mesa, sharp_alpine and hill_plain, export_r1 and export_r2 contain
+byte-identical ELEVATION-50M.tif and RELIEF-50M.tif files. Fresh streaming
+SHA-256 checks match both manifests, and separate streaming byte comparisons
+confirm equality of all six pairs. The earlier six files total 11,268,729
+logical bytes. They add no unique file content. Their exact paths, identities
+and retained counterparts are in terrain-removal-proposal-d04_v1.json.
+
+Propose removing only those six TIFFs under tf111/export_r1/out. Keep the
+complete export_r2 package, both export receipts, both comparison PNGs,
+READMEs, source snapshots and owner records. The PNGs differ and are not
+covered by this duplicate claim. Keep the source NPZs and failure witnesses.
+
+Path compatibility is the tradeoff: va112/export_audit.py defaults to export_r1
+and verifies paths from that manifest. It already supports CEAROI_VA_EXPORT
+to select export_r2/out. For an exact historical-path rerun, the six old files
+can instead be restored byte for byte from their retained counterparts.
+No compatibility layer, receipt rewrite or new audit implementation is needed.
+Keep both copies if that uninterrupted old-path access is worth 11.27 MB.
+
+No files were removed. Owner records for both exports report zero active
+processes, but active GIS use and whole-project/manual consumer absence were
+not established. Removal requires the author's specific approval and fresh
+identity/active-use checks. No physical-space reclamation is claimed.
+
 Continuation on 1 December 2026: district dispatch and water controls
 
 The registry repair and D03 removal are closed, as recorded in commit
