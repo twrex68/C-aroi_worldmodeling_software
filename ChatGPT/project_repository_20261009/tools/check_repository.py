@@ -34,7 +34,11 @@ def git(*args, input=None):
 
 
 def lfs_paths():
-    return {row["path"] for row in json.loads((HOME / "catalog/authored_controls.json").read_text(encoding="utf-8"))["controls"]} | {"range rough side descriptions.ods"}
+    return {row["path"] for row in json.loads((HOME / "catalog/authored_controls.json").read_text(encoding="utf-8"))["controls"]} | {
+        "range rough side descriptions.ods",
+        # Reviewed human-facing checkpoint, stored with the existing LFS policy.
+        "ChatGPT/physical_model/terrain-audit-2026-11-30/CEAROI_PHYS_LOG_audit-checkpoint_v1.odt",
+    }
 
 
 def names(raw):

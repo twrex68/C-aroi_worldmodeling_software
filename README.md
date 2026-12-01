@@ -1,3 +1,10 @@
+Current readable project entry point: README.txt.
+Current testing, auditing, building, removal and author-review gates:
+prompts/CEAROI_CURRENT_GATES.txt, author amendment 30 November 2026.
+The dated progress narrative below is retained as history. Tile, bank and
+registry counts are not current readiness claims. ODT is the review-document
+format; this file remains an existing repository compatibility entry point.
+
 # Cëaroi World Modeling Software
 
 **28 November 2026, LP checkpoint and reference-bank gap.** The numerical fjord queue has 879 checked squares. Two more coastal fixtures and the raised LP-1 channel diagnosis are retained on F. LP-1 remains unselected: its authored canyon, mesa and scarp roles, isolated crest and the fjord classes still need full-grade Earth banks. F3 remains the approved visual standard. [Current records and continuation](ChatGPT/world_model/evidence/PRODUCTION_STORAGE.json)
@@ -106,7 +113,7 @@ flowchart TD
 ```
 
 1. **Define and register the world.** Supply planetary/orbital parameters, coordinates, time axes, authored maps, identified features and prescribed relationships. Record uncertainties and explicit controls before generating missing geography.
-2. **Build district modules from qualified examples.** Each district and subdistrict needs 7-15 distinct Earth landscapes from different geographic regions. Each representative sample covers 1,000-5,000 km2, and each bank totals at least 10,000 km2, with at least three continents represented where possible. Samples must show terrain complexity, landform organization and transitions to neighboring terrain. Favor more good examples within the band; never lower data quality to meet count, area or geographic targets. Preserve imagery, datum, effective-detail, uncertainty and no-copy checks. Document genuine geographic/data limitations; raw downloads, neighboring crops and provider tiles do not complete a bank.
+2. **Build district modules using role-appropriate references and existing tested work.** The author's 29 November policy makes the earlier count/area/continent requirements long-term library goals, not universal development gates. Usually 2-4 strong development examples plus an independent comparison are guidance, not quotas; collect more when a specific test demonstrates a need. Preserve source support, effective detail, datum/registration, uncertainty, source-use/no-copy restrictions and registered ranges. Reference qualification does not qualify a terrain generator. Read the current gates and preserve the complete approved F3 construction before proposing a replacement.
 3. **Generate the initial physical geography.** District carvers consume the examples to reproduce terrain types and process behavior in new landforms under authored geography, geological context and neighboring terrain. Exact copy/paste mosaics of Earth landscapes are prohibited. Reference-bank area does not cap the generated area. Separate fitting tests establish erosion, carving, stitching, smoothing and preservation behavior. Fill unspecified terrain logically without requiring every cell or district to be drawn. Modules record natural neighboring terrain; the fraction of borders without an Earth corollary defaults to zero, with authored geography taking precedence.
 4. **Model water, climate and their feedback.** Generate the applicable drainage, lakes, runoff, ocean and atmospheric fields on the initial geography. Feed versioned outputs into terrain refinement while preserving authored features, prescribed hydrology and accepted geographical obligations.
 5. **Recompute and verify the changed generation.** Rebuild affected hydrology, climate, joins, morphology checks and exports. Check complete receiving context, every relevant drainage branch, Earth-like district organization and absence of recognizable copying. Preserve earlier generations and label stale dependent outputs until their replacements are verified.

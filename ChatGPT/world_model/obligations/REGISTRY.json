@@ -18,7 +18,7 @@
   },
   "counts": {
    "status": {
-    "CURRENT": 391,
+    "CURRENT": 398,
     "DUPLICATE": 2,
     "RELEASE_CHECKLIST": 2,
     "SUPERSEDED": 23,
@@ -36,17 +36,17 @@
     "NOT_CARRIED": 6,
     "VERIFIED_IN_BASE": 6,
     "DESIGN_PAYLOAD": 23,
-    "STANDING_RULE": 69,
+    "STANDING_RULE": 76,
     "VERIFIED_PARTLY": 7,
     "HYDROLOGY_LAYER": 3,
     "CURRENT_TRACK": 2
    },
-   "with_machine_locator": 215,
+   "with_machine_locator": 217,
    "current_by_sheet": {
     "alturasia": 42,
     "arisca_ulthwain": 55,
-    "lp": 216,
-    "world": 32,
+    "lp": 222,
+    "world": 39,
     "ela_tarem": 49,
     "farhold_group": 42,
     "kal_torith": 38,
@@ -41720,6 +41720,239 @@
     "AUTHOR-20261129-F3-RECOVERY-ARCHITECTURE"
    ],
    "preserves_specific_terrain_rulings": true
+  },
+  {
+   "obligation_id": "OBL-20261130-THREE-FAMILY-IMPLEMENTATION",
+   "source_id": "AUTHOR-20261130-THREE-FAMILY-IMPLEMENTATION",
+   "date": "2026-11-30",
+   "sheets": [
+    "world",
+    "lp"
+   ],
+   "source_file": "ChatGPT/world_model/obligations/records/THREE_FAMILY_IMPLEMENTATION_2026-11-30.md",
+   "source_line": 3,
+   "place": "Shared terrain architecture, approved construction preservation and three-family rebuild",
+   "decision": "Recover the full approved F3 producer; preserve and commit approved construction code; architect a coherent mechanical terrain model with class-specific materials and histories; rebuild all three families to the approved quality without stopping at inferior diagnostic exports.",
+   "values": [
+    "complete F3 construction retained as quality baseline",
+    "scoped preservation commits authorized",
+    "general interacting mechanical model and district-class differences",
+    "all terrain rulings survive",
+    "inferior diagnostic export is not completion"
+   ],
+   "author_verbatim": "The three-family rebuild is still the task. Proceed with implementing the architecture and producing actual terrain at the approved F3 quality, preserving my rulings and committing the working code.",
+   "status": "CURRENT",
+   "status_reason": "Explicit recovery, preservation and architecture instruction; specific rulings survive.",
+   "amended_by": null,
+   "carrier": "STANDING_RULE",
+   "carrier_evidence": "ChatGPT/world_model/obligations/records/THREE_FAMILY_IMPLEMENTATION_2026-11-30.md",
+   "locator": {
+    "type": "bbox",
+    "yxyx": [
+     0,
+     0,
+     7572,
+     8192
+    ],
+    "note": "Engineering and general terrain architecture; no geography or authored height change."
+   },
+   "named_artifacts": [
+    "ChatGPT/world_model/obligations/records/THREE_FAMILY_IMPLEMENTATION_2026-11-30.md"
+   ],
+   "cited_in_governing": [
+    "AUTHOR-20261130-THREE-FAMILY-IMPLEMENTATION"
+   ],
+   "preserves_specific_terrain_rulings": true
+  },
+  {
+   "obligation_id": "OBL-20261130-FULL-TERRAIN-AUDIT",
+   "source_id": "AUTHOR-20261130-FULL-TERRAIN-AUDIT",
+   "date": "2026-11-30",
+   "sheets": [
+    "world",
+    "lp"
+   ],
+   "source_file": "ChatGPT/physical_model/terrain-audit-2026-11-30/CEAROI_PHYS_REF_terrain-audit-request_v1.txt",
+   "source_line": 1,
+   "place": "Full physical terrain project, one-time evidence and literature audit",
+   "decision": "Pause terrain generation; complete and write Phase A evidence and Phase B literature before gap analysis and architecture; hold the requested author checkpoints. Audit all prior approaches and preserve authored constraints and canon.",
+   "values": [
+    "audit scope L0-L8, full-world GIS-grade 50 m effective terrain",
+    "A and B may run in parallel; C waits for both; D waits for C",
+    "author checkpoints after A+B, after C, and on D candidates",
+    "version, river and ceiling claims require evidence reconciliation",
+    "no canon edits or terrain generation during audit"
+   ],
+   "author_verbatim": "Track: Physical Model (L0-L8). This prompt governs a one-time, full-depth audit of the terrain generation effort, followed by a rebuilt plan. It supplements CEAROI_MASTER_PROMPT.md; where they conflict, this prompt wins for the duration of the audit.\nAudit the entire terrain generation project: all code, data, derivations, prior session notes, failures, and successes. Compare what has actually been built against the published scientific and computational literature on terrain generation, geomorphology, and erosion modeling. Then produce (a) an updated, defensible plan to reach the project goal, and (b) a set of durable reference files so every future agent session starts with the project context and the academic grounding already in hand.\n\nThe project goal being audited against: full-world GIS-grade terrain data at 50 m effective resolution, with realistic and detailed landforms differentiated by terrain type, class, and district, honoring every piece of authored and defined geography (coastlines, drawn mountain ranges and their stamp-density readings, passes, sills, island chains, authored constraints in canon_final and the v2 working files), and supporting the location-extrapolation end goal: the author will ask about any location at any time of year and expects accurate, consistent answers.\nThe author's hypothesis: the terrain work keeps chasing cheap, easy pathways that are not viable, and this pattern, not any single bug, is why the work has not converged. The audit must test this hypothesis against evidence and either confirm it with specifics or refute it with specifics.\n\nSymptoms of a cheap pathway (use as a diagnostic checklist against every prior approach and every proposed one):\n- Noise presented as process: fractal/Perlin/Simplex relief with no causal erosion or uplift story, labeled \"terrain\"\n- Single-pass filters (blur, slope clamp, curvature tweak) claiming to be erosion\n- Resolution retreat: quietly downgrading the target resolution instead of solving the scale architecture\n- Stale-data reuse: building on pre-v2 fields, or on intermediate outputs of an approach already judged failed\n- Plausible-at-thumbnail: outputs validated only by zoomed-out visual inspection, never by quantitative landform metrics or close-range inspection\n- Constraint amnesia: generated terrain that drifts off the authored coastlines, ranges, or passes, then gets patched locally instead of being generated constraint-aware\n- Success by declaration: a step marked done without stated acceptance criteria having been defined beforehand\n- Scope laundering: a hard sub-problem (e.g., seams between tiles, drainage consistency across tiles) deferred without being logged as tracked debt\nFor every prior terrain approach found in the repo and notes, classify it: sound (keep), salvageable (fixable, state the fix), or unviable (abandon, state why it could never have worked at the required scale/fidelity). Then state the pattern across them: what kept being chosen, what kept being avoided, and what that implies about the plan going forward.\nThese are standing project laws. Violating them is an audit failure in itself.\n1. Evidence before proposals. No architecture or solution may be proposed until Phase A (evidence) and Phase B (literature) are complete and written up. The audit examines prior data, conversations, session notes, generated code, failures, and successes before it judges anything.\n2. No lazy shortcuts, no lazy reasoning. Never reuse old-version data, fields, or figures where a rederivation is warranted. The v2 fields (g9_land_v2, g9_masks_v2, g9_elev_v2, l5_*, l6_precip_v2, l7_koppen_v2, l8_hydro_v2) are the current base; anything derived from pre-v2 geography is suspect by default.\n3. Ask, don't assume, on map readings. Where a hand-drawn feature could translate more than one way into physical geography, present the candidate readings with the physical implications of each and let the author pick. Apply the stamp-density law: tight dense mountain stamps mean large high ranges; spread-out stamps mean foothills/highlands with scattered lone peaks.\n4. Physics x illirium checkpoint. Any inference at the cross-section of physics and illirium (peak-height ceiling at 1.10x the gravity/spin limit, weathering resistance of illiriac rock and what it does to erosion-rate constants, sediment behavior) is presented to the author first, with its source, implications, and possible directions, before it enters any article, ruling, or parameter choice.\n5. Pre-flight checkpoint before expensive work. Before any costly computation or generation run, surface a scope-and-assumptions check: inputs, versions, parameters, expected output, acceptance criteria. Problems get found here, not at the read-out stage.\n6. Acceptance criteria precede execution. Every build step defines its quantitative pass/fail metrics before running, not after.\n7. Documentation alongside, not after. Empirical and parametric scripts ship with a derivations/NN_topic.md: equations, constants (value, basis, sensitivity), rejected alternatives, achieved results, limitations, improvement priority.\n8. Track debt, never silently drop. Anything deferred is written down as future work with a reason.\n9. Canon is locked. Nothing in canon_final/ changes without the author's confirmation. Authored geography is a hard constraint on generation, never an output of it. Hand-drawn rivers were removed and are NOT inputs; hydrology is model-derived (L8).\n10. Middle-ground and invest-upfront preferences. When presenting options, offer minimum-viable, middle-ground, and full-featured; the author's standing preference is middle-ground, upgraded to higher fidelity where fidelity is needed downstream (and for terrain at 50 m, it usually is).\n11. Habitability bias rule. Drift toward more temperate/habitable: accept and inform. Drift toward more arid/hot/inhospitable: flag with diagnosis and proposed fix.\n12. Style law: never use em dashes in any output, code comments included; use commas, colons, semicolons, parentheses, or plain hyphens.\n13. Orchestration: plan and validate at Opus level; hand bounded, well-specified sub-tasks (file inventories, paper summaries, metric computation) to Sonnet/Haiku subagents. Subagent output is checked at Opus level before it enters any audit conclusion or reference file.\n14. Compute honesty. scipy/numpy on sub-3M-cell grids runs in minutes to tens of minutes; do not inflate compute estimates to justify shortcuts. Time on the machine is not restricted; use what proper physics needs.\nProduce a written inventory, with file paths and dates, of:\n1. Code: every terrain-related script and module in the project folder; for each, what it claims to do, what it actually does (read the code, do not trust names or comments), what data versions it consumes and emits, and whether it ran successfully.\n2. Data: every terrain/elevation dataset and intermediate product; its lineage (what produced it, from what inputs, at what resolution), and whether it is v2-consistent.\n3. Derivations and notes: all derivations/NN_topic.md files, session notes, VERSION_LOG entries, risk register entries, and prior-conversation records that touch terrain; extract every decision, constraint, and failure already recorded.\n4. Authored constraints: compile the complete, current list of authored geography the terrain must honor: coastlines and masks (v2), mountain ranges with their stamp-density readings, the named passes (including Kal Ushar's two), the southern island chain and sill-with-three-gates ruling, polar shield separations, the Ridgeline, the illiriac 27,641 ft peak ceiling, and the L8 model-derived drainage. Flag any authored feature whose translation to terrain is still ambiguous (law 3 applies).\n5. Taxonomy check: locate the authoritative definitions of terrain \"type\", \"class\", and \"district\" in the project files. If no single authoritative definition exists, say so explicitly and propose one for the author's confirmation before Phase D uses it.\n6. Failure and success registry: every prior terrain attempt, what it produced, how it was judged, and why it stopped.\nIngest the academic body of work on computational terrain generation, geomorphology, and erosion, and turn it into reference files agents can use without re-searching.\n\nStarting point given by the author: [https://scholar.google.com/scholar?hl=en&as_sdt=0%2C6&q=how+to+computationally+generate+terrain+and+maps&btnG=](https://scholar.google.com/scholar?hl=en&as_sdt=0%2C6&q=how+to+computationally+generate+terrain+and+maps&btnG=)\n\nRun that query and adjacent queries (landscape evolution model, terrain amplification, fluvial erosion simulation, procedural terrain hydrology, DEM super-resolution, uplift-erosion terrain synthesis). Seed bibliography to verify, ingest, and extend (verify each; do not cite from memory):\n- Galin, Guérin, Peytavie, Cordonnier, Argudo, Benes, Gain, \"A Review of Digital Terrain Modeling\" (Eurographics STAR, 2019): the field map; use it to structure the gap analysis\n- Génevaux et al., \"Terrain Generation Using Procedural Models Based on Hydrology\" (SIGGRAPH 2013): hydrology-first generation, directly relevant to fitting terrain to L8 drainage\n- Cordonnier et al., \"Large Scale Terrain Generation from Tectonic Uplift and Fluvial Erosion\" (Eurographics 2016), and Cordonnier et al., \"Sculpting Mountains: Interactive Terrain Modeling Based on Subsurface Geology\"\n- Braun and Willett (2013), the O(n) implicit stream-power solver behind FastScape; the stream power incision law literature (Whipple and Tucker 1999); Tucker and Hancock (2010) on landscape evolution modeling\n- Community landscape evolution frameworks: Landlab (Hobley et al. 2017), fastscapelib, Badlands (Salles): study their operator decomposition and numerics, and evaluate adopting or adapting them before writing anything bespoke\n- Flow routing and depression handling: Tarboton (1997) D-infinity; Barnes et al. priority-flood depression filling\n- Erosion simulation in graphics: Musgrave, Kolb, Mace (1989); Mei, Decaudin, Hu (2007) GPU hydraulic erosion; Stava et al. (2008); Schott et al. on large-scale interactive erosion and multi-scale terrain amplification\n- Terrain amplification and synthesis: Guérin et al. (2017) example-based/conditional-GAN terrain authoring; Argudo et al., \"Orometry-based Terrain Analysis and Synthesis\"; Zhou et al. (2007) DEM patch-based synthesis; the DEM super-resolution literature\n- Landform statistics for validation: Hack's law, Horton/Strahler ordering, drainage density, slope-area relations, hypsometric curves, valley spacing (Perron et al. 2009), optimal channel networks (Rodriguez-Iturbe and Rinaldo)\n- Process operators beyond fluvial: glacial erosion models, aeolian/dune transport, coastal processes, thermal weathering and mass wasting, karst where lithology warrants\nFor each ingested work: 3-8 sentence summary in plain language, the governing equations or algorithm sketch, its scale regime (what resolution and extent it is built for), inputs it requires, and its direct applicability to Cëaroi (which layer it touches, which authored constraint it can serve). Note where illiriac rock properties would modify Earth-calibrated constants (law 4: present these to the author, do not just pick values).\nWith A and B written, compare: for each terrain type/class and each landform family (mountain cores, foothill/upland fields per the stamp-density law, river valleys and floodplains fitted to L8, coasts and shelves, deserts and dunes, glacial/polar forms, karst/exotic where ruled), state what the literature says a credible generator needs, what the project currently has, and the gap. Name the places where the current codebase diverges from established method and whether the divergence is justified or is a cheap-pathway artifact (Section 2 checklist).\nOnly after A-C. Working vocabulary, to be refined with the author:\n- Carvers: process operators that create landform detail by simulating or emulating cause: uplift fields, fluvial incision (stream power), hillslope diffusion, glacial, aeolian, coastal, thermal weathering, deposition. Carvers answer \"why does this landform look like this\".\n- Fitters: constraint-satisfaction operators that make the generated field honor authored geography exactly: coastline pinning, range placement from stamp readings, pass preservation (a carver must not close an authored pass; a fitter must not fake one open without the drainage/wind implications being handled), drainage conformance to L8, district/class boundary behavior, tile-seam continuity.\nThe proposal must answer, explicitly and with literature citations:\n1. Scale architecture. A full-globe raster at true 50 m is on the order of 10^11 cells; brute force is off the table. Present candidate architectures (e.g., global process model at coarse resolution driving deterministic, seeded, constraint-conditioned amplification to 50 m on demand per tile; or sparse/vector landform representation evaluated to raster at query time) with costs, failure modes, and how each serves the location-extrapolation goal. This is a decision for the author (law 3 pattern: candidates, implications, he picks).\n2. Determinism and consistency. The same location queried twice, or adjacent tiles generated separately, must agree: seams, drainage, and ridgelines continuous. State the mechanism, not a hope.\n3. Constraint system. How authored geography enters generation as hard constraints from the start, not post-hoc patches.\n4. Per-type/class/district differentiation. How landform character varies by the confirmed taxonomy, with the process parameters that produce each character.\n5. Layer consistency. Terrain output must round-trip with L5-L8 (a carved valley that changes drainage means L8 updates; findings flow backward to correct earlier layers rather than being left inconsistent), and ends with the standing habitability read-out at the litmus points.\n6. Build vs adopt. For each component, whether to adopt an existing framework (Landlab, fastscapelib, etc.), adapt it, or build bespoke, with reasons. Bespoke-by-default is itself a cheap-pathway smell when a validated solver exists.\n7. Validation plan. Quantitative acceptance criteria per landform family (slope distributions, hypsometry, drainage density, Hack exponent ranges, stream-order ratios, valley spacing) plus constraint-compliance checks (every authored feature verified present and correct) plus close-range visual inspection protocol at multiple zooms. Defensible to a scientifically aware reader; iterate until planetary-scale metrics stop moving, then quote residual local spread as an uncertainty band.\n8. Staged plan. Ordered milestones, each with inputs, acceptance criteria (law 6), estimated compute (law 14), and an explicit checkpoint with the author where a law-3 or law-4 question is pending.\nAll new files follow the project naming scheme (CEAROI_[TRACK][TYPE][subject][_qualifier][_vN].ext, lowercase-hyphenated subject), live in the physical-model track, and never touch canon_final/ without confirmation:\n1. CEAROI_PHYS_PLAN_terrain-generation_v1.md: the updated plan (Phase D output), including the confirmed-or-proposed type/class/district taxonomy and the staged milestones\n2. CEAROI_PHYS_REF_terrain-project-context_v1.md: standing context for future agents: goal, current data versions, authored-constraint list, taxonomy, decisions made during this audit, and pointers into canon_final and the v2 fields\n3. CEAROI_PHYS_REF_terrain-literature_v1.md: the annotated bibliography from Phase B (computational terrain generation and amplification)\n4. CEAROI_PHYS_REF_geomorphology-erosion_v1.md: the geophysics/geology/erosion process reference: equations, constants with basis and sensitivity, Earth-calibrated values and the illirium-modified candidates awaiting the author's ruling\n5. CEAROI_PHYS_LOG_terrain-failure-registry_v1.md: the Phase A failure/success registry with the sound/salvageable/unviable classifications and the pattern finding on the prime suspicion\n6. A short audit summary to the author: the verdict on the suspicion, the three to five decisions he needs to make (presented as candidates with implications), and nothing padded\nStale or superseded terrain material identified by the audit is archived reversibly (moved, not deleted), with the move logged.\nA (evidence) and B (literature) may run in parallel via subagents; C waits for both; D waits for C; deliverables are written as phases complete, not all at the end. Checkpoints with the author: after A+B (inventory and bibliography review, plus any law-3/law-4 questions gathered so far), after C (gap findings and suspicion verdict), and on the D candidates before the plan is finalized.",
+   "status": "CURRENT",
+   "status_reason": "Latest audit procedure, not new terrain acceptance or an automatic rewrite of geography.",
+   "amended_by": null,
+   "carrier": "STANDING_RULE",
+   "carrier_evidence": "ChatGPT/physical_model/terrain-audit-2026-11-30/CEAROI_PHYS_REF_terrain-audit-request_v1.txt",
+   "locator": {
+    "type": "bbox",
+    "yxyx": [
+     0,
+     0,
+     7572,
+     8192
+    ],
+    "note": "World-wide audit procedure; no numerical geographic modification."
+   },
+   "named_artifacts": [
+    "ChatGPT/physical_model/terrain-audit-2026-11-30/CEAROI_PHYS_REF_terrain-audit-request_v1.txt"
+   ],
+   "cited_in_governing": [
+    "AUTHOR-20261130-FULL-TERRAIN-AUDIT"
+   ],
+   "preserves_specific_terrain_rulings": true
+  },
+  {
+   "obligation_id": "OBL-20261130-AUDIT-CHECKPOINT-FOCUS",
+   "source_id": "AUTHOR-20261130-AUDIT-CHECKPOINT-FOCUS",
+   "date": "2026-11-30",
+   "sheets": [
+    "world",
+    "lp"
+   ],
+   "source_file": "ChatGPT/physical_model/terrain-audit-2026-11-30/CEAROI_PHYS_REF_audit-checkpoint-direction_v1.txt",
+   "source_line": 1,
+   "place": "Terrain audit procedure and inventory/bibliography checkpoint",
+   "decision": "Finish a limited inventory/bibliography checkpoint assessing repeated engineering, planning, readiness, research, reuse and scope failures across model-assisted work. Use external sources and explicit reasoning for suggestions; ask and clarify; obtain approval before expensive expansion.",
+   "values": [
+    "Checkpoint scope and computation stay limited; the attachment is the initial audit brief.",
+    "Assess failures in models and audit execution, and may assess problems in the author methodology/instructions.",
+    "Suggestions require external sources, reasoning, project benefits and uncertainty, not unsupported model authority.",
+    "Check with the author; justify and obtain approval before expensive investigations.",
+    "Preserve the full-world 50 m goal, specific terrain rulings and required author reviews."
+   ],
+   "author_verbatim": "finish checkpoint on audit progress, keep scope of check limited and tight in scope and computation, remember, the attached text was the initial prompt for the audit  the overall goal of this is to assess the repeated failures between multiple models on this task. including but not limited to overengineered rabbit holes, false responses on readiness or validity of code products, failure to consult appropriate scientific, corporate or government/university research on the relevant domains and to search for existing solutions in open source and scientific/other software despite being instructed to do so, failure to provide accurate assessments of if direction or outlines I've given are excessive for the project needs, failures in engineering, failures in planning and architecture, repeated failure to use things that were built properly and thus reinventing them and wasting time and money, and finally you may outline and assess any failure in my methodology or instructions in defining how this needs to be built and what success looks like. You MAY suggest ways to fix or improve the flow, plan, and architecture but you must present sources and reasoning EXTERNAL TO YOURSELF, you may coallate data and use it to surface a suggestion, but the model (you) do not have the fundamental capability to make novel judgements properly so you must show me the sources of how you came to a suggestion and why it would be an improvement to the project goals in terms of fidelity, speed, accuracy, adherence to my stated and defined goals, and increased efficiency in achieving them. you are to check with me and clarify, you are not to lie, you are not to make up false assertions, you are not to be lazy, you are not to dive down expensive rabbit holes without justifying them and obtaining approval. From this point forward consider me extremely skeptical of your capabilities beyond the ability to produce code and crunch through large sets of text/data and find patterns/information. I do not trust your judgement, so you must defend it.",
+   "status": "CURRENT",
+   "status_reason": "Amends the execution and evidence boundary of the audit checkpoint; does not accept terrain or replace specific geography.",
+   "amends": "OBL-20261130-FULL-TERRAIN-AUDIT",
+   "carrier": "STANDING_RULE",
+   "carrier_evidence": "ChatGPT/physical_model/terrain-audit-2026-11-30/CEAROI_PHYS_REF_audit-checkpoint-direction_v1.txt",
+   "locator": null,
+   "named_artifacts": [
+    "ChatGPT/physical_model/terrain-audit-2026-11-30/CEAROI_PHYS_REF_audit-checkpoint-direction_v1.txt",
+    "ChatGPT/physical_model/terrain-audit-2026-11-30/CEAROI_PHYS_LOG_audit-checkpoint_v1.md"
+   ],
+   "preserves_specific_terrain_rulings": true
+  },
+  {
+   "obligation_id": "OBL-20261130-DOCUMENT-FORMATS",
+   "source_id": "AUTHOR-20261130-DOCUMENT-FORMATS",
+   "date": "2026-11-30",
+   "sheets": [
+    "world"
+   ],
+   "place": "Human-facing project documents and spreadsheets",
+   "decision": "Use ODT for documents and ODS for spreadsheets; simple notes may be plain text. Do not deliver review documents as Markdown or plain-text grids.",
+   "values": [
+    "OpenDocument Text (.odt) for documents",
+    "OpenDocument Spreadsheet (.ods) for sheets",
+    "Legible typography, paragraphs and preserved sources",
+    "Earlier Markdown checkpoint is historical evidence; ODT is the current review copy"
+   ],
+   "status": "CURRENT",
+   "status_reason": "Latest explicit document-format preference; no terrain change or production release.",
+   "carrier": "STANDING_RULE",
+   "carrier_evidence": "ChatGPT/physical_model/terrain-audit-2026-11-30/CEAROI_PHYS_REF_document-format-direction_v1.txt",
+   "source_file": "ChatGPT/physical_model/terrain-audit-2026-11-30/CEAROI_PHYS_REF_document-format-direction_v1.txt",
+   "source_line": 3,
+   "author_verbatim": "yes, odt for docs/ods for sheets",
+   "locator": null,
+   "named_artifacts": [
+    "ChatGPT/physical_model/terrain-audit-2026-11-30/CEAROI_PHYS_REF_document-format-direction_v1.txt",
+    "ChatGPT/physical_model/terrain-audit-2026-11-30/CEAROI_PHYS_LOG_audit-checkpoint_v1.odt"
+   ]
+  },
+  {
+   "obligation_id": "OBL-20261130-AUDIT-CONTINUATION",
+   "source_id": "AUTHOR-20261130-AUDIT-CONTINUATION",
+   "date": "2026-11-30",
+   "sheets": [
+    "world",
+    "lp"
+   ],
+   "source_file": "ChatGPT/physical_model/terrain-audit-2026-11-30/CEAROI_PHYS_REF_audit-continuation-direction_v1.txt",
+   "source_line": 2,
+   "place": "Project audit, resources and review procedure",
+   "decision": "Accept checkpoint section 4 and continue a decision-focused continuation/retention audit. Obtain justified approval before expensive model/token work and every explained removal. Compact and commit useful work; update README and project gates. The author governs decisions.",
+   "values": [
+    "Current gates: prompts/CEAROI_CURRENT_GATES.txt",
+    "No removal set approved",
+    "Preserve specific terrain rulings and locked canon"
+   ],
+   "author_verbatim": "I reviewed the physical audit log suggestions in section 4 are accepted. continue to reference and check methods against bibliography list and do not execute steps that will be computationally expensive in models/token use without obtaining my approval and justifying it. locally computationally expensive tasks are approved within the bounds I've set, for tests \\~30% of system hardware and up to 30m without a check in from subtask on progress. larger runs are not default denied but must be approved by me. continue audit of current code and artifacts in the folders on c and f related to the project, we especially want to determine what is now not useful for the continuation beyond historical, what is useful and needs incorporation, and remove any non-necessary data or code. do not remove without my permission and explaining what it is and why it's been determined as no longer necessary to retain. the success for this audit will be removal of old code/data/tests/models that are not helpful going forward, and the compaction and committing of everything that is. this includes updating the readme and project prompts with proper gates for testing, auditing, building, and surfacing points for review by myself. continue observing NIST rules for building and testing. I am the governing authority, you are the tool, surface any decisions to me with context.",
+   "status": "CURRENT",
+   "status_reason": "Supersedes earlier blanket cleanup permission; preserves specific terrain rulings and scientific/production holds.",
+   "amends": "OBL-20261130-AUDIT-CHECKPOINT-FOCUS",
+   "carrier": "STANDING_RULE",
+   "carrier_evidence": "ChatGPT/physical_model/terrain-audit-2026-11-30/CEAROI_PHYS_REF_audit-continuation-direction_v1.txt",
+   "locator": null,
+   "named_artifacts": [
+    "ChatGPT/physical_model/terrain-audit-2026-11-30/CEAROI_PHYS_REF_audit-continuation-direction_v1.txt",
+    "prompts/CEAROI_CURRENT_GATES.txt"
+   ]
+  },
+  {
+   "obligation_id": "OBL-20261130-TEST-RESOURCE-LIMITS",
+   "source_id": "AUTHOR-20261130-TEST-RESOURCE-LIMITS",
+   "date": "2026-11-30",
+   "sheets": [
+    "world",
+    "lp"
+   ],
+   "source_file": "ChatGPT/physical_model/terrain-audit-2026-11-30/CEAROI_PHYS_REF_audit-continuation-direction_v1.txt",
+   "source_line": 6,
+   "place": "Project audit, resources and review procedure",
+   "decision": "Default tests: approximately 30 percent aggregate CPU and RAM, up to 30 minutes; obtain approval for larger/longer runs and check progress at least every 30 minutes on approved long work. Clarify GPU separately.",
+   "values": [
+    "Current gates: prompts/CEAROI_CURRENT_GATES.txt",
+    "No removal set approved",
+    "Preserve specific terrain rulings and locked canon"
+   ],
+   "author_verbatim": "Use CPU and RAM only; clarify GPU separately",
+   "status": "CURRENT",
+   "status_reason": "Clarifies the author test envelope; does not widen a frozen job or approve GPU use.",
+   "amends": "OBL-20261130-AUDIT-CHECKPOINT-FOCUS",
+   "carrier": "STANDING_RULE",
+   "carrier_evidence": "ChatGPT/physical_model/terrain-audit-2026-11-30/CEAROI_PHYS_REF_audit-continuation-direction_v1.txt",
+   "locator": null,
+   "named_artifacts": [
+    "ChatGPT/physical_model/terrain-audit-2026-11-30/CEAROI_PHYS_REF_audit-continuation-direction_v1.txt",
+    "prompts/CEAROI_CURRENT_GATES.txt"
+   ]
+  },
+  {
+   "obligation_id": "OBL-20261130-NIST-SCOPE",
+   "source_id": "AUTHOR-20261130-NIST-SCOPE",
+   "date": "2026-11-30",
+   "sheets": [
+    "world",
+    "lp"
+   ],
+   "source_file": "ChatGPT/physical_model/terrain-audit-2026-11-30/CEAROI_PHYS_REF_audit-continuation-direction_v1.txt",
+   "source_line": 10,
+   "place": "Project audit, resources and review procedure",
+   "decision": "Use NIST AI 600-1 and current final SSDF guidance with explicit applicability and no unsupported formal compliance claim.",
+   "values": [
+    "Current gates: prompts/CEAROI_CURRENT_GATES.txt",
+    "No removal set approved",
+    "Preserve specific terrain rulings and locked canon"
+   ],
+   "author_verbatim": "Use both with scoped applicability",
+   "status": "CURRENT",
+   "status_reason": "Applies accepted checkpoint suggestions to AI-output checks and software work; not terrain scientific validation.",
+   "amends": "OBL-20261130-AUDIT-CHECKPOINT-FOCUS",
+   "carrier": "STANDING_RULE",
+   "carrier_evidence": "ChatGPT/physical_model/terrain-audit-2026-11-30/CEAROI_PHYS_REF_audit-continuation-direction_v1.txt",
+   "locator": null,
+   "named_artifacts": [
+    "ChatGPT/physical_model/terrain-audit-2026-11-30/CEAROI_PHYS_REF_audit-continuation-direction_v1.txt",
+    "prompts/CEAROI_CURRENT_GATES.txt"
+   ]
   }
  ]
 }

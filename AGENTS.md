@@ -1,3 +1,11 @@
+Current amendment dated 30 November 2026: read prompts/CEAROI_CURRENT_GATES.txt
+before the historical rules below. The author accepted audit checkpoint
+section 4. Larger model/token work needs justified prior approval. Default
+tests use approximately 30 percent aggregate CPU and RAM, up to 30 minutes;
+GPU use needs separate clarification. Every removal needs prior approval of
+an explained, named set, including duplicates and temporary files. The author
+governs decisions. Review documents use ODT, sheets ODS, simple notes plain text.
+
 # Cëaroi project instructions
 
 This file holds the standing rules. It replaced a 289 KB file on 24 November 2026 at the author's direction ("Yes, do them first"), because the rules were being crowded out by a diary of rounds. That file is kept whole, byte for byte, as `AGENTS_LOG.md`. It is not loaded automatically. Nothing was deleted.
@@ -69,12 +77,12 @@ Source for this section: `ChatGPT/world_model/obligations/records/AUTHOR_ANSWERS
 - **Roles.** Codex is the primary code writer (D-34). Claude is advisory and makes no project edits unless the author approves a scoped task. Root ruling files, this file and the state manifest are the integrator's.
 - **Working law.** `consulting - claude/proposed_prompts/CEAROI_OPERATING_LAW.md` (adopted by the author, 18 October). For physical-model work, `prompts/CEAROI_MASTER_PROMPT_physical.md`.
 - **Repository.** All work goes to https://github.com/twrex68/C-aroi_worldmodeling_software. Local test attestations replace hosted checks (13 November). A green suite is software evidence, not terrain acceptance.
-- **Tests.** Intended-short tests may run up to 600 seconds each without asking (14 November). Memory, storage, attempt and layout gates are separate. Use `ChatGPT/world_model/.venv/Scripts/python.exe` and `tools/run_contract_tests_v5.py`; the solver must import or the run fails (10 November). The runner needs both `ChatGPT` and `v3_new_world/modeling/scripts` on `PYTHONPATH`; without the second it reports about 421 tests with load errors, which is a wrong invocation and not a result.
+- **Tests.** Author amendment, 30 November: default bounded tests may use approximately 30 percent aggregate CPU and RAM for up to 30 minutes. Larger allocations/longer runs need approval; GPU is separately unresolved. Approved long work reports progress at least every 30 minutes. Explicit storage, scientific, attempt and layout gates remain separate. Check actual launcher enforcement and concurrent allocations. Use `ChatGPT/world_model/.venv/Scripts/python.exe` and `tools/run_contract_tests_v5.py` for the world-model suite; the solver must import or the run fails. The runner needs both `ChatGPT` and `v3_new_world/modeling/scripts` on `PYTHONPATH`; a wrong invocation is not a result.
 - **Installs.** "do not install anything without surfacing it to me first" (R119-2, restating R15-11).
 - **Provenance.** Every producer runs through the tracked-run mechanism and every export carries its provenance (R15, R73-1).
 - **Preserve approved construction.** Keep and commit the complete code and reproducible input identities that generate approved terrain forms. Recover the full F3 construction as the quality baseline; selected helpers or a picture do not preserve it. Source: author, 29 November, `ChatGPT/world_model/obligations/records/F3_RECOVERY_ARCHITECTURE_2026-11-29.md`.
 - **Keep the whole terrain goal in view.** Architecture uses interacting mechanical processes and their history, with district classes changing materials, structure and process regime. Whole landforms, realistic joins and the approved appearance guide development. Do not substitute isolated numerical proofs, brute-force iteration or inferior diagnostic exports for that goal. All specific terrain rulings survive. Same author source as above.
-- **Resources.** File counts are audit information, not limits. Protect memory, CPU and disk headroom. Audit retention after each 50 GB of new payloads (1 November).
+- **Resources.** File counts are audit information, not limits. Protect memory, CPU and disk headroom. Audit retention after each 50 GB of new payloads. Under the 30 November amendment, explain every proposed removal and obtain approval first, including duplicates, caches and originals after lossless consolidation. Do not apply the earlier routine-cleanup permission. Nondestructive compaction may be prepared within approved limits.
 - **Attempts.** Never use a real attempt to find a defect that a fixture or analytical plane can show. Run every form at two or more sizes first. After two failed fixes, stop and diagnose.
 - **Models.** Ask before any Opus work. Use the lowest capable model and fresh scoped agents (R118).
 - **Plates.** Author plates carry a locator, scale, latitude and longitude, legend and the question (R117).
