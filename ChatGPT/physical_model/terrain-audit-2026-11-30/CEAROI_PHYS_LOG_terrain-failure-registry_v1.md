@@ -2,6 +2,8 @@
 
 Date: 30 November 2026. Phase A draft with candidate classifications. The cross-project suspicion verdict is **provisional pending Phase C**. This registry does not approve an architecture or imply every historical attempt has been identified. It links primary/scoped evidence and explicitly preserves missing receipt and semantic coverage debt.
 
+The [inventory/bibliography checkpoint](CEAROI_PHYS_LOG_audit-checkpoint_v1.md) now consolidates the methods, accepted results, repeated failures, engineering/reuse/planning issues and this audit's own scope failure for author review. It implements the latest limited-scope instruction using existing evidence and targeted external checks. The candidate dispositions below remain scoped; no unread archive, unknown runtime binding or new model attribution is silently resolved. The checkpoint lists bounded findings and suggestions without adopting a replacement architecture.
+
 Classification is tied to a claim: **sound for bounded purpose** means the evidenced operation fits its stated limited role; **salvageable** means specific mechanisms/results can be retained while a stated defect or missing proof is addressed; **unviable as a claimed complete generator** means the described operation alone cannot supply the required full-world effective 50 m result. The last classification is conditional where the source never claimed completeness. It is not a retrospective assertion that every prototype should already have been production terrain.
 
 ## Sources and claim boundaries

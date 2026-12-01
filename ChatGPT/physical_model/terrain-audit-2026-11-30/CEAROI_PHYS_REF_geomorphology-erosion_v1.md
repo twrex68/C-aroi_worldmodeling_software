@@ -2,6 +2,8 @@
 
 Physical Model, L0-L8. Version 1, 30 November 2026. This is a Phase B literature reference for the author's terrain audit. It records scientific evidence, numerical scope and unresolved material assumptions. It does not choose an architecture, adopt parameters, accept terrain, change authored geography or declare Phases A or B complete.
 
+Current review boundary: the [inventory/bibliography checkpoint](CEAROI_PHYS_LOG_audit-checkpoint_v1.md) is prepared with explicit access and coverage gaps under the author's limited-scope direction. This is readiness for review, not exhaustive literature ingestion or a terrain-production release. The full per-family gap assessment and architecture await author authorization.
+
 The governing request is the author's audit attachment `C:/Users/Zakalwe/.codex/attachments/9fca6b55-df87-4a9d-a5cd-cb04a76a118b/Pasted text.txt`. Its physics and illirium checkpoint remains active. No value below enters a Cëaroi ruling or implementation merely by appearing in this reference.
 
 ## Reading map and complete annotation index

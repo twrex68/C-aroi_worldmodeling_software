@@ -1,19 +1,33 @@
 # Terrain project context
 
 Physical Model, L0-L8. Recorded 30 November 2026.
-Status: Phase A evidence integration in progress, Phase B references written;
-the required A+B author checkpoint has not occurred. This is a context
-reference, not the revised terrain-generation plan.
+Status: the [inventory/bibliography checkpoint](CEAROI_PHYS_LOG_audit-checkpoint_v1.md)
+is prepared for author review with explicit coverage/access gaps. The latest
+[author direction](CEAROI_PHYS_REF_audit-checkpoint-direction_v1.txt) stops
+source-bookkeeping expansion and requires externally supported assessments
+of engineering, planning, reuse, readiness claims and the audit itself.
+It supersedes the older progress entries below as the current review boundary.
+No exhaustive-completion claim, terrain readiness or replacement architecture
+is adopted. This is a context reference, not the revised generation plan.
 
 ## Current task and phase gates
 
-The controlling [full audit request](CEAROI_PHYS_REF_terrain-audit-request_v1.txt)
+The initial [full audit request](CEAROI_PHYS_REF_terrain-audit-request_v1.txt)
 pauses the three-family rebuild and full LP generation. Evidence and
 literature precede the gap analysis. The author reviews A+B before C, reviews
 C before architecture candidates, and chooses among D candidates before the
 plan is finalized. Do not infer permission to resume terrain from old
 proceed messages. No generation or DEM procurement is authorized during this
 audit. Literature retrieval is part of the audit.
+
+The latest direction narrows this checkpoint's execution, not the world-building
+goal: use existing evidence and limited targeted external checks; deliver gaps
+rather than expanding source accounting. The checkpoint assesses documented
+failures across model-assisted work without claiming a complete model ranking.
+Suggestions require sources, explicit reasoning and author review. Expensive
+new investigations require justification and approval. Completed source maps,
+historical counters and preservation records below remain historical evidence,
+not a mandate to finish every archive before this review.
 
 The goal remains full-world GIS terrain at **50 m effective resolution**, with
 finer local work where required, differentiated landforms and every authored

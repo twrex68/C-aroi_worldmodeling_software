@@ -4,6 +4,15 @@ Date: 30 November 2026. Track: Physical Model, L0-L8.
 Phase B reference, pending the author's A+B checkpoint. No architecture or
 implementation is selected by this document.
 
+The [inventory/bibliography checkpoint](CEAROI_PHYS_LOG_audit-checkpoint_v1.md)
+is now prepared for author review with the original-text gaps listed. The
+author's latest direction permits delivery with explicit limitations instead
+of further source-ledger expansion. Its section4 adds three targeted NASA/NIST
+engineering and AI-risk references, separate from the49 terrain records below.
+Only relevant sections were checked; no whole-document ingestion is claimed.
+The obsolete NASA NPR7150.2C page and the SWE-027 page's403 response were
+excluded as substantive support. No source gap is relabelled as complete.
+
 ## Reading this reference
 
 This file and its linked annotation files form one reference package. The
