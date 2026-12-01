@@ -1,0 +1,169 @@
+Terrain code models tests and datasets
+Bounded continuation review on 30 November 2026
+
+Principal result
+
+Keep the native terrain-history, basin and lateral-transport components and
+their focused tests as development assets. All 23 tests passed, but the full
+existing proof FAILED afterward at epoch.bridge(): Unknown recovery registry
+epoch. The pinned append chain has not incorporated the latest governing
+rulings. Its refusal is protective, not a terrain-mathematics failure. Do not
+bypass it or report the whole proof as successful. No terrain is newly accepted.
+
+Approved D01/D02 cleanup is complete. The next removal candidate is a terrain
+checkpoint, D03 below, not document intermediates. No other removal occurred.
+
+Useful now and to retain
+
+1. ChatGPT/world_model/terrain_history.py
+
+NativeLandscape is the current nh119 builder's persistent material/history
+component. It distinguishes bedrock, cover, displacement, pending sediment,
+water and bank state, reroutes changed terrain, preserves fixed controls and
+saves restart state. Keep tests/test_terrain_history.py: its cases exercise
+receiver changes, material movement, cap/cover transitions, finite sediment,
+closed bowls, fixed-node runoff and restart. They establish bounded numerical
+properties, not natural landforms, calibrated coefficients or global scaling.
+
+2. ChatGPT/world_model/terrain_basins.py
+
+Keep finite storage/spill behavior, sediment accommodation and
+tests/test_terrain_basins.py, including shallow water at a 3000 m datum.
+The tests distinguish finite water from dry-ground filling and check volume,
+overflow and pending sediment. The exact earlier failed basin under
+F:/LP-terrain/ChatGPT/world_model/evidence/nh119/basinrepro_r1 remains a useful
+failure witness. Rejected canyon appearance does not invalidate these tests.
+
+3. ChatGPT/world_model/terrain_lateral.py
+
+Keep tests/test_terrain_lateral.py: released bank material remains accounted
+for and geometric credit survives restart. These two cases do not validate
+natural meanders, bank shapes or erosion-rate constants.
+
+4. Complete approved F3 construction
+
+Retain its existing catalog, entire source recipe, controls, accepted sample
+and replay. The native process engine is not an accepted replacement for F3.
+Preserved appearance and numerical operator tests serve different purposes.
+No F3 rebuild was run in this unit.
+
+Needs incorporation or correction
+
+5. Governing rulings and epoch compatibility
+
+nh119/proof.py passed the unit cases and then failed at the registry bridge.
+recovery_steps ends with the earlier full-audit append record. Later governing
+additions are not represented in its pinned chain. Proposed next fix: bind
+each new procedural row and verbatim source, prior counts and serialization,
+proving that previous rulings/geography remain unchanged. Do not merely
+whitelist the current hash or relax source checks. Existing uncommitted work
+in epoch.py must be preserved. No fix was made during this audit unit.
+
+6. Independent analytical cases from ph115
+
+ph115/regression.py has 24 constant-input cover/flux comparisons against
+solve_ivp, relabelled hanging-basin checks and a split-flow diamond. These are
+candidate numerical oracles worth incorporating into maintained tests with
+their assumptions explicit. integrated_column.py is a custom SPACE-like
+equation, not unmodified Landlab. The surrounding regression script also
+depends on its older EvolvingTerrain/HexModelGrid route. Reusing the independent
+cases does not require adopting that entire engine or its coefficients.
+Extraction/rerun of those older cases has not been done here.
+
+7. Proof claim precision
+
+nh119/proof.py checks exact initializer arrays on selected overlapping crops.
+Its rotated-coordinate check only requires finite, different output. The
+reported label orientation_independent_coordinates is stronger than these
+assertions demonstrate. Rename the claim or add an independent oracle.
+This is not full process partition invariance or rotation covariance.
+
+Historical only for this selected continuation route
+
+The current nh119 builder imports native terrain_history/structure/lateral
+and optional terrain_inherited, not ph115's older whole EvolvingTerrain route.
+Keep the older source and useful analytical comparisons as history/reference;
+do not carry it as a second implicitly approved production engine. This is a
+scoped caller observation, not proof of no use anywhere else.
+
+canyon_r4 and canyon_r5 under F:/LP-terrain/ChatGPT/world_model/evidence/nh119
+are historical development outputs. Both BUILD records deny visual
+qualification, author acceptance and propagation. Their recorded basin source
+differs from the current corrected source; r4's builder also differs. Do not
+call them current-source acceptance witnesses. This does not make their
+elevations corrupt or authorize deleting all arrays. Retain BUILD/HISTORY,
+frozen SOURCE, meaningful failure witnesses and usable restart data.
+
+The manufactured initializer/inherited canyon geometry remains experimental,
+not an accepted three-family generator. No new physical parameter, material
+interpretation or terrain method was adopted.
+
+Removal proposal D03
+
+File: F:/LP-terrain/ChatGPT/world_model/evidence/nh119/canyon_r5/out/phase-2.npz
+Size: 32,884,176 bytes
+
+Retain restart.npz, BUILD.json, HISTORY.json, SOURCE and earlier phase files.
+Exact member comparisons found 16 matching physical/forcing members, including
+bedrock, cover, material/datum, controls, pending solids and water state.
+The different members are drainage_area_m2.npy, discharge_m3_per_year.npy,
+last_receivers.npy and metadata.npy. Metadata differs only in the diagnostic
+ledger.receiver_changes: 1,584,140 versus 1,584,225 in the final restart.
+
+The builder saves the phase, performs a final route update and writes
+restart.npz. Its current resume route explicitly loads restart.npz. Thus this
+extra end-of-phase file supplies no different physical landscape, while
+retaining pre-final-routing caches and a diagnostic count snapshot.
+
+Proposed benefit: remove an extra historical checkpoint while keeping the
+selected continuation state. Cost: lose those old cached routing values.
+This is NOT exact-duplicate deletion; copying restart.npz cannot recreate the
+original file. Historical investigations may value the caches, and complete
+other/manual consumer absence is not proved. The author decides that tradeoff.
+Exact identities, differences and retained alternatives are recorded in
+CEAROI_PHYS_LOG_terrain-removal-proposal-d03_v1.json. D03 is not approved and
+has not been removed. No other terrain/code/test/data removal is proposed now.
+
+Approved cleanup and checks
+
+D01/D02 passed complete preflight against the committed proposal and recorded
+approval. Eleven exact files were removed: 84,610,008 logical bytes. The ODT,
+builders, source records and verified gzip remain. Free-space observations
+are recorded without attributing background disk changes as exact reclamation.
+The initial precheck refused an unsupported declaration kind before any
+removal. The supported software_test kind was then used without changing
+the named scope, author approval, retained-copy or identity checks.
+
+The 23 unit cases passed in 8.052 seconds. Overall proof: FAILED at the bridge,
+10.062 seconds total and approximately 208 MB peak job memory. It was not the
+whole contract suite, a morphology review or a source-attested production
+release. No successful full PROOF.json was produced.
+
+The dataset checks streamed exact NPZ member bytes and decoded only the JSON
+metadata member, not terrain arrays. Owner limits were 60 seconds/512 MiB for
+metadata/removal checks and 180 seconds/2 GiB for the numerical proof. CPU
+affinity was four of 32 logical CPUs and numeric threads were one. All owners
+finished with zero active processes. No GPU, installation, subagent or
+regional terrain build was used. Model usage was not independently metered.
+
+External basis and limits
+
+Existing bibliography P05/P06 covers bedrock/alluvium budgets and analytical
+checks, P14 finite basin storage, and P16 hillslope transport with regime
+limits. These support separate operator tests, not conservation as proof of
+landform quality. The native implementation remains a custom reduced model;
+its parameters, forcing, coupling, missing processes and LP suitability are
+not validated by these results. The accepted NIST discipline requires the
+full proof failure to remain visible alongside the useful passed cases.
+
+https://gmd.copernicus.org/articles/10/4577/2017/
+https://esurf.copernicus.org/articles/9/105/2021/
+https://seismo.berkeley.edu/~kirchner/reprints/1999_29_Roering_nonlinear.pdf
+
+Author decisions
+
+Decide whether to remove D03 or retain its historical routing diagnostics.
+Separately, authorize or amend the proposed small epoch-chain reconciliation:
+current procedural append records, epoch source handling and affected tests.
+No terrain production, new method, archive sweep or weakened checks. Ask
+before widening that scope or spending substantial model/token allowance.

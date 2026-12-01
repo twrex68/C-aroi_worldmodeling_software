@@ -1,0 +1,57 @@
+{
+  "id": "D03",
+  "approved": false,
+  "files": [
+    {
+      "path": "F:\\LP-terrain\\ChatGPT\\world_model\\evidence\\nh119\\canyon_r5\\out\\phase-2.npz",
+      "sha256": "5291410517d82a3f2251f07a1c6bb7dbb23f707745fcb460f3f5163981aadc04",
+      "bytes": 32884176
+    }
+  ],
+  "retain": [
+    {
+      "path": "F:\\LP-terrain\\ChatGPT\\world_model\\evidence\\nh119\\canyon_r5\\out\\restart.npz",
+      "sha256": "993351253e15184c2e8481506bd5b12c28e7e2a03ca714096808b8564f76ead0",
+      "bytes": 32884262
+    },
+    "F:\\LP-terrain\\ChatGPT\\world_model\\evidence\\nh119\\canyon_r5\\out\\BUILD.json",
+    "F:\\LP-terrain\\ChatGPT\\world_model\\evidence\\nh119\\canyon_r5\\out\\HISTORY.json",
+    "F:\\LP-terrain\\ChatGPT\\world_model\\evidence\\nh119\\canyon_r5\\out\\SOURCE"
+  ],
+  "unchanged_members": [
+    "bedrock_m.npy",
+    "cap_contact_m.npy",
+    "cover_m.npy",
+    "datum_m.npy",
+    "displacement_m.npy",
+    "fixed.npy",
+    "fixed_surface_m.npy",
+    "forcing_erodibility.npy",
+    "forcing_runoff_m_per_year.npy",
+    "forcing_uplift_m_per_year.npy",
+    "hydraulic_receiver.npy",
+    "outlets.npy",
+    "pending_solid_m3.npy",
+    "strength.npy",
+    "water_stage_m.npy",
+    "water_storage_m3.npy"
+  ],
+  "changed_members": [
+    "discharge_m3_per_year.npy",
+    "drainage_area_m2.npy",
+    "last_receivers.npy",
+    "metadata.npy"
+  ],
+  "metadata_changes": [
+    {
+      "field": "ledger.receiver_changes",
+      "phase_value": 1584140,
+      "restart_value": 1584225
+    }
+  ],
+  "reason": "Extra end-of-phase checkpoint; selected current builder resumes from restart.npz. All 16 physical/forcing state members match the retained restart.",
+  "lost_if_removed": "Pre-final-routing caches and receiver-change count. This is not a byte-identical duplicate and copying restart.npz cannot restore it exactly.",
+  "consumer_check_scope": "Current nh119 build and selected native tests only; whole-project/manual consumer absence not proved.",
+  "bytes_proposed": 32884176,
+  "condition": "Author approval and fresh identity/active-use checks before removal."
+}

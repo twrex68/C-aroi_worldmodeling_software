@@ -25,6 +25,12 @@ Older dated README/prompt entries remain historical where superseded. The
 canonical human-facing checkpoint is:
 ChatGPT/physical_model/terrain-audit-2026-11-30/CEAROI_PHYS_LOG_audit-checkpoint_v1.odt
 
+Latest bounded terrain review: the 23 native-history/basin/lateral unit tests
+passed, but the complete proof failed at the registry-epoch compatibility
+chain. The current governing additions need incorporation before this route
+can pass its proof. Do not bypass the guard or infer production readiness.
+See ChatGPT/physical_model/terrain-audit-2026-11-30/CEAROI_PHYS_LOG_terrain-continuation-review_v1.txt.
+
 Targets and standing constraints
 
 Retain actual 50 m global land terrain, with finer approved local refinement.
