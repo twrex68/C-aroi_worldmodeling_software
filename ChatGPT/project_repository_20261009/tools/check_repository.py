@@ -38,6 +38,8 @@ def lfs_paths():
         "range rough side descriptions.ods",
         # Reviewed human-facing checkpoint, stored with the existing LFS policy.
         "ChatGPT/physical_model/terrain-audit-2026-11-30/CEAROI_PHYS_LOG_audit-checkpoint_v1.odt",
+        "ChatGPT/physical_model/terrain-audit-2026-11-30/CEAROI_PHYS_LOG_final-assessment_v1.odt",
+        "ChatGPT/physical_model/terrain-audit-2026-11-30/CEAROI_PHYS_LOG_final-inventory_v1.ods",
     }
 
 

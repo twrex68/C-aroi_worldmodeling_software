@@ -1,5 +1,5 @@
 Cearoi World Modeling Software
-Current project entry point updated 30 November 2026
+Current project entry point updated 1 December 2026
 
 Purpose
 
@@ -15,20 +15,24 @@ Terrain production is paused for the physical-model audit and cleanup review.
 The author accepted section 4 of the audit checkpoint: separate readiness
 claims, bound investigations by decisions, evaluate complete existing work
 before replacement, and require source-backed model claims with author review.
-The continuation audit now prioritizes what remains useful, what must be
-incorporated, what is historical only and what may be removed after approval.
+The consolidated retention audit is complete for author review. It identifies
+what is useful, what needs incorporation, what is historical only and what
+may be removed after approval, with explicit scan and validation limits.
 Source counts, bank counts and passing software checks are not the product.
 
 Read prompts/CEAROI_CURRENT_GATES.txt before any task. It is the current
 authority for testing, model usage, audit scope, compaction, removal and review.
 Older dated README/prompt entries remain historical where superseded. The
-canonical human-facing checkpoint is:
-ChatGPT/physical_model/terrain-audit-2026-11-30/CEAROI_PHYS_LOG_audit-checkpoint_v1.odt
+canonical human-facing assessment and complete inventory are:
+ChatGPT/physical_model/terrain-audit-2026-11-30/CEAROI_PHYS_LOG_final-assessment_v1.odt
+ChatGPT/physical_model/terrain-audit-2026-11-30/CEAROI_PHYS_LOG_final-inventory_v1.ods
 
-Latest bounded terrain review: the 23 native-history/basin/lateral unit tests
-passed, but the complete proof failed at the registry-epoch compatibility
-chain. The current governing additions need incorporation before this route
-can pass its proof. Do not bypass the guard or infer production readiness.
+The bounded registry repair is closed. Its 21 checks and 23 native-history/
+basin/lateral tests passed together; that is not terrain acceptance. All 15
+F3 recipe sources and the exact accepted sample matched their catalog.
+D01-D04 removals are complete; D05 and any further cleanup require review.
+Production remains held. Do not reopen the audit as an exhaustive source or
+reference-bank campaign, or infer readiness from software/inventory counts.
 See ChatGPT/physical_model/terrain-audit-2026-11-30/CEAROI_PHYS_LOG_terrain-continuation-review_v1.txt.
 
 Targets and standing constraints
