@@ -15,6 +15,9 @@ ACTUAL_TERRAIN_APPEND_SHA256='4e108d693797efc6decac27666874ff6c870f1aabd10e17a8e
 PROCESS_FORMATION_APPEND_SHA256='6d676634820428381179b7736f4a7c69d7213bf37eac573bff56c37bfde4e99a'
 LANDLAB_INSTALL_APPEND_SHA256='94798b86c3e7e6a4453dc154522b0017be42b20486740a4c1a233b0311866f1f'
 F3_RECOVERY_ARCHITECTURE_APPEND_SHA256='b3fd1a0b2c7ebb812c912abd4dc8e664de520306657f6006f7767a351843942e'
+THREE_FAMILY_IMPLEMENTATION_APPEND_SHA256='bdff072bc27673a67245d889dde73ab0f1fe64005b2ebc42984606a88d42afac'
+FULL_TERRAIN_AUDIT_APPEND_SHA256='2836de44b336ebe06a54511fd9eb5ed59dc198619c4f3e18ce6e791a77b510c6'
+AUDIT_CONTINUATION_APPEND_SHA256='1a74174825929bddd33da48c39f7bfb8d5d8d5fefa9da8c57cd980972191eeb0'
 POLICY_IDENTIFIER='OBL-20261129-CARVER-READINESS-REFERENCE-POLICY'
 POLICY_QUOTE='Adopt the revised plan, update the qualification requirements, and resume work on the LP carvers. Keep the approved F3 quality and all my terrain rulings, and collect further references where testing shows a need.'
 POLICY_SOURCE='ChatGPT/world_model/obligations/records/CARVER_READINESS_POLICY_2026-11-29.md'
@@ -88,7 +91,10 @@ def recovery_steps():
         ('ACTUAL_TERRAIN_REGISTRY_APPEND_2026-11-29.json',ACTUAL_TERRAIN_APPEND_SHA256),
         ('PROCESS_FORMATION_REGISTRY_APPEND_2026-11-29.json',PROCESS_FORMATION_APPEND_SHA256),
         ('LANDLAB_INSTALL_REGISTRY_APPEND_2026-11-29.json',LANDLAB_INSTALL_APPEND_SHA256),
-        ('F3_RECOVERY_ARCHITECTURE_REGISTRY_APPEND_2026-11-29.json',F3_RECOVERY_ARCHITECTURE_APPEND_SHA256)):
+        ('F3_RECOVERY_ARCHITECTURE_REGISTRY_APPEND_2026-11-29.json',F3_RECOVERY_ARCHITECTURE_APPEND_SHA256),
+        ('THREE_FAMILY_IMPLEMENTATION_REGISTRY_APPEND_2026-11-30.json',THREE_FAMILY_IMPLEMENTATION_APPEND_SHA256),
+        ('CEAROI_PHYS_LOG_audit-registry-append_v1.json',FULL_TERRAIN_AUDIT_APPEND_SHA256),
+        ('AUDIT_CONTINUATION_REGISTRY_APPEND_2026-11-30.json',AUDIT_CONTINUATION_APPEND_SHA256)):
         path=HERE/'records'/name
         if file_identity(path)['sha256']!=digest:
             raise ValueError('Recovery append record changed')
@@ -119,8 +125,21 @@ def recovery_predecessor(raw, steps=None, root=None):
         if digest!=step['row_sha256'] or row['obligation_id']!=step['obligation_id']:
             raise ValueError('Recovery decision changed')
         source=root/step['source_file']
+        text=source.read_text(encoding='utf-8')
+        mode=step.get('source_mode')
+        if mode=='whole_file':
+            quoted=text
+            expected=step['author_verbatim']
+        elif mode is None:
+            quoted=text.splitlines()[step['source_line']-1]
+            expected='> '+step['author_verbatim']
+        elif mode in ('plain_line','answer_line'):
+            quoted=text.splitlines()[step['source_line']-1]
+            expected=('Author answer: ' if mode=='answer_line' else '')+step['author_verbatim']
+        else:
+            raise ValueError('Unknown recovery author source mode')
         if (file_identity(source)!=step['source_identity'] or
-            source.read_text(encoding='utf-8').splitlines()[step['source_line']-1]!='> '+step['author_verbatim']):
+            quoted!=expected):
             raise ValueError('Recovery author source changed')
         current['obligations'].pop()
         current['meta']['counts']=step['prior_counts']

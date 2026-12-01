@@ -112,6 +112,74 @@ class RegistryEpochTests(unittest.TestCase):
             with self.assertRaises((OSError,ValueError)):
                 epoch.recovery_predecessor(raw,steps,root)
 
+    def source_transition(self,root,text,quote,mode=None):
+        source=root/'source.txt';source.write_text(text,encoding='utf-8')
+        previous=dict(meta=dict(counts={}),obligations=[])
+        row=dict(obligation_id='audit',author_verbatim=quote)
+        current=dict(meta=dict(counts={'rows':1}),obligations=[row])
+        encode=lambda value:(json.dumps(value,indent=1,ensure_ascii=False)+'\n').encode()
+        before=encode(previous);after=encode(current)
+        step=dict(previous_registry_sha256=hashlib.sha256(before).hexdigest(),
+            current_registry_sha256=hashlib.sha256(after).hexdigest(),
+            row_sha256=hashlib.sha256(json.dumps(row,sort_keys=True,ensure_ascii=False).encode()).hexdigest(),
+            obligation_id='audit',source_file='source.txt',source_line=1,
+            source_identity=file_identity(source),author_verbatim=quote,prior_counts={},
+            prior_serialization=dict(indent=1,ensure_ascii=False,trailing_newline=True,newline='\n'))
+        if mode is not None:step['source_mode']=mode
+        return before,after,step
+
+    def test_multiline_audit_source_is_exact(self):
+        with tempfile.TemporaryDirectory() as name:
+            root=Path(name);text='First instruction\nSecond instruction\n'
+            before,after,step=self.source_transition(root,text,text,'whole_file')
+            with patch.object(epoch,'REFERENCE_POLICY',hashlib.sha256(before).hexdigest()):
+                recovered,_=epoch.recovery_predecessor(after,[step],root)
+                self.assertEqual(recovered,before)
+                (root/'source.txt').write_text(text+'Added instruction\n',encoding='utf-8')
+                with self.assertRaisesRegex(ValueError,'author source changed'):
+                    epoch.recovery_predecessor(after,[step],root)
+
+    def test_line_source_keeps_quote_marker_and_rejects_unknown_mode(self):
+        with tempfile.TemporaryDirectory() as name:
+            root=Path(name)
+            for text,mode,valid in [('> Instruction\n',None,True),
+                                    ('Instruction\n',None,False),
+                                    ('> Instruction\n','unknown',False)]:
+                with self.subTest(text=text,mode=mode):
+                    before,after,step=self.source_transition(root,text,'Instruction',mode)
+                    with patch.object(epoch,'REFERENCE_POLICY',hashlib.sha256(before).hexdigest()):
+                        if valid:
+                            self.assertEqual(epoch.recovery_predecessor(after,[step],root)[0],before)
+                        else:
+                            with self.assertRaises(ValueError):
+                                epoch.recovery_predecessor(after,[step],root)
+
+    def test_plain_author_sources_are_exact_and_tamper_evident(self):
+        cases=[('Instruction\n','plain_line',True),
+               ('Author answer: Instruction\n','answer_line',True),
+               ('> Instruction\n','plain_line',False),
+               ('Instruction\n','answer_line',False),
+               ('Assistant answer: Instruction\n','answer_line',False)]
+        for text,mode,valid in cases:
+            with self.subTest(mode=mode,text=text),tempfile.TemporaryDirectory() as name:
+                root=Path(name)
+                before,after,step=self.source_transition(root,text,'Instruction',mode)
+                with patch.object(epoch,'REFERENCE_POLICY',hashlib.sha256(before).hexdigest()):
+                    if not valid:
+                        with self.assertRaises(ValueError):
+                            epoch.recovery_predecessor(after,[step],root)
+                        continue
+                    self.assertEqual(epoch.recovery_predecessor(after,[step],root)[0],before)
+                    (root/'source.txt').write_text(text+'Unapproved addition\n',encoding='utf-8')
+                    with self.assertRaisesRegex(ValueError,'author source changed'):
+                        epoch.recovery_predecessor(after,[step],root)
+
+    def test_unrecorded_future_append_is_still_rejected(self):
+        current=json.loads((epoch.HERE/'REGISTRY.json').read_bytes())
+        current['obligations'].append(dict(obligation_id='unapproved-future'))
+        with self.assertRaisesRegex(ValueError,'Unknown recovery registry epoch'):
+            epoch.recovery_predecessor(json.dumps(current).encode())
+
     def test_unbridged_local_wave_cannot_shadow_or_defer(self):
         with patch.object(epoch,'bridge',return_value=dict(current_registry_sha256='restored')):
             wave=dict(registry='future',products=[dict(registry='future',tile=[1,2])],deferred=[dict(tile=[3,4])])
