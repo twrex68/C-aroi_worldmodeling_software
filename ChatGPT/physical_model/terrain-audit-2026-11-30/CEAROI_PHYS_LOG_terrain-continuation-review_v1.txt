@@ -1,6 +1,91 @@
 Terrain code models tests and datasets
 Bounded continuation review on 30 November 2026
 
+Continuation on 1 December 2026: district dispatch and water controls
+
+The registry repair and D03 removal are closed, as recorded in commit
+938d560cd. Their pending status in the original 30 November review below is
+historical. This continuation inspects existing operative code and selected
+test assertions; it changes no producer, profile, registry or terrain dataset.
+
+Useful and already integrated
+
+district_carver.execute dispatches distinct requests to the LP binding,
+waterway, divergent-lake, river-course and other specialized adapters. The
+generic component route still imports v130 and selects v153 for network-first
+execution. Its older named producer dependencies are not automatically dead
+code. Do not bulk-delete versioned plains sources on filename age alone.
+The dispatcher and some tests have pre-existing working changes; they were
+read and left unchanged, not silently included in this audit commit.
+
+lp_district_window.execute_binding combines authored map groups, overlap,
+ruled patches, adjoining-plain blends, accepted/reserved level plains and
+optional named-lake/river guides. It records source and adapter identities
+and durable restart state. Its operation='carve' branch explicitly refuses
+height dispatch pending qualified relief, feature roles, heights and drainage.
+Retain this binding/control machinery and its refusal. A successful bind is
+not a built district. This hold is specific to that route; specialized
+waterway and other adapter entry points are separate branches.
+
+lp_waterway preserves named-lake relative depths under their assigned stages
+and carries the signed Saral-Carrand longitudinal fall pattern to the current
+lake endpoints. lp_north_waterway has the northern reaches, lake approaches
+and shared confluence/turn surface. Retain both and their accepted control
+inputs; do not recreate approved lake depths to repair a different generator.
+This was a source review, not a fresh audit of those large depth payloads.
+
+What the waterway checks prove and leave open
+
+sectional_clearance checks contiguous central width/depth spans and the
+orientation of intervening sampled quads. The saved Saral state distinguishes
+clearance/geometry holds from cross sections built. Its footprint explicitly
+leaves dry banks, swept bends, tributary confluences and flow open. Northern
+states also describe bounded sections and leave currents to hydrology.
+Both routes set scientific_acceptance=False. The cargo report explicitly
+sets resolved_current=False and powered_round_trip_proven=False.
+
+The trial depth is 5 m. It is described as illustrative, not as an approved
+loaded-vessel draught. The signed D-111 navigation profile preserves the
+80 ft length, 30 ft beam and multiple-vessel passage ruling, but its loaded
+draught, under-keel clearance and lateral-clearance fields are null. A
+conservative width formula currently supplies a trial lateral allowance.
+Those trial assumptions must not become authored design requirements by
+repetition. Handling of the missing draught/clearance values was surfaced
+to the author; it does not block this audit and no value was adopted here.
+
+Tests and disposition
+
+Retain test_lp_terrain_bindings: its manufactured entry test checks ruling
+fields, durable resume and refusal of an unqualified height carve. Retain
+test_lp_waterway for overlapping sections, stage/depth ownership, clearance
+failure, folded geometry, gate-before-read and interrupted restart. Retain
+the northern and named-lake control tests for common surfaces, unsounded
+samples and lake identity/relative-depth handling. These cases address useful
+software/control risks; none establishes natural district morphology or
+powered cargo passage. Their source assertions were inspected; no new test
+pass, regional coverage measurement or fresh numerical proof is claimed.
+
+The engineering gap is composition into actual district relief with carried
+water controls and appropriate passage checks, rather than an absence of
+bindings, signed lake beds or waterway builders. The separate native-history
+prototype does not fill that gap merely by passing its conservation tests.
+Keep the existing F3-derived fjord integration and the useful control/test
+components; treat failed morphology outputs as historical evidence. No new
+file-removal candidate or replacement architecture is proposed in this slice.
+
+This interpretation follows the existing Landlab component-framework reference
+(https://esurf.copernicus.org/articles/5/21/2017/) and the accepted scoped SSDF
+practice (https://csrc.nist.gov/pubs/sp/800/218/final): component behavior,
+integration behavior and terrain acceptance need distinct evidence. Neither
+reference validates these custom terrain laws or supplies vessel dimensions.
+No new reference procurement, imports of numerical models, array decoding,
+test job, hardware-heavy work, subagent or deletion occurred. Scope was the
+dispatch branches, binding/carve boundary, two waterway adapters, navigation
+profile and selected corresponding tests. It was not an exhaustive audit of
+every adapter, hydrology solver or retained dataset.
+
+Original 30 November review follows unchanged
+
 Principal result
 
 Keep the native terrain-history, basin and lateral-transport components and
