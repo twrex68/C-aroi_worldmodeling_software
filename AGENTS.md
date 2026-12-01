@@ -1,10 +1,16 @@
-Current amendment dated 30 November 2026: read prompts/CEAROI_CURRENT_GATES.txt
+Current amendment dated 1 December 2026: read prompts/CEAROI_CURRENT_GATES.txt
 before the historical rules below. The author accepted audit checkpoint
 section 4. Larger model/token work needs justified prior approval. Default
 tests use approximately 30 percent aggregate CPU and RAM, up to 30 minutes;
 GPU use needs separate clarification. Every removal needs prior approval of
 an explained, named set, including duplicates and temporary files. The author
 governs decisions. Review documents use ODT, sheets ODS, simple notes plain text.
+
+Current terrain continuation: read ChatGPT/world_model/README.txt and
+ChatGPT/world_model/TERRAIN_CONTINUATION_PROMPT.txt. The justified architecture
+is delivered as CEAROI_LP_TERRAIN_PLAN_ARCHITECTURE_2026-12-01.odt in the current
+physical audit folder, for author review before a new scientific coupling run.
+Cargo detail review follows hydrology carving; authored widths/depths remain.
 
 # Cëaroi project instructions
 

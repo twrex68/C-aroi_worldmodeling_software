@@ -1,0 +1,354 @@
+LP terrain: plan and architecture for author review
+1 December 2026 | Proposed scientific integration; existing rulings preserved
+
+1. Decision and intended result
+
+Recommendation: retain the complete approved F3 construction and the existing
+world controls, then use one constrained terrain framework with different
+formation policies for each terrain family. Reuse public, documented physical
+operators where they fit. Do not build another independent whole-model engine,
+restart from the rejected dendritic surface, or require a new reference-bank
+campaign before producing actual terrain.
+
+The immediate terrain product remains three contrasting families together:
+canyon/mesa, sharp mountain/front-range, and hill-to-plain. They must be actual
+50 m terrain, with floors, walls, ridges and adjoining ground working together.
+Review them against the approved F3 detail and applicable Boulder/reference
+terrain before expanding production. The original F3 acceptance remains exact;
+it does not automatically accept a descendant or another terrain family.
+
+This document proposes the remaining integration. It is not a claim that the
+three families are solved, that Landlab alone will produce the requested
+appearance, or that the full LP build is ready. The cleanup and small policy
+changes are authorized; a new scientific coupling and real terrain experiment
+will follow the author's review of this plan.
+
+The author has settled the cargo question for this stage. Existing river
+depths and widths remain controls, including the broad Saral-Carrand connector
+and larger northern system. Detailed cargo clearance and current analysis
+will be revisited after hydrology carving. The illustrative 5 m trial is not
+a critical terrain test. No new vessel-parameter decision is required now.
+
+Why this direction: the audit found reusable construction, bindings, lake
+controls, storage and tests, but repeated failure to compose them into natural
+terrain. F3 supplies an approved construction example; a passing drainage or
+conservation test supplies a narrower result. Replacing both distinctions
+with another numerical target campaign would repeat the observed failure.
+NASA distinguishes verification against requirements from validation for
+intended use [6]. That distinction supports the separate review gates below;
+it does not itself validate any terrain model.
+
+Review requested: approve or amend this architecture and its first bounded
+integration step. Existing terrain rulings and the F3 quality standard do not
+need to be decided again. No further terrain-geography clarification has been
+identified by this cleanup. Any later conflict will be presented at its actual
+location with the affected ruling and the concrete alternatives.
+
+
+2. What is retained and how it fits
+
+The active component catalog is ChatGPT/world_model/terrain_components.json.
+README.txt and TERRAIN_CONTINUATION_PROMPT.txt give the continuation rules.
+They connect the following existing work rather than declaring a new engine.
+
+Approved construction: preserve the complete LP-F3-v5 source/input catalog,
+accepted sample and replay evidence. Retain the F3-derived ordinary-fjord
+integration, ownership masks, bank exclusions, seams and recut sequence. An
+isolated relief/noise helper is not the complete approved construction.
+
+World authority: retain current obligations, original author maps, coordinate
+registration, datum contracts, district bindings, individual block rulings,
+plain blends, named lake beds/stages and mandatory river systems. These are
+inputs, not terrain that can be replaced by an attractive generic surface.
+Preserve the five purple-block blends and eight individual block decisions,
+fjord/rift outlines and overlaps, revised banks/openings, LP-F4 dry inland
+valley, offshore-valley rulings, high-plain grading and divergent lake outlets.
+Use exact stored controls where approximate conversation summaries differ.
+
+Existing producers: retain district_carver, lp_district_window, network_first,
+the level and rolling plain forms, registered ranges and actual imported
+version dependencies. Older v130/v153 source names do not establish dead code.
+A binding route that refuses unqualified height carving must continue to
+refuse it until that integration is supplied.
+
+Water: incorporate the named-lake controls, signed channel courses, northern
+shared confluence/turn surface and cross-section builders into district relief.
+Keep terrain elevation, submerged bed and water surface as distinct fields.
+Preserve exact stages and relative lake depths. Inconsistent masks, folded
+geometry, bed above water or violated authored width controls remain errors.
+
+Experimental helpers: retain terrain_history, terrain_basins, terrain_lateral,
+their regression tests and exact failure witnesses. They provide material,
+finite-storage and bank-state work, not an accepted whole terrain generator.
+Some useful helpers remain inside tf111 modules; retain those imports until a
+real need justifies a small extraction. Retirement of its whole-model outputs
+does not mean indiscriminate deletion of every function in those modules.
+
+Infrastructure: reuse checkpoint journals, saved-output readback, ownership,
+publication checks, resource ownership and restart machinery. Keep qualified
+references, exclusions, licences and measurement contracts. The installed
+Landlab environment remains available; no installation is proposed.
+
+Retirement: failed LV87, QR91, CD106, AD107 and TF111 whole-family surfaces are
+historical evidence, not candidate seeds or restarts. Keep their source and
+failure explanation in version control/cold custody as appropriate. Current
+quality guards reject known failed ancestry; this is not a classifier capable
+of detecting secretly transformed or undeclared geometry.
+
+
+3. Proposed construction architecture
+
+A. Authority and regional structure
+Bind fixed geography, terrain classes, stages, required main river routes and
+land/water ownership first. Establish coherent uplift, structural orientation,
+material contacts and broad receiving levels across a region. Raised original
+mountain cores rise with their regional base; do not bury them beneath an
+unrelated smooth uplift blanket. Grade the high plains into adjoining classes
+according to the author's ruling rather than a constant-height border.
+
+B. One persistent state and one owner for each process
+Carry bedrock, mobile cover, displacement, material identity, finite water and
+sediment through time. Adapt retained state to an operator interface instead
+of maintaining two competing landscape engines. Each timestep has one owner
+for erosion/deposition and one water/solid ledger, so a custom helper and a
+library component cannot both remove the same material. Protect fixed author
+controls inside the update, not by an unaccounted final overwrite.
+
+C. Coupled changes rather than a permanent fine drainage stencil
+The proposed cycle is uplift/forcing, weathering and hillslope movement,
+runoff/storage/spill, channel incision and sediment transport, bank or slope
+failure where applicable, then renewed routing on the changed terrain. Floors,
+walls and divides evolve together. The mandatory main systems remain present;
+tributaries respond to changing terrain. Do not keep an arbitrary initial fine
+dendritic tree unchanged while erosion exaggerates it. Do not fill large dry
+hollows with invented ground merely to make every cell drain.
+
+D. Public physical operators, with a specific compatibility proof
+Prefer documented Landlab operators for applicable bedrock/alluvial transport,
+weathering and soil-mantled slope transport. SPACE explicitly models bedrock
+and alluvium and exchanges sediment between nodes [1]. This is a reason to
+evaluate its public interface rather than duplicate private solver helpers.
+Landlab's component framework supports such composition [2]. Neither source
+guarantees F3 visual quality, calibrated coefficients or appropriate bare-rock
+mountain processes.
+
+Critical limitation: public SPACE rejects route-to-multiple receiver grids [3].
+The retained native MFD routing cannot be plugged into it unchanged. Proposed
+adapter: supported single-receiver channel routing, with finite lakes and
+their authored multiple outlets represented as explicit boundary exchanges.
+Prove water/sediment accounting, units, outlet splitting and fixed-stage
+behavior before accepting that adapter. If it cannot represent the rulings,
+report the mismatch rather than silently converting a divergent lake to one
+outlet or launching another custom solver campaign.
+
+E. Bounded refinement and composition
+Use regional context for large structures and boundary fluxes, then generate
+and refine the native 50 m field. Coarse upsampling does not create 50 m detail.
+Independent noisy tiles plus rough seam strips are not a substitute for a
+coherent region. Use existing ownership/composition machinery; compare shared
+areas on two extents and verify receiving routes and controls after assembly.
+Parameterize geological episodes compactly; do not simulate an arbitrary full
+geological history at tiny timesteps merely to accumulate visual texture.
+
+
+4. How district families differ
+
+Fjord country: use the complete F3 bank/valley, upland detail, integration and
+recut construction. Preserve the authored channel network, branch exclusions,
+revised open passages, sills and fixed sea stage. The northern offshore valley
+blends into the shelf; the southeastern valley stays deep to the shelf edge.
+Glacial valley cross-sections and rock relief need appropriate construction;
+a fluvial-only operator is not a replacement for the approved glacial form.
+
+Sharp mountains and front range: structural ridges and exposed rock govern
+the framework. Incising catchments must cut through the first mountain layer
+to the plains where required. Build crest continuity, asymmetric flanks,
+headwaters, tributary junctions and connected canyon mouths together. Use the
+accepted Boulder County elevation reference for applicable mountain-front and
+canyon detail. Trail GPX/GTX tracks alone are not an elevation model. Compare
+equivalent terrain roles and resolution; do not copy Earth elevations into
+authored world heights or treat Boulder as a glacial-alpine calibration.
+
+Canyon and mesa: give material layers and contacts an explicit role. Couple
+channel incision, exposed walls, resistant caps, headcuts, retreat and sediment
+removal. The target is irregular connected remnants and real valley hierarchy,
+not rounded ridges around repeated stamped branches. Floors, walls and ridges
+must improve together. Soil creep alone cannot represent cliffs and bare rock.
+
+Hill to plain: use weathering, cover and transport for soil-mantled slopes,
+with receiving valleys and the correct low-relief regional grade. Nonlinear
+slope transport has an empirical basis for soil-mantled hillslopes [5]; it
+must not be assumed applicable to every exposed-rock district. Keep registered
+level-interior plains distinct from rolling plains. A generic noise amplitude
+must not overwhelm their much gentler accepted measurement ranges.
+
+Raised LP-1: apply its regional elevation and original mountain cores first,
+preserve assigned lake surfaces/depths, grade navigable connectors and blend
+outward into high plains and neighboring classes. The uplifted plain, high
+plains and depressed rift seabed are separate authored landforms.
+
+Other districts and contacts: islands, riftlands, coastal plains, shorelines,
+shelves and basin terrain retain their own roles, scales and controls. Reuse
+the common data/ownership machinery, not one universal shape generator. The
+five eastern coastal joins must show the actual land-sea transition and
+surrounding geography in review, not an unlabeled strip of rough texture.
+
+These family policies are project design inferences from the accepted forms,
+reference roles and process limits. They are proposed construction rules, not
+new empirically validated models. Additional references are justified only
+where a specific family comparison exposes missing support.
+
+
+5. Execution sequence and review gates
+
+Stage 0 — preserve and clean up (authorized now).
+Keep exact F3 and current controls live; retire failed terrain inputs; archive
+noncritical history with verified restore manifests. Apply the cargo deferral
+and update active component/continuation documentation. No new terrain run is
+needed to complete this stage.
+
+Stage 1 — one interface proof (after architecture review).
+Use the existing installed environment and retained state. Run small
+manufactured channel, closed-basin and divergent-outlet cases through the
+proposed public operator boundary. Verify accounting, fixed stages, supported
+routing, changing receivers, interrupted restart and timestep sensitivity.
+Reuse existing tests wherever possible. Limit the first proof to one owned
+job, at most 600 seconds/4 GiB/four CPUs; if it fails, identify the specific
+interface defect or incompatible assumption before proposing further work.
+No new whole-engine implementation or reference procurement is in this step.
+
+Stage 2 — actual three-family terrain.
+Construct the three existing comparison roles at native 50 m from coherent
+regional context. Use the complete F3 construction as the fjord/detail control
+and applicable real references alongside the actual generated families. Keep
+the original reference and control identities with each output. Review at a
+common physical scale with elevation, hillshade, drainage and plain-language
+captions that state exactly what is being evaluated.
+
+Do not label a smooth target, a diagnostic-only export, or a passing histogram
+as completion of this product. Stop at the agreed execution bound if the
+construction still produces repetitive branches, raking marks, artificial
+terraces or large dry-hollow fills. Preserve the failing evidence and give a
+bounded correction proposal; do not silently begin another expensive sweep.
+The real-run footprint and runtime estimate will be presented after Stage 1,
+when there is evidence for them, rather than invented now.
+
+Stage 3 — expand by actual contacts.
+After author approval of the three-family terrain, continue remaining LP-1
+edge fills, district interiors, fjord branches and five eastern coastal joins
+using the accepted family methods. Carry the authored rivers, lake ownership,
+grades and cargo width/depth controls during construction. Re-analyze loaded
+passage and currents once hydrology is carved. Expand through islands and
+shore/shelf joins, then the full LP coverage. Other continents and bathymetry
+follow with their own controls; existing marine resolutions are not silently
+changed to 50 m. Attempt 27 and final sea polygons remain held.
+
+Default resource policy: aggregate CPU and RAM each about 30%; GPU authority
+separate. Existing owned-job ceilings remain 600 seconds, 4 GiB and four CPUs,
+with one native numerical thread. Obtain approval for extended runs beyond
+30 minutes or larger resources. Model/token-heavy audits, parallel agents and
+reference campaigns require a justified scope and approval, not routine use.
+
+
+6. Evidence, testing and retention
+
+Software verification: use affected contract tests and saved-output readback
+for masks, coordinate registration, stages, material/water accounting, required
+routes, publication guards and restart. An input-only bind is not a carved
+district. Test scope and failures must be reported exactly. A local interface
+change does not justify repeating every unrelated test in the repository.
+
+Scientific applicability: identify each operator's material, process and
+boundary assumptions. Check timestep/extent sensitivity where the new coupling
+can change results. Finite lake storage must remain distinct from altering
+ground heights to remove a pit. Fill-Spill-Merge demonstrates the importance
+of explicit depression storage and overflow [4]; the retained custom basin
+implementation is not thereby independently validated.
+
+Visual acceptance: the author judges actual three-family terrain against the
+approved F3 fidelity and applicable references. Software tests and source-bank
+qualification cannot grant that decision. Evaluate visible crest/floor/wall
+structure, tributary hierarchy, natural variation and artifacts at the same
+physical scale, together with the saved elevation and control evidence.
+
+Coverage: only completed, saved, read-back and accepted family integration
+counts toward the full LP build. Keep engineering pass, scientific limitations,
+author acceptance and geographical coverage as distinct statements. Scoped
+NIST SSDF/AI risk practices support provenance, review and honest evidence [7];
+no formal NIST compliance or terrain validity is claimed.
+
+Cold custody: archive unique noncritical historical data instead of destroying
+it. Store original root/relative path, size, timestamp and SHA-256 per member.
+Read every member back before pruning an unchanged live original. Keep changed,
+locked or unresolved critical inputs in place. Restore exact bytes when an
+old historical consumer needs its old path; do not rewrite signed receipts.
+
+The current archive set is based on the completed audit plus current control
+and tracked-file protection. Some large older work fields and main-run files
+remain protected by dependency closure; their age is not sufficient evidence
+to remove them. Duplicate source copies pinned to historical receipts are
+not blindly merged. Caches with regenerating source can be archived/pruned;
+sourceless bytecode remains held. Qualified references, live controls, useful
+test oracles and working source stay available.
+
+Cold storage is F:/LP-terrain/cold-archives/terrain-20261201-ar01e. ZIP64 member
+manifests and verification/result sidecars are the custody record. The separate
+cleanup receipt gives actual completed counts and outstanding holds; planned
+counts in this document must not be mistaken for completed movement. Preserve
+all new working changes in a scoped local commit, excluding unrelated edits.
+
+
+7. External basis and limits of the recommendation
+
+[1] Shobe, Tucker and Barnhart (2017), The SPACE 1.0 model, GMD 10, 4577-4604.
+https://gmd.copernicus.org/articles/10/4577/2017/
+Basis: coupled sediment transport and bedrock/alluvial evolution. Project
+inference: evaluate the public component instead of duplicating its internals.
+Limit: this does not provide glacial construction, every slope-failure process,
+world-specific calibration, or evidence of the requested final appearance.
+
+[2] Hobley and colleagues (2017), Creative computing with Landlab, ESurf 5, 21-46.
+https://esurf.copernicus.org/articles/5/21/2017/
+Basis: a component-based modeling framework. Project inference: adapt retained
+world state and controls to established components instead of another engine.
+Limit: component interoperability is not scientific validation of a new coupling.
+
+[3] Official Landlab SPACE API and source, reviewed 1 December 2026.
+https://landlab.csdms.io/generated/api/landlab.components.space.space.html
+https://landlab.csdms.io/_modules/landlab/components/space/space.html
+Basis: documented public stepping interface and explicit rejection of multiple
+receiver arrays. Project inference: a supported routing/boundary adapter needs
+proof. Check the installed version as well as current documentation before use.
+
+[4] Barnes and colleagues (2021), Fill-Spill-Merge, ESurf 9, 105-121.
+https://esurf.copernicus.org/articles/9/105/2021/
+Basis: flow and finite storage through depression hierarchies. Project
+inference: keep water storage/overflow distinct from artificial ground filling.
+Limit: a general storage algorithm does not establish authored outlet geometry,
+lake hydraulics or the custom basin implementation's correctness.
+
+[5] Roering, Kirchner and Dietrich (1999), Evidence for nonlinear, diffusive
+sediment transport on hillslopes and implications for landscape morphology.
+https://seismo.berkeley.edu/~kirchner/reprints/1999_29_Roering_nonlinear.pdf
+Basis: nonlinear transport on soil-mantled hillslopes. Project inference: use
+appropriate slope transport in hill/plain ground, not indiscriminate smoothing
+of bare-rock cliffs and sharp mountain crests.
+
+[6] NASA Systems Engineering Handbook, online fundamentals and technical
+management chapters.
+https://www.nasa.gov/reference/2-0-fundamentals-of-systems-engineering/
+https://www.nasa.gov/reference/6-0-crosscutting-technical-management/
+Basis: verification/validation distinction and proportional decision analysis.
+Project inference: separate proof types, bounded next steps and explicit review;
+avoid a heavyweight source/qualification campaign unrelated to the next decision.
+
+[7] NIST SP 800-218 SSDF 1.1; NIST AI 600-1 (2024).
+https://csrc.nist.gov/pubs/sp/800/218/final
+https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf
+Basis: already-authorized scoped engineering and AI risk references. Apply
+provenance, testing, review and uncertainty practices. They supply no terrain
+law, geological parameter or basis for calling this project formally compliant.
+
+Existing annotated project bibliography remains the broader source record.
+This focused list explains the proposed changes; it does not replace that
+bibliography or reopen its bookkeeping as a separate workstream.

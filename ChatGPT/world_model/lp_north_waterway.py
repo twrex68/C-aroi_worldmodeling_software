@@ -242,6 +242,7 @@ def execute_turn(profile,root,out,code,resume,on_phase):
     state = dict(schema='lp-northern-maneuvering-grid-v1',request=profile,node=node.name,
         node_yx=node.native_yx.tolist(),level_m=node.level_m,spacing_m=SPACING_M,sources=course.sources,code=code,
         datum='planet_mean_sea_level',scientific_acceptance=False,level_core_radius_m=LEVEL_RADIUS_M,
+        cargo_detail_review='DEFERRED_UNTIL_HYDROLOGY_CARVED',
         transition_ends_m=BLEND_END_M)
     signature = hashlib.sha256(canonical_bytes(state)).hexdigest()
     out = Path(out)

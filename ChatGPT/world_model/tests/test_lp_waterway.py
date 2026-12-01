@@ -80,9 +80,34 @@ class LPWaterwayTests(unittest.TestCase):
         self.assertFalse(check['sectional_pass'])
         self.assertEqual(check['minimum_contiguous_width_at_trial_depth_m'],0.)
         self.assertEqual(check['insufficient_depth_or_clearance_stations'],1)
+        self.assertTrue(check['terrain_geometry_pass'])
+        self.assertFalse(check['trial_is_terrain_build_gate'])
+        self.assertEqual(check['cargo_detail_review'],'DEFERRED_UNTIL_HYDROLOGY_CARVED')
         fields['native_x'][1] = fields['native_x'][0]
         fields['native_y'][1] = fields['native_y'][0]
         self.assertGreater(sectional_clearance(fields,course.cargo,course.width_floor_m)['folded_cargo_corridor_quads'],0)
+        self.assertFalse(sectional_clearance(fields,course.cargo,course.width_floor_m)['terrain_geometry_pass'])
+
+    def test_trial_depth_failure_does_not_hold_valid_terrain_sections(self):
+        course=straight_course()
+        course.centre_depth_m[:]=4.99
+        course.mean_depth_m[:]=2.
+        with TemporaryDirectory() as temp, \
+             patch('world_model.lp_waterway.declared.require_inside'), \
+             patch('world_model.lp_waterway.load_course',return_value=course):
+            request=Path(temp)/'request.json'
+            request.write_text(json.dumps(dict(schema=SCHEMA,waterway='saral_carrand',station_cells=[50,53])))
+            state=execute(request,Path(temp),Path(temp)/'out')
+            self.assertEqual(state['status'],'CROSS_SECTIONS_BUILT')
+            self.assertFalse(state['cargo']['sectional_pass'])
+            self.assertFalse(state['scientific_acceptance'])
+
+    def test_authored_width_remains_a_geometry_requirement(self):
+        course=straight_course()
+        fields=build_sections(course,50,53)
+        check=sectional_clearance(fields,course.cargo,3000.)
+        self.assertGreater(check['insufficient_water_width_stations'],0)
+        self.assertFalse(check['terrain_geometry_pass'])
 
     def test_entry_gates_before_sources_and_recovers_interrupted_durable_output(self):
         course = straight_course()

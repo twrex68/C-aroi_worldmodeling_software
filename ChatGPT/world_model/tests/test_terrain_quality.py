@@ -7,6 +7,19 @@ from world_model.safe_io import file_identity
 
 
 class TerrainQualityTests(unittest.TestCase):
+    def test_retired_generator_outputs_cannot_be_reused_or_published(self):
+        record=self.record('renamed-wrapper')
+        record['origins'][0]['parents']=[dict(run_id='tf111/continuous_r5')]
+        for purpose in ('seed','restart','development_input'):
+            with self.assertRaises(ValueError):require_reusable(record,purpose)
+        with tempfile.TemporaryDirectory() as name:
+            folder=Path(name);source=folder/'tf111/continuous_r5/out/terrain'
+            source.parent.mkdir(parents=True);source.write_bytes(b'historical failed terrain')
+            with self.assertRaises(ValueError):
+                publish(folder/'store','bad',{'terrain/x':(source,file_identity(source))},{},
+                        dict(cap_bytes=100000,min_free_bytes=0),folder/'w')
+            self.assertFalse((folder/'store').exists())
+
     def record(self, run='new-structural-fixture', **kw):
         return dict(schema='terrain-quality-state-v1', origins=[dict(run_id=run)],
             morphology_state='development', **kw)

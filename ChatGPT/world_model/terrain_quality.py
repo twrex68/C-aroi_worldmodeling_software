@@ -9,6 +9,9 @@ from pathlib import Path
 import json
 
 REJECTED_RUNS = frozenset({'lv87'})
+# Author-approved 1 December disposition: whole-model outputs are historical,
+# while useful helpers inside these modules remain callable and tested.
+RETIRED_GENERATOR_ROOTS = frozenset({'tf111'})
 REJECTED_SHA256 = frozenset({
     '409164eba4403df7a894ee51bddbc1bdc7a9b51b1974a3ab000a0dba040bce75',
 })
@@ -36,8 +39,9 @@ def check_origins(origins):
     for origin in origins:
         if not isinstance(origin, dict) or not isinstance(origin.get('run_id'), str) or not origin['run_id']:
             raise ValueError('Terrain origin run_id required')
-        if origin['run_id'].casefold() in runs or origin.get('sha256') in hashes:
-            raise ValueError('Internally or author-rejected terrain cannot be reused; LV87 and internal quality failures remain distinct')
+        root=origin['run_id'].replace('\\','/').split('/')[0].casefold()
+        if origin['run_id'].casefold() in runs or root in RETIRED_GENERATOR_ROOTS or origin.get('sha256') in hashes:
+            raise ValueError('Known rejected or retired terrain cannot be reused; author rejection and internal failure remain distinct')
         if 'parents' in origin:
             check_origins(origin['parents'])
 
@@ -83,7 +87,7 @@ def check_publication_sources(files, summary):
     for source, identity in files.values():
         parts = PurePosixPath(str(source).replace('\\', '/')).parts
         pairs=set(zip(parts,parts[1:]))
-        if (any(part.casefold() in REJECTED_RUNS for part in parts) or
+        if (any(part.casefold() in REJECTED_RUNS | RETIRED_GENERATOR_ROOTS for part in parts) or
             identity['sha256'] in hashes or pairs & prefixes):
             raise ValueError('Rejected terrain payload cannot be published')
     if 'terrain_quality' in summary:

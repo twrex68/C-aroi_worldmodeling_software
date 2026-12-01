@@ -285,6 +285,9 @@ def sectional_clearance(fields, cargo, width_floor):
         insufficient_water_width_stations=int((wet_span<=width_floor).sum()),folded_cargo_corridor_quads=folds,
         corridor_quads_tested=int((len(clearance)-1)*(int(strip.sum())-1)),
         sectional_pass=bool((clearance>=required).all() and (wet_span>width_floor).all()),
+        cargo_detail_review='DEFERRED_UNTIL_HYDROLOGY_CARVED',
+        trial_is_terrain_build_gate=False,
+        terrain_geometry_pass=bool((wet_span>width_floor).all() and not folds),
         resolved_current=False,powered_round_trip_proven=False)
 
 
@@ -306,8 +309,9 @@ def execute_waterway(profile, root, out, *, resume=False, on_phase=None):
     check = sectional_clearance(fields,course.cargo,course.width_floor_m)
     state = dict(schema='lp-waterway-sections-result-v1', request=profile, sources=course.sources, code=code,
                  spacing_m=SPACING_M,datum='planet_mean_sea_level',cargo=check,
-                 status='CROSS_SECTIONS_BUILT' if check['sectional_pass'] and not check['folded_cargo_corridor_quads']
-                        else 'CROSS_SECTIONS_BUILT_CLEARANCE_OR_GEOMETRY_HELD',
+                 status='CROSS_SECTIONS_BUILT' if check['terrain_geometry_pass']
+                        else 'CROSS_SECTIONS_BUILT_GEOMETRY_HELD',
+                 cargo_review_authority='Author 1 December 2026: retain defined depths and widths; re-analyse cargo detail after hydrology carving.',
                  footprint='Georeferenced spherical cross sections. Wet main bed and signed lake cells only. Dry banks, swept bends, tributary confluences and flow remain open.',
                  stage_basis='D-109 lake endpoints with the signed section guide fractional fall.',
                  source_course_stations=len(course.chainage_m),scientific_acceptance=False)
