@@ -40,6 +40,7 @@ def lfs_paths():
         "ChatGPT/physical_model/terrain-audit-2026-11-30/CEAROI_PHYS_LOG_audit-checkpoint_v1.odt",
         "ChatGPT/physical_model/terrain-audit-2026-11-30/CEAROI_PHYS_LOG_final-assessment_v1.odt",
         "ChatGPT/physical_model/terrain-audit-2026-11-30/CEAROI_PHYS_LOG_final-inventory_v1.ods",
+        "ChatGPT/physical_model/terrain-audit-2026-11-30/CEAROI_PHYS_LOG_review-index_v1.ods",
     }
 
 

@@ -1,0 +1,29 @@
+Spreadsheet delivery correction, 1 December 2026
+
+The author reported that the delivered ODS would not open. The prior check
+validated ZIP/XML and row counts but did not verify native application use.
+That was insufficient delivery validation.
+
+The original opened in an isolated LibreOffice test, taking roughly a minute
+with about 1.2 GB peak job memory. Its content.xml exceeded 500 MB. The exact
+user-facing failure was not reproduced; no single corruption cause is claimed.
+
+The full inventory was saved by LibreOffice and reopened through its native
+import/export path. Ordered logical-cell digests match across all eight sheets;
+all 575,735 file records remain. A compact, separately native-saved review
+workbook contains the same six assessment/group/approach/duplicate/gap sheets,
+omitting only the two large file-roster sheets. Use the compact workbook first.
+Both final native packages were reopened successfully. The original package
+remains in the previous Git/LFS revision and retained F: packaging output.
+
+LibreOffice's stderr "Document is empty" warning also occurs with an unrelated
+two-line plain CSV control. It is not evidence specific to this ODS. The first
+CSV control did not complete under a 512 MiB job limit; it passed at the same
+4 GiB limit used for the successful native workbook checks. Both outcomes and
+the anomalous Windows peak-counter value are retained, not used to claim
+actual memory above the machine's capacity. No installation changes were made.
+
+The audit conclusions, scan and datasets were not rerun or changed. Future
+exports remain candidates until native opening and data checks pass. Exact
+checks and delivered identities are recorded in the repair result and final
+delivery manifest. No new deletion, terrain build or numerical model test ran.

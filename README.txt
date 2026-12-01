@@ -23,9 +23,16 @@ Source counts, bank counts and passing software checks are not the product.
 Read prompts/CEAROI_CURRENT_GATES.txt before any task. It is the current
 authority for testing, model usage, audit scope, compaction, removal and review.
 Older dated README/prompt entries remain historical where superseded. The
-canonical human-facing assessment and complete inventory are:
+canonical human-facing assessment, compact spreadsheet review, and complete
+file-level inventory are:
 ChatGPT/physical_model/terrain-audit-2026-11-30/CEAROI_PHYS_LOG_final-assessment_v1.odt
+ChatGPT/physical_model/terrain-audit-2026-11-30/CEAROI_PHYS_LOG_review-index_v1.ods
 ChatGPT/physical_model/terrain-audit-2026-11-30/CEAROI_PHYS_LOG_final-inventory_v1.ods
+
+Start with the compact review workbook. The complete inventory contains
+575,735 file records and can take substantially longer to open. Both were
+saved and reopened in native LibreOffice after the first export failed for
+the author; ordered cell contents were reconciled across all sheets.
 
 The bounded registry repair is closed. Its 21 checks and 23 native-history/
 basin/lateral tests passed together; that is not terrain acceptance. All 15

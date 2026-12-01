@@ -215,7 +215,7 @@ def main(a):
         assert z.getinfo('mimetype').compress_type==ZIP_STORED
         for name in ('content.xml','styles.xml','META-INF/manifest.xml'):
             with z.open(name) as stream:xml.sax.parse(stream,xml.sax.handler.ContentHandler())
-    result=dict(status='BUILT_AND_XML_VERIFIED',sheet_data_rows=counts,inventory_rows=scan['files'],approaches=48,
+    result=dict(status='PACKAGE_CANDIDATE_REQUIRES_NATIVE_OPEN_CHECK',sheet_data_rows=counts,inventory_rows=scan['files'],approaches=48,
         source_scan='scan_r1',terrain_build=False,numerical_tests=False,native_spreadsheet_engine_check=False,
         oda_note='Standard ODF package authored directly because the bundled artifact API lacks ODS export. No formulas/native features required.',
         files={p.name:dict(bytes=p.stat().st_size,sha256=hashlib.sha256(p.read_bytes()).hexdigest()) for p in a.out.iterdir() if p.suffix in {'.ods','.docx','.txt'}})
