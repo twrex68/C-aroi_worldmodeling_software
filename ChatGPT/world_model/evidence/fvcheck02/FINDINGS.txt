@@ -1,0 +1,77 @@
+F3 display and approval-reference check - 2 December 2026
+
+The previous cr02 comparison is withdrawn as a faithful F3 fidelity comparison.
+It must not guide release of the next terrain test. The canyon specimen remains
+highly artificial; this check establishes no improvement or terrain acceptance.
+
+What was verified
+
+The raster is the file identified by the existing F3-v5 catalogue, the original
+fv32/map_r3/out/MAP.json and the br33/RULING.md interpretation of D-126:
+terrain/fjord-review/LP-F3-531-v5-14a4da0f00/candidate.tif on F:/LP-terrain.
+Its SHA-256 is 14a4da0f00781d08a03dc7971e70aba73b7f3358ba2dc44663f14784854b7d34.
+Band 1 is Terrain or bed elevation (m); band 2 is Water surface (m).
+Band 1 was used. The native grid is 520 by 440 cells at 50 m, or 26 by 22 km.
+
+The original fv32/map.py, fv31/map.py, fv30/map.py, scout.py and native-geometry
+dependency matched their recorded identities. Only existing renderer functions
+were invoked, with no constructor, evolution or renderer main entry point.
+The native data were read without overview selection, out_shape, resampling,
+smoothing or height conversion; arrays were made read-only and compared after
+rendering. Elevations and stages remained exactly unchanged.
+
+Those original functions reproduce the catalogued F3-fork-v5-shaded-relief.png
+pixel for pixel: zero unequal RGB channel values, maximum difference zero.
+The reference image SHA-256 is
+73dde0305fce0c8016c17beddd82d4ea538006ac9941902d7652aecea5fd2c28.
+
+The original review plate named by MAP.json was also opened and its hash
+verified against that record:
+LP-review-data/ArcGIS/LP-F3-junction-review-v5-14a4da0f00/F3-fork-v4-v5-comparison.png
+SHA-256: 74c138750634f4c2be48892536494dd189faf2ea31b0000329a236ba960877f5.
+Its left panel is v4, right panel v5. The source ruling quotes the author:
+This looks good, proceed to the rest of the terrain at this level of detail and realism
+
+What the previous display got wrong
+
+The previous comparison used a northeast 80 by 80-cell crop, not the southwest
+wall examined in the original review. That original detail is columns 4:134,
+rows 292:357: 130 by 65 cells, 6.5 by 3.25 km, enlarged four times for display.
+It is not an 80 by 80-cell, 4 by 4 km window.
+
+The generic ar108 shader also differed from the original: it reversed the
+row-gradient light sign, changed colour stops and introduced a percentile
+datum offset, and did not preserve the separate land/water palette and normal
+treatment. Its comment claiming the same F3 light was insufficient evidence.
+I reused it without verifying equivalence to the original renderer. This was
+a display-verification failure. The earlier statement of matched F3 lighting
+was inaccurate. No terrain-array smoothing or resampling caused this particular
+presentation difference.
+
+What remains unresolved
+
+Pixel equality proves consistency of the preserved raster, renderer and stored
+reference. The original plate and ruling records link them to v5. These records
+do not override the author's present identification of the intended approved
+sample. If the original plate's right-hand v5 panel is not that sample, the
+approval-reference binding remains unresolved and must be corrected from the
+actual author-viewed artifact. Do not lower the detail goal to fit the catalogue.
+
+The original plate is therefore shown directly for confirmation. No different
+sample has been substituted, no approval catalogue or registry row changed,
+and no next terrain test is released. No new terrain or model step was run.
+
+Artifacts and resources
+
+display_r1/out/F3-DISPLAY-VERIFICATION.png shows the stored and reproduced
+whole images plus the original wall crop under the original and prior displays.
+display_r1/out/APPROVED-F3-WALL-DETAIL-4X.png contains the exact original wall
+pixels enlarged by nearest pixel only. It is the catalogue's recorded sample;
+confirmation that this is the intended author-approved target remains pending.
+display_r1/out/DISPLAY-CHECK.json and PIXEL-CHECK.json contain the numerical
+display checks and source/data identities, not scientific acceptance.
+
+Owned execution: 1.312 seconds, one CPU, 143,204,352-byte reported peak job
+memory, 279,321 output bytes. The owner reports zero active processes.
+Limits were 120 seconds, one CPU, 1 GiB and 32 MiB; no GPU or installation.
+Preparation and document inspection time are not included in owned execution.
