@@ -34,6 +34,11 @@ run beyond 30 minutes, larger resources or substantial model/token campaigns.
 Use risk-based affected tests, not repeated blanket suites or reference quotas.
 
 Cold archives: F:/LP-terrain/cold-archives/terrain-20261201-ar01e.
+The approved cleanup manifest is complete: 38,402 files and 81,992,190,249
+logical bytes in 43 verified archives. See the current physical audit's
+CEAROI_PHYS_LOG_cleanup-result_v1.txt; no archive batches remain pending.
+The first-pass delivery writer is historical; do not rerun it over the
+completed continuation receipt or reopen the finished retention scan.
 Each verified archive has original paths and per-member SHA-256 identities.
 Historical old paths may be offline; restore exact bytes when reproducing a
 historical run. Do not rewrite immutable historical receipts to hide custody

@@ -24,6 +24,7 @@ from world_model.obligations import declared
 STORE=Path('F:/LP-terrain')
 COLD=STORE/'cold-archives/terrain-20261201-ar01e'
 COMPRESSED={'.npz','.zip','.gz','.png','.jpg','.jpeg','.tif','.tiff','.ods','.odt','.pdf','.laz'}
+BUFFER_BYTES=8*1024**2
 KEEP_ROUNDS={'fv30','fv31','fv32','rp118','rr46','fq48','fa33','fs34','jn21','lv18','lb19','lt18','lq18','lf20','ds21','dp20','hy17','hp17','rl17','sm17','config_store'}
 F_HISTORY={'lv87','qr91','cd106','ad107','tf111','ph115','nh119','au120','au121','au122','ar30a','ar30b','ar01c','ar01d'}
 
@@ -53,7 +54,7 @@ def safe_source(p,roots):
 def identity(p):
     h=hashlib.sha256();n=0
     with open(longpath(p),'rb') as stream:
-        for block in iter(lambda:stream.read(1048576),b''):h.update(block);n+=len(block)
+        for block in iter(lambda:stream.read(BUFFER_BYTES),b''):h.update(block);n+=len(block)
     return dict(bytes=n,sha256=h.hexdigest())
 
 
@@ -186,10 +187,12 @@ def prepare(a):
 
 def archive_part(a):
     round_root=a.out.parents[1]
-    plan=json.loads((round_root/'prepare_r2/out/PLAN.json').read_bytes())
+    plan_path=round_root/'CONTINUATION_PLAN.json'
+    if not plan_path.exists():plan_path=round_root/'prepare_r2/out/PLAN.json'
+    plan=json.loads(plan_path.read_bytes())
     n=int(a.out.parent.name.split('_r')[-1])-1;part=plan['parts'][n]
     roots={k:Path(v) for k,v in plan['roots'].items()}
-    prefix=f'{n+1:04d}-{part["cohort"]}'
+    prefix=part.get('archive_prefix',f'{n+1:04d}-{part["cohort"]}')
     dest=COLD/(prefix+'.zip');verified=COLD/(prefix+'.verified.json')
     records=[];held=[]
     if verified.exists():
@@ -209,7 +212,7 @@ def archive_part(a):
                 zi.compress_type=ZIP_STORED if p.suffix.lower() in COMPRESSED else ZIP_DEFLATED
                 zi._compresslevel=1;h=hashlib.sha256();size=0
                 with open(longpath(p),'rb') as source,z.open(zi,'w',force_zip64=True) as target:
-                    for block in iter(lambda:source.read(1048576),b''):target.write(block);h.update(block);size+=len(block)
+                    for block in iter(lambda:source.read(BUFFER_BYTES),b''):target.write(block);h.update(block);size+=len(block)
                 after=os.stat(longpath(p))
                 assert size==row['bytes'] and after.st_mtime_ns==row['mtime_ns'],'Source changed during archive'
                 records.append(dict(**row,member=member,sha256=h.hexdigest()))
@@ -221,7 +224,7 @@ def archive_part(a):
         for row in records:
             h=hashlib.sha256();size=0
             with z.open(row['member']) as stream:
-                for block in iter(lambda:stream.read(1048576),b''):h.update(block);size+=len(block)
+                for block in iter(lambda:stream.read(BUFFER_BYTES),b''):h.update(block);size+=len(block)
             assert (size,h.hexdigest())==(row['bytes'],row['sha256']),'Archive verification failed'
     state=dict(status='VERIFIED',archive=str(dest),archive_bytes=dest.stat().st_size,records=records,held=held,
         logical_member_digest=hashlib.sha256(json.dumps(records,sort_keys=True,ensure_ascii=False).encode()).hexdigest(),
@@ -246,11 +249,118 @@ def archive_part(a):
     print(json.dumps(result),flush=True)
 
 
+def continue_plan(a):
+    """Rebatch only the already approved remainder; do not scan the project."""
+    previous=STORE/'ChatGPT/world_model/evidence/ar01e'
+    original=previous/'prepare_r2/out/PLAN.json'
+    plan=json.loads(original.read_bytes());remaining=[]
+    authority=a.root/'ChatGPT/physical_model/terrain-audit-2026-11-30/CEAROI_PHYS_REF_cleanup-completion-authority_v1.txt'
+    assert 'Finish the remaining archives and discard the failed partial ZIP.' in authority.read_text(encoding='utf-8')
+    for i,part in enumerate(plan['parts']):
+        receipt=COLD/f'{i+1:04d}-{part["cohort"]}.result.json'
+        if receipt.exists():
+            done=json.loads(receipt.read_bytes())
+            assert done['status']=='COMPLETE' and not done['held']
+        else:remaining.extend((part['cohort'],row) for row in part['items'])
+    # Exactly this failed, incomplete file is approved for disposal. Check its
+    # resolved boundary and all original source sizes/times before unlinking.
+    partial=COLD/'0012-retired-generators.zip'
+    assert partial.resolve().parent==COLD.resolve() and not partial.is_symlink()
+    failed=json.loads((previous/'archive_r12_owner.result.json').read_bytes())
+    assert failed['state']=='TIME_LIMIT' and failed['accounting']['active_processes']==0
+    original_part=plan['parts'][11]
+    for row in original_part['items']:
+        p=Path(row['path']);safe_source(p,{k:Path(v) for k,v in plan['roots'].items()})
+        info=os.stat(longpath(p))
+        assert (info.st_size,info.st_mtime_ns)==(row['bytes'],row['mtime_ns']),str(p)
+    discarded=dict(path=str(partial),bytes=partial.stat().st_size,originals_present=len(original_part['items']),authority=identity(authority))
+    assert available(partial)
+    partial.unlink()
+    assert not partial.exists()
+    (a.out/'PARTIAL-DISCARDED.json').write_text(json.dumps(discarded,indent=2)+'\n')
+    parts=[];items=[];size=0;current=None
+    def append_part():
+        if items:parts.append(dict(cohort=current,items=list(items),bytes=size))
+    for cohort,row in remaining:
+        if items and (cohort!=current or size+row['bytes']>2*1024**3 or len(items)>=2000):
+            append_part();items=[];size=0
+        current=cohort;items.append(row);size+=row['bytes']
+    append_part()
+    for i,part in enumerate(parts):
+        part.update(job='archive_r'+str(i+1),archive_prefix=f'remaining-{i+1:04d}-{part["cohort"]}')
+    expected={(r['root'],r['relative'],r['bytes'],r['mtime_ns']) for _,r in remaining}
+    actual={(r['root'],r['relative'],r['bytes'],r['mtime_ns']) for p in parts for r in p['items']}
+    assert actual==expected and sum(len(p['items']) for p in parts)==len(remaining)==len(expected)
+    continued=dict(schema='cold-retirement-continuation-v1',roots=plan['roots'],cold_root=plan['cold_root'],
+        original_plan=str(original),original_plan_identity=identity(original),authority=str(authority),parts=parts,
+        files=len(remaining),bytes=sum(r['bytes'] for _,r in remaining),discarded_partial=discarded)
+    (a.out.parents[1]/'CONTINUATION_PLAN.json').write_text(json.dumps(continued,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
+    (a.out/'READY.json').write_text(json.dumps({k:v for k,v in continued.items() if k not in ('parts','roots')},indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
+    print(json.dumps(dict(parts=len(parts),files=len(remaining),bytes=continued['bytes'],partial_discarded=True)),flush=True)
+
+
+def finish_continuation(a):
+    """Reconcile existing manifests and results, without rereading terrain data."""
+    from world_model.approved_construction import CATALOG,verify_sources,verify_approved_output
+    round_root=a.out.parents[1]
+    continuation=json.loads((round_root/'CONTINUATION_PLAN.json').read_bytes())
+    original=json.loads(Path(continuation['original_plan']).read_bytes())
+    records=[];results=[];seen={}
+    for part in continuation['parts']:
+        p=COLD/(part['archive_prefix']+'.result.json')
+        result=json.loads(p.read_bytes())
+        assert result['status']=='COMPLETE' and not result['held'],str(p)
+    # The existing receipt list includes the first pass and this continuation.
+    for p in sorted(COLD.glob('*.result.json')):
+        result=json.loads(p.read_bytes());assert result['status']=='COMPLETE' and not result['held'],str(p)
+        verified=Path(str(p).replace('.result.json','.verified.json'))
+        state=json.loads(verified.read_bytes())
+        assert Path(result['archive']).stat().st_size==state['archive_bytes']==result['archive_bytes']
+        for row in state['records']:
+            key=(row['root'],row['relative']);assert key not in seen,'Duplicate custody member'
+            seen[key]=(row['bytes'],row['mtime_ns'])
+        result.update(receipt=str(p),receipt_identity=identity(p));results.append(result)
+    expected={(r['root'],r['relative']):(r['bytes'],r['mtime_ns']) for part in original['parts'] for r in part['items']}
+    assert seen==expected,'Archive membership differs from the approved manifest'
+    totals={k:sum(r[k] for r in results) for k in ('verified_files','verified_logical_bytes','pruned_files','pruned_logical_bytes','archive_bytes')}
+    assert totals['pruned_files']==totals['verified_files']==len(expected)
+    assert totals['pruned_logical_bytes']==totals['verified_logical_bytes']==sum(v[0] for v in expected.values())
+    assert not (COLD/'0012-retired-generators.zip').exists()
+    audit=a.root/'ChatGPT/physical_model/terrain-audit-2026-11-30'
+    path=audit/'CEAROI_PHYS_LOG_cleanup-result_v1.json';report=json.loads(path.read_bytes())
+    report.update(archive_totals=totals,completed_archives=results,pending_archives=[],incomplete_archives=[],
+        cleanup_state='APPROVED_MANIFEST_COMPLETE',completion_authority=identity(Path(continuation['authority'])),
+        partial_zip_discarded=continuation['discarded_partial'],continuation_plan=str(round_root/'CONTINUATION_PLAN.json'))
+    construction=json.loads(CATALOG.read_bytes())
+    report['preserved_f3']=dict(sources=verify_sources(a.root,construction),approved_output=verify_approved_output(STORE,construction))
+    report['limitations']=[s for s in report['limitations'] if 'duration extension' not in s.lower()]
+    report['limitations'].append('Completion covers the existing approved manifest only; protected current/control/reference/dependency holds remain live. No new project scan or terrain build.')
+    text=json.dumps(report,indent=2,ensure_ascii=False)+'\n'
+    path.write_text(text,encoding='utf-8');(a.out/'REPORT.json').write_text(text,encoding='utf-8')
+    lines=['Terrain cleanup completed — 1 December 2026','',
+        f'Approved archive manifest complete: {totals["verified_files"]:,} files / {totals["verified_logical_bytes"]:,} logical bytes.',
+        f'ZIP archive bytes: {totals["archive_bytes"]:,}. Cold location: {COLD}',
+        'Every archived member was read back and SHA-256 checked before its unchanged live original was removed.',
+        f'Failed partial ZIP discarded: {continuation["discarded_partial"]["bytes"]:,} bytes; all 1,709 originals were checked present before disposal, then archived in the continuation.',
+        'Pending archive parts: 0. Held archive members: 0. No incomplete ZIP remains from this pass.','',
+        'The separate D01-D05 duplicate removals remain 19 files / 1,315,186,819 logical bytes.',
+        'Complete approved F3 source/output identities still match. All protected controls, working source, references and uncertain dependencies remain live.',
+        'No new terrain build, scientific qualification, reference acquisition or expanded project scan occurred. Cargo detail review remains deferred until hydrology carving.',
+        'The first pass and its failed outcomes remain in ar01e. Completion used sequential smaller batches under the same owned-job CPU/RAM ceilings; manifests, readback and restoration rules are unchanged.',
+        'Existing 23-test result remains an affected working-tree pass, not a new full-suite or committed-publication attestation. The archive/restore fixture was rerun for the buffer/continuation changes.',
+        'No independent backup or exact physical-space reclamation is claimed. Historical original paths can be restored from per-member custody manifests.']
+    (audit/'CEAROI_PHYS_LOG_cleanup-result_v1.txt').write_text('\n'.join(lines)+'\n',encoding='utf-8')
+    (a.out/'COMPLETE.json').write_text(json.dumps(dict(status='COMPLETE',totals=totals,archives=len(results),report_identity=identity(path)),indent=2)+'\n')
+    print(json.dumps(dict(status='COMPLETE',totals=totals,archives=len(results))),flush=True)
+
+
 def main(a):
     assert declared.record()['declaration']['no_world_region']
     if a.out.parent.name.startswith('prepare_'):prepare(a)
     elif a.out.parent.name.startswith('archive_'):archive_part(a)
     elif a.out.parent.name.startswith('fixture_'):fixture(a)
+    elif a.out.parent.name.startswith('continue_'):continue_plan(a)
+    elif a.out.parent.name.startswith('finish_'):finish_continuation(a)
     else:raise ValueError('Unknown cold-storage job')
 
 
@@ -271,7 +381,7 @@ def restore_member(archive,member,root,destination_relative):
         h=hashlib.sha256();size=0
         try:
             with temp.open('xb') as target,z.open(member) as source:
-                for block in iter(lambda:source.read(1048576),b''):target.write(block);h.update(block);size+=len(block)
+                for block in iter(lambda:source.read(BUFFER_BYTES),b''):target.write(block);h.update(block);size+=len(block)
             if (size,h.hexdigest())!=(row['bytes'],row['sha256']):raise ValueError('Restore hash mismatch')
             # rename, rather than replace: an intervening destination must refuse.
             temp.rename(destination)
