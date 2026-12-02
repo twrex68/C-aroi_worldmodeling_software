@@ -1,6 +1,8 @@
-**7 November — LP production integration:** [bounded plan](LP_PRODUCTION_INTEGRATION_PLAN_2026-11-07.md), [manifest](profiles/lp_production_manifest_v1.json), and [current reusable tests/CI](TESTING.md). Earlier Carrand milestones below are historical; no terrain release follows from repository integration.
+Current entry points, 2 December 2026: [project goals, rules, references and lessons](../../README.txt) and [terrain continuation](README.txt). The dated records below are historical; their counts, source versions and retention language do not establish current readiness or override later rulings.
 
-**1 December — current terrain continuation:** See [plain-text continuation rules](README.txt), [active component dispositions](terrain_components.json), and [architecture for author review](../physical_model/terrain-audit-2026-11-30/CEAROI_LP_TERRAIN_PLAN_ARCHITECTURE_2026-12-01.odt). The authorized cleanup places noncritical historical payloads in verified F: cold custody; earlier blanket live-retention wording below is historical. Cargo detail review follows hydrology carving. No new terrain acceptance or production release follows from cleanup.
+**7 November — LP production integration:** [bounded plan](LP_PRODUCTION_INTEGRATION_PLAN_2026-11-07.md), [manifest](profiles/lp_production_manifest_v1.json), and [historical testing guidance](TESTING.md). Earlier Carrand milestones below are historical; no terrain release follows from repository integration.
+
+**1 December — terrain continuation:** See [plain-text continuation rules](README.txt), [active component dispositions](terrain_components.json), and [expanded architecture for author review](../physical_model/terrain-audit-2026-11-30/CEAROI_LP_TERRAIN_ARCHITECTURE_AND_DELIVERY_PLAN_2026-12-01.odt). The authorized cleanup is complete in verified F: cold custody; earlier blanket live-retention wording below is historical. Cargo detail review follows hydrology carving. No new terrain acceptance or production release follows from cleanup.
 
 # Maintained world-model foundation
 

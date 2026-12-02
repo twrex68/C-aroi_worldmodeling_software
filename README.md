@@ -1,6 +1,8 @@
-Current readable project entry point: README.txt.
+Current readable project entry point: README.txt, updated 2 December 2026.
+It summarizes goals, success criteria, author authority and collaboration,
+current gates, external references, and failure patterns to avoid.
 Current testing, auditing, building, removal and author-review gates:
-prompts/CEAROI_CURRENT_GATES.txt, author amendment 30 November 2026.
+prompts/CEAROI_CURRENT_GATES.txt, amendments through 1 December 2026.
 The dated progress narrative below is retained as history. Tile, bank and
 registry counts are not current readiness claims. ODT is the review-document
 format; this file remains an existing repository compatibility entry point.

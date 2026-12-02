@@ -1,4 +1,9 @@
-LP terrain continuation — 1 December 2026
+LP terrain continuation - 2 December 2026
+
+Start with ../../README.txt for the current project goals, success criteria,
+working relationship with the author, resource/review rules, key external
+references and recorded failure patterns to avoid. This file is the shorter
+terrain-specific entry point, not a second or competing rule set.
 
 Expanded architecture and delivery proposal for author review (25 pages):
 ../physical_model/terrain-audit-2026-11-30/CEAROI_LP_TERRAIN_ARCHITECTURE_AND_DELIVERY_PLAN_2026-12-01.odt
