@@ -60,13 +60,15 @@ Another smooth target, isolated diagnostic export or numerical pass does not
 satisfy this request. The three-family comparison and full LP benchmark are
 not complete. No current whole-LP completion percentage is established here.
 
-The 25-page architecture and implementation proposal remains for author
-review; its two decisions are on page 18. No approval is inferred from the
-request to write it or update this README:
-ChatGPT/physical_model/terrain-audit-2026-11-30/CEAROI_LP_TERRAIN_ARCHITECTURE_AND_DELIVERY_PLAN_2026-12-01.odt
-Its public-component adapter, scientific coupling and new class recipes are
-proposals, not completed or accepted implementations. Read its limitations
-before claiming a library will solve the terrain problem or is the fastest.
+The revised 28-page architecture remains for author review; implementation
+decisions are on page 20. The 2 December correction puts existing construction
+and documented failures first. No implementation approval follows from it:
+ChatGPT/physical_model/terrain-audit-2026-11-30/CEAROI_LP_TERRAIN_ARCHITECTURE_AND_DELIVERY_PLAN_REVISED_2026-12-02.odt
+Test existing components enough to determine their usefulness before proposing
+to rebuild them. New adapters are conditional on an established unmet need;
+plains and F3 retain their existing routes. Process refinement is selective,
+not a mandatory whole-LP history. The original 1 December plan is preserved
+as superseded implementation ordering. This revision is document-only.
 
 What success looks like
 

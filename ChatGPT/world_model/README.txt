@@ -5,12 +5,14 @@ working relationship with the author, resource/review rules, key external
 references and recorded failure patterns to avoid. This file is the shorter
 terrain-specific entry point, not a second or competing rule set.
 
-Expanded architecture and delivery proposal for author review (25 pages):
-../physical_model/terrain-audit-2026-11-30/CEAROI_LP_TERRAIN_ARCHITECTURE_AND_DELIVERY_PLAN_2026-12-01.odt
-Includes implementation interfaces, LP benchmark, evidence, 20 annotated sources,
-criticisms, alternatives and two review decisions. The architecture is proposed;
-this document does not release a new terrain experiment or replace author rulings.
-The earlier seven-page PLAN_ARCHITECTURE document remains a historical review.
+Revised architecture and delivery proposal for author review (28 pages):
+../physical_model/terrain-audit-2026-11-30/CEAROI_LP_TERRAIN_ARCHITECTURE_AND_DELIVERY_PLAN_REVISED_2026-12-02.odt
+Includes documented failures, existing inherited construction, LP scale,
+20 annotated external sources and conditional implementation decisions (page 20).
+Evaluate existing components sufficiently before proposing to rebuild them.
+Construction comes first; new adapters and process refinement are conditional.
+This document-only revision releases no terrain experiment or changed ruling.
+The original 1 December plan and earlier seven-page review remain preserved.
 Active component roles: terrain_components.json in this directory.
 Continuation instructions: TERRAIN_CONTINUATION_PROMPT.txt.
 
