@@ -87,6 +87,11 @@ spacing is separate: the inherited LP shelf objective is 250 m and deep
 basins 1 km, subject to specific rulings; do not silently turn this into a
 50 m global seabed requirement or reuse rejected seabed as current geometry.
 
+The map product must resolve connected areas at least 30 by 30 km, or larger.
+Primary quality reviews must show that full-window coherence at native detail;
+small crops are supplemental. The confirmed F3 sample covers 26 by 22 km:
+retain its true scale and coverage rather than stretching it to a larger area.
+
 LP must demonstrate varied district forms and natural transitions, raised
 LP-1 terrain, plains, mountains, lake/river systems, remaining fjord branches,
 islands, shorelines and coastal joins in their actual geographic context.
