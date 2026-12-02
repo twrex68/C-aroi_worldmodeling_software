@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-02",
+  "authority": "Verify the interpreter recorded by canyon_r5 and resume the bounded test if preflight passes. Stay within the approved limits; don't turn this into another environment or bookkeeping rabbit hole. If numba is needed install it but I'm fairly certain we have before.",
+  "prior_test_authority": "Proceed with the bounded canyon test as described. Preserve all rulings and the confirmed F3 display, stay within the stated limits, and stop if baseline reproduction or any required check fails.",
+  "scope": "One baseline reproduction, one uniform-arrival-weight construction control and four evolution calls: 1000 years full, 2 x 500 years full, 1000 years without bank retreat. All branches start from the same reproduced initial body. Existing native model and F3 renderer only.",
+  "limits": {
+    "wall_seconds": 600,
+    "cpu_count": 1,
+    "memory_bytes": 4294967296,
+    "output_bytes": 268435456,
+    "gpu": false
+  },
+  "attempts_started": 1,
+  "layouts_started": 1,
+  "jobs": [
+    {
+      "id": "test_r1",
+      "memory_bytes": 4294967296,
+      "worker": "ChatGPT/world_model/evidence/ct02/test.py",
+      "output_bytes": 268435456,
+      "sha256": "fb77b37d356fbda284cd32d3f0596ed4dca46b0c639548fc6a1e485f48092d57",
+      "wall_seconds": 600
+    }
+  ],
+  "stop_on": [
+    "required identity or baseline reproduction failure",
+    "required model check failure",
+    "resource ceiling",
+    "unavailable confirmed F3 display"
+  ],
+  "installation_needed": false,
+  "model_ages_are_development_forcing": true,
+  "production_propagation_allowed": false
+}

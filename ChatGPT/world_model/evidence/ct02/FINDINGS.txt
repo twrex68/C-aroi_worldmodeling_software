@@ -1,0 +1,81 @@
+Bounded existing-canyon test - 2 December 2026
+
+The approved batch completed: exact baseline reproduction, one construction
+control, four process updates, all required checks passed. No variant shows
+acceptable F3-quality canyon terrain or a marked improvement. These results
+do not justify a replacement component or production expansion.
+
+Construction
+
+The saved 641 by 641 initial surface reproduced with zero unequal float64
+values and zero height difference from the full 769 by 769 constructor.
+Seed 17, courses, soil, material contacts, body and parameters were retained.
+The control changed only the arrival calculation's distance-cost weights.
+The wall law and physical material arrays remained unchanged.
+
+In the fixed window and sections, the control changes profile shape/width
+but leaves broad repeated walls and layered bands. At the two bracketed
+stations, width 200 m above the local course floor changes from 850 to 1000 m
+and from 1000 to 900 m. The third station does not bracket that height; its
+width is unmeasurable, not zero. This is a diagnostic definition, not an
+acceptance threshold, physical world parameter or construction target.
+
+Material weighting has an effect, but removing it does not resolve visible
+uniformity. Shared wall/body construction and course organization remain
+candidates for diagnosis. This test cannot isolate which shared assumption
+is responsible. The control is not proposed production terrain or permission
+to disable material roles.
+
+Processes
+
+All arms start from the same reproduced body and use original first-phase
+forcing. They run to 1000 development-model years: one full update, two half
+updates, or one update omitting lateral bank retreat. Exactly four evolve
+calls ran. The durations and coefficients are not calibrated world ages.
+
+Maximum visible lowering is 70.972 m for one full update and 87.946 m for
+two half updates. Episode subdivision matters. This is not convergence proof
+or evidence that smaller steps improve naturalness. The profiles and walls
+remain artificial.
+
+The lateral bank-retreat helper releases no bank cells in this interval.
+Omitting it cannot establish its influence after later undercut accumulation.
+Other existing gravity/failure terms remain enabled. The pronounced later
+grooves of saved canyon_r5 do not emerge clearly in this short interval;
+their cause remains unresolved. No further history was run to force an answer.
+
+Integrity
+
+The recorded numerical interpreter already has numba 0.67.0. Required imports
+passed; no installation or environment modification was needed. Every arm
+used the same frozen current components. terrain_basins.py is the one declared
+source difference from historical r5; no exact evolved replay is claimed.
+
+Rendering alone used the existing GIS interpreter within the same owned batch.
+The original F3 renderer reproduces the confirmed reference pixel for pixel.
+F3 uses its original southwest-wall crop: columns 4:134, rows 292:357.
+All map details span 6.5 by 3.25 km at native 50 m, displayed 4x by nearest
+pixel. The canyon window is fixed; no smoothing or appearance search.
+Three fixed north-south sections retain raw elevations and slopes. They are
+not claimed perpendicular to every bend. Vertical plot ranges are labelled
+independently; compare actual values in the CSV.
+
+Existing stock/balance and fixed-boundary checks passed after every update.
+Source identities and registry identity matched after execution. No generating
+component, ruling, F3 surface/display, production input, source permission or
+registered range changed. No real LP cells were dispatched. The actual
+three-family comparison and full LP remain outstanding. Another test or
+correction requires its own scope; these results do not release it.
+
+Artifacts and cost
+
+test_r1/out/COMPARISON.png contains six detail panels and three sections.
+SECTIONS.csv and SECTIONS.json contain the profiles and diagnostic width rule.
+BASELINE-CHECK.json records exact reproduction; DISPLAY.json records F3 checks.
+TEST.json, SOURCE, BASELINE-BODY.npz and per-arm restart files preserve the
+configuration, identities, versions and numerical outcomes.
+
+One owned batch used 34.896 seconds, one CPU affinity, 875,700,224-byte peak
+reported job memory (about 835 MiB), and 122,292,990 retained work/output bytes
+(about 117 MiB). Limits: 600 seconds, 4 GiB, 256 MiB. All processes stopped.
+No GPU or installation. Preparation/inspection time is not included in runtime.
