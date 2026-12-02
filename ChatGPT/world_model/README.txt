@@ -1,8 +1,11 @@
 LP terrain continuation — 1 December 2026
 
-Authoritative review document:
-../physical_model/terrain-audit-2026-11-30/CEAROI_LP_TERRAIN_PLAN_ARCHITECTURE_2026-12-01.odt
-Plain-text equivalent has the same stem and .txt extension.
+Expanded architecture and delivery proposal for author review (25 pages):
+../physical_model/terrain-audit-2026-11-30/CEAROI_LP_TERRAIN_ARCHITECTURE_AND_DELIVERY_PLAN_2026-12-01.odt
+Includes implementation interfaces, LP benchmark, evidence, 20 annotated sources,
+criticisms, alternatives and two review decisions. The architecture is proposed;
+this document does not release a new terrain experiment or replace author rulings.
+The earlier seven-page PLAN_ARCHITECTURE document remains a historical review.
 Active component roles: terrain_components.json in this directory.
 Continuation instructions: TERRAIN_CONTINUATION_PROMPT.txt.
 
