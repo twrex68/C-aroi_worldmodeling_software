@@ -1,0 +1,90 @@
+Bounded canyon wall/body correction - 2 December 2026
+
+REJECTED; STOPPED AFTER ONE CANDIDATE
+
+The full 32 x 32 km comparison meets the author's visual stopping condition:
+the result mainly makes the existing ribbons rounder. It does not meet the
+approved F3 quality. No second candidate, evolution, repair or production
+propagation was run or released.
+
+What was tested
+
+The existing seed-17 canyon construction, original two principal courses,
+structural body, material coordinates and cap contacts were retained. The
+single experimental profile replaced repeated layer-scale wall ramps with a
+whole-section grade and normalized exponential shoulder. The existing F3
+masked averaging helper supplied 230 m support to the grade field; no DEM
+smoothing, added noise, new tributary template or erosion update was used.
+
+The visible window contains 641 x 641 original 50 m samples. Its outer sample
+centers span 32 x 32 km; raster outer edges span 32.05 x 32.05 km. Construction
+used the original 769 x 769 connected context, with the visible crop taken
+afterward. This test does not establish larger-domain sensitivity.
+
+Checks passed
+
+Default construction reproduced the saved canyon_r5 INITIAL surface exactly:
+zero unequal float64 values and zero elevation error. This is not a claim to
+reproduce its evolved final surface.
+
+The candidate retained exact principal-floor heights, the outer three-cell
+collar, soil, material fields, contacts, uplift fields and parameters. Bedrock
+never exceeded the original structural body. Inherited removal accounting
+matched the full constructed body; no transient export was claimed.
+
+Both existing principal-course head witnesses retained downhill connections
+to the same western receiving cells (206,0) and (626,0), each with 722 links.
+This is a two-witness check, not an all-cell drainage or cargo-passage proof.
+
+Native float64 GeoTIFF readback was exact. F3 terrain and approved image
+identities were unchanged; its original renderer reproduced all confirmed
+reference pixels exactly. The full original 26 x 22 km F3 reference appears
+at the same 50 m physical scale, without stretching it to 32 km.
+
+The obligations registry JSON and CSV and the frozen reference records
+retained their pre-run identities. No real LP cell placement or ruling changed.
+
+Visual finding
+
+The complete before-and-after windows were inspected, rather than selecting
+a favorable closeup. Repeated narrow wall ramps are less prominent, but the
+walls remain uniform ribbons around the same two courses. Transverse raking
+marks and the broad featureless body remain. The change does not create the
+connected relief and varied rock forms evident in the approved F3 sample.
+
+407,956 visible cells changed, from -1.967 to +152.573 m relative to baseline.
+The change is mostly a higher, rounder inherited wall profile. These are
+differences between initial constructors, not simulated sediment deposition.
+
+This result rejects this profile correction as sufficient. It does not prove
+that every existing component is unusable or isolate every cause of failure.
+No claim of F3 fidelity, scientific validation or LP readiness follows from
+the passing numerical checks.
+
+Disposition
+
+The rejected constructor is preserved in SOURCE/terrain_inherited.py with
+the exact identity used by INPUTS.json. The active terrain_inherited.py was
+restored to its prior byte-identical construction. The experimental profile
+is therefore not available through the active production module. Restoring
+that prior source is not another terrain test; no terrain was regenerated.
+
+The single-run worker, inputs, owner receipts, full surfaces, construction
+state, display proof and export identities are retained. No new test is
+authorized. Further construction changes require a bounded proposal and
+the author's approval.
+
+Outputs and cost
+
+test_r1/out/FULL-COMPARISON.png: complete before/after plus unchanged F3.
+test_r1/out/BASELINE-FULL-50m.png and CANDIDATE-FULL-50m.png: native images.
+test_r1/out/BASELINE-50m.tif and CANDIDATE-50m.tif: native elevation grids.
+The canyon grids use local manufactured metres, not Earth or LP placement.
+test_r1/out/CHECKS.json, CONNECTIONS.json, DISPLAY.json and TEST.json record
+the automated outcomes. Visual rejection is recorded here and in checkpoint.
+
+Owned execution: 22.367 seconds, one CPU affinity, 1,021,243,392 bytes peak
+reported job memory (0.951 GiB), 21,705,079 work/output bytes (20.70 MiB).
+Limits were 600 seconds, 4 GiB RAM and 256 MiB output. All processes stopped.
+No GPU, installation or additional candidate. Preparation and inspection
+time are not included in the owned execution figure.
