@@ -1,0 +1,224 @@
+Saved canyon failure: causal assessment - 2 December 2026
+
+Scope
+Read-only review of cf02/ce02 saved stages and code, confirmed F3, retained
+Boulder 3DEP reference plate, GitHub CEAROI_SOURCE_LIST.md and selected primary
+research/government sources. No terrain generation, parameter fitting, engine
+installation or changes to author rulings. Sources were read where relevant;
+this is not a claim to have read every historical link or an entire bibliography.
+
+Main finding
+The experiment combines inconsistent drainage graphs, scale-dependent erosion
+and boundary conditions, and cell-based failure/retreat operators on a simplified
+geological body. Several of these are verified implementation properties.
+Their individual shares of the visual failure have not been isolated. The
+evidence does not support one proven sole cause for every scallop or groove.
+
+1. Correct the meaning of the route failure
+
+At 50 m, both dominant downhill BED paths stop at interior unprotected cells.
+However, both cells contain water. The first has bed/surface 158.049256434 m,
+water stage 158.050146238 m and 2.224510867 m3 stored water: about 0.890 mm
+depth. The second has surface 152.139432969 m, stage 152.139847048 m and
+1.035197494 m3 storage: about 0.414 mm. The second also has an equal-height
+neighbor, which the strictly-positive-fall bed router cannot traverse.
+
+Both STORED hydraulic paths from those terminals reach the western boundary
+without a rise in the current bed/water effective head along the stored path.
+The first reaches row 2 rather than baseline row 206; the second reaches row
+626, matching its baseline endpoint. The hydraulic graph may predate final
+bank removal; this review does not regenerate hydraulics or validate discharge,
+navigation, prescribed outlet membership or every multiple-flow branch.
+
+Thus the stipulated bed-route gate genuinely failed, but that is not proof
+that both waterways lack an overflow route. Earlier reporting must retain
+that distinction. A gate intended to establish water connectivity must test
+water stages, filled/overflowing basins and the specified receiving outlet,
+not substitute universal strict downhill motion on the bed. No acceptance
+test is silently changed and the rejected terrain remains rejected.
+
+The 200 m nearest-cell witnesses reached the western bed boundary. At 100 m
+the exact-coordinate witnesses already stopped at shallow wet/flat locations.
+Those saved snapshots establish failure by the end of the 100 m stage, not
+which individual update or interpolation operation first caused it. Coarse
+samples are up to 100 m from the native witness and are labelled accordingly.
+
+Source relation: Barnes et al. 2021 explains depression storage and overflow
+without replacing lake beds by a downhill land surface. The repository's own
+source-list section D already warns against conflating river bed undulations
+with water-surface behavior. This distinction should have been applied sooner.
+
+2. A real drainage/erosion coupling defect remains
+
+terrain_history._advance_water calls finite-basin fill/spill and retains a
+hydraulic receiver graph. NativeLandscape.route instead calls _route on
+surface_m, using only strictly lower neighbors. The erosion calculation uses
+that raw-bed discharge field; it does not forward the stored hydraulic spill
+flux across wet minima. _incise also skips cells marked wet. Therefore basin
+water export and the discharge feeding downstream incision are not calculated
+on one consistent connected graph. Global water/solid ledgers do not test
+that coupling. This is a verified interface discrepancy, not a claim that a
+lake must be removed or every submerged bed must descend monotonically.
+
+The test driver also calls retreat AFTER evolve's final _advance_water(0).
+Retreat may lower terrain and then only checks total stocks. It does not
+refresh hydraulic geometry. Saved hydraulic fields can therefore lag a final
+bank event. Presence of an event somewhere does not prove either inspected
+path is stale; the sequencing defect and its risk are nevertheless explicit.
+
+Sources: terrain_history.py lines 345-375, 419-430 and 482; cf02/test.py lines
+146-157; terrain_lateral.py lines 86-97. See ROUTE-DIAGNOSIS.json for arrays.
+
+3. Refinement changes behavior as well as resolution
+
+The soft incision activation is (A/(A+A0)) squared, A0=40,000 m2. At a one-cell
+head A=40,000 m2 on the 200 m grid, giving 0.25. On a 50 m grid A=2,500 m2,
+giving 1/289, approximately 0.003460. The activation factor differs by 72.25x
+before discharge, slope, resistance or time-step effects are considered.
+This is direct arithmetic on the implemented formula, not an erosion-rate
+measurement or a claim that all catchments erode 72x faster.
+
+The fixed major-course distance cutoff also changes from 214.960 m to
+107.480 m to 53.740 m. Those are selection cutoffs, not measured channel
+widths. Coarse controls immobilize a wider strip; finer stages release some
+of that strip and pin other cells after reconstruction. Physical constraint
+support therefore changes during refinement. Stencil lengths for bank
+curvature are in cell hops; their physical length changes fourfold too.
+
+Linear interpolation of previous bed CHANGE passes the coarse landform onward.
+The transfers record solid-stock differences of -5.7314e9 and -2.8658e9 m3,
+including different grid support and control fitting. They are not physical
+sediment exports or a conservative geological history. Finer time integration
+does not by itself remove a coarse geometric imprint or prove convergence.
+
+Armitage 2019 and Kargere et al. 2025 directly address flow routing, valley
+spacing, channel-head scaling and grid effects. Their results support the
+need for scale-aware treatment; they do not identify our artifact's exact
+amplitude or automatically validate an alternative algorithm.
+
+4. Cell-scale wall mechanics are a strong artifact mechanism
+
+The gravity-failure operator targets the lowest of eight immediate neighbor
+surfaces plus a critical slope, then releases a duration/resistance fraction
+of that local excess. It does not calculate a connected rock-failure surface,
+joint-bounded block, undercut support geometry or distributed runout.
+The bank operator selects one neighboring cell; a release lowers its full
+column to the downstream channel receiver elevation. Its trigger is binary,
+and the resulting topographic footprint follows the grid. These are reduced
+operators with stock conservation, not a demonstrated rock-wall model.
+
+This mechanism was materially active: the final 50 m stage's failure release
+was about 3.86e9 m3 against 2.93e9 m3 incision, plus 25 bank releases. One
+should therefore examine this operator before attributing the scallops to
+rendering or assuming longer erosion fixes them. An ablation would still be
+needed to isolate each operator's contribution; none was performed here.
+
+The soil-transport component moves only available cover, with a stock cap.
+It cannot by itself stand in for realistic bedrock wall retreat. The published
+multiscale thermal shader inspected instead redistributes height among
+neighbors according to slope thresholds. The two approaches are not identical.
+Neither identity of process names nor conservation proves equivalent landforms.
+
+Sources: Langston and Tucker 2018 on lateral widening; HyLands 2020 on failure,
+sediment redistribution and calibration; TTLEM 2017 on numerical landform
+distortion. These support scrutiny, not a claim that those models solve every
+LP wall or that our reduced helpers implement their validated formulations.
+
+5. The scaffold and references are not interchangeable
+
+The canyon case is a smooth approximately 920 m raised block, one sinusoidal
+margin, broad flexure, small fault throws and repeated synthetic strata. Two
+deep principal cuts are fixed early. This is an idealized plateau experiment,
+not the folded/tilted multi-ridge mountain-front geology of Boulder County.
+
+The actual retained Boulder 50 m plate was inspected again. It shows coherent
+ridge/spur/tributary organization through the mountain body and subdued receiving
+plains. The 10 m panels were treated as finer reference context, not detail
+that the 50 m candidate automatically resolves. GPX tracks are locators only.
+Boulder's official geology describes granodiorite cores, tilted sedimentary
+units and erosion through the front. Those are appropriate structural causes
+for the observed ridges and canyon crossings, absent from this plateau case.
+
+Conversely NPS describes genuinely broad plateaus and horizontal beds, with
+different units forming cliffs and slopes. Flat mesa tops are not intrinsically
+an error and uniform roughness is not a target. A dry layered canyon should
+not simply duplicate F3's glacial/coastal shape or Boulder lithology. The
+failure is inadequate district-appropriate organization and resolved forms,
+not the mere presence of flat ground or any straight geological feature.
+
+6. F3 reuse and methodology fell short
+
+F3's approved construction combines irregular connected bank/valley geometry,
+shared multi-scale rock relief and selective grade/incision/raking treatments.
+The coupled test reused its convergence-focus expression, not that complete
+landform construction. No evidence established that this borrowed weight plus
+the existing history helpers would recover equivalent fidelity on a raw block.
+
+The published Schott et al. code is a separate implementation with its own
+flow scaling, exponents, thermal and deposition approximations and sequence.
+Inspection confirms our composition is not a port or a validated reproduction.
+The earlier use of the paper establishes method precedent only. Its author
+PDF was access-blocked; the author summary and relevant source shaders were
+read. No claim of a complete paper/implementation review is made.
+
+The 24-step schedules, K/D/failure/retreat coefficients and body setup were
+development settings. They were not fitted to the approved references and no
+time-step or resolution-convergence proof established their morphology. That
+method-selection gap is my responsibility. A mechanically named combination
+of experimental components was insufficient grounds to expect F3 detail.
+
+What the evidence supports doing next (not executed)
+
+Keep the exact-control fix, preserved F3, source-qualified references and
+useful finite-stock/routing/restart helpers. Do not reuse the rejected surface.
+First make overflow discharge, incision and post-retreat hydraulic updates
+consistent while preserving authored outlets/stages. Distinguish bed-profile
+and hydraulic requirements in the verifier, with explicit author review of
+any changed gate. Then address the scale-changing constraint/activation and
+wall-release operators on representative landforms, using Earth reference
+structure and scale rather than another blanket roughness pass. Require a
+whole 32 km result before production expansion. No new engine, reference-bank
+quota, planetary-history simulator or automatic parameter sweep follows.
+
+Sources checked and applicability
+
+GitHub project list, blob c0b0c4881879dafed7793f70c7d5d370765507c1:
+https://github.com/twrex68/C-aroi_worldmodeling_software/blob/main/CEAROI_SOURCE_LIST.md
+Worldbuildingpasta erosion/tectonic sections and L2 guidance were reviewed as
+context; old contradictory canon statements do not override current rulings.
+
+Barnes, Callaghan and Wickert 2021, depression storage/overflow:
+https://esurf.copernicus.org/articles/9/105/2021/
+Armitage 2019, routing and resolution dependence:
+https://esurf.copernicus.org/articles/7/67/2019/
+Kargere et al. 2025, channel-hillslope/grid-scale relationship:
+https://esurf.copernicus.org/articles/13/403/2025/
+Langston and Tucker 2018, bedrock lateral erosion:
+https://esurf.copernicus.org/articles/6/1/2018/
+Campforts et al. 2020, HyLands failure/runout and calibration discussion:
+https://gmd.copernicus.org/articles/13/3863/2020/
+Campforts et al. 2017, TTLEM numerical diffusion:
+https://esurf.copernicus.org/articles/5/47/2017/
+Schott et al. author description and implementation:
+https://perso.liris.cnrs.fr/apeytavi/website/publication/hal-04565030/
+https://github.com/H-Schott/MultiScaleErosion
+Inspected erosion.glsl e54c8a39ff29963e8d40971defa1d8653cceef95,
+thermal.glsl bc80b852cc284e8a46c379363e543b7e7f6a4644,
+deposition.glsl 39172462452a8844f282112c19dc35094e36a310.
+BGS erosion/weathering distinction, broad process context:
+https://www.bgs.ac.uk/discovering-geology/geological-processes/erosion/
+NPS layered plateau and differential-erosion reference:
+https://www.nps.gov/grca/learn/nature/geologicformations.htm
+City of Boulder geological structure:
+https://bouldercolorado.gov/geology-osmp
+
+Evidence and cost
+
+read_r2/out/ROUTE-DIAGNOSIS.json records the unchanged fields and paths. The
+first readback had a perimeter-window indexing bug, stopped after 5.064 s,
+and is preserved. diagnose_v2 clips the window at actual domain bounds; no
+scientific rule changed. The corrected readback used 5.778 s. Combined owned
+cost 10.842 s, 360,068 bytes retained work/output, maximum peak memory
+252,895,232 bytes, one CPU, all owners stopped. Within the declared 120 s,
+4 GiB/32 MiB diagnostic bound. No terrain or hydraulic solve was run, no new
+terrain datasets acquired and no parameters fitted. Preparation/research time is additional.
