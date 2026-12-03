@@ -1,10 +1,11 @@
-"""Prepared checkpointed replay; do not execute without the new run release."""
+"""Author-released checkpointed native replay; checkpoint prerequisite required."""
 import gc
 import json
 from pathlib import Path
 import subprocess
 import sys
 import time
+from copy import deepcopy
 from dataclasses import asdict
 
 import numpy as np
@@ -14,7 +15,9 @@ from world_model.evidence.cw02.test import connections, require
 from world_model.evidence.ce02.test import course_controls, focus_field
 from world_model.evidence.cf02.pins import exact_fixed_pair
 from world_model.evidence.fn02.wall import apply as wall_step
+from world_model.evidence.fr02.checkpoints import publish, read as read_checkpoint
 from world_model.obligations import declared
+from world_model.safe_io import file_identity
 from world_model.terrain_history import NativeLandscape
 from world_model import terrain_inherited as inherited, terrain_structure as structure
 
@@ -52,6 +55,9 @@ def main(a):
             require(path, identity)
     prior = json.loads((a.root/'ChatGPT/world_model/evidence/fn02/preflight_r1/out/CHECKS.json').read_bytes())
     assert prior['all_required_checks_passed']
+    checkpoint_check = json.loads((Path(__file__).parent/'check_r1/out/CHECKS.json').read_bytes())
+    assert checkpoint_check['all_required_checks_passed'], 'Checkpoint verification must pass first'
+    inputs_identity = file_identity(Path(__file__).parent/'CANDIDATE-INPUTS.json')
     catalog = json.loads((a.root/'ChatGPT/world_model/approved_constructions/lp_f3_v5.json').read_bytes())
     for key in ('approval', 'reference_view'):
         require(Path('F:/LP-terrain')/catalog[key]['path'], catalog[key]['identity'])
@@ -88,12 +94,14 @@ def main(a):
         seed=17, coarse_stages=0, geometry_noise_added=False, development_years=108000.))
     del legacy, x, y, bed, soil
     gc.collect()
-    # Save the valid initial state, then atomically replace this same file after
-    # EVERY completed erosion + wall + hydraulic-refresh update.
+    # Read back every physical field and driver RNG state BEFORE replacing
+    # the valid rolling checkpoint. This also verifies the full initial grid
+    # before the first regional evolution update begins.
     latest = a.out/'LATEST-COMPLETE-50m.npz'
-    model.save(latest)
     steps = []
     rng = np.random.default_rng(17)
+    publish(model, latest, completed_updates=0, rng_state=deepcopy(rng.bit_generator.state),
+            inputs_identity=inputs_identity)
     for step in range(24):
         assert time.monotonic()-started < frozen['evolution_ceiling_seconds'], 'Evolution allocation reached; reserve export time, no expansion'
         focus = focus_field(model.surface_m, 50.)
@@ -111,19 +119,18 @@ def main(a):
         wall_seconds = time.monotonic()-wall_started
         gc.collect()  # Release detached Landlab grid cycles before checkpoint I/O.
         checkpoint_started = time.monotonic()
-        staging = a.out/'CHECKPOINT-WRITING.npz'
-        model.save(staging)
-        staging.replace(latest)  # Preserve the preceding checkpoint if writing fails.
+        checkpoint = publish(model, latest, completed_updates=step+1,
+            rng_state=deepcopy(rng.bit_generator.state), inputs_identity=inputs_identity)
         checkpoint_seconds = time.monotonic()-checkpoint_started
         steps.append(dict(update=step+1, time_years=model.time_years,
                           solid_residual_m3=residual, wall=wall,
                           erosion_seconds=erosion_seconds, wall_seconds=wall_seconds,
-                          checkpoint_seconds=checkpoint_seconds))
+                          checkpoint_seconds=checkpoint_seconds, checkpoint=checkpoint))
         write(a.out/'STEPS.json', steps)
         progress('Native 50 m erosion, connected failure and hydraulic refresh', step+1)
     progress('Save and verify native restart', 24)
-    model.save(a.out/'NATIVE-50m-RESTART.npz')
-    resumed = NativeLandscape.load(a.out/'NATIVE-50m-RESTART.npz')
+    resumed, checkpoint_record = read_checkpoint(latest)
+    assert checkpoint_record['completed_updates'] == 24
     for name in ('bedrock_m','cover_m','water_storage_m3','water_stage_m','pending_solid_m3'):
         np.testing.assert_array_equal(getattr(model, name), getattr(resumed, name))
     del resumed
@@ -152,7 +159,8 @@ def main(a):
             require(path, identity)
     write(a.out/'COMPLETE.json', dict(status='COMPLETE_REVIEW_REQUIRED' if routes_pass else 'REJECTED_ROUTE_CHECK',
         elapsed_seconds=time.monotonic()-started, accepted=False, production_enabled=False,
-        required_checks_passed=routes_pass, native_32km_comparison='FULL-COMPARISON.png'))
+        required_checks_passed=routes_pass, native_32km_comparison='FULL-COMPARISON.png',
+        final_restart=latest.name, all_completed_updates_checkpointed=True))
     assert routes_pass, 'Fresh principal hydraulic connection check failed; no further terrain run'
 
 
