@@ -1,0 +1,95 @@
+Coupled canyon construction test - 2 December 2026
+
+Authority: architect and execute a bounded test of the proposed coupled,
+multiscale approach; check the GitHub README and code prompts for guardrails.
+This is one manufactured canyon/mesa candidate, not an LP production attempt.
+
+REUSE CHECK
+Read terrain_components.json, terrain_structure/history/lateral/inherited,
+the complete F3 catalog and fv31/form + fv32/relief construction, and saved
+ct02/cw02 failures. The existing native history code already supplies material
+contacts, current-terrain routing, incision, finite water, sediment custody,
+slope failure, bank retreat and restart. Reuse these components unchanged.
+Reuse the owned obligations launcher and the confirmed F3 renderer. The old
+distance-to-course initializer demonstrably prints ribbons and is bypassed
+for the candidate only; it is reproduced exactly as the before/control.
+
+One driver composes the existing components. No replacement engine, GPU,
+installation, source collection, Earth height seed or added height noise.
+
+Algorithm and frozen choices
+1. Reproduce the original seed-17 full-context 769-square canyon initializer;
+   compare its 641-square visible initial surface exactly with saved r5.
+2. Start the candidate from terrain_structure's raised layered rock body.
+   Retain the original two major course floors and receiving edge controls.
+   Do not turn a distance field into the intervening ground's elevation.
+3. Use one progressive sequence at 200, 100 and 50 m, over the same 38.4 km
+   between outer centers. Stage schedules: 24 x 2500, 24 x 1500, 24 x 500
+   development-model years. These are test forcing, not calibrated ages.
+4. At every step route the current surface and use F3's existing 200 m
+   cross-slope-convergence calculation to weight erosion by 0.19+0.65*focus.
+   Recompute focus and routing after changes; retain no tributary template.
+   Retain the existing 40,000 m2 soft incision threshold in physical units
+   (16 cells only at 50 m). Coarse grids cannot resolve native channel heads;
+   this experiment does not prove threshold invariance or adequate heads.
+5. Use the original canyon rate/material parameters, original 0.25 uplift
+   multiplier and existing failure/retreat rates from ct02, unchanged. They
+   are uncalibrated development coefficients, not new world facts. Bank
+   events and failed volume must be reported, including zero-event failure.
+6. Reconstruct bedrock CHANGE, uplift displacement, cover and stock-density
+   fields between levels; resample geology at actual coordinates. Restore
+   the prescribed controls before constructing each finer stage. Routing is
+   calculated afresh. Do not hide interpolation, pin adjustments or stock
+   differences: record each transition explicitly as reconstruction, not
+   continuous conservative time integration or simulated sediment export.
+   Every stage independently enforces its solid/water budgets. Refinement
+   is not additional evidence of geological-history accuracy.
+7. Run all 24 final updates on actual 50 m unknowns. Export the complete
+   32 km window, not an upsampled coarse result. No final texture, general
+   height smoothing, fill-to-spill terrain repair or favorable crop search.
+
+Controls and checks
+Existing component stock/fixed/material/restart witnesses first. Exact legacy
+baseline; finite stocks; model water/solid checks at each update; exact fixed
+floors/collar; saved-stage restart/readback; same two principal west receiving
+connections; F3 terrain/source/image and author registry identities unchanged.
+Native GeoTIFF readback and confirmed F3 pixel identity through original light.
+Dominant-receiver catchment and contributing-area overlays expose organization;
+they do not prove naturalness. Single seed/context only: no qualified form,
+four-seed pass, context independence, real LP dispatch or production readiness.
+
+Limits and stopping
+One owned batch, one CPU/native thread, 4 GiB RAM, 600 s supervisor wall cap,
+256 MiB work/output cap, 64 GiB minimum free disk. Internal numerical deadline
+480 s leaves time for closure/export; no second candidate/retry on failure.
+Expected artifacts below 150 MiB, capped at 256 MiB. Earlier ct02 four-update
+batch took 34.896 s and cw02 construction batch 22.367 s; neither measures
+this 72-update progressive algorithm. Completion within 600 s is uncertain.
+No other owned terrain job may overlap. Aggregate limits remain 30% CPU/RAM.
+No automatic retry or expansion if numerical, control, runtime or export
+checks fail. Stop and reject if the full map is ribbons, parallel grooves,
+unresolved grid terraces, arbitrary bumps or narrow trenches in unchanged
+ground. Do not tune parameters after viewing this candidate.
+
+Consumer and sources
+The decision is whether a coupled replacement for the failed canyon
+initializer merits further development in the existing three-family entry
+point. No production consumer is switched by this experiment.
+F3 catalog: approved_constructions/lp_f3_v5.json (read-only).
+Schott et al. 2024, doi:10.1145/3658200: multiscale erosion/thermal/deposition
+method precedent, not a claim that this custom CPU sequence implements their
+published engine, performance or validation. Author page/implementation read.
+Kargere et al. 2025, doi:10.5194/esurf-13-403-2025: channel-hillslope and grid
+scale problems; this test does not solve or validate all of those problems.
+Langston and Tucker 2018, doi:10.5194/esurf-6-1-2018: role of lateral erosion;
+existing reduced retreat helper still needs actual morphology evidence.
+
+Guardrails checked
+GitHub main README.md, coding master prompt 24 November and Operating Law;
+newer local README.txt, prompts/CEAROI_CURRENT_GATES.txt, terrain continuation,
+component dispositions and applicable AGENTS instructions. Remote main was
+last pushed 26 November; December local rulings supersede old bank quotas.
+Current explicit author authorization is for this bounded coupling test,
+not an immutable network-first template, held attempt 27 or final polygons.
+No active production code changes; scoped test code/evidence committed.
+Author-only appearance approval remains required even after numerical checks.
