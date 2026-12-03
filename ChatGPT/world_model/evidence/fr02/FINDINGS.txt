@@ -1,0 +1,105 @@
+Checkpointed native replay - 3 December 2026
+
+Outcome
+
+The authorized replay completed all 24 native 50 m updates and exported the
+full 32 by 32 km comparison. Checkpoint verification passed before the full
+run. Every completed update was written, reloaded, compared and atomically
+published as the rolling restart. The final file contains update 24, actual
+model time 108000 years, driver RNG state and the frozen input identity.
+
+The numerical/control checks passed. My visual assessment is BELOW THE
+APPROVED F3 QUALITY: long thin prescribed channel cuts, largely undissected
+interior ground and isolated scalloped failure forms do not constitute the
+coherent valley bodies and tributary relief required for this project.
+This is the assistant's assessment, not a claim of author acceptance or
+an author ruling. No production dispatch or another candidate followed.
+
+Checkpoint evidence
+
+The small preflight exercised successful save/reload/publication; interrupted
+write, readable wrong contents and failed publication each preserved the
+previous checkpoint byte for byte. The next RNG draw and next coupled model
+step matched after restore. Failed simulation stages remain test evidence.
+
+The full initial grid was also saved/reloaded before evolution began. All 24
+update receipts are present and sequential. Each compares every saved physical
+and forcing array bitwise, driver record, saved model scalars and ledgers
+before replacing the old checkpoint. Final SHA256 and byte length match
+the update 24 receipt. CHECKPOINT-VALIDATION.json records that independent
+receipt/file check. All 22 recorded wall/material metrics shared with fn02
+match exactly; the old run had no terrain state for a full surface comparison.
+
+The author chose verified rolling retention, so historical full-state copies
+are not retained. The last verified complete state survives a failed later
+write. The final NativeLandscape NPZ remains readable by the existing loader;
+its additional standard NPY member records completed update count, physical
+time, PCG64 state and input identity for subsequent controlled continuation.
+
+Numerical and display evidence
+
+Baseline reproduction, all 12,510 fixed samples, stock checks, exact restart
+and final test-head hydraulic connections passed. Both refreshed paths reach
+the western boundary without a water-head rise. The first exits row 197
+instead of the baseline's 206; the declared witness requires the western
+boundary, not exact same outlet membership. This does not qualify every MFD
+branch or actual LP authored outlets/navigation. The second exits row 626.
+
+GeoTIFFs read back exactly, with 50 m spacing and 641 by 641 samples across
+32 km between outer cell centers. They use local manufactured metres and
+no Earth or LP CRS. The original 26 by 22 km F3 panel has zero changed display
+pixels and is not stretched to match the candidate extent. The confirmed
+terrain/bed surface and renderer are retained. No display smoothing or new
+height texture was applied. DISPLAY.json carries the exact identities.
+
+Comparison caveat and source-level failure evidence
+
+The BEFORE panel is the preserved legacy initial construction. The AFTER
+history begins with terrain_structure's raw block plus only the exact
+principal-course/collar constraints. It does not retain the legacy's broad
+valley body. Its relative height-change range is therefore not a measurement
+of erosion/uplift from a common initial body. Do not describe this as a
+mechanics-only A/B comparison or infer quality from the numerical pass.
+
+Source inspection confirms two relevant construction/interface properties:
+1. candidate.py initializes raw structural bed/cover, then fits only fixed
+   samples. The complete approved F3 valley/bank construction is not called;
+   F3 provides a comparison and the convergence-focus calculation. Existing
+   fv31/form.py contains continuous bank/bed and valley-scale construction.
+   Preservation of that code is not the same as incorporating its form logic.
+2. fn02/wall.py marks fixed-height cells as Landlab fixed-value boundaries
+   and disables boundary-node landslides. The installed stochastic method
+   selects critical receiver nodes and excludes boundary nodes. Thus fixed
+   critical toes cannot initiate that stochastic failure mode. This protects
+   heights but restricts the desired wall/body development at those contacts.
+   Its quantitative share of the visual failure has not been isolated.
+
+These are verified code properties plus direct image observations, not proof
+of a sole cause. The result does not justify adding noise, changing authored
+river grades, collecting another reference bank, or increasing history time
+again. The next design question concerns complete valley-body construction
+and protected-control roles, using existing construction and references.
+No new creative terrain or boat ruling is needed to describe this failure.
+Do not expand this form to the other families or LP production as accepted.
+
+Published wall implementation relevant to the boundary behavior:
+https://landlab.csdms.io/_modules/landlab/components/bedrock_landslider/bedrock_landslider.html
+The locally installed implementation identity is frozen in the run inputs.
+See ri02/FINDINGS.txt for the already consulted primary method references.
+No new literature or architecture campaign ran during this replay.
+
+Resources and custody
+
+Preflight: 8.286968800006434 s, peak 198598656 bytes, 923042 work/output bytes.
+Replay: 501.1476191000547 s (about 8m 21s), one CPU/native thread, reported
+peak 1213603840 bytes (about 1.13 GiB), 47861747 work/output bytes. Both jobs
+closed with zero active descendants. Combined output 48,784,789 bytes remains
+below 224 MiB. No GPU, new dependency, subagent or reference acquisition.
+Recorded phase totals: erosion/water 334.515 s, wall 68.614 s and checkpoint
+73.858 s. These timings describe this benchmark, not full-LP performance.
+
+The core checkpoint/controller source was committed before the replay as
+bf00531c4. Source/ruling identities were checked before and after execution.
+Artifacts are lossless and inventoried; runtime binaries remain local rather
+than committed. F3 and author rulings were not changed. Checkpoint/terrain
+data are retained for inspection; no removal, remote push or acceptance.
