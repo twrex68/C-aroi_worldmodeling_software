@@ -1,0 +1,54 @@
+Exact-control repair and coupled-canyon resume - 2 December 2026
+
+Authority: "Fix the reconstruction error and resume from the saved 200 m
+restart. Keep the exact controls and resource limits, and finish the full
+32 x 32 km comparison at native 50 m."
+
+REUSE CHECK: ce02 contains the unchanged coupled operators and completed
+200 m restart; cw02 contains the baseline/connection checks. ce02/render.py
+already exports full native 32 km data with confirmed original F3 rendering
+and drainage overlays. Reuse these. Preserve ce02's failed worker and receipt.
+No change to production components, terrain law, rates, schedule or controls.
+
+Repair: construct fixed bed and cover together. First bed=target-old_cover,
+then cover=target-bed. Require their sum to equal the original target exactly,
+cover to remain nonnegative and its adjustment to be at most one representable
+increment of the target/bed scale. Reject an unrepresentable pair. Record the
+cover/solid-stock roundoff adjustment explicitly as reconstruction, never
+simulated sediment. Assert exact targets before the first update at each level
+and after every update. No tolerance change or post-update height correction.
+
+Preflight: numerical cases that expose the old roundoff defect, nonpositive
+elevations, unmodified non-control samples and rejection without partial writes
+for invalid or unrepresentable input. Verify the stored restart identity,
+60000-year/24-episode state, 200 m geometry, material fields, masks and exact
+control levels. Read it through the existing NativeLandscape.load/check route.
+Carry prior component witnesses only where their frozen sources still match.
+
+Resume: do not run the 200 m stage again. Reconstruct at 100 m and execute
+the original 24 x 1500 development-year updates, then at actual 50 m execute
+the original 24 x 500 updates. Preserve ce02's model parameters, live routing,
+F3 convergence focus, failure/retreat and finite stock handling. Report all
+resolution-reconstruction differences separately from within-stage budgets.
+These are uncalibrated development forcing and multiscale reconstruction,
+not a continuous or calibrated geological history.
+
+One resumed candidate, 48 new updates, 24 verified prior updates reused.
+One owned job: one CPU/native thread, 4 GiB RAM, 570 s wall, 265,098,284 output
+bytes, 64 GiB free-space floor; numerical deadline 480 s. No GPU or other
+Python job. These reserve the prior 29.064 s and 3,337,172 bytes within the
+original cumulative 600 s / 268,435,456-byte allowance. Expected new artifacts
+below 150 MiB; final native-stage runtime remains unmeasured.
+No seed/rate sweep or automatic second run. Stop on required check failure.
+
+Deliver the full 641 x 641 before/after grids at 50 m (32 km between outer
+centers, 32.05 km raster extent), original F3 at its true 26 x 22 km extent,
+dominant-receiver/area overlays, numerical checks and restart. Independently
+reopen GeoTIFFs and reproduce the exact original F3 image pixels. Retain all
+input and output identities and resource receipts. Inspect complete windows;
+reject artificial ribbons, grooves or inadequate landforms despite numerical
+success. No real LP dispatch, author acceptance or production release implied.
+
+Guardrails remain the README, current gates, terrain continuation and applicable
+AGENTS instructions already checked in ce02 against GitHub's older main.
+All author rulings, approved F3 files and active production source stay exact.
