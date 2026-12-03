@@ -1,0 +1,128 @@
+Completed canyon: issues and proposed repair - 3 December 2026
+
+Scope: saved-surface/code diagnosis and one tiny operator witness. No new
+terrain variant, parameter changes, production edits or new reference bank.
+The diagnostic owner used 6.070768599980511 s, one CPU, reported peak
+362110976 bytes, and 616333 work/output bytes. All descendants are stopped.
+
+1. Confirmed: the water-head safeguard also constrains completely dry rock.
+
+terrain_history._incise computes receiver_floor as the maximum height of ALL
+receivers when its optional stage argument is present, then clamps incision
+to that floor. All-NaN stages do not disable this dry-neighbor constraint.
+I introduced it to preserve every old routing edge during the long split
+update. It changes the erosion law even when no receiver contains water.
+
+Executed witness: a dry 100 m cell with two receivers at 0 and 99 m. The
+unclamped operator reaches 1.604684378 m; the coupled path stops at 99 m.
+Thus the restriction permits only 1 m of cutting in this case. This is an
+operator diagnostic, not a claim that 1.60 m is a calibrated physical answer.
+Its share of the full terrain error has not been measured.
+
+Proposed repair: bound actual wet receivers by their water surfaces. Handle
+dry receiver changes with bounded substeps/rerouting and explicit finite-water
+accounting, rather than permanently anchoring erosion to the highest dry
+branch. Do not just remove the floor and ignore the ensuing reversed-edge
+check. Test branch retirement/change against a simple independently soluble
+case; supply rain once per accepted interval and retain prior storage exactly.
+Use the published adaptive time-to-flattening pattern as a numerical reference.
+Landlab ErosionDeposition itself rejects route-to-multiple input, so it is not
+a drop-in replacement for this MFD engine or permission to change all routing.
+
+2. Confirmed: protected interior heights are treated as boundary nodes.
+
+fn02/wall.py maps every model.fixed cell to FIXED_VALUE and disables boundary
+landslide initiation. The published component selects critical receiver nodes
+and filters boundary nodes. A fixed river-floor toe therefore cannot trigger
+the normal stochastic failure mode through that interface. The runout bridge
+also stops sediment at those nodes and holds it for later native transport.
+That conserves stock but is not equivalent to an ordinary interior channel.
+
+On the FINAL 32 km surface, 7850 distinct receivers of steep, dry, editable
+donors were potential critical nodes; 1618 were fixed and excluded. This is
+a final-geometry screening count, not a count or percentage of missed events
+or sediment volume over the history. It verifies that the role collision is
+present where this terrain needs wall development.
+
+Proposed repair: separate external outlets, fixed-height interior controls,
+wet stages and editable material. Prove a protected-toe case where the toe
+height stays exact while its editable bank fails and material remains in
+explicit custody. Use supported component inputs first. If that requires a
+small component extension, present it specifically; do not restore damaged
+controls afterward, silently enable erosion on them or start an adapter rewrite.
+
+3. Confirmed: this test discarded most of the existing valley body.
+
+fr02/candidate.py initializes the raw structural block and copies only the
+exact course/collar samples from the inherited construction. It asks forward
+erosion to create the missing valley landscape around narrow fixed lines.
+The BEFORE panel is a different initial surface, so it does not isolate the
+effect of the new mechanics. We preserved F3 code but did not reuse its full
+floor/bank/interfluve construction in this candidate.
+
+Proposed repair: retain the existing structural/material/inherited-history
+components and establish the complete valley body before selective process
+refinement. Save the actual initialized surface for an honest same-start
+before/after. Use the COMPLETE F3 construction identified by the approved
+catalog, including its later refinements, when evaluating bank/bed/shared-rock
+logic for reuse. The cited fv31 functions are components, not a substitute for
+that complete baseline. Glacial depths/cross-sections are not canyon physics.
+
+4. Confirmed construction limitation: restoring the old initializer alone
+would restore its ribbon problem.
+
+terrain_inherited._arrival derives distance and floor from the two principal
+courses. _canyon_height largely turns that distance into height using the same
+layered wall-run law. This supplies valley volume but favors repeated parallel
+profiles. It is useful scaffolding, not an accepted natural canyon constructor.
+
+Proposed repair: keep the useful rock coordinates and major-course constraints,
+while joining floors, both banks, side valleys and divides as one shared body.
+Reuse the successful continuous joins and shared fabric from F3 where suitable,
+with canyon-specific material/cross-section rules and the retained Boulder
+reference. Allow tributaries to develop from current terrain/drainage; update
+their receivers as relief changes. Do not freeze an incidental dendritic seed
+or add arbitrary height roughness to disguise unchanged ribbons. This is the
+required construction direction, not a claim that its implementation is ready.
+
+Recommended bounded work package - PROPOSED ONLY
+
+Keep the verified finite-volume bookkeeping, checkpoint/RNG recovery,
+stratigraphic coordinates, author controls, source banks and exact F3 display.
+First repair and prove items 1 and 2 on small cases, up to 60 owned seconds,
+one CPU/native thread, 4 GiB and 16 MiB output. Require real branch change,
+wet-stage protection, exact controls, water/solid balance and recovery. Stop
+if the supported interface cannot represent those roles or if subdivision
+becomes unbounded; do not expand into another general solver campaign.
+
+Then assemble the existing full valley body with a corrected refinement path
+for one full 32 by 32 km native 50 m comparison. One candidate/export ceiling
+of 300 s, one CPU, 4 GiB, 128 MiB; no sweep or another 108000-year blank-block
+history. Save the actual input and verified rolling states. The precise
+conditioning duration/subdivision must be fixed from the small-case method
+before that run, not tuned during it. If the complete body remains a ribbon
+before conditioning, fix its geometry before spending time on refinement.
+
+Output must show connected valley volumes, tributaries and divides throughout
+the relevant ground, not just more slide events or rougher margins. Reject
+repeated extrusion, isolated cones/scallops, artificial flat structures, changed
+authored controls or inconsistent hydrology. Use the approved F3 and applicable
+Boulder detail as comparisons; do not stretch them or treat different landform
+types as identical. No expansion to other families/LP production from a metric
+pass. These ceilings are proposed bounds, not guarantees of F3 success.
+
+No new terrain ruling is required. The decision is authorization of this
+engineering repair scope. No implementation or large run was executed here.
+
+External implementation basis
+
+Landlab adaptive erosion/deposition: time-step control using time to flattening;
+explicit route-to-multiple incompatibility:
+https://landlab.csdms.io/_modules/landlab/components/erosion_deposition/erosion_deposition.html
+Landlab bedrock landsliding: critical receiver selection and boundary filters:
+https://landlab.csdms.io/_modules/landlab/components/bedrock_landslider/bedrock_landslider.html
+HyLands: coupled fluvial incision, sediment transport and landslide redistribution:
+https://gmd.copernicus.org/articles/13/3863/2020/
+These support the process/interface reasoning. They do not validate our custom
+coupling or guarantee the proposed constructor's realism. The strongest local
+evidence is the executed dry-cell witness and the saved full-window terrain.
