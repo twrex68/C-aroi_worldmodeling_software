@@ -33,11 +33,16 @@ class WaterPartition:
         graph = _route(z, outlets, spacing, np.zeros(z.shape))
         self.receivers, self.fractions, _, self.order, _, _ = graph
         self.terminals = np.all(self.receivers < 0, axis=1)
-        self.dry_flux_m3 = _push(self.receivers, self.fractions, self.order, added.ravel())
+        # A changed bed may put OLD stored water in an open catchment. It is
+        # released storage, not new rainfall, but still needs an actual dry
+        # route to a represented terminal/port. Closed-basin stock stays stock.
+        released = np.where(self.labels == 0, retained.ravel(), 0.)
+        self.dry_flux_m3 = _push(self.receivers, self.fractions, self.order, added.ravel()+released)
         self.input_by_basin = np.bincount(self.labels,
-            weights=np.where(self.terminals, self.dry_flux_m3, 0.)+retained.ravel(),
+            weights=np.where(self.terminals, self.dry_flux_m3, 0.)
+                    +np.where(self.labels != 0, retained.ravel(), 0.),
             minlength=count+1)
-        self.port_export_m3 = np.where(outlets.ravel(), self.dry_flux_m3+retained.ravel(), 0.)
+        self.port_export_m3 = np.where(outlets.ravel(), self.dry_flux_m3, 0.)
         self.spill_ports = []
         seen = set()
         for inside, outside, share in (() if spill_ports is None else spill_ports):

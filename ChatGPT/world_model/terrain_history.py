@@ -76,7 +76,7 @@ def _unit_resistance(coordinate, strength, spacing, thickness, cap_strength, cap
 def _incise(z, bedrock, cover, displacement, datum, strength, cap_contact,
             layer_spacing, cap_thickness, cap_strength, solid, fixed, wet,
             receivers, fractions, distances, order, area, q, coefficient,
-            duration, threshold_area):
+            duration, threshold_area, receiver_stage_m=None):
     old = z.ravel()
     result = old.copy()
     fixed_flat = fixed.ravel()
@@ -91,11 +91,18 @@ def _incise(z, bedrock, cover, displacement, datum, strength, cap_contact,
         activation = area[n]/max(area[n]+threshold_area, 1.e-30)
         rate = k[n]*np.sqrt(q[n])*activation**2
         weighted, gradient = 0., 0.
+        receiver_floor = -np.inf
         for d in range(8):
             r = receivers[n, d]
             if r >= 0:
                 weight = fractions[n, d]/distances[d]
-                weighted += weight*result[r]
+                receiving = result[r]
+                if receiver_stage_m is not None:
+                    stage = receiver_stage_m.ravel()[r]
+                    if np.isfinite(stage):
+                        receiving = max(receiving, stage)
+                    receiver_floor = max(receiver_floor, receiving)
+                weighted += weight*receiving
                 gradient += weight
         if rate <= 0. or gradient <= 0.:
             continue
@@ -108,6 +115,8 @@ def _incise(z, bedrock, cover, displacement, datum, strength, cap_contact,
             proposed = equilibrium+(current-equilibrium)/(1.+c*remaining)
             if proposed >= b[n] or b[n] <= equilibrium:
                 result[n] = max(b[n], proposed)
+                if receiver_stage_m is not None:
+                    result[n] = max(result[n], min(old[n], receiver_floor))
                 continue
             elapsed = (current-b[n])/(c*(b[n]-equilibrium))
             remaining = max(0., remaining-elapsed)
@@ -131,6 +140,11 @@ def _incise(z, bedrock, cover, displacement, datum, strength, cap_contact,
             if crossed > 4096:
                 raise ValueError('Incision crossed more than 4096 actual material contacts')
         result[n] = min(old[n], current)
+        if receiver_stage_m is not None:
+            # Preserve this interval's active downhill edges while the split
+            # erosion/transport update runs. New topology belongs to the next
+            # interval. Receiving water head, not submerged bed, is the bound.
+            result[n] = max(result[n], min(old[n], receiver_floor))
     return result.reshape(z.shape)
 
 
@@ -254,7 +268,7 @@ class NativeLandscape:
     def __init__(self, bedrock_m, cover_m=0., *, spacing_m=50., datum_m=0.,
                  displacement_m=0., fixed=None, outlets=None, strength=1.,
                  layer_spacing_m=0., cap_thickness_m=0., cap_strength=1.,
-                 cap_contact_m=None, porosity=.3):
+                 cap_contact_m=None, porosity=.3, flow_partition='single', spill_ports=None):
         bed = np.asarray(bedrock_m, dtype=float)
         if bed.ndim != 2 or min(bed.shape) < 3 or not np.isfinite(bed).all():
             raise ValueError('Finite two-dimensional native rock grid required')
@@ -272,11 +286,17 @@ class NativeLandscape:
                 or spacing_m <= 0. or not 0. <= porosity < 1.
                 or not np.isfinite([layer_spacing_m, cap_thickness_m, cap_strength]).all()
                 or layer_spacing_m < 0. or cap_thickness_m < 0. or cap_strength < 1.
-                or (layer_spacing_m > 0. and cap_thickness_m > layer_spacing_m)):
+                or (layer_spacing_m > 0. and cap_thickness_m > layer_spacing_m)
+                or flow_partition not in ('single', 'mfd')
+                or (spill_ports is not None and flow_partition != 'mfd')):
             raise ValueError('Invalid metrics, material stocks or control roles')
         self.spacing_m, self.porosity = float(spacing_m), float(porosity)
         self.layer_spacing_m, self.cap_thickness_m = float(layer_spacing_m), float(cap_thickness_m)
         self.cap_strength = float(cap_strength)
+        self.flow_partition = flow_partition
+        self.spill_ports = None if spill_ports is None else tuple(tuple(p) for p in spill_ports)
+        self._interval_graph = None
+        self._interval_runoff = None
         self.cap_contact_m = None if cap_contact_m is None else self._field(cap_contact_m)
         self.pending_solid_m3 = np.zeros(self.shape)
         self.water_storage_m3 = np.zeros(self.shape)
@@ -293,6 +313,7 @@ class NativeLandscape:
         self.fixed_surface_m = self.surface_m[self.fixed].copy()
         self.drainage_area_m2 = np.zeros(self.shape)
         self.discharge_m3_per_year = np.zeros(self.shape)
+        self._water_surface_m = self.surface_m.copy() if flow_partition == 'mfd' else None
 
     def _field(self, value):
         out = np.broadcast_to(np.asarray(value, float), self.shape).copy()
@@ -328,6 +349,9 @@ class NativeLandscape:
                      +np.sum(self.pending_solid_m3))
 
     def check(self):
+        if (self.flow_partition == 'mfd'
+                and not np.array_equal(self.surface_m, self._water_surface_m)):
+            raise ValueError('Stale water geometry: refresh_water after external surface changes')
         if (not np.isfinite(self.bedrock_m).all() or not np.isfinite(self.cover_m).all()
                 or self.cover_m.min() < -1.e-10 or self.pending_solid_m3.min() < -1.e-7):
             raise FloatingPointError('Invalid native material stock')
@@ -345,28 +369,50 @@ class NativeLandscape:
     def _advance_water(self, added_m3):
         """Retain actual water without changing bed or inventing an outlet."""
         added = self._field(added_m3)
-        self.water_ledger.supplied_m3 += float(added.sum())
+        if self.flow_partition == 'mfd' and not self.outlets.any():
+            raise ValueError('Coupled finite-water intervals require represented external ports')
         if not self.outlets.any():
             # A closed manufactured witness has no certified external saddle.
             # Retain its water volume without claiming a resolved stage.
             self.water_storage_m3 += added
+            self.water_ledger.supplied_m3 += float(added.sum())
             self.water_stage_m.fill(np.nan)
             self._water = None
             return
         from .terrain_basins import fill_spill
         water = fill_spill(self.surface_m, self.outlets, added,
-                          spacing_m=self.spacing_m, storage_m3=self.water_storage_m3)
+                          spacing_m=self.spacing_m, storage_m3=self.water_storage_m3,
+                          flow_partition=self.flow_partition, spill_ports=self.spill_ports)
+        self.water_ledger.supplied_m3 += float(added.sum())
         self.water_storage_m3 = water.storage_m3.copy()
         self.water_stage_m = water.stage_m.copy()
         self.hydraulic_receiver = water.receiver.copy()
         self.water_ledger.export_m3 += float(water.exported_m3)
         self._water = water
+        if self.flow_partition == 'mfd':
+            self._water_surface_m = self.surface_m.copy()
+
+    def refresh_water(self):
+        """Refresh finite storage after an external wall/body change, no new rain.
+
+        The external operation must already account for its material movement.
+        Last-interval discharge is not a new flow solve on the refreshed bed.
+        """
+        if self._interval_graph is not None:
+            raise ValueError('Cannot refresh an unfinished coupled interval')
+        self._advance_water(0.)
+        return self.check()
 
     def route(self, runoff_m_per_year=1.):
         runoff = self._field(runoff_m_per_year)
         if np.any(runoff < 0.):
             raise ValueError('Runoff cannot be negative')
-        graph = _route(self.surface_m, self.outlets, self.spacing_m, runoff)
+        if self.flow_partition == 'mfd':
+            if self._interval_graph is None or not np.array_equal(runoff, self._interval_runoff):
+                raise ValueError('Coupled discharge requires the active finite-water interval')
+            graph = self._interval_graph
+        else:
+            graph = _route(self.surface_m, self.outlets, self.spacing_m, runoff)
         receivers, _, _, _, area, q = graph
         self.drainage_area_m2 = area.reshape(self.shape)
         self.discharge_m3_per_year = q.reshape(self.shape)
@@ -398,6 +444,11 @@ class NativeLandscape:
         uplift, k, runoff = map(self._field, (uplift_m_per_year, erodibility, runoff_m_per_year))
         if np.any(k < 0.) or np.any(runoff < 0.):
             raise ValueError('Nonnegative erodibility and runoff required')
+        coupled = self.flow_partition == 'mfd'
+        if coupled and (self._interval_graph is not None or not self.outlets.any()):
+            raise ValueError('Coupled update requires ports and no unfinished interval')
+        if coupled and critical_slope is not None and failure_rate_per_year > 0.:
+            raise ValueError('Legacy neighbor-collapse is not released for coupled intervals')
         dt, area, solid = duration_years, self.spacing_m**2, self.solid_fraction
         active = ~self.fixed
         change = uplift*dt*active
@@ -418,14 +469,25 @@ class NativeLandscape:
             self.ledger.export_m3 += float(exported)
         self._advance_water(runoff*dt*area)
         z = self.surface_m
+        if coupled:
+            dry = _route(z, self.outlets, self.spacing_m, runoff)
+            exchange = self._water.exchange
+            np.testing.assert_array_equal(dry[0], exchange['dry_receivers'])
+            np.testing.assert_array_equal(dry[1], exchange['dry_fractions'])
+            self._interval_graph = (exchange['dry_receivers'], exchange['dry_fractions'],
+                dry[2], exchange['dry_downstream_order'], dry[4],
+                exchange['dry_throughflow_m3'].ravel()/dt)
+            self._interval_runoff = runoff.copy()
         graph = self.route(runoff)
         receivers, fractions, distances, order, drainage_area, q = graph
         cap = np.full(self.shape, np.inf) if self.cap_contact_m is None else self.cap_contact_m
-        incised = _incise(z, self.bedrock_m, self.cover_m, self.displacement_m,
+        incision_args = (z, self.bedrock_m, self.cover_m, self.displacement_m,
             self.datum_m, self.strength, cap, self.layer_spacing_m, self.cap_thickness_m,
             self.cap_strength, solid, self.fixed, np.isfinite(self.water_stage_m),
             receivers, fractions, distances, order, drainage_area, q, k,
             dt, threshold_cells*area)
+        incised = (_incise(*incision_args, self.water_stage_m) if coupled
+                   else _incise(*incision_args))
         lowering = np.maximum(0., z-incised)
         soil = np.minimum(self.cover_m, lowering)
         rock = lowering-soil
@@ -454,9 +516,17 @@ class NativeLandscape:
             released = (hard+loose*solid)*area
             supply += released
             self.ledger.failed_m3 += float(released.sum())
-        # Incision/failure can change tributaries. Route the new bed before
-        # dispatching sediment; do not inherit the previous seed graph.
-        self._advance_water(0.)
+        # The opt-in split step keeps the actual interval flux and wet mask
+        # through incision/transport. Refresh storage once material work ends.
+        # The historical default still reroutes exactly as before.
+        if not coupled:
+            self._advance_water(0.)
+        else:
+            r, f = graph[:2]
+            nodes, branches = np.nonzero((r >= 0) & (f > 0.))
+            current = self.surface_m.ravel()
+            if np.any(current[nodes]+1.e-9 < current[r[nodes, branches]]):
+                raise ValueError('Coupled incision reversed an active interval edge')
         receivers, fractions, _, order, _, q = self.route(runoff)
         deposit, pending, exported = _carry(self.surface_m, self.fixed, self.outlets,
             np.isfinite(self.water_stage_m),
@@ -487,9 +557,15 @@ class NativeLandscape:
             weathering_depth_m=weathering_depth_m, settling_velocity_m_per_year=settling_velocity_m_per_year,
             threshold_cells=threshold_cells, critical_slope=critical_slope,
             failure_rate_per_year=failure_rate_per_year)
+        self._interval_graph = None
+        self._interval_runoff = None
         return self.check()
 
     def save(self, path):
+        if self.flow_partition == 'mfd':
+            if self._interval_graph is not None:
+                raise ValueError('Cannot save an unfinished coupled interval')
+            self.check()
         arrays = {name: getattr(self, name) for name in ('bedrock_m', 'cover_m', 'datum_m',
             'displacement_m', 'strength', 'fixed', 'outlets', 'pending_solid_m3',
             'fixed_surface_m', 'drainage_area_m2', 'discharge_m3_per_year',
@@ -510,6 +586,8 @@ class NativeLandscape:
             water_ledger=asdict(self.water_ledger),
             bank_credit=[[int(a), int(b), float(v)] for (a, b), v in sorted(self.bank_credit.items())],
             initial_solid_m3=self.initial_solid_m3, scalar_forcing=scalar_forcing)
+        if self.flow_partition != 'single':
+            meta.update(flow_partition=self.flow_partition, spill_ports=self.spill_ports)
         np.savez_compressed(Path(path), metadata=json.dumps(meta, allow_nan=False), **arrays)
 
     @classmethod
@@ -523,6 +601,8 @@ class NativeLandscape:
             kwargs.update({name: data[name] for name in ('datum_m', 'displacement_m', 'strength', 'fixed', 'outlets')})
             if 'cap_contact_m' in data:
                 kwargs['cap_contact_m'] = data['cap_contact_m']
+            if 'flow_partition' in meta:
+                kwargs.update(flow_partition=meta['flow_partition'], spill_ports=meta.get('spill_ports'))
             model = cls(data['bedrock_m'], data['cover_m'], **kwargs)
             for name in ('pending_solid_m3', 'fixed_surface_m', 'drainage_area_m2', 'discharge_m3_per_year'):
                 setattr(model, name, data[name].copy())

@@ -121,6 +121,18 @@ class WaterPartitionTests(unittest.TestCase):
         self.assertEqual(water.storage_m3.sum(), 0.)
         self.assertEqual(water.exchange['dry_throughflow_m3'].sum(), 0.)
 
+    def test_old_water_in_newly_open_catchment_has_a_represented_export(self):
+        y, x = np.mgrid[:5, :5]
+        z = (x+y).astype(float)
+        out = np.zeros(z.shape, bool)
+        out[0, :] = out[:, 0] = True
+        retained = np.zeros(z.shape)
+        retained[3, 3] = 10.
+        water = self.solve(z, out, 0., retained)
+        self.assertAlmostEqual(water.exported_m3, 10.)
+        self.assertEqual(water.storage_m3.sum(), 0.)
+        self.assertAlmostEqual(water.exchange['dry_throughflow_m3'][3, 3], 10.)
+
 
 def compare_original_default(work):
     """Executed inside the owner; compare all original return fields bitwise."""
