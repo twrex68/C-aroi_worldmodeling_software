@@ -1,0 +1,42 @@
+Two-hook Landlab extension for protected interior toes - 3 December 2026
+
+Prepared for author review, not yet applied or run. The approved bounded plan
+requires presenting a necessary component extension specifically before use.
+
+Use a project-local source copy of installed BedrockLandslider 2.11.0,
+retaining its license and source identity. No environment/install changes,
+native compilation, new material parameters or replacement physics engine.
+
+Hook 1: nominate fixed interior nodes that may initiate a bank failure.
+Keep them fixed-value nodes and keep landslides_on_boundary_nodes=False so
+their heights and other protected upstream cells cannot be eroded. Change
+ONLY the critical-receiver eligibility filter:
+
+    allow_toe = self.grid.at_node['cearoi__interior_fixed_toe']
+    critical_landslide_nodes = critical_landslide_nodes[
+        (~self.grid.node_is_boundary(critical_landslide_nodes))
+        | allow_toe[critical_landslide_nodes]
+    ]
+
+The wrapper sets allow_toe to fixed & ~actual_external_outlets. A false mask
+must reproduce the unmodified component. Cohesion/friction/probability and
+the upstream protection filters remain unchanged.
+
+Hook 2: expose the existing actual per-node remaining solid volume after the
+published runout calculation, before its point-source field is cleared:
+
+    self.grid.at_node['cearoi__retained_landslide_solid'][:] = flux_in
+
+This adds an output receipt; it does not redistribute sediment. The wrapper
+retains interior stock as pending and counts only actual exterior endpoints
+as exports. Existing native transport carries pending material on the next
+supplied-water step. This retains the existing split-step limitation; it is
+not a claim of instantaneous suspended-material routing through lakes.
+
+Verification before a full test: identical results with the new mask false;
+a protected interior toe that triggers adjacent connected failure without
+moving protected heights; exact per-node stock/export balance; pending stock
+passing through the protected cell in the existing carrier; restart equality.
+No posthoc restoration of controls. Stop if either hook requires a broader
+rewrite or fails the approved checks. Both hooks fit the already proposed
+60-second small-case verification ceiling, one CPU,4 GiB,16 MiB output.

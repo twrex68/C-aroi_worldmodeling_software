@@ -1,0 +1,34 @@
+Bounded repair prerequisites - 3 December 2026
+
+Author released the fd03 bounded repair and required erosion/boundary-role
+verification before the full terrain test. Preserve complete F3, all rulings
+and fr02's verified checkpoint helper. No unrelated audit or reference work.
+
+Use at most60 owned seconds for small verification: erosion <=30 s, boundary
+<=30 s; one CPU/native thread,4 GiB RAM,8 MiB per job (16 MiB total), no GPU,
+new dependency or subagent. Existing owned supervisor requires64 GiB free.
+Stop on a failed required check or capped subdivision; no automatic retry.
+The regional300-second test remains held until these prerequisites pass.
+
+Erosion: change the unintended highest-dry-receiver floor to actual wet heads
+only. Keep the existing water/rock/cover/transport operators. Use detached
+trial states and bounded event substeps; only accepted states contribute rain,
+material or time. A reversed dry edge triggers a specific trial rejection.
+Use safeguarded scalar root location to approach a retiring edge within the
+existing1e-9 m tolerance; reroute on the next accepted substep. Maximum128
+trials and16 accepted substeps per invocation. Stop on inadequate progress or
+failed root bracketing; this is a bounded experimental controller, not a
+qualified scalable solver or a new geology model.
+
+Checks: all-dry NaN stage field leaves the operator unchanged; real water head
+still bounds erosion; a 100 m source can pass its former99 m branch and retire
+that receiver; fixed controls, water/solid stocks, exact total rain and clock
+hold; rejected trials do not mutate the input; restart/next advance agrees.
+Run the affected existing small regression modules once, fail-fast.
+
+Boundary: the component public interface cannot express all needed roles.
+The exact two-hook local extension is in LANDLAB-EXTENSION-PROPOSAL.txt and
+is awaiting the author's specific review as required by the approved plan.
+Do not apply or run it on an unanswered approval. Continue independent erosion
+work meanwhile. No environment modification, hidden control restoration,
+new physical material value or general adapter rewrite is proposed.

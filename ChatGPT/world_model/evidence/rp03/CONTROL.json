@@ -1,0 +1,27 @@
+{
+  "authority": "Author approved bounded erosion and boundary-role repair, verification before full terrain test",
+  "scope": "Small erosion verification <=30 s plus conditional boundary-role verification <=30 s; full test held until both pass and necessary extension reviewed",
+  "cumulative_wall_ceiling_seconds": 60,
+  "cumulative_output_ceiling_bytes": 16777216,
+  "production_propagation_allowed": false,
+  "attempts_started": 0,
+  "layouts_started": 0,
+  "jobs": [
+    {
+      "output_bytes": 8388608,
+      "wall_seconds": 30,
+      "id": "erosion_r1",
+      "memory_bytes": 4294967296,
+      "sha256": "11446c93b941eef4fcd51c488666cabec8a4daf5b05d0f08b3a4e902878db5ea",
+      "worker": "ChatGPT/world_model/evidence/rp03/verify_erosion.py"
+    },
+    {
+      "wall_seconds": 30,
+      "output_bytes": 8388608,
+      "sha256": "d62f188cb08d8a8f561c22cd33b8a42416ba9e8a7fbee30aba26b3e16236e5eb",
+      "id": "boundary_r1",
+      "worker": "ChatGPT/world_model/evidence/rp03/verify_boundary.py",
+      "memory_bytes": 4294967296
+    }
+  ]
+}

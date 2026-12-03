@@ -101,7 +101,7 @@ def _incise(z, bedrock, cover, displacement, datum, strength, cap_contact,
                     stage = receiver_stage_m.ravel()[r]
                     if np.isfinite(stage):
                         receiving = max(receiving, stage)
-                    receiver_floor = max(receiver_floor, receiving)
+                        receiver_floor = max(receiver_floor, stage)
                 weighted += weight*receiving
                 gradient += weight
         if rate <= 0. or gradient <= 0.:
@@ -141,9 +141,8 @@ def _incise(z, bedrock, cover, displacement, datum, strength, cap_contact,
                 raise ValueError('Incision crossed more than 4096 actual material contacts')
         result[n] = min(old[n], current)
         if receiver_stage_m is not None:
-            # Preserve this interval's active downhill edges while the split
-            # erosion/transport update runs. New topology belongs to the next
-            # interval. Receiving water head, not submerged bed, is the bound.
+            # Actual wet receiving heads bound incision. Dry receiver heights
+            # are not rock floors; the adaptive caller handles branch changes.
             result[n] = max(result[n], min(old[n], receiver_floor))
     return result.reshape(z.shape)
 
@@ -259,6 +258,14 @@ class SolidLedger:
 class WaterLedger:
     supplied_m3: float = 0.
     export_m3: float = 0.
+
+
+class FlowTopologyChange(ValueError):
+    """A trial interval crossed a dry receiving edge; subdivide or reject it."""
+
+    def __init__(self, minimum_margin_m):
+        self.minimum_margin_m = float(minimum_margin_m)
+        super().__init__('Coupled incision reversed an active interval edge')
 
 
 class NativeLandscape:
@@ -525,8 +532,10 @@ class NativeLandscape:
             r, f = graph[:2]
             nodes, branches = np.nonzero((r >= 0) & (f > 0.))
             current = self.surface_m.ravel()
-            if np.any(current[nodes]+1.e-9 < current[r[nodes, branches]]):
-                raise ValueError('Coupled incision reversed an active interval edge')
+            self._last_interval_edge_margin_m = float(np.min(
+                current[nodes]-current[r[nodes, branches]], initial=np.inf))
+            if self._last_interval_edge_margin_m < -1.e-9:
+                raise FlowTopologyChange(self._last_interval_edge_margin_m)
         receivers, fractions, _, order, _, q = self.route(runoff)
         deposit, pending, exported = _carry(self.surface_m, self.fixed, self.outlets,
             np.isfinite(self.water_stage_m),
