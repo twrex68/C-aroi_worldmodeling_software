@@ -1,0 +1,35 @@
+Prepared checkpoint correction and proposed single replay - 2 December 2026
+
+NOT RELEASED. The author must approve the new wall-time allocation before
+this worker or another candidate runs. No CONTROL.json or execution inputs
+exist in this round. See fn02/FINDINGS.txt and the original failed worker.
+
+Expected product: actual full32 by32 km comparison at native50 m with the
+pixel-exact F3 reference and lossless terrain/restart output. Same one
+manufactured canyon candidate, same24 updates and108000 development years;
+no new terrain form, physics, coefficients, seed sequence or author ruling.
+Adaptive UC remains informational under the author's explicit decision.
+
+The previous worker reached22/24 updates before its internal time guard,
+but saved no terrain state. Its last measured update took about80 s, and
+its peak was3.14 GiB. Replay is necessary because only metrics/seeds survived.
+There is insufficient evidence to blame one component for the increased cost.
+
+Prepared candidate.py adds an initial restart and atomic checkpoint after
+every complete update. The preceding checkpoint survives a failed write.
+The existing NativeLandscape restart contains the physical state/time and
+forcing; the step log records the unchanged wall random seeds. It also
+records per-phase times and collects detached grid cycles. No new checkpoint
+engine or alternate erosion implementation is introduced. This controller
+is prepared, not yet executed or qualified on a full grid.
+
+Requested resources: one run <=900 s, one CPU/native thread,4 GiB RAM,
+224 MiB work/output, no GPU, minimum64 GiB free disk. Reserve120 s for
+checkpoint/export (evolution guard780 s). Stop on a physical/control failure,
+memory/time/output limit or failed input identity. Retain the latest complete
+restart. No automatic retry or parameter sweep. Do not weaken a failed check.
+
+This requires explicit approval: the earlier330 s one-candidate release was
+consumed. It is not a request to reopen audits, source banks or architecture.
+After approval, freeze source/ruling/reference identities under the existing
+owned launcher; do not repeat passed small tests without a relevant change.

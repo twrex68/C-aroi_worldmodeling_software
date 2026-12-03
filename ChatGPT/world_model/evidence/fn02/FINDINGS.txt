@@ -1,0 +1,92 @@
+Native-only canyon attempt - 2 December 2026
+
+Outcome: resource stop, no terrain comparison produced
+
+The internal evolution-time guard stopped the single candidate before update
+23, after 22 of 24 completed updates (99000 of108000 development years).
+The owner closed after286.16779269999824 s, below its330 s ceiling. It was
+not killed by the memory supervisor and did not fail a terrain-control or
+material-balance assertion. There is no full result or visual/F3-quality claim.
+
+Runner defect and lost state
+
+I put the restart and surface export after the entire24-update loop, without
+an incremental checkpoint. The elapsed-time assertion therefore discarded
+the in-memory state of22 completed updates. The saved JSON retains step
+metrics, seeds and the failure trace, not terrain elevations. It cannot
+resume that state or reconstruct a native map without replay. This was an
+avoidable controller error, independent of the legitimate resource limit.
+No attempt was made to read process memory, hide the stop, exceed the limit
+or launch another candidate. The original worker and input hashes are kept.
+
+What was actually established
+
+The preceding wall integration prerequisite passed. About14.456072 million
+m3 of solid material was retained at internal controls instead of being
+misclassified as exterior export. Fixed heights were exact, material custody
+closed, and restart followed by the same supplied-water transport step was
+exact. It reused the existing verified NativeLandscape and installed Landlab
+component, with the author's reference material restricted to this benchmark.
+
+The candidate reproduced the frozen saved initial comparison exactly and
+bound all12510 native principal-course/collar samples exactly. It used only
+50 m development, with no coarse reconstruction, Earth height seed or final
+texture/smoothing operation. All22 completed updates passed fixed-height and
+stock checks and refreshed finite water after the wall operation. There were
+2469 stochastic connected-failure events. The last full-model solid residual
+was0.000919342041015625 m3; the last wall balance residual was0.000244140625
+m3. These are numerical evidence, not evidence of realistic terrain forms.
+Principal final hydraulic routes, final restart readback, F3 pixel rendering
+and full-window quality were NOT evaluated because export was never reached.
+
+The author explicitly changed adaptive UC to an informational comparison:
+"Keep it informational; advance connected failure (Recommended)".
+Its prior unresolved event observation remains preserved in ri02. No further
+UC observer work was done after that decision; it is not the reason for this
+candidate's stop. No new terrain ruling or physical-material decision arose.
+
+Resource evidence
+
+The prerequisite used12.59587850002572 s,846879 work/output bytes and a
+reported peak305291264 bytes. The candidate used286.16779269999824 s,
+1038086 work/output bytes and reported peak3375185920 bytes (about3.14 GiB).
+All owners report zero active descendants. One CPU/native thread,4 GiB,
+no GPU or new dependencies. The cumulative repair cycle including earlier
+rp02/rq02/ri02 jobs used370.01428639993535 owned seconds, within600 s.
+Retained numerical work/output across that cycle is5690090 bytes, excluding
+small source/report/control files. No remote publication or LP dispatch.
+
+Observed progress times were about169.59 s at update20,204.70 s at21 and
+284.76 s at22. Thus update22 alone spanned about80.06 s. The records do not
+separate water/erosion, wall processing and collection costs; they do not
+justify naming one proven runtime bottleneck. Do not use this timing issue
+as authority to replace the basin engine or begin a performance campaign.
+
+Concrete prepared correction, NOT EXECUTED
+
+fr02/candidate.py is a prepared replay controller derived from the exact
+failed worker. It preserves24 steps,4500-year duration, all mechanics,
+material values, random calls/seeds, controls and existing renderer. Changes:
+save a valid initial state; write a new native restart after EVERY completed
+erosion/wall/refresh update; atomically replace the preceding complete
+checkpoint only after the write succeeds; collect detached Landlab grid
+cycles before writing; separately record erosion, wall and checkpoint time.
+An interrupted or stopped replay would retain a completed native state.
+The existing restart format already passed the small integration test; the
+prepared full-grid checkpoint controller itself has not been executed.
+
+A new run needs author release because the original one-candidate allocation
+was consumed. Proposed bound: one identical replay,900 s total, with780 s
+for evolution and120 s reserved for checkpoint/export, one CPU/native thread,
+4 GiB RAM and224 MiB retained work/output. No sweep, new reference collection,
+automatic second candidate or changed scientific gate. Larger wall time is
+justified by the observed last-step growth plus checkpoint overhead, not a
+guarantee of completion. Memory remains a stop condition at4 GiB. If stopped,
+retain the last completed state for assessment and an explicit later resume.
+
+The900 s release exceeds the original330 s candidate and600 s per-job default;
+it is a request, not an assumed permission. No new controller inputs/owner
+release have been created. Assess the actual full32 km, native50 m terrain
+against unchanged F3 before accepting forms or expanding to the other families.
+Existing canyon construction and verified components remain useful pending
+that test. No terrain raster from this attempt should be advertised as saved.
