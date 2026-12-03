@@ -1,0 +1,109 @@
+Routing allocation repair - 2 December 2026
+
+Outcome
+
+The opt-in finite-basin/MFD allocation now passes the approved small-case
+checks. No full terrain, wall benchmark, parameter sweep or review map ran.
+The three-family/F3 terrain deliverable remains unfinished. This is a scoped
+component repair, not terrain acceptance or a claim of whole-LP readiness.
+
+Cause and correction to earlier interpretation
+
+The old storage path assigns new runoff to a single raw-bed catchment, while
+the erosion path distributes runoff over multiple receivers. The shared-slope
+fixture therefore combines incompatible basin supplies. Its global volume
+balance alone cannot establish a valid discharge for erosion.
+
+There is also a limitation in rp02's diagnostic: it routes the whole interval
+against final water heads. Its 0.750226955243 m3 is the result of that proposed
+graph, not a measured physical flux or a time-resolved flow reconstruction.
+The diagnostic exposed an incompatibility; it did not identify a uniquely
+correct transient allocation. Neither the historical failure nor its code was
+rewritten to hide that distinction.
+
+Repair implemented
+
+terrain_basins.fill_spill has an explicit opt-in flow_partition='mfd'. The
+default remains 'single'. The new terrain_water_partition helper reuses
+terrain_history._route's exact dry MFD fractions, accumulates new supply to
+terminals before filling basins, and routes actual excess along those same
+fractions at each spill. Existing saddle selection, finite storage, merge
+queue and hypsometry remain in place. Previous water is retained storage,
+not newly supplied runoff.
+
+The interval exchange record contains dry fractions, packet through-volumes,
+endpoint exports, initial basin supplies and final merged-basin residuals.
+Where a downhill spill branch returns to its source reservoir, its repeated
+return is eliminated algebraically; gross transfer and return are both
+recorded and only net excess leaves storage. This is interval bookkeeping,
+not a claim to model travel time or velocity. The local and global budgets
+must both close. Invalid active port shares raise instead of being normalized
+silently. Explicit port triples apply to neighboring lowest-saddle cells.
+
+Verification actually performed
+
+One owned job ran seven new regression tests plus the existing basin and
+NativeLandscape history modules: 28 tests, zero failures/errors/skips.
+The old shared-slope failure is reproduced before checking the repaired path.
+By reflection symmetry the corrected fixture must store 1 m3 in each basin;
+it does, with zero export and exactly zero local basin residual.
+
+The spill-reentry fixture stores 1 m3 upstream and 0.5 m3 in each of two
+lower basins, with no external export. It includes an actual MFD branch
+returning to the upper reservoir. Other checks retain partial storage,
+excess-only overflow, configured 25/75 endpoint shares, three dry downhill
+branches, zero-input behavior, invalid-share rejection and unchanged bed.
+
+All original BasinWater return fields were compared against the original
+source from local commit 62c2c410b on six fixtures. Arrays, dtypes and scalar/
+list/dict values match exactly. The optional exchange field is None on the
+default path. These comparisons cover those fixtures, not every possible
+caller or serialized schema.
+
+The worker checked frozen source identities before and after execution.
+Expected results come from analytic volumes, symmetry, conservation, and
+the retained pre-repair implementation. No expected value was weakened to
+obtain a pass. Required tests ran fail-fast; no retry was needed.
+
+Cost and custody
+
+Owned elapsed time 11.690345800016075 s; CPU 9.328125 s; reported peak job
+memory 214568960 bytes (about 205 MiB); 1390589 logical work/output bytes.
+Applied affinity is one CPU, native threads one, memory ceiling 4 GiB,
+wall ceiling 90 s and work/output ceiling 16 MiB. Supervisor reports zero
+active descendants. No concurrent Python jobs were present at preflight.
+C: and F: exceeded the required 64 GiB headroom. No GPU, new dependency,
+subagent, external dataset acquisition or remote publication.
+
+Limitations and remaining work
+
+Dry fractions are frozen on the starting bed during the split update. This
+does not resolve changing wet fronts or time-dependent shallow-water flow.
+The original single-receiver field is a connectivity witness; the exchange
+record is authoritative for this opt-in interval allocation. Do not replace
+it with final-head rerouting or count stored water as discharge.
+
+The new path is not enabled in NativeLandscape.evolve or LP production.
+Connecting its interval discharge to incision/transport, imposing receiving
+water head at wet boundaries, and refreshing hydraulics after wall changes
+remain necessary before a new coupled terrain candidate. Larger/nested
+reservoir behavior, authored LP stages/outlets, performance at native LP
+extent and realistic morphology have not been established by these tests.
+The pending published-material wall benchmark and native 32 km terrain
+comparison did not receive authorization in this routing-only release.
+No terrain decision or change to the author's rulings is needed for this fix.
+
+External basis and its limits
+
+Barnes et al. (2021), Fill-Spill-Merge:
+https://esurf.copernicus.org/articles/9/105/2021/
+This is the reference for finite storage, actual overflow and reservoir
+merging; it is not evidence that our MFD extension is validated by its authors.
+
+Landlab's published route-to-multiple accumulator:
+https://landlab.csdms.io/_modules/landlab/components/flow_accum/flow_accum_to_n.html
+This supplies an external comparison for conservative weighted propagation
+on an ordered receiver graph. The repair reuses the existing local _route
+fractions, rather than changing erosion to a different accumulation rule.
+The coupled behavior is supported only by the specific executed evidence
+described above, not by invoking either reference as an endorsement.

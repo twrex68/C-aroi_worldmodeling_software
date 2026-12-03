@@ -103,6 +103,7 @@ class BasinWater:
     residual_m3: float
     spacing_m: float
     spills: list
+    exchange: dict | None = None
 
 
 def _saddle_edges(z, labels):
@@ -186,11 +187,19 @@ def _downstream_order(receiver):
     return queue[::-1].copy()
 
 
-def fill_spill(elevation_m, outlets, supplied_water_m3, *, spacing_m=50., storage_m3=None):
+def fill_spill(elevation_m, outlets, supplied_water_m3, *, spacing_m=50., storage_m3=None,
+               flow_partition='single', spill_ports=None):
     """Store supplied water and spill only the excess above actual saddle capacity.
 
     Previous storage is an input volume, retained across changing terrain.
     Water cannot raise the bed. All incoming water is retained or exported.
+
+    Opt-in ``flow_partition='mfd'`` supplies basin volumes and routes spill
+    packets with terrain_history's dry MFD fractions, frozen for this interval.
+    ``exchange`` then carries that interval flux; the historical single-node
+    ``receiver`` is only a connectivity witness, not its discharge graph.
+    Optional spill_ports are (inside_node, outside_node, share) triples at
+    actual lowest saddles. This does not impose authored LP lake controls.
     """
     z, out = np.asarray(elevation_m, float), np.asarray(outlets, bool)
     if (z.ndim != 2 or min(z.shape) < 3 or out.shape != z.shape or not out.any()
@@ -205,19 +214,26 @@ def fill_spill(elevation_m, outlets, supplied_water_m3, *, spacing_m=50., storag
     area = spacing_m**2
     raw, labels_flat, count = _raw_basins(z, out)
     labels = labels_flat.reshape(z.shape)
+    if flow_partition not in ('single', 'mfd') or (spill_ports is not None and flow_partition != 'mfd'):
+        raise ValueError('Use single or mfd partition; explicit spill ports require mfd')
+    partition = None
+    if flow_partition == 'mfd':
+        from .terrain_water_partition import WaterPartition
+        partition = WaterPartition(z, out, added, retained, spacing_m, labels, count, spill_ports)
     potential, forest, downstream = spill_potential(z, out)
-    if not np.any(volume):
+    if not np.any(volume) and partition is None:
         return BasinWater(np.full(z.shape, np.nan), np.zeros(z.shape), labels,
             potential, forest, raw.copy(), _downstream_order(raw), {},
             0., 0., 0., float(spacing_m), [])
-    totals = np.bincount(labels_flat, weights=volume.ravel(), minlength=count+1)
+    totals = (np.bincount(labels_flat, weights=volume.ravel(), minlength=count+1)
+              if partition is None else partition.input_by_basin.copy())
     needed = np.bincount(labels_flat,
         weights=np.maximum(0., potential-z).ravel()*area, minlength=count+1)
     # This is a sufficient finite-volume certificate, not infinite flooding:
     # every raw basin independently has enough actual water for its complete
     # minimax-potential storage. Uniform long-episode runoff often satisfies
     # this cheap test, avoiding an unnecessary basin-hierarchy event loop.
-    if np.all(totals[1:] >= needed[1:]):
+    if partition is None and np.all(totals[1:] >= needed[1:]):
         wet = potential > z
         stored = np.maximum(0., potential-z)*area
         components, _ = ndimage.label(wet, structure=np.ones((3, 3), bool))
@@ -290,7 +306,7 @@ def fill_spill(elevation_m, outlets, supplied_water_m3, *, spacing_m=50., storag
         queued.discard(i)
         if root(i) != i:
             continue
-        j, stage, _, _ = next_spill(i)
+        j, stage, inside, outside = next_spill(i)
         if j is None:
             continue
         if stage < saved-1.e-12:
@@ -302,7 +318,23 @@ def fill_spill(elevation_m, outlets, supplied_water_m3, *, spacing_m=50., storag
         tolerance = max(1.e-8, totals[i]*1.e-13)
         if excess <= tolerance:
             continue
-        if j == 0:
+        if partition is not None and (j == 0 or totals[j] < capacity(j, stage)-1.e-8):
+            totals[i] = cap
+            for target, amount in partition.spill(i, stage, inside, outside, excess, root):
+                spills.append(dict(from_basin=i, to_basin=target,
+                                   volume_m3=amount, sill_m=stage))
+                if target == i:
+                    # Gross algebraic return is in the flux ledger; the
+                    # source's net excess was already removed exactly once.
+                    continue
+                if target == 0:
+                    exported += amount
+                else:
+                    totals[target] += amount
+                    if target not in queued:
+                        heapq.heappush(queue, (next_spill(target)[1], target))
+                        queued.add(target)
+        elif j == 0:
             totals[i] = cap
             exported += excess
             spills.append(dict(from_basin=i, to_basin=0, volume_m3=float(excess), sill_m=stage))
@@ -382,9 +414,11 @@ def fill_spill(elevation_m, outlets, supplied_water_m3, *, spacing_m=50., storag
     residual = float(stored.sum()+exported-supplied)
     if abs(residual) > max(1.e-5, supplied*2.e-11):
         raise AssertionError(('Finite water balance', residual, supplied))
+    exchange = None if partition is None else partition.finish(
+        stored, actual_labels, [root(i) for i in range(count+1)], spills, exported)
     return BasinWater(stages.reshape(z.shape), stored.reshape(z.shape),
         actual_labels.reshape(z.shape), potential, forest, receiver, downstream,
-        group_stages, exported, supplied, residual, float(spacing_m), spills)
+        group_stages, exported, supplied, residual, float(spacing_m), spills, exchange)
 
 
 def settle_sediment(water, elevation_m, solid_supply_m3, *, porosity=.3, settling_fraction=1.):
