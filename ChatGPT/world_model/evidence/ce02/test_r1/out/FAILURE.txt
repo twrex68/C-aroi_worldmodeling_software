@@ -1,0 +1,29 @@
+Traceback (most recent call last):
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\.claude\worktrees\obligations-registry\ChatGPT\world_model\evidence\wa33\common.py", line 38, in dispatch
+    main(args)
+    ~~~~^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\.claude\worktrees\obligations-registry\ChatGPT\world_model\evidence\ce02\test.py", line 191, in main
+    np.testing.assert_array_equal(model.surface_m[fixed], fixed_z[fixed])
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\ChatGPT\world_model\.venv\Lib\site-packages\numpy\testing\_private\utils.py", line 1128, in assert_array_equal
+    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         verbose=verbose, header='Arrays are not equal',
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         strict=strict)
+                         ^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\ChatGPT\world_model\.venv\Lib\site-packages\numpy\testing\_private\utils.py", line 988, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Arrays are not equal
+
+Mismatched elements: 2 / 3205 (0.0624%)
+Mismatch at indices:
+ [1058]: 159.14277904451222 (ACTUAL), 159.1427790445122 (DESIRED)
+ [1109]: 162.0703263014388 (ACTUAL), 162.07032630143883 (DESIRED)
+Max absolute difference among violations: 2.84217094e-14
+Max relative difference among violations: 1.78592517e-16
+ ACTUAL: array([ 109.21    ,  109.81    ,  110.41    , ..., 1217.317374,
+       1218.160474, 1218.999975], shape=(3205,))
+ DESIRED: array([ 109.21    ,  109.81    ,  110.41    , ..., 1217.317374,
+       1218.160474, 1218.999975], shape=(3205,))
