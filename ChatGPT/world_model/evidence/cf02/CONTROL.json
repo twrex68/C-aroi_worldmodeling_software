@@ -1,10 +1,27 @@
 {
-  "layouts_started": 0,
+  "layouts_started": 1,
   "scope": "PLAN.txt: exact protected-surface reconstruction; resume remaining 48 updates, no repeated 200 m evolution",
   "cumulative_wall_ceiling_seconds": 600,
   "date": "2026-12-02",
   "production_propagation_allowed": false,
-  "jobs": [],
+  "jobs": [
+    {
+      "memory_bytes": 4294967296,
+      "id": "test_r1",
+      "output_bytes": 265098284,
+      "sha256": "091debf294923f1f65d0238e28257e253e816c0fbf862b14968ea9fde07031cb",
+      "wall_seconds": 570,
+      "worker": "ChatGPT/world_model/evidence/cf02/test.py"
+    },
+    {
+      "worker": "ChatGPT/world_model/evidence/cf02/review.py",
+      "memory_bytes": 4294967296,
+      "wall_seconds": 60,
+      "id": "review_r1",
+      "sha256": "e04045d7623d53b00e79a4129ccdf1f230b3f468fdcaff535451ddb7960b9017",
+      "output_bytes": 67108864
+    }
+  ],
   "prior_retained_work_output_bytes": 3337172,
   "limits": {
     "wall_seconds": 570,
@@ -16,6 +33,6 @@
   },
   "cumulative_output_ceiling_bytes": 268435456,
   "prior_owned_seconds": 29.064046600018628,
-  "attempts_started": 0,
+  "attempts_started": 1,
   "authority": "Fix the reconstruction error and resume from the saved 200 m restart. Keep the exact controls and resource limits, and finish the full 32 × 32 km comparison at native 50 m."
 }
