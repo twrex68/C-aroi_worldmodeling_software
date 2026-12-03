@@ -1,0 +1,32 @@
+{
+  "checks": [
+    {
+      "name": "Partial lake stores finite supply without invented downstream flow",
+      "passed": true,
+      "stored_m3": 2.0
+    },
+    {
+      "name": "Overflow discharge excludes retained water",
+      "passed": true,
+      "exported_m3": 2.0
+    },
+    {
+      "name": "Configured divergent endpoint split",
+      "passed": true,
+      "port_export_m3": {
+        "15": 2.5,
+        "19": 7.5
+      }
+    },
+    {
+      "name": "Dry slopes retain multiple flow paths",
+      "passed": true,
+      "donor_branches": 3
+    }
+  ],
+  "all_required_checks_passed": false,
+  "failed_check": "Shared-slope MFD supply versus partial-basin storage",
+  "failure_type": "ExchangeMismatch",
+  "failure": "Control volume 3: incoming=0.750226955243 m3, storage increase=2 m3; deficit=1.24977304476 m3",
+  "elapsed_seconds": 3.2089373999042436
+}

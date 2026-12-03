@@ -1,0 +1,109 @@
+Bounded routing prerequisite - 2 December 2026
+
+Outcome: STOPPED ON REQUIRED CHECK FAILURE. No wall benchmark or full terrain
+candidate ran. The three-family terrain deliverable and F3-quality target
+remain unmet. No terrain, production component or ruling was changed.
+
+What was actually implemented
+
+exchange.py is a small experimental readback adapter confined to this evidence
+round. It groups connected equal hydraulic heads, subtracts actual interval
+storage change once per group, and distributes the remaining volume down
+slope-weighted multiple-flow edges. An explicit endpoint split is supported.
+It refuses a negative local water budget rather than clipping it into a
+plausible erosion discharge. It is not imported by production code and is
+not a completed routing repair or qualified full-domain implementation.
+
+The purpose was to test the narrow proposed interface before inserting it
+into terrain_history. The existing finite-storage and erosion components
+were reused unchanged. No generic replacement engine was built.
+
+Results
+
+Four analytical fixtures passed: partial storage with no invented export;
+overflow excluding retained water; a configured 25/75 percent split between
+two equal-head external endpoints; and three downhill MFD branches on a dry
+plane. These are unit-area manufactured water fixtures, not 50 m terrain or
+evidence of natural valley morphology.
+
+The fifth fixture failed: a dry slope feeds two adjacent low basins. Existing
+fill_spill assigns the full 2 m3 supply to one raw-bed single-receiver basin.
+The multiple-receiver graph supplies that basin only 0.750226955243 m3 during
+the same interval, leaving a 1.24977304476 m3 local deficit against its stored
+volume. Its global water budget nevertheless closes. See route.py for the
+complete deterministic seven-by-seven construction and CHECKS.json for the
+retained failure. This is not a failure to import a dependency or a timeout.
+
+What this establishes and what it does not
+
+Forwarding overflow on top of the current storage state cannot alone produce
+a locally conservative MFD erosion discharge. The source partition used to
+fill partial basins must agree with the flux routing used by erosion, including
+water passed on from an overflowing basin. A global exported/stored total
+does not establish that consistency at each basin.
+
+This does not show that fill_spill is internally nonconservative, that a
+single-flow method is intrinsically invalid, or that the full historical
+canyon necessarily encounters this exact fixture. It establishes a missing
+required interface property on a represented elementary case. It also does
+not test the adapter on changing terrain, nested reservoir events or large
+equal-head regions. No claim of those capabilities is made.
+
+Stopping condition applied
+
+The approved plan stops before the wall/scale benchmark and full candidate
+when a required routing check fails. The failure was retained unchanged;
+there was no retry, weaker assertion, altered expected storage, parameter
+sweep, terrain smoothing or automatic second candidate. The published wall
+material settings are approved for the manufactured benchmark only and remain
+unused. That approval does not release a failed routing prerequisite.
+
+Cost
+
+One owned job: 5.173364699934609 s elapsed, 4.40625 CPU s, 140120064 bytes
+reported peak job memory. One CPU affinity, 4 GiB enforced memory ceiling,
+90 s wall ceiling, 16 MiB work/output ceiling. The supervisor reports zero
+active descendants and 286108 logical work/output bytes. No GPU, dependency
+installation, subagent, wall test, terrain-generation or rendering job ran.
+All later allocations remain unused. Small source/control/report files are
+also inventoried at close; compiler cache and binary witness remain local.
+
+Proposed next correction - NOT EXECUTED OR RELEASED BY THIS REPORT
+
+Keep the existing finite storage/spill machinery and dry MFD weighting. Repair
+their source/exchange interface so each partial basin receives the MFD volume
+actually entering it, and each subsequent spill re-enters those same dry flow
+fractions. Internal reservoir exchange must be represented explicitly; do not
+route a lake's stored volume as runoff or switch all LP drainage to one outlet.
+The water-head boundary used by incision and post-wall hydraulic refresh
+remain necessary follow-on checks after this local supply defect is fixed.
+
+Suggested release: one routing-only correction and prerequisite job, at most
+90 owned seconds, one CPU, 4 GiB RAM and 16 MiB work/output, with the same
+four passing witnesses, this failing witness, and one partial downstream
+basin receiving upstream spill. Stop on any required failure or if the fix
+requires replacing the basin engine. No wall or full terrain run in that
+proposed release. It needs the author's approval because this cycle stopped.
+
+Evidence and external basis
+
+The causal evidence is the executed local fixture and the actual installed
+terrain_basins._raw_basins / terrain_history._route implementations, not a
+claim inferred solely from a paper. Their source identities are retained in
+INPUTS.json, captured at close; the launcher captured the worker identity
+before execution. This is not a committed-revision attestation.
+
+Barnes et al., Fill-Spill-Merge (2021), supplies the finite storage/overflow
+reference: https://esurf.copernicus.org/articles/9/105/2021/
+Published implementation: https://github.com/r-barnes/Barnes2020-FillSpillMerge
+It supports treating storage and overflow explicitly; it does not validate
+this experimental MFD adapter. Source consultation for the broader approved
+repair is recorded in df02/FINDINGS.txt; no new literature campaign ran here.
+
+Preservation / disposition
+
+Keep the new local-budget regression witness and its failure evidence. The
+adapter is useful for investigating this interface but must not be promoted
+as a completed repair. Keep approved F3 construction and all terrain rulings
+unchanged. The prior rejected canyon remains rejected; no new comparison is
+presented as progress in visible terrain quality. No remote publication.
