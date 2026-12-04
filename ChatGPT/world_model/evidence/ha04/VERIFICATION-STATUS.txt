@@ -1,16 +1,21 @@
 Harness installation verification, 4 December 2026
 
-The first owned suite run stopped at its 3.5 MB cap (compiler cache).
-The author released up to 16 MiB for this verification round. The second
-run finished all 802 tests with zero skips. Seven CSV projection subtests
-failed on the same delimiter and one historical worker custody check errored.
-The delimiter was corrected for exactly those seven CSV rows. All 50 focused
-registry/harness tests and all 13 real LP raster checks passed on readback.
+LP-T000 passed. The full local v5 suite ran 802 tests with zero failures,
+errors or skips. The owned worker exited successfully after 232.54 seconds.
+All 11,031 inventoried software inputs matched before and after testing.
+The tested checkout was 4cec1970d with 9 additional local
+inputs identified by hash. The 18 terrain pilot tickets are queued.
 
-The remaining known discrepancy is cr02/readback_r1. The control receipt pins
-1115e079f27d0c04aa161f79acd740102758bb13782f8bd3823b437b2e6fd191.
-Other retained readback.py versions have different hashes. Exact copies
-resolved three other historical snapshot paths through REPORT_ALIASES.json.
-A clean full-suite attestation is pending recovery of the missing original.
-The full failed report, source digest and both timed owner receipts are retained.
-The software checks and queue install record zero new terrain or accepted area.
+The original December 2 chat supplied the cr02/readback_r1 worker and its
+pre-launch edit. The restored 11,051 bytes match the existing control receipt
+at SHA-256 1115e079f27d0c04aa161f79acd740102758bb13782f8bd3823b437b2e6fd191.
+The recovery record is WORKER_RECOVERY.json.
+
+The first suite run stopped at its 3.5 MB output cap. The author approved
+16 MiB for this verification round. The second run completed all 802 tests,
+exposing seven CSV projection mismatches and one missing historical worker.
+After the CSV correction, all 50 focused checks and 13 real LP raster tests
+passed. The third run verified the complete suite with the recovered worker.
+
+Full report    tests_r3/out/TESTS.json
+Attestation    ../../attestations/20261204_harness_local.json

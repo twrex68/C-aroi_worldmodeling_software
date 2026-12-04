@@ -20,7 +20,7 @@
       "id": "LP-T000",
       "title": "Verify the harness installation",
       "type": "test",
-      "status": "in_progress",
+      "status": "pass",
       "ledger_rows": [
         "LP-E008",
         "LP-E024"
@@ -42,17 +42,12 @@
         "tool_calls": 60
       },
       "used": {
-        "jobs": 2,
-        "owner_seconds": 345.3717384999982,
+        "jobs": 3,
+        "owner_seconds": 577.9115686000005,
         "fix_attempts": 0
       },
-      "agents": [
-        {
-          "role": "integrator",
-          "model": "Codex"
-        }
-      ],
-      "closed_at": null,
+      "agents": [],
+      "closed_at": "2026-12-04T21:21:08.445672+00:00",
       "moved_progress": false,
       "depends_on": [],
       "needs_author": false,
@@ -69,6 +64,11 @@
           "state": "settled",
           "reserved_seconds": 600,
           "elapsed_seconds": 216.79829109999991
+        },
+        "ha04/tests_r3": {
+          "state": "settled",
+          "reserved_seconds": 600,
+          "elapsed_seconds": 232.5398301000023
         }
       },
       "previous_closures": [
@@ -90,7 +90,13 @@
         }
       ],
       "resumed_at": "2026-12-04T21:16:28.855767+00:00",
-      "resume_authority": "Yes, check the originating Cëaroi chat for the December 2 `cr02/readback_r1` worker. If its SHA-256 matches the receipt, restore it and rerun the full suite to finish verification."
+      "resume_authority": "Yes, check the originating Cëaroi chat for the December 2 `cr02/readback_r1` worker. If its SHA-256 matches the receipt, restore it and rerun the full suite to finish verification.",
+      "outcome": {
+        "evidence": "ChatGPT/world_model/attestations/20261204_harness_local.json",
+        "changed_rows": [],
+        "km2_production": 0,
+        "km2_accepted": 0
+      }
     },
     {
       "id": "LP-T001",
