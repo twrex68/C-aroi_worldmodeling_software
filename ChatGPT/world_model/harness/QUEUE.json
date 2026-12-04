@@ -2,11 +2,37 @@
   "schema": "cearoi-terrain-harness-v1",
   "scope": "Queue progress since harness installation. Candidate rows for the three-family window require place and role confirmation before build.",
   "cycle": {
-    "id": "LP pilot",
-    "ceiling": null,
-    "used": 0,
-    "unit": null,
-    "gate_exceptions": 0
+    "id": "LP-T001 bounded replay",
+    "ceiling": 250000,
+    "used": 300140,
+    "unit": "reported tokens",
+    "gate_exceptions": 0,
+    "authorized_tickets": [
+      "LP-T001"
+    ],
+    "usage_source": "Codex session token_count.info.total_token_usage.total_tokens, including cached input",
+    "session_id": "01a242bd-14bb-7ea1-ab25-9a5ab0a78f95",
+    "baseline": {
+      "timestamp": "2026-12-04T21:48:22.942Z",
+      "input_tokens": 31317354,
+      "cached_input_tokens": 31058944,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 67841,
+      "reasoning_output_tokens": 17506,
+      "total_tokens": 31385195
+    },
+    "approval_time": "2026-12-04T22:02:04.303Z",
+    "last_reading": {
+      "timestamp": "2026-12-04T22:03:06.909Z",
+      "input_tokens": 31614895,
+      "cached_input_tokens": 31339648,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 70440,
+      "reasoning_output_tokens": 18015,
+      "total_tokens": 31685335
+    },
+    "usage_evidence": "ChatGPT/world_model/evidence/t001_04/USAGE.json",
+    "status": "closed"
   },
   "progress": {
     "ledger_rows_total": 105,
@@ -102,7 +128,7 @@
       "id": "LP-T001",
       "title": "Replay the saved two-district join through the supported adapter",
       "type": "code",
-      "status": "queued",
+      "status": "blocked",
       "ledger_rows": [
         "LP-E008",
         "LP-E024"
@@ -129,13 +155,22 @@
         "fix_attempts": 0
       },
       "agents": [],
-      "closed_at": null,
+      "closed_at": "2026-12-04T22:03:33.794493+00:00",
       "moved_progress": false,
       "depends_on": [
         "LP-T000"
       ],
       "needs_author": false,
-      "pass": "Identify the supported route and compare both saved pr21 crops, both dispatch orders and an interrupted restart bit for bit. Compare the saved attempt 26 hash if a full replay is released."
+      "pass": "Identify the supported route and compare both saved pr21 crops, both dispatch orders and an interrupted restart bit for bit. Compare the saved attempt 26 hash if a full replay is released.",
+      "author_release": "250,000-token cycle for LP-T001 alone. Bounded replay only.",
+      "opened_at": "2026-12-04T22:03:06.822137+00:00",
+      "outcome": {
+        "evidence": "ChatGPT/world_model/evidence/t001_04/USAGE.json",
+        "changed_rows": [],
+        "km2_production": 0,
+        "km2_accepted": 0,
+        "cycle_used": 300140
+      }
     },
     {
       "id": "LP-T002",

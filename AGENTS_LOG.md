@@ -1,3 +1,5 @@
+**4 December, LP-T001 blocked at the cycle usage halt.** Preflight reached 217,521 reported tokens. The close reading was 300,140 against the 250,000-token ceiling. No replay jobs ran. [Cycle usage and outstanding checks](ChatGPT/world_model/evidence/t001_04/USAGE.json)
+
 **4 December, LP-T000 passed.** The original cr02/readback_r1 worker was recovered from the December 2 chat and matched its recorded SHA-256. The full v5 suite passed all 802 tests with zero skips. All 18 pilot tickets are queued. [Local verification](ChatGPT/world_model/attestations/20261204_harness_local.json)
 
 **4 December, LP-T000 BLOCKED.** Harness installed with 18 pilot tickets. The 802-test suite exposed a missing historical cr02 worker. CSV corrections passed all 50 focused checks and 13 LP raster tests. See ChatGPT/world_model/evidence/ha04/VERIFICATION-STATUS.txt.
