@@ -1,4 +1,4 @@
-param([string]$Round,[string]$Job,[string]$Worker,[int]$Wall,[long]$Bytes=3500000,[long]$Memory=4294967296,[string]$Python)
+param([string]$Round,[string]$Job,[string]$Worker,[int]$Wall,[long]$Bytes=3500000,[long]$Memory=4294967296,[string]$Python,[string]$Ticket)
 # Launcher for a new evidence round, with the obligations gate in front of the supervisor.
 # Copy to ChatGPT/world_model/evidence/<round>/run_job.ps1 and set the round's own limits below.
 # The round must carry OBLIGATIONS.json beside this file: the regions of the world its jobs touch,
@@ -31,8 +31,11 @@ $env:PYTHONDONTWRITEBYTECODE='1'
 # Ask the gate before anything is recorded, so a refused job leaves no job folder and no control entry.
 & $taskPython -B $taskGate --project $taskRoot --declaration $taskDeclaration --report (Join-Path $taskRound ($Job+'_precheck'))
 if($LASTEXITCODE -ne 0){throw 'Obligations gate refused; see the precheck report'}
+$taskTicketArgs = @("--ticket=$Ticket", "--round=$Round", "--job=$Job")
+& $taskPython -B -m world_model.harness.ticket_budget reserve @taskTicketArgs --wall $Wall
+if ($LASTEXITCODE -ne 0) {throw 'Ticket refused before job creation'}
 New-Item -ItemType Directory -Path $taskJob -ErrorAction Stop|Out-Null
-$taskCtl.jobs+=@{id=$Job;worker=$Worker;sha256=(Get-FileHash -LiteralPath $taskWorker -Algorithm SHA256).Hash.ToLower();wall_seconds=$Wall;output_bytes=$Bytes;memory_bytes=$Memory}
+$taskCtl.jobs+=@{id=$Job;ticket=$Ticket;worker=$Worker;sha256=(Get-FileHash -LiteralPath $taskWorker -Algorithm SHA256).Hash.ToLower();wall_seconds=$Wall;output_bytes=$Bytes;memory_bytes=$Memory}
 $taskCtl|ConvertTo-Json -Depth 30|Set-Content -LiteralPath $taskCtlPath -Encoding utf8
 $env:OPENBLAS_NUM_THREADS=$env:OMP_NUM_THREADS=$env:MKL_NUM_THREADS=$env:NUMBA_NUM_THREADS='1'
 $env:NUMBA_CACHE_DIR=(Join-Path $taskJob 'w/n')
@@ -40,4 +43,11 @@ $env:NUMBA_CACHE_DIR=(Join-Path $taskJob 'w/n')
 if($env:NUMBA_CACHE_DIR -match '^[A-Za-z]:\\'){$env:NUMBA_CACHE_DIR='\\?\'+$env:NUMBA_CACHE_DIR}
 $taskInterp=$taskPython
 & $taskPython -B $taskGate --project $taskRoot --declaration $taskDeclaration --report (Join-Path $taskRound ($Job+'_owner')) -- $taskPython -B -m world_model.owned_process_v4 --project $taskRoot --cwd $taskRoot --work (Join-Path $taskJob 'w') --out (Join-Path $taskJob 'out') --report (Join-Path $taskRound ($Job+'_owner')) --memory-bytes $Memory --output-bytes $Bytes --min-free-bytes 68719476736 --wall-seconds $Wall --cpu-count 4 -- $taskInterp -B $taskWorker --root $taskRoot --work (Join-Path $taskJob 'w') --out (Join-Path $taskJob 'out')
-exit $LASTEXITCODE
+$taskExit = $LASTEXITCODE
+& $taskPython -B -m world_model.harness.ticket_budget settle @taskTicketArgs
+if ($LASTEXITCODE -ne 0) {throw 'Ticket settlement pending: inspect the owner receipt before starting another job'}
+if ($taskExit -eq 0) {
+    $owner = Get-Content -Raw -LiteralPath (Join-Path $taskRound ($Job+'_owner.result.json')) | ConvertFrom-Json
+    $taskExit = [int]$owner.exit_code
+}
+exit $taskExit
