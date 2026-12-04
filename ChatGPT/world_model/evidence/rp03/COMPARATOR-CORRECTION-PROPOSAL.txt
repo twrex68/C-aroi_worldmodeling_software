@@ -1,0 +1,51 @@
+Boundary comparison correction for author review - 3 December 2026
+
+Observed failure: boundary_r3's false-mask comparison passed exact bedrock and
+soil checks, then failed on pending stock:30/1089 nodes, maximum difference
+1.39698386e-9 m3. It stopped immediately. No later checks were reached.
+
+The test incorrectly demands bitwise equality between two different accounting
+calculations: the historical bridge reconstructs retained stock from outgoing
+flux; the new hook reports native remaining incoming flux. The native Cython
+implementation subtracts successive fractional transfers from that incoming
+array, which can leave signed rounding residues at processed cells. This
+explains a legitimate reason for numerical differences; it is not permission
+to ignore large stock errors or change terrain to make a test pass.
+
+Proposed test-only change, NOT applied:
+
+1. Separate the historical-bridge comparison from the existing exact same()
+   function used for restart/recovery. Keep same() unchanged for recovery.
+2. Keep bitwise bedrock, soil, protected heights, water fields and hydraulic
+   receiver checks in the historical-bridge comparison. Keep event counts and
+   released material checks. No geometry, physics or material changes.
+3. Compare pending stock with zero relative tolerance and absolute1e-7 m3 per
+   node. This is the existing NativeLandscape.check() negative-stock roundoff
+   allowance, not a tolerance chosen from this observed1.4e-9 discrepancy.
+   Bound the corresponding total custody/export difference by the sum of the
+   per-node allowance, while retaining the existing independent global stock
+   conservation checks. Report actual maximum, summed and negative residues.
+4. Do not clip, hide, redistribute or label negative residue as physical stock.
+   Retain the actual component receipt and disclose signed numerical residue.
+   Stop on larger negative amounts, field changes or failed stock accounting.
+5. Run the remaining protected-toe, stock transport and rolling checkpoint
+   checks unchanged. All must pass before any full terrain test.
+
+Scope if authorized: one boundary-only run, at most60 seconds, one CPU/native
+thread,4 GiB RAM,8 MiB output. Retain phase/stack logs. No automatic retry,
+dependency work, new adapter, terrain generation, parameter sweep or new source
+search. This is a proposed change to a verification criterion and another run;
+the previous approval explicitly retained all assertions, so author approval
+is needed before applying it. A run may still expose a later independent failure.
+
+Evidence / external implementation basis:
+Installed Landlab2.11.0, unchanged cfuncs.pyx, _landslide_runout:
+F:/LP-terrain/ChatGPT/world_model/evidence/ph115/dependencies_r1/out/environment/Lib/site-packages/landlab/components/bedrock_landslider/cfuncs.pyx
+Its loop subtracts deposited stock and successive fractional outgoing fluxes
+from Qs_in. The approved local bedrock_landslider.py hook records this remaining
+array immediately after the published native call. The published component's
+own manufactured example uses numerical assert_almost_equal (lines86-88),
+rather than demanding bitwise equality for derived physical results.
+Project existing stock contract: terrain_history.py, NativeLandscape.check().
+These sources support distinguishing numerical accounting from exact replay;
+they do not validate LP morphology or supply Cearoi material parameters.

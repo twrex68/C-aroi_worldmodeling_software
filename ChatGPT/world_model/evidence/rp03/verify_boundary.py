@@ -2,11 +2,41 @@
 from copy import deepcopy
 import json
 from pathlib import Path
+import atexit
+import faulthandler
+import sys
+import time
+
+# Record startup before scientific imports; the owner may terminate us anywhere.
+TRACE_OUT = Path(sys.argv[sys.argv.index('--out')+1])
+TRACE_OUT.mkdir(parents=True, exist_ok=True)
+STARTED = time.monotonic()
+
+
+def phase(name):
+    with (TRACE_OUT/'PHASES.jsonl').open('a', encoding='utf-8') as handle:
+        handle.write(json.dumps(dict(phase=name, elapsed_seconds=time.monotonic()-STARTED))+'\n')
+
+
+STACK = (TRACE_OUT/'STACKS.txt').open('w', encoding='utf-8')
+faulthandler.dump_traceback_later(10., repeat=True, file=STACK)
+
+
+def close_trace():
+    faulthandler.cancel_dump_traceback_later()
+    STACK.close()
+
+
+atexit.register(close_trace)
+phase('Before numpy import')
 
 import numpy as np
+phase('Before scipy import')
 from scipy import ndimage
 
+phase('Before checkpoint/history imports')
 from world_model.evidence.fr02.checkpoints import publish, read
+phase('Before wrapper/controller imports')
 from world_model.evidence.fn02.wall import apply as original
 from world_model.evidence.rp03.wall import apply
 from world_model.evidence.rp03.adaptive import advance
@@ -14,6 +44,7 @@ from world_model.evidence.wa33.common import dispatch, write
 from world_model.obligations import declared
 from world_model.safe_io import file_identity
 from world_model.terrain_history import NativeLandscape
+phase('Scientific imports complete')
 
 
 def same(a, b):
@@ -26,6 +57,7 @@ def same(a, b):
 
 
 def main(a):
+    phase('Before input identity checks')
     assert declared.record()['declaration']['no_world_region']
     manifest = Path(__file__).with_name('BOUNDARY-INPUTS.json')
     inputs = json.loads(manifest.read_bytes())
@@ -36,6 +68,7 @@ def main(a):
             assert file_identity(path) == identity, name
 
     unchanged()
+    phase('Input identities passed; before 33-square grid setup')
     # Existing 33-square published-material manufactured case, same duration,
     # forced editable node and random stream. False new mask must be inert.
     y, x = np.mgrid[:33, :33]
@@ -47,11 +80,15 @@ def main(a):
     fixed[8,1:-1] = True
     baseline = NativeLandscape(bed, .5, fixed=fixed, outlets=external, flow_partition='mfd')
     repaired = deepcopy(baseline)
+    phase('Before original component call')
     old = original(baseline, 1., seed=2021, critical_nodes=[16*33+8])
+    phase('Original returned; before false-mask component call')
     new = apply(repaired, 1., seed=2021, critical_nodes=[16*33+8], allow_interior_toes=False)
+    phase('False-mask returned; before exact comparison')
     same(baseline, repaired)
     assert old == new and old['events'] > 0
     write(a.out/'PROGRESS.json', dict(phase='False-mask regression passed'))
+    phase('False-mask regression passed; before protected-toe grid setup')
 
     # Only the elevated patch is steep; every surrounding low receiver is a
     # protected interior toe. No prescribed critical nodes bypass eligibility.
@@ -67,9 +104,13 @@ def main(a):
     model = NativeLandscape(bed, .5, fixed=fixed, outlets=external, flow_partition='mfd')
     denied = deepcopy(model)
     before = model.solid_volume_m3()
+    phase('Before protected-toe excluded component call')
     excluded = apply(denied, 1.e9, seed=2021, allow_interior_toes=False)
+    phase('Excluded returned; before zero-event assertion')
     assert excluded['events'] == 0, 'Fixture did not isolate protected critical receivers'
+    phase('Before permitted protected-toe component call')
     event = apply(model, 1.e9, seed=2021)
+    phase('Permitted returned; before connected failure/stock checks')
     assert event['events'] > 0 and not event['forced']
     removed = model.bedrock_m < bed-1.e-8
     _, count = ndimage.label(removed, structure=np.ones((3,3), bool))
@@ -80,6 +121,7 @@ def main(a):
     assert abs(model.solid_volume_m3()+model.ledger.export_m3-before) <= abs(before)*2.e-10
     model.check()
     write(a.out/'PROGRESS.json', dict(phase='Protected-toe failure and custody passed'))
+    phase('Protected-toe checks passed; before rolling publication')
 
     # Reuse unchanged verified rolling publication, including RNG/driver state.
     rng = np.random.default_rng(2021)
@@ -89,9 +131,12 @@ def main(a):
     resumed, record = read(checkpoint)
     same(model, resumed)
     assert record['wall_rng_state'] == rng.bit_generator.state
+    phase('First checkpoint passed; before native transport')
     options = dict(erodibility=0., runoff_m_per_year=1., settling_velocity_m_per_year=0.)
     transported, stats = advance(model, 1., **options)
+    phase('Native transport returned; before recovered transport')
     recovered, _ = advance(resumed, 1., **options)
+    phase('Recovered transport returned; before transport/checkpoint checks')
     same(transported, recovered)
     assert transported.pending_solid_m3[fixed & ~external].sum() < held*1.e-10
     assert transported.ledger.export_m3 > model.ledger.export_m3+held*.9
@@ -103,6 +148,7 @@ def main(a):
     same(transported, final)
     assert driver['completed_updates'] == 2
     unchanged()
+    phase('All assertions passed; before final check receipt')
     write(a.out/'CHECKS.json', dict(all_required_checks_passed=True,
         false_mask_exact_against_installed_component=True,
         stochastic_fixed_toe_eligible=True, no_prescribed_critical_node=True,
@@ -113,6 +159,7 @@ def main(a):
         restart_and_next_transport_exact=True, unchanged_checkpoint_helper=True,
         rolling_receipts=[receipt,second], adaptive=stats,
         material_settings_benchmark_only=True, LP_production_or_visual_acceptance=False))
+    phase('Final check receipt written')
 
 
 if __name__ == '__main__':

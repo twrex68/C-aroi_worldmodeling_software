@@ -62,7 +62,7 @@ No additional run is authorized by this receipt. Erosion remains verified;
 the approved extension and its boundary/stock/restart tests remain UNVERIFIED.
 No regional terrain generation or parameter search was performed.
 
-Proposed next release, not run: one boundary-only verification with a60-second
+The author approved the proposed one boundary-only verification with a60-second
 wall cap, one CPU/native thread,4 GiB RAM and8 MiB output. First add phase
 receipts before scientific imports, input checks, each component call and
 transport/checkpoint work, plus a timed stack trace. Retain every existing
@@ -70,7 +70,38 @@ assertion and material setting. No dependency/environment change, terrain
 candidate, automatic retry, sweep or new adapter. The benefit is identifying
 startup versus a specific stuck/slow call while allowing the same small
 regression to finish;60 seconds is an upper bound, not a runtime guarantee.
-This exceeds the released boundary allocation and needs the author's decision.
+The original assertions were retained. Only observation code and its frozen
+worker identity changed; BOUNDARY-INPUTS-R2.json preserves the prior manifest.
+
+Boundary_r3 stopped on an assertion after9.3023825 owned seconds (CPU8.25 s,
+peak290668544 bytes,497134 work/output bytes). All descendants stopped.
+PHASES.jsonl proves input identities passed; the original and false-mask
+component calls both returned. The comparison's bedrock_m and cover_m assertions
+passed exactly. Its next pending_solid_m3 assertion failed at30 of1089 nodes,
+maximum absolute difference1.39698386e-9 m3. The first reported differences are
+old reconstructed zeros versus tiny negative values in the new raw receipt.
+Later water/ledger comparisons, protected-toe initiation, transport and restart
+checks were not reached. No timeout stack was due before the process exited.
+
+Code inspection identifies a comparator mismatch: historical fn02 reconstructs
+retained stock from outgoing flux/fractions; rp03 copies the native remaining
+flux_in array. Installed Landlab cfuncs.pyx subtracts deposition and successive
+fractional transfers from Qs_in; the local Python hook exposes that array after
+runout. The tiny signed residues are consistent with floating-point cancellation.
+These two accounting representations need not be bitwise identical even when
+bedrock/soil are. This is not proof that every later boundary-role check passes.
+No assertion was relaxed and no residual stock was silently clipped or moved.
+
+Total owned round time is48.5593029 s. The current60-second release was one run,
+not permission for automatic reruns after a failed check. Erosion remains
+verified; protected-toe eligibility/custody/recovery remain UNVERIFIED. The
+original27-second stop's precise cause is still unknown; do not claim that the
+new9.3-second run retrospectively explains that timeout.
+
+For author review: COMPARATOR-CORRECTION-PROPOSAL.txt describes a test-only
+correction, keeping exact terrain/control/restart checks and the existing native
+stock contract. No physics, materials, component hooks or stock values change.
+That correction and another run have NOT been executed.
 
 The regional300-second comparison is held. Even if the prerequisite passes,
 its complete initial valley body must first avoid the already diagnosed ribbon

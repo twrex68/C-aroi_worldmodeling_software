@@ -1,7 +1,7 @@
 {
   "authority": "Author approved bounded erosion and boundary-role repair, verification before full terrain test",
-  "scope": "Small erosion verification <=30 s plus conditional boundary-role verification <=30 s; full test held until both pass and necessary extension reviewed",
-  "cumulative_wall_ceiling_seconds": 60,
+  "scope": "Original bounded prerequisites plus author-approved one 60-second boundary-only verification with phase logging and timeout stacks; unchanged assertions; no automatic retry",
+  "cumulative_wall_ceiling_seconds": 120,
   "cumulative_output_ceiling_bytes": 16777216,
   "production_propagation_allowed": false,
   "attempts_started": 0,
@@ -30,6 +30,15 @@
       "memory_bytes": 4294967296,
       "sha256": "d62f188cb08d8a8f561c22cd33b8a42416ba9e8a7fbee30aba26b3e16236e5eb",
       "id": "boundary_r2"
+    },
+    {
+      "sha256": "ca09a8494589865279841704ef1467c210c444e63a736d645427e9985261226b",
+      "wall_seconds": 60,
+      "id": "boundary_r3",
+      "worker": "ChatGPT/world_model/evidence/rp03/verify_boundary.py",
+      "output_bytes": 8388608,
+      "memory_bytes": 4294967296
     }
-  ]
+  ],
+  "boundary_r3_authority": "Author: approve, replying to the proposed one 60-second boundary-only check"
 }
