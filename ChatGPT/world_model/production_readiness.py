@@ -63,12 +63,7 @@ def _bound_evidence(records):
 
 
 def reference_bank_status(bank: dict) -> dict:
-    """Report long-term library targets, not a universal carver release gate.
-
-    Reuse the manifest's bound-evidence contract. Historical examples without
-    this metadata remain readable but cannot complete the library target. The
-    author's 29 November policy qualifies actual uses and carver behavior.
-    """
+    """Inventory measured support. Suitability and sufficiency are decided per consumer."""
     samples, regions, physical_areas, continents = [], set(), set(), set()
     area = 0.0
     screened_regions, screened_physical, screened_continents = set(), set(), set()
@@ -80,9 +75,8 @@ def reference_bank_status(bank: dict) -> dict:
         issues = []
         value = sample.get("area_km2")
         if (type(value) not in (int, float) or not math.isfinite(value)
-                or not BANK_REQUIREMENTS["minimum_sample_area_km2"] <= value
-                <= BANK_REQUIREMENTS["maximum_sample_area_km2"]):
-            issues.append("sample_area_missing_or_outside_1000_5000_km2")
+                or value <= 0):
+            issues.append("sample_area_missing_or_invalid")
         region = sample.get("region_id")
         physical = sample.get("physical_area_id")
         for label, identity, used in (("region", region, regions),
@@ -109,8 +103,7 @@ def reference_bank_status(bank: dict) -> dict:
         # must not inflate the size screen merely because it was not admitted.
         size_screened = (
             type(value) in (int, float) and math.isfinite(value)
-            and BANK_REQUIREMENTS["minimum_sample_area_km2"] <= value
-            <= BANK_REQUIREMENTS["maximum_sample_area_km2"]
+            and value > 0
             and isinstance(region, str) and bool(region.strip())
             and isinstance(physical, str) and bool(physical.strip())
             and continent in known_continents
@@ -140,37 +133,26 @@ def reference_bank_status(bank: dict) -> dict:
                         "metadata_meets_sample_targets": not issues,
                         "issues": issues})
     count = sum(row["metadata_meets_sample_targets"] for row in samples)
-    gaps = []
-    if not BANK_REQUIREMENTS["minimum_examples"] <= count <= BANK_REQUIREMENTS["maximum_examples"]:
-        gaps.append("needs_7_15_distinct_qualified_representative_samples")
-    if area < BANK_REQUIREMENTS["minimum_bank_area_km2"]:
-        gaps.append("representative_area_below_10000_km2")
     exception = bank.get("continental_exception", {})
     documented_exception = (exception.get("status") == "not_feasible"
                             and isinstance(exception.get("reason"), str)
                             and bool(exception["reason"].strip()) and bool(exception.get("evidence")))
     if documented_exception:
         _bound_evidence(exception["evidence"])
-    continental_target_met = len(continents) >= BANK_REQUIREMENTS["minimum_continents_where_possible"]
-    if not continental_target_met and not documented_exception:
-        gaps.append("three_continents_or_evidenced_feasibility_exception_required")
-    return {"bank_id": bank["id"], "metadata_meets_targets": not gaps,
+    return {"bank_id": bank["id"], "metadata_meets_targets": bool(samples) and count == len(samples),
+            "consumer_sufficiency": "requires_consumer_evidence",
             "requirements_role": BANK_REQUIREMENTS["requirements_role"],
             "collection_targets_block_carver_development": False,
             "metadata_eligible_examples": count, "metadata_eligible_area_km2": area,
-            "continents": sorted(continents), "continental_target_met": continental_target_met,
+            "continents": sorted(continents),
             "size_screen": {
                 "examples": screened_count, "area_km2": screened_area,
                 "continents": sorted(screened_continents),
                 "author_review_confirmed_examples": reviewed_count,
-                "numerical_targets_met": (
-                    BANK_REQUIREMENTS["minimum_examples"] <= screened_count <= BANK_REQUIREMENTS["maximum_examples"]
-                    and screened_area >= BANK_REQUIREMENTS["minimum_bank_area_km2"]
-                    and len(screened_continents) >= BANK_REQUIREMENTS["minimum_continents_where_possible"]),
                 "qualified": False,
                 "meaning": "Size and declared regional identities only; review confirmation does not complete source qualification."},
             "continental_exception_documented": bool(documented_exception),
-            "samples": samples, "gaps": gaps, "scientifically_qualified": False,
+            "samples": samples, "scientifically_qualified": False,
             "limitation": "Declared metadata and evidence identities require scientific review; no generation-area cap is inferred."}
 
 
@@ -365,20 +347,12 @@ def audit_manifest(doc: dict, root: Path, *, verify_local_assets=False) -> dict:
     # production integration path, not another self-declared manifest boolean.
     blockers.append('scientific_evidence_semantics_unverified')
     blockers.append('terrain_hydrology_climate_feedback_unverified')
-    # Collection shortfalls remain visible. They do not replace the actual
-    # source-use, construction, scientific, author and feedback gates above.
-    library_targets_met = bool(bank_checks) and all(
-        check["metadata_meets_targets"] for check in bank_checks)
-    collection_gaps = [check["bank_id"] for check in bank_checks
-                       if not check["metadata_meets_targets"]]
     return {"manifest_valid": True, "production_ready": False,
             "global_land_goal_m": GLOBAL_LAND_GOAL_M,
             "plan_land_spacing_m": doc["land_spacing_m"],
             "maximum_representative_source_resolution_m": MAX_REPRESENTATIVE_SOURCE_RESOLUTION_M,
             "district_reference_bank_requirements": BANK_REQUIREMENTS,
             "reference_bank_checks": bank_checks,
-            "reference_library_targets_met": library_targets_met,
-            "reference_library_gaps": collection_gaps,
             "reference_readiness_basis": BANK_REQUIREMENTS["readiness_basis"],
             "build_cycle_requirement": _POLICY["build_cycle"],
             "terrain_policy": {"path": "ChatGPT/world_model/profiles/worlds/cearoi/policy_v1.json",

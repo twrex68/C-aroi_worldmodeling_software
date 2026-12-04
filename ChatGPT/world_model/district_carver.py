@@ -183,7 +183,11 @@ def condition_targets(report, seed):
         and report.get('all_contributing_cells_eligible') is True
         and report.get('role_boundaries_excluded') is True, 'Qualified descriptor report required')
     examples = sorted((key,row) for key,row in report['sources'].items() if row['core_role'])
-    require(7<=len(examples)<=15, 'Seven to fifteen distinct reviewed cores required')
+    # This helper can mix any nonempty set of use-qualified measurements.
+    # Library counts do not qualify a carver; independent comparison and
+    # terrain behavior are separate requirements. Registered ranges below
+    # retain their specific authored site roster and confidence weights.
+    require(bool(examples), 'Use-qualified core measurements required')
     rng=seeds.rng(seed,'district-target-mixture-v1')
     weights=rng.dirichlet(np.ones(len(examples)))
     targets={key:0. for key in METRICS}; draws={}; limits={key:[] for key in METRICS}

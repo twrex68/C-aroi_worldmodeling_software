@@ -25,8 +25,8 @@ class ProductionReadinessTests(unittest.TestCase):
         self.assertEqual(report["district_count"], 105)
         self.assertIn("fine_stage_integration", report["blockers"])
         self.assertNotIn("district_reference_bank_requirements_unmet", report["blockers"])
-        self.assertFalse(report["reference_library_targets_met"])
-        self.assertTrue(report["reference_library_gaps"])
+        self.assertNotIn("reference_library_targets_met", report)
+        self.assertNotIn("reference_library_gaps", report)
         self.assertEqual(report["reference_readiness_basis"], "scoped_carver_evidence")
         self.assertIn("scientific_evidence_semantics_unverified", report["blockers"])
         self.assertEqual(report["reference_bank_checks"][0]["metadata_eligible_examples"], 0)
@@ -47,7 +47,7 @@ class ProductionReadinessTests(unittest.TestCase):
             with self.subTest(count=count):
                 report=audit_manifest(document,ROOT)
                 self.assertTrue(report['manifest_valid'])
-                self.assertFalse(report['reference_library_targets_met'])
+                self.assertNotIn('reference_library_targets_met', report)
                 self.assertFalse(report['production_ready'])
                 self.assertIn('fine_stage_integration',report['blockers'])
                 self.assertIn('scientific_evidence_semantics_unverified',report['blockers'])
@@ -56,9 +56,9 @@ class ProductionReadinessTests(unittest.TestCase):
         current = json.loads((MANIFEST.parent / 'lp_production_manifest_v4.json').read_text(encoding='utf-8'))
         report = audit_manifest(current, ROOT)
         bank = report['reference_bank_checks'][0]
-        self.assertEqual(bank['size_screen']['examples'], 7)
-        self.assertAlmostEqual(bank['size_screen']['area_km2'], 11096.3325)
-        self.assertEqual(bank['size_screen']['continents'], ['Europe', 'North America', 'Oceania'])
+        self.assertEqual(bank['size_screen']['examples'], 8)
+        self.assertAlmostEqual(bank['size_screen']['area_km2'], 11574.9325)
+        self.assertEqual(bank['size_screen']['continents'], ['Europe', 'North America', 'Oceania', 'South America'])
         self.assertEqual(bank['size_screen']['author_review_confirmed_examples'], 3)
         self.assertEqual(bank['metadata_eligible_examples'], 0)
         self.assertFalse(report['production_ready'])
@@ -123,27 +123,19 @@ class ProductionReadinessTests(unittest.TestCase):
         with self.assertRaises(ContractError):
             audit_manifest(current, ROOT)
 
-    def test_reference_bank_sample_area_and_total_are_separate(self):
-        bank = self.representative_bank(area=1000)
-        report = reference_bank_status(bank)
-        self.assertEqual(report['metadata_eligible_examples'], 7)
-        self.assertEqual(report['metadata_eligible_area_km2'], 7000)
-        self.assertFalse(report['metadata_meets_targets'])
-        bank['examples'][0]['representative_sample']['area_km2'] = 4000
-        self.assertTrue(reference_bank_status(bank)['metadata_meets_targets'])  # exactly 10,000
-        for area in (1000, 5000):
-            changed = self.representative_bank()
-            changed['examples'][0]['representative_sample']['area_km2'] = area
-            self.assertTrue(reference_bank_status(changed)['metadata_meets_targets'])
-        for area in (999.9, 5000.1, 0, True, float('nan'), float('inf'), '1500'):
-            with self.subTest(area=area):
-                changed = self.representative_bank()
-                changed['examples'][0]['representative_sample']['area_km2'] = area
-                self.assertFalse(reference_bank_status(changed)['metadata_meets_targets'])
+    def test_single_small_contact_and_large_collections_are_both_valid_metadata(self):
+        for count, area in ((1, 0.003), (6, 420), (16, 6000)):
+            bank = self.representative_bank(count, area)
+            for example in bank['examples']:
+                example['representative_sample']['continent'] = 'Europe'
+            report = reference_bank_status(bank)
+            with self.subTest(count=count, area=area):
+                self.assertTrue(report['metadata_meets_targets'])
+                self.assertEqual(report['metadata_eligible_examples'], count)
+                self.assertEqual(report['consumer_sufficiency'], 'requires_consumer_evidence')
+                self.assertFalse(report['scientifically_qualified'])
 
-    def test_reference_bank_count_geography_and_quality(self):
-        for count, expected in ((6, False), (7, True), (15, True), (16, False)):
-            self.assertEqual(reference_bank_status(self.representative_bank(count))['metadata_meets_targets'], expected)
+    def test_metadata_requires_distinct_locations_and_documented_quality(self):
         for field, value in (('physical_area_id', 'landscape-1'), ('region_id', 'region-1'),
                              ('qualification_status', 'raw'), ('qualification_evidence', []),
                              ('landscape_context_evidence', []), ('continent', 'unknown')):
@@ -151,18 +143,6 @@ class ProductionReadinessTests(unittest.TestCase):
                 changed = self.representative_bank()
                 changed['examples'][0]['representative_sample'][field] = value
                 self.assertFalse(reference_bank_status(changed)['metadata_meets_targets'])
-
-    def test_continental_feasibility_needs_evidence_not_an_unexplored_gap(self):
-        bank = self.representative_bank()
-        for example in bank['examples']:
-            example['representative_sample']['continent'] = 'Europe'
-        bank['continental_exception'] = dict(status='not_feasible', reason='Only surveyed here so far')
-        self.assertFalse(reference_bank_status(bank)['metadata_meets_targets'])
-        bank['continental_exception']['evidence'] = bank['examples'][0]['representative_sample']['qualification_evidence']
-        report = reference_bank_status(bank)
-        self.assertTrue(report['metadata_meets_targets'])
-        self.assertFalse(report['continental_target_met'])
-        self.assertFalse(report['scientifically_qualified'])  # a citation cannot prove impossibility
 
     def test_size_screen_preserves_progress_without_promoting_review_to_qualification(self):
         bank = self.representative_bank()
@@ -172,7 +152,7 @@ class ProductionReadinessTests(unittest.TestCase):
         report = reference_bank_status(bank)
         self.assertEqual(report['size_screen']['examples'], 7)
         self.assertEqual(report['size_screen']['area_km2'], 10500)
-        self.assertTrue(report['size_screen']['numerical_targets_met'])
+        self.assertNotIn('numerical_targets_met', report['size_screen'])
         self.assertEqual(report['size_screen']['author_review_confirmed_examples'], 7)
         self.assertFalse(report['size_screen']['qualified'])
         self.assertEqual(report['metadata_eligible_examples'], 0)
@@ -189,7 +169,7 @@ class ProductionReadinessTests(unittest.TestCase):
 
     def test_size_screen_rejects_invalid_area_resolution_and_identity(self):
         for field, value in (('area_km2', True), ('area_km2', float('nan')),
-                             ('area_km2', 999), ('area_km2', 5001),
+                             ('area_km2', 0), ('area_km2', -1),
                              ('region_id', ''), ('physical_area_id', None),
                              ('continent', 'unknown')):
             bank = self.representative_bank()

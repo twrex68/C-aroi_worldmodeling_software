@@ -862,3 +862,11 @@ D-118 confirms that main fjords and their drawn branches span the northern LP co
 ### D-121. The short inlet on LP-F4 and its inland dry valley
 
 “Keep my revised bank. Let the short inlet end there and continue inland as a dry glacial valley.” This applies to the red branch leaving the west bank southwest of the upper circled opening and its tributary family. The revised shore permits an inlet of about 2 km. Farther inland, water on the valley floor drains back to the head of that inlet. Both R13 passages retain their approved shorelines, sills and submerged offshore valleys. [Question and author response](evidence/rv29/RULING.md) · [50 m terrain and receivers](evidence/fd29/REPORT.md)
+
+### 4 December 2026. Earth samples for the actual feature and LP build order
+
+> Earth reference bank rule needs update, it was found to be overly restrictive in a codex session and an over engineered restriction from myself. Instead the rule is that sufficient samples of a given feature, district, or how different districts interact should be pulled to supply examples and training data for the carvers and terrain builders.
+
+> The hold lifts. If a carver is unbuilt or not qualified when needed during the LP pilot build, it will be finished at that point. That way we are not overbuilding, and we can tune the carvers on the features that need acceptance of the actual project.
+
+The author reviewed sections 2 through 5 of the harness instructions and approved installation. The two general method rulings supersede the collection quotas, their eleven-bank exception and the D3 full-LP bank hold. Specific source permissions, measured controls and terrain releases retain their own scope.
