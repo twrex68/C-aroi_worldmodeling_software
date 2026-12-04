@@ -190,10 +190,10 @@ avoid a bounded integration problem. Do not promote retired lv87/qr91/cd106/
 ad107/tf111 terrain to accepted seeds, restart inputs or published results;
 useful helpers and failure evidence do not reinstate their rejected outputs.
 
-Reference collection follows a demonstrated operator/class/scale gap. The
-29 November policy replaced universal bank area/count/continent gates with
-proportionate use of strong relevant examples; 2-4 plus an independent
-comparison is guidance, not a new quota. Preserve accepted survey weights,
+The LP build determines carver order. Finish a missing or unqualified carver
+on the actual feature reached. Collect sufficient feature, district or contact
+samples for its needs (4 December). The live ticket queue and operating
+instructions are in ChatGPT/world_model/harness. Preserve accepted survey weights,
 registered ranges, effective resolution, datum, masks, canopy/works limits,
 licences and no-copy conditions. No exact-copy Earth mosaic or undisclosed
 source-pattern repetition. Source admission, calibration and terrain approval

@@ -14,9 +14,7 @@ Cargo detail review follows hydrology carving; authored widths/depths remain.
 
 # Cëaroi project instructions
 
-This file holds the standing rules. It replaced a 289 KB file on 24 November 2026 at the author's direction ("Yes, do them first"), because the rules were being crowded out by a diary of rounds. That file is kept whole, byte for byte, as `AGENTS_LOG.md`. It is not loaded automatically. Nothing was deleted.
-
-Every line below is either an instruction of the author's, with its date, or a pointer. Where the author's words are quoted they are exact.
+The original instructions are archived in `AGENTS_LOG.md` (24 November).
 
 ## 1. Before you work on any place, look it up
 
@@ -70,7 +68,8 @@ Source for this section: `ChatGPT/world_model/obligations/records/AUTHOR_ANSWERS
 | Land detail | 50 m horizontal cells globally, with finer local refinement. Retain actual terrain at that spacing through shaping, hydrology, assembly and export. Upsampling a coarse surface is not detail. | Author, 11 November 2026 |
 | LP seas | Shelves and coastal water at 250 m, deep basins at 1 km, for Libera and Kunis plus remaining shelf to the break. Final shoreline before sea polygons. | Author decisions D1, D2, 12 November |
 | Sea floor | Built fresh from the province registry and authored controls. The old sea-floor geometry is discarded; the sea walls' function, Minith, the circumpolar passage, the authored deeps and the 3,834 m mean are kept. | R117-3 |
-| Earth references | Qualify examples for the actual carver use and measurement scale. The former 7-15 examples, 1,000-5,000 km² per example, 10,000 km² per bank and three-continent requirements are long-term library targets, not universal prerequisites for carver development or LP dispatch. Usually 2-4 strong development examples plus an independent comparison are useful guidance, not quotas. Collect more when testing identifies a need. No exact copies. | Author, 29 November; obligations/records/CARVER_READINESS_POLICY_2026-11-29.md |
+| Earth references | Collect sufficient examples of the feature, district or contact for the named carver or builder. Full grade for shape and seeds, lighter grade for scalar use. No exact copies. | Author, 4 December |
+| LP build order | The D3 bank hold lifts. Finish missing or unqualified carvers when the pilot reaches them, on actual features needing acceptance. | Author, 4 December |
 | Carver qualification | Preserve effective resolution, provenance, source-use limits and uncertainty appropriate to the intended measurement. Demonstrate useful reference effects, independent comparison, native 50 m terrain, authored controls and drainage, natural joins, restart consistency and the approved F3 appearance. Bank counts alone do not qualify a carver. Existing source permissions and registered ranges do not expand automatically. | Author, 29 November; supersedes generic collection-completion gates, preserves terrain rulings |
 | Sources | Fine GIS elevation from multiple independent sources. ETOPO has no role. Bare-earth preferred; vegetated surface models allowed with confidence marked and weighted. | Author, 31 October and 9 November |
 | Neighbours | Modules record their natural border set. The share of borders without an Earth corollary is a parameter, zero by default. Authored geography overrides. | Author, 9 November |
@@ -95,7 +94,11 @@ Source for this section: `ChatGPT/world_model/obligations/records/AUTHOR_ANSWERS
 - **Style.** No em dashes anywhere (7 November).
 - **Honesty.** Report failures with their output. Separate implemented, tested, scientifically validated and author-accepted.
 
-## 6. Where things are
+## 6. Terrain tickets
+
+Use the installed queue and `USAGE.txt` beside it. One integrator owns production. Look up the affected places. Each ticket names its ledger rows, consuming step, pass, stop and budget. Open carver or sample work as needed by the build. Charge jobs and owner seconds through the launcher. After two failed fixes close FAIL. Record discovered work separately. Independently check saved output, update progress and log one line per close. Batch author decisions each day or eight tickets. Follow the cycle breakers in USAGE.txt. The pilot awaits the author's cycle ceiling.
+
+## 7. Where things are
 
 | Need | Read |
 |---|---|
@@ -104,12 +107,13 @@ Source for this section: `ChatGPT/world_model/obligations/records/AUTHOR_ANSWERS
 | Why rulings were being lost, and the fix | `ChatGPT/world_model/obligations/records/WHY_RULINGS_ARE_NOT_FOLLOWED.md` |
 | Full history of decisions and work | `ChatGPT/world_model/obligations/records/FULL_HISTORY_AUDIT.md` |
 | The 105 LP instances | `ChatGPT/world_model/obligations/records/LP_INSTANCE_LEDGER_README.md` |
+| Tickets and progress | `ChatGPT/world_model/harness/QUEUE.json` and the generated `DASHBOARD.html` beside it |
 | How the registry and gate work | `ChatGPT/world_model/obligations/README.md` |
 | Goals, scope, outputs | `README.md` |
 | Current handoff and LP architecture | Named in `README.md` |
 | Latest status and the diary of rounds, newest first | `AGENTS_LOG.md` (not loaded automatically) |
 | The ruling files themselves | `AUTHOR_RULINGS_*.md` in the root; R2 to R4 in `ChatGPT/` |
 
-## 7. What is not here on purpose
+## 8. What is not here on purpose
 
 Round-by-round status, resource balances, attempt counts and evidence links belong in `AGENTS_LOG.md` and the round reports. Add each new status note at the top of `AGENTS_LOG.md`, as was done at the top of this file before. They change every day and crowded out the rules. If a status note seems important enough to live here, it is probably a ruling and belongs in the registry.

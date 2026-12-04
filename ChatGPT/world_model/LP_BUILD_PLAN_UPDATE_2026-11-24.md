@@ -1,5 +1,13 @@
 # Build plan and architecture update, 24 November 2026
 
+## Amendment, 4 December 2026
+
+The D3 bank hold lifts. The LP pilot determines build order. Finish each missing or unqualified carver when reached and collect sufficient samples for its feature, district or contact. This supersedes the historic quotas, the S5 area-ranked order and bank-count stop below. Use the current terrain README and harness queue for execution.
+
+## Adopted update, 29 November 2026
+
+The author adopted [carver readiness and use-specific reference qualification](obligations/records/CARVER_READINESS_POLICY_2026-11-29.md). Resume LP carver construction from existing qualified source uses. Collection counts, areas and continental coverage are library goals, not universal prerequisites. First address the raised LP-1 native floor/confluence and mean-form defects identified in the retained LD52 result, then prove appropriate forms and transitions at native 50 m and the approved F3 standard. Require independent comparison, two-size checks, authored hydrology and controls, joins and restart consistency. Additional references follow a demonstrated test gap. All geographic carry-over and specific production/attempt/sea holds remain. The historical stages below remain evidence and work inventory; a missing global bank does not delay an unrelated supported carver diagnostic.
+
 Amends [the LP architecture of 20 November](LP_DISTRICT_CARVER_ARCHITECTURE_2026-11-20.md) after the author's answers of 23 and 24 November and [the audit of 24 November](../terrain_progress_audit_20261124/REPORT.md). Where the two documents differ, this one holds. Proposed by the advisory session; the integrator adopts or corrects it. It releases nothing.
 
 The production objective is unchanged: a reviewable, reproducible LP build with 50 m land and islands, Libera and Kunis and the rest of the shelf at 250 m to its break, deep basins at 1 km, authored geography and water levels preserved, then hydrology, climate and refinement, then the other sheets and the world.
