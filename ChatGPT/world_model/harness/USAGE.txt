@@ -12,7 +12,9 @@ From the project root, set PYTHONPATH to ChatGPT and v3_new_world/modeling/scrip
 Use the project Python interpreter. In a linked worktree the interpreter and raw
 rasters may live in the primary checkout. Pass the checkout with rasters to
 obligations/lookup_place.py as the first argument. Use the installed registry.
-The gate must evaluate the same controls that the worker will read.
+Use -ControlRoot on the launcher when the raw inputs are in that other checkout.
+The gate and worker --root receive the same path. The worker script, Python
+modules, owner, queue and outputs belong to the active worktree.
 
     python -m world_model.harness.queue check
     python -m world_model.harness.queue render

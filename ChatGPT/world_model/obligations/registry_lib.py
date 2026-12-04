@@ -258,7 +258,14 @@ class Registry:
                             author_quote_sources=o.get('author_quote_sources', [])))
         out.sort(key=lambda h: ({'BLOCK': 0, 'ACCEPTED': 1, 'part': 2, 'rule': 3, 'ok': 4}[h['flag']], h['date']))
         blocking = [h['obligation_id'] for h in out if h['flag'] == 'BLOCK']
+        # Method rulings have no footprint. Report their text alongside located
+        # constraints without manufacturing geographic coverage or clearance.
+        unlocated_rules = [dict(obligation_id=o['obligation_id'], decision=o['decision'],
+                                author_verbatim=o['author_verbatim'], date=o['date'],
+                                source_file=o['source_file'], source_line=o['source_line'])
+                           for o in self.rows if o['obligation_id'] in untested and o['carrier'] in RULES]
         return dict(sheet='lp', region=label, cells=n, overlapping=len(out), blocking=blocking, accepted=sorted(accept),
+                    unlocated_standing_rules=unlocated_rules,
                     untested_without_locator=len(untested), untested_ids=untested,
                     unresolved_route_corridors=unresolved_routes, passed=not blocking, hits=out)
 

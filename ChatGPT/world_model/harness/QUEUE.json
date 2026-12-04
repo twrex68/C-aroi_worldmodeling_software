@@ -30,7 +30,7 @@
       "frozen_inputs": [
         {
           "path": "ChatGPT/world_model/obligations/run_job_template.ps1",
-          "sha256": "867a26f7b768a697f2d29ddf17c4cd380c23cabbcf5c4e955d9cd8445809aa55"
+          "sha256": "d91ca8b915e914e1152fba5109b86fb4d182580651490d7549cf560884e67e3e"
         }
       ],
       "stop": "Record the failing check and its owner receipt. Keep the pilot queued.",
@@ -42,8 +42,8 @@
         "tool_calls": 60
       },
       "used": {
-        "jobs": 0,
-        "owner_seconds": 0,
+        "jobs": 1,
+        "owner_seconds": 128.57344739999826,
         "fix_attempts": 0
       },
       "agents": [
@@ -58,7 +58,14 @@
       "needs_author": false,
       "pass": "Full v5 suite and independently reopened queue, gate refusal and launcher receipts agree.",
       "opened_at": "2026-12-04T20:38:35.857180+00:00",
-      "scope": "Author-approved harness installation verification only"
+      "scope": "Author-approved harness installation verification only",
+      "job_receipts": {
+        "ha04/tests_r1": {
+          "state": "settled",
+          "reserved_seconds": 600,
+          "elapsed_seconds": 128.57344739999826
+        }
+      }
     },
     {
       "id": "LP-T001",

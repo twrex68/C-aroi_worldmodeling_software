@@ -45,6 +45,12 @@ def main():
         if h['carrier_evidence']:
             print('  state: ' + str(h['carrier_evidence'])[:300])
         print('  source: %s line %s' % (h['source_file'], h['source_line']))
+    for rule in sorted(r['unlocated_standing_rules'], key=lambda row: row['date']):
+        print('\n[Standing instruction, no mapped footprint] %s (%s)' % (rule['obligation_id'], rule['date']))
+        print('  ' + rule['decision'])
+        if rule['author_verbatim']:
+            print('  author: ' + rule['author_verbatim'])
+        print('  source: %s line %s' % (rule['source_file'], rule['source_line']))
 
 
 if __name__ == '__main__':

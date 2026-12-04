@@ -18,7 +18,7 @@ OBL = str(PACKAGE / 'obligations')
 if OBL not in sys.path:
     sys.path.insert(0, OBL)
 from obligations_gate import REFUSED, evaluate, world_data_names  # noqa: E402
-from registry_lib import read_json  # noqa: E402
+from registry_lib import Registry, read_json  # noqa: E402
 from worker_entry_guard import entry_helper  # noqa: E402
 
 REPO = PACKAGE.parents[1]
@@ -58,6 +58,17 @@ class GateDecisions(unittest.TestCase):
 
     def test_empty_declaration_is_refused(self):
         self.assertFalse(self.gate({})[0])
+
+    def test_nonspatial_standing_instruction_is_visible_without_changing_region_hits(self):
+        reg = Registry(self.tmp.name, self.registry)
+        before = reg.check(CARRIED)
+        rule = row('F-METHOD', 'STANDING_RULE', [0, 0, 1, 1])
+        rule.update(locator=None, decision='Collect samples for the consuming feature.')
+        reg.rows.append(rule)
+        after = reg.check(CARRIED)
+        self.assertEqual(after['hits'], before['hits'])
+        self.assertEqual(after['blocking'], before['blocking'])
+        self.assertIn(rule['decision'], [r['decision'] for r in after['unlocated_standing_rules']])
         self.assertFalse(self.gate(dict(regions=[]))[0])
 
     def test_no_world_region_needs_a_stated_reason(self):
