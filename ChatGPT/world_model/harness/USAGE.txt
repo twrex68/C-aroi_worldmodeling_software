@@ -1,0 +1,57 @@
+LP terrain harness, installed 4 December 2026
+
+The live queue is QUEUE.json. QUEUE_SAMPLE.json contains invented examples.
+Read README.txt in world_model and the current author gates before terrain work.
+The installation test is LP-T000. All other tickets are pilot work. The candidate
+three-family rows refer to adjacent terrain in the ledger. Confirm roles and
+coverage through lookups before dispatch. Reassign candidate rows if the place
+check requires it. Open a carver or research ticket only at the point of need.
+Research names its consumer, measured gap and the check that ends collection.
+
+From the project root, set PYTHONPATH to ChatGPT and v3_new_world/modeling/scripts.
+Use the project Python interpreter. In a linked worktree the interpreter and raw
+rasters may live in the primary checkout. Pass the checkout with rasters to
+obligations/lookup_place.py as the first argument. Use the installed registry.
+The gate must evaluate the same controls that the worker will read.
+
+    python -m world_model.harness.queue check
+    python -m world_model.harness.queue render
+    python -m world_model.harness.queue open LP-T001
+    python -m world_model.harness.queue close LP-T001 --status pass --outcome result.json
+    python -m world_model.harness.harness_dashboard ChatGPT/world_model/harness/QUEUE.json --text
+
+The integrator sets cycle.ceiling, cycle.unit and cycle.used from the author's
+release and the app usage report before opening the pilot. Keep the pilot's
+usage distinct from installation. Record a specific author_release for each
+ticket that needs one. Use the launcher template with -Ticket, -Round, -Job,
+-Worker, -Wall and the approved resource limits. Never charge new work to a
+closed round. Only one writer may edit the queue. Use locked_queue for changes
+to counters, releases or ticket definitions. Regenerate the dashboard after edits.
+
+The launcher records a job reservation before the supervisor starts. It checks
+the requested wall limit against remaining owner seconds. On exit it charges
+the elapsed seconds from the closed owner receipt, including failed workers.
+A pending reservation holds the ticket and round. After interruption, inspect
+the start/result pair and rerun the idempotent settlement when a timed result
+is present. Unknown elapsed time requires reconciliation. Never enter a guessed
+duration or relaunch under a fresh identity to clear a pending job.
+
+    python -m world_model.harness.ticket_budget settle --ticket LP-T001 --round ROUND --job JOB
+
+Use one scoped delegate by default when delegation is warranted, two at most,
+no nested delegation. Record agents when opened and each attempted fix in
+used.fix_attempts. Two failed fixes close FAIL. Check saved work independently.
+An outcome JSON contains evidence (the saved readback path), changed_rows (unique
+ledger IDs with actual operator or bank changes), km2_production (newly reopened,
+unique land area), km2_accepted and cycle_used (current cumulative usage).
+When reporting accepted area include acceptance_record. Update the ledger with
+the actual operator/bank disposition and append one line to AGENTS_LOG.md.
+Pass, fail and blocked are terminal. Discovered work gets a separate ticket.
+
+Report progress since installation. Keep historical verified area and the F3
+acceptance distinct. Stop after three consecutive closes without progress, two
+consecutive failures on the same row, 80 percent of the cycle ceiling, a second
+gate exception in the cycle, or a needed resource without an author release.
+Record exceptions in cycle.gate_exceptions. Bundle author decisions once a day
+or after eight tickets. Audits are due on a real-run or qualification milestone
+or ten closed tickets. The optional app hook is separate from the launcher.

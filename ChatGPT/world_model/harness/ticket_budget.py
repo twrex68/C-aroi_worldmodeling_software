@@ -49,14 +49,26 @@ def job_key(round_id, job):
 
 
 def reserve(queue, ticket_id, key, wall):
+    from .path_gate import LEDGER, validate_ticket
+    from .harness_dashboard import summarize
     ticket = next((t for t in queue['tickets'] if t['id'] == ticket_id), None)
     if not ticket or ticket['status'] != 'in_progress':
         raise ValueError('An open ticket ID is required')
+    validate_ticket(ticket, {r['instance'] for r in json.loads(LEDGER.read_bytes())['instances']})
     used, budget = ticket['used'], ticket['budget']
     if used['jobs'] >= budget['jobs']:
         raise ValueError('Ticket job budget spent')
     if wall <= 0 or used['owner_seconds'] + wall > budget['owner_seconds']:
         raise ValueError('Requested wall time exceeds remaining owner seconds')
+    cycle = queue['cycle']
+    if not queue.get('sample') and not cycle.get('ceiling') and ticket_id != 'LP-T000':
+        raise ValueError('Author-approved pilot cycle ceiling required')
+    if ticket.get('needs_author') and not ticket.get('author_release'):
+        raise ValueError('Record the relevant author release before launch')
+    if not queue.get('sample'):
+        halts = summarize(queue)['halts']
+        if halts:
+            raise ValueError('Cycle halted: ' + ' '.join(halts))
     for other in queue['tickets']:
         for prior_key, receipt in other.get('job_receipts', {}).items():
             if prior_key == key:

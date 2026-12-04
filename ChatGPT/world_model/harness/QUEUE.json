@@ -1,0 +1,990 @@
+{
+  "schema": "cearoi-terrain-harness-v1",
+  "scope": "Queue progress since harness installation. Candidate rows for the three-family window require place and role confirmation before build.",
+  "cycle": {
+    "id": "LP pilot",
+    "ceiling": null,
+    "used": 0,
+    "unit": null,
+    "gate_exceptions": 0
+  },
+  "progress": {
+    "ledger_rows_total": 105,
+    "changed_rows": [],
+    "ledger_rows_changed": 0,
+    "km2_production": 0,
+    "km2_accepted": 0
+  },
+  "tickets": [
+    {
+      "id": "LP-T000",
+      "title": "Verify the harness installation",
+      "type": "test",
+      "status": "in_progress",
+      "ledger_rows": [
+        "LP-E008",
+        "LP-E024"
+      ],
+      "consuming_step": "Open the pilot queue against the installed join and ledger",
+      "hypothesis": "Full v5 suite and independently reopened queue, gate refusal and launcher receipts agree.",
+      "frozen_inputs": [
+        {
+          "path": "ChatGPT/world_model/obligations/run_job_template.ps1",
+          "sha256": "867a26f7b768a697f2d29ddf17c4cd380c23cabbcf5c4e955d9cd8445809aa55"
+        }
+      ],
+      "stop": "Record the failing check and its owner receipt. Keep the pilot queued.",
+      "budget": {
+        "jobs": 12,
+        "owner_seconds": 1800,
+        "fix_attempts": 2,
+        "subagents": 1,
+        "tool_calls": 60
+      },
+      "used": {
+        "jobs": 0,
+        "owner_seconds": 0,
+        "fix_attempts": 0
+      },
+      "agents": [
+        {
+          "role": "integrator",
+          "model": "Codex"
+        }
+      ],
+      "closed_at": null,
+      "moved_progress": false,
+      "depends_on": [],
+      "needs_author": false,
+      "pass": "Full v5 suite and independently reopened queue, gate refusal and launcher receipts agree.",
+      "opened_at": "2026-12-04T20:38:35.857180+00:00",
+      "scope": "Author-approved harness installation verification only"
+    },
+    {
+      "id": "LP-T001",
+      "title": "Replay the saved two-district join through the supported adapter",
+      "type": "code",
+      "status": "queued",
+      "ledger_rows": [
+        "LP-E008",
+        "LP-E024"
+      ],
+      "consuming_step": "Reuse proven join mechanics for district dispatch",
+      "hypothesis": "Identify the supported route and compare both saved pr21 crops, both dispatch orders and an interrupted restart bit for bit. Compare the saved attempt 26 hash if a full replay is released.",
+      "frozen_inputs": [
+        {
+          "path": "ChatGPT/world_model/evidence/jn21/REPORT.md",
+          "sha256": "9f428227c03ed026a2f5aba187b015010dc5e3c4de316fcd084c0e61b11d5d7f"
+        }
+      ],
+      "stop": "On byte mismatch identify the first differing field. A full replay with unresolved attempt authority waits for a release.",
+      "budget": {
+        "jobs": 12,
+        "owner_seconds": 1800,
+        "fix_attempts": 2,
+        "subagents": 1,
+        "tool_calls": 60
+      },
+      "used": {
+        "jobs": 0,
+        "owner_seconds": 0,
+        "fix_attempts": 0
+      },
+      "agents": [],
+      "closed_at": null,
+      "moved_progress": false,
+      "depends_on": [
+        "LP-T000"
+      ],
+      "needs_author": false,
+      "pass": "Identify the supported route and compare both saved pr21 crops, both dispatch orders and an interrupted restart bit for bit. Compare the saved attempt 26 hash if a full replay is released."
+    },
+    {
+      "id": "LP-T002",
+      "title": "Carry river-rooted tile ownership into district dispatch",
+      "type": "code",
+      "status": "queued",
+      "ledger_rows": [
+        "LP-E008",
+        "LP-E024"
+      ],
+      "consuming_step": "Dispatch adjacent districts with shared receiving cells",
+      "hypothesis": "Reopen the existing tt27 tile index and verify unique writers, shared heights and restart identities at the two saved spans through the consumer.",
+      "frozen_inputs": [
+        {
+          "path": "ChatGPT/world_model/evidence/tt27/REPORT.md",
+          "sha256": "c12f10b5e5993e8f48f1fd0b367c109086676f7201ae5b95250d68ba44920bb8"
+        }
+      ],
+      "stop": "Stop at the first unmatched owner, receiver or seam height and preserve its location.",
+      "budget": {
+        "jobs": 12,
+        "owner_seconds": 1800,
+        "fix_attempts": 2,
+        "subagents": 1,
+        "tool_calls": 60
+      },
+      "used": {
+        "jobs": 0,
+        "owner_seconds": 0,
+        "fix_attempts": 0
+      },
+      "agents": [],
+      "closed_at": null,
+      "moved_progress": false,
+      "depends_on": [
+        "LP-T001"
+      ],
+      "needs_author": false,
+      "pass": "Reopen the existing tt27 tile index and verify unique writers, shared heights and restart identities at the two saved spans through the consumer."
+    },
+    {
+      "id": "LP-T003",
+      "title": "Order all LP instances by receiving routes",
+      "type": "review",
+      "status": "queued",
+      "ledger_rows": [
+        "LP-E001",
+        "LP-E002",
+        "LP-E003",
+        "LP-E004",
+        "LP-E005",
+        "LP-E006",
+        "LP-E007",
+        "LP-E008",
+        "LP-E009",
+        "LP-E010",
+        "LP-E011",
+        "LP-E012",
+        "LP-E013",
+        "LP-E014",
+        "LP-E015",
+        "LP-E016",
+        "LP-E017",
+        "LP-E018",
+        "LP-E019",
+        "LP-E020",
+        "LP-E021",
+        "LP-E022",
+        "LP-E023",
+        "LP-E024",
+        "LP-E025",
+        "LP-E026",
+        "LP-E027",
+        "LP-E028",
+        "LP-E029",
+        "LP-E030",
+        "LP-E031",
+        "LP-E032",
+        "LP-E033",
+        "LP-E034",
+        "LP-E035",
+        "LP-E036",
+        "LP-E037",
+        "LP-E038",
+        "LP-E039",
+        "LP-E040",
+        "LP-E041",
+        "LP-E042",
+        "LP-E043",
+        "LP-E044",
+        "LP-E045",
+        "LP-E046",
+        "LP-E047",
+        "LP-E048",
+        "LP-E049",
+        "LP-E050",
+        "LP-E051",
+        "LP-E052",
+        "LP-E053",
+        "LP-E054",
+        "LP-E055",
+        "LP-E056",
+        "LP-E057",
+        "LP-E058",
+        "LP-E059",
+        "LP-E060",
+        "LP-E061",
+        "LP-E062",
+        "LP-E063",
+        "LP-E064",
+        "LP-E065",
+        "LP-E066",
+        "LP-E067",
+        "LP-E068",
+        "LP-E069",
+        "LP-E070",
+        "LP-E071",
+        "LP-E072",
+        "LP-E073",
+        "LP-E074",
+        "LP-E075",
+        "LP-E076",
+        "LP-E077",
+        "LP-E078",
+        "LP-E079",
+        "LP-E080",
+        "LP-E081",
+        "LP-E082",
+        "LP-E083",
+        "LP-E084",
+        "LP-E085",
+        "LP-E086",
+        "LP-E087",
+        "LP-E088",
+        "LP-E089",
+        "LP-E090",
+        "LP-E091",
+        "LP-E092",
+        "LP-E093",
+        "LP-E094",
+        "LP-E095",
+        "LP-E096",
+        "LP-E097",
+        "LP-E098",
+        "LP-E099",
+        "LP-E100",
+        "LP-E101",
+        "LP-E102",
+        "LP-E103",
+        "LP-E104",
+        "LP-E105"
+      ],
+      "consuming_step": "Schedule the pilot across the 105 instance rows",
+      "hypothesis": "Each instance has a build dependency or a named unresolved routing decision. Check the 111 mapped contacts and list the first reachable districts.",
+      "frozen_inputs": [
+        {
+          "path": "ChatGPT/world_model/obligations/records/out/LEDGER.json",
+          "sha256": "d8f80856ff26abe93789d5bf4c1ced2036d54035b42073adc916f7942b66ace1"
+        }
+      ],
+      "stop": "Batch any ambiguous geographic decisions. Do not assign missing subtypes by inference.",
+      "budget": {
+        "jobs": 12,
+        "owner_seconds": 1800,
+        "fix_attempts": 2,
+        "subagents": 1,
+        "tool_calls": 60
+      },
+      "used": {
+        "jobs": 0,
+        "owner_seconds": 0,
+        "fix_attempts": 0
+      },
+      "agents": [],
+      "closed_at": null,
+      "moved_progress": false,
+      "depends_on": [
+        "LP-T000"
+      ],
+      "needs_author": false,
+      "pass": "Each instance has a build dependency or a named unresolved routing decision. Check the 111 mapped contacts and list the first reachable districts."
+    },
+    {
+      "id": "LP-T004",
+      "title": "Select the connected three-family review window",
+      "type": "review",
+      "status": "queued",
+      "ledger_rows": [
+        "LP-E008",
+        "LP-E013",
+        "LP-E024"
+      ],
+      "consuming_step": "Select ground for joint canyon or mesa, mountain and hill or plain review",
+      "hypothesis": "Compare candidate contacts with the actual regional bindings and F3 context. Identify an eligible connected native window of at least 30 by 30 km for author review.",
+      "frozen_inputs": [
+        {
+          "path": "ChatGPT/world_model/README.txt",
+          "sha256": "5908d6b77b196e2b7573e4bde12d5e518edddf3fb1e557e960a5e071419293a8"
+        }
+      ],
+      "stop": "Stop if the named rows do not carry the required roles. Record the binding gap before selecting alternatives.",
+      "budget": {
+        "jobs": 12,
+        "owner_seconds": 1800,
+        "fix_attempts": 2,
+        "subagents": 1,
+        "tool_calls": 60
+      },
+      "used": {
+        "jobs": 0,
+        "owner_seconds": 0,
+        "fix_attempts": 0
+      },
+      "agents": [],
+      "closed_at": null,
+      "moved_progress": false,
+      "depends_on": [
+        "LP-T003"
+      ],
+      "needs_author": false,
+      "pass": "Compare candidate contacts with the actual regional bindings and F3 context. Identify an eligible connected native window of at least 30 by 30 km for author review."
+    },
+    {
+      "id": "LP-T005",
+      "title": "Bind the receiving water for the selected window",
+      "type": "test",
+      "status": "queued",
+      "ledger_rows": [
+        "LP-E008",
+        "LP-E013",
+        "LP-E024"
+      ],
+      "consuming_step": "Establish downstream levels before district construction",
+      "hypothesis": "Trace each selected outlet to an authored receiver. Verify river grades, lake or sea stages and identifiers on the selected footprint.",
+      "frozen_inputs": [
+        {
+          "path": "ChatGPT/world_model/lp_terrain_bindings.py",
+          "sha256": "166c71148b97365d2601ab105377b0062df105ef7c792b4872bb296e7218f786"
+        }
+      ],
+      "stop": "Report the first missing carrier or incompatible water level. Do not use a coarse depression as production authority.",
+      "budget": {
+        "jobs": 12,
+        "owner_seconds": 1800,
+        "fix_attempts": 2,
+        "subagents": 1,
+        "tool_calls": 60
+      },
+      "used": {
+        "jobs": 0,
+        "owner_seconds": 0,
+        "fix_attempts": 0
+      },
+      "agents": [],
+      "closed_at": null,
+      "moved_progress": false,
+      "depends_on": [
+        "LP-T004"
+      ],
+      "needs_author": false,
+      "pass": "Trace each selected outlet to an authored receiver. Verify river grades, lake or sea stages and identifiers on the selected footprint."
+    },
+    {
+      "id": "LP-T006",
+      "title": "Check the mountain flank at the plain contact",
+      "type": "test",
+      "status": "queued",
+      "ledger_rows": [
+        "LP-E008",
+        "LP-E024"
+      ],
+      "consuming_step": "Choose the correct role where LP-E008 meets LP-E024",
+      "hypothesis": "Dispatch identifies the shared eastern face as hinterland under R89-1 and D-97. The wrong-front regression is detected.",
+      "frozen_inputs": [
+        {
+          "path": "ChatGPT/world_model/LP_BUILD_PLAN_UPDATE_2026-11-24.md",
+          "sha256": "beb1f90ffe114113b68475f077c34418031df45b0b8c44191dc836b17669afb2"
+        }
+      ],
+      "stop": "Block a front operator on that face and identify the input that assigned it.",
+      "budget": {
+        "jobs": 12,
+        "owner_seconds": 1800,
+        "fix_attempts": 2,
+        "subagents": 1,
+        "tool_calls": 60
+      },
+      "used": {
+        "jobs": 0,
+        "owner_seconds": 0,
+        "fix_attempts": 0
+      },
+      "agents": [],
+      "closed_at": null,
+      "moved_progress": false,
+      "depends_on": [
+        "LP-T003"
+      ],
+      "needs_author": false,
+      "pass": "Dispatch identifies the shared eastern face as hinterland under R89-1 and D-97. The wrong-front regression is detected."
+    },
+    {
+      "id": "LP-T007",
+      "title": "Bind the plateau, mountain and plain transitions",
+      "type": "review",
+      "status": "queued",
+      "ledger_rows": [
+        "LP-E008",
+        "LP-E013",
+        "LP-E024"
+      ],
+      "consuming_step": "Pass block-level roles into the selected tile request",
+      "hypothesis": "Each selected transition has its carrying control and an owner on both sides. Preserve authored passes, trunk directions and bank roles.",
+      "frozen_inputs": [
+        {
+          "path": "ChatGPT/world_model/obligations/records/out/LEDGER.json",
+          "sha256": "d8f80856ff26abe93789d5bf4c1ced2036d54035b42073adc916f7942b66ace1"
+        }
+      ],
+      "stop": "Stop at the first intersection that would change an authored feature; present the alternatives.",
+      "budget": {
+        "jobs": 12,
+        "owner_seconds": 1800,
+        "fix_attempts": 2,
+        "subagents": 1,
+        "tool_calls": 60
+      },
+      "used": {
+        "jobs": 0,
+        "owner_seconds": 0,
+        "fix_attempts": 0
+      },
+      "agents": [],
+      "closed_at": null,
+      "moved_progress": false,
+      "depends_on": [
+        "LP-T005",
+        "LP-T006"
+      ],
+      "needs_author": false,
+      "pass": "Each selected transition has its carrying control and an owner on both sides. Preserve authored passes, trunk directions and bank roles."
+    },
+    {
+      "id": "LP-T008",
+      "title": "Verify the protected-toe comparison when released",
+      "type": "test",
+      "status": "queued",
+      "ledger_rows": [
+        "LP-E008",
+        "LP-E013",
+        "LP-E024"
+      ],
+      "consuming_step": "Determine whether the existing wall component applies to the selected terrain",
+      "hypothesis": "Apply the approved comparator scope to the rp03 witness and read back eligibility, stock custody and restart fields.",
+      "frozen_inputs": [
+        {
+          "path": "ChatGPT/world_model/evidence/rp03/COMPARATOR-CORRECTION-PROPOSAL.txt",
+          "sha256": "de1764703391b60e2b9f873d11a55ce9653db7bc1b3afbf1b8d332a29995d801"
+        }
+      ],
+      "stop": "Keep the regional comparison held if the comparator correction lacks authority or a custody check fails.",
+      "budget": {
+        "jobs": 12,
+        "owner_seconds": 1800,
+        "fix_attempts": 2,
+        "subagents": 1,
+        "tool_calls": 60
+      },
+      "used": {
+        "jobs": 0,
+        "owner_seconds": 0,
+        "fix_attempts": 0
+      },
+      "agents": [],
+      "closed_at": null,
+      "moved_progress": false,
+      "depends_on": [
+        "LP-T007"
+      ],
+      "needs_author": true,
+      "pass": "Apply the approved comparator scope to the rp03 witness and read back eligibility, stock custody and restart fields."
+    },
+    {
+      "id": "LP-T009",
+      "title": "Select the complete constructions for reached features",
+      "type": "review",
+      "status": "queued",
+      "ledger_rows": [
+        "LP-E008",
+        "LP-E013",
+        "LP-E024"
+      ],
+      "consuming_step": "Assemble the initial three-family construction",
+      "hypothesis": "Match the selected features to existing complete construction inputs and document where a reached feature needs a carver or has a measured sample gap.",
+      "frozen_inputs": [
+        {
+          "path": "ChatGPT/world_model/terrain_components.json",
+          "sha256": "1e28993ec0b238ac9c4a51d255c33f8c5415103c381701ef73b3408509e09534"
+        }
+      ],
+      "stop": "Open a scoped carver or reference ticket for that reached feature. Seek review before introducing new coupling.",
+      "budget": {
+        "jobs": 12,
+        "owner_seconds": 1800,
+        "fix_attempts": 2,
+        "subagents": 1,
+        "tool_calls": 60
+      },
+      "used": {
+        "jobs": 0,
+        "owner_seconds": 0,
+        "fix_attempts": 0
+      },
+      "agents": [],
+      "closed_at": null,
+      "moved_progress": false,
+      "depends_on": [
+        "LP-T007"
+      ],
+      "needs_author": false,
+      "pass": "Match the selected features to existing complete construction inputs and document where a reached feature needs a carver or has a measured sample gap."
+    },
+    {
+      "id": "LP-T010",
+      "title": "Check the initial valley body before evolution",
+      "type": "test",
+      "status": "queued",
+      "ledger_rows": [
+        "LP-E008",
+        "LP-E013",
+        "LP-E024"
+      ],
+      "consuming_step": "Decide if the assembled initial surface warrants a regional comparison",
+      "hypothesis": "Reopen the selected native starting terrain. Show whole valley bodies and tributary relief at map scale and compare the prior thin-channel failure.",
+      "frozen_inputs": [
+        {
+          "path": "ChatGPT/world_model/evidence/fr02/FINDINGS.txt",
+          "sha256": "1cb62cbc18440bbb36a4b946d25de147abdac5ef29f78c1e4e4d47340cef77b4"
+        }
+      ],
+      "stop": "A repeat of the diagnosed ribbon geometry stops the regional run at its initial surface.",
+      "budget": {
+        "jobs": 12,
+        "owner_seconds": 1800,
+        "fix_attempts": 2,
+        "subagents": 1,
+        "tool_calls": 60
+      },
+      "used": {
+        "jobs": 0,
+        "owner_seconds": 0,
+        "fix_attempts": 0
+      },
+      "agents": [],
+      "closed_at": null,
+      "moved_progress": false,
+      "depends_on": [
+        "LP-T009"
+      ],
+      "needs_author": false,
+      "pass": "Reopen the selected native starting terrain. Show whole valley bodies and tributary relief at map scale and compare the prior thin-channel failure."
+    },
+    {
+      "id": "LP-T011",
+      "title": "Fit the selected shared edges through the tile consumer",
+      "type": "code",
+      "status": "queued",
+      "ledger_rows": [
+        "LP-E008",
+        "LP-E013",
+        "LP-E024"
+      ],
+      "consuming_step": "Assemble the connected land surface",
+      "hypothesis": "At both fixture extents reopen identical owner heights on shared edges, preserve approved channels and match receiving routes across districts.",
+      "frozen_inputs": [
+        {
+          "path": "ChatGPT/world_model/evidence/tt27/REPORT.md",
+          "sha256": "c12f10b5e5993e8f48f1fd0b367c109086676f7201ae5b95250d68ba44920bb8"
+        }
+      ],
+      "stop": "Stop if a fit touches authored ground or changes a required outlet.",
+      "budget": {
+        "jobs": 12,
+        "owner_seconds": 1800,
+        "fix_attempts": 2,
+        "subagents": 1,
+        "tool_calls": 60
+      },
+      "used": {
+        "jobs": 0,
+        "owner_seconds": 0,
+        "fix_attempts": 0
+      },
+      "agents": [],
+      "closed_at": null,
+      "moved_progress": false,
+      "depends_on": [
+        "LP-T002",
+        "LP-T007",
+        "LP-T009"
+      ],
+      "needs_author": false,
+      "pass": "At both fixture extents reopen identical owner heights on shared edges, preserve approved channels and match receiving routes across districts."
+    },
+    {
+      "id": "LP-T012",
+      "title": "Check restart on the assembled review window",
+      "type": "test",
+      "status": "queued",
+      "ledger_rows": [
+        "LP-E008",
+        "LP-E013",
+        "LP-E024"
+      ],
+      "consuming_step": "Recover the joint candidate from its retained checkpoint",
+      "hypothesis": "An interruption at publication recovers the last complete terrain, water, RNG and owner fields. The next update matches the uninterrupted fixture.",
+      "frozen_inputs": [
+        {
+          "path": "ChatGPT/world_model/evidence/fr02/FINDINGS.txt",
+          "sha256": "1cb62cbc18440bbb36a4b946d25de147abdac5ef29f78c1e4e4d47340cef77b4"
+        }
+      ],
+      "stop": "Stop on a changed control identity or divergent restart field.",
+      "budget": {
+        "jobs": 12,
+        "owner_seconds": 1800,
+        "fix_attempts": 2,
+        "subagents": 1,
+        "tool_calls": 60
+      },
+      "used": {
+        "jobs": 0,
+        "owner_seconds": 0,
+        "fix_attempts": 0
+      },
+      "agents": [],
+      "closed_at": null,
+      "moved_progress": false,
+      "depends_on": [
+        "LP-T011"
+      ],
+      "needs_author": false,
+      "pass": "An interruption at publication recovers the last complete terrain, water, RNG and owner fields. The next update matches the uninterrupted fixture."
+    },
+    {
+      "id": "LP-T013",
+      "title": "Bound the native run and retained fields",
+      "type": "review",
+      "status": "queued",
+      "ledger_rows": [
+        "LP-E008",
+        "LP-E013",
+        "LP-E024"
+      ],
+      "consuming_step": "Request the exact regional build release",
+      "hypothesis": "Calculate cells, wall time, peak memory, output and free-disk headroom from the selected native footprint and existing receipts. Name each required release.",
+      "frozen_inputs": [
+        {
+          "path": "ChatGPT/world_model/README.txt",
+          "sha256": "5908d6b77b196e2b7573e4bde12d5e518edddf3fb1e557e960a5e071419293a8"
+        }
+      ],
+      "stop": "Stop if the job or retained outputs exceed the documented allocation.",
+      "budget": {
+        "jobs": 12,
+        "owner_seconds": 1800,
+        "fix_attempts": 2,
+        "subagents": 1,
+        "tool_calls": 60
+      },
+      "used": {
+        "jobs": 0,
+        "owner_seconds": 0,
+        "fix_attempts": 0
+      },
+      "agents": [],
+      "closed_at": null,
+      "moved_progress": false,
+      "depends_on": [
+        "LP-T010",
+        "LP-T012"
+      ],
+      "needs_author": false,
+      "pass": "Calculate cells, wall time, peak memory, output and free-disk headroom from the selected native footprint and existing receipts. Name each required release."
+    },
+    {
+      "id": "LP-T014",
+      "title": "Build the released three-family terrain",
+      "type": "run",
+      "status": "queued",
+      "ledger_rows": [
+        "LP-E008",
+        "LP-E013",
+        "LP-E024"
+      ],
+      "consuming_step": "Produce the native connected terrain for author review",
+      "hypothesis": "Write and reopen the released footprint with land heights, water, drainage and restart data. Each expected field covers its assigned cells.",
+      "frozen_inputs": [
+        {
+          "path": "ChatGPT/world_model/TERRAIN_CONTINUATION_PROMPT.txt",
+          "sha256": "12b7932c2b9beebb142d6a3a6eb7141556d798a0c36a6e2b519743792c682530"
+        }
+      ],
+      "stop": "Stop at the first resource, custody or authored-control failure. Preserve the last verified checkpoint.",
+      "budget": {
+        "jobs": 6,
+        "owner_seconds": 1800,
+        "fix_attempts": 2,
+        "subagents": 1,
+        "tool_calls": 25
+      },
+      "used": {
+        "jobs": 0,
+        "owner_seconds": 0,
+        "fix_attempts": 0
+      },
+      "agents": [],
+      "closed_at": null,
+      "moved_progress": false,
+      "depends_on": [
+        "LP-T013"
+      ],
+      "needs_author": true,
+      "pass": "Write and reopen the released footprint with land heights, water, drainage and restart data. Each expected field covers its assigned cells."
+    },
+    {
+      "id": "LP-T015",
+      "title": "Independently trace drainage through the assembled terrain",
+      "type": "test",
+      "status": "queued",
+      "ledger_rows": [
+        "LP-E008",
+        "LP-E013",
+        "LP-E024"
+      ],
+      "consuming_step": "Qualify saved land and water for the author plate",
+      "hypothesis": "Independently trace the saved native routes to their design receivers and verify stages, fixed features and seam continuity.",
+      "frozen_inputs": [
+        {
+          "path": "ChatGPT/world_model/lp_terrain_bindings.py",
+          "sha256": "166c71148b97365d2601ab105377b0062df105ef7c792b4872bb296e7218f786"
+        }
+      ],
+      "stop": "Report the first failed route, stage or seam with native coordinates.",
+      "budget": {
+        "jobs": 12,
+        "owner_seconds": 1800,
+        "fix_attempts": 2,
+        "subagents": 1,
+        "tool_calls": 60
+      },
+      "used": {
+        "jobs": 0,
+        "owner_seconds": 0,
+        "fix_attempts": 0
+      },
+      "agents": [],
+      "closed_at": null,
+      "moved_progress": false,
+      "depends_on": [
+        "LP-T014"
+      ],
+      "needs_author": false,
+      "pass": "Independently trace the saved native routes to their design receivers and verify stages, fixed features and seam continuity."
+    },
+    {
+      "id": "LP-T016",
+      "title": "Reopen the joint terrain at the review scale",
+      "type": "review",
+      "status": "queued",
+      "ledger_rows": [
+        "LP-E008",
+        "LP-E013",
+        "LP-E024"
+      ],
+      "consuming_step": "Deliver the three families together for visual judgment",
+      "hypothesis": "A released review layout shows the connected 30 by 30 km or larger native window, F3 at its true scale, applicable comparisons, locator and scale.",
+      "frozen_inputs": [
+        {
+          "path": "ChatGPT/world_model/README.txt",
+          "sha256": "5908d6b77b196e2b7573e4bde12d5e518edddf3fb1e557e960a5e071419293a8"
+        }
+      ],
+      "stop": "Stop if display sampling hides the landforms or the necessary layout release is absent.",
+      "budget": {
+        "jobs": 12,
+        "owner_seconds": 1800,
+        "fix_attempts": 2,
+        "subagents": 1,
+        "tool_calls": 60
+      },
+      "used": {
+        "jobs": 0,
+        "owner_seconds": 0,
+        "fix_attempts": 0
+      },
+      "agents": [],
+      "closed_at": null,
+      "moved_progress": false,
+      "depends_on": [
+        "LP-T015"
+      ],
+      "needs_author": true,
+      "pass": "A released review layout shows the connected 30 by 30 km or larger native window, F3 at its true scale, applicable comparisons, locator and scale."
+    },
+    {
+      "id": "LP-T017",
+      "title": "Record the author’s disposition of the three-family terrain",
+      "type": "review",
+      "status": "queued",
+      "ledger_rows": [
+        "LP-E008",
+        "LP-E013",
+        "LP-E024"
+      ],
+      "consuming_step": "Decide which production features can advance",
+      "hypothesis": "Record the author’s feature-specific decision and exact reviewed footprint. Advance accepted area only for explicitly accepted output.",
+      "frozen_inputs": [
+        {
+          "path": "ChatGPT/world_model/TERRAIN_CONTINUATION_PROMPT.txt",
+          "sha256": "12b7932c2b9beebb142d6a3a6eb7141556d798a0c36a6e2b519743792c682530"
+        }
+      ],
+      "stop": "Leave the feature open if the author requests changes or a different view.",
+      "budget": {
+        "jobs": 12,
+        "owner_seconds": 1800,
+        "fix_attempts": 2,
+        "subagents": 1,
+        "tool_calls": 60
+      },
+      "used": {
+        "jobs": 0,
+        "owner_seconds": 0,
+        "fix_attempts": 0
+      },
+      "agents": [],
+      "closed_at": null,
+      "moved_progress": false,
+      "depends_on": [
+        "LP-T016"
+      ],
+      "needs_author": true,
+      "pass": "Record the author’s feature-specific decision and exact reviewed footprint. Advance accepted area only for explicitly accepted output."
+    },
+    {
+      "id": "LP-T018",
+      "title": "Advance to the next receiving tile in build order",
+      "type": "review",
+      "status": "queued",
+      "ledger_rows": [
+        "LP-E001",
+        "LP-E002",
+        "LP-E003",
+        "LP-E004",
+        "LP-E005",
+        "LP-E006",
+        "LP-E007",
+        "LP-E008",
+        "LP-E009",
+        "LP-E010",
+        "LP-E011",
+        "LP-E012",
+        "LP-E013",
+        "LP-E014",
+        "LP-E015",
+        "LP-E016",
+        "LP-E017",
+        "LP-E018",
+        "LP-E019",
+        "LP-E020",
+        "LP-E021",
+        "LP-E022",
+        "LP-E023",
+        "LP-E024",
+        "LP-E025",
+        "LP-E026",
+        "LP-E027",
+        "LP-E028",
+        "LP-E029",
+        "LP-E030",
+        "LP-E031",
+        "LP-E032",
+        "LP-E033",
+        "LP-E034",
+        "LP-E035",
+        "LP-E036",
+        "LP-E037",
+        "LP-E038",
+        "LP-E039",
+        "LP-E040",
+        "LP-E041",
+        "LP-E042",
+        "LP-E043",
+        "LP-E044",
+        "LP-E045",
+        "LP-E046",
+        "LP-E047",
+        "LP-E048",
+        "LP-E049",
+        "LP-E050",
+        "LP-E051",
+        "LP-E052",
+        "LP-E053",
+        "LP-E054",
+        "LP-E055",
+        "LP-E056",
+        "LP-E057",
+        "LP-E058",
+        "LP-E059",
+        "LP-E060",
+        "LP-E061",
+        "LP-E062",
+        "LP-E063",
+        "LP-E064",
+        "LP-E065",
+        "LP-E066",
+        "LP-E067",
+        "LP-E068",
+        "LP-E069",
+        "LP-E070",
+        "LP-E071",
+        "LP-E072",
+        "LP-E073",
+        "LP-E074",
+        "LP-E075",
+        "LP-E076",
+        "LP-E077",
+        "LP-E078",
+        "LP-E079",
+        "LP-E080",
+        "LP-E081",
+        "LP-E082",
+        "LP-E083",
+        "LP-E084",
+        "LP-E085",
+        "LP-E086",
+        "LP-E087",
+        "LP-E088",
+        "LP-E089",
+        "LP-E090",
+        "LP-E091",
+        "LP-E092",
+        "LP-E093",
+        "LP-E094",
+        "LP-E095",
+        "LP-E096",
+        "LP-E097",
+        "LP-E098",
+        "LP-E099",
+        "LP-E100",
+        "LP-E101",
+        "LP-E102",
+        "LP-E103",
+        "LP-E104",
+        "LP-E105"
+      ],
+      "consuming_step": "Continue the LP pilot beyond the first joint delivery",
+      "hypothesis": "Use the verified order and accepted dispositions to identify the next reachable tile, its ledger rows, receiving waters and required operators.",
+      "frozen_inputs": [
+        {
+          "path": "ChatGPT/world_model/obligations/records/out/LEDGER.json",
+          "sha256": "d8f80856ff26abe93789d5bf4c1ced2036d54035b42073adc916f7942b66ace1"
+        }
+      ],
+      "stop": "If its carver is missing or unqualified, open a ticket for that feature at that point.",
+      "budget": {
+        "jobs": 12,
+        "owner_seconds": 1800,
+        "fix_attempts": 2,
+        "subagents": 1,
+        "tool_calls": 60
+      },
+      "used": {
+        "jobs": 0,
+        "owner_seconds": 0,
+        "fix_attempts": 0
+      },
+      "agents": [],
+      "closed_at": null,
+      "moved_progress": false,
+      "depends_on": [
+        "LP-T003",
+        "LP-T017"
+      ],
+      "needs_author": false,
+      "pass": "Use the verified order and accepted dispositions to identify the next reachable tile, its ledger rows, receiving waters and required operators."
+    }
+  ]
+}
