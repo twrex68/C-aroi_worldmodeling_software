@@ -1,0 +1,18 @@
+LP-T001 bounded replay | fresh-chat handoff | 4 December 2026
+
+Open a new chat directly in the obligations-registry worktree on codex/lp-ruling-validation. Start from 4e355f941 or its descendant. LP-T000 passed. LP-T001 closed BLOCKED before launching a job. The earlier cycle spent 300,140 reported tokens, including 280,704 cached input tokens. Its receipt is ChatGPT/world_model/evidence/t001_04/USAGE.json.
+
+Meter first
+Count the dedicated chat from zero, including the opening prompt and cached input. Run the meter in the first shell batch and before each subsequent batch. From the worktree root in pwsh:
+
+    $m = & ./ChatGPT/world_model/harness/handoffs/lp_t001_usage.ps1 -AfterTotal 0
+    $m
+    if ($m.action -eq 'WORK') { <# run the planned short batch here #> }
+
+Replace 0 with the last printed total on subsequent batches. WAIT means the receipt has not advanced. Poll briefly in the same shell process before doing work. If the meter stays unavailable, pause. CLOSE means stop work and use the remaining headroom to settle and report. The meter budgets four calls at twice the largest observed call (minimum 12,000 each) against the 200,000-token halt. This leaves 50,000 below the ceiling. This is a forecast, and the app reports completed calls. Keep tool output short, batch operations, skip transcript dumps and delegation, and finish early if the next input will grow sharply.
+
+Run and close
+1. Under the fresh release, preserve the old cycle, blocked outcome and receipts. Resume LP-T001 under the queue lock in a new evidence round. Limits are 250,000 reported tokens, 12 jobs, 1,800 total worker-seconds and two fix attempts. Follow ChatGPT/world_model/harness/USAGE.txt.
+2. Under ChatGPT/world_model, start at evidence/jn21/preflight.py, function bounded. It shows the saved D02 strip, D09 constructor, assembly and checkpoint sequence. Exercise the supported district_carver.py adapter, carrying over missing wiring if needed. Use the primary checkout for retained rasters and the branch for code. Look up LP-E008 and LP-E024, declare the actual windows and run through the ticketed launcher.
+3. Compare east_small (96,000 cells, 141 exits) and east_large (260,000 cells, 671 exits) with evidence/pr21/repair_r2/out and the exact height hashes in evidence/jn21/PREFLIGHT.json. Run front-first and plain-first. Interrupt after the front checkpoint and resume, rebuilding only LP-E024. Independently reopen the saved fields, compare bytes and verify drainage. On mismatch record the first differing field and location. The full attempt-26 replay is outside this release.
+4. Close with the evidence path, comparison results, jobs, measured owner-seconds and the latest timestamped cumulative token reading. Include the meter check in the close operation. Record legitimate changes to the ledger and regenerate the dashboard. Leave the next ticket queued.
