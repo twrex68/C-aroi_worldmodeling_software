@@ -20,7 +20,7 @@
       "id": "LP-T000",
       "title": "Verify the harness installation",
       "type": "test",
-      "status": "blocked",
+      "status": "in_progress",
       "ledger_rows": [
         "LP-E008",
         "LP-E024"
@@ -46,8 +46,13 @@
         "owner_seconds": 345.3717384999982,
         "fix_attempts": 0
       },
-      "agents": [],
-      "closed_at": "2026-12-04T20:56:17.830404+00:00",
+      "agents": [
+        {
+          "role": "integrator",
+          "model": "Codex"
+        }
+      ],
+      "closed_at": null,
       "moved_progress": false,
       "depends_on": [],
       "needs_author": false,
@@ -66,12 +71,26 @@
           "elapsed_seconds": 216.79829109999991
         }
       },
-      "outcome": {
-        "evidence": "ChatGPT/world_model/evidence/ha04/VERIFICATION-STATUS.txt",
-        "changed_rows": [],
-        "km2_production": 0,
-        "km2_accepted": 0
-      }
+      "previous_closures": [
+        {
+          "closed_at": "2026-12-04T20:56:17.830404+00:00",
+          "status": "blocked",
+          "outcome": {
+            "evidence": "ChatGPT/world_model/evidence/ha04/VERIFICATION-STATUS.txt",
+            "changed_rows": [],
+            "km2_production": 0,
+            "km2_accepted": 0
+          },
+          "used": {
+            "jobs": 2,
+            "owner_seconds": 345.3717384999982,
+            "fix_attempts": 0
+          },
+          "moved_progress": false
+        }
+      ],
+      "resumed_at": "2026-12-04T21:16:28.855767+00:00",
+      "resume_authority": "Yes, check the originating Cëaroi chat for the December 2 `cr02/readback_r1` worker. If its SHA-256 matches the receipt, restore it and rerun the full suite to finish verification."
     },
     {
       "id": "LP-T001",
