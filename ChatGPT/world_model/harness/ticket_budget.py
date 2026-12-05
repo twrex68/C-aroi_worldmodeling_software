@@ -87,6 +87,9 @@ def reserve(queue, ticket_id, key, wall):
         from . import native_release
         if ticket_id == native_release.TICKET or key.startswith(native_release.ROUND+'/'):
             native_release.check_reservation(queue, ticket_id, key, wall)
+        from . import dispatch_release
+        if ticket_id == dispatch_release.TICKET or key.startswith(dispatch_release.ROUND+'/'):
+            dispatch_release.check_reservation(queue, ticket_id, key, wall)
     for other in queue['tickets']:
         for prior_key, receipt in other.get('job_receipts', {}).items():
             if prior_key == key:

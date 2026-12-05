@@ -1,0 +1,48 @@
+{
+  "passed": true,
+  "crops": {
+    "small": {
+      "readback": "ChatGPT/world_model/evidence/t001c04/smallverify_r1/out/RESULT.json",
+      "sha256": "f8cb0a2ec236c6d63978681e11659abaa3a99fdef8ab587b150ece968db849d9",
+      "plain_npy_sha256": "e021f45534dc5b1726f3cb4c2dce4de0d659478c51fb8b3740283da9cfa2ebcd",
+      "cells": 96000,
+      "exits": 141,
+      "fixed_exact": 16837,
+      "exit_arcs_sha256": "954facb1d29a92314e4cae9ab99dbb5073fa7daab589ce75a206200a6eed122d"
+    },
+    "large": {
+      "readback": "ChatGPT/world_model/evidence/t001c04/largeverify_r1/out/RESULT.json",
+      "sha256": "c14f7c478d8af01344d65ae246507c34b9b5da95c4f2d8d2145e0a5d51203175",
+      "plain_npy_sha256": "9a6ca85ffe3d65ecc96cc0bbfabcc8f43f9076b8f0544bfb5008e2f6a651c94b",
+      "cells": 260000,
+      "exits": 671,
+      "fixed_exact": 27407,
+      "exit_arcs_sha256": "ddd7c89b6b8a15e46b952731da1d901943b59c963846a5b06e79521b34366f85"
+    }
+  },
+  "method": "network_first_native",
+  "producer": "l3_plains_stage_v154",
+  "orders": [
+    "forward",
+    "reverse",
+    "restart"
+  ],
+  "rebuilt_after_restart": [
+    "LP-E024"
+  ],
+  "placement": {
+    "range_id": "LP-R05",
+    "expected_bearing_deg": 270,
+    "physical_asymmetry": {
+      "status": "untested",
+      "reason": "No registered west/east sections covering the crest and both range toes"
+    },
+    "front_placement": {
+      "status": "fail",
+      "observed_bearing_deg": 90,
+      "toe_col": 389,
+      "edited_cells": 804756
+    },
+    "status": "fail"
+  }
+}

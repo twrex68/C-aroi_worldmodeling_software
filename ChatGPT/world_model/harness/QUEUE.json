@@ -546,7 +546,7 @@
       "id": "LP-T001C",
       "type": "code",
       "title": "Replay supported dispatch, assembly and restart",
-      "status": "queued",
+      "status": "pass",
       "ledger_rows": [
         "LP-E008",
         "LP-E024"
@@ -569,15 +569,119 @@
         "subagents": 0
       },
       "used": {
-        "jobs": 0,
-        "owner_seconds": 0,
+        "jobs": 7,
+        "owner_seconds": 72.29335919998994,
         "fix_attempts": 0
       },
       "agents": [],
       "depends_on": [
         "LP-T001B"
       ],
-      "needs_author": true
+      "needs_author": true,
+      "author_release": "a43e691c58e6398eb3ceccd073bbeaaea030aafa651e1de0391658c8fb55ac44",
+      "input_manifest_sha256": "8c635229b2a8bb4c9a756b91bdaf35587c075b2a0c42aadf64fd11d6efd7b4b0",
+      "opened_at": "2026-12-05T03:47:52.264614+00:00",
+      "job_receipts": {
+        "t001c04/small_r1": {
+          "state": "settled",
+          "reserved_seconds": 180,
+          "elapsed_seconds": 7.088503599996329
+        },
+        "t001c04/smallresume_r1": {
+          "state": "settled",
+          "reserved_seconds": 180,
+          "elapsed_seconds": 7.187370999992709
+        },
+        "t001c04/smallverify_r1": {
+          "state": "settled",
+          "reserved_seconds": 180,
+          "elapsed_seconds": 2.426485700008925
+        },
+        "t001c04/large_r1": {
+          "state": "settled",
+          "reserved_seconds": 180,
+          "elapsed_seconds": 8.408605199991143
+        },
+        "t001c04/largeresume_r1": {
+          "state": "settled",
+          "reserved_seconds": 180,
+          "elapsed_seconds": 7.789428900010535
+        },
+        "t001c04/largeverify_r1": {
+          "state": "settled",
+          "reserved_seconds": 180,
+          "elapsed_seconds": 2.935398300003726
+        },
+        "t001c04/tests_r1": {
+          "state": "settled",
+          "reserved_seconds": 180,
+          "elapsed_seconds": 36.45756649998657
+        }
+      },
+      "closed_at": "2026-12-05T03:51:10.027399+00:00",
+      "moved_progress": false,
+      "outcome": {
+        "status": "pass",
+        "evidence": "ChatGPT/world_model/evidence/t001c04/READBACK.json",
+        "summary": "ChatGPT/world_model/evidence/t001c04/RESULT.txt",
+        "jobs": {
+          "small_r1": {
+            "exit_code": 0,
+            "owner_seconds": 7.088503599996329,
+            "retained_bytes": 8188209
+          },
+          "smallresume_r1": {
+            "exit_code": 0,
+            "owner_seconds": 7.187370999992709,
+            "retained_bytes": 4363160
+          },
+          "smallverify_r1": {
+            "exit_code": 0,
+            "owner_seconds": 2.426485700008925,
+            "retained_bytes": 3680
+          },
+          "large_r1": {
+            "exit_code": 0,
+            "owner_seconds": 8.408605199991143,
+            "retained_bytes": 19464209
+          },
+          "largeresume_r1": {
+            "exit_code": 0,
+            "owner_seconds": 7.789428900010535,
+            "retained_bytes": 9923160
+          },
+          "largeverify_r1": {
+            "exit_code": 0,
+            "owner_seconds": 2.935398300003726,
+            "retained_bytes": 3683
+          },
+          "tests_r1": {
+            "exit_code": 0,
+            "owner_seconds": 36.45756649998657,
+            "retained_bytes": 1320302
+          }
+        },
+        "ticket_used": {
+          "jobs": 7,
+          "owner_seconds": 72.29335919998994,
+          "fix_attempts": 0
+        },
+        "cycle_used": {
+          "jobs": 14,
+          "owner_seconds": 499.89713619999384,
+          "pending_seconds": 0
+        },
+        "token_usage": "ChatGPT/world_model/evidence/t001c04/USAGE.json",
+        "changed_rows": [],
+        "km2_production": 0,
+        "km2_accepted": 0,
+        "attempts_started": 0,
+        "layouts_started": 0,
+        "ledger_disposition": {
+          "LP-E008": "Archived wrong-side front witness. Placement fails.",
+          "LP-E024": "Supported two-crop dispatch and restart verified. Production binding and qualification held."
+        }
+      }
     },
     {
       "id": "LP-T002",

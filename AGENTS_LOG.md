@@ -1,3 +1,5 @@
+**4 December, LP-T001C PASS.** Both frozen v154 crops matched in both orders and after restart from the saved front. 7 jobs used 72.293359 owner seconds. Production and attempts 26/27 stay held. [Readback and charges](ChatGPT/world_model/evidence/t001c04/RESULT.txt)
+
 **4 December, LP-T001 blocked at the cycle usage halt.** Preflight reached 217,521 reported tokens. The close reading was 300,140 against the 250,000-token ceiling. No replay jobs ran. [Cycle usage and outstanding checks](ChatGPT/world_model/evidence/t001_04/USAGE.json)
 
 **4 December, LP-T000 passed.** The original cr02/readback_r1 worker was recovered from the December 2 chat and matched its recorded SHA-256. The full v5 suite passed all 802 tests with zero skips. All 18 pilot tickets are queued. [Local verification](ChatGPT/world_model/attestations/20261204_harness_local.json)
