@@ -18,13 +18,16 @@ modules, owner, queue and outputs belong to the active worktree.
 
     python -m world_model.harness.queue check
     python -m world_model.harness.queue render
-    python -m world_model.harness.queue open LP-T001
-    python -m world_model.harness.queue close LP-T001 --status pass --outcome result.json
+    python -m world_model.harness.queue open TICKET_ID
+    python -m world_model.harness.queue close TICKET_ID --status pass --outcome result.json
     python -m world_model.harness.harness_dashboard ChatGPT/world_model/harness/QUEUE.json --text
 
-The integrator sets cycle.ceiling, cycle.unit and cycle.used from the author's
-release and the app usage report before opening the pilot. Keep the pilot's
-usage distinct from installation. Record a specific author_release for each
+For the A/B/C pilot, cycle.ceiling sets jobs and owner_seconds. The launcher
+counts reserved jobs and settled seconds on the named tickets and holds pending
+wall reservations against the cycle. The 4 December restart brief proposes
+20 jobs and 4,500 owner seconds across the three tickets. The author confirmed
+the accounting units. The figures are the advisory sum of the ticket budgets.
+Keep installation and earlier closed cycles separate. Record a specific author_release for each
 ticket that needs one. Use the launcher template with -Ticket, -Round, -Job,
 -Worker, -Wall and the approved resource limits. Never charge new work to a
 closed round. Only one writer may edit the queue. Use locked_queue for changes
@@ -38,22 +41,27 @@ the start/result pair and rerun the idempotent settlement when a timed result
 is present. Unknown elapsed time requires reconciliation. Never enter a guessed
 duration or relaunch under a fresh identity to clear a pending job.
 
-    python -m world_model.harness.ticket_budget settle --ticket LP-T001 --round ROUND --job JOB
+    python -m world_model.harness.ticket_budget settle --ticket TICKET_ID --round ROUND --job JOB
 
 Use one scoped delegate by default when delegation is warranted, two at most,
 no nested delegation. Record agents when opened and each attempted fix in
 used.fix_attempts. Two failed fixes close FAIL. Check saved work independently.
 An outcome JSON contains evidence (the saved readback path), changed_rows (unique
 ledger IDs with actual operator or bank changes), km2_production (newly reopened,
-unique land area), km2_accepted and cycle_used (current cumulative usage).
+unique land area), km2_accepted and cycle_used (current launcher usage including
+pending_seconds). Read app usage once at close and record raw total, cached input
+and total minus cached input for the ticket's fresh chat. Record an unavailable
+reading explicitly. Tokens are reported at close only.
 When reporting accepted area include acceptance_record. Update the ledger with
 the actual operator/bank disposition and append one line to AGENTS_LOG.md.
 Pass, fail and blocked are terminal. Discovered work gets a separate ticket.
 
 Report progress since installation. Keep historical verified area and the F3
 acceptance distinct. Stop after three consecutive closes without progress, two
-consecutive failures on the same row, 80 percent of the cycle ceiling, a second
+consecutive failures on the same row, the job, owner-second or fix limit, a second
 gate exception in the cycle, or a needed resource without an author release.
 Record exceptions in cycle.gate_exceptions. Bundle author decisions once a day
 or after eight tickets. Audits are due on a real-run or qualification milestone
-or ten closed tickets. The optional app hook is separate from the launcher.
+or ten closed tickets. After a failed fix set last_fix_failed on its ticket.
+Prepare the worker and command before opening. Use one fresh chat per ticket.
+On an obligations refusal save the named rulings and refer them to the author.

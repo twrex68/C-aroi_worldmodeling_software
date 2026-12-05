@@ -35,6 +35,8 @@ import os
 import re
 import subprocess
 import sys
+from pathlib import Path
+from zipfile import BadZipFile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from registry_lib import HERE, SHAPE, SHEETS, Registry, read_json  # noqa: E402
@@ -108,13 +110,51 @@ def world_data_warnings(command):
     return out
 
 
-def evaluate(project, declaration, registry_path=None, command=None):
-    """Return (allowed, record). Pure function of the declaration, the registry and the command's script text."""
+REPLAY_WORKER = Path(HERE).parent / 'frozen_replay.py'
+
+
+def replay_worker(path):
+    return (path is not None and Path(path).name.lower() == REPLAY_WORKER.name
+            and Path(path).resolve() == REPLAY_WORKER.resolve())
+
+
+def evaluate(project, declaration, registry_path=None, command=None, *, worker=None, job=None, check_only=False,
+             ticket=None, round_id=None, report=None):
+    """Evaluate geographic obligations and any crop-specific execution release."""
     rec = dict(schema='obligations-gate-v2', declaration=declaration, regions=[], results=[], refusals=[], warnings=[])
     refuse = rec['refusals'].append
     if not isinstance(declaration, dict):
         refuse('no declaration')
         return False, rec
+    replay = (ticket == 'LP-T001S' or round_id == 't001s04'
+              or report and Path(report).resolve().parent == REPLAY_WORKER.parent/'evidence/t001s04'
+              or 'replay_control' in declaration or replay_worker(worker) or
+              any(replay_worker(arg) for arg in command or ()))
+    replay_input = None
+    from world_model.harness import native_release
+    native_workers = (native_release.WORKERS['small'], native_release.WORKERS['verify'])
+    native_worker = worker and Path(worker).resolve() in native_workers
+    native = native_worker or any(Path(arg).name in ('compare.py','readback.py')
+                                  and Path(arg).resolve() in native_workers for arg in command or ())
+    replay = replay or native
+    if replay:
+        # Input verification alone cannot release a worker.
+        rec['execution_held'] = True
+        from world_model import frozen_replay_controls as controls
+        match = re.fullmatch(r'(small|large)_r[0-9]+', job or '')
+        if native:
+            match = re.fullmatch(r'(small|verify)_r[1-3]', job or '')
+        valid_worker = (match and native_worker and native_release.WORKERS[match[1]] == Path(worker).resolve()
+                        and (ticket, round_id) == (native_release.TICKET, native_release.ROUND)) if native else replay_worker(worker)
+        if (not valid_worker or not match or
+                registry_path and Path(registry_path).resolve() != Path(HERE, 'REGISTRY.json').resolve()):
+            refuse('Frozen replay needs the installed consumer, named crop job and current registry')
+            return False, rec
+        try:
+            replay_input, rec['replay_input'] = controls.read_control(project, 'small' if native else match[1], declaration)
+        except (OSError, ValueError, KeyError, IndexError, TypeError, EOFError, BadZipFile) as exc:
+            refuse('Frozen replay input refused: %s' % exc)
+            return False, rec
     if 'no_world_region' in declaration and type(declaration['no_world_region']) is not bool:
         refuse('no_world_region must be a JSON boolean')
         return False, rec
@@ -183,6 +223,11 @@ def evaluate(project, declaration, registry_path=None, command=None):
             continue
         if not res['cells']:
             refuse('region %s covers no cells' % res['region'])
+        if replay_input is not None:
+            try:
+                controls.bind_registry_hit(reg, r, res, replay_input)
+            except (KeyError, TypeError, ValueError) as exc:
+                refuse('Frozen replay coverage refused: %s' % exc)
         used |= {h['obligation_id'] for h in res['hits'] if h['flag'] == 'ACCEPTED'}
         if res['untested_ids']:
             w = '%d current rows on this sheet have no locator and were not tested: %s' % (len(res['untested_ids']), ', '.join(res['untested_ids']))
@@ -200,6 +245,20 @@ def evaluate(project, declaration, registry_path=None, command=None):
             refuse('region %s overlaps %s, which the control surface does not carry' % (res['region'], b))
     for oid in sorted(set(accept) - used):
         refuse('acceptance of %s is not needed: no declared region overlaps it' % oid)
+    if replay_input is not None:
+        rec['input_check_passed'] = not rec['refusals']
+        if command or not check_only:
+            if not ticket or check_only:
+                refuse(controls.EXECUTION_HOLD)
+            elif not rec['refusals']:
+                from world_model.harness.replay_release import authorize
+                if native:
+                    authorize = native_release.authorize
+                try:
+                    rec['release'] = authorize(project, job, ticket, round_id, report, command, rec['replay_input'])
+                    rec['execution_held'] = False
+                except (OSError, ValueError, KeyError, StopIteration) as exc:
+                    refuse('Frozen replay execution refused: %s' % exc)
     return not rec['refusals'], rec
 
 
@@ -209,30 +268,52 @@ def main():
     ap.add_argument('--declaration')
     ap.add_argument('--report', required=True)
     ap.add_argument('--registry')
+    ap.add_argument('--worker')
+    ap.add_argument('--job')
+    ap.add_argument('--ticket')
+    ap.add_argument('--round', dest='round_id')
+    ap.add_argument('--check-only', action='store_true')
     ap.add_argument('command', nargs=argparse.REMAINDER)
     a = ap.parse_args()
     cmd = a.command[1:] if a.command[:1] == ['--'] else a.command
+    # Importing the signed reader initializes Numba cache directories. Keep the
+    # owner work tree fresh until the Windows supervisor has admitted the job.
+    replay_cache = None
+    from world_model.harness import native_release
+    b_geo = ((a.ticket, a.round_id) == (native_release.TICKET, native_release.ROUND) and a.worker
+             and Path(a.worker).resolve() in (native_release.WORKERS['small'],native_release.WORKERS['verify']))
+    if b_geo or ((a.ticket, a.round_id) == ('LP-T001S', 't001s04') and replay_worker(a.worker)):
+        directory = native_release.DIRECTORY if b_geo else REPLAY_WORKER.parent/'evidence/t001s04'
+        os.environ['NUMBA_CACHE_DIR'] = str(directory/'gate_cache')
+        if b_geo or a.job in ('small_r1', 'large_r1'):
+            replay_cache = os.path.abspath(directory/a.job/'w/n')
+            if os.name == 'nt':
+                replay_cache = '\\\\?\\' + replay_cache
     decl = None
     if a.declaration and os.path.exists(a.declaration):
         try:
             decl = read_json(a.declaration, 'utf-8-sig')
         except ValueError:
             decl = None
-    ok, rec = evaluate(a.project, decl, a.registry, cmd)
-    rec['allowed'] = ok
+    ok, rec = evaluate(a.project, decl, a.registry, cmd, worker=a.worker, job=a.job, check_only=a.check_only,
+                       ticket=a.ticket, round_id=a.round_id, report=a.report)
+    rec['allowed'] = ok and not a.check_only and not rec.get('execution_held', False)
     with open(a.registry or os.path.join(HERE, 'REGISTRY.json'), 'rb') as f:
         rec['registry_sha256'] = hashlib.sha256(f.read()).hexdigest()
     record = os.path.abspath(a.report + '.obligations.json')
-    with open(record, 'w', encoding='utf-8') as f:
+    with open(record, 'x' if a.ticket else 'w', encoding='utf-8') as f:
         json.dump(rec, f, indent=1)
     for w in rec['warnings']:
         sys.stderr.write('OBLIGATIONS GATE WARNING: ' + w + '\n')
     if not ok:
         sys.stderr.write('OBLIGATIONS GATE REFUSED:\n  ' + '\n  '.join(rec['refusals']) + '\n')
         sys.exit(REFUSED)
-    if not cmd:
+    if not cmd or a.check_only:
         return
-    sys.exit(subprocess.call(cmd, env=dict(os.environ, CEAROI_OBLIGATIONS_RECORD=record)))
+    environment = dict(os.environ, CEAROI_OBLIGATIONS_RECORD=record)
+    if replay_cache and rec.get('release'):
+        environment['NUMBA_CACHE_DIR'] = replay_cache
+    sys.exit(subprocess.call(cmd, env=environment))
 
 
 if __name__ == '__main__':

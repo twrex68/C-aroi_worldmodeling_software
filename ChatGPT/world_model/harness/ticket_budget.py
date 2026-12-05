@@ -50,7 +50,8 @@ def job_key(round_id, job):
 
 def reserve(queue, ticket_id, key, wall):
     from .path_gate import LEDGER, validate_ticket
-    from .harness_dashboard import summarize
+    from .harness_dashboard import owner_usage
+    from . import replay_release
     ticket = next((t for t in queue['tickets'] if t['id'] == ticket_id), None)
     if not ticket or ticket['status'] != 'in_progress':
         raise ValueError('An open ticket ID is required')
@@ -61,14 +62,31 @@ def reserve(queue, ticket_id, key, wall):
     if wall <= 0 or used['owner_seconds'] + wall > budget['owner_seconds']:
         raise ValueError('Requested wall time exceeds remaining owner seconds')
     cycle = queue['cycle']
+    ceiling = cycle.get('ceiling')
+    if isinstance(ceiling, dict):
+        if ticket_id not in cycle['authorized_tickets']:
+            raise ValueError('Ticket is outside this pilot cycle')
+        usage = owner_usage(queue)
+        if usage['jobs'] >= ceiling['jobs']:
+            raise ValueError('Pilot job budget spent')
+        if usage['owner_seconds'] + usage['pending_seconds'] + wall > ceiling['owner_seconds']:
+            raise ValueError('Requested wall time exceeds remaining pilot owner seconds')
+        fixes = used['fix_attempts']
+        if fixes > budget['fix_attempts'] or fixes and fixes == budget['fix_attempts'] and ticket.get('last_fix_failed'):
+            raise ValueError('Ticket fix budget spent')
     if not queue.get('sample') and not cycle.get('ceiling') and ticket_id != 'LP-T000':
         raise ValueError('Author-approved pilot cycle ceiling required')
     if ticket.get('needs_author') and not ticket.get('author_release'):
         raise ValueError('Record the relevant author release before launch')
     if not queue.get('sample'):
-        halts = summarize(queue)['halts']
+        halts = replay_release.admission_halts(queue, ticket)
         if halts:
             raise ValueError('Cycle halted: ' + ' '.join(halts))
+        if ticket_id == replay_release.TICKET or key.startswith(replay_release.ROUND+'/'):
+            replay_release.check_reservation(queue, ticket_id, key, wall)
+        from . import native_release
+        if ticket_id == native_release.TICKET or key.startswith(native_release.ROUND+'/'):
+            native_release.check_reservation(queue, ticket_id, key, wall)
     for other in queue['tickets']:
         for prior_key, receipt in other.get('job_receipts', {}).items():
             if prior_key == key:

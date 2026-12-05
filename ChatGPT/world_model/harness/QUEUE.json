@@ -2,37 +2,20 @@
   "schema": "cearoi-terrain-harness-v1",
   "scope": "Queue progress since harness installation. Candidate rows for the three-family window require place and role confirmation before build.",
   "cycle": {
-    "id": "LP-T001 bounded replay",
-    "ceiling": 250000,
-    "used": 300140,
-    "unit": "reported tokens",
-    "gate_exceptions": 0,
+    "id": "LP-T001A through LP-T001C",
+    "status": "active",
+    "ceiling": {
+      "jobs": 20,
+      "owner_seconds": 4500
+    },
     "authorized_tickets": [
-      "LP-T001"
+      "LP-T001A",
+      "LP-T001B",
+      "LP-T001C",
+      "LP-T001S"
     ],
-    "usage_source": "Codex session token_count.info.total_token_usage.total_tokens, including cached input",
-    "session_id": "01a242bd-14bb-7ea1-ab25-9a5ab0a78f95",
-    "baseline": {
-      "timestamp": "2026-12-04T21:48:22.942Z",
-      "input_tokens": 31317354,
-      "cached_input_tokens": 31058944,
-      "cache_write_input_tokens": 0,
-      "output_tokens": 67841,
-      "reasoning_output_tokens": 17506,
-      "total_tokens": 31385195
-    },
-    "approval_time": "2026-12-04T22:02:04.303Z",
-    "last_reading": {
-      "timestamp": "2026-12-04T22:03:06.909Z",
-      "input_tokens": 31614895,
-      "cached_input_tokens": 31339648,
-      "cache_write_input_tokens": 0,
-      "output_tokens": 70440,
-      "reasoning_output_tokens": 18015,
-      "total_tokens": 31685335
-    },
-    "usage_evidence": "ChatGPT/world_model/evidence/t001_04/USAGE.json",
-    "status": "closed"
+    "gate_exceptions": 0,
+    "basis": "4 December: author confirmed jobs and owner seconds with token reporting at close. Amounts are the advisory sum of the three ticket budgets."
   },
   "progress": {
     "ledger_rows_total": 105,
@@ -128,7 +111,7 @@
       "id": "LP-T001",
       "title": "Replay the saved two-district join through the supported adapter",
       "type": "code",
-      "status": "blocked",
+      "status": "fail",
       "ledger_rows": [
         "LP-E008",
         "LP-E024"
@@ -155,22 +138,446 @@
         "fix_attempts": 0
       },
       "agents": [],
-      "closed_at": "2026-12-04T22:03:33.794493+00:00",
+      "closed_at": "2026-12-04T23:13:25.249577+00:00",
       "moved_progress": false,
       "depends_on": [
         "LP-T000"
       ],
       "needs_author": false,
       "pass": "Identify the supported route and compare both saved pr21 crops, both dispatch orders and an interrupted restart bit for bit. Compare the saved attempt 26 hash if a full replay is released.",
-      "author_release": "250,000-token cycle for LP-T001 alone. Bounded replay only.",
-      "opened_at": "2026-12-04T22:03:06.822137+00:00",
+      "author_release": "350,000 additional reported tokens for LP-T001 alone, measured from the original proceed message, confirmed by yes, proceed.",
+      "previous_closures": [
+        {
+          "opened_at": "2026-12-04T22:03:06.822137+00:00",
+          "closed_at": "2026-12-04T22:03:33.794493+00:00",
+          "status": "blocked",
+          "outcome": {
+            "evidence": "ChatGPT/world_model/evidence/t001_04/USAGE.json",
+            "changed_rows": [],
+            "km2_production": 0,
+            "km2_accepted": 0,
+            "cycle_used": 300140
+          },
+          "used": {
+            "jobs": 0,
+            "owner_seconds": 0,
+            "fix_attempts": 0
+          },
+          "moved_progress": false,
+          "author_release": "250,000-token cycle for LP-T001 alone. Bounded replay only."
+        },
+        {
+          "closed_at": "2026-12-04T22:33:06.088514+00:00",
+          "status": "blocked",
+          "outcome": {
+            "evidence": "ChatGPT/world_model/evidence/t001_04b/USAGE.json",
+            "changed_rows": [],
+            "km2_production": 0,
+            "km2_accepted": 0,
+            "cycle_used": 356418
+          },
+          "used": {
+            "jobs": 0,
+            "owner_seconds": 0,
+            "fix_attempts": 0
+          },
+          "moved_progress": false,
+          "author_release": "Fresh 250,000-token cycle for LP-T001 alone. Bounded replay only."
+        },
+        {
+          "status": "blocked",
+          "closed_at": "2026-12-04T22:36:27.819061+00:00",
+          "used": {
+            "jobs": 0,
+            "owner_seconds": 0,
+            "fix_attempts": 0
+          },
+          "outcome": {
+            "evidence": "ChatGPT/world_model/evidence/t001_04c/USAGE.json",
+            "changed_rows": [],
+            "km2_production": 0,
+            "km2_accepted": 0,
+            "cycle_used": 312220
+          },
+          "moved_progress": false
+        },
+        {
+          "status": "blocked",
+          "closed_at": "2026-12-04T22:42:16.179956+00:00",
+          "outcome": {
+            "evidence": "ChatGPT/world_model/evidence/t001_04d/USAGE.json",
+            "cycle_used": 362471,
+            "changed_rows": [],
+            "km2_production": 0,
+            "km2_accepted": 0
+          },
+          "used": {
+            "jobs": 0,
+            "owner_seconds": 0,
+            "fix_attempts": 0
+          },
+          "moved_progress": false,
+          "author_release": "350,000 additional reported tokens for LP-T001 alone, measured from the original proceed message, confirmed by yes, proceed."
+        }
+      ],
+      "resumed_at": "2026-12-04T22:34:33.416Z",
+      "opened_at": "2026-12-04T22:41:49.171862+00:00",
       "outcome": {
-        "evidence": "ChatGPT/world_model/evidence/t001_04/USAGE.json",
+        "evidence": "ChatGPT/world_model/LP_T001_FAILURE_REPORT_2026-12-04.md",
         "changed_rows": [],
         "km2_production": 0,
         "km2_accepted": 0,
-        "cycle_used": 300140
+        "cycle_used": 362471
+      },
+      "discovered_work": [
+        "LP-T001A",
+        "LP-T001B",
+        "LP-T001C"
+      ]
+    },
+    {
+      "id": "LP-T001A",
+      "type": "run",
+      "title": "Replay the two historical crops through the ticketed launcher",
+      "status": "blocked",
+      "ledger_rows": [
+        "LP-E008",
+        "LP-E024"
+      ],
+      "discovered_from": "LP-T001",
+      "consuming_step": "Provide known-answer evidence for LP-T001B",
+      "hypothesis": "Re-run jn21.bounded on east_small, then east_large, under the place gate.",
+      "frozen_inputs": [
+        {
+          "path": "ChatGPT/world_model/evidence/jn21/PREFLIGHT.json",
+          "sha256": "448c84dcf1ef8c0c37903e3dd8b9c249f40899d2571cbdfbbad1b0b87ced9fe5"
+        }
+      ],
+      "pass": "Saved PLAIN hashes, both orders and interrupted restart agree. Independently trace 96,000 cells to 141 exits and 260,000 to 671. Verify launcher settlement.",
+      "stop": "Refer a gate refusal to the author. On a hash mismatch identify the first differing field and cell and close FAIL.",
+      "budget": {
+        "jobs": 4,
+        "owner_seconds": 900,
+        "fix_attempts": 1,
+        "subagents": 0
+      },
+      "used": {
+        "jobs": 0,
+        "owner_seconds": 0,
+        "fix_attempts": 1
+      },
+      "agents": [],
+      "depends_on": [
+        "LP-T000"
+      ],
+      "needs_author": false,
+      "opened_at": "2026-12-04T23:13:53.955989+00:00",
+      "last_fix_failed": false,
+      "fix_evidence": "Administrative missing-release test fixture corrected after 1/7 failed; 8/8 passed on readback.",
+      "closed_at": "2026-12-04T23:15:48.528020+00:00",
+      "moved_progress": false,
+      "outcome": {
+        "evidence": "ChatGPT/world_model/evidence/t001a04/RESULT.txt",
+        "gate": "ChatGPT/world_model/evidence/t001a04/small_r1_precheck.obligations.json",
+        "gate_sha256": "633bc198bfc7cc18a037a990b1ebf25fbdc47300f0645275e2bb020483f226e1",
+        "blockers": [
+          "OBL-R43-1",
+          "OBL-D112-LP-MEGA-RIVERS"
+        ],
+        "token_usage": "ChatGPT/world_model/evidence/t001a04/USAGE.json",
+        "changed_rows": [],
+        "km2_production": 0,
+        "km2_accepted": 0,
+        "cycle_used": {
+          "jobs": 0,
+          "owner_seconds": 0,
+          "pending_seconds": 0
+        }
       }
+    },
+    {
+      "id": "LP-T001S",
+      "type": "run",
+      "title": "Signed historical replay of east_small and east_large",
+      "status": "pass",
+      "ledger_rows": [
+        "LP-E008",
+        "LP-E024"
+      ],
+      "discovered_from": "LP-T001A",
+      "consuming_step": "Provide known-answer evidence for LP-T001B",
+      "hypothesis": "The frozen native plain and detached west strip reproduce the archived ordered and resumed dispatches.",
+      "stop": "Refer a gate refusal to the author. On a hash mismatch identify the first differing field and cell and close FAIL. Stop on any worker or independent readback failure. Each crop runs once.",
+      "budget": {
+        "jobs": 2,
+        "owner_seconds": 600,
+        "fix_attempts": 0,
+        "subagents": 0
+      },
+      "used": {
+        "jobs": 2,
+        "owner_seconds": 33.59214210000209,
+        "fix_attempts": 0
+      },
+      "agents": [],
+      "depends_on": [
+        "LP-T000"
+      ],
+      "allocation_from": "LP-T001A",
+      "needs_author": true,
+      "author_release": "30817c52a178f879931f3ff02636621b9c85fdb8e15a8faf4d2d2d302b783d38",
+      "release_record": "ChatGPT/world_model/evidence/t001s04/RELEASE_v2.json",
+      "frozen_inputs": [
+        {
+          "path": "ChatGPT/world_model/evidence/jn21/PREFLIGHT.json",
+          "sha256": "448c84dcf1ef8c0c37903e3dd8b9c249f40899d2571cbdfbbad1b0b87ced9fe5"
+        },
+        {
+          "path": "ChatGPT/world_model/profiles/frozen_replay_small_v1.json",
+          "sha256": "db5fd4b9f404e666dca75ca7746e7ab6f7ec96c2d63f60bcb5a32fd77a78a574"
+        },
+        {
+          "path": "ChatGPT/world_model/profiles/frozen_replay_large_v1.json",
+          "sha256": "2fc66ed748080bccd26dc890d1fc99a8bdd883e6388b0293cb12a1ae829b5a65"
+        }
+      ],
+      "pass": "Saved PLAIN hashes, both orders and interrupted restart agree. Independently trace 96,000 cells to 141 exits and 260,000 to 671. Verify launcher settlement.",
+      "opened_at": "2026-12-05T01:21:08.802460+00:00",
+      "job_receipts": {
+        "t001s04/small_r1": {
+          "state": "settled",
+          "reserved_seconds": 300,
+          "elapsed_seconds": 16.48560830000497
+        },
+        "t001s04/large_r1": {
+          "state": "settled",
+          "reserved_seconds": 300,
+          "elapsed_seconds": 17.106533799997123
+        }
+      },
+      "small_readback_sha256": "2dfa3651d097491c9857b89b4541198c3f8c2eeca1a71ebd1896d959802384d2",
+      "large_readback_sha256": "4f94efcf5a5eea61d7471c24d1f1fefd0cdf089dfd61796824ccfc158ee2f01c",
+      "closed_at": "2026-12-05T01:23:34.912239+00:00",
+      "moved_progress": false,
+      "outcome": {
+        "evidence": "ChatGPT/world_model/evidence/t001s04/RESULT.txt",
+        "status": "pass",
+        "crops": {
+          "east_small": {
+            "plain_sha256": "e021f45534dc5b1726f3cb4c2dce4de0d659478c51fb8b3740283da9cfa2ebcd",
+            "cells": 96000,
+            "declared_exits": 141,
+            "seconds": 16.48560830000497,
+            "readback": "small_readback.json",
+            "result": "small_r1/out/RESULT.json",
+            "owner": "small_r1_owner.result.json",
+            "gate": "small_r1_owner.obligations.json",
+            "precheck": "small_r1_precheck.obligations.json",
+            "control_sha256": "db5fd4b9f404e666dca75ca7746e7ab6f7ec96c2d63f60bcb5a32fd77a78a574"
+          },
+          "east_large": {
+            "plain_sha256": "9a6ca85ffe3d65ecc96cc0bbfabcc8f43f9076b8f0544bfb5008e2f6a651c94b",
+            "cells": 260000,
+            "declared_exits": 671,
+            "seconds": 17.106533799997123,
+            "readback": "large_readback.json",
+            "result": "large_r1/out/RESULT.json",
+            "owner": "large_r1_owner.result.json",
+            "gate": "large_r1_owner.obligations.json",
+            "precheck": "large_r1_precheck.obligations.json",
+            "control_sha256": "2fc66ed748080bccd26dc890d1fc99a8bdd883e6388b0293cb12a1ae829b5a65"
+          }
+        },
+        "token_usage": "ChatGPT/world_model/evidence/t001s04/USAGE.json",
+        "changed_rows": [],
+        "km2_production": 0,
+        "km2_accepted": 0,
+        "cycle_used": {
+          "jobs": 2,
+          "owner_seconds": 33.59214210000209,
+          "pending_seconds": 0
+        }
+      }
+    },
+    {
+      "id": "LP-T001B",
+      "type": "code",
+      "title": "Expose native float64 repair through the supported producer and adapter",
+      "status": "pass",
+      "ledger_rows": [
+        "LP-E008",
+        "LP-E024"
+      ],
+      "discovered_from": "LP-T001",
+      "consuming_step": "Supply LP-T001C with a supported native repair method",
+      "hypothesis": "Version the producer with its patcher and add a named adapter method for network_first_v2.construct with pit_repair_parent_m.",
+      "frozen_inputs": [
+        {
+          "path": "ChatGPT/world_model/evidence/jn21/PREFLIGHT.json",
+          "sha256": "448c84dcf1ef8c0c37903e3dd8b9c249f40899d2571cbdfbbad1b0b87ced9fe5"
+        }
+      ],
+      "pass": "Existing methods and forms bit-exact versus v153. On east_small heights and both stages equal the direct call. Full suite, zero skips and attestation. Apply the frozen crop patch on both sides when needed.",
+      "stop": "Stop and report entanglement beyond the wrapper, method entry and schema keys. No production monkeypatch.",
+      "budget": {
+        "jobs": 8,
+        "owner_seconds": 1800,
+        "fix_attempts": 2,
+        "subagents": 0
+      },
+      "used": {
+        "jobs": 5,
+        "owner_seconds": 394.0116349000018,
+        "fix_attempts": 2
+      },
+      "agents": [],
+      "depends_on": [
+        "LP-T001S"
+      ],
+      "needs_author": true,
+      "author_release": "cc98aa7847f18d2f23cd257d3c49a59ad86b9ef36a4b1f570c48daf5f244957b",
+      "input_manifest_sha256": "0766b4d5540b708ee1cddf887db3997cff05370fe795d308128c396401cb2902",
+      "opened_at": "2026-12-05T01:34:58.435702+00:00",
+      "job_receipts": {
+        "t001b04/small_r1": {
+          "state": "settled",
+          "reserved_seconds": 180,
+          "elapsed_seconds": 6.777307999996992
+        },
+        "t001b04/small_r2": {
+          "state": "settled",
+          "reserved_seconds": 180,
+          "elapsed_seconds": 6.77812719999929
+        },
+        "t001b04/verify_r1": {
+          "state": "settled",
+          "reserved_seconds": 180,
+          "elapsed_seconds": 2.1237618000013754
+        },
+        "t001b04/tests_r1": {
+          "state": "settled",
+          "reserved_seconds": 600,
+          "elapsed_seconds": 176.52965360000235
+        },
+        "t001b04/tests_r2": {
+          "state": "settled",
+          "reserved_seconds": 600,
+          "elapsed_seconds": 201.8027843000018
+        }
+      },
+      "fix_history": [
+        {
+          "job": "small_r1",
+          "prior_input_manifest": "INPUTS.json",
+          "prior_sha256": "734633f5a02caa9af3abfce0f62ebc74a15094ddc3581609164c5893848802b7",
+          "repair": "Create fresh owner output before saving and retain a Python traceback on failure. Reader locates the settled successful comparison."
+        },
+        {
+          "job": "tests_r1",
+          "prior_input_manifest": "INPUTS_r2.json",
+          "prior_sha256": "1320e15d987ec677785dbc9b7fd11968afdf8b90e0efba1fbb5355154e1ca42b",
+          "failure": "test_every_profile_file_is_classified (world_model.tests.test_profiles_index.ProfilesIndexTest.test_every_profile_file_is_classified)",
+          "prior_index_sha256": "33fe84e9f5e7d2a0ac97a97710721da71eabf95c0d667f03344cff552dfb26ce",
+          "index_sha256": "00a98e753ce0089b74bbd567072f80f8ec0dd610e36e41c3c70608a66fb44b32",
+          "repair": "Classify precisely the two signed S companion files as LP pilot system contracts."
+        }
+      ],
+      "input_manifest": "INPUTS_r3.json",
+      "last_fix_failed": false,
+      "closed_at": "2026-12-05T01:45:41.018190+00:00",
+      "moved_progress": false,
+      "outcome": {
+        "status": "pass",
+        "evidence": "ChatGPT/world_model/evidence/t001b04/verify_r1/out/READBACK.json",
+        "summary": "ChatGPT/world_model/evidence/t001b04/RESULT.txt",
+        "method": "network_first_native",
+        "producer": "l3_plains_stage_v154",
+        "attestation": "ChatGPT/world_model/attestations/20261204_lp_t001b_local.json",
+        "jobs": {
+          "small_r1": {
+            "exit_code": 1,
+            "seconds": 6.777307999996992,
+            "retained_bytes": 785407
+          },
+          "small_r2": {
+            "exit_code": 0,
+            "seconds": 6.77812719999929,
+            "retained_bytes": 5400369
+          },
+          "verify_r1": {
+            "exit_code": 0,
+            "seconds": 2.1237618000013754,
+            "retained_bytes": 908
+          },
+          "tests_r1": {
+            "exit_code": 1,
+            "seconds": 176.52965360000235,
+            "retained_bytes": 4995711
+          },
+          "tests_r2": {
+            "exit_code": 0,
+            "seconds": 201.8027843000018,
+            "retained_bytes": 4993667
+          }
+        },
+        "ticket_used": {
+          "jobs": 5,
+          "owner_seconds": 394.0116349000018,
+          "fix_attempts": 2
+        },
+        "cycle_used": {
+          "jobs": 7,
+          "owner_seconds": 427.6037770000039,
+          "pending_seconds": 0
+        },
+        "token_usage": "ChatGPT/world_model/evidence/t001b04/USAGE.json",
+        "ledger_disposition": {
+          "LP-E008": "Historical wrong-side witness; no new front or bank qualification.",
+          "LP-E024": "Supported native repair on the frozen crop. Instance dispatch and bank qualification remain held."
+        },
+        "changed_rows": [],
+        "km2_production": 0,
+        "km2_accepted": 0,
+        "attempts_started": 0,
+        "layouts_started": 0
+      }
+    },
+    {
+      "id": "LP-T001C",
+      "type": "code",
+      "title": "Replay supported dispatch, assembly and restart",
+      "status": "queued",
+      "ledger_rows": [
+        "LP-E008",
+        "LP-E024"
+      ],
+      "discovered_from": "LP-T001",
+      "consuming_step": "Supply LP-T002 with a verified supported join",
+      "hypothesis": "Check manufactured_join.py for reuse, then exercise both construction orders and resume after the front checkpoint with the B route.",
+      "frozen_inputs": [
+        {
+          "path": "ChatGPT/world_model/evidence/jn21/PREFLIGHT.json",
+          "sha256": "448c84dcf1ef8c0c37903e3dd8b9c249f40899d2571cbdfbbad1b0b87ced9fe5"
+        }
+      ],
+      "pass": "Both crops, both orders and restart match LP-T001A. Independent saved-field verifier traces every cell to a declared exit through supported replay.",
+      "stop": "First differing field and cell. Stop without tuning. Full attempt 26 needs a separate release.",
+      "budget": {
+        "jobs": 8,
+        "owner_seconds": 1800,
+        "fix_attempts": 2,
+        "subagents": 0
+      },
+      "used": {
+        "jobs": 0,
+        "owner_seconds": 0,
+        "fix_attempts": 0
+      },
+      "agents": [],
+      "depends_on": [
+        "LP-T001B"
+      ],
+      "needs_author": true
     },
     {
       "id": "LP-T002",
@@ -206,7 +613,7 @@
       "closed_at": null,
       "moved_progress": false,
       "depends_on": [
-        "LP-T001"
+        "LP-T001C"
       ],
       "needs_author": false,
       "pass": "Reopen the existing tt27 tile index and verify unique writers, shared heights and restart identities at the two saved spans through the consumer."
@@ -1058,6 +1465,190 @@
       ],
       "needs_author": false,
       "pass": "Use the verified order and accepted dispositions to identify the next reachable tile, its ledger rows, receiving waters and required operators."
+    },
+    {
+      "id": "LP-T001R",
+      "type": "research",
+      "title": "Establish carriage of CB-01 polarity and D-112 river controls on the frozen replay crops",
+      "status": "queued",
+      "ledger_rows": [
+        "LP-E008",
+        "LP-E024"
+      ],
+      "discovered_from": "LP-T001A",
+      "depends_on": [
+        "LP-T000"
+      ],
+      "consuming_step": "Specify the input contract for any successor to the blocked LP-T001A replay.",
+      "consumer": "The replay input reader and obligations precheck for the two historical E008/E024 crops.",
+      "measured_gap": "The gate refuses the E008 proxy and E024 river envelope. The historical consumer reads neither signed control. The archived toe faces east and neither eastern halo contains a signed or fitted course segment.",
+      "hypothesis": "A versioned input bound to the exact native boxes can convey signed roles and clipped courses alongside immutable historical comparison heights.",
+      "frozen_inputs": [
+        {
+          "path": "ChatGPT/world_model/evidence/t001a04/small_r1_precheck.obligations.json",
+          "sha256": "633bc198bfc7cc18a037a990b1ebf25fbdc47300f0645275e2bb020483f226e1"
+        },
+        {
+          "path": "ChatGPT/world_model/evidence/jn21/PREFLIGHT.json",
+          "sha256": "448c84dcf1ef8c0c37903e3dd8b9c249f40899d2571cbdfbbad1b0b87ced9fe5"
+        }
+      ],
+      "stop": "Stop at read-only inspection and saved hash readback. A three-close halt, missing carrier or wrong front cannot be cleared by this ticket.",
+      "pass": "Identify each source, exact overlap, current reader, required evidence and both saved PLAIN hashes. Record any queue barrier.",
+      "needs_author": true,
+      "investigation_scope": {
+        "date": "2026-12-04",
+        "question": "Should the next ticket establish how the replay inputs can carry R43-1 and D-112 while preserving the frozen crops for comparison?",
+        "answer": "yes",
+        "scope": "Read-only control and code investigation. No launch, exception, carry change, new cycle resources or reset."
+      },
+      "findings": {
+        "path": "ChatGPT/world_model/evidence/t001r04/FINDINGS.txt",
+        "disposition": "Read-only investigation completed outside a queue run."
+      },
+      "budget": {
+        "jobs": 1,
+        "owner_seconds": 60,
+        "fix_attempts": 0,
+        "subagents": 0
+      },
+      "budget_basis": "Unreleased planning estimate for an independent control readback. Queued definitions require positive ceilings. No resources assigned in the active cycle.",
+      "used": {
+        "jobs": 0,
+        "owner_seconds": 0,
+        "fix_attempts": 0
+      },
+      "agents": [],
+      "closed_at": null,
+      "moved_progress": false
+    }
+  ],
+  "previous_cycles": [
+    {
+      "id": "LP-T001 bounded replay",
+      "ceiling": 250000,
+      "used": 300140,
+      "unit": "reported tokens",
+      "gate_exceptions": 0,
+      "authorized_tickets": [
+        "LP-T001"
+      ],
+      "usage_source": "Codex session token_count.info.total_token_usage.total_tokens, including cached input",
+      "session_id": "01a242bd-14bb-7ea1-ab25-9a5ab0a78f95",
+      "baseline": {
+        "timestamp": "2026-12-04T21:48:22.942Z",
+        "input_tokens": 31317354,
+        "cached_input_tokens": 31058944,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 67841,
+        "reasoning_output_tokens": 17506,
+        "total_tokens": 31385195
+      },
+      "approval_time": "2026-12-04T22:02:04.303Z",
+      "last_reading": {
+        "timestamp": "2026-12-04T22:03:06.909Z",
+        "input_tokens": 31614895,
+        "cached_input_tokens": 31339648,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 70440,
+        "reasoning_output_tokens": 18015,
+        "total_tokens": 31685335
+      },
+      "usage_evidence": "ChatGPT/world_model/evidence/t001_04/USAGE.json",
+      "status": "closed"
+    },
+    {
+      "id": "LP-T001 bounded replay t001_04b",
+      "ceiling": 350000,
+      "used": 356418,
+      "unit": "reported tokens",
+      "gate_exceptions": 0,
+      "authorized_tickets": [
+        "LP-T001"
+      ],
+      "usage_source": "Codex session token_count.info.total_token_usage.total_tokens, including cached input",
+      "session_id": "01a2432f-465a-7bb1-82e4-94918419f3bb",
+      "baseline": {
+        "total_tokens": 0
+      },
+      "last_reading": {
+        "timestamp": "2026-12-04T22:33:49.790Z",
+        "total_tokens": 356418
+      },
+      "usage_evidence": "ChatGPT/world_model/evidence/t001_04b/USAGE.json",
+      "status": "closed",
+      "threshold_adjustment": {
+        "author_request": "increase thresh hold to 350000 and proceed",
+        "requested_threshold": 350000,
+        "reading": {
+          "thread": "01a2432f-465a-7bb1-82e4-94918419f3bb",
+          "reading_utc": "2026-12-04T22:33:49.790Z",
+          "total_tokens": 356418,
+          "largest_call_tokens": 57084,
+          "reserved_per_call": 114168,
+          "projected_total": 813090,
+          "action": "CLOSE"
+        },
+        "recorded_utc": "2026-12-04T22:34:16.732647+00:00",
+        "result": "Forecast remains above the authorized threshold. Replay remains unrun."
+      }
+    },
+    {
+      "id": "LP-T001 additional 350000 tokens t001_04c",
+      "ceiling": 350000,
+      "used": 312220,
+      "unit": "reported tokens",
+      "gate_exceptions": 0,
+      "authorized_tickets": [
+        "LP-T001"
+      ],
+      "usage_source": "Codex token_count total_tokens delta from the last completed reading before the author approval, including cached input",
+      "session_id": "01a2432f-465a-7bb1-82e4-94918419f3bb",
+      "baseline": {
+        "timestamp": "2026-12-04T22:34:18.848Z",
+        "usage": {
+          "input_tokens": 483495,
+          "cached_input_tokens": 407680,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 6249,
+          "reasoning_output_tokens": 1210,
+          "total_tokens": 489744
+        }
+      },
+      "approval_time": "2026-12-04T22:34:33.416Z",
+      "last_reading": {
+        "timestamp": "2026-12-04T22:35:49.736Z",
+        "total_tokens": 801964
+      },
+      "usage_evidence": "ChatGPT/world_model/evidence/t001_04c/USAGE.json",
+      "status": "closed"
+    },
+    {
+      "id": "LP-T001 bounded replay t001_04d",
+      "ceiling": 350000,
+      "used": 362471,
+      "unit": "reported tokens",
+      "gate_exceptions": 0,
+      "authorized_tickets": [
+        "LP-T001"
+      ],
+      "baseline": {
+        "timestamp": "2026-12-04T22:40:04.213Z",
+        "input_tokens": 34035913,
+        "cached_input_tokens": 33671552,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 87093,
+        "reasoning_output_tokens": 23344,
+        "total_tokens": 34123006
+      },
+      "session_id": "01a242bd-14bb-7ea1-ab25-9a5ab0a78f95",
+      "approval_time": "2026-12-04T22:40:23.802Z",
+      "last_reading": {
+        "timestamp": "2026-12-04T22:41:52.744Z",
+        "total_tokens": 34485477
+      },
+      "status": "closed",
+      "usage_evidence": "ChatGPT/world_model/evidence/t001_04d/USAGE.json"
     }
   ]
 }

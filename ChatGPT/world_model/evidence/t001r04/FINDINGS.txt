@@ -1,0 +1,123 @@
+LP-T001R | Replay inputs and authored controls | 4 December 2026
+
+Author scope
+“Should the next ticket establish how the replay inputs can carry R43-1 and D-112 while preserving the frozen crops for comparison?”
+“yes”
+
+The read-only investigation is complete. Preserve the historical heights as
+comparison inputs. Bind the signed geology and clipped rivers in a separate
+versioned input. The replay has no reader for it, and the gate has no way to
+verify its contents. Correcting the east-flank terrain requires a new candidate.
+
+What intersects the crops
+Half-open [y0,x0,y1,x1] LP sheet pixels. The plain boxes include the D8 halo.
+
+                      Native box              R43-1 proxy    D-112 envelope
+small E008 strip  [4086,3742,4095,3744]          18/18             0/18
+small E024 halo   [4085,3757,4095,3765]           0/80            50/80
+large E008 strip  [4081,3742,4096,3744]          30/30             0/30
+large E024 halo   [4081,3753,4096,3765]           0/180           75/180
+
+Small is the saved gate refusal. Large is a read-only in-memory evaluation of
+the original large declaration. Both have one blocker per region. The R89-1
+range mask intersects none of the four boxes. Both district place lookups were
+also repeated. Their district-wide coverage differs from these crop counts.
+Sources: evidence/t001a04/{LP-E008.txt,LP-E024.txt,small.json,large.json,
+small_r1_precheck.obligations.json} and obligations/REGISTRY.json.
+
+R43-1 and R89-1 | collision and polarity
+CB-01 is a non-volcanic collision suture with continental underthrusting, a dead
+arc and trench scar, and Carrand as the trapped basin. Lishan descends east
+beneath Palantine. LP-R04/E052 and LP-R05/E008 face west (270 degrees). D-97
+identifies E008's eastern contact with E024 as hinterland. This is the “west
+strip” of the comparison. The November carver placed its toe on that eastern
+face at chart column 389. The saved audit measured 90 degrees and 804,756
+edited samples. It could not measure physical asymmetry across the range.
+Sources: repo/AUTHOR_RULINGS_2026-09-21_R43.md, repo/AUTHOR_RULINGS_2026-09-24_R89.md,
+obligations/records/AUTHOR_ANSWERS_2026-11-23.md:226, evidence/av26/read_r1/out/RULINGS.json.
+
+The primary rf1/l2_marine_registry_v2.json CB-01 entry carries collision,
+non-volcanism and relict trench, but explicitly says “west-dipping”. Only v1/v2
+were present there. The E008 inventory note repeats the obsolete direction.
+R43-1 uses the E008 district blocks as a suture proxy. R89-1 uses range_id 4/5
+on a different footprint. The ruled range table gives both 270-degree bearings
+and the corrected descending plate. Pin and combine these inputs in a corrected
+CB-01 record with the signed plate IDs, dip, range, flank role and source hashes.
+Sources under primary/v3_new_world/modeling/intermediates/rf1/:
+  districts_20260920_v9/lp_districts.{json,npz}
+  ranges_20260918_v3/lp_ranges.npz
+  range_types_ruled_20260925_v4/range_types_ruled.json
+District/range linkage: obligations/CROSSWALK.json.
+
+Check both crops' reader receipts for E008, east-dipping Lishan, west-facing
+LP-R05 and eastern hinterland. A stale v2 polarity, reversed bearing or front
+operator on this contact must fail. The frozen FRONT.npy supplies a known failing
+placement witness. A corrected construction needs its own native owner/contact,
+toe and edited-cell readback. Use ruling_tests.front_placement on a contiguous
+contact and cross_range_profile on a registered west-toe/crest/east-toe section.
+These strips lack that section. R43-1 also lacks a bound physical tectonic test.
+
+D-112 | signed river geography
+The signed yellow map, ink trace, two-sheet registration and LP graph agree
+by SHA-256. The LP graph carries seven systems and 19 branches. The locator
+pads groups of eight segments and individual nodes by 26 native pixels. The
+one box that hits, [4016,3760,4157,3852], encloses vertices 8 through 16 of
+ink-07-e01 in system-06, from upland head ink-07-n01 to lake-6 at ink-07-n02.
+Sources: obligations/records/lp_mega_rivers_20261127/{RULING.md,author_map.png},
+evidence/mg27/trace_r3/out/TRACE.json, evidence/ms27/register_r3/out/REGISTRATION.json,
+evidence/ms27/network_r2/out/MEGA_RIVERS.json and evidence/mr27/record_ruling.py.
+
+On every declared box, lp_mega_rivers.native_window returned zero guide cells,
+segments and nodes. lp_fitted_river_courses.window verified the fitted release
+and returned zero parts and points. Carry both results and the envelope
+intersection explicitly. No local trunk is supported. The release covers fitted
+horizontal plain courses and records whole_lp_complete=false.
+Release: F:/LP-terrain/releases/lp-drawn-plain-river-courses-9c360b7a47a1.json,
+pinning COURSES.json and plain-river-courses-50m.npz.
+
+Reuse LPGeologyMap.load in lp_terrain_bindings.py and execute_binding in
+lp_district_window.py (include_fitted_rivers for fine courses). Bind source
+digests, native window, halo and sheet-to-subcell registration. Check the empty
+arrays on both crops and use the saved same-edge positive at [4003,3722,4010,3729]
+to expose an always-empty reader: four guide cells, one segment and ink-07-n01.
+Check segment IDs/fractions, ordered coordinates, endpoint IDs, direction and
+fitted chainage where present. A physical claim needs a separate native
+bed/flow readback following a positive reach through its mapped forks to the
+signed receiver. On a split-lake system verify both descents and the divide.
+Existing positive control: evidence/mr27/bindings_r3/out/RIVER_BINDINGS.json.
+
+Frozen comparison and gate
+t001a04/replay.py checks both boxes before loading data. On rc21's chart
+(45 by 39 subcells, split at column 390), jn21/preflight.py:bounded stacks the
+last 78 columns of the saved E008 FRONT beside a detached eastern D09 sample.
+jn21/candidate.py:run_plain receives the pr21 parent/base, masks, ports,
+geometry, noise, distance and raw receiver reference, with an all-false authored
+mask, crop_forest graft and float64 repair. The old exits have no signed river
+IDs. Juxtaposing these panels cannot establish geographic routing across them.
+
+SHA-256 of each saved forward/reverse/restart PLAIN.npy and its pr21 REPAIR
+height file matched the jn21/PREFLIGHT.json receipt. Both input NPZ digests
+also matched pr21/baseline_r1/out/FIXTURES.json.
+east_small  e021f45534dc5b1726f3cb4c2dce4de0d659478c51fb8b3740283da9cfa2ebcd
+east_large  9a6ca85ffe3d65ecc96cc0bbfabcc8f43f9076b8f0544bfb5008e2f6a651c94b
+The 96,000 cells / 141 exits and 260,000 / 671 are historical results. No new
+terrain ran. Binary sources under primary/ChatGPT/world_model/evidence/:
+  jn21/preflight_r1/w/east_{small,large}_{forward,reverse,restart}/PLAIN.npy
+  pr21/repair_r2/out/REPAIR_east_{small,large}_HEIGHT.npy
+
+obligations_gate.evaluate and registry_lib.Registry.check compare the registered
+footprint and carrier status. declared.require_inside enforces the declared
+bounds. A future input-aware gate must verify the control source, crop and
+digest before reservation. The consumer must independently report the same
+identity through both dispatch orders and restart. Missing or altered controls
+must refuse. Keep the archived wrong-side placement visible as a failure.
+
+Queue and decision
+LP-T001R is queued research discovered from blocked LP-T001A. Opening it is
+outside the active A/B/C cycle. LP-T000, LP-T001 and LP-T001A triggered the
+three-close halt. Queue validation passed for all 23 tickets. No queue close
+was recorded here. The new ticket's 1-job/60-second estimate is unreleased.
+Cycle usage is 0 jobs, 0 owner seconds, 0 pending seconds and 0 exceptions.
+B depends on A, C on B, T002 on C. The outstanding decision is whether to
+authorize the input-reader and gate work and how to disposition the halt before
+any launch. The geographic rulings already settle the front and river questions.

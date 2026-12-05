@@ -1072,3 +1072,5 @@ Codex, use available equivalent capabilities; do not claim unavailable models,
 tools, or method skills were used. Preserve its review, approval, provenance,
 data-preservation, and visual-sign-off requirements.
 
+
+4 December 2026. LP-T001B passed. Native producer v154 and the named adapter reproduced 96,000 cells, 141 exits and both float64 bounds. 816 tests passed with zero skips. 5 jobs, 394.011635 owner seconds. C and production held. [Readback and attestation](ChatGPT/world_model/evidence/t001b04/RESULT.txt)

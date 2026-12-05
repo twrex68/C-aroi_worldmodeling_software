@@ -1,0 +1,29 @@
+LP-T001S, authorized 4 December 2026. Run in the obligations-registry worktree.
+The primary checkout supplies the frozen rasters and the project interpreter.
+
+$control = (Resolve-Path '../../..').Path
+$py = Join-Path $control 'ChatGPT/world_model/.venv/Scripts/python.exe'
+$round = 'ChatGPT/world_model/evidence/t001s04'
+$env:PYTHONPATH = (Resolve-Path 'ChatGPT').Path + ';' + (Resolve-Path 'v3_new_world/modeling/scripts').Path
+$env:PYTHONDONTWRITEBYTECODE = '1'
+& $py -B -m world_model.harness.queue open LP-T001S
+if ($LASTEXITCODE) { throw 'Ticket did not open' }
+foreach ($size in 'small','large') {
+    & "$round/run_job.ps1" -ControlRoot $control -Python $py -Round t001s04 -Ticket LP-T001S -Job ($size+'_r1') -Worker ChatGPT/world_model/frozen_replay.py -Wall 300 -Bytes 25165824
+    if ($LASTEXITCODE) { throw 'Stop at this crop. Preserve its gate and owner receipts.' }
+    & $py -B "$round/readback.py" $size
+    if ($LASTEXITCODE) { throw 'Stop at the saved-output readback.' }
+}
+
+One Windows Job Object at a time, four CPU affinity slots, one numerical thread,
+4 GiB memory, 24 MiB output and cache, 64 GiB free-disk floor per job. Each crop
+has one launch. A's historical usage is 0/4 jobs, 0/900 seconds and 1/1 fixes.
+This release uses at most 2 jobs and 600 reserved seconds from A. The pilot
+ceiling is 20 jobs and 4,500 seconds. B and C stay queued.
+
+The west strip reuses attempt 25. R43-1, R89-1 and D-97 require east-dipping
+underthrusting and 270-degree fronts. The eastern contact is hinterland.
+The expected failed placement faces 90 degrees with toe column 389 and 804,756
+edited cells. D-112's signed and fitted river clips are empty on both crops.
+No geography exception. Stop at the first refusal, worker failure or differing
+field and cell. The signed input companions carry both region boxes and halo.

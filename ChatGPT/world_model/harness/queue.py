@@ -6,6 +6,7 @@ from pathlib import Path
 
 from . import harness_dashboard as dashboard
 from .path_gate import validate
+from .replay_release import admission_halts
 from .ticket_budget import QUEUE, locked_queue, publish, utc
 
 
@@ -20,7 +21,9 @@ def transition(queue, ident, status, outcome=None):
             raise ValueError('Only queued tickets can open')
         if not queue['cycle'].get('ceiling'):
             raise ValueError('Set the author-approved pilot cycle ceiling before opening a ticket')
-        halts = dashboard.summarize(queue)['halts']
+        if isinstance(queue['cycle']['ceiling'], dict) and ident not in queue['cycle']['authorized_tickets']:
+            raise ValueError('Ticket is outside this pilot cycle')
+        halts = admission_halts(queue, t)
         if halts:
             raise ValueError('Cycle halted: ' + ' '.join(halts))
         if t.get('needs_author') and not t.get('author_release'):
@@ -51,10 +54,14 @@ def transition(queue, ident, status, outcome=None):
         for k, delta in zip(('km2_production', 'km2_accepted'), areas):
             progress[k] += delta
         used = outcome.get('cycle_used')
-        if queue['cycle'].get('ceiling') and (
+        resource_cycle = isinstance(queue['cycle'].get('ceiling'), dict)
+        if resource_cycle:
+            if used != dashboard.owner_usage(queue):
+                raise ValueError('Cycle usage must agree with the launcher receipts')
+        elif not resource_cycle and queue['cycle'].get('ceiling') and (
                 type(used) not in (int, float) or not math.isfinite(used) or used < queue['cycle']['used']):
             raise ValueError('Record current cumulative cycle usage')
-        if used is not None:
+        if used is not None and not resource_cycle:
             queue['cycle']['used'] = used
         t.update(closed_at=utc(), moved_progress=bool(changed or areas[0]), agents=[], outcome=outcome)
     else:

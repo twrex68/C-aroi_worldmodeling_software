@@ -45,4 +45,12 @@ def validate(queue):
         if not isinstance(deps, list) or any(dep not in ids for dep in deps):
             raise ValueError(f"{ticket['id']}: dependencies must be earlier tickets")
         ids.add(ticket['id'])
+    cycle = queue.get('cycle', {})
+    ceilings = cycle.get('ceiling')
+    if isinstance(ceilings, dict):
+        if any(type(ceilings.get(k)) is not int or ceilings[k] <= 0 for k in ('jobs', 'owner_seconds')):
+            raise ValueError('Positive pilot job and owner-second ceilings required')
+        scope = cycle.get('authorized_tickets')
+        if not isinstance(scope, list) or not scope or len(scope) != len(set(scope)) or not set(scope) <= ids:
+            raise ValueError('Pilot cycle must name distinct existing tickets')
     return len(ids)

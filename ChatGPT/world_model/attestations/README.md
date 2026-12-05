@@ -12,6 +12,8 @@ For each software change:
 
 The JSON attestation binds the tested source revision or exact pre-run file identities rather than its own future commit ID, avoiding a self-reference. Verify the source relationship again at the final commit. Keep prior attestations; do not rewrite historical reports as if they tested later code. Record the actual tested platform, not a former hosted platform matrix. Local resource accounting and scientific/author gates are unchanged.
 
+The 4 December LP-T001B suite passed all 816 tests with zero skips. The attestation binds 11,759 working-tree source and evidence identities. The native repair reproduced the frozen east_small height and both float64 limits. [Local attestation](20261204_lp_t001b_local.json) · [Independent readback](../evidence/t001b04/verify_r1/out/READBACK.json)
+
 The [4 December harness attestation](20261204_harness_local.json) records 802 tests with zero failures, errors or skips. The checkout at `4cec1970d` included 9 additional local inputs identified by SHA-256. [Full suite report](../evidence/ha04/tests_r3/out/TESTS.json)
 
 Earlier evidence includes the [25 November S0 attestation](20261125_s0_local.json). All 542 tests passed with zero skips on committed revision `2821e4a69`. All 11,101 pre-run input identities matched after the run. [Owner and verification record](../evidence/ap25/REPORT.md)

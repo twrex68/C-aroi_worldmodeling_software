@@ -13,9 +13,9 @@ class HarnessQueueTests(unittest.TestCase):
     def setUp(self):
         self.queue = json.loads(QUEUE.read_bytes())
         self.ticket = deepcopy(self.queue['tickets'][1])
-        self.ticket.update(status='queued', depends_on=[], needs_author=False)
+        self.ticket.update(status='queued', depends_on=[], needs_author=False, author_release=None)
         self.queue['tickets'] = [self.ticket]
-        self.queue['cycle'].update(ceiling=100, used=0, gate_exceptions=0)
+        self.queue['cycle'] = dict(ceiling=100, used=0, gate_exceptions=0)
 
     def test_real_queue_membership_and_required_fields(self):
         self.assertGreaterEqual(validate(json.loads(QUEUE.read_bytes())), 18)
@@ -54,6 +54,17 @@ class HarnessQueueTests(unittest.TestCase):
             self.assertIn('1 / 1', page.read_text(encoding='utf-8'))
             with self.assertRaises(ValueError):
                 run('open', path, ident)
+
+    def test_owner_cycle_closes_from_launcher_usage(self):
+        ident = self.ticket['id']
+        self.queue['cycle'] = dict(ceiling=dict(jobs=5, owner_seconds=10), authorized_tickets=[ident])
+        self.ticket['used'].update(jobs=4, owner_seconds=8)
+        transition(self.queue, ident, 'in_progress')
+        with self.assertRaisesRegex(ValueError, 'launcher receipts'):
+            transition(self.queue, ident, 'blocked', dict(evidence='gate refusal', cycle_used=999999))
+        usage = dict(jobs=4, owner_seconds=8, pending_seconds=0)
+        transition(self.queue, ident, 'blocked', dict(evidence='gate refusal', cycle_used=usage))
+        self.assertEqual(dashboard.owner_usage(self.queue), usage)
 
     def test_sample_and_live_views_agree_on_counts(self):
         for path in (QUEUE, QUEUE.with_name('QUEUE_SAMPLE.json')):

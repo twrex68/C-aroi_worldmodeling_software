@@ -37,6 +37,16 @@ def load(path: Path) -> dict:
     return queue
 
 
+def owner_usage(queue):
+    """Count reservations and measured elapsed time for this cycle's tickets."""
+    cycle = queue["cycle"]
+    scoped = [t for t in queue["tickets"] if t["id"] in cycle["authorized_tickets"]]
+    return dict(jobs=sum(t["used"]["jobs"] for t in scoped),
+                owner_seconds=sum(t["used"]["owner_seconds"] for t in scoped),
+                pending_seconds=sum(r["reserved_seconds"] for t in scoped
+                                    for r in t.get("job_receipts", {}).values() if r["state"] == "pending"))
+
+
 def summarize(queue: dict) -> dict:
     tickets = queue.get("tickets", [])
     counts = {s: sum(1 for t in tickets if t["status"] == s) for s in ORDER}
@@ -52,7 +62,16 @@ def summarize(queue: dict) -> dict:
     ]
     cycle = queue.get("cycle", {})
     ceiling = cycle.get("ceiling") or 0
-    cycle_share = (cycle.get("used", 0) / ceiling) if ceiling else None
+    resources = isinstance(ceiling, dict)
+    if resources:
+        used = owner_usage(queue)
+        cycle_share = max(used[key] / ceiling[key] for key in ("jobs", "owner_seconds"))
+        cycle_detail = (f"{used['jobs']} / {ceiling['jobs']} jobs, "
+                        f"{used['owner_seconds']:,.2f} / {ceiling['owner_seconds']:,} owner seconds")
+    else:
+        cycle_share = (cycle.get("used", 0) / ceiling) if ceiling else None
+        cycle_detail = (f"{cycle.get('used', 0):,} of {ceiling:,} {cycle.get('unit', '')}"
+                        if ceiling else "No ceiling recorded")
 
     halts = []
     last3 = closed[-3:]
@@ -62,8 +81,10 @@ def summarize(queue: dict) -> dict:
         shared = set(closed[-1].get("ledger_rows", [])) & set(closed[-2].get("ledger_rows", []))
         if shared:
             halts.append("Two tickets in a row failed on " + ", ".join(sorted(shared)) + ".")
-    if cycle_share is not None and cycle_share >= 0.8:
-        halts.append(f"Cycle allowance is {cycle_share:.0%} used.")
+    if cycle.get("status") == "closed":
+        halts.append("This cycle is closed.")
+    if resources and cycle_share >= 1:
+        halts.append("The pilot has spent its job or owner-second allowance.")
     if cycle.get("gate_exceptions", 0) > 1:
         halts.append("More than one gate exception this cycle.")
     over = [
@@ -79,6 +100,7 @@ def summarize(queue: dict) -> dict:
         "closed": sum(counts[s] for s in CLOSED),
         "agents": agents,
         "cycle_share": cycle_share,
+        "cycle_detail": cycle_detail,
         "halts": halts,
     }
 
@@ -116,8 +138,7 @@ def text_view(queue: dict, s: dict) -> str:
         f"{p.get('km2_accepted', 0):,.0f} km2 author-accepted",
     ]
     if s["cycle_share"] is not None:
-        c = queue["cycle"]
-        lines.append(f"Cycle    {c.get('used', 0):,} of {c.get('ceiling', 0):,} {c.get('unit', '')} ({s['cycle_share']:.0%})")
+        lines.append(f"Cycle    {s['cycle_detail']} ({s['cycle_share']:.0%})")
     for h in s["halts"]:
         lines.append("HALT     " + h)
     return "\n".join(lines)
@@ -179,9 +200,7 @@ def html_view(queue: dict, s: dict, source: Path) -> str:
         out.append(f"<p class='note halt'><strong>Halt:</strong> {esc(h)}</p>")
 
     cyc = "not set" if s["cycle_share"] is None else f"{s['cycle_share']:.0%}"
-    c = queue.get("cycle", {})
-    cyc_d = "No ceiling recorded" if s["cycle_share"] is None else (
-        f"{c.get('used', 0):,} of {c.get('ceiling', 0):,} {esc(c.get('unit', ''))}")
+    cyc_d = esc(s["cycle_detail"])
     tiles = [
         ("Tickets closed", f"{s['closed']} / {s['total']}",
          f"{s['counts']['in_progress']} in progress, {s['counts']['queued']} queued"),

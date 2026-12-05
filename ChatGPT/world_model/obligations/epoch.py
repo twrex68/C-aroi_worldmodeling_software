@@ -95,7 +95,8 @@ def recovery_steps():
         ('THREE_FAMILY_IMPLEMENTATION_REGISTRY_APPEND_2026-11-30.json',THREE_FAMILY_IMPLEMENTATION_APPEND_SHA256),
         ('CEAROI_PHYS_LOG_audit-registry-append_v1.json',FULL_TERRAIN_AUDIT_APPEND_SHA256),
         ('AUDIT_CONTINUATION_REGISTRY_APPEND_2026-11-30.json',AUDIT_CONTINUATION_APPEND_SHA256),
-        ('LP_BUILD_REGISTRY_APPEND_2026-12-04.json','8ef018ec35032e5151ef39204287b2f68138616fa8bdbe62e054869a0ddc5dbc')):
+        ('LP_BUILD_REGISTRY_APPEND_2026-12-04.json','8ef018ec35032e5151ef39204287b2f68138616fa8bdbe62e054869a0ddc5dbc'),
+        ('LP_PILOT_ACCOUNTING_APPEND_2026-12-04.json','aae32c26a2695ad1c87063e716b6bb63bdd59a689b691f69d0fe0b75560e5437')):
         path=HERE/'records'/name
         if file_identity(path)['sha256']!=digest:
             raise ValueError('Recovery append record changed')

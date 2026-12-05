@@ -59,3 +59,21 @@ class TicketBudgetTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'owner seconds'):
             self.charge(job='test_r2', wall=4)
         self.charge(job='test_r2', wall=3)
+
+    def test_joint_cycle_reserves_wall_and_uses_measured_seconds(self):
+        from world_model.harness.harness_dashboard import owner_usage, summarize
+        other = next(t for t in self.queue['tickets'] if t is not self.ticket)
+        other.update(status='in_progress', used=dict(jobs=0, owner_seconds=0, fix_attempts=0))
+        other['budget'].update(jobs=10, owner_seconds=100)
+        self.queue['cycle'] = dict(ceiling=dict(jobs=5, owner_seconds=10),
+                                   authorized_tickets=[self.ticket['id'], other['id']])
+        self.path.write_text(json.dumps(self.queue), encoding='utf-8')
+        self.charge(wall=8)
+        with self.assertRaisesRegex(ValueError, 'pilot owner seconds'):
+            self.charge(ticket=other['id'], job='other_r1', wall=3)
+        self.receipt('test_r1', 8)
+        self.charge('settle')
+        self.charge('settle')
+        self.assertEqual(owner_usage(self.state()), dict(jobs=1, owner_seconds=8, pending_seconds=0))
+        self.assertFalse(any('allowance' in h for h in summarize(self.state())['halts']))
+        self.charge(ticket=other['id'], job='other_r1', wall=2)
