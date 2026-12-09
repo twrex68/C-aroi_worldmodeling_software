@@ -237,7 +237,7 @@ def cmd_card(data, a):
 
 def text_status(data):
     s = summary(data)
-    lines = ["Families accepted  %d of 4   (%s)" % (len(s["accepted"]),
+    lines = ["Families with approved progress  %d of 4   (%s)" % (len(s["accepted"]),
              ", ".join(LANE_NAMES[x] for x in s["accepted"]) or "none"),
              "Candidates         %d opened, %d plates, %d failed, %d open"
              % (s["opened"], s["plates"], s["failed"], len(s["open"])),
@@ -314,7 +314,7 @@ def html_board(data, out_path, root):
     rel = s["release"]
     h.append("<div class='tiles'>")
     h.append("<div class='tile'><b>%d of 4</b><div class='seg'>%s</div>"
-             "<span>forms accepted by you</span></div>" % (len(s["accepted"]), seg))
+             "<span>forms with approved progress</span></div>" % (len(s["accepted"]), seg))
     h.append("<div class='tile'><b>%d</b><span>plates produced</span></div>" % s["plates"])
     h.append("<div class='tile'><b>%d</b><span>judged better than the one before</span></div>"
              % s["better"])
@@ -330,7 +330,7 @@ def html_board(data, out_path, root):
     h.append("</div>")
     for lane in LANES:
         cs = [c for c in data["candidates"] if c["lane"] == lane]
-        state = "accepted" if lane in s["accepted"] else ("%d candidates" % len(cs))
+        state = "approved progress" if lane in s["accepted"] else ("%d candidates" % len(cs))
         h.append("<h2>%s <span class='sub'>&middot; %s</span></h2>" % (LANE_NAMES[lane], state))
         if not cs:
             h.append("<p class='sub'>Not started.</p>")

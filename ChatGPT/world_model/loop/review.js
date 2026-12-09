@@ -28,7 +28,7 @@ function planet(canvas,key,percent){
 }
 planet($("heroPlanet"),"Cëaroi terrain",100);
 function time(s){if(!s)return "Not recorded";const d=new Date(s.replace(" ","T"));return isNaN(d)?s:d.toLocaleString(undefined,{month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"})}
-function status(r){return r.author?({accept:"Approved",better:"Needs work · better",same:"Needs work · same",worse:"Needs work · worse"}[r.author.verdict]):({plate:r.image?"Awaiting review":"Plate unavailable",open:"In progress",failed:"Failed",pass:"Passed",fail:"Failed",blocked:"Blocked",queued:"Queued"}[r.state]||r.state)}
+function status(r){return r.author?({accept:"Approved for progress",better:"Needs work · better",same:"Needs work · same",worse:"Needs work · worse"}[r.author.verdict]):({plate:r.image?"Awaiting review":"Plate unavailable",open:"In progress",failed:"Failed",pass:"Passed",fail:"Failed",blocked:"Blocked",queued:"Queued"}[r.state]||r.state)}
 function timing(r){return [r.start?"Started "+time(r.start):"Start not recorded",r.end?"Closed "+time(r.end):r.eta?(r.estimate+" · "+time(r.eta)):"ETA unavailable"]}
 function setView(a){archive=a;last="";draw();(a?$("archive"):$("live")).focus()}
 $("archive").onclick=()=>setView(true);$("live").onclick=()=>setView(false);
@@ -62,7 +62,7 @@ $("reject").onclick=()=>{$("reasons").hidden=false;$("reasons").querySelector("b
 $("approve").onclick=()=>judge("accept");for(const b of $("reasons").querySelectorAll("button"))b.onclick=()=>judge(b.dataset.v);
 async function judge(verdict){
   if(saving||!selected)return;saving=true;
-  try{const result=await fetch("/verdict",{method:"POST",headers:{"Content-Type":"application/json","X-Review-Key":state.token},body:JSON.stringify({id:selected.id,revision:selected.revision,verdict,note:$("note").value})});if(!result.ok)throw Error((await result.json()).error||"Unable to save. Reopen the artifact and try again.");$("decision").hidden=true;$("feedback").textContent="Verdict saved · "+(verdict==="accept"?"approved":"disapproved ("+verdict+")");$("itemid").textContent=selected.id+" / Review saved";await refresh()}catch(e){$("feedback").textContent=e.message}finally{saving=false}
+  try{const result=await fetch("/verdict",{method:"POST",headers:{"Content-Type":"application/json","X-Review-Key":state.token},body:JSON.stringify({id:selected.id,revision:selected.revision,verdict,note:$("note").value})});if(!result.ok)throw Error((await result.json()).error||"Unable to save. Reopen the artifact and try again.");$("decision").hidden=true;$("feedback").textContent="Verdict saved · "+(verdict==="accept"?"approved for progress":"disapproved ("+verdict+")");$("itemid").textContent=selected.id+" / Review saved";await refresh()}catch(e){$("feedback").textContent=e.message}finally{saving=false}
 }
 async function refresh(){if(requesting)return;requesting=true;try{const res=await fetch("/api");if(!res.ok)throw Error();state=await res.json();draw();$("connection").textContent="Connected"}catch{$("connection").textContent="Disconnected · retrying"}finally{requesting=false}}
 refresh();setInterval(refresh,3500);
