@@ -886,3 +886,15 @@ The restart brief records this exchange in section 5. It replaces the pilot's 80
 > yes
 
 The author released the read-only investigation. The three-close halt remains in effect. LP-T001R records the findings for both crop sizes. [Replay control findings](evidence/t001r04/FINDINGS.txt)
+
+### D-127. Retire the ticket harness and install the candidate loop
+
+7 December 2026, author instruction, verbatim
+
+> completely rebuild the harness, do a fresh and critical analysis of the process and start from scratch. bolting fixes on failed work is a recipe for a spiralling disaster and time waste
+
+9 December 2026, asked “Should Codex install this from the cutover brief: yes, install, or change something first?”, the author replied
+
+> Yes, install
+
+Authority covers steps 1 through 4 of CODEX_CUTOVER_BRIEF.txt. The final ticket state is preserved at 9463a914f. No removal, candidate release, owner seconds for terrain, terrain run or C-001 registration was approved.

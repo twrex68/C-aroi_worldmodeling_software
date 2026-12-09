@@ -1,3 +1,5 @@
+**9 December 2026 (D-127).** The author approved installation of the candidate loop. The ticket queue is closed. No candidate or terrain run was released.
+
 **6 December, LP-T003 PASS.** Reviewed all 105 districts and 111 contacts. Both signed trunks require marine, LP-E023, then LP-E002. Fourteen districts have local terminal evidence and nine borders have opposing marked reach directions. Five jobs, 3.456419 owner seconds. Ten closes audited. LP-T004, production and full attempts 26/27 stay held. [Receiving order](ChatGPT/world_model/evidence/t00306/RECEIVING_ORDER.odt)
 
 **6 December, LP-T002S PASS.** Both river strips dispatched through LP-E002, LP-E023 and their marine terminals at 30 and 80 km. All 38 tile crossings agreed. Fresh-owner restart reused 24 batches. Four jobs used 21.073217 owner seconds. Production and full attempts 26/27 stay held. [Dispatch readback](ChatGPT/world_model/evidence/t002s06/RESULT.txt)

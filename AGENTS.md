@@ -94,9 +94,17 @@ Source for this section: `ChatGPT/world_model/obligations/records/AUTHOR_ANSWERS
 - **Style.** No em dashes anywhere (7 November).
 - **Honesty.** Report failures with their output. Separate implemented, tested, scientifically validated and author-accepted.
 
-## 6. Terrain tickets
+## 6. Terrain candidates
 
-Use the installed queue and `USAGE.txt` beside it. One integrator owns production. Look up the affected places. Each ticket names its ledger rows, consuming step, pass, stop and budget. Open carver or sample work as needed by the build. Charge jobs and owner seconds through the launcher. After two failed fixes close FAIL. Record discovered work separately. Independently check saved output, update progress and log one line per close. Batch author decisions each day or eight tickets. Follow the cycle breakers in USAGE.txt. The author confirmed jobs and owner seconds as the pilot limits, with tokens reported at ticket close.
+Terrain work runs as candidates in `ChatGPT/world_model/loop/`. A candidate is
+one visible defect, one change, one bounded run on the fixed review window and
+one plate beside the reference. It closes with a plate whose fixed checks pass,
+or as a failure with the actual output. Preparation is part of a candidate,
+never a unit of its own. One run, two fixes, then close. The author releases
+candidates in batches and is the only one who accepts. Stop when the tool says
+stop: two closes without a plate, or three plates in one family that are not
+better. Commit at every close. The ticket harness of 4 to 6 December is
+retired; its queue is a closed record.
 
 ## 7. Where things are
 
@@ -107,7 +115,7 @@ Use the installed queue and `USAGE.txt` beside it. One integrator owns productio
 | Why rulings were being lost, and the fix | `ChatGPT/world_model/obligations/records/WHY_RULINGS_ARE_NOT_FOLLOWED.md` |
 | Full history of decisions and work | `ChatGPT/world_model/obligations/records/FULL_HISTORY_AUDIT.md` |
 | The 105 LP instances | `ChatGPT/world_model/obligations/records/LP_INSTANCE_LEDGER_README.md` |
-| Tickets and progress | `ChatGPT/world_model/harness/QUEUE.json` and the generated `DASHBOARD.html` beside it |
+| Candidates and progress | `ChatGPT/world_model/loop/CANDIDATES.json` and `BOARD.html` beside it |
 | How the registry and gate work | `ChatGPT/world_model/obligations/README.md` |
 | Goals, scope, outputs | `README.md` |
 | Current handoff and LP architecture | Named in `README.md` |
