@@ -185,6 +185,8 @@ def cmd_close(data, a):
     if a.failed:
         c["state"] = "failed"
         c["failure"] = a.failed
+        if getattr(a, "diagnostic", None):
+            c["diagnostic_plate"] = a.diagnostic.replace(chr(92), "/")
     else:
         if not a.plate or a.checks != "pass":
             sys.exit("A plate close needs --plate and --checks pass. A run whose "
@@ -335,10 +337,11 @@ def html_board(data, out_path, root):
             continue
         h.append("<div class='strip'>")
         for c in reversed(cs):
-            if c.get("plate"):
-                src = os.path.relpath(os.path.join(root, c["plate"]), out_dir).replace("\\", "/")
+            picture = c.get("plate") or c.get("diagnostic_plate")
+            if picture:
+                src = os.path.relpath(os.path.join(root, picture), out_dir).replace("\\", "/")
                 pic = ("<a href='%s'><img src='%s' alt='plate %s'></a>" % (e(src), e(src), c["id"])
-                       if os.path.exists(os.path.join(root, c["plate"]))
+                       if os.path.exists(os.path.join(root, picture))
                        else "<div class='none'>plate file missing</div>")
             else:
                 pic = "<div class='none'>%s</div>" % ("running" if c["state"] == "open"
@@ -377,6 +380,7 @@ def main(argv=None):
     x = sub.add_parser("fix"); x.add_argument("id"); x.add_argument("note")
     x = sub.add_parser("close"); x.add_argument("id")
     x.add_argument("--plate"); x.add_argument("--checks", choices=("pass", "fail"))
+    x.add_argument("--diagnostic", help="read-only checkpoint image accompanying a failure")
     x.add_argument("--failed"); x.add_argument("--seconds", type=float, required=True)
     x.add_argument("--tokens", type=int)
     for who in ("critic", "verdict"):

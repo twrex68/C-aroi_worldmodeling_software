@@ -53,6 +53,7 @@ function details(r){
   if(r.critic)out.append(make("p","Critic · "+r.critic.verdict+" · "+r.critic.note));
   if(r.author)out.append(make("p","Author · "+r.author.verdict+" · "+(r.author.note||"No note")));
   $("decision").hidden=true;
+  if(r.diagnostic){const link=make("a","Open partial comparison at full size");link.href="/diagnostic/"+r.id;link.target="_blank";link.rel="noopener";const img=make("img");img.src=link.href;img.alt="Saved checkpoint beside parent terrain; incomplete run";link.append(img);out.append(link)}
   if(r.image){const img=make("img");img.alt="Terrain plate for "+r.id;const link=make("a");link.href="/plate/"+r.id+"?v="+r.revision;link.target="_blank";link.rel="noopener";link.append(img,make("span","Open full-size plate"));out.append(link);img.onload=()=>{if(selected===r)$("decision").hidden=false};img.onerror=()=>{$("feedback").textContent="Plate unavailable. Reopen after the file is restored."};img.src=link.href}
   $("note").value="";$("reasons").hidden=true;$("feedback").textContent="";$("detail").showModal();
 }

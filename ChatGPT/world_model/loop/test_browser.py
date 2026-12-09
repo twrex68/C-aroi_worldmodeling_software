@@ -82,6 +82,20 @@ class BrowserReview(unittest.TestCase):
         self.assertEqual(e.exception.code,409)
         self.assertFalse(self.api()["candidates"][0]["image"])
 
+    def test_failed_diagnostic_is_visible_but_cannot_receive_verdict(self):
+        self.open_candidate()
+        self.run_cli("close","C-001","--failed","partial","--seconds","1")
+        doc = loop.load(self.record)
+        doc["candidates"][0]["diagnostic_plate"] = "partial.png"
+        (self.root/"partial.png").write_bytes(b"diagnostic")
+        loop.save(str(self.record), doc)
+        row = self.api()["candidates"][0]
+        self.assertTrue(row["diagnostic"])
+        self.assertFalse(row["image"])
+        self.assertEqual(urlopen(self.url+"/diagnostic/C-001").read(),b"diagnostic")
+        with self.assertRaises(HTTPError) as err: self.write_verdict(row,"accept")
+        self.assertEqual(err.exception.code,409)
+
     def test_cli_preserves_concurrent_updates(self):
         self.open_candidate()
         jobs=[subprocess.Popen([sys.executable,"-B",str(browser.HERE/"loop.py"),str(self.record),

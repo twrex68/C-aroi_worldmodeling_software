@@ -1,0 +1,25 @@
+Traceback (most recent call last):
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\.claude\worktrees\obligations-registry\ChatGPT\world_model\evidence\wa33\common.py", line 38, in dispatch
+    main(args)
+    ~~~~^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\.claude\worktrees\obligations-registry\ChatGPT\world_model\evidence\c00309\candidate.py", line 138, in main
+    model.evolve(4500., uplift_m_per_year=raw['uplift_rate']*.25,
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        erodibility=params['erodibility']*(.19+.65*focus),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        diffusivity=params['diffusivity'], weathering_m_per_year=params['weathering'],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        settling_velocity_m_per_year=params['settling_velocity'], runoff_m_per_year=1.,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        threshold_cells=16.)
+        ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\.claude\worktrees\obligations-registry\ChatGPT\world_model\evidence\c00209\terrain_history.py", line 542, in evolve
+    lake_deposit, retained = settle_sediment(self._water, self.surface_m,
+                             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        self.pending_solid_m3, porosity=self.porosity,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        settling_fraction=settling_fraction)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\.claude\worktrees\obligations-registry\ChatGPT\world_model\terrain_basins.py", line 438, in settle_sediment
+    raise ValueError('Finite supplied sediment and actual water state required')
+ValueError: Finite supplied sediment and actual water state required
