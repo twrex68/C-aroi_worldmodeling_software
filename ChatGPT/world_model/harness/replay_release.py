@@ -37,14 +37,18 @@ def released(ticket):
 def admission_halts(queue, ticket):
     from .harness_dashboard import CLOSED, summarize
     halts = summarize(queue)['halts']
-    if NO_PROGRESS in halts and (released(ticket) or ticket.get('id') in ('LP-T001B','LP-T001C')):
-        from . import dispatch_release, native_release
+    if NO_PROGRESS in halts and (released(ticket) or ticket.get('id') in ('LP-T001B','LP-T001C','LP-T002','LP-T002R','LP-T002S','LP-T003')):
+        from . import dispatch_release, native_release, tile_release, tile_repair_release, tile_dispatch_release, order_release
         closed = sorted((t for t in queue['tickets'] if t['status'] in CLOSED),
                         key=lambda t: t['closed_at'])
         last_three = [[t['id'], t['closed_at']] for t in closed[-3:]]
         if (released(ticket) and last_three == read(RELEASE)['acknowledged_closes']
                 or native_release.acknowledged(queue, ticket, last_three)
-                or dispatch_release.acknowledged(queue, ticket, last_three)):
+                or dispatch_release.acknowledged(queue, ticket, last_three)
+                or tile_release.acknowledged(queue, ticket, last_three)
+                or tile_repair_release.acknowledged(queue, ticket, last_three)
+                or tile_dispatch_release.acknowledged(queue, ticket, last_three)
+                or order_release.acknowledged(queue, ticket, last_three)):
             halts.remove(NO_PROGRESS)
     return halts
 

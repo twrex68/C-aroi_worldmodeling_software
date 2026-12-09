@@ -96,7 +96,7 @@ Source for this section: `ChatGPT/world_model/obligations/records/AUTHOR_ANSWERS
 
 ## 6. Terrain tickets
 
-Use the installed queue and `USAGE.txt` beside it. One integrator owns production. Look up the affected places. Each ticket names its ledger rows, consuming step, pass, stop and budget. Open carver or sample work as needed by the build. Charge jobs and owner seconds through the launcher. After two failed fixes close FAIL. Record discovered work separately. Independently check saved output, update progress and log one line per close. Batch author decisions each day or eight tickets. Follow the cycle breakers in USAGE.txt. The pilot awaits the author's cycle ceiling.
+Use the installed queue and `USAGE.txt` beside it. One integrator owns production. Look up the affected places. Each ticket names its ledger rows, consuming step, pass, stop and budget. Open carver or sample work as needed by the build. Charge jobs and owner seconds through the launcher. After two failed fixes close FAIL. Record discovered work separately. Independently check saved output, update progress and log one line per close. Batch author decisions each day or eight tickets. Follow the cycle breakers in USAGE.txt. The author confirmed jobs and owner seconds as the pilot limits, with tokens reported at ticket close.
 
 ## 7. Where things are
 

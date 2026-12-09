@@ -126,6 +126,28 @@ def evaluate(project, declaration, registry_path=None, command=None, *, worker=N
     if not isinstance(declaration, dict):
         refuse('no declaration')
         return False, rec
+    tile_reader = tile_bundle = None
+    from world_model.harness import tile_repair_release as repair
+    from world_model.harness import tile_dispatch_release as dispatch
+    dispatch_requested = (ticket == dispatch.TICKET or round_id == dispatch.ROUND
+                          or worker and Path(worker).resolve().parent == dispatch.D)
+    from world_model.harness import order_release
+    order_tiles = ticket == order_release.TICKET and 'tile_controls' in declaration
+    if (order_tiles or dispatch_requested or ticket == repair.TICKET or round_id == repair.ROUND or 'tile_controls' in declaration
+            or worker and Path(worker).resolve().parent == repair.D):
+        try:
+            release = order_release if order_tiles else dispatch if dispatch_requested else repair
+            release.authorize(project, declaration, worker, job, ticket, round_id, report, command, registry_path)
+            from world_model import saved_tile_controls as tile_controls
+            tile_reader = tile_controls.TileInput(project)
+            tile_bundle = tile_controls.read_bundle() if order_tiles or dispatch_requested or job == 'verify_r1' else None
+            rec['tile_input_sha256'] = repair.digest(repair.D/'TILE_INPUT.json')
+            if tile_bundle is not None:
+                rec['saved_bundle_sha256'] = repair.digest(repair.D/'bind_r2/out/BOUND.json')
+            rec['tile_windows'] = []
+        except (OSError, ValueError, KeyError, IndexError, TypeError, StopIteration, BadZipFile) as exc:
+            refuse('Saved tile input refused: %s' % exc)
+            return False, rec
     replay = (ticket == 'LP-T001S' or round_id == 't001s04'
               or report and Path(report).resolve().parent == REPLAY_WORKER.parent/'evidence/t001s04'
               or 'replay_control' in declaration or replay_worker(worker) or
@@ -195,7 +217,7 @@ def evaluate(project, declaration, registry_path=None, command=None, *, worker=N
             norm.append(r)
     rec['regions'] = norm
     try:
-        reg = Registry(project, registry_path)
+        reg = tile_reader.registry if tile_reader is not None else Registry(project, registry_path)
     except (OSError, ValueError, KeyError) as e:
         refuse('registry cannot be read: %s' % e)
         return False, rec
@@ -234,6 +256,13 @@ def evaluate(project, declaration, registry_path=None, command=None, *, worker=N
             continue
         if not res['cells']:
             refuse('region %s covers no cells' % res['region'])
+        if tile_reader is not None:
+            try:
+                rec['tile_windows'].append(tile_controls.qualify_window(tile_reader, r, res, tile_bundle))
+            except (OSError, ValueError, KeyError, IndexError, TypeError, StopIteration, BadZipFile) as exc:
+                refuse('Saved tile coverage refused on %s: %s' % (r['bbox'], exc))
+                rec['results'].append(res)
+                return False, rec
         if replay_input is not None:
             try:
                 controls.bind_registry_hit(reg, r, res, replay_input)

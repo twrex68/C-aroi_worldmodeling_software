@@ -1,0 +1,24 @@
+LP-T002S | PASS | 6 December 2026
+
+Author instruction “proceed” released the district-dispatch follow-up to LP-T002 using the verified LP-T002R input. RELEASE.json records the original instruction and the limited acknowledgement. The original cycle closed blocked before dispatch. The input-repair cycle closed pass after one failed output write and a successful repair.
+The normal precheck and the execution gate qualified four geographic ruling overlaps on P12 and eight on P14. All eight distinct rulings were carried through the saved tile companion. No geographic exceptions. The registry still lists 20 unlocated rows and 15 unresolved physical route corridors.
+The district instances intersecting the read rectangles were checked separately against the actual finite writers. LP-E002 and LP-E023 each own land cells on both rivers. Only the downstream tile handles the marine terminal at each authored shore. Coordinates are native LP row, column.
+
+p12_30 | 9 tiles | {'LP-E023': 793, 'LP-E002': 66} land cells + 1 marine = 860 finite | source [3369, 6223] to shore [3344, 6332] at 0.0 m | 108 shared native cells | 8 receiving crossings | 5 persisted batches reused and 6 built.
+p12_80 | 4 tiles | {'LP-E023': 793, 'LP-E002': 66} land cells + 1 marine = 860 finite | source [3369, 6223] to shore [3344, 6332] at 0.0 m | 106 shared native cells | 3 receiving crossings | 3 persisted batches reused and 3 built.
+p14_30 | 21 tiles | {'LP-E023': 1275, 'LP-E002': 641} land cells + 1 marine = 1917 finite | source [3237, 6148] to shore [3085, 6423] at 0.0 m | 290 shared native cells | 20 receiving crossings | 11 persisted batches reused and 12 built.
+p14_80 | 8 tiles | {'LP-E023': 1275, 'LP-E002': 641} land cells + 1 marine = 1917 finite | source [3237, 6148] to shore [3085, 6423] at 0.0 m | 314 shared native cells | 7 receiving crossings | 5 persisted batches reused and 5 built.
+
+A separate reader traced physical steepest descent from every finite cell and recovered each first trunk station, tile, district, receiver coordinate, receiving height and terminal. All shared read heights and all writer coordinates agreed. The two span choices produced identical physical cells, elevations and receivers per river.
+The clean forward and reverse dispatches matched on every saved batch. The partial owner published a proper prefix on every plan. A different process recovered the prefix, skipped its completed dispatch calls and reproduced the full forward commit chain. No owner, receiver or seam-height mismatch was found.
+The fresh verifier also passed 20 affected software tests with zero skips. ATTESTATION.json identifies the tested worktree files and owner receipts.
+
+Settled owner charges
+clean_r1 | exit 0 | 7.574357 seconds | 507,847 output bytes
+prefix_r1 | exit 0 | 4.064953 seconds | 125,583 output bytes
+resume_r1 | exit 0 | 5.084415 seconds | 254,029 output bytes
+verify_r1 | exit 0 | 4.349492 seconds | 15,896 output bytes
+LP-T002S used 4/8 jobs and 21.073217/1,792 owner seconds, zero fixes, zero pending seconds.
+Earlier closed cycles retain LP-T002 at 1 job / 0.209610 seconds and LP-T002R at 3 jobs / 6.968735 seconds. The successor ceiling subtracts both usages from the original 12 jobs / 1,800 seconds and rounds available seconds down.
+New production and accepted area are both 0 km². The 105-row ledger has zero operator or bank changes. Terrain production and full attempts 26/27 remain held. The three-close halt remains in force for other work.
+Close tokens | 4,077,024 raw | 3,949,696 cached input | 127,328 raw minus cached.

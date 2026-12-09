@@ -2,20 +2,22 @@
   "schema": "cearoi-terrain-harness-v1",
   "scope": "Queue progress since harness installation. Candidate rows for the three-family window require place and role confirmation before build.",
   "cycle": {
-    "id": "LP-T001A through LP-T001C",
-    "status": "active",
+    "id": "LP-T003",
+    "status": "closed",
     "ceiling": {
-      "jobs": 20,
-      "owner_seconds": 4500
+      "jobs": 12,
+      "owner_seconds": 1800
     },
     "authorized_tickets": [
-      "LP-T001A",
-      "LP-T001B",
-      "LP-T001C",
-      "LP-T001S"
+      "LP-T003"
     ],
     "gate_exceptions": 0,
-    "basis": "4 December: author confirmed jobs and owner seconds with token reporting at close. Amounts are the advisory sum of the three ticket budgets."
+    "basis": "e7beaa60be658473cb5e9aaea73050b1ef279619da88e96f94a6cf6693a6b885",
+    "final_usage": {
+      "jobs": 5,
+      "owner_seconds": 3.4564188000222202,
+      "pending_seconds": 0
+    }
   },
   "progress": {
     "ledger_rows_total": 105,
@@ -687,10 +689,10 @@
       "id": "LP-T002",
       "title": "Carry river-rooted tile ownership into district dispatch",
       "type": "code",
-      "status": "queued",
+      "status": "blocked",
       "ledger_rows": [
-        "LP-E008",
-        "LP-E024"
+        "LP-E002",
+        "LP-E023"
       ],
       "consuming_step": "Dispatch adjacent districts with shared receiving cells",
       "hypothesis": "Reopen the existing tt27 tile index and verify unique writers, shared heights and restart identities at the two saved spans through the consumer.",
@@ -709,24 +711,93 @@
         "tool_calls": 60
       },
       "used": {
-        "jobs": 0,
-        "owner_seconds": 0,
-        "fix_attempts": 0
+        "jobs": 1,
+        "owner_seconds": 0.20960979998926632,
+        "fix_attempts": 1
       },
       "agents": [],
-      "closed_at": null,
+      "closed_at": "2026-12-06T01:31:45.617983+00:00",
       "moved_progress": false,
       "depends_on": [
         "LP-T001C"
       ],
-      "needs_author": false,
-      "pass": "Reopen the existing tt27 tile index and verify unique writers, shared heights and restart identities at the two saved spans through the consumer."
+      "needs_author": true,
+      "pass": "Reopen the existing tt27 tile index and verify unique writers, shared heights and restart identities at the two saved spans through the consumer.",
+      "author_release": "20ed4feb3490fbfe0208adb86883402ea1c69da344fe6f2ef32299203202fc39",
+      "input_manifest_sha256": "da8ed886e04564ba094c63e862b97563300c0736671d61869c2f6fdaf31b3ed2",
+      "opened_at": "2026-12-06T01:29:22.393272+00:00",
+      "job_receipts": {
+        "t00205/checks_r1": {
+          "state": "settled",
+          "reserved_seconds": 120,
+          "elapsed_seconds": 0.20960979998926632
+        }
+      },
+      "fix_history": [
+        {
+          "scope": "administrative close script",
+          "problem": "Reserved Python keyword in follow-up ticket construction caused a parse error before execution.",
+          "correction": "Assign the pass field by dictionary key; corrected source parses.",
+          "terrain_retries": 0
+        }
+      ],
+      "outcome": {
+        "status": "blocked",
+        "evidence": "ChatGPT/world_model/evidence/t00205/READBACK.json",
+        "summary": "ChatGPT/world_model/evidence/t00205/RESULT.txt",
+        "gate": "ChatGPT/world_model/evidence/t00205/index_r1_precheck.obligations.json",
+        "blockers": {
+          "P12": [
+            "OBL-R127-1-Palantine",
+            "OBL-R127-1-P12",
+            "OBL-R127-1-P14",
+            "OBL-D111-PATCH-35-65"
+          ],
+          "P14": [
+            "OBL-R100-2-LP-2",
+            "OBL-R101-1-LP-2",
+            "OBL-R103-3",
+            "OBL-R127-1-Palantine",
+            "OBL-R127-1-P6",
+            "OBL-R127-1-P12",
+            "OBL-R127-1-P14",
+            "OBL-D111-PATCH-35-65"
+          ]
+        },
+        "ticket_used": {
+          "jobs": 1,
+          "owner_seconds": 0.20960979998926632,
+          "fix_attempts": 1
+        },
+        "cycle_used": {
+          "jobs": 1,
+          "owner_seconds": 0.20960979998926632,
+          "pending_seconds": 0
+        },
+        "job_receipts": {
+          "t00205/checks_r1": {
+            "state": "settled",
+            "reserved_seconds": 120,
+            "elapsed_seconds": 0.20960979998926632
+          }
+        },
+        "token_usage": "ChatGPT/world_model/evidence/t00205/USAGE.json",
+        "km2_production": 0,
+        "km2_accepted": 0,
+        "changed_rows": [],
+        "attempts_started": 0,
+        "layouts_started": 0,
+        "ledger_disposition": {
+          "LP-E002": "Read-rectangle overlap only. Geographic precheck refused before operator or bank dispatch.",
+          "LP-E023": "Read-rectangle overlap only. Geographic precheck refused before operator or bank dispatch."
+        }
+      }
     },
     {
       "id": "LP-T003",
       "title": "Order all LP instances by receiving routes",
       "type": "review",
-      "status": "queued",
+      "status": "pass",
       "ledger_rows": [
         "LP-E001",
         "LP-E002",
@@ -851,18 +922,130 @@
         "tool_calls": 60
       },
       "used": {
-        "jobs": 0,
-        "owner_seconds": 0,
-        "fix_attempts": 0
+        "jobs": 5,
+        "owner_seconds": 3.4564188000222202,
+        "fix_attempts": 1
       },
       "agents": [],
-      "closed_at": null,
+      "closed_at": "2026-12-07T05:29:27.062186+00:00",
       "moved_progress": false,
       "depends_on": [
         "LP-T000"
       ],
-      "needs_author": false,
-      "pass": "Each instance has a build dependency or a named unresolved routing decision. Check the 111 mapped contacts and list the first reachable districts."
+      "needs_author": true,
+      "pass": "Each instance has a build dependency or a named unresolved routing decision. Check the 111 mapped contacts and list the first reachable districts.",
+      "author_release": "e7beaa60be658473cb5e9aaea73050b1ef279619da88e96f94a6cf6693a6b885",
+      "release_record": "ChatGPT/world_model/evidence/t00306/RELEASE.json",
+      "input_manifest_sha256": "be5f611732d539fa43203ea7781b4111c922faa27394f7558231b2f838e2cc74",
+      "opened_at": "2026-12-07T05:21:46.319614+00:00",
+      "job_receipts": {
+        "t00306/strip_r1": {
+          "state": "settled",
+          "reserved_seconds": 120,
+          "elapsed_seconds": 0.4116101000108756
+        },
+        "t00306/review_r1": {
+          "state": "settled",
+          "reserved_seconds": 120,
+          "elapsed_seconds": 0.40898390000802465
+        },
+        "t00306/verify_r1": {
+          "state": "settled",
+          "reserved_seconds": 120,
+          "elapsed_seconds": 0.40731000000960194
+        },
+        "t00306/review_r2": {
+          "state": "settled",
+          "reserved_seconds": 120,
+          "elapsed_seconds": 0.30936109999311157
+        },
+        "t00306/verify_r2": {
+          "state": "settled",
+          "reserved_seconds": 120,
+          "elapsed_seconds": 1.9191537000006065
+        }
+      },
+      "input_manifest": "ChatGPT/world_model/evidence/t00306/INPUTS_v2.json",
+      "outcome": {
+        "status": "pass",
+        "evidence": "ChatGPT/world_model/evidence/t00306/verify_r2/out/READBACK.json",
+        "summary": "ChatGPT/world_model/evidence/t00306/RESULT.txt",
+        "author_review": "ChatGPT/world_model/evidence/t00306/RECEIVING_ORDER.odt",
+        "audit": "ChatGPT/world_model/evidence/t00306/TEN_CLOSE_AUDIT.json",
+        "rows": "ChatGPT/world_model/evidence/t00306/review_r2/out/ROWS.json",
+        "contacts": "ChatGPT/world_model/evidence/t00306/review_r2/out/CONTACTS.json",
+        "order": "ChatGPT/world_model/evidence/t00306/review_r2/out/ORDER.json",
+        "checked_rows": 105,
+        "checked_contacts": 111,
+        "first_physical_local": [
+          "LP-E007",
+          "LP-E019",
+          "LP-E020",
+          "LP-E022",
+          "LP-E023",
+          "LP-E024",
+          "LP-E025",
+          "LP-E031",
+          "LP-E032",
+          "LP-E033",
+          "LP-E034",
+          "LP-E036",
+          "LP-E041",
+          "LP-E083"
+        ],
+        "first_signed_tile_district": "LP-E023",
+        "whole_district_frontier": [],
+        "charges": {
+          "strip_r1": {
+            "exit_code": 0,
+            "owner_seconds": 0.4116101000108756,
+            "output_bytes": 4678,
+            "sha256": "346ae8be01ecd2cc711ea5620888666127afe9505e724719c4b61376bfe7d2ec"
+          },
+          "review_r1": {
+            "exit_code": 0,
+            "owner_seconds": 0.40898390000802465,
+            "output_bytes": 348003,
+            "sha256": "0005346696e917005f66321bb4c844f4d07087a35db051516895d742224fa1bb"
+          },
+          "verify_r1": {
+            "exit_code": 1,
+            "owner_seconds": 0.40731000000960194,
+            "output_bytes": 0,
+            "sha256": "7edc632f6ec2a3e7d120085aefe276ac7c8c73c5945078525b68ddc3b969341e"
+          },
+          "review_r2": {
+            "exit_code": 0,
+            "owner_seconds": 0.30936109999311157,
+            "output_bytes": 357876,
+            "sha256": "0b343cfb9e83862189dec86e32f24e706c0ad60ffa085a0fd51fa611bb30933d"
+          },
+          "verify_r2": {
+            "exit_code": 0,
+            "owner_seconds": 1.9191537000006065,
+            "output_bytes": 8404,
+            "sha256": "0a8d250cd83d996aaf47e0e78ff544e1c86bcbaf60f91f9ed9d73a674556ee60"
+          }
+        },
+        "ticket_used": {
+          "jobs": 5,
+          "owner_seconds": 3.4564188000222202,
+          "fix_attempts": 1
+        },
+        "cycle_used": {
+          "jobs": 5,
+          "owner_seconds": 3.4564188000222202,
+          "pending_seconds": 0
+        },
+        "token_usage": "ChatGPT/world_model/evidence/t00306/USAGE.json",
+        "changed_rows": [],
+        "km2_production": 0,
+        "km2_accepted": 0,
+        "gate_exceptions": 0,
+        "attempts_started": 0,
+        "layouts_started": 0,
+        "ledger_disposition": "Review only across all 105 original IDs. Source ledger and every operator, bank and subtype retain their frozen identities."
+      }
     },
     {
       "id": "LP-T004",
@@ -1625,6 +1808,296 @@
       "agents": [],
       "closed_at": null,
       "moved_progress": false
+    },
+    {
+      "id": "LP-T002R",
+      "type": "code",
+      "title": "Carry the P12 and P14 rulings into the saved tile input",
+      "status": "pass",
+      "discovered_from": "LP-T002",
+      "depends_on": [
+        "LP-T001C"
+      ],
+      "ledger_rows": [
+        "LP-E002",
+        "LP-E023"
+      ],
+      "consuming_step": "Qualify the input for any successor to the blocked district-dispatch check.",
+      "hypothesis": "Bind the registered route identities, rough-region mask and reviewed block patch to the exact saved windows and finite strip footprint.",
+      "frozen_inputs": [
+        {
+          "path": "ChatGPT/world_model/evidence/t00205/index_r1_precheck.obligations.json",
+          "sha256": "c0f387795f0ddb8b0a6d9a2af2d58b80e21f9ecde6847d299585f117ed617d80"
+        },
+        {
+          "path": "ChatGPT/world_model/evidence/t00205/INDEX.json",
+          "sha256": "00d309a4e2f00e8a0b6e69ac6ca9e112645d4487d4bd636da5747aab91bcc734"
+        }
+      ],
+      "stop": "First unresolved ruling, spatial mismatch or gate refusal. Author release required before execution.",
+      "needs_author": true,
+      "budget": {
+        "jobs": 4,
+        "owner_seconds": 600,
+        "fix_attempts": 2,
+        "subagents": 0
+      },
+      "used": {
+        "jobs": 3,
+        "owner_seconds": 6.968734599999152,
+        "fix_attempts": 2
+      },
+      "agents": [],
+      "pass": "An independent reader demonstrates the applicable controls on both current windows and the normal gate admits the verified input.",
+      "author_release": "94ec814768854db86f2a1d2b6904b52e4d7cde924c0f9528f702903d438122e7",
+      "input_manifest_sha256": "2093dfaf8924ed8d9f564b6ba2186a6ced795bc61d6db4fa5ee2d351ceb3ed5f",
+      "opened_at": "2026-12-06T23:17:47.424385+00:00",
+      "job_receipts": {
+        "t002r06/bind_r1": {
+          "state": "settled",
+          "reserved_seconds": 120,
+          "elapsed_seconds": 1.2157716999936383
+        },
+        "t002r06/bind_r2": {
+          "state": "settled",
+          "reserved_seconds": 120,
+          "elapsed_seconds": 1.2155660999997053
+        },
+        "t002r06/verify_r1": {
+          "state": "settled",
+          "reserved_seconds": 120,
+          "elapsed_seconds": 4.5373968000058085
+        }
+      },
+      "last_fix_failed": false,
+      "initial_input_manifest_sha256": "b75730fa88d8d37ebca6f4d97127b8ad3ffc8b2eb9837aa66de9888786f8fa31",
+      "closed_at": "2026-12-06T23:22:01.043953+00:00",
+      "moved_progress": false,
+      "outcome": {
+        "status": "pass",
+        "evidence": "ChatGPT/world_model/evidence/t002r06/verify_r1/out/READBACK.json",
+        "summary": "ChatGPT/world_model/evidence/t002r06/RESULT.txt",
+        "bundle": "ChatGPT/world_model/evidence/t002r06/bind_r2/out/BOUND.json",
+        "bundle_sha256": "937a5c8645711843b15988581a081202ea3a7771e13899d325bc67596206ac6b",
+        "gate": "ChatGPT/world_model/evidence/t002r06/verify_r1_owner.obligations.json",
+        "charges": {
+          "bind_r1": {
+            "exit_code": 1,
+            "owner_seconds": 1.2157716999936383,
+            "output_bytes": 0
+          },
+          "bind_r2": {
+            "exit_code": 0,
+            "owner_seconds": 1.2155660999997053,
+            "output_bytes": 57964
+          },
+          "verify_r1": {
+            "exit_code": 0,
+            "owner_seconds": 4.5373968000058085,
+            "output_bytes": 23448
+          }
+        },
+        "ticket_used": {
+          "jobs": 3,
+          "owner_seconds": 6.968734599999152,
+          "fix_attempts": 2
+        },
+        "cycle_used": {
+          "jobs": 3,
+          "owner_seconds": 6.968734599999152,
+          "pending_seconds": 0
+        },
+        "token_usage": "ChatGPT/world_model/evidence/t002r06/USAGE.json",
+        "km2_production": 0,
+        "km2_accepted": 0,
+        "changed_rows": [],
+        "attempts_started": 0,
+        "layouts_started": 0,
+        "gate_exceptions": 0,
+        "ledger_disposition": {
+          "LP-E002": "Saved tile controls verified. District dispatch requires a separately scoped run.",
+          "LP-E023": "Saved tile controls verified. District dispatch requires a separately scoped run."
+        },
+        "successor": "Check the finite land writers, marine receivers, shared heights and fresh-owner restart through LP-E002/LP-E023 dispatch at both saved spans. Separate registration and release required."
+      }
+    },
+    {
+      "id": "LP-T002S",
+      "type": "code",
+      "title": "Dispatch the two saved river strips to native district and marine writers",
+      "discovered_from": "LP-T002",
+      "depends_on": [
+        "LP-T002R"
+      ],
+      "ledger_rows": [
+        "LP-E002",
+        "LP-E023"
+      ],
+      "status": "pass",
+      "consuming_step": "Reopen district-owned native cells and tile handoffs through bounded river-rooted dispatch.",
+      "hypothesis": "The four signed tile plans dispatch each finite cell once and preserve physical receivers and all shared heights.",
+      "stop": "Stop at the first unmatched owner, receiver or seam height and preserve its native coordinate.",
+      "frozen_inputs": [
+        {
+          "path": "ChatGPT/world_model/evidence/t002r06/bind_r2/out/BOUND.json",
+          "sha256": "937a5c8645711843b15988581a081202ea3a7771e13899d325bc67596206ac6b"
+        },
+        {
+          "path": "ChatGPT/world_model/evidence/t002r06/verify_r1/out/READBACK.json",
+          "sha256": "73df1093aec1952959b5a76611db79f4fc623da642f76d194cc4e512e1820327"
+        },
+        {
+          "path": "ChatGPT/world_model/evidence/t002r06/checkpoint/CHECKPOINT.json",
+          "sha256": "2c075b3b68ecd17995fda1bcb22124ed25e635cc26395888a984178068e56dce"
+        },
+        {
+          "path": "ChatGPT/world_model/evidence/t00205/INDEX.json",
+          "sha256": "00d309a4e2f00e8a0b6e69ac6ca9e112645d4487d4bd636da5747aab91bcc734"
+        },
+        {
+          "path": "ChatGPT/world_model/evidence/t002r06/bind_r2/out/P12.npz",
+          "sha256": "ae76043c4373e04441651aa30449c0129ee932ec780cf94d967aa2f06564f922"
+        },
+        {
+          "path": "ChatGPT/world_model/evidence/t002r06/bind_r2/out/P14.npz",
+          "sha256": "e99ba5478f5316fe05db69349c40a348bd760bc3bc1fc7c9dcfdeb315e164260"
+        },
+        {
+          "path": "ChatGPT/world_model/evidence/tt27/build_r1/out/p12_30/journal/commit-000001.json",
+          "sha256": "ba14425c6a9779bd25400aad31ecc8255d1698a8323fc7cca11c753ff28ecac1"
+        },
+        {
+          "path": "ChatGPT/world_model/evidence/tt27/build_r1/out/p12_30/journal/blobs/ff1aaa7375ee57359913aa1d352ce0aaec3a03e9587104976f6f27b86ce26b60.bin",
+          "sha256": "ff1aaa7375ee57359913aa1d352ce0aaec3a03e9587104976f6f27b86ce26b60"
+        },
+        {
+          "path": "ChatGPT/world_model/evidence/tt27/build_r1/out/p12_80/journal/commit-000001.json",
+          "sha256": "67e89a2e43f34274164ac424ac6024629a33c9a8a3fcd63d268d969de8cd3542"
+        },
+        {
+          "path": "ChatGPT/world_model/evidence/tt27/build_r1/out/p12_80/journal/blobs/b1480b08153943d8a64d526cdc714519f7c1c06cef27d7d33a3e5040f22747dd.bin",
+          "sha256": "b1480b08153943d8a64d526cdc714519f7c1c06cef27d7d33a3e5040f22747dd"
+        },
+        {
+          "path": "ChatGPT/world_model/evidence/tt27/build_r1/out/p14_30/journal/commit-000001.json",
+          "sha256": "fe45e9f772d60a7749e18ed8932cb2ec0509c149e2e89f92f5f4390411a01622"
+        },
+        {
+          "path": "ChatGPT/world_model/evidence/tt27/build_r1/out/p14_30/journal/blobs/6c066d4fdbe96c515576cae7f97aec3c2bf01a8433e18ef0528ea7001327d668.bin",
+          "sha256": "6c066d4fdbe96c515576cae7f97aec3c2bf01a8433e18ef0528ea7001327d668"
+        },
+        {
+          "path": "ChatGPT/world_model/evidence/tt27/build_r1/out/p14_80/journal/commit-000001.json",
+          "sha256": "4801dc7f73fbaf009a69c4ca426dc88eef6945ce316012f9e728f6da35d791ce"
+        },
+        {
+          "path": "ChatGPT/world_model/evidence/tt27/build_r1/out/p14_80/journal/blobs/384d712219475cd8c1dde32cd9c9b9fd84f4919ba118becc64ef74512db4b960.bin",
+          "sha256": "384d712219475cd8c1dde32cd9c9b9fd84f4919ba118becc64ef74512db4b960"
+        }
+      ],
+      "budget": {
+        "jobs": 8,
+        "owner_seconds": 1792,
+        "fix_attempts": 1,
+        "subagents": 0
+      },
+      "used": {
+        "jobs": 4,
+        "owner_seconds": 21.073216800024966,
+        "fix_attempts": 0
+      },
+      "agents": [],
+      "needs_author": true,
+      "author_release": "8ce6d43eb057035551ceb91fa51525312abc650aa7171f5226cce14aeb554b2d",
+      "release_record": "ChatGPT/world_model/evidence/t002s06/RELEASE.json",
+      "input_manifest_sha256": "440f2edc0d246d78b20209b9fb6dd5c7fc99cf3c466632dbc18755d5b403f80a",
+      "pass": "Both clean orders and fresh persisted-prefix restart agree with independent all-cell native readback at both spans on both rivers.",
+      "opened_at": "2026-12-07T01:56:36.241195+00:00",
+      "job_receipts": {
+        "t002s06/clean_r1": {
+          "state": "settled",
+          "reserved_seconds": 120,
+          "elapsed_seconds": 7.5743567000026815
+        },
+        "t002s06/prefix_r1": {
+          "state": "settled",
+          "reserved_seconds": 120,
+          "elapsed_seconds": 4.064952700020513
+        },
+        "t002s06/resume_r1": {
+          "state": "settled",
+          "reserved_seconds": 120,
+          "elapsed_seconds": 5.084415499994066
+        },
+        "t002s06/verify_r1": {
+          "state": "settled",
+          "reserved_seconds": 120,
+          "elapsed_seconds": 4.349491900007706
+        }
+      },
+      "closed_at": "2026-12-07T01:59:34.786187+00:00",
+      "moved_progress": false,
+      "outcome": {
+        "status": "pass",
+        "evidence": "ChatGPT/world_model/evidence/t002s06/verify_r1/out/READBACK.json",
+        "summary": "ChatGPT/world_model/evidence/t002s06/RESULT.txt",
+        "attestation": "ChatGPT/world_model/evidence/t002s06/ATTESTATION.json",
+        "charges": {
+          "clean_r1": {
+            "owner_seconds": 7.5743567000026815,
+            "exit_code": 0,
+            "output_bytes": 507847
+          },
+          "prefix_r1": {
+            "owner_seconds": 4.064952700020513,
+            "exit_code": 0,
+            "output_bytes": 125583
+          },
+          "resume_r1": {
+            "owner_seconds": 5.084415499994066,
+            "exit_code": 0,
+            "output_bytes": 254029
+          },
+          "verify_r1": {
+            "owner_seconds": 4.349491900007706,
+            "exit_code": 0,
+            "output_bytes": 15896
+          }
+        },
+        "ticket_used": {
+          "jobs": 4,
+          "owner_seconds": 21.073216800024966,
+          "fix_attempts": 0
+        },
+        "cycle_used": {
+          "jobs": 4,
+          "owner_seconds": 21.073216800024966,
+          "pending_seconds": 0
+        },
+        "token_usage": "ChatGPT/world_model/evidence/t002s06/USAGE.json",
+        "changed_rows": [],
+        "km2_production": 0,
+        "km2_accepted": 0,
+        "gate_exceptions": 0,
+        "attempts_started": 0,
+        "layouts_started": 0,
+        "ledger_disposition": {
+          "LP-E002": {
+            "basis": "bounded finite land writer; operator and bank unchanged",
+            "cells_per_river_at_each_span": {
+              "p12": 66,
+              "p14": 641
+            }
+          },
+          "LP-E023": {
+            "basis": "bounded finite land writer; operator and bank unchanged",
+            "cells_per_river_at_each_span": {
+              "p12": 793,
+              "p14": 1275
+            }
+          }
+        }
+      }
     }
   ],
   "previous_cycles": [
@@ -1753,6 +2226,85 @@
       },
       "status": "closed",
       "usage_evidence": "ChatGPT/world_model/evidence/t001_04d/USAGE.json"
+    },
+    {
+      "id": "LP-T001A through LP-T001C",
+      "status": "closed",
+      "ceiling": {
+        "jobs": 20,
+        "owner_seconds": 4500
+      },
+      "authorized_tickets": [
+        "LP-T001A",
+        "LP-T001B",
+        "LP-T001C",
+        "LP-T001S"
+      ],
+      "gate_exceptions": 0,
+      "basis": "4 December: author confirmed jobs and owner seconds with token reporting at close. Amounts are the advisory sum of the three ticket budgets.",
+      "final_usage": {
+        "jobs": 14,
+        "owner_seconds": 499.89713619999384,
+        "pending_seconds": 0
+      },
+      "checkpoint": "ChatGPT/world_model/evidence/t001c04/checkpoint/CHECKPOINT.json"
+    },
+    {
+      "id": "LP-T002",
+      "status": "closed",
+      "ceiling": {
+        "jobs": 12,
+        "owner_seconds": 1800
+      },
+      "authorized_tickets": [
+        "LP-T002"
+      ],
+      "gate_exceptions": 0,
+      "basis": "20ed4feb3490fbfe0208adb86883402ea1c69da344fe6f2ef32299203202fc39",
+      "final_usage": {
+        "jobs": 1,
+        "owner_seconds": 0.20960979998926632,
+        "pending_seconds": 0
+      },
+      "checkpoint": "ChatGPT/world_model/evidence/t00205/checkpoint/CHECKPOINT.json"
+    },
+    {
+      "id": "LP-T002R",
+      "status": "closed",
+      "ceiling": {
+        "jobs": 4,
+        "owner_seconds": 600
+      },
+      "authorized_tickets": [
+        "LP-T002R"
+      ],
+      "gate_exceptions": 0,
+      "basis": "94ec814768854db86f2a1d2b6904b52e4d7cde924c0f9528f702903d438122e7",
+      "final_usage": {
+        "jobs": 3,
+        "owner_seconds": 6.968734599999152,
+        "pending_seconds": 0
+      },
+      "checkpoint": "ChatGPT/world_model/evidence/t002r06/checkpoint/CHECKPOINT.json"
+    },
+    {
+      "id": "LP-T002S",
+      "status": "closed",
+      "ceiling": {
+        "jobs": 8,
+        "owner_seconds": 1792
+      },
+      "authorized_tickets": [
+        "LP-T002S"
+      ],
+      "gate_exceptions": 0,
+      "basis": "8ce6d43eb057035551ceb91fa51525312abc650aa7171f5226cce14aeb554b2d",
+      "final_usage": {
+        "jobs": 4,
+        "owner_seconds": 21.073216800024966,
+        "pending_seconds": 0
+      },
+      "checkpoint": "ChatGPT/world_model/evidence/t002s06/checkpoint/CHECKPOINT.json"
     }
   ]
 }

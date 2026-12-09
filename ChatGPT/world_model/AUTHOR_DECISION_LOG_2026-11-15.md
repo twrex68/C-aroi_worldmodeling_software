@@ -870,3 +870,19 @@ D-118 confirms that main fjords and their drawn branches span the northern LP co
 > The hold lifts. If a carver is unbuilt or not qualified when needed during the LP pilot build, it will be finished at that point. That way we are not overbuilding, and we can tune the carvers on the features that need acceptance of the actual project.
 
 The author reviewed sections 2 through 5 of the harness instructions and approved installation. The two general method rulings supersede the collection quotas, their eleven-bank exception and the D3 full-LP bank hold. Specific source permissions, measured controls and terrain releases retain their own scope.
+
+### 4 December 2026. LP pilot resource accounting
+
+“Confirm the pilot ceiling as jobs and owner seconds, with tokens reported only at close?”
+
+> Yes, confirm
+
+The restart brief records this exchange in section 5. It replaces the pilot's 80 percent token halt. The author confirmed the units. The proposed amounts of 20 jobs and 4,500 owner seconds are the sum of the advisory budgets for LP-T001A, LP-T001B and LP-T001C.
+
+### 4 December 2026. LP-T001A successor investigation
+
+“Should the next ticket establish how the replay inputs can carry R43-1 and D-112 while preserving the frozen crops for comparison?”
+
+> yes
+
+The author released the read-only investigation. The three-close halt remains in effect. LP-T001R records the findings for both crop sizes. [Replay control findings](evidence/t001r04/FINDINGS.txt)

@@ -90,6 +90,18 @@ def reserve(queue, ticket_id, key, wall):
         from . import dispatch_release
         if ticket_id == dispatch_release.TICKET or key.startswith(dispatch_release.ROUND+'/'):
             dispatch_release.check_reservation(queue, ticket_id, key, wall)
+        from . import tile_release
+        if ticket_id == tile_release.TICKET or key.startswith(tile_release.ROUND+'/'):
+            tile_release.check_reservation(ticket, key, wall)
+        from . import tile_repair_release
+        if ticket_id == tile_repair_release.TICKET or key.startswith(tile_repair_release.ROUND+'/'):
+            tile_repair_release.check_reservation(queue, ticket_id, key, wall)
+        from . import order_release
+        if ticket_id == order_release.TICKET or key.startswith(order_release.ROUND+'/'):
+            order_release.check_reservation(queue, ticket_id, key, wall)
+        from . import tile_dispatch_release
+        if ticket_id == tile_dispatch_release.TICKET or key.startswith(tile_dispatch_release.ROUND+'/'):
+            tile_dispatch_release.check_reservation(queue, ticket_id, key, wall)
     for other in queue['tickets']:
         for prior_key, receipt in other.get('job_receipts', {}).items():
             if prior_key == key:
