@@ -1,0 +1,18 @@
+Double-click Open terrain review.cmd to start or reopen the local interface.
+Bookmark http://127.0.0.1:8765/ while the service is running. Relaunch after
+a reboot. No install, remote service, browser account or session cookie is needed.
+
+Candidates and verdicts persist in the loop's CANDIDATES.json. Approved plates
+use accept. Disapproval records the author's better, same or worse comparison.
+Reviewing does not open a ticket, release seconds, run terrain or commit changes.
+Archived LP tickets are read-only. Missing artifacts cannot receive a verdict.
+
+Builders may report measured completion (0 to 99) and a local estimated finish:
+  python loop.py CANDIDATES.json progress C-002 40 --eta "2026-12-10T14:30"
+Omit --eta to retain the prior estimate. Without one, the view shows opening
+time plus the 900-second run budget as a rough estimate. Fixes do not imply
+a percent complete. Open work starts transparent and becomes fully opaque
+on a successful plate close. A failure retains its last reported percentage.
+The live view polls the files every 3.5 seconds. Closing this browser tab
+leaves the local service running. For foreground use run python browser.py.
+The CLI and browser serialize writes using an operating-system file lock.

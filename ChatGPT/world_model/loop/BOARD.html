@@ -1,0 +1,49 @@
+<!doctype html><meta charset='utf-8'><meta http-equiv='refresh' content='60'>
+<title>LP terrain candidates</title><style>
+:root{--bg:#fff;--fg:#1c2024;--mut:#5b6570;--line:#d9dee3;--card:#f6f7f9;
+--good:#0a7d1c;--bad:#c22f30;--warn:#9a6a00;--blue:#1f6fd1}
+@media(prefers-color-scheme:dark){:root{--bg:#15181b;--fg:#e8eaed;--mut:#a3acb5;
+--line:#353b42;--card:#1e2226;--good:#3fce57;--bad:#f06a6b;--warn:#f0b63a;--blue:#6aa9f2}}
+body{font:15px/1.45 system-ui,Segoe UI,sans-serif;background:var(--bg);color:var(--fg);
+margin:0;padding:20px 28px}
+h1{font-size:20px;margin:0 0 2px}h2{font-size:16px;margin:26px 0 8px}
+.sub{color:var(--mut);margin:0 0 16px}
+.tiles{display:flex;flex-wrap:wrap;gap:12px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:8px;
+padding:10px 14px;min-width:150px}
+.tile b{display:block;font-size:24px}.tile span{color:var(--mut);font-size:13px}
+.stop{border-left:4px solid var(--bad);background:var(--card);padding:8px 12px;margin:10px 0}
+.strip{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px}
+.cand{flex:0 0 270px;border:1px solid var(--line);border-radius:8px;background:var(--card);
+padding:8px}
+.cand img,.cand .none{width:100%;height:170px;object-fit:cover;border-radius:5px;
+background:var(--line);display:flex;align-items:center;justify-content:center;
+color:var(--mut);font-size:13px}
+.cand p{margin:6px 0 0;font-size:13px}.cand .id{font-weight:600;font-size:14px}
+.v{font-weight:600}.accept,.better{color:var(--good)}.worse,.failed{color:var(--bad)}
+.same,.wait{color:var(--warn)}.open{color:var(--blue)}
+.seg{display:flex;gap:4px;margin:4px 0 2px}.seg i{flex:1;height:10px;border-radius:3px;
+background:var(--line)}.seg i.on{background:var(--good)}
+</style>
+<h1>LP terrain candidates</h1>
+<p class='sub'>fr02 manufactured canyon, local 0 to 32000 m on both axes, 641 by 641 at 50 m &middot; written 2026-12-09 10:42</p>
+<div class='tiles'>
+<div class='tile'><b>0 of 4</b><div class='seg'><i class=''></i><i class=''></i><i class=''></i><i class=''></i></div><span>forms accepted by you</span></div>
+<div class='tile'><b>1</b><span>plates produced</span></div>
+<div class='tile'><b>0</b><span>judged better than the one before</span></div>
+<div class='tile'><b>1</b><span>plates waiting for your verdict</span></div>
+<div class='tile'><b>0</b><span>ended without a plate</span></div>
+<div class='tile'><b>0</b><span>builders working now</span></div>
+<div class='tile'><b>1 / 5</b><span>candidates used of your release</span></div>
+<div class='tile'><b>n/a</b><span>new tokens per plate</span></div>
+</div>
+<h2>Canyon and mesa <span class='sub'>&middot; 1 candidates</span></h2>
+<div class='strip'>
+<div class='cand'><a href='../evidence/fr02/candidate_r1/out/FULL-COMPARISON.png'><img src='../evidence/fr02/candidate_r1/out/FULL-COMPARISON.png' alt='plate C-001'></a><p class='id'>C-001 <span class='v wait'>? critic: worse, awaiting you</span></p><p><b>Defect:</b> Long thin prescribed channel cuts and isolated scalloped failure forms.</p><p><b>Change:</b> Historical baseline from 3 December. Replayed the unchanged native canyon for 24 updates with a verified rolling restart after each update.</p><p>Assistant comparison with F3, 3 December 2026. BELOW THE APPROVED F3 QUALITY: long thin prescribed channel cuts, largely undissected interior ground and isolated scalloped failure forms do not constitute the coherent valley bodies and tributary relief required for this project.</p><p class='sub'>0 s</p></div>
+</div>
+<h2>Mountain and front range <span class='sub'>&middot; 0 candidates</span></h2>
+<p class='sub'>Not started.</p>
+<h2>Hill and plain <span class='sub'>&middot; 0 candidates</span></h2>
+<p class='sub'>Not started.</p>
+<h2>Three families joined <span class='sub'>&middot; 0 candidates</span></h2>
+<p class='sub'>Not started.</p>

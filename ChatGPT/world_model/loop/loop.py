@@ -23,6 +23,11 @@ import json
 import os
 import sys
 
+if __package__:
+    from .record_lock import writer
+else:
+    from record_lock import writer
+
 LANES = ("canyon", "mountain", "plain", "join")
 LANE_NAMES = {"canyon": "Canyon and mesa", "mountain": "Mountain and front range",
               "plain": "Hill and plain", "join": "Three families joined"}
@@ -365,6 +370,10 @@ def main(argv=None):
     x.add_argument("--lane", choices=LANES, required=True)
     x.add_argument("--defect", required=True); x.add_argument("--change", required=True)
     x.add_argument("--parent")
+    x = sub.add_parser("progress", help="record measured completion and optional local ETA")
+    x.add_argument("id")
+    x.add_argument("percent", type=int, choices=range(100), metavar="0..99")
+    x.add_argument("--eta", type=datetime.datetime.fromisoformat)
     x = sub.add_parser("fix"); x.add_argument("id"); x.add_argument("note")
     x = sub.add_parser("close"); x.add_argument("id")
     x.add_argument("--plate"); x.add_argument("--checks", choices=("pass", "fail"))
@@ -385,11 +394,22 @@ def main(argv=None):
         cmd_card(data, a); return
     if a.cmd == "board":
         html_board(data, a.out, a.root); return
-    {"release": cmd_release, "clear": cmd_clear, "open": cmd_open, "fix": cmd_fix,
+    with writer(a.file):
+        data = load(a.file)
+        if a.cmd == "progress":
+            c = find(data, a.id)
+            if c["state"] != "open":
+                sys.exit("Progress requires an open candidate.")
+            c["progress"] = a.percent
+            if a.eta is not None:
+                c["eta"] = a.eta.isoformat(timespec="minutes")
+            save(a.file, data)
+            return
+        {"release": cmd_release, "clear": cmd_clear, "open": cmd_open, "fix": cmd_fix,
      "close": cmd_close,
      "critic": lambda d, b: cmd_judge(d, b, "critic"),
      "verdict": lambda d, b: cmd_judge(d, b, "author")}[a.cmd](data, a)
-    save(a.file, data)
+        save(a.file, data)
 
 
 if __name__ == "__main__":

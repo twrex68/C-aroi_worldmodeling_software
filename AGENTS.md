@@ -106,6 +106,10 @@ stop: two closes without a plate, or three plates in one family that are not
 better. Commit at every close. The ticket harness of 4 to 6 December is
 retired; its queue is a closed record.
 
+Open `ChatGPT/world_model/loop/Open terrain review.cmd` for live author review.
+During a run, report measured progress and an estimated finish with the loop's
+`progress` command when known. See `BROWSER.txt` beside the launcher.
+
 ## 7. Where things are
 
 | Need | Read |
