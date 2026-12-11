@@ -457,6 +457,70 @@
     "suggest": "",
     "best": "",
     "tokens": 1728
+   },
+   "author": {
+    "verdict": "same",
+    "note": "",
+    "date": "2026-12-11 12:05"
+   }
+  },
+  {
+   "id": "C-013",
+   "lane": "canyon",
+   "state": "plate",
+   "opened": "2026-12-11 12:06",
+   "parent": "C-011",
+   "defect": "Sharp stepwise elevation changes persist where tributary hollows cross ledges; the broad, organic valley form is improving.",
+   "change": "Grade the ledge transitions along existing tributary hollows locally. Preserve broader valley geometry, branches, benches and fine detail.",
+   "thread": "T-005",
+   "round": 1,
+   "fixes": 0,
+   "automatic_progress": true,
+   "goal_format": "grounded-v1",
+   "required_verify_checks": [
+    "complete_parent_spill_path_geometry_and_receivers",
+    "original_c005_spill_path_geometry_and_receivers",
+    "gully_principal_membership_exact",
+    "original_c005_gully_principal_membership_exact"
+   ],
+   "progress": 60,
+   "closed": "2026-12-11 12:09",
+   "seconds": 17.081021100000726,
+   "plate": "ChatGPT/world_model/evidence/c01311/candidate_r1/out/COMPARISON.png",
+   "surface": "ChatGPT/world_model/evidence/c01311/candidate_r1/out/LATEST-COMPLETE-50m.npz",
+   "claims": "ChatGPT/world_model/evidence/c01311/candidate_r1/out/CLAIMS.json",
+   "verify": {
+    "report": "ChatGPT/world_model/evidence/c01311/reviews/VERIFY.json",
+    "report_sha256": "62b07a583c8d29bc6f69a6565509a15e7e4cb48de2f1a1f0834261afdf3eb325",
+    "passed": true,
+    "claims_supported": true,
+    "summary": "Mean crossing grade jump 0.5852 to 0.4397 m/m. Parent gully memberships changed 0 of 7750. Fine detail 11.779 to 11.388 m. Bench 350 to 350 m. Lost heads []. Claims unsupported [].",
+    "tokens": 6675
+   },
+   "checks": "pass",
+   "visual_binding": {
+    "key_sha256": "d5ccd076e4d266e0afe15a70b7a76d8fe8cf4c5b335fd2f37b467c761e309bda",
+    "sheet_sha256": "dfd4782256ee3ec46e07dbd9ffcb670962f7729660aeb24ce8b4809924a2fd5f",
+    "ranking_sha256": "e721ac80d3f66dff3c809400dab727822a57be53060542e220fa0fc67947ab6a"
+   },
+   "visual": {
+    "verdict": "worse",
+    "note": "parent has a gentler change of grade than candidate at the circled crossing and a less abrupt transition than anchor at crossing 3, where anchor starts almost level before dropping. The preference is slight and comes from the profiles. All three maps preserve the same visible valley shape, benches and fine branches.",
+    "date": "2026-12-11 12:09",
+    "tokens": 35125
+   },
+   "critic": {
+    "verdict": "worse",
+    "note": "parent has a gentler change of grade than candidate at the circled crossing and a less abrupt transition than anchor at crossing 3, where anchor starts almost level before dropping. The preference is slight and comes from the profiles. All three maps preserve the same visible valley shape, benches and fine branches.",
+    "date": "2026-12-11 12:09"
+   },
+   "goal": {
+    "disposition": "revise",
+    "note": "Candidate compared with parent: worse. Named branches: held. Connected heads: parent 4, candidate 4, traced 23. Protected bench: held. Continuous width: parent 350 m, candidate 350 m, required minimum 350 m.",
+    "date": "2026-12-11 12:10",
+    "suggest": "Revise the requested terrain feature and compare it at the same scale.",
+    "best": "",
+    "tokens": 1952
    }
   }
  ],
@@ -514,6 +578,12 @@
    "note": "{'identical': True, 'damaged': True}",
    "date": "2026-12-11 09:40",
    "candidate": "C-009"
+  },
+  {
+   "result": "pass",
+   "note": "{'identical': True, 'damaged': True}",
+   "date": "2026-12-11 12:09",
+   "candidate": "C-013"
   }
  ],
  "baseline": "C-011",

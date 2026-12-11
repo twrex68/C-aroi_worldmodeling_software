@@ -141,6 +141,15 @@ class BrowserReview(unittest.TestCase):
             self.goal_reply("C-001","better","revise")
         self.assertEqual(self.record.read_bytes(),before)
 
+    def test_grounded_visual_tie_is_revised_without_author_escalation(self):
+        self.plate()
+        self.run_cli("control","pass","fixture controls","--id","C-001")
+        self.ranked_review("C-001","same","Equal ledges")
+        self.goal_reply("C-001","same","unsure")
+        result=self.api()
+        self.assertEqual(result["candidates"][0]["goal"]["disposition"],"revise")
+        self.assertEqual(result["summary"]["awaiting_author"],[])
+
     def seed_historical_fixture(self):
         verdicts = ["better", "same", "accept", "same", "accept", "same", "better"]
         candidates = [

@@ -75,6 +75,25 @@ class GroundedDecisionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"six specified fields"):
             self.decide(dict(self.reply,note="Bench held at 900 m."))
 
+    def test_visual_tie_with_improved_proxy_returns_for_revision(self):
+        self.evidence["target_measures"]={"matching_pairs_pct":{"parent":11.32,"candidate":6.96}}
+        for proposed in ("pass","unsure","reject","revise"):
+            with self.subTest(proposed=proposed):
+                response=dict(self.reply,visual_verdict="same",disposition=proposed)
+                result=self.decide(response,"same")
+                self.assertEqual(result["disposition"],"revise")
+                if proposed != "revise":
+                    self.assertIn("Reviewer proposed "+proposed,result["note"])
+
+    def test_tie_rule_requires_all_protections_and_an_actual_ranking(self):
+        for visual in ("same","cannot_tell"):
+            self.evidence["bench_minimum_m"]=None
+            response=dict(self.reply,visual_verdict=visual,bench_status="unknown",disposition="unsure")
+            self.assertEqual(self.decide(response,visual)["disposition"],"unsure")
+        self.evidence["bench_minimum_m"]=350
+        response=dict(self.reply,visual_verdict="cannot_tell",disposition="unsure")
+        self.assertEqual(self.decide(response,"cannot_tell")["disposition"],"unsure")
+
     def test_missing_protection_fails_closed(self):
         self.evidence.pop("bench_minimum_m")
         with self.assertRaisesRegex(ValueError,"requires unsure"):

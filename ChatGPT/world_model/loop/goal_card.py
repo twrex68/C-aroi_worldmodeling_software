@@ -120,10 +120,16 @@ def grounded_goal(card, reply):
         raise ValueError("Verified protection loss requires revise.")
     if "unknown" in status and "lost" not in status and disposition != "unsure":
         raise ValueError("Unmeasured protection requires unsure.")
+    confirmed_tie = (visual == "same" and status == ("held", "held")
+                     and verification["fixed_ok"] is True and verification["claims_supported"] is True)
+    if confirmed_tie:
+        disposition = "revise"
     if disposition == "pass" and (visual != "better" or verification["fixed_ok"] is not True
                                   or verification["claims_supported"] is not True):
         raise ValueError("Progress needs a visible gain and supported checks.")
     note = [f"Candidate compared with parent: {visual}."]
+    if confirmed_tie and reply["disposition"] != disposition:
+        note.append(f"Reviewer proposed {reply['disposition']}. The confirmed visual tie requires revision under the author’s rubric.")
     note.append(f"Named branches: {branches['status']}. Connected heads: parent {branches['connected']['parent']}, candidate {branches['connected']['candidate']}, traced {branches['traced']}.")
     if branches["lost_ids"]:
         note.append("Lost head IDs: " + ", ".join(map(str,branches["lost_ids"])) + ".")
