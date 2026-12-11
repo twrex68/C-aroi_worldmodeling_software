@@ -35,3 +35,12 @@ class AutomaticProgressTests(unittest.TestCase):
         loop.cmd_clear(data, SimpleNamespace(words="Restart from the verified source"))
         self.assertEqual(loop.attention(data), [])
         self.assertNotIn("False path claims", loop.stops(data))
+
+    def test_recovery_plate_requires_original_and_parent_checks(self):
+        candidate = {"required_verify_checks": ["original", "parent"]}
+        for results in ({"parent": True}, {"original": False, "parent": True}):
+            with self.assertRaises(SystemExit):
+                loop.validate_required_checks(candidate, {"passed": True, "checks": results})
+        loop.validate_required_checks(candidate, {"passed": True, "checks": {"parent": True, "original": True}})
+        loop.validate_required_checks(candidate, {"passed": False, "checks": {"parent": True, "original": False}})
+        loop.validate_required_checks({}, {"passed": True})

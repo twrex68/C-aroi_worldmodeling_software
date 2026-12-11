@@ -403,7 +403,7 @@
   {
    "id": "C-012",
    "lane": "canyon",
-   "state": "open",
+   "state": "plate",
    "opened": "2026-12-11 09:57",
    "parent": "C-011",
    "defect": "Parallel cuts persist across several spurs on the upper-left canyon wall; the Earth guides show interrupted cliff bands.",
@@ -412,7 +412,52 @@
    "round": 1,
    "fixes": 0,
    "automatic_progress": true,
-   "goal_format": "grounded-v1"
+   "goal_format": "grounded-v1",
+   "required_verify_checks": [
+    "complete_parent_spill_path_geometry_and_receivers",
+    "original_c005_spill_path_geometry_and_receivers",
+    "gully_principal_membership_exact",
+    "original_c005_gully_principal_membership_exact"
+   ],
+   "progress": 65,
+   "closed": "2026-12-11 10:00",
+   "seconds": 17.216414600000007,
+   "plate": "ChatGPT/world_model/evidence/c01211/candidate_r1/out/COMPARISON.png",
+   "surface": "ChatGPT/world_model/evidence/c01211/candidate_r1/out/LATEST-COMPLETE-50m.npz",
+   "claims": "ChatGPT/world_model/evidence/c01211/candidate_r1/out/CLAIMS.json",
+   "verify": {
+    "report": "ChatGPT/world_model/evidence/c01211/reviews/VERIFY.json",
+    "report_sha256": "15dab72cfcf063463facb7a9d5edeb12bd872eb2ec70c9c8494b837a3e05ca2e",
+    "passed": true,
+    "claims_supported": true,
+    "summary": "NW weak cyclic cap pairs 11.3156 to 6.9620 percent. Parent gully memberships changed 0 of 7750. Fine detail 11.779 to 11.716 m. Bench 350 to 350 m. Lost heads []. Claims unsupported [].",
+    "tokens": 7164
+   },
+   "checks": "pass",
+   "visual_binding": {
+    "key_sha256": "d36a532e0040ffae43799cd29c91e1923cada72ef168ea551fe180fb7f397a0d",
+    "sheet_sha256": "dabb6c15dd063c4818b1a1e505592a15d2b72df0647b260f4d7c87c872173e81",
+    "ranking_sha256": "cb2d46e751ecb353f50e07ae9ce047b11a7e472e563bc2e95df0e2dd23e0976d"
+   },
+   "visual": {
+    "verdict": "same",
+    "note": "candidate Closely spaced dark ledges repeat across successive upper-left spurs above the green valley. anchor The same ledges remain continuous there, and the narrow tributary cuts on the opposite wall look equally crisp. parent The upper-left ledges still repeat, with the broad pale bench at center left and its fine edge relief similarly preserved. The Earth guides show more variation in where ledges end or break at gullies. I see no reliable difference among the three panels at this scale.",
+    "date": "2026-12-11 10:00",
+    "tokens": 2318
+   },
+   "critic": {
+    "verdict": "same",
+    "note": "candidate Closely spaced dark ledges repeat across successive upper-left spurs above the green valley. anchor The same ledges remain continuous there, and the narrow tributary cuts on the opposite wall look equally crisp. parent The upper-left ledges still repeat, with the broad pale bench at center left and its fine edge relief similarly preserved. The Earth guides show more variation in where ledges end or break at gullies. I see no reliable difference among the three panels at this scale.",
+    "date": "2026-12-11 10:00"
+   },
+   "goal": {
+    "disposition": "unsure",
+    "note": "Candidate compared with parent: same. Named branches: held. Connected heads: parent 4, candidate 4, traced 23. Protected bench: held. Continuous width: parent 350 m, candidate 350 m, required minimum 350 m.",
+    "date": "2026-12-11 10:00",
+    "suggest": "",
+    "best": "",
+    "tokens": 1728
+   }
   }
  ],
  "review_installation_pending": false,
@@ -498,5 +543,13 @@
    "after": "C-010",
    "words": "Restart from C-005 and keep C-008 as the visual target. Use the corrected spill-path and gully connectivity checks, then continue the blind review loop. Come back to me only if another stop condition is reached."
   }
- ]
+ ],
+ "required_verify_checks": {
+  "canyon": [
+   "complete_parent_spill_path_geometry_and_receivers",
+   "original_c005_spill_path_geometry_and_receivers",
+   "gully_principal_membership_exact",
+   "original_c005_gully_principal_membership_exact"
+  ]
+ }
 }

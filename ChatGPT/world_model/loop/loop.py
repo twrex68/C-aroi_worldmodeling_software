@@ -356,7 +356,20 @@ def cmd_open(data, a):
         "thread": thread, "round": rnd, "fixes": 0,
         "automatic_progress": release_state(data)["release"].get("automatic_progress", False),
         "goal_format": "grounded-v1" if a.lane == "canyon" else "legacy"})
+    requirements = data.get("required_verify_checks", {}).get(a.lane, [])
+    if requirements:
+        data["candidates"][-1]["required_verify_checks"] = list(requirements)
     print(cid)
+
+
+def validate_required_checks(candidate, report):
+    """A recovered lane must keep its saved-surface checks on future plate closes."""
+    checks = report.get("checks", {})
+    for key in candidate.get("required_verify_checks", []):
+        if not isinstance(checks, dict) or type(checks.get(key)) is not bool:
+            sys.exit("Missing required verification result: " + key)
+        if report["passed"] and not checks[key]:
+            sys.exit("Verification pass contradicts required check: " + key)
 
 
 def cmd_fix(data, a):
@@ -404,6 +417,7 @@ def cmd_close(data, a):
             sys.exit("Verify does not bind the submitted claim sheet.")
         if claims.get("candidate") != c["id"] or any(type(v[k]) is not bool for k in ("passed", "claims_supported")):
             sys.exit("Invalid candidate claims or verify flags.")
+        validate_required_checks(c, v)
         if v["candidate"] != c["id"]:
             sys.exit("VERIFY report is for %s." % v["candidate"])
         if v["surface_sha256"] != sha256(full(a.surface)):
