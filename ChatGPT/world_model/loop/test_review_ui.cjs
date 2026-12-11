@@ -62,6 +62,10 @@ test("a changed polling response updates an expanded ticket without resetting it
   assert.equal(diagFigure.children[0].children[0].src,"/review-plate/diagnostic");
   assert.match(diagFigure.text(),/C-009 diagnostic · numerical review only.*Choose reach/);
   assert.match(get("latestPlates").text(),/C-002.*Blind comparison/i);
+  api.candidates[0].state="failed";
+  api.liveReviews["C-009"].handoff.resolution="Use the earlier reach.";
+  await tick();
+  assert.equal(get("currentWork").hidden,true);
   assert.match(get("liveReviewDetail").text(),/Open blind comparison at full size.*B preferred.*B = parent/);
   assert.equal(get("attributionPairs").children[0],attributionPair);
   assert.equal(attributionPair.open,true);

@@ -69,15 +69,17 @@ function renderLiveReview(){
   const latest=state.candidates.find(row=>reviews[row.id]?.plates?.main?.url);
   const current=state.candidates[0], review=reviews[current?.id], work=$("currentWork");
   const pending=current && !current.goal && (current.state==="open" || (current.verify && !current.author));
-  work.hidden=archive || !(pending || review?.handoff?.decision);
+  const needsDecision=review?.handoff?.decision && !review.handoff.resolution;
+  work.hidden=archive || !(pending || needsDecision);
   if(!work.hidden){
-    const key=JSON.stringify([current,review]);
+    const key=JSON.stringify([current,review,state.workingBaseline,state.visualAnchor]);
     if(work.dataset.key!==key){
       work.dataset.key=key;
       work.replaceChildren(make("h2",current.id+" · "+(review?.status||status(current))),make("p",current.description));
       if(current.change)work.append(make("p",current.change));
+      if(state.workingBaseline && state.visualAnchor)work.append(make("p","Working baseline "+state.workingBaseline+" · Visual anchor "+state.visualAnchor,"meta"));
       if(review?.note)work.append(make("p",review.note));
-      if(review?.handoff?.decision){
+      if(needsDecision){
         const comparison=review.plates?.comparison;
         if(comparison?.url && !review.plates?.main?.url){
           const figure=make("figure"), caption=make("figcaption");
@@ -97,8 +99,8 @@ function renderLiveReview(){
   renderPlateGallery($("liveReviewDetail"), selected, reviews, false);
 }
 function appendHandoff(section,handoff){
-  section.append(make("h3","Decision requested"));
-  const labels={summary:"Work completed",stalled:"Where progress stopped",decision:"Your decision",recommendation:"Recommended next step"};
+  section.append(make("h3",handoff.resolution?"Decision resolved":"Decision requested"));
+  const labels={summary:"Work completed",stalled:"Where progress stopped",decision:handoff.resolution?"Question raised":"Your decision",recommendation:"Recommended next step",resolution:"Author decision"};
   for(const [key,label] of Object.entries(labels)){
     if(handoff[key])section.append(make("h4",label),make("p",handoff[key]));
   }

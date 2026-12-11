@@ -152,7 +152,7 @@ def live_review(root, ticket, image_request=None):
         agents[role] = info
     result = {**strings(manifest, ("status", "note")), "agents": agents, "plates": plates}
     if isinstance(manifest.get("handoff"), dict):
-        result["handoff"] = strings(manifest["handoff"], ("summary", "stalled", "decision", "recommendation"))
+        result["handoff"] = strings(manifest["handoff"], ("summary", "stalled", "decision", "recommendation", "resolution"))
     return result
 
 
@@ -187,7 +187,9 @@ def server(root=ROOT, record=HERE / "CANDIDATES.json", port=8765):
                     return self.reply(200, (HERE/name).read_bytes(), mime)
                 data = loop.load(record)
                 if route == "/api":
-                    return self.reply(200, dict(workspace=str(HERE), token=token, candidates=[row(root,c) for c in reversed(data["candidates"])],
+                    return self.reply(200, dict(workspace=str(HERE), token=token,
+                                                workingBaseline=loop.anchor(data, "baseline"), visualAnchor=loop.anchor(data, "anchor"),
+                                                candidates=[row(root,c) for c in reversed(data["candidates"])],
                                                 liveReviews={c["id"]: value for c in data["candidates"] if (value := live_review(root,c["id"])) is not None}, replay=replay_snapshot(root), trial=replay_snapshot(root, "progress_trial"),
                                                 attribution=replay_snapshot(root, "attribution_trial"), history=history(root), summary=loop.summary(data), stops=loop.stops(data), window=data.get("window")))
                 matched = re.fullmatch(r"/review-plate/(C-\d{3})/([a-z]+)/([0-9a-f]{64})", route)

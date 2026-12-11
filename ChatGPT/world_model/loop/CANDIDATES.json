@@ -346,6 +346,73 @@
    "seconds": 28.6070083,
    "failure": "Diagnostic only. Saved-surface checks passed against C-008, but the count of sampled gully cells draining to either principal fell from 3,149 to 1,484. Independent audit also invalidated two consecutive inherited spill-path preservation reports.",
    "diagnostic_plate": "ChatGPT/world_model/evidence/c01011/candidate_r3/out/COMPARISON.png"
+  },
+  {
+   "id": "C-011",
+   "lane": "canyon",
+   "state": "plate",
+   "opened": "2026-12-11 09:55",
+   "parent": "C-005",
+   "defect": "Repetitive wall cuts between branches; recover the C-008 visual gain while preserving C-005 drainage.",
+   "change": "Round intermediate-scale walls outside complete spill paths and protected gully drainage, conserving solid volume.",
+   "thread": "T-003",
+   "round": 1,
+   "fixes": 0,
+   "automatic_progress": true,
+   "goal_format": "grounded-v1",
+   "progress": 65,
+   "closed": "2026-12-11 09:57",
+   "seconds": 19.467467199999987,
+   "plate": "ChatGPT/world_model/evidence/c01111/candidate_r1/out/COMPARISON.png",
+   "surface": "ChatGPT/world_model/evidence/c01111/candidate_r1/out/LATEST-COMPLETE-50m.npz",
+   "claims": "ChatGPT/world_model/evidence/c01111/candidate_r1/out/CLAIMS.json",
+   "verify": {
+    "report": "ChatGPT/world_model/evidence/c01111/reviews/VERIFY.json",
+    "report_sha256": "58ec49d6ebbd732250072e11006fcd2b27986fcaa9a1b40d70c7b05f2e3af66d",
+    "passed": true,
+    "claims_supported": true,
+    "summary": "Wall curvature 6.666 to 5.785 m. Gully memberships changed 0 of 7025. Fine detail 12.111 to 11.779 m. Bench 350 to 350 m. Lost heads []. Claims unsupported [].",
+    "tokens": 5505
+   },
+   "checks": "pass",
+   "visual_binding": {
+    "key_sha256": "996db8652925213a5b6d1775e94a62d266b749ebccdf12d5e106f4970615d83c",
+    "sheet_sha256": "fe96d346e777fba4ab68850a0ca601547b341f6b678e9c415da144ffc0e5d867",
+    "ranking_sha256": "784a883867334d0ff11e68e670d4e13ac1537ee058d53bf0e762f5a113f3d236"
+   },
+   "visual": {
+    "verdict": "better",
+    "note": "candidate and anchor tie. On the wall just below the upper channel, right of center, both soften the repeated ledge edges while keeping the broad bench and its short branching grooves visible. parent has darker, more continuous stair steps there and along the wall above the lower channel. The parallel cuts on the upper-left wall remain conspicuous in all three.",
+    "date": "2026-12-11 09:57",
+    "tokens": 2301
+   },
+   "critic": {
+    "verdict": "better",
+    "note": "candidate and anchor tie. On the wall just below the upper channel, right of center, both soften the repeated ledge edges while keeping the broad bench and its short branching grooves visible. parent has darker, more continuous stair steps there and along the wall above the lower channel. The parallel cuts on the upper-left wall remain conspicuous in all three.",
+    "date": "2026-12-11 09:57"
+   },
+   "goal": {
+    "disposition": "pass",
+    "note": "Candidate compared with parent: better. Named branches: held. Connected heads: parent 4, candidate 4, traced 23. Protected bench: held. Continuous width: parent 350 m, candidate 350 m, required minimum 350 m.",
+    "date": "2026-12-11 09:57",
+    "suggest": "",
+    "best": "",
+    "tokens": 1672
+   }
+  },
+  {
+   "id": "C-012",
+   "lane": "canyon",
+   "state": "open",
+   "opened": "2026-12-11 09:57",
+   "parent": "C-011",
+   "defect": "Parallel cuts persist across several spurs on the upper-left canyon wall; the Earth guides show interrupted cliff bands.",
+   "change": "Vary effective shelf extent by inherited bed and lateral rock properties on the recovered wall, preserving both original and parent drainage.",
+   "thread": "T-004",
+   "round": 1,
+   "fixes": 0,
+   "automatic_progress": true,
+   "goal_format": "grounded-v1"
   }
  ],
  "review_installation_pending": false,
@@ -374,6 +441,16 @@
    "feature": "Continuous benches (measured in the C-005 section). Overall verdict: \"Significant improvement, still showing steplike marks between elevation bands but this is the best attempt yet.\"",
    "source": "C-005",
    "date": "2026-12-10 12:47"
+  },
+  {
+   "feature": "On every canyon recovery candidate, trace every original C-005 spill exception through its complete downstream path. Keep receiver, bed and water stage exact along those paths.",
+   "source": "C-005",
+   "date": "2026-12-11 09:56"
+  },
+  {
+   "feature": "Check each original C-005 sampled dry gully cell against its original first principal river or unconnected state. Preserve its membership individually.",
+   "source": "C-005",
+   "date": "2026-12-11 09:56"
   }
  ],
  "review_authority": {
@@ -394,7 +471,7 @@
    "candidate": "C-009"
   }
  ],
- "baseline": "C-008",
+ "baseline": "C-011",
  "anchor": "C-008",
  "audit_holds": [
   {
@@ -406,7 +483,20 @@
    "evidence": "ChatGPT/world_model/evidence/c01011/verify_r1/out/SPILL-PATH-AUDIT.json",
    "sha256": "64396fbe4ad3cd954e4fbbc5fef84b30ab2ec15d523d8473f96e54919fb38872",
    "reason": "Two consecutive complete spill-path preservation reports were contradicted by independent saved-surface tracing. Choose the recovery baseline before further carving.",
-   "date": "2026-12-11 09:44"
+   "date": "2026-12-11 09:44",
+   "resolution": {
+    "words": "Restart from C-005 and keep C-008 as the visual target. Use the corrected spill-path and gully connectivity checks, then continue the blind review loop. Come back to me only if another stop condition is reached.",
+    "date": "2026-12-11 09:55",
+    "baseline": "C-005",
+    "visual_anchor": "C-008"
+   }
+  }
+ ],
+ "cleared": [
+  {
+   "date": "2026-12-11 09:55",
+   "after": "C-010",
+   "words": "Restart from C-005 and keep C-008 as the visual target. Use the corrected spill-path and gully connectivity checks, then continue the blind review loop. Come back to me only if another stop condition is reached."
   }
  ]
 }

@@ -172,6 +172,15 @@ def candidate_card(candidate, root):
         evidence.update(named_heads=len(new), parent_connected=sum(x is not None for x in old.values()),
                         candidate_connected=sum(x is not None for x in new.values()))
     card = make_card(candidate["defect"],candidate["visual"]["verdict"],evidence,candidate["visual"]["note"])
+    if "original_c005_controls" in report:
+        checks = report["checks"]
+        card["verification"]["recovery_drainage"] = {
+            "original_spill_paths_exact": checks["original_c005_spill_path_geometry_and_receivers"],
+            "original_gully_membership_exact": checks["original_c005_gully_principal_membership_exact"],
+            "original_controls": report["original_c005_controls"],
+            "parent_gully_sample": {key: report["gully_membership"][key] for key in
+                                    ("sample_count", "changed_memberships", "join_cells_changed")},
+        }
     if candidate.get("tiebreak"):
         card["verification"]["tiebreak"] = candidate["tiebreak"]["note"]
     return card
