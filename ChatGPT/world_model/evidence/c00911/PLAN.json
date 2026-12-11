@@ -1,0 +1,15 @@
+{
+  "id": "C-009",
+  "parent": "C-008",
+  "parent_sha": "32d69434e706e9e69e04988b50d49d497ab32e18cc8ba2a8abd4ae9a8fd3ef57",
+  "age": 108000,
+  "change": "Redistribute bedrock on editable walls according to existing spur and hollow relief at 450–1200 m scales, rounding the repeating cut edges and accentuating existing sidewall hollows.",
+  "visible": "Look along the main walls for interruptions in parallel ledges where sidewall hollows meet projecting spurs. Retain crisp small-scale relief and branch paths.",
+  "metrics": {
+    "wall_curvature_m": "Mean absolute five-point Laplacian of 1.2 cell Gaussian smoothed parent/candidate heights on original eroded interior walls, expected decrease.",
+    "fine_detail_p90_m": "90th percentile of absolute height minus Gaussian 0.75 cell; minimum 90% of parent.",
+    "longest_gentle_m": "350 m minimum on protected fixed section."
+  },
+  "protected": "All 23 parent named hydraulic paths and terminal assignments, both western principals, route neighborhoods, fixed terrain, original wet cells, and rim-to-river section.",
+  "implementation": "One same-age redistribution from C-008. Balance solid volume, preserve the finite-water stage and spill paths, then recompute dry receivers. Keep at least 90 percent of C-005 and parent fine detail."
+}
