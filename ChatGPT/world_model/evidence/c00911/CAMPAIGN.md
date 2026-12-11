@@ -11,3 +11,7 @@ At an uncertainty, failed control, or repeated failure, preserve the exact plate
 ## C-009 · revise
 
 The first change redistributed bedrock using spur and hollow relief at 450–1,200 m scales. It changed 58,705 cells and reduced wall curvature from 5.033 to 4.641 m. The 350 m bench, original detail floor and all named routes held. The reviewer could locate the same parallel arcs in the upper valley in all panels. Both controls passed. The verified median crest width increased from 2,800 to 2,900 m, against 1,275 m at Phantom Creek and 1,500 m at Campbell Creek. Yampa measured 975 m. The goal reviewer returned the candidate for revision and the working baseline stayed C-008. The next intervention follows convergent drainage paths across the ledges. Owner time was 16.769 seconds including the verifier retry.
+
+## C-010 · campaign stopped on retrospective verification
+
+Correction to the C-009 close: all 23 named routes held, but the build reports for C-008 and C-009 overstated protection of complete spill paths. The audit found 307 changed downstream receivers on C-008 and two on C-009. C-010 preserved its inherited spill paths while losing principal drainage on a broader sample of gully cells. The controller recorded a two-report hold. See the [decision, recovery recommendation and diagnostic comparison](../c01011/DECISION.md).

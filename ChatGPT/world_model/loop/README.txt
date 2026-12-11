@@ -1,20 +1,28 @@
-Candidate rules
-1. Close with a plate or the actual failure output. Include preparation, fixtures and repairs in the candidate.
-2. Name one visible defect and make one change.
-3. Allow one run and two fixes, then close a remaining failure.
-4. Show a plate only when fixed checks pass on the saved output.
-5. Stop after two consecutive closes without a plate.
-6. Stop after three consecutive plates in one family without improvement. The author chooses the direction.
-7. The author releases batches. Work within each approved batch needs no further release.
-8. Keep one record per candidate, its plate and run folder. Commit at close. Omit separate attestations, checkpoint copies, dashboard copies and audits.
+Candidate review  |  Controller commands
 
-Commands (FILE is CANDIDATES.json, created on first release)
-    python loop.py FILE release --candidates 5 --seconds 4500 --words "..."
-    python loop.py FILE open --lane canyon --defect "..." --change "..." [--parent C-003]
-    python loop.py FILE close C-004 --plate path.png --seconds 412 --checks pass [--tokens 90000]
-    python loop.py FILE close C-004 --failed "what actually happened" --seconds 30
-    python loop.py FILE critic C-004 better "valley floor now continuous"
-    python loop.py FILE verdict C-004 accept "author's words"
-    python loop.py FILE card C-005          (the one page a fresh chat reads)
-    python loop.py FILE status
-    python loop.py FILE board --out BOARD.html [--root REPO_ROOT]
+One visible defect, one change, one run and at most two fixes. Preserve actual failed output. The author releases each batch and alone accepts terrain. Keep the original gate, launcher, owner limits, and commit-at-close rule. The four-park sheet needs author approval, the shadow replay needs review, and go-live requires a separate author decision. No terrain release accompanies installation.
+
+Use python loop.py CANDIDATES.json followed by a command below. Paths for a plate close are relative to --root (normally the worktree root). Run browser.py through the existing launcher. The browser and status share the waiting list. A finished plate can be opened at any time.
+
+On the first live release, record the approved sheet with --approved-reference and the separate author decision with --go-live-words. A VERIFY report includes claims_sha256 for the exact submitted claim sheet.
+
+release --candidates N --seconds S --review-tokens N --review-tokens-each N --words "author release"
+open --lane canyon --defect "visible defect" --change "one change"
+open --lane canyon --revise C-00N --change "one revision"
+progress C-00N 40 [--eta LOCAL_ISO_TIME]
+fix C-00N "repair"
+close C-00N --surface output.npz --plate plate.png --claims CLAIMS.json --verify VERIFY.json --seconds S
+close C-00N --failed "actual failure" --seconds S
+control pass|fail "identical pair and damaged copy results" [--id C-00N]
+visual C-00N better|same|worse|cannot_tell "where and what" --tokens N
+tiebreak C-00N "one extra test and result"
+goal C-00N pass|revise|reject|unsure "reason" --tokens N [--suggest "one change"] [--best C-00N]
+protect "feature and author's words" --source C-00N
+verdict C-00N accept|better|same|worse "author's words"
+card C-00N
+status
+board --out BOARD.html --root REPO_ROOT
+
+ROLES.txt defines who reads what. Fresh reviewers speak once. A failed saved-surface check or unsupported claim vetoes the plate. Controls occur on the first candidate in a release and every fourth thereafter. PASS alone advances the working baseline. PASS, UNSURE and the best of three unsuccessful rounds surface. Stop on a failed control, two consecutive false reports, six silent closes, exhausted release or an existing terrain stop. Keep explicit author stops until answered. Do not substitute the author for an unavailable reviewer.
+
+For a release with --automatic-progress, a reviewer pass advances the working baseline without an author verdict. The existing control, cost, unsuccessful-build and uncertainty stops still apply. Keep each plate and its decision visible. Claim consistency only after the frozen carver has reproduced reference-level features on independent canyon builds. Show the remaining defect, evidence, attempts and a concrete decision on a stop.

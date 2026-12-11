@@ -1,0 +1,87 @@
+REVIEW LOOP ROLES
+One page per role. Each agent reads AGENTS.md, its own section here, and the
+files named in it. Nothing else unless its section says so.
+
+Models: each role runs on the lowest-capability model that can do it. The
+verify summary and the goal review are light reading tasks. The visual review
+needs a model that can read images. Use a higher tier only for a role that
+has failed its control on the lower one, and tell the author when you do. No
+top-tier model for any role without the author's word.
+
+Every reviewer is a fresh agent with no memory of the build chat. A reviewer
+cannot edit terrain, run a candidate, change another reviewer's record or
+write the author's verdict. Each speaks once per candidate.
+
+
+BUILDER
+Reads: the card (loop.py card C-00N).
+Does: the one change, one run, at most two fixes.
+Hands over, in the candidate's run folder:
+  the saved surface file;
+  the plate at the reference pack's scale and lighting, showing the parent,
+    the last author-approved plate and the candidate;
+  CLAIMS.json:
+    {"candidate": "C-00N",
+     "changed": "what was changed, one sentence",
+     "expect_visible": [{"where": "native box or named place", "what": "..."}],
+     "expect_measured": [{"measure": "name from the reference pack",
+                          "parent": 0.0, "candidate": 0.0}],
+     "protected_kept": ["each protected feature and how it was checked"],
+     "not_claimed": "what this change was not meant to affect"}
+The builder does not close the candidate as a plate. The verify step does.
+
+
+VERIFY (numbers)
+A script, written once and reused, that does not import the candidate's own
+code. A small agent runs it and writes the summary.
+Reads: the surface file, the parent's surface, CLAIMS.json, the pack's
+  measures, the protected list.
+Recomputes: fixed heights and water stages exact; masks; restart readback;
+  each named tributary head's route and where it ends, by identity and not
+  by count; cells changed and by how much; every pack measure; each
+  expect_measured figure in the claim sheet.
+Writes VERIFY.json:
+    {"candidate": "C-00N", "surface_sha256": "...",
+     "claims_sha256": "...",   hash of the claim sheet actually checked
+     "passed": true,            fixed checks on the saved surface
+     "claims_supported": true,  every claimed figure reproduced within the
+                                stated tolerance and every protected feature
+                                the builder said was kept is kept
+     "summary": "three lines: what moved, what did not, anything lost",
+     "measures": {...}, "heads": [...], "tokens": 0}
+Then closes: loop.py close C-00N --plate ... --surface ... --claims ...
+  --verify ... --seconds ...
+A failed check or an unsupported claim closes the candidate as failed. Do not
+soften either into a note.
+
+
+VISUAL (eyes)
+Reads: one image sheet made by script with three unlabeled terrain panels in
+  shuffled order (parent, last author-approved, candidate) and the reference
+  panels for the target canyon type, all at one scale and lighting; the
+  defect statement; the protected list. It is not given the claim sheet, the
+  verify summary, candidate numbers or any earlier verdict.
+Answers, for the defect and for each protected feature: which panel is
+  closest to the references, where on the panel it sees this, and what is
+  still wrong, most serious first. "No visible difference" and "cannot tell"
+  are valid answers and are preferred to a guess.
+The controller then unshuffles and records:
+  loop.py FILE visual C-00N --blind-key KEY --sheet PNG --ranking REVIEW.json --tokens N
+  REVIEW.json contains ranking (best-to-worst tiers, e.g. [["B"],["A","C"]], or null for cannot tell) and observation. Use [A], [B] or [C] in observations. The controller verifies the sheet hash and resolves roles before recording the finding.
+Control: on the first candidate of every release, and every fourth after,
+  the reviewer is also given an identical pair and a deliberately damaged
+  copy without being told. Record: loop.py control pass|fail "what happened".
+
+
+GOAL (purpose)
+Reads: loop.py FILE goal-card ID --root REPO, with the defect, protections, verified target measurements and visual evidence.
+Apply GOAL-RUBRIC.md verbatim for every pair. The controller provides the same rubric and a card containing only the target, blind visual observation and verified evidence. No case-specific disposition advice. One tiebreak is available before disposition if evidence is ambiguous.
+Submit the six JSON fields from the card using loop.py FILE goal ID --reply REPLY.json --root REPO. The controller checks role attribution and measured protections before saving its evidence summary. On the third revision name the best plate.
+
+WHEN THE TOOL PRINTS "SURFACE TO THE AUTHOR" OR "STOP"
+Stop work. Put one card on the board for the author: the decision needed,
+the three panels with the reference, what improved by measure, what is still
+wrong, what was tried, and a recommended default. Do not open another
+candidate until the author answers or the stop is cleared on their words.
+
+

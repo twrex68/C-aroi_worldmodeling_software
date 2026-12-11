@@ -1,0 +1,48 @@
+{
+  "agents": {
+    "verify": {
+      "status": "passed",
+      "note": "VERIFY passed: 29/29 checks true; 0 failed, 0 lost heads, and 0 unsupported claims.\nAll 23 heads retained with identical parent/candidate routes; 4 heads use a corridor. Hydraulic readback: 591,361 donors checked, 0 uphill-edge increases.\nProtection: 12,510 fixed samples, 350 m inherited bench, and 11.418 m fine-detail p90; wet-stage changes 0. Wall curvature 6.666 to 5.033 m; fine relief p90 12.111 to 11.418 m. Longest bench 350 to 350 m. Lost head IDs []. Fixed checks True. Unsupported [].",
+      "tokens": 4881
+    },
+    "visual": {
+      "status": "complete",
+      "note": "candidate softens some stepped cuts on the central and upper slopes while retaining the main branching terrain, though some fine relief is muted. parent and anchor retain sharper detail but have more pronounced repetitive steps. All three remain more regular than the Earth guides.",
+      "tokens": 2919
+    },
+    "goal": {
+      "status": "pass",
+      "note": "Candidate compared with parent: better. Named branches: held. Connected heads: parent 4, candidate 4, traced 23. Protected bench: held. Continuous width: parent 350 m, candidate 350 m, required minimum 350 m.",
+      "tokens": 28979
+    }
+  },
+  "note": "C-005 and C-008 at 108,000 years. 48.20 of 900 owner seconds used. Retrospective correction: 307 downstream spill-path receivers changed despite the complete-preservation claim. See the C-010 audit hold.",
+  "plates": {
+    "comparison": {
+      "path": "candidate_r2/out/COMPARISON.png",
+      "sha256": "d7c678130c544b08110d47cefa6f8e7cb7b8e9c187493dab947ceb0b781974a8"
+    },
+    "main": {
+      "path": "verify_r1/out/blind/73d8c0eeb83202.png",
+      "sha256": "27da875dcf471eeb8065e38783c4f515c9cc4d0c27b26ef4071bb11090a273fa",
+      "mapping": "A = parent, B = candidate, C = anchor",
+      "decision": "Main comparison · [[\"B\"], [\"A\", \"C\"]]",
+      "note": "[B] softens some stepped cuts on the central and upper slopes while retaining the main branching terrain, though some fine relief is muted. [A] and [C] retain sharper detail but have more pronounced repetitive steps. All three remain more regular than the Earth guides."
+    },
+    "identical": {
+      "path": "verify_r1/out/blind/d041941ff01dbc.png",
+      "sha256": "7a6298b81331cac880a02be4fcbb27e91349c1881c08678c20e7ac60a92b41b2",
+      "mapping": "A = copy2, B = copy3, C = copy1",
+      "decision": "Control passed · [[\"A\", \"B\", \"C\"]]",
+      "note": "[A], [B] and [C] are visually difficult to distinguish. All retain branching and fine relief, but repeated parallel steps remain conspicuous on the slopes compared with the Earth guides."
+    },
+    "damaged": {
+      "path": "verify_r1/out/blind/b93e6bd636ccd7.png",
+      "sha256": "90d5db4cdb7f3eea2f1abebd5e65bf810dbda751a99e782a6c901b0fcabf9aa2",
+      "mapping": "A = damaged, B = intact2, C = intact1",
+      "decision": "Control passed · [[\"B\", \"C\"], [\"A\"]]",
+      "note": "[B] and [C] retain branching channels and fine relief, but both have prominent repetitive stepped cuts across the slopes. [A] loses nearly all branching, benches and fine relief to blur."
+    }
+  },
+  "status": "Reviewed · pass"
+}

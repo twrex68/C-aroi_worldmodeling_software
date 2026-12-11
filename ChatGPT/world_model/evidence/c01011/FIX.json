@@ -1,0 +1,16 @@
+{
+  "id": "C-010",
+  "parent": "C-008",
+  "parent_sha": "32d69434e706e9e69e04988b50d49d497ab32e18cc8ba2a8abd4ae9a8fd3ef57",
+  "age": 108000,
+  "change": "Excavate connected native sidewall flow lines of four or more 50 m cells and at least 16 contributing cells; accumulate and deposit material on adjacent wall shoulders. These lines can end in the inherited local basins.",
+  "visible": "Look for coherent gullies crossing repetitive ledges along the valley walls. Whether they connect to a main branch must be judged separately.",
+  "metrics": {
+    "wall_curvature_m": "Context metric, mean absolute Laplacian after Gaussian smoothing with sigma 1.2 cells on the original interior wall mask.",
+    "fine_detail_p90_m": "90th percentile of absolute height minus Gaussian 0.75 cell; minimum 90% of parent.",
+    "longest_gentle_m": "350 m minimum on protected fixed section.",
+    "gully_relief_mean_m": "Mean Gaussian 4-cell elevation minus raw elevation on original dry walls with 24 through 2400 upstream cells (including self), from original hydraulic receivers. Expected increase."
+  },
+  "protected": "All 23 parent named hydraulic paths and terminal assignments, both western principals, route neighborhoods, fixed terrain, original wet cells, and rim-to-river section.",
+  "implementation": "First attempt found no editable eligible flow lines reaching either principal at this threshold. Repair uses only actual existing lines of at least four contiguous receivers, ending where the parent network ends. Other parameters and protections held."
+}

@@ -47,7 +47,8 @@ def row(root, c):
                 estimate="Reported ETA" if c.get("eta") else "Estimated finish · run budget",
                 end=c.get("closed"), percent=100 if c["state"] == "plate" else c.get("progress", 0),
                 author=c.get("author"), critic=c.get("critic"), failure=c.get("failure"),
-                revision=revision, diagnostic=bool(diagnostic(root,c)), image=bool(path))
+                round=c.get("round", 1), verify=c.get("verify"), visual=c.get("visual"),
+                goal=c.get("goal"), tiebreak=c.get("tiebreak"), revision=revision, diagnostic=bool(diagnostic(root,c)), image=bool(path))
 
 
 def history(root):
@@ -59,6 +60,101 @@ def history(root):
                  percent=100 if t["status"] == "pass" else 0)
             for t in sorted(json.loads(p.read_bytes())["tickets"],
                             key=lambda t: t.get("closed_at") or "", reverse=True)]
+
+
+def replay_snapshot(root, directory="shadow_replay"):
+    """Only labeled public fields reach the dashboard."""
+    def obj(value):
+        return value if isinstance(value, dict) else {}
+    def fields(value, *names):
+        row = obj(value)
+        return {k: row[k] for k in names if isinstance(row.get(k), str)}
+    trial = directory in ("progress_trial", "attribution_trial")
+    if not trial and directory != "shadow_replay":
+        raise ValueError("Unknown review feed")
+    path = root / "ChatGPT/world_model/loop" / directory / "PUBLIC.json"
+    try:
+        data = json.loads(path.read_bytes())
+        if not isinstance(obj(data).get("tickets"), dict):
+            raise ValueError("Invalid replay feed")
+    except FileNotFoundError:
+        return None
+    except (OSError, ValueError):
+        return dict(tickets={}, controls={}, summary={"status": "Telemetry unavailable"})
+    tickets = {}
+    for cid, ticket in data["tickets"].items():
+        if not re.fullmatch(r"C-[0-9]{3}" if trial else r"C-00[2-7]", cid):
+            continue
+        agents = {}
+        for role in ("verify", "visual", "goal"):
+            agent = obj(obj(obj(ticket).get("agents")).get(role))
+            stats = fields(agent, "status", "note", "updated")
+            n = agent.get("tokens")
+            stats["tokens"] = n if type(n) is int and n >= 0 else None
+            agents[role] = stats
+        tickets[cid] = dict(fields(ticket, "disposition"), agents=agents)
+    controls = obj(data.get("controls"))
+    return dict(tickets=tickets, summary=fields(data.get("summary"), "status", "note"),
+                controls={k: fields(controls[k], "status", "note")
+                          for k in ("identical", "damaged") if k in controls})
+
+
+REVIEW_IMAGES = ("main", "identical", "damaged", "comparison", "profile")
+
+
+def live_review(root, ticket, image_request=None):
+    """Expose the published review fields. Serve the exact bytes bound to a plate URL."""
+    if not re.fullmatch(r"C-[0-9]{3}", ticket):
+        return None
+    evidence = root / "ChatGPT/world_model/evidence"
+    matches = list(evidence.glob(f"c{ticket[2:]}[0-9][0-9]/DASHBOARD.json"))
+    if len(matches) != 1:
+        return None
+    manifest_path = matches[0].resolve()
+    directory = matches[0].parent.resolve()
+    if not directory.is_relative_to(root) or manifest_path.parent != directory:
+        return None
+    try:
+        manifest = json.loads(manifest_path.read_bytes())
+    except (FileNotFoundError, ValueError, OSError):
+        return None
+    if not isinstance(manifest, dict):
+        return None
+
+    def strings(record, keys):
+        return {key: record[key] for key in keys if isinstance(record.get(key), str)}
+
+    plates = {}
+    for name in REVIEW_IMAGES:
+        entry = manifest.get("plates", {}).get(name) if isinstance(manifest.get("plates"), dict) else None
+        if not isinstance(entry, dict):
+            continue
+        info = strings(entry, ("mapping", "decision", "note"))
+        digest, relative = entry.get("sha256"), entry.get("path")
+        if isinstance(digest, str) and re.fullmatch("[a-f0-9]{64}", digest) and isinstance(relative, str):
+            path = (directory / relative).resolve()
+            if path.is_relative_to(directory) and path.suffix.lower() == ".png" and path.is_file():
+                info["url"] = f"/review-plate/{ticket}/{name}/{digest}"
+                if image_request == (name, digest):
+                    blob = path.read_bytes()
+                    return blob if sha256(blob).hexdigest() == digest else None
+        plates[name] = info
+    if image_request is not None:
+        return None
+    agents = {}
+    for role in ("verify", "visual", "goal"):
+        agent = manifest.get("agents", {}).get(role) if isinstance(manifest.get("agents"), dict) else None
+        if not isinstance(agent, dict):
+            agent = {}
+        info = strings(agent, ("status", "note", "updated"))
+        count = agent.get("tokens")
+        info["tokens"] = count if type(count) is int and count >= 0 else None
+        agents[role] = info
+    result = {**strings(manifest, ("status", "note")), "agents": agents, "plates": plates}
+    if isinstance(manifest.get("handoff"), dict):
+        result["handoff"] = strings(manifest["handoff"], ("summary", "stalled", "decision", "recommendation"))
+    return result
+
 
 
 def server(root=ROOT, record=HERE / "CANDIDATES.json", port=8765):
@@ -92,7 +188,13 @@ def server(root=ROOT, record=HERE / "CANDIDATES.json", port=8765):
                 data = loop.load(record)
                 if route == "/api":
                     return self.reply(200, dict(workspace=str(HERE), token=token, candidates=[row(root,c) for c in reversed(data["candidates"])],
-                                                history=history(root), stops=loop.stops(data), window=data.get("window")))
+                                                liveReviews={c["id"]: value for c in data["candidates"] if (value := live_review(root,c["id"])) is not None}, replay=replay_snapshot(root), trial=replay_snapshot(root, "progress_trial"),
+                                                attribution=replay_snapshot(root, "attribution_trial"), history=history(root), summary=loop.summary(data), stops=loop.stops(data), window=data.get("window")))
+                matched = re.fullmatch(r"/review-plate/(C-\d{3})/([a-z]+)/([0-9a-f]{64})", route)
+                if matched and any(c["id"] == matched[1] for c in data["candidates"]):
+                    blob = live_review(root, matched[1], (matched[2], matched[3]))
+                    if blob is not None:
+                        return self.reply(200, blob, "image/png")
                 if re.fullmatch(r"/(plate|diagnostic)/C-\d+", route):
                     c = next((c for c in data["candidates"] if c["id"] == route.split("/")[-1]), {})
                     path = diagnostic(root,c) if route.startswith("/diagnostic/") else artifact(root,c)
