@@ -42,6 +42,16 @@
    "review_tokens_each": 65000,
    "from_index": 8,
    "automatic_progress": true
+  },
+  {
+   "date": "2026-12-11 14:36",
+   "candidates": 5,
+   "seconds": 4500,
+   "words": "Release the next batch from C-011. Start C-014 by smoothing the sharp ledge crossings without making individual crossings sharper. Keep the broad valley shape and drainage checks, and continue blind review until a stop condition.",
+   "review_tokens": 325000,
+   "review_tokens_each": 65000,
+   "from_index": 13,
+   "automatic_progress": true
   }
  ],
  "candidates": [
@@ -522,6 +532,70 @@
     "best": "",
     "tokens": 1952
    }
+  },
+  {
+   "id": "C-014",
+   "lane": "canyon",
+   "state": "plate",
+   "opened": "2026-12-11 14:36",
+   "parent": "C-011",
+   "defect": "Sharp stepwise elevation changes persist where tributary hollows cross ledges; the broad, organic valley form is improving.",
+   "change": "Limit the correction at each frozen tributary and ledge crossing so no individual grade jump increases; smooth the sharp transitions while retaining broad valley shape and drainage.",
+   "thread": "T-005",
+   "round": 2,
+   "fixes": 0,
+   "automatic_progress": true,
+   "goal_format": "grounded-v1",
+   "required_verify_checks": [
+    "complete_parent_spill_path_geometry_and_receivers",
+    "original_c005_spill_path_geometry_and_receivers",
+    "gully_principal_membership_exact",
+    "original_c005_gully_principal_membership_exact",
+    "original_c011_crossing_cohort_exact",
+    "original_c011_crossing_profile_grades_nonincreasing",
+    "original_c011_crossing_receivers_exact",
+    "original_c011_routed_crossing_grades_nonincreasing",
+    "original_c011_all_crossing_grades_nonincreasing"
+   ],
+   "progress": 60,
+   "closed": "2026-12-11 14:39",
+   "seconds": 25.54564279999977,
+   "plate": "ChatGPT/world_model/evidence/c01411/candidate_r1/out/COMPARISON.png",
+   "surface": "ChatGPT/world_model/evidence/c01411/candidate_r1/out/LATEST-COMPLETE-50m.npz",
+   "claims": "ChatGPT/world_model/evidence/c01411/candidate_r1/out/CLAIMS.json",
+   "verify": {
+    "report": "ChatGPT/world_model/evidence/c01411/reviews/VERIFY.json",
+    "report_sha256": "eea4911e47b73b8b2a03661c10702ec4abe317ce4bb700dfdbbcdc5224df8987",
+    "passed": true,
+    "claims_supported": true,
+    "summary": "Mean crossing grade jump 0.5852 to 0.5788 m/m. Parent gully memberships changed 0 of 7750. Fine detail 11.779 to 11.699 m. Bench 350 to 350 m. Lost heads []. Claims unsupported [].",
+    "tokens": 7453
+   },
+   "checks": "pass",
+   "visual_binding": {
+    "key_sha256": "352e826eef0d1fba8ca6b3d19f0b7810269e76c8fffdc89ffbc07d740ff5f69c",
+    "sheet_sha256": "f5d0e29eec45b67e3aa73d3e3b90bd3ed5be0d65f87a5d42c77e91bb811afd2e",
+    "ranking_sha256": "939d2a036fc6ad3898d4d6e524e3c8d8b382ce6f31778c249ef694fb905d4017"
+   },
+   "visual": {
+    "verdict": "same",
+    "note": "anchor has a smaller final drop at crossing 3 than parent and candidate, but its approach to that drop is nearly level, so a sharp change in grade is still visible. The circled profiles look alike, and all three preserve the tributary branches and benches in the valley view. I see no consistent advantage across the crossings.",
+    "date": "2026-12-11 14:39",
+    "tokens": 34151
+   },
+   "critic": {
+    "verdict": "same",
+    "note": "anchor has a smaller final drop at crossing 3 than parent and candidate, but its approach to that drop is nearly level, so a sharp change in grade is still visible. The circled profiles look alike, and all three preserve the tributary branches and benches in the valley view. I see no consistent advantage across the crossings.",
+    "date": "2026-12-11 14:39"
+   },
+   "goal": {
+    "disposition": "revise",
+    "note": "Candidate compared with parent: same. Named branches: held. Connected heads: parent 4, candidate 4, traced 23. Protected bench: held. Continuous width: parent 350 m, candidate 350 m, required minimum 350 m.",
+    "date": "2026-12-11 14:40",
+    "suggest": "Revise the requested terrain feature and compare it at the same scale.",
+    "best": "",
+    "tokens": 2017
+   }
   }
  ],
  "review_installation_pending": false,
@@ -584,6 +658,12 @@
    "note": "{'identical': True, 'damaged': True}",
    "date": "2026-12-11 12:09",
    "candidate": "C-013"
+  },
+  {
+   "result": "pass",
+   "note": "{'damaged': True, 'identical': True}",
+   "date": "2026-12-11 14:39",
+   "candidate": "C-014"
   }
  ],
  "baseline": "C-011",
@@ -619,7 +699,12 @@
    "complete_parent_spill_path_geometry_and_receivers",
    "original_c005_spill_path_geometry_and_receivers",
    "gully_principal_membership_exact",
-   "original_c005_gully_principal_membership_exact"
+   "original_c005_gully_principal_membership_exact",
+   "original_c011_crossing_cohort_exact",
+   "original_c011_crossing_profile_grades_nonincreasing",
+   "original_c011_crossing_receivers_exact",
+   "original_c011_routed_crossing_grades_nonincreasing",
+   "original_c011_all_crossing_grades_nonincreasing"
   ]
  }
 }
