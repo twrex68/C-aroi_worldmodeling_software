@@ -1,0 +1,56 @@
+test_board (test_review_batch.ReviewControls.test_board) ... ok
+test_both_orders_and_failures (test_review_batch.ReviewControls.test_both_orders_and_failures) ... ok
+test_attribution_uses_separate_feed (test_browser.BrowserReview.test_attribution_uses_separate_feed) ... ok
+test_cap_and_stale_claims (test_browser.BrowserReview.test_cap_and_stale_claims) ... ok
+test_cli_preserves_concurrent_updates (test_browser.BrowserReview.test_cli_preserves_concurrent_updates) ... FAIL
+test_discovers_current_ticket_and_preserves_prior_review (test_browser.BrowserReview.test_discovers_current_ticket_and_preserves_prior_review) ... ok
+test_empty_and_static (test_browser.BrowserReview.test_empty_and_static) ... ok
+test_failed_diagnostic_is_visible_but_cannot_receive_verdict (test_browser.BrowserReview.test_failed_diagnostic_is_visible_but_cannot_receive_verdict) ... ok
+test_failed_live_ticket_still_exposes_its_hash_bound_judged_sheet (test_browser.BrowserReview.test_failed_live_ticket_still_exposes_its_hash_bound_judged_sheet) ... ok
+test_grounded_visual_tie_is_revised_without_author_escalation (test_browser.BrowserReview.test_grounded_visual_tie_is_revised_without_author_escalation) ... ok
+test_historical_copy_review_chain (test_browser.BrowserReview.test_historical_copy_review_chain) ... ok
+test_origin_and_missing_artifact (test_browser.BrowserReview.test_origin_and_missing_artifact) ... ok
+test_progress_and_estimate (test_browser.BrowserReview.test_progress_and_estimate) ... ok
+test_review_roundtrip_and_stale_review (test_browser.BrowserReview.test_review_roundtrip_and_stale_review) ... ok
+test_second_false_report_stops_and_go_live_gate (test_browser.BrowserReview.test_second_false_report_stops_and_go_live_gate) ... ok
+test_shadow_feed_fresh_on_poll_without_exposing_private_fields (test_browser.BrowserReview.test_shadow_feed_fresh_on_poll_without_exposing_private_fields) ... ok
+test_trial_pairs_are_independent_allowlisted_and_read_only (test_browser.BrowserReview.test_trial_pairs_are_independent_allowlisted_and_read_only) ... ok
+test_unbound_visual_and_false_protection_leave_registry_untouched (test_browser.BrowserReview.test_unbound_visual_and_false_protection_leave_registry_untouched) ... ok
+test_key_order_determines_direction (test_goal_card.BlindRankTests.test_key_order_determines_direction) ... ok
+test_refuse_incomplete_or_ambiguous_ranking (test_goal_card.BlindRankTests.test_refuse_incomplete_or_ambiguous_ranking) ... ok
+test_card_uses_measured_values_and_excludes_verdict (test_goal_card.GoalCardTests.test_card_uses_measured_values_and_excludes_verdict) ... ok
+test_same_instructions_on_pass_and_loss (test_goal_card.GoalCardTests.test_same_instructions_on_pass_and_loss) ... ok
+test_candidate_and_parent_cannot_be_reversed_even_if_both_hold (test_goal_card.GroundedDecisionTests.test_candidate_and_parent_cannot_be_reversed_even_if_both_hold) ... ok
+test_false_held_bench_blocked_even_for_revise (test_goal_card.GroundedDecisionTests.test_false_held_bench_blocked_even_for_revise) ... ok
+test_missing_protection_fails_closed (test_goal_card.GroundedDecisionTests.test_missing_protection_fails_closed) ... ok
+test_protection_loss_overrides_visual_gain_and_equal_counts (test_goal_card.GroundedDecisionTests.test_protection_loss_overrides_visual_gain_and_equal_counts) ... ok
+test_tie_rule_requires_all_protections_and_an_actual_ranking (test_goal_card.GroundedDecisionTests.test_tie_rule_requires_all_protections_and_an_actual_ranking) ... ok
+test_visible_gain_with_supported_checks_can_pass (test_goal_card.GroundedDecisionTests.test_visible_gain_with_supported_checks_can_pass) ... ok
+test_visual_tie_with_improved_proxy_returns_for_revision (test_goal_card.GroundedDecisionTests.test_visual_tie_with_improved_proxy_returns_for_revision) ... ok
+test_pass_alone_advances_silently_in_automatic_mode (test_automatic_progress.AutomaticProgressTests.test_pass_alone_advances_silently_in_automatic_mode) ... ok
+test_recovery_plate_requires_original_and_parent_checks (test_automatic_progress.AutomaticProgressTests.test_recovery_plate_requires_original_and_parent_checks) ... ok
+test_retrospective_hold_survives_release_and_historical_approval (test_automatic_progress.AutomaticProgressTests.test_retrospective_hold_survives_release_and_historical_approval) ... ok
+test_uncertainty_and_third_revision_still_surface (test_automatic_progress.AutomaticProgressTests.test_uncertainty_and_third_revision_still_surface) ... ok
+
+======================================================================
+FAIL: test_cli_preserves_concurrent_updates (test_browser.BrowserReview.test_cli_preserves_concurrent_updates)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\.claude\worktrees\obligations-registry\ChatGPT\world_model\loop\test_browser.py", line 361, in test_cli_preserves_concurrent_updates
+    self.assertEqual([p.wait(timeout=20) for p in jobs],[0,0])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [0, 101] != [0, 0]
+
+First differing element 1:
+101
+0
+
+- [0, 101]
+?     - -
+
++ [0, 0]
+
+----------------------------------------------------------------------
+Ran 33 tests in 9.116s
+
+FAILED (failures=1)

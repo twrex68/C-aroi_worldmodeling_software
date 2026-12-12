@@ -14,7 +14,7 @@ on the plate is the only measure of progress.
     python loop.py FILE tiebreak C-004 "the one extra test and its result"
     python loop.py FILE goal C-004 revise "what is wrong" --suggest "what to try" [--tokens N]
     python loop.py FILE protect "feature the author praised" --source C-005
-    python loop.py FILE control pass "identical pair and damaged copy both caught"
+    python loop.py FILE control C-004 visual private.json answers.json
     python loop.py FILE verdict C-004 accept "author's words"
     python loop.py FILE card C-005          (the one page a fresh chat reads)
     python loop.py FILE status
@@ -33,8 +33,10 @@ import time
 
 if __package__:
     from .record_lock import writer
+    from . import review_batch, milestones
 else:
     from record_lock import writer
+    import review_batch, milestones
 
 LANES = ("canyon", "mountain", "plain", "join")
 LANE_NAMES = {"canyon": "Canyon and mesa", "mountain": "Mountain and front range",
@@ -452,6 +454,8 @@ def cmd_judge(data, a, who):
         sys.exit(a.id + " has no plate to judge.")
     if who == "critic" and a.verdict == "accept":
         sys.exit("Only the author accepts.")
+    if who == "critic" and not reviewed(c):
+        require_batch(data, c, "visual", a.verdict)
     if who == "critic" and reviewed(c):
         sys.exit("Use visual on reviewed candidates.")
     if who == "author":
@@ -481,9 +485,6 @@ def cmd_visual(data, a):
     if c.get("visual"):
         sys.exit("The visual reviewer speaks once per candidate. Use tiebreak for "
                  "the one extra test.")
-    mine=data["candidates"][release_state(data)["release"]["from_index"]:]
-    if mine.index(c)%4==0 and not any(k.get("candidate")==c["id"] and k["result"]=="pass" for k in data.get("controls",[])):
-        sys.exit("Record the blind control pair for this candidate first.")
     keyed = getattr(a, "blind_key", None)
     if c.get("goal_format") == "grounded-v1" or keyed:
         if a.verdict or a.note or not all((keyed, a.sheet, a.ranking)):
@@ -506,6 +507,7 @@ def cmd_visual(data, a):
             sys.exit("Visual evidence check failed: " + str(exc))
     elif not a.verdict or not a.note:
         sys.exit("Legacy visual review needs a verdict and observation.")
+    require_batch(data, c, "visual", a.verdict)
     c["visual"] = {"verdict": a.verdict, "note": a.note, "date": now(), "tokens": a.tokens}
     if a.verdict != "cannot_tell":
         c["critic"] = {"verdict": a.verdict, "note": a.note, "date": now()}
@@ -562,6 +564,7 @@ def cmd_goal(data, a):
         a.disposition, a.note, a.suggest = result["disposition"], result["note"], result["suggest"]
     elif not a.disposition or not a.note:
         sys.exit("Legacy goal needs a disposition and note.")
+    require_batch(data, c, "goal", None)
     vis = c["visual"]["verdict"]
     if a.disposition == "pass" and vis != "better":
         sys.exit("PASS needs a visual verdict of better. This one is %s." % vis)
@@ -595,12 +598,41 @@ def cmd_protect(data, a):
     print("Protected: " + a.feature)
 
 
+def require_batch(data, c, role, verdict):
+    records = [r for r in data.get("controls", []) if r.get("candidate") == c["id"]
+               and r.get("role") == role]
+    if not records or records[-1]["result"] != "pass":
+        sys.exit("A passing two-order batch is required for this reviewer.")
+    if records[-1]["verdict"] == "no verdict" or (verdict is not None and records[-1]["verdict"] != verdict):
+        sys.exit("No verdict. The two orders and review must agree.")
+
+
 def cmd_control(data, a):
-    data.setdefault("controls", []).append(
-        {"result": a.result, "note": a.note, "date": now(), "candidate": a.id or (data["candidates"][-1]["id"] if data["candidates"] else None)})
-    print("Reviewer control: " + a.result)
-    for s in stops(data):
-        print("STOP. " + s)
+    c = find(data, a.id)
+    if c["state"] != "plate" or c.get(a.role) or (a.role == "goal" and not reviewed(c)):
+        sys.exit("Controls require a verified plate awaiting this review.")
+    with open(a.key, encoding="utf-8-sig") as f:
+        key = json.load(f)
+    with open(a.answers, encoding="utf-8-sig") as f:
+        answers = json.load(f)
+    controls = data.setdefault("controls", [])
+    if any(r.get("candidate") == a.id and r.get("role") == a.role and
+           r["result"] == "pass" for r in controls):
+        sys.exit("Reviewer already judged this comparison.")
+    if any(r.get("batch") == key["batch"] for r in controls):
+        sys.exit("Batch already judged.")
+    result, verdict = review_batch.evaluate(key, answers, a.id, a.role)
+    controls.append(dict(result=result, verdict=verdict, date=now(), candidate=a.id,
+                         role=a.role, batch=key["batch"], key_sha256=sha256(a.key),
+                         answers_sha256=sha256(a.answers)))
+    print("Reviewer control", result, verdict)
+
+
+def cmd_milestone(data, a):
+    row = data.setdefault("milestones", {}).setdefault(str(a.number), {})
+    if row.get("author_words"):
+        sys.exit("Already closed by the author")
+    row.update(status=a.status, evidence=a.evidence, date=now())
 
 
 def cmd_card(data, a):
@@ -731,6 +763,7 @@ def html_board(data, out_path, root):
          "<p class='sub'>%s%s &middot; written %s</p>"
          % ("SAMPLE DATA, invented. " if data.get("sample") else "",
             e(data.get("window") or "window not set"), now())]
+    h.append(milestones.render(data))
     for x in s["stops"]:
         h.append("<div class='stop'><b>Stopped.</b> %s</div>" % e(x))
     seg = "".join("<i class='%s'></i>" % ("on" if l in s["accepted"] else "") for l in LANES)
@@ -830,9 +863,15 @@ def main(argv=None):
     x.add_argument("--suggest"); x.add_argument("--best", metavar="C-00N")
     x.add_argument("--tokens", type=int)
     x = sub.add_parser("protect"); x.add_argument("feature"); x.add_argument("--source")
-    x = sub.add_parser("control"); x.add_argument("result", choices=("pass", "fail"))
-    x.add_argument("note")
-    x.add_argument("--id", help="candidate given the control pair")
+    x = sub.add_parser("milestone")
+    x.add_argument("number", type=int, choices=range(1, 9))
+    x.add_argument("status", choices=("checks passed", "failed"))
+    x.add_argument("evidence")
+    x = sub.add_parser("control")
+    x.add_argument("id")
+    x.add_argument("role", choices=("visual", "goal"))
+    x.add_argument("key")
+    x.add_argument("answers")
     x = sub.add_parser("card"); x.add_argument("id")
     x = sub.add_parser("goal-card", help="emit the common progress rubric and bounded reviewer evidence")
     x.add_argument("id"); x.add_argument("--root", default=".")
@@ -873,7 +912,7 @@ def main(argv=None):
             return
         {"release": cmd_release, "audit-stop": cmd_audit_stop, "clear": cmd_clear, "open": cmd_open, "fix": cmd_fix,
      "close": cmd_close, "visual": cmd_visual, "tiebreak": cmd_tiebreak,
-     "goal": cmd_goal, "protect": cmd_protect, "control": cmd_control,
+     "goal": cmd_goal, "protect": cmd_protect, "control": cmd_control, "milestone": cmd_milestone,
      "critic": lambda d, b: cmd_judge(d, b, "critic"),
      "verdict": lambda d, b: cmd_judge(d, b, "author")}[a.cmd](data, a)
         save(a.file, data)

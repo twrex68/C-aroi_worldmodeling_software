@@ -58,6 +58,22 @@ class BrowserReview(unittest.TestCase):
         self.run_cli("close",cid,"--root",str(self.root),"--plate","plate.png",
                      "--surface","surface","--claims","claims.json","--verify","verify.json","--seconds","12")
 
+    def controls(self, cid, role, verdict):
+        import review_batch
+        pairs, answers = {}, {}
+        for kind in review_batch.KINDS:
+            for reverse in (False, True):
+                name = str(len(pairs))
+                pairs[name] = [kind, reverse, name]
+                expected = dict(real=verdict, identical="same", blur="worse", defect="worse")[kind]
+                choice = {"better":"left" if reverse else "right",
+                          "worse":"right" if reverse else "left"}.get(expected, expected)
+                answers[name] = dict(choice=choice, sha256=name)
+        key, response = self.root/"private.json", self.root/"choices.json"
+        key.write_text(json.dumps(dict(candidate=cid, role=role, batch=cid+role, pairs=pairs)))
+        response.write_text(json.dumps(answers))
+        self.run_cli("control", cid, role, str(key), str(response))
+
     def ranked_review(self,cid,verdict,note,*args):
         key,sheet,review=[self.root/name for name in ("key.json","blind.png","ranking.json")]
         sheet.write_bytes(b"fixture blind sheet")
@@ -68,6 +84,8 @@ class BrowserReview(unittest.TestCase):
         self.run_cli("visual",cid,"--blind-key",str(key),"--sheet",str(sheet),"--ranking",str(review),*args)
 
     def goal_reply(self,cid,verdict,disposition,*args):
+        if not any(r.get("batch")==cid+"goal" for r in loop.load(self.record).get("controls", [])):
+            self.controls(cid,"goal",verdict)
         path=self.root/"goal-reply.json"
         reply=dict(disposition=disposition, visual_verdict=verdict, branch_status="held",
                    bench_status="held", bench_parent_m=350, bench_candidate_m=350)
@@ -122,7 +140,7 @@ class BrowserReview(unittest.TestCase):
 
     def test_unbound_visual_and_false_protection_leave_registry_untouched(self):
         self.plate()
-        self.run_cli("control","pass","fixture controls","--id","C-001")
+        self.controls("C-001","visual","worse")
         key,sheet,review=[self.root/name for name in ("key.json","blind.png","ranking.json")]
         sheet.write_bytes(b"first sheet")
         key.write_text(json.dumps(dict(order=["parent","candidate"],sheet_sha256=loop.sha256(sheet))))
@@ -136,6 +154,7 @@ class BrowserReview(unittest.TestCase):
         self.run_cli("visual","C-001","--blind-key",str(key),"--sheet",str(sheet),"--ranking",str(review))
         observed=loop.load(self.record)["candidates"][0]["visual"]
         self.assertEqual((observed["verdict"],observed["note"]),("worse","parent has better walls."))
+        self.controls("C-001","goal","better")
         before=self.record.read_bytes()
         with self.assertRaisesRegex(SystemExit,"visual_verdict"):
             self.goal_reply("C-001","better","revise")
@@ -143,7 +162,7 @@ class BrowserReview(unittest.TestCase):
 
     def test_grounded_visual_tie_is_revised_without_author_escalation(self):
         self.plate()
-        self.run_cli("control","pass","fixture controls","--id","C-001")
+        self.controls("C-001","visual","same")
         self.ranked_review("C-001","same","Equal ledges")
         self.goal_reply("C-001","same","unsure")
         result=self.api()
@@ -178,6 +197,7 @@ class BrowserReview(unittest.TestCase):
             start(f"C-{i-1:03d}" if i>9 else None)
             self.verified_close(cid)
             self.assertEqual(self.api()["summary"]["awaiting_author"],[])
+            self.controls(cid,"visual","same")
             self.ranked_review(cid,"same","at center","--tokens","7")
             self.goal_reply(cid,"same","revise",
                          *(["--best","C-010"] if i==11 else []))
@@ -188,7 +208,7 @@ class BrowserReview(unittest.TestCase):
         start()
         self.verified_close("C-012")
         with self.assertRaises(SystemExit):self.ranked_review("C-012","cannot_tell","fog")
-        self.run_cli("control","pass","identical and damaged detected")
+        self.controls("C-012","visual","cannot_tell")
         self.ranked_review("C-012","cannot_tell","fog")
         self.goal_reply("C-012","cannot_tell","unsure")
         self.assertEqual(self.api()["summary"]["awaiting_author"],["C-012"])
@@ -196,6 +216,7 @@ class BrowserReview(unittest.TestCase):
         self.assertEqual(loop.anchor(loop.load(self.record),"baseline"),"C-005")
         start()
         self.verified_close("C-013")
+        self.controls("C-013","visual","better")
         self.ranked_review("C-013","better","[B] floor visible")
         with self.assertRaises(SystemExit):self.run_cli("goal","C-013","pass","bench held")
         self.goal_reply("C-013","better","pass")

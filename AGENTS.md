@@ -1,8 +1,23 @@
+12 December 2026. Start with ChatGPT/world_model/loop/session-start.ps1
+in .claude/worktrees/obligations-registry. The handoff at
+ChatGPT/world_model/production_research/critical_review_20261212/CODEX_HANDOFF.txt
+governs the three-day CPU measurement, eight fixed milestones and review controls.
+Only milestones 1 through 4 are exceptions to the preparation rule. Agents may
+record checks passed or failed. Only the author closes 7 and 8 or accepts ground.
+Every agent review batch needs identical, blurred and planted-defect controls
+and both orders of every comparison. Discard a reviewer missing a control.
+A flip gives no verdict. Keep the six shadow cases out of tuning. Preserve
+go-live and canyon holds. After these patches freeze the harness through
+9 January 2027. Queue proposals for before/after comparison on one real candidate.
+One GPU job at a time, 30 minutes maximum. Present workload, data and expected
+time and wait for the author's yes each time. Surface every install separately.
+No production, acceptance, checkout consolidation or removal is released.
+
 Current amendment dated 1 December 2026: read prompts/CEAROI_CURRENT_GATES.txt
 before the historical rules below. The author accepted audit checkpoint
 section 4. Larger model/token work needs justified prior approval. Default
 tests use approximately 30 percent aggregate CPU and RAM, up to 30 minutes;
-GPU use needs separate clarification. Every removal needs prior approval of
+GPU use needs individual approval. Every removal needs prior approval of
 an explained, named set, including duplicates and temporary files. The author
 governs decisions. Review documents use ODT, sheets ODS, simple notes plain text.
 
@@ -82,7 +97,7 @@ Source for this section: `ChatGPT/world_model/obligations/records/AUTHOR_ANSWERS
 - **Roles.** Codex is the primary code writer (D-34). Claude is advisory and makes no project edits unless the author approves a scoped task. Root ruling files, this file and the state manifest are the integrator's.
 - **Working law.** `consulting - claude/proposed_prompts/CEAROI_OPERATING_LAW.md` (adopted by the author, 18 October). For physical-model work, `prompts/CEAROI_MASTER_PROMPT_physical.md`.
 - **Repository.** All work goes to https://github.com/twrex68/C-aroi_worldmodeling_software. Local test attestations replace hosted checks (13 November). A green suite is software evidence, not terrain acceptance.
-- **Tests.** Author amendment, 30 November: default bounded tests may use approximately 30 percent aggregate CPU and RAM for up to 30 minutes. Larger allocations/longer runs need approval; GPU is separately unresolved. Approved long work reports progress at least every 30 minutes. Explicit storage, scientific, attempt and layout gates remain separate. Check actual launcher enforcement and concurrent allocations. Use `ChatGPT/world_model/.venv/Scripts/python.exe` and `tools/run_contract_tests_v5.py` for the world-model suite; the solver must import or the run fails. The runner needs both `ChatGPT` and `v3_new_world/modeling/scripts` on `PYTHONPATH`; a wrong invocation is not a result.
+- **Tests.** Author amendment, 30 November: default bounded tests may use approximately 30 percent aggregate CPU and RAM for up to 30 minutes. Larger allocations/longer runs need approval; GPU needs individual approval. Approved long work reports progress at least every 30 minutes. Explicit storage, scientific, attempt and layout gates remain separate. Check actual launcher enforcement and concurrent allocations. Use `ChatGPT/world_model/.venv/Scripts/python.exe` and `tools/run_contract_tests_v5.py` for the world-model suite; the solver must import or the run fails. The runner needs both `ChatGPT` and `v3_new_world/modeling/scripts` on `PYTHONPATH`; a wrong invocation is not a result.
 - **Installs.** "do not install anything without surfacing it to me first" (R119-2, restating R15-11).
 - **Provenance.** Every producer runs through the tracked-run mechanism and every export carries its provenance (R15, R73-1).
 - **Preserve approved construction.** Keep and commit the complete code and reproducible input identities that generate approved terrain forms. Recover the full F3 construction as the quality baseline; selected helpers or a picture do not preserve it. Source: author, 29 November, `ChatGPT/world_model/obligations/records/F3_RECOVERY_ARCHITECTURE_2026-11-29.md`.

@@ -68,9 +68,7 @@ Answers, for the defect and for each protected feature: which panel is
 The controller then unshuffles and records:
   loop.py FILE visual C-00N --blind-key KEY --sheet PNG --ranking REVIEW.json --tokens N
   REVIEW.json contains ranking (best-to-worst tiers, e.g. [["B"],["A","C"]], or null for cannot tell) and observation. Use [A], [B] or [C] in observations. The controller verifies the sheet hash and resolves roles before recording the finding.
-Control: on the first candidate of every release, and every fourth after,
-  the reviewer is also given an identical pair and a deliberately damaged
-  copy without being told. Record: loop.py control pass|fail "what happened".
+Use the two-order packet in README.txt for each visual and goal reviewer. A missed control discards that batch. An order flip gives no verdict.
 
 
 GOAL (purpose)

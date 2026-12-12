@@ -1,3 +1,5 @@
+**12 December 2026.** The nine-catchment replay reached 6,281 cells/s including launch. Measurement stopped at milestone 2. The three harness patches passed 33 tests. See ChatGPT/world_model/evidence/m12/RESULT.txt. Freeze through 9 January 2027.
+
 **9 December 2026 (D-127).** The author approved installation of the candidate loop. The ticket queue is closed. No candidate or terrain run was released.
 
 **6 December, LP-T003 PASS.** Reviewed all 105 districts and 111 contacts. Both signed trunks require marine, LP-E023, then LP-E002. Fourteen districts have local terminal evidence and nine borders have opposing marked reach directions. Five jobs, 3.456419 owner seconds. Ten closes audited. LP-T004, production and full attempts 26/27 stay held. [Receiving order](ChatGPT/world_model/evidence/t00306/RECEIVING_ORDER.odt)

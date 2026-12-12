@@ -1,0 +1,38 @@
+12 December 2026. Measurement stopped under section B of CODEX_HANDOFF.txt.
+
+Nine separate jobs replayed 175,140 dry cells in 204.278 s. One batch took
+27.882 s, 6,281 cells/s against the 7,500 stop and 15,140 plan rate. To
+reach 7,500 the launcher must finish within 23.352 s. The owned process alone
+used 11.334 s (15,453 cells/s) excluding surrounding gates. Keep both gates.
+No kernel timing or family storage sampling followed. F: was unavailable.
+
+summarize.ps1 produces timing.csv. The stopwatch covers run_job.ps1 from
+invocation to return. Launch is residual wall including both registry passes,
+imports, supervision and teardown. Controls include regional initialization
+and neighboring inputs. Graph covers per-catchment sample(). Solve includes
+internal flow work except check_routes and generated_metric_summary, which
+count as checks along with saved readback. Export is local lossless NPZ.
+This single-size replay excludes search, larger-pad qualification and F:
+publication. Only distinct owned dry samples count, excluding padding and sea.
+
+Inputs are is28/check_r6/out/READY.json SHA256
+77da67f93da4a9332838913c9de6e07b1394abce175ff8b971303f853b230fd9
+and its packets with lp_plain_catchment.py at b596a8667ee15661130e6ec6467dcf7a6dcf83ad.
+Block 24/74 lookup identified staged D-112 mega rivers and outlet grades.
+The is28 declaration preserves D-114 exceptions. Its historical scope does
+not authorize publication here. The gate flagged 24 unlocated rows and
+15 unresolved corridors. No production or acceptance applies.
+
+Each successful job rechecked commit and packet hashes, constructor gates,
+dry counts and every exported array against the originals including NaNs.
+Two failed jobs remain excluded. a_r1 lacked output creation and traceback
+capture. f_r1 disagreed on divide_collar_m. The f and g commits identify
+paired_producer.py whose adjoining_ground predates the triple junction fix.
+f_r2 onward selects that exact function for those two packets only.
+The first five use no adjoining packets. No tolerance was introduced.
+
+In ../h12 check_r1 needed an explicit work directory. check_r2 passed 32/33,
+with one CLI child exit 101 under the five-process cap. check_r3 using two
+CPU slots passed 33/33. Session smoke passed here and refused the main tree.
+The board uses rr46 dry area and zero explicitly recorded accepted LP km².
+Harness frozen through 9 January 2027. Go-live and canyon holds unchanged.
