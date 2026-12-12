@@ -1,0 +1,42 @@
+12 December 2026. Milestone 2 passes for one mixed plains batch.
+
+Author "approved proceed" after the proposal to amortize launch over more
+distinct ground. The existing launcher processed 305,820 dry cells in
+34.8951 seconds, or 8,764 cells/s. That clears 7,500 by 16.9% and leaves
+5.881 seconds of margin. It reaches 57.9% of the 15,140 planning rate.
+This single replay does not establish sustained production throughput.
+
+The is28 census qualified only nine complete regional basins. All nine
+remain in the batch, unchanged at 175,140 dry samples. The additional
+130,680 dry samples come from all six verified co28 coastal strips in
+block 24/74. Tracing steepest descent on the reconstructed elevations
+found 121 marine receivers per strip, 726 local outlet catchments total.
+These routes terminate inside the strips. Their full upstream extent
+outside the footprints is unproven. No extra whole regional basin is
+claimed. The earlier nine-basin result remains 6,819 cells/s (pb12).
+Both the size and composition changed, so the gain cannot be attributed
+to batching alone.
+
+Each of four groups ran inside the same owner with one native thread.
+The 8.482 s owner time includes copying and checking the prior m12 Numba
+cache, both producers, receiver and metric checks and compressed output.
+The outer stopwatch covered run_job.ps1 from invocation through return,
+including both registry checks. The other 26.413 s exceed the 20.199 s
+available at the planning rate for this footprint even with zero solve
+time. The next diagnostic priority is the launcher overhead. Keep both
+gates and the harness freeze.
+
+The existing 24/74 lookup and full-sheet s12 lookup apply. D-112 river
+controls and the D-114 declaration remain in force. No change to the
+24 unlocated rows or 15 unresolved corridors. The diagnostic used the
+previously admitted D-115 footprints only. No F: publication, new ground,
+GPU job, source admission, acceptance or storage precision change.
+
+Reproduce with the pinned sources in measure.py, cache.json and the m12
+batch cache. The four groups use the pb12 basin allocation plus every
+fourth co28 strip in ID order. The full timing is in summary.json.
+verify.ps1 checked both gate receipts, disjoint native dry ownership across
+all 15 packets (265 native locations), dry counts and all 15 SHA-256 values.
+The nine NPZ files match m12. The six journal blobs match co28/check_r2.
+Each strip also resumed exactly and reproduced the saved morphology metrics,
+strict receiver descent and 0 m marine outlets. See identities.csv.

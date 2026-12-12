@@ -1,3 +1,5 @@
+**12 December 2026.** Milestone 2 passed on a mixed plains replay. Nine whole basins and six disjoint coastal strips gave 8,764 dry cells/s including launch. All 15 packets matched. The nine-basin-only rate remains 6,819. See ChatGPT/world_model/evidence/lb12/RESULT.txt.
+
 **12 December 2026.** The four-worker replay matched all nine m12 files byte for byte. Its 6,819 cells/s missed the launcher minimum by 2.332 seconds. Milestone 2 remains failed. See ChatGPT/world_model/evidence/pb12/RESULT.txt.
 
 **12 December 2026.** After F: returned, the 144-million-cell CPU runs matched across 1, 4 and 9 threads. Storage readback verified 98 packets in 25 groups. Measurement checks passed. The 6,281 cells/s launcher stop remains. See ChatGPT/world_model/evidence/s12/RESULT.txt and evidence/k12/RESULT.txt.
