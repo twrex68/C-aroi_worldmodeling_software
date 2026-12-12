@@ -1,0 +1,36 @@
+12 December 2026. CPU kernel timing after the author's "f is back proceed".
+The earlier 6,281 cells/s launcher result and failed milestone 2 still stand.
+
+At 144 million samples the nine-thread step took 67.87 s versus 75.19 s
+with one thread. Fraction calculation fell from 12.36 to 2.10 s. Sorting
+and accumulating discharge used 40.45 s at nine threads, about 60% of the
+step. Fill, sorting, accumulation and implicit incision are serial here.
+One run per setting gives no estimate of run-to-run variance. See timing.csv.
+The owner clocks include imports, warm-up, fixture generation and checks.
+The step clocks cover one fill, routing, accumulation and incision per job.
+
+The 12,000-square plain uses 50 m spacing. Its trend ranges from 0.06 to
+0.20 m/km, with seeded 0.08 m standard-deviation noise and synthetic 1 cm
+terraces. All 5,076,052 flat horizontal edges and 46,699,666 raised cells
+repeat across runs. Boundary outlets take all 180 billion runoff units
+within floating-point error. The input, filled potential, discharge and
+result hashes match across all settings. verify.ps1 checks the receipts.
+
+kernel.py extends the starter's fill, route, accumulate and implicit step.
+The original single-receiver stack is inapplicable to split discharge.
+Use the project epsilon flood on every step, slope^1.1 fractions in the
+terrain_history move order and unit-strength, bare homogeneous rock.
+No uplift, sediment, layer changes or lake exchanges. The conditioned
+potential supplies flow directions. Incision acts on the original bed.
+A regular grid permits implicit neighbor indices, saving 4.608 GB.
+A 64-square check compares fractions, order, area, discharge and elevations
+to terrain_history._route and _incise before every full run. These rates
+cannot be substituted for complete production throughput.
+
+Inputs at b68155407
+production_research/critical_review_20261212/kernel_bench.py
+6f9251b7eb825e707d6586148d3308a35dfb89c0544c875314260ff22e5ed040
+terrain_history.py
+2d5dd98c8014f1c28578f44d7d3b75c3d64b28377d08cd4bc3461d680a1e7720
+v3_new_world/modeling/scripts/cearoi_erosion_v4.py
+88ca67f597a9c5cb4a03d09a1c07fc089fe4dc661dfb9fcd46e4cdf4ddc58343

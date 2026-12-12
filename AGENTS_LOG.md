@@ -1,3 +1,5 @@
+**12 December 2026.** After F: returned, the 144-million-cell CPU runs matched across 1, 4 and 9 threads. Storage readback verified 98 packets in 25 groups. Measurement checks passed. The 6,281 cells/s launcher stop remains. See ChatGPT/world_model/evidence/s12/RESULT.txt and evidence/k12/RESULT.txt.
+
 **12 December 2026.** The nine-catchment replay reached 6,281 cells/s including launch. Measurement stopped at milestone 2. The three harness patches passed 33 tests. See ChatGPT/world_model/evidence/m12/RESULT.txt. Freeze through 9 January 2027.
 
 **9 December 2026 (D-127).** The author approved installation of the candidate loop. The ticket queue is closed. No candidate or terrain run was released.
