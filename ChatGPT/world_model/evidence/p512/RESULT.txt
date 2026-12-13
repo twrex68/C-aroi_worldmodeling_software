@@ -1,0 +1,86 @@
+12 December 2026. Milestone 5 P12 receiving chain. Engineering checks passed.
+C-015 used the one released join candidate and both fixes. Canyon work stays held.
+No production terrain, acceptance, P14 run or new area credit.
+
+Decision
+
+The P12 handoff works at the diagnostic 50 m scale. Retain the chain for
+an unchanged transfer test when separately released. The constructor is
+the limiting step on this case. Both repairs concerned local bank grades.
+Retaining all original grades without a channel would miss the 251 dry
+flows that crossed back into the upstream district on the first surface.
+The verified footprint does not establish terrain quality over a complete
+30 km square. Keep that decision open.
+
+Open prefix_r3/out/COMPARISON.png at native size. The first row shows the
+same 32 km frame before grading, with a 120 m initial channel, and after
+feedback. The water widens. The lowland banks are hard to distinguish at
+the original lighting and true vertical scale. Hatching identifies 38,055
+excluded sample positions. All 372,826 populated positions are connected.
+The retained C-011 and C-008 canyon panels provide the controller's
+historical references only. The canyon geography is separate from P12.
+There is no blind visual or goal verdict for this release.
+
+What the saved surface proves
+
+The tt27 30 and 80 km plans agree on all 860 native samples. Of these,
+66 belong to E002 and 793 to E023, plus one marine cell. The continuous
+route crosses (3360,6221) to (3359,6221) and (3344,6331) to (3344,6332).
+Its source is (3369,6223). The historical 240.285 km runs centre to centre.
+On the 50 m chart the 4,582-point channel first enters marine water at
+239.300 km on the original station scale. The downstream-first profile
+uses the saved stage controls, tapering the last reach to that first sea
+contact. Source water is 24.028518188963204 m and all marine stages are 0 m.
+
+The local tangent chart preserves the native ownership mask with adjoining
+eligible plain in the window. Unit runoff represents contributing area.
+The sediment proxy sums local dry slope divided by 0.005, capped at five
+units per cell. It is not a physical sediment budget. Cumulative area and
+supply widen the channel. Increasing depth downstream preserves bed descent.
+These geometry laws and the seeded plain texture are diagnostic choices.
+There is no calibrated rainfall, sediment transport or elapsed erosion time.
+
+Independent verification in verify_r1/out/VERIFY.json traced strict D8 on
+both saved landscapes, flooded back through connected water from the sea,
+recomputed contribution by station, and checked the stages, bed descent,
+wet masks and claims. All 1,518,725 dry samples drain into 27,732 connected
+wet samples. No reverse or incidental dry district donor remains. Maximum
+axis depth increases from 1.2 to 3.09136 m. Feeding the new flows into the
+same equations again predicts a p95 width change of 0.15138 m and maximum
+depth change of 0.06617 m. These residuals quantify the next correction.
+They do not demonstrate convergence.
+
+Replay and scope
+
+The first grade, runoff update and corrected grade share the same before
+surface. The 30 km replay stopped after three writer batches. A fresh
+owner verified and reused all three. The 80 km replay used reverse order.
+All 7,286 and 2,958 overlapping reads matched bitwise, and both assembled
+beds and stage masks matched the saved result. This is a replay of local
+geometry from common inputs with a shared drainage solve after assembly.
+It does not demonstrate independent full hydrology solves on isolated tiles.
+The 10.20 s final build includes 2.96 s for the frame, 3.11 s for initial
+grading including compilation, 1.02 s for feedback and 1.87 s for writing.
+
+Evidence and limits
+
+build_r3/out/SURFACE.npz carries before, initial and final ground, both
+stage masks, station IDs, coordinates, ownership and load arrays. Scatter
+the packed fields at flat ids into shape, leaving missing samples masked.
+The mask includes 1,327,896 samples of the historical strip. See jobs.csv,
+identities.csv and receipts.ps1 for the local products. Owner ceilings
+were one CPU, 160 s, 12 GiB RAM and 1 GiB output per launch. The 14 jobs
+used 75.47 owner seconds in total. Peak memory was 1,347,538,944 bytes.
+The original geographic precheck required four controls, carried forward
+from dc12 before launch. The 24 unlocated rules and 15 unresolved route
+corridors remain warnings. The test_r1 entry missed loading data and was
+corrected in the test driver before measurement. For resume_r2 the contact
+diagnostic was appended after the launch copy. resume_r2_executed.py
+retains that version. The final replay uses the recorded worker.
+
+The first shared cross section reduced reverse dry donors to one. See
+resume_r2/out/CONTACT.json. The second fix steepened the same-side
+approach to the single wet step. No source, stage or receiver ruling
+changed. The author answered "approved proceed" to clearance after C-014
+for one P12 candidate only. The global controller clearance is limited by
+this instruction. No further canyon, join or transfer candidate is released.

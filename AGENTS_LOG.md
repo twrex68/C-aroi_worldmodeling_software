@@ -1,3 +1,5 @@
+**12 December 2026.** Milestone 5 P12 engineering checks passed. C-015 drains 1,546,457 samples to the prescribed sea contact. Both tile orders and the interrupted replay agree. The review frame has excluded ground. Terrain quality remains open. The one-candidate release is used and canyon work stays held. See ChatGPT/world_model/evidence/p512/RESULT.txt.
+
 **12 December 2026.** Milestone 4 checks passed on the paired hill basin. Two 400 m grids deliver 24,443.297 km² to the 22/53 crossing. The main guide captures 97.47% of major-flow edge samples within 1.2 km. Use only as regional guidance. See ChatGPT/world_model/evidence/bg12/RESULT.txt.
 
 **12 December 2026.** Milestone 3 checks passed. The read-only drainage audit reached installed water from all 485,628,878 dry samples and retained 18,037,678 edge records. No terrain or acceptance change. See ChatGPT/world_model/evidence/dc12/RESULT.txt.

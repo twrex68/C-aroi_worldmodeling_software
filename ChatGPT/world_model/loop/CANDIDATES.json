@@ -19,11 +19,16 @@
    "status": "checks passed",
    "evidence": "ChatGPT/world_model/evidence/bg12/RESULT.txt",
    "date": "2026-12-12 17:18"
+  },
+  "5": {
+   "status": "checks passed",
+   "evidence": "ChatGPT/world_model/evidence/p512/RESULT.txt",
+   "date": "2026-12-12 17:36"
   }
  },
  "schema": "lp-candidate-loop-v1",
- "window": "fr02 manufactured canyon, local 0 to 32000 m on both axes, 641 by 641 at 50 m",
- "reference": "Approved F3 v5, 26 by 22 km at native scale and lighting",
+ "window": "P12 E002 to E023 district crossing, 32 km square at 50 m. P12 join only. Canyon work held.",
+ "reference": "P12 same window before local grading against the corrected receiving chain",
  "releases": [
   {
    "date": "2026-12-09 10:42",
@@ -74,6 +79,16 @@
    "review_tokens_each": 65000,
    "from_index": 13,
    "automatic_progress": true
+  },
+  {
+   "date": "2026-12-12 17:25",
+   "candidates": 1,
+   "seconds": 900,
+   "words": "approved proceed",
+   "review_tokens": 65000,
+   "review_tokens_each": 65000,
+   "from_index": 14,
+   "automatic_progress": false
   }
  ],
  "candidates": [
@@ -618,6 +633,39 @@
     "best": "",
     "tokens": 2017
    }
+  },
+  {
+   "id": "C-015",
+   "lane": "join",
+   "state": "plate",
+   "opened": "2026-12-12 17:25",
+   "parent": "C-011",
+   "defect": "The P12 dispatch strip has no resolved valley floor or continuous banks through the district crossing.",
+   "change": "Build one downstream-controlled P12 valley and adjust its receiving geometry from upstream runoff and sediment.",
+   "thread": "T-006",
+   "round": 1,
+   "fixes": 2,
+   "automatic_progress": false,
+   "goal_format": "legacy",
+   "progress": 85,
+   "fix_notes": [
+    "Remove incidental inter-district dry shortcuts using a common bank profile at the P12 handoff. Preserve wet grades and the authorized crossing.",
+    "Grade the dry bank approach at the one-pixel wet step so the same-side descent beats the diagonal across the district contact. Retain water mask, stages and bed."
+   ],
+   "closed": "2026-12-12 17:36",
+   "seconds": 75.4719643000026,
+   "plate": "ChatGPT/world_model/evidence/p512/prefix_r3/out/COMPARISON.png",
+   "surface": "ChatGPT/world_model/evidence/p512/build_r3/out/SURFACE.npz",
+   "claims": "ChatGPT/world_model/evidence/p512/prefix_r3/out/CLAIMS.json",
+   "verify": {
+    "report": "ChatGPT/world_model/evidence/p512/verify_r1/out/VERIFY.json",
+    "report_sha256": "ff33ab5fddda1569e19c7f4b774c6befc5858bb6da4404d7f15cd9285d528667",
+    "passed": true,
+    "claims_supported": true,
+    "summary": "Both P12 stages and the graded bed descend to the marine handoff. All dry cells reach connected water. The window has excluded terrain and does not contain an unmasked 30 km square.",
+    "tokens": 0
+   },
+   "checks": "pass"
   }
  ],
  "review_installation_pending": false,
@@ -714,6 +762,11 @@
    "date": "2026-12-11 09:55",
    "after": "C-010",
    "words": "Restart from C-005 and keep C-008 as the visual target. Use the corrected spill-path and gully connectivity checks, then continue the blind review loop. Come back to me only if another stop condition is reached."
+  },
+  {
+   "date": "2026-12-12 17:25",
+   "after": "C-014",
+   "words": "approved proceed"
   }
  ],
  "required_verify_checks": {
