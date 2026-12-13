@@ -1,0 +1,33 @@
+Traceback (most recent call last):
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\.claude\worktrees\obligations-registry\ChatGPT\world_model\evidence\mt26\worker.py", line 31, in <module>
+    result=run_examples()
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\.claude\worktrees\obligations-registry\ChatGPT\world_model\production_research\test_valley_walls.py", line 36, in run_examples
+    np.testing.assert_array_equal(v[:,w//2],z[:,w//2])
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\ChatGPT\world_model\.venv\Lib\site-packages\numpy\testing\_private\utils.py", line 1128, in assert_array_equal
+    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         verbose=verbose, header='Arrays are not equal',
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         strict=strict)
+                         ^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\ChatGPT\world_model\.venv\Lib\site-packages\numpy\testing\_private\utils.py", line 988, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Arrays are not equal
+
+Mismatched elements: 5 / 141 (3.55%)
+Mismatch at indices:
+ [4]: 1887.0468230083645 (ACTUAL), 1887.0 (DESIRED)
+ [5]: 1884.4136977218825 (ACTUAL), 1883.75 (DESIRED)
+ [6]: 1881.3732428534336 (ACTUAL), 1880.5 (DESIRED)
+ [7]: 1877.790461501147 (ACTUAL), 1877.25 (DESIRED)
+ [8]: 1874.1438656252028 (ACTUAL), 1874.0 (DESIRED)
+Max absolute difference among violations: 0.87324285
+Max relative difference among violations: 0.00046437
+ ACTUAL: array([1900.      , 1896.75    , 1893.5     , 1890.25    , 1887.046823,
+       1884.413698, 1881.373243, 1877.790462, 1874.143866, 1870.75    ,
+       1867.5     , 1864.25    , 1861.      , 1857.75    , 1854.5     ,...
+ DESIRED: array([1900.  , 1896.75, 1893.5 , 1890.25, 1887.  , 1883.75, 1880.5 ,
+       1877.25, 1874.  , 1870.75, 1867.5 , 1864.25, 1861.  , 1857.75,
+       1854.5 , 1851.25, 1848.  , 1844.75, 1841.5 , 1838.25, 1835.  ,...

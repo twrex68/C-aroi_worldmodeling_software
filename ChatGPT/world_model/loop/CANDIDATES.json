@@ -206,6 +206,16 @@
    "review_tokens_each": 65000,
    "from_index": 24,
    "automatic_progress": false
+  },
+  {
+   "date": "2026-12-13 13:18",
+   "candidates": 1,
+   "seconds": 900,
+   "words": "the valleys are better, but the stepped edges and parallel valley walls still look artificial. keep the shape and roughness of C-025 and proceed with a generally applicable solution for these on stamp 106. the long valley still looks scooped and scalloped",
+   "review_tokens": 65000,
+   "review_tokens_each": 65000,
+   "from_index": 25,
+   "automatic_progress": false
   }
  ],
  "candidates": [
@@ -1339,6 +1349,67 @@
     "summary": "Summit, spill heights, perimeter and every downstream marine destination preserved.",
     "tokens": 0
    },
+   "checks": "pass",
+   "author": {
+    "verdict": "better",
+    "note": "the valleys are better, but the stepped edges and parallel valley walls still look artificial. keep the shape and roughness of C-025 and proceed with a generally applicable solution for these on stamp 106. the long valley still looks scooped and scalloped",
+    "date": "2026-12-13 13:17"
+   },
+   "visual_binding": {
+    "key_sha256": "59887774eb03ecd3633012e2515ceb4111c526d49e9c189d64d17d4ade509fff",
+    "sheet_sha256": "aef80897b4ade98fe9ce0f5e757db41af546ce63638a3873559bf064fa7e1052",
+    "ranking_sha256": "6b829fb1a741e80e68e4de38aa0e5f73e15dc7ede03fa176242724a870b24cd5"
+   },
+   "visual": {
+    "verdict": "same",
+    "note": "parent The central valley bends around a branching spur, with a sharp straight cut above and left of the bend. candidate The same bend, fine ridge detail and straight cut are visible under both lighting directions. Neither terrain has a discernible advantage.",
+    "date": "2026-12-13 13:17",
+    "tokens": 12000
+   },
+   "critic": {
+    "verdict": "same",
+    "note": "parent The central valley bends around a branching spur, with a sharp straight cut above and left of the bend. candidate The same bend, fine ridge detail and straight cut are visible under both lighting directions. Neither terrain has a discernible advantage.",
+    "date": "2026-12-13 13:17"
+   },
+   "goal": {
+    "disposition": "unsure",
+    "note": "The blind reviewer tied the images. The review card did not establish branch or bench status.",
+    "date": "2026-12-13 13:18",
+    "suggest": "",
+    "best": "",
+    "tokens": 12000
+   }
+  },
+  {
+   "id": "C-026",
+   "lane": "mountain",
+   "state": "plate",
+   "opened": "2026-12-13 13:18",
+   "parent": "C-025",
+   "defect": "Stepped edges, parallel banks and scooped scalloped walls on long valleys.",
+   "change": "Reconstruct valley sides using independent flank relief and tributary context. Check the same long valley windows and preserve C-025 shape and texture.",
+   "thread": "T-017",
+   "round": 1,
+   "fixes": 2,
+   "automatic_progress": false,
+   "goal_format": "legacy",
+   "fix_notes": [
+    "Broad diffusion erased spurs, increased mirrored sections and exposed fixed-bank slits. Preserve flank contrast, carry differential weathering downhill and keep a collar around hard controls.",
+    "Retain differential wall response while damping repeated short ribs and rounding sharp wall rims. Limit abrupt retreat near divides and check the tradeoff against C-025 roughness."
+   ],
+   "closed": "2026-12-13 13:29",
+   "seconds": 290.537555799965,
+   "plate": "ChatGPT/world_model/evidence/mt26/build_r5/out/COMPARISON.png",
+   "surface": "ChatGPT/world_model/evidence/mt26/build_r5/out/SURFACE.npz",
+   "claims": "ChatGPT/world_model/evidence/mt26/build_r5/out/CLAIMS.json",
+   "verify": {
+    "report": "ChatGPT/world_model/evidence/mt26/verify_r5/out/VERIFY.json",
+    "report_sha256": "49fee18267a477d3e70705b8bcfa615ea4f24f5d7cb58073589776e83b37f232",
+    "passed": true,
+    "claims_supported": true,
+    "summary": "Summit, spill heights, perimeter and every downstream marine destination preserved.",
+    "tokens": 0
+   },
    "checks": "pass"
   }
  ],
@@ -1608,6 +1679,26 @@
    "batch": "589936142ceb0edd091637276cc5cc79",
    "key_sha256": "5fd38d203515490f3b072d543ffffa2ef6609085247d5891cf9dfb0da85ac0d3",
    "answers_sha256": "bd1c374773627cd8fd76d23225d1cc737ee46942655dd13d72e69f6176d71149"
+  },
+  {
+   "result": "pass",
+   "verdict": "same",
+   "date": "2026-12-13 13:17",
+   "candidate": "C-025",
+   "role": "visual",
+   "batch": "a66a38e0ec5515424f250800d1662dac",
+   "key_sha256": "39bf3f07a91477dfc57557620d262340356ea9823cc097ded940f95adccbdad6",
+   "answers_sha256": "e5d0493af15952786b9d257f83741daa6677695a26ddcbc9f15c10dd975f6b7b"
+  },
+  {
+   "result": "pass",
+   "verdict": "same",
+   "date": "2026-12-13 13:17",
+   "candidate": "C-025",
+   "role": "goal",
+   "batch": "f6620ccc01dea68662d009eef7822c52",
+   "key_sha256": "001021348a83044c668d4361d5584dec23a6c4d6161a554f2b5862e2ae726d4e",
+   "answers_sha256": "6f687461610906db9f2adc846591d2603ccb652b87f32bf623e1fd07bb0251eb"
   }
  ],
  "baseline": "C-023",

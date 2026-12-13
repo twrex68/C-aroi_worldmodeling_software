@@ -30,3 +30,11 @@ support_floors(height, editable, spacing) complements round_banks when both oppo
 The stamp adapter applies floor support before drainage bounds and rounds editable banks after those bounds. The test suite uses manufactured slots with two locked walls, single-sided scarps, symmetric corridors, asymmetric relief, forks, corners and sinuous paths. Whole-domain measurement and image selection are separate from construction.
 
 The coherent option in refine_valleys uses short, intermediate and long chords. Broad bends receive little lateral forcing. A change in direction that is concentrated over a short distance receives corner correction. The original refine_valleys default leaves this option off.
+
+Major valley sidewalls
+
+Use world_model.production_research.valley_walls.sidewalls(height, receiver, editable, (dy, dx), area=12.e6, reach=1350., resistance=rock). The graph and metric array conventions are the same as above. This is a separate research proposal. No production terrain class calls it. The upstream area threshold in square metres selects the main channel. The length in metres controls the surrounding wall extent. These defaults are exploratory.
+
+Supply a continuous relative resistance array, positive for more resistant material. Without geological data a stationary seeded field supplies resistance at two scales. It influences differential wall retreat and the rate of incision on slopes. It is a modelling assumption, not a reconstruction of observed rock. The demonstration uses the default seed of zero for the entire stamp. For tiled work supply a consistent world-space material grid, use complete upstream context, allow at least two wall lengths of surrounding terrain and verify the overlap. Generating a new field separately in each tile is unsafe.
+
+The proposal holds principal channel samples, outlets and explicitly locked heights. Recompute drainage and check the final terrain after applying any additional constraints. Five local runoff passes split flow among downhill neighbours in a neighbourhood of the trunk. They approximate hillslope drainage for shaping. They do not replace the input catchment graph, predict elapsed erosion time or model sediment transport. Protect intentional escarpments, gorge walls and flat terraces with the mask. Validate on other terrain classes before deployment.
