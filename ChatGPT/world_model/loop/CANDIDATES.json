@@ -24,6 +24,11 @@
    "status": "checks passed",
    "evidence": "ChatGPT/world_model/evidence/p512/RESULT.txt",
    "date": "2026-12-12 17:36"
+  },
+  "6": {
+   "status": "checks passed",
+   "evidence": "ChatGPT/world_model/evidence/p612/RESULT.txt",
+   "date": "2026-12-12 21:11"
   }
  },
  "schema": "lp-candidate-loop-v1",
@@ -691,7 +696,44 @@
     "verdict": "better",
     "note": "candidate makes the continuous course easier to follow through the upper diagonal reach and the central bend. parent follows the same bends with a finer line. Both preserve the stepped, hatched exclusion visible in the reference. The clearest difference is the width of the blue mark. Ground shading beside it is too faint to trace both banks or confirm a continuous valley floor across the district boundary.",
     "date": "2026-12-12 20:49"
+   },
+   "goal": {
+    "disposition": "revise",
+    "note": "The wider blue ribbon makes the upper diagonal reach and central bend easier to follow. The adjoining ground still reads as nearly level on both plates. I could not trace either bank across the district boundary or identify where the valley floor meets it. Wet coverage grew from 15,274 to 27,732 samples and maximum axis depth rose from 1.20 to 3.09 m. The legacy checks support the P12 source, district handoff and marine route, retained exclusions and unchanged canyon surfaces. The unresolved bank relief is inherited.",
+    "date": "2026-12-12 21:07",
+    "suggest": "Show matched bare-ground relief with the course overlay hidden and the district crossing marked. Include cross-sections on both sides so the floor and bank edges can be located against the plan view.",
+    "best": "",
+    "tokens": null
    }
+  },
+  {
+   "id": "C-016",
+   "lane": "join",
+   "state": "plate",
+   "opened": "2026-12-12 21:07",
+   "parent": "C-015",
+   "defect": "P14 has an unresolved valley floor and banks at its eastward district crossing.",
+   "change": "Transfer the P12 receiving chain unchanged to P14 with its own contact and shore endpoint.",
+   "thread": "T-007",
+   "round": 1,
+   "fixes": 0,
+   "automatic_progress": false,
+   "goal_format": "legacy",
+   "progress": 85,
+   "closed": "2026-12-12 21:11",
+   "seconds": 108.862765599999,
+   "plate": "ChatGPT/world_model/evidence/p612/prefix_r1/out/COMPARISON.png",
+   "surface": "ChatGPT/world_model/evidence/p612/build_r1/out/SURFACE.npz",
+   "claims": "ChatGPT/world_model/evidence/p612/prefix_r1/out/CLAIMS.json",
+   "verify": {
+    "report": "ChatGPT/world_model/evidence/p612/verify_r1/out/VERIFY.json",
+    "report_sha256": "a98d54fa4b0334288510c23052571a2ad6d733cf59e7d0154bfdc49a8ce4fca5",
+    "passed": true,
+    "claims_supported": true,
+    "summary": "Both P14 stages and the graded bed descend to the marine handoff. All dry cells reach connected water. The saved mask was tested for 30 km square coverage.",
+    "tokens": 0
+   },
+   "checks": "pass"
   }
  ],
  "review_installation_pending": false,
@@ -790,6 +832,16 @@
    "batch": "cedadbee42dee3cf84c183c9a1f1f164",
    "key_sha256": "30400bf27403ccb8cff5df85ca9165fa348486e66da62e3516e7770b95354335",
    "answers_sha256": "98a2082cb24d7a1d0854d9d84e67f58b2443fc67cadf6b59cda7a1fbe225e03b"
+  },
+  {
+   "result": "pass",
+   "verdict": "better",
+   "date": "2026-12-12 21:07",
+   "candidate": "C-015",
+   "role": "goal",
+   "batch": "0755d297a99871c99f18d0ce58a1d226",
+   "key_sha256": "587de42a910e3593f5a09bf9cb90f9a0753e870df237440f6d3a956edcc66ff5",
+   "answers_sha256": "f56c0e5de49ab017a19a3481be9985574e3d0915d2e5ff81bc6081fc18daacf0"
   }
  ],
  "baseline": "C-011",

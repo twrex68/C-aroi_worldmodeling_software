@@ -1,3 +1,5 @@
+**12 December 2026. Milestone 6 engineering checks passed.** GPT-6.2 Astra passed the fresh C-015 goal controls and returned revise for unclear banks. C-016 transferred the P12 method to P14 without tuning. Both district and shore faces, all 3,081,331 samples, full 30 km coverage and restart in two tile orders passed. Bare ground remains hard to read. The single release is spent. No terrain acceptance. See ChatGPT/world_model/evidence/p612/RESULT.txt.
+
 **12 December 2026. C-015 visual passed, goal batch discarded.** GPT-6.2 Astra found the course more legible. Continuous banks and floor remain unresolved. GPT-6 Luna missed the planted defect in both orders. Preserve the visual result and engineering-only approval. Milestone 6 is stopped pending a fresh goal batch. The full P14 release remains unused. See ChatGPT/world_model/evidence/r512/STOP_r2.txt.
 
 **12 December 2026. P12 engineering approved only.** The author released the P14 transfer for milestone 6. No terrain acceptance or further canyon work. The controller requires a C-015 review disposition before the next join can open. Review packets are in ChatGPT/world_model/evidence/r512/packet_r1/out.
