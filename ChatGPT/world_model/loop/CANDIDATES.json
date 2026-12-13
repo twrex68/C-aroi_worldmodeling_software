@@ -156,6 +156,16 @@
    "review_tokens_each": 65000,
    "from_index": 19,
    "automatic_progress": false
+  },
+  {
+   "date": "2026-12-13 11:21",
+   "candidates": 1,
+   "seconds": 900,
+   "words": "the shape is better but large areas are far too smooth now. keep the structure of C-020 and restore the roughness of C-019 without going back to the mass of regular wrinkles. proceed with stamp 106 A halfway point between the two, with logical geographic ridges and valleys that do not look artificial or two regular, should be the target.",
+   "review_tokens": 65000,
+   "review_tokens_each": 65000,
+   "from_index": 20,
+   "automatic_progress": false
   }
  ],
  "candidates": [
@@ -985,6 +995,67 @@
     "summary": "Summit, spill heights, perimeter and every downstream marine destination preserved.",
     "tokens": 0
    },
+   "checks": "pass",
+   "author": {
+    "verdict": "better",
+    "note": "The shape is better but large areas are far too smooth. Keep the structure and restore C-019 roughness without regular wrinkles. Aim halfway between the two with logical ridges and valleys.",
+    "date": "2026-12-13 11:20"
+   },
+   "visual_binding": {
+    "key_sha256": "f1439b7d6bb2d58fce28f0c00b13b2cdba4cb18355da5c3b17d89036b063ea7f",
+    "sheet_sha256": "15448e71b3222dc814ab7a9ef08c475a82ed290b1aea8e8b7247d82de4020138",
+    "ranking_sha256": "02911206a6c828dc9b7bad8b5dbcb4611a9a4d3eb43996001ea1dd285d549b05"
+   },
+   "visual": {
+    "verdict": "worse",
+    "note": "parent Under both lights, narrow gullies remain visible between the spurs that fan out from the center-right summit. candidate Across the upper center, several spurs end abruptly against a broad smooth patch where only faint horizontal grooves remain.",
+    "date": "2026-12-13 11:20",
+    "tokens": 12000
+   },
+   "critic": {
+    "verdict": "worse",
+    "note": "parent Under both lights, narrow gullies remain visible between the spurs that fan out from the center-right summit. candidate Across the upper center, several spurs end abruptly against a broad smooth patch where only faint horizontal grooves remain.",
+    "date": "2026-12-13 11:20"
+   },
+   "goal": {
+    "disposition": "revise",
+    "note": "Several spurs end abruptly in the smooth upper center. The p90 slope drop from 35.23 to 33.75 degrees does not demonstrate coherent slope directions. Summit, spill, geography, wet stage, descent and marine checks passed.",
+    "date": "2026-12-13 11:21",
+    "suggest": "Preserve the parent gullies and carry the upper-center spurs continuously into surrounding slopes.",
+    "best": "",
+    "tokens": 12000
+   }
+  },
+  {
+   "id": "C-021",
+   "lane": "mountain",
+   "state": "plate",
+   "opened": "2026-12-13 11:21",
+   "parent": "C-020",
+   "defect": "Excessively smooth regions interrupt the ridges and valleys of the improved C-020 range.",
+   "change": "Restore detail on smooth shoulders in the directions of existing slopes and drainage. Retain the main divide and compare both previous candidates.",
+   "thread": "T-012",
+   "round": 1,
+   "fixes": 2,
+   "automatic_progress": false,
+   "goal_format": "legacy",
+   "fix_notes": [
+    "Reconnect short side valleys after their alignment to local slopes. Reduce outlet fills, especially on the upper central shoulder, while retaining the C-020 divide and intermediate roughness.",
+    "Open blocked outlets through new material down the C-020 slope and reduce the added amplitude to keep the original divide and a halfway roughness. Preserve summit and all marine identities."
+   ],
+   "closed": "2026-12-13 11:28",
+   "seconds": 239.742125300007,
+   "plate": "ChatGPT/world_model/evidence/mt21/build_r3/out/COMPARISON.png",
+   "surface": "ChatGPT/world_model/evidence/mt21/build_r3/out/SURFACE.npz",
+   "claims": "ChatGPT/world_model/evidence/mt21/build_r3/out/CLAIMS.json",
+   "verify": {
+    "report": "ChatGPT/world_model/evidence/mt21/verify_r3/out/VERIFY.json",
+    "report_sha256": "4bf8d216b4dc4cdee96b1641841815e0391555c2cb8f8e919fe5a20562377ca2",
+    "passed": true,
+    "claims_supported": true,
+    "summary": "Summit, spill heights, perimeter and every downstream marine destination preserved.",
+    "tokens": 0
+   },
    "checks": "pass"
   }
  ],
@@ -1154,6 +1225,26 @@
    "batch": "2ee3daefa0acd1c3cd3cc2790ce4083a",
    "key_sha256": "c0772f4efbb915b5b73e457c8a8f3dd4a7830fc62be60c3603c04ea368f566cb",
    "answers_sha256": "f83a6abadcf8f772b47861d13994eb3288b41275423ee36df6b77d9e43e972c1"
+  },
+  {
+   "result": "pass",
+   "verdict": "worse",
+   "date": "2026-12-13 11:20",
+   "candidate": "C-020",
+   "role": "visual",
+   "batch": "6dbc7a013265fa12d284b46b6c4929a3",
+   "key_sha256": "26c0788e7511df59671e1b7aae198c200de9e3588c32e85a12dd19f1da40a819",
+   "answers_sha256": "f3543cf5b6bf705576c9d3b6b5c6c0d05cf2b63e69e9e8e81230ab699e169496"
+  },
+  {
+   "result": "pass",
+   "verdict": "worse",
+   "date": "2026-12-13 11:20",
+   "candidate": "C-020",
+   "role": "goal",
+   "batch": "a043e6817408f749b6b2db77e74549af",
+   "key_sha256": "61987d44dbda9b327db00db90fef548aee57e0d3ed355b909c0ee54983e156b6",
+   "answers_sha256": "784ccc722b95c8786b5424c01b38217b028ef601c5c06ad7cb836f17a23ab7b5"
   }
  ],
  "baseline": "C-011",

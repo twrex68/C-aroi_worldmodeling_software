@@ -1,0 +1,87 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stamp 106 • Relief comparison</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#d6e2e6;color:#173532;font:15px system-ui}canvas{display:block;width:100vw;height:100dvh;touch-action:none;cursor:grab}header,footer{position:absolute;left:0;width:100%;padding:20px 3%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#faf9f2ed}header{top:0}footer{bottom:0;font-size:13px}h1{font:600 23px Georgia;margin:0 0 4px}small{font-size:12px;letter-spacing:1px}button{background:transparent;color:inherit;border:1px solid #96a59c;border-radius:5px;padding:9px 13px;cursor:pointer;font:600 14px system-ui}button[aria-pressed=true]{background:#194541;color:white}nav{display:flex;gap:5px;flex-wrap:wrap}#err{position:absolute;top:46%;left:5%;max-width:80%}@media(max-width:770px){header,footer{padding:10px}button{padding:6px;font-size:12px}h1{font-size:18px}}
+</style>
+<canvas id="land"></canvas>
+<header><div><h1>Stamp 106 &nbsp; / &nbsp; Mountain relief</h1><small>36.6 × 38.2 KM &nbsp; · &nbsp; 1× VERTICAL SCALE</small></div>
+<nav><button id="a">C-020</button><button id="b" aria-pressed="true">C-021</button><button id="c">C-019</button></nav>
+<nav><button id="sun">Reverse light</button><button id="plan">Overhead</button><button id="reset">Reset view</button></nav></header>
+<footer><span>Drag to rotate and tilt &nbsp; · &nbsp; Shift-drag to pan &nbsp; · &nbsp; Scroll to zoom &nbsp; · &nbsp; Keys 1–3 switch surfaces</span><span id="status"></span></footer><div id="err"></div>
+<script>
+const el=id=>document.getElementById(id),canvas=el('land'),gl=canvas.getContext('webgl2',{antialias:true});
+function fail(s){el('err').textContent=s;throw Error(s)}
+if(!gl)fail('WebGL 2 is required. The matching PNG views are available in the comparison folder.');
+const prog=gl.createProgram();
+function shader(type,code){let s=gl.createShader(type);gl.shaderSource(s,code);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))fail(gl.getShaderInfoLog(s));gl.attachShader(prog,s)}
+shader(gl.VERTEX_SHADER,`#version 300 es
+precision highp float;
+uniform highp sampler2D dem;
+uniform vec4 pose;
+uniform vec2 pan;
+out vec3 normal;
+out float height;
+float h(ivec2 p){return texelFetch(dem,clamp(p,ivec2(0),ivec2(874,764)),0).r;}
+void main(){
+ ivec2 p=ivec2(gl_VertexID%875,gl_VertexID/875);
+ height=h(p);
+ normal=normalize(vec3((h(p-ivec2(1,0))-h(p+ivec2(1,0)))/83.69936,(h(p+ivec2(0,1))-h(p-ivec2(0,1)))/99.82994,1.));
+ vec2 v=(vec2(p)-vec2(437.,382.))*vec2(41.84968,-49.91497);
+ float a=pose.x,u=cos(a)*v.x-sin(a)*v.y,w=sin(a)*v.x+cos(a)*v.y;
+ float z=height-2050.,s=sin(pose.y),c=cos(pose.y);
+ gl_Position=vec4((vec2(u,w*s+z*c)+pan)*pose.zw,(w*c-z*s)/40000.,1.);
+}`);
+shader(gl.FRAGMENT_SHADER,`#version 300 es
+precision highp float;
+in vec3 normal;
+in float height;
+uniform float light;
+out vec4 color;
+void main(){
+ vec3 n=normalize(normal);
+ float l=max(dot(n,normalize(vec3(-.65*light,.54*light,.53))),0.);
+ vec3 tint=mix(vec3(.46,.56,.45),vec3(.69,.65,.57),smoothstep(250.,2150.,height));
+ tint=mix(tint,vec3(.91,.90,.86),smoothstep(2100.,3800.,height));
+ vec3 ambient=vec3(.14,.19,.23)*(.48+.52*n.z);
+ color=vec4(ambient+tint*(.16+.96*l),1.);
+}`);
+gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))fail(gl.getProgramInfoLog(prog));gl.useProgram(prog);
+const U=n=>gl.getUniformLocation(prog,n),p=U('pose'),q=U('pan'),l=U('light');
+let idx=new Uint32Array(874*764*6),j=0;
+for(let y=0;y<764;y++)for(let x=0;x<874;x++){let k=y*875+x;idx[j++]=k;idx[j++]=k+875;idx[j++]=k+1;idx[j++]=k+1;idx[j++]=k+875;idx[j++]=k+876}
+gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,idx,gl.STATIC_DRAW);
+gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());for(let opt of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,opt,gl.NEAREST);
+gl.enable(gl.DEPTH_TEST);gl.clearColor(.84,.89,.91,1);
+let angle=0,tilt=.42,zoom=1,light=1,x=0,y=0,scale;
+function paint(){
+ const W=canvas.width,H=canvas.height;
+ scale=Math.min(W,H*1.7)*zoom/52000;
+ gl.viewport(0,0,W,H);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ gl.uniform4f(p,angle,tilt,2*scale/W,2*scale/H);gl.uniform2f(q,x,y);gl.uniform1f(l,light);gl.drawElements(gl.TRIANGLES,idx.length,gl.UNSIGNED_INT,0);
+ el('status').textContent='View elevation '+Math.round(tilt*180/Math.PI)+'°   ·   '+(light===1?'NW':'SE')+' light   ·   '+zoom.toFixed(1)+'× zoom';
+}
+function resize(){canvas.width=innerWidth*Math.min(2,devicePixelRatio);canvas.height=innerHeight*Math.min(2,devicePixelRatio);paint()}
+const data=['DATA_0','DATA_1','DATA_2'];
+function select(i){
+ ['a','b','c'].forEach((k,m)=>el(k).setAttribute('aria-pressed',m===i));
+ const arr=new Float32Array(Uint8Array.from(atob(data[i]),v=>v.charCodeAt(0)).buffer);
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.R32F,875,765,0,gl.RED,gl.FLOAT,arr);paint()
+}
+let last=null;
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);last=e};
+canvas.onpointermove=e=>{if(!last)return;let dx=e.clientX-last.clientX,dy=e.clientY-last.clientY;last=e;
+ if(e.shiftKey){x+=dx*canvas.width/innerWidth/scale;y-=dy*canvas.height/innerHeight/scale}
+ else{angle+=dx*.006;tilt=Math.max(.04,Math.min(Math.PI/2,tilt+dy*.005))}paint()};
+canvas.onpointerup=canvas.onpointercancel=()=>last=null;
+canvas.onwheel=e=>{e.preventDefault();zoom=Math.max(.25,Math.min(12,zoom*Math.exp(-e.deltaY*.001)));paint()};
+el('sun').onclick=()=>{light=-light;paint()};
+el('reset').onclick=()=>{angle=x=y=0;zoom=light=1;tilt=.42;paint()};
+el('plan').onclick=()=>{x=y=angle=0;tilt=Math.PI/2;zoom=.92*Math.min(innerHeight/innerWidth,1);paint()};
+['a','b','c'].forEach((k,i)=>el(k).onclick=()=>select(i));
+onkeydown=e=>{if(['1','2','3'].includes(e.key))select(Number(e.key)-1)};
+onresize=resize;select(1);resize()
+</script></html>
+
+
+
+

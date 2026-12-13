@@ -1,0 +1,35 @@
+Stamp 106    /    C-021    /    13 December 2026
+
+The author judged the C-020 shape better and asked for a halfway point toward C-019 roughness without the repeated wrinkles. The blind C-020 visual reviewer preferred C-019 at the native crop and the goal reviewer requested revision. Both passed their controls. Each role carries a conservative 12,000 token estimate. These reviews refer to the two older surfaces only.
+
+Method
+
+C-020 supplies the actual base heights, spill paths and summit position. C-019 supplies a side-by-side comparison. No Earth elevation or C-019 height is applied to C-020. The stamped input and the two diagnostic predecessors are checked by hash. The physical audit retains the LS45 datum, controls and terminal assignments. Data outside the stamp are unchanged.
+
+Local relief is the RMS height remaining after 350 m Gaussian smoothing. A second 740 m Gaussian window on squared residuals distinguishes the smooth regions of C-020 from already rugged ground. The original matched window is 36.6 by 38.2 km. LOCAL.json uses C-020 masks below 30 m and above 55 m for all three surfaces. Each list is ordered C-019, C-020, C-021. These thresholds describe the test, not world rules. A separate orientation diagnostic measures gradients within four degrees of raster directions on slopes above 0.22 m/m. It can detect an unusual excess of such directions but cannot certify natural valley spacing.
+
+The broad shape check uses the same 1.5 km smoothing and 2,200 m contour as C-020. Fall is the median over the 2 to 12 km band on either side of each east-west section maximum where the crest reaches 2,200 m. Elongation is the ratio of the two principal spreads of the high ground. Compare FORM.json and CONTOURS.png. The 750 m smoothing used for the contour pictures is intentionally finer.
+
+The gate reported 25 unlocated rows and unresolved corridor extents. No clearance of those uncertainties is implied. No production replacement or new terrain acceptance.
+
+Shape and drainage
+
+The generator lifts relief above C-020. It reduces the increment near the foot, summit, protected lines and rugged terrain. It estimates downslope direction from C-020 smoothed over 790 m. It stretches seed features along that direction at five lengths between 88 and 1,850 m. Runoff accumulation then carves the new material. Small offsets bend the branches without resampling the underlying terrain. This approach can widen high ground. The broad geometry is compared separately from point height invariants.
+
+The first pass in restore_r1.py restored 53.27 m of relief in the matched crop and 43.31 m on the previously smooth subset. Existing rugged terrain changed from 67.69 to 67.54 m. However, the final drainage pass raised 73,379 samples by more than a metre, with 141.76 m maximum. The first registered correction routes and incises the bent channels for four additional cycles before final drainage. The repair figures describe only that final pass. Earlier shaping cycles also grade local depressions.
+
+Start with the shoulder comparison under reversed lighting and the whole mountain. The interactive files are offline WebGL 2 pages. RANGE.html uses a subsampled overview and VIEW.html the native window. Press 1 for C-020, 2 for C-021 or 3 for C-019. Drag to rotate, shift-drag to pan and use the wheel to zoom. Heights in those views are float32 display copies. The original LS45 control heights remain in the prior field of SURFACE.npz. The C-020 comparison heights are loaded separately from m13.
+
+Second build and final adjustment
+
+The second version (restore_r2.py) reduced the number of cells raised more than a metre to 15,336. It still needed 141.25 m of fill in one hollow. Its overall roughness reached 54.25 m against the 52.40 m midpoint, with 45.70 m across the smooth C-020 subset. The second registered fix reduces the increment to 86 percent and limits the approach to the summit. It follows downhill alternatives on C-020, preferring lower saddles with less local excavation, to cut through the new material wherever a hollow lacks descent. Two rounds of slope limiting spread those cuts to their banks, followed by a final outlet check. Measurements of final fill exclude these earlier operations.
+
+Final comparison    /    build_r3 and verify_r3
+
+C-021 keeps the elongated divide and steeper east face. Median fall on the west and east is 49.83 and 90.24 m/km versus 47.03 and 85.20 in C-020. Restored relief broadens the high ground from 1,355 to 1,467 km2. Elongation increases from 2.16 to 2.28. Heights differ at 3,406,928 stamp samples versus C-020. The largest added rise before final routing is 352.05 m. The 1.5 km smoothed change in the comparison crop has RMS 71.39 m.
+
+Overall roughness is 52.69 m versus the 52.40 m midpoint. Smooth terrain on the C-020 mask goes from 15.37 to 40.99 m. Rugged terrain changes from 67.69 to 67.72 m. The share of the full crop below the 30 m local threshold falls from 26.78% to 2.94%. The shoulder has more continuous spurs and fewer parallel ribs than C-019 in the upper centre. Some narrow incisions still look angular and the eastward exits remain straight. The fraction of gradients close to grid directions increased from 17.67% to 18.80%. Do not infer elimination of grid effects.
+
+The outlet correction made 56,901 lowering steps before final routing. Final maximum lift was 1.12 mm. All eight checks and measured claims passed on independent readback. The unique summit, 22,828 pins, water stages, external terrain and all terminal identities held. Mock graphics API tests passed for both interactive views. Live WebGL rendering remains untested.
+
+Six jobs, 239.74 of 900 owner seconds, 547,147,404 output bytes and peak memory of 3,050,979,328 bytes. The C-020 review packet took a separate 2.13 seconds. Both corrections spent. Visual decision pending.

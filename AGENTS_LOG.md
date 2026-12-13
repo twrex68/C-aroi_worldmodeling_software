@@ -1,3 +1,5 @@
+**13 December 2026. Stamp 106 C-021.** Author preferred the C-020 structure and requested a halfway restoration of roughness. C-021 reaches 52.69 m against a midpoint of 52.40 m. All eight checks passed. Angular cuts remain visible. Both fixes spent. Visual decision pending. See ChatGPT/world_model/evidence/mt21/RESULT.txt and verify_r3/out/SHOULDER.png.
+
 **13 December 2026. C-020 stamp 106 visual comparison.** The author judged C-019 better with broadly appropriate roughness and requested organized range shape and slope direction. C-020 extends the main divide and strengthens the east face but loses 20 percent of the local relief measure. All eight checks passed. Both fixes spent. Visual decision pending. See ChatGPT/world_model/evidence/m13/RESULT.txt and plate_r3/out/RANGE.png.
 
 **12 December 2026. Stamp 106 mountain reconstructed for visual comparison.** C-019 retains the summit and every marine destination. The central detail shows repetitive side valleys and excessive uniform steepness. Both fixes spent. Author visual decision pending. No expansion or terrain acceptance. See ChatGPT/world_model/evidence/m912/RESULT.txt and extra_r3/out/VIEW.html.
