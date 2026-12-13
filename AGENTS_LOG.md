@@ -1,3 +1,5 @@
+**12 December 2026.** Milestone 3 checks passed. The read-only drainage audit reached installed water from all 485,628,878 dry samples and retained 18,037,678 edge records. No terrain or acceptance change. See ChatGPT/world_model/evidence/dc12/RESULT.txt.
+
 **12 December 2026.** Milestone 2 passed on a mixed plains replay. Nine whole basins and six disjoint coastal strips gave 8,764 dry cells/s including launch. All 15 packets matched. The nine-basin-only rate remains 6,819. See ChatGPT/world_model/evidence/lb12/RESULT.txt.
 
 **12 December 2026.** The four-worker replay matched all nine m12 files byte for byte. Its 6,819 cells/s missed the launcher minimum by 2.332 seconds. Milestone 2 remains failed. See ChatGPT/world_model/evidence/pb12/RESULT.txt.
