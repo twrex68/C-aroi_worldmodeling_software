@@ -216,6 +216,16 @@
    "review_tokens_each": 65000,
    "from_index": 25,
    "automatic_progress": false
+  },
+  {
+   "date": "2026-12-13 13:45",
+   "candidates": 1,
+   "seconds": 900,
+   "words": "the walls are better, but the long valley still looks scooped and scalloped. keep the shape and roughness of C-026 and proceed with a generally applicable solution for the remaining scalloping and parallel valley walls on stamp 106.",
+   "review_tokens": 65000,
+   "review_tokens_each": 65000,
+   "from_index": 26,
+   "automatic_progress": false
   }
  ],
  "candidates": [
@@ -1410,6 +1420,67 @@
     "summary": "Summit, spill heights, perimeter and every downstream marine destination preserved.",
     "tokens": 0
    },
+   "checks": "pass",
+   "author": {
+    "verdict": "better",
+    "note": "the walls are better, but the long valley still looks scooped and scalloped. keep the shape and roughness of C-026 and proceed with a generally applicable solution for the remaining scalloping and parallel valley walls on stamp 106.",
+    "date": "2026-12-13 13:44"
+   },
+   "visual_binding": {
+    "key_sha256": "a191b861f50f65bcc0370511615d21691f59b13f49460921a6450e9deeaf747f",
+    "sheet_sha256": "d9e255d08222a9fb241bd678ca7043a48163824e4cd1f693d14823b2d45e0246",
+    "ranking_sha256": "c53cf391229a195f312350d6a64894618cb6f5af4134f8cd4ab709c9d3aed2f2"
+   },
+   "visual": {
+    "verdict": "worse",
+    "note": "parent Under both lighting directions, short branching spurs break up the long ridge faces in the upper left. candidate The same faces look smoother and more continuous in both views. The parallel walls near the center remain visible in both candidates.",
+    "date": "2026-12-13 13:45",
+    "tokens": 12000
+   },
+   "critic": {
+    "verdict": "worse",
+    "note": "parent Under both lighting directions, short branching spurs break up the long ridge faces in the upper left. candidate The same faces look smoother and more continuous in both views. The parallel walls near the center remain visible in both candidates.",
+    "date": "2026-12-13 13:45"
+   },
+   "goal": {
+    "disposition": "unsure",
+    "note": "Both branch and bench status unknown on the common card. Visual reviewer preferred C-025 spur detail and found parallel walls in both views.",
+    "date": "2026-12-13 13:45",
+    "suggest": "",
+    "best": "",
+    "tokens": 12000
+   }
+  },
+  {
+   "id": "C-027",
+   "lane": "mountain",
+   "state": "plate",
+   "opened": "2026-12-13 13:45",
+   "parent": "C-026",
+   "defect": "Long valleys still have scooped scalloped shoulders and paired walls after local flank erosion.",
+   "change": "Rebuild broad wall gradients around independent tributary profiles and spur roots. Hold main floors, compare the same long valleys and preserve C-026 relief.",
+   "thread": "T-018",
+   "round": 1,
+   "fixes": 2,
+   "automatic_progress": false,
+   "goal_format": "legacy",
+   "fix_notes": [
+    "Averaging cuts compressed both flanks and retained the circular rim. Reconstruct wall relief by propagating local slope constraints uphill through spatially varying resistance and connected tributaries.",
+    "The unconstrained uphill envelope formed a secondary shelf and required excessive drainage repair. Retain only local variation about the existing mountain trend and restore tributary to spur contrast."
+   ],
+   "closed": "2026-12-13 13:52",
+   "seconds": 217.43320379997,
+   "plate": "ChatGPT/world_model/evidence/wall27/build_r3/out/COMPARISON.png",
+   "surface": "ChatGPT/world_model/evidence/wall27/build_r3/out/SURFACE.npz",
+   "claims": "ChatGPT/world_model/evidence/wall27/build_r3/out/CLAIMS.json",
+   "verify": {
+    "report": "ChatGPT/world_model/evidence/wall27/verify_r3/out/VERIFY.json",
+    "report_sha256": "8f2a8bc0039dd2664c4e4f5acc27e33e50962df904fcd812f0f90dfe9d178942",
+    "passed": true,
+    "claims_supported": true,
+    "summary": "Summit, spill heights, perimeter and every downstream marine destination preserved.",
+    "tokens": 0
+   },
    "checks": "pass"
   }
  ],
@@ -1699,6 +1770,26 @@
    "batch": "f6620ccc01dea68662d009eef7822c52",
    "key_sha256": "001021348a83044c668d4361d5584dec23a6c4d6161a554f2b5862e2ae726d4e",
    "answers_sha256": "6f687461610906db9f2adc846591d2603ccb652b87f32bf623e1fd07bb0251eb"
+  },
+  {
+   "result": "pass",
+   "verdict": "worse",
+   "date": "2026-12-13 13:45",
+   "candidate": "C-026",
+   "role": "visual",
+   "batch": "3ff0b7da0c20ac3d1296d9cd2eb32b18",
+   "key_sha256": "904c15013d661c268d8426a449d585d86437926d8fced5bc661346d70552d459",
+   "answers_sha256": "588bb2d50f1847879a873d47c5df3fd6beb08ccba28f6ce488803ebd1ad3ecf8"
+  },
+  {
+   "result": "pass",
+   "verdict": "same",
+   "date": "2026-12-13 13:45",
+   "candidate": "C-026",
+   "role": "goal",
+   "batch": "879577d60c78226001f6ec5d5151cdb5",
+   "key_sha256": "57e36476e187cb9ad05361afdf391e0ebea36b4ba41be29e6c85ea6da8da176c",
+   "answers_sha256": "2b28d8b22478a1fe6aa0bde4c8a7055a85011091465008c41e7844523c4d3e0f"
   }
  ],
  "baseline": "C-023",
