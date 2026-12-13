@@ -196,6 +196,16 @@
    "review_tokens_each": 65000,
    "from_index": 23,
    "automatic_progress": false
+  },
+  {
+   "date": "2026-12-13 13:06",
+   "candidates": 1,
+   "seconds": 900,
+   "words": "the bends are better, but some valleys are still too straight and the artificial cuts remain. keep the shape and roughness of C-024 and proceed with a generally applicable solution for both on stamp 106. this is progress, but not fully complete yet.",
+   "review_tokens": 65000,
+   "review_tokens_each": 65000,
+   "from_index": 24,
+   "automatic_progress": false
   }
  ],
  "candidates": [
@@ -1269,6 +1279,66 @@
     "summary": "Summit, spill heights, perimeter and every downstream marine destination preserved.",
     "tokens": 0
    },
+   "checks": "pass",
+   "author": {
+    "verdict": "better",
+    "note": "the bends are better, but some valleys are still too straight and the artificial cuts remain. keep the shape and roughness of C-024 and proceed with a generally applicable solution for both on stamp 106. this is progress, but not fully complete yet.",
+    "date": "2026-12-13 13:05"
+   },
+   "visual_binding": {
+    "key_sha256": "2a3bae80a4265036ef46a5c6f163771fafa8951ad4a78e40fab4851939cf28f4",
+    "sheet_sha256": "7c3f26ae3d9a199229ca6eb8806218453053cf433ea500c35636599a6647c33c",
+    "ranking_sha256": "4ba9bc9b157d29bcc41db430a649a005406f0f22b5cab390e2663e18db658dd1"
+   },
+   "visual": {
+    "verdict": "same",
+    "note": "parent Fine branching spurs remain visible under both lighting directions, along with a stepped cut just left of center. candidate The same valley bend and stepped edge remain visible as the shadows shift. Neither view gives me a consistent preference.",
+    "date": "2026-12-13 13:05",
+    "tokens": 12000
+   },
+   "critic": {
+    "verdict": "same",
+    "note": "parent Fine branching spurs remain visible under both lighting directions, along with a stepped cut just left of center. candidate The same valley bend and stepped edge remain visible as the shadows shift. Neither view gives me a consistent preference.",
+    "date": "2026-12-13 13:05"
+   },
+   "goal": {
+    "disposition": "unsure",
+    "note": "The blind reviewer tied both images. The review card did not establish the rubric branch and bench status.",
+    "date": "2026-12-13 13:06",
+    "suggest": "",
+    "best": "",
+    "tokens": 12000
+   }
+  },
+  {
+   "id": "C-025",
+   "lane": "mountain",
+   "state": "plate",
+   "opened": "2026-12-13 13:06",
+   "parent": "C-024",
+   "defect": "Long straight reaches and artificial cuts remain on stamp 106.",
+   "change": "Use wider drainage context and diagnose persistent wall artifacts across stages while preserving C-024 relief. Test geometry on independent synthetic cases.",
+   "thread": "T-016",
+   "round": 1,
+   "fixes": 1,
+   "automatic_progress": false,
+   "goal_format": "legacy",
+   "fix_notes": [
+    "Long-scale corner smoothing straightened curved tributaries. Assess bend coherence at two scales, preserve developed arcs and limit corner correction to localized changes of heading."
+   ],
+   "closed": "2026-12-13 13:12",
+   "seconds": 163.791794699981,
+   "plate": "ChatGPT/world_model/evidence/mt25/build_r2/out/COMPARISON.png",
+   "surface": "ChatGPT/world_model/evidence/mt25/build_r2/out/SURFACE.npz",
+   "claims": "ChatGPT/world_model/evidence/mt25/build_r2/out/CLAIMS.json",
+   "verify": {
+    "report": "ChatGPT/world_model/evidence/mt25/verify_r2/out/VERIFY.json",
+    "report_sha256": "f87980696c94f9b46aa219efac0d8d17d784d174533b4fdcc737f9293345b5c4",
+    "passed": true,
+    "claims_supported": true,
+    "summary": "Summit, spill heights, perimeter and every downstream marine destination preserved.",
+    "tokens": 0
+   },
    "checks": "pass"
   }
  ],
@@ -1518,6 +1588,26 @@
    "batch": "9a38f6588a00cd2419a689b5eda80115",
    "key_sha256": "a5265182721bfe4fb9a8656e61b6f70f5ad7e93313949230a976cfa07bdad257",
    "answers_sha256": "64a74242535a589428169d86fcbe2cf765427408951f4502adc92d63d004d1a4"
+  },
+  {
+   "result": "pass",
+   "verdict": "same",
+   "date": "2026-12-13 13:05",
+   "candidate": "C-024",
+   "role": "visual",
+   "batch": "729ae5051c80046c71e5a27336b1e473",
+   "key_sha256": "b6a06e16b5e19cb0eca56bb62f9c62df3edac78bed84fd1879ac35bbe24092a1",
+   "answers_sha256": "c45795c2fe444317025527a539ec11feb89e6c14a1b56fd7d4ef272b8dc0ed84"
+  },
+  {
+   "result": "pass",
+   "verdict": "same",
+   "date": "2026-12-13 13:05",
+   "candidate": "C-024",
+   "role": "goal",
+   "batch": "589936142ceb0edd091637276cc5cc79",
+   "key_sha256": "5fd38d203515490f3b072d543ffffa2ef6609085247d5891cf9dfb0da85ac0d3",
+   "answers_sha256": "bd1c374773627cd8fd76d23225d1cc737ee46942655dd13d72e69f6176d71149"
   }
  ],
  "baseline": "C-023",

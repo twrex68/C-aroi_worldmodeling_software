@@ -126,7 +126,7 @@ def round_banks(height, editable, spacing):
     return result
 
 
-def refine_valleys(height, receiver, editable, spacing, *, scale=ValleyScale(), resistance=None, ease_banks=True):
+def refine_valleys(height, receiver, editable, spacing, *, scale=ValleyScale(), resistance=None, ease_banks=True, coherent=False):
     """Return a fresh float64 surface and diagnostics; never mutate inputs.
 
     spacing is (row, column) in metres. Noneditable cells may convey flow.
@@ -195,6 +195,25 @@ def refine_valleys(height, receiver, editable, spacing, *, scale=ValleyScale(), 
     bend *= ramp((length/span-.36)/.36)
     bend = np.clip(bend,-.13*span,.13*span)
     radius = scale.length*.13
+    if coherent:
+        # Gentle arcs have an inner departure proportional to the square
+        # of distance. A corner departs nearly linearly. Only remove
+        # excess angularity, without undoing an established bend.
+        close = cross(arm(.11))
+        excess = close - (.11/.21)**2*inner
+        abrupt = ramp((abs(excess)/span-.010)/.023)
+        # Distinguish a quiet corridor from an inflection in an S-bend
+        # using both intermediate departures from the long chord.
+        side = np.array([((pt-xy)*step[:,None]*normal).sum(0) for pt in (a,b)])
+        quiet = np.exp(-((outer**2+.5*(side**2).sum(0))/(.068*span)**2))
+        # Existing small bows provide a direction even between similar
+        # banks. Displace toward recesses only in low-curvature terrain.
+        bow = .65*outer + .85*inner
+        drive = .088*span*np.tanh(bow/(.055*span)+.72*pressure)
+        bend = quiet*(1.-abrupt)*drive - abrupt*excess
+        bend *= ramp((length/span-.42)/.36)
+        bend = np.clip(bend,-.10*span,.10*span)
+        radius = scale.length*.085
     def blur(arr,sigma):
         return gaussian_filter(arr,sigma/step,mode="nearest")
     def spread(values):

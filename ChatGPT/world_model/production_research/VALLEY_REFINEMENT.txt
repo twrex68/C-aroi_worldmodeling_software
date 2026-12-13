@@ -20,3 +20,13 @@ Run run_examples() in test_valley_refinement.py through an approved test worker.
 External floor constraints
 
 When the caller imposes additional level bounds after moving valleys, use ease_banks=False, apply the bounds, then call round_banks(bounded, editable, (dy, dx)) once before rerouting. Include only valid terrain in the neighbourhood. Locked floor cells may inform nearby editable banks. Keep a noneditable buffer of at least six cells around invalid data for this step. Recheck all bounds after bank adjustment. A second notch can form on the lip of the first. Only changed cells can propagate further corrections, up to four additional neighbour steps. The model can soften genuine gorges. Mask those banks out where steep rock walls are intentional.
+
+Long corridors and constrained cross sections
+
+The opt-in valley_corridors.corridors module takes the same height, receiver, editable and spacing arguments. The default ValleyScale(800000., 2000.) focuses on longer paths. Replace those exploratory physical scales for other classes only after independent tests. A difference of two smoothed elevation fields estimates projecting shoulders and recessed hollows. That cue complements local bank contrast. The transported terrain retains its native detail. Allow at least four times the broad smoothing sigma (0.32 times reach length) as context and include upstream drainage.
+
+support_floors(height, editable, spacing) complements round_banks when both opposing neighbours are fixed. It raises only free cells, using the lower bank to infer the excess depth. The four opposing directions contribute simultaneous proposals, taking the strongest instead of adding adjustments. This is a relief heuristic. A true gorge or hard bed needs its own exclusion mask. A downstream cap may override the proposal. Archive and check the final routed surface separately.
+
+The stamp adapter applies floor support before drainage bounds and rounds editable banks after those bounds. The test suite uses manufactured slots with two locked walls, single-sided scarps, symmetric corridors, asymmetric relief, forks, corners and sinuous paths. Whole-domain measurement and image selection are separate from construction.
+
+The coherent option in refine_valleys uses short, intermediate and long chords. Broad bends receive little lateral forcing. A change in direction that is concentrated over a short distance receives corner correction. The original refine_valleys default leaves this option off.

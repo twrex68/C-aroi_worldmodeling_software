@@ -1,0 +1,34 @@
+Stamp 106    /    C-025    /    13 December 2026
+
+The author found the bends better on C-024 and asked to preserve its shape and roughness while addressing residual straight valleys and artificial cuts. The separate C-024 blind reviews passed their controls but tied the visual pairs. The goal reviewer was unsure given missing branch and bench evidence on the general card. No acceptance implied.
+
+Diagnosis and design
+
+trace_r1 on C-024 identified 18 abrupt one-cell depressions in the full stamp interior, 11 of them in the established detail window. All 18 had editable floors next to fixed terrain. Rerunning bank easing left exactly the same 18. The earlier method could lower movable walls but could do nothing between two locked banks. The new operator can raise an editable floor in such a cross section before checking downstream limits. The lower of the two walls determines the proposal. Neither wall is edited. Floor support, bounds, bank easing and final drainage are audited separately in STAGES.json.
+
+The independent module valley_corridors.py uses local and regional bank relief to displace valleys together with their adjoining slopes. The default physical scales remain provisional. It contains no stamp key or location. Only the stamp adapter handles world controls. The same module and geometry hashes must pass the manufactured cases before any terrain build.
+
+The first revision cleared the one-cell flags but increased the straight share at both distances. Subsequent work separated sustained arcs from abrupt corners using the growth of cross-stream departure with reach length. The original default behaviour is preserved. The tests include both sets of 18 cases on three grid spacings with 90-degree rotations and exchanged pitches. On the 50 m locked-bank fixture opposing rise fell from 58 m to 17 m. A one-sided drop and a symmetric straight valley held. No other world stamp was tested.
+
+Reading the comparisons
+
+BENDS.png uses the same two detail sites as before. CUTS.png uses the two disjoint concentrations of C-024 flags. LONG.png selects two concentrations of straight paths from the parent, with enough surrounding terrain to display both at the same scale. None of these views determines where the constructor acts.
+
+In the fixed 36.6 by 38.2 km crop, straight means a 1 km path stays within 35 m of the end-to-end chord. Sharp means a turn above 60 degrees between successive 250 m chords at its start. Across the stamp, the longer test uses 3 km paths within 100 m of the chord. Both sample at 100 m intervals and require at least one square kilometre upstream in the measurement domain. Overlapping paths move with the drainage. These are distributions, not counts of separate named valleys. A one-cell flag requires both opposing neighbours to rise by more than 30 m per 50 m along one of four grid axes. Broader or stepped cuts can still look artificial without meeting this rule.
+
+Selected revision 2        C-024          C-025
+1 km straight               0.911%         0.698%
+1 km sharp                  1.226%         1.203%
+3 km straight               0.158%         0.020%
+3 km windows            182/115331      23/116204
+Full stamp cut flags            18              0
+Detail cut flags                11              0
+Maximum opposing rise      41.60 m        20.99 m per 50 m
+Roughness, 350 m RMS       52.75 m        52.81 m
+Elongation above 2200 m     2.2818         2.2813
+
+After transport and floor support, the only remaining flag had movable banks. Bank easing removed it and drainage did not reintroduce it. The west and east fall are 51.40 and 90.52 m/km, previously 51.41 and 90.58. The 1.5 km smoothed RMS change was 0.62 m. The shift in plan is clearest in the lower LONG view. Long parallel walls and stepped edges are still visible in places. The drop in flags overstates the visual difference.
+
+All eight verification checks passed. No changes to the 22,828 protected heights or any terminal assignment. Final repair lifted 6,288 cells by more than one metre, maximum 7.95 m. Maximum receiver angle was 60.46 degrees. The offline HTML viewers passed simulated navigation and array checks. Live WebGL rendering remains untested.
+
+Seven jobs used 163.79 of 900 owner seconds. Peak job memory was 2,201,128,960 bytes and output was 381,369,431 bytes. The separate prior review packet used 2.03 seconds. The gate warned of 25 rows with no locator and unresolved route extents. One fix used. No deployment or terrain acceptance.
