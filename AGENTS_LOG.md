@@ -1,3 +1,7 @@
+**12 December 2026. P12 engineering approved only.** The author released the P14 transfer for milestone 6. No terrain acceptance or further canyon work. The controller requires a C-015 review disposition before the next join can open. Review packets are in ChatGPT/world_model/evidence/r512/packet_r1/out.
+
+**12 December 2026. Author feedback on the lower panels of C-015.** Both canyon examples, C-011 and C-008, fall short of the required terrain quality. They document earlier work. The canyon references are Bryce Canyon, Dinosaur, Grand Canyon and Canyonlands. Use the reach-specific comparisons and Yampa holdout in ChatGPT/world_model/loop/GOALS.txt. Keep canyon references separate from P12 lowland evaluation. The P12 drainage check stands. No new candidate was released.
+
 **12 December 2026.** Milestone 5 P12 engineering checks passed. C-015 drains 1,546,457 samples to the prescribed sea contact. Both tile orders and the interrupted replay agree. The review frame has excluded ground. Terrain quality remains open. The one-candidate release is used and canyon work stays held. See ChatGPT/world_model/evidence/p512/RESULT.txt.
 
 **12 December 2026.** Milestone 4 checks passed on the paired hill basin. Two 400 m grids deliver 24,443.297 km² to the 22/53 crossing. The main guide captures 97.47% of major-flow edge samples within 1.2 km. Use only as regional guidance. See ChatGPT/world_model/evidence/bg12/RESULT.txt.
