@@ -1,0 +1,22 @@
+Using the drainage-guided valley operator
+
+Import refine_valleys and ValleyScale from world_model.production_research.valley_refinement. This is an opt-in research module with no file I/O. It uses NumPy, SciPy and Numba. No existing production constructor calls it.
+
+Example
+    proposal, diagnostics = refine_valleys(
+        elevations, receivers, editable, (dy, dx),
+        scale=ValleyScale(area=400_000., length=900.))
+
+Supply same-size two-dimensional arrays. Heights, row pitch dy and column pitch dx are in metres. Receivers hold flattened row-major cell indices, one strictly descending neighbour per cell or the cell's own index for an outlet. Translate directional codes before calling. Noneditable cells can transmit flow while retaining their exact heights. Include full upstream context where possible. For gaps supply finite padding, self links and a noneditable buffer wider than the shaping support. Raised or clipped edges of a tile are unsafe context. Compute on the larger domain, then crop. Use a locally metric frame with approximately constant pitch.
+
+Scale.area is the contributing area in square metres at which the valley network begins. Scale.length is a characteristic reach length in metres. Use a defensible landform scale for the entire terrain class. The default values are exploratory. The optional resistance raster adds a dimensionless left-right contrast to the elevation-based bank comparison. A higher value discourages a shift toward that side.
+
+The function accumulates contributing area in elevation order and follows the largest upstream arm. It compares departures from two chords using metric distances that grow with drainage area. Short, abrupt turns receive a rounding displacement. Straighter reaches can bow toward a less resistant bank. Existing broad bends suppress the latter response. With no asymmetry a perfectly straight centred valley can remain straight. A weighted displacement field carries neighbouring walls with the floor. Opposing steep walls trigger a separate local lip correction. This is a geometric landform model. No erosion age, discharge law or sediment balance is implied.
+
+Treat the output as a proposed surface. It does not recompute drainage, enforce an external water level or guarantee fixed terminal identities. Recompute receivers and verify all protected heights, stages, outlets and masks before evaluating or adopting it. In evidence/mt24, refine.py handles those project-specific steps. No review-window locations, stamp keys, seeded textures or author ratings enter the operator.
+
+Run run_examples() in test_valley_refinement.py through an approved test worker. The test module exercises other relief patterns and orientation changes without loading a world model. A synthetic pass cannot qualify a mountain class. Confirm on independent real terrain before wider deployment.
+
+External floor constraints
+
+When the caller imposes additional level bounds after moving valleys, use ease_banks=False, apply the bounds, then call round_banks(bounded, editable, (dy, dx)) once before rerouting. Include only valid terrain in the neighbourhood. Locked floor cells may inform nearby editable banks. Keep a noneditable buffer of at least six cells around invalid data for this step. Recheck all bounds after bank adjustment. A second notch can form on the lip of the first. Only changed cells can propagate further corrections, up to four additional neighbour steps. The model can soften genuine gorges. Mask those banks out where steep rock walls are intentional.

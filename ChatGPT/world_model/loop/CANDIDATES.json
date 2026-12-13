@@ -186,6 +186,16 @@
    "review_tokens_each": 65000,
    "from_index": 22,
    "automatic_progress": false
+  },
+  {
+   "date": "2026-12-13 12:51",
+   "candidates": 1,
+   "seconds": 900,
+   "words": "this is much better, but some of the valleys still look too straight and angular. keep the shape and roughness of C-023 and proceed with refining the remaining artificial cuts and tributary bends on stamp 106. ensure we are doing so in a way that is creating reusable generally applicable solutions, not numerical refinement on specific features.",
+   "review_tokens": 65000,
+   "review_tokens_each": 65000,
+   "from_index": 23,
+   "automatic_progress": false
   }
  ],
  "candidates": [
@@ -1198,6 +1208,67 @@
     "summary": "Summit, spill heights, perimeter and every downstream marine destination preserved.",
     "tokens": 0
    },
+   "checks": "pass",
+   "author": {
+    "verdict": "better",
+    "note": "This is much better, but some valleys are still too straight and angular. Preserve C-023 shape and roughness, refine the remaining artificial cuts and tributary bends and make the solution reusable.",
+    "date": "2026-12-13 12:50"
+   },
+   "visual_binding": {
+    "key_sha256": "0433b5502a4087a187ede978f22c64cabd056e1c79953027703cc91230bcb73f",
+    "sheet_sha256": "71285e332c43da7b7c0ecad83cc2a4620806608a8fe485e2f394f819a2a8acbc",
+    "ranking_sha256": "915207fd8a53f09c0f8dd8df5fb6cee47e98b0712b199b059c177e7b97c1d277"
+   },
+   "visual": {
+    "verdict": "better",
+    "note": "parent Under both lights, two narrow parallel cuts just left of center have stair-stepped edges, and a straight horizontal reach ends abruptly below them. candidate The same tributaries curve around broader ridge noses under both lights. The branching relief remains visible along the diagonal ridge below center, although a few angular bends persist.",
+    "date": "2026-12-13 12:50",
+    "tokens": 12000
+   },
+   "critic": {
+    "verdict": "better",
+    "note": "parent Under both lights, two narrow parallel cuts just left of center have stair-stepped edges, and a straight horizontal reach ends abruptly below them. candidate The same tributaries curve around broader ridge noses under both lights. The branching relief remains visible along the diagonal ridge below center, although a few angular bends persist.",
+    "date": "2026-12-13 12:50"
+   },
+   "goal": {
+    "disposition": "pass",
+    "note": "Tributaries bend around broader ridge noses under both lights. Branching relief remains on the diagonal ridge. Straight reaches fell from 4.75% to 1.93%, sharp turns from 2.98% to 2.13%, and steep one-cell cuts from 2316 to 11. All fixed checks passed.",
+    "date": "2026-12-13 12:51",
+    "suggest": "Inspect remaining steep cuts and angular bends together.",
+    "best": "",
+    "tokens": 12000
+   }
+  },
+  {
+   "id": "C-024",
+   "lane": "mountain",
+   "state": "plate",
+   "opened": "2026-12-13 12:51",
+   "parent": "C-023",
+   "defect": "Residual straight and angular valleys and artificial cuts after C-023.",
+   "change": "Apply a general reach-scale refinement driven by drainage geometry and bank asymmetry. Test on independent synthetic landforms before applying unchanged to the parent.",
+   "thread": "T-015",
+   "round": 1,
+   "fixes": 2,
+   "automatic_progress": false,
+   "goal_format": "legacy",
+   "fix_notes": [
+    "A fixed or subsequently constrained valley floor bypasses the lip correction. Separate bank editability from floor support, apply after bounds and test locked slots and planes independently.",
+    "A single simultaneous bank pass can expose secondary notches on adjoining walls. Propagate only where new opposing relief exceeds the strong-wall threshold, testing a stepped shoulder and logging residual constraints."
+   ],
+   "closed": "2026-12-13 13:01",
+   "seconds": 207.094400899994,
+   "plate": "ChatGPT/world_model/evidence/mt24/build_r3/out/COMPARISON.png",
+   "surface": "ChatGPT/world_model/evidence/mt24/build_r3/out/SURFACE.npz",
+   "claims": "ChatGPT/world_model/evidence/mt24/build_r3/out/CLAIMS.json",
+   "verify": {
+    "report": "ChatGPT/world_model/evidence/mt24/verify_r3/out/VERIFY.json",
+    "report_sha256": "47099c60db631b04dec2ddb19207298f39fa2b97a63470ff65767fe5ea09ac99",
+    "passed": true,
+    "claims_supported": true,
+    "summary": "Summit, spill heights, perimeter and every downstream marine destination preserved.",
+    "tokens": 0
+   },
    "checks": "pass"
   }
  ],
@@ -1427,9 +1498,29 @@
    "batch": "d8014863529f16d9fe3b139c28e9fe8a",
    "key_sha256": "97ef993fcb233298a145f963ba63419482aeed38e362dcbf97ff1f0a09c00c0c",
    "answers_sha256": "434451a92c10ec75392a1f22b98a968308e22125aa3320cbf2cfdd40e29ada46"
+  },
+  {
+   "result": "pass",
+   "verdict": "better",
+   "date": "2026-12-13 12:50",
+   "candidate": "C-023",
+   "role": "visual",
+   "batch": "1af2e6edc8d94b81eb3754d3ff046081",
+   "key_sha256": "5824559b74e61a668ea3ecdd66093164e294d68ee0992c0aae00698394902801",
+   "answers_sha256": "06873f288a57b7981c98ec96d8351db71e7df443f20dc15fabc301903496e4d8"
+  },
+  {
+   "result": "pass",
+   "verdict": "better",
+   "date": "2026-12-13 12:50",
+   "candidate": "C-023",
+   "role": "goal",
+   "batch": "9a38f6588a00cd2419a689b5eda80115",
+   "key_sha256": "a5265182721bfe4fb9a8656e61b6f70f5ad7e93313949230a976cfa07bdad257",
+   "answers_sha256": "64a74242535a589428169d86fcbe2cf765427408951f4502adc92d63d004d1a4"
   }
  ],
- "baseline": "C-022",
+ "baseline": "C-023",
  "anchor": "C-008",
  "audit_holds": [
   {

@@ -1,0 +1,32 @@
+Stamp 106    /    C-024    /    13 December 2026
+
+The author preferred C-023 and asked to retain its shape and roughness while reducing artificial cuts, straight valleys and angular tributaries. Both prior independent reviews concern C-023. C-024 awaits visual judgment.
+
+Start with verify_r3/out/BENDS.png for the same two sites and build_r3/out/RANGE.png for the whole form. The two HTML views in build_r3/out switch between C-023, C-024 and C-021 with keys 1, 2 and 3. The two disjoint 10 by 7 km views in CUTS.png were located from the highest concentrations of steep one-cell cuts on C-023 alone. No review locations enter construction.
+
+Reusable method
+
+The research module in production_research/valley_refinement.py follows the largest contributing arm through junctions. Short and long chords separate abrupt corners from broader bends. Bank relief breaks symmetry where the path is too straight. A continuous displacement carries adjacent terrain with the floor. A separate step eases steep opposing banks. The stamp adapter in refine.py supplies the native grid and protected controls, enforces drainage bounds and reroutes. The proposed geometry is independent of this adapter.
+
+Revision 1 reduced straight and sharp reaches but kept 11 narrow-cut flags and increased the worst opposing rise from 40.0 to 41.6 m per 50 m. Its bank pass excluded fixed floors and preceded the final drainage constraints. Revision 2 lets fixed floors inform editable banks, applying that pass once after the constraints. This alone left 11 flags. Revision 3 checks whether a lowered bank becomes a new notch across a different axis. A synthetic stepped shoulder tests this on a locked floor. The correction propagates at most four additional neighbours. No changes to the bend parameters. The first sources are retained as valley_r1.py, examples_r1.py and adapter_r1.py.
+
+All revisions required the same operator hash for trial and build. Revision 3 passed 18 manufactured cases across three grid spacings. The symmetric valley held, asymmetric corridors shifted and angular bends rounded. Quarter turns with transposed spacing agreed within 2e-12 m. A locked synthetic floor at 50 m spacing retained its elevations while median bank rise fell from 58 to 17 m. A steep plane stayed intact. These checks demonstrate reusable behaviour on controlled examples. Only stamp 106 was tested in the world. The default scales remain exploratory.
+
+Measurements
+
+The 36.6 by 38.2 km crop uses overlapping 1 km paths with at least 1 square kilometre upstream inside the crop. Straight means within 35 m of the chord at nine 100 m stations. Sharp means a change above 60 degrees between the first two 250 m chords. Paths move with drainage, so the percentages describe distributions. One-cell flags count samples where both opposing neighbours rise more than 30 m per 50 m along any of four axes. These diagnostics cannot determine whether every visible valley looks natural.
+
+                            C-023     C-024
+Qualifying paths           18,109    18,113
+Straight                    1.93%     0.91%
+Sharp                       2.13%     1.23%
+One-cell flags                 11        11
+Worst rise per 50 m       40.00 m   41.60 m
+350 m RMS roughness       52.84 m   52.75 m
+High-ground elongation      2.282     2.282
+
+The gain is clearest at tributary bends. Long straight sections remain visible on the outer slopes. Revisions 2 and 3 produced identical saved surface hashes. Neither resolved the remaining cut flags. Diagnose those across processing stages before further changes. West and east fall shifted from 51.48 and 90.54 to 51.41 and 90.58 m/km. The 1.5 km smoothed difference was 1.13 m RMS.
+
+All eight saved checks passed, including protected elevations and every terminal identity. Final repair raised 13,488 cells by over a metre, with maximum lift 12.08 m. Maximum receiver angle was 60.96 degrees. Navigation and data passed mock graphics tests. Live WebGL remains untested.
+
+Nine jobs used 207.09 of 900 owner seconds, with peak memory 2,306,146,304 bytes and 563,321,641 output bytes. The separate C-023 review packet used 2.02 seconds. Gate warnings include 25 unlocated rows and unresolved route extents. Both fixes spent. No production change or terrain acceptance.
