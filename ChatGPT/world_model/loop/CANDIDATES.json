@@ -276,6 +276,16 @@
    "review_tokens_each": 65000,
    "from_index": 31,
    "automatic_progress": false
+  },
+  {
+   "date": "2026-12-13 16:10",
+   "candidates": 1,
+   "seconds": 900,
+   "words": "the floodplain is still too uniform and the banks are barely visible under normal lighting. keep the channel and drainage of C-032 and proceed with a generally applicable solution for more natural floodplain relief on P14.",
+   "review_tokens": 65000,
+   "review_tokens_each": 65000,
+   "from_index": 32,
+   "automatic_progress": false
   }
  ],
  "candidates": [
@@ -1808,7 +1818,87 @@
     "summary": "Both P14 stages and the graded bed descend to the marine handoff. All dry cells reach connected water. The saved mask was tested for 30 km square coverage.",
     "tokens": 0
    },
-   "checks": "pass"
+   "checks": "pass",
+   "visual_binding": {
+    "key_sha256": "8535d64cb418bae626074ce173bc27c5e2d702b38cce355b617287dc101e3a3e",
+    "sheet_sha256": "874d3d605457acdfd5c063e0ad2dbfce70cf5b769ce4d158cc2caba8260d6c10",
+    "ranking_sha256": "b6cb7e79905480f7f6f9329d4f81058e2a6e1a9a0b2ecd53260d6a136847edcb"
+   },
+   "visual": {
+    "verdict": "worse",
+    "note": "Under enhanced relief, parent shows shading that follows the central bend and fades into the surrounding plain. candidate has a crisp channel edge, but the broad tan strip stays nearly straight through that bend. The distinction is faint under standard lighting.",
+    "date": "2026-12-13 16:11",
+    "tokens": 15000
+   },
+   "critic": {
+    "verdict": "worse",
+    "note": "Under enhanced relief, parent shows shading that follows the central bend and fades into the surrounding plain. candidate has a crisp channel edge, but the broad tan strip stays nearly straight through that bend. The distinction is faint under standard lighting.",
+    "date": "2026-12-13 16:11"
+   },
+   "goal": {
+    "disposition": "revise",
+    "note": "The bank edge is clearer under enhanced lighting, but the broad tan strip cuts across the central bend and the banks remain faint under standard lighting. The channel, crossings and drainage checks passed.",
+    "date": "2026-12-13 16:12",
+    "suggest": "Vary the width of the raised bank along the bend so it follows the outer bank and tapers into the floodplain near the bend exits.",
+    "best": "",
+    "tokens": 15000
+   }
+  },
+  {
+   "id": "C-033",
+   "lane": "plain",
+   "state": "plate",
+   "opened": "2026-12-13 16:12",
+   "parent": "C-032",
+   "defect": "The P14 floodplain and banks are indistinct on bare terrain.",
+   "change": "Use inherited relief and river migration to create broken terraces, levees and swales around a fixed channel.",
+   "thread": "T-023",
+   "round": 2,
+   "fixes": 2,
+   "automatic_progress": false,
+   "goal_format": "legacy",
+   "fix_notes": [
+    "Correct duplicate receiver helper inserted into shard writer. Build stopped at import.",
+    "A native access violation exposed an unguarded D8 scan at the crop edge. Restrict to a padded interior and verify every receiver before export."
+   ],
+   "closed": "2026-12-13 16:18",
+   "seconds": 56.2691941999656,
+   "plate": "ChatGPT/world_model/evidence/p14relief33/prefix_r1/out/COMPARISON.png",
+   "surface": "ChatGPT/world_model/evidence/p14relief33/build_r3/out/SURFACE.npz",
+   "claims": "ChatGPT/world_model/evidence/p14relief33/prefix_r1/out/CLAIMS.json",
+   "verify": {
+    "report": "ChatGPT/world_model/evidence/p14relief33/verify_r1/out/VERIFY.json",
+    "report_sha256": "1ffbc5573811bdc838c4ba74ef8007cb3c61d3ec537b80f263a76a0ed1f8c088",
+    "passed": true,
+    "claims_supported": true,
+    "summary": "Both P14 stages and the graded bed descend to the marine handoff. All dry cells reach connected water. The saved mask was tested for 30 km square coverage.",
+    "tokens": 0
+   },
+   "checks": "pass",
+   "visual_binding": {
+    "key_sha256": "58f55688c323fd5870ba2eb7e375705ebb765741428c914608c2ddbe2e1591b2",
+    "sheet_sha256": "1341dbc9cbbcfe63141a5ba9a38ebfde1214dc5b19e3c89562d0bf1a01ba793e",
+    "ranking_sha256": "c7644a6ff880a080ece5660a3c431f435de5938aa65839a4dcaccedd16f93ce4"
+   },
+   "visual": {
+    "verdict": "worse",
+    "note": "candidate Enhanced lighting reveals bright flecks along the banks and two parallel diagonal streaks below the central bend. They look disconnected from the channel curvature. parent The bank edge stays continuous around the central bend, and the floodplain grades smoothly away from it. Both versions show little relief under normal lighting.",
+    "date": "2026-12-13 16:18",
+    "tokens": 15000
+   },
+   "critic": {
+    "verdict": "worse",
+    "note": "candidate Enhanced lighting reveals bright flecks along the banks and two parallel diagonal streaks below the central bend. They look disconnected from the channel curvature. parent The bank edge stays continuous around the central bend, and the floodplain grades smoothly away from it. Both versions show little relief under normal lighting.",
+    "date": "2026-12-13 16:18"
+   },
+   "goal": {
+    "disposition": "revise",
+    "note": "The trial preserved drainage, wet-bed heights and water stages, but the banks still look indistinct at native brightness. Enhanced lighting reveals isolated diagonal streaks.",
+    "date": "2026-12-13 16:19",
+    "suggest": "Test a former-channel bend with enough room for a continuous, gently tapered bank, then repeat the blind comparison at native brightness.",
+    "best": "",
+    "tokens": 15000
+   }
   }
  ],
  "review_installation_pending": false,
@@ -2197,6 +2287,46 @@
    "batch": "e78b0889826157ec4a96e4e7e592f486",
    "key_sha256": "382a22abd81a368b9d2d2b628b389f96840c1ad1bc5af868c58d79f2b2c8ca32",
    "answers_sha256": "d7782d0c131e002ffc9d2a730c7860ccc9b00abffed488039d2117826920f055"
+  },
+  {
+   "result": "pass",
+   "verdict": "worse",
+   "date": "2026-12-13 16:11",
+   "candidate": "C-032",
+   "role": "visual",
+   "batch": "63a413cc6c1edea2598d8f65297fcf3d",
+   "key_sha256": "26fc68a35a280bfab488dbabf535116d89c12d31e02aae269a1cff94fb8a8068",
+   "answers_sha256": "decfbc2777418330b7e46ed997a26b35a99c38af65f86bcf62b12bebae23443c"
+  },
+  {
+   "result": "pass",
+   "verdict": "worse",
+   "date": "2026-12-13 16:11",
+   "candidate": "C-032",
+   "role": "goal",
+   "batch": "93a698ff6bf05295ae47a59176c9418a",
+   "key_sha256": "9df429750d1e500cbb81a0e88d7d1b6edd4d0ea0a603f25cb30052815f281252",
+   "answers_sha256": "ceeb76a62d144d49e71ecb605e5ba842985937887772f26900c7b8b2998a0768"
+  },
+  {
+   "result": "pass",
+   "verdict": "worse",
+   "date": "2026-12-13 16:18",
+   "candidate": "C-033",
+   "role": "visual",
+   "batch": "abeb76b33193eef5e4eb56af4fee49bd",
+   "key_sha256": "826d53751752fa54ed8779766f20356193e6ce6ca94bc708235ee9094fe77303",
+   "answers_sha256": "071b64d4fbaadfaf5816f113c5ecfd61645c611488d10a75673076b632decc91"
+  },
+  {
+   "result": "pass",
+   "verdict": "worse",
+   "date": "2026-12-13 16:18",
+   "candidate": "C-033",
+   "role": "goal",
+   "batch": "5f3fba8ace2a002a50f782dd2a297a36",
+   "key_sha256": "b6f06856cf34a0b6a08a7e2dce35800105c2bf15caa4680483d992401f0e2ddd",
+   "answers_sha256": "d4fd0c6768f23d1ec7f913548581b7f9f45825210f5da820dbb0cfa6f06141f5"
   }
  ],
  "baseline": "C-023",
