@@ -83,6 +83,23 @@ class RegistryEpochTests(unittest.TestCase):
             self.assertFalse(epoch.permits_fjord_checkpoint(epoch.RESTORED,'unknown'))
             with self.assertRaises(ValueError):epoch.require_fjord_epoch('unknown')
 
+    def test_grouped_append_checks_each_row_and_mixed_line_endings(self):
+        current = json.loads((epoch.HERE / 'REGISTRY.json').read_bytes())
+        group, last = epoch.recovery_steps()[-2:]
+        prior = epoch._restore_group(current, last, epoch.ROOT)
+        self.assertEqual(hashlib.sha256(prior).hexdigest(), group['current_registry_sha256'])
+        for row in group['rows']:
+            with self.subTest(row=row['obligation_id']):
+                changed = json.loads(prior)
+                target = next(r for r in changed['obligations'] if r['obligation_id'] == row['obligation_id'])
+                target['decision'] += ' changed'
+                with self.assertRaisesRegex(ValueError, 'Recovery decision changed'):
+                    epoch._restore_group(changed, group, epoch.ROOT)
+        damaged = dict(last, prior_suffix=last['prior_suffix'].replace('\n', '\r\n'))
+        live = json.loads((epoch.HERE / 'REGISTRY.json').read_bytes())
+        with self.assertRaisesRegex(ValueError, 'Prior terrain registry bytes changed'):
+            epoch._restore_group(live, damaged, epoch.ROOT)
+
     def test_live_policy_transition_recovers_exact_previous_registry(self):
         record=json.loads((epoch.HERE/'records/CARVER_READINESS_REGISTRY_APPEND_2026-11-29.json').read_text(encoding='utf-8'))
         raw=(epoch.HERE/'REGISTRY.json').read_bytes()

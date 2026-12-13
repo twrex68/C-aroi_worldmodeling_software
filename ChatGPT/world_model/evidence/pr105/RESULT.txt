@@ -1,0 +1,7 @@
+PR 105 local verification, 13 December 2026
+
+The initial v5 run on 6215b26a4 ran 819 tests with 18 failures, three errors and no skips. One CPU left insufficient affinity and child capacity for nested process tests. The second run used the previously successful four CPU setup, with one suite worker, single-threaded native libraries, a 4 GiB job cap, 256 MiB output cap and 900 second wall limit per attempt. The launcher enforces 64 GiB free. No other terrain jobs were active.
+
+Recovered the C-009 failed verification source by reversing the later output directory creation and exception logging changes. Its SHA-256 matches the original job receipt exactly. Reflowed one handoff quotation across two lines to keep all original words and source line numbers. Bound both December registry additions to their exact Git parent and child bytes, including the four-row append as a single transaction. The registry and CSV are unchanged. Added regression coverage for every row and the prior mixed line endings.
+
+tests_r2 passed 820 tests from 112 modules in the local Windows checkout with no failures, errors or skips. The report contains the full log. The source snapshot covers the working tree including the proposed fixes. Verify using attest.py recheck tests_r2 from the project environment. This verifies local software. It does not attest a separate clean installation or approve any terrain.

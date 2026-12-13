@@ -96,12 +96,44 @@ def recovery_steps():
         ('CEAROI_PHYS_LOG_audit-registry-append_v1.json',FULL_TERRAIN_AUDIT_APPEND_SHA256),
         ('AUDIT_CONTINUATION_REGISTRY_APPEND_2026-11-30.json',AUDIT_CONTINUATION_APPEND_SHA256),
         ('LP_BUILD_REGISTRY_APPEND_2026-12-04.json','8ef018ec35032e5151ef39204287b2f68138616fa8bdbe62e054869a0ddc5dbc'),
-        ('LP_PILOT_ACCOUNTING_APPEND_2026-12-04.json','aae32c26a2695ad1c87063e716b6bb63bdd59a689b691f69d0fe0b75560e5437')):
+        ('LP_PILOT_ACCOUNTING_APPEND_2026-12-04.json','aae32c26a2695ad1c87063e716b6bb63bdd59a689b691f69d0fe0b75560e5437'),
+        ('LP_DECEMBER_REVIEW_APPEND_2026-12-12.json','5f75d9779d965c1a194dee571e7dd83cc40e3a0c82d37166e9926257a3025a92')):
         path=HERE/'records'/name
         if file_identity(path)['sha256']!=digest:
             raise ValueError('Recovery append record changed')
         steps.extend(load_json(path)['steps'])
     return steps
+
+def _restore_group(current, step, root):
+    """Undo an atomic append without inventing intermediate registry epochs."""
+    for entry in reversed(step['rows']):
+        row = current['obligations'].pop()
+        digest = hashlib.sha256(json.dumps(row, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+        fields = ('obligation_id', 'source_file', 'source_line', 'author_verbatim')
+        if digest != entry['row_sha256'] or any(row[k] != entry[k] for k in fields):
+            raise ValueError('Recovery decision changed')
+        source = root / entry['source_file']
+        if file_identity(source) != entry['source_identity']:
+            raise ValueError('Recovery author source changed')
+        line = source.read_text(encoding='utf-8').splitlines()[entry['source_line'] - 1]
+        if not entry['author_verbatim'] or entry['author_verbatim'] not in line:
+            raise ValueError('Recovery author quote missing')
+    current['meta']['counts'] = step['prior_counts']
+    # December used compact LF rows after a CRLF registry. Preserve that
+    # exact ending and check it against the remaining rows and prior hash.
+    count = step['prior_compact_rows']
+    if count:
+        kept = current['obligations'][-count:]
+        del current['obligations'][-count:]
+    raw = (json.dumps(current, indent=1, ensure_ascii=False) + '\n').replace('\n', '\r\n').encode()
+    if count:
+        raw = raw.removesuffix(b'\r\n ]\r\n}\r\n') + step['prior_suffix'].encode()
+        if json.loads(raw)['obligations'][-count:] != kept:
+            raise ValueError('Prior compact rows changed')
+    if hashlib.sha256(raw).hexdigest() != step['previous_registry_sha256']:
+        raise ValueError('Prior terrain registry bytes changed')
+    return raw
+
 
 def recovery_predecessor(raw, steps=None, root=None):
     """Peel only the pinned recovery process additions, preserving exact bytes.
@@ -122,6 +154,9 @@ def recovery_predecessor(raw, steps=None, root=None):
         if step['previous_registry_sha256']!=epochs[index]:
             raise ValueError('Broken recovery append chain')
         current=json.loads(raw)
+        if 'rows' in step:
+            raw=_restore_group(current,step,root)
+            continue
         row=current['obligations'][-1]
         digest=hashlib.sha256(json.dumps(row,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
         if digest!=step['row_sha256'] or row['obligation_id']!=step['obligation_id']:
