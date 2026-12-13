@@ -115,7 +115,9 @@ Terrain work runs as candidates in `ChatGPT/world_model/loop/`. A candidate is
 one visible defect, one change, one bounded run on the fixed review window and
 one plate beside the reference. It closes with a plate whose fixed checks pass,
 or as a failure with the actual output. Preparation is part of a candidate,
-never a unit of its own. One run, two fixes, then close. The author releases
+never a unit of its own. One run, two fixes, then close. A plate closes only through independent verification of the saved surface and claims.
+Fresh visual and goal reviewers decide pass, revise, reject or unsure before the author is asked.
+The author releases
 candidates in batches and is the only one who accepts. Stop when the tool says
 stop: two closes without a plate, or three plates in one family that are not
 better. Commit at every close. The ticket harness of 4 to 6 December is

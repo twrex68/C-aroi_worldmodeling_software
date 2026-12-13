@@ -1,0 +1,37 @@
+# Goal review rubric · progress v1
+
+Judge the change from its parent on the one requested defect. Approval means significant progress. It never declares the terrain finished or author-approved.
+
+Use the same rule on every pair, in this order.
+
+1. Check the protected features. A verified loss of a named tributary connection or a protected bench rules out a pass, even when the picture improves. Record revise and identify the loss. Missing or ambiguous evidence about a required protection gives unsure. The controller independently vetoes a failed fixed check or unsupported claim.
+2. Decide whether the blind visual evidence identifies a meaningful improvement on the requested defect at the matched review scale. A viewer should be able to locate it and say what changed. A count or height delta alone cannot demonstrate visual progress. A tie with unchanged target evidence calls for revise. Conflicting or insufficient evidence calls for unsure.
+3. Pass when there is a meaningful visible gain on the target, the available target measurements support it, the required checks pass and the protected features hold. An inherited defect, an incomplete fix or a remaining refinement belongs in the follow-up note. None by itself is a reason to withhold a pass. Revise if the gain is trivial, off-target or comes at the cost of a protected feature. Reserve reject for evidence that repeating the underlying approach would be futile.
+
+Return one disposition (pass, revise, reject or unsure), the gain or its absence, the protection evidence and any remaining work. Distinguish an inherited defect from a new regression. Do not infer an author verdict or authorize a run.
+
+{
+  "target": "Reduce unnaturally regular step cuts in canyon walls while retaining visible fine relief and tributary branching.",
+  "visual": {
+    "candidate_side": "A",
+    "review": "A ranks above B. Both retain tributary branching, but B adds conspicuous dark, stippled edges along the central and upper canyon walls without clearly reducing the regular steps. A is cleaner, though its repeated terrace-like cuts remain much more regular than the relief in Earth guides 1, 2 and 5."
+  },
+  "verification": {
+    "fixed_heights_exact": true,
+    "named_heads_traced": 23,
+    "parent_connected": 1,
+    "candidate_connected": 1,
+    "lost_named_heads": [],
+    "changed_terminal_heads": [],
+    "longest_continuous_bench_m": [
+      350,
+      50
+    ],
+    "protected_bench_minimum_m": 350,
+    "changed_cells": 75241,
+    "mean_absolute_wall_second_difference_east_west_m": [
+      28.812350263380463,
+      13.456617585524011
+    ]
+  }
+}

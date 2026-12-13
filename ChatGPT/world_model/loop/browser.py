@@ -181,6 +181,8 @@ def server(root=ROOT, record=HERE / "CANDIDATES.json", port=8765):
             static = {"/": ("review.html", "text/html; charset=utf-8"),
                       "/review.js": ("review.js", "text/javascript; charset=utf-8"),
                       "/review.css": ("review.css", "text/css")}
+            for plate in ("first", "second", "first-review", "second-review", "first-draft-review", "feeder", "feeder-northwest", "feeder-northeast", "offset-review", "offset-comparison", "hollow-review", "hollow-comparison", "reach-review", "reach-comparison"):
+                static[f"/side-canyon/{plate}.png"] = (f"side_canyon/{plate}.png", "image/png")
             try:
                 if route in static:
                     name, mime = static[route]

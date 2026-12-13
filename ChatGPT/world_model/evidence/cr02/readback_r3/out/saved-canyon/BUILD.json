@@ -1,0 +1,263 @@
+{
+  "schema": "native-history-family-build-v1",
+  "family": "canyon_mesa",
+  "manufactured_landscape": true,
+  "actual_terrain": true,
+  "native_spacing_m": 50.0,
+  "shape": [
+    769,
+    769
+  ],
+  "visible_shape": [
+    641,
+    641
+  ],
+  "physical_halo_cells": 64,
+  "config": {
+    "seed": 17,
+    "crop_cells": 64,
+    "size": 769,
+    "phases": [
+      {
+        "years": 15000,
+        "uplift": 0.25,
+        "runoff": 1
+      },
+      {
+        "years": 20000,
+        "uplift": 1,
+        "runoff": 1.2
+      },
+      {
+        "years": 15000,
+        "uplift": 0.3,
+        "runoff": 0.85
+      }
+    ],
+    "family": "canyon_mesa",
+    "step_years": 1000,
+    "inherited_body": true,
+    "origin_m": -3200
+  },
+  "body": {
+    "schema": "manufactured-structural-body-v1",
+    "family": "canyon_mesa",
+    "seed": 17,
+    "units": "m",
+    "coordinate_frame": "fixed local physical metres",
+    "height_noise": false,
+    "river_template": false,
+    "crop_independent": false,
+    "limitations": [
+      "Reduced analytic deformation, not a crustal stress solution",
+      "Property heterogeneity represents unresolved lithology and joints",
+      "No glacial episode or LP author controls implied"
+    ],
+    "inherited_form": true,
+    "inherited_wall_law": "inverse material-dependent wall-run integral, layered rock and cap survivor",
+    "principal_course_count": 2,
+    "principal_courses_fixed_after_initialization": false,
+    "structural_fields_crop_independent": true,
+    "requires_full_connected_neighbourhood": true,
+    "inherited_removed_rock_m3": 104503737192.31628,
+    "inherited_removal_ledger": "Reduced inherited history before transient state; not charged as transient export",
+    "inherited_maximum_lowering_m": 1082.326770291178,
+    "native_arrival_directions": 32,
+    "native_arrival_maximum_link_cells": 3,
+    "arrival_limits": "Finite directional sampling and midpoint material costs; inspect orientation and domain sensitivity"
+  },
+  "parameters": {
+    "erodibility": 3e-05,
+    "diffusivity": 0.018,
+    "weathering": 3e-05,
+    "critical_slope": 1.25,
+    "settling_velocity": 0.03,
+    "layer_spacing_m": 155.0,
+    "cap_strength": 5.5
+  },
+  "sources": {
+    "terrain_history.py": {
+      "sha256": "e385734e2b089b57e9e496986b9a71846c49b5f043308af465d7e5ef3efd7e1f",
+      "bytes": 26172
+    },
+    "terrain_structure.py": {
+      "sha256": "8e6bad44a746713122048f6ab8925556f8c06bf5c42835bd58a34002e7fd8fbb",
+      "bytes": 8622
+    },
+    "terrain_lateral.py": {
+      "sha256": "1eb5113e1ab141fbd04b7697e018ae64925c7468a70ff9cca66a1d81d09928b0",
+      "bytes": 4499
+    },
+    "terrain_basins.py": {
+      "sha256": "e808b48fb3369727810aa57a4ffa026cd06981924215ce2380869d9e967ca39b",
+      "bytes": 17834
+    },
+    "evidence/nh119/build.py": {
+      "sha256": "a3abfb837b96265a3599e3dff333d84ffb15240a33743c43320857e1f89102dc",
+      "bytes": 6340
+    },
+    "terrain_inherited.py": {
+      "sha256": "6fe000ca6373985df60b06e916387b4802ea69636787d98ed9110a83fc75a40a",
+      "bytes": 8403
+    }
+  },
+  "registry": "6958a4064f1f3c2879b159bd2f838724cba823a9cfc6526cc41a202989601eb4",
+  "phases": [
+    {
+      "years": 15000,
+      "uplift": 0.25,
+      "runoff": 1
+    },
+    {
+      "years": 20000,
+      "uplift": 1,
+      "runoff": 1.2
+    },
+    {
+      "years": 15000,
+      "uplift": 0.3,
+      "runoff": 0.85
+    }
+  ],
+  "history": [
+    {
+      "phase": 0,
+      "step": 0,
+      "years": 1000.0,
+      "residual_m3": -0.0001659989356994629,
+      "elapsed_seconds": 8.788803300005384,
+      "minimum_m": 109.21000000000001,
+      "maximum_m": 1260.2929702628273,
+      "cover_p99_max_m": [
+        2.2109354094648346,
+        2.784765239870115
+      ],
+      "uplift_m3": 87804353.91413458,
+      "export_m3": 459598266.47244024,
+      "weathered_m3": 10283419.785199193,
+      "incised_m3": 914979288.201727,
+      "failed_m3": 91263.54592869767,
+      "bank_m3": 0.0,
+      "episodes": 1,
+      "receiver_changes": 27044
+    },
+    {
+      "phase": 0,
+      "step": 14,
+      "years": 15000.0,
+      "residual_m3": -0.0009527206420898438,
+      "elapsed_seconds": 35.10604230000172,
+      "minimum_m": 109.21000000000001,
+      "maximum_m": 1261.7482119497263,
+      "cover_p99_max_m": [
+        1.9766700128408226,
+        5.437131867673858
+      ],
+      "uplift_m3": 1317065308.7120187,
+      "export_m3": 2118796083.1690738,
+      "weathered_m3": 453950267.2582282,
+      "incised_m3": 8332122619.649638,
+      "failed_m3": 428888995.0629694,
+      "bank_m3": 34018582.42319747,
+      "episodes": 15,
+      "receiver_changes": 613779
+    },
+    {
+      "phase": 1,
+      "step": 0,
+      "years": 16000.0,
+      "residual_m3": -0.0008656978607177734,
+      "elapsed_seconds": 40.29528300004313,
+      "minimum_m": 109.21000000000001,
+      "maximum_m": 1262.1514004174126,
+      "cover_p99_max_m": [
+        1.9652652924355853,
+        5.383911865423357
+      ],
+      "uplift_m3": 1668282724.368557,
+      "export_m3": 2130838191.4181063,
+      "weathered_m3": 489864587.1933128,
+      "incised_m3": 8772158444.277737,
+      "failed_m3": 507383554.5918478,
+      "bank_m3": 35099467.823230155,
+      "episodes": 16,
+      "receiver_changes": 657681
+    },
+    {
+      "phase": 1,
+      "step": 19,
+      "years": 35000.0,
+      "residual_m3": 7.200241088867188e-05,
+      "elapsed_seconds": 80.55396240000846,
+      "minimum_m": 109.21000000000001,
+      "maximum_m": 1269.8003524530054,
+      "cover_p99_max_m": [
+        1.789297438795556,
+        11.081529011201646
+      ],
+      "uplift_m3": 8341413621.842782,
+      "export_m3": 3035117534.384724,
+      "weathered_m3": 1142123835.3782716,
+      "incised_m3": 16003896727.97487,
+      "failed_m3": 4678910436.456088,
+      "bank_m3": 119169261.49611355,
+      "episodes": 35,
+      "receiver_changes": 1216648
+    },
+    {
+      "phase": 2,
+      "step": 0,
+      "years": 36000.0,
+      "residual_m3": 0.00013780593872070312,
+      "elapsed_seconds": 85.96179860003758,
+      "minimum_m": 109.21000000000001,
+      "maximum_m": 1269.922455846295,
+      "cover_p99_max_m": [
+        1.7974120416286328,
+        12.990459050565935
+      ],
+      "uplift_m3": 8446778846.539743,
+      "export_m3": 3049763082.591761,
+      "weathered_m3": 1174823666.7240036,
+      "incised_m3": 16308410960.23005,
+      "failed_m3": 5052262570.996407,
+      "bank_m3": 123626259.24920836,
+      "episodes": 36,
+      "receiver_changes": 1240397
+    },
+    {
+      "phase": 2,
+      "step": 14,
+      "years": 50000.0,
+      "residual_m3": -0.000698089599609375,
+      "elapsed_seconds": 116.38193920004414,
+      "minimum_m": 109.21000000000001,
+      "maximum_m": 1271.6284431742317,
+      "cover_p99_max_m": [
+        1.7437624031919772,
+        27.489460055728173
+      ],
+      "uplift_m3": 9921891992.297215,
+      "export_m3": 3225411388.2951736,
+      "weathered_m3": 1615673796.2990634,
+      "incised_m3": 20523199044.013256,
+      "failed_m3": 11322636747.614107,
+      "bank_m3": 200048547.26536608,
+      "episodes": 50,
+      "receiver_changes": 1584140
+    }
+  ],
+  "final_solid_balance_m3": -0.000942230224609375,
+  "elapsed_seconds": 124.51103430002695,
+  "terrain": {
+    "sha256": "faae73f11be7a51b1002ee2de79f445958a87dd29ae6a8172b367a8daaa2a444",
+    "bytes": 22869406
+  },
+  "restart": {
+    "sha256": "993351253e15184c2e8481506bd5b12c28e7e2a03ca714096808b8564f76ead0",
+    "bytes": 32884262
+  },
+  "visual_qualified": false,
+  "author_accepted": false,
+  "propagation_allowed": false
+}

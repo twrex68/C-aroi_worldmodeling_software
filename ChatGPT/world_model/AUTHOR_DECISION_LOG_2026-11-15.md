@@ -898,3 +898,30 @@ The author released the read-only investigation. The three-close halt remains in
 > Yes, install
 
 Authority covers steps 1 through 4 of CODEX_CUTOVER_BRIEF.txt. The final ticket state is preserved at 9463a914f. No removal, candidate release, owner seconds for terrain, terrain run or C-001 registration was approved.
+
+### D-128 through D-132. Install independent canyon review, 10 December 2026
+
+Verbatim replies to the five questions in section 9 of REVIEW_LOOP_PROPOSAL_2026-12-10.txt
+
+> 1 approved
+> 2 inside codex
+> 3 approved
+> 4 pull Bryce canyon, canyon lands, the grand canyon for terrain examples.
+> 8gb per pack approved.
+> 5 specify lowest capable without names as this will be for codex.
+
+Later addition, verbatim
+
+> Add dinosaur to source list.
+
+D-128 adopts the builder, independent verify, visual and goal reviews, and code controller.
+D-129 places the builder and fresh reviewers inside Codex.
+D-130 adopts section 4 escape rules. Measure token caps during shadow replay.
+D-131 authorizes the four named search areas and up to 8 GB downloaded per pack. The author approves the resulting reference sheet separately.
+D-132 assigns the lowest capable model per role. No terrain candidate, owner time or go-live authority was released.
+
+### D-133. Canyon comparison guides, 10 December 2026
+
+> 1,2 and 5 guide next round
+
+Selected from the reference approval sheet: Phantom Creek in Grand Canyon, Campbell Creek in Bryce Canyon, and Yampa River in Dinosaur. Preserve the existing calibration split. This selection does not release a terrain run or put the controller live.
