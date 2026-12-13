@@ -1,0 +1,33 @@
+Stamp 106    /    C-020    /    13 December 2026
+
+The author judged C-019 better and clarified that broad roughness was appropriate. The remaining defect was the absence of a recognizable range, directional slopes and a logical arrangement of landforms. That clarification supersedes the earlier emphasis on reducing ruggedness. This is one local comparison. No terrain is accepted.
+
+How the shape changed
+
+The first contour study gave western spurs a repeating zigzag. Its image also placed the caption over the foot of the stamp. The second study locates twenty major valley heads independently on the two flanks and varies the bearing, curvature, length, width and depth of the cuts. A winding divide runs from south-southwest to north-northeast through the authored summit, with subsidiary peaks and lower intervening saddles. A longer western backslope opposes a shorter eastern front. These are design choices within the mapped stamp, not new geological rulings. See shape_r2/out/PLAN.png for the proposal before detail. Shape studies are unconstrained sketches at the outer margins and around fixed samples.
+
+The constructor starts from the immutable LS45 controls. C-019 supplies the matched visual and roughness baseline. No Earth heights or new references enter construction. Local incision, variable rock resistance and slope limits act on the new relief. The final full-domain routing and the separate graph checks use the original marine terminals. The gate reports unresolved route extents and 25 unlocated rows. No clearance of those uncertainties is implied.
+
+The independent C-019 visual and goal reviewers both passed the control pairs. The visual reviewer found better tributary visibility and angular walls. The goal reviewer returned unsure because the generic card had no named branch or bench evidence. The author had already judged C-019 better. The C-019 review charges reserve 12,000 tokens per role as estimates. Neither review concerns C-020.
+
+Build history and measurement methods
+
+The first routed version met the fixed checks but left conspicuous conical hills where the initial slopes passed below protected elevations. The largest fill was 253.72 m near block (1579, 2429). Do not use build_r1 as the visual candidate. The first registered fix blends the earlier surface into broader shoulders near protected lines, retains C-019 relief immediately around them and reduces the late adjustment to valley grades. The two contour sketches used first_spine.py and spine.py respectively. The first routed version used form_r1.py.
+
+The whole range comparison covers 89 by 144 km. For the broad measurements, sample every fourth cell and smooth at 1.5 km. Elongation is the ratio of major to minor spreads of positions above 2,200 m. Take the highest point in each east-west section reaching 2,200 m and measure the median outward fall between 2 and 12 km either side. These are section statistics. The crest can jump to a different spur. The fine roughness comparison uses the RMS difference from a 350 m Gaussian smooth on the unchanged native 36.6 by 38.2 km window. None of these measurements establishes visual acceptance.
+
+The second build integrated the pin elevations and improved the silhouette, with 57.21 m residual roughness against 58.16 m in C-019. Reintroducing relief near the fixed lines after erosion blocked some of the new channels. The final routing raised 36,728 samples more than 25 m and the maximum rise reached 330.76 m. Large flat patches are visible on the west. The second registered fix uses six more incision cycles across the joins after local relief has been integrated. The final saved repair measures only the last full-domain routing pass. Earlier cycles also grade depressions during shaping.
+
+How to inspect
+
+Start with build_r3/out/CONTOURS.png, then compare plate_r3/out/RANGE.png and COMPARISON.png. DETAIL.png reverses illumination. SECTIONS.png uses nine transverse cuts at local channels. The C-019 channel may have been elsewhere. RANGE.html opens a 3-sample overview and VIEW.html shows the native detail. Both are offline WebGL 2 viewers. Keys 1, 2 and 3 select C-019, C-020 and LS45 respectively. Drag to orbit, shift-drag to pan, wheel to zoom. The overview averages locally before subsampling and uses the summit latitude for horizontal scale. Use SURFACE.npz for numerical readback. Its prior field is the immutable LS45 input. The comparison parent is loaded separately by hash from m912.
+
+Final judgment    /    Retain for comparison only
+
+The south-southwest to north-northeast high crest reads even without shading. The eastern face is visibly steeper. The upper ground above 2,200 m elongated from 1.74 to 2.16. The median western fall increased from 39.5 to 47.0 m/km and eastern fall from 64.7 to 85.2 m/km. Westward descent on the western side rose from 74.2% to 95.4%. Eastern descent went from 94.2% to 95.7%. See plate_r3/out/FORM.json.
+
+The final six cycles reduced roughness from the C-019 baseline of 58.16 m to 46.64 m, a 20% loss. Smooth patches above the western valleys and across the northern shoulder contrast abruptly with steep surrounding ridges. Some channels near the eastern margin run unnaturally straight. Keep the ridge concept. Revisit the broad depression grading before extending this work. Specifically, inspect the before and after heights of each shaping cycle where the new channels cross the fixed lines. Test local erosion at those joins while protecting relief elsewhere. A lower final repair alone did not solve the visual defect.
+
+All eight saved-surface checks and measured claims passed. Against LS45, 4,096,516 stamp heights and 3,051,943 flow directions changed. The summit, all 22,828 fixed samples, outside heights, wet stages and every terminal stayed exact. All 19,913,386 dry samples descended. The final maximum repair was 30.66 m with 1,907 samples over 1 m and seven over 25 m. Both viewers passed a mocked JavaScript test of array sizes, indices, surface selection and navigation. Live WebGL rendering remains untested.
+
+Fourteen jobs used 355.86 of 900 owner seconds, 514,691,324 output bytes and peak memory 2,831,892,480 bytes. The separate C-019 packet took 2.53 seconds. Both fixes spent. No scaling, deployment or author acceptance.
