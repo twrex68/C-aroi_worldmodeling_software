@@ -166,6 +166,16 @@
    "review_tokens_each": 65000,
    "from_index": 20,
    "automatic_progress": false
+  },
+  {
+   "date": "2026-12-13 12:20",
+   "candidates": 1,
+   "seconds": 900,
+   "words": "this is better, but the valleys are still too straight and angular. keep the shape and roughness of C-021 and proceed with refining the ridges and tributaries on stamp 106 so they look more natural.",
+   "review_tokens": 65000,
+   "review_tokens_each": 65000,
+   "from_index": 21,
+   "automatic_progress": false
   }
  ],
  "candidates": [
@@ -1056,6 +1066,67 @@
     "summary": "Summit, spill heights, perimeter and every downstream marine destination preserved.",
     "tokens": 0
    },
+   "checks": "pass",
+   "author": {
+    "verdict": "better",
+    "note": "This is better, but the valleys are still too straight and angular. Keep the shape and roughness of C-021 and refine ridges and tributaries on stamp 106.",
+    "date": "2026-12-13 12:20"
+   },
+   "visual_binding": {
+    "key_sha256": "50e578d735b06248de0c1c31b4b3304f767eff1811cfcc3802b5ea2ac4e02ff7",
+    "sheet_sha256": "c4b5d35824aad8eeeb3d21500cd3e6a62e21c93e715bc6415fba2400732bac0a",
+    "ranking_sha256": "261d26859960931e03e638fc644d236ad32aeab80ac93a15e8c6624729a2aa31"
+   },
+   "visual": {
+    "verdict": "better",
+    "note": "candidate Under both lights, diagonal spurs and forked gullies extend across the lower-left shoulder. Several gullies near the upper-right basin have conspicuously sharp, jagged edges. parent Under both lights, the lower-left spurs fade into a broad smooth apron, and the upper-right shoulder carries a fan of thin, nearly parallel grooves.",
+    "date": "2026-12-13 12:20",
+    "tokens": 12000
+   },
+   "critic": {
+    "verdict": "better",
+    "note": "candidate Under both lights, diagonal spurs and forked gullies extend across the lower-left shoulder. Several gullies near the upper-right basin have conspicuously sharp, jagged edges. parent Under both lights, the lower-left spurs fade into a broad smooth apron, and the upper-right shoulder carries a fan of thin, nearly parallel grooves.",
+    "date": "2026-12-13 12:20"
+   },
+   "goal": {
+    "disposition": "pass",
+    "note": "Under both lights diagonal spurs and forked gullies continue across the lower-left shoulder where the parent faded into a smooth apron. Slope p90 rose from 33.75 to 35.11 degrees. Fixed checks and claims passed.",
+    "date": "2026-12-13 12:20",
+    "suggest": "Soften sharp jagged upper-right gully edges while retaining the new branching.",
+    "best": "",
+    "tokens": 12000
+   }
+  },
+  {
+   "id": "C-022",
+   "lane": "mountain",
+   "state": "plate",
+   "opened": "2026-12-13 12:20",
+   "parent": "C-021",
+   "defect": "Valleys and ridge junctions are too straight and angular on stamp 106.",
+   "change": "Guide tributaries and ridges through smoothly changing bends. Widen narrow incisions and retain the C-021 crest, relief and drainage destinations.",
+   "thread": "T-013",
+   "round": 1,
+   "fixes": 2,
+   "automatic_progress": false,
+   "goal_format": "legacy",
+   "fix_notes": [
+    "Round channel axes along each main stem before shaping the banks. Reduce the measured increase in straight reaches and abrupt turns and retain the parent slope contrast.",
+    "Retain reach-scale bends during channel fitting, reduce excessive incision and release inherited path height caps downstream where the required fixed elevations allow it. Preserve every marine destination."
+   ],
+   "closed": "2026-12-13 12:27",
+   "seconds": 163.738559500009,
+   "plate": "ChatGPT/world_model/evidence/mt22/build_r3/out/COMPARISON.png",
+   "surface": "ChatGPT/world_model/evidence/mt22/build_r3/out/SURFACE.npz",
+   "claims": "ChatGPT/world_model/evidence/mt22/build_r3/out/CLAIMS.json",
+   "verify": {
+    "report": "ChatGPT/world_model/evidence/mt22/verify_r3/out/VERIFY.json",
+    "report_sha256": "3ee02471fcb31cdc35e36436ca626512cbf3a28aaddafd5d4a83f945a4480ac1",
+    "passed": true,
+    "claims_supported": true,
+    "summary": "Summit, spill heights, perimeter and every downstream marine destination preserved.",
+    "tokens": 0
+   },
    "checks": "pass"
   }
  ],
@@ -1245,9 +1316,29 @@
    "batch": "a043e6817408f749b6b2db77e74549af",
    "key_sha256": "61987d44dbda9b327db00db90fef548aee57e0d3ed355b909c0ee54983e156b6",
    "answers_sha256": "784ccc722b95c8786b5424c01b38217b028ef601c5c06ad7cb836f17a23ab7b5"
+  },
+  {
+   "result": "pass",
+   "verdict": "better",
+   "date": "2026-12-13 12:20",
+   "candidate": "C-021",
+   "role": "visual",
+   "batch": "dc8e4a6e91ef40d98885c836becd7f9e",
+   "key_sha256": "87c82e839258663b6d4403b2218ef46ad8efc7a6315201190db6fb9023183722",
+   "answers_sha256": "7a4be57a16abd744057fe3e96d6df154ac54f4f46e83089e2e536bbad236a8bc"
+  },
+  {
+   "result": "pass",
+   "verdict": "better",
+   "date": "2026-12-13 12:20",
+   "candidate": "C-021",
+   "role": "goal",
+   "batch": "497f5b16f19f5af37b208b2398e403cd",
+   "key_sha256": "2f910b77887dbc7f25611ae7345e665ae2e34326780bcc2603fcbc9918dd8127",
+   "answers_sha256": "0cb1de98382beb31a902300d60bfa76f5edfcb0518eee22ea2738226fa2a2a16"
   }
  ],
- "baseline": "C-011",
+ "baseline": "C-021",
  "anchor": "C-008",
  "audit_holds": [
   {
