@@ -1,0 +1,42 @@
+Stamp 106    /    C-019 mountain reconstruction    /    12 December 2026
+
+Open extra_r3/out/VIEW.html locally in a WebGL 2 browser. Keys 1, 2 and 3 swap the original, reconstructed and Arizona elevations without moving the camera. Check the summit in the eastern part of the crop, then follow tributaries down the western slope. Reverse the light and rotate low. For static views use plate_r3/out/COMPARISON.png and WHOLE.png, extra_r3/out/DETAIL.png, PROFILE.png and SECTIONS.png.
+
+Scope and source
+
+One comparison against C-017, confined to the LS45 stamp 106 footprint. The earlier C-017 Astra reviewers passed their controls and returned same and revise. Those reviews do not grade C-019. The original engineering closures and rejection of the visual appearance stand. No production replacement, canyon work, ocean polygons or terrain acceptance.
+
+The input is the pinned LS45 restart and its drainage controls. See worker.py for identities. The raw, preferred and retained heights in the original matched window have median slopes of 6.63, 6.70 and 6.65 degrees. The shallow upper surface predates the final drainage work. The published crop covers only part of the mountain. Use the whole view to judge the outline.
+
+Reference
+
+USGS 3DEP 1 arc-second tiles n33w110 and n33w111, centred near Mount Graham in the Arizona Pinaleno Mountains. See gis_r1/out/SOURCE.json for exact URLs and hashes. The grid uses bilinear sampling and approximate local metres per degree at 32.70 N, 109.87 W. The 765 by 875 window uses the stamp pitch at the summit. This single example includes more basin floor than the stamp crop. It provides a visual comparison and descriptive measurements only. Its elevations never enter construction. The Nevada window stays reserved. No regional reference range is established.
+
+Construction
+
+The old regional surface still provides the broad envelope and margins. The first trial produced planar facets and excessive drainage lifts. The second reduced the lift but left an isolated summit knob. The two earlier constructors are preserved in build_r1_form.py and build_r2_form.py. The final form106.py joins a bending main crest and an oblique spur to the summit, lowers the flanks and runs 17 cycles of uplift, flow accumulation, incision and slope limiting with varying resistance. This is a shape experiment with no calibrated timescale. The saved SURFACE.npz includes structure, before (formed terrain before final routing), height, prior and direction arrays. Display copies in the interactive file use float32.
+
+Visual decision    /    Retain for author comparison. Revise before scaling.
+
+At true vertical scale the eastern summit is tied into a branching crest. Valleys on the west can now be followed across much of the slope. The central 10 km under both lights shows a conspicuous staircase of parallel side valleys southwest of centre and some abruptly smooth triangular walls. The whole view still has a regular oval envelope. Too much of the interior is uniformly rugged. The next experiment should test directional bias in the eight-neighbour erosion and slope sweeps against the same detail, with quieter interfluves and a wider variety of valley widths. Leave final drainage independent of the shaping stencil.
+
+Matched crop                                LS45      C-019      Arizona
+Median slope in the highest 35%, degrees     5.37      24.83       22.78
+90th percentile slope, degrees              12.52      35.23       29.32
+Area within 100 m of crop maximum, km2      37.87       4.50        1.56
+Median relief, roughly 1 km, m                123        338         100
+Median relief, roughly 5 km, m                533        889         520
+Median relief, roughly 10 km, m               945       1298        1080
+Median crest prominence, m                    122        187         200
+Median crest spacing, m                      7163       2546        2895
+Median trough depth, m                        120        183         170
+Median trough width at half depth, m         1586        759         976
+Median trough spacing, m                     7812       2469        2678
+
+Relief uses 21, 109 and 217 sample square windows on the rectangular grid. The last five rows are section proxies, not mapped channel or ridge counts. Transects in both directions every 500 m use 80 m Gaussian smoothing and 100 m prominence within 2 km either way, with 400 m minimum spacing. Final routing retained 1,698 trough detections compared with 1,699 beforehand. See sections_r3/out/TRANSECTS.json. The nine channel sections in extra_r3 are separate comparisons normal to the new channels using within-window area only.
+
+Verification and scope
+
+All eight checks passed on saved data. 4,099,725 of 4,170,375 stamp heights changed. Outside heights, all 22,828 pinned samples, the unique 3,691.5001 m peak and wet stages held. 3,082,248 directions changed. All 19,913,386 dry samples descended and every destination matched. The final repair lifted 7,322 samples by over a metre and 65 by over 25 m. Maximum lift was 46.22 m. The gate allowed the work with warnings about 25 unlocated rows and unresolved route extents. This does not certify those corridors.
+
+Thirteen jobs ran for 232.85 of 900 owner seconds with 606,221,256 output bytes and peak memory 2,358,562,816 bytes. The prior C-017 packet separately used 2.74 seconds. See jobs.csv and identities.csv. Both C-019 fixes are spent. Viewer script syntax and embedded array lengths checked. Interactive WebGL operation remains untested.

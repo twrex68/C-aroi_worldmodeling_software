@@ -44,8 +44,8 @@
   }
  },
  "schema": "lp-candidate-loop-v1",
- "window": "P14 E002 to E023 crossing, 32 km square at 50 m. Single unchanged transfer. Canyon work held.",
- "reference": "Same P14 window before local grading and after receiving-chain feedback",
+ "window": "Stamp 106, 16/25. Complete mountain and native C-017 window.",
+ "reference": "Comparable mountain relief, F3 detail and the retained LS45 control.",
  "releases": [
   {
    "date": "2026-12-09 10:42",
@@ -135,6 +135,16 @@
    "review_tokens": 65000,
    "review_tokens_each": 65000,
    "from_index": 17,
+   "automatic_progress": false
+  },
+  {
+   "date": "2026-12-12 22:40",
+   "candidates": 1,
+   "seconds": 900,
+   "words": "Approved, proceed with the mountain reconstruction on stamp 106. Visual quality is the priority.",
+   "review_tokens": 65000,
+   "review_tokens_each": 65000,
+   "from_index": 18,
    "automatic_progress": false
   }
  ],
@@ -818,7 +828,31 @@
     "summary": "Exact summit, spill pins, drainage directions and both ocean routes hold.",
     "tokens": 0
    },
-   "checks": "pass"
+   "checks": "pass",
+   "visual_binding": {
+    "key_sha256": "43fa41c9e32d74148a11299c7aadd7a2aeddd5cd75ce3afca04218d756005b16",
+    "sheet_sha256": "13af862cb457584618916036cc7601365ddebb52b62c8f124fd12b8b3d00cc87",
+    "ranking_sha256": "19b2aef38f6eeb79e7eff2ccd3b97ce966fd278b469f6aff81ce0e4b71dda3b9"
+   },
+   "visual": {
+    "verdict": "same",
+    "note": "In both candidate and parent, the short cuts below the upper-left diagonal ridge have equally distinct edges. The ridge and the curving valley in the lower left appear continuous in both. Across the pale slope right of center, the faintest tributaries fade before I can trace their junctions, even under opposite lighting. I see no difference in how far either panel resolves them.",
+    "date": "2026-12-12 22:41",
+    "tokens": null
+   },
+   "critic": {
+    "verdict": "same",
+    "note": "In both candidate and parent, the short cuts below the upper-left diagonal ridge have equally distinct edges. The ridge and the curving valley in the lower left appear continuous in both. Across the pale slope right of center, the faintest tributaries fade before I can trace their junctions, even under opposite lighting. I see no difference in how far either panel resolves them.",
+    "date": "2026-12-12 22:41"
+   },
+   "goal": {
+    "disposition": "revise",
+    "note": "The short cuts below the upper-left ridge are equally legible in both panels. On the pale central slope, shallow tributaries fade at the same points. Measured incision rose from 6.943 to 7.207 m. The exact summit and spill controls held, all drainage directions persisted, and both ocean routes passed verification. Weak tributary relief persists from the parent.",
+    "date": "2026-12-12 22:42",
+    "suggest": "Focus the next revision on a central tributary whose lower reach fades before its junction. Compare how far that reach can be traced at the same scale while preserving its drainage direction and the summit and spill controls.",
+    "best": "",
+    "tokens": null
+   }
   },
   {
    "id": "C-018",
@@ -845,6 +879,39 @@
     "passed": true,
     "claims_supported": true,
     "summary": "Both R13 sills, northern fade, southeast break and common 250 m to 1 km samples pass. Provisional marine bed only.",
+    "tokens": 0
+   },
+   "checks": "pass"
+  },
+  {
+   "id": "C-019",
+   "lane": "mountain",
+   "state": "plate",
+   "opened": "2026-12-12 22:42",
+   "parent": "C-017",
+   "defect": "Stamp 106 lacks a convincing mountain silhouette, sharp branching divides and tributaries clearly cut into the flanks.",
+   "change": "Reconstruct the stamp 106 mountain body with connected ridges and valleys, keeping the source summit, spill controls and marine outlets.",
+   "thread": "T-010",
+   "round": 1,
+   "fixes": 2,
+   "automatic_progress": false,
+   "goal_format": "legacy",
+   "progress": 40,
+   "fix_notes": [
+    "Remove grid-aligned planar faces from slope limiting and deep over-incision by grading through spatially variable rock strength and smaller erosion increments. Preserve all spill controls.",
+    "Resolve weakly dissected upper shoulders and isolated summit knob by growing longer connected tributaries and tapering uplift toward the protected summit. Keep fixed spill heights and all ocean destinations."
+   ],
+   "closed": "2026-12-12 22:54",
+   "seconds": 232.850360699995,
+   "plate": "ChatGPT/world_model/evidence/m912/plate_r3/out/COMPARISON.png",
+   "surface": "ChatGPT/world_model/evidence/m912/build_r3/out/SURFACE.npz",
+   "claims": "ChatGPT/world_model/evidence/m912/plate_r3/out/CLAIMS.json",
+   "verify": {
+    "report": "ChatGPT/world_model/evidence/m912/verify_r3/out/VERIFY.json",
+    "report_sha256": "3b11d33f9e5b5c05f23a03fe8d9ffce5fd1268af9016ee20eb8cd246beed70d0",
+    "passed": true,
+    "claims_supported": true,
+    "summary": "Summit, spill heights, perimeter and every downstream marine destination preserved.",
     "tokens": 0
    },
    "checks": "pass"
@@ -976,6 +1043,26 @@
    "batch": "75e440f3d9f226cfde217c26be163622",
    "key_sha256": "2da08686c3e3da5ec10481b5b7ef7b9342f6212c2659398ee0f2bd1b5e86f141",
    "answers_sha256": "1b74fb118c18033a08a5f10f5318d7c8080c0cc04592df34bd82665efc9a12c4"
+  },
+  {
+   "result": "pass",
+   "verdict": "same",
+   "date": "2026-12-12 22:41",
+   "candidate": "C-017",
+   "role": "visual",
+   "batch": "cc6b73da0d02aa8f4bb08ec7f6a3e474",
+   "key_sha256": "3a002a279293336e84c9c2f367fccd9b96451c0127845c9667e10cf4fe37d8b1",
+   "answers_sha256": "9cd47f735b746faef00557251fa732f15ccfb37dc6241473a91d8fbedb5a4e31"
+  },
+  {
+   "result": "pass",
+   "verdict": "same",
+   "date": "2026-12-12 22:42",
+   "candidate": "C-017",
+   "role": "goal",
+   "batch": "28ed4d5bd6447bd098b98aaf3706be96",
+   "key_sha256": "b3e0a7bdd7332888104e28dd9795b25dd6fc8aba9c236e297e35be13937cd1bf",
+   "answers_sha256": "94836faf60fd7e667d13dccdf4a4a1857b993b46d38f6bf663b5671fee4687e2"
   }
  ],
  "baseline": "C-011",
