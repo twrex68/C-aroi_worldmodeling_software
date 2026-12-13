@@ -1,3 +1,5 @@
+**12 December 2026. Milestone 8 closed by the author for engineering only.** No terrain or ocean boundary accepted. The mountain quality proposal in ChatGPT/world_model/production_research/MOUNTAIN_QUALITY_PLAN.txt distinguishes the initial shape from drainage repair and retains the author's visual rejection. No next candidate released.
+
 **12 December 2026. Milestone 8 engineering checks passed. Author closure pending.** C-018 preserves both R13 sills, the northern fade and southeastern shelf break. A 256 km provisional marine extension reaches 3,826.55 m depth. All 585 shared positions agree. The P14 reviews passed controls and returned revise for bank visibility. The release is spent. No terrain acceptance, production or final polygons. See ChatGPT/world_model/evidence/s812/RESULT.txt.
 
 **12 December 2026. Milestone 7 closed by the author for engineering only.** The author said “Visual appearance is still not mountainous at all”. C-017 and LS45 remain visually unaccepted. The drainage results stand. The author released milestone 8, one provisional coast-to-basin strip. No area approval or production release.
