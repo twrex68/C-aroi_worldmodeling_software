@@ -286,6 +286,16 @@
    "review_tokens_each": 65000,
    "from_index": 32,
    "automatic_progress": false
+  },
+  {
+   "date": "2026-12-13 16:25",
+   "candidates": 1,
+   "seconds": 900,
+   "words": "the floodplain is still too uniform and the banks barely visible under normal lighting. keep C-032 as the baseline and proceed with building continuous floodplain landforms before applying drainage constraints on P14.",
+   "review_tokens": 65000,
+   "review_tokens_each": 65000,
+   "from_index": 33,
+   "automatic_progress": false
   }
  ],
  "candidates": [
@@ -1899,6 +1909,62 @@
     "best": "",
     "tokens": 15000
    }
+  },
+  {
+   "id": "C-034",
+   "lane": "plain",
+   "state": "plate",
+   "opened": "2026-12-13 16:25",
+   "parent": "C-032",
+   "defect": "The P14 floodplain and banks are indistinct on bare terrain.",
+   "change": "Construct connected bank and terrace landforms before enforcing the C-032 drainage graph. Measure continuity and normal-light contrast at both stages.",
+   "thread": "T-023",
+   "round": 3,
+   "fixes": 2,
+   "automatic_progress": false,
+   "goal_format": "legacy",
+   "fix_notes": [
+    "Resolve the pre-fit archive from the renderer directory. Surface unchanged.",
+    "First proposal traced parallel terraces and the graph fit left abrupt patches. Use the inherited surface to define terrace remnants and smooth the fitted change over multiple cells."
+   ],
+   "closed": "2026-12-13 16:33",
+   "seconds": 167.172079300028,
+   "plate": "ChatGPT/world_model/evidence/p14belt34/prefix_r3/out/COMPARISON.png",
+   "surface": "ChatGPT/world_model/evidence/p14belt34/build_r2/out/SURFACE.npz",
+   "claims": "ChatGPT/world_model/evidence/p14belt34/prefix_r3/out/CLAIMS.json",
+   "verify": {
+    "report": "ChatGPT/world_model/evidence/p14belt34/verify_r2/out/VERIFY.json",
+    "report_sha256": "4a9ef18e7026d6f0d0d8ee26e19fcb50cc37688416884746a805819ac00852a6",
+    "passed": true,
+    "claims_supported": true,
+    "summary": "Both P14 stages and the graded bed descend to the marine handoff. All dry cells reach connected water. The saved mask was tested for 30 km square coverage.",
+    "tokens": 0
+   },
+   "checks": "pass",
+   "visual_binding": {
+    "key_sha256": "ec1d02863fdc4a3737504fe4abfee99e8c352c51d9e0b5c529427d9a26d1d496",
+    "sheet_sha256": "86c47df4df9d6d0b1a579419a8d128f290e1fa170783d6edde461e7c4a63771e",
+    "ranking_sha256": "bd2d632c58a6965448cc02432abc1f33968cd4f824204a27b8fbc43c60053c3f"
+   },
+   "visual": {
+    "verdict": "better",
+    "note": "The preference comes from the enhanced view. Under normal lighting, I could just trace the channel in both. parent One broad, nearly uniform band of shading flanks the channel through successive bends. The bank blends into that band. candidate The thinner highlight makes the lower bank easier to follow. The surrounding shading varies in width and intensity, particularly below the left bend, giving the floodplain more visible relief.",
+    "date": "2026-12-13 16:34",
+    "tokens": 15000
+   },
+   "critic": {
+    "verdict": "better",
+    "note": "The preference comes from the enhanced view. Under normal lighting, I could just trace the channel in both. parent One broad, nearly uniform band of shading flanks the channel through successive bends. The bank blends into that band. candidate The thinner highlight makes the lower bank easier to follow. The surrounding shading varies in width and intensity, particularly below the left bend, giving the floodplain more visible relief.",
+    "date": "2026-12-13 16:34"
+   },
+   "goal": {
+    "disposition": "pass",
+    "note": "The lower bank is clearer and relief varies around the left bend at the matched scale. Normal-light contrast increased from 4.33 to 6 levels out of 255, and the exact channel, stage, dry receivers, runoff and crossings were preserved. The channel is still faint in normal light.",
+    "date": "2026-12-13 16:34",
+    "suggest": "Make inner bars and terrace edges readable there and check their continuity across more bends.",
+    "best": "",
+    "tokens": 15000
+   }
   }
  ],
  "review_installation_pending": false,
@@ -2327,9 +2393,29 @@
    "batch": "5f3fba8ace2a002a50f782dd2a297a36",
    "key_sha256": "b6f06856cf34a0b6a08a7e2dce35800105c2bf15caa4680483d992401f0e2ddd",
    "answers_sha256": "d4fd0c6768f23d1ec7f913548581b7f9f45825210f5da820dbb0cfa6f06141f5"
+  },
+  {
+   "result": "pass",
+   "verdict": "better",
+   "date": "2026-12-13 16:34",
+   "candidate": "C-034",
+   "role": "visual",
+   "batch": "7bed476e4eb3d1692edfbec1fb4874d6",
+   "key_sha256": "ba0522999eb2ae579575d1eb4f5d265a188c2d8be4e46fedc7e2906b47725a1c",
+   "answers_sha256": "6c3be39e4261fe7f468f98f59f2ea66f01dc6352df90631812d99e6ee6fd861f"
+  },
+  {
+   "result": "pass",
+   "verdict": "better",
+   "date": "2026-12-13 16:34",
+   "candidate": "C-034",
+   "role": "goal",
+   "batch": "f55964fdee8ffa1f57aeefeaacc2fb06",
+   "key_sha256": "7135ac62e382189069eb0580527e838b3f4def1658752a99ad4ab7d429ae1186",
+   "answers_sha256": "003be605d1b3a977b8f5558712ff7f0d7b1e9c36a38ee0cba460a3e95963961e"
   }
  ],
- "baseline": "C-023",
+ "baseline": "C-034",
  "anchor": "C-008",
  "audit_holds": [
   {
