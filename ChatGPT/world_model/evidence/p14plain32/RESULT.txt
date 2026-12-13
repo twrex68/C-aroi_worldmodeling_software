@@ -1,0 +1,33 @@
+C-032   P14 eastern plain   13 December 2026
+Selected build_r2 for inspection. Engineering only. No terrain approval or rollout.
+Open COMPARE.html with the retained local images. Native rendering still gives a faint line.
+The enhanced detail shows a wider, low floodplain but long stretches look uniform.
+The bank breaks are clearest in the two sections. The fixed wet edge retains 50 m steps.
+
+Starting surface C-016 at p612/build_r1/out/SURFACE.npz, SHA-256 bound in worker.py.
+The bend normal sets the steep bank and inside bar. The inherited relief modulates
+the transition. Nearest-station curvature produced wedges in prefix_r1. The revision
+averages the forcing across stations before computing heights, leaving the bed fixed.
+Watch for broad nearly parallel aprons. The model is geometric and has no history
+of channel migration. It does not simulate sediment deposition over time.
+
+The 32 km window is centred at LP row 3204, column 6239.5. The central unfeathered
+area supplies the paired dry height measurements relative to assigned local stage.
+Within 100 m of nominal bank, median rise went from 0.607 to 1.302 m. At 400 to
+900 m, it fell from 3.267 to 2.085 m. The revised build changed 52,167 heights
+by up to 3.589 m. Strict drainage raised 3,631 samples by at most 0.356 m.
+The initial field in READBACK is the historic preliminary grade, not C-016.
+
+All 77,612 wet beds and stages match C-016 exactly. All 3,003,719 dry samples
+drain. Both required faces hold with zero dry district crossings. Resumed three
+shards. Forward 30 and reverse 80 km orders match every bit, including 12,849
+and 5,048 shared reads. This checks the complete supported mask, not whole LP.
+Gates warn about 25 rules lacking locations and 15 unresolved route extents.
+
+The F3 benchmark in c00409/review_r1/out/REFERENCE.json uses the same 50 m dry
+stencil. Its coastal relief and water overlay make it unsuitable for calibrating
+plain slopes. See verify_r2/out/VERIFY.json for the comparison and exact checks.
+verify_r1 completed routing but failed importing a missing raster dependency.
+verify_r2 uses the same NumPy calculation with the existing F3 record. No terrain
+change. Both revisions consumed. Retain both builds and the failed report.
+See jobs.csv for all charges and identities.csv for local artifact hashes.

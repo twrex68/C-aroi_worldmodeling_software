@@ -1,3 +1,5 @@
+**13 December 2026. P14 plain C-032.** Build_r2 preserves the C-016 bed, water and crossings. All dry cells drain and both tile orders match. The bank rise within 100 m increased from 0.607 to 1.302 m. Native readability remains poor. No rollout or acceptance. See ChatGPT/world_model/evidence/p14plain32/COMPARE.html and RESULT.txt.
+
 **13 December 2026. Stamp 106 C-031.** Exact C-020 control replay, three uplift trials. Selected build_r1 for inspection only. All C-028 floor samples held. Long banks flagged at 30 m numbered 40/340 versus 41 on C-028 and 32 on C-030. Persistent scoops, no rollout decision. The reusable monitor records prevalence and definition. See ChatGPT/world_model/evidence/uplift31/COMPARE.html and RESULT.txt.
 
 **13 December 2026. Stamp 106 C-030.** One diagnostic build. Early grading propagates deep channel bends into walls. Matched long-bank flags fell from 41 to 32 of 340 at 30 m prominence but rose at 20 m. C-028 floors exact. C-026 roughness within 0.1%. Eight checks passed. Central scoops persist. See ChatGPT/world_model/evidence/reach30/RESULT.txt, trace_r3/out/HISTORY.png and build_r1/out/FLANKS.png.
