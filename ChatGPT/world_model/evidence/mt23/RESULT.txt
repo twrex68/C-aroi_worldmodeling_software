@@ -1,0 +1,44 @@
+Stamp 106    /    C-023    /    13 December 2026
+
+The author preferred C-021 overall and singled out the artificial, deeply cut pixelated valleys. Keep C-021 as the construction parent and use C-022 for its bends. Both C-022 reviewers passed the controls and preferred its curved junctions while identifying lost detail. The controller uses worse for the author's overall comparison with C-021. The accompanying note records the specific gain in C-022. Their review is not a judgment of C-023.
+
+Construction
+
+The hashed C-021 heights and receivers supply the relief and drainage graph. C-022 supplies the earlier bend method and side-by-side evidence. No averaging of the two elevation grids. The new construction reduces the lateral movement of broad features, follows the dominant arm through junctions and allows greater shifts where the centre line stays close to its chord. Each local departure is adjusted according to bend geometry and the height difference between banks. Connected bank surfaces follow the new segments. An upper bound along the inherited outlet applies only until a working exit is found. Both sides of the fixed-height transitions receive slope limits. The immutable geographic and terminal controls still come from LS45.
+
+Comparison
+
+BENDS.png uses the same western and eastern sites as C-022. CUTS.png selects the non-overlapping 10 by 7 km windows with the most flagged samples on C-021 only. The locations are fixed for comparison. A flag means a sample has both immediate opposing neighbours higher by more than 30 m per 50 m horizontally, on at least one of four grid axes including diagonals. Counts are samples, not numbers of canyons. This detects abrupt one-cell cuts. It does not test every kind of pixel artifact or establish a physical slope rule.
+
+BENDS.json follows receivers on the saved 36.6 by 38.2 km crop. Start at each interior cell with at least 1 km2 of contributing area inside the window and 1 km of downstream path before the edge. A straight reach stays within 35 m of the kilometre chord at all nine interior 100 m stations. A sharp turn exceeds 60 degrees between the first two successive 250 m chords. The windows overlap and move with the streams. They describe the distribution of reaches, not independent observations of the same branches. No continent-wide calibration is implied.
+
+FORM.json uses the C-021 definition of roughness, RMS height residual from a 350 m Gaussian smooth in the native comparison. The whole-stamp profile uses 1.5 km smoothing and compares principal spreads of ground above 2,200 m. Median falls are measured between 2 and 12 km from each eligible east-west section maximum. LOCAL.json arrays are in C-022, C-021, C-023 order.
+
+First build
+
+The initial version in refine_r1.py and thalweg_r1.py measured 51.68 m of roughness, 1.64% straight reaches and 2.09% sharp turns. The one-cell flags fell from 2,316 to 17, but some details were softer. The first correction restores a band of C-021 detail away from new channel floors, rounds high-angle junctions selectively and eases the rims of remaining slots.
+
+Second build and final adjustment
+
+The second build (refine_r2.py and thalweg_r2.py) reduced the one-cell flags to seven, but raised roughness to 54.47 m. Straight reaches rose to 2.56%, and sharp turns measured 2.10%. The last adjustment kept the local rim repair, reduced the fine-scale boost, eased the constraint around protected outlets and limited junction smoothing to the higher-angle turns.
+
+Inspect verify_r3/out/CUTS.png and BENDS.png first, then compare build_r3/out/CONTOURS.png and RANGE.png. The offline interactive pages are RANGE.html for the subsampled overview and VIEW.html for the full native detail. Keys 1, 2 and 3 select C-021, C-023 and C-022. Shift-drag to pan, drag to orbit and wheel to zoom. The viewer uses float32 display copies. For numerical review use SURFACE.npz. Its prior field holds LS45, not the comparison parent. The C-021 array is read separately under its saved hash.
+
+The obligations gate warned of 25 unlocated rows and unresolved corridor extents. These are outstanding coverage limits. The C-022 review packet used 1.92 owner seconds separately. Each C-022 reviewer carries a 12,000 token estimate. Neither review grades C-023.
+
+Final comparison    /    build_r3 and verify_r3
+
+Use CUTS.png and BENDS.png from verify_r3/out. The western cross-slope valley has a less abrupt junction. In both C-021 hotspot windows the formerly stepped incisions have wider transitions into their banks. Both windows now have zero one-cell flags versus 469 and 344 in C-021. Across the entire crop the count drops from 2,316 to 11, with no samples exceeding 40 m per 50 m. A few narrow scars and a flatter pocket in the eastern basin remain visible. Fine ridges appear crisper than in C-022, with some local softening relative to C-021.
+
+                          C-021      C-022      C-023
+Straight 1 km reaches      4.75%      5.13%      1.93%
+Sharp turns                2.98%      1.65%      2.13%
+One-cell flags             2,316         26         11
+Roughness in metres        52.69      51.19      52.84
+Elongation                 2.285      2.283      2.282
+
+There are 18,109 qualifying C-023 windows. The tradeoff is more sharp turns than C-022. The broad profile is close to C-021. West and east fall changed from 49.83 and 90.24 to 51.48 and 90.54 m/km. Area above 2,200 m fell from 1,467 to 1,433 km2. The 1.5 km smoothed comparison changed by 16.58 m RMS. These figures support retaining the shape, not point equality. The new surface differs at 4,109,777 stamp samples relative to C-021.
+
+All eight saved checks and the measured claim passed. The summit, 22,828 pins, exterior heights, water stages and all terminal identities held. Final drainage lifted 31,885 samples by over a metre, including 138 by over 25 m. Maximum lift was 37.20 m. The steepest receiver step measured 54.14 degrees. Navigation and embedded arrays passed tests with a mock graphics API. Live WebGL rendering remains untested.
+
+Six jobs used 243.80 of 900 owner seconds, with peak memory of 3,238,629,376 bytes and 565,552,394 output bytes. Both fixes spent. Author visual decision pending. No production change or terrain acceptance.
