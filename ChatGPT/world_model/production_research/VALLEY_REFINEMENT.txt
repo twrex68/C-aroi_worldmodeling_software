@@ -48,3 +48,13 @@ The operator walks upstream from major channels. It estimates side-channel grade
 Supply resistance as a dimensionless signed field with larger values for more resistant material. With no supplied field the proposal combines a repeatable two-scale random material model with broad relief. The seed is fixed for repeatability. This is synthetic geology and supplies no observed rock properties. The proposed grades and finite number of sweeps are geometric heuristics, with no physical erosion rate implied. The solver holds main channel samples at the proposal stage. Check actual drainage, boundaries and fixed heights after integration. Provide upstream context and a consistent material field across tiles. Validate against independent regions before general deployment.
 
 C-027 remains diagnostic. Its visible jagged floor margins and large drainage repairs make this method unsuitable for production in its current form.
+
+Distributed valley floors
+
+Use world_model.production_research.valley_floors.continuous_floors(height, receiver, editable, spacing, area=12.e6, reach=1350., resistance=None). The metric and graph conventions are unchanged. Returns proposed heights and diagnostics. This is an opt-in research function. No production constructor uses it.
+
+This operator fits the bed as a band of observations. Its input graph identifies the principal drainage. Two normalized weighted averages of the difference between the proposed and original beds spread the correction to neighbouring heights. The channel samples need not be restored individually. Mark exact controls noneditable. The protected collar, floor blend and neighbouring slope corrections all use metric spacing. Recompute drainage and recheck all levels, sinks and outlets after applying local controls.
+
+Relative side drainage and material resistance guide an integrated displacement across the slope. The optional resistance array should be continuous and signed. When absent a deterministic material proxy uses seed zero across the grid. It influences slope displacement without directly perturbing the elevation array. This synthetic field is not observed geology. The rotation tests use explicitly rotated resistance. Do not expect a fresh random draw on a different grid to reproduce the same features. For tiles, use a common material field with full upstream context and ample overlap. Do not reshape intentional narrow gorges without evaluating the chosen area and smoothing scales.
+
+The original shape, channel graph, spacing and mask are the only world inputs in the stamp example. The rejected C-027 enters a separate audit in floor28/survey.py after routing. The elevation operator has no world coordinates or hand-selected channel identifiers.

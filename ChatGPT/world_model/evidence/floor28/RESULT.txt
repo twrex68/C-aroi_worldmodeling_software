@@ -1,0 +1,37 @@
+Stamp 106    /    C-028    /    13 December 2026
+
+The author rejected the jagged C-027 floor and asked to keep C-026 shape and roughness. Both blind controls for C-027 passed with a preference for the parent. The goal review was unsure given missing branch and bench evidence. This round starts directly from the saved C-026 surface and graph. C-027 enters only the floor audit, after the new terrain has been formed and routed.
+
+Viewing
+
+Start with FLANKS.png to inspect both sides of the long valley at the same scale under two opposite lights. The reach is centred on the median column of maximum parent drainage area per row in the original upper window. LONG.png compares the two original sites. BENDS.png, CUTS.png and RANGE.png provide the established details and overview. The HTML viewers switch between C-026, C-028 and C-021 using 1, 2 and 3. View selection is independent of the shaping code.
+
+Continuity readback
+
+FLOORS.json uses the same C-026 reference positions for all three surfaces. The gradient jump is the magnitude of the change in the two-component terrain gradient over each original major-channel receiver edge. A value above 0.5 flags an abrupt change. This tests the neighbourhood of the floor along a channel, complementary to the previous narrow-slot check. The cross-floor measurement is the largest absolute second elevation difference at 50 m spacing within 250 m either side of the floor. It uses the same selected sections as WALLS.json. A smoother but featureless valley can score well, so also inspect both lighting directions.
+
+Sections require at least 12 square kilometres upstream, two 400 m arms separated by at least 600 m, full terrain coverage and both sides rising on average by over 180 m between 550 and 900 m on the parent. Near-mirror sections have a mean gap under 30 m between opposing heights at offsets from 250 to 800 m. The 1 km and 3 km tests use overlapping routed paths that stay within 35 m and 100 m of their chords, respectively. The shorter test covers the original detail site, the longer test the full stamp. The paths move with the terrain. One-cell flags count samples with opposing banks rising by over 30 m per 50 m along any of four axes.
+
+Method and selection
+
+The old one-cell test returned zero even on the rejected C-027. The new check distinguishes it from C-026. On 39,743 matched receiver edges, the share of gradient jumps above 0.5 was 0.946% on C-027 and 0.405% on C-026. The 95th percentile cross-floor measure rose from 39.23 m to 53.46 m on 11,051 matched sections.
+
+The new method represents channel observations as a band with a smoothly varying weight. The bed correction blends outward into both lower slopes. It does not restore each individual raster-channel sample. The adapter preserves mandatory heights and rechecks drainage separately. The operator and graph dependency hashes are bound to the synthetic trial before construction. It contains no stamp keys or review-window coordinates. Physical defaults remain exploratory.
+
+Revision 1 reduced abrupt changes but looked blurred and increased straight 3 km windows from 32 to 172. Revision 2 narrowed the bed fit and used integrated lateral displacement of the original slopes. It reduced that count to 43 and cut maximum drainage repair from 90.76 to 26.19 m. The upper wall still had radial lobes and the 95th percentile wall step increased from 13.05 to 15.05 m. Revision 3 draws transverse relief from oblique upslope samples and eases locally compressed slopes. The material field is a reproducible model assumption. The synthetic tests supply a known field and rotate it with the terrain.
+
+All three revisions passed 18 synthetic cases including scoops, treads, parallel walls, a tributary, a tilted plane and a below-threshold control at 50 by 50, 40 by 32 and 25 by 25 metre pitches. The suite checks cross-floor curvature, main-axis descent on the parallel fixture, locked samples and quarter-turn invariance. No independent world stamp has been tested.
+
+Selected surface    /    build_r2
+
+Revision 3 increased roughness to 55.28 m and maximum repair to 123.64 m. The extra asymmetry came at too great a cost. Revision 2 best preserves C-026 relief and improves the floor. The selected source was restored from the hash-matched r2 snapshot. Use the r2 build, verification and views.
+
+Matched comparison                       C-026       C-027       C-028
+Gradient jumps over 0.5                  0.405%      0.946%      0.244%
+Cross-floor change, 95th percentile      39.23 m     53.46 m     27.16 m
+Maximum drainage repair                  30.72 m    104.52 m     26.19 m
+RMS roughness at 350 m                   52.70 m     52.73 m     53.27 m
+
+Compared with the C-026 parent, nearly mirrored walls fell from 22.70% to 15.23%. Elongation above 2200 m changed from 2.2825 to 2.2863 and the smoothed RMS change was 5.76 m. The visible jagged thread of C-027 is absent from the long-valley comparison. The curved wall lobes still read as scoops on parts of the upper right bank. Other tradeoffs include a 95th percentile wall step of 15.05 m versus 13.05 m and 43 straight 3 km paths versus 32. There are no steep one-cell cut flags. The maximum receiver angle is 77.58 degrees. Four repair lifts exceeded 25 m.
+
+All eight verification checks passed. All 22,828 protected heights and every terminal assignment held. Viewer navigation and embedded arrays passed mock checks. Live WebGL remains untested. Nine jobs used 267.89 of 900 owner seconds with peak job memory of 3,891,109,888 bytes and 574,226,616 bytes output. The previous review packet used 2.03 seconds separately. Gate warnings cover 25 rows with no locator and unresolved route extents. Both revisions spent. No production change or visual acceptance.

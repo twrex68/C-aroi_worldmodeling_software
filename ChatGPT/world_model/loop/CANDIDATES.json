@@ -226,6 +226,16 @@
    "review_tokens_each": 65000,
    "from_index": 26,
    "automatic_progress": false
+  },
+  {
+   "date": "2026-12-13 13:57",
+   "candidates": 1,
+   "seconds": 900,
+   "words": "the long valley still looks scooped and scalloped and the jagged floor is a regression. keep the shape and roughness of C-026 and proceed with a generally applicable solution for continuous valley floors and slope transitions on stamp 106.",
+   "review_tokens": 65000,
+   "review_tokens_each": 65000,
+   "from_index": 27,
+   "automatic_progress": false
   }
  ],
  "candidates": [
@@ -1481,6 +1491,67 @@
     "summary": "Summit, spill heights, perimeter and every downstream marine destination preserved.",
     "tokens": 0
    },
+   "checks": "pass",
+   "author": {
+    "verdict": "worse",
+    "note": "the long valley still looks scooped and scalloped and the jagged floor is a regression. keep the shape and roughness of C-026 and proceed with a generally applicable solution for continuous valley floors and slope transitions on stamp 106.",
+    "date": "2026-12-13 13:56"
+   },
+   "visual_binding": {
+    "key_sha256": "d9b8abc80cba76c3f4c916a1975487194e9810511e0e2a5ac461bf72b0052220",
+    "sheet_sha256": "b54a45c9273e27f5f6735d5b380d1a040fa12551292445998c66967ef1129912",
+    "ranking_sha256": "ba3afd763206f7a3168524b4f03e26396ac6bb59c0c440123d8e55369dc0fbcc"
+   },
+   "visual": {
+    "verdict": "worse",
+    "note": "parent Small branching spurs remain visible where the upper-left ridge descends toward the left edge. They break up its outline under both lighting directions. candidate The same slope has a longer continuous wall with a scalloped lip, especially clear in the lower lighting view.",
+    "date": "2026-12-13 13:56",
+    "tokens": 12000
+   },
+   "critic": {
+    "verdict": "worse",
+    "note": "parent Small branching spurs remain visible where the upper-left ridge descends toward the left edge. They break up its outline under both lighting directions. candidate The same slope has a longer continuous wall with a scalloped lip, especially clear in the lower lighting view.",
+    "date": "2026-12-13 13:56"
+   },
+   "goal": {
+    "disposition": "unsure",
+    "note": "Blind visual preference for the parent, missing branch and bench evidence on the common goal card.",
+    "date": "2026-12-13 13:57",
+    "suggest": "",
+    "best": "",
+    "tokens": 12000
+   }
+  },
+  {
+   "id": "C-028",
+   "lane": "mountain",
+   "state": "plate",
+   "opened": "2026-12-13 13:57",
+   "parent": "C-026",
+   "defect": "Residual scalloping and discontinuous slope transitions, with the C-027 floor regression as a negative control.",
+   "change": "Fit a continuous low-gradient floor and graded toes using distributed drainage constraints. Preserve C-026 relief and assess all versions on matched cross sections.",
+   "thread": "T-019",
+   "round": 1,
+   "fixes": 2,
+   "automatic_progress": false,
+   "goal_format": "legacy",
+   "fix_notes": [
+    "Broad smoothing erased floor detail and increased straight paths. Confine vertical reconstruction to a narrower bed, carrying continuous flank displacements from variable material and tributary context.",
+    "Residual radial lobes and steep short steps persist above the more continuous floor. Carry oblique ridge and hollow structure into the shoulder, limit slope compression and preserve the narrow floor fit."
+   ],
+   "closed": "2026-12-13 14:06",
+   "seconds": 267.888866499983,
+   "plate": "ChatGPT/world_model/evidence/floor28/build_r2/out/COMPARISON.png",
+   "surface": "ChatGPT/world_model/evidence/floor28/build_r2/out/SURFACE.npz",
+   "claims": "ChatGPT/world_model/evidence/floor28/build_r2/out/CLAIMS.json",
+   "verify": {
+    "report": "ChatGPT/world_model/evidence/floor28/verify_r2/out/VERIFY.json",
+    "report_sha256": "76eadf15e18eb28b83c383232775da35881d1793f62bf8e55b68cc8911a200cf",
+    "passed": true,
+    "claims_supported": true,
+    "summary": "Summit, spill heights, perimeter and every downstream marine destination preserved.",
+    "tokens": 0
+   },
    "checks": "pass"
   }
  ],
@@ -1790,6 +1861,26 @@
    "batch": "879577d60c78226001f6ec5d5151cdb5",
    "key_sha256": "57e36476e187cb9ad05361afdf391e0ebea36b4ba41be29e6c85ea6da8da176c",
    "answers_sha256": "2b28d8b22478a1fe6aa0bde4c8a7055a85011091465008c41e7844523c4d3e0f"
+  },
+  {
+   "result": "pass",
+   "verdict": "worse",
+   "date": "2026-12-13 13:56",
+   "candidate": "C-027",
+   "role": "visual",
+   "batch": "6a76c128d3dc5de7cfa56b5b9de44d69",
+   "key_sha256": "fd7510640e835bf9dfb9fc100179c385f250ce28b3cfd5ba7913e3d60ccc1612",
+   "answers_sha256": "66878338c3ea22b5da051b76e6f638687d7a58fc1b373faa1ad3111298d596f3"
+  },
+  {
+   "result": "pass",
+   "verdict": "worse",
+   "date": "2026-12-13 13:56",
+   "candidate": "C-027",
+   "role": "goal",
+   "batch": "562c211ce5430fd96ee7d6f45ec45f5e",
+   "key_sha256": "c84013523347cd9b07b6f2ea74ec4a0437c8e62d2571e5c1c95dbff89cfc2bd8",
+   "answers_sha256": "2f32f5c20fa412a9d003ab2099f78199553ae5d34814ff1f925a51581e564e2b"
   }
  ],
  "baseline": "C-023",
