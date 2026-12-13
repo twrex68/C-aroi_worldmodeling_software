@@ -1,0 +1,7 @@
+# Fjord registry source fidelity
+
+The registry retains all 422 terrain rulings and their geographic bindings. Five October quotations spanned several lines of Markdown in their primary documents. The registry now links each readable quotation to a contiguous passage and records the exact file, line and column of every original segment. The full wording, numbers, scope and decision are identical to the preceding registry. [Verbatim passages](VERIFIED_PASSAGES.md) · [Line-by-line and CSV verification](check_r3/out/CHECK.json)
+
+The geographic work in fr28 ran under the complete LP region declaration before opening the native grid. The software-only registration used its own declaration. The round's default declaration now describes its geographic scope. The individual launcher paths select the appropriate declaration for each worker. Independent readback compared all three original executed receipts with the corresponding files. The preceding fr28 checkpoint describes the files at its original commit. This round records the later declaration-file change and the verified source references. [Original map and terrain rulings](../fr28/REPORT.md) · [Current binding inputs](BINDING_INPUTS.json)
+
+Two early CSV checks requested a quotation column outside the defined CSV schema. The corrected reader checks every published column and reads exact author passages from the JSON registry and original source documents.

@@ -2,6 +2,7 @@
 
 Usage: python build_crosswalk.py <project root>   -> writes CROSSWALK.json beside this script
 """
+import hashlib
 import json
 import os
 import re
@@ -67,16 +68,31 @@ for key, v in route['continents'].items():
         add(b, v['name'] + ' basin ' + b, kind, loc, 'basin routing ledger (R127, R128)')
         add('BASIN ' + b, v['name'] + ' basin ' + b, kind, loc, 'basin routing ledger (R127, R128)')
 
-# lakes
-for alias, ids in (('Carrand system', [1]), ('Carrand Wuran Osul', [1]), ('LP-LAKE-01', [1]), ('Lake Saral', [3]), ('Saral', [3]),
+# The combined and numbered aliases refer to the original partition bodies, including connecting water.
+for alias, ids in (('Carrand system', [1]), ('Carrand Wuran Osul', [1]), ('LP-LAKE-01', [1]),
                    ('LP-LAKE-03', [3]), ('four lakes', [1, 3]), ('four-lake system', [1, 3])):
     add(alias, 'lake body ' + '+'.join(map(str, ids)), 'lake on the class raster', dict(type='partition_lake', path=PART, lake_ids=ids), 'partition v17d, R16-3')
-# The three lobes are one body on the class raster. Their separate outlines exist in the approved bed
-# design files, but those store cells in a local window whose origin is not recorded beside them, so the
-# names resolve to the whole body until that origin is bound.
-for alias in ('Carrand Sea', 'Carrand', 'Wuran Lake', 'Wuran', 'Osul Lake', 'Osul'):
-    add(alias, 'lake body 1', 'lake on the class raster; the three lobes are not separated (their outlines need binding)',
-        dict(type='partition_lake', path=PART, lake_ids=[1]), 'partition v17d, R16-3')
+
+# Each approved sparse bed has a separate native frame in its companion control JSON.
+approval_path = 'ChatGPT/world_model/profiles/carrand_named_lake_beds_approval_v1.json'
+approval = rd(approval_path)
+lake_names = {'carrand': 'Carrand Sea', 'wuran': 'Wuran Lake', 'osul': 'Osul Lake', 'saral': 'Lake Saral'}
+if not approval['approved'] or sorted(r['lake'] for r in approval['accepted_lakes']) != sorted(lake_names):
+    raise ValueError('expected the four approved named lake beds')
+for lake in approval['accepted_lakes']:
+    with open(os.path.join(ROOT, lake['control']['path']), 'rb') as f:
+        data = f.read()
+    if hashlib.sha256(data).hexdigest() != lake['control']['sha256']:
+        raise ValueError('lake bed control hash mismatch: ' + lake['control']['path'])
+    control = json.loads(data)
+    payload = lake['payload']
+    if control['lake'] != lake['lake'] or control['payload'] != payload:
+        raise ValueError('lake bed control and approval disagree: ' + lake['lake'])
+    loc = dict(type='cells_npz', path=payload['path'], sha256=payload['sha256'],
+               origin_yx=control['origin_native_yx'], shape=control['shape'])
+    name = lake_names[lake['lake']]
+    for alias in (name, lake['lake']):
+        add(alias, name, 'approved named lake bed footprint', loc, approval_path)
 add('raise mask', 'four-lake raise extent', "the author's red circle (R138)",
     dict(type='npy_crop', path='Review/overlays and ai output/S13_compositions/r138_raise_mask_native.npy', origin_yx=[1150, 2088]), 'R138-1.4')
 add('falls', 'Carrand falls site', "the author's yellow box (R138)", dict(type='bbox', yxyx=[1543, 4585, 1597, 4626]), 'R138-1.1')
@@ -90,19 +106,46 @@ add('Angrathan Peninsula', 'Angrathan Peninsula', 'box from R16-5', dict(type='b
 
 # islands
 inv = rd(RF1 + 'island_inventory_20261001_v3/inventory.json')
+gaz = rd(RF1 + 'island_gazetteer_authored_v4.json')
+groups = {i['id']: i['group'] for i in gaz['islands']}
+groups['LP-ISL-097'] = 'Isles of Fain'  # R44-2 and the November 25 author answer and map
+island_groups = {g: [] for g in ('Eversummer Islands', 'Isles of Fain', 'Farhold Islands')}
 for x in inv['islands']:
     if x.get('sheet') != 'lp' or not x.get('gazetteer_id'):
         continue
     y0, x0, y1, x1 = x['bbox_yxyx']
     loc = dict(type='bbox', yxyx=[y0, x0, y1 + 1, x1 + 1])
-    kind = 'island, %s, group %s' % (x.get('size_bin'), x.get('group'))
+    identifier = x['gazetteer_id']
+    group = groups.get(identifier, x.get('group'))
+    if group in island_groups:
+        # inventory stores scipy slice.stop, so its upper native coordinates are exclusive.
+        member = dict(id=identifier, bbox=[y0, x0, y1, x1], pixels=x['px'])
+        island_groups[group].append(member)
+        loc = dict(type='island_footprints', path=PART, islands=[member])
+    kind = 'island, %s, group %s' % (x.get('size_bin'), group)
     add(x['gazetteer_id'], x['gazetteer_id'], kind, loc, 'island inventory v3')
+for group, members in island_groups.items():
+    members.sort(key=lambda m: m['id'])
+    if [m['id'] for m in members] != sorted(k for k, g in groups.items() if k.startswith('LP-') and g == group):
+        raise ValueError('missing or duplicate LP inventory footprint for ' + group)
+    loc = dict(type='island_footprints', path=PART, islands=members)
+    for alias in ([group, 'Eversummser Islands'] if group == 'Eversummer Islands' else [group]):
+        add(alias, group, 'LP members of island group', loc, 'gazetteer v4, inventory v3, R44-2, R108-3 and November 25 answer')
 for alias, g in (('Odar Set', 'LP-ISL-010'), ('Grand Fain', 'LP-ISL-003'), ('Sana Ger', 'LP-ISL-004'), ('Murtal', 'LP-ISL-017'),
                  ('Corprey', 'LP-ISL-030')):
     k = g.upper()
     if k in names:
         add(alias, g, names[k]['kind'], names[k]['locator'], 'gazetteer')
 
-json.dump(dict(schema='lp-place-crosswalk-v1', built='2026-11-24', names=names, links=links, problems=problems),
+# The map locators belong to the versioned registry in the running checkout.
+# ROOT can point at a different checkout containing the larger historical rasters.
+with open(os.path.join(HERE, 'REGISTRY.json'), encoding='utf-8') as registry_file:
+    for row in json.load(registry_file)['obligations']:
+        if row['status'] == 'CURRENT' and 'lp' in row['sheets']:
+            for alias in row.get('lookup_aliases', []):
+                add(alias, row['place'], 'authored regional map, conservative search footprint',
+                    row['locator'], row['obligation_id'])
+
+json.dump(dict(schema='lp-place-crosswalk-v1', built='2026-11-27', names=names, links=links, problems=problems),
           open(os.path.join(HERE, 'CROSSWALK.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
 print(len(names), 'names;', len(problems), 'alias problems', problems[:5])

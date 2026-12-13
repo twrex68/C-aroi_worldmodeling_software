@@ -1,0 +1,17 @@
+LP-T002R, 6 December 2026
+
+The two jobs read the full P12 and P14 windows at 30 and 80 km. The first
+opens the signed journals with their route, region and patch inputs and saves
+the cropped control fields. The second compares the reopened fields and
+tile views with the installed registry and original payloads. Stop at the
+first geographic disagreement or refusal. One owner at a time, four CPU slots,
+one native thread, 4 GiB, 120 s per owner, 3,500,000 output bytes and 64 GiB
+free disk minimum. Available space exceeded 451 GB at preparation. No GPU.
+Ticket ceiling 4 jobs, 600 owner seconds, two fix attempts and zero subagents.
+The input repair is one fix attempt. Keep production and full attempts 26/27 held.
+
+From the active worktree use run_job.ps1 with -Ticket LP-T002R -Round t002r06,
+-Wall 120, -ControlRoot pointing to the primary checkout and -Python pointing
+to its ChatGPT/world_model/.venv/Scripts/python.exe. The two job/worker pairs
+are bind_r1/bind.py and verify_r1/verify.py. The worker path is relative to
+the worktree under ChatGPT/world_model/evidence/t002r06.

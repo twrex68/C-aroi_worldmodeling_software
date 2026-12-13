@@ -1,0 +1,113 @@
+{
+  "schema": "lp-geology-controls-v1",
+  "map_authority": "D-107",
+  "outline_authority": "D-110",
+  "ruled_terrain_patches": {
+    "path": "ChatGPT/world_model/evidence/xp27/patches_r1/out/PATCHES.json",
+    "sha256": "184af56333f6ae4cc4733174b3dce8ed4ad2ca4a296b48c8f1b3e35a5d0cee18"
+  },
+  "adjoining_plain_blends": {
+    "path": "ChatGPT/world_model/evidence/pc27/blends_r1/out/BLENDS.json",
+    "sha256": "e563aeeb9c65405663d41ead00a6d191674ae8a100a63b9e773f2bf1d0ceb908"
+  },
+  "vertical_datum": "planet_mean_sea_level",
+  "navigation_profile": {
+    "path": "ChatGPT/world_model/profiles/lp_d111_inland_navigation_v1.json",
+    "sha256": "ccdfa6a517738e0671da74b9eec0f6465c0b543dd829bdfc5c65f57b05c93e25"
+  },
+  "layers": {
+    "uplifted_seabed": {
+      "obligation": "OBL-D107-UPLIFTED-SEABED",
+      "regional_base_ft": [
+        3000,
+        5000
+      ],
+      "regional_base_m": [
+        914.4,
+        1524.0
+      ],
+      "scope": "Inter-range country identified in the 25 November ruling, with mountains and varied plains rising from its base. Northern painted land has a ruled substrate. The elevation extension is pending.",
+      "source_ids": [
+        "OBL-FRONT-SEAFLOOR-2026-11-25",
+        "OBL-E021-2026-11-25"
+      ]
+    },
+    "high_plains": {
+      "obligation": "OBL-D107-HIGH-PLAINS",
+      "regional_base_m": null,
+      "scope": "D-109 controls the regional orange upland near Saral and grades outward to adjoining classes. Keep fixed lake and shore-ring datums distinct.",
+      "source_ids": [
+        "OBL-D109-SARAL-HIGH-PLAINS",
+        "OBL-R23-2"
+      ],
+      "near_saral_reference_m": 4800.0,
+      "transition": "As the orange terrain recedes from the uplifted sea bed, including southward, blend to the normal average elevation of the adjoining terrain class."
+    },
+    "rift_seabed": {
+      "obligation": "OBL-D107-RIFT-SEABED",
+      "ordinary_floor_m": [
+        -300,
+        -200
+      ],
+      "scope": "Cracked ordinary rift floor within the detailed R78-2 footprint. The four deeper Sil craters, canyon cuts, horst, rim and mountains need separate feature masks before constructing or testing a floor. Negative elevation here can be dry land.",
+      "floor_source": {
+        "path": "canon_final/CEAROI_STAR_AND_CLIMATE_v13.md",
+        "line": 177,
+        "sha256": "d83f9e97d1cf561a5d8e6b5ce767cd26c895274d6937fdd77ed7a82ac686f5c7"
+      },
+      "source_ids": [
+        "OBL-R35-1",
+        "OBL-R78-2",
+        "OBL-D110-RIFT-OUTLINE",
+        "OBL-R80-1",
+        "OBL-R80-2",
+        "OBL-R80-3"
+      ]
+    },
+    "fjord_country": {
+      "obligation": "OBL-D107-FJORD-COUNTRY",
+      "ew_profile_m": {
+        "centre": {
+          "mean": 2000,
+          "high_points": 2500
+        },
+        "one_third_out": {
+          "mean": 1500,
+          "high_points": 2000
+        },
+        "ends": {
+          "mean": 700,
+          "high_points": 1000
+        }
+      },
+      "inland_transition_km": 150,
+      "scope": "Apply the smooth regional upland profile inside the confirmed fjord district. Drawn ranges can rise above the regional base.",
+      "source_ids": [
+        "OBL-R94-1",
+        "OBL-R122-1",
+        "OBL-D110-FJORD-OUTLINE",
+        "OBL-R125-1"
+      ]
+    },
+    "fjord_uplift_overlap": {
+      "obligation": "OBL-D107-FJORD-UPLIFT-OVERLAP",
+      "substrate": "uplifted_seabed",
+      "surface": "fjord_country",
+      "scope": "Retain the two assignments near Wuran and Osul. Bind inherited surface controls once. This overlap supplies no additive height offset."
+    }
+  },
+  "named_lakes": {
+    "profile": "ChatGPT/world_model/profiles/lp_d109_water_and_high_plains_v1.json",
+    "sha256": "d746cad388c089fbbcb448c5cd7ac59537ce2dad6a765065950eb780f39a14a8",
+    "value_fields": [
+      "design_surface_m",
+      "required_plain_mean_m"
+    ],
+    "scope": "Use the four rounded D-109 water levels and their separate R12 mean shore rings. Lake-country surface treatment extends about 125 miles from the four shores.",
+    "source_ids": [
+      "OBL-LAKE-COUNTRY-2026-11-25",
+      "OBL-D109-SHORELINES",
+      "OBL-R12-2"
+    ]
+  }
+}

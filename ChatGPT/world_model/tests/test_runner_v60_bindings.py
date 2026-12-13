@@ -144,8 +144,10 @@ class ManifestV3BindingTests(unittest.TestCase):
         self.assertTrue(any("EARTH_WORKFLOW_HOLD" in hold for hold in binding["holds"]))
         v1 = json.loads(MANIFEST_V1.read_text(encoding="utf-8"))
         self.assertNotIn("runner_binding", v1)
-        with self.assertRaisesRegex(ContractError, "7-15"):
-            audit_manifest(v1, ROOT)
+        old_report=audit_manifest(v1, ROOT)
+        self.assertTrue(old_report['manifest_valid'])
+        self.assertIsNone(old_report['runner_binding'])
+        self.assertFalse(old_report['production_ready'])
 
     def test_v3_pins_the_reconciled_lineage(self):
         stages = {stage["id"]: stage for stage in self.doc["stages"]}

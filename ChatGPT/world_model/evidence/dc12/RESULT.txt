@@ -1,0 +1,87 @@
+12 December 2026. Milestone 3 checks passed on the existing built area.
+
+The read-only checker accounts for 485,628,878 dry samples in the rr46
+selection across 307 blocks. Zero dry samples remain without a descending
+route to an installed water surface or verified marine handoff. No heights,
+stages, receivers, published files, acceptance decisions or rules changed.
+
+Final readback in verify_r2/out/totals.json
+
+  259,687,033   Aligned plain groups
+    2,704,108   Mixed eastern groups, including their coastal receivers
+  114,328,530   Islands
+   99,336,502   Selected hill, rift, mountain and southern river charts
+    5,095,438   P9, northeast banks and central canyon
+    4,462,996   Initial bank and coast, corrected north arm and valley floors
+       14,271   Additional estuary ground, excluding the existing coast
+
+The 993 groups have 18,037,678 boundary records. For each group, use
+verify_r2/out/index.json to find batch/out/<name>.npz. Where the index
+gives updated_sha256, use verify_r2/out/<name>.npz instead. For b24_74_00
+use verify_r2/out/estuary.npz in the joined estuary frame. The total counts
+that coast once. The binary reports remain local. receipts.ps1 checks every
+indexed SHA-256 and the job limits. Individual arrays give flat row-major
+edge IDs, contributing dry area in square kilometres, receiver and terminal.
+IDs refer to the local chart or source rectangle stack. See records.jsonl
+for frame and packet positions, and the adapters for the selected masks.
+East terminals beyond the joined rectangle index its external list.
+Bank terminals beyond the local grid index the marine coordinate list.
+
+Method and scope
+
+Float64 steepest downhill D8 on stored heights. No arbitrary numerical
+edge serves as a sink. The checker traverses actual neighboring rectangles
+and accumulates area in topological order. It keeps each connected group
+in memory and exports packet and 512-cell computational boundaries. A
+priority flood from the draining frontier measures hypothetical spill
+depths on failures only. It never changes a route or fills terrain.
+Split and unsplit paths, precision at elevation, a missing neighbor, flat
+and pit run in graph.fixtures. The detector found the planted failures.
+
+This is a dry-land test to the installed water network. It relies on the
+published water rulings and earlier wet-network checks for onward flow.
+It does not simulate discharge or qualify a 36.6-billion-cell run. It
+does not replace the separate shared-sample seam gate. Coverage uses
+the published ownership selection and reconciles its total. It does not
+re-survey every ownership polygon. The obligations lookup still carries
+24 unlocated rows and 15 unresolved corridors. No route ruling changed.
+
+Difficult contacts
+
+The 91 eastern exits of the inland bank are explicit in the ba28 journal.
+All 17,927 east-draining starts reach one of three 0 m cells after testing
+each native step against regional heights and the partition. The other
+2,639 reach the river. The isolated-panel sink at (45,240) was a missing
+continuation. The joined coast counts its 80 shared dry samples once.
+The north arm excludes the held 640 dry samples. The geographic count
+includes 304,080 dry fjord samples. The wider polar atlas stays separate.
+
+The 21 unequal-grid junctions reproduce each stored external catchment
+count. Including the adjacent band at the width change resolved three
+starts in b72_35_06. Verification carried flow through 940 eastern links
+and one hill link. The 112.73879279125505 m inherited point drains onward
+through 22/53 to 0 m, carrying 24,443.2971 square kilometres upstream.
+All 32 island outlet counts match. The published indexes reproduce the
+selected roster where a local refinement history listed only two entries.
+
+Execution and diagnosis
+
+Run audit.py via run_job.ps1 with the recorded declaration and owner
+limits. The final sequence uses inventory_r4, plains_r2, islands_r1,
+charts_r1, east_r3, detail_r1, remaining_r1, verify_r2. In a fresh round
+preserve these names and the relative evidence paths. Historical launches
+are in CONTROL.json. Do not reuse occupied owner names. Select only the
+final groups named by verify.py. Group errors in early batches are retained
+for diagnosis. Five workers exited unsuccessfully. The causes were path
+normalization, stale island selection, an unavailable NumPy header reader,
+mixed integer and float lengths in the compiled fixture, and JSON encoding
+of an integer terminal ID. Other intermediate results retained incomplete
+connections, an incorrect P9 freshwater assumption, a GDAL affine ordering
+error and a grid lookup on special eastern packets. Later adapters and
+readbacks supersede those results. jobs.csv covers all 15 owners.
+Peak job memory was 2,268,659,712 bytes. The longest owner used 98.76 s.
+Total logical output across all jobs was 154,169,399 bytes.
+
+Algorithm references
+https://arxiv.org/abs/1608.04431
+https://arxiv.org/abs/1606.06204

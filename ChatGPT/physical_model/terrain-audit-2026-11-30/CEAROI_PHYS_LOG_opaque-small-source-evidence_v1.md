@@ -1,0 +1,38 @@
+# Thirty small hash-only source bodies
+
+Root froze the30 smallest original-catalog identities without a meaningful-name alias in the earlier all-alias metadata. These total28369bytes, each501to1355bytes. Selection resolves opaque source roles through actual reading, not through hashed filenames. Each complete body was displayed with an exact fresh SHA check in three bounded ten-body displays, all untruncated. No deltas, templates, imported targets or inferred equivalence were used. Source text describes potential effects, not a historical run or current permission. The exact frozen records and all aliases are in opaque-small-source-scope_v1.json.
+
+| Hash prefix | Actually read operations and limits |
+|---|---|
+|4567769a|In-place seam_grade_v1 source writer: replaces text between def _large and def coast_normals with external block_cluster.txt. It reads a companion not present in this body, writes the active path, and does not hash/validate that companion. The function replacement's mechanics are read; the companion's implementation is not thereby reviewed.|
+|18c375bb|In-place seam_grade_v1 header writer using external docstring.txt and first triple-quote/import boundary. Its not-running claim is a comment, not a runtime process guard.|
+|bb1723b1|Reads four saved seam-grade reports per caller tag, prints island/fjord extreme shares, island cover changes, ramp placement and false gates. No numerical terrain construction or pass assertion; empty cover rows can fail min/mean.|
+|fb877581|Prints saved measurement groups, plain/hill/exclusion statistics, coherence/seams/fits and false gates. No recomputation of the underlying heights or independent pass assertion.|
+|6ac84e79|In-place seam_grade_v1 writer replacing the ramp region by external block_grade.txt using explicit start/end line markers and index ordering. The companion block, not the wrapper, determines new numerical equations.|
+|e2078472|Reads two historical world-art images, downscales eightfold with bilinear and saves previews in a sibling art directory. It does not create that directory or extract authoritative shores. No image was opened by this audit.|
+|cc5bc147|Runs draftv21 or caller B2_DRV from a long-path mirror, passes arguments unchanged and returns the actual subprocess code. Parent path and RF junction comments need external custody evidence; imported driver is not executed by inspection.|
+|f34afd97|In-place seam_grade_v2 writer splicing external block_water_v2 into two exact function regions. Block selector and canyon/water replacements are actual filesystem effects if run, not an applied correction here.|
+|410676ba|Executes arbitrary caller development source with synthetic __file__ under real scripts and prepended imports; rejects explicit --workers values other than1. Missing --workers is not itself set to1; default behavior belongs to the loaded source. Actual source origin can differ from its synthetic project path.|
+|9d56a56d|Executes scratch uplift text while assigning a synthetic scripts/v18,v19orv20 __file__, forwarding argv and real imports. The actual scratch text is required for provenance; synthetic filename alone is not a producer identity.|
+|aa60ffd6|Writes a draftv21 constant-sweep copy after regex-matching exactly one assignment per requested NAME=VALUE. It accepts replacement text and overwrites output with write_text; this is code generation, not a model run or calibrated parameter choice.|
+|f2542a0d|Displays saved lone-prominence findings, selected false shape/prominence flags, specks and held depressions. Truncated printed rows/strings and existing report flags do not independently verify those findings.|
+|5b42aa14|Imports scratchv24, rebinds PROJECT/RF/ANCH to the project and calls main under the main guard. Real arrays/terrain may be read or written by the imported driver if executed; the read-only phrase concerns paths, not proof of a no-write job.|
+|25a908a1|Compares NPY/NPZ keys, shape,dtype and np.array_equal values, writes/prints all_equal. It does not compare raw bytes or assert failure through the exit code. Its bit-exact header therefore states a broader claim than this comparator implements.|
+|8951233d|Whole body read independently: scratchv28 import/path and same explicit PROJECT/RF/ANCH rebinding, calls main. No clone-by-name credit.|
+|fff66ebe|Whole body read independently: scratchv29 import/path, same rebindings and main. Exact version matters to the imported producer.|
+|0a6f1c79|Whole body read independently: scratchv25 import/path and rebindings, main.|
+|0bfa3031|Whole body read independently: scratchv30 import/path and rebindings, main.|
+|184ffe39|Whole body read independently: scratchv27 import/path and rebindings, main.|
+|5f8041b5|Whole body read independently: scratchv26 import/path and rebindings, main.|
+|93f10b1e|Whole body read independently: actual scratchv30lit directory but imported modulev30, with rebindings/main. This differs from ordinaryv30 even though module name matches.|
+|155f83c3|Recursive JSON value-difference reporter, dictionaries/lists and length differences, output count and default first40 items. Primitive types have no separate equality check. It prints mismatches without refusing with a nonzero exit; calling it strict does not create such a gate.|
+|aea7a1d7|Whole body read independently: actualv26dbg import directory, modulev26, same PROJECT/RF/ANCH rebinding/main. Directory differences can alter import resolution despite matching module name.|
+|fc74759f|Imports v20 patcher and consumes its p text, asserts one PROJECT line, replaces it with pinned root and writes caller draft. Importing the patcher can perform its top-level statements; its safe-import claim needs the actual patcher body, not this comment. No patcher was imported by the audit.|
+|ca0ede1a|Whole separatev19 draft-builder body read, same explicit import/text replacement pattern but exactv19 patcher. No target execution, output or effect inferred fromv20.|
+|86b929a2|Displays saved hill-headroom fit constants, local scale percentiles and prior measurement/report gates. It reads first group/first headroom entry; not an independent full-group remeasurement.|
+|c27d74bc|Mutates a historical audit Markdown through one asserted exact substring replacement, adding claimed seam-run metrics and open issues. Recorded author/scientific claims require their primary receipts; source presence does not prove the text was written or true.|
+|252935ad|Actually generates six synthetic rough-region noise fields on822x1090 using fixed physical dy/dx, computes gradient percentile/max statistics and writes JSON beside source. This is numerical diagnostic work if run, not only metadata reading and not a physical erosion model.|
+|a7fb8110|Loads saved run/partition/start/domain arrays and prints a caller-selected local neighborhood. It translates global coordinates but has no explicit slice boundary validation. Source reading does not audit the payload or prove a generated form.|
+|223d587b|Recomputes rough provinces and region membership with original bindings, reports selected local membership/distance/parts and core bboxes. It is an actual numerical diagnostic if run; a source-only reading does not establish why a saved artifact occurred or modify an authored feature.|
+
+The runtime targets, companion text blocks, source arrays and historical reports remain distinct evidence. Some are reviewed elsewhere by exact identity; none is automatically ingested by these wrappers. No new terrain, parameter, author ruling, source admission or Phase C/D conclusion follows. The remaining hash-only catalog is still tracked and not assumed irrelevant.

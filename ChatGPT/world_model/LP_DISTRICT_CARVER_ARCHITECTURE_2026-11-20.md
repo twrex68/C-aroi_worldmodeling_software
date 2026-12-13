@@ -1,10 +1,19 @@
 # District carvers and the first integrated Lishan/Palantine build
 
+**Recovery architecture, 29 November 2026.** The current implementation plan is
+[Terrain construction from structure and history](TERRAIN_HISTORY_ARCHITECTURE_2026-11-29.md).
+It preserves and reconstructs the complete approved F3 producer and replaces
+the failed generic-network and brute-force prototype routes. The old route
+paragraph below is historical; use the registry for current lake levels,
+terrain bindings and resolved decisions. All specific rulings survive.
+
+**Adopted update, 29 November 2026.** The [carver-readiness policy](obligations/records/CARVER_READINESS_POLICY_2026-11-29.md) replaces universal reference-collection completion gates, including their applications in the historical queue below. Counts, area and continental coverage are library targets. Build and test the LP carvers against references qualified for their actual use, add references when a test exposes a gap, and preserve every specific terrain ruling and the approved F3 quality. Missing carver evidence still blocks the affected terrain; an incomplete library does not block an unrelated diagnostic or otherwise demonstrated carver.
+
 **Amended 24 November 2026.** Read [the build plan and architecture update](LP_BUILD_PLAN_UPDATE_2026-11-24.md) with this document; where they differ, the update holds. In particular: the parent surface supplies geography only, the east face of LP-E008 is hinterland and not a "west-dipping" front, the sanctioned sinks of D-57 are pilot only, and old sea-floor depths are never controls. The dated entries below are kept as written.
 
 **Production objective.** Deliver a reviewable, reproducible LP build with 50 m land, the associated islands, Libera and Kunis seas, the rest of LP's continental shelf to its break at 250 m, and deep basins at 1 km. Preserve authored geography and water levels across resolution boundaries. The accepted initial build supplies hydrology and climate, followed by local terrain refinement, affected-layer recomputation and GIS/globe delivery. LP is the first full proof. World classes absent from LP enter the same pipeline when their first mapped region needs them. [Project goals](../../README.md) · [Marine controls](evidence/fm14/marine_r1/out/MARINE_CONTROLS.json)
 
-## Current production route
+## 25 November production route (historical)
 
 Use the [25 November decisions](AUTHOR_DECISION_LOG_2026-11-15.md) with the [updated route table](LP_BUILD_PLAN_UPDATE_2026-11-24.md). The production inputs are the authored feature positions and classes, authored numerical controls, and the sheet drainage skeleton. R89-1 places the east-dipping Lishan slab beneath Palantine. LP-E008 presents its eastern hinterland to LP-E024. Stop the 5064 fits and keep coarse outlet matches as diagnostics.
 

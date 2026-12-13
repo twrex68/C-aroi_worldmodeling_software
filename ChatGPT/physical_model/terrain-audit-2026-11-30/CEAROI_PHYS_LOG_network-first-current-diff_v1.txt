@@ -1,0 +1,74 @@
+diff --git a/ChatGPT/world_model/network_first.py b/ChatGPT/world_model/network_first_v2.py
+index e79e4dca4..095d9ef83 100644
+--- a/ChatGPT/world_model/network_first.py
++++ b/ChatGPT/world_model/network_first_v2.py
+@@ -235,18 +235,13 @@ def _breach(z, parent_of, is_root, cells):
+     Returns cells lowered and the number of routes that reach a fixed cell still too high (must be zero).
+     """
+     lowered = blocked = 0
+-    visited = np.zeros(len(z), np.int32)
+-    for index, start in enumerate(cells):
+-        stamp = index + 1
++    for start in cells:
+         node = start
+         while True:
+             parent = parent_of[node]
+-            # A hillslope/ramp handoff can point back into this same breach.
+-            # A closed directed loop cannot provide strictly descending heights.
+-            if is_root[node] or parent < 0 or visited[node] == stamp:
++            if is_root[node] or parent < 0:
+                 blocked += 1
+                 break
+-            visited[node] = stamp
+             if z[parent] < z[node]:
+                 break
+             if is_root[parent]:
+@@ -316,10 +311,15 @@ def construct(base, authored_fixed, context_fixed, ports, geometry, noise, contr
+               cost_contrast=1., hillslope_quantile=.9, rollover_start=.6, hillslope_measure='straight', design_relief_m=None,
+               floor_mode='root', free_grade=.001, channel_profile='scaled', upland_ratio=None,
+               hillslope_form='joined', diffusion_m=None, network_only=False, level_channel_quantile=None,
+-              texture_share=None):
++              texture_share=None, pit_repair_parent_m=None):
+     """Build one drainable fluvial component. Returns (height float32, stages, report).
+ 
+     channel_relief_share, concavity, cost_contrast and hillslope_quantile are declared heuristics.
++    With pit_repair_parent_m, transport the shaped increments to the supplied native float64
++    C2 parent and restore strict D8 drainage inside the translated limits. The returned height and
++    bounds then use that same native datum. This pilot option requires a floors-follow surface
++    without lowered authored trunks. The default keeps the historical float32 route.
++
+     Slope, slope spread and hillslope length come from the scalar targets and the raise limit.
+ 
+     hillslope_measure selects what the channel threshold is calibrated on. 'straight' (default, the
+@@ -665,7 +665,13 @@ def construct(base, authored_fixed, context_fixed, ports, geometry, noise, contr
+         height = np.where(is_root, height, smooth).astype(np.float32)
+         adjusted += _strict(height, upper.ravel(), receiver, order, is_root, own_floor)
+         adjusted += _strict(height, upper.ravel(), hill_receiver, hill_order, np.ascontiguousarray(~climbs), climbs)
+-    if follow or diffusion_m is not None or graded or texture_share is not None:
++    if pit_repair_parent_m is not None:
++        from .pit_drainage import repair
++        _require(follow and not trunks, 'Native C2 pit repair requires floors-follow terrain without authored trunks')
++        height, lower, upper, native_repair = repair(
++            pit_repair_parent_m, z0, height.reshape(shape), fixed, outlets, upper, lower, vectors, interior_minima)
++        breached = native_repair['lowering_operations']
++    elif follow or diffusion_m is not None or graded or texture_share is not None:
+         parent_of = np.where(ramped, ramp_receiver, np.where(climbs, hill_receiver, receiver))
+         parent_of[trunk_receiver >= 0] = trunk_receiver[trunk_receiver >= 0]
+         for attempt in range(64):
+@@ -682,7 +688,7 @@ def construct(base, authored_fixed, context_fixed, ports, geometry, noise, contr
+             _require(blocked == 0, 'Registered limits leave no descending route to a fixed cell')
+             breached += count
+     height = height.reshape(shape)
+-    _require(np.array_equal(height[fixed], z0[fixed]) and np.all(height >= lower) and np.all(height <= upper),
++    _require(np.array_equal(height[fixed], (z0 if pit_repair_parent_m is None else pit_repair_parent_m)[fixed]) and np.all(height >= lower) and np.all(height <= upper),
+              'Constructed heights leave the registered limits')
+     minima = interior_minima(height, outlets)
+     forest = np.where(ramped, ramp_receiver, np.where(climbs, hill_receiver, receiver))
+@@ -707,4 +713,7 @@ def construct(base, authored_fixed, context_fixed, ports, geometry, noise, contr
+         root=is_root.reshape(shape), root_level_m=level.reshape(shape).astype(np.float32), channel_rise_m=climbed.reshape(shape).astype(np.float32),
+         hillslope_cells=hillslope_cells.reshape(shape), hillslope_travel_m=np.where(hillslope_cells, travel, 0.).reshape(shape).astype(np.float32),
+         upper_m=upper, lower_m=lower, capped=capped.reshape(shape), interior_minima=minima)
++    if pit_repair_parent_m is not None:
++        _require(not minima.any(), 'Native C2 pit repair left a nonport minimum')
++        report['native_pit_repair'] = native_repair
+     return height, stages, report

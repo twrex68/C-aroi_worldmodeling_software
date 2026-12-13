@@ -1,0 +1,59 @@
+Routing-only diagnosis and repair - 2 December 2026
+
+Authority: author "diagnose and repair" in response to the proposed 90 s
+routing-only correction. No wall test or full terrain candidate is released.
+One CPU and one native thread, 4 GiB RAM, 90 cumulative owned seconds,
+16 MiB cumulative work/output, no GPU or dependency changes. At least
+64 GiB free disk required by the existing owned launcher. No subagents.
+
+Diagnosis: fill_spill's raw single-receiver catchment totals and the dry MFD
+erosion fractions do not agree on partial-basin supply. The earlier adapter
+also used FINAL hydraulic heads to distribute an entire interval. That is
+not a unique reconstruction of transient flow, so its 0.7502 m3 figure must
+not be described as a physical flow measurement. Preserve the failed witness.
+
+Reuse: existing raw-basin geometry, lowest-saddle queue, hypsometric finite
+storage, merge logic and sediment accommodation remain. terrain_history._route
+supplies unchanged dry slope**1.1 MFD fractions. No new terrain generator.
+
+Correction: opt-in flow_partition=mfd. Accumulate new supply to dry terminals
+with those exact fractions before assigning basin volumes; previous storage
+remains storage, not rainfall. Pass actual excess through the same dry graph
+at each spill. Record gross returns and net transfers; debit each reservoir
+once. Count both sides of each transfer in final merged-basin balances.
+Optional explicit spill cell/weight triples retain the configured two-port
+fixture. They must be neighboring crossings on the active lowest saddle.
+No invented LP outlet, material, stage or planetary value.
+
+Output: a verified routing component and preserved regression, not terrain.
+The new exchange field gives interval volumes and original dry fractions;
+the historical single-node receiver remains a connectivity witness. Neither
+that receiver nor final-head re-routing may be substituted for interval flux.
+Dry fractions are frozen on the starting bed during this split update; this
+is not time-resolved shallow-water or changing-wet-front hydrodynamics.
+
+Checks: reproduce the old failure; prove the symmetric two-basin allocation
+is 1 m3 each; retain finite storage, excess-only overflow, specified 25/75
+ports and dry branching; test upstream spill splitting into two partly full
+lower basins including a return branch. Require local and global balance,
+unchanged bed, no water without supply, and rejection of invalid port shares.
+Compare all historical return fields against the pre-repair source at
+62c2c410b on six fixtures. Run the affected basin and history unit modules.
+These small evolution regressions are software checks, not new terrain
+construction or review candidates. Test runner fails fast. No automatic retry
+or follow-on wall/terrain job; stop on any required failure.
+
+Primary references checked for method scope:
+Barnes et al. (2021), finite storage/spill/merge hierarchy:
+https://esurf.copernicus.org/articles/9/105/2021/
+Landlab multiple-receiver accumulation implementation:
+https://landlab.csdms.io/_modules/landlab/components/flow_accum/flow_accum_to_n.html
+These motivate separate explicit storage and conservative multiple-receiver
+accumulation. They do not validate this local coupling or its terrain fidelity.
+No source/bank campaign was opened.
+
+Integration limits: not enabled in NativeLandscape or production dispatch.
+Incision's receiving-water-head boundary, integration into erosion/transport,
+post-wall hydraulic refresh, nested/control coverage at native LP scale, and
+the wall/scale benchmark remain follow-on work. A passing routing repair is
+not completion of the canyon repair or acceptance at F3 quality.

@@ -1,0 +1,63 @@
+{
+  "schema": "lp-cycle-usage-v1",
+  "ticket": "LP-T001",
+  "status": "blocked",
+  "session": "01a2432f-465a-7bb1-82e4-94918419f3bb",
+  "cycle_ceiling": 250000,
+  "halt_threshold": 200000,
+  "source": "Codex session token_count.info.total_token_usage.total_tokens, including cached input",
+  "baseline": {
+    "total_tokens": 0
+  },
+  "first_meter": {
+    "reading_utc": "2026-12-04T22:31:45.464Z",
+    "total_tokens": 30365,
+    "largest_call_tokens": 30365,
+    "reserved_per_call": 60730,
+    "projected_total": 273285,
+    "action": "CLOSE"
+  },
+  "close_reading": {
+    "thread": "01a2432f-465a-7bb1-82e4-94918419f3bb",
+    "reading_utc": "2026-12-04T22:32:40.721Z",
+    "total_tokens": 209742,
+    "largest_call_tokens": 43126,
+    "reserved_per_call": 86252,
+    "projected_total": 554750,
+    "action": "CLOSE"
+  },
+  "closed_utc": "2026-12-04T22:33:06.088514+00:00",
+  "jobs": 0,
+  "owner_seconds": 0,
+  "fix_attempts": 0,
+  "terrain_attempts": 0,
+  "layouts": 0,
+  "changed_rows": [],
+  "result": "Opening forecast triggered CLOSE before worker dispatch.",
+  "comparisons": {
+    "east_small": "unrun",
+    "east_large": "unrun",
+    "front_first": "unrun",
+    "plain_first": "unrun",
+    "interrupted_restart": "unrun",
+    "saved_bytes": "unrun",
+    "drainage": "unrun"
+  },
+  "threshold_adjustments": [
+    {
+      "author_request": "increase thresh hold to 350000 and proceed",
+      "requested_threshold": 350000,
+      "reading": {
+        "thread": "01a2432f-465a-7bb1-82e4-94918419f3bb",
+        "reading_utc": "2026-12-04T22:33:49.790Z",
+        "total_tokens": 356418,
+        "largest_call_tokens": 57084,
+        "reserved_per_call": 114168,
+        "projected_total": 813090,
+        "action": "CLOSE"
+      },
+      "recorded_utc": "2026-12-04T22:34:16.732647+00:00",
+      "result": "Forecast remains above the authorized threshold. Replay remains unrun."
+    }
+  ]
+}

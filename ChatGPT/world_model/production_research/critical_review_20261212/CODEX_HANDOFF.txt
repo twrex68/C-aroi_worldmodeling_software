@@ -1,0 +1,66 @@
+HANDOFF TO CODEX: three author approvals of 12 December 2026
+Written by Claude (advisory role). Source document: Terrain-plan-review.odt in this folder.
+Claude has edited no rules file. Recording these rulings in AGENTS.md, the gates file and the
+obligations registry is left to Codex or to the author's word.
+
+AUTHOR'S WORDS (verbatim, 12 December 2026)
+  1. "Yes the gpu is available for use"
+  2. "3 day measurement, harness changes and freeze approved."
+
+WHAT EACH APPROVAL COVERS (as posed in the review, section 1)
+
+A. GPU (Q2). The author then set the limits, verbatim: "Gpu approved on 1 job at a time, pre aprroval checked, 30 minute bound."
+   So: one GPU job at a time; 30 minutes per job;
+   and the author approves each GPU job himself before it starts. Confirmed by the author,
+   verbatim: "Yes I approve gpu jobs." Put each GPU job to him first (what it runs, on what
+   data, expected time) and wait for his yes. No standing approval covers GPU jobs.
+   GPU libraries are not installed. Each install is still surfaced to the author first.
+   prompts\CEAROI_CURRENT_GATES.txt still says GPU use needs clarification; it needs updating.
+
+B. Three-day measurement step (Q1, review amendment 1). Run by Codex through the existing
+   launcher with an obligations file, inside 30 percent CPU and RAM and 30 minutes per job.
+   Three outputs:
+   1. A timing table for one is28-type batch split into launch, control loading, graph
+      building, solve, checks, export. Once as separate jobs, once as one batched job.
+   2. A harder kernel timing on plain-like ground (0.06 to 0.2 m per km with noise, so flats
+      and pits appear), with the project's eight-way flow, fill every step, at 144 million
+      cells, at 1, 4 and 9 threads. kernel_bench.py in this folder is the starting point; it
+      is D8, float64, well-drained and one-thread, so it must be extended, not reused as is.
+   3. Retained bytes per cell for each terrain family under lossless compression. Drive F:
+      was not mounted on 12 December; it must be mounted for this.
+   Stop rule: the plan needs 15,140 gross cells per second. If one batched plains job does
+   not reach about 7,500, stop and report to the author.
+   Not covered: any install, any terrain production run, any acceptance.
+
+C. Harness changes and freeze (Q3, review section 5.2). Three changes, then no harness
+   change for four weeks (to 9 January 2027). A proposed change during the freeze waits and
+   is judged against one real candidate, before and after.
+   Patch 1. Board shows two numbers: km2 built and passing deterministic checks (labelled
+     "not accepted") and km2 accepted by the author. Plus a fixed milestone list. Agents may
+     mark "checks passed" or "failed" only; milestones 7 and 8 are closed by the author;
+     agents may not add, split or reword one. The author's yes grants the standing exception
+     to "Preparation is part of a candidate, never a unit of its own" for milestones 1 to 4.
+       1 measurement step
+       2 batched launcher shows the stop-rule rate
+       3 read-only drainage checker passes on the existing built area
+       4 regional guidance surface for one basin
+       5 P12 receiving chain
+       6 P14 transfer
+       7 one mountain window against one outside method (plan days 6 to 8)
+       8 coast-to-basin strip
+   Patch 2. Every agent review batch carries an identical pair, a blurred copy and a planted
+     defect. Each pair is judged in both orders; a flip is "no verdict". A reviewer that
+     misses a control is discarded for that batch. The six shadow-replay cases are not
+     reused for tuning. The review recommended a veto-only reviewer but left the existing
+     go-live rule standing as written unless the author changes it; the author has not
+     changed it.
+   Patch 3. A scripted session-start check (which tree, which commit, state file read, one
+     smoke test) that refuses to proceed from the wrong tree. Merging the two checkouts and
+     moving the long log out of the root AGENTS.md is NOT approved yet; it involves removal
+     and needs a named set put to the author first.
+
+STILL NEEDS THE AUTHOR (not approved)
+  Each install (HighMap, fastscapelib, RichDEM, any GPU library). The canyon stop of
+  11 December. Storage precision. Any model trained on ETOPO or other Earth data. Candidate
+  directions for the 16 mouth-first river branches. Whether a sampled batch accepts unsampled
+  ground. The checkout merge removal set. Dropping agent-invented bookkeeping.

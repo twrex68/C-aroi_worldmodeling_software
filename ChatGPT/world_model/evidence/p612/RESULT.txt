@@ -1,0 +1,71 @@
+Milestone 6 engineering checks passed on the first P14 build.
+
+Decision
+
+The P12 method transferred without a new bank repair or parameter change.
+Keep construction of readable valley relief as the outstanding problem.
+The measured outlet controls, drainage and persistence passed on this
+case. No P14 blind review or author acceptance is implied.
+
+Independent readback in verify_r1/out/VERIFY.json confirmed both native
+faces, the source and exact zero marine stage. The 11,171 axis samples
+first enter marine water at 627.100 km on the original station scale.
+Both grades descend, with zero disconnected wet samples, unserved dry
+samples or incidental dry district crossings in either direction.
+All 3,003,719 final dry samples reach connected water. Wet coverage grew
+from 34,996 to 77,612 samples and maximum axis depth from 1.20 to 3.187 m.
+A further evaluation predicts 0.0449 m p95 width change and 0.0273 m or
+less depth change. The complete 30 km square and connected mask pass.
+
+A fresh process resumed three hash-verified shards. The forward 30 km
+and reversed 80 km runs reproduced the entire final ground and water
+bit for bit. All 12,849 and 5,048 shared samples matched respectively.
+Five jobs used 108.86 owner seconds, 74,067,222 output bytes and peak
+memory of 3,910,537,216 bytes. The one-candidate release is spent.
+
+12 December 2026    /    Milestone 6    /    C-016    /    P14
+
+Transfer design
+
+The author approved P12 for engineering only. The independent Astra goal
+review on C-015 passed both control orders and returned revise. It found
+the water more readable and the banks unresolved. See ../r512/RETRY.txt.
+The P14 test uses the one existing engineering release. No parameter
+search, new canyon work, production output or terrain acceptance.
+
+The two tt27 plans agree on the 628.061 km native chain, elevations and
+station assignments. The native strip contains 641 E002 samples, 1,275
+E023 samples and one sea sample. The source is (3237,6148). The intended
+eastward handoff is (3204,6239) to (3204,6240). The last native step
+is (3085,6422) to (3085,6423). Coordinates are row, column. The source
+stage is 62.806 m. The last grade tapers to the first marine contact.
+
+The P12 pitch, seed, centreline perturbations, downstream stage and bed
+rules, bank corrections and runoff and sediment proxies remain fixed.
+The metric origin moves to the new boundary and the bank routine operates
+on transposed arrays for the eastward crossing. Pointwise operations
+use packed active samples. A sorted union of nine cell offsets implements
+the one-cell square tile halo. The two contribution laws still use unit
+area runoff and a capped dry slope proxy. They lack physical calibration.
+
+Open prefix_r1/out/COMPARISON.png at native size. The populated 32 km
+window contains 410,881 samples at 50 m spacing. Across the full strip
+and adjoining window there are 3,081,331 samples, including 2,872,365
+on the historical strip. The two profiles 1 km either side of the
+boundary show a deeper central channel. The bare-ground panels barely
+show the banks at the matched lighting and scale. Do not infer terrain
+quality from the greater width of the blue overlay.
+
+build_r1/out/SURFACE.npz retains before, initial and final terrain, both
+water masks and levels, the station geometry, owners and contribution
+arrays. Scatter packed fields at ids into shape with absent cells masked.
+The grade lifted 173,664 bank samples by up to 2.0004 m. The frame used
+28.67 s, initial grade 4.07 s, feedback 1.79 s and export 4.27 s.
+The frame dominates construction time.
+
+The scope carries eight existing controls from dc12. The gate warns of
+25 rules without locators and 15 unresolved route extents. This test
+covers only the declared P14 footprint. One CPU thread, 12 GiB and
+1 GiB output per owner, 900 seconds aggregate. See jobs.csv for costs
+and identities.csv for the local surfaces, images and code.
+

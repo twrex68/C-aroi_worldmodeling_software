@@ -1,0 +1,54 @@
+LP measurement step, 12 December 2026
+
+The author resumed the remaining CPU and storage work with "f is back proceed".
+The three outputs are ../m12/timing.csv for the separate and combined jobs,
+../k12/timing.csv for the harder flow benchmark and sample_r2/out/families.csv
+for storage. The earlier milestone 2 stop remains in effect. The launch-inclusive
+batch still needs to save 4.53 s on the same nine catchments to reach 7,500
+cells/s. The faster synthetic kernel rate excludes launch and terrain production.
+
+Independent readback verified 98 primary packets across 25 groups, including
+2,180,637,583 retained bytes with the specified companions. The nine is28
+catchments require 17.43 bytes per populated elevation versus 7.02 per grid
+cell. Interior plain samples use 7.65 per populated elevation, isolated
+mountain 7.13, inland water 22.32 and inland water flanks 21.58. Sparse 250 m
+mouth controls reach 159.31 per populated bed value because the packet
+includes the surrounding control grid. Use separate water and control
+budgets. The plan's 20.48 bytes per dry cell is a scenario, not an observed
+all-in cost. These samples alone cannot certify that the full build fits.
+
+How to read the storage sample
+
+Each family uses complete primary restart packets where available. For islands
+and v5 fjords the elevation lives in a TIFF, so the packet also includes its
+companion drainage or ownership NPZ and construction or restart JSON. The file
+list, field, source precision, codec, hash and sample counts for each packet are
+in sample_r2/out/packets.jsonl. Source files stayed on F: without modification.
+
+The denominator for bytes_per_cell is the stored elevation field length, with
+padding. bytes_per_finite counts populated values, using the valid-data mask
+for TIFFs. Some include wet beds. Neither count is an estimate of unique dry
+ownership. field_only_per_cell is a separate controlled comparison. The worker
+compressed the exact C-order scalar bytes with zlib level 6 in memory, compared
+every decompressed chunk byte for byte, and kept no recoded data. No storage
+precision decision was made. The packet measurements use actual compressed
+sizes, including nonheight fields. No unrelated display copies, prior source
+archives, installation files or shared catalogs are charged to an individual
+packet. A full build budget must allow for them separately.
+
+The input is the rr46 catalog with 15,262 entries. The storage.py classifier
+selects elevation-bearing product families, excluding shaded maps, design-only
+controls without surfaces and duplicate view exports. In groups up to nine
+packets every packet is measured. In larger groups the five ranks span the
+minimum, quartiles and maximum of primary file size, breaking ties by path.
+Rates are sums of bytes divided by sums of samples. Different releases can
+cover the same ground. Selection by size illustrates variability and cannot
+give an unbiased planet-wide mean or predict unbuilt classes.
+
+All sampled files matched catalog hashes. ZIP packets also passed CRC checks.
+The full LP lookup returned 207 located rules. The rr46 declaration carries
+the 127 existing exceptions, including D-112 river and outlet requirements.
+24 entries lack locators and 15 route corridors have unresolved extent.
+No geographic clearance follows from measuring storage. sample_r1 stopped
+on a height_m field in hill country. sample_r2 recognizes that schema and
+repeats the full selection. verify.ps1 checks receipts and recomputes rates.

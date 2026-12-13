@@ -1,0 +1,40 @@
+{
+  "round": "bd27",
+  "authority": "D-108, LP production binding inventory and bounded binding readbacks",
+  "attempts_started": 0,
+  "layouts_started": 0,
+  "jobs": [
+    {
+      "output_bytes": 3500000,
+      "sha256": "da2ea2e4165d41abb64c4e4d4e4064938b4bf4fbe6c2b8e4c2ee3e71b8c94e2f",
+      "id": "dispatch_r1",
+      "worker": "ChatGPT/world_model/evidence/bd27/check_dispatch.py",
+      "memory_bytes": 4294967296,
+      "wall_seconds": 300
+    },
+    {
+      "memory_bytes": 4294967296,
+      "wall_seconds": 600,
+      "worker": "ChatGPT/world_model/evidence/bd27/build_blocks.py",
+      "output_bytes": 3500000,
+      "id": "blocks_r1",
+      "sha256": "4222af685c44cdf7948d75fd036f96b33c32f3d0da9d87fe7fc24e240f558003"
+    },
+    {
+      "output_bytes": 3500000,
+      "sha256": "7da695f2dc984ad7cfaf07b8c982e6e4dfc3e4d40c8ad48a0d5815b6e61cef99",
+      "memory_bytes": 4294967296,
+      "worker": "ChatGPT/world_model/evidence/bd27/check_blocks.py",
+      "wall_seconds": 300,
+      "id": "check_r1"
+    },
+    {
+      "worker": "ChatGPT/world_model/evidence/bd27/check_blocks.py",
+      "wall_seconds": 300,
+      "output_bytes": 3500000,
+      "sha256": "a056bfd2a2c9f9a0a8100252b99332634446f0fae0d71f018db435455d831935",
+      "id": "check_r2",
+      "memory_bytes": 4294967296
+    }
+  ]
+}

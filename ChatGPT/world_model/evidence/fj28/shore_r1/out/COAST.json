@@ -1,0 +1,68 @@
+{
+  "schema": "lp-fjord-network-production-d120-v1",
+  "active_geometry_index": "restart/fjords/s13/network.json",
+  "geometry_index_sha256": "cb91fa83b4d22c8fd1f44b216c689357ddc1c307d965de5665e3ce5c3b5f3dd0",
+  "active_coast_faces": "drainage/fjords/s13/shore-faces-d120.npz",
+  "baseline_coast_faces": "drainage/fjords/s13/shore-faces.npz",
+  "baseline_coast_sha256": "cf3dc61eab22a94987ae4c94d5486d817bae8f0dd5a0dd24bc0278b79d5f9982",
+  "native_geometry": "For shoreline and receiver occupancy, both native D120 wet masks take precedence over signed source classes within their respective windows. Other native cells retain their signed source occupancy. The active face inventory already applies both corrections.",
+  "face_fields": "D120 wet edits carry marine occupancy. Existing marine receivers keep their original 0/1 subclass. The water_class code 255 marks revised wet receivers whose original cell was dry; wet_source_native_class records the exact prior class.",
+  "current_registry": "bbe92dc8ce1463c893caa558742a55c45b44ebb2de6c9c13950cefef16dcaab9",
+  "native_patch_sources": [
+    {
+      "id": 1,
+      "origin_yx": [
+        299,
+        6325
+      ],
+      "shape": [
+        70,
+        82
+      ],
+      "source": "drainage/fjords/r13-1/revised-shore.npz",
+      "source_sha256": "036815aa3dd57b703a6cedf27f5b19ae92960c7ddccb217d36dc9e61bf2a6761",
+      "face": [
+        331.0,
+        6356.5
+      ],
+      "release": "releases/r13-revised-shore-and-trough-1.json",
+      "face_class_land_to_water": 72,
+      "face_class_water_to_land": 74,
+      "effective_edited_edges": 109,
+      "sill_has_four_connected_route_to_exterior_ocean": true
+    },
+    {
+      "id": 2,
+      "origin_yx": [
+        966,
+        6639
+      ],
+      "shape": [
+        88,
+        86
+      ],
+      "source": "drainage/fjords/r13-2/revised-shore.npz",
+      "source_sha256": "bf27c11b694c2ac82dc95965131ea7b7e4f0c5b760368c316973e7e26fe0b998",
+      "face": [
+        1009.0,
+        6678.5
+      ],
+      "release": "releases/r13-revised-shore-and-trough-2.json",
+      "face_class_land_to_water": 95,
+      "face_class_water_to_land": 124,
+      "effective_edited_edges": 187,
+      "sill_has_four_connected_route_to_exterior_ocean": true
+    }
+  ],
+  "original_faces": 97064,
+  "retained_both_endpoints_unchanged": 96700,
+  "removed_changed_faces": 364,
+  "replacement_changed_faces": 296,
+  "effective_faces": 96996,
+  "effective_coastline_km": 141713.4645348249,
+  "verification": "All unedited faces and attributes are byte-exact. Independent two-sided enumeration of each edited coastline agrees. Both registered sills join the exterior sea by a four-connected native route.",
+  "active_coast_sha256": "a3ac4808552900fad1d2cf481a3f7a48c210783a17b1cfe89551fd3d6e436f56",
+  "status": "PASS",
+  "release": "releases/lp-fjord-network-active-d120-v1.json",
+  "sha256": "4e8c415a8cf7c8a0ce1c277a63579379af7419fb2c46a6c2eb88a841fcd8d762"
+}

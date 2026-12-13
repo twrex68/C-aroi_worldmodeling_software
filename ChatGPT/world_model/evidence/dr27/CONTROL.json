@@ -1,0 +1,40 @@
+{
+  "round": "dr27",
+  "attempts_started": 0,
+  "layouts_started": 0,
+  "authority": "Fix draft persistence, bulk export and recovery for the existing individual-block review.",
+  "jobs": [
+    {
+      "id": "render_r1",
+      "memory_bytes": 4294967296,
+      "wall_seconds": 120,
+      "worker": "ChatGPT/world_model/evidence/dr27/build.py",
+      "output_bytes": 27262976,
+      "sha256": "87372f1f9acdcc583999737aa5b9c816df0863597f6b05e864a5c4091be71e8d"
+    },
+    {
+      "id": "check_r1",
+      "output_bytes": 27262976,
+      "sha256": "c4b12f8056cfb9748e1d1b2b9257f2124060f3ed714dc984bb0deb2dade16017",
+      "worker": "ChatGPT/world_model/evidence/dr27/check.py",
+      "memory_bytes": 4294967296,
+      "wall_seconds": 140
+    },
+    {
+      "wall_seconds": 140,
+      "id": "check_r2",
+      "output_bytes": 27262976,
+      "worker": "ChatGPT/world_model/evidence/dr27/check.py",
+      "sha256": "10708ff1fe3c8818ffe9c407595b94d7bcfa7fb130575a99cc64fef7cc858d97",
+      "memory_bytes": 4294967296
+    },
+    {
+      "id": "check_r3",
+      "worker": "ChatGPT/world_model/evidence/dr27/check.py",
+      "output_bytes": 27262976,
+      "sha256": "7f98d89765d226f435a7c036544ceb0920f24675a07803c0e00979600db22c7b",
+      "wall_seconds": 140,
+      "memory_bytes": 4294967296
+    }
+  ]
+}

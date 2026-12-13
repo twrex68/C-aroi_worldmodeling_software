@@ -1,0 +1,1 @@
+The first ledger close found six owner receipts and five entries in CONTROL.json. The missing check_r3 entry was recovered from the saved source hash and the job's original start receipt. Both the geographic checks and the registry suite have their own completed owner receipts. All six are included in the charge.

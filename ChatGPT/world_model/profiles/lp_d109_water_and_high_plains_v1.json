@@ -1,0 +1,110 @@
+{
+  "schema": "lp-d109-water-and-high-plains-v1",
+  "authority": "D-109",
+  "datum": "planet_mean_sea_level",
+  "conversion_m_per_international_foot": 0.3048,
+  "rounded_targets": true,
+  "fixed_pool_within_each_lake": true,
+  "shore_plain_mean_above_water_m": 35,
+  "source": {
+    "path": "ChatGPT/world_model/evidence/hv27/RULING.md",
+    "sha256": "8619170db06fa14e886ae182d2d194ce75ced9138da6de2de4bf171f9756cc82"
+  },
+  "lakes": {
+    "osul": {
+      "shoreline_ft": 2800,
+      "design_surface_m": 853.44,
+      "required_plain_mean_m": 888.44,
+      "obligation_id": "OBL-D109-SHORE-OSUL",
+      "mean_depth_m": 500.0,
+      "maximum_depth_m": 1300.0,
+      "design_bed_minimum_m": -446.56,
+      "area_km2": 238312.44221538468,
+      "volume_km3": 119156.22110769236,
+      "bed_payload": {
+        "path": "ChatGPT/world_model/evidence/carrand_named_lake_bed_osul_v3.work/CARRAND_OSUL_BED_v3.npz",
+        "sha256": "c791119b08131d732c4b085675464f17d546ee127e60f4979195564282db325e",
+        "bytes": 840203
+      }
+    },
+    "wuran": {
+      "shoreline_ft": 2870,
+      "design_surface_m": 874.776,
+      "required_plain_mean_m": 909.776,
+      "obligation_id": "OBL-D109-SHORE-WURAN",
+      "mean_depth_m": 500.0,
+      "maximum_depth_m": 1100.0,
+      "design_bed_minimum_m": -225.224,
+      "area_km2": 334624.8985741305,
+      "volume_km3": 167312.4492870648,
+      "bed_payload": {
+        "path": "ChatGPT/world_model/evidence/carrand_named_lake_bed_wuran_v3.work/CARRAND_WURAN_BED_v3.npz",
+        "sha256": "74fca985266ff4efbb075d8f53b647b49f913d9a40eb4a82ce6286cff7129fc3",
+        "bytes": 1068708
+      }
+    },
+    "carrand": {
+      "shoreline_ft": 3000,
+      "design_surface_m": 914.4,
+      "required_plain_mean_m": 949.4,
+      "obligation_id": "OBL-D109-SHORE-CARRAND",
+      "mean_depth_m": 700.0,
+      "maximum_depth_m": 1500.0,
+      "design_bed_minimum_m": -585.6,
+      "area_km2": 3260370.7424194794,
+      "volume_km3": 2282259.5196936307,
+      "bed_payload": {
+        "path": "ChatGPT/world_model/evidence/carrand_named_lake_bed_carrand_v3.work/CARRAND_CARRAND_BED_v3.npz",
+        "sha256": "a48e34de889d9983a96a402a981eaefca5014d4075de0ae56606e8e65c18f3b7",
+        "bytes": 7480386
+      }
+    },
+    "saral": {
+      "shoreline_ft": 4200,
+      "design_surface_m": 1280.16,
+      "required_plain_mean_m": 1315.16,
+      "obligation_id": "OBL-D109-SHORE-SARAL",
+      "mean_depth_m": 300.0,
+      "maximum_depth_m": 800.0,
+      "design_bed_minimum_m": 480.16,
+      "area_km2": 165518.66796532762,
+      "volume_km3": 49655.6003895982,
+      "bed_payload": {
+        "path": "ChatGPT/world_model/evidence/carrand_named_lake_bed_saral_v3.work/CARRAND_SARAL_BED_v3.npz",
+        "sha256": "36243ede75fdfbc7146eaa51b7a3171560fc5840d127599b45df6d806d80774a",
+        "bytes": 402801
+      }
+    }
+  },
+  "approved_relative_beds": {
+    "path": "ChatGPT/world_model/profiles/carrand_named_lake_beds_approval_v1.json",
+    "sha256": "712c7a2422beedadde08c706d429486edc1be850340c5af66a918c3565297223",
+    "usage": "Preserve signed footprint and relative depths. Subtract depth from this body’s D-109 water level."
+  },
+  "navigation": {
+    "obligation_id": "OBL-D109-POWERED-NAVIGATION",
+    "propulsion": "powered boat",
+    "itinerary": [
+      "wuran",
+      "osul",
+      "carrand",
+      "saral"
+    ],
+    "both_directions": true,
+    "boat_barrier": "sea_facing_falls",
+    "barrier_transfer": "airship",
+    "route_semantics": "Passage through the established connected system; itinerary does not imply hydraulic flow direction or a direct channel between each pair.",
+    "required_proof": "A continuous wet route in each direction with sufficient depth, clearance and manageable current and gradients. Vessel and operating limits are unquantified.",
+    "hydraulic_validation": false
+  },
+  "orange_high_plains": {
+    "obligation_id": "OBL-D109-SARAL-HIGH-PLAINS",
+    "layer": "high_plains",
+    "near_saral_reference_m": 4800.0,
+    "regional_mean_uniform": false,
+    "transition": "As the orange terrain recedes from the uplifted sea bed, including southward, blend to the normal average elevation of the adjoining terrain class.",
+    "reference_scope": "Regional high plains near Saral. The water surface and the 35 m shore-ring mean are separate controls.",
+    "fade_width_km": null,
+    "interpolation_law": null
+  }
+}

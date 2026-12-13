@@ -1,0 +1,72 @@
+Coupled canyon test - 2 December 2026
+
+STOPPED ON REQUIRED CONTROL CHECK; NO 50 M RESULT
+
+One owned batch ran. Existing component witnesses (material motion, stock
+balance on two small extents, failed-material custody) passed. The original
+641-square canyon initial surface reproduced exactly, with zero height error.
+
+The 200 m stage completed 24 coupled updates and its restart read back exactly.
+The first update at 100 m then failed the external exact fixed-height check.
+Two of 3,205 protected samples differed by 2.842170943040401e-14 m, one
+floating-point increment at those elevations. Trace and input values are in
+test_r1/out/FAILURE.txt. No second candidate or automatic retry was launched.
+
+Implementation failure
+
+The new refinement driver sets fixed bedrock to target_surface - cover, then
+the model reconstructs surface as bedrock + cover. Those two operations do
+not guarantee bit-exact recovery of target_surface. NativeLandscape's own
+fixed-surface checks passed, but the driver's comparison with the intended
+target failed. The code-and-trace diagnosis is an initialization representation
+defect in the new coupling, not evidence of physical movement of a protected
+floor. The driver should have tested exact target recovery before advancing
+each reconstructed stage. It did not; this is an avoidable implementation
+mistake, not a scientific result about the proposed terrain method.
+
+Do not relax the tolerance or label the test successful because the error
+is small. The stipulated exact-control contract was not met.
+
+Partial mechanical evidence, not a terrain-quality result
+
+The 200 m stage reported 16,267 nodes with changed downhill-receiver links
+relative to its initial routing, six bank-release events and about 3.117e10 m3 of slope
+failure release. Its final solid balance residual was -0.000106812 m3 under
+the unchanged model-relative budget check. These show that existing routing,
+bank and failure mechanisms were active in that coarse specimen. They do
+not establish organic valleys, adequate channel heads, F3 fidelity, context
+independence, material-law calibration or a usable 50 m landscape.
+
+There is no native 50 m candidate, before/after plate or completed GIS export.
+Do not upsample the coarse restart and present it as the requested result.
+The overall 72-update plan and full-window morphology assessment remain unmet.
+
+Preservation and next repair
+
+Active production modules were not modified. F3 terrain/reference, source
+and registry identities were checked again at closure. All previous rulings
+and holds remain. The bounded architecture/driver/inputs were committed as
+70a7d2e61 before the run. Failure trace, owner receipts and the 200 m restart
+are retained with identities; no data were discarded.
+
+The minimal proposed repair is to construct the fixed bed/cover pair so its
+sum is exactly the specified surface, account explicitly for any last-bit
+stock adjustment, and assert this before every stage's first update. Check
+that operation on small independent numerical cases before resuming. The
+saved 200 m restart can avoid repeating the completed stage, subject to a
+scoped authorization, input identities and a new owned-run receipt. No change
+to geological parameters, erosion rates, schedules or visual gates is proposed
+on the strength of this initialization failure. No resume is released here.
+
+Actual cost and product value
+
+Owned execution: 29.064 seconds, one CPU, 938,647,552 bytes reported peak job
+memory (0.874 GiB), 3,337,172 retained work/output bytes (3.18 MiB), all owner
+processes stopped. The limits were 600 seconds, 4 GiB and 256 MiB. No GPU,
+installation, subagents or source acquisition. Preparation/inspection time
+is not included in the owned execution figure.
+
+Product value: one bounded coupled-method implementation and preserved coarse
+restart, with a localized exact-control reconstruction defect. No new terrain
+is accepted or production ready. The required 32 km native-50 m result is
+not delivered; the failure is not a completed morphology experiment.

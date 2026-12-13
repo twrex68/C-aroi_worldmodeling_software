@@ -1,0 +1,73 @@
+12 December 2026. Milestone 4 checks passed for one regional guidance surface.
+
+Use build_r1/out/main.npz with main.json and sample.py. The main grid
+covers the existing paired 19/58 and 19/59 hill basin. Its 155,320
+occupied 400 m cells deliver 24,443.29709449 km² to the verified 22/53
+handoff. The second grid, displaced 200 m on each axis, delivers the same
+area from 155,654 occupied cells. Neither run required a depression lift.
+
+Scope
+
+This is a retrospective test on one built catchment. Its footprint comes
+from the published chart. It tests recovery of broad corridors from coarse
+aggregates, not prediction on an unseen basin or discovery of its divide.
+The inherited outlet at native (1783,5385), fine (44,6), was already
+traced onward to sea by dc12. Neither grid creates additional outlets.
+No branch direction, terrain, lake, fine elevations, edge levels or
+acceptance records have changed. No production or review layout ran.
+
+How to use the fields
+
+In an owned job within the declared region, load Guide(Path(directory))
+from sample.py and call sample(latitude, longitude) with degrees. Scalars
+or matching arrays work. The three unitless weights are bilinear samples.
+Use basin_weight as support. Ignore other fields outside its support.
+Do not treat the taper as a surveyed boundary. The diagnostic files are
+internal readback evidence and must not be used to prescribe fine routes.
+
+The grid has rows increasing north, columns increasing east and a local
+equirectangular frame with the outlet at the origin. Grid metadata in
+main.json gives the southwest sample centre and standard parallel.
+The solver assigns the lowest observed dry elevation to each occupied
+bin and sums actual fine-cell areas by latitude. It checks spill levels
+from the inherited crossing and runs installed Landlab 2.11 D8 and area
+accumulation with the exterior closed. Coarse elevations are discarded.
+The public arrays contain only these smooth fields.
+
+  basin_weight     Basin footprint smoothed with an 800 m Gaussian sigma.
+  relative_flow    Smoothed log contributing area normalized to basin
+                   scale. This is a routing proxy, without a runoff model.
+  corridor_weight  Gaussian proximity to cells carrying at least 100 km²,
+                   with a 1.2 km sigma, tapered by basin support.
+
+The 100 km² split and smoothing scales are diagnostic choices. They are
+not authored thresholds. Use the outlet-centred run as the default.
+The shifted run is a sensitivity check.
+
+Validation
+
+check_r1/out/CHECK.json reopens both saved products and recomputes all
+areas from source weights by a separate topological traversal. Both
+graphs are acyclic apart from the one fixed outlet and conserve area.
+The readback sampled all 1,316,701 chart boundary records from dc12.
+Of 4,786 dry edge samples carrying at least 100 km², 97.47% were within
+1.2 km of a main-grid trunk and 98.08% on the shifted grid. Main-grid
+median, 90th and 99th percentile distances were 175 m, 290 m and 3,658 m.
+Corridor weight had median 0.976 on those major samples and 0.080 below
+1 km². Above or at 1 km² the flow rank correlation was 0.685. Shifting
+the grid changed corridor weight by 0.0067 at median and 0.0977 at p95.
+These are sampled distances to the nearest qualifying coarse cell. They
+do not establish channel identity, discharge or exact alignment.
+
+Provenance and execution
+
+guide.py pins the terrain and independent edge file identities. The
+source has 11,427,075 dry samples plus one inherited point. The first
+precheck rejected 122 irrelevant whole-sheet exceptions before launch.
+The basin declaration retains all five overlapping controls. The standing
+warnings for 24 unlocated rows and 15 unresolved corridors remain open.
+Three CPU owners completed. receipts.ps1 verifies their gates, worker
+hashes, limits and all four local NPZ hashes. See jobs.csv. To reproduce
+in a fresh evidence round use the survey, build and check workers in
+that order with the installed ph115 environment through run_job.ps1.
+The check reads build_r1. No installation, GPU use or F: output.

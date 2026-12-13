@@ -235,13 +235,18 @@ def _breach(z, parent_of, is_root, cells):
     Returns cells lowered and the number of routes that reach a fixed cell still too high (must be zero).
     """
     lowered = blocked = 0
-    for start in cells:
+    visited = np.zeros(len(z), np.int32)
+    for index, start in enumerate(cells):
+        stamp = index + 1
         node = start
         while True:
             parent = parent_of[node]
-            if is_root[node] or parent < 0:
+            # A hillslope/ramp handoff can point back into this same breach.
+            # A closed directed loop cannot provide strictly descending heights.
+            if is_root[node] or parent < 0 or visited[node] == stamp:
                 blocked += 1
                 break
+            visited[node] = stamp
             if z[parent] < z[node]:
                 break
             if is_root[parent]:

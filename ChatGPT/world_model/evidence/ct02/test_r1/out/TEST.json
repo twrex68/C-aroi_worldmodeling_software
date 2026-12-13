@@ -1,0 +1,188 @@
+{
+  "status": "COMPLETE_BOUNDED_COMPONENT_TEST",
+  "baseline_reproduction": {
+    "status": "PASS",
+    "maximum_absolute_difference_m": 0.0,
+    "unequal_cells": 0,
+    "shape": [
+      641,
+      641
+    ],
+    "full_shape": [
+      769,
+      769
+    ],
+    "pitch_m": 50
+  },
+  "native_spacing_m": 50,
+  "full_shape": [
+    769,
+    769
+  ],
+  "visible_shape": [
+    641,
+    641
+  ],
+  "seed": 17,
+  "model_updates": 4,
+  "process_cases": {
+    "full_1000": {
+      "steps": [
+        {
+          "duration_years": 1000.0,
+          "solid_residual_m3": -0.0001659989356994629,
+          "bank_events": 0
+        }
+      ],
+      "bank_retreat_enabled": true,
+      "minimum_m": 109.21000000000001,
+      "maximum_m": 1260.2929702628273,
+      "range_of_change_m": [
+        -70.97204169007733,
+        0.6694991701660911
+      ]
+    },
+    "full_2x500": {
+      "steps": [
+        {
+          "duration_years": 500.0,
+          "solid_residual_m3": -0.0002014636993408203,
+          "bank_events": 0
+        },
+        {
+          "duration_years": 500.0,
+          "solid_residual_m3": 1.0669231414794922e-05,
+          "bank_events": 0
+        }
+      ],
+      "bank_retreat_enabled": true,
+      "minimum_m": 109.21000000000001,
+      "maximum_m": 1260.2929715926089,
+      "range_of_change_m": [
+        -87.94610734024928,
+        0.6802374211669076
+      ]
+    },
+    "no_bank_1000": {
+      "steps": [
+        {
+          "duration_years": 1000.0,
+          "solid_residual_m3": -0.0001659989356994629,
+          "bank_events": 0
+        }
+      ],
+      "bank_retreat_enabled": false,
+      "minimum_m": 109.21000000000001,
+      "maximum_m": 1260.2929702628273,
+      "range_of_change_m": [
+        -70.97204169007733,
+        0.6694991701660911
+      ]
+    }
+  },
+  "source_differences_from_historical_r5": [
+    {
+      "source": "terrain_basins.py",
+      "historical": {
+        "sha256": "e808b48fb3369727810aa57a4ffa026cd06981924215ce2380869d9e967ca39b",
+        "bytes": 17834
+      },
+      "current": {
+        "bytes": 18519,
+        "sha256": "baa1964f500d6c390059558215b4062d05d796c55a5b38225ab7c1644007b0b3"
+      }
+    }
+  ],
+  "numerical_interpreter": "C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\C\u00ebaroi Worldbuilding\\ChatGPT\\world_model\\.venv\\Scripts\\python.exe",
+  "versions": {
+    "python": "3.13.9 (tags/v3.13.9:8183fa5, Oct 14 2025, 14:09:13) [MSC v.1944 64 bit (AMD64)]",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "numba": "0.67.0"
+  },
+  "inputs": {
+    "sources": {
+      "ChatGPT/world_model/terrain_history.py": {
+        "bytes": 26172,
+        "sha256": "e385734e2b089b57e9e496986b9a71846c49b5f043308af465d7e5ef3efd7e1f"
+      },
+      "ChatGPT/world_model/terrain_basins.py": {
+        "bytes": 18519,
+        "sha256": "baa1964f500d6c390059558215b4062d05d796c55a5b38225ab7c1644007b0b3"
+      },
+      "ChatGPT/world_model/terrain_lateral.py": {
+        "bytes": 4499,
+        "sha256": "1eb5113e1ab141fbd04b7697e018ae64925c7468a70ff9cca66a1d81d09928b0"
+      },
+      "ChatGPT/world_model/terrain_structure.py": {
+        "bytes": 8622,
+        "sha256": "8e6bad44a746713122048f6ab8925556f8c06bf5c42835bd58a34002e7fd8fbb"
+      },
+      "ChatGPT/world_model/terrain_inherited.py": {
+        "bytes": 8403,
+        "sha256": "6fe000ca6373985df60b06e916387b4802ea69636787d98ed9110a83fc75a40a"
+      },
+      "ChatGPT/world_model/evidence/fv32/map.py": {
+        "bytes": 12898,
+        "sha256": "7ffe9e5ebe314ae81d4bcda7881f0523f88dbb30d839351b3bb6a6eeeac7f4dc"
+      },
+      "ChatGPT/world_model/evidence/fv31/map.py": {
+        "bytes": 12066,
+        "sha256": "b1186a5f97402cffa6cb03b7d5dbbf5e8c62f6e98201bc6f28c21f92be50b25e"
+      },
+      "ChatGPT/world_model/evidence/fv30/map.py": {
+        "bytes": 6739,
+        "sha256": "9d7fdf2dfd5e1c97fb7fd68c784fa493f2e7141f4ebe93b3fc2370f4114094f4"
+      },
+      "ChatGPT/world_model/evidence/fv30/scout.py": {
+        "bytes": 3665,
+        "sha256": "59be83cadd427b5ca19530b554af70732c5f0ab1b42a31beb7ea05228bdd4548"
+      },
+      "ChatGPT/world_model/evidence/ct02/test.py": {
+        "bytes": 11082,
+        "sha256": "fb77b37d356fbda284cd32d3f0596ed4dca46b0c639548fc6a1e485f48092d57"
+      },
+      "ChatGPT/world_model/evidence/ct02/render.py": {
+        "bytes": 5383,
+        "sha256": "10b2cb55c2a8dfeaf1dd614180bed92cba8f4756f51013e546e8418c3bd3ffe3"
+      },
+      "v3_new_world/modeling/scripts/cearoi_native_geom_v1.py": {
+        "bytes": 10343,
+        "sha256": "657f19fe54774030833d85092aae48abc6c014b76c71e291e37b77a0124e9e32"
+      }
+    },
+    "historical_source_differences": [
+      {
+        "source": "terrain_basins.py",
+        "historical": {
+          "sha256": "e808b48fb3369727810aa57a4ffa026cd06981924215ce2380869d9e967ca39b",
+          "bytes": 17834
+        },
+        "current": {
+          "bytes": 18519,
+          "sha256": "baa1964f500d6c390059558215b4062d05d796c55a5b38225ab7c1644007b0b3"
+        }
+      }
+    ],
+    "saved_build": {
+      "bytes": 7780,
+      "sha256": "105deeb1c94d949dad062be3cb9c387b9cd5a0f7ff57a8faf7b544bc79e034ee"
+    },
+    "numerical_python": "C:/Users/Zakalwe/Documents/Claude/Projects/C\u00ebaroi Worldbuilding/ChatGPT/world_model/.venv/Scripts/python.exe",
+    "gis_python": "C:/Users/Zakalwe/Documents/Claude/Projects/C\u00ebaroi Worldbuilding/ChatGPT/gis_conversion_pilot_20261002_v1/.venv/Scripts/python.exe",
+    "policy": "One frozen current component set across every process arm; saved historical final is a witness, not a claimed process replay."
+  },
+  "elapsed_seconds_before_render": 31.761856599943712,
+  "acceptance": false,
+  "production_propagation": false,
+  "registry_unchanged": {
+    "sha256": "f76fbec524e3a9414543c11074ddedc459ab780d09085f062057c9b02cbb8603",
+    "bytes": 945823
+  },
+  "total_worker_seconds": 33.70551809994504,
+  "comparison": {
+    "sha256": "d2f466c9276b3ad6b19075e4677494ac66de7d889b9ab183c59bee3f51861379",
+    "bytes": 139580
+  },
+  "morphology": "Pending actual inspection; no component replacement or terrain approval inferred"
+}

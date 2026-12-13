@@ -1,0 +1,95 @@
+{
+  "schema": "lp-author-river-map-registration-v1",
+  "registration_supported": false,
+  "source": "ChatGPT/world_model/obligations/records/lp_mega_rivers_20261127/author_map.png",
+  "source_sha256": "c8924255a18c2c273e13df8bc7f133f5388fa323c885dde90ce93060de135450",
+  "reference": "Review/Cearoi reference images/Lishan and Palantine V2 flat.png",
+  "reference_sha256": "735f044063774ba70ca83211375e5bf211238bb7e3fb26f028d2b90342020787",
+  "source_size_wh": [
+    786,
+    1031
+  ],
+  "native_size_wh": [
+    8192,
+    7572
+  ],
+  "screenshot_center_to_native_center_xy": [
+    [
+      12.420692713762008,
+      0.0,
+      -1516.8896518239771
+    ],
+    [
+      0.0,
+      12.421964442550307,
+      -217.9538901493038
+    ]
+  ],
+  "scale_ratio_x_over_y": 0.999897622570554,
+  "fit_edges": 19194,
+  "held_out": {
+    "count": 6472,
+    "native_px": {
+      "p50": 5.281,
+      "p90": 3685.411,
+      "p95": 3845.863,
+      "p99": 4693.121
+    },
+    "p95_screen_px": 309.63355230936617
+  },
+  "held_out_regions": {
+    "northern coasts and fjords": {
+      "count": 1965,
+      "native_px": {
+        "p50": 2.572,
+        "p90": 6.108,
+        "p95": 6.844,
+        "p99": 8.049
+      },
+      "p95_screen_px": 0.5510483419905895
+    },
+    "northern lakes and peninsulas": {
+      "count": 1008,
+      "native_px": {
+        "p50": 2.376,
+        "p90": 5.966,
+        "p95": 6.768,
+        "p99": 7.841
+      },
+      "p95_screen_px": 0.5449287968242379
+    },
+    "central island belt": {
+      "count": 1384,
+      "native_px": {
+        "p50": 4.774,
+        "p90": 852.817,
+        "p95": 1208.498,
+        "p99": 1348.801
+      },
+      "p95_screen_px": 97.29715380302271
+    },
+    "southern landmass west": {
+      "count": 1035,
+      "native_px": {
+        "p50": 2541.373,
+        "p90": 4546.434,
+        "p95": 4691.262,
+        "p99": 4819.971
+      },
+      "p95_screen_px": 377.6973211783455
+    },
+    "southern landmass east": {
+      "count": 1080,
+      "native_px": {
+        "p50": 3216.018,
+        "p90": 3856.518,
+        "p95": 4568.678,
+        "p99": 4713.012
+      },
+      "p95_screen_px": 367.82793029037015
+    }
+  },
+  "locator_margin_native_px": 4711,
+  "method": "Independent X/Y scales and pan from water-mask coastlines on the two signed drawings. Coarse search, then robust nearest-shore least squares on reserved training blocks. One quarter of the spatial blocks are withheld from the fine fit. Residual distance to the nearest same-map coast tests shape agreement. Source and native integer XY are pixel centres.",
+  "locator_margin_basis": "Ceiling of the greater of worst regional held-out p95 and global held-out p99, plus one screenshot-pixel diagonal for the drawn line. This is a lookup allowance, not a channel width."
+}

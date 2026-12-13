@@ -1,0 +1,96 @@
+Milestone 7    /    Stamp 106, mountain 16/25    /    C-017
+Engineering checks passed. Author closure pending.
+
+Recommendation
+
+Keep LS45. The extra erosion step produces little visible change at map
+scale. Near the spill lines, the 99th percentile of local edge angles
+increased slightly from 17.05 to 17.08 degrees. On channels with at least
+one square kilometre of local contributing area the median depth below a
+250 m Gaussian neighbourhood increased from 6.94 to 7.21 m. This small
+gain costs an additional step and leaves the short edges unresolved.
+No production change, terrain acceptance or new area credit follows.
+
+Read plate_r1/out/COMPARISON.png at native size. The two upper maps use
+one height scale and northwest light. The central 10 km views below use
+southeast light. Each loss map uses the same 0 to 5 m colour range.
+The largest visual differences appear on the loss maps. The uninterrupted
+pale summit and the weak channels in the central hollow look similar in
+the two relief views. This is an engineering inspection. Author visual
+judgment and the F3 quality standard remain open.
+
+What changed
+
+The window centres on the highest former pool from the existing LS45
+comparison. It contains 595 original stamp cells with all 669,375 dry
+samples present. The 36.6 by 38.2 km extent covers 1,398.27 km². Sample
+spacing is 49.915 m north to south and 41.850 m east to west at centre.
+The author approved P14 for engineering only. C-016 is the preceding
+controller record. The physical comparison here is against LS45.
+
+The retained code replayed eight historical inputs, the revised mountain,
+coastline, spill treatment at its selected 0.90 width and final drainage.
+Every height and direction matched the registered 19,921,500 samples.
+The replay checked 24 basin controls and the original range, rough
+region and geology guards. The scope carried 18 geographic rulings.
+The launcher warned of 25 unlocated rules and 15 unresolved corridors.
+
+One installed Landlab 2.11.0 FastscapeEroder step acts on this replay.
+The test compares keeping the original body with adding an erosion
+process. The added solver depends on LS45. It cannot replace the full
+constructor on its own. I chose area exponent 0.5, slope exponent 1,
+zero threshold and K times step of 0.01. No calibration or parameter
+search. Areas use the original eight-way routes and row-specific pitch
+inside the window only. Landlab uses centre-row spacing for link length.
+No external inflow or uplift was added. The two outer rows and columns,
+summit and 1,340 local spill controls are fixed.
+
+The unguarded step would redirect 22,900 steepest downhill choices.
+To retain the original assignments I limited erosion using each pair of
+competing slopes. This conservative rule shares the available difference
+between the donor and alternative neighbour. It can suppress genuine
+channel evolution. Results apply to this single exposure and guard.
+
+                        Retained      Proposed      Protected
+Deepest cut (m)             0            23.96           5.39
+Cuts over 1 m               0           16,604          5,887
+Local incision (m)          6.94          8.45           7.21
+Spill edge p99 (deg)       17.05         17.50          17.08
+Redirected receivers        0           22,900              0
+Dry pits                    0                0              0
+
+The spill diagnostic measures the steeper north or west edge at 20,766
+locations within 250 m of a spill control. The incision metric excludes
+locked samples. Both are diagnostics, with no author acceptance threshold.
+
+Independent verification
+
+verify_r1/out/VERIFY.json binds the saved arrays and claims. A separate
+reader recomputed contributing area balance and the implicit erosion law
+(maximum residual 1.60e-12 m), checked fixed heights, and independently
+selected the steepest neighbour in the interior. The two-cell collar
+leaves outside and boundary choices intact. The 3,691.5000878289507 m
+summit and signed apron witness still descend 43,373 and 35,379 steps to
+native (2032,1417), fine (15,14), at exactly 0 m. The smallest protected
+interior drop is 0.00004182 m. Keep float64 for this comparison.
+
+replay_r1/out/STAGES.npz holds the raw, spill-adjusted and retained
+window. build_r1/out/SURFACE.npz includes the proposal, protected
+result, local areas, receivers, locked samples and pitch. The retained
+full-domain replay took 84.93 seconds. The incremental window took
+1.31 seconds for set-up, 0.19 for erosion, 0.40 for protection and 1.43
+for export. The two timings cover different areas and operations.
+
+sections_r1/out/SECTIONS.png shows one 2 km profile normal to the largest
+local contributing channel in each of nine sectors, set back at least
+1 km from the boundary. Seven protected centre cuts round to 0.00 m.
+Sectors 4 and 7 show about 0.25 m each. In sector 4 an unguarded 9.92 m
+cut would leave a narrow notch. The broad flat areas in sector 9 survive.
+The 20 m plotting interval interpolates the native samples.
+
+Six serial jobs used 126.51 owner seconds, 47,933,074 output bytes and
+1,823,907,840 peak bytes. See jobs.csv and identities.csv. The release
+covered one candidate, 900 seconds, one CPU thread, 12 GiB memory and
+1 GiB output per job. No GPU, new software, external acquisition,
+production publication or terrain acceptance. The handoff reserves
+closure of milestones 7 and 8 to the author.

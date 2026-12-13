@@ -1,0 +1,54 @@
+{
+  "status": "Revise · stopped after three plates without visible improvement",
+  "note": "C-011 and C-014 at 108,000 years. 25.55 of 900 owner seconds used.",
+  "agents": {
+    "verify": {
+      "status": "passed",
+      "note": "All 60 checks passed. Among 752 registered crossings, 27 improved, 725 stayed unchanged and zero worsened. Mean grade jump fell from 0.58523 to 0.57876 m/m.  \nAll 1,807 original crossings retained their receivers and met their grade bounds, including all 68 prior regressions. The candidate introduced 33 new contacts, with zero sharp or worsened contacts.  \nBroad-shape change measured 0.193 m at p99 and 0.252 m maximum. All 23 named heads, named paths, spill paths and 7,750 parent gully memberships held. The bench remained 350 m long. Mean crossing grade jump 0.5852 to 0.5788 m/m. Parent gully memberships changed 0 of 7750. Fine detail 11.779 to 11.699 m. Bench 350 to 350 m. Lost heads []. Claims unsupported [].",
+      "tokens": 7453
+    },
+    "visual": {
+      "status": "complete",
+      "note": "anchor has a smaller final drop at crossing 3 than parent and candidate, but its approach to that drop is nearly level, so a sharp change in grade is still visible. The circled profiles look alike, and all three preserve the tributary branches and benches in the valley view. I see no consistent advantage across the crossings.",
+      "tokens": 34151
+    },
+    "goal": {
+      "status": "revise",
+      "note": "Candidate compared with parent: same. Named branches: held. Connected heads: parent 4, candidate 4, traced 23. Protected bench: held. Continuous width: parent 350 m, candidate 350 m, required minimum 350 m.",
+      "tokens": 2017
+    }
+  },
+  "plates": {
+    "comparison": {
+      "path": "candidate_r1/out/COMPARISON.png",
+      "sha256": "afc3054fc1953041abcdf4a93219d736d16f0cd33bcddbecfbbe9c6ac6c1ccf1"
+    },
+    "damaged": {
+      "path": "verify_r1/out/blind/180ad10fb567b9.png",
+      "sha256": "ff0888843a1247916454ccb65d4937e4a5f199339354be6cbce2017867ae4abb",
+      "mapping": "A = damaged, B = intact2, C = intact1",
+      "decision": "Control passed · [[\"B\", \"C\"], [\"A\"]]",
+      "note": "In [B] and [C] I can follow individual tributary hollows across the benches, as in the Earth guides. Their profiles appear indistinguishable. In [A] the circled profile nearly levels out, but the boxed view also loses the hollows and bench edges throughout."
+    },
+    "identical": {
+      "path": "verify_r1/out/blind/ba7ba5b283f017.png",
+      "sha256": "ba63568e5b47f17449c0b7db6b97cd97c61f27bca31a630cde581935c3ce4503",
+      "mapping": "A = copy2, B = copy3, C = copy1",
+      "decision": "Control passed · [[\"A\", \"B\", \"C\"]]",
+      "note": "In [A], [B] and [C] the same narrow hollows cut across the diagonal benches. I see the same bend in the circled profile and the same steeper final segment at crossing 3. I cannot distinguish a smoother crossing among them."
+    },
+    "main": {
+      "path": "verify_r1/out/blind/38a2df4b900e81.png",
+      "sha256": "f5d0e29eec45b67e3aa73d3e3b90bd3ed5be0d65f87a5d42c77e91bb811afd2e",
+      "mapping": "A = anchor, B = parent, C = candidate",
+      "decision": "Main comparison · [[\"A\", \"B\", \"C\"]]",
+      "note": "[A] has a smaller final drop at crossing 3 than [B] and [C], but its approach to that drop is nearly level, so a sharp change in grade is still visible. The circled profiles look alike, and all three preserve the tributary branches and benches in the valley view. I see no consistent advantage across the crossings."
+    }
+  },
+  "handoff": {
+    "summary": "C-014 restarted from C-011 and repaired the 68 local regressions seen in C-013. On the 752 originally sharp profiles, 27 became smoother, 725 stayed unchanged and none became sharper. Both blind controls passed, and the reviewer tied C-014 with C-011. C-011 remains the working baseline.",
+    "stalled": "C-012 was judged the same, C-013 was worse, and C-014 tied its parent. Guarding each failed profile and its neighboring terrain removed most of the change. All four preselected profiles on the reviewed sheet retained the exact C-011 elevations. The visual tie triggered automatic revision; the separate three-plate rule halted the batch.",
+    "decision": "Should the next candidate switch from excluding failed crossing neighborhoods to fitting neighboring crossings together under the existing constraints?",
+    "recommendation": "Start the joint fit from C-011, with the same protected drainage and valley shape. Fit elevations shared by adjoining crossings together, impose each grade-jump bound during the fit, and compare the result on the same preselected profiles. Keep the independent candidate-route scan and blind review."
+  }
+}

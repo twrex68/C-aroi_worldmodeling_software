@@ -1,0 +1,199 @@
+{
+  "schema": "lp-fjord-network-active-v3",
+  "geometry_index": "restart/fjords/s13/network.json",
+  "shoreline_index": "restart/fjords/s13/network-d120.json",
+  "active_coast_faces": "drainage/fjords/s13/shore-faces-d120.npz",
+  "directed_parent_stations": "drainage/fjords/s13/directed-parent-stations.npz",
+  "receiving_datum": "drainage/fjords/s13/current-receiving-datum-v3.npz",
+  "lake_directed_root_details": "drainage/fjords/s13/lake-directed-roots-v3.json",
+  "source_registry_sha256": "bbe92dc8ce1463c893caa558742a55c45b44ebb2de6c9c13950cefef16dcaab9",
+  "active_registry_sha256": "cdab3058148a5d2ba6472ef8088de83dea26fdc84203f6c7266948499db95526",
+  "d109_profile_sha256": "d746cad388c089fbbcb448c5cd7ac59537ce2dad6a765065950eb780f39a14a8",
+  "named_lake_codes": {
+    "carrand": 1,
+    "wuran": 2,
+    "osul": 3,
+    "saral": 4
+  },
+  "named_lake_provenance": "Separate approved wet-cell footprints at their latest D109 fixed stages. The partition body 1 combines named lakes and their channels. Stage is recorded only for a source-supported receiving water.",
+  "discard_archived_values": "The historical 84.5 m text and baseline absolute floor on lake-directed features are superseded. Use current-receiving-datum.npz. A NaN stage denotes pending receiver reconciliation; keep it unassigned.",
+  "directed_junction": "Use each child last vertex, its archived parent ID, and the archived junction_arc_km. Reconstruct source stationing using its recorded mean native step. Prefer an original vertex within source rounding, else interpolate on the named parent. status 0 is supported, 1 is no stored arc, 2 is an arc outside the preserved parent. Source endpoints remain unchanged.",
+  "historical_symmetric_gap_lookup": "drainage/fjords/s13/parent-gap-targets.json.gz",
+  "archived_symmetric_gaps": 4440,
+  "resolved_directed_stations": 117311,
+  "station_outcomes": {
+    "original_parent_vertex": 117311
+  },
+  "last_endpoint_over_one_pixel_by_order": {
+    "branch": 7979
+  },
+  "directed_links": 117311,
+  "directed_gap_km_p50_p95_max": [
+    0.0,
+    1.970257924206392,
+    44.29255258272324
+  ],
+  "roots_by_stage": {
+    "mapped_marine": 1205,
+    "adjacent_marine": 8,
+    "signed_lake": 28,
+    "needs_reach_or_stage": 0,
+    "source_sea_requires_shore_connection": 22,
+    "connected_side_bay": 6
+  },
+  "lake_roots_by_stage": {
+    "osul": 28,
+    "connected_side_bay": 6
+  },
+  "lake_directed_roots": 34,
+  "descendants_and_roots_of_lake_marked": 3941,
+  "finite_stage_in_lake_marked_families": 3941,
+  "missing_receiver_stages": 250,
+  "complete_geometry_stage_policy": "Archived widths, relative depths, course and parent identities remain available. Absolute bed derived here applies the inherited current receiving level to source depth; it is a construction control, not a measured final terrain elevation.",
+  "active_files": {
+    "drainage/fjords/s13/current-receiving-datum-v3.npz": {
+      "sha256": "735a90d758d030ec588adc329193365af46ccf4a3db9b389dd513115a83e33af",
+      "bytes": 507744
+    },
+    "drainage/fjords/s13/lake-directed-roots-v3.json": {
+      "sha256": "61ee77290225c171f0369d1c0e1b75e61a1115e9350804b7039002365a5fdd9a",
+      "bytes": 16919
+    },
+    "drainage/fjords/s13/side-bay-local-stages.npz": {
+      "sha256": "cce664dce5d5c42e05b5c25f06934c6b60a72cd40ab91aa92ae894c2b7022c01",
+      "bytes": 489381
+    },
+    "drainage/fjords/s13/directed-parent-stations.npz": {
+      "sha256": "c611aff98fe395034812a9700049e7127bb22eeb9a9ea31c6f4cb141def95d9a",
+      "bytes": 3861467
+    }
+  },
+  "previous_production_index": "restart/fjords/s13/network-production-v2.json",
+  "side_bay_restart": "drainage/fjords/s13/side-bay-local-stages.npz",
+  "side_bays": [
+    {
+      "id": "LP_trunk_761",
+      "reach": "R2",
+      "native_support_yx": [
+        1503,
+        4492
+      ],
+      "current_datum_m": 452.93317816702495,
+      "current_control_floor_m": 332.43317816702495,
+      "family_features": 225
+    },
+    {
+      "id": "LP_trunk_762",
+      "reach": "R2",
+      "native_support_yx": [
+        1513,
+        4512
+      ],
+      "current_datum_m": 452.7213961026257,
+      "current_control_floor_m": 335.5213961026257,
+      "family_features": 172
+    },
+    {
+      "id": "LP_trunk_766",
+      "reach": "R2",
+      "native_support_yx": [
+        1542,
+        4550
+      ],
+      "current_datum_m": 434.4651640393005,
+      "current_control_floor_m": 321.9651640393005,
+      "family_features": 96
+    },
+    {
+      "id": "LP_trunk_769",
+      "reach": "R2",
+      "native_support_yx": [
+        1563,
+        4445
+      ],
+      "current_datum_m": 490.6765552405456,
+      "current_control_floor_m": 373.8765552405456,
+      "family_features": 137
+    },
+    {
+      "id": "LP_trunk_771",
+      "reach": "R2",
+      "native_support_yx": [
+        1594,
+        4398
+      ],
+      "current_datum_m": 568.040673269663,
+      "current_control_floor_m": 450.740673269663,
+      "family_features": 158
+    },
+    {
+      "id": "LP_trunk_775",
+      "reach": "R4",
+      "native_support_yx": [
+        1618,
+        4322
+      ],
+      "current_datum_m": 712.2954325419266,
+      "current_control_floor_m": 599.5954325419266,
+      "family_features": 79
+    }
+  ],
+  "side_bay_pools": [
+    {
+      "id": "cearoi.lake.carrand.C1",
+      "longitudinal_stage_range_m": [
+        889.9311358638754,
+        889.9311358638754
+      ],
+      "full_candidate_pool_pinned_where_free": true,
+      "spread_in_already_fixed_cells_m": 0.41902976765027233
+    },
+    {
+      "id": "cearoi.lake.carrand.C2",
+      "longitudinal_stage_range_m": [
+        849.6580799450537,
+        849.6580799450537
+      ],
+      "full_candidate_pool_pinned_where_free": true,
+      "spread_in_already_fixed_cells_m": 0.7916723204814389
+    },
+    {
+      "id": "cearoi.lake.carrand.C3",
+      "longitudinal_stage_range_m": [
+        804.0163548415275,
+        804.0163548415275
+      ],
+      "full_candidate_pool_pinned_where_free": true,
+      "spread_in_already_fixed_cells_m": 0.7660848834851777
+    },
+    {
+      "id": "cearoi.lake.carrand.C5",
+      "longitudinal_stage_range_m": [
+        741.3953292528138,
+        741.3953292528138
+      ],
+      "full_candidate_pool_pinned_where_free": true,
+      "spread_in_already_fixed_cells_m": 0.33092828522012496
+    }
+  ],
+  "side_bay_method": "Original wetted R2/R4 bay support cells and blocked dry corners on the connected inland native graph. Inverse-squared spherical edge interpolation from current route stages, measured fairway interiors, fixed lake mouths and the head of the falls. No source absolute stage enters this solve.",
+  "source_bay_domain": {
+    "path": "ChatGPT/world_model/evidence/carrand_channel_levels_v2.work/CARRAND_CHANNEL_DESIGN_LEVELS_v2.json",
+    "sha256": "9f58ae22e8d926d59e2c19dec6a91ddf267f311d01152bb4e2ef50a03f81271a"
+  },
+  "source_graph": {
+    "path": "ChatGPT/model_update_review_20261009/tools/carrand_channel_graph_v1.py",
+    "sha256": "23db4da022713bce0177cca9ec3923d89da09a767e3850733ee649b67ff18e45"
+  },
+  "domain_cells": 61108,
+  "fixed_cells": 14958,
+  "current_stage_guide_rows": 1090,
+  "graph_residual_max": 4.815365173271857e-08,
+  "guide_opening_overlap_m": 0.0,
+  "historical_opening_vs_current_fairway_max_m": 13.3809042804196,
+  "published_fairway_vs_current_guide_max_m": 0.0,
+  "scope_bay_surface": "Native control surface only. Current geographic fairways and exact signed named water take precedence over the older candidate native openings where their representations overlap.",
+  "status": "PASS",
+  "release": "releases/lp-fjord-network-production-v3.json",
+  "sha256": "4a81262cd5105d827a121a65d56681d8aca4108b10b592f46be9f6adca24a987"
+}

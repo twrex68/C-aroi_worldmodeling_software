@@ -145,8 +145,16 @@ class CarverTests(unittest.TestCase):
         for key,v in a.items(): self.assertTrue(TARGETS[key]*.9<=v<=TARGETS[key]*1.1)
         self.assertFalse(m['source_geometry_consumed']); self.assertFalse(m['uncertainty_weighting'])
 
-    def test_incomplete_bank_or_support_refused(self):
-        r=report(); del r['sources']['6']
+    def test_small_use_qualified_set_can_mix_without_changing_observed_bounds(self):
+        r=report(); r['sources']={key:r['sources'][key] for key in ('0','1')}
+        values,evidence=condition_targets(r,2)
+        self.assertEqual(set(evidence['examples']),{'0','1'})
+        self.assertAlmostEqual(sum(x['mixture_weight'] for x in evidence['examples'].values()),1.)
+        for key,value in values.items():
+            self.assertTrue(TARGETS[key]*.9<=value<=TARGETS[key]*1.1)
+
+    def test_empty_measurements_or_incomplete_support_refused(self):
+        r=report(); r['sources']={}
         with self.assertRaises(ContractError): condition_targets(r,2)
         r=report(); r['sources']['0']['conditioning_ranges']['structure_hurst']['complete_split_support']=False
         with self.assertRaises(ContractError): condition_targets(r,2)

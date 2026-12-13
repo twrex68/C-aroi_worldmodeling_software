@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "discrepancy_count": 4440,
+  "by_order": {
+    "branch": {
+      "links": 4440,
+      "native_distance": {
+        "min": 1.0001195477679956,
+        "median": 1.3907401760046163,
+        "p90": 2.27700375303285,
+        "p95": 2.9789668625515273,
+        "p99": 7.294547598361873,
+        "max": 23.334415843925537
+      },
+      "physical_distance_km": {
+        "min": 0.483361785944613,
+        "median": 2.301515714134308,
+        "p90": 4.163185081638274,
+        "p95": 5.471345456686738,
+        "p99": 11.041420736510176,
+        "max": 28.270850900196006
+      },
+      "by_pixel_gap_1to2_2to5_5to10_over10": [
+        3746,
+        583,
+        93,
+        18
+      ],
+      "close_alternative_same_family_links": 2
+    }
+  },
+  "physical_distance_km": {
+    "min": 0.483361785944613,
+    "median": 2.301515714134308,
+    "p90": 4.163185081638274,
+    "p95": 5.471345456686738,
+    "p99": 11.041420736510176,
+    "max": 28.270850900196006
+  },
+  "alternative_links": 2,
+  "source_sha256": "6bcdb052972b936a12403a0f3b3a2dacb491945c5eab5b37a11b45eba255794c",
+  "explanation": "Targets retain the assigned parent and closest point on its unmodified polyline. The kilometer gap is the local-metric length between these endpoints. A one-native-pixel separation is only a diagnostic threshold. Alternative geometries have the same root and assigned parent order, and cannot be descendants. They are not reassignment instructions.",
+  "release": "releases/lp-fjord-network-join-gaps-v1.json",
+  "sha256": "8ec272ef19cc8b77a8a71e2befa55637d7c4009c95e845d89dfe78ae8a73145a"
+}

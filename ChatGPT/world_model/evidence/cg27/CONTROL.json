@@ -1,0 +1,56 @@
+{
+  "round": "cg27",
+  "authority": "Author requested the remaining 24/74 channel levels from river grade and fixed sea level.",
+  "jobs": [
+    {
+      "memory_bytes": 4294967296,
+      "id": "probe_r1",
+      "output_bytes": 27262976,
+      "worker": "ChatGPT/world_model/evidence/cg27/probe.py",
+      "sha256": "db823bbe1a783df84b6b835b6b9f915f77fe0743c85a4368a0ec1b525cd2587b",
+      "wall_seconds": 220
+    },
+    {
+      "id": "trace_r1",
+      "output_bytes": 27262976,
+      "worker": "ChatGPT/world_model/evidence/cg27/trace.py",
+      "memory_bytes": 4294967296,
+      "sha256": "08daed76735a3df10a0b7bb9219a3caba232d432899307dfeb4bbcc5ca129193",
+      "wall_seconds": 220
+    },
+    {
+      "id": "stages_r1",
+      "wall_seconds": 220,
+      "sha256": "1ca3b6013fb21dd6e46b7a4e05886530d66a047d2f612bbbb73950c58f5f8372",
+      "memory_bytes": 4294967296,
+      "worker": "ChatGPT/world_model/evidence/cg27/build.py",
+      "output_bytes": 27262976
+    },
+    {
+      "worker": "ChatGPT/world_model/evidence/cg27/build.py",
+      "memory_bytes": 4294967296,
+      "output_bytes": 27262976,
+      "sha256": "97c31b7934cf84777c6186990393da7c5733eea0db327373a49231957e565de0",
+      "wall_seconds": 220,
+      "id": "stages_r2"
+    },
+    {
+      "sha256": "7b24a3dd717725edfd92a8f3fdfb20f0622e801a9a21bfc9c182affcbbf28a11",
+      "wall_seconds": 220,
+      "id": "check_r1",
+      "worker": "ChatGPT/world_model/evidence/cg27/check.py",
+      "output_bytes": 27262976,
+      "memory_bytes": 4294967296
+    },
+    {
+      "memory_bytes": 4294967296,
+      "wall_seconds": 220,
+      "worker": "ChatGPT/world_model/evidence/cg27/check.py",
+      "sha256": "f9edaa14cf830ef506fc901db59179b454ca4d8a7abd7a4b5c9c05481d448a59",
+      "output_bytes": 27262976,
+      "id": "check_r2"
+    }
+  ],
+  "attempts_started": 0,
+  "layouts_started": 0
+}

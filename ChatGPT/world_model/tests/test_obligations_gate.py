@@ -18,7 +18,8 @@ OBL = str(PACKAGE / 'obligations')
 if OBL not in sys.path:
     sys.path.insert(0, OBL)
 from obligations_gate import REFUSED, evaluate, world_data_names  # noqa: E402
-from registry_lib import read_json  # noqa: E402
+from registry_lib import Registry, read_json  # noqa: E402
+from worker_entry_guard import entry_helper  # noqa: E402
 
 REPO = PACKAGE.parents[1]
 NO_WORLD = dict(no_world_region=True, kind='analytical_plane', reason='analytical plane, no world cells')
@@ -57,6 +58,17 @@ class GateDecisions(unittest.TestCase):
 
     def test_empty_declaration_is_refused(self):
         self.assertFalse(self.gate({})[0])
+
+    def test_nonspatial_standing_instruction_is_visible_without_changing_region_hits(self):
+        reg = Registry(self.tmp.name, self.registry)
+        before = reg.check(CARRIED)
+        rule = row('F-METHOD', 'STANDING_RULE', [0, 0, 1, 1])
+        rule.update(locator=None, decision='Collect samples for the consuming feature.')
+        reg.rows.append(rule)
+        after = reg.check(CARRIED)
+        self.assertEqual(after['hits'], before['hits'])
+        self.assertEqual(after['blocking'], before['blocking'])
+        self.assertIn(rule['decision'], [r['decision'] for r in after['unlocated_standing_rules']])
         self.assertFalse(self.gate(dict(regions=[]))[0])
 
     def test_no_world_region_needs_a_stated_reason(self):
@@ -287,15 +299,17 @@ class GateIsInTheLauncher(unittest.TestCase):
             if control.parent in before:
                 continue
             declaration = read_json(control.with_name('OBLIGATIONS.json'), 'utf-8-sig')
-            for job in read_json(control, 'utf-8-sig')['jobs']:
+            jobs = read_json(control, 'utf-8-sig')['jobs']
+            for job in jobs:
                 with self.subTest(control=control, job=job['id']):
                     worker = REPO / job['worker']
-                    if hashlib.sha256(worker.read_bytes()).hexdigest() != job['sha256']:
-                        worker = control.parent / (job['id'] + '_source.py')
-                    self.assertEqual(hashlib.sha256(worker.read_bytes()).hexdigest(), job['sha256'])
-                    self.assert_worker(worker.read_text(encoding='utf-8-sig'), declaration)
+                    from world_model.evidence_retention import verified_worker_bytes
+                    snapshot=control.parent/(job['id']+'_source.py')
+                    data=verified_worker_bytes(worker,snapshot,job['sha256'])
+                    self.assertEqual(hashlib.sha256(data).hexdigest(), job['sha256'])
+                    self.assert_worker(data.decode('utf-8-sig'), declaration, control.parent, jobs)
 
-    def assert_worker(self, source, declaration):
+    def assert_worker(self, source, declaration, directory=None, sibling_jobs=()):
         if not world_data_names(source):
             return
         self.assertTrue(declaration.get('regions') and not declaration.get('no_world_region'),
@@ -307,8 +321,40 @@ class GateIsInTheLauncher(unittest.TestCase):
         modules = {a.asname or a.name for n in tree if isinstance(n, (ast.Import, ast.ImportFrom))
                    for a in n.names if a.name.split('.')[-1] == 'declared'}
         calls = {ast.unparse(n.func) for n in tree if isinstance(n, ast.Call)}
-        self.assertTrue(calls & (functions | {m + '.require_inside' for m in modules}),
-                        'worker names world data without calling declared.require_inside')
+        direct = calls & (functions | {m + '.require_inside' for m in modules})
+        if not direct and directory is not None:
+            self.assertIsNotNone(entry_helper(source, declaration, directory, sibling_jobs),
+                                 'worker lacks a direct or source-verified entry guard')
+        else:
+            self.assertTrue(direct, 'worker names world data without calling declared.require_inside')
+
+    def test_source_verified_shared_guard(self):
+        worker = 'from helper import *\ndef build():\n    base=gate()\n    open("RF1/fixture")\nif __name__=="__main__":dispatch(build)'
+        helper = ('from world_model.obligations import declared\n'
+                  'def gate():\n    root=Path(os.environ["CEAROI_ROOT"])\n'
+                  '    declared.require_inside("lp",[1,2,3,4],root=root)\n    return root\n'
+                  'def dispatch(fn):\n    try:fn(None)\n    except Exception:raise\n')
+        declaration = dict(regions=[dict(sheet='lp',bbox=[1,2,3,4])])
+        with tempfile.TemporaryDirectory() as folder:
+            directory = Path(folder)/'fixture'
+            directory.mkdir()
+            source,archive = directory/'helper.py',directory/'scout_r1_source.py'
+            def record(text):
+                raw=text.encode('utf-8')
+                source.write_bytes(raw)
+                archive.write_bytes(raw)
+                return [dict(id='scout_r1',worker='evidence/fixture/helper.py',sha256=hashlib.sha256(raw).hexdigest())]
+            jobs=record(helper)
+            self.assertIsNotNone(entry_helper(worker,declaration,directory,jobs))
+            for broken in (worker.replace('base=gate()', 'base=1'),
+                           worker.replace('base=gate()', 'open("RF1/unsafe")\n    base=gate()'),
+                           worker.replace('dispatch(build)', 'dispatch(unrelated)')):
+                self.assertIsNone(entry_helper(broken,declaration,directory,jobs))
+            self.assertIsNone(entry_helper(worker,NO_WORLD,directory,jobs))
+            source.write_bytes((helper+'# different module').encode())
+            self.assertIsNone(entry_helper(worker,declaration,directory,jobs))
+            early=record(helper.replace('    declared.require_inside(', '    return root\n    declared.require_inside('))
+            self.assertIsNone(entry_helper(worker,declaration,directory,early))
 
     def test_worker_declaration_check_on_fixtures(self):
         data = 'path = "RF1/fixture"\n'

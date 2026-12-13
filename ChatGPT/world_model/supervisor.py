@@ -77,7 +77,14 @@ def directory_usage(root: Path, *, max_files: int) -> int:
     positive_int(max_files, "max_files")
     pending, total = [Path(root)], 0
     while pending:
-        with os.scandir(pending.pop()) as entries:
+        directory = pending.pop()
+        try:
+            contents = os.scandir(directory)
+        except FileNotFoundError:
+            if directory == root:
+                raise
+            continue  # The writer retired this previously enumerated temporary directory.
+        with contents as entries:
             for entry in entries:
                 try:
                     info = entry.stat(follow_symlinks=False)

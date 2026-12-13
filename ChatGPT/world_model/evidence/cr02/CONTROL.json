@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-02",
+  "authority": "Proceed with the bounded canyon_r5 readback and comparison within those limits. Preserve all rulings, and stop if the saved evidence is missing or mismatched. No new terrain generation.",
+  "purpose": "Determine whether recorded morphology failures are present in the retained inherited construction or appear during the saved evolution. No new constructor/process run.",
+  "attempts_started": 0,
+  "layouts_started": 2,
+  "limits": {
+    "wall_seconds": 600,
+    "cpu_count": 1,
+    "memory_bytes": 4294967296,
+    "restored_and_output_bytes": 536870912,
+    "min_free_bytes": 68719476736,
+    "gpu": false
+  },
+  "expected_output": "Verified saved inputs, one comparison image, initial/evolved diagnostic GeoTIFF, identities and numerical readback only. Visual findings recorded after inspection. All outputs diagnostic; no terrain acceptance.",
+  "stopping_conditions": [
+    "missing or mismatched saved evidence",
+    "resource ceiling",
+    "unavailable source-matched comparison windows"
+  ],
+  "jobs": [
+    {
+      "worker": "ChatGPT/world_model/evidence/cr02/readback.py",
+      "wall_seconds": 600,
+      "output_bytes": 536870912,
+      "memory_bytes": 4294967296,
+      "sha256": "1115e079f27d0c04aa161f79acd740102758bb13782f8bd3823b437b2e6fd191",
+      "id": "readback_r1"
+    },
+    {
+      "id": "readback_r2",
+      "wall_seconds": 599,
+      "memory_bytes": 4294967296,
+      "output_bytes": 536870912,
+      "worker": "ChatGPT/world_model/evidence/cr02/readback.py",
+      "sha256": "f2d59b1e6dcdef5052276e4820d75028efb1f68eba7f04e5c7379560c985666a"
+    },
+    {
+      "wall_seconds": 598,
+      "sha256": "f2d59b1e6dcdef5052276e4820d75028efb1f68eba7f04e5c7379560c985666a",
+      "id": "readback_r3",
+      "worker": "ChatGPT/world_model/evidence/cr02/readback.py",
+      "output_bytes": 536870912,
+      "memory_bytes": 4294967296
+    },
+    {
+      "output_bytes": 536870912,
+      "worker": "ChatGPT/world_model/evidence/cr02/readback.py",
+      "sha256": "61aef06cddbec5aecc2a8f4b459050acd1fd43cf113a407d84cc5bfcf0d4b918",
+      "wall_seconds": 596,
+      "id": "readback_r4",
+      "memory_bytes": 4294967296
+    }
+  ],
+  "layout_accounting": "Two internal render versions of the one approved comparison; first F3 crop was open water and was corrected. One final review sheet. No new terrain attempt."
+}

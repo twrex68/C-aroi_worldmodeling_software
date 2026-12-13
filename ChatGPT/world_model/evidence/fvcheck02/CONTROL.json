@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-02",
+  "authority": "The F3 reference looks much smoother than the approved terrain. Check that you're displaying the correct surface and preserving its detail before using this comparison to guide the next test. none of this seems correct, the terrain test does not show marked improvement, it's still highly artificial. the reference does not look to be an accurate representation of the f3 50m scale approved SAMPLE.",
+  "purpose": "Verify exact approved F3 band/native grid and original image reproduction. Diagnose display differences only. No new canyon or F3 terrain.",
+  "attempts_started": 0,
+  "layouts_started": 1,
+  "jobs": [
+    {
+      "wall_seconds": 120,
+      "worker": "ChatGPT/world_model/evidence/fvcheck02/check.py",
+      "id": "display_r1",
+      "output_bytes": 33554432,
+      "sha256": "07cd861d977bdb21e5bad5f8789178dddd1d4523639c068f9e61d1ab84a45901",
+      "memory_bytes": 1073741824
+    }
+  ],
+  "limits": {
+    "cpu_count": 1,
+    "memory_bytes": 1073741824,
+    "wall_seconds": 120,
+    "output_bytes": 33554432,
+    "gpu": false
+  },
+  "stop_on": [
+    "source/catalog identity mismatch",
+    "missing original reference",
+    "original renderer fails to reproduce approved pixels",
+    "resource ceiling"
+  ]
+}

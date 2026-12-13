@@ -1,0 +1,98 @@
+Finite-water/erosion integration prerequisites - 2 December 2026
+
+Author: Proceed after routing allocation repair c6fcbf254. Reuse the existing
+NativeLandscape, MFD partition/spill repair, incision, transport and restart
+code. No new engine, dependencies, references or subagents. Preserve default
+behavior, F3 and all terrain rulings.
+
+One owned prerequisite job, 60 s cumulative ceiling, one CPU/native thread,
+4 GiB RAM, 16 MiB work/output, no GPU, minimum 64 GiB free. Earlier routing
+jobs used 16.863710499950684 s; this ceiling remains inside the original
+90 s routing allocation. The original 180 s wall/scale and 330 s candidate
+allocations remain conditional and unused. No automatic retry if a check fails.
+
+Implementation: opt-in flow_partition=mfd on NativeLandscape. Store actual
+interval runoff/spill volumes, divide by that interval's duration for erosion
+discharge. Freeze its dry receivers/fractions through incision and sediment
+transport; do not reroute the same rain on final water heads. Receiver water
+stages bound incision at wet edges. Limit the update to preserve the active
+downhill links until the next interval; fail on a reversed edge. Existing dry
+contributing area still controls activation separately from actual discharge.
+
+Refresh finite water once the material update ends, with no new rainfall.
+Explicit refresh_water supports externally accounted wall/body changes;
+check/save detect stale geometry. A route outside an active coupled interval
+must not invent a new discharge. Retain mode/port configuration in restarts.
+Legacy one-neighbor collapse is not enabled in the coupled path; the already
+approved published-material benchmark remains the proposed wall alternative.
+
+Expected output: software evidence, not terrain quality. Check a 2 m3 supplied
+lake retaining 1 m3 and releasing 1 m3 that actually incises its downstream
+bed; verify no duplicate water supply. An operator witness must stop at an
+8 m receiving water surface instead of eroding toward its 0 m submerged bed.
+External sill lowering must fail stale-geometry checks, then export old water
+without fresh rain after explicit refresh. Check exact controls, restart,
+rejection before unsupported work, default evolution against c6fcbf254, and
+the affected basin/partition/history modules. Fail fast and stop before wall
+work or a terrain candidate on any required failure.
+
+This is split-step landscape evolution, not transient flow hydraulics. It
+does not establish the physical accuracy of the existing erosion law, lake
+suspended-sediment export, native LP controls or F3 morphology. No production
+dispatch is enabled. The frozen interval and active-edge bounds are explicit
+numerical restrictions, not new author terrain rulings or calibrated geology.
+
+Conditional wall prerequisite, after integration passed
+
+The integration owner closed successfully in 13.106057900004089 s. All 34
+tests passed, including two bit-exact default evolution steps against the
+pre-change implementation. Now use at most 90 owned seconds of the original
+180 s wall/scale allocation, one CPU/native thread, 4 GiB RAM, 16 MiB output.
+Existing Landlab 2.11.0 isolated runtime is reused without installation.
+The round's combined declared ceiling is 150 s and 32 MiB, not an expansion
+of the original approved repair's 600 s and 256 MiB cumulative allowance.
+
+Use the installed BedrockLandslider directly on a 33 by 33 manufactured
+50 m scarp. The author-approved reference material is cohesion 10 kPa,
+friction gradient 1, density 2700 kg/m3 and Earth gravity 9.81 m/s2, solely
+for this benchmark. Existing model porosity 0.3 and zero permanent fines
+permit independent solid-volume accounting. One prescribed critical node
+makes the propagation test deterministic: this deliberately does not test
+the probability law or calibrate cohesion. No random-seed/parameter search.
+
+Require one connected multi-cell failure, unchanged internal and external
+fixed heights, nonnegative cover and closed material custody. Landlab stops
+runout at noncore controls; account that material as pending locally rather
+than misreporting it as an exterior export. Derive the stopped stock from
+the component's outgoing flux/fractions and require agreement with its
+aggregate volume-leaving value. Do not conceal a mismatch by restoring or
+clipping cells. Failures remain in the owned output.
+
+Also run the published small plane configuration with LateralEroder UC and
+its adaptive solver. At most 32 prescribed 100-year steps, with the published
+fixed uplift per step; require a lateral event, finite heights and exact
+boundaries. This SFD oracle is not a replacement for global MFD routing and
+is not a numerical LP calibration or material-conservation qualification of
+the lateral model. No additional local erosion engine is introduced.
+
+Primary implementation/physics:
+https://landlab.csdms.io/_modules/landlab/components/bedrock_landslider/bedrock_landslider.html
+https://gmd.copernicus.org/articles/13/3863/2020/
+https://landlab.csdms.io/_modules/landlab/components/lateral_erosion/lateral_erosion.html
+Published implementations are benchmarked, not presumed correct from their
+names. Stop on the first required failure; no full candidate follows failure.
+
+Wall adapter correction before any mechanics check could run
+
+wall_r1 exited after 31.238799599930644 s on missing flood_status_code. The
+adapter omitted a required Landlab input; this was not a failed physical,
+control or material assertion. The exact executed helper is preserved in
+wall_r1/out/EXECUTED-wall_reference.py and matches WALL-INPUTS.json.
+Supply explicit dry status (no water in this manufactured scarp), without
+changing the material, boundary conditions, forcing, geometry or checks.
+One corrected invocation is limited to 50 s and 14 MiB; combined wall time
+can therefore not exceed 81.2388 s of the original 90 s allocation, or
+16 MiB combined wall output. This is a justified correction to the stated
+no-retry plan, not a blind retry or release for an adapter campaign. No
+further correction/run follows another failure in this round. The first
+failed owner remains failed and its original worker/source receipt is kept.

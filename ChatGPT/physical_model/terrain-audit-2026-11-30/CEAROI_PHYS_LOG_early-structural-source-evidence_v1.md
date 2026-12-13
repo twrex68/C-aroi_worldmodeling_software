@@ -1,0 +1,51 @@
+# Early L1-L3 structural and elevation approaches
+
+Date: 30 November 2026. Phase A source evidence. The source-only `au121/code_r6` job retained 33 exact identities and operative baselines/variants at `F:/LP-terrain/ChatGPT/world_model/evidence/au121/code_r6/out/CEAROI_PHYS_LOG_early-structural-map_v1.json`. Their numerical operations and controlling branches were read. Long reports are not scientific results merely because captured. No source was imported, world or survey arrays decoded, generation performed or original run receipt inferred.
+
+## Masks and tectonic labels
+
+The first L1 mask script classifies a reduced map by blue-minus-green and neutral bright pixels, averages to a 256-by-120 grid and thresholds majority land/ice. The later blue-minus-red variant overwrites that land grid, using another threshold and a different latitude-center convention. The deliverable and verification scripts plot/classify these masks; neither constructs physical terrain. The consumed map and approximation must remain visible in lineage, with source authority separately reconciled against current geography.
+
+L2 tectonics closes drawn mountain belts morphologically, labels connected components and picks five coastal/elongated large components as arcs and three smaller inland components as hotspots. L2 volcanics changes coastal criteria and uses three fixed hotspot locations. Both write type/category products. No lithosphere motion, plate reconstruction, uplift history or stress physics is present. They can be useful explicitly proposed structural labels, not evidence of simulated tectonics.
+
+## Early global and continent height recipes
+
+The early L3 topography/topo-bathy recipes use distance-to-coast plains, range thickness/density crest envelopes and Gaussian hotspot cones. They assign simple lake/rift levels and distance-based shelf/slope/abyssal depths, then add fixed-latitude sinusoidal ridge bands, shallow sea regions, reef caps and constant-depth trench masks. They report broad statistics and save lower-resolution block means. Their pixel-grid distances, numerical caps and fixed coordinates are historical recipe choices, not newly justified constants or current detailed morphology.
+
+The v3-flat build substitutes spherical KD-tree coast distances, class/regional ceilings and pass notches, adds low-resolution interpolated random texture, fixed volcano cones, rift rim/pits and analytic shelves/ridges/trenches. A Polnaria merge failure is caught and merely printed, leaving a saved product possible without the intended merge. The distinction between placeholders, a successfully merged current field and full native 50 m terrain remains essential.
+
+`l3_continent.py` applies smoothed range density, broad apron dilation, coast cliffs, ridged/multiscale texture and a droplet erosion pass followed by Gaussian relaxation, ceilings, plain floors, rift rims and synthetic crater pits. The rf1 continent version and two retained pre-memory variants separate the broad base and detail stages, vary fjord minor ranges by latitude/size, scale lones by area, carry authored hill lift or an older synthetic upland proxy, impose percentile saddles and absolute crater floors, and finally set lake/plain values. The later memory form performs more in-place calculations and keeps the latitude ceiling as a broadcast row; the older variants allocate expanded fields. These are actual differences, not new landform mechanics.
+
+A directly observed old droplet update is `speed_squared + dh * gravity` with `dh = new_height - old_height`, which decreases kinetic energy downhill and increases it uphill. Its deposition updates four bilinear cells after checking erodibility only at the start cell; brush erosion checks each donor. These historical weaknesses differ from later corrected kernel identities. A complete verdict about any old output still needs the exact selected source and receipt.
+
+`l3_erode_rf1.py` exposes the same droplet family, brush variation, optional pixel-area stream-power-like cuts and coarse diagnostic measures. It chunks work using existing output/progress paths and seeds tied to completed counts, without the later full source/input hashes. `l3_fluvial_rf1.py` routes a filled field, cuts the actual surface by a capped stream-power rule, optionally applies explicit Laplacian diffusion and procedural initial noise, then can extract/execute the old droplet function from a source text. A filled route is not necessarily the final raw route; geometric depth caps are not a physical sediment budget. This audit read the source strings and never executed them.
+
+## Partition, range membership and isolated forms
+
+The partition baseline claims cells in priority order from lake seals, drawn ranges/lones/channels/hills/passes, enclosed mountain gaps, short separations, rift and margins to remaining plain. It fills selected small land holes, removes near-ocean lake pixels to create a three-pixel seal, labels lakes by size and assigns old LP lake names in that order. Its later retained variant makes declared fjord/rift/land-clip overrides and immutable new generations explicit. Partition coverage/class invariants are useful bindings. They do not demonstrate elevation, source-map accuracy or hydrographic passage.
+
+Range-from-circles identifies red polygons, closes/fills them and assigns complete mountain components by their inside fraction. Characteristic stamp size is measured from isolated components where supported or falls back to a fixed consensus scale. Range promotion reclasses selected lone clusters, computes width-based envelopes, principal orientation and a seaward/front bearing, preserving old heights. These are art interpretation and author-selection operators. Their threshold choices and candidate status should not be conflated with tectonic formation.
+
+Sil crater insertion ranks four mapped glyphs by area, places Gaussian pits at rounded centers and fits specified absolute floors/widths after earlier erosion. It asserts floor error and changed-window containment. The successful source assertions would support the intended bounded insertion, not a simulated impact history or current whole-landscape acceptance.
+
+The old subsea pit-fill helper labels negative land outside rift/lakes, leaves rift-connected blobs, raises estuaries to zero and raises other blobs uniformly to their surrounding minimum or zero. It is explicitly a geometric repair that can make flat dry fills. It is neither finite water storage nor sediment transport/deposition. Numeric dilation of component labels can give adjacent ring ownership to the larger label, another reason not to treat this shortcut as a physical basin solver.
+
+## District identity, structure and targets
+
+Districts v7 rebuilds connected instance identities while leaving the reviewed class raster unchanged, restores missing instance blocks and records uncovered native components. Its glacial selection preserves authored records then greedily selects seeded cold-area records toward a target share; changed cold proxies are flags rather than automatic class edits. It removes unsupported arc notes, records pending contracts and hashes mandatory inputs. These are substantive identity repairs, not elevation refinement.
+
+v8 reclasses the exact LP-E008 footprint from trellis candidate to collision front and records the authored subduction direction. v9 and v10 copy raster fields and attach recipe constants, structural references, boundary-contract IDs and named validation gates, marking contracts resolved. They do not execute those validation tests on terrain in those scripts. Resolved contract metadata is therefore distinct from a successfully validated district.
+
+`opstruct` estimates a structure tensor from existing synthetic v13 elevation in mountain/hill evidence cells, converts orientation/coherence through local metric approximations, transfers the nearest measured tensor to other blocks and summarizes contact orientation/uplift differences. Its measured label means measured from that carried model surface, not independently surveyed geological evidence. Recommendations remain conditional candidates.
+
+District targets v1 joins class recipes to climate groups/precipitation and explicitly flags combinations lacking relevant references. v2 uses raster-based class labels instead of the earlier incorrect record mapping, and only matches optional record IDs by class/block count. It prepares recipes, maps and questions, not final terrain. Imported detail/climate/geometry helpers are separately source-bound where reviewed, and data currentness still requires the exact freeze and lineage evidence.
+
+## Additional Earth/reference and island roles
+
+`fo59/elevation.py` prepares New Zealand reference terrain from an explicit internal overview of a nominal 1 m LINZ DTM, averages to complete 25 m cells then complete 50 m groups, and records incomplete native support/source-checksum limits. It is Earth data preparation, not a world generator.
+
+`is35/topography.py` is a real island height generator: perturbed signed-distance shoreline with exact native-center checks and pixel-count preservation; noise-defined plateau cores, scarp/apron/rock patterns, selected coastal cliffs and synthetic summit bumps; irregular support grading and smoothed convergence-related cuts; then a final positive-gradient flood/route. Its route helper assumes dry samples have safe neighbors in its final direction loop, so caller margins matter. It does not evolve an island's geologic history or certify spatially varying area preservation merely by equal pixel count. Its imported irregular-relief/ordered-grade kernels have been separately read.
+
+## Coverage boundary
+
+All 33 code_r6 sources have operative baseline/variant coverage in the shared CSV. Source claims, current-data binding, historical execution and author acceptance remain different layers. The 66 remaining hash-named snapshots were reconciled against all catalog aliases in `CEAROI_PHYS_LOG_hash-snapshot-aliases_v1.csv`: 42 have named exact-byte aliases, 24 have none in that catalog. They remain explicitly unread where their hash is not covered. This note does not close all outside-roster terrain code or Phase A, and offers no architecture or new parameter choices.

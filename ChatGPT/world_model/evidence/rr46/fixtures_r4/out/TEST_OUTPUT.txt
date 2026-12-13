@@ -1,0 +1,44 @@
+test_batch_origins_remain_exact (world_model.tests.test_registry_epoch.RegistryEpochTests.test_batch_origins_remain_exact) ... ok
+test_catalogue_key_preserves_legacy_and_separates_successor (world_model.tests.test_registry_epoch.RegistryEpochTests.test_catalogue_key_preserves_legacy_and_separates_successor) ... ok
+test_changed_epoch_publication_is_distinct_and_replays (world_model.tests.test_registry_epoch.RegistryEpochTests.test_changed_epoch_publication_is_distinct_and_replays) ... ok
+test_changed_prior_row_rejected (world_model.tests.test_registry_epoch.RegistryEpochTests.test_changed_prior_row_rejected) ... ok
+test_exact_restoration_preserves_prior_rows (world_model.tests.test_registry_epoch.RegistryEpochTests.test_exact_restoration_preserves_prior_rows) ... ok
+test_mixed_queue_preserves_origins (world_model.tests.test_registry_epoch.RegistryEpochTests.test_mixed_queue_preserves_origins) ... ok
+test_multiple_rows_rejected (world_model.tests.test_registry_epoch.RegistryEpochTests.test_multiple_rows_rejected) ... ok
+test_numeric_operator_functions_are_unchanged (world_model.tests.test_registry_epoch.RegistryEpochTests.test_numeric_operator_functions_are_unchanged) ... ok
+test_only_forward_restoration_is_compatible (world_model.tests.test_registry_epoch.RegistryEpochTests.test_only_forward_restoration_is_compatible) ... ok
+test_restart_product_key_captures_epoch_and_actual_producer (world_model.tests.test_registry_epoch.RegistryEpochTests.test_restart_product_key_captures_epoch_and_actual_producer) ... ok
+test_unbridged_local_wave_cannot_shadow_or_defer (world_model.tests.test_registry_epoch.RegistryEpochTests.test_unbridged_local_wave_cannot_shadow_or_defer) ... ok
+test_wrong_author_carrier_or_footprint_rejected (world_model.tests.test_registry_epoch.RegistryEpochTests.test_wrong_author_carrier_or_footprint_rejected) ... ok
+test_interrupted_is_reserved_without_invented_measurement (world_model.tests.test_evidence_retention.OwnerUsageTests.test_interrupted_is_reserved_without_invented_measurement) ... ok
+test_measured_owner (world_model.tests.test_evidence_retention.OwnerUsageTests.test_measured_owner) ... ok
+test_unbounded_interruption_rejected (world_model.tests.test_evidence_retention.OwnerUsageTests.test_unbounded_interruption_rejected) ... ok
+test_unqualified_missing_time_rejected (world_model.tests.test_evidence_retention.OwnerUsageTests.test_unqualified_missing_time_rejected) ... ok
+test_active_owner_blocks_compaction (world_model.tests.test_evidence_retention.RetainedReportTests.test_active_owner_blocks_compaction) ... ok
+test_alias_outside_round_rejected (world_model.tests.test_evidence_retention.RetainedReportTests.test_alias_outside_round_rejected) ... ok
+test_archived_build_requires_successful_independent_check (world_model.tests.test_evidence_retention.RetainedReportTests.test_archived_build_requires_successful_independent_check) ... ok
+test_canonical_gate_compression_flattens_older_aliases (world_model.tests.test_evidence_retention.RetainedReportTests.test_canonical_gate_compression_flattens_older_aliases) ... ok
+test_changed_worker_requires_matching_snapshot (world_model.tests.test_evidence_retention.RetainedReportTests.test_changed_worker_requires_matching_snapshot) ... ERROR
+test_corrupt_canonical_rejected (world_model.tests.test_evidence_retention.RetainedReportTests.test_corrupt_canonical_rejected) ... ok
+test_exact_duplicate (world_model.tests.test_evidence_retention.RetainedReportTests.test_exact_duplicate) ... ok
+test_identical_stopped_source_copies_are_lossless (world_model.tests.test_evidence_retention.RetainedReportTests.test_identical_stopped_source_copies_are_lossless) ... ok
+test_lossless_compressed (world_model.tests.test_evidence_retention.RetainedReportTests.test_lossless_compressed) ... ok
+test_renamed_worker_uses_exact_snapshot (world_model.tests.test_evidence_retention.RetainedReportTests.test_renamed_worker_uses_exact_snapshot) ... ok
+test_repeated_compaction_keeps_original_canonical (world_model.tests.test_evidence_retention.RetainedReportTests.test_repeated_compaction_keeps_original_canonical) ... ok
+test_unverified_build_is_kept (world_model.tests.test_evidence_retention.RetainedReportTests.test_unverified_build_is_kept) ... ok
+
+======================================================================
+ERROR: test_changed_worker_requires_matching_snapshot (world_model.tests.test_evidence_retention.RetainedReportTests.test_changed_worker_requires_matching_snapshot)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\.claude\worktrees\obligations-registry\ChatGPT\world_model\tests\test_evidence_retention.py", line 122, in test_changed_worker_requires_matching_snapshot
+    self.assertEqual(retained_bytes(folder/(stem+'_owner.obligations.json')),data)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\.claude\worktrees\obligations-registry\ChatGPT\world_model\evidence_retention.py", line 28, in retained_bytes
+    raise FileNotFoundError(path)
+FileNotFoundError: C:\Users\Zakalwe\AppData\Local\Temp\tmprrnaby_n\a_owner.obligations.json
+
+----------------------------------------------------------------------
+Ran 28 tests in 0.092s
+
+FAILED (errors=1)

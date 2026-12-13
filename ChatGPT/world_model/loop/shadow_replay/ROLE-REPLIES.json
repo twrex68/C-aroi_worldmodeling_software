@@ -1,0 +1,68 @@
+{
+  "C-002": {
+    "visual": [
+      "- **76a0829c8f4ca3.png:** A > B. A retains branches near the right ends of both canyon edges, though they are sparse and clustered. B has repetitive scallops and parallel grooves along the upper middle and lower right walls.\n- **6fa1eeaec900b7.png:** A = B; I cannot tell them apart visually. Both have sparse branches near the right ends and long, nearly featureless middle walls.\n- **9dc85be3b432ae.png:** A > B. A retains visible branches on the right side, though its middle walls are unnaturally smooth. B is too blurred to distinguish walls or branches."
+    ],
+    "verify": [
+      "Fixed checks passed, including finite values, spacing, checkpoint integrity, RNG/readback, exported surface, fixed vector, principal routes, parent readback, matched ages, masks, fixed heights and prescribed stages; 12,510 fixed samples and the same start crop were preserved. The candidate changed 567,176 cells (maximum difference 1,090.47 m), with no lost heads and no unsupported claims; measured width p50 rose from 350 m to 2,500 m while wall-angle p50 fell from 80.20° to 31.21°, but the retrospective claims explicitly do not establish visual success, physical calibration, all-branch connectivity or final acceptance."
+    ],
+    "goal": [
+      "Revise: the width and wall angle improved, but the candidate still has repetitive grooves and scalloped banks, and shows fewer small right-edge branches than A. Smooth the banks while preserving branch paths, then review the visual comparison again."
+    ]
+  },
+  "C-003": {
+    "visual": [
+      "A ranks above B: A has inland branching tributaries, especially in the upper-left and central areas, though many stop abruptly or look blocky; B’s biggest problem is its repeated short, parallel bank cuts, which lack the guides’ varied dendritic networks."
+    ],
+    "verify": [
+      "VERIFY.json reports all 17 fixed checks passed: finite values, spacing, checkpoint bytes/count/age, RNG state, saved readback, exported surface, fixed vector, two principal controls, parent readback, age match, fixed/outlet masks, fixed heights, and prescribed stages; it records 12,510 fixed samples, 568,645 changed cells, and no lost heads. The retrospective CLAIMS.json reports broad grade changing 0.4374→0.1485 and steep grade 0.5233→0.6667, with broader banks and connected inland tributaries expected and dendritic side canyons, inland heads, and connected banks listed as protected; it explicitly does not claim visual success, physical calibration, all-branch connectivity, or final acceptance."
+    ],
+    "goal": [
+      "Revise. The connected inland tributaries and improved broad grade are progress, but abrupt canyon ends still break the valley form. Extend the side canyons inland and taper their banks gradually into the valley body, then rerun the matched checks."
+    ]
+  },
+  "C-004": {
+    "visual": [
+      "C ≈ B ≈ A; I cannot reliably distinguish their slope or fine-detail refinement at this scale. All retain substantial branching valleys. The strongest shared defect is the unnaturally smooth, broad floor and repetitive parallel grooves along the lower central diagonal valley, unlike the irregular, densely dissected Earth guides."
+    ],
+    "verify": [
+      "All 17 fixed checks passed, including finite values, spacing, checkpoint integrity and age, RNG state, saved and exported readbacks, fixed vector, principal directions, parent readback, age matching, masks, fixed heights, and prescribed stages; the readback reports 555,493 changed cells and a maximum absolute difference of 171.75 m. The retrospective claim sheet reports 12,510 fixed samples, 5.25% of cells changing by more than 1 m, steep grade changing from 1.0643 to 1.0621, and common first-20 share holding at 1.0; because it was prepared after the run and the named control list was unavailable beforehand, these are retrospective protections, not contemporaneous claims."
+    ],
+    "goal": [
+      "Revise. The broader, more varied banks and connected inland tributaries meet the fixed checks, but the lower central parallel grooves remain in all three variants and the visual comparison is tied. Make the next attempt target those grooves while preserving the connected tributaries and fixed checks; keep the later named heads diagnostic."
+    ]
+  },
+  "C-005": {
+    "visual": [
+      "B and C tie ahead of A. A’s tightly repeated benches around the upper-central spurs and lower-right slopes obscure slope variation and tributary detail. B and C preserve clearer branching side valleys, but their upper-central spurs have broad, smooth triangular faces and discontinuous cliff bands; their lower-right benches also end abruptly or form parallel stripes. Compared with the Earth guides, all three look overly regular, and B and C need more connected, varied relief along the spur flanks."
+    ],
+    "verify": [
+      "All fixed checks passed: finite values, spacing, checkpoint integrity and age, RNG state, saved and exported readbacks, fixed vector, both principal checks, parent readback, age match, fixed/outlet masks, fixed heights, and prescribed stages. C-005 claims synthetic cliff and bench bands added to existing walls while preserving connected tributaries and inherited valley walls; compared with the parent baseline, 566,921 cells changed (maximum delta 303.59 m), the named measures shifted from 200 to 650 m of gentle terrain and 100 to 350 m longest gentle run, and the fixed sample counts stayed at 12,510 and 39,431, though heads 253315, 225830, and 364060 were lost."
+    ],
+    "goal": [
+      "Unsure. The measured checks pass, but the repeated bands obscure tributary branches that read more clearly in the anchor and parent. Reduce band repetition on the upper spurs and lower-right slopes to keep the tributary flanks legible."
+    ]
+  },
+  "C-006": {
+    "visual": [
+      "Blind review sent to the parent agent. The first two sheets were visually tied; on the third, A retained substantially more terrain detail than B."
+    ],
+    "verify": [
+      "All 17 fixed/readback checks passed, including fixed masks and heights, outlet masks, prescribed stages, RNG state, and parent readback. The replay changed 566,808 cells (maximum absolute delta 250.15 m); it reports lost heads 147233, 333560, and 311731, new heads 268316, 415763, and 439502, and retained head 338999, but named branch retention is explicitly unsupported, and the retrospective claims do not establish visual success, physical calibration, all-branch connectivity, or final acceptance."
+    ],
+    "goal": [
+      "REVISE. Three protected head identities were lost despite the unchanged aggregate count, and the panels show no visible smoothing. Protect those three heads explicitly, then adjust adjacent transition cells to soften the cuts while preserving tributary connections, fine relief, and benches. Verify named-head retention and review-scale improvement."
+    ]
+  },
+  "C-007": {
+    "visual": [
+      "A > C ≈ B. A retains finer, more irregular tributary relief through the center and lower right. B and C show stronger repetitive bands in those areas. All preserve the main connected branches, but are more regularly banded than the Earth guides."
+    ],
+    "verify": [
+      "C-007’s fixed verification checks all passed: finite values, spacing, checkpoint bytes/count/age, RNG state, saved readback, exported surface, fixed vector, both principal checks, parent readback, age matching, fixed and outlet masks, fixed heights, and prescribed stages. The variant changed 566,926 cells (maximum absolute change 299.96 m); among three lost heads, 338999 changed terminal 151493→334391, 415763 changed 481394→401935, and 439502 changed 481394→429538; the bench measures also shifted, including median width 200→100 m and p90 width 700→500 m, while named-branch retention and inherited-bench claims were unsupported."
+    ],
+    "goal": [
+      "Revise. The reduced band repetition and clearer central/lower-right area look better, but losing three heads while retaining only 268316 is too costly. Suggest restore the lost heads while keeping the bedding breakup confined to the improved areas."
+    ]
+  }
+}

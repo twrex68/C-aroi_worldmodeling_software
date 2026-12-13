@@ -1,0 +1,47 @@
+{
+  "layouts_started": 0,
+  "authority": "Autonomous canyon workflow, C-010 allocation 900 owner seconds inclusive of verification.",
+  "attempts_started": 0,
+  "jobs": [
+    {
+      "sha256": "cb7882eeccfbe80974849960799954607522acf04a01025cce90b65be9ac24a4",
+      "memory_bytes": 4294967296,
+      "output_bytes": 268435456,
+      "worker": "ChatGPT/world_model/evidence/c01011/candidate.py",
+      "id": "candidate_r1",
+      "wall_seconds": 240
+    },
+    {
+      "id": "candidate_r2",
+      "worker": "ChatGPT/world_model/evidence/c01011/refine.py",
+      "wall_seconds": 240,
+      "output_bytes": 268435456,
+      "sha256": "180e37425d0b67338cecc7aeea04ad0ae31f4269c4a30f1bfe1860e52600e2a8",
+      "memory_bytes": 4294967296
+    },
+    {
+      "wall_seconds": 90,
+      "worker": "ChatGPT/world_model/evidence/c01011/diagnose.py",
+      "memory_bytes": 4294967296,
+      "sha256": "a6a786c714cbf0c68be516831ea26c01b6f93cc269fb08afb18a914821a8b917",
+      "output_bytes": 268435456,
+      "id": "diagnose_r1"
+    },
+    {
+      "memory_bytes": 4294967296,
+      "wall_seconds": 240,
+      "worker": "ChatGPT/world_model/evidence/c01011/corrected.py",
+      "id": "candidate_r3",
+      "sha256": "1b1310aa45bc6e532b3ba2c7c44c6a47465708fef93d118fe20fe26ffd2b5bab",
+      "output_bytes": 268435456
+    },
+    {
+      "sha256": "01384914f5be9836237722695660d4e9cf20b1cf13d2dcd265ff52789d15a483",
+      "worker": "ChatGPT/world_model/evidence/c01011/independent.py",
+      "id": "verify_r1",
+      "wall_seconds": 90,
+      "memory_bytes": 4294967296,
+      "output_bytes": 268435456
+    }
+  ]
+}

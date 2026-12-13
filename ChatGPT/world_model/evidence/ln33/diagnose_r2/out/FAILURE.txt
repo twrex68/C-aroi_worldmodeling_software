@@ -1,0 +1,34 @@
+Traceback (most recent call last):
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\.claude\worktrees\obligations-registry\ChatGPT\world_model\evidence\ln33\diagnose.py", line 61, in <module>
+    try:run(a.work,a.out,a.site)
+        ~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\.claude\worktrees\obligations-registry\ChatGPT\world_model\evidence\ln33\diagnose.py", line 52, in run
+    result=carve_task((site,work,store))
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\.claude\worktrees\obligations-registry\ChatGPT\world_model\evidence\la33\carve.py", line 69, in carve_task
+    dry,frame,panels,metrics,dy,dx=build_surface(site,old[:,-1],latitude,p['frame'])
+                                   ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\.claude\worktrees\obligations-registry\ChatGPT\world_model\evidence\la33\relief.py", line 164, in build_surface
+    z,p=carve_panel(regional[:,l:r+1].copy(),fr,f"{site['id']}/{b}/{l}",dy,dx)
+        ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\.claude\worktrees\obligations-registry\ChatGPT\world_model\evidence\la33\relief.py", line 116, in carve_panel
+    terrain,_,r=plains.carve_reference_district_network_first_form(
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        base,np.zeros_like(fixed),fixed,receive,typical,metric_frame=frame,spacing_m=50.,seed=seed,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        taper_m=1000.,enabled=True,construction=dict(form=LEVEL_PLAIN_FORM,raise_relief_factor=2.,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            max_lower_m=1.55*typical['relief_1km_mw_m']))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\.claude\worktrees\obligations-registry\v3_new_world\modeling\scripts\l3_plains_stage_v153.py", line 6814, in carve_reference_district_network_first_form
+    result, built, constructor = network_first.construct(base, authored & ~context, context, receiving, metric, noise, distance,
+                                 ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        targets=targets, max_raise_m=limit, max_lower_m=float(construction['max_lower_m']), taper_m=float(taper_m),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        design_relief_m=design, **form)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\.claude\worktrees\obligations-registry\ChatGPT\world_model\network_first.py", line 677, in construct
+    _require(blocked == 0, 'Registered limits leave no descending route to a fixed cell')
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\.claude\worktrees\obligations-registry\ChatGPT\world_model\network_first.py", line 30, in _require
+    raise ValueError(message)
+ValueError: Registered limits leave no descending route to a fixed cell

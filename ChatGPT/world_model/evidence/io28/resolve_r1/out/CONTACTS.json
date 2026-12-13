@@ -1,0 +1,18 @@
+{
+  "schema": "lp-current-district-contact-v1",
+  "face_sha256": "a1f82ae92b09ebaf8be471de1b62d04255dc4862a4dd02803a3783aec7fdf539",
+  "contact_sha256": "7639bc1d7256b6456a83651d61706158a5266206d9de2d3bcd3f09ca1d1ef7ce",
+  "rows": 15277,
+  "input_status": "derived_from_current_native_dry_contacts",
+  "base_owner_lookup": "FACES.npz paired with INDEX.json",
+  "fallback_rule": "majority of dry pixels in one-pixel eight-connected ring; smallest instance wins ties (persisted v7 algorithm)",
+  "terrain_precedence": "Explicit native and authored terrain including detailed fjord and rift masks take precedence over district background.",
+  "method_codes": {
+    "2": "current majority matches unique surviving historical owner",
+    "3": "unique current majority only",
+    "4": "lowest instance among tied current majorities"
+  },
+  "implementation": "v3_new_world/modeling/scripts/l3_districts_v7_v1.py",
+  "implementation_sha256": "d7fdc4f1e63f416c6e5d5308723db427c5c35bfed9b60d60b305691e5df3520b",
+  "positions_input_sha256": "9ad58b6756eb61e131217d4ad8e0a2609c02fa7d3d7c8d52b5a448784a4afeb7"
+}

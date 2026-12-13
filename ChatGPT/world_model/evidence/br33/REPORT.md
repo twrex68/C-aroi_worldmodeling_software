@@ -1,0 +1,5 @@
+# Approved LP detail reference
+
+The author accepted the physical detail of the FV32 50 m fjord fork and extended that standard to the rest of LP. D-126 is searchable at the reference, inland, and in southern LP. It adds one sheet-wide row. All 428 earlier JSON records and CSV rows retain their values. The current bulk exports have 429 rows and 330 verbatim author statements. The approved 26 by 22 km terrain has SHA-256 `14a4da0f00781d08a03dc7971e70aba73b7f3358ba2dc44663f14784854b7d34`. [Author wording](RULING.md) · [Geographic lookup and exports](check_r1/out/ACTIVE.json) · [Registry tests](suite_r1/out/AUDIT.txt)
+
+The lookup at 74.3993° N, 73.1864° E recovered the local D-125 review, R94-1, R25-4 and the offshore rulings. The sheet-wide check found 191 earlier overlapping rules. Eleven LP rules lack machine locators and several basin corridors are searchable only at their ends. The production controls and prior exceptions remain recorded separately. [Binding sources](BINDING_INPUTS.json) · [Carry-over inventory](CARRY_OVER_LP.json)

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LP level plains · Individual block review</title>
+<style>
+:root{color-scheme:light;--ink:#213e36;--muted:#54695e;--edge:#cbd6c8;--paper:#f7f7ef;--white:#fffef7;--accent:#8b452b;--green:#234b40}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.45 "Source Sans 3","Segoe UI",sans-serif}
+header{padding:20px clamp(16px,4vw,64px) 14px;border-bottom:1px solid var(--edge);display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+h1,h2,h3,p{margin:0}h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:500;line-height:1.08}h1{font-size:clamp(25px,3.3vw,45px)}h2{font-size:clamp(30px,3.2vw,46px);margin:5px 0 4px}h3{font-size:15px;font-weight:650;margin-top:14px}small,.muted{color:var(--muted)}
+header>#progress{font-variant-numeric:tabular-nums;font-weight:650}main{max-width:1600px;margin:auto;padding:16px clamp(14px,4vw,64px) 34px}
+nav,.controls,.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}nav{margin:0 0 15px}label{font-size:14px;font-weight:620}
+button,select,input,textarea{font:inherit;color:inherit}button,select,input{min-height:37px}button,select,input,textarea{background:var(--white);border:1px solid #97a99d;border-radius:5px;padding:6px 10px}button{cursor:pointer}button:disabled{opacity:.45;cursor:default}button:hover:enabled{border-color:var(--green)}:focus-visible{outline:3px solid #c27845;outline-offset:2px}
+#search{width:130px}#choose{max-width:245px}button[aria-pressed=true],.primary{background:var(--green);border-color:var(--green);color:white}
+.grid{display:grid;grid-template-columns:minmax(430px,1.45fr) minmax(345px,1fr);gap:clamp(20px,3vw,48px);align-items:start}
+.mapcard{background:#e6efea;border:1px solid #b7c8bc;border-radius:7px;overflow:hidden}.maphead,.mapfoot{padding:10px 13px;background:#fdfdf5;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.maphead button,.mapfoot button{font-size:14px;min-height:30px}.maphead{border-bottom:1px solid var(--edge)}.mapfoot{border-top:1px solid var(--edge);font-size:13px}
+#map{display:block;width:100%;height:clamp(260px,44vw,540px);background:#e2edeb}
+.scale{display:inline-flex;align-items:center;gap:6px}.scale i{height:8px;width:40px;display:inline-block;border:solid var(--ink);border-width:0 1px 2px}
+#legend{display:flex;flex-wrap:wrap;gap:5px 13px;margin:10px 1px;font-size:13px;color:var(--muted)}#legend span{display:flex;align-items:center;gap:5px}#legend i{height:11px;width:11px;border:1px solid #7e8b79}
+#location{font-size:15px;color:var(--muted)}#proposal{font-size:18px;margin:12px 0}
+.numbers{display:flex;gap:18px;flex-wrap:wrap;border-block:1px solid var(--edge);padding:9px 0;margin:9px 0}.numbers small,.numbers strong{display:block}.numbers strong{font-variant-numeric:tabular-nums;font-size:19px}
+#features,#near,#searchAreas{margin:3px 0 8px;padding:0;list-style:none}li+li{margin-top:3px}
+details{font-size:14px;margin-top:10px}summary{cursor:pointer;font-weight:600}#detailData{font-variant-numeric:tabular-nums}
+.review{border-top:1px solid var(--edge);padding-top:13px;margin-top:17px}#choice{max-width:100%;width:100%}textarea{width:100%;resize:vertical;min-height:57px;margin:5px 0 3px}#saveState,#feedback{min-height:1.35em;font-size:14px;color:var(--muted)}.export{margin-top:21px;padding-top:12px;border-top:1px solid var(--edge)}footer{margin-top:25px;color:var(--muted);font-size:13px}a{color:var(--green)}dialog{max-width:640px;width:95%;border:1px solid var(--edge);border-radius:8px;color:var(--ink);background:var(--paper)}dialog textarea{min-height:170px}
+@media(max-width:870px){.grid{grid-template-columns:1fr}.maphead,.mapfoot{padding:8px}.mapcard{max-width:100%}#map{height:320px}.grid{gap:13px}nav{align-items:end;gap:6px}nav label{font-size:13px}#choose{max-width:190px}}
+</style>
+</head>
+<body><header><h1>LP level plains</h1><span id="progress" role="status"></span></header>
+<main>
+<section aria-label="Draft inventory"><p id="storageState" role="status"></p><details id="inventory"><summary id="inventoryLabel">Draft inventory</summary><ul id="draftList"></ul></details>
+<div class="controls"><button id="export">Review and export all drafts</button><label>Import a draft file <input id="importFile" type="file" accept=".txt,.json"></label></div><p id="feedback" aria-live="polite"></p></section>
+<nav aria-label="Block selection">
+<label>Find block <input id="search" placeholder="e.g. 20/60" type="search"></label>
+<label>District <select id="district"><option value="">All districts</option></select></label>
+<label>Show <select id="filter"><option value="">All blocks</option><option value="open">Awaiting review</option><option value="drafted">With a draft</option></select></label>
+<label>Block <select id="choose"></select></label><button id="prev" aria-label="Previous block">Previous</button><button id="next" aria-label="Next block">Next</button></nav>
+<div id="empty" hidden>No matching blocks. Change the filters to see more.</div>
+<div id="workspace" class="grid"><section aria-label="Existing LP review map"><div class="mapcard">
+<div class="maphead"><div class="controls"><button id="terrain" aria-pressed="true">Terrain</button><button id="plains" aria-pressed="false">Plain proposals</button><button id="cells" aria-pressed="true">Eligible cells</button></div><label>View <select id="zoom"><option value="region">Region</option><option value="block">Block detail</option><option value="whole">Whole sheet</option></select></label></div>
+<svg id="map" role="img" aria-label="Selected block outlined on the LP review map" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"><defs><clipPath id="panelClip"><rect id="cliparea"/></clipPath></defs><g clip-path="url(#panelClip)"><image id="plate" width="3100" height="2490" href="__EXISTING_PLATE__"/><image id="cellMask" preserveAspectRatio="none" style="image-rendering:pixelated"/><rect id="halo" fill="none" stroke="#fff" stroke-width="5" vector-effect="non-scaling-stroke"/><rect id="locator" fill="none" stroke="#8b3028" stroke-width="2.5" vector-effect="non-scaling-stroke"/></g></svg>
+<div class="mapfoot"><span>Red outline · selected block</span><span class="scale"><i id="scalebar"></i><span id="scaleText"></span></span></div></div>
+<div id="legend"></div><small>The map shows the earlier proposals. The block record uses the latest detailed terrain outlines.</small>
+</section><section aria-labelledby="title"><div class="muted" id="districtName"></div><h2 id="title"></h2><p id="location"></p>
+<h3>Suggested treatment</h3><p id="proposal"></p><ul id="adviceEvidence"></ul><div class="numbers"><div><strong id="ordinary"></strong><small>eligible plain cells</small></div><div><strong id="setAside"></strong><small>class-12 cells set aside</small></div></div>
+<p id="savedWords" style="white-space:pre-wrap"></p><a id="priorRevisions" target="_blank" rel="noopener">View saved revisions for this block</a>
+<div id="featuresWrap"><h3>Terrain to preserve</h3><ul id="features"></ul></div>
+<div id="routesWrap"><h3>Drainage to carry through</h3><ul id="searchAreas"></ul></div>
+<details><summary>Neighbouring blocks and cell counts</summary><ul id="near"></ul><p id="detailData"></p></details>
+<div class="review"><label for="choice">Your ruling for this block</label><select id="choice"><option value="">Awaiting review</option><option value="proposed">Use the proposed treatment</option><option value="custom">Give another treatment</option></select><label for="notes">Notes or replacement terrain</label><textarea id="notes" placeholder="Describe this block in your own words"></textarea><div class="controls"><button id="save">Save now</button><button id="clear">Clear this draft</button></div><p id="saveState" aria-live="polite"></p></div></section></div>
+<footer>Coordinates mark the block centre on Lishan–Palantine. Cell counts use the native map. D-113 governs level-plain texture wherever you assign it.</footer>
+</main><dialog id="package"><h2 id="exportTitle">Block drafts</h2><label for="reply">Rulings and unfinished entries</label><textarea id="reply" readonly></textarea><div class="controls"><button class="primary" id="copy">Copy text</button><button id="download">Download text</button><button id="backup">Download editable backup</button><button id="close">Close</button></div><p id="copyStatus" aria-live="polite"></p></dialog>
+<script id="blockData" type="application/json">__BLOCK_RECORDS__</script>
+<script>
+'use strict';
+const records=JSON.parse(document.getElementById('blockData').textContent), all=records.blocks;
+const $=id=>document.getElementById(id), fmt=n=>Number(n).toLocaleString('en-US');
+let subset=[], selected=null, showCells=true, layer='terrain';
+__TERRAIN_ADVICE__
+__DRAFT_LOGIC__
+const option=(parent,value,label)=>parent.add(new Option(label,value));
+for(const id of [...new Set(all.map(r=>r.district))].sort())option($('district'),id,id);
+const escHash=()=>{try{return decodeURIComponent(location.hash.slice(1));}catch{return '';}};
+let preferred=escHash()||'20/60';
+function refresh(id){
+  const d=$('district').value, f=$('filter').value, q=$('search').value.trim().toLowerCase();
+  subset=all.filter(r=>(!d||r.district===d)&&(!q||r.id.includes(q)||r.district.toLowerCase().includes(q))&&(!f||(f==='drafted'?Boolean(drafts[r.id]):!drafts[r.id])));
+  const sel=$('choose');sel.replaceChildren();for(const r of subset)option(sel,r.id,r.id+' · '+r.district+(drafts[r.id]?' · draft':''));
+  selected=subset.find(r=>r.id===id)||subset[0];$('empty').hidden=Boolean(selected);$('workspace').hidden=!selected;$('workspace').style.display=selected?'':'none';
+  updateInventory();
+  $('prev').disabled=!selected||subset[0]===selected;$('next').disabled=!selected||subset[subset.length-1]===selected;
+  if(selected){sel.value=selected.id;show(selected);}
+}
+function putList(id,items){const el=$(id);el.replaceChildren();for(const t of items){const li=document.createElement('li');li.textContent=t;el.append(li);}}
+function show(r){
+  const [lat,lon]=r.centre_latlon;$('districtName').textContent=r.district;$('title').textContent='Block '+r.id;
+  $('location').textContent=Math.abs(lat).toFixed(2)+'° '+(lat<0?'S':'N')+' · '+Math.abs(lon).toFixed(2)+'° '+(lon<0?'W':'E');
+  $('ordinary').textContent=fmt(r.ordinary_cells);$('setAside').textContent=fmt(r.excluded_plain_cells);
+  const localAdvice=advice(r);$('proposal').textContent=localAdvice.suggestion;putList('adviceEvidence',localAdvice.evidence);$('featuresWrap').hidden=!r.featureLabels.length;putList('features',r.featureLabels);
+  $('routesWrap').hidden=!r.routeLabels.length;putList('searchAreas',r.routeLabels);
+  putList('near',r.neighbourLabels);$('detailData').textContent='Native class-12 plain cells: '+fmt(r.dry_plain_cells)+'. '+r.countNote;
+  const entry=drafts[r.id];$('choice').value=entry?.choice||'';$('notes').value=entry?.note||'';showSaveState(r.id);
+  draw(r);
+}
+const legends={terrain:[['#fae99f','Uplifted sea bed'],['#edbd91','High plains'],['repeating-linear-gradient(45deg,#faf1cb 0 3px,#ac8736 3px 4px)','Rift bed'],['repeating-linear-gradient(-45deg,#f6e7dd 0 3px,#b84b49 3px 4px)','Fjord country'],['#e0eded','Water']],plains:[['#d7d18c','Level interior'],['#98bd89','Rolling'],['#69a49e','Lowland'],['#658fc6','Wet coastal'],['#bca78b','Mountain plain']]};
+function rect(id,x,y,w,h){for(const [key,val] of Object.entries({x,y,width:w,height:h}))$(id).setAttribute(key,val);}
+function draw(r){
+  const left=layer==='terrain'?76:1585,top=224,W=1440,H=1331,[y,x,y1,x1]=r.bbox_yx;
+  const bx=left+x*W/8192,by=top+y*H/7572,bw=(x1-x)*W/8192,bh=(y1-y)*H/7572;
+  rect('cliparea',left,top,W,H);for(const id of ['locator','halo','cellMask'])rect(id,bx,by,bw,bh);
+  $('cellMask').setAttribute('href',r.cellOverlay);$('cellMask').style.display=showCells?'':'none';
+  const zoom=$('zoom').value,whole=zoom==='whole',details=zoom==='block';
+  const vw=whole?W:details?42:200,vh=whole?H:details?32:150,clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+  $('map').setAttribute('viewBox',[clamp(bx+bw/2-vw/2,left,left+W-vw),clamp(by+bh/2-vh/2,top,top+H-vh),vw,vh].join(' '));
+  $('map').setAttribute('aria-label',r.district+' block '+r.id+' on the '+(layer==='terrain'?'terrain':'plain proposals')+' map');
+  const km=whole?1000:details?50:100, size=$('map').getBoundingClientRect(), drawScale=Math.min(size.width/vw,size.height/vh);
+  const extent=records.longitude_span, metresPerDeg=2*Math.PI*10512.07/360;
+  const pixels=km*W/(extent*metresPerDeg*Math.cos(r.centre_latlon[0]*Math.PI/180))*drawScale;
+  $('scalebar').style.width=pixels+'px';$('scaleText').textContent=km+' km at block latitude';
+  const names=showCells?[['#368e80','Eligible plain'],['#b97356','Plain set aside'],...legends[layer]]:legends[layer];
+  $('legend').replaceChildren();for(const [color,name] of names){const tag=document.createElement('span'),i=document.createElement('i');i.style.background=color;tag.append(i,document.createTextNode(name));$('legend').append(tag);}
+  $('terrain').setAttribute('aria-pressed',String(layer==='terrain'));$('plains').setAttribute('aria-pressed',String(layer==='plains'));$('cells').setAttribute('aria-pressed',String(showCells));
+}
+function jump(id){if(selected)saveBlock(selected.id);preferred=id;try{history.replaceState(null,'','#'+encodeURIComponent(id));}catch{}refresh(id);}
+for(const id of ['district','filter'])$(id).onchange=()=>refresh(selected?.id||preferred);
+$('search').oninput=()=>refresh(selected?.id||preferred);$('choose').onchange=()=>jump($('choose').value);
+function step(delta){const r=subset[subset.indexOf(selected)+delta];if(r)jump(r.id);}
+$('next').onclick=()=>step(1);$('prev').onclick=()=>step(-1);
+for(const id of ['terrain','plains'])$(id).onclick=()=>{layer=id;draw(selected);};$('zoom').onchange=()=>draw(selected);$('cells').onclick=()=>{showCells=!showCells;draw(selected);};
+window.addEventListener('resize',()=>{if(selected)draw(selected);});window.addEventListener('hashchange',()=>refresh(escHash()));
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('reply').value);$('copyStatus').textContent='Copied.';}catch{$('reply').focus();$('reply').select();$('copyStatus').textContent='The text is selected. Use your usual copy command.';}};
+$('close').onclick=()=>$('package').close();const started=startReview();
+</script></body></html>

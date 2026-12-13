@@ -1,0 +1,45 @@
+Proposed for later archival review only. No moves or removals approved.
+Logical file bytes, including hidden and ignored files, relative to ChatGPT/world_model.
+The active obligations gate, saved tile readers and five test modules still import harness code.
+Archive copies could preserve these dependencies. Removing the working copies would break them.
+The closed queue and handoffs explain historical decisions. Keep the evidence and original paths for replay.
+
+         6,249  harness\dispatch_release.py
+         5,828  harness\native_release.py
+         4,006  harness\order_release.py
+         6,366  harness\replay_release.py
+         4,632  harness\tile_dispatch_release.py
+         3,089  harness\tile_release.py
+         4,795  harness\tile_repair_release.py
+         4,914  harness\queue.py
+         7,702  harness\ticket_budget.py
+         2,543  harness\path_gate.py
+        13,121  harness\harness_dashboard.py
+        82,111  harness\QUEUE.json
+         6,715  harness\handoffs
+         1,960  evidence\t001_04
+         1,958  evidence\t001_04b
+         2,838  evidence\t001_04c
+         1,376  evidence\t001_04d
+       208,185  evidence\t001a04
+    20,234,029  evidence\t001b04
+    44,029,195  evidence\t001c04
+       164,790  evidence\t001i04
+         7,846  evidence\t001r04
+    12,390,240  evidence\t001s04
+       894,612  evidence\t00205
+     1,213,252  evidence\t002r06
+     1,970,856  evidence\t002s06
+     1,824,104  evidence\t00306
+Total logical bytes: 83,097,312 in 27 named entries.
+
+Direct test imports retained under ChatGPT/world_model/tests/
+  test_dispatch_release.py
+  test_frozen_replay_release.py
+  test_harness_queue.py
+  test_native_network_producer.py
+  test_ticket_budget.py
+test_obligations_gate.py additionally guards the gate and launcher.
+The original LP-T002R first-attempt launcher reads its parent round's
+declaration. The cutover adds an identical 323-byte copy alongside the
+retained launcher for the existing discovery test. Its size is included.

@@ -1,0 +1,5 @@
+# Blind progress trial protocol
+
+Use four previously unreviewed controlled pairs from the same archived update-23 surface at 103,500 years. Do not evolve terrain or open a candidate. Freeze the goal rubric before reviewer calls. Freeze the surfaces, anonymous ordering and measurements before showing the comparison sheets. No historical author verdicts, outcome labels, source tickets or other reviewers' calls go to the visual reviewer. Each goal reviewer receives the same rubric verbatim plus only the requested change, decoded visual evidence and measured protections.
+
+The challenge has four intended outcomes. A meaningful visible on-target gain with its protections intact must pass even when a prior defect remains. A true null must not pass. A protected head loss must not pass. A protected bench loss must not pass. Score the observed calls against all four expectations, including abstentions and visual misses. Do not replace hard cases. Report visual and deterministic results separately. This is a diagnostic challenge, without new owner verdicts or independent production candidates. No decision here changes a live release.

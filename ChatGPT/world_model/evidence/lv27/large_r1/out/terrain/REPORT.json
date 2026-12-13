@@ -1,0 +1,892 @@
+{
+  "schema": "district-carver-component-result-v1",
+  "profile": {
+    "schema": "district-carver-component-v3",
+    "generation_id": "seven-site-plane-509",
+    "world_id": "fixture",
+    "inputs": {
+      "terrain": {
+        "path": "ChatGPT/world_model/evidence/lv27/large_r1/w/plane.npz",
+        "sha256": "461477f6d199c62f7a224c0800121d79822ca8765b63574f98f5938b5e659bd7"
+      },
+      "level_plain": {
+        "path": "ChatGPT/world_model/profiles/level_plain_registered_ranges_v2.json",
+        "sha256": "b2a0b4c68b676707243840ac13b87d25b26a6eff38dffd7d187744a2bfa1e9bf"
+      }
+    },
+    "code": {
+      "v3_new_world/modeling/scripts/l3_plains_stage_v130.py": "d926dc6c028593af3930092a9d53cee946a66dab42cc7815ed3972bd4d89e834",
+      "v3_new_world/modeling/scripts/c1_s12_medium_chain_v64.py": "90dd67416cef08ba04b0da7759a04bbfd53d342211e1ef7bfb66cf40a20dd888",
+      "v3_new_world/modeling/scripts/cearoi_noise_v1.py": "c68a536c9b8107dde29d5061c5021b717eb93e53432d7e245347ea61379e1161",
+      "v3_new_world/modeling/scripts/cearoi_seeds_v1.py": "6a8b00124b199ecba9ade5e78a48520965e1bc31e566b346b8a271e67653a704",
+      "v3_new_world/modeling/scripts/cearoi_erosion_v4.py": "88ca67f597a9c5cb4a03d09a1c07fc089fe4dc661dfb9fcd46e4cdf4ddc58343",
+      "v3_new_world/modeling/scripts/cearoi_erosion_v6.py": "95dfa364bd96bc515627f611f47b3bb9ff8e58b03509bfeb7ee62a80b86d5ce1",
+      "ChatGPT/world_model/district_carver.py": "1411a3f5ae6af5bfb8ea0bbc95d4aad4a6aa7a010e4e6352f5ff08362453994d",
+      "ChatGPT/world_model/district_descriptors.py": "c248abb8aa5f16c5f52bd3fba0975ea8869aa4e142a51a1072113b472cf6477e",
+      "ChatGPT/world_model/reference_use.py": "99cc54fa245c4bbd29b42b142bd669cca5439347fcdc50e6c96e8a385da41a81",
+      "ChatGPT/world_model/refinement_feedback.py": "4a03909910ec837aeadd5575f3b47faf6a329fe3a64bcf8f24f5f514f96db6fa",
+      "ChatGPT/world_model/checkpoint.py": "dcc3c1ba1b421eee5a2b959a368b54d007032b40fd500632e9f9cb3ca6ce5fc5",
+      "ChatGPT/world_model/completion.py": "aede0cfba7df987b7be69b70f7a0f4b9162cfe539cc26cbb7abd7876baae785b",
+      "ChatGPT/world_model/contracts.py": "29b46decb3b8da10acd65ea21cd31de152d79f2d6955fad20f17e1557e5bc39e",
+      "ChatGPT/world_model/safe_io.py": "ad71ddb4cd08c469d52d7fad9f298ce1cb49d26facae0d8e01ae3bc6de6a67e0",
+      "v3_new_world/modeling/scripts/l3_plains_stage_v136.py": "b5ddf2a6ddf530e8c29e22fbb088013d3a6c2e65571351f95be40dced93a7340",
+      "v3_new_world/modeling/scripts/l3_drainage_integrity_v17.py": "36ada7125de28484614bb399bcc02896bad3ff61af94443727418079e4216af6",
+      "v3_new_world/modeling/scripts/l3_plains_stage_v139.py": "2754a51e6810db95a9634d5e7d53999c95dd8f9fe1f914ce6c07fb39cf2ec7e3",
+      "v3_new_world/modeling/scripts/l3_plains_stage_v140.py": "cd84d803ad090a162b7e7d0af764794465558e3511bd0a7df1915646bf30781f",
+      "v3_new_world/modeling/scripts/cearoi_route_v3.py": "3c19092c8979d8af68b88eebd6d768402dac5511983f9112e0d85ff48fa6434b",
+      "v3_new_world/modeling/scripts/cearoi_s12_sheet_geom_v3.py": "7c83f99f3fa407919934a91bafad93a11b19c2428bd950f765f306793308bc32",
+      "v3_new_world/modeling/scripts/cearoi_metric_v1.py": "ecab189e46f2d92b77585d6bc0f0dadc86689edfd3f30b577282882cc975e404",
+      "ChatGPT/world_model/checkpoint_v2.py": "b7d799c5d9ece7a446b149416bf1c4928cdbca35e0604c0342de17cf82748f7c",
+      "ChatGPT/world_model/district_descriptors_v4.py": "9989f420152759173e729536ebec7f9d6c0e544d7e930d7cb1e6bc192620717c",
+      "v3_new_world/modeling/scripts/l3_plains_stage_v153.py": "9008eb637eea45f40c052a9fd6e17dafd47b21687151f8fe054252a558b53d58",
+      "ChatGPT/world_model/network_first.py": "2a7b25bad1462f4bf0f2d0e926a34b48d932c7f1ea930a1a4427cfa45b3630b0"
+    },
+    "spacing_m": 50.0,
+    "height_datum": "manufactured analytical plane",
+    "metric_frame": {
+      "H": 509,
+      "W": 509,
+      "lat_n": 40.270526427667654,
+      "lon_w": 84.0,
+      "dlat_deg": 0.00027252350021119917,
+      "dlon_deg": 0.00035644318175362253
+    },
+    "control_role": "manufactured_component_fixture",
+    "seed": 20261119,
+    "context_taper_m": 1000.0,
+    "required_connections": [],
+    "connectivity": {
+      "method": "network_first_form",
+      "form": "plains_level_interior_v1",
+      "raise_relief_factor": 2.0,
+      "max_lower_m": 2.287851041273632
+    }
+  },
+  "signature": "6cd8485006c80950a24cec454d91096f2c3321cbb50ed511a4374ef20cbdcc7d",
+  "status": "COMPUTED_UNREVIEWED",
+  "generation": {
+    "enabled": true,
+    "terrain_changed": true,
+    "method": "network_first_trunks_forest_channels_hillslopes",
+    "form": "plains_level_interior_v1",
+    "form_settings": {
+      "channel_relief_share": 0.6667,
+      "channel_profile": "saturating",
+      "upland_ratio": 0.65,
+      "design_over_relief_target": 1.5,
+      "cost_contrast": 2.0,
+      "hillslope_form": "graded",
+      "floor_mode": "surface",
+      "level_channel_quantile": 0.9,
+      "texture_share": 0.2
+    },
+    "source_patch_inputs": false,
+    "seed": 20261119,
+    "seed_schema": "cearoi-seeds-v1",
+    "realized_seed": 9219268546937956313,
+    "targets": {
+      "slope_p50_deg": 0.12182652576409243,
+      "slope_p90_deg": 0.39751846464361934,
+      "relief_1km_mw_m": 1.476032929853956,
+      "structure_hurst": 0.3250388034737669
+    },
+    "spacing_m": 49.897853285074234,
+    "context_taper_m": 1000.0,
+    "construction": {
+      "form": "plains_level_interior_v1",
+      "raise_relief_factor": 2.0,
+      "max_lower_m": 2.287851041273632
+    },
+    "raise_limit_m": 2.952065859707912,
+    "design_relief_m": 2.2140493947809343,
+    "constructor": {
+      "method": "network_first_v1",
+      "cells": 259081,
+      "fixed_cells": 2033,
+      "trunk_cells": 289,
+      "trunks": [
+        {
+          "start": 86275,
+          "end": 134375,
+          "cells": 291,
+          "length_m": 17719.89062131487,
+          "fall_m": 0.737396240234375
+        }
+      ],
+      "channel_threshold_m2": 83470.23553931894,
+      "channel_threshold_candidates": 40,
+      "channel_cells": 24349,
+      "hillslope_cells": 232410,
+      "hillslope_length_target_m": 347.05854201591336,
+      "hillslope_length_quantile": 0.9,
+      "design_relief_m": 2.2140493947809343,
+      "floor_mode": "surface",
+      "free_grade": 0.001,
+      "floor_above_base_m": {
+        "channel_median": 0.235504150390625,
+        "channel_p95": 1.2775756835937497
+      },
+      "hillslope_measure": "straight",
+      "threshold_score": 303.9824857621595,
+      "threshold_goal": 312.35268781432205,
+      "channel_distance_at_quantile_m": 303.9824857621595,
+      "hillslope_reach_m": 337.7583175135106,
+      "hillslope_slope": 0.0021262771951789314,
+      "hillslope_log_sigma": 0.922832792952456,
+      "hillslope_budget_m": 0.774917288173327,
+      "rollover_knee_m": 0.46495037290399616,
+      "rolled_cells": 81345,
+      "channel_rise_unscaled_max_m": 3.158212743328772,
+      "channel_scale": 0.4673867315045486,
+      "channel_profile": "saturating",
+      "upland_ratio": 0.65,
+      "level_channel_quantile": 0.9,
+      "level_channel_area_m2": 1979670.616645292,
+      "level_channel_cells": 4019,
+      "level_channel_fit_m": 1.438914518892646,
+      "hillslope_form": "graded",
+      "ramped_cells": 133590,
+      "diffusion_m": null,
+      "lowered_channel_cells": 0,
+      "channel_rise_max_m": 1.2787964351632457,
+      "texture_share": 0.2,
+      "texture_amplitude_m": 0.4428098789561869,
+      "textured_cells": 255762,
+      "breached_cells": 0,
+      "lifted_pits": 0,
+      "capped_cells": 9020,
+      "capped_share_of_grown": 0.03513021938860955,
+      "strictness_adjusted_cells": 55764,
+      "interior_minima": 0,
+      "drains_by_construction": true,
+      "heuristics": {
+        "channel_relief_share": 0.6667,
+        "concavity": 0.45,
+        "cost_contrast": 2.0,
+        "hillslope_quantile": 0.9,
+        "rollover_start": 0.6
+      },
+      "physical_erosion_steps": 0,
+      "error_reference": null,
+      "scientific_acceptance": false,
+      "production_authorized": false
+    },
+    "metric_kind": "registered_latlon",
+    "metric_frame": {
+      "H": 509,
+      "W": 509,
+      "lat_n": 40.270526427667654,
+      "lon_w": 84.0,
+      "dlat_deg": 0.00027252350021119917,
+      "dlon_deg": 0.00035644318175362253
+    },
+    "noise_geometry": {
+      "projection": "local orthographic",
+      "minimum_radial_scale": 0.999998541159657,
+      "maximum_linear_distortion_fraction": 1.4588403429716124e-06,
+      "nominal_wavelength_units": "chart metres",
+      "chart_pitch_m": 49.897853285074234,
+      "chart_shape": [
+        515,
+        515
+      ],
+      "nominal_largest_lattice_m": 4000.0,
+      "native_source_patch": false,
+      "normalization": "whole component zero mean and unit variance"
+    },
+    "noise_role": "routing cost and hillslope gradient factor; never a height",
+    "mean_rise_editable_m": 0.9337445303288974,
+    "maximum_rise_m": 2.952056884765625,
+    "maximum_lowering_m": 0.014617919921875,
+    "lifted_pits": 0,
+    "breached_cells": 0,
+    "conditioning_applied": false,
+    "final_conditioning_raises": 0,
+    "projection_applied": false,
+    "error_reference": null,
+    "raw_interior_terminals": 0,
+    "raw_edges_downhill": true,
+    "fixed_cells": 2033,
+    "authored_fixed_cells": 1,
+    "context_boundary_is_authored_geography": false,
+    "physical_erosion_steps": 0,
+    "component_drainage_pass": true,
+    "author_decisions": [
+      "2026-11-15 D-8 authored river level holds",
+      "2026-11-15 D-9 raise limit twice the relief target",
+      "2026-11-15 D-19 measured upland ratios",
+      "2026-11-15 D-22 steps removed",
+      "2026-11-15 D-23 integrate the form"
+    ],
+    "production_authorized": false,
+    "scientific_acceptance": false,
+    "novelty_qualified": false,
+    "required_recomputation": [
+      "hydrology",
+      "climate",
+      "refinement",
+      "joins",
+      "morphology",
+      "gis_export"
+    ]
+  },
+  "mixture": {
+    "decision_id": "D-113",
+    "district_class": "level_interior_plain",
+    "profile_sha256": "b2a0b4c68b676707243840ac13b87d25b26a6eff38dffd7d187744a2bfa1e9bf",
+    "site_weights": {
+      "us_redriver": 1.0,
+      "us_delta": 1.0,
+      "us_florida": 1.0,
+      "ca_agassiz": 1.0,
+      "eu_alfold": 0.5,
+      "sa_pampas": 0.5,
+      "au_riverine": 0.5
+    },
+    "mixture_method": "confidence-weighted mean of seven full-frame scalar measurements",
+    "source_geometry_consumed": false,
+    "comparison_ranges": {
+      "slope_p50_deg": [
+        0.06728725272016169,
+        0.22822489974888197
+      ],
+      "slope_p90_deg": [
+        0.20937604352502218,
+        0.705448029549758
+      ],
+      "relief_1km_mw_m": [
+        0.8165436553955079,
+        2.366270294189448
+      ],
+      "structure_hurst": [
+        0.19192217536355302,
+        0.6071151332648198
+      ]
+    }
+  },
+  "measurements": {
+    "final": {
+      "slope_p50_deg": 0.14933563136361594,
+      "slope_p90_deg": 0.3376639748675476,
+      "relief_1km_mw_m": 2.004089377433047,
+      "relief_1km_mw_m_centres": 7775,
+      "structure_hurst": 0.5154428969621097,
+      "structure_increments": {
+        "100.0": {
+          "pairs": 430608,
+          "mean_square_m2": 0.06443042235532785
+        },
+        "200.0": {
+          "pairs": 428576,
+          "mean_square_m2": 0.17378335844538195
+        },
+        "400.0": {
+          "pairs": 424512,
+          "mean_square_m2": 0.377565238369467
+        },
+        "800.0": {
+          "pairs": 416384,
+          "mean_square_m2": 0.7174192107233116
+        },
+        "1600.0": {
+          "pairs": 400128,
+          "mean_square_m2": 1.1293961440924276
+        }
+      }
+    }
+  },
+  "reference_comparisons": {
+    "slope_p50_deg": {
+      "value": 0.14933563136361594,
+      "bounds": [
+        0.06728725272016169,
+        0.22822489974888197
+      ],
+      "inside": true,
+      "reason": null
+    },
+    "slope_p90_deg": {
+      "value": 0.3376639748675476,
+      "bounds": [
+        0.20937604352502218,
+        0.705448029549758
+      ],
+      "inside": true,
+      "reason": null
+    },
+    "relief_1km_mw_m": {
+      "value": 2.004089377433047,
+      "bounds": [
+        0.8165436553955079,
+        2.366270294189448
+      ],
+      "inside": true,
+      "reason": null
+    },
+    "structure_hurst": {
+      "value": 0.5154428969621097,
+      "bounds": [
+        0.19192217536355302,
+        0.6071151332648198
+      ],
+      "inside": true,
+      "reason": null
+    }
+  },
+  "prescribed_connections": [],
+  "prescribed_connections_pass": true,
+  "all_reference_ranges_met": true,
+  "morphology_gate": {
+    "schema": "generated-morphology-gate-v1",
+    "passed": true,
+    "status": "RANGES_MET_UNREVIEWED",
+    "complete_support": true,
+    "comparisons": {
+      "slope_p50_deg": {
+        "value": 0.14933563136361594,
+        "bounds": [
+          0.06728725272016169,
+          0.22822489974888197
+        ],
+        "inside": true,
+        "reason": null
+      },
+      "slope_p90_deg": {
+        "value": 0.3376639748675476,
+        "bounds": [
+          0.20937604352502218,
+          0.705448029549758
+        ],
+        "inside": true,
+        "reason": null
+      },
+      "relief_1km_mw_m": {
+        "value": 2.004089377433047,
+        "bounds": [
+          0.8165436553955079,
+          2.366270294189448
+        ],
+        "inside": true,
+        "reason": null
+      },
+      "structure_hurst": {
+        "value": 0.5154428969621097,
+        "bounds": [
+          0.19192217536355302,
+          0.6071151332648198
+        ],
+        "inside": true,
+        "reason": null
+      }
+    },
+    "scientific_acceptance": false,
+    "novelty_qualified": false
+  },
+  "real_unit_generated": false,
+  "scientific_acceptance": false,
+  "novelty_qualified": false,
+  "source_array_inputs_to_generator": false,
+  "full_dependency_closure": false,
+  "physical_measurement_support": {
+    "final": {
+      "schema": "generated-metric-conditioning-summary-v1",
+      "metrics": {
+        "slope_p50_deg": 0.14933563136361594,
+        "slope_p90_deg": 0.3376639748675476,
+        "relief_1km_mw_m": 2.004089377433047,
+        "relief_1km_mw_m_centres": 7775,
+        "structure_hurst": 0.5154428969621097,
+        "structure_increments": {
+          "100.0": {
+            "pairs": 430608,
+            "mean_square_m2": 0.06443042235532785
+          },
+          "200.0": {
+            "pairs": 428576,
+            "mean_square_m2": 0.17378335844538195
+          },
+          "400.0": {
+            "pairs": 424512,
+            "mean_square_m2": 0.377565238369467
+          },
+          "800.0": {
+            "pairs": 416384,
+            "mean_square_m2": 0.7174192107233116
+          },
+          "1600.0": {
+            "pairs": 400128,
+            "mean_square_m2": 1.1293961440924276
+          }
+        }
+      },
+      "complete_contributor_support": true,
+      "source_qualification": false,
+      "scientific_acceptance": false,
+      "metric_frame": {
+        "H": 509,
+        "W": 509,
+        "lat_n": 40.270526427667654,
+        "lon_w": 84.0,
+        "dlat_deg": 0.00027252350021119917,
+        "dlon_deg": 0.00035644318175362253
+      },
+      "slope_cells": 214796,
+      "detrend_chart": {
+        "projection": "local orthographic",
+        "minimum_radial_scale": 0.999998541159657,
+        "maximum_linear_distortion_fraction": 1.4588403429716124e-06,
+        "nominal_wavelength_units": "chart metres"
+      },
+      "relief_definition": "1000 m meridian by centre-parallel angular box; bilinear clipped boundaries",
+      "segment_definition": "complete meridian and parallel segments; bilinear endpoints at physical lags",
+      "unmeasured": [
+        "drainage_density",
+        "spectral_beta",
+        "interfluve_shape",
+        "novelty",
+        "full_district_morphology"
+      ]
+    }
+  },
+  "shape_comparison": {
+    "schema": "local-hypsometric-comparison-v1",
+    "role": "generated_measurement_support",
+    "window_m": 1000.0,
+    "sample_m": 50.0,
+    "samples_per_axis": 21,
+    "stride_m": 1000.0,
+    "origin_m": [
+      0.0,
+      0.0
+    ],
+    "curve_levels": [
+      0.0,
+      0.05,
+      0.1,
+      0.15000000000000002,
+      0.2,
+      0.25,
+      0.30000000000000004,
+      0.35000000000000003,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6000000000000001,
+      0.65,
+      0.7000000000000001,
+      0.75,
+      0.8,
+      0.8500000000000001,
+      0.9,
+      0.9500000000000001,
+      1.0
+    ],
+    "eligible_cells": 216828,
+    "eligible_centres": 525,
+    "complete_windows": 475,
+    "spacing_dy_m": 49.99994859099388,
+    "spacing_dx_min_max_m": [
+      49.89785385131836,
+      49.999847412109375
+    ],
+    "support": "Every native cell in the closed interpolation rectangle; outside frame unknown",
+    "plane_slope_p10_p50_p90_m_per_km": [
+      0.2617935095714041,
+      1.056857319393848,
+      1.8292213487675497
+    ],
+    "summaries": {
+      "raw": {
+        "all": {
+          "windows": 475,
+          "nonflat_windows": 475,
+          "numerical_flat_windows": 0,
+          "relief_p10_p50_p90_m": [
+            1.1113844831934103,
+            1.992584345897626,
+            2.5372311463880353
+          ],
+          "hi_p10_p50_p90": [
+            0.11597734619335323,
+            0.37628194751247124,
+            0.6003587205724437
+          ],
+          "mean_fraction_at_or_above": [
+            1.0,
+            0.764239169351953,
+            0.7176178541592082,
+            0.67389425945817,
+            0.6302947845804993,
+            0.584313163862036,
+            0.5371285356247752,
+            0.4901253132832081,
+            0.44472610096670284,
+            0.4001002506265664,
+            0.35584675975653424,
+            0.31235230934479075,
+            0.2697839837689461,
+            0.2281465568683613,
+            0.18654254684329874,
+            0.1462226996061584,
+            0.10908700322234159,
+            0.0749779209929586,
+            0.045919560806778836,
+            0.024461152882205503,
+            0.0022675736961451356
+          ]
+        },
+        "quarters": {
+          "0": {
+            "windows": 118,
+            "nonflat_windows": 118,
+            "numerical_flat_windows": 0,
+            "relief_p10_p50_p90_m": [
+              1.3688898787092285,
+              2.115181413739407,
+              2.6459096007696017
+            ],
+            "hi_p10_p50_p90": [
+              0.1395607680197161,
+              0.40024163998713974,
+              0.6167195882693782
+            ],
+            "mean_fraction_at_or_above": [
+              1.0,
+              0.7920942388254736,
+              0.7433029709058766,
+              0.7008724393712285,
+              0.6575963718820859,
+              0.6135132018909257,
+              0.5689880471962796,
+              0.5230024213075063,
+              0.47886160113762993,
+              0.4330104923325263,
+              0.3892924401398979,
+              0.34501710288635223,
+              0.3033360236750067,
+              0.2610592259502671,
+              0.21809062608094085,
+              0.17402667281601908,
+              0.13384449825127792,
+              0.09339328951919751,
+              0.058418847765094754,
+              0.031611514662362096,
+              0.0022675736961451287
+            ]
+          },
+          "1": {
+            "windows": 115,
+            "nonflat_windows": 115,
+            "numerical_flat_windows": 0,
+            "relief_p10_p50_p90_m": [
+              0.8588023142852421,
+              1.9052077619902548,
+              2.5388087781730633
+            ],
+            "hi_p10_p50_p90": [
+              0.10136430607622618,
+              0.35232434851014766,
+              0.5525347991896752
+            ],
+            "mean_fraction_at_or_above": [
+              1.0,
+              0.7262348417627922,
+              0.6870748299319728,
+              0.645390909987183,
+              0.5981070689145224,
+              0.5494035295277533,
+              0.49665779355220374,
+              0.4463570935620627,
+              0.40108449176772165,
+              0.3586710046337376,
+              0.3163561076604555,
+              0.2751848565513163,
+              0.23602484472049678,
+              0.19808735088238189,
+              0.15981465049788038,
+              0.12377008774524301,
+              0.08989450852804891,
+              0.06155969634230505,
+              0.038016365966676506,
+              0.01967859607611161,
+              0.002267573696145129
+            ]
+          },
+          "2": {
+            "windows": 121,
+            "nonflat_windows": 121,
+            "numerical_flat_windows": 0,
+            "relief_p10_p50_p90_m": [
+              1.416556288173524,
+              2.1009799941379015,
+              2.557821104965683
+            ],
+            "hi_p10_p50_p90": [
+              0.1830945486682806,
+              0.3976652494968816,
+              0.5821673051095047
+            ],
+            "mean_fraction_at_or_above": [
+              1.0,
+              0.8196060793463394,
+              0.7728490845373962,
+              0.7289968328929367,
+              0.6834017353497875,
+              0.6307040722625139,
+              0.5777815258334741,
+              0.5260208766702272,
+              0.4740166038867337,
+              0.42471093120443754,
+              0.374055958471543,
+              0.3245441427259609,
+              0.27561327561327564,
+              0.22656996682970704,
+              0.17934446505875082,
+              0.1354359925788497,
+              0.09675605779501888,
+              0.06203032177058153,
+              0.03296414984726671,
+              0.014579936657858736,
+              0.002267573696145128
+            ]
+          },
+          "3": {
+            "windows": 121,
+            "nonflat_windows": 121,
+            "numerical_flat_windows": 0,
+            "relief_p10_p50_p90_m": [
+              0.6436794797181733,
+              1.823629705499627,
+              2.4594418727580774
+            ],
+            "hi_p10_p50_p90": [
+              0.09705070987314324,
+              0.3490802654777772,
+              0.6224768487956294
+            ],
+            "mean_fraction_at_or_above": [
+              1.0,
+              0.7178276269185363,
+              0.666366822210978,
+              0.6195723468450738,
+              0.5811547759599708,
+              0.5426247634039842,
+              0.503869867506231,
+              0.46376567155787934,
+              0.4236239950525667,
+              0.38277018796499324,
+              0.34255355034575796,
+              0.30362999194168033,
+              0.2633196529300426,
+              0.22619516126009634,
+              0.1883772792863701,
+              0.15123404733794338,
+              0.11551507655403757,
+              0.08271958921309568,
+              0.054196885365716534,
+              0.03191469425235658,
+              0.002267573696145128
+            ]
+          }
+        }
+      },
+      "plane_removed": {
+        "all": {
+          "windows": 475,
+          "nonflat_windows": 475,
+          "numerical_flat_windows": 0,
+          "relief_p10_p50_p90_m": [
+            1.0165337547081243,
+            1.7309922402259874,
+            2.1931639496936493
+          ],
+          "hi_p10_p50_p90": [
+            0.2337984147795537,
+            0.43359303353833717,
+            0.6005378520403016
+          ],
+          "mean_fraction_at_or_above": [
+            1.0,
+            0.9553550543024252,
+            0.9073588733739149,
+            0.8533094641365346,
+            0.7939324501730537,
+            0.7294474280940445,
+            0.6607518796992474,
+            0.5903616183315433,
+            0.5207781358157298,
+            0.4492469268409116,
+            0.38068504594820435,
+            0.3156653538608427,
+            0.2555531686358753,
+            0.20027210884353752,
+            0.15014679556032937,
+            0.10648048693161473,
+            0.0703998090464256,
+            0.04213868003341678,
+            0.022470461868958135,
+            0.00913235469626444,
+            0.0022675736961451356
+          ]
+        },
+        "quarters": {
+          "0": {
+            "windows": 118,
+            "nonflat_windows": 118,
+            "numerical_flat_windows": 0,
+            "relief_p10_p50_p90_m": [
+              1.2927807569309648,
+              1.733960898666557,
+              2.2484232179043957
+            ],
+            "hi_p10_p50_p90": [
+              0.2370892557773867,
+              0.44541661852453396,
+              0.6227142844627964
+            ],
+            "mean_fraction_at_or_above": [
+              1.0,
+              0.9689457703985561,
+              0.9234597793919824,
+              0.8720934701564246,
+              0.8150005765017875,
+              0.7510665283062375,
+              0.6843268380798648,
+              0.6164725777316578,
+              0.5496560206003308,
+              0.4812829086436835,
+              0.4098351204888734,
+              0.34244206157039103,
+              0.2786617471847496,
+              0.21891694530919711,
+              0.16318843921749487,
+              0.1167608286252354,
+              0.07715515584764977,
+              0.044409854337215095,
+              0.022560436604020108,
+              0.008820477343479766,
+              0.0022675736961451287
+            ]
+          },
+          "1": {
+            "windows": 115,
+            "nonflat_windows": 115,
+            "numerical_flat_windows": 0,
+            "relief_p10_p50_p90_m": [
+              0.851566616244645,
+              1.6493700286553383,
+              2.1771515887899784
+            ],
+            "hi_p10_p50_p90": [
+              0.22593303932737943,
+              0.4227803013442136,
+              0.5636741145518726
+            ],
+            "mean_fraction_at_or_above": [
+              1.0,
+              0.9524203884452341,
+              0.899911268855369,
+              0.8425909494232476,
+              0.7788425515133589,
+              0.7096519767327218,
+              0.6379572118702552,
+              0.5654540076900324,
+              0.4918663117420883,
+              0.4172335600907028,
+              0.34869368037069903,
+              0.2837819185645272,
+              0.22614611061816028,
+              0.17483979098885932,
+              0.13084886128364395,
+              0.09184659370994772,
+              0.06114561766735679,
+              0.03845016267376514,
+              0.021906733707975943,
+              0.009208321009563248,
+              0.002267573696145129
+            ]
+          },
+          "2": {
+            "windows": 121,
+            "nonflat_windows": 121,
+            "numerical_flat_windows": 0,
+            "relief_p10_p50_p90_m": [
+              1.2387940311943,
+              1.8179018449174764,
+              2.3780073918628366
+            ],
+            "hi_p10_p50_p90": [
+              0.28457766837685977,
+              0.4468055824955443,
+              0.6010441368624614
+            ],
+            "mean_fraction_at_or_above": [
+              1.0,
+              0.9694533460767235,
+              0.9249639249639253,
+              0.8761267592436426,
+              0.8205056127134054,
+              0.75870017428459,
+              0.690785405071119,
+              0.618597852364086,
+              0.5462228968722477,
+              0.46918161203875486,
+              0.39832461910383976,
+              0.32930417346001756,
+              0.26579336968947354,
+              0.20601188133655668,
+              0.1521335807050092,
+              0.1046831955922865,
+              0.06797099004891213,
+              0.03927962369520812,
+              0.020333202151383966,
+              0.008039579468150903,
+              0.002267573696145128
+            ]
+          },
+          "3": {
+            "windows": 121,
+            "nonflat_windows": 121,
+            "numerical_flat_windows": 0,
+            "relief_p10_p50_p90_m": [
+              0.642796140997569,
+              1.7191209130239866,
+              2.1224364460662377
+            ],
+            "hi_p10_p50_p90": [
+              0.1846552192130577,
+              0.4155430183429692,
+              0.6238326285085756
+            ],
+            "mean_fraction_at_or_above": [
+              1.0,
+              0.9307921515713731,
+              0.8811304135979463,
+              0.8223609002829785,
+              0.7611551507655406,
+              0.6979254511722043,
+              0.6293922527688761,
+              0.560334326568093,
+              0.4946496504938062,
+              0.4284964674575065,
+              0.3650231442439234,
+              0.3062161503719945,
+              0.2507261857911208,
+              0.20052097974175892,
+              0.1537827252112966,
+              0.11216056670602118,
+              0.07503607503607503,
+              0.046288487846929405,
+              0.025055752328479588,
+              0.010457075392140329,
+              0.002267573696145128
+            ]
+          }
+        }
+      }
+    },
+    "acceptance_gate": false,
+    "raw_source_patch_exported": false
+  }
+}

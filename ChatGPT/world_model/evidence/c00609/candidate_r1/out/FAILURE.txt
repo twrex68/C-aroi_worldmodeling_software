@@ -1,0 +1,23 @@
+Traceback (most recent call last):
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\.claude\worktrees\obligations-registry\ChatGPT\world_model\evidence\wa33\common.py", line 38, in dispatch
+    main(args)
+    ~~~~^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\.claude\worktrees\obligations-registry\ChatGPT\world_model\evidence\c00609\candidate.py", line 93, in main
+    model.evolve(4500.,uplift_m_per_year=raw['uplift_rate']*.25,
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        erodibility=p['erodibility']*(.19+.65*focus),diffusivity=p['diffusivity'],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        weathering_m_per_year=p['weathering'],settling_velocity_m_per_year=p['settling_velocity'],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        runoff_m_per_year=1.,threshold_cells=16.)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\.claude\worktrees\obligations-registry\ChatGPT\world_model\evidence\c00209\terrain_history.py", line 470, in evolve
+    self._advance_water(runoff*dt*area)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\.claude\worktrees\obligations-registry\ChatGPT\world_model\evidence\c00209\terrain_history.py", line 383, in _advance_water
+    water = fill_spill(self.surface_m, self.outlets, added,
+                      spacing_m=self.spacing_m, storage_m3=self.water_storage_m3,
+                      flow_partition=self.flow_partition, spill_ports=self.spill_ports)
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\.claude\worktrees\obligations-registry\ChatGPT\world_model\evidence\c00309\cached_basins.py", line 376, in fill_spill
+    raise RuntimeError('Water hierarchy requires diagnosis')
+RuntimeError: Water hierarchy requires diagnosis

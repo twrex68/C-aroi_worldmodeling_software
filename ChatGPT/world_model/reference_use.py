@@ -15,11 +15,30 @@ from .contracts import ContractError
 USE = 'relative_landform_comparison'
 FORBIDDEN = ('absolute_height_fusion', 'calibrated_error_weights',
              'erosion_rate_calibration', 'earth_patch_seed')
+SURFACE_SCALARS = 'level_plain_scalar_comparison'
 
 
 def _require(test, message):
     if not test:
         raise ContractError(message)
+
+
+def validate_scalar_surface_contract(contract):
+    """Permit a canopy-screened surface model to supply level-plain numbers."""
+    from .production_readiness import _bound_evidence
+    _require(isinstance(contract, dict) and contract.get('schema') == 'surface-scalar-reference-v1'
+             and contract.get('source_kind') == 'DSM' and contract.get('permitted_uses') == [SURFACE_SCALARS]
+             and contract.get('no_raw_patch_export') is True, 'Scalar-only DSM reference contract required')
+    _require(contract.get('confidence') == 'canopy_sensitive'
+             and contract.get('absolute_error_sigma_m') is None
+             and contract.get('mask_rule') == 'all_contributing_cells_eligible',
+             'Surface scalar comparison needs complete mask support and explicit canopy uncertainty')
+    _require(all(isinstance(contract.get(key), str) and contract[key].strip()
+                 for key in ('licence', 'datum', 'attribution', 'works_limit', 'cover_date')),
+             'Surface-model measurement needs source, mask and works lineage')
+    for group in ('source_evidence', 'acceptance_evidence'):
+        _bound_evidence(contract.get(group))
+    return contract
 
 
 def validate_use_contract(contract, requested_use=USE):

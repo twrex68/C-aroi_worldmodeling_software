@@ -1,0 +1,42 @@
+Stamp 106    /    C-026    /    13 December 2026
+
+The author preferred C-025 valleys but identified stepped edges, parallel banks and a scooped, scalloped long valley. The separate C-025 reviewers passed controls and tied the standard image pairs. The goal reviewer was unsure about the branch and bench evidence. This record covers the next research proposal only.
+
+How to compare
+
+Start with LONG.png, especially the left channel in the upper pair and the diagonal central valley below. These are the identical windows used to judge C-025. The comparison also retains both C-025 narrow-cut views, the two standard tributary views and the whole range. Coordinates are used only for diagnosis and presentation. The constructor has no stamp IDs, display coordinates or reference images.
+
+trace_r1/out/FLOW0.png and FLOW1.png show C-025 channels with at least 3 square kilometres of contributing area in blue and fixed heights in red. TRACE.json gives transverse profiles centred at the minimum on each sampled row. The large upper channel drains over 100 square kilometres along much of the visible reach. The nearly constant gradients along its flanks and abrupt lips persisted despite the prior changes in direction.
+
+Checks
+
+The first trial incorrectly required fixed heights all the way to the source even before the test channel acquired the threshold area. The second exposed uphill links in the manufactured fork. The test now asserts the main floor from the threshold down and the branch descends along its assigned receivers. The two failures and original test versions are retained. No change to the production graph checks. The 18 manufactured cases cover scoops, treads, parallel walls, a side arm, an inclined plane and subthreshold drainage at 50 by 50, 40 by 32 and 25 by 25 m. Rotation checks exchange pitch and rotate the supplied material field. A new random draw on another grid is not guaranteed to agree.
+
+WALLS.json samples the same parent channel stations in both height fields. The normal comes from two 400 m flow arms with at least 600 m of separation. Sections must fit entirely within the stamp. Both banks must rise by more than 180 m on average between 550 and 900 m on the parent. Step size is the 95th percentile absolute second difference at 50 m intervals along each side. The side difference is the median of the mean absolute gap between banks at matching offsets from 250 to 800 m. Near-mirror sections have less than 30 m of mean gap. These overlapping sections measure sharpness and bilateral similarity. They cannot certify natural valley morphology. All geometry scales are provisional.
+
+Selection
+
+The first build, r3, reduced step size but raised the near-mirror share from 27.29 to 39.27 percent. Three one-cell flags returned and RMS roughness fell to 48.44 m. The next build, r4, carried relief and material contrasts from upstream into the flanks and concentrated local runoff. The near-mirror share fell to 15.66 percent but strong short ribs appeared. Step size was still 15.72 m and RMS roughness rose to 54.38 m.
+
+The final build, r5, limits retreat at abrupt transitions and spreads the effect of small hollows before applying the floor and divide tapers. The resistance input here is a simulated two-scale field with the default seed. Mapped rock resistance would be preferable where available. The field affects retreat and erosion on slopes. There is no random displacement applied to the centreline. Both source hashes were checked against trial_r5 before construction.
+
+The corrected suite passed 18 cases. Test steps measured 36 to 39 percent of the input mean absolute second difference. Rotated tests agreed within 8e-12 m. The stamp uses a simulated field while the rotation tests explicitly supply the same rotated resistance. No other world stamp was tested.
+
+Final comparison                    C-025      C-026
+Sections                            10988      10988
+Step size, metres                   15.93      13.08
+Median side difference, metres      44.08      48.51
+Near-mirror share                   27.29%     22.37%
+Median rise at 600 m               256.86     255.55
+RMS roughness at 350 m              52.81      52.70
+Elongation above 2200 m             2.2813     2.2825
+Steep single-cell flags                 0          0
+1 km straight share                  0.70%      0.80%
+1 km sharp turn share                1.20%      1.29%
+3 km straight windows                  23         32
+
+The upper long valley now shows side gullies breaking up the smooth apron and the lower valley has a less continuous lip. Some ribs and scallops remain, especially near the top left, and the centreline statistics slipped slightly. Long paths are overlapping windows from different drainage graphs, 116204 before and 115207 after. The 1.5 km smoothed RMS difference is 1.76 m. The high area changed from 1436.55 to 1437.21 square kilometres.
+
+All eight checks passed, including 22,828 protected heights and every terminal assignment. The wall proposal held all 39,037 primary samples. Final drainage repair lifted 5,999 cells over one metre and 10 over 25 m. The largest lift was 30.72 m. Maximum receiver angle was 62.55 degrees. The two viewer scripts passed simulated navigation and array checks. Live WebGL rendering remains untested.
+
+Twelve jobs including two retained test failures used 290.54 of 900 owner seconds, 568,290,422 bytes output and peak job memory of 2,994,163,712 bytes. The separate C-025 review packet used 2.02 seconds. Gate warnings cover 25 unlocated rows and unresolved route extents. Both fixes spent. Visual judgment pending. No production change or acceptance.

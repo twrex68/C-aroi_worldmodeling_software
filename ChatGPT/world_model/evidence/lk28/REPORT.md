@@ -1,0 +1,7 @@
+# Plain surrounding the northeastern LP split-outlet lake
+
+Both outlets of the marked northeastern lake reach the same face-connected native water body, partition lake 2. It contains 55,428 cells. The regional lookup at its southern outlet includes the R12-2 shore-plain rule and D-112's two descending routes to sea. The four named interior lakes have their own stages under D-109.
+
+The R12-2 input for the northeastern lake is the mean elevation of its rebuilt surrounding plain, with the lake 35 m below that mean. Using the historical 12-native-cell ring width and today's native plain classification yields 17,627 surrounding plain cells covering 51,528.64 km². Two independent crop sizes identify the same cells. The [coordinates and cell areas](ring_r1/out/RING.npz) index the relevant terrain work. The width is an implementation convention inherited from the existing lake code. Fine terrain and shore assignments govern the final physical sampling.
+
+Both earlier outlet trials have a land elevation on 6,592 of those native ring cells, representing 36.817% of the ring's physical area. The mean across that subset is 142.43 m for the 35 m trial and 209.26 m for the 105 m trial. Their common missing area prevents either subset from determining the full plain mean. The reducer returns a lake level only for a complete supplied surface and supports unequal physical cell areas. The saved trials count as diagnostic coverage. [Source identities, lookup and coverage](ring_r1/out/CHECK.json)

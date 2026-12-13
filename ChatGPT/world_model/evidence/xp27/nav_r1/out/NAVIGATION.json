@@ -1,0 +1,277 @@
+{
+  "profile": {
+    "path": "ChatGPT/world_model/profiles/lp_d111_inland_navigation_v1.json",
+    "sha256": "46ec051112c9ba4870b6ca74bec39c450bf44509439bcbd4200d2ff6f777d6ea"
+  },
+  "inherited_water_controls": {
+    "ChatGPT/world_model/profiles/saral_width_amendment_approval_v1.json": "b7bab5bf54e0bc202f2c975fde576586eef7131b772baff49a9bff6ba9fb114f",
+    "ChatGPT/world_model/profiles/saral_width_depth_direction_v3.json": "f297d60f137f482974ddbfddb2f3d8aaf24e57329ac1bc25def542123d217d05",
+    "ChatGPT/world_model/evidence/saral_width_revision_design_v3.work/SARAL_WIDTH_REVISION_v3.json": "d3b8e1f30e98c69aa6ab6cf3c59b83c35e3a1e54aff22fe3d57169750f8e32a0",
+    "ChatGPT/world_model/evidence/saral_width_revision_design_v3.work/SARAL_WIDTH_REVISION_v3.npz": "22fdf2619f406ab8595413af1d6f765ccf63c1dde9550300de56f2dceeba09ce",
+    "ChatGPT/world_model/profiles/carrand_channel_bed_selection_v1.json": "e407054c82554085582cc5e1014308233970391aa115628fe815cc2edbe1b3be",
+    "ChatGPT/world_model/evidence/carrand_channel_beds_v1.work/CARRAND_CHANNEL_BED_FAMILIES_v1.json": "ad27d05506dcddabfee91368752f59cf71819c8c4799701f2aac288c77e06fe1",
+    "ChatGPT/world_model/evidence/carrand_pool_profile_study_v1.work/CARRAND_POOL_PROFILE_STUDY_v1.json": "dfc4ddcb18491a38bf3c6c3a46bdf7b202bff756106c74e4c05196b00d46b27a",
+    "ChatGPT/world_model/evidence/carrand_channel_beds_v1.work/CARRAND_CHANNEL_BED_FAMILIES_v1.npz": "5018f9bb3a044a08103b3496947d89c500859bc2e431cabc8256b2c12a5f1188",
+    "ChatGPT/world_model/evidence/carrand_outlet_corrected_v3.work/CARRAND_OUTLET_TOPOLOGY_PATCH_v1.npz": "91fb04f6e9141d12ee44780de6ad4849493ce2fec50bf62a0c37551ba1b17275",
+    "ChatGPT/world_model/evidence/carrand_pool_profile_study_v1.work/CARRAND_POOL_PROFILE_STUDY_v1.npz": "7bcb22b799af2ff5ec1db63862eac26a551c1a844a3675ac89272548268d65cd",
+    "v3_new_world/modeling/intermediates/rf1/c1/refit_drymatched_20260918/lp/candidate_transform.json": "c1a587a302b455bed745782a77c9c60e351343d1ccc171893a08de6f600ecf7d",
+    "ChatGPT/world_model/evidence/pc27/nav_r1/out/NAVIGATION.json": "73aa8ce81a86fabaa500b81f9b467867dd4ed89fff1acfa22d14bfd52d567370"
+  },
+  "navigation": {
+    "obligation_id": "OBL-D109-POWERED-NAVIGATION",
+    "propulsion": "powered boat",
+    "itinerary": [
+      "wuran",
+      "osul",
+      "carrand",
+      "saral"
+    ],
+    "both_directions": true,
+    "boat_barrier": "sea_facing_falls",
+    "barrier_transfer": "airship",
+    "route_semantics": "Passage through the established connected system; itinerary does not imply hydraulic flow direction or a direct channel between each pair.",
+    "required_proof": "Check opposing loaded traffic in the same reach, including turns, constrictions and lake entrances at operating flow. Check positive upstream progress at the reference power-to-weight ratio. Verify the connector width and depth hierarchy on comparable water sections.",
+    "hydraulic_validation": false,
+    "schema": "lp-inland-navigation-v1",
+    "authority": "D-111",
+    "source": {
+      "path": "ChatGPT/world_model/evidence/xp27/RULING.md",
+      "sha256": "6c0223b16ecdeedb7abb40e6577690e39edd4a4df7a6e417a993bf9c90bb74fa"
+    },
+    "propulsion_reference": {
+      "obligation_id": "OBL-D111-PROPULSION",
+      "engine": "Illiriac",
+      "benchmark": "Equivalent vessel power-to-weight ratio to the 35-foot cabin cruiser",
+      "reference_boat": "Linssen Grand Sturdy 35.0 AC",
+      "reference_length_ft": 35,
+      "particulars": {
+        "path": "ChatGPT/world_model/evidence/pc27/REFERENCE_BOAT.json",
+        "sha256": "1b9e2ee342553d20cfdd162c9b9802b46aa228a0ed0e9bc49e73a998d968a5f1"
+      },
+      "upstream_passage_required": true,
+      "numeric_power_to_weight": null,
+      "minimum_upstream_speed_km_h": null
+    },
+    "cargo_passing": {
+      "obligation_id": "OBL-D111-CARGO-PASSING",
+      "maximum_length_ft": 80,
+      "maximum_beam_ft": 30,
+      "maximum_length_m": 24.384,
+      "maximum_beam_m": 9.144,
+      "loading_condition": "loaded with cargo",
+      "passage": "Multiple loaded vessels can readily pass one another on the inland route",
+      "minimum_simultaneous_vessels": 2,
+      "loaded_draft_m": null,
+      "under_keel_clearance_m": null,
+      "lateral_clearance_m": null
+    },
+    "connector_hierarchy": {
+      "obligation_id": "OBL-D111-CONNECTOR-HIERARCHY",
+      "narrowest_connector": [
+        "saral",
+        "carrand"
+      ],
+      "strict_water_width_lower_bound_m": 1000,
+      "saral_carrand_design_width_range_km": [
+        1.6,
+        6.0
+      ],
+      "saral_specific_control": {
+        "path": "ChatGPT/world_model/profiles/saral_width_depth_direction_v3.json",
+        "sha256": "f297d60f137f482974ddbfddb2f3d8aaf24e57329ac1bc25def542123d217d05"
+      },
+      "northern_system": [
+        "osul",
+        "wuran",
+        "carrand"
+      ],
+      "northern_relative_size": "much wider and deeper",
+      "required_width_ratio": null,
+      "required_depth_ratio": null
+    }
+  },
+  "two_beams_without_clearance_m": 18.288,
+  "saral_carrand": {
+    "stations": 2600,
+    "width_km": {
+      "sections": 2600,
+      "minimum": 1.6,
+      "length_weighted_median": 3.85144446618909,
+      "maximum": 6.0
+    },
+    "meets_strict_water_width_floor": true,
+    "minimum_width_native_yx": [
+      2221.847098249591,
+      2809.940652568104
+    ],
+    "minimum_width_chainage_km": 820.1936011524937,
+    "mean_section_depth_m": {
+      "sections": 2600,
+      "minimum": 7.162524480889208,
+      "length_weighted_median": 23.12357858161269,
+      "maximum": 75.14347070258161
+    },
+    "maximum_section_depth_m": {
+      "sections": 2600,
+      "minimum": 10.380470262158273,
+      "length_weighted_median": 59.33266015124366,
+      "maximum": 108.90358072837915
+    },
+    "illustrative_fairways": [
+      {
+        "trial_water_depth_m": 1.5,
+        "minimum_known_width_at_depth_m": 1422.1315914156132,
+        "stations_with_width_for_two_beams": 2600
+      },
+      {
+        "trial_water_depth_m": 3.0,
+        "minimum_known_width_at_depth_m": 1347.7557225599546,
+        "stations_with_width_for_two_beams": 2600
+      },
+      {
+        "trial_water_depth_m": 5.0,
+        "minimum_known_width_at_depth_m": 1273.686090165474,
+        "stations_with_width_for_two_beams": 2600
+      }
+    ]
+  },
+  "northern_by_tangent_half_window": {
+    "2": {
+      "stations": 840,
+      "width_km": {
+        "sections": 827,
+        "minimum": 6.5882907058510565,
+        "length_weighted_median": 72.15608470135896,
+        "maximum": 1206.5267852491668
+      },
+      "widths_clipped_at_crop": 13,
+      "minimum_full_bank_width_witness": {
+        "width_km": 6.5882907058510565,
+        "both_banks_in_crop": true,
+        "mean_depth_m": null,
+        "max_depth_m": null,
+        "centre_depth_m": 9.541527075126027,
+        "known_fairway_m": {
+          "1.5": 2196.096901950352,
+          "3.0": 2196.096901950352,
+          "5.0": 2196.096901950352
+        },
+        "native_yx": [
+          1694,
+          4030
+        ],
+        "source": "wuran",
+        "destination": "wuran_osul_confluence",
+        "chainage_km": 0.0,
+        "weight_km": 1.1230867545683616
+      },
+      "mean_section_depth_m": {
+        "sections": 746,
+        "minimum": 25.52016727404516,
+        "length_weighted_median": 38.690105981135154,
+        "maximum": 143.40881169658994
+      },
+      "maximum_section_depth_m": {
+        "sections": 746,
+        "minimum": 40.91724301062621,
+        "length_weighted_median": 47.92589706749167,
+        "maximum": 221.50199915101814
+      },
+      "guide_depth_m": {
+        "sections": 840,
+        "minimum": 9.541527075126027,
+        "length_weighted_median": 46.86323644724153,
+        "maximum": 218.5857125363609
+      },
+      "illustrative_fairways": [
+        {
+          "trial_water_depth_m": 1.5,
+          "minimum_known_width_at_depth_m": 2196.096901950352,
+          "stations_with_width_for_two_beams": 840
+        },
+        {
+          "trial_water_depth_m": 3.0,
+          "minimum_known_width_at_depth_m": 2196.096901950352,
+          "stations_with_width_for_two_beams": 840
+        },
+        {
+          "trial_water_depth_m": 5.0,
+          "minimum_known_width_at_depth_m": 2196.096901950352,
+          "stations_with_width_for_two_beams": 840
+        }
+      ]
+    },
+    "5": {
+      "stations": 840,
+      "width_km": {
+        "sections": 828,
+        "minimum": 6.5882907058510565,
+        "length_weighted_median": 71.55332327480883,
+        "maximum": 1215.623277243271
+      },
+      "widths_clipped_at_crop": 12,
+      "minimum_full_bank_width_witness": {
+        "width_km": 6.5882907058510565,
+        "both_banks_in_crop": true,
+        "mean_depth_m": null,
+        "max_depth_m": null,
+        "centre_depth_m": 9.541527075126027,
+        "known_fairway_m": {
+          "1.5": 2196.096901950352,
+          "3.0": 2196.096901950352,
+          "5.0": 2196.096901950352
+        },
+        "native_yx": [
+          1694,
+          4030
+        ],
+        "source": "wuran",
+        "destination": "wuran_osul_confluence",
+        "chainage_km": 0.0,
+        "weight_km": 1.1230867545683616
+      },
+      "mean_section_depth_m": {
+        "sections": 742,
+        "minimum": 24.533929424517947,
+        "length_weighted_median": 38.731766132486094,
+        "maximum": 143.69542395950583
+      },
+      "maximum_section_depth_m": {
+        "sections": 742,
+        "minimum": 40.91724301062621,
+        "length_weighted_median": 48.200450581786754,
+        "maximum": 221.26697548093574
+      },
+      "guide_depth_m": {
+        "sections": 840,
+        "minimum": 9.541527075126027,
+        "length_weighted_median": 46.86323644724153,
+        "maximum": 218.5857125363609
+      },
+      "illustrative_fairways": [
+        {
+          "trial_water_depth_m": 1.5,
+          "minimum_known_width_at_depth_m": 2196.096901950352,
+          "stations_with_width_for_two_beams": 840
+        },
+        {
+          "trial_water_depth_m": 3.0,
+          "minimum_known_width_at_depth_m": 2196.096901950352,
+          "stations_with_width_for_two_beams": 840
+        },
+        {
+          "trial_water_depth_m": 5.0,
+          "minimum_known_width_at_depth_m": 2196.096901950352,
+          "stations_with_width_for_two_beams": 840
+        }
+      ]
+    }
+  },
+  "southern_method": "Analytic sections at all signed main-channel stations; water width measured bank to bank. Mean depth is transverse mean. Length weighting uses half the neighboring chainage intervals.",
+  "northern_method": "Inland guides only. At each guide station intersect the normal to the local tangent with the corrected wet native raster. Local metric from the C\u00ebaroi transform. Wet pixel edges bound each section. Means and maxima require both banks and signed northern depth in every crossed cell. Crossings into a named lake may lack channel-bed depth. Window choices of two and five stations per side test guide direction sensitivity.",
+  "cargo_screen": "1.5, 3 and 5 m are sensitivity trials for required water depth. Two beams alone give a necessary width. Available northern width at depth counts contiguous known-depth pixels from the guide. Full-length hull manoeuvring, bank and vessel separation, current and operating flow remain unverified.",
+  "upstream_status": "Power-to-weight equivalence is the authored propulsion requirement. Through-water performance requires hull, propulsor, loading and opposing-current data.",
+  "cargo_passing_verified": false,
+  "hydraulic_validation": false,
+  "terrain_changed": false
+}

@@ -1,0 +1,107 @@
+"""Rebuild the v2 equal-stage proof with an independent sparse graph of installed water labels."""
+import argparse
+from collections import Counter,defaultdict
+import os
+from pathlib import Path
+import traceback
+from zipfile import ZipFile
+import numpy as np
+from scipy import ndimage,sparse
+from scipy.sparse.csgraph import connected_components
+from world_model.obligations import declared
+from world_model.lp_fjord_atlas import tile_arrays
+from world_model.lp_fjord_terrain import BLOCK,GROUP
+from world_model.safe_io import load_json,file_identity
+from inlet import atlas,save
+from importlib.util import spec_from_file_location,module_from_spec
+sp=spec_from_file_location("ordinary_dry_readback",Path(__file__).resolve().with_name("check.py"));validator=module_from_spec(sp);sp.loader.exec_module(validator)
+routes,read=validator.routes,validator.read
+
+from heads import encode
+from repair import INDEX,TILE
+
+def verify(args):
+    base=Path(os.environ['CEAROI_ROOT']);declared.require_inside('lp',[0,0,7572,8192],root=base)
+    store,_,seg,water,_,ident,key=atlas.get_inputs()
+    result=read(store,'lp-fjord-exposed-thalwegs-v2',INDEX)
+    assert result['source_identity']==ident and result['atlas_key']==key
+    with read(store,'lp-fjord-exposed-thalwegs-v2',TILE) as z:fields={k:z[k] for k in z.files}
+    g,h,down,term,tide=(fields[k] for k in ('grid_rc','height_m','dry_receiver_index','terminal_index','terminal_water_grid_rc'))
+    proof=routes(g,h,down,term,tide)
+    with np.load(store/result['source']) as pf:
+        roots,stages=pf['root_index'],pf['stage_m'];offset=pf['feature_offsets'];height=pf['floor_m'];km=pf['chainage_m']
+        for f in np.unique(fields['feature']):
+            pick=fields['feature']==f;lo,hi=offset[f:f+2]
+            exact=np.interp(fields['physical_source_station_m'][pick],km[lo:hi],height[lo:hi])
+            np.testing.assert_array_equal(exact.astype('float32'),h[pick])
+        assert np.array_equal(roots[fields['feature']],fields['terminal_source_root'][term])
+    witness=fields['terminal_connected_witness_grid_rc'];points=np.vstack((tide,witness));n=len(tide)
+    expected=np.r_[fields['terminal_water_owner'],fields['terminal_connected_witness_owner']]
+    assert np.array_equal(roots[expected[n:]],fields['terminal_source_root'])
+    observed=np.full(len(points),-1,np.int32)
+    groups=defaultdict(list);dry=defaultdict(list)
+    for j,b in enumerate(points//BLOCK):groups[tuple(b)].append(j)
+    for j,b in enumerate(g//BLOCK):dry[tuple(b)].append(j)
+    archives={};ids=defaultdict(set);read_counts=Counter();memo=set();pending=set()
+    edges=[];borders={};levels=[]
+    allblocks=map(tuple,fields['measured_wet_blocks'])
+    # Also verify dry-only blocks absent from the original wet component census.
+    toread=sorted(set(allblocks)|set(dry))
+    for by,bx in toread:
+        ry,rx=by//GROUP,bx//GROUP;name=atlas.region_name(ry,rx)
+        rel=f'terrain/fjords/s13/atlas-{key}/{name}.npz';tile=store/rel
+        if tile.exists():
+            if name not in archives:
+                receipt=load_json(store/f'releases/fjord-atlas-{key}-{name}.json')
+                assert file_identity(tile)==receipt['files'][rel]
+                archives[name]=ZipFile(tile)
+            zz=archives[name];tag=f'{by%GROUP}_{bx%GROUP}/role.npy'
+            if tag in zz.namelist():role,bed,owner=tile_arrays(zz,by%GROUP,bx%GROUP)
+            else:role=np.zeros((BLOCK,BLOCK),np.uint8);owner=np.full(role.shape,-1,np.int32)
+            read_counts['installed_blocks']+=1
+        else:
+            pending.add(name)
+            bed,win,other,alt,_=seg.render(by,bx)
+            role,ownership,bedflat,_=water.roles(by,bx,bed,win,other,alt,seg.stage)
+            owner=np.full_like(win,-1);owner[role==1]=ownership
+            read_counts['reproduced_blocks']+=1
+        jj=np.array(dry[(by,bx)],int)
+        if len(jj):
+            yy,xx=(g[jj]%BLOCK).T;assert (role[yy,xx]==0).all()
+        physical=role==1;ms=np.full(role.shape,np.nan);ms[physical]=stages[owner[physical]]
+        labels=np.full(role.shape,-1,np.int32)
+        for msw in np.unique(ms[physical]):
+            lc,count=ndimage.label(ms==msw,structure=np.array([[0,1,0],[1,1,1],[0,1,0]],int))
+            on=lc>0;labels[on]=len(levels)+lc[on]-1;levels.extend([float(msw)]*count)
+        hit=np.asarray(groups[(by,bx)],int)
+        if len(hit):
+            iy,ix=(points[hit]%BLOCK).T
+            assert (role[iy,ix]==1).all()
+            np.testing.assert_array_equal(owner[iy,ix],expected[hit]);observed[hit]=labels[iy,ix]
+        for neighbour,myrow,n_side in [((by-1,bx),labels[0],0),((by,bx-1),labels[:,0],1)]:
+            if neighbour not in borders:continue
+            other=borders[neighbour][n_side]
+            valid=(myrow>=0)&(other>=0)
+            if valid.any():edges.extend(np.unique(np.column_stack((myrow[valid],other[valid])),axis=0).tolist())
+        borders[(by,bx)]=(labels[-1].copy(),labels[:,-1].copy())
+    for obj in archives.values():obj.close()
+    assert np.all(observed>=0)
+    labs=np.array(levels);links=np.asarray(edges,int).reshape(-1,2);a,b=links.T;keep=labs[a]==labs[b]
+    graph=sparse.coo_matrix((np.ones(keep.sum(),bool),(a[keep],b[keep])),shape=(len(labs),len(labs))).tocsr()
+    _,region=connected_components(graph,directed=False)
+    np.testing.assert_array_equal(region[observed[:n]],region[observed[n:]])
+    assert (h>fields['terminal_water_stage_m'][term]).all()
+    with np.load(store/result['supersedes']) as prev:
+        k=encode(g);pr=np.argsort(k);ix=pr[np.searchsorted(k[pr],encode(prev['grid_rc']))]
+        np.testing.assert_array_equal(g[ix],prev['grid_rc']);np.testing.assert_array_equal(h[ix],prev['height_m'])
+    proof.update(dry_cells_exact_source_heights=True,prior_terrain_preserved=True,
+           all_terminal_water_pairs_four_connected_at_matching_stage=True,certified_pairs=n,
+           cells_without_current_wet_overlap=len(g),blocks=dict(read_counts),installed_regions=len(archives),
+           pending_regions=sorted(pending),pending_region_count=len(pending),local_water_components=len(levels))
+    save(args.out/'VERIFY.json',proof)
+if __name__=='__main__':
+    ap=argparse.ArgumentParser()
+    for k in ('out','work','root'):ap.add_argument('--'+k,type=Path,required=True)
+    a=ap.parse_args();a.out.mkdir(exist_ok=True,parents=True)
+    try:verify(a)
+    except Exception:(a.out/'FAILURE.txt').write_text(traceback.format_exc());raise

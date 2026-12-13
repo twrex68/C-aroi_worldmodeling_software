@@ -1,0 +1,20 @@
+LP-T001 bounded replay | fresh-chat handoff | 4 December 2026
+
+Use the obligations-registry worktree on codex/lp-ruling-validation. LP-T000 passed. LP-T001 is blocked. The latest cycle closed with zero jobs. Seven required inputs were located in the primary checkout. See ChatGPT/world_model/evidence/t001_04c/PREFLIGHT.json and USAGE.json. The supported adapter still needs the historical native D09 repair path.
+
+Meter first
+For an authorized retry, record the chat ID, baseline and ceiling on the open cycle as in step 1. A dedicated new chat uses a zero baseline; an additional release uses the last completed reading before approval. The meter reads the active queue. At the start of each batch in pwsh:
+
+    $m = & ./ChatGPT/world_model/harness/handoffs/lp_t001_usage.ps1 -AfterTotal 0
+    $m
+    if ($m.action -eq 'WORK') {
+        & $launcher -Ticket LP-T001 -Round $round -Job $job -Worker $worker -Wall $wall -ControlRoot $inputRoot -Python $python
+    }
+
+Use the last absolute total_tokens for -AfterTotal. Charge cycle_used, which includes cached input. WAIT means there is no fresh usable reading. CLOSE ends work. The meter forecasts an unreported call against the 80% halt and reserves two more calls for closing against the full ceiling. A local worker already launched in the same batch consumes worker-seconds. Its execution requires no model polling. Closeout must still use the actual receipt.
+
+Run and close
+1. Under a new release, preserve the old cycle, blocked outcome and receipts. Resume LP-T001 under the queue lock with the new authorized ceiling. The ticket allows 12 jobs, 1,800 total worker-seconds and two fix attempts. Once the adapter and worker exist, bind the variables above to the new round's ticketed launcher, named job, worker, approved wall time, input checkout and project interpreter. Follow ChatGPT/world_model/harness/USAGE.txt.
+2. Under ChatGPT/world_model, start at evidence/jn21/preflight.py, function bounded. It shows the saved D02 strip, D09 constructor, assembly and checkpoint sequence. Exercise the supported district_carver.py adapter, carrying over missing wiring if needed. Use the primary checkout for retained rasters and the branch for code. Look up LP-E008 and LP-E024, declare the actual windows and run through the ticketed launcher.
+3. Compare east_small (96,000 cells, 141 exits) and east_large (260,000 cells, 671 exits) with evidence/pr21/repair_r2/out and the exact height hashes in evidence/jn21/PREFLIGHT.json. Run front-first and plain-first. Interrupt after the front checkpoint and resume, rebuilding only LP-E024. Independently reopen the saved fields, compare bytes and verify drainage. On mismatch record the first differing field and location. The full attempt-26 replay is outside this release.
+4. Close with the evidence path, comparison results, jobs, measured owner-seconds and the latest timestamped cumulative token reading. Include the meter check in the close operation. Record legitimate changes to the ledger and regenerate the dashboard. Leave the next ticket queued.

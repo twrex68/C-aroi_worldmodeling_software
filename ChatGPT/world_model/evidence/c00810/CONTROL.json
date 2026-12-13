@@ -1,0 +1,39 @@
+{
+  "jobs": [
+    {
+      "output_bytes": 268435456,
+      "wall_seconds": 300,
+      "memory_bytes": 4294967296,
+      "worker": "ChatGPT/world_model/evidence/c00810/candidate.py",
+      "sha256": "b56926723bc8ba1631f67b80d06e5caaeecb3daba44d15df9bc12ece6423e002",
+      "id": "candidate_r1"
+    },
+    {
+      "sha256": "871fba96359a2abdea428856e95cd0952c0e8e0e2c689e6e771164ae402a554f",
+      "memory_bytes": 4294967296,
+      "wall_seconds": 80,
+      "id": "diagnose_r1",
+      "worker": "ChatGPT/world_model/evidence/c00810/diagnose.py",
+      "output_bytes": 268435456
+    },
+    {
+      "wall_seconds": 180,
+      "output_bytes": 268435456,
+      "sha256": "d9f91c0f3ce61131f205ba7a646ac5d92c1b7315033441a53e4056c4fc795e70",
+      "memory_bytes": 4294967296,
+      "id": "candidate_r2",
+      "worker": "ChatGPT/world_model/evidence/c00810/refine.py"
+    },
+    {
+      "sha256": "e374e7a07a38aedea2d0ca3b751dd7d8294e778053c59bcf04aaf4d9ce82d722",
+      "memory_bytes": 4294967296,
+      "wall_seconds": 110,
+      "id": "verify_r1",
+      "output_bytes": 268435456,
+      "worker": "ChatGPT/world_model/evidence/c00810/independent.py"
+    }
+  ],
+  "attempts_started": 0,
+  "layouts_started": 0,
+  "authority": "C-008 only, 900 owner seconds total. Builder and verifier share this ledger."
+}

@@ -1,5 +1,9 @@
 # District reference banks for terrain generation, 12 November 2026
 
+## Current amendment, 29 November 2026
+
+The author adopted [use-specific reference qualification and carver readiness](obligations/records/CARVER_READINESS_POLICY_2026-11-29.md). The count, area and continental numbers below remain long-term library targets. They no longer universally gate bounded carver development or LP dispatch. Usually 2-4 strong development examples plus an independent comparison are starting guidance, not quotas; source extent and verification follow the actual landform and measurement. Further collection follows demonstrated test needs. All authored terrain controls, existing source permissions, native 50 m requirements and approved F3 quality remain binding. The original policy and its history are preserved below.
+
 ## Author correction, active
 
 > That was a requirement for fitting calculations to see if models could reproduce and join Earth terrain in a test area to prove erosion, carving, stiching, smoothing, and preservation.

@@ -6,6 +6,8 @@ Why it exists: for three and a half months rulings were written as prose in date
 
 ## Use
 
+The four named lake lookups use their approved individual bed footprints. Basin lookups include the ruled source and receiving ground. The October routing arrows establish direction and immediate receivers. Fifteen physical corridors remain unresolved. The D-111 registry includes the exact native footprint of each of the eight individual terrain rulings. The inland route carries the Illiriac propulsion, loaded cargo passing and connector width and depth requirements. The dedicated outlines still govern the fjord district and rift floor. [Routing evidence](../../terrain_registry_review_20261125/ROUTING_SOURCES.md) · [Current LP carry-over](../evidence/xp27/CARRY_OVER_LP.json) · [Native binding and navigation checks](../evidence/xp27/REPORT.md)
+
 Run from the repository root.
 
 ```powershell
@@ -16,8 +18,8 @@ A place is a district instance (LP-E008), a range (LP-R05), a region (LP-7), a b
 
 | File | What it is |
 |---|---|
-| `REGISTRY.json`, `REGISTRY.csv` | The rows. 334 decisions recorded, 289 current obligations. The two files hold the same rows; edit the JSON and regenerate or edit both |
-| `CROSSWALK.json` | 479 names for places on the Lishan and Palantine sheet, each resolved to one locator. Rebuilt by `build_crosswalk.py` |
+| `REGISTRY.json`, `REGISTRY.csv` | Authored decisions and their source references. Edit the JSON and regenerate the CSV projection. Its trailing `author_verbatim` column holds the quoted text recorded in the JSON, including line breaks. Current counts are in the JSON metadata. |
+| `CROSSWALK.json` | 488 names for places on the Lishan and Palantine sheet, each resolved to one locator. Rebuilt by `build_crosswalk.py` |
 | `lookup_place.py` | "What has the author ruled about this place?" Always exits 0 |
 | `check_region.py` | The same check for a box or instance, as a pass or fail |
 | `obligations_gate.py` | The launcher gate. Refuses a job whose declared region overlaps a ruling the inputs do not carry |
@@ -86,4 +88,4 @@ For a new evidence round, the v4 owner checks its own affirmative gate receipt b
 - The gate tests overlap of place. It does not test that the output honours the ruling; that needs ruling tests, which are not written.
 - The v4 owner checks new evidence jobs. The closed launcher list preserves the historical v1 to v3 calls.
 - Rulings about drainage routes are located by their basins, not by the route between a basin and its receiving water. Several rows about one fjord sub-district are located by the whole fjord district mask and over-refuse.
-- Answered by the author on 25 November (records/AUTHOR_ANSWERS_2026-11-23.md): LP-ISL-097 is one of the Isles of Fain; P1 and P4 follow the 4 October routing; LP-8 is on the collision-front side. The six large LP ranges are named from the author's labelled picture (LP-R03 Kav Oritha, LP-R04 Kav Alar, LP-R05 Num Ista). Open: the northern part of LP-E021.
+- Answered by the author on 25 November (records/AUTHOR_ANSWERS_2026-11-23.md): LP-ISL-097 is one of the Isles of Fain; P1 and P4 follow the 4 October routing; LP-8 is on the collision-front side. The six large LP ranges are named from the author's labelled picture (LP-R03 Kav Oritha, LP-R04 Kav Alar, LP-R05 Num Ista). The [27 November author map](records/lp_geology_20261127/RULING.md) settles the northern extent and defines the slight overlap with fjord country near Wuran and Osul.

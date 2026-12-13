@@ -1,0 +1,116 @@
+{
+  "schema": "lp-terrain-component-disposition-v1",
+  "date": "2026-12-01",
+  "authority": "Author: remove and retire identified material, incorporate retained components, cold-archive noncritical history; architecture for review.",
+  "architecture_state": "PROPOSED_FOR_AUTHOR_REVIEW",
+  "components": [
+    {
+      "role": "approved fjord construction and exact reference",
+      "path": "approved_constructions/lp_f3_v5.json",
+      "disposition": "KEEP_AND_USE_COMPLETE_CONSTRUCTION",
+      "limit": "Exact F3 approval does not accept descendants or every district class."
+    },
+    {
+      "role": "rulings and terrain ownership",
+      "paths": [
+        "obligations/REGISTRY.json",
+        "lp_terrain_bindings.py",
+        "lp_district_window.py",
+        "profiles"
+      ],
+      "disposition": "KEEP_AND_INCORPORATE",
+      "limit": "Binding success is not terrain carving."
+    },
+    {
+      "role": "lake beds, water stages and authored river systems",
+      "paths": [
+        "lp_named_lake_controls.py",
+        "lp_waterway.py",
+        "lp_north_waterway.py",
+        "lp_channel_spine.py",
+        "lp_north_confluence.py"
+      ],
+      "disposition": "KEEP_AND_INCORPORATE",
+      "limit": "Preserve fixed controls; integrate into real district relief. Cargo detail review follows hydrology carving."
+    },
+    {
+      "role": "level and rolling plains",
+      "paths": [
+        "network_first.py",
+        "district_carver.py",
+        "profiles/level_plain_registered_ranges_v1.json"
+      ],
+      "disposition": "KEEP_WITH_EXISTING_PRODUCER_DEPENDENCIES",
+      "limit": "Retain actual v130/v153 and imported version dependencies. Do not infer obsolete from version age."
+    },
+    {
+      "role": "material history, finite basin and lateral process helpers",
+      "paths": [
+        "terrain_history.py",
+        "terrain_basins.py",
+        "terrain_lateral.py"
+      ],
+      "disposition": "KEEP_AS_EXPERIMENTAL_COMPONENTS",
+      "limit": "Conservation/regression tests do not validate whole-model landforms or coefficients. Not the default accepted terrain generator."
+    },
+    {
+      "role": "reference data and measurement contracts",
+      "paths": [
+        "reference_use.py"
+      ],
+      "disposition": "KEEP_AND_INCORPORATE",
+      "limit": "Use accepted Boulder and class references where applicable. New collection only when a bounded test identifies a real gap."
+    },
+    {
+      "role": "checkpoints, storage, ownership and saved-output verification",
+      "paths": [
+        "checkpoint.py",
+        "completion.py",
+        "safe_io.py",
+        "lp_production_store.py",
+        "owned_process_v4.py"
+      ],
+      "disposition": "KEEP_AND_INCORPORATE",
+      "limit": "Use existing implementation; do not create another parallel framework."
+    },
+    {
+      "role": "focused regression tests and failure witnesses",
+      "paths": [
+        "tests/test_lp_waterway.py",
+        "tests/test_north_waterway.py",
+        "tests/test_terrain_quality.py",
+        "tests/test_native_terrain_growth.py",
+        "tests/test_terrain_history.py",
+        "tests/test_terrain_basins.py",
+        "tests/test_terrain_lateral.py"
+      ],
+      "disposition": "KEEP",
+      "limit": "Some helpers remain in retired experiment modules. Retain imports and exact witness restoration; do not delete whole modules blindly."
+    },
+    {
+      "role": "failed whole-family terrain outputs",
+      "paths": [
+        "F:/LP-terrain/ChatGPT/world_model/evidence/lv87",
+        "F:/LP-terrain/ChatGPT/world_model/evidence/qr91",
+        "F:/LP-terrain/ChatGPT/world_model/evidence/cd106",
+        "F:/LP-terrain/ChatGPT/world_model/evidence/ad107",
+        "F:/LP-terrain/ChatGPT/world_model/evidence/tf111"
+      ],
+      "disposition": "RETIRED_AS_TERRAIN_INPUTS_HISTORICAL_COLD_CUSTODY",
+      "limit": "Preserve source and failure evidence. Geometry ancestry must remain declared. Helpers may still be imported."
+    },
+    {
+      "role": "installed Landlab 2.11 environment",
+      "path": "F:/LP-terrain/ChatGPT/world_model/evidence/ph115/dependencies_r1/out/environment",
+      "disposition": "KEEP_FOR_PROPOSED_PUBLIC_OPERATOR_ADAPTER",
+      "limit": "No new installation. Public SPACE requires supported single-receiver routing; adapter and family applicability remain unproved."
+    }
+  ],
+  "cargo_policy": {
+    "authored_dimensions_preserved": true,
+    "illustrative_5m_trial_is_build_gate": false,
+    "detailed_review": "AFTER_HYDROLOGY_CARVING"
+  },
+  "cold_storage": "F:/LP-terrain/cold-archives/terrain-20261201-ar01e",
+  "historical_copy_policy": "Do not irreversibly discard unique history. Hash-verify archive members before pruning live historical copies; protect unresolved current consumers."
+}

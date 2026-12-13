@@ -1,0 +1,24 @@
+Cutover verification, 9 December 2026
+
+Final ticket snapshot 9463a914f. No historical launcher, gate or test
+was edited during retirement. The first-attempt declaration added beside
+the archived LP-T002R launcher matches the original round's frozen hash.
+See ARCHIVE-INVENTORY.txt for the test dependencies and proposed set.
+
+The first two supervisor admissions stopped before running tests (receipt
+stem mismatch, then report stem in the output parent). The first admitted
+run ran 47 tests with two failures, seven errors and zero skips. The retained
+launcher lacked an adjacent declaration, Numba could not create long cache
+filenames, and a nested CLI exit was 101 instead of the expected 7.
+
+The second run used the original declaration copy, extended-length cache
+path, and the historical four-CPU allocation for nested CLI processes.
+All 47 tests passed with zero skips in six unchanged modules. See
+tests_r2/out/RESULT.json and the two owner receipts. No terrain job ran.
+
+The supplied and installed loop.py have identical SHA-256
+978d13c07f13cba9a2cc76ffc0e7667dc2f17432184191323f6197a27f80ccac.
+Status returned zero candidates and seconds and “No author release is
+recorded.” No database or board was created. The historical template
+still reserves and settles ticket budgets. Future candidate jobs must
+retain the geographic gate and owner accounting without reopening QUEUE.

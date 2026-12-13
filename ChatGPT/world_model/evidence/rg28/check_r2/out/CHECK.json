@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "prior_rows": 407,
+  "registry_rows": 410,
+  "coordinate_lookups": {
+    "2349,7130": [
+      "OBL-D116-LP-24-74-CHANNEL-STAGES",
+      "OBL-D116-LP-FULL-BUILD",
+      "OBL-D117-LP-PRODUCTION-STORE"
+    ],
+    "2990,5600": [
+      "OBL-D116-LP-FULL-BUILD",
+      "OBL-D117-LP-PRODUCTION-STORE"
+    ]
+  },
+  "policy": {
+    "schema": "lp-production-retention-v1",
+    "authority": "D-117",
+    "author_words": "Use F:\\LP-terrain, up to 1 TB. Keep final terrain and water tiles, drainage controls and restart data; regenerate temporary work when needed.",
+    "destination": "F:\\LP-terrain",
+    "cap_bytes": 1000000000000,
+    "min_free_bytes": 68719476736,
+    "audit_interval_bytes": 50000000000,
+    "retain": [
+      "terrain",
+      "water",
+      "drainage_controls",
+      "restart"
+    ],
+    "temporary": "regenerate",
+    "local_evidence_budget": "separate"
+  },
+  "registry_sha256": "dcf11079174b0427ba1c063bbaf395f43bfa5dbf260bc793daf14c729fe8df77"
+}

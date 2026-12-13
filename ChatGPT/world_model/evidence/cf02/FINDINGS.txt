@@ -1,0 +1,107 @@
+Exact-control repair and coupled canyon resume - 2 December 2026
+
+COMPARISON DELIVERED; CANDIDATE FAILED CONNECTION AND VISUAL GATES
+
+The reconstruction error was fixed without relaxing the exact surface check.
+The verified 200 m restart was reused; its 24 updates were not repeated. All
+24 remaining 100 m updates and 24 native 50 m updates completed. The final
+769-square connected state and 641-square visible window are retained. The
+full comparison covers 32 x 32 km between outer cell centers at 50 m spacing;
+raster outer extent is 32.05 x 32.05 km.
+
+The prescribed final receiving-route check failed. Generation stopped there.
+No terrain repair, new forcing, rate change or extra evolution was applied.
+An additional bounded READ-ONLY job loaded the saved 50 m state and exported
+the requested comparison, visibly labelled failed. It performed zero terrain
+updates. Numerical failure is retained; the renderer does not confer a pass.
+
+What is verified
+
+The numerical repair first sets bed=target-old_cover, then cover=target-bed.
+It requires exact target recovery, nonnegative cover and at most one floating-
+point increment of cover adjustment at the bed/target scale; it rejects cases
+requiring more. Invalid input causes no partial writes. Regression examples
+expose the old defect and include negative/zero elevations, untouched nonfixed
+samples and three rejection cases. The original target is never changed.
+
+Actual 100 m reconstruction had two naive sum mismatches, maximum 2.842e-14 m;
+50 m had 92, maximum 2.274e-13 m. Both were corrected before any update. Maximum
+cover adjustment was about 1.14e-13 m. The explicitly recorded solid roundoff
+adjustments were +1.947e-7 and -4.909e-9 m3. These are reconstruction arithmetic,
+not modeled weathering, erosion or deposition. Every subsequent update kept
+the protected heights exact, including all 12,510 final control samples.
+
+Baseline reproduced exactly. All stages passed the unchanged model's finite
+stock, fixed-surface and relative water/solid-budget checks. Saved stage
+bedrock, cover, displacement and water/pending stocks read back exactly. The
+final restart also passed NativeLandscape.load/check in the read-only job.
+Native float64 GeoTIFF readback is exact. Original F3 terrain/image and author
+registry identities remain unchanged; the confirmed F3 renderer reproduces
+the original reference pixels exactly, at its actual 26 x 22 km coverage.
+
+Connection failure
+
+The two existing head witnesses use the same dominant-downhill BED route
+check as previous fixtures. Baseline reaches the western edge. Candidate
+routes instead end at full-grid row/column (278,315) after 407 links and
+(549,262) after 462 links: local x/y (12550,10700) and (9900,24250) metres.
+Both are interior terminals. The exact main-course floor controls alone did
+not preserve this receiving-route behavior as surrounding terrain evolved.
+
+This proves failure of the stipulated two-witness dominant-bed-route gate.
+It does not prove that every multiple-flow branch or finite-water overflow
+connection is blocked. No alternate test is substituted for the failed gate;
+no navigation, waterway or hydraulic acceptance is claimed.
+
+Visual assessment
+
+The whole before/after and drainage plate were inspected at native scale.
+The candidate has considerably more dissection and projecting/intervening
+ground than the original smooth ribbons. However, conspicuous angular and
+scalloped scarps, repeated raking marks and broad featureless uplands remain.
+It does not meet the approved F3 fidelity. The coarse-to-fine reconstruction,
+discrete release operators and initial block geometry are plausible factors,
+but this run does not isolate their individual contributions. Do not label
+one of them the proven sole cause or automatically run more variants.
+
+The diagnostic basin colors show dominant receivers only; runoff calculations
+use multiple receivers. The blue overlay marks area/convergence criteria,
+not an authored river map, measured channel width or accepted hydrography.
+
+Scientific limits
+
+Coefficients and development durations are inherited test settings, not
+Earth-calibrated rates or world ages. Stages have valid within-stage budgets;
+resolution transfers are explicitly reconstructed states, not conservative
+continuous history. Their recorded solid-stock differences are approximately
+-5.7314e9 and -2.8658e9 m3 (including changed grid support and control fitting).
+Water transfer stock totals agree. Unspent geometric bank credits are reset
+and recorded. These limitations prevent claiming a validated physical history.
+Single seed/context, no real LP dispatch, no class qualification or coverage
+expansion. F3 and specific rulings remain protected; production modules were
+not changed. No rejected surface becomes an accepted initialization seed.
+
+Files and preservation
+
+review_r1/out/FULL-COMPARISON.png: original baseline, completed failed candidate,
+and unchanged F3 at one source pixel per displayed pixel.
+review_r1/out/BASELINE-50m.tif and CANDIDATE-50m.tif: native float64 elevations
+in manufactured local metres, no Earth/LP georeferencing. Candidate metadata
+states the required-check failure. DRAINAGE-REVIEW.png supplies context.
+test_r1/out/STAGE-50m.npz is the complete native restart; STAGE-100m.npz and
+the original ce02 200 m state remain. Raw failures and identities are retained.
+Code was committed before the resumed run (ae6a397f8); read-only review code
+was committed separately (c0ecbe56e). No further terrain run is released.
+
+Resources
+
+Resumed numerical job: 103.448 s, 826,695,680-byte reported peak memory,
+47,251,008 work/output bytes. Read-only review: 10.052 s, 409,210,880-byte
+peak, 17,897,692 bytes. Both one CPU, all processes stopped; no GPU/install.
+Including prior ce02: 142.564 owned seconds, 68,485,872 bytes (65.31 MiB),
+maximum job peak 938,647,552 bytes (0.874 GiB). Within the original 600 s,
+4 GiB and 256 MiB limits. Preparation/inspection time is not included.
+
+Product value: exact-control reconstruction repaired and tested; the requested
+complete native comparison and restart now exist. The terrain candidate is
+rejected, with routing and visible landform failures exposed, not concealed.

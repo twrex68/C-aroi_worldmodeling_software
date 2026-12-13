@@ -1,0 +1,63 @@
+{
+  "schema": "lp-inland-navigation-v1",
+  "authority": "D-111",
+  "source": {
+    "path": "ChatGPT/world_model/evidence/xp27/RULING.md",
+    "sha256": "6c0223b16ecdeedb7abb40e6577690e39edd4a4df7a6e417a993bf9c90bb74fa"
+  },
+  "propulsion_reference": {
+    "obligation_id": "OBL-D111-PROPULSION",
+    "engine": "Illiriac",
+    "benchmark": "Equivalent vessel power-to-weight ratio to the 35-foot cabin cruiser",
+    "reference_boat": "Linssen Grand Sturdy 35.0 AC",
+    "reference_length_ft": 35,
+    "particulars": {
+      "path": "ChatGPT/world_model/evidence/pc27/REFERENCE_BOAT.json",
+      "sha256": "1b9e2ee342553d20cfdd162c9b9802b46aa228a0ed0e9bc49e73a998d968a5f1"
+    },
+    "upstream_passage_required": true,
+    "manufacturer_reference": {
+      "url": "https://www.linssenyachts.com/en/latest-news/new-for-sale-grand-sturdy-35-0-ac-3910.html",
+      "hull_number": 3910,
+      "listed_engine": "Volvo Penta D2-50",
+      "rated_engine_power_kw": 37.5,
+      "rated_engine_rpm": 3000,
+      "nominal_displacement_kg": 9000,
+      "rated_kw_per_nominal_metric_tonne": 4.17,
+      "standard_specification_engine": "Volvo Penta D2-75",
+      "standard_engine_power_kw": 55.0,
+      "standard_engine_rpm": 3000,
+      "standard_kw_per_nominal_metric_tonne": 6.11,
+      "basis": "The hull-specific listing supplies the lower reference rating. The model's standard table gives the higher rating and approximate displacement without a loading condition. Use the lower ratio for a conservative engineering case. The author defines equivalence to the reference vessel without fixing an exact rating."
+    },
+    "minimum_upstream_speed_km_h": null
+  },
+  "cargo_passing": {
+    "obligation_id": "OBL-D111-CARGO-PASSING",
+    "maximum_length_ft": 80,
+    "maximum_beam_ft": 30,
+    "maximum_length_m": 24.384,
+    "maximum_beam_m": 9.144,
+    "loading_condition": "loaded with cargo",
+    "passage": "Multiple loaded vessels can readily pass one another on the inland route",
+    "minimum_simultaneous_vessels": 2,
+    "loaded_draft_m": null,
+    "under_keel_clearance_m": null,
+    "lateral_clearance_m": null
+  },
+  "connector_hierarchy": {
+    "obligation_id": "OBL-D111-CONNECTOR-HIERARCHY",
+    "narrowest_connector": ["saral", "carrand"],
+    "strict_water_width_lower_bound_m": 1000,
+    "saral_carrand_design_width_range_km": [1.6, 6.0],
+    "saral_specific_control": {
+      "path": "ChatGPT/world_model/profiles/saral_width_depth_direction_v3.json",
+      "sha256": "f297d60f137f482974ddbfddb2f3d8aaf24e57329ac1bc25def542123d217d05"
+    },
+    "northern_system": ["osul", "wuran", "carrand"],
+    "northern_relative_size": "much wider and deeper",
+    "required_width_ratio": null,
+    "required_depth_ratio": null
+  },
+  "required_proof": "Check opposing loaded traffic in the same reach, including turns, constrictions and lake entrances at operating flow. Check positive upstream progress at the reference power-to-weight ratio. Verify the connector width and depth hierarchy on comparable water sections."
+}

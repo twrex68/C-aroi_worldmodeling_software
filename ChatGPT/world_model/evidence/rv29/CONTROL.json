@@ -1,0 +1,48 @@
+{
+  "round": "rv29",
+  "authority": "D-121, author, 27 November 2026. Prepare the corrected bank and dry valley in the LP-F4 795 family as a scoped registry amendment.",
+  "jobs": [
+    {
+      "wall_seconds": 300,
+      "id": "locate_r1",
+      "worker": "ChatGPT/world_model/evidence/rv29/locate.py",
+      "output_bytes": 27262976,
+      "memory_bytes": 4294967296,
+      "sha256": "977796ac9b93cfb95c6daae1f7faf5db2f91f2054775a7147f018c1eee2dc8e7"
+    },
+    {
+      "id": "prepare_r1",
+      "sha256": "ad4bfc262b5f2fae0c92c73864e7a3c4b971c065aed3dcec4028511c271f3c6a",
+      "output_bytes": 27262976,
+      "worker": "ChatGPT/world_model/evidence/rv29/prepare.py",
+      "wall_seconds": 300,
+      "memory_bytes": 4294967296
+    },
+    {
+      "memory_bytes": 4294967296,
+      "worker": "ChatGPT/world_model/evidence/rv29/validate.py",
+      "output_bytes": 27262976,
+      "wall_seconds": 360,
+      "id": "validate_r1",
+      "sha256": "cd7159b27b35a0fa3b93d147203b5125bf9c6db3f54faeff78a081f58c1d7890"
+    },
+    {
+      "memory_bytes": 4294967296,
+      "output_bytes": 27262976,
+      "id": "activate_r1",
+      "sha256": "85d87804151f0185526beb9a08056beb6b9c2fe128c1b5c989925f63f412f288",
+      "worker": "ChatGPT/world_model/evidence/rv29/activate.py",
+      "wall_seconds": 300
+    },
+    {
+      "wall_seconds": 360,
+      "id": "activecheck_r1",
+      "output_bytes": 27262976,
+      "memory_bytes": 4294967296,
+      "worker": "ChatGPT/world_model/evidence/rv29/activecheck.py",
+      "sha256": "1347b2957204679a06125f3a696c5c0bcd8bd14344a6ce3ae01b7f50dc9c8e97"
+    }
+  ],
+  "attempts_started": 0,
+  "layouts_started": 0
+}

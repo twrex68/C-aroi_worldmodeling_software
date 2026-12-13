@@ -1,0 +1,43 @@
+# Goal review rubric · progress v1
+
+Judge the change from its parent on the one requested defect. Approval means significant progress. It never declares the terrain finished or author-approved.
+
+Use the same rule on every pair, in this order.
+
+1. Check the protected features. A verified loss of a named tributary connection or a protected bench rules out a pass, even when the picture improves. Record revise and identify the loss. Missing or ambiguous evidence about a required protection gives unsure. The controller independently vetoes a failed fixed check or unsupported claim.
+2. Decide whether the blind visual evidence identifies a meaningful improvement on the requested defect at the matched review scale. A viewer should be able to locate it and say what changed. A count or height delta alone cannot demonstrate visual progress. A tie with unchanged target evidence calls for revise. Conflicting or insufficient evidence calls for unsure.
+3. Pass when there is a meaningful visible gain on the target, the available target measurements support it, the required checks pass and the protected features hold. An inherited defect, an incomplete fix or a remaining refinement belongs in the follow-up note. None by itself is a reason to withhold a pass. Revise if the gain is trivial, off-target or comes at the cost of a protected feature. Reserve reject for evidence that repeating the underlying approach would be futile.
+
+Return one disposition (pass, revise, reject or unsure), the gain or its absence, the protection evidence and any remaining work. Distinguish an inherited defect from a new regression. Do not infer an author verdict or authorize a run.
+
+{
+  "target": "Reduce unnaturally regular step cuts in canyon walls while retaining visible fine relief and tributary branching.",
+  "visual": {
+    "candidate_side": "B",
+    "review": "B ranks higher. It retains more fine relief and branching across the central canyon walls; A has conspicuous block-shaped artifacts that obscure those features. B still has regular, repeated terrace bands, especially along the upper and right-hand walls, unlike the more irregular Earth guides."
+  },
+  "verification": {
+    "named_heads_traced": 23,
+    "connected_heads": {
+      "parent": 4,
+      "candidate": 4
+    },
+    "lost_named_heads": [],
+    "changed_terminal_heads": [],
+    "fixed_heights_exact": true,
+    "longest_continuous_bench_m": {
+      "parent": 350,
+      "candidate": 350
+    },
+    "protected_bench_minimum_m": 350,
+    "changed_cells": 29086,
+    "mean_absolute_wall_second_difference_east_west_m": {
+      "parent": 12.40210820556594,
+      "candidate": 11.070446351814226
+    },
+    "flat_platform_cell_percent": {
+      "parent": 59.73,
+      "candidate": 0.11
+    }
+  }
+}

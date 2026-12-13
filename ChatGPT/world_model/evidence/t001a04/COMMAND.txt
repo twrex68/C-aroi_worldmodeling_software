@@ -1,0 +1,20 @@
+Run from the obligations-registry worktree root in PowerShell, in the fresh LP-T001A chat.
+
+$control = (Resolve-Path '../../..').Path
+$python = Join-Path $control 'ChatGPT/world_model/.venv/Scripts/python.exe'
+$round = 'ChatGPT/world_model/evidence/t001a04'
+$env:PYTHONPATH = (Resolve-Path 'ChatGPT').Path + ';' + (Resolve-Path 'v3_new_world/modeling/scripts').Path
+foreach ($place in 'LP-E008','LP-E024') {
+    & $python -B 'ChatGPT/world_model/obligations/lookup_place.py' $control $place
+    if ($LASTEXITCODE) { throw "Lookup failed for $place" }
+}
+& $python -B -m world_model.harness.queue open LP-T001A
+if ($LASTEXITCODE) { throw 'Ticket did not open' }
+foreach ($size in 'small','large') {
+    & (Join-Path $round 'run_job.ps1') -ControlRoot $control -Python $python -Round t001a04 -Ticket LP-T001A -Job ($size+'_r1') -Worker ($round+'/replay.py') -Wall 300 -Bytes 25165824
+    if ($LASTEXITCODE) { throw "Stopped on $size" }
+    Get-Content -LiteralPath (Join-Path $round ($size+'_r1/out/RESULT.txt'))
+}
+
+The launcher stops before reservation on a refused declaration. Read the job's
+precheck.obligations.json there. Stop the sequence on refusal or first mismatch.

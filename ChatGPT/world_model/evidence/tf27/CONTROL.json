@@ -1,0 +1,40 @@
+{
+  "round": "tf27",
+  "authority": "27 November 2026. Author instructs Codex to proceed. D-112 permits additional tributaries to form through terrain around the mandatory routes. Trace contributors on the saved divergent-valley and divide terrain.",
+  "attempts_started": 0,
+  "layouts_started": 0,
+  "jobs": [
+    {
+      "sha256": "f30657e0d585f22d174ac2554e070cab5262e6bbd715f508a5bf7ba7f8880d87",
+      "id": "feeders_r1",
+      "output_bytes": 27262976,
+      "worker": "ChatGPT/world_model/evidence/tf27/build_feeders.py",
+      "memory_bytes": 4294967296,
+      "wall_seconds": 450
+    },
+    {
+      "wall_seconds": 400,
+      "memory_bytes": 4294967296,
+      "worker": "ChatGPT/world_model/evidence/tf27/check_feeders.py",
+      "output_bytes": 27262976,
+      "sha256": "28dfacddb4a2342abd501ee1c04e02d416e4184ed5f665505c2948c70c7566fc",
+      "id": "check_r1"
+    },
+    {
+      "output_bytes": 27262976,
+      "wall_seconds": 400,
+      "sha256": "abcdb5a9189174abbedb409964f77f19a515f238bd92b6d3fdb0b12df3ccfe6b",
+      "memory_bytes": 4294967296,
+      "worker": "ChatGPT/world_model/evidence/tf27/check_feeders.py",
+      "id": "check_r2"
+    },
+    {
+      "worker": "ChatGPT/world_model/evidence/tf27/entry_feeders.py",
+      "sha256": "7d036bd2a8691456f9d9091f44f90b8cfef6db57e67298e073f83bde13fdd64b",
+      "wall_seconds": 440,
+      "id": "entry_r1",
+      "output_bytes": 27262976,
+      "memory_bytes": 4294967296
+    }
+  ]
+}

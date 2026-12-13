@@ -1,0 +1,92 @@
+Using the drainage-guided valley operator
+
+Import refine_valleys and ValleyScale from world_model.production_research.valley_refinement. This is an opt-in research module with no file I/O. It uses NumPy, SciPy and Numba. No existing production constructor calls it.
+
+Example
+    proposal, diagnostics = refine_valleys(
+        elevations, receivers, editable, (dy, dx),
+        scale=ValleyScale(area=400_000., length=900.))
+
+Supply same-size two-dimensional arrays. Heights, row pitch dy and column pitch dx are in metres. Receivers hold flattened row-major cell indices, one strictly descending neighbour per cell or the cell's own index for an outlet. Translate directional codes before calling. Noneditable cells can transmit flow while retaining their exact heights. Include full upstream context where possible. For gaps supply finite padding, self links and a noneditable buffer wider than the shaping support. Raised or clipped edges of a tile are unsafe context. Compute on the larger domain, then crop. Use a locally metric frame with approximately constant pitch.
+
+Scale.area is the contributing area in square metres at which the valley network begins. Scale.length is a characteristic reach length in metres. Use a defensible landform scale for the entire terrain class. The default values are exploratory. The optional resistance raster adds a dimensionless left-right contrast to the elevation-based bank comparison. A higher value discourages a shift toward that side.
+
+The function accumulates contributing area in elevation order and follows the largest upstream arm. It compares departures from two chords using metric distances that grow with drainage area. Short, abrupt turns receive a rounding displacement. Straighter reaches can bow toward a less resistant bank. Existing broad bends suppress the latter response. With no asymmetry a perfectly straight centred valley can remain straight. A weighted displacement field carries neighbouring walls with the floor. Opposing steep walls trigger a separate local lip correction. This is a geometric landform model. No erosion age, discharge law or sediment balance is implied.
+
+Treat the output as a proposed surface. It does not recompute drainage, enforce an external water level or guarantee fixed terminal identities. Recompute receivers and verify all protected heights, stages, outlets and masks before evaluating or adopting it. In evidence/mt24, refine.py handles those project-specific steps. No review-window locations, stamp keys, seeded textures or author ratings enter the operator.
+
+Run run_examples() in test_valley_refinement.py through an approved test worker. The test module exercises other relief patterns and orientation changes without loading a world model. A synthetic pass cannot qualify a mountain class. Confirm on independent real terrain before wider deployment.
+
+External floor constraints
+
+When the caller imposes additional level bounds after moving valleys, use ease_banks=False, apply the bounds, then call round_banks(bounded, editable, (dy, dx)) once before rerouting. Include only valid terrain in the neighbourhood. Locked floor cells may inform nearby editable banks. Keep a noneditable buffer of at least six cells around invalid data for this step. Recheck all bounds after bank adjustment. A second notch can form on the lip of the first. Only changed cells can propagate further corrections, up to four additional neighbour steps. The model can soften genuine gorges. Mask those banks out where steep rock walls are intentional.
+
+Long corridors and constrained cross sections
+
+The opt-in valley_corridors.corridors module takes the same height, receiver, editable and spacing arguments. The default ValleyScale(800000., 2000.) focuses on longer paths. Replace those exploratory physical scales for other classes only after independent tests. A difference of two smoothed elevation fields estimates projecting shoulders and recessed hollows. That cue complements local bank contrast. The transported terrain retains its native detail. Allow at least four times the broad smoothing sigma (0.32 times reach length) as context and include upstream drainage.
+
+support_floors(height, editable, spacing) complements round_banks when both opposing neighbours are fixed. It raises only free cells, using the lower bank to infer the excess depth. The four opposing directions contribute simultaneous proposals, taking the strongest instead of adding adjustments. This is a relief heuristic. A true gorge or hard bed needs its own exclusion mask. A downstream cap may override the proposal. Archive and check the final routed surface separately.
+
+The stamp adapter applies floor support before drainage bounds and rounds editable banks after those bounds. The test suite uses manufactured slots with two locked walls, single-sided scarps, symmetric corridors, asymmetric relief, forks, corners and sinuous paths. Whole-domain measurement and image selection are separate from construction.
+
+The coherent option in refine_valleys uses short, intermediate and long chords. Broad bends receive little lateral forcing. A change in direction that is concentrated over a short distance receives corner correction. The original refine_valleys default leaves this option off.
+
+Major valley sidewalls
+
+Use world_model.production_research.valley_walls.sidewalls(height, receiver, editable, (dy, dx), area=12.e6, reach=1350., resistance=rock). The graph and metric array conventions are the same as above. This is a separate research proposal. No production terrain class calls it. The upstream area threshold in square metres selects the main channel. The length in metres controls the surrounding wall extent. These defaults are exploratory.
+
+Supply a continuous relative resistance array, positive for more resistant material. Without geological data a stationary seeded field supplies resistance at two scales. It influences differential wall retreat and the rate of incision on slopes. It is a modelling assumption, not a reconstruction of observed rock. The demonstration uses the default seed of zero for the entire stamp. For tiled work supply a consistent world-space material grid, use complete upstream context, allow at least two wall lengths of surrounding terrain and verify the overlap. Generating a new field separately in each tile is unsafe.
+
+The proposal holds principal channel samples, outlets and explicitly locked heights. Recompute drainage and check the final terrain after applying any additional constraints. Five local runoff passes split flow among downhill neighbours in a neighbourhood of the trunk. They approximate hillslope drainage for shaping. They do not replace the input catchment graph, predict elapsed erosion time or model sediment transport. Protect intentional escarpments, gorge walls and flat terraces with the mask. Validate on other terrain classes before deployment.
+
+Tributary grades and valley spurs
+
+The opt-in world_model.production_research.valley_spurs.sidewalls function takes height, receiver, editable and spacing arrays as above. It uses area=12.e6 square metres and reach=1350 metres by default. These are exploratory scales. The function works from a descending drainage graph and does not use stamp identifiers or display locations.
+
+The operator walks upstream from major channels. It estimates side-channel grades from contributing area and local resistance and distributes incision across neighbouring slopes. Two fast sweeping calculations propagate height from the same main channel samples, one with a spatially varying grade and one with a homogeneous grade. The difference removes the common rise that would otherwise force both sides toward the same width. Relief relative to nearby tributary hollows helps retain spurs.
+
+Supply resistance as a dimensionless signed field with larger values for more resistant material. With no supplied field the proposal combines a repeatable two-scale random material model with broad relief. The seed is fixed for repeatability. This is synthetic geology and supplies no observed rock properties. The proposed grades and finite number of sweeps are geometric heuristics, with no physical erosion rate implied. The solver holds main channel samples at the proposal stage. Check actual drainage, boundaries and fixed heights after integration. Provide upstream context and a consistent material field across tiles. Validate against independent regions before general deployment.
+
+C-027 remains diagnostic. Its visible jagged floor margins and large drainage repairs make this method unsuitable for production in its current form.
+
+Distributed valley floors
+
+Use world_model.production_research.valley_floors.continuous_floors(height, receiver, editable, spacing, area=12.e6, reach=1350., resistance=None). The metric and graph conventions are unchanged. Returns proposed heights and diagnostics. This is an opt-in research function. No production constructor uses it.
+
+This operator fits the bed as a band of observations. Its input graph identifies the principal drainage. Two normalized weighted averages of the difference between the proposed and original beds spread the correction to neighbouring heights. The channel samples need not be restored individually. Mark exact controls noneditable. The protected collar, floor blend and neighbouring slope corrections all use metric spacing. Recompute drainage and recheck all levels, sinks and outlets after applying local controls.
+
+Relative side drainage and material resistance guide an integrated displacement across the slope. The optional resistance array should be continuous and signed. When absent a deterministic material proxy uses seed zero across the grid. It influences slope displacement without directly perturbing the elevation array. This synthetic field is not observed geology. The rotation tests use explicitly rotated resistance. Do not expect a fresh random draw on a different grid to reproduce the same features. For tiles, use a common material field with full upstream context and ample overlap. Do not reshape intentional narrow gorges without evaluating the chosen area and smoothing scales.
+
+The original shape, channel graph, spacing and mask are the only world inputs in the stamp example. The rejected C-027 enters a separate audit in floor28/survey.py after routing. The elevation operator has no world coordinates or hand-selected channel identifiers.
+
+Upper walls above an established floor
+
+Use world_model.production_research.upper_valley.upper_walls(height, receiver, editable, spacing, reference=ref, resistance=rock). Supply finite elevations in metres and flattened downhill neighbour indices in a matching two-dimensional integer array. Outlets point to themselves. Spacing is the positive row and column pitch in metres. The optional reference must cover exactly the same grid and datum. Its upper elevations replace the starting terrain wherever the floor and control tapers allow it, including distant uplands. Omit it to work on a single surface.
+
+The function returns proposed heights, diagnostics and a protected floor mask. Use the mask as an additional fixed constraint in subsequent grading and routing. Check the saved result against the original floor heights, outlets and project controls. The proposal alone does not guarantee drainage. With no qualifying stream the input is returned unchanged.
+
+The defaults use 12 square kilometres of contributing area, a 180 m floor half-width and a 1350 m wall scale. Supply full catchments, a halo for the slope calculations and a continuous resistance field shared across tiles. Without a supplied field the repeatable synthetic resistance depends on the array shape. Rotation checks supply the same rotated rock field. The controls and length scales are experimental.
+
+Retain the native reference texture. Recompute fractional downhill runoff on a material-dependent guide surface over four passes to lower converging hollows relative to their spurs. Reduce projecting shoulders with a separate broad relief correction. These are geometric approximations. There is no measured rock map or calibrated erosion time. The floor collar limits how far this can reshape a valley with a strongly scalloped lower wall.
+
+Deep valleys and the upper catchment
+
+Use world_model.production_research.reach_valley.upper_walls with the same metric grid, downstream indices, reference, protection and post-routing checks as upper_valley. This variant estimates channel depth from the surrounding mountain, then traces uphill along a broad gradient. At each step it samples height contrast across the slope at two spans. Stop carrying information at divides and mask edges. Reconstruct the upper wall using that contrast, reduce the broad projecting rim and incise converging runoff. The input reference relief supplies a deterministic material proxy if the caller omits resistance. There is no coordinate-specific change or random field. Supply full upstream drainage, co-registered elevations, a common datum and sufficient context outside the wall. Validate for each new terrain class.
+
+A deep bed imposed below an uplifted surface and a repeated steepest-grade constraint can create a band of similar slopes around the bed. Test whether that band dominates wall shape before increasing incision or adding texture. The reach30 evidence folder contains a straight and winding channel experiment using the historical limiter and a matched bank screen. Both are diagnostic. The C-030 operator changes elevations outside the floor and can alter tributary routing. Do not treat lower visual repetition counts as proof of preserved tributary connections.
+
+Inherited drainage at uplift
+
+The opt-in production_research.uplift_valley module runs before the first height clip. Use prepare_uplift with proposed mountain heights, pre-uplift bed, inherited path mask, interior mask, positive local slope ceilings and row and column spacing in metres. Use a full halo. Carry the returned influence and slope arrays into limit_uplift on every cycle. Set the inherited upper bounds and the exact lower and upper bounds for pins before sweeping. Pre-clip the surface, use a writable float64 array and positive spacings, keep a noneditable outer row and column and check the routed result. The sweeps are an approximate geometric constraint, not an exact global gradient guarantee.
+
+The weighted depression guides runoff before the inherited bed is clamped. Converging tributaries take a lower limiting grade. Intervening spurs can stand steeper. The upwind gradient uses both axes to reduce grid-direction bias. The stamp adapter in uplift31/replay.py applies the paired change in grade and rock resistance during the same 16 and 6 erosion cycles as the historical build. The 1,350 m wall scale and grade response are experimental. No measured rock map or physical erosion rate is implied.
+
+For a retrofit, transfer accepts a descending graph with flat downstream indices, editable mask, metric spacing, a co-registered relief reference and the new minus old pre-routing elevation arrays as one delta. The common mask and datum must agree. Protect the returned floor during all subsequent grading and recheck its heights. On new terrain there is no historical mountain to retrofit. Use the early carver directly and qualify the resulting landform on that class.
+
+Prevalence during rollout
+
+Run production_research.valley_monitor.screen on each paired mountain pilot. Supply a finite 2D reference surface, descending downstream indices, interior and fixed masks, spacing, a dictionary of matched surfaces and an optional inherited drainage mask. Give complete catchments, valid neighbourhoods and the same routing baseline for both members of a pair. Keep returned records and summary with the class, stamp, grid, baseline and carver identities. Empty cohorts provide no evidence. Uplift31/census.py shows the stamp adapter and validates the historical comparison independently of the new elevations.
+
+The monitor follows the largest donor on channels with at least 12 square kilometres upstream. It divides each line into 4 km blocks and compares steep banks on the reference grid. A qualifying bank rises at least 150 m in the median 400–900 m band. A flag requires two prominent hollows without corresponding uphill troughs. Report counts at 20, 30 and 40 m prominence, new and cleared flags, median rise, steepest 200 m grade between 200 and 1000 m from the axis (median by station then by bank), and banks losing over 10% of that grade. Separate lines shorter than 12 km and those at least 12 km long. Group inherited proximity separately using 500 m median distance. These categories overlap. Use the same definitions across builds and inspect matched flagged and unflagged banks. The screen misses single broad scoops and can mistake bending tributaries for truncated hollows. See reach30/RESULT.txt for limitations. Do not convert these within-stamp counts into a worldwide rate.
+
+The separate bed_uplift.impose experiment sets the entire bed in the erosion cycles. Do not lift protected path controls when the current bed differs. Pass only editable samples as eligible. The C-031 comparison also includes tributary_uplift.tributary_grade, which works from the continuous bed up the descending reference graph. It integrates a contributing-area grade, distributes excess relief across neighbouring slopes and uses that elevation as a ceiling for another limit before bank grading. It requires a validated descending graph, a full halo and the same floor and reference as transfer. The evidence adapter applies this constraint to the first paired replay. It does not use the bed_uplift experiment.

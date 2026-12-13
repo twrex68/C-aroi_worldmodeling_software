@@ -1,0 +1,38 @@
+12 December 2026. Milestone 2 failed again. Stop rule applied.
+
+The author said "proceed" after the measurement report. This bounded
+diagnostic replay kept both obligations passes and the same 175,140 dry
+samples from is28 block 24/74. It took 25.6842 seconds, or 6,819 cells/s.
+The 7,500 minimum permits 23.352 seconds. The batch missed by 2.3322 s.
+The prior m12 single-worker batch took 27.8823 s, or 6,281 cells/s.
+
+Four disjoint groups ran concurrently in one Windows job. Each used one
+native thread and a separate verified copy of the previous m12 batch's
+Numba cache. The source identities and cache manifest are in measure.py
+and cache.json. The local cache remains under ../m12/batch_r1/w/n. Cache
+verification and copying, both gates, construction, compressed export and
+saved readback were timed. The PowerShell stopwatch started before invoking
+run_job.ps1 and stopped on return. The original cache compilation cost
+belongs to the earlier cold run. Concurrency and cache reuse changed together.
+This comparison cannot assign separate gains to them.
+
+The owner took 6.478 s, down from 11.334 s. Time outside it rose from 16.549
+to 19.206 s. The interval between writing the two gate reports was about
+9.84 s including intervening launcher work. The residual is not exclusively
+registry time. At the observed overhead even a zero-cost worker would reach
+only 9,119 cells/s on this batch size, below the plan's 15,140. A future
+test should amortize launch over more distinct eligible ground while
+retaining the same checks and counting each owned cell once. No new run,
+harness change or production is implied.
+
+The full-sheet lookup is in ../s12/sample_r2/out/lookup.json. The is28
+declaration preserves the D-114 exceptions including D-112 river and outlet
+controls. Both gate records retain 24 unlocated rows and 15 unresolved
+corridors. No author decisions or geographic bindings changed.
+
+verify.ps1 independently checked both gate outcomes, cell and tile identity,
+resource receipt and all nine exported NPZ hashes against m12. See
+identities.csv and summary.json. The original comparison uses exact array
+equality with equal NaNs against each signed packet. The per-group phase
+clocks in batch_r1/out/times.json overlap. Do not add them for wall time.
+No terrain was published. The harness freeze and canyon hold remain.

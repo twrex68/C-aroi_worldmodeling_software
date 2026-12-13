@@ -1,0 +1,93 @@
+{
+  "status": "PASS",
+  "all_digital_wet_frontier_faces": 37107,
+  "units": "four-neighbour pixel faces, includes limits at the lake and omitted shore terrain",
+  "new_faces": 14341,
+  "prior_face_samples": 91,
+  "new_old_dry_overlaps": 0,
+  "old_dry_at_new_wet_shore": 0,
+  "by_reason": {
+    "different_or_reserved_dry_class": {
+      "faces": 12885,
+      "edge_km": 604.5865278383903
+    },
+    "existing_dry_terrain": {
+      "faces": 91,
+      "edge_km": 4.542261985145239
+    },
+    "new_dry_bank": {
+      "faces": 14341,
+      "edge_km": 682.5539508445881
+    },
+    "older_or_reserved_footprint": {
+      "faces": 546,
+      "edge_km": 26.577395658690627
+    },
+    "subcell_margin_of_mapped_channel": {
+      "faces": 9215,
+      "edge_km": 432.1041678433454
+    },
+    "unruled_here": {
+      "faces": 29,
+      "edge_km": 1.3696881842147524
+    }
+  },
+  "checked_older_terrain": {
+    "terrain/24-74/coastal-plain-50m.tif": {
+      "dry_face_hits": 0,
+      "wet_side_conflicts": 0
+    },
+    "terrain/24-74/inland-bank/LP_24-74_inland_bank_50m.tif": {
+      "dry_face_hits": 91,
+      "wet_side_conflicts": 0
+    }
+  },
+  "remaining_by_nearest_signed_dry_owner": [
+    {
+      "block": "23/70",
+      "district": "LP-E061",
+      "district_class": "D17",
+      "native_class": 12,
+      "unjoined_faces": 6788
+    },
+    {
+      "block": "23/72",
+      "district": "LP-E025",
+      "district_class": "D09",
+      "native_class": 12,
+      "unjoined_faces": 6103
+    },
+    {
+      "block": "23/73",
+      "district": "LP-E025",
+      "district_class": "D09",
+      "native_class": 12,
+      "unjoined_faces": 4172
+    },
+    {
+      "block": "23/69",
+      "district": "LP-E038",
+      "district_class": "D13",
+      "native_class": 12,
+      "unjoined_faces": 2622
+    },
+    {
+      "block": "24/69",
+      "district": "LP-E061",
+      "district_class": "D17",
+      "native_class": 12,
+      "unjoined_faces": 2386
+    },
+    {
+      "block": "24/74",
+      "district": "LP-E025",
+      "district_class": "D09",
+      "native_class": 12,
+      "unjoined_faces": 604
+    }
+  ],
+  "mask": "Native signed class plus neighboring continuous banks. Remaining dry areas include distinct district terrain.",
+  "water_release": "northeastern-lake-to-existing-estuary-50m-v1",
+  "dry_release": "northeastern-river-dry-banks-v1",
+  "registry": "2c85fc83f635f2602fe44d0b21826661360014f47afedd576e98c36d1461d20e"
+}

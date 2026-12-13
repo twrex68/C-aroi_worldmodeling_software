@@ -1,0 +1,273 @@
+{
+  "records": {
+    "root_trunk": {
+      "id": "LP_trunk_1",
+      "kind": "trunk_valley",
+      "process": "fjord_glacial",
+      "tier": "authored_stroke",
+      "order": "trunk",
+      "provenance": "author stroke (red component 1, plate LP-F1; 576 px); [PROPOSED] smoothed+resampled, oriented seaward-first; organic bend seed 2315031938.",
+      "stations": [
+        {
+          "frac": 0.0,
+          "label": "mouth",
+          "width_km": 5.21
+        },
+        {
+          "frac": 0.5,
+          "label": "mid",
+          "width_km": 3.39
+        },
+        {
+          "frac": 1.0,
+          "label": "head",
+          "width_km": 2.09
+        }
+      ],
+      "floor_depth_m_below_local_upland": 110.3,
+      "floor_depth_note": "[PROPOSED] 0.6x p20 local-10km relief (13.3 m) along the feature, floored at 60 m.",
+      "r136_2b_shoreline_snap": {
+        "note": "[PROPOSED, R136-1(1)] snapped mouth to the nearest shore (sea/fjord/lake/channel), gap was <=25km.",
+        "gap_km": 4.57,
+        "n_new_points": 2
+      },
+      "r136_2c": {
+        "role": "primary",
+        "drainage_rank": 0.4111,
+        "mouth_width_km": 5.21,
+        "mouth_depth_below_receiving_m": 110.3,
+        "receiving_level_m": 0.0,
+        "receiving_kind": "primary at SEA/fjord (level 0m)",
+        "mouth_abs_elevation_m": -110.3,
+        "backgrade_rate_m_per_km": 0.4348,
+        "total_length_km": 93.7,
+        "note": "[PROPOSED, R145c -- final integrator-approved reading] rank = this trunk's OWN LENGTH percentile within LP (trunk length=93.70km, rank=0.4111); width = 1+14*rank^1.5 km with independent deterministic +/-20% seeded scatter (R136-1(2)'s own text); depth = 100+25*rank m, LINEAR, NO SCATTER (R136-2's text specifies only 'correlating with drainage size' for depth, no scatter -- the earlier R145/R145b readings over-applied width's scatter clause to depth's narrow 25m band, which swamped the signal regardless of gamma; see r145_scatter_diagnostic.py); both clipped to the R136 bands (width 1-15km, depth 100-125m, though the depth clip binds almost nowhere now); backgrades toward the head at 0.435 m/km as before."
+      },
+      "floor_depth_m_below_local_upland_PRE2D": 60.0,
+      "floor_depth_m_below_local_upland_PRE_R136": 108.9,
+      "stations_PRE_R136": [
+        {
+          "frac": 0.0,
+          "label": "mouth",
+          "width_km": 6.35
+        },
+        {
+          "frac": 0.5,
+          "label": "mid",
+          "width_km": 4.08
+        },
+        {
+          "frac": 1.0,
+          "label": "head",
+          "width_km": 2.27
+        }
+      ]
+    },
+    "branch": {
+      "id": "LP_branch_LP_trunk_1_r1",
+      "kind": "tributary_valley",
+      "process": "fjord_glacial",
+      "tier": "authored_stroke",
+      "order": "branch",
+      "joins": "LP_trunk_1",
+      "provenance": "author stroke (red component 1's own branch 1, plate LP-F1); organic bend seed 3449251315.",
+      "stations": [
+        {
+          "frac": 0.0,
+          "label": "head",
+          "width_km": 0.78
+        },
+        {
+          "frac": 0.5,
+          "label": "mid",
+          "width_km": 1.32
+        },
+        {
+          "frac": 1.0,
+          "label": "junction (confluence)",
+          "width_km": 1.8
+        }
+      ],
+      "floor_depth_m_below_local_upland": 112.1,
+      "floor_depth_note": "[PROPOSED] 0.6x p20 local-10km relief (123.8 m) along the feature, floored at 60 m.",
+      "r136_2c": {
+        "role": "branch",
+        "parent_id": "LP_trunk_1",
+        "junction_arc_km": 4.18,
+        "mouth_depth_below_receiving_m": 112.1,
+        "receiving_level_m": 0.0,
+        "receiving_kind": "inherited from parent LP_trunk_1 at its junction station",
+        "mouth_abs_elevation_m": -112.1,
+        "backgrade_rate_m_per_km": 0.4348,
+        "total_length_km": 16.51,
+        "note": "[PROPOSED] R136-2 junction-continuity rule: no branch gets its own mouth snap; its depth at the junction equals the parent's own depth there, then backgrades further along its own length at the same rate."
+      },
+      "floor_depth_m_below_local_upland_PRE2D": 74.3,
+      "floor_depth_m_below_local_upland_PRE_R136": 110.7
+    },
+    "root_branch": {
+      "id": "LP_branch_o6",
+      "kind": "tributary_valley",
+      "process": "fjord_glacial",
+      "tier": "authored_stroke",
+      "order": "branch",
+      "joins": null,
+      "provenance": "author stroke (orange component 9, plate LP-F1; 77 px; nearest trunk LP_trunk_195 at 19.27 km); organic bend seed 2518267690.",
+      "stations": [
+        {
+          "frac": 0.0,
+          "label": "mouth",
+          "width_km": 10.25
+        },
+        {
+          "frac": 0.5,
+          "label": "mid",
+          "width_km": 6.66
+        },
+        {
+          "frac": 1.0,
+          "label": "head",
+          "width_km": 4.1
+        }
+      ],
+      "floor_depth_m_below_local_upland": 119.0,
+      "floor_depth_note": "[PROPOSED] 0.6x p20 local-10km relief (0.8 m) along the feature, floored at 60 m.",
+      "unattached_for_review": true,
+      "r136_2c": {
+        "role": "primary_unattached",
+        "drainage_rank": 0.7586,
+        "mouth_width_km": 10.25,
+        "mouth_depth_below_receiving_m": 119.0,
+        "receiving_level_m": 0.0,
+        "receiving_kind": "unattached-orange primary at SEA/fjord (level 0m) or no clear shore found (defaulted to sea)",
+        "mouth_abs_elevation_m": -119.0,
+        "backgrade_rate_m_per_km": 0.4348,
+        "total_length_km": 23.23,
+        "note": "[PROPOSED] this authored branch has no trunk parent (one of the 'unattached orange' flags, no trunk found within 15km at build time) -- treated as its own primary for depth/width purposes only, using its own shore-nearer end as the reference mouth."
+      }
+    },
+    "gensec": {
+      "id": "LP_gensec_LP_trunk_1_1",
+      "kind": "tributary_valley",
+      "process": "fjord_glacial",
+      "tier": "generated_secondary",
+      "order": "gensec",
+      "joins": "LP_trunk_1",
+      "provenance": "[PROPOSED R144/R141] generated gensec off LP_trunk_1 at frac=0.05 (R141 density-curve spacing 6.72 km, length 4.8 km sampled from measured Norway gensec length stats, extended toward higher ground); seed 2732853184.",
+      "stations": [
+        {
+          "frac": 0.0,
+          "label": "head",
+          "width_km": 1.04
+        },
+        {
+          "frac": 0.5,
+          "label": "mid",
+          "width_km": 1.76
+        },
+        {
+          "frac": 1.0,
+          "label": "junction (confluence)",
+          "width_km": 2.4
+        }
+      ],
+      "floor_depth_m_below_local_upland": 111.2,
+      "floor_depth_note": "[PROPOSED] 0.6x p20 local-10km relief (1.6 m) along the feature, floored at 60 m.",
+      "r136_2c": {
+        "role": "branch",
+        "parent_id": "LP_trunk_1",
+        "junction_arc_km": 2.04,
+        "mouth_depth_below_receiving_m": 111.2,
+        "receiving_level_m": 0.0,
+        "receiving_kind": "inherited from parent LP_trunk_1 at its junction station",
+        "mouth_abs_elevation_m": -111.2,
+        "backgrade_rate_m_per_km": 0.4348,
+        "total_length_km": 6.7,
+        "note": "[PROPOSED] R136-2 junction-continuity rule (R144 regeneration): no branch gets its own mouth snap; its depth at the junction equals the parent's own depth there, then backgrades further along its own length at the same rate."
+      },
+      "floor_depth_m_below_local_upland_PRE_R136": 60.0
+    },
+    "gentert": {
+      "id": "LP_gentert_LP_branch_LP_trunk_1_r1_1",
+      "kind": "tributary_valley",
+      "process": "fjord_glacial",
+      "tier": "generated_tertiary",
+      "order": "gentert",
+      "joins": "LP_branch_LP_trunk_1_r1",
+      "provenance": "[PROPOSED R144/R141] generated gentert off LP_branch_LP_trunk_1_r1 at frac=0.44 (R141 density-curve spacing 8.21 km, length 9.5 km sampled from measured Norway gentert length stats, extended toward higher ground); seed 3205118814.",
+      "stations": [
+        {
+          "frac": 0.0,
+          "label": "head",
+          "width_km": 1.04
+        },
+        {
+          "frac": 0.5,
+          "label": "mid",
+          "width_km": 1.76
+        },
+        {
+          "frac": 1.0,
+          "label": "junction (confluence)",
+          "width_km": 2.4
+        }
+      ],
+      "floor_depth_m_below_local_upland": 115.7,
+      "floor_depth_note": "[PROPOSED] 0.6x p20 local-10km relief (123.0 m) along the feature, floored at 60 m.",
+      "r136_2c": {
+        "role": "branch",
+        "parent_id": "LP_branch_LP_trunk_1_r1",
+        "junction_arc_km": 8.27,
+        "mouth_depth_below_receiving_m": 115.7,
+        "receiving_level_m": 0.0,
+        "receiving_kind": "inherited from parent LP_branch_LP_trunk_1_r1 at its junction station",
+        "mouth_abs_elevation_m": -115.7,
+        "backgrade_rate_m_per_km": 0.4348,
+        "total_length_km": 10.66,
+        "note": "[PROPOSED] R136-2 junction-continuity rule (R144 regeneration): no branch gets its own mouth snap; its depth at the junction equals the parent's own depth there, then backgrades further along its own length at the same rate."
+      },
+      "floor_depth_m_below_local_upland_PRE_R136": 73.8
+    }
+  },
+  "counts": {
+    "root_trunk:3": 1239,
+    "branch:3": 21914,
+    "root_branch:3": 30,
+    "gensec:3": 21019,
+    "gentert:3": 74378
+  },
+  "keys": {
+    "frac,label,width_km": 118580
+  },
+  "lengths_km": [
+    2.446677808795357,
+    5.265943080029411,
+    7.7935768130701035,
+    16.247754047249327,
+    586.7529178301338
+  ],
+  "length_total_km": 1225754.0500253665,
+  "vertices": 1019230,
+  "zero_length": 0,
+  "width_min_km": [
+    0.4,
+    0.78,
+    1.04,
+    1.04,
+    6.0
+  ],
+  "width_max_km": [
+    1.0,
+    1.8,
+    2.4,
+    2.4,
+    15.0
+  ],
+  "rates": [
+    0.4348,
+    0.4348,
+    0.4348,
+    0.4348,
+    0.4348
+  ]
+}

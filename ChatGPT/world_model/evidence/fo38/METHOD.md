@@ -1,0 +1,7 @@
+# LP-F2 o893 coastal continuation
+
+The former branch fixture left 11 unbuilt detailed-district cells on the southeastern coast contact. Its 32 and 40 km windows agree there. The regional export limited offshore coverage to the vicinity of inherited water or a fitted local bay. The shore constructor itself computes the bed and both sides of the coast over a wider grid. [Original paired measurements](../fb37/paired_r2/out/PAIRED.json)
+
+The scoped builder retains the existing R94 upland, D-110 detail mask, signed trunk and branch profiles, and D-126 F3 rock and bank form. It adds output coverage for the modeled marine component crossing the wider coast. A four-connected label must reach native marine geography on the seaward side of the modeled shore. Both bands then retain the already shaped bed under exact 0 m sea level. The 32 and 40 km fitting contexts have the same proposed 19.2 km export chart. Each fit preserves fixed inherited beds, draws branch and trunk water from the signed profiles and reconciles the registered district edge. [Scoped constructor](coast_form.py) · [Fit and export](build_o893.py)
+
+The readback uses the signed inputs and both published GeoTIFFs independently. It reconstructs the native geographic sea anchors, traces each saved marine component from an edge or old wet bed, reads the previously missing coordinates, and measures native land-to-water steps. The main regional governor, rules and ArcGIS snapshot retain separate identities. [Readback](verify_o893.py)

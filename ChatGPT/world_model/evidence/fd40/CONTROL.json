@@ -1,0 +1,48 @@
+{
+  "round": "fd40",
+  "authority": "D-110, D-117, D-126 and R94, R122, R125, R135, R137. Survey nine other deferred shoreline holes and build one qualified local marine face.",
+  "attempts_started": 0,
+  "layouts_started": 0,
+  "jobs": [
+    {
+      "memory_bytes": 4294967296,
+      "worker": "ChatGPT/world_model/evidence/fd40/survey.py",
+      "id": "survey_r1",
+      "wall_seconds": 550,
+      "output_bytes": 150000,
+      "sha256": "e230a01e6796ba2c228f8588d794e1d0f8ec7c269fc1567ee47ba5598b6031b1"
+    },
+    {
+      "memory_bytes": 4294967296,
+      "id": "fit_r1",
+      "wall_seconds": 540,
+      "output_bytes": 3500000,
+      "sha256": "ae97ee11f0e82acc0e1bc01500169c274bbd779bf2376e361884a403c62198b2",
+      "worker": "ChatGPT/world_model/evidence/fd40/build_face.py"
+    },
+    {
+      "output_bytes": 3500000,
+      "worker": "ChatGPT/world_model/evidence/fd40/build_face_v2.py",
+      "wall_seconds": 500,
+      "sha256": "ae019fa2a1ab82add732d23fe712b87cf49b19d79d4325975a1a4fc9674a49e4",
+      "id": "fit_r2",
+      "memory_bytes": 4294967296
+    },
+    {
+      "wall_seconds": 230,
+      "output_bytes": 3500000,
+      "worker": "ChatGPT/world_model/evidence/fd40/build_face_v3.py",
+      "memory_bytes": 4294967296,
+      "sha256": "630adc52fe94051f61f3264779f5658a6b0488a25fcbb946a1a4faae6a9acec4",
+      "id": "fit_r3"
+    },
+    {
+      "memory_bytes": 4294967296,
+      "worker": "ChatGPT/world_model/evidence/fd40/verify_face.py",
+      "wall_seconds": 130,
+      "sha256": "438a91a504c18460d656a632367b86ba2280f636067996f0d9789fbee4c721d7",
+      "id": "verify_r1",
+      "output_bytes": 70000
+    }
+  ]
+}

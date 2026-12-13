@@ -790,3 +790,138 @@ On 25 November the author directed Codex to "proceed on work toward full terrain
    Answered by D-9: 60 m (twice the relief target), in the network-first route.
 3. Integration is done (D-9). Remaining part of this item: when to spend one real inland attempt. Not before plan step 4 is complete. Original wording: Whether to integrate the constructor into the producer as an opt-in route and then spend one real inland attempt on it.
 4. Committed (D-10), pushed and pull request 100 opened (D-12). Attestation and ledger entries written (D-13). Merged on the author's word (D-14).
+
+## Decisions of 26 November
+
+### D-106. Repair the ruling registry, inspect attempt 26 and prepare the northern boundary for review
+
+The author wrote: "Repair the registry from my existing rulings. Proceed with the scoped read-only check on attempt 26, then show me the proposed northern boundary of the risen sea floor plain in LP-E021 for review."
+
+The archive authorization covers R43-1 and R89-1 for the saved attempt 26 footprint, native LP rows 4048 to 4112 and columns 3734 to 3763. Report the measured front placement and the limits of the saved crop. The request releases one LP-E021 review layout from existing geography. The proposed boundary awaits the author's review. Attempt 27, production elevation changes and publication require separate decisions.
+
+## Decisions of 27 November
+
+### D-107. The author's map defines the uplifted sea bed, surrounding plains, rift bed and northern fjord overlap
+
+The [author's words and drawing](obligations/records/lp_geology_20261127/RULING.md) settle the review requested in D-106. The yellow 30% fill is the uplifted bed and the orange fill is surrounding high plains. Yellow diagonals identify the trapped, depressed rift bed. Red diagonals identify fjord country, including the slight overlap with uplifted sea bed near Wuran and Osul. This map supersedes the proposed LP-E021 diagonal.
+
+### D-108. Use the author's map for the LP production bindings
+
+The author wrote: "proceed with the LP terrain production work using this map for the terrain bindings, and surface any remaining decisions you need from me".
+
+Use D-107 on the normal terrain request path and in the 96-native-pixel LP block inventory. Carry the existing fine geography, authored elevations, routes and exceptions. The block inventory and binding readbacks may read the sheet and record unresolved production obligations. Height construction remains subject to its feature, routing and attempt releases.
+
+### D-109. One LP binding review map, four shoreline elevations, inland navigation and the Saral high plains
+
+The author released one S3 layout with “Yes, render one review map”. The [two terrain rulings in the author's words](evidence/hv27/RULING.md) give Osul about 2,800 ft, Wuran about 2,870 ft, Carrand 3,000 ft and Saral 4,200 ft. The signed footprints place Osul farthest north by both northern edge and centre. D-109 supersedes the October middle-family stages. Approved lake footprints, relative depths, local shore-ring means 35 m above water and broad confluence order still apply.
+
+Design for powered passage from Wuran through Osul and Carrand to Saral and back. The sole transfer to airship is at the sea-facing falls. Fit the orange high plains near Saral to about 4,800 metres. Moving away from the uplifted sea bed, including southward, they must grade into each neighbouring terrain class. The 3,000 to 5,000 ft base has its original inter-range scope. The author supplied four shoreline targets for the northern fit.
+
+### D-110. Blend the five purple blocks into adjoining plains and keep the detailed fjord and rift outlines
+
+The author assigned the residual dry portions of the five reviewed blocks to their adjoining plains and retained the detailed R122 fjord and R78-2 rift outlines. Uplifted sea bed continues beneath the fjord surface where the two overlap near Wuran and Osul. The author requested a reference boat proposal for the powered round trip. The proposed vessel and clearance margins await selection. [Author's words and five block addresses](evidence/pc27/RULING.md) · [Terrain and passage checks](evidence/pc27/REPORT.md)
+
+### D-111. Eight terrain assignments, Illiriac propulsion and opposing loaded cargo ships
+
+Block 16/25 is lone mountain. Blocks 19/58, 19/59 and 43/32 are lone mountain/hill country. Blocks 19/63, 22/53 and 35/65 are hill country. Block 35/55 is the southern edge of the Riftlands turning to plains. These decisions apply to the eight exact reviewed footprints.
+
+Ships with Illiriac engines of equivalent power per unit of vessel weight to the 35 ft cabin cruiser can make headway upstream. Multiple ships up to 80 ft long by 30 ft wide can readily pass each other while loaded with cargo. Saral–Carrand exceeds one kilometre at its narrowest and remains the narrowest connector. The system connecting Osul, Wuran and Carrand is much wider and deeper. The D-109 lake stages, inland itinerary and sea-facing falls remain in force. [Author's exact words](evidence/xp27/RULING.md) · [Bound terrain and measured waterways](evidence/xp27/REPORT.md)
+
+### D-112. Required mega-river systems and the terrain of divergent lake outlets
+
+Every yellow main branch on the supplied map must exist, follow the drawn geography and take natural bends at fine scale. The drawing follows the connected trunks from their coasts inland. The terrain supplies other rivers and tributaries. Large lakes can feed divergent rivers. Each marked outlet must descend from its lake to its own coast, with hills, raised plains or plateaus between the outlet valleys. The geographic registrations identify seven systems on Lishan–Palantine and eight on Arisca–Ulthwain. The existing freshwater, four-lake cargo and separate super-river rulings continue. [Author's three statements and map](obligations/records/lp_mega_rivers_20261127/RULING.md) · [Native river systems](evidence/ms27/REPORT.md)
+
+### D-113. Seven-site limits and weighted measurements for level interior plains
+
+On 27 November the author adopted the seven-site scalar limits. Four bare-earth surveys receive unit weight and the tree-screened Alföld, Pampas and Riverine surveys each receive half weight. The weighted typical 1 km relief is 1.4760 m and the approved interval is 0.8165 to 2.3663 m. The new profile supersedes the D-50 numeric limits for LP level interior plain. The D-95 full qualification for shape or seed use continues. [Author's exact words](evidence/lp27/RULING.md) · [All four limits, targets and site weights](profiles/level_plain_registered_ranges_v2.json)
+
+### D-114. Review the 225 LP level-plain proposals individually
+
+> Review blocks individually
+
+The 225 proposed locations retain separate review items by district, native block row and column. This decision approves zero block assignments. D-113 governs the level-plain texture once a location is selected. Existing terrain, lake and waterway rulings continue to govern each block. [Question and answer](evidence/pr27/RULING.md) · [Proposed block list](evidence/ls27/places_r1/out/PLACES.json)
+
+### D-115. Acceptance of all 225 reviewed LP block treatments
+
+> all proposals accepted on review.
+
+The author completed the D-114 placement review. Apply the accepted treatments and transitions on 1,559,200 eligible native plain cells. More specific terrain and water controls govern 232,260 original plain cells. All original plain cells are eligible in 167 blocks, part of the plain is eligible in 37, and the specific controls cover all of it in 21. The approval covers placement and leaves generated elevations for their terrain checks. [Author's ruling](evidence/ra27/RULING.md) · [All accepted treatments](evidence/pa27/accept_r1/out/ACCEPTED.json)
+
+### D-116. Full LP construction and water levels in 24/74
+
+Build the LP terrain at 50 m. Derive the remaining channel levels in 24/74 from the river grades and fixed sea level. The R12-2 shore-plain relation sets the head of the unnamed lake feeding these routes. [Author’s ruling](evidence/rg28/RULING.md)
+
+### D-117. LP production volume
+
+Use F:\LP-terrain with a 1 TB ceiling. Retain terrain, water, drainage controls and restart data. Regenerate temporary work as needed. [Production policy](evidence/rg28/EXTERNAL_RETENTION.json)
+
+### D-118 through D-120. Northern fjord systems and the two cleared crossings
+
+D-118 confirms that main fjords and their drawn branches span the northern LP coast. D-119 directs both previously circled R13 mouths to continue into submerged valleys. D-120 supplies the replacement shoreline through both Inkarnate blockers. The upper circle identifies the head of the passage into open sea. The lower-right circle identifies the junction with the passage leading east. Both registered outlet faces fall within their corresponding circles after independent coastline registration. [Author’s words and both maps](evidence/fr28/RULING.md) · [Registered positions](evidence/fr28/locate_r1/out/REGISTRATION.json)
+
+### D-121. The short inlet on LP-F4 and its inland dry valley
+
+“Keep my revised bank. Let the short inlet end there and continue inland as a dry glacial valley.” This applies to the red branch leaving the west bank southwest of the upper circled opening and its tributary family. The revised shore permits an inlet of about 2 km. Farther inland, water on the valley floor drains back to the head of that inlet. Both R13 passages retain their approved shorelines, sills and submerged offshore valleys. [Question and author response](evidence/rv29/RULING.md) · [50 m terrain and receivers](evidence/fd29/REPORT.md)
+
+### 4 December 2026. Earth samples for the actual feature and LP build order
+
+> Earth reference bank rule needs update, it was found to be overly restrictive in a codex session and an over engineered restriction from myself. Instead the rule is that sufficient samples of a given feature, district, or how different districts interact should be pulled to supply examples and training data for the carvers and terrain builders.
+
+> The hold lifts. If a carver is unbuilt or not qualified when needed during the LP pilot build, it will be finished at that point. That way we are not overbuilding, and we can tune the carvers on the features that need acceptance of the actual project.
+
+The author reviewed sections 2 through 5 of the harness instructions and approved installation. The two general method rulings supersede the collection quotas, their eleven-bank exception and the D3 full-LP bank hold. Specific source permissions, measured controls and terrain releases retain their own scope.
+
+### 4 December 2026. LP pilot resource accounting
+
+“Confirm the pilot ceiling as jobs and owner seconds, with tokens reported only at close?”
+
+> Yes, confirm
+
+The restart brief records this exchange in section 5. It replaces the pilot's 80 percent token halt. The author confirmed the units. The proposed amounts of 20 jobs and 4,500 owner seconds are the sum of the advisory budgets for LP-T001A, LP-T001B and LP-T001C.
+
+### 4 December 2026. LP-T001A successor investigation
+
+“Should the next ticket establish how the replay inputs can carry R43-1 and D-112 while preserving the frozen crops for comparison?”
+
+> yes
+
+The author released the read-only investigation. The three-close halt remains in effect. LP-T001R records the findings for both crop sizes. [Replay control findings](evidence/t001r04/FINDINGS.txt)
+
+### D-127. Retire the ticket harness and install the candidate loop
+
+7 December 2026, author instruction, verbatim
+
+> completely rebuild the harness, do a fresh and critical analysis of the process and start from scratch. bolting fixes on failed work is a recipe for a spiralling disaster and time waste
+
+9 December 2026, asked “Should Codex install this from the cutover brief: yes, install, or change something first?”, the author replied
+
+> Yes, install
+
+Authority covers steps 1 through 4 of CODEX_CUTOVER_BRIEF.txt. The final ticket state is preserved at 9463a914f. No removal, candidate release, owner seconds for terrain, terrain run or C-001 registration was approved.
+
+### D-128 through D-132. Install independent canyon review, 10 December 2026
+
+Verbatim replies to the five questions in section 9 of REVIEW_LOOP_PROPOSAL_2026-12-10.txt
+
+> 1 approved
+> 2 inside codex
+> 3 approved
+> 4 pull Bryce canyon, canyon lands, the grand canyon for terrain examples.
+> 8gb per pack approved.
+> 5 specify lowest capable without names as this will be for codex.
+
+Later addition, verbatim
+
+> Add dinosaur to source list.
+
+D-128 adopts the builder, independent verify, visual and goal reviews, and code controller.
+D-129 places the builder and fresh reviewers inside Codex.
+D-130 adopts section 4 escape rules. Measure token caps during shadow replay.
+D-131 authorizes the four named search areas and up to 8 GB downloaded per pack. The author approves the resulting reference sheet separately.
+D-132 assigns the lowest capable model per role. No terrain candidate, owner time or go-live authority was released.
+
+### D-133. Canyon comparison guides, 10 December 2026
+
+> 1,2 and 5 guide next round
+
+Selected from the reference approval sheet: Phantom Creek in Grand Canyon, Campbell Creek in Bryce Canyon, and Yampa River in Dinosaur. Preserve the existing calibration split. This selection does not release a terrain run or put the controller live.

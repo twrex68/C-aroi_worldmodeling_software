@@ -1,0 +1,132 @@
+Water/erosion integration and wall prerequisite - 2 December 2026
+
+Outcome
+
+The finite-water allocation repair is now connected to NativeLandscape's
+opt-in erosion/transport path. Its 34 tests pass. A direct installed Landlab
+connected-failure benchmark also passed. The subsequent adaptive UC event
+observation did not pass, and the round stopped before a full terrain
+candidate. F3, all author rulings and production dispatch remain unchanged.
+Neither these tests nor this commit establish F3-quality terrain.
+
+Implemented and verified
+
+flow_partition='mfd' prepares actual supplied/spilled interval volumes and
+uses volume/duration as incision and transport discharge. Dry receivers and
+fractions remain fixed through that split material step. Wet receiving heads
+bound incision above the submerged bed, and the opt-in solve preserves active
+downhill edges until the next interval. Dry contributing area still controls
+channel activation; that geometric-area law was not recalibrated here.
+
+After material updates, water storage is refreshed without adding rainfall.
+External changes require explicit refresh_water; check/save detect stale
+geometry. Discharge outside an active interval is refused rather than inferred
+by rerouting the same rainfall on final water levels. Restart preserves the
+mode and port configuration. Legacy neighbor-collapse is not enabled in this
+path, and no production caller is switched to the new mode automatically.
+
+The refresh work exposed another concrete interface case: lowering a sill
+can put old stored water in a newly open catchment. The partition helper now
+routes that released stock to actual dry receivers/ports. It does not count
+it as new supply or export it without a represented path.
+
+Verification: 34 tests, zero failures/errors/skips, plus two default evolution
+steps matching all compared arrays and both ledgers exactly against commit
+c6fcbf254. A 2 m3 lake supply stores 1 m3 and supplies 1 m3 downstream, which
+actually incises the downstream test bed. The wet-boundary operator stops
+at an 8 m receiving surface instead of eroding toward a 0 m submerged bed.
+Sill lowering releases old water with unchanged supplied-water total; stale
+geometry and invalid saves are rejected before refresh. Restart matches the
+next uninterrupted coupled step. Existing basin/history and repaired-partition
+regressions also pass. These are small analytical software witnesses, not a
+regional morphology comparison or proof of native LP-scale performance.
+
+Wall benchmark: passed connected failure, unresolved UC observation
+
+The existing approved Landlab 2.11.0 environment was used directly, without
+installation or a rewritten landslide engine. The author's authorized material
+is used only on the manufactured benchmark: cohesion 10 kPa, friction gradient
+1, density 2700 kg/m3 and Earth gravity 9.81 m/s2. Porosity is the existing
+model's 0.3; permanent suspended fines are zero for closed material accounting.
+
+On the prescribed 33 by 33 grid at 50 m, one forced critical node produced
+59 eroded cells in one connected body. Internal and external fixed heights
+were exact. Cover stayed nonnegative. The total solid-stock residual was
+-2.384185791015625e-7 m3. Reported exterior sediment export was about
+7.034031 million m3; remaining pending stock was about 3.8e-9 m3. This case
+therefore does not meaningfully qualify substantial runout trapped at internal
+controls, although the internal height itself was protected. Forcing a failure
+tests propagation/runout, not the probability law or cohesion calibration.
+
+The first wall call failed before mechanics because my adapter omitted the
+component's flood_status_code input. That was an avoidable input error. Its
+exact source and failure are retained. I supplied explicit dry status for
+this dry benchmark and made one corrected call within the original wall
+allocation. This exception to the stated no-retry plan is recorded in PLAN.txt;
+no parameters, geometry, assertions or boundary controls were relaxed.
+
+The corrected call passed the connected-failure checks, then stopped because
+the local adaptive UC reference had no negative returned lateral increment
+in the 32 prescribed steps. Source readback shows the adaptive function can
+reset its lateral increment between internal substeps and returns the last
+one. The benchmark did not capture a cumulative substep event history.
+Thus absence in those returns does not prove that no event occurred earlier.
+The 32-step bound also was not a published guarantee of adaptive event onset.
+The requirement to observe an event remains UNVERIFIED, not evidence that
+the component's physical model is invalid. No further numerical call ran.
+
+UC is only a local single-flow reference; the installed implementation rejects
+route-to-multiple inputs. It is not substituted for LP's global MFD routing.
+Its undercut release also lowers a full cell column to a downstream elevation:
+passing its numerical example would not by itself solve the ribbon geometry
+that motivated this project repair. The connected-body mechanism is promising
+as a tested component, not an accepted general wall or landscape construction.
+
+Cost and retained evidence
+
+Integration owner: 13.106057900004089 s, peak 233762816 bytes,
+1776431 work/output bytes. First wall owner: 31.238799599930644 s, peak
+264667136 bytes, 177198 work/output bytes. Corrected wall owner:
+10.04204720002599 s, peak 263389184 bytes, 174799 work/output bytes.
+Round total 54.38690469996072 owned seconds, 2128428 work/output bytes.
+Earlier rp02/rq02 routing owners used another 16.863710499950684 s;
+cumulative repair-cycle total is 71.2506151999114 owned seconds. All owners
+report zero active descendants. One CPU/native thread and 4 GiB ceilings
+were used throughout, with no GPU, subagents or dataset acquisition.
+
+The integration input identities were checked before and after execution.
+WALL-INPUTS.json binds the first helper; its exact copy is in
+wall_r1/out/EXECUTED-wall_reference.py. WALL-REPAIR-INPUTS.json binds the
+corrected helper and worker. Failed result files remain failed. The current
+wall helper is benchmark evidence, not a promoted production wall adapter.
+No remote push, class acceptance, held attempt or sea-polygon release.
+
+Remaining work / decisions
+
+Do not rerun or rebuild the completed water integration as a new task. The
+next bounded issue is a valid whole-interval UC observation, or an explicit
+author decision to keep that incompatible local reference informative rather
+than a mandatory gate for the candidate using connected failure. Either way,
+retain control/material tests and native-scale morphological review. No new
+terrain ruling, rock specification, boat decision or source-bank campaign is
+needed to explain the result here.
+
+Before a full native 32 km candidate, a wall invocation still needs integration
+with material custody and the tested refresh operation. Significant trapping
+at internal controls, stochastic initiation and regional performance remain
+unproven. The candidate must keep the confirmed F3 display, all controls,
+physical 50 m support and the existing total resource/stop limits. No final
+DEM smoothing, seeded drainage template or manual promotion is authorized.
+
+Method basis and practical limits
+
+Finite storage/spill reference:
+https://esurf.copernicus.org/articles/9/105/2021/
+Published connected failure and runout:
+https://gmd.copernicus.org/articles/13/3863/2020/
+Installed implementation and field contract:
+https://landlab.csdms.io/_modules/landlab/components/bedrock_landslider/bedrock_landslider.html
+Adaptive UC implementation / SFD restriction / return semantics:
+https://landlab.csdms.io/_modules/landlab/components/lateral_erosion/lateral_erosion.html
+These establish method and interface provenance. They do not endorse our
+coupling, its numerical restrictions, its fictional geology or terrain quality.

@@ -1,0 +1,27 @@
+{
+  "authority": "3 December: author approved the 900-second replay, required checkpoint verification before running, and chose a verified rolling restart after every step",
+  "scope": "Checkpoint verification <=60 s, then one conditional unchanged native 50 m replay/export <=900 s; no automatic second candidate",
+  "cumulative_wall_ceiling_seconds": 960,
+  "cumulative_output_ceiling_bytes": 234881024,
+  "production_propagation_allowed": false,
+  "attempts_started": 0,
+  "layouts_started": 0,
+  "jobs": [
+    {
+      "worker": "ChatGPT/world_model/evidence/fr02/verify_checkpoint.py",
+      "output_bytes": 16777216,
+      "id": "check_r1",
+      "sha256": "d7acbfb7c812e6a2647bfb4d7e61686c5aeb055cf485e3aadaa86581f44c40d5",
+      "wall_seconds": 60,
+      "memory_bytes": 4294967296
+    },
+    {
+      "worker": "ChatGPT/world_model/evidence/fr02/candidate.py",
+      "wall_seconds": 900,
+      "sha256": "fbb7ae96d7457255ecf6c6ef7967ad3538c2ef08a13a0e44f77e00118ef4b4d2",
+      "output_bytes": 218103808,
+      "memory_bytes": 4294967296,
+      "id": "candidate_r1"
+    }
+  ]
+}

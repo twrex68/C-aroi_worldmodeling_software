@@ -1,0 +1,37 @@
+Traceback (most recent call last):
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\.claude\worktrees\obligations-registry\ChatGPT\world_model\evidence\wa33\common.py", line 38, in dispatch
+    main(args)
+    ~~~~^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\.claude\worktrees\obligations-registry\ChatGPT\world_model\evidence\rp03\verify_boundary.py", line 88, in main
+    same(baseline, repaired)
+    ~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\.claude\worktrees\obligations-registry\ChatGPT\world_model\evidence\rp03\verify_boundary.py", line 53, in same
+    np.testing.assert_array_equal(getattr(a, name), getattr(b, name), err_msg=name)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\AppData\Local\Programs\Python\Python313\Lib\site-packages\numpy\testing\_private\utils.py", line 1128, in assert_array_equal
+    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         verbose=verbose, header='Arrays are not equal',
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         strict=strict)
+                         ^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\AppData\Local\Programs\Python\Python313\Lib\site-packages\numpy\testing\_private\utils.py", line 988, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Arrays are not equal
+pending_solid_m3
+Mismatched elements: 30 / 1089 (2.75%)
+First 5 mismatches are at indices:
+ [9, 1]: 0.0 (ACTUAL), -2.220446049250313e-16 (DESIRED)
+ [9, 2]: 0.0 (ACTUAL), -1.1368683772161603e-13 (DESIRED)
+ [9, 3]: 0.0 (ACTUAL), -1.4551915228366852e-11 (DESIRED)
+ [9, 4]: 0.0 (ACTUAL), -1.7462298274040222e-10 (DESIRED)
+ [9, 5]: 0.0 (ACTUAL), -2.3283064365386963e-10 (DESIRED)
+Max absolute difference among violations: 1.39698386e-09
+Max relative difference among violations: 1.
+ ACTUAL: array([[0., 0., 0., ..., 0., 0., 0.],
+       [0., 0., 0., ..., 0., 0., 0.],
+       [0., 0., 0., ..., 0., 0., 0.],...
+ DESIRED: array([[0., 0., 0., ..., 0., 0., 0.],
+       [0., 0., 0., ..., 0., 0., 0.],
+       [0., 0., 0., ..., 0., 0., 0.],...

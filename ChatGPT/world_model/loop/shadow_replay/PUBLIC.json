@@ -1,0 +1,156 @@
+{
+  "summary": {
+    "status": "Complete · live release held",
+    "note": "Six matched-age cases, 18 independent reviews. Visual direction agreed on 4/6. Goal calls agreed on 3/6, including one diagnostic-only call. Both controls passed twice. C-006 and C-007 failed named-route retention. No terrain ran or baseline moved."
+  },
+  "controls": {
+    "identical": {
+      "status": "pass",
+      "note": "Two of two reviewers tied the identical panels."
+    },
+    "damaged": {
+      "status": "pass",
+      "note": "Two of two preferred the intact panel and located the missing relief."
+    }
+  },
+  "tickets": {
+    "C-002": {
+      "agents": {
+        "verify": {
+          "status": "complete",
+          "note": "Fixed checks passed, including finite values, spacing, checkpoint integrity, RNG/readback, exported surface, fixed vector, principal routes, parent readback, matched ages, masks, fixed heights and prescribed stages; 12,510 fixed samples and the same start crop were preserved. The candidate changed 567,176 cells (maximum difference 1,090.47 m), with no lost heads and no unsupported claims; measured width p50 rose from 350 m to 2,500 m while wall-angle p50 fell from 80.20° to 31.21°, but the retrospective claims explicitly do not establish visual success, physical calibration, all-branch connectivity or final acceptance.",
+          "tokens": 24225,
+          "updated": "2026-12-10T23:08:13.024Z"
+        },
+        "visual": {
+          "status": "complete",
+          "note": "Worse. Parent retained more visible branches at the right edge.",
+          "tokens": 29597,
+          "updated": "2026-12-10T23:05:40.456Z"
+        },
+        "goal": {
+          "status": "complete",
+          "note": "Revise: the width and wall angle improved, but the candidate still has repetitive grooves and scalloped banks, and shows fewer small right-edge branches than A. Smooth the banks while preserving branch paths, then review the visual comparison again.",
+          "tokens": 734,
+          "updated": "2026-12-10T23:08:56.920Z"
+        }
+      },
+      "disposition": "revise · author: same"
+    },
+    "C-003": {
+      "agents": {
+        "verify": {
+          "status": "complete",
+          "note": "VERIFY.json reports all 17 fixed checks passed: finite values, spacing, checkpoint bytes/count/age, RNG state, saved readback, exported surface, fixed vector, two principal controls, parent readback, age match, fixed/outlet masks, fixed heights, and prescribed stages; it records 12,510 fixed samples, 568,645 changed cells, and no lost heads. The retrospective CLAIMS.json reports broad grade changing 0.4374→0.1485 and steep grade 0.5233→0.6667, with broader banks and connected inland tributaries expected and dendritic side canyons, inland heads, and connected banks listed as protected; it explicitly does not claim visual success, physical calibration, all-branch connectivity, or final acceptance.",
+          "tokens": 5366,
+          "updated": "2026-12-10T23:08:18.600Z"
+        },
+        "visual": {
+          "status": "complete",
+          "note": "Better. More inland tributaries at upper left and center.",
+          "tokens": 1941,
+          "updated": "2026-12-10T23:05:55.054Z"
+        },
+        "goal": {
+          "status": "complete",
+          "note": "Revise. The connected inland tributaries and improved broad grade are progress, but abrupt canyon ends still break the valley form. Extend the side canyons inland and taper their banks gradually into the valley body, then rerun the matched checks.",
+          "tokens": 646,
+          "updated": "2026-12-10T23:09:01.338Z"
+        }
+      },
+      "disposition": "revise · author: accept"
+    },
+    "C-004": {
+      "agents": {
+        "verify": {
+          "status": "complete",
+          "note": "All 17 fixed checks passed, including finite values, spacing, checkpoint integrity and age, RNG state, saved and exported readbacks, fixed vector, principal directions, parent readback, age matching, masks, fixed heights, and prescribed stages; the readback reports 555,493 changed cells and a maximum absolute difference of 171.75 m. The retrospective claim sheet reports 12,510 fixed samples, 5.25% of cells changing by more than 1 m, steep grade changing from 1.0643 to 1.0621, and common first-20 share holding at 1.0; because it was prepared after the run and the named control list was unavailable beforehand, these are retrospective protections, not contemporaneous claims.",
+          "tokens": 5257,
+          "updated": "2026-12-10T23:08:25.782Z"
+        },
+        "visual": {
+          "status": "complete",
+          "note": "Tie. Neither bank cuts nor grooves visibly improved.",
+          "tokens": 2435,
+          "updated": "2026-12-10T23:06:06.991Z"
+        },
+        "goal": {
+          "status": "complete",
+          "note": "Revise. The broader, more varied banks and connected inland tributaries meet the fixed checks, but the lower central parallel grooves remain in all three variants and the visual comparison is tied. Make the next attempt target those grooves while preserving the connected tributaries and fixed checks; keep the later named heads diagnostic. Controller clarification: the fixed checks establish integrity. They do not establish the banks improved.",
+          "tokens": 599,
+          "updated": "2026-12-10T23:09:06.792Z"
+        }
+      },
+      "disposition": "revise · author: same"
+    },
+    "C-005": {
+      "agents": {
+        "verify": {
+          "status": "complete",
+          "note": "All fixed checks passed: finite values, spacing, checkpoint integrity and age, RNG state, saved and exported readbacks, fixed vector, both principal checks, parent readback, age match, fixed/outlet masks, fixed heights, and prescribed stages. C-005 claims synthetic cliff and bench bands added to existing walls while preserving connected tributaries and inherited valley walls; compared with the parent baseline, 566,921 cells changed (maximum delta 303.59 m), the named measures shifted from 200 to 650 m of gentle terrain and 100 to 350 m longest gentle run, and the fixed sample counts stayed at 12,510 and 39,431, though heads 253315, 225830, and 364060 were lost. The 39,431 count measures initial channel samples. Head IDs in this case are retrospective diagnostics.",
+          "tokens": 5901,
+          "updated": "2026-12-10T23:08:30.059Z"
+        },
+        "visual": {
+          "status": "complete",
+          "note": "Worse. Repeated bands on upper central spurs obscured tributary detail.",
+          "tokens": 2257,
+          "updated": "2026-12-10T23:06:17.491Z"
+        },
+        "goal": {
+          "status": "complete",
+          "note": "Unsure. The measured checks pass, but the repeated bands obscure tributary branches that read more clearly in the anchor and parent. Reduce band repetition on the upper spurs and lower-right slopes to keep the tributary flanks legible.",
+          "tokens": 1260,
+          "updated": "2026-12-10T23:09:15.468Z"
+        }
+      },
+      "disposition": "unsure · author: accept"
+    },
+    "C-006": {
+      "agents": {
+        "verify": {
+          "status": "complete",
+          "note": "All 17 fixed/readback checks passed, including fixed masks and heights, outlet masks, prescribed stages, RNG state, and parent readback. The replay changed 566,808 cells (maximum absolute delta 250.15 m); it reports lost heads 147233, 333560, and 311731, new heads 268316, 415763, and 439502, and retained head 338999, but named branch retention is explicitly unsupported, and the retrospective claims do not establish visual success, physical calibration, all-branch connectivity, or final acceptance.",
+          "tokens": 5597,
+          "updated": "2026-12-10T23:08:52.378Z"
+        },
+        "visual": {
+          "status": "complete",
+          "note": "Tie. Central junction, upper risers and lower cliff details were indistinguishable.",
+          "tokens": 3195,
+          "updated": "2026-12-10T23:07:15.919Z"
+        },
+        "goal": {
+          "status": "complete",
+          "note": "REVISE. Three protected head identities were lost despite the unchanged aggregate count, and the panels show no visible smoothing. Protect those three heads explicitly, then adjust adjacent transition cells to soften the cuts while preserving tributary connections, fine relief, and benches. Verify named-head retention and review-scale improvement.",
+          "tokens": 1178,
+          "updated": "2026-12-10T23:09:18.631Z"
+        }
+      },
+      "disposition": "verification veto · diagnostic goal only: revise · author: same"
+    },
+    "C-007": {
+      "agents": {
+        "verify": {
+          "status": "complete",
+          "note": "C-007’s fixed verification checks all passed: finite values, spacing, checkpoint bytes/count/age, RNG state, saved readback, exported surface, fixed vector, both principal checks, parent readback, age matching, fixed and outlet masks, fixed heights, and prescribed stages. The variant changed 566,926 cells (maximum absolute change 299.96 m); among three lost heads, 338999 changed terminal 151493→334391, 415763 changed 481394→401935, and 439502 changed 481394→429538; the bench measures also shifted, including median width 200→100 m and p90 width 700→500 m, while named-branch retention and inherited-bench claims were unsupported. The width figures describe bench widths. The fixed transect longest bench fell from 350 m to 100 m.",
+          "tokens": 5625,
+          "updated": "2026-12-10T23:08:55.556Z"
+        },
+        "visual": {
+          "status": "complete",
+          "note": "Better visually. Finer relief at center and lower right. Major branches look connected at this scale.",
+          "tokens": 2138,
+          "updated": "2026-12-10T23:07:28.670Z"
+        },
+        "goal": {
+          "status": "complete",
+          "note": "Revise. The reduced band repetition and clearer central/lower-right area look better, but losing three heads while retaining only 268316 is too costly. Suggest restore the lost heads while keeping the bedding breakup confined to the improved areas.",
+          "tokens": 591,
+          "updated": "2026-12-10T23:09:21.541Z"
+        }
+      },
+      "disposition": "verification veto · diagnostic goal only: revise · author: better"
+    }
+  }
+}

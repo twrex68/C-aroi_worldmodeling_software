@@ -1,0 +1,37 @@
+Cold archive restoration
+
+Archive root: F:/LP-terrain/cold-archives/terrain-20261201-ar01e
+The numbered ZIP64 files contain PROJECT/ or FSTORE/ member paths and an
+internal COLD-MANIFEST.json. Adjacent .verified.json and .result.json files
+record per-member SHA-256 readback and the actual pruned originals.
+
+PROJECT means C:/Users/Zakalwe/Documents/Claude/Projects/Cëaroi Worldbuilding.
+FSTORE means F:/LP-terrain. Every member records its original absolute path,
+relative path, size, timestamp and SHA-256. No unique historical bytes are
+intentionally discarded. This is local cold custody, not an independent backup.
+
+Restore only the files needed by a historical consumer. Prefer an alternate
+destination first; do not replace current terrain/control files with old data.
+The preserved cleanup worker has a one-member restore command:
+
+python -B CEAROI_PHYS_LOG_cold-storage_v1.py
+  --restore <absolute numbered ZIP path>
+  --member <exact PROJECT/... or FSTORE/... member name>
+  --destination-root <absolute restored root>
+  --relative <relative path beneath that root>
+
+These lines describe one command; join them when running it. Use the existing
+project interpreter with the checkout's ChatGPT directory on PYTHONPATH, since
+the worker imports the existing project dispatch and obligation modules.
+The routine reads the stored manifest, checks the full restored SHA-256,
+refuses traversal outside the destination root and refuses to overwrite a
+different existing file. Existing identical bytes are left in place.
+
+Alternatively, extract a selected member with an ordinary ZIP64 tool to an
+alternate directory and compare its SHA-256 and length with the manifest
+before using it. Do not rewrite historical receipts to pretend an archived
+path was always live. Restore its original bytes/path for an exact old rerun.
+
+An archive without a .verified.json/.result.json pair may be incomplete.
+It is not evidence that originals were safely pruned. Retain the originals,
+diagnose the incomplete archive and do not blindly overwrite it.

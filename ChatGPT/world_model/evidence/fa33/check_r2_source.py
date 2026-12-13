@@ -1,0 +1,172 @@
+"""Read every saved fork tile and install a paired-stage VRT over the earlier northern terrain."""
+import hashlib
+import os
+import tempfile
+import xml.etree.ElementTree as ET
+from pathlib import Path
+import numpy as np
+import rasterio
+from rasterio.windows import from_bounds
+from scipy import ndimage as nd
+
+from sites import APPROVED, HERE, FRAME, MASTER, POLICY, STORE, SIZE, dispatch, save, signed_profiles
+from cearoi_native_geom_v1 import NativeTransform
+from chart import project
+from world_model.lp_production_store import publish
+from world_model.obligations import declared
+from world_model.safe_io import file_identity, load_json
+
+NO=-9999.
+
+def positions(dst,src):
+    window=from_bounds(*src.bounds,dst.transform).round_offsets().round_lengths()
+    assert int(window.height)==src.height and int(window.width)==src.width
+    return window
+
+def source(band,filename,i,rows,cols,y,x):
+    entry=ET.SubElement(band,'SimpleSource')
+    ET.SubElement(entry,'SourceFilename',relativeToVRT='0').text=str(filename.resolve())
+    ET.SubElement(entry,'SourceBand').text=str(i)
+    ET.SubElement(entry,'SrcRect',xOff='0',yOff='0',xSize=str(cols),ySize=str(rows))
+    ET.SubElement(entry,'DstRect',xOff=str(int(x)),yOff=str(int(y)),xSize=str(cols),ySize=str(rows))
+
+def routes(rec, tile, data, prior, profiles, transform):
+    off=profiles['feature_offsets'];records=[]
+    for name in (rec['parent'],rec['branch']):
+        index=int(np.flatnonzero(profiles['feature_id']==name).item())
+        lo,hi=off[index:index+2]
+        ry,cx,_=project(*transform.latlon(*profiles['native_yx'][lo:hi].T))
+        bed=profiles['floor_m'][lo:hi]; length=profiles['chainage_m'][lo:hi]
+        stations=np.unique(np.r_[length,np.arange(0.,length[-1],25.)])
+        y=-50.*np.interp(stations,length,ry);x=50.*np.interp(stations,length,cx)
+        r=np.floor((tile.transform.f-y)/50.).astype(int)
+        c=np.floor((x-tile.transform.c)/50.).astype(int)
+        underwater=np.interp(stations,length,bed)<-1.
+        inside=(r>=1)&(c>=1)&(r<SIZE-1)&(c<SIZE-1)&underwater
+        r,c=r[inside],c[inside]
+        if not len(r):
+            records.append(dict(name=name,chart_stations=0));continue
+        previously_wet=prior[1,r,c]==0.
+        connected=nd.maximum_filter((data[1]==0.).astype('uint8'),size=3)
+        missing=previously_wet&(connected[r,c]==0)
+        records.append(dict(name=name,chart_stations=len(r),formerly_wet=int(previously_wet.sum()),
+            missing_wet_centres=int(missing.sum())))
+        assert not missing.any(),(rec['plate'],name,int(missing.sum()))
+    return records
+
+def run(a):
+    root=Path(os.environ['CEAROI_ROOT'])
+    declared.require_inside('lp',[0,0,7572,8192],root=root)
+    files=sorted(HERE.glob('build_r*/out/BUILT.json'))+sorted(HERE.glob('join_r*/out/BUILT.json'))
+    lookup=load_json(HERE/'sites_r2/out/SITES.json')
+    rows=[];deferred=[]
+    for f in files:
+        record=load_json(f);rows.extend(r for r in record['products'] if r.get('version')==3);deferred+=record['deferred']
+    assert rows and len({tuple(r['tile']) for r in rows})==len(rows)
+    reg=declared.record()['registry_sha256']
+    assert all(r['registry']==reg for r in rows)
+    controls=load_json(APPROVED);ref=Path(controls['terrain'])
+    profiles=signed_profiles();transform=NativeTransform.from_json(root/FRAME)
+    tiles=[STORE/r['terrain'] for r in rows]
+    observations=[]
+    with rasterio.open(STORE/MASTER) as master, rasterio.open(ref) as approved:
+        # SimpleSource for both bands means a dry cell in the upper tile
+        # correctly replaces older water. Each tile contains both inherited bands.
+        vrt=ET.Element('VRTDataset',rasterXSize=str(master.width),rasterYSize=str(master.height))
+        ET.SubElement(vrt,'SRS').text=master.crs.to_wkt()
+        ET.SubElement(vrt,'GeoTransform').text=','.join(str(x) for x in master.transform.to_gdal())
+        bands=[]
+        for i,name in enumerate(master.descriptions,1):
+            b=ET.SubElement(vrt,'VRTRasterBand',dataType='Float32',band=str(i));bands.append(b)
+            ET.SubElement(b,'Description').text=name;ET.SubElement(b,'UnitType').text='m'
+            ET.SubElement(b,'NoDataValue').text=str(NO)
+            source(b,STORE/MASTER,i,master.height,master.width,0,0)
+        for rec,path in zip(rows,tiles):
+            manifest=load_json(STORE/rec['release'])
+            assert manifest['files'][rec['terrain']]==rec['identity']==file_identity(path)
+            with rasterio.open(path) as t:
+                box=positions(master,t);base=master.read(window=box)
+                data=t.read();assert data.shape==(2,SIZE,SIZE)
+                # Where the reference fork overlaps this tile it owns both bands.
+                window=from_bounds(*t.bounds,approved.transform).round_offsets().round_lengths()
+                prior=approved.read(window=window,boundless=True,fill_value=NO)
+                fixed_ref=prior[0]!=NO
+                np.testing.assert_array_equal(data[:,fixed_ref],prior[:,fixed_ref])
+                old=base[0]!=NO
+                masks=STORE/rec['ownership']
+                assert file_identity(masks)==manifest['files'][rec['ownership']]
+                with np.load(masks) as ownership:
+                    released=ownership['ordinary_released'];pins=ownership['drawn_pins']
+                    fixed=old&~fixed_ref&~released
+                    np.testing.assert_array_equal(fixed,ownership['fixed'])
+                if 'west' in rec:
+                    with rasterio.open(STORE/rec['west']) as west,np.load(masks) as own:
+                        np.testing.assert_array_equal(west.read()[:,:,-1],own['west_last'])
+                        clear=~(fixed|pins)[:,:8]
+                        np.testing.assert_array_equal(data[:,:,:8][:,clear],own['west_ghost'][:,clear])
+                assert not np.any(released & ((base[1]!=0.)|pins))
+                np.testing.assert_array_equal(data[:,fixed],base[:,fixed])
+                np.testing.assert_array_equal(data[:,pins&~fixed_ref],base[:,pins&~fixed_ref])
+                dry=(data[0]!=NO)&(data[1]==NO);wet=data[1]!=NO
+                added_dry=dry&~old&~fixed_ref;added_wet=wet&~old&~fixed_ref
+                assert int(np.sum(released&dry))==rec['former_wet_now_dry']
+                assert int(np.sum(released&wet&(base[0]!=data[0])))==rec['regraded_bed']
+                assert np.sum(added_dry)==rec['dry_added'] and np.sum(added_wet)==rec['wet_added']
+                assert np.all(data[0,added_dry]>0) and np.all(data[0,added_wet]<data[1,added_wet])
+                assert np.all(data[1,added_wet]==0.)
+                labels,_=nd.label(wet)
+                existing=np.unique(labels[(base[1]!=NO)|fixed_ref])
+                exits=np.unique(np.r_[labels[0],labels[-1],labels[:,0],labels[:,-1],existing]);exits=exits[exits!=0]
+                isolated=added_wet&~np.isin(labels,exits)
+                report=dict(plate=rec['plate'],branch=rec['branch'],tile=rec['tile'],old_exact=int(fixed.sum()),
+                    approved_exact=int(fixed_ref.sum()),dry_added=int(added_dry.sum()),wet_added=int(added_wet.sum()),
+                    ordinary_bed_changed=rec['regraded_bed'],old_wet_now_dry=rec['former_wet_now_dry'],
+                    unbuilt_cells=int((data[0]==NO).sum()), complete_local_coverage=bool((data[0]!=NO).all()),
+                    joined_west=rec.get('west'),exact_overlap_columns=rec.get('exact_source_columns'),
+                    signed_station_cells=int(pins.sum()),
+                    unsupported_disconnected_wet=int(isolated.sum()),
+                    drawn_routes=routes(rec,t,data,base,profiles,transform),
+                    dry_height_p05_p50_p95_m=np.percentile(data[0,added_dry],[5,50,95]).tolist())
+                assert not isolated.any(),report
+                observations.append(report)
+                for i,b in enumerate(bands,1):
+                    source(b,path,i,t.height,t.width,box.row_off,box.col_off)
+        win=positions(master,approved)
+        for i,b in enumerate(bands,1):
+            source(b,ref,i,approved.height,approved.width,win.row_off,win.col_off)
+        xml=ET.tostring(vrt,encoding='utf-8',xml_declaration=True)
+    key=hashlib.sha256(xml).hexdigest()[:12]
+    relative=f'terrain/fjords/v5/northern-{key}/LP-northern-fjords-50m.vrt'
+    queue=f'restart/fjords/v5/northern-{key}/fork-queue.json'
+    inventory=f'restart/fjords/v5/northern-{key}/installation.json'
+    unique={tuple(r['tile']) for r in rows};waiting=[v for v in lookup['queue'] if tuple(v['tile']) not in unique]
+    policy=load_json(POLICY)
+    with tempfile.TemporaryDirectory(dir=a.work) as temp:
+        scratch=Path(temp);vrt=scratch/'northern.vrt';vrt.write_bytes(xml)
+        with rasterio.open(vrt) as current, rasterio.open(ref) as t:
+            np.testing.assert_array_equal(current.read(window=positions(current,t)),t.read())
+            for path in tiles:
+                with rasterio.open(path) as tile:
+                    actual=current.read(window=positions(current,tile))
+                    np.testing.assert_array_equal(actual,tile.read())
+        q=scratch/'queue.json';save(q,dict(profile=lookup['source'],registry=reg,tiles=lookup['distinct_tiles'],
+            source_forks=lookup['eligible_forks'],completed=rows,remaining=waiting,deferred=deferred))
+        journal=scratch/'installation.json'
+        result=dict(status='PASS',registry=reg,source_master=MASTER,reference=controls['terrain'],reference_verified=True,
+            reference_identity=file_identity(ref),plots=len(rows),plates=sorted({r['plate'] for r in rows}),
+            active_numeric_cells=sum(r['active_cells'] for r in rows),
+            complete_rectangles=sum(r['remaining_unbuilt']==0 for r in rows),
+            total_new_dry=sum(r['dry_added'] for r in rows),total_new_wet=sum(r['wet_added'] for r in rows),
+            ordinary_bed_changed=sum(r['regraded_bed'] for r in rows),
+            previous_wet_now_dry=sum(r['former_wet_now_dry'] for r in rows),
+            whole_fjord_coverage_complete=False,all_tiles_verified=True,sites=observations,vrt=relative,remaining=len(waiting),queue=queue,
+            deferred_count=len(deferred))
+        save(journal,result)
+        paths={k:(v,file_identity(v)) for k,v in ((relative,vrt),(queue,q),(inventory,journal))}
+        pub=publish(STORE,'northern-fjords-v5-'+key,paths,dict(scope='50 m northern banks and fork catalogue',registry=reg,
+            coverage_complete=False),policy,scratch)
+        for k,(_,ident) in paths.items():assert file_identity(STORE/k)==ident
+    save(a.out/'CHECK.json',dict(**result,release=pub['manifest']))
+
+if __name__=='__main__':
+    dispatch(run)

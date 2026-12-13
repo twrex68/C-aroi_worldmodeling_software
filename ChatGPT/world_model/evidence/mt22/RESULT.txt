@@ -1,0 +1,31 @@
+Stamp 106    /    C-022    /    13 December 2026
+
+The author judged C-021 better and asked to retain the structure and roughness while refining the straight valleys and angular ridge junctions. The C-021 reviewers passed both control sets and found a visible gain on C-020. They noted the sharp gully edges in the upper-right basin. Those judgments are for the comparison parent. Review charges conservatively estimate 12,000 tokens per role.
+
+Scope and measures
+
+All construction starts with the hashed C-021 elevations and flow graph. The original LS45 restart supplies the masks, geographic limits, fixed points and marine assignments. C-019 is displayed as earlier context only. Gate warnings remain for 25 unlocated rows and unresolved route corridors. This work gives no clearance of those uncertainties.
+
+The native matched window spans 36.6 by 38.2 km. BENDS.png compares two smaller windows with no channel overlay. BENDS.json measures downstream paths reconstructed from saved receivers. Start at each interior sample with at least 1 km2 of in-window contributing area and enough downstream length for a kilometre. Omit external inflows and stop at window edges. Windows overlap and their locations can change. They describe the distribution of reaches, not independent samples or paired branch identities.
+
+A straight reach stays within 35 m of its kilometre chord at all nine interior 100 m stations. A sharp turn exceeds 60 degrees between the first two successive 250 m chords. These are diagnostic thresholds chosen to test both failure modes. Local relief is RMS height after subtracting a 350 m Gaussian smooth. The direction statistic in LOCAL.json measures gradient alignment with grid directions within four degrees on slopes over 0.22. LOCAL.json arrays are in C-019, C-021, C-022 order. The 1.5 km broad profiles and 2,200 m high-ground spread in FORM.json follow the C-021 method.
+
+Trials
+
+The first version (refine_r1.py) bends the elevation grid in a spatially varying field and softens sharp incisions. It constrained earlier spill routes heavily. The share of straight reaches rose from 4.75% to 5.06% and sharp turns rose from 2.98% to 3.73%, despite smoother-looking hillsides. That version is retained for diagnosis. The first correction traces channel stations from the parent flow graph, fits bends through the largest incoming arm at each junction, and shapes banks along the resulting connected segments. This allows more motion near the inherited path while preserving the specified fixed heights.
+
+The second version (refine_r2.py and thalweg_r2.py) reduced sharp turns to 1.18% but increased straight reaches to 11.75%. It over-smoothed the centre lines, raised roughness to 59.70 m and left single-cell cuts along some inherited routes. It remains a diagnostic. The second registered fix reduces the averaging, deflects the less curved reaches more than already winding reaches, and opens each blocked control only to the first usable exit on the provisional surface. A slope limit widens cuts into the bank. The code can restore the previous upper bounds if the fixed heights or the exterior fail the recheck. BUILD.json records fallback when used.
+
+The numerical measurements use the terrain, not image effects. RANGE.html and VIEW.html are offline WebGL 2 viewers. Use keys 1 and 2 to compare C-021 and C-022 from an unchanged angle. Key 3 shows C-019. Drag to orbit, shift-drag to pan, use the wheel to zoom and reverse the light to inspect both banks. The overview subsamples at three-cell intervals. The native comparison uses the full window. Both display float32 copies. In SURFACE.npz, prior is the LS45 control and before is the shaped terrain entering the last full routing calculation. Heights for C-021 are loaded independently from mt21 by hash.
+
+Final comparison    /    build_r3 and verify_r3
+
+Start with verify_r3/out/BENDS.png for matched windows. In the west, the abrupt straight cross-slope incision is less prominent and the tributaries curve with the spurs. In the east, some jagged edges have softened. Smaller spurs also lost some definition. Isolated thin cuts remain, especially on the northwest side of the native comparison.
+
+At the matched crop, 17,956 C-022 reaches qualify versus 18,362 C-021 reaches. Sharp turns declined from 2.98% to 1.65%. The p90 turn fell from 42.60 to 37.74 degrees. Straight reaches increased from 4.75% to 5.13%. Median departure from the kilometre chord fell from 106.51 to 98.84 m. This is a partial gain on angularity. No overall straightness gain is claimed.
+
+C-021 to C-022 roughness changed from 52.69 to 51.19 m. Elongation of ground above 2,200 m changed from 2.285 to 2.283. West and east median falls changed from 49.83 and 90.24 to 51.42 and 91.10 m/km. The 1.5 km smoothed change in the matched window has 18.40 m RMS. The main structure remains recognizable.
+
+All eight verification checks and the measured claim passed. All 22,828 fixed elevations, the summit, wet stages, exterior heights and every terminal identity held. The provisional fill identified 725 control starts, and the cap applied to 1,828 samples. No fallback was used. Final repair lifted 14,728 samples more than one metre and five more than 25 m. Maximum lift was 27.46 m. The steepest receiver edge increased from 47.46 to 79.61 degrees. Review those local cuts and the remaining straight runs before any wider use. Keep C-021 available.
+
+Six jobs used 163.74 of 900 owner seconds, peak memory 2,704,252,928 bytes and 559,031,077 output bytes. The C-021 packet took 2.13 seconds separately. Each earlier review role carries a 12,000-token estimate. Viewer navigation and array sizes passed mock graphics tests. Live WebGL rendering was not tested. Both C-022 fixes are spent. Visual decision pending. No production or terrain acceptance.

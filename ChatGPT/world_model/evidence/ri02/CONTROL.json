@@ -1,0 +1,35 @@
+{
+  "authority": "Author: Proceed after the verified routing allocation repair",
+  "scope": "60 s integration prerequisite plus conditional 90 s published wall benchmark; both required before any full terrain candidate",
+  "cumulative_wall_ceiling_seconds": 150,
+  "cumulative_output_ceiling_bytes": 33554432,
+  "production_propagation_allowed": false,
+  "attempts_started": 0,
+  "layouts_started": 0,
+  "jobs": [
+    {
+      "memory_bytes": 4294967296,
+      "id": "verify_r1",
+      "output_bytes": 16777216,
+      "wall_seconds": 60,
+      "worker": "ChatGPT/world_model/evidence/ri02/verify.py",
+      "sha256": "072ee0258038d14cb16bd02b3090a5964f8b3779a2c644d96f6d9de0a1f61f60"
+    },
+    {
+      "wall_seconds": 90,
+      "output_bytes": 16777216,
+      "worker": "ChatGPT/world_model/evidence/ri02/wall.py",
+      "memory_bytes": 4294967296,
+      "id": "wall_r1",
+      "sha256": "35d22cbeafb03c1b3dad468bcd9e163f69baa111fc884c6e7b519ac345b01337"
+    },
+    {
+      "memory_bytes": 4294967296,
+      "sha256": "9b36e1101605aa65cfa69c0107b1db1534007728f5e4c603434b5c088da59eaf",
+      "wall_seconds": 50,
+      "output_bytes": 14680064,
+      "id": "wall_r2",
+      "worker": "ChatGPT/world_model/evidence/ri02/wall_recheck.py"
+    }
+  ]
+}

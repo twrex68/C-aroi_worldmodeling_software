@@ -1,0 +1,45 @@
+Released checkpointed replay - 3 December 2026
+
+Author: "Proceed with the900-second replay, but verify checkpointing works
+before starting the full run. Preserve every completed update so we don't
+lose another run." Clarification: "Verified rolling restart after every
+step (Recommended)". This supersedes the unreleased status in the preserved
+PROPOSED-REPLAY.txt. It does not release a different terrain candidate.
+
+First job: <=60 s, one CPU/native thread,4 GiB RAM,16 MiB work/output.
+Verify the exact checkpoint helper on a small coupled model, with real
+write/reload and next-step comparison. Check all saved physical/forcing arrays,
+model scalars and ledgers, phase/time and RNG state. Inject interrupted write,
+readable wrong state and failed publication: each must preserve the previous
+valid checkpoint byte for byte. Keep failed staging files as test evidence.
+The replay is blocked unless all prerequisite assertions pass.
+
+Replay: <=900 s, one CPU/native thread,4 GiB RAM,208 MiB work/output. Combined
+output allowance stays within the approved224 MiB. No GPU, new dependencies,
+agents, parameter sweep or automatic retry. Existing supervisor enforces the
+limits and requires64 GiB free. Check no concurrent project Python jobs before
+each launch. Evolution guard780 s leaves120 s for final output. Retain a
+verified rolling restart after EVERY completed material/wall/water update.
+
+Use NativeLandscape.save/load unchanged. Write a unique step staging NPZ,
+append a standard NPY driver record (completed count, actual model time,
+wall RNG state and frozen-input identity), flush/sync, reload and compare.
+Only after all checks pass, atomically replace the previous rolling file.
+No deletion of failed stages; no replacement before verification. The first
+full-grid initial checkpoint must pass before the first evolution update.
+The published step progress/receipt always follows checkpoint publication.
+
+Same fn02 candidate,24 native50 m updates of4500 years, same controls and
+reference material, coefficients, random draws and source fields. Reuse the
+passed fn02 wall integration; do not repeat unrelated suites or source audits.
+Retain adaptive UC as informational under the author's decision. Record
+per-phase times and collect detached Landlab grid cycles before checkpointing.
+No scientific or terrain ruling is changed by these controller corrections.
+
+Expected product: whole32 by32 km native before/after, original pixel-exact
+F3 at its true26 by22 km extent, lossless terrain exports and verified final
+restart. Final hydraulic connections and visual quality remain separate
+required checks. No class acceptance or production release from numerical
+success. If stopped, the latest published restart remains available with
+physical time, completed count, RNG and input identity for a later explicit
+resume. Do not claim a newer incomplete or unverified staging file is current.
