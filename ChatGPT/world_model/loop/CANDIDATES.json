@@ -33,7 +33,13 @@
   "7": {
    "status": "checks passed",
    "evidence": "ChatGPT/world_model/evidence/m712/RESULT.txt",
-   "date": "2026-12-12 21:40"
+   "date": "2026-12-12 21:40",
+   "author_words": "Approved for engineering only, close milestone 7 and proceed with milestone 8.Visual appearance is still not mountainous at all"
+  },
+  "8": {
+   "status": "checks passed",
+   "evidence": "ChatGPT/world_model/evidence/s812/RESULT.txt",
+   "date": "2026-12-12 22:26"
   }
  },
  "schema": "lp-candidate-loop-v1",
@@ -118,6 +124,16 @@
    "review_tokens": 65000,
    "review_tokens_each": 65000,
    "from_index": 16,
+   "automatic_progress": false
+  },
+  {
+   "date": "2026-12-12 22:16",
+   "candidates": 1,
+   "seconds": 900,
+   "words": "Approved for engineering only, close milestone 7 and proceed with milestone 8.Visual appearance is still not mountainous at all",
+   "review_tokens": 65000,
+   "review_tokens_each": 65000,
+   "from_index": 17,
    "automatic_progress": false
   }
  ],
@@ -748,7 +764,31 @@
     "summary": "Both P14 stages and the graded bed descend to the marine handoff. All dry cells reach connected water. The saved mask was tested for 30 km square coverage.",
     "tokens": 0
    },
-   "checks": "pass"
+   "checks": "pass",
+   "visual_binding": {
+    "key_sha256": "4586805fc42af7f031014b390afc95467562bac5d5578ceb04abde6a98ad8fa0",
+    "sheet_sha256": "aed06ceb8ee53b9bfe7b9b2270d1a11ffb1749a9afc0f117e36692bd58863230",
+    "ranking_sha256": "64b190e30379036ddcf095e93a7723b1d553406446225f1f65a9f57a375de42d"
+   },
+   "visual": {
+    "verdict": "better",
+    "note": "candidate makes the marked river easier to follow through the central bends and the turn toward the upper right. parent shows the same continuous course with a finer line. In both panels the terrain shading beside the river is too faint to distinguish a valley floor from either bank or verify where those features cross the district boundary.",
+    "date": "2026-12-12 22:17",
+    "tokens": null
+   },
+   "critic": {
+    "verdict": "better",
+    "note": "candidate makes the marked river easier to follow through the central bends and the turn toward the upper right. parent shows the same continuous course with a finer line. In both panels the terrain shading beside the river is too faint to distinguish a valley floor from either bank or verify where those features cross the district boundary.",
+    "date": "2026-12-12 22:17"
+   },
+   "goal": {
+    "disposition": "revise",
+    "note": "The broader water ribbon makes the central bends easier to follow. Both panels already show a continuous course. Terrain shading in both is too faint to trace either bank or distinguish the valley floor across the district boundary. This limitation is inherited. Wet samples increased from 34,996 to 77,612 and maximum axis depth from 1.20 to 3.19 m. The P14 checks passed for the district and marine handoffs and both routing stages, with zero disconnected wet samples. Verification supports the recorded mask and canyon protections.",
+    "date": "2026-12-12 22:18",
+    "suggest": "Show both surfaces with matched relief shading and mark the district crossing. Add cross-sections immediately upstream and downstream so the floor and both banks can be located and compared.",
+    "best": "",
+    "tokens": null
+   }
   },
   {
    "id": "C-017",
@@ -775,6 +815,35 @@
     "passed": true,
     "claims_supported": true,
     "summary": "Exact summit, spill pins, drainage directions and both ocean routes hold.",
+    "tokens": 0
+   },
+   "checks": "pass"
+  },
+  {
+   "id": "C-018",
+   "lane": "join",
+   "state": "plate",
+   "opened": "2026-12-12 22:18",
+   "parent": "C-016",
+   "defect": "The R13 coastal bed ends before reaching a deep basin.",
+   "change": "Carry the corrected southeast mouth and shelf across the break to a provisional 1 km basin, retaining the northern fade as control.",
+   "thread": "T-009",
+   "round": 1,
+   "fixes": 0,
+   "automatic_progress": false,
+   "goal_format": "legacy",
+   "progress": 80,
+   "closed": "2026-12-12 22:26",
+   "seconds": 23.1475732000035,
+   "plate": "ChatGPT/world_model/evidence/s812/plate_r2/out/COMPARISON.png",
+   "surface": "ChatGPT/world_model/evidence/s812/pack_r1/out/SURFACE.npz",
+   "claims": "ChatGPT/world_model/evidence/s812/plate_r2/out/CLAIMS.json",
+   "verify": {
+    "report": "ChatGPT/world_model/evidence/s812/verify_r2/out/VERIFY.json",
+    "report_sha256": "bc88185a688cac86592fb15eb025e11583e4b48f66d259626e1b44a07576cd6f",
+    "passed": true,
+    "claims_supported": true,
+    "summary": "Both R13 sills, northern fade, southeast break and common 250 m to 1 km samples pass. Provisional marine bed only.",
     "tokens": 0
    },
    "checks": "pass"
@@ -886,6 +955,26 @@
    "batch": "0755d297a99871c99f18d0ce58a1d226",
    "key_sha256": "587de42a910e3593f5a09bf9cb90f9a0753e870df237440f6d3a956edcc66ff5",
    "answers_sha256": "f56c0e5de49ab017a19a3481be9985574e3d0915d2e5ff81bc6081fc18daacf0"
+  },
+  {
+   "result": "pass",
+   "verdict": "better",
+   "date": "2026-12-12 22:17",
+   "candidate": "C-016",
+   "role": "visual",
+   "batch": "544716074775ed1340e950c53fa68fc6",
+   "key_sha256": "95261a174f520f6623696235769fa7135bd8dfef068c85362ea7f7d08dfe9cd0",
+   "answers_sha256": "7dc1f46db1471b5ef6730fb1fb4df74a41f4df2b83b51c7eefec78551d3457b8"
+  },
+  {
+   "result": "pass",
+   "verdict": "better",
+   "date": "2026-12-12 22:18",
+   "candidate": "C-016",
+   "role": "goal",
+   "batch": "75e440f3d9f226cfde217c26be163622",
+   "key_sha256": "2da08686c3e3da5ec10481b5b7ef7b9342f6212c2659398ee0f2bd1b5e86f141",
+   "answers_sha256": "1b74fb118c18033a08a5f10f5318d7c8080c0cc04592df34bd82665efc9a12c4"
   }
  ],
  "baseline": "C-011",

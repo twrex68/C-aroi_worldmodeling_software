@@ -1,0 +1,98 @@
+12 December 2026    /    Milestone 8    /    C-018    /    R13
+
+Scope and decision
+
+The author closed milestone 7 for engineering only. The mountain appearance
+remains unacceptable. Two fresh GPT-6.2 Astra reviewers passed the P14
+control pairs. The visual reviewer found the course easier to follow.
+The goal reviewer returned revise because both banks and the valley floor
+are still hard to trace. See ../r612/packet_r1/out/astra.json. This strip
+uses the existing R13 mouths and shelf. P14 is the preceding join record,
+not the geographic input.
+
+Use the result as a provisional marine connection. The 50 m starting
+grids carry the revised wet openings and fjord bed. No new dry catchment,
+terrestrial drainage, final ocean boundary or calibrated deep-water
+bathymetry is claimed. The northern trough stays on its existing shelf.
+The new work extends only the southeastern branch. Nothing on F: changed.
+
+Coordinates and depth choices
+
+Open plate_r2/out/COMPARISON.png. A is the outer face of the existing
+inner shelf, 24 km from the southeastern sill. The original outer chart
+uses the ra30 northern projection with a planetary radius of 10,512,070 m.
+The break B lies at 71.01987° N, 108.32196° E, 1,036.165 km from A on
+the geodesic station scale. The original grid reaches 1,107.414 km from
+A, with a final axis depth of 1,257.92 m. The southeastern marine bed
+at the original signed face is the inherited first station. The new
+projected raster first supplies the next station.
+
+New 250 m shelf ground occupies 13,248 previously empty positions
+along the flanks, 24 to 68 km landward of the break. A tapered bank
+stands at most 11.99 m above its nearest inherited quiet shelf. No
+inherited bed height was replaced. Station-dependent shoulders and
+the 250 m apron are diagnostic engineering choices.
+
+The 64 km wide extension keeps the terminal bearing. A coarse native
+water screen first encounters an obstruction at 280 km along that
+bearing. The new strip stops at 256 projected km. The 250 m apron
+starts 8 km inside the inherited chart, using nearest original samples,
+and ends 40 km beyond it. The 1 km grid begins at 32 km. The common
+8 km interval includes both end rows. Both charts use the same
+continuous profile with a 12 m/km initial dip, oblique relief fading
+over 215 km and a quiet floor near 3,820 m. These depths and the
+slope length are assumptions for testing the join. The inherited
+shelf and new extension share one map depth scale.
+
+Evidence
+
+pack_r1/out/SURFACE.npz stores the two fine mouths, two inner shelves,
+the northern fade, occupied outer grid, new banks, apron, basin, axes,
+stages, transforms and shared controls. pack_r1/out/INDEX.json records
+the source hashes. Reconstruct outer centres with the stored affine
+transform at column and row plus one half. The apron and basin include
+explicit projected coordinates. The attached GIS grid is a read-only
+source. The normalized archive is local diagnostic evidence.
+
+Independent readback
+
+Each mouth matches 9,409 common positions including masks, water,
+axis and bed. Of these, 4,008 northern and 4,479 southeastern positions
+have a finite bed on both grids. The full fine grids carry 99,567 and
+109,863 bed heights respectively. Both connected openings retain
+their exact -170 m sill and 0 m water. See plate_r2/out/MOUTHS.png.
+
+The northern fade retains 879 terminal cells at the reference shelf
+height. The southeastern transition touches all 49 signed face controls.
+All 832,427 occupied outer positions retain the original grid values.
+At B the bed is -405.518 m, 141.783 m below the regional reference.
+The apron preserves 8,354 sampled positions of the projected grid.
+All 585 coincident positions match in plan, bed and stage. The maximum
+difference between the last 250 m grade and next 1 km grade is 0.0434
+m/km. The last 32 km span 14.56 m of relief. At C the axis ends at
+-3,826.55 m. Screens found zero new centre conflicts with the nc29
+atlas or overlays. The sea test used corrected native water and included
+quarter-kilometre interior samples on the deep strip. These checks do
+not establish subcell shoreline precision or global ocean coverage.
+
+Operational notes
+
+The first input job stopped because the default environment lacked
+Rasterio. The existing project GIS interpreter ran the remaining jobs.
+The test_r1 verifier indexed the coarse grid with the last fine-grid
+component mask. Its corrected version reads the fine grid first and
+uses the corresponding coarse component for the face test. Both failures
+remain recorded. The first overview used metres for an inset offset on
+a kilometre axis. The second plate corrects the focus and includes both
+mouth maps. Both read the same terrain. Gate warnings remain for 25
+unlocated rules and 15 unresolved route extents. No install, GPU,
+external publication, terrain approval or new accepted area.
+
+All nine checks in verify_r2/out/VERIFY.json passed. The same surface
+hash appears on both verification runs. Ten owned jobs including the
+two failed launches took 23.15 owner seconds, with 647,405,568 peak
+bytes and 11,931,931 output bytes. The separate P14 packet used 0.82
+seconds. See jobs.csv, identities.csv and receipts.ps1. The release
+covered one candidate, one CPU thread, 12 GiB memory, 1 GiB output
+per worker and 900 owner seconds. The single candidate is spent.
+Engineering checks passed. Author closure of milestone 8 is pending.
