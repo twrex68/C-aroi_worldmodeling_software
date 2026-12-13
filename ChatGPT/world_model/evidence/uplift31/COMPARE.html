@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stamp 106 • Long valley</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f4ed;color:#173a37;font:16px/1.45 system-ui,sans-serif}
+main{width:min(1250px,95%);margin:2vh auto}h1{font-size:clamp(24px,3.3vw,44px);letter-spacing:-.04em;margin:0 0 13px}
+header{font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:650}
+article{display:grid;grid-template-columns:minmax(0,1fr) minmax(285px,31%);gap:2vw;align-items:start}
+figure{margin:0;position:relative;aspect-ratio:1010/1000;overflow:hidden;background:#e2e1d7}
+img{position:absolute;width:209.10891%;height:122.5%;top:-19.5%;left:-106.53465%;visibility:hidden}
+#prior{left:-3.366337%}img.show{visibility:visible}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}button{background:transparent;border:1px solid #99aaa6;border-radius:4px;padding:10px 13px;color:inherit;font:600 15px system-ui;cursor:pointer}
+button[aria-pressed=true]{color:#fff;background:#184841;border-color:#184841}
+h2{font-size:21px;margin:4px 0}p{margin:10px 0 18px}small{font-size:14px;color:#49635f}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:8px 2px;border-bottom:1px solid #c7cec8}th:first-child,td:first-child{text-align:left}
+tr.selected{color:#a0401a;font-weight:700}a{color:#9a3d17}
+@media(max-width:800px){article{display:block}aside{margin-top:15px}}
+</style>
+<main>
+<header>Stamp 106 &nbsp; / &nbsp; Mountain study</header>
+<h1>Long valley walls</h1>
+<nav><button>1 &nbsp; C-028</button><button>2 &nbsp; C-030</button><button>3 &nbsp; C-031</button></nav>
+<article><div><figure>
+<img id="prior" alt="Continuous floor control" src="build_r1/out/FLANKS.png">
+<img alt="Previous wall treatment" src="../reach30/build_r1/out/FLANKS.png">
+<img class="show" alt="Reconstructed valley" src="build_r1/out/FLANKS.png">
+</figure><small>9.1 × 9 km &nbsp; · &nbsp; North up &nbsp; · &nbsp; Northwest light &nbsp; · &nbsp; Use keys 1–3 to switch in place.</small></div>
+<aside><h2 id="name" aria-live="polite">C-031</h2>
+<p>Follow the bright right wall around the upper bend, then compare the spurs that meet the floor below it.</p>
+<h2>Across the stamp</h2>
+<p>Counts include all 340 qualifying four-kilometre banks on streams at least 12 km long.</p>
+<table><thead><tr><th>Build</th><th>Flagged</th><th>Rise</th><th>Grade</th></tr></thead><tbody>
+<tr><td>C-028</td><td>41</td><td>208 m</td><td>55.4%</td></tr>
+<tr><td>C-030</td><td>32</td><td>215 m</td><td>53.8%</td></tr>
+<tr><td>C-031</td><td>40</td><td>216 m</td><td>54.0%</td></tr></tbody></table>
+<p><small>A flag means two or more hollows of at least 30 m prominence have no matching trough uphill. Bent tributaries can also trigger it. Rise is measured 400–900 m from the axis. Grade measures the steepest 200 m of the bank. Both are medians.</small></p>
+<p><a href="build_r1/out/RANGE.png">Whole mountain</a> &nbsp; · &nbsp; <a href="RESULT.txt">Study notes</a></p></aside></article></main>
+<script>
+const images=document.querySelectorAll("img"), buttons=document.querySelectorAll("button"), rows=document.querySelectorAll("tbody tr");
+function select(i){
+ for(let j=0;j<3;j++){
+ images[j].classList.toggle('show',i===j);
+ rows[j].classList.toggle('selected',i===j);
+ buttons[j].setAttribute('aria-pressed',String(i===j));
+ }
+ document.getElementById('name').textContent=['C-028 · Floor control','C-030 · Previous walls','C-031 · Uplift and drainage'][i];
+}
+buttons.forEach((b,i)=>b.onclick=()=>select(i));
+window.onkeydown=e=>{if(['1','2','3'].includes(e.key))select(Number(e.key)-1)};
+select(2);
+</script></html>

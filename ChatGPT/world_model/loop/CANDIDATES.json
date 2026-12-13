@@ -256,6 +256,16 @@
    "review_tokens_each": 65000,
    "from_index": 29,
    "automatic_progress": false
+  },
+  {
+   "date": "2026-12-13 15:02",
+   "candidates": 1,
+   "seconds": 900,
+   "words": "the scalloping is still there and the valley is loosing definition. proceed with addressing the underlying valley carving where inherited drainage meets uplift and slope limiting. keep the floor of C-028 and the shape and roughness of C-026 and monitor prevalence as we roll out.",
+   "review_tokens": 65000,
+   "review_tokens_each": 65000,
+   "from_index": 30,
+   "automatic_progress": false
   }
  ],
  "candidates": [
@@ -1690,6 +1700,67 @@
     "summary": "Summit, spill heights, perimeter and every downstream marine destination preserved.",
     "tokens": 0
    },
+   "checks": "pass",
+   "visual_binding": {
+    "key_sha256": "797f6d72f5e117e03c5cca4d1a9f2ae7e1ba29f51bed3a50ded931f6b3d05f6f",
+    "sheet_sha256": "3b081820efdd033ea6802274d8bbb0a74fc9c7f38846e3f7b0cef99386b3b092",
+    "ranking_sha256": "078231ac64dab332d7eb0a308392d232e3fe344910aa7bb5d9a49460fc56fede"
+   },
+   "visual": {
+    "verdict": "better",
+    "note": "candidate The dark valley in the upper left has a more continuous wall, especially around its bend. parent Small abrupt ledges interrupt that wall. Both panels have repeated scoops and short side valleys below the central diagonal ridge. The main floor remains traceable and both retain fine mountain roughness.",
+    "date": "2026-12-13 15:01",
+    "tokens": 12000
+   },
+   "critic": {
+    "verdict": "better",
+    "note": "candidate The dark valley in the upper left has a more continuous wall, especially around its bend. parent Small abrupt ledges interrupt that wall. Both panels have repeated scoops and short side valleys below the central diagonal ridge. The main floor remains traceable and both retain fine mountain roughness.",
+    "date": "2026-12-13 15:01"
+   },
+   "goal": {
+    "disposition": "unsure",
+    "note": "Upper-left wall continuity improved but repeated scoops and short valleys persist. Branch and bench protections unknown on card.",
+    "date": "2026-12-13 15:02",
+    "suggest": "",
+    "best": "",
+    "tokens": 12000
+   },
+   "author": {
+    "verdict": "worse",
+    "note": "the scalloping is still there and the valley is loosing definition. proceed with addressing the underlying valley carving where inherited drainage meets uplift and slope limiting. keep the floor of C-028 and the shape and roughness of C-026 and monitor prevalence as we roll out.",
+    "date": "2026-12-13 15:02"
+   }
+  },
+  {
+   "id": "C-031",
+   "lane": "mountain",
+   "state": "plate",
+   "opened": "2026-12-13 15:02",
+   "parent": "C-028",
+   "defect": "Repeated scooping and loss of definition where inherited drainage meets uplift.",
+   "change": "Reconstruct the initial uplift with upstream drainage and a continuous-direction slope limit, holding C-028 beds and C-026 detail. Track prevalence and definition.",
+   "thread": "T-022",
+   "round": 1,
+   "fixes": 2,
+   "automatic_progress": false,
+   "goal_format": "legacy",
+   "fix_notes": [
+    "A paired elevation difference retained the old scooped wall. Reconstruct the inherited join with the continuous bed imposed during uplift and resolve tributaries across it.",
+    "Continuous bed alone lost bank definition and increased routing repairs. Use connected tributary grades in the uplift boundary and retain the controlled drainage solution."
+   ],
+   "closed": "2026-12-13 15:15",
+   "seconds": 442.432303400012,
+   "plate": "ChatGPT/world_model/evidence/uplift31/build_r1/out/COMPARISON.png",
+   "surface": "ChatGPT/world_model/evidence/uplift31/build_r1/out/SURFACE.npz",
+   "claims": "ChatGPT/world_model/evidence/uplift31/build_r1/out/CLAIMS.json",
+   "verify": {
+    "report": "ChatGPT/world_model/evidence/uplift31/verify_r1/out/VERIFY.json",
+    "report_sha256": "0b52d141bf11c7cd6d39e49fc3219827cb0ccaf01ffdd97403321e4c6f58ea90",
+    "passed": true,
+    "claims_supported": true,
+    "summary": "Summit, spill heights, perimeter and every downstream marine destination preserved.",
+    "tokens": 0
+   },
    "checks": "pass"
   }
  ],
@@ -2059,6 +2130,26 @@
    "batch": "f60172efd5869fb52310ee92e6c5ba04",
    "key_sha256": "6e8f34758cdbd39f83d7e9be2d6586d1dfb74e368b4112b58448e2765c43ac0d",
    "answers_sha256": "f9ab85c965d73d40e942afb0d497d85656ac8e35337e17a16f74103494b74aff"
+  },
+  {
+   "result": "pass",
+   "verdict": "better",
+   "date": "2026-12-13 15:01",
+   "candidate": "C-030",
+   "role": "visual",
+   "batch": "751ec4f1d99aac3901a1b05fd222caa3",
+   "key_sha256": "d390ce3c5ad887c77078823cfb48c831f1751255bfee85df65d0e07c24ddd993",
+   "answers_sha256": "c0e42efca6fc132805ff733de53ac7353f94b3e15303ffd854a66911498d201a"
+  },
+  {
+   "result": "pass",
+   "verdict": "better",
+   "date": "2026-12-13 15:02",
+   "candidate": "C-030",
+   "role": "goal",
+   "batch": "e78b0889826157ec4a96e4e7e592f486",
+   "key_sha256": "382a22abd81a368b9d2d2b628b389f96840c1ad1bc5af868c58d79f2b2c8ca32",
+   "answers_sha256": "d7782d0c131e002ffc9d2a730c7860ccc9b00abffed488039d2117826920f055"
   }
  ],
  "baseline": "C-023",
