@@ -236,6 +236,16 @@
    "review_tokens_each": 65000,
    "from_index": 27,
    "automatic_progress": false
+  },
+  {
+   "date": "2026-12-13 14:11",
+   "candidates": 1,
+   "seconds": 900,
+   "words": "the floor is better, but the long valley still looks scooped and scalloped. and blur seemes to be introduced, the opposite lighting does nothing but confuse for me. only keep producing if it is helping review agents identify progress/changes/etc. keep the continuous floor of C-028 and the shape and roughness of C-026 and proceed with a generally applicable solution for the upper valley walls on stamp 106.",
+   "review_tokens": 65000,
+   "review_tokens_each": 65000,
+   "from_index": 28,
+   "automatic_progress": false
   }
  ],
  "candidates": [
@@ -1552,6 +1562,67 @@
     "summary": "Summit, spill heights, perimeter and every downstream marine destination preserved.",
     "tokens": 0
    },
+   "checks": "pass",
+   "author": {
+    "verdict": "better",
+    "note": "the floor is better, but the long valley still looks scooped and scalloped. and blur seemes to be introduced, the opposite lighting does nothing but confuse for me. only keep producing if it is helping review agents identify progress/changes/etc. keep the continuous floor of C-028 and the shape and roughness of C-026 and proceed with a generally applicable solution for the upper valley walls on stamp 106.",
+    "date": "2026-12-13 14:10"
+   },
+   "visual_binding": {
+    "key_sha256": "5a6ae819fb0a4c10ae975324f176e387d1b182ae620d4460cd9c5f464c2b0be2",
+    "sheet_sha256": "42f3b3b05df20549ddb12a61ba5bd16d7ee3ecae1e512b9248db886794bb0aed",
+    "ranking_sha256": "3f8b0f17d8b5d3ff87d4595b9b32c888dd2f18710b486d19beb3aff0db44ffb5"
+   },
+   "visual": {
+    "verdict": "worse",
+    "note": "candidate Several valley edges hook sharply and end in short, serrated walls, especially in the western half. parent Small branching spurs remain distinct along those valleys, with fewer abrupt wall endings.",
+    "date": "2026-12-13 14:11",
+    "tokens": 12000
+   },
+   "critic": {
+    "verdict": "worse",
+    "note": "candidate Several valley edges hook sharply and end in short, serrated walls, especially in the western half. parent Small branching spurs remain distinct along those valleys, with fewer abrupt wall endings.",
+    "date": "2026-12-13 14:11"
+   },
+   "goal": {
+    "disposition": "unsure",
+    "note": "Blind reviewers preferred the parent for spur detail. The common card lacks branch and bench status. The visual reviewer confirmed that opposite lighting helped trace shaded edges.",
+    "date": "2026-12-13 14:11",
+    "suggest": "",
+    "best": "",
+    "tokens": 12000
+   }
+  },
+  {
+   "id": "C-029",
+   "lane": "mountain",
+   "state": "plate",
+   "opened": "2026-12-13 14:11",
+   "parent": "C-028",
+   "defect": "Scalloped scooped upper walls and lost sharpness despite better floor continuity.",
+   "change": "Lock the C-028 channel band and use C-026 detail and drainage-driven spur relief above it. Review in single northwest light.",
+   "thread": "T-020",
+   "round": 1,
+   "fixes": 2,
+   "automatic_progress": false,
+   "goal_format": "legacy",
+   "fix_notes": [
+    "The first flow estimate reinforced existing scallops and made walls more alike. Propagate independent, branching spur structure through each shoulder with oblique material controls, preserving the fixed floor.",
+    "Short tributaries and compression pinched upper walls and introduced an extreme narrow cut. Extend branching relief from upslope, limit compressions and preserve the floor."
+   ],
+   "closed": "2026-12-13 14:22",
+   "seconds": 283.561211799999,
+   "plate": "ChatGPT/world_model/evidence/upper29/build_r1/out/COMPARISON.png",
+   "surface": "ChatGPT/world_model/evidence/upper29/build_r1/out/SURFACE.npz",
+   "claims": "ChatGPT/world_model/evidence/upper29/build_r1/out/CLAIMS.json",
+   "verify": {
+    "report": "ChatGPT/world_model/evidence/upper29/verify_r1/out/VERIFY.json",
+    "report_sha256": "8b98a41efa18c0200777a66cee50aa4a288b0a54168b3a91c0613f9fd2431e30",
+    "passed": true,
+    "claims_supported": true,
+    "summary": "Summit, spill heights, perimeter and every downstream marine destination preserved.",
+    "tokens": 0
+   },
    "checks": "pass"
   }
  ],
@@ -1881,6 +1952,26 @@
    "batch": "562c211ce5430fd96ee7d6f45ec45f5e",
    "key_sha256": "c84013523347cd9b07b6f2ea74ec4a0437c8e62d2571e5c1c95dbff89cfc2bd8",
    "answers_sha256": "2f32f5c20fa412a9d003ab2099f78199553ae5d34814ff1f925a51581e564e2b"
+  },
+  {
+   "result": "pass",
+   "verdict": "worse",
+   "date": "2026-12-13 14:11",
+   "candidate": "C-028",
+   "role": "visual",
+   "batch": "6676c526183790bc6e79c95356769c0c",
+   "key_sha256": "325f5f16f6209064832f6381713b088bc5e902bebb486c1cf63d74723c732d7e",
+   "answers_sha256": "abb637e2a7b8a4cf1b5b6eed853a2a3fd3efc34fdb7e1e6c111e4768cc55ea21"
+  },
+  {
+   "result": "pass",
+   "verdict": "worse",
+   "date": "2026-12-13 14:11",
+   "candidate": "C-028",
+   "role": "goal",
+   "batch": "67b47a293d5777f3118c87d5ce90aa36",
+   "key_sha256": "362ca21e89006a2893beccb9fde4dd54eab10949f840d7b72ea7c41168230e95",
+   "answers_sha256": "66db0bc93256f7dbac481c5a76d989744316b70d23ec8026f888d4e5551010ee"
   }
  ],
  "baseline": "C-023",
