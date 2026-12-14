@@ -36,12 +36,12 @@ def dispatch(parent_data,data,src,start,mx,my,run,save,read,digest):
     river=axis+data['lo']+320
     z0,wall=landscape(river,data['radius'],data['stage'],data['depth'],grid,texture,50.,15012)
     water=patch(wet0)
-    mask=valid[clip]
+    window_valid=valid[clip]
     stage=data['stage'][grid]
     # Keep relief to the edge unless adjacent model ground must be matched.
     exterior=valid.copy()
     exterior[clip]=False
-    faces=binary_dilation(exterior,np.ones((3,3)))[clip]&mask
+    faces=binary_dilation(exterior,np.ones((3,3)))[clip]&window_valid
     fade=ease(distance_transform_edt(~faces)/82.)
     weight=np.zeros(len(ids))
     weight[local]=fade[ij]
@@ -52,9 +52,10 @@ def dispatch(parent_data,data,src,start,mx,my,run,save,read,digest):
         # Calculate flow over the assembled surface. Incision and transport
         # operate once per pass across the whole connected review window.
         raw=raw.copy()
-        cut=dissect(raw[clip],stage,water,mask,wall,50.)
+        assert window_valid.shape==water.shape==raw[clip].shape
+        cut=dissect(raw[clip],stage,water,window_valid,wall,50.)
         raw[clip]=np.where(water,stage,raw[clip]+fade*(cut-raw[clip]))
-        boundary_grade(raw[clip],mask,water)
+        boundary_grade(raw[clip],window_valid,water)
         return contact_grade(raw,valid,wet,int(np.flatnonzero(data['native_cols']==6240)[0]))
 
     total=0.
@@ -121,8 +122,7 @@ def dispatch(parent_data,data,src,start,mx,my,run,save,read,digest):
         result=np.full((2,len(ids)),np.nan)
         shared=0
         for pos,key in enumerate(keys):
-            mask=writer==key
-            core=ids[mask]
+            core=ids[writer==key]
             # Same one-cell square halo in increasing flat index order.
             assert not valid[[0,-1]].any() and not valid[:,[0,-1]].any()
             w=shape[1]

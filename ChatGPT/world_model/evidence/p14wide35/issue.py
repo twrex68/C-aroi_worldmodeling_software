@@ -4,7 +4,7 @@ from PIL import Image
 def issue(report,D,data,read,save,digest,saved,plate,old):
     claim=plate/'CLAIMS.json'
     claims=read(claim)
-    replay=read(D/'resume_r1/out/REPLAY.json')
+    replay=read(D/'resume_r2/out/REPLAY.json')
     interrupted=read(D/'prefix_r3/out/PREFIX.json')
     checks=dict(same_replay=replay['all_equal'] and interrupted['pid']!=replay['pid'] and replay['resumed']==3,
         shared=all(row['shared_reads']>0 for row in replay['orders']),
