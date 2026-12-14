@@ -1,3 +1,5 @@
+**13 December 2026. P14 C-035 diagnostic.** Three-scale rebuild on C-034. Saved readback found zero unserved dry samples and zero unintended district crossings. Restart failed when the writer selection replaced the terrain mask. Both fixes spent. No plate approval. See ChatGPT/world_model/evidence/p14wide35/COMPARE.html and RESULT.txt.
+
 **13 December 2026. P14 plain C-034.** Continuous bank and terrace construction on C-032 before joint drainage fitting. All dry directions and the wet channel held. Normal-light bank brightness span rose from 4.33 to 6.00 of 255. Both reviewers preferred the new surface, mainly in the enhanced view. Review passed, author decision pending. See ChatGPT/world_model/evidence/p14belt34/COMPARE.html and RESULT.txt.
 
 **13 December 2026. P14 plain C-033.** Both blind comparisons favoured C-032. Preserving all dry receivers and wet samples succeeded. The new surface has diagonal marks and unchanged normal-light bank contrast. Keep C-032. See ChatGPT/world_model/evidence/p14relief33/COMPARE.html and RESULT.txt.

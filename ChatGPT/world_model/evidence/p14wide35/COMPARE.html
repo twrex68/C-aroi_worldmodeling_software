@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P14 · A valley at three scales</title>
+<style>
+*{box-sizing:border-box}body{max-width:1360px;margin:0 auto;background:#f6f4ed;color:#173738;font:17px/1.45 'Segoe UI',sans-serif;padding:20px 24px}
+h1,h2{line-height:1.12}h1{font-size:clamp(26px,3.3vw,42px);margin:.25em 0}
+header{border-bottom:1px solid #b8c7c2}main,footer{display:grid;grid-template-columns:repeat(2,minmax(0,641px));gap:24px;justify-content:space-between}
+img{width:100%;display:block}a{color:#006868;font-weight:600}small{letter-spacing:.12em}
+button{padding:.45em .85em;border:1px solid #006868;color:#006868;background:transparent;cursor:pointer;font:inherit;border-radius:4px;margin:.2em .1em .2em 0}
+button[aria-pressed=true]{background:#006868;color:white}table{width:100%;border-collapse:collapse}
+th,td{padding:.55em;text-align:right;border-bottom:1px solid #cdd5c8}th:first-child,td:first-child{text-align:left}
+h2{font-size:21px}figure{margin:0}figcaption{margin:12px 0;font-weight:600}
+nav{padding:.8em 0}main.single{grid-template-columns:minmax(0,641px);justify-content:center}
+@media(max-width:860px){main,footer{grid-template-columns:minmax(0,641px);justify-content:center;gap:.5em}body{padding:14px}}
+</style>
+<header><small>13 DEC 2026 &nbsp; / &nbsp; P14 &nbsp; / &nbsp; E002 → E023</small>
+<h1>The eastern river and its valley</h1>
+<p>32 km square · 50 m samples · North up · Northwest light · LP centre (3204, 6239.5)</p></header>
+<p><strong>Diagnostic build.</strong> Drainage readback passed. A restart error prevented the tile-order check. C-034 remains the baseline.</p><nav aria-label="View"><button aria-pressed="true">Side by side</button><button aria-pressed="false">C-034</button><button aria-pressed="false">Before runoff</button><button aria-pressed="false">C-035</button></nav>
+<main>
+<figure><figcaption>C-034 &nbsp; / &nbsp; Starting terrain</figcaption><a href="prefix_r3/out/Prior_NW.png"><img src="prefix_r3/out/Prior_NW.png" alt="Previous P14 surface"></a></figure>
+<figure hidden><figcaption>Initial relief &nbsp; / &nbsp; Before runoff and grading</figcaption><a href="prefix_r3/out/Proposed_NW.png"><img src="prefix_r3/out/Proposed_NW.png" alt="Undrained proposal"></a></figure>
+<figure><figcaption>C-035 &nbsp; / &nbsp; Three-scale rebuild</figcaption><a href="prefix_r3/out/Rebuilt_NW.png"><img src="prefix_r3/out/Rebuilt_NW.png" alt="Rebuilt P14 valley"></a></figure>
+</main>
+<p>Click a panel for the original 641 × 641 image. The same lighting and elevation colours apply throughout. No water overlay or vertical exaggeration.</p>
+<footer><section><h2>Median height above local water</h2>
+<table><tr><th>Dry ground</th><th>C-034</th><th>C-035</th></tr><tr><td>First 100 m</td><td>2.74 m</td><td>4.95 m</td></tr><tr><td>400–900 m</td><td>3.72 m</td><td>10.34 m</td></tr></table>
+<p>Distances start at the nominal bank. These measurements come from the saved comparison in the central window.</p></section>
+<section><h2>Following the river</h2><p>Compare the valley margins on both sides of the river, then follow the bends from west to east. The riverbed and water levels are fixed. Local flow paths can change within the watershed.</p><p>The uplands are clearer under normal lighting. The broad central strip remains smooth and a faint straight boundary persists near the top centre.</p>
+<p><a href="prefix_r3/out/COMPARISON.png">Paired sections and central detail</a> · <a href="prefix_r3/out/READBACK.json">Drainage readback</a> · <a href="RESULT.txt">Methods and failure</a></p></section></footer>
+<details><summary>F3 coastal reference at the same sample pitch</summary><p>Different relief and water coverage limit comparison with this river plain.</p><img style="max-width:520px" src="../c00409/candidate_r2/out/F3-UNCHANGED.png" alt="F3 coast"></details>
+<script>
+const buttons=Array.from(document.querySelectorAll('button')),figs=Array.from(document.querySelectorAll('figure'));
+buttons.forEach((b,i)=>b.onclick=()=>{
+buttons.forEach((btn,j)=>btn.setAttribute('aria-pressed',String(i===j)));
+figs.forEach((f,j)=>f.hidden=i===0?j===1:i!==j+1);
+document.querySelector('main').classList.toggle('single',i!==0);
+});
+</script></html>
