@@ -1,3 +1,5 @@
+**13 December 2026. C-044 LP-E024 low-gradient reaches.** The eastern feeder curves between junctions. Longest editable alignments fell to 5.01 and 3.46 km. Relief within 0.6%, 62 checks and reverse replay passed. Blind rolling network better, goal pass. Shorter straight cuts increased on the low-gradient reach and the protected eastern strip remains. Await author review in ChatGPT/world_model/evidence/e024grade44/COMPARE.html.
+
 **13 December 2026. C-043 LP-E024 tributary bends.** The 62 checks and reverse replay passed. Sharp turn shares fell to 1.89% and 2.26% with median upland relief within 2%. Blind rolling network review better, goal pass. The eastern line and short straight stretches remain. Await author review in ChatGPT/world_model/evidence/e024bends43/COMPARE.html.
 
 **13 December 2026. C-042 LP-E024 rolling uplands.** Both reaches passed 58 combined checks and exact replay. Fewer parallel grooves, stronger relief, more turns above 60 degrees. Blind rolling comparison better, goal pass for progress. Await author review in ChatGPT/world_model/evidence/e024hills42/COMPARE.html.

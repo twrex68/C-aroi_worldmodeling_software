@@ -1,0 +1,25 @@
+C-044    LP-E024    13 December 2026
+Open COMPARE.html at native scale. The comparison starts with the routed network under northwest light. Choose Low-gradient reach for the second test. Orange highlights editable paths that fit a 200 m wide strip for 2 km or longer. Purple highlights excluded paths when that overlay is on. Protected-area shading is separate.
+
+C-043 is the direct input. The same shallow_reaches.refine method and seed run in both windows. The method measures how far a stream strays from its chord over two lengths, following the dominant incoming branch. It allows more lateral movement in shallow, aligned valleys. A continuous displacement field carries surrounding slopes, the floor and tributary mouths together. Movement tapers at fixed boundaries. A smaller displacement lets the bed curve within the moved banks. The constructor then restores downhill connectivity and recalculates the network. No test-window coordinates or selected tributary IDs enter this method.
+
+The first trial diluted the main valley movement at confluences. The second used the strongest nearby alignment to move both shoulders. The final version adds local floor movement. Only build_r3 is submitted. Earlier source copies and outputs are diagnostic.
+
+Measurements in editable terrain           Rolling             Low-gradient
+Longest alignment, km                      13.62 → 5.01        4.96 → 3.46
+Starts supporting at least 4 km            353 → 62            21 → 0
+Starts supporting at least 2 km            2214 → 2021         784 → 702
+Distinct links in those 2 km alignments    5521 → 5470         2604 → 2629
+Exact straight links over 500 m            857 → 855           283 → 345
+Share of turns under 5 degrees             22.48 → 23.35%      20.48 → 21.65%
+Share of turns above 60 degrees            1.89 → 1.85%        2.26 → 2.13%
+Median kilometre upland relief, m          68.84 → 69.16       67.65 → 68.03
+Absolute height change, m, median / max    0.42 / 97.90        0.25 / 70.08
+
+The previous 13.62 km alignment started on the eastern feeder. The new 5.01 km maximum starts on a different western feeder. The 8.50 km line in the excluded eastern strip of the low-gradient view remains. All 56 exact parallel links there are still outside the editing mask. The alignment test and the original exact-run test agree that the defect remains. Short straight runs increased most in the low-gradient reach. Some valley walls moved substantially despite similar relief. These are partial results.
+
+CORRIDORS.json measures downstream paths from every mapped donor at 1 km² or more contributing area, testing one-degree bearings and stopping at the first excluded sample. Distances follow the grid route. Many starts overlap. The orange and purple overlays show the union of qualifying links. The original test measures runs of 11 cardinal or 9 diagonal steps. Angles use four links upstream and downstream with a unique upstream trace. Relief is the median range over 21 by 21 samples at least 3 km from water.
+
+Independent readback passed 62 checks on the two overlapping 2,281,500-cell panels. River course, bed, stage, crossings, watershed, drainage terminals and protected heights held. Reverse-order replay matched all 52 arrays. Synthetic checks at 25, 50 and 100 m included shallow troughs, a one-cell jog and a curved reference. Preserve float64 and explicit drainage receivers. No district deployment or discharge simulation. The gate reported 25 unlocated entries and 15 unresolved corridor extents. The card retains historical mountain and canyon text unrelated to this trial. See jobs.csv and identities.csv for local evidence.
+
+Blind reviewers compared the rolling drainage overlays at native resolution. Both controls passed. The visual reviewer preferred the new eastern curves between junctions. Goal review passed for progress with the shorter cuts left open. Author review pending.
