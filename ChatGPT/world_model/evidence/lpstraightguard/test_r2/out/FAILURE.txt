@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\.claude\worktrees\obligations-registry\ChatGPT\world_model\evidence\lpstraightguard\worker.py", line 57, in <module>
+    np.savez(probe,watershed=np.ones((21,21),bool),spacing_m=50.,
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+             donors=np.r_[0:10,10:220:21],receivers=np.r_[1:11,31:241:21],counts=np.full(20,500))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\ChatGPT\world_model\.venv\Lib\site-packages\numpy\lib\_npyio_impl.py", line 673, in savez
+    _savez(file, args, kwds, False, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\ChatGPT\world_model\.venv\Lib\site-packages\numpy\lib\_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\ChatGPT\world_model\.venv\Lib\site-packages\numpy\lib\_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\AppData\Local\Programs\Python\Python313\Lib\zipfile\__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\Zakalwe\\Documents\\Claude\\Projects\\Cëaroi Worldbuilding\\.claude\\worktrees\\obligations-registry\\ChatGPT\\world_model\\evidence\\lpstraightguard\\test_r2\\w\\bent.npz'

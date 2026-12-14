@@ -1,3 +1,5 @@
+**14 December 2026. Straight tributary guard.** The C-047 upper-right reach contains 6.8 km of fixed northward flow. Both saved networks fail the provisional 1 km check. Generator and archive tests passed. No terrain changed. See ChatGPT/world_model/evidence/lpstraightguard/REPORT.md.
+
 **14 December 2026. C-047 LP-E024 parallel grooves.** Original low-gradient paired samples 64 to 0, oblique totals 1353 to 1101, sharp turns 1.78 to 0.89 percent. All 64 checks and reverse replay passed. Blind visual control failed and was discarded. Automatic review stopped before the goal verdict. Await author review in ChatGPT/world_model/evidence/e024rake47/COMPARE.html.
 
 **13 December 2026. C-046 LP-E024 original footprint.** Short links in the original low-gradient area fell from 329 to 165. Paired hollow samples rose from 60 to 64. The second build failed a fixed inlet, the final build passed 64 checks and exact reverse replay. The eastern heights are unchanged. Blind low-gradient comparison better, goal pass. Await author review in ChatGPT/world_model/evidence/e024core46/COMPARE.html.

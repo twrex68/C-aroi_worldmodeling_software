@@ -162,7 +162,7 @@ def distribute_fall(z,inside,wet,editable,rec,order,target):
     return out.reshape(z.shape)
 
 
-def tributaries(proposal,previous,inside,wet,editable,starts,pitch):
+def _tributaries(proposal,previous,inside,wet,editable,starts,pitch):
     """Reconnect blocked feeders across bars, then grade converging channels."""
     tiny=np.full_like(proposal,1.e-9)
     reference=connected_surface(previous,inside,wet,tiny)
@@ -187,3 +187,11 @@ def tributaries(proposal,previous,inside,wet,editable,starts,pitch):
     carved=distribute_fall(carved,inside,wet,editable,links,seq,.001)
     return carved,dict(repaired_reference=int(np.sum((reference>previous)&inside)),
                        backed_up=int(starts.sum()),traced=int(touched.sum()),incised=int(count))
+
+
+def tributaries(proposal, previous, inside, wet, editable, starts, pitch):
+    """Grade feeders and check the final joined watershed before returning."""
+    from .tributary_quality import check_forest
+    carved, info = _tributaries(proposal, previous, inside, wet, editable, starts, pitch)
+    check_forest(forest(carved, inside, wet), wet, pitch, editable)
+    return carved, info

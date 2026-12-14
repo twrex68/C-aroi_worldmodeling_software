@@ -1,5 +1,5 @@
 import numpy as np
-from .channel_network import centreline, tributaries, forest
+from .channel_network import centreline, _tributaries, forest
 
 
 def regression():
@@ -16,7 +16,7 @@ def regression():
             donor=(y==50)&(x==117)
             keep=np.ones_like(wet)
             if flip:old,bank,donor,wet,keep=[np.ascontiguousarray(v.T) for v in (old,bank,donor,wet,keep)]
-            z,info=tributaries(bank,old,keep,wet,~wet,donor,pitch)
+            z,info=_tributaries(bank,old,keep,wet,~wet,donor,pitch)
             rec,area,_=forest(z,keep,wet)
             assert info['repaired_reference']>0 and info['incised']>0
             assert np.all(z[wet]==0.) and np.all(z[~wet]>0.)

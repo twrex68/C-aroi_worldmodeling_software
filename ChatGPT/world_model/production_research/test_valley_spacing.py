@@ -1,6 +1,6 @@
 """Aligned slopes, isolated valleys and protected outlets."""
 import numpy as np
-from .valley_spacing import swath, refine
+from .valley_spacing import swath, _refine
 from .channel_network import forest
 
 
@@ -23,7 +23,7 @@ def test_spacing():
         inside = np.ones_like(wet)
         edit = (y>2)&(y<y.max()-3)&(x>2)&(x<x.max()-3)
         rec,_,_ = forest(h,inside,wet)
-        result,_,_ = refine(h,wet,rec.reshape(h.shape),np.s_[:,:],edit,pitch,60)
+        result,_,_ = _refine(h,wet,rec.reshape(h.shape),np.s_[:,:],edit,pitch,60)
         assert np.array_equal(result[~edit],h[~edit])
         assert np.any(result[edit]!=h[edit])
         _,area,_=forest(result,inside,wet)

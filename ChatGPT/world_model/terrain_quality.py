@@ -90,5 +90,36 @@ def check_publication_sources(files, summary):
         if (any(part.casefold() in REJECTED_RUNS | RETIRED_GENERATOR_ROOTS for part in parts) or
             identity['sha256'] in hashes or pairs & prefixes):
             raise ValueError('Rejected terrain payload cannot be published')
+        _check_channel_archive(source, summary)
     if 'terrain_quality' in summary:
         require_reusable(summary['terrain_quality'], 'production')
+
+
+def _check_channel_archive(source, summary):
+    """Inspect joined sparse tributary graphs, including renamed NPZ files."""
+    from zipfile import is_zipfile
+    if not is_zipfile(source):
+        return
+    import numpy as np
+    with np.load(source, allow_pickle=False) as data:
+        keys = set(data.files)
+        for key in sorted(keys):
+            if key != 'donors' and not key.endswith('_donors'):
+                continue
+            prefix = key[:-len('donors')]
+            if prefix+'watershed' not in keys or prefix+'receivers' not in keys:
+                continue
+            if prefix+'counts' not in keys:
+                raise ValueError('Missing tributary accumulation counts')
+            pitch = summary.get('spacing_m')
+            for field in (prefix+'spacing_m', 'spacing_m'):
+                if field in keys:
+                    pitch = data[field]
+                    break
+            if pitch is None:
+                raise ValueError('Missing tributary grid spacing in metres')
+            from .production_research.tributary_quality import require_geometry
+            shape = data[prefix+'watershed'].shape
+            # Archived cells cannot be edited at publication time.
+            require_geometry(shape, data[key], data[prefix+'receivers'],
+                             data[prefix+'counts'], pitch, np.broadcast_to(False, shape))

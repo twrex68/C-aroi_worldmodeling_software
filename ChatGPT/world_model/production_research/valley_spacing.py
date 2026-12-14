@@ -39,7 +39,7 @@ def swath(h, pitch, narrow=False):
     return np.clip(score/.24,0.,1.)
 
 
-def refine(z,wet,receivers,region,editable,pitch,seed):
+def _refine(z,wet,receivers,region,editable,pitch,seed):
     seeds = wet | (receivers == np.arange(z.size).reshape(z.shape))
     inside = np.ones_like(wet)
     links,area,order = forest(z,inside,seeds)
@@ -143,3 +143,12 @@ def refine(z,wet,receivers,region,editable,pitch,seed):
         result, blocked = project(proposal)
         held |= blocked
     return result, int(adjust.sum()), int(held.sum())
+
+
+def refine(z, wet, receivers, region, editable, pitch, seed):
+    """Check the entire connected result, even when only one window moved."""
+    from .tributary_quality import check_forest
+    result, adjusted, held = _refine(z, wet, receivers, region, editable, pitch, seed)
+    seeds = wet | (receivers == np.arange(z.size).reshape(z.shape))
+    check_forest(forest(result, np.ones_like(wet), seeds), wet, pitch, editable)
+    return result, adjusted, held
