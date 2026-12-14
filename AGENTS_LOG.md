@@ -1,3 +1,5 @@
+**13 December 2026. P14 C-038.** The author preferred C-037. C-038 reduced flat samples from 294 to 15 while improving bank and plain contrast. All 15 P14 checks passed. The same method gained relief and drained on 15 synthetic cases. Transfer to a second real district remains open. Visual better, goal pass. See ChatGPT/world_model/evidence/p14flow38/COMPARE.html.
+
 **13 December 2026. P14 C-037.** Fresh review cleared C-036 after the author directed repair. C-037 reduced low bank samples from 262 to 36 and flat samples from 1,391 to 294. All 15 checks passed. Visual better, goal pass for progress. Some smooth stretches remain. Awaiting author review in ChatGPT/world_model/evidence/p14bank37/COMPARE.html.
 
 **13 December 2026. P14 C-035 recovery and C-036.** The original C-035 archive passed restart and all fixed checks. C-036 preserved the protected uplands, river and crossings. The 95th percentile of contact steps fell from 18.62 to 5.36 m. Visual verdict better. Goal batch discarded on a failed control, automatic review stopped. See ChatGPT/world_model/evidence/p14plain36/COMPARE.html and RESULT.txt.

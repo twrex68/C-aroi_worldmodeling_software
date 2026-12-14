@@ -326,6 +326,16 @@
    "review_tokens_each": 65000,
    "from_index": 36,
    "automatic_progress": false
+  },
+  {
+   "date": "2026-12-13 17:41",
+   "candidates": 1,
+   "seconds": 900,
+   "words": "much improved, keep refining in this direction and ensure it is generally applicable.",
+   "review_tokens": 65000,
+   "review_tokens_each": 65000,
+   "from_index": 37,
+   "automatic_progress": false
   }
  ],
  "candidates": [
@@ -2137,6 +2147,63 @@
     "suggest": "Inspect the nine-sample patch at the same scale and lighting for a visible bank break.",
     "best": "",
     "tokens": 15000
+   },
+   "author": {
+    "verdict": "better",
+    "note": "much improved, keep refining in this direction and ensure it is generally applicable.",
+    "date": "2026-12-13 17:41"
+   }
+  },
+  {
+   "id": "C-038",
+   "lane": "plain",
+   "state": "plate",
+   "opened": "2026-12-13 17:41",
+   "parent": "C-037",
+   "defect": "Remaining smooth reaches on P14 after drainage grading and interrupted banks across river geometries.",
+   "change": "Grade deposits away from connected tributary paths and preserve bank continuity, testing multiple orientations, widths and pitches.",
+   "thread": "T-027",
+   "round": 1,
+   "fixes": 0,
+   "automatic_progress": false,
+   "goal_format": "legacy",
+   "closed": "2026-12-13 17:45",
+   "seconds": 65.0615086999751,
+   "plate": "ChatGPT/world_model/evidence/p14flow38/prefix_r1/out/COMPARISON.png",
+   "surface": "ChatGPT/world_model/evidence/p14flow38/build_r1/out/SURFACE.npz",
+   "claims": "ChatGPT/world_model/evidence/p14flow38/prefix_r1/out/CLAIMS.json",
+   "verify": {
+    "report": "ChatGPT/world_model/evidence/p14flow38/verify_r1/out/VERIFY.json",
+    "report_sha256": "107cac4401fca354b90d12c8f2eaa1e5f081e8a4a6a879119128fd7473ff3ca2",
+    "passed": true,
+    "claims_supported": true,
+    "summary": "Both P14 stages and the graded bed descend to the marine handoff. All dry cells reach connected water. The saved mask was tested for 30 km square coverage.",
+    "tokens": 0
+   },
+   "checks": "pass",
+   "visual_binding": {
+    "key_sha256": "d427ecc5c9e638741289c00de311cf62ca1228be57940914ba878f64117b573a",
+    "sheet_sha256": "600538e2ae7968d9db27b8d015ee10a3308161e9fc3cafa4a185bce210accdb3",
+    "ranking_sha256": "57a359fcbaccd68f09b9957bb0035e73d4a0a37599a19653d008263300822891"
+   },
+   "visual": {
+    "verdict": "better",
+    "note": "candidate shows gentle, irregular relief on both sides of the central bends. The banks remain traceable through that relief. parent has broader smooth patches, especially north of the middle bend. The upland ridges look equally distinct in both.",
+    "date": "2026-12-13 17:46",
+    "tokens": 15000
+   },
+   "critic": {
+    "verdict": "better",
+    "note": "candidate shows gentle, irregular relief on both sides of the central bends. The banks remain traceable through that relief. parent has broader smooth patches, especially north of the middle bend. The upland ridges look equally distinct in both.",
+    "date": "2026-12-13 17:46"
+   },
+   "goal": {
+    "disposition": "pass",
+    "note": "Visible relief on both sides of the central bends with traceable banks. Flat samples fell from 294 to 15 and the largest low bank patch from nine to six. Protected uplands, river geometry and drainage passed.",
+    "date": "2026-12-13 17:46",
+    "suggest": "Test the same method on a second actual district and inspect remaining smooth segments and low banks at full scale.",
+    "best": "",
+    "tokens": 15000
    }
   }
  ],
@@ -2636,9 +2703,29 @@
    "batch": "fe71df61ffbb206e607369db94ea9cc2",
    "key_sha256": "de41a41bca156a6da98f255daf0ac813f211009c5065f022cf8e7239712963fc",
    "answers_sha256": "92a6efb2e2900a4e7fdc6e6c26cbc39f6db7f11d92fe1ae35b17dcb95e499e47"
+  },
+  {
+   "result": "pass",
+   "verdict": "better",
+   "date": "2026-12-13 17:46",
+   "candidate": "C-038",
+   "role": "visual",
+   "batch": "c7edeb2dcf3364ed69d405c1968f03ef",
+   "key_sha256": "e662f2887ee743c4fd27356a192170b39a6e092a41f5600059ecee57aae2b95c",
+   "answers_sha256": "86a1d24c3f6937fdaa256791676e7786c96c20d3dc7203487624e79c0aed04e3"
+  },
+  {
+   "result": "pass",
+   "verdict": "better",
+   "date": "2026-12-13 17:46",
+   "candidate": "C-038",
+   "role": "goal",
+   "batch": "9b6fb5fecc3da3c2ac9d5b65d8d806c8",
+   "key_sha256": "f9307fd4589c3442a4d3e690f52e169365ef9bd1f9e67d695fd0fac0eb9d6175",
+   "answers_sha256": "cbe7d1f2b798b9036134835014464f2a292ca07f8cb10941f1f98d521dd22ec7"
   }
  ],
- "baseline": "C-037",
+ "baseline": "C-038",
  "anchor": "C-008",
  "audit_holds": [
   {

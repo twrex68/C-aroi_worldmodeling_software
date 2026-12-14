@@ -175,7 +175,7 @@ def boundary_grade(z,valid,wet):
                 line[rows]=np.maximum(cap,line[edge]+grade)
 
 
-def contact_grade(raw,valid,wet,col):
+def contact_grade(raw,valid,wet,col,grade=None):
     """Drain both sides independently, then match the two contact columns.
 
     A shared dry profile prevents a lower diagonal in the other district.
@@ -186,7 +186,7 @@ def contact_grade(raw,valid,wet,col):
     separate=valid.copy()
     separate[pair,left]=False
     separate[pair,right]=False
-    fixed=drain(raw,separate,wet)
+    fixed=drain(raw,separate,wet,grade)
     common=.5*(raw[pair,left]+raw[pair,right])
     for c in (left-1,right+1):
         line=np.where(valid[:,c],fixed[:,c],np.inf)
