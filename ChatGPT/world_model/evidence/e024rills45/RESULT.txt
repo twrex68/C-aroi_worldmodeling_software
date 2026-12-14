@@ -1,0 +1,27 @@
+C-045    LP-E024    13 December 2026
+COMPARE.html opens on the low-gradient reach. Use Mark straight cuts over 500 m for the full-window comparison, and Bare terrain for the raking on the eastern side. Both images use the same lighting and scale.
+
+Scope correction
+The old D-112 exclusions covered whole lookup rectangles. D-112 requires the drawn main branches and allows natural tributaries. The audit used the signed ms27 network and its two-sheet registration. In the low-gradient eastern strip the nearest signed path is more than 34 native pixels away. The registration margin is 26. The worker protects every signed segment within the margin plus a full native cell. The fixed chart, ranges 4 and 5, watershed buffers, 150 m river margin and old terminals remain protected. The audit also locates the eastern chart boundary. Inputs and audit readings are in worker.py and audit_r1/out/SCOPE.json.
+
+The new mask retains all previous editable samples and adds 18,518 in the rolling view and 73,653 in the low-gradient view. Each before/after comparison uses the same mask. The original C-044 area and the full windows are also reported separately. Changes in contributing area can change the visible graph on fixed ground even where heights are identical.
+
+Method
+short_swales.py detects collinear receivers and narrow troughs. It bends short reaches across the flow direction, tapers displacement into junctions and carries nearby slopes with the bed. A separate check for sustained cross-slope curvature locates terrace steps that have no mapped drainage. Only shallow relief near those steps receives the local shoulder reconstruction. An outlet-connected flood and explicit receiver trace restore drainage on the saved heights. No hand-edited sites or district coordinates enter the method. The first pass increased sharp bends. The second localized the correction. The third treats the ledges and uses the displaced floor position when blending the new bed.
+
+Measurements                                   Rolling           Low-gradient
+Straight links, entire view                    949 → 595         1324 → 756
+Straight links, expanded editable area         897 → 547         1002 → 442
+Straight links, C-044 area only                855 → 525         345 → 357
+Parallel links, entire view                    0 → 0             56 → 0
+Aligned hollow samples, entire view            51520 → 48116     52025 → 48063
+Median upland relief, C-044 area, m            69.16 → 69.13     68.03 → 67.98
+Angles above 60°, C-044 area                   1.85 → 1.99%      2.13 → 1.92%
+Median absolute height change, expanded, m     0.07              0.22
+Largest absolute height change, expanded, m    15                15
+
+Straight links are steps on a mapped path in runs of 11 cardinal or 9 diagonal links. The parallel test looks for overlapping same-axis runs within 600 m. Neither criterion captures all visible repetition. The ground-only count measures concave samples at least 0.25 m below both sides at one or two sample offsets for seven cardinal or five diagonal samples. Natural hollows also qualify. The eastern edge retains a straight chart line and some short parallel feeders. The expanded area accounts for the net improvement in low-gradient straight links. The original low-gradient footprint regressed on that measure. There is a small increase in sharp turns on the rolling reach. The changes in median relief do not guarantee identical local slopes.
+
+All 64 checks in build_r3 passed. The two overlapping 2,281,500-cell panels kept all drainage terminals, main water, bed, stage, crossings, watersheds and prescribed heights. Reverse replay matched all 52 fields. Tests at 25, 50 and 100 m cover planes, parallel grooves, a terrace and a shallow trough with protected margins. Use float64 and the receiver graph. No whole district, discharge or exterior drainage claim. The launcher reported 25 unlocated rows and 15 unresolved corridor extents. See jobs.csv and identities.csv. Historical canyon and mountain card text is unrelated to this trial.
+
+Both blind controls passed on the low-gradient drainage maps. Visual and goal reviewers preferred the softer eastern tributaries and identified the fixed edge as a remaining defect. Goal review passed for progress. Author review pending.
