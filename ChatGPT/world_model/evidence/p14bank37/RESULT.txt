@@ -1,0 +1,46 @@
+C-037    P14 bank continuity and floodplain relief    13 December 2026
+
+Open COMPARE.html to compare C-036 with the final build_r2 window at
+50 m per sample. The two 641 × 641 panels share the original northwest
+lighting, elevation mapping and framing. No overlays or enhanced shadows.
+The legacy card includes historic mountain and canyon labels. Only the
+P14 river plain and its protected controls are in scope.
+
+What caused the gaps
+On C-036 the same 262 dry edge samples sat below 3 m above local stage
+before and after grading. These lows originate in the terrain proposal.
+In contrast, routing increased nearly flat samples from 158 to 1,391.
+See survey_r1/out/BASE.json. The thresholds are diagnostics. A tributary
+mouth may legitimately have a low bank.
+
+Repair and check
+The bank crest follows the actual wetted edge, with narrow openings at
+receiving cells supplied by at least 1 square kilometre of local catchment.
+A variable minimum fall drains the hollows. The first version recovered
+banks but buried some relief, reducing the central floodplain brightness
+spread from 12 to 9.67. That version is retained under build_r1/method.py.
+One revision carried inherited shoulders through the fill and added raised
+lobes above the grade, attenuated along converging flow paths. Both versions
+passed synthetic checks at 151 and 301 samples per side. No named bend edits.
+
+The final district projection leaves 294 nearly flat samples, up from 12
+before projection. The largest connected patch is 49 cells, down from 365
+on C-036. Smooth strips remain, and the central plain brightness spread
+slipped from 12 to 11.67. Bank spread rose from 10.33 to 14.83. The median
+wet-edge rise increased from 5.53 to 8.76 m. The maximum terrain change
+was 32.37 m. Heights are experimental and need visual judgement.
+
+All 15 checks passed, including fresh-process replay at 30 and 80 km.
+No protected height moved. Channel path, bed, stage and crossings are
+exact. Contact step p95 stayed at 5.36 m. 39,685 local receivers changed.
+All 3,003,719 dry cells drain to connected water. No unintended dry district
+crossing. See verify_r2/out/VERIFY.json and build_r2/out/PROTECTION.json.
+
+The 11 terrain jobs used 142.21 owner seconds, plus 1.72 for C-036 review
+recovery and 1.42 for this review packet. Obligations warnings leave 25
+unlocated rows and 15 unresolved route extents untested. No wider rollout
+or author acceptance.
+
+Both blind controls passed. Visual ranked C-037 better. Goal passed for
+progress. Inspect the remaining nine-sample low bank patch for a visible
+break at the same scale. The released batch of one candidate is complete.

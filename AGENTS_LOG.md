@@ -1,3 +1,5 @@
+**13 December 2026. P14 C-037.** Fresh review cleared C-036 after the author directed repair. C-037 reduced low bank samples from 262 to 36 and flat samples from 1,391 to 294. All 15 checks passed. Visual better, goal pass for progress. Some smooth stretches remain. Awaiting author review in ChatGPT/world_model/evidence/p14bank37/COMPARE.html.
+
 **13 December 2026. P14 C-035 recovery and C-036.** The original C-035 archive passed restart and all fixed checks. C-036 preserved the protected uplands, river and crossings. The 95th percentile of contact steps fell from 18.62 to 5.36 m. Visual verdict better. Goal batch discarded on a failed control, automatic review stopped. See ChatGPT/world_model/evidence/p14plain36/COMPARE.html and RESULT.txt.
 
 **13 December 2026. P14 C-035 diagnostic.** Three-scale rebuild on C-034. Saved readback found zero unserved dry samples and zero unintended district crossings. Restart failed when the writer selection replaced the terrain mask. Both fixes spent. No plate approval. See ChatGPT/world_model/evidence/p14wide35/COMPARE.html and RESULT.txt.

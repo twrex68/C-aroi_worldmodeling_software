@@ -316,6 +316,16 @@
    "review_tokens_each": 65000,
    "from_index": 35,
    "automatic_progress": false
+  },
+  {
+   "date": "2026-12-13 17:24",
+   "candidates": 1,
+   "seconds": 900,
+   "words": "C-036 shows improvement, there are still unnaturally flat segments and some of the bank is erased, continue on repair",
+   "review_tokens": 65000,
+   "review_tokens_each": 65000,
+   "from_index": 36,
+   "automatic_progress": false
   }
  ],
  "candidates": [
@@ -2059,6 +2069,74 @@
     "verdict": "better",
     "note": "candidate Low ridges and shallow hollows break up the floodplain on both sides of the meander. The straight central seam is harder to follow toward the river, and individual upland ridges remain distinct. parent The river crosses a smoother strip. The faint straight vertical line is easier to trace through the terrain above the central bend and appears again below it.",
     "date": "2026-12-13 17:16"
+   },
+   "author": {
+    "verdict": "better",
+    "note": "C-036 shows improvement, there are still unnaturally flat segments and some of the bank is erased, continue on repair",
+    "date": "2026-12-13 17:24"
+   },
+   "goal": {
+    "disposition": "pass",
+    "note": "At matched scale, low ridges and hollows are visible on both sides of the meander, and the central seam is harder to trace. Its 95th-percentile height step fell from 18.62 to 5.36 m. The upland ridges, river course, water levels, crossings and drainage connections all held.",
+    "date": "2026-12-13 17:25",
+    "suggest": "Inspect the largest remaining seam steps under a second light direction to see whether they still form a visible line.",
+    "best": "",
+    "tokens": 15000
+   }
+  },
+  {
+   "id": "C-037",
+   "lane": "plain",
+   "state": "plate",
+   "opened": "2026-12-13 17:25",
+   "parent": "C-036",
+   "defect": "Unnaturally flat P14 segments and erased bank sections at normal full scale.",
+   "change": "Recover bank continuity between tributary mouths and grade flat floodplain hollows along drainage paths while preserving the improved contact and uplands.",
+   "thread": "T-026",
+   "round": 1,
+   "fixes": 1,
+   "automatic_progress": false,
+   "goal_format": "legacy",
+   "fix_notes": [
+    "Bank gaps shrink but normal-light floodplain spread falls from 12 to 9.67. Restore inherited shoulders and add lobes above the drainage grade."
+   ],
+   "closed": "2026-12-13 17:34",
+   "seconds": 143.929308200008,
+   "plate": "ChatGPT/world_model/evidence/p14bank37/prefix_r2/out/COMPARISON.png",
+   "surface": "ChatGPT/world_model/evidence/p14bank37/build_r2/out/SURFACE.npz",
+   "claims": "ChatGPT/world_model/evidence/p14bank37/prefix_r2/out/CLAIMS.json",
+   "verify": {
+    "report": "ChatGPT/world_model/evidence/p14bank37/verify_r2/out/VERIFY.json",
+    "report_sha256": "f18e9d1884cb6806576898bd375cd15f6d2a892acef2f832dc16ab998d72d6cf",
+    "passed": true,
+    "claims_supported": true,
+    "summary": "Both P14 stages and the graded bed descend to the marine handoff. All dry cells reach connected water. The saved mask was tested for 30 km square coverage.",
+    "tokens": 0
+   },
+   "checks": "pass",
+   "visual_binding": {
+    "key_sha256": "b8e952fb093418faa9f127511cc1c327fb5710db72b005a00cf80fc0b33e2712",
+    "sheet_sha256": "ac49a0f3350d15d1d66b4cc0cee6266736fa9a560b73d83aed7e4a33954267ec",
+    "ranking_sha256": "d59f4b8e39b02686122b988cb0f78535811959de228ec3d6871f68780cc60b37"
+   },
+   "visual": {
+    "verdict": "better",
+    "note": "candidate has subtle relief on both sides of the central bends, and the banks remain traceable through them. parent has a broad smooth patch around the bend right of center where the bank becomes faint. The upland ridges look alike in both.",
+    "date": "2026-12-13 17:35",
+    "tokens": 15000
+   },
+   "critic": {
+    "verdict": "better",
+    "note": "candidate has subtle relief on both sides of the central bends, and the banks remain traceable through them. parent has a broad smooth patch around the bend right of center where the bank becomes faint. The upland ridges look alike in both.",
+    "date": "2026-12-13 17:35"
+   },
+   "goal": {
+    "disposition": "pass",
+    "note": "Relief is visible on both sides of the central bends and banks remain traceable right of centre. Flat samples fell from 1391 to 294 and the largest low bank patch from 86 to 9. Channel geometry, uplands and drainage passed.",
+    "date": "2026-12-13 17:35",
+    "suggest": "Inspect the nine-sample patch at the same scale and lighting for a visible bank break.",
+    "best": "",
+    "tokens": 15000
    }
   }
  ],
@@ -2528,9 +2606,39 @@
    "batch": "cf1c1a37a9476768ed9a75eb439888bf",
    "key_sha256": "c99b9b01ced4163b2b7311e53ddfccba0cc65328dab43be938ac6ef58d8a03ac",
    "answers_sha256": "7f48f6be232f7901ba319061bbac2c5ce736bdfab6a6ceac9e195679908cd69d"
+  },
+  {
+   "result": "pass",
+   "verdict": "better",
+   "date": "2026-12-13 17:25",
+   "candidate": "C-036",
+   "role": "goal",
+   "batch": "d3cc007384694e7604ead7593ee6fb3f",
+   "key_sha256": "3915b8ceefabc9b6e26975d58c861649a2f8e7015bbe2c9590bccef9de91dc62",
+   "answers_sha256": "efa849a35469572e2fda34ae4078e9568e9064f1d411d2f92fffa8ce9be931de"
+  },
+  {
+   "result": "pass",
+   "verdict": "better",
+   "date": "2026-12-13 17:35",
+   "candidate": "C-037",
+   "role": "visual",
+   "batch": "6fd2641079e020f7338a67219e8ecfea",
+   "key_sha256": "35996a4e613eae835a9ce5ff404f062d9ee54a54e515745d90e1510f4da94010",
+   "answers_sha256": "89575b7e6d74d0acf41a03086983d813b019c8bad90b0b127d703194b1c34dcc"
+  },
+  {
+   "result": "pass",
+   "verdict": "better",
+   "date": "2026-12-13 17:35",
+   "candidate": "C-037",
+   "role": "goal",
+   "batch": "fe71df61ffbb206e607369db94ea9cc2",
+   "key_sha256": "de41a41bca156a6da98f255daf0ac813f211009c5065f022cf8e7239712963fc",
+   "answers_sha256": "92a6efb2e2900a4e7fdc6e6c26cbc39f6db7f11d92fe1ae35b17dcb95e499e47"
   }
  ],
- "baseline": "C-034",
+ "baseline": "C-037",
  "anchor": "C-008",
  "audit_holds": [
   {
