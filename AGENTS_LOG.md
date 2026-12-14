@@ -1,3 +1,5 @@
+**13 December 2026. P14 C-039 accepted visually for rivers through plains.** The author upgraded the earlier better verdict. Use C-039 as the visual reference for this setting only. The controller has a single anchor. The prior reference C-008 remains in its original scope. No production rollout or other terrain class was approved. See ChatGPT/world_model/evidence/p14river39/COMPARE.html.
+
 **13 December 2026. P14 C-039.** Author preferred C-038. C-039 varies river width and depth with valley walls and bends. Saved stage, axis bed and crossings held. All 21 checks passed. Visual better, goal pass. Bare low banks remain a concern. See ChatGPT/world_model/evidence/p14river39/COMPARE.html.
 
 **13 December 2026. P14 C-038.** The author preferred C-037. C-038 reduced flat samples from 294 to 15 while improving bank and plain contrast. All 15 P14 checks passed. The same method gained relief and drained on 15 synthetic cases. Transfer to a second real district remains open. Visual better, goal pass. See ChatGPT/world_model/evidence/p14flow38/COMPARE.html.
