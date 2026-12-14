@@ -346,6 +346,16 @@
    "review_tokens_each": 65000,
    "from_index": 38,
    "automatic_progress": false
+  },
+  {
+   "date": "2026-12-13 18:32",
+   "candidates": 1,
+   "seconds": 900,
+   "words": "proceed with testing C-039 on a second plains district to ensure the river and floodplain methods are generally applicable.",
+   "review_tokens": 65000,
+   "review_tokens_each": 65000,
+   "from_index": 39,
+   "automatic_progress": false
   }
  ],
  "candidates": [
@@ -2280,6 +2290,28 @@
     "note": "this is an acceptable visual candidate for river through plains",
     "date": "2026-12-13 18:29"
    }
+  },
+  {
+   "id": "C-040",
+   "lane": "plain",
+   "state": "failed",
+   "opened": "2026-12-13 18:32",
+   "parent": "C-039",
+   "defect": "Transfer of the accepted plains river and floodplain beyond the P14 district pair is unverified.",
+   "change": "Test the unchanged C-036 through C-039 methods on an independent saved LP-E024 rolling plain fixture with local drainage and fixed controls.",
+   "thread": "T-029",
+   "round": 1,
+   "fixes": 2,
+   "automatic_progress": false,
+   "goal_format": "legacy",
+   "fix_notes": [
+    "Raw D8 centreline transfer produced grid-straight reaches and new spill flats. Apply P14 frame smoothing and meander law before sections and reopen feeders as in C-039. Preserve raw results.",
+    "P14 meander envelope extends outside the editable inland catchment. Limit displacement by actual clearance to frozen margins, keeping original endpoints."
+   ],
+   "closed": "2026-12-13 18:38",
+   "seconds": 41.8299870000046,
+   "failure": "Original grid trials preserved local drainage but show straight channels and spill flats. P14 meanders exceeded the mask. With clearance limits the rolling reach stopped at a blocked feeder in retain_outlets. No complete transfer.",
+   "diagnostic_plate": "ChatGPT/world_model/evidence/e024test40/verify_r1/out/COMPARISON.png"
   }
  ],
  "review_installation_pending": false,

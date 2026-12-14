@@ -1,0 +1,67 @@
+C-040    Transfer test on LP-E024    13 December 2026
+
+Decision
+Do not roll C-039 out unchanged. The river sections and floodplain methods
+produce measurable changes on a second district. The centreline and feeder
+handling did not transfer together. C-039 remains the accepted P14 reference.
+
+What was tested
+P12 and P14 share LP-E002 and LP-E023. This diagnostic instead used the
+saved D09 LP-E024 rolling plain from jn21, attempt 26. Its original height
+and control archives were hash checked. Only the eastern panel was used.
+It is a historical engineering fixture. It has no accepted through-river or
+fixed external water levels in the two test reaches. The survey selected
+local downhill paths, with stages taken from the original ground along
+those paths. The nominal 50 m D8 test ends at the panel boundary or a
+local sink. It does not certify exterior re-entry, geodesic drainage, a
+second authored basin, ocean continuity or a complete district dispatch.
+No change to attempt 26, no attempt 27 and no new production terrain.
+
+The native source covers [4048,4113) by [3744,3764). The fixed chart mask,
+range labels 4 and 5 and both intersecting D-112 river rectangles are
+excluded from editing. P14's parameters, seed and physical filtering
+lengths are unchanged. The adapter omits the seam shoulder on this single
+owner. It tapers edits to the test ends and boundary, infers local runoff
+and sediment from the saved panel and uses an interior catchment mask.
+The upstream catchment threshold was 60 km², with buffer screens of 65 and
+35 samples. See survey_r1/out/SURVEY.json and PLAN.txt.
+
+Original path test
+build_r1/transfer.py and verify_r1/check.py describe the saved comparison.
+The control and variable sections share each path and the same rebuilt
+floodplain. The Floodplain tab instead begins from the original heights
+with the base channel. Neither comparison uses P14 as if it were the same
+place. The P14 tab is a separate scale reference.
+
+Rolling reach, 27.15 km, fall 332.17 m. Width p10–p90 grew from 175–250 m
+to 150–331 m. Reach mean depths changed from 1.31–1.75 to 1.22–2.03 m.
+Water volume changed by -0.29%. Median local floodplain relief increased
+from 7.93 to 11.96 m. Nearly flat samples went from 85 to zero after
+floodplain construction and then to 171 after river and drainage grading.
+
+Low-gradient reach, 38.73 km along the grid path, fall 0.038 m. Width
+p10–p90 changed from 295–340 to 222–399 m, mean depth from 2.04–2.19 to
+1.74–2.90 m. Volume changed by -0.43%. Median local relief increased from
+7.31 to 12.25 m. Nearly flat samples went from 15 to 11 and then to 1,050.
+The inherited grade makes this a stress test. Hydraulic realism is unproven.
+
+All 34 local checks passed on that saved comparison. For each independent
+window, all 2,281,500 panel samples retained their original local terminal
+under the test metric. The windows were evaluated separately. Most of the
+panel lies outside each edit. No disconnected wet sample remained. Both
+rivers visibly follow artificial straight runs and abrupt corners.
+
+Why the full transfer failed
+build_r2 used the P14 course law before floodplain and section generation.
+Its path left the editable catchment. build_r3 bounded displacement by
+local clearance. The rolling test reached the last projection, where
+retain_outlets required a strictly lower neighbour on the previous surface
+with newly exposed bars. None was available along one traced path. That
+stopped the build before the low-gradient test. No failed surface is
+presented as verified. Both failure traces are retained. A next test should
+record the blocked path and solve its connection to the new wetted edge
+before accepting a bank move. Check for renewed spill flats afterwards.
+
+The candidate used both fixes. No blind ranking of a failed candidate.
+Five owners used 41.83 seconds. The obligations gate warned of 25 unlocated
+rows and 15 unresolved route extents. See jobs.csv and identities.csv.

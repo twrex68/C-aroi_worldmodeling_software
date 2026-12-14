@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C-040 · Rivers on the LP-E024 rolling plain</title>
+<style>
+*{box-sizing:border-box}body{max-width:1360px;margin:0 auto;background:#f6f4ed;color:#173738;font:17px/1.45 'Segoe UI',sans-serif;padding:20px 24px}
+h1,h2{line-height:1.12}h1{font-size:clamp(26px,3.3vw,42px);margin:.25em 0}
+header{border-bottom:1px solid #b8c7c2}main,footer{display:grid;grid-template-columns:repeat(2,minmax(0,641px));gap:24px;justify-content:space-between}
+img{width:100%;display:block}a{color:#006868;font-weight:600}small{letter-spacing:.12em}
+button{padding:.45em .85em;border:1px solid #006868;color:#006868;background:transparent;cursor:pointer;font:inherit;border-radius:4px;margin:.2em .1em .2em 0}
+button[aria-pressed=true]{background:#006868;color:white}details{margin:1em 0;overflow:auto}summary{cursor:pointer;font-weight:600}table{width:100%;border-collapse:collapse}
+th,td{padding:.55em;text-align:right;border-bottom:1px solid #cdd5c8}th:first-child,td:first-child{text-align:left}
+h2{font-size:21px}figure{margin:0}figcaption{margin:12px 0;font-weight:600}
+nav{padding:.8em 0}main.single{grid-template-columns:minmax(0,641px);justify-content:center}
+@media(max-width:860px){main,footer{grid-template-columns:minmax(0,641px);justify-content:center;gap:.5em}body{padding:14px}}
+</style>
+<header><small>13 DEC 2026 &nbsp; / &nbsp; C-040 &nbsp; / &nbsp; LP-E024 · D09</small>
+<h1>Where the P14 river method breaks down</h1>
+<p><strong>Transfer incomplete.</strong> These diagnostic views follow the original drainage grid. Both attempts to fit the P14 meanders stopped before saving a surface.</p><p>Two reaches on the saved LP-E024 rolling plain · 32 km windows · nominal 50 m grid · northwest light</p></header>
+<nav><div id="reaches"><button>Rolling reach</button> <button>Low-gradient reach</button></div>
+<div id="modes"><button>River sections</button> <button>Floodplain</button> <button>P14 reference</button> <button>Final only</button> &nbsp; <label><input type="checkbox" id="wet" checked> Show water</label></div></nav>
+<main><figure><figcaption></figcaption><a><img></a></figure><figure><figcaption></figcaption><a><img></a></figure></main>
+<p id="note"></p>
+<footer><section><h2 id="name"></h2><table id="metrics"></table><p>Width and depth ranges cover the middle 80% of 500 m reaches. Width equals wetted area divided by reach length. Floodplain relief is the median local height range over 200 m in the editable band 200 m to 2.4 km from the base channel. Nearly flat samples have less than 0.25 m of local relief.</p></section>
+<section><h2>What this test establishes</h2><p>Both windows use the same river and floodplain settings. The saved panel supplies the drainage paths and stage profiles. The open ends delimit the local test. Final river locations remain undecided.</p><p>Water remained connected in both grid trials. The inherited channels are angular. The P14 bends exceeded the allowed catchment, and limiting their displacement exposed a blocked tributary. No complete transfer passed.</p>
+<p><a href="verify_r1/out/COMPARISON.png">Both reaches</a> · <a href="verify_r1/out/VERIFY.json">Verification</a> · <a href="RESULT.txt">Methods</a> · <a href="../p14river39/COMPARE.html">Accepted P14 reference</a></p></section></footer>
+<script>
+const records={"rolling":{"origin":[1070,15],"start":[1353,113],"end":[1454,558],"length_km":27.146803743153583,"fall_m":332.16916978624135,"area_km2":[60.972500000000004,2098.9900000000002],"plain_samples":46275,"altered_plain":46165,"largest_change_m":40.887475216241114,"initial":{"width_m":[175.0,250.0,250.0],"depth_m":[1.3146769949413115,1.5047477543605499,1.750033437400544],"width_sd":38.73306081372863,"depth_sd":0.19535880454377538,"volume_m3":10106814.46345431,"flat":85,"smooth":174,"relief_m":7.931225213969128,"wet":2547,"max_depth":2.9568592544637227,"brightness_span":22.666666666666657},"prior":{"width_m":[175.0,250.0,250.0],"depth_m":[1.3146769949413115,1.5047477543605499,1.750033437400544],"width_sd":38.73306081372863,"depth_sd":0.19535880454377538,"volume_m3":10106814.46345431,"flat":0,"smooth":38,"relief_m":12.099429544133045,"wet":2547,"max_depth":2.9568592544637227,"brightness_span":24.333333333333343,"disconnected":0,"receivers_changed":40719,"changed_terminals":0},"ground":{"width_m":[150.0,250.0,331.0],"depth_m":[1.2244226339322342,1.4592596491166596,2.0320191200097257],"width_sd":64.47480127925948,"depth_sd":0.3574610591324824,"volume_m3":10077068.976700744,"flat":171,"smooth":255,"relief_m":11.956921928048615,"wet":2621,"max_depth":6.237580723484712,"brightness_span":24.666666666666657,"disconnected":0,"receivers_changed":40594,"changed_terminals":0},"volume_ratio":0.9970568880173744},"level":{"origin":[2042,139],"start":[2065,588],"end":[2659,588],"length_km":38.729855659733666,"fall_m":0.03764038085938637,"area_km2":[3167.55,3774.07],"plain_samples":64298,"altered_plain":64286,"largest_change_m":38.736160181708925,"initial":{"width_m":[295.0,310.0,340.0],"depth_m":[2.042989202727719,2.169450613560432,2.191027844966751],"width_sd":23.223723642831672,"depth_sd":0.04998657619240561,"volume_m3":26197920.46122183,"flat":15,"smooth":54,"relief_m":7.306018520721935,"wet":4864,"max_depth":3.0870206995127774,"brightness_span":5.666666666666686},"prior":{"width_m":[295.0,310.0,340.0],"depth_m":[2.042989202727719,2.169450613560432,2.191027844966751],"width_sd":23.223723642831672,"depth_sd":0.04998657619240561,"volume_m3":26197920.46122183,"flat":11,"smooth":48,"relief_m":12.842741014697069,"wet":4864,"max_depth":3.0870206995127774,"brightness_span":10.333333333333314,"disconnected":0,"receivers_changed":56791,"changed_terminals":0},"ground":{"width_m":[222.0,280.0,399.0],"depth_m":[1.737615218294164,2.4169629331826337,2.8961126951798004],"width_sd":69.22655293635928,"depth_sd":0.46595126880283855,"volume_m3":26085949.101538964,"flat":1050,"smooth":1499,"relief_m":12.2464072750644,"wet":4640,"max_depth":8.346094055122279,"brightness_span":10.333333333333314,"disconnected":0,"receivers_changed":56366,"changed_terminals":0},"volume_ratio":0.9957259447424995}}, byId=id=>document.getElementById(id), figs=[...document.querySelectorAll('figure')];
+let which=0,mode=0;
+function render(){
+const m=records[which?'level':'rolling'],prefix=which?'Level_':'';
+const opts=[['Prior','Base sections on rebuilt plain'],['Initial','Existing plain with base channel'],['Rebuilt','Accepted P14 · different location'],['Rebuilt','C-039']][mode];
+const pair=[opts,['Rebuilt','LP-E024 · Variable sections']];
+figs.forEach((f,i)=>{
+const path=(mode===2&&!i?'../p14river39/prefix_r2/out/':'verify_r1/out/'+prefix)+pair[i][0]+'_NW'+(byId('wet').checked?'_Water':'')+'.png';
+f.hidden=mode===3&&!i;
+f.querySelector('a').href=path;
+const img=f.querySelector('img');img.src=path;img.alt=f.querySelector('figcaption').textContent=pair[i][1];
+});
+document.querySelector('main').classList.toggle('single',mode===3);
+byId('note').textContent=['The same floodplain and course isolate width and depth changes. Darker water indicates greater depth, capped at 5 m.','Compare the saved plain with the floodplain and river test. Switch off water to inspect the land.','P14 and LP-E024 show different places at the same scale. LP-E024 inherits the straight segments and angular corners of its drainage grid.','Click to view the original 641 × 641 image.'][mode];
+byId('name').textContent=m.length_km.toFixed(1)+' km of channel · '+m.fall_m.toFixed(which?3:1)+' m fall';
+const fmt=a=>a[0].toFixed(2)+'–'+a[2].toFixed(2);
+byId('metrics').innerHTML=[['Measure','Base','Final'],['Width (m)',fmt(m.prior.width_m),fmt(m.ground.width_m)],['Mean depth (m)',fmt(m.prior.depth_m),fmt(m.ground.depth_m)],['Water (million m³)',(m.prior.volume_m3/1e6).toFixed(2),(m.ground.volume_m3/1e6).toFixed(2)],['Plain','Original','Final'],['Local relief (m)',m.initial.relief_m.toFixed(2),m.ground.relief_m.toFixed(2)],['Nearly flat samples',m.initial.flat,m.ground.flat],['After floodplain alone', '—',m.prior.flat]].map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('');
+['reaches','modes'].forEach((id,j)=>byId(id).querySelectorAll('button').forEach((b,i)=>{b.setAttribute('aria-pressed',String(i===(j?mode:which)));b.onclick=()=>{if(j)mode=i;else which=i;render()}}));
+}
+byId('wet').onchange=render;render();
+</script></html>

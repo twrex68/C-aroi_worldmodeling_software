@@ -121,6 +121,8 @@ def rebuild(z,wet,axis,station,levels,radius,depth,seam,pitch,seed):
     target=water[work]+bed+bank
     out=z.copy()
     out[work]+=weight[work]*(target-z[work])
+    if seam is None:  # Single district, no shared face.
+        return out
     return grade_contact(out,wet,off,seam,pitch)
 
 
