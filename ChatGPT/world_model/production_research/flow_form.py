@@ -97,11 +97,69 @@ def finish_channels(z, inside, wet, seeds, editable, pitch, seed):
     if not np.array_equal(result[~mobile], z[~mobile]):
         raise ValueError('Channel transport displaced a control')
     final = forest(result, inside, seeds)
-    check_forest(final, wet, pitch, editable)
+    try:
+        check_forest(final, wet, pitch, editable)
+    except StraightTributary as rejected:
+        rejected.diagnostic_surface = result
+        raise
     labels, n = label(wet, structure=np.ones((3,3),bool))
     other = seeds & ~wet
     labels[other] = n+1+np.arange(other.sum())
     if not np.array_equal(_destinations(rec, order, labels),
                           _destinations(final[0], final[2], labels)):
-        raise ValueError('Channel transport changed a watershed destination')
+        rejected = ValueError('Channel transport changed a watershed destination')
+        rejected.diagnostic_surface = result
+        raise rejected
     return result
+
+
+def shape_before_cut(z, inside, wet, editable, pitch, graph):
+    """Find incipient straight channels before incision confines them.
+
+    Transport the still-shallow valley floor along with the adjacent banks.
+    Leave protected control approaches untouched. The public carver extracts
+    runoff again before incision and enforces its usual final geometry gate.
+    """
+    from .channel_network import cut
+    # Preview channels to include alignments promoted over the area threshold
+    # by incision. Do not bake these straight trenches into the terrain.
+    preview, _ = cut(z, *graph, editable, wet, pitch)
+    line = np.zeros_like(wet)
+    for network in (graph, forest(preview, inside, wet)):
+        try:
+            check_forest(network, wet, pitch, editable)
+        except StraightTributary as e:
+            for run in e.runs:
+                a,b = np.array(run['start']),np.array(run['end'])
+                cells = a[:,None]+((b-a)//run['steps'])[:,None]*np.arange(run['steps'])
+                line[tuple(cells)] = True
+    if not (line & editable).any():
+        return z
+    from scipy.ndimage import gaussian_filter, map_coordinates
+    # Advect the shallow surface through a smooth displacement field.
+    # Keep it coherent across confluences and taper towards fixed ground.
+    mobile = editable & inside & ~wet
+    clearance = distance_transform_edt(np.pad(mobile,1))[1:-1,1:-1]*pitch
+    d = distance_transform_edt(~line)*pitch
+    def smooth(t):
+        t = np.clip(t,0.,1.)
+        return t*t*(3.-2.*t)
+    support = smooth((clearance-2.*pitch)/350.)*smooth((700.-d)/500.)
+    rng = np.random.default_rng(0)
+    velocity = []
+    for _ in range(2):
+        layer = gaussian_filter(rng.standard_normal(z.shape),175./pitch)
+        velocity.append(support*105.*np.tanh(layer/max(1.e-10,layer.std()))/pitch)
+    coords = np.indices(z.shape,dtype=float)
+    for _ in range(6):
+        coords -= np.array([map_coordinates(v,coords,order=1,mode='nearest')
+                             for v in velocity])/6.
+    carried = map_coordinates(z,coords,order=1,mode='nearest')
+    from .channel_network import connected_surface
+    # Preserve the original channel's local available head when reconnecting.
+    drop = z-z.ravel()[graph[0]].reshape(z.shape)
+    step = np.where(mobile,np.clip(.5*drop,1.e-10,.001),1.e-10)
+    routed = connected_surface(carried,inside,wet,step)
+    if not np.array_equal(routed[~mobile],z[~mobile]):
+        return z
+    return routed

@@ -178,6 +178,13 @@ def _tributaries(proposal,previous,inside,wet,editable,starts,pitch,*,crossfall=
     donors=starts|((basin_area>=1.e6)&editable&~wet)
     touched=breach(candidate,reference,rec,order,donors,wet,editable)
     grade=np.where(editable&~wet&~lateral,.0025*pitch,1.e-9)
+    if crossfall:
+        from .valley_landscape import fabric
+        # Spatially coherent travel costs let neighboring valleys compete
+        # instead of enforcing a constant step along every grid diagonal.
+        resistance = fabric(candidate.shape, pitch, np.random.default_rng(0),
+                            [(425.,.55),(180.,.86),(78.,.72),(38.,.5)])
+        grade[editable & ~wet & ~lateral] *= np.exp(np.clip(resistance[editable & ~wet & ~lateral],-2.7,2.1))
     raised=connected_surface(candidate,inside,wet,grade)
     # The inherited drainage may have an exceptionally small fall. Resolve
     # those paths explicitly rather than moving protected upstream heights.
@@ -187,6 +194,10 @@ def _tributaries(proposal,previous,inside,wet,editable,starts,pitch,*,crossfall=
         grade[touched]=1.e-9
         raised=connected_surface(candidate,inside,wet,grade)
     rec,area,order=forest(raised,inside,wet)
+    if crossfall:
+        from .flow_form import shape_before_cut
+        raised = shape_before_cut(raised, inside, wet, editable, pitch, (rec,area,order))
+        rec,area,order=forest(raised,inside,wet)
     carved,count=cut(raised,rec,area,order,editable,wet,pitch)
     links,_,seq=forest(carved,inside,wet)
     carved=distribute_fall(carved,inside,wet,editable,links,seq,.001)

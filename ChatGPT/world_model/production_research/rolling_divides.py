@@ -7,7 +7,7 @@ from .valley_landscape import fabric
 from .floodplain import ease
 
 
-def sculpt(z,wet,receivers,groups,region,free,pitch,seed):
+def sculpt(z,wet,receivers,groups,region,free,pitch,seed,*,noise_field=fabric):
     """Return terrain and new D8 links. z holds water levels on wet samples.
 
     Two untouched rings around group boundaries keep every divide donor
@@ -31,7 +31,7 @@ def sculpt(z,wet,receivers,groups,region,free,pitch,seed):
     mobile[region]=eligible
     rng=np.random.default_rng(seed)
     def field(*layers):
-        return fabric(h.shape,pitch,rng,layers)
+        return noise_field(h.shape,pitch,rng,layers)
     def blur(a,m):
         return gaussian_filter(a,m/pitch,mode='reflect')
 

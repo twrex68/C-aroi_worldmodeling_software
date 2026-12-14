@@ -436,6 +436,16 @@
    "review_tokens_each": null,
    "from_index": 47,
    "automatic_progress": false
+  },
+  {
+   "date": "2026-12-14 09:47",
+   "candidates": 1,
+   "seconds": 900,
+   "words": "proceed with generating drainage across a wider connected terrain area on LP-E031, then extract the same review window and verify the tributaries at full scale under normal lighting.",
+   "review_tokens": null,
+   "review_tokens_each": null,
+   "from_index": 48,
+   "automatic_progress": false
   }
  ],
  "candidates": [
@@ -2834,6 +2844,57 @@
    "seconds": 49.0,
    "failure": "LP-E031. Initial checked generator rejected 25 runs. Both diagnostic corrections rejected 38, including one 1.13 km river feeder and 37 perimeter-bound runs up to 6.60 km. See evidence/plain48/REPORT.md.",
    "diagnostic_plate": "ChatGPT/world_model/evidence/plain48/verify_r1/out/COMPARISON.png"
+  },
+  {
+   "id": "C-049",
+   "lane": "plain",
+   "state": "plate",
+   "opened": "2026-12-14 09:47",
+   "parent": "C-046",
+   "defect": "LP-E031 tributaries follow grid lines and exit at artificial crop edges",
+   "change": "Form one connected 64 km drainage panel before extracting the unchanged 40 km review window at 50 m spacing.",
+   "thread": "T-038",
+   "round": 1,
+   "fixes": 2,
+   "automatic_progress": false,
+   "goal_format": "legacy",
+   "fix_notes": [
+    "Replace uniform minimum grade on the widened surface with multiscale spill resistance to prevent planar diagonal ramps. Keep the same input elevations and guard.",
+    "Leave room for curvature before deep incision. Move overly straight channel beds with their shoulders on the spill surface and then re-extract flow for cutting, with final geometry and destination checks intact."
+   ],
+   "closed": "2026-12-14 09:54",
+   "seconds": 101.0,
+   "plate": "ChatGPT/world_model/evidence/wide49/verify_r3/out/COMPARISON.png",
+   "surface": "ChatGPT/world_model/evidence/wide49/build_r3/out/SURFACE.npz",
+   "claims": "ChatGPT/world_model/evidence/wide49/verify_r3/out/CLAIMS.json",
+   "verify": {
+    "report": "ChatGPT/world_model/evidence/wide49/verify_r3/out/VERIFY.json",
+    "report_sha256": "31eab0eb0564b9268fbeb4b37c4bf48d59b56ae4dba6b18ce158d64440766c59",
+    "passed": true,
+    "claims_supported": true,
+    "summary": "All dry samples reach the fixed river or outer perimeter.",
+    "tokens": 0
+   },
+   "checks": "pass",
+   "visual": {
+    "verdict": "better",
+    "note": "The overlay shows branching at the eastern edge and removes the right angle. The main river retains its bends. Normal light alone shows broad relief loss southeast of the river and makes its small valleys hard to trace.",
+    "date": "2026-12-14 09:54",
+    "tokens": 450
+   },
+   "critic": {
+    "verdict": "better",
+    "note": "The overlay shows branching at the eastern edge and removes the right angle. The main river retains its bends. Normal light alone shows broad relief loss southeast of the river and makes its small valleys hard to trace.",
+    "date": "2026-12-14 09:54"
+   },
+   "goal": {
+    "disposition": "pass",
+    "note": "Branching replaced the long horizontal and vertical paths east of the river. The full panel drains and all fixed controls pass. Southeastern valley relief is still weak in normal light.",
+    "date": "2026-12-14 09:54",
+    "suggest": "Restore local relief around tributaries without reintroducing long straight runs.",
+    "best": "",
+    "tokens": 460
+   }
   }
  ],
  "review_installation_pending": false,
@@ -3522,9 +3583,29 @@
    "batch": "bd2f66d299ec701bea431796ee02e334",
    "key_sha256": "2fa4bca0d961fa3415a6450ff2ee35a46c2d85b28af849c50dff44ebd83356cc",
    "answers_sha256": "fdc5d6258ee6b458c33503a468b0873a314549105a8c86800419b55cdc874d00"
+  },
+  {
+   "result": "pass",
+   "verdict": "better",
+   "date": "2026-12-14 09:54",
+   "candidate": "C-049",
+   "role": "visual",
+   "batch": "90b071c3aacf837cb36746ab1a9ad8f9",
+   "key_sha256": "0735f330d0d58d3aa24fd7e329776ad4e17f49264acfe16734b6c6f01e6b82a7",
+   "answers_sha256": "42f21f66ea4c26bea1735c97a7f04c4f93477e81ecbc3278d9809897cb1f1e83"
+  },
+  {
+   "result": "pass",
+   "verdict": "better",
+   "date": "2026-12-14 09:54",
+   "candidate": "C-049",
+   "role": "goal",
+   "batch": "6b5fad8660f93e4d136f46aee9267840",
+   "key_sha256": "6487183eeb170cfb99cf8b1bfe1dca26f6820abbfc45f49d93f995b1518ee605",
+   "answers_sha256": "f8417ca00d2b1e6817c3637e2b247d9cb19bfbc69fd6e71370252d11de5c8f51"
   }
  ],
- "baseline": "C-046",
+ "baseline": "C-049",
  "anchor": "C-039",
  "audit_holds": [
   {

@@ -44,7 +44,7 @@ def fabric(shape, pitch, rng, scales):
     return value
 
 
-def landscape(axis, radius, stage, depth, station, inherited, pitch, seed):
+def landscape(axis, radius, stage, depth, station, inherited, pitch, seed, *, noise_field=fabric):
     """Broad irregular valley margins, inset terraces, relict belts and bars."""
     rng=np.random.default_rng(seed)
     shape=station.shape
@@ -57,8 +57,8 @@ def landscape(axis, radius, stage, depth, station, inherited, pitch, seed):
     side=((y-axis[station,0])*frame[station,0]+(x-axis[station,1])*frame[station,1])*pitch
     bend=gaussian_filter(frame[station,2],9.)
     inside=bend*np.tanh(side/r)
-    broad=fabric(shape,pitch,rng,[(2400,1.),(980,.58),(380,.26)])
-    small=fabric(shape,pitch,rng,[(490,1.),(180,.54),(85,.27),(36,.105)])
+    broad=noise_field(shape,pitch,rng,[(2400,1.),(980,.58),(380,.26)])
+    small=noise_field(shape,pitch,rng,[(490,1.),(180,.54),(85,.27),(36,.105)])
     rock=.5*np.tanh(inherited/2.)+.5*np.tanh(broad)
     # The valley walls follow the long wavelength corridor. Do not extend
     # each modern meander across the upland.
