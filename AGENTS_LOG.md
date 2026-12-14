@@ -1,3 +1,5 @@
+**14 December 2026. C-052 LP-E031 slope breaks.** Exact drainage retained, partial geometric recovery. Controlled visual tie, goal no verdict. Keep C-051 pending author review at ChatGPT/world_model/evidence/breaks52/COMPARE.html.
+
 **14 December 2026. C-051 LP-E031 valley sides.** Drainage preserved. Southeast grain fell 30%, but some short slope breaks softened. Blind reviews split. Retain C-050 pending author review at ChatGPT/world_model/evidence/sides51/COMPARE.html.
 
 **14 December 2026. C-050 LP-E031 relief.** Southeastern median 1 km relief increased from 23.73 to 35.28 m with every dry receiver, mapped bed and water stage unchanged. All 25 checks and exact replay passed. Both reviewers saw modest progress, with fine stippling remaining. Await author review in ChatGPT/world_model/evidence/relief50/COMPARE.html.

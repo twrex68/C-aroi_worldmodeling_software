@@ -466,6 +466,16 @@
    "review_tokens_each": null,
    "from_index": 50,
    "automatic_progress": false
+  },
+  {
+   "date": "2026-12-14 11:02",
+   "candidates": 1,
+   "seconds": 900,
+   "words": "the stippling is better, but the smaller valleys still lack definition. keep the drainage and relief of C-050 and the reduced stippling of C-051 and proceed with a generally applicable solution for preserving slope breaks on LP-E031.",
+   "review_tokens": null,
+   "review_tokens_each": null,
+   "from_index": 51,
+   "automatic_progress": false
   }
  ],
  "candidates": [
@@ -3030,6 +3040,61 @@
     "suggest": "Preserve the slope breaks and fair along existing valley sides only.",
     "best": "",
     "tokens": 430
+   },
+   "author": {
+    "verdict": "better",
+    "note": "the stippling is better, but the smaller valleys still lack definition. keep the drainage and relief of C-050 and the reduced stippling of C-051 and proceed with a generally applicable solution for preserving slope breaks on LP-E031.",
+    "date": "2026-12-14 11:02"
+   }
+  },
+  {
+   "id": "C-052",
+   "lane": "plain",
+   "state": "plate",
+   "opened": "2026-12-14 11:02",
+   "parent": "C-051",
+   "defect": "Minor valleys lack distinct toes and shoulders",
+   "change": "Concentrate existing slope change across coherent minor valley flanks while holding the drainage graph fixed.",
+   "thread": "T-041",
+   "round": 1,
+   "fixes": 2,
+   "automatic_progress": false,
+   "goal_format": "legacy",
+   "progress": 80,
+   "eta": "2026-12-14T11:10",
+   "fix_notes": [
+    "The first pass strengthened shoulders but increased 50 m residual by 13%. Remove grain after projection along the valley with restrained cross-slope smoothing.",
+    "Sequential projection lost strict descent at float precision. Project the complete corrected displacement against the original C-051 falls."
+   ],
+   "closed": "2026-12-14 11:08",
+   "seconds": 121.0,
+   "plate": "ChatGPT/world_model/evidence/breaks52/verify_r3/out/COMPARISON.png",
+   "surface": "ChatGPT/world_model/evidence/breaks52/build_r3/out/SURFACE.npz",
+   "claims": "ChatGPT/world_model/evidence/breaks52/verify_r3/out/CLAIMS.json",
+   "verify": {
+    "report": "ChatGPT/world_model/evidence/breaks52/verify_r3/out/VERIFY.json",
+    "report_sha256": "6d09f87873047fe927a78609d4f671095c567f2244d3d4e3b856f7e332f53ac1",
+    "passed": true,
+    "claims_supported": true,
+    "summary": "Stronger minor valley slope breaks with retained texture reduction and unchanged drainage.",
+    "tokens": 0
+   },
+   "checks": "pass",
+   "visual": {
+    "verdict": "same",
+    "note": "Immediately west of the central bend both show similarly rounded shoulders. Branching hollows are less distinct than the reference.",
+    "date": "2026-12-14 11:09",
+    "tokens": 320
+   },
+   "critic": {
+    "verdict": "same",
+    "note": "Immediately west of the central bend both show similarly rounded shoulders. Branching hollows are less distinct than the reference.",
+    "date": "2026-12-14 11:09"
+   },
+   "tiebreak": {
+    "note": "Of 3620 matched southeast six-station stretches, 44 had both ascending inner slopes and easing outer grades continuously, against 39 in C-051 and 82 in C-050. Limited recovery.",
+    "tokens": 0,
+    "date": "2026-12-14 11:09"
    }
   }
  ],
@@ -3779,6 +3844,36 @@
    "batch": "e47bf8f5f7633cdd6b9483bbc8ea2dd8",
    "key_sha256": "7d153ceb223ea05248395ad2a322aac59ff5d11a33847e9b00ec7a1e99cd958d",
    "answers_sha256": "dbe4385522ca6bfe4ce4361cb1a4ac75641c60d2f8e66b81cc95940a8eadc5e3"
+  },
+  {
+   "result": "fail",
+   "verdict": "discarded",
+   "date": "2026-12-14 11:08",
+   "candidate": "C-052",
+   "role": "visual",
+   "batch": "014eeac79a5a5ba87be15c59b79a58e8",
+   "key_sha256": "457a6805a862c45ff145788639822e1f349944c0c3ba2964ca5cfcb9b110f6ee",
+   "answers_sha256": "e5379a7f1cb4bff6d3a7c4089a3aabcccad7f0dd53368fb8c489a64a5a5fcaa8"
+  },
+  {
+   "result": "pass",
+   "verdict": "same",
+   "date": "2026-12-14 11:09",
+   "candidate": "C-052",
+   "role": "visual",
+   "batch": "35fe3da7e6703b17ea8909ae952fcd6e",
+   "key_sha256": "0d3e6bca1fec8e43b63eacc9202c85d606a05b09d1bd250635a54c930f1b33ab",
+   "answers_sha256": "688b7c311615da20c21c1f44a88a507e55a88ac7e2e7708031557864ce73ec32"
+  },
+  {
+   "result": "pass",
+   "verdict": "no verdict",
+   "date": "2026-12-14 11:09",
+   "candidate": "C-052",
+   "role": "goal",
+   "batch": "e8f3db35838df2581a03cef59a268f16",
+   "key_sha256": "96e01dcb081765a6af9eac0b531c8f6c8f3e2e7ec3e506bfc2c3b30017932ccf",
+   "answers_sha256": "757bb475da1c1063c9e1085c4e2539fa208e3c5601d66033a8e23043ff92cac4"
   }
  ],
  "baseline": "C-050",
