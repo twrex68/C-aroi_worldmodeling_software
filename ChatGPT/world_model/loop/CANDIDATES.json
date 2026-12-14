@@ -406,6 +406,16 @@
    "review_tokens_each": null,
    "from_index": 44,
    "automatic_progress": false
+  },
+  {
+   "date": "2026-12-13 23:14",
+   "candidates": 1,
+   "seconds": 900,
+   "words": "the eastern terrain is better, but the shorter straight cuts and artificial raking remain in the original low gradient area. keep the relief and bends of C-045 and proceed with a generally applicable solution for these.",
+   "review_tokens": null,
+   "review_tokens_each": null,
+   "from_index": 45,
+   "automatic_progress": false
   }
  ],
  "candidates": [
@@ -2660,6 +2670,67 @@
     "suggest": "Fixed eastern edge remains visible. Straight links rose from 345 to 357 on original low-gradient area. Sharp turns rose from 1.85 to 1.99 percent on original rolling area.",
     "best": "",
     "tokens": 15000
+   },
+   "author": {
+    "verdict": "better",
+    "note": "the eastern terrain is better, but the shorter straight cuts and artificial raking remain in the original low gradient area. keep the relief and bends of C-045 and proceed with a generally applicable solution for these.",
+    "date": "2026-12-13 23:14"
+   }
+  },
+  {
+   "id": "C-046",
+   "lane": "plain",
+   "state": "plate",
+   "opened": "2026-12-13 23:14",
+   "parent": "C-045",
+   "defect": "Short straight cuts and repeated grooves within the original low-gradient area",
+   "change": "Reform short channel cross-sections along a curved bed on the original mask. Keep C-045 eastern heights, relief, bends and main river.",
+   "thread": "T-035",
+   "round": 1,
+   "fixes": 2,
+   "automatic_progress": false,
+   "goal_format": "legacy",
+   "fix_notes": [
+    "Short straight links fell on both original footprints but sharp turns increased. Use continuous bank transitions and limit deformation where retraced flow becomes angular.",
+    "Blending curvature corrections interrupted a fixed inlet. Keep fixed paths draining by propagating only the required ceiling along the original descent and verify exact readback."
+   ],
+   "closed": "2026-12-13 23:18",
+   "seconds": 64.7546122000058,
+   "plate": "ChatGPT/world_model/evidence/e024core46/build_r3/out/COMPARISON.png",
+   "surface": "ChatGPT/world_model/evidence/e024core46/build_r3/out/SURFACE.npz",
+   "claims": "ChatGPT/world_model/evidence/e024core46/build_r3/out/CLAIMS.json",
+   "verify": {
+    "report": "ChatGPT/world_model/evidence/e024core46/build_r3/out/VERIFY.json",
+    "report_sha256": "652d7e51a6e102e6aef7bd8793434ce60f5b8c63470d7fde50bd2b2b1389d44e",
+    "passed": true,
+    "claims_supported": true,
+    "summary": "Both local transfer tests passed fixed controls.",
+    "tokens": 0
+   },
+   "checks": "pass",
+   "visual_binding": {
+    "key_sha256": "d32c3b82e690bf1e7eb6c1e24b910bdf7f275e9cede79aa802ffb72b9133a500",
+    "sheet_sha256": "69cd54b671c607eef3711254e57c34a392623f8b7b443eedf4bbb97f3d713144",
+    "ranking_sha256": "aed80a649b45bb106bbd6e700e6727d8961e4559a900577b6512e6e63449b18c"
+   },
+   "visual": {
+    "verdict": "better",
+    "note": "parent has a conspicuous straight northward spur on the tributary west of the main river, about one-third down the map. candidate has a shorter, bent spur there and retains the main river bends and visible relief.",
+    "date": "2026-12-13 23:19",
+    "tokens": 15000
+   },
+   "critic": {
+    "verdict": "better",
+    "note": "parent has a conspicuous straight northward spur on the tributary west of the main river, about one-third down the map. candidate has a shorter, bent spur there and retains the main river bends and visible relief.",
+    "date": "2026-12-13 23:19"
+   },
+   "goal": {
+    "disposition": "pass",
+    "note": "The short tributary west of the main stem has a clearer bend. Original low-gradient short links fell from 329 to 165. All 64 checks passed and C-045 heights outside the original footprint are exact.",
+    "date": "2026-12-13 23:20",
+    "suggest": "Inherited raking remains visible. Aligned hollows fell from 36214 to 35127 samples but paired hollow samples rose from 60 to 64.",
+    "best": "",
+    "tokens": 15000
    }
   }
  ],
@@ -3299,9 +3370,29 @@
    "batch": "2f73af8b9392d8afa7e9e5bd85d26970",
    "key_sha256": "4500a7169bf7a8d6501f082e1352cb2354a3715239649fbd58363b1bdb26059e",
    "answers_sha256": "1cf61ea77e1a8c87f8831efc57ae22eb427f25b935326eee071643eacad5b71a"
+  },
+  {
+   "result": "pass",
+   "verdict": "better",
+   "date": "2026-12-13 23:19",
+   "candidate": "C-046",
+   "role": "visual",
+   "batch": "7e48e4bd50e84809f843e6d787724320",
+   "key_sha256": "28d90ecc1d010c1b0165086e4ffc57cef873f6f702fcc3384ae15a36a31014cd",
+   "answers_sha256": "ae5db587c218d794ae3a74e898620ded9a48a56b2ea49d91b885fdba8cc63270"
+  },
+  {
+   "result": "pass",
+   "verdict": "better",
+   "date": "2026-12-13 23:19",
+   "candidate": "C-046",
+   "role": "goal",
+   "batch": "4e0f173a5275cb97b796192772dd4fef",
+   "key_sha256": "8ad2841bddba9a3699554449fd76b93958b3e91adcf84b2182538f2c00944b9c",
+   "answers_sha256": "aaa947024cfb1020fd049635c3e921caf7313bffebc159d8a9f5dda2e7f31e14"
   }
  ],
- "baseline": "C-045",
+ "baseline": "C-046",
  "anchor": "C-039",
  "audit_holds": [
   {
