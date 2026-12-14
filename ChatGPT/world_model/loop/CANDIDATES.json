@@ -496,6 +496,16 @@
    "review_tokens_each": null,
    "from_index": 53,
    "automatic_progress": false
+  },
+  {
+   "date": "2026-12-14 14:01",
+   "candidates": 1,
+   "seconds": 900,
+   "words": "proceed with developing and testing the reach-based solver on LP-E031. keep the drainage and relief of C-050 and the reduced stippling of C-051, and verify smaller valley definition at full scale under normal lighting.",
+   "review_tokens": null,
+   "review_tokens_each": null,
+   "from_index": 54,
+   "automatic_progress": false
   }
  ],
  "candidates": [
@@ -3223,6 +3233,40 @@
     "tokens": 0
    },
    "failure": "Fixed checks failed on the saved surface: ['texture']"
+  },
+  {
+   "id": "C-055",
+   "lane": "plain",
+   "state": "failed",
+   "opened": "2026-12-14 14:01",
+   "parent": "C-053",
+   "defect": "Loss of consecutive valley shoulders where fixed receivers limit bank height",
+   "change": "Adapt cross section width and orientation along connected reaches and fit weak stretches subject to D8 constraints.",
+   "thread": "T-043",
+   "round": 1,
+   "fixes": 2,
+   "automatic_progress": false,
+   "goal_format": "legacy",
+   "progress": 94,
+   "eta": "2026-12-14T14:10",
+   "fix_notes": [
+    "C-053 has near-zero falls that round flat after the constrained reach update. Recheck actual float64 slopes and locally retract only the affected neighborhoods toward the exact starting heights.",
+    "Paired breaks rose but fine grain exceeded the C-051 limit and broad tilt softened. Separate short-wavelength projection error from reach-scale tilt and relax the constrained correction against the original feasible form."
+   ],
+   "closed": "2026-12-14 14:09",
+   "seconds": 258.0,
+   "plate": "ChatGPT/world_model/evidence/reach55/verify_r3/out/COMPARISON.png",
+   "surface": "ChatGPT/world_model/evidence/reach55/build_r3/out/SURFACE.npz",
+   "claims": "ChatGPT/world_model/evidence/reach55/verify_r3/out/CLAIMS.json",
+   "verify": {
+    "report": "ChatGPT/world_model/evidence/reach55/verify_r3/out/VERIFY.json",
+    "report_sha256": "708a908f2ee884181771e87072d194a9d36128f93be3214232449298704df055",
+    "passed": false,
+    "claims_supported": true,
+    "summary": "['breaks']",
+    "tokens": 0
+   },
+   "failure": "Fixed checks failed on the saved surface: ['breaks']"
   }
  ],
  "review_installation_pending": false,

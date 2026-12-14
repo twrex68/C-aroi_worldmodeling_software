@@ -1,3 +1,5 @@
+**14 December 2026. C-055 LP-E031 reach test.** Exact drainage, relief and texture passed. Median grade change failed and continuous breaks regressed against C-053 and the fixed-geometry control. Two consecutive failed candidates. See ChatGPT/world_model/evidence/reach55/REPORT.md.
+
 **14 December 2026. C-054 LP-E031 paired fit.** Texture failed. Joint fitting beat its control but trailed C-053 in sustained continuity. Local feasibility tests found both recoverable and conflicting profiles. Retain prior terrain. See ChatGPT/world_model/evidence/joint54/REPORT.md.
 
 **14 December 2026. C-053 LP-E031 continuous profiles.** C-052 administratively closed on author approval with no verdict preserved. C-053 retains all receivers and recovers measured shoulder breaks. Both visual orders tied. Revise, retaining C-051. Compare at ChatGPT/world_model/evidence/profiles53/COMPARE.html.
