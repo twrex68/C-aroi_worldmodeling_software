@@ -366,6 +366,16 @@
    "review_tokens_each": 65000,
    "from_index": 40,
    "automatic_progress": false
+  },
+  {
+   "date": "2026-12-13 19:41",
+   "candidates": 1,
+   "seconds": 900,
+   "words": "the extended uplands are still flat, tributaries are still angular and it causes artificial looking raking and parallel lines or overly straight cuts, repair and proceed",
+   "review_tokens": 65000,
+   "review_tokens_each": 65000,
+   "from_index": 41,
+   "automatic_progress": false
   }
  ],
  "candidates": [
@@ -2376,6 +2386,67 @@
     "suggest": "Check the smaller tributary junctions in normal lighting on another LP-E024 reach.",
     "best": "",
     "tokens": 15000
+   },
+   "author": {
+    "verdict": "same",
+    "note": "the extended uplands are still flat, tributaries are still angular and it causes artificial looking raking and parallel lines or overly straight cuts, repair and proceed",
+    "date": "2026-12-13 19:41"
+   }
+  },
+  {
+   "id": "C-042",
+   "lane": "plain",
+   "state": "plate",
+   "opened": "2026-12-13 19:41",
+   "parent": "C-041",
+   "defect": "Flat extended uplands and straight or parallel angular feeder cuts on LP-E024.",
+   "change": "Reconstruct rolling divides and drainage hollows across editable uplands before routing tributaries. Keep the main river fixed.",
+   "thread": "T-031",
+   "round": 1,
+   "fixes": 2,
+   "automatic_progress": false,
+   "goal_format": "legacy",
+   "fix_notes": [
+    "Parallel links decreased but long straight links grew on one reach, and valley filling increased low relief. Shape curved branching swales and raised interfluves before the last routing pass.",
+    "Large-scale relief recovered, but the rolling reach still has parallel diagonals in graded terrain. Curve the active swales and limit broad straight spill slopes."
+   ],
+   "closed": "2026-12-13 19:50",
+   "seconds": 108.262546200029,
+   "plate": "ChatGPT/world_model/evidence/e024hills42/verify_r3/out/COMPARISON.png",
+   "surface": "ChatGPT/world_model/evidence/e024hills42/build_r3/out/SURFACE.npz",
+   "claims": "ChatGPT/world_model/evidence/e024hills42/verify_r3/out/CLAIMS.json",
+   "verify": {
+    "report": "ChatGPT/world_model/evidence/e024hills42/verify_r3/out/VERIFY.json",
+    "report_sha256": "ec48e20dd8a2780a9514e5c65d60e84740f78e63def8cb45b7761bdc2ed0f718",
+    "passed": true,
+    "claims_supported": true,
+    "summary": "Both local transfer tests passed fixed controls.",
+    "tokens": 0
+   },
+   "checks": "pass",
+   "visual_binding": {
+    "key_sha256": "61141d7b315959c994717c682c9fa40767d62330297a9f7a8fe232a0ec3325d1",
+    "sheet_sha256": "818ac73d9c8fc1c21707a098d42fbc839e526f2b80961b16351dc8d99b05ef16",
+    "ranking_sha256": "29c878c73cf7e7115f6403bcf88e96794f4bc4413f5913acb0486305d35fa7f3"
+   },
+   "visual": {
+    "verdict": "better",
+    "note": "candidate shows rounded crests and shallow hollows across both uplands. Some crests repeat in roughly parallel bands. parent has broad smooth patches, ruler-straight grooves at the western edge, and an abrupt angular tributary cut near the center.",
+    "date": "2026-12-13 19:51",
+    "tokens": 15000
+   },
+   "critic": {
+    "verdict": "better",
+    "note": "candidate shows rounded crests and shallow hollows across both uplands. Some crests repeat in roughly parallel bands. parent has broad smooth patches, ruler-straight grooves at the western edge, and an abrupt angular tributary cut near the center.",
+    "date": "2026-12-13 19:51"
+   },
+   "goal": {
+    "disposition": "pass",
+    "note": "Rolling crests and shallow hollows are visible across formerly flat uplands. Parallel links fell from 284 to 16 and 190 to zero in editable areas. All 58 checks passed including main river and drainage protections.",
+    "date": "2026-12-13 19:51",
+    "suggest": "Review repeated bands and local feeder bends. Turns sharper than 60 degrees increased to roughly five percent in both windows.",
+    "best": "",
+    "tokens": 15000
    }
   }
  ],
@@ -2935,9 +3006,29 @@
    "batch": "b9bb3ed7dc943be1a2a5e56dbc2069ab",
    "key_sha256": "1ffefd16e0417d446b0aedf4577094a9d030f95fdd9ba9cfb640df77fb38350d",
    "answers_sha256": "ff0a22aeb667480bf7e49532f0b798929c628321609a7e2c9dfd9a56a1242252"
+  },
+  {
+   "result": "pass",
+   "verdict": "better",
+   "date": "2026-12-13 19:51",
+   "candidate": "C-042",
+   "role": "visual",
+   "batch": "1eb6c06f13e19fa3f222b38b7021bd0b",
+   "key_sha256": "a7225e1e531b12bf3701213ad6107a35c75e1b5f25839b08a41e59c896e5de8e",
+   "answers_sha256": "660d41be2e07ec1dbe01a3e35f51a23101a05af66feb3974ac5263a7cedee6a1"
+  },
+  {
+   "result": "pass",
+   "verdict": "better",
+   "date": "2026-12-13 19:51",
+   "candidate": "C-042",
+   "role": "goal",
+   "batch": "d01af4aca2e4e7768d0306310e68f5e7",
+   "key_sha256": "9a64f24241e055e0eb18fcfea7b38a7823b6a9ad99e7b7eb868893fb34fff5b6",
+   "answers_sha256": "56a958b2d49001c36661a99bd6710adf757dfab4774f292729ad39ad21474c4c"
   }
  ],
- "baseline": "C-041",
+ "baseline": "C-042",
  "anchor": "C-039",
  "audit_holds": [
   {

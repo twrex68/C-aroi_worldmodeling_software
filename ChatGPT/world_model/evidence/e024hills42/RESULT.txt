@@ -1,0 +1,23 @@
+C-042    LP-E024 rolling plain    13 December 2026
+Open COMPARE.html for matched 50 m views. C-041 supplies the parent for both 32 km windows. C-039 remains the accepted visual reference on P14.
+
+Method
+The reusable rolling_divides.sculpt builds rolling divides and curved hollows before extracting the flow network. It varies slope, grades the new drainage forest and retains the protected controls, two rings around watershed boundaries, river and immediate 150 m margin. Local feeders can move. Compare the mask on the right with remaining raking on the western rolling reach and eastern low-gradient reach. A fixed height can still have a changed contributing area or local relief when its neighbours change.
+
+Measurements                               Rolling           Low-gradient
+Median editable upland relief, m           31.57 → 67.56     35.19 → 66.38
+Editable upland samples below 15 m         12016 → 697       4752 → 256
+Straight links, whole window               3274 → 1212       2449 → 1377
+Parallel links, whole window               284 → 16          246 → 56
+Straight links, editable                   3176 → 1109       1472 → 399
+Parallel links, editable                   284 → 16          190 → 0
+Under 5 degrees, sampled bends             34.2 → 20.8%      26.6 → 16.2%
+Over 60 degrees, sampled bends             2.0 → 4.6%        1.9 → 5.0%
+Median / max absolute height change, m     14.27 / 90.18    10.81 / 89.65
+
+Relief uses the 21 by 21 sample range at least 3 km from water. The D8 network starts at 1 km². Counts measure links in runs of 11 cardinal or 9 diagonal steps, with nearby same-axis runs flagged separately in diagnostics.py. bends.py compares four steps upstream with four downstream at editable samples with a unique upstream trace. The sample populations change as tributaries reorganize. See bends_r1/out/BENDS.json. More moderate bends accompany a real regression in sharp turns. Repeated bands remain even where the straight-link test passes. The increased relief needs visual judgment and independent class calibration.
+
+Evidence
+The first run left extensive flats and straight cuts. The second increased parallel cuts on the rolling reach. The third is the submitted candidate. See build_r3, verify_r3 and repeat_r3. All 58 checks passed, including drainage across each 2,281,500-cell panel, unchanged terminals, river bed, stage and crossings. The two tests share district terrain. Reverse order reproduced all 52 fields exactly. Synthetic checks cover 25, 50 and 100 m spacing. Preserve float64 heights and explicit receivers for very small drops. Downhill paths do not establish year-round discharge. No district rollout or physical calibration.
+
+Both blind controls passed on the rolling comparison. Visual review preferred C-042. Goal review passed for progress and flagged sharp bends. Author review pending. The controller card retains unrelated mountain and canyon context. Only the LP-E024 transfer was built. The obligations gate reported 25 unlocated rows and 15 unresolved corridor extents outside verified coverage. See jobs.csv and identities.csv for local evidence. Review packet is separate in ../reviewc42.
