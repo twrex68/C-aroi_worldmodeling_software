@@ -83,9 +83,12 @@ def tight_turns(links, area, local, seeds, pitch):
     return turns
 
 
-def refine(z,wet,receivers,region,editable,pitch,seed):
+def refine(z,wet,receivers,region,editable,pitch,seed,*,inside=None):
     seeds = wet | (receivers == np.arange(z.size).reshape(z.shape))
-    inside = np.ones_like(wet)
+    if inside is None:
+        inside = np.ones_like(wet)
+    seeds &= inside
+    editable = editable & inside & ~seeds
     links,area,order = forest(z,inside,seeds)
     local = np.arange(z.size).reshape(z.shape)[region]
     h = z[region]
@@ -141,16 +144,17 @@ def refine(z,wet,receivers,region,editable,pitch,seed):
 
     def project(proposed):
         routed = connected_surface(proposed,inside,seeds,step)
-        held = ~editable & (routed>z)
+        held = inside & ~editable & (routed>z)
         if held.any():
             # The reference links must always be traversed in the
             # reference topological order, even after a second flood.
             reconnect(proposed,routed,z,receivers,order,held,seeds,editable,step)
             routed = connected_surface(proposed,inside,seeds,step)
-            pending = ~editable & (routed>z)
+            pending = inside & ~editable & (routed>z)
             if pending.any():
                 breach(proposed,z,receivers.ravel(),order,pending,seeds,editable)
                 routed = connected_surface(proposed,inside,seeds,step)
+        routed[~inside] = z[~inside]
         if not np.array_equal(routed[~editable],z[~editable]):
             raise ValueError('Fixed inlet could not drain')
         rec, _, current_order = forest(routed,inside,seeds)

@@ -1,3 +1,5 @@
+**14 December 2026. Tributary source and prevention.** 199 of 338 long runs align with source descent throughout. Preserve lateral exits before grading and move editable beds with their banks once before final rejection. Twelve synthetic valley cases, a boundary collector and a masked watershed passed. Real transfer remains open. See ChatGPT/world_model/evidence/lpflowform/REPORT.md.
+
 **14 December 2026. Straight tributary guard.** The C-047 upper-right reach contains 6.8 km of fixed northward flow. Both saved networks fail the provisional 1 km check. Generator and archive tests passed. No terrain changed. See ChatGPT/world_model/evidence/lpstraightguard/REPORT.md.
 
 **14 December 2026. C-047 LP-E024 parallel grooves.** Original low-gradient paired samples 64 to 0, oblique totals 1353 to 1101, sharp turns 1.78 to 0.89 percent. All 64 checks and reverse replay passed. Blind visual control failed and was discarded. Automatic review stopped before the goal verdict. Await author review in ChatGPT/world_model/evidence/e024rake47/COMPARE.html.

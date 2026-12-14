@@ -147,8 +147,8 @@ def _refine(z,wet,receivers,region,editable,pitch,seed):
 
 def refine(z, wet, receivers, region, editable, pitch, seed):
     """Check the entire connected result, even when only one window moved."""
-    from .tributary_quality import check_forest
+    from .flow_form import finish_channels
     result, adjusted, held = _refine(z, wet, receivers, region, editable, pitch, seed)
     seeds = wet | (receivers == np.arange(z.size).reshape(z.shape))
-    check_forest(forest(result, np.ones_like(wet), seeds), wet, pitch, editable)
+    result = finish_channels(result, np.ones_like(wet), wet, seeds, editable, pitch, seed)
     return result, adjusted, held

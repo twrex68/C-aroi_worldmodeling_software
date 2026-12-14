@@ -162,17 +162,22 @@ def distribute_fall(z,inside,wet,editable,rec,order,target):
     return out.reshape(z.shape)
 
 
-def _tributaries(proposal,previous,inside,wet,editable,starts,pitch):
+def _tributaries(proposal,previous,inside,wet,editable,starts,pitch,*,crossfall=False):
     """Reconnect blocked feeders across bars, then grade converging channels."""
     tiny=np.full_like(proposal,1.e-9)
     reference=connected_surface(previous,inside,wet,tiny)
     rec,area,order=forest(reference,inside,wet)
+    lateral = np.zeros_like(wet)
+    if crossfall:
+        from .flow_form import preserve_crossfall
+        proposal, lateral = preserve_crossfall(reference, proposal, inside, wet, editable,
+                                              pitch, (rec, order))
     candidate=proposal.copy()
     # Preserve tributary mouths even when backing up affects only the bank.
     basin_area=area.reshape(wet.shape)*pitch**2
     donors=starts|((basin_area>=1.e6)&editable&~wet)
     touched=breach(candidate,reference,rec,order,donors,wet,editable)
-    grade=np.where(editable&~wet,.0025*pitch,1.e-9)
+    grade=np.where(editable&~wet&~lateral,.0025*pitch,1.e-9)
     raised=connected_surface(candidate,inside,wet,grade)
     # The inherited drainage may have an exceptionally small fall. Resolve
     # those paths explicitly rather than moving protected upstream heights.
@@ -191,7 +196,10 @@ def _tributaries(proposal,previous,inside,wet,editable,starts,pitch):
 
 def tributaries(proposal, previous, inside, wet, editable, starts, pitch):
     """Grade feeders and check the final joined watershed before returning."""
-    from .tributary_quality import check_forest
-    carved, info = _tributaries(proposal, previous, inside, wet, editable, starts, pitch)
-    check_forest(forest(carved, inside, wet), wet, pitch, editable)
+    from .flow_form import finish_channels
+
+    carved, info = _tributaries(proposal, previous, inside, wet, editable, starts, pitch, crossfall=True)
+    if not np.array_equal(carved[~editable | wet], proposal[~editable | wet]):
+        raise ValueError("Tributary grading moved a fixed control")
+    carved = finish_channels(carved, inside, wet, wet, editable, pitch, 0)
     return carved, info
