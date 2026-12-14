@@ -456,6 +456,16 @@
    "review_tokens_each": null,
    "from_index": 49,
    "automatic_progress": false
+  },
+  {
+   "date": "2026-12-14 10:27",
+   "candidates": 1,
+   "seconds": 900,
+   "words": "the southeast is better, but the relief still looks stippled and the smaller valleys lack definition. keep the drainage and relief of C-050 and proceed with a generally applicable solution for more natural valley sides on LP-E031.",
+   "review_tokens": null,
+   "review_tokens_each": null,
+   "from_index": 50,
+   "automatic_progress": false
   }
  ],
  "candidates": [
@@ -2960,6 +2970,66 @@
     "suggest": "Form more continuous valley sides between rises while preserving the drainage.",
     "best": "",
     "tokens": 450
+   },
+   "author": {
+    "verdict": "better",
+    "note": "the southeast is better, but the relief still looks stippled and the smaller valleys lack definition. keep the drainage and relief of C-050 and proceed with a generally applicable solution for more natural valley sides on LP-E031.",
+    "date": "2026-12-14 10:27"
+   }
+  },
+  {
+   "id": "C-051",
+   "lane": "plain",
+   "state": "plate",
+   "opened": "2026-12-14 10:27",
+   "parent": "C-050",
+   "defect": "Stippled relief and indistinct sides of smaller tributary valleys",
+   "change": "Redistribute fine relief into continuous valley flanks constrained by the complete C-050 drainage graph.",
+   "thread": "T-040",
+   "round": 1,
+   "fixes": 1,
+   "automatic_progress": false,
+   "goal_format": "legacy",
+   "fix_notes": [
+    "Reduce residual stippling left by drainage projection with a second curvature correction at valley-side scale, and limit drift of already legible hills."
+   ],
+   "closed": "2026-12-14 10:34",
+   "seconds": 76.0,
+   "plate": "ChatGPT/world_model/evidence/sides51/verify_r2/out/COMPARISON.png",
+   "surface": "ChatGPT/world_model/evidence/sides51/build_r2/out/SURFACE.npz",
+   "claims": "ChatGPT/world_model/evidence/sides51/verify_r2/out/CLAIMS.json",
+   "verify": {
+    "report": "ChatGPT/world_model/evidence/sides51/verify_r2/out/VERIFY.json",
+    "report_sha256": "57db62f884a578bd19adec13bf0e18f29669cc6582b5a970e58a89d7c069de35",
+    "passed": true,
+    "claims_supported": true,
+    "summary": "Reduced fine texture with steeper minor valley sides and unchanged drainage.",
+    "tokens": 0
+   },
+   "checks": "pass",
+   "visual": {
+    "verdict": "worse",
+    "note": "Less stippling in the southeast, but several short slopes east of the main bend round together. The earlier surface retains clearer lips and toes.",
+    "date": "2026-12-14 10:34",
+    "tokens": 410
+   },
+   "critic": {
+    "verdict": "worse",
+    "note": "Less stippling in the southeast, but several short slopes east of the main bend round together. The earlier surface retains clearer lips and toes.",
+    "date": "2026-12-14 10:34"
+   },
+   "tiebreak": {
+    "note": "Six consecutive southeast stations with both sides rising and at least two gray levels between flanks increased from 594 to 958 of 3620. Contrast is lighting dependent and cannot resolve lost slope breaks.",
+    "tokens": 0,
+    "date": "2026-12-14 10:34"
+   },
+   "goal": {
+    "disposition": "unsure",
+    "note": "Goal reviewer recommended pass for less stippling and measured gains. Blind visual reviewer preferred the sharper C-050 slopes east of the central bend. Mixed result, retaining C-050.",
+    "date": "2026-12-14 10:34",
+    "suggest": "Preserve the slope breaks and fair along existing valley sides only.",
+    "best": "",
+    "tokens": 430
    }
   }
  ],
@@ -3689,6 +3759,26 @@
    "batch": "e4d0506f10ad5a7295c1973db886f5ca",
    "key_sha256": "69e580ca5fb85834e92ad577f1f0900d3a3bb8fc2f5af8611a15688048dff72f",
    "answers_sha256": "122b1a93f91d11ee30b9450fd5a81beb7c822297d001eb8adeca46a47d03a5ce"
+  },
+  {
+   "result": "pass",
+   "verdict": "worse",
+   "date": "2026-12-14 10:34",
+   "candidate": "C-051",
+   "role": "visual",
+   "batch": "5d9cb6a0a10fe5c850f4cc5ebf2d203d",
+   "key_sha256": "1da39ff5c93f8a6ead422987e97e4b7c89919fba54fc7aec84cbd76d03a55198",
+   "answers_sha256": "6125c1f15dbc65f3ae667c61000a3853c3e59459c716d87a9c8e16eb1bd6ceca"
+  },
+  {
+   "result": "pass",
+   "verdict": "better",
+   "date": "2026-12-14 10:34",
+   "candidate": "C-051",
+   "role": "goal",
+   "batch": "e47bf8f5f7633cdd6b9483bbc8ea2dd8",
+   "key_sha256": "7d153ceb223ea05248395ad2a322aac59ff5d11a33847e9b00ec7a1e99cd958d",
+   "answers_sha256": "dbe4385522ca6bfe4ce4361cb1a4ac75641c60d2f8e66b81cc95940a8eadc5e3"
   }
  ],
  "baseline": "C-050",

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LP-E031 · Valley sides</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ed;color:#183830;font:16px/1.55 'Segoe UI',sans-serif}
+main{max-width:1160px;padding:25px 20px;margin:auto}h1{font:normal 34px Georgia;letter-spacing:-.6px;margin:5px 0}
+small{letter-spacing:2px;color:#8c4d2e;font-size:12px;font-weight:700}
+nav{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:16px 0}button,a{font:inherit;color:inherit}
+button{border:1px solid #b2bab2;border-radius:5px;padding:7px 12px;background:#fffef9;cursor:pointer}
+button[aria-pressed=true]{background:#1f4940;color:white;border-color:#1f4940}
+#network{margin-left:8px}section{display:grid;grid-template-columns:minmax(0,801px) minmax(225px,1fr);gap:24px}
+figure{overflow:auto;margin:0;line-height:0}img{display:block}figcaption{line-height:1.5;padding:9px 0;font-size:14px}
+aside{border-top:2px solid #24453e}dl{margin:0}dt{margin-top:13px;font-size:14px}dd{margin:0;border-bottom:1px solid #cdd2c9;padding:0 0 12px;font:normal 28px/1.4 Georgia}
+p{margin:13px 0}a{display:inline-block;margin:0 12px 8px 0;text-underline-offset:4px}
+@media(max-width:1020px){section{display:block}aside{max-width:801px}main{padding:15px}#network{margin:0}}
+</style>
+<main>
+<small>LP-E031 &nbsp; / &nbsp; PLAINS &nbsp; / &nbsp; C-051</small>
+<h1>Smaller valleys on the eastern plain</h1>
+<div>40 km square &nbsp; · &nbsp; 50 m per pixel &nbsp; · &nbsp; North up &nbsp; · &nbsp; Normal northwest light</div>
+<nav><button id="prior">C-050 · Prior</button><button id="restored" aria-pressed="true">C-051 · Valley sides</button>
+<button id="network">Show drainage</button></nav>
+<section>
+<div><figure><img id="map" src="verify_r2/out/restored.png" width="801" height="801" alt="LP-E031 terrain, original review window at full scale"></figure>
+<div id="caption" aria-live="polite"></div>
+<a href="verify_r2/out/COMPARISON.png">Side by side</a><a href="verify_r2/out/context.png">Full 64 km panel</a><a href="verify_r2/out/VERIFY.json">Measurements</a><a href="../p14river39/prefix_r2/out/Rebuilt_NW_Water.png">P14 reference</a></div>
+<aside>
+<dl><dt>Southeast · median relief over 1 km</dt><dd id="height">36.07 m</dd>
+<dt>Southeast · rise beside small tributaries</dt><dd id="flat">4.46 m</dd>
+<dt>Changed drainage links</dt><dd>0</dd></dl>
+<p>Compare the lower right, then follow the smaller valleys back towards the central bend. Look for continuous side slopes and how much texture remains on the ridges.</p>
+<p>Blue lines show channels draining at least 1 km². The smaller valleys measured here drain 0.16 to 1 km². The rise is measured 150–250 m to either side of their centreline.</p>
+<p>Both views use the same 64 km drainage network, river stages and lighting. Each dry cell drains to the same neighbour.</p>
+</aside></section></main>
+<script>
+const el=id=>document.getElementById(id);let prior=false,network=false;
+function render(){
+const side=prior?'prior':'restored';
+el('map').src='verify_r2/out/'+side+(network?'_network':'')+'.png';
+el('caption').textContent=(prior?'C-050 · Restored relief':'C-051 · Valley sides')+(network?' · Drainage overlay':'');
+el('network').textContent=network?'Hide drainage':'Show drainage';
+for(const [id,value] of Object.entries({prior,restored:!prior,network}))el(id).setAttribute('aria-pressed',String(value));
+el('height').textContent=prior?'35.28 m':'36.07 m';el('flat').textContent=prior?'4.05 m':'4.46 m';
+}
+el('prior').onclick=()=>{prior=true;render()};el('restored').onclick=()=>{prior=false;render()};el('network').onclick=()=>{network=!network;render()};render();
+</script></html>
