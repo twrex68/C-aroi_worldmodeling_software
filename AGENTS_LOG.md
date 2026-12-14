@@ -1,3 +1,5 @@
+**13 December 2026. C-043 LP-E024 tributary bends.** The 62 checks and reverse replay passed. Sharp turn shares fell to 1.89% and 2.26% with median upland relief within 2%. Blind rolling network review better, goal pass. The eastern line and short straight stretches remain. Await author review in ChatGPT/world_model/evidence/e024bends43/COMPARE.html.
+
 **13 December 2026. C-042 LP-E024 rolling uplands.** Both reaches passed 58 combined checks and exact replay. Fewer parallel grooves, stronger relief, more turns above 60 degrees. Blind rolling comparison better, goal pass for progress. Await author review in ChatGPT/world_model/evidence/e024hills42/COMPARE.html.
 
 **13 December 2026. C-041 LP-E024 transfer.** Both reaches passed 52 combined checks and bit-exact repeat. The solver also restored the blocked C-040 course. Keep float64 and the explicit receiver graph. Blind visual better on rolling reach, goal pass. Some secondary paths remain angular. Await author review in ChatGPT/world_model/evidence/e024flow41/COMPARE.html.

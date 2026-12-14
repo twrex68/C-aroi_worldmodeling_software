@@ -1,0 +1,23 @@
+C-043    LP-E024    13 December 2026
+COMPARE.html opens on mapped drainage at native scale. Bare terrain and water use the same northwest lighting. C-042 supplies both height fields and both edit masks. C-039 remains the accepted P14 visual reference.
+
+The reusable tributary_curves.refine method traces the contributing network from heights. It rounds dominant branches with spacing-aware smoothing, shares junctions and introduces coherent sideways displacement late enough to avoid straightening long reaches. Each bed follows continuous line segments. A local shoulder estimate fills abandoned grooves. All scales are in metres or catchment area. No feature locations or district identities enter the solver.
+
+The first version raised the number of long straight runs while reducing sharp turns. The second moved the drift later, reduced straight runs and left an 8.35 km straight stretch on a nearly level floor. See audit_r1/out/LINES.json. The final version allows small positive drops through shallow corridors and ends fallback repairs at the first connected step that can carry the flow. Review build_r3 and verify_r3. The earlier algorithm copies are diagnostics.
+
+Editable samples                           Rolling              Low-gradient
+Angles over 60 degrees                      365/7937 → 147/7792  216/4302 → 96/4239
+Share over 60 degrees                      4.60% → 1.89%        5.02% → 2.26%
+Share under 5 degrees                      20.79% → 22.48%      16.16% → 20.48%
+Long straight links                        1109 → 857           399 → 283
+Parallel links                             16 → 0               0 → 0
+Median kilometre relief in uplands          67.56 → 68.84 m      66.38 → 67.65 m
+95th percentile absolute height change     9.95 m               9.21 m
+
+The graph starts at 1 km². Angles compare four links on each side of an editable sample where the upstream trace is unique. Counts include overlapping measurements. Link counts are grid steps in collinear runs of at least 11 cardinal or 9 diagonal links. Parallel runs must overlap along the same axis and be separated by two cells to 600 m. The measurement misses visual patterns of slightly divergent valleys. Upland relief is the median 21 by 21 range at least 3 km from main water. A 5% tolerance on the median was selected for this comparison. Local changes reach 14 m.
+
+Including protected ground, straight links fell from 1212 to 957 and 1377 to 1260. Parallel links fell from 16 to zero and remained at 56 respectively. The long eastern feeder on the rolling reach remains conspicuously aligned. The low-gradient reach retains raking on the protected side. Short nearly straight stretches increased in both. The inherited network field regraded_cells holds the number of blocked starts before fallback repair in this round. Use BENDS.json for the actual changed sample count.
+
+All 62 checks passed. Each 2,281,500-cell panel retained drainage terminals, protected heights, watershed, main course, wet bed, stage and crossings. The panels overlap. Local tributaries can reorganize. Reverse-order replay reproduced all 52 fields. Synthetic checks include 25, 50 and 100 m cells and a regression for premature restoration of a whole path. Use float64 and explicit receivers for shallow gradients. This evidence covers downhill connectivity and two local windows. Discharge, year-round flow and wider rollout remain untested. The obligations gate warned of 25 unlocated entries and 15 unresolved extents. See jobs.csv and identities.csv for the local evidence.
+
+Blind review compared rolling drainage overlays at full resolution. Both controls passed. Visual and goal reviews found progress in the western tributaries and flagged the eastern line. The controller card retains unrelated mountain and canyon context. Author review pending.

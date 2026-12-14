@@ -376,6 +376,16 @@
    "review_tokens_each": 65000,
    "from_index": 41,
    "automatic_progress": false
+  },
+  {
+   "date": "2026-12-13 20:16",
+   "candidates": 1,
+   "seconds": 900,
+   "words": "the uplands are better, but the tributaries are still too angular and some artificial raking remains. keep the relief of C-042 and proceed with a generally applicable solution for the sharp bends and remaining parallel cuts.",
+   "review_tokens": null,
+   "review_tokens_each": null,
+   "from_index": 42,
+   "automatic_progress": false
   }
  ],
  "candidates": [
@@ -2447,6 +2457,67 @@
     "suggest": "Review repeated bands and local feeder bends. Turns sharper than 60 degrees increased to roughly five percent in both windows.",
     "best": "",
     "tokens": 15000
+   },
+   "author": {
+    "verdict": "better",
+    "note": "the uplands are better, but the tributaries are still too angular and some artificial raking remains. keep the relief of C-042 and proceed with a generally applicable solution for the sharp bends and remaining parallel cuts.",
+    "date": "2026-12-13 20:16"
+   }
+  },
+  {
+   "id": "C-043",
+   "lane": "plain",
+   "state": "plate",
+   "opened": "2026-12-13 20:16",
+   "parent": "C-042",
+   "defect": "Sharp tributary bends and parallel cuts on LP-E024",
+   "change": "Relax valley curvature and break up parallel grades while retaining C-042 relief and main river.",
+   "thread": "T-032",
+   "round": 1,
+   "fixes": 2,
+   "automatic_progress": false,
+   "goal_format": "legacy",
+   "fix_notes": [
+    "Sharp turns declined but straight runs increased and parallel cuts remained. Restore coherent lateral movement after fairing.",
+    "A nearly flat tributary still runs straight for 167 editable steps. Preserve shallow head through connected displaced floors and stop fallback breaches at a viable outlet."
+   ],
+   "closed": "2026-12-13 20:23",
+   "seconds": 123.870254799986,
+   "plate": "ChatGPT/world_model/evidence/e024bends43/verify_r3/out/COMPARISON.png",
+   "surface": "ChatGPT/world_model/evidence/e024bends43/build_r3/out/SURFACE.npz",
+   "claims": "ChatGPT/world_model/evidence/e024bends43/verify_r3/out/CLAIMS.json",
+   "verify": {
+    "report": "ChatGPT/world_model/evidence/e024bends43/verify_r3/out/VERIFY.json",
+    "report_sha256": "d21db34c28d6b872901fcb4a5ce93cc373d6cd7181c615b7733a6dc68be9afca",
+    "passed": true,
+    "claims_supported": true,
+    "summary": "Both local transfer tests passed fixed controls.",
+    "tokens": 0
+   },
+   "checks": "pass",
+   "visual_binding": {
+    "key_sha256": "a884ec3e64b4af864c539d0f0117cce73c30ced91c1ed5b3e7bc4ae6634403de",
+    "sheet_sha256": "6ef74700dd3a16c9f88a82edab4ebf6039ff02b86d18a3ca0ab4e51347c92f18",
+    "ranking_sha256": "6737246301d92f098fc0c67b55277a3ad2a167b4f2ec3424127116d7b74be7f2"
+   },
+   "visual": {
+    "verdict": "better",
+    "note": "In parent, several tributaries immediately west of the main river bend run in straight parallel lines. In candidate, those reaches curve and the surrounding ridges remain visible. The long north–south line near the eastern edge still looks artificial in candidate.",
+    "date": "2026-12-13 20:24",
+    "tokens": 15000
+   },
+   "critic": {
+    "verdict": "better",
+    "note": "In parent, several tributaries immediately west of the main river bend run in straight parallel lines. In candidate, those reaches curve and the surrounding ridges remain visible. The long north–south line near the eastern edge still looks artificial in candidate.",
+    "date": "2026-12-13 20:24"
+   },
+   "goal": {
+    "disposition": "pass",
+    "note": "Western bends visibly softened. Sharp turns fell to 1.89 and 2.26 percent. Median upland relief increased 1.9 percent in each window. All 62 checks passed including main river and drainage protections.",
+    "date": "2026-12-13 20:24",
+    "suggest": "The inherited eastern line remains visible and short near-straight segments increased in both windows.",
+    "best": "",
+    "tokens": 15000
    }
   }
  ],
@@ -3026,9 +3097,29 @@
    "batch": "d01af4aca2e4e7768d0306310e68f5e7",
    "key_sha256": "9a64f24241e055e0eb18fcfea7b38a7823b6a9ad99e7b7eb868893fb34fff5b6",
    "answers_sha256": "56a958b2d49001c36661a99bd6710adf757dfab4774f292729ad39ad21474c4c"
+  },
+  {
+   "result": "pass",
+   "verdict": "better",
+   "date": "2026-12-13 20:24",
+   "candidate": "C-043",
+   "role": "visual",
+   "batch": "7b636613b70b164922af131c31b5708f",
+   "key_sha256": "831517b1d918347737f1e0ecb33b8c659290f279ee00f2ab0b7e699ac92fd7b6",
+   "answers_sha256": "0bf8562641993cde323a8c137b9e5e25c5866c61de2b64120e7ba88a5245a225"
+  },
+  {
+   "result": "pass",
+   "verdict": "better",
+   "date": "2026-12-13 20:24",
+   "candidate": "C-043",
+   "role": "goal",
+   "batch": "1633b990ced04cdbc48e8ce98df54192",
+   "key_sha256": "1e47a9dfc0b9cc2fd378508809bb016bf03f60a77e073cf1cc96b85f61c6f972",
+   "answers_sha256": "fb338238b2e86135f30577fde6b3ec84d7aac42e1382672957f88dcf5c964a7b"
   }
  ],
- "baseline": "C-042",
+ "baseline": "C-043",
  "anchor": "C-039",
  "audit_holds": [
   {
