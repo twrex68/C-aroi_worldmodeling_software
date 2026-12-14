@@ -1,3 +1,5 @@
+**14 December 2026. C-050 LP-E031 relief.** Southeastern median 1 km relief increased from 23.73 to 35.28 m with every dry receiver, mapped bed and water stage unchanged. All 25 checks and exact replay passed. Both reviewers saw modest progress, with fine stippling remaining. Await author review in ChatGPT/world_model/evidence/relief50/COMPARE.html.
+
 **14 December 2026. C-049 LP-E031 expanded drainage.** A 64 km build retains the C-048 40 km view and river controls. The first wide build failed 72 runs, variable grade left one, pre-incision bending cleared the full graph. Ten tests and 14 readback checks passed. Exact replay. Both reviewers preferred the branching. Southeast median 1 km relief fell from 50.55 m to 23.73 m. Await author review in ChatGPT/world_model/evidence/wide49/COMPARE.html.
 
 **14 December 2026. C-048 LP-E031 transfer failed.** The checked carver rejected 25 straight runs. Both corrections left 38. Of those, one reaches the river and 37 leave the panel. Normal-light terrain remains weak around the tributaries. Experimental changes were archived and removed from active code. See ChatGPT/world_model/evidence/plain48/REPORT.md.

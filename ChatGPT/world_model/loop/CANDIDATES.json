@@ -446,6 +446,16 @@
    "review_tokens_each": null,
    "from_index": 48,
    "automatic_progress": false
+  },
+  {
+   "date": "2026-12-14 10:19",
+   "candidates": 1,
+   "seconds": 900,
+   "words": "the tributaries are better, but the southeast is far too flat. keep the drainage of C-049 and proceed with a generally applicable solution for restoring valley relief on LP-E031 at full scale under normal lighting.",
+   "review_tokens": null,
+   "review_tokens_each": null,
+   "from_index": 49,
+   "automatic_progress": false
   }
  ],
  "candidates": [
@@ -2894,6 +2904,62 @@
     "suggest": "Restore local relief around tributaries without reintroducing long straight runs.",
     "best": "",
     "tokens": 460
+   },
+   "author": {
+    "verdict": "better",
+    "note": "the tributaries are better, but the southeast is far too flat. keep the drainage of C-049 and proceed with a generally applicable solution for restoring valley relief on LP-E031 at full scale under normal lighting.",
+    "date": "2026-12-14 10:19"
+   }
+  },
+  {
+   "id": "C-050",
+   "lane": "plain",
+   "state": "plate",
+   "opened": "2026-12-14 10:19",
+   "parent": "C-049",
+   "defect": "Very low local relief conceals tributaries on LP-E031 under normal light",
+   "change": "Raise shoulders along low-relief drainage while constraining the original steepest descent graph on the full panel.",
+   "thread": "T-039",
+   "round": 1,
+   "fixes": 2,
+   "automatic_progress": false,
+   "goal_format": "legacy",
+   "fix_notes": [
+    "Replace whole-panel sweeps with a work queue of affected donor neighbourhoods and explicit numerical clearance for tied slopes.",
+    "Constrain shoulder slope and curvature during receiver preservation. Reject isolated spikes that increase the relief measure without forming continuous hillsides."
+   ],
+   "closed": "2026-12-14 10:25",
+   "seconds": 77.0,
+   "plate": "ChatGPT/world_model/evidence/relief50/verify_r3/out/COMPARISON.png",
+   "surface": "ChatGPT/world_model/evidence/relief50/build_r3/out/SURFACE.npz",
+   "claims": "ChatGPT/world_model/evidence/relief50/verify_r3/out/CLAIMS.json",
+   "verify": {
+    "report": "ChatGPT/world_model/evidence/relief50/verify_r3/out/VERIFY.json",
+    "report_sha256": "120ba86bf4c99b21fbf8c6805e8a72ba9b0959fa8ed3f8418ea2f98ca6102156",
+    "passed": true,
+    "claims_supported": true,
+    "summary": "Local relief increased with exact dry receivers and protected controls.",
+    "tokens": 0
+   },
+   "checks": "pass",
+   "visual": {
+    "verdict": "better",
+    "note": "Low ridges reach into the formerly smooth southeast. River bends and western hills remain recognizable. The gain is modest, and fine stippling obscures valley sides near the river.",
+    "date": "2026-12-14 10:26",
+    "tokens": 410
+   },
+   "critic": {
+    "verdict": "better",
+    "note": "Low ridges reach into the formerly smooth southeast. River bends and western hills remain recognizable. The gain is modest, and fine stippling obscures valley sides near the river.",
+    "date": "2026-12-14 10:26"
+   },
+   "goal": {
+    "disposition": "pass",
+    "note": "Low rises break up the broad smooth southeast in normal lighting. Local relief increased, with every dry receiver, mapped channel bed and river stage intact. Fine stippling remains visible.",
+    "date": "2026-12-14 10:26",
+    "suggest": "Form more continuous valley sides between rises while preserving the drainage.",
+    "best": "",
+    "tokens": 450
    }
   }
  ],
@@ -3603,9 +3669,29 @@
    "batch": "6b5fad8660f93e4d136f46aee9267840",
    "key_sha256": "6487183eeb170cfb99cf8b1bfe1dca26f6820abbfc45f49d93f995b1518ee605",
    "answers_sha256": "f8417ca00d2b1e6817c3637e2b247d9cb19bfbc69fd6e71370252d11de5c8f51"
+  },
+  {
+   "result": "pass",
+   "verdict": "better",
+   "date": "2026-12-14 10:25",
+   "candidate": "C-050",
+   "role": "visual",
+   "batch": "f3d7e9b570bbc3d6b989cab604c163aa",
+   "key_sha256": "03d5c6bf055f4687e47c400612fb9f9b7d214e211716a98f59949dcd4aa091ee",
+   "answers_sha256": "8ecf5d2bfe34b35203c726dd580c07b9f81d9fc2d41835af5efb8495a203ddca"
+  },
+  {
+   "result": "pass",
+   "verdict": "better",
+   "date": "2026-12-14 10:26",
+   "candidate": "C-050",
+   "role": "goal",
+   "batch": "e4d0506f10ad5a7295c1973db886f5ca",
+   "key_sha256": "69e580ca5fb85834e92ad577f1f0900d3a3bb8fc2f5af8611a15688048dff72f",
+   "answers_sha256": "122b1a93f91d11ee30b9450fd5a81beb7c822297d001eb8adeca46a47d03a5ce"
   }
  ],
- "baseline": "C-049",
+ "baseline": "C-050",
  "anchor": "C-039",
  "audit_holds": [
   {
