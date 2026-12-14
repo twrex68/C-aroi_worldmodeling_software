@@ -306,6 +306,16 @@
    "review_tokens_each": 65000,
    "from_index": 34,
    "automatic_progress": false
+  },
+  {
+   "date": "2026-12-13 17:05",
+   "candidates": 1,
+   "seconds": 900,
+   "words": "the uplands are better but the floodplain is still too smooth. fix the restart error and finish verifying C-035, then proceed with addressing the floodplain and district seam on P14. keep the uplands and prioritize normal lighting at full scale.",
+   "review_tokens": 65000,
+   "review_tokens_each": 65000,
+   "from_index": 35,
+   "automatic_progress": false
   }
  ],
  "candidates": [
@@ -2002,6 +2012,54 @@
    "seconds": 92.1810703000083,
    "failure": "Restart mask overwritten by packed tile selection. Full tile-order verification incomplete. Saved readback passes drainage and crossings. See p14wide35/RESULT.txt.",
    "diagnostic_plate": "ChatGPT/world_model/evidence/p14wide35/prefix_r3/out/COMPARISON.png"
+  },
+  {
+   "id": "C-036",
+   "lane": "plain",
+   "state": "plate",
+   "opened": "2026-12-13 17:05",
+   "parent": "C-035",
+   "defect": "P14 floodplain is too smooth and a district seam remains in normal light.",
+   "change": "Verify the saved parent replay, then retain uplands and rebuild the alluvial belt and shared contact.",
+   "thread": "T-025",
+   "round": 1,
+   "fixes": 2,
+   "automatic_progress": false,
+   "goal_format": "legacy",
+   "fix_notes": [
+    "Cast the contact index to an ordinary integer in the protection report. The serializer stopped before saving the surface.",
+    "Prevent impoundment of protected upland outlets by retaining earlier descent paths through new deposits where needed. Preserve inner bank legibility at tributary mouths."
+   ],
+   "closed": "2026-12-13 17:16",
+   "seconds": 179.635617399981,
+   "plate": "ChatGPT/world_model/evidence/p14plain36/prefix_r2/out/COMPARISON.png",
+   "surface": "ChatGPT/world_model/evidence/p14plain36/build_r3/out/SURFACE.npz",
+   "claims": "ChatGPT/world_model/evidence/p14plain36/prefix_r2/out/CLAIMS.json",
+   "verify": {
+    "report": "ChatGPT/world_model/evidence/p14plain36/verify_r2/out/VERIFY.json",
+    "report_sha256": "8297a5e11e32389e49cc1abe2b33b3ca305cf37cc4b0d83b5fe6352bbd9d680c",
+    "passed": true,
+    "claims_supported": true,
+    "summary": "Both P14 stages and the graded bed descend to the marine handoff. All dry cells reach connected water. The saved mask was tested for 30 km square coverage.",
+    "tokens": 0
+   },
+   "checks": "pass",
+   "visual_binding": {
+    "key_sha256": "3144f302cd8d76b230da92f34bb20dfb311e814ad422ab230a96f9f198b7c05d",
+    "sheet_sha256": "335cd9fa2bbb8bfdcc02877b4b129933e14c06da7040009c8cf9ad65deec328a",
+    "ranking_sha256": "02cae843079cc421d49f21140977da09eb86b6cc874e4c4344018e0b3209da45"
+   },
+   "visual": {
+    "verdict": "better",
+    "note": "candidate Low ridges and shallow hollows break up the floodplain on both sides of the meander. The straight central seam is harder to follow toward the river, and individual upland ridges remain distinct. parent The river crosses a smoother strip. The faint straight vertical line is easier to trace through the terrain above the central bend and appears again below it.",
+    "date": "2026-12-13 17:16",
+    "tokens": 15000
+   },
+   "critic": {
+    "verdict": "better",
+    "note": "candidate Low ridges and shallow hollows break up the floodplain on both sides of the meander. The straight central seam is harder to follow toward the river, and individual upland ridges remain distinct. parent The river crosses a smoother strip. The faint straight vertical line is easier to trace through the terrain above the central bend and appears again below it.",
+    "date": "2026-12-13 17:16"
+   }
   }
  ],
  "review_installation_pending": false,
@@ -2450,6 +2508,26 @@
    "batch": "f55964fdee8ffa1f57aeefeaacc2fb06",
    "key_sha256": "7135ac62e382189069eb0580527e838b3f4def1658752a99ad4ab7d429ae1186",
    "answers_sha256": "003be605d1b3a977b8f5558712ff7f0d7b1e9c36a38ee0cba460a3e95963961e"
+  },
+  {
+   "result": "pass",
+   "verdict": "better",
+   "date": "2026-12-13 17:16",
+   "candidate": "C-036",
+   "role": "visual",
+   "batch": "e5a0a8884dc750b529b80a6c5ade3881",
+   "key_sha256": "e1bfcadbdcab9adb95f7092baaadbab4daa577c228296809cdc4411782e48e15",
+   "answers_sha256": "e2ded32e6c43dcd5cba12cd832627cf9f97fc47cee1f9792e8f815da8f071c2e"
+  },
+  {
+   "result": "fail",
+   "verdict": "discarded",
+   "date": "2026-12-13 17:17",
+   "candidate": "C-036",
+   "role": "goal",
+   "batch": "cf1c1a37a9476768ed9a75eb439888bf",
+   "key_sha256": "c99b9b01ced4163b2b7311e53ddfccba0cc65328dab43be938ac6ef58d8a03ac",
+   "answers_sha256": "7f48f6be232f7901ba319061bbac2c5ce736bdfab6a6ceac9e195679908cd69d"
   }
  ],
  "baseline": "C-034",

@@ -1,0 +1,48 @@
+C-036    P14 floodplain and district seam    13 December 2026
+Open COMPARE.html for registered full-scale views with the same northwest
+lighting. C-035 is the parent. The visual reviewer preferred C-036. The
+goal batch failed a control and was discarded. Review is suspended. No
+author acceptance or wider rollout. Keep C-035 available for comparison.
+
+C-035 recovery first
+The restart writer now indexes each packed owner directly, so it cannot
+overwrite the 641 by 641 terrain mask. On the original C-035 build_r3
+archive, resume_r2 restored all three old shards and reproduced both tile
+orders. All 14 checks passed at p14wide35/verify_r1/out/VERIFY.json.
+The original failed close is historical. Commit cd906d1b2 records recovery.
+
+C-036 construction
+Runoff from C-035 high ground guides feeder channels. Earlier lateral river
+positions are hypotheses used to form swales, terrace remnants and levees.
+The contact uses a variable transition into the lower side. If an incoming
+route is blocked, a strictly descending path through the original district
+interior protects its upstream heights. No station-specific edits.
+
+Build_r1 stopped on a NumPy integer in a JSON report. Build_r2 left 455
+protected heights raised by at most 0.203 m. Both are retained. The last
+revision tested outlet retention. Trial_r2 incorrectly supplied an ungraded
+fixture with sinks as the reference. The test input was corrected to the
+graded grid and a separate invalid-parent assertion added before running
+that revision on actual terrain. Trial_r3 passed on 151 and 301 grids.
+
+The selected build_r3 changed 93,124 dry heights and 44,128 local drainage
+directions. All heights outside the 32 km square and all protected uplands
+match C-035 exactly. Permitted changes are limited to low ground within
+3.4 km of the nominal bank and below 75 m above river stage, plus the
+850 m strip on either side of the district contact. The greatest change
+inside the edit area is 41.40 m. The wet bed, levels, course and both faces
+are exact. All 3,003,719 dry cells drain, with no incidental crossings.
+Restart recovered three shards and matched 12,849 and 5,048 shared reads
+in forward 30 km and reverse 80 km orders. See verify_r2/out/VERIFY.json.
+
+Across rows more than 4.5 km from centre, the 95th percentile of the
+largest adjacent step in the central four columns fell from 18.62 to
+5.36 m. The maximum fell from 29.79 to 11.36 m. These metrics cover the
+immediate join only. The spread in normal-light floodplain brightness rose
+from 10.67 to 12.00 on a 255 scale. The bank spread stayed 10.33. Parts of
+the inner plain remain smooth and some terrace margins are angular.
+
+The 12 jobs used 152.12 owner seconds, plus 27.514 for the parent recovery
+and 1.624 for the review packet. jobs.csv and identities.csv record local
+costs and artifacts. The gate leaves 25 unlocated rules and 15 unresolved
+route extents untested. No other region is qualified by this build.

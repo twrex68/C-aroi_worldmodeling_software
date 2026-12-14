@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P14 · Floodplain and district seam</title>
+<style>
+*{box-sizing:border-box}body{max-width:1360px;margin:0 auto;background:#f6f4ed;color:#173738;font:17px/1.45 'Segoe UI',sans-serif;padding:20px 24px}
+h1,h2{line-height:1.12}h1{font-size:clamp(26px,3.3vw,42px);margin:.25em 0}
+header{border-bottom:1px solid #b8c7c2}main,footer{display:grid;grid-template-columns:repeat(2,minmax(0,641px));gap:24px;justify-content:space-between}
+img{width:100%;display:block}a{color:#006868;font-weight:600}small{letter-spacing:.12em}
+button{padding:.45em .85em;border:1px solid #006868;color:#006868;background:transparent;cursor:pointer;font:inherit;border-radius:4px;margin:.2em .1em .2em 0}
+button[aria-pressed=true]{background:#006868;color:white}table{width:100%;border-collapse:collapse}
+th,td{padding:.55em;text-align:right;border-bottom:1px solid #cdd5c8}th:first-child,td:first-child{text-align:left}
+h2{font-size:21px}figure{margin:0}figcaption{margin:12px 0;font-weight:600}
+nav{padding:.8em 0}main.single{grid-template-columns:minmax(0,641px);justify-content:center}
+@media(max-width:860px){main,footer{grid-template-columns:minmax(0,641px);justify-content:center;gap:.5em}body{padding:14px}}
+</style>
+<header><small>13 DEC 2026 &nbsp; / &nbsp; P14 &nbsp; / &nbsp; E002 → E023</small>
+<h1>The floodplain at the district crossing</h1>
+<p>32 km square · 50 m samples · North up · Northwest light · LP centre (3204, 6239.5)</p></header>
+<nav aria-label="View"><button aria-pressed="true">Side by side</button><button aria-pressed="false">C-035</button><button aria-pressed="false">Before grading</button><button aria-pressed="false">C-036</button> <button id="blink" title="Hold to compare the registered windows">Hold for C-035</button></nav>
+<main>
+<figure><figcaption>C-035 &nbsp; / &nbsp; Verified uplands</figcaption><a href="prefix_r2/out/Prior_NW.png"><img src="prefix_r2/out/Prior_NW.png" alt="Previous P14 surface"></a></figure>
+<figure hidden><figcaption>Proposed relief &nbsp; / &nbsp; Before drainage grading</figcaption><a href="prefix_r2/out/Proposed_NW.png"><img src="prefix_r2/out/Proposed_NW.png" alt="Undrained proposal"></a></figure>
+<figure><figcaption>C-036 &nbsp; / &nbsp; Floodplain and district seam</figcaption><a href="prefix_r2/out/Rebuilt_NW.png"><img src="prefix_r2/out/Rebuilt_NW.png" alt="Rebuilt P14 valley"></a></figure>
+</main>
+<p>Hold the comparison button to see C-035 and release it to see C-036 in place. Click a panel for the original 641 × 641 image. The same lighting and elevation colours apply throughout. No water overlay or vertical exaggeration.</p>
+<footer><section><h2>What changed at full scale?</h2>
+<table><tr><th>Dry ground</th><th>C-035</th><th>C-036</th></tr><tr><td>Floodplain brightness spread</td><td>10.67</td><td>12.00</td></tr><tr><td>Bank brightness spread</td><td>10.33</td><td>10.33</td></tr><tr><td>Largest seam step</td><td>29.79 m</td><td>11.36 m</td></tr><tr><td>95th percentile seam step</td><td>18.62 m</td><td>5.36 m</td></tr></table>
+<p>Brightness is the spread from the 5th to 95th percentile on a 0–255 scale. The bank sample covers the first 200 m of dry ground. The floodplain sample extends 2.4 km from the bank in the central window.</p></section>
+<section><h2>Following the river</h2><p>Look down the centre of the northern uplands for the former vertical seam, then follow the bends from west to east. The riverbed and water levels are fixed. Local flow paths can change within the watershed.</p><p>The seam measurements use the largest adjacent height step in a four-column strip on each row more than 4.5 km north or south of centre. Upland heights outside the contact strip and low floodplain match C-035 exactly.</p>
+<p><a href="prefix_r2/out/COMPARISON.png">Paired sections and central detail</a> · <a href="verify_r2/out/VERIFY.json">Verification</a> · <a href="RESULT.txt">Methods</a> · <a href="../p14wide35/verify_r1/out/VERIFY.json">C-035 restart</a></p></section></footer><p><strong>Review status</strong> · Engineering checks passed. The visual reviewer preferred C-036. The goal review failed a control and was discarded.</p>
+<details><summary>F3 coastal reference at the same sample pitch</summary><p>Different relief and water coverage limit comparison with this river plain.</p><img style="max-width:520px" src="../c00409/candidate_r2/out/F3-UNCHANGED.png" alt="F3 coast"></details>
+<script>
+const buttons=Array.from(document.querySelectorAll('button[aria-pressed]')),figs=Array.from(document.querySelectorAll('figure'));
+buttons.forEach((b,i)=>b.onclick=()=>{
+buttons.forEach((btn,j)=>btn.setAttribute('aria-pressed',String(i===j)));
+figs.forEach((f,j)=>f.hidden=i===0?j===1:i!==j+1);
+document.querySelector('main').classList.toggle('single',i!==0);
+});
+const hold=document.getElementById('blink');
+function compare(){buttons[1].click()}
+function restore(){buttons[3].click()}
+hold.onpointerdown=e=>{hold.setPointerCapture(e.pointerId);compare()};
+hold.onpointerup=hold.onpointercancel=restore;
+hold.onkeydown=e=>{if(e.key===' '){e.preventDefault();compare()}};
+hold.onkeyup=e=>{if(e.key===' '){e.preventDefault();restore()}};
+</script></html>
