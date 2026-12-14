@@ -1,0 +1,73 @@
+C-041    Centrelines and tributary drainage on LP-E024    13 December 2026
+
+Open COMPARE.html and select Trace tributaries to see the downstream
+path to any of 25 rolling or 42 low-gradient mouth cells. The profile
+ends at the receiving water surface. Blue network lines mark the drainage
+graph. They are not surveyed widths or evidence of perennial flow.
+
+Scope
+The historical LP-E024 rolling-plain fixture, D09 from jn21, supplies two
+independent windows. The driver verifies the archived terrain and fixed
+mask hashes and excludes range labels 4 and 5 and both overlapping D-112
+rectangles. The original route controls and endpoints are the ones tested
+in C-040. The P14 C-039 section method supplies channel shape. C-040's
+saved grid paths supply the same-place visual comparisons. The original
+C-039 acceptance does not extend to this test.
+
+Construction
+The guide is sampled at subcell spacing. A smoothed tangent and the
+relative height of the two valley sides steer broad and smaller bends.
+The clearance to the editable boundary limits displacement. Rasterisation
+removes returns and checks adjacency, endpoints and the protected mask.
+The saved guide supplies stage by distance. Width, depth and floodplain
+parameters are the same on both windows. See channel_network.py in
+production_research and the district adapter in transfer.py.
+
+The old method could stop at a newly exposed low cell. The new solver
+first grades the previous surface from the current water, then reopens
+blocked feeder paths and paths with at least 1 km² of contributing land.
+Incision starts at 0.12 km² and grows with local upstream area. Carving
+works from downstream toward the heads and retains a lower receiver.
+A second pass distributes available fall between protected anchors.
+The final receiver graph is recomputed after carving. The saved panel
+indices, receivers and contributing cell counts describe every dry
+network link at or above 1 km². The watershed mask includes inherited
+channels beyond the editable belt. Not every line shown was newly cut.
+
+Verification
+All 52 checks in verify_r2/out/VERIFY.json passed. The independent reader
+reconstructs steepest D8 neighbours, counts upstream cells by indegree,
+checks each stored link against the DEM, checks increasing downstream
+area and strict downhill fall, walks wet cells back from the outlet and
+compares local destinations for every one of 2,281,500 panel samples.
+No disconnected wet sample, changed protected height or changed local
+destination was found in either independent case. These tests stop at
+the panel perimeter or existing sinks. The metric is a nominal 50 m
+square grid. This is not a geodesic or ocean-routing certification.
+
+Rolling       28.47 km   332.169 m fall   24,513 links    25 mouth cells
+Low-gradient  38.53 km     0.038 m fall   43,925 links    42 mouth cells
+
+The counts describe independent tests and can share upstream land.
+Water volume relative to the base sections changed by -0.36% and -0.55%.
+The largest local ground changes were 47.40 m and 40.60 m. Some inherited
+tributaries retain straight grid segments. Neither case models discharge,
+erosion over time, flood capacity or reliable year-round water supply.
+
+Six isolated-mouth regressions and nine corridor tests passed. A fresh
+process built both windows in reverse order and reproduced every saved
+array bit for bit. On the original C-040 rolling guide the solver repaired
+one stranded reference cell, processed 4,196 backed-up samples and retained
+all panel terminals. See repeat_r2/out/REPEAT.json.
+
+Precision
+Two editable low-gradient links in the first pass fell less than 0.01 mm.
+After distributing fall there are none. Minimum editable donor falls are
+about 0.031 mm and 1 mm. Retain float64 heights and integer receivers.
+In each test, converting to float32 would collapse 321 steps within the
+full watershed. A 32-bit display export cannot be used for routing.
+
+Nine jobs used 121.01 owner seconds plus 1.42 for the review packet.
+Gate warnings leave 25 unlocated rows and 15 unresolved extents untested.
+No production terrain, wider rollout or attempt 27.
+Blind review compared the rolling window against the same C-040 location. Visual better, goal pass for progress. The central northern junction remains faint. Author review pending.

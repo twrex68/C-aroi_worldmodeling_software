@@ -356,6 +356,16 @@
    "review_tokens_each": 65000,
    "from_index": 39,
    "automatic_progress": false
+  },
+  {
+   "date": "2026-12-13 19:08",
+   "candidates": 1,
+   "seconds": 900,
+   "words": "develop the centerline and tributary creation method, ensure it creates reliable hydrological channels.",
+   "review_tokens": 65000,
+   "review_tokens_each": 65000,
+   "from_index": 40,
+   "automatic_progress": false
   }
  ],
  "candidates": [
@@ -2312,6 +2322,61 @@
    "seconds": 41.8299870000046,
    "failure": "Original grid trials preserved local drainage but show straight channels and spill flats. P14 meanders exceeded the mask. With clearance limits the rolling reach stopped at a blocked feeder in retain_outlets. No complete transfer.",
    "diagnostic_plate": "ChatGPT/world_model/evidence/e024test40/verify_r1/out/COMPARISON.png"
+  },
+  {
+   "id": "C-041",
+   "lane": "plain",
+   "state": "plate",
+   "opened": "2026-12-13 19:08",
+   "parent": "C-039",
+   "defect": "C-040 transfer exposed angular centrelines and a blocked feeder at a changed bank.",
+   "change": "Build clearance-constrained centrelines and outlet-connected tributaries, then trace both LP-E024 windows from saved heights.",
+   "thread": "T-030",
+   "round": 1,
+   "fixes": 1,
+   "automatic_progress": false,
+   "goal_format": "legacy",
+   "fix_notes": [
+    "Two editable low-gradient tributary steps fall below 0.01 mm. Share available fall between fixed anchors to avoid relying on numerical epsilon."
+   ],
+   "closed": "2026-12-13 19:15",
+   "seconds": 121.006763600002,
+   "plate": "ChatGPT/world_model/evidence/e024flow41/verify_r2/out/COMPARISON.png",
+   "surface": "ChatGPT/world_model/evidence/e024flow41/build_r2/out/SURFACE.npz",
+   "claims": "ChatGPT/world_model/evidence/e024flow41/verify_r2/out/CLAIMS.json",
+   "verify": {
+    "report": "ChatGPT/world_model/evidence/e024flow41/verify_r2/out/VERIFY.json",
+    "report_sha256": "09c3d444d1d223a70918f3709a75e5d448eb44c5609e8c46ab6929f51a139ac9",
+    "passed": true,
+    "claims_supported": true,
+    "summary": "Both local transfer tests passed fixed controls.",
+    "tokens": 0
+   },
+   "checks": "pass",
+   "visual_binding": {
+    "key_sha256": "af93ca201afd669982a8f0a998f197adee47080e69bae2b3a45099b7747e6cd3",
+    "sheet_sha256": "c4c013f86cb08679bd9a940d74cbcc45e083d2d8376af9cbc35187b181de0b55",
+    "ranking_sha256": "7d02403c7642f64a0b63252419f87595576ca48dc3732741b51df770c6d08311"
+   },
+   "visual": {
+    "verdict": "better",
+    "note": "candidate has a continuous course with a tight western bend and broader bends across the plain. In candidate a narrow groove approaches the central bend from the north, though its junction is faint. parent has a sharp western elbow and a long straight middle reach that looks engineered.",
+    "date": "2026-12-13 19:16",
+    "tokens": 15000
+   },
+   "critic": {
+    "verdict": "better",
+    "note": "candidate has a continuous course with a tight western bend and broader bends across the plain. In candidate a narrow groove approaches the central bend from the north, though its junction is faint. parent has a sharp western elbow and a long straight middle reach that looks engineered.",
+    "date": "2026-12-13 19:16"
+   },
+   "goal": {
+    "disposition": "pass",
+    "note": "Connected bends replace the C-040 elbow and straight run. Wet cells connect and tributaries descend to 25 and 42 receiving cells. Protected ground, endpoints and local terminals hold on both saved reaches. Repeat matched.",
+    "date": "2026-12-13 19:17",
+    "suggest": "Check the smaller tributary junctions in normal lighting on another LP-E024 reach.",
+    "best": "",
+    "tokens": 15000
+   }
   }
  ],
  "review_installation_pending": false,
@@ -2850,9 +2915,29 @@
    "batch": "46ea811755b2fc82b814186a3e5bb6b8",
    "key_sha256": "a49c719f6645dbf3f53d363fbcce433a079ebaef6a50049eae0e6b29f3c627d4",
    "answers_sha256": "02bd384bd29a3d27fc1c5692ebc103f08cec5f7fe2d61de2a8d081703022f210"
+  },
+  {
+   "result": "pass",
+   "verdict": "better",
+   "date": "2026-12-13 19:16",
+   "candidate": "C-041",
+   "role": "visual",
+   "batch": "1f11b05015416b3dca2103b526888533",
+   "key_sha256": "306442ce0d5b262dccd5c7dff719bec21e06691da88c2cac855ceda8c8a392be",
+   "answers_sha256": "a2a7b93ea19c325ef4109d8e69d3426393355a52d6c204184f033daa91c4fa99"
+  },
+  {
+   "result": "pass",
+   "verdict": "better",
+   "date": "2026-12-13 19:16",
+   "candidate": "C-041",
+   "role": "goal",
+   "batch": "b9bb3ed7dc943be1a2a5e56dbc2069ab",
+   "key_sha256": "1ffefd16e0417d446b0aedf4577094a9d030f95fdd9ba9cfb640df77fb38350d",
+   "answers_sha256": "ff0a22aeb667480bf7e49532f0b798929c628321609a7e2c9dfd9a56a1242252"
   }
  ],
- "baseline": "C-039",
+ "baseline": "C-041",
  "anchor": "C-039",
  "audit_holds": [
   {

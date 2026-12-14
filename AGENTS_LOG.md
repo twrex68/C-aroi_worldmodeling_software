@@ -1,3 +1,5 @@
+**13 December 2026. C-041 LP-E024 transfer.** Both reaches passed 52 combined checks and bit-exact repeat. The solver also restored the blocked C-040 course. Keep float64 and the explicit receiver graph. Blind visual better on rolling reach, goal pass. Some secondary paths remain angular. Await author review in ChatGPT/world_model/evidence/e024flow41/COMPARE.html.
+
 **13 December 2026. C-040 transfer incomplete.** LP-E024 rolling and low-gradient grid trials passed 34 local checks but retained angular paths and added flat patches. The P14 meander envelope left the catchment. Limiting displacement exposed a blocked feeder. Both fixes used. C-039 remains the accepted P14 reference. No attempt 27. See ChatGPT/world_model/evidence/e024test40/COMPARE.html and RESULT.txt.
 
 **13 December 2026. P14 C-039 accepted visually for rivers through plains.** The author upgraded the earlier better verdict. Use C-039 as the visual reference for this setting only. The controller has a single anchor. The prior reference C-008 remains in its original scope. No production rollout or other terrain class was approved. See ChatGPT/world_model/evidence/p14river39/COMPARE.html.
