@@ -426,6 +426,16 @@
    "review_tokens_each": null,
    "from_index": 46,
    "automatic_progress": false
+  },
+  {
+   "date": "2026-12-14 08:59",
+   "candidates": 1,
+   "seconds": 900,
+   "words": "proceed with testing the new tributary generation on another plains district and verify visual quality at full scale under normal lighting.",
+   "review_tokens": null,
+   "review_tokens_each": null,
+   "from_index": 47,
+   "automatic_progress": false
   }
  ],
  "candidates": [
@@ -2777,7 +2787,53 @@
     "summary": "Both local transfer tests passed fixed controls.",
     "tokens": 0
    },
-   "checks": "pass"
+   "checks": "pass",
+   "visual": {
+    "verdict": "cannot_tell",
+    "note": "No clear reduction in parallel grooves at lower right. Similar tributary bends.",
+    "date": "2026-12-14 09:01",
+    "tokens": 400
+   },
+   "tiebreak": {
+    "note": "Saved donor graph shows a 6.8 km straight reach at local column 602, entirely fixed in the last pass.",
+    "tokens": 0,
+    "date": "2026-12-14 09:02"
+   },
+   "goal": {
+    "disposition": "unsure",
+    "note": "Both transfer tests preserved relief and drainage. The parallel marks remained visually unresolved, including the 6.8 km straight reach.",
+    "date": "2026-12-14 09:02",
+    "suggest": "",
+    "best": "",
+    "tokens": 450
+   },
+   "author": {
+    "verdict": "same",
+    "note": "there is still a perfectly straight tributary in the upper right. lets not rabbit hole fiddling with one example, but that kind of straight tributary should NOT appear in actual terrain generation",
+    "date": "2026-12-14 09:02"
+   }
+  },
+  {
+   "id": "C-048",
+   "lane": "plain",
+   "state": "failed",
+   "opened": "2026-12-14 09:02",
+   "parent": "C-046",
+   "defect": "Long straight tributaries can track the grid or a raised district edge",
+   "change": "Test the checked tributary constructor with lateral drainage and bed transport in LP-E031 at native review scale",
+   "thread": "T-037",
+   "round": 1,
+   "fixes": 2,
+   "automatic_progress": false,
+   "goal_format": "legacy",
+   "fix_notes": [
+    "Limit the minimum grade to available fall on existing downhill links so the flood cannot overwrite connected shallow branches with diagonal ramps.",
+    "Replace constant spill increments on shallow connected surfaces with spatially varying grades and a bounded relief adjustment along residual straight swales. Recheck all final links."
+   ],
+   "closed": "2026-12-14 09:07",
+   "seconds": 49.0,
+   "failure": "LP-E031. Initial checked generator rejected 25 runs. Both diagnostic corrections rejected 38, including one 1.13 km river feeder and 37 perimeter-bound runs up to 6.60 km. See evidence/plain48/REPORT.md.",
+   "diagnostic_plate": "ChatGPT/world_model/evidence/plain48/verify_r1/out/COMPARISON.png"
   }
  ],
  "review_installation_pending": false,
@@ -3446,6 +3502,26 @@
    "batch": "eb2d62359832a1d0f7d7bbcb9ae900eb",
    "key_sha256": "8331f8d8d9613c0f7d788c92aa5cebaa739df06fb3e4be62d06c3fdcaa7dde72",
    "answers_sha256": "723b3901183f3540c30afc77a0f04f216180d15f47bff0f21da9bfa74d481e92"
+  },
+  {
+   "result": "pass",
+   "verdict": "cannot_tell",
+   "date": "2026-12-14 09:01",
+   "candidate": "C-047",
+   "role": "visual",
+   "batch": "9888673cc244f03e8ff23608f011e7a0",
+   "key_sha256": "f645f6ec3580d15879a40a1104649ee9261209b60eb173c3baea9fc78c3b42e6",
+   "answers_sha256": "afa2272098250dfab5d789dce8d98ec60266f44a589b3188448c522add34b48b"
+  },
+  {
+   "result": "pass",
+   "verdict": "cannot_tell",
+   "date": "2026-12-14 09:02",
+   "candidate": "C-047",
+   "role": "goal",
+   "batch": "bd2f66d299ec701bea431796ee02e334",
+   "key_sha256": "2fa4bca0d961fa3415a6450ff2ee35a46c2d85b28af849c50dff44ebd83356cc",
+   "answers_sha256": "fdc5d6258ee6b458c33503a468b0873a314549105a8c86800419b55cdc874d00"
   }
  ],
  "baseline": "C-046",

@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LP-E031 · Tributary test</title>
+<style>
+body{background:#f5f3eb;color:#193b35;margin:24px auto;padding:0 18px;max-width:1050px;font:16px/1.5 "Segoe UI",sans-serif}h1{margin:4px 0;font:normal 31px Georgia}small{font-weight:600;letter-spacing:1.5px;color:#93482e}button{background:#fffef9;border:1px solid #939e94;border-radius:5px;padding:8px 14px;color:inherit;cursor:pointer;font:inherit}button[aria-pressed=true]{background:#21483e;color:white}nav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}figure{margin:0;overflow:auto}img{display:block;width:801px;height:801px}p{max-width:790px;margin:10px 0}a{color:inherit}#measure{font-variant-numeric:tabular-nums;font-weight:600}
+</style>
+<small>C-048 &nbsp; / &nbsp; REJECTED DIAGNOSTIC</small>
+<h1>LP-E031 &nbsp; Plains tributaries</h1>
+<p>40 km across · 50 m per pixel · North up · Normal northwest light</p>
+<nav><button id="before">Legacy grading</button><button id="ground">Final test</button><button id="network">Show tributaries</button><button id="bare">Bare ground</button></nav>
+<div id="measure" aria-live="polite"></div>
+<figure><img id="map" src="verify_r1/out/ground.png" alt="Full-resolution plains terrain"></figure>
+<p>Toggle the network to trace the straight reach southwest of the centre and the much longer right-angle drainage on the eastern side. Blue lines show calculated flow paths draining at least 1 km². The eastern path leaves the panel.</p>
+<a href="verify_r1/out/COMPARISON.png">Side by side</a> · <a href="verify_r1/out/VERIFY.json">Drainage checks</a> · <a href="audit_r1/out/ATTRIBUTION.json">Outlets</a>
+<script>
+let side='ground',mode='';
+const el=id=>document.getElementById(id);
+function draw(){
+for(let key of ['ground','before','network','bare'])el(key).setAttribute('aria-pressed',String(key===side||key===mode));
+el('map').src='verify_r1/out/'+side+(mode?'_'+mode:'')+'.png';
+el('measure').textContent=(side==='ground'?'Final test · 1 river feeder and 37 outward runs':'Legacy · 14 river feeder runs and 94 outward runs')+' ≥ 1 km straight';
+}
+for(let key of ['before','ground'])el(key).onclick=()=>{side=key;draw()};
+for(let key of ['network','bare'])el(key).onclick=()=>{mode=mode===key?'':key;draw()};
+draw();
+</script></html>

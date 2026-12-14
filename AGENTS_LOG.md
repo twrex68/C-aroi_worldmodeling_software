@@ -1,3 +1,5 @@
+**14 December 2026. C-048 LP-E031 transfer failed.** The checked carver rejected 25 straight runs. Both corrections left 38. Of those, one reaches the river and 37 leave the panel. Normal-light terrain remains weak around the tributaries. Experimental changes were archived and removed from active code. See ChatGPT/world_model/evidence/plain48/REPORT.md.
+
 **14 December 2026. Tributary source and prevention.** 199 of 338 long runs align with source descent throughout. Preserve lateral exits before grading and move editable beds with their banks once before final rejection. Twelve synthetic valley cases, a boundary collector and a masked watershed passed. Real transfer remains open. See ChatGPT/world_model/evidence/lpflowform/REPORT.md.
 
 **14 December 2026. Straight tributary guard.** The C-047 upper-right reach contains 6.8 km of fixed northward flow. Both saved networks fail the provisional 1 km check. Generator and archive tests passed. No terrain changed. See ChatGPT/world_model/evidence/lpstraightguard/REPORT.md.
