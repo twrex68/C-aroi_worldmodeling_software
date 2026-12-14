@@ -486,6 +486,16 @@
    "review_tokens_each": null,
    "from_index": 52,
    "automatic_progress": false
+  },
+  {
+   "date": "2026-12-14 13:14",
+   "candidates": 1,
+   "seconds": 900,
+   "words": "Design solution, test, and verify this is the way to resolve.",
+   "review_tokens": null,
+   "review_tokens_each": null,
+   "from_index": 53,
+   "automatic_progress": false
   }
  ],
  "candidates": [
@@ -3179,6 +3189,40 @@
     "best": "",
     "tokens": 470
    }
+  },
+  {
+   "id": "C-054",
+   "lane": "plain",
+   "state": "failed",
+   "opened": "2026-12-14 13:14",
+   "parent": "C-053",
+   "defect": "Small valleys lack sustained floor and shoulder definition",
+   "change": "Alternate joint bank and bed profile fitting with steepest descent projection using the identical C-053 proposal.",
+   "thread": "T-042",
+   "round": 2,
+   "fixes": 2,
+   "automatic_progress": false,
+   "goal_format": "legacy",
+   "progress": 85,
+   "eta": "2026-12-14T13:24",
+   "fix_notes": [
+    "Joint bank rise alone improved depth but added grain and lost paired grade breaks. Fit the change of grade over the shoulder and damp projection deviations from the designed sections.",
+    "The final smoothing pass reduced paired rise below C-053. Retain a share of the feasible joint solution using convex relaxation of the last correction to limit loss of slope definition."
+   ],
+   "closed": "2026-12-14 13:24",
+   "seconds": 266.0,
+   "plate": "ChatGPT/world_model/evidence/joint54/verify_r3/out/COMPARISON.png",
+   "surface": "ChatGPT/world_model/evidence/joint54/build_r3/out/SURFACE.npz",
+   "claims": "ChatGPT/world_model/evidence/joint54/verify_r3/out/CLAIMS.json",
+   "verify": {
+    "report": "ChatGPT/world_model/evidence/joint54/verify_r3/out/VERIFY.json",
+    "report_sha256": "d1f53afdb3f11867e430e018df87806a4452c7945e1bd25afdd136df967d216f",
+    "passed": false,
+    "claims_supported": true,
+    "summary": "['texture']",
+    "tokens": 0
+   },
+   "failure": "Fixed checks failed on the saved surface: ['texture']"
   }
  ],
  "review_installation_pending": false,

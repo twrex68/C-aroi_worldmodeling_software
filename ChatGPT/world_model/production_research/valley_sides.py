@@ -50,7 +50,7 @@ def _shape(z, area, fixed, pitch):
 
 
 @njit
-def _fit(z, u, movable, rec, ids, w):
+def _project(z, u, movable, rec, ids, w, sweeps):
     """Project a signed displacement onto the original flow inequalities."""
     diag = np.sqrt(2.)
     offsets = (-w-1,-w,-w+1,-1,1,w-1,w,w+1)
@@ -58,7 +58,7 @@ def _fit(z, u, movable, rec, ids, w):
     # u[r] + (q-1)*u[i] - q*u[j] <= fall(r) - q*fall(j)
     # where q is the ratio of the two step lengths. Include j=i as a
     # separate strict fall constraint and never move a protected sample.
-    for sweep in range(80):
+    for sweep in range(sweeps):
         for t in range(ids.size):
             i = ids[t if sweep%2==0 else ids.size-1-t]
             r = rec[i]
@@ -84,6 +84,11 @@ def _fit(z, u, movable, rec, ids, w):
                 u[r]-=step*movable[r]
                 u[i]+=step*movable[i]
 
+
+@njit
+def _fit(z, u, movable, rec, ids, w):
+    _project(z, u, movable, rec, ids, w, 80)
+    diag = np.sqrt(2.)
     # A remaining violation can always be resolved towards the known
     # feasible parent. Shrink only displacement terms opposing that link.
     # Each change invalidates at most the immediate neighbourhood.
