@@ -1,0 +1,28 @@
+C-047    LP-E024    14 December 2026
+Open COMPARE.html. Select Mark paired grooves and switch between Bare terrain and Compare networks. Both panels show the original low-gradient area by default. The original C-044 edit masks and C-046 parent heights are hash-bound. Only original editable samples were eligible. All outside heights were checked for exact equality.
+
+Diagnosis and method
+Only two of 64 paired samples on the original low-gradient area fell on the mapped network. Eight were within 100 m. In the rolling area those counts were 11 and 18 of 52. Moving mapped streams alone misses most of the pattern. See audit_r1/out/AUDIT.json.
+
+valley_spacing.py measures concavity across several bank widths, then checks whether adjacent hollows follow the same direction. It moves secondary banks with a smooth lateral field and varies the amount of smoothing with local flow accumulation. A separate pass rounds angular tributaries and bends remaining straight runs. All movement tapers near protected terrain. Both windows use the same code, physical scales and seed. No landmark coordinates enter the method.
+
+The first pass cut down on abrupt turns but introduced more paired grooves beside streams. After the restored drainage, 32 of 78 paired low-gradient samples were on the network. The submitted build_r2 rechecks the routed ground twice, allowing minor incisions to relax into the valley sides while giving larger streams greater influence. Each bank update is followed by an outlet-connected grade and a fresh drainage trace.
+
+Original footprint                              Rolling           Low-gradient
+Grid-aligned paired samples                      52 → 0            64 → 0
+Eight-angle paired samples                       1687 → 1331       1353 → 1101
+Aligned hollow samples                           44273 → 41908     35127 → 32775
+Straight links over 500 m                        286 → 105         186 → 99
+Links in straight runs of 0.5–1 km               267 → 104         165 → 78
+Share of turns over 60 degrees                   1.65 → 1.00%      1.78 → 0.89%
+Median upland relief over 1 km                   68.47 → 68.62 m   67.21 → 67.39 m
+Median / maximum absolute height change          0.12 / 15 m       0.11 / 15 m
+
+Measurements and limits
+The unchanged grid-aligned test counts paired hollows more than 0.20 m below immediate neighbours for nine cardinal or seven diagonal samples within 500 m of a similar run. Zero means no match at those thresholds. The independent oblique check rotates the saved height grids in 15 degree steps, skipping the grid axes and diagonals. It counts 400 m runs at least 0.50 m below both banks 100 m away, paired at 250–600 m separation. Totals can include the same feature at multiple angles and include natural valleys. In low-gradient terrain, counts rose at 150 and 165 degrees. See oblique_r1/out/OBLIQUE.json. Residual raking remains possible.
+
+Network links start at 1 km² contributing area. Turns compare four links upstream and downstream with an unambiguous upstream path. Median upland relief uses a 21 by 21 sample range at least 3 km from water. The low-gradient network meets 40 main river cells instead of 42, while rolling retains 20. Local tributaries can reorganize. The original main river course, water levels, bed, watershed, crossings, outside heights and panel terminals hold. All 64 checks passed. Reverse build order matched all 52 fields. Synthetic tests covered planar slopes, isolated and paired valleys, protected heights and drainage at 25, 50 and 100 m. Retain float64 and the explicit graph.
+
+Local diagnostic only. No new production dispatch, whole district or discharge claim. The launcher reported 25 unlocated entries and 15 unresolved corridor extents. See jobs.csv and identities.csv for the owned jobs. The controller card carries unrelated historical mountain and canyon context.
+
+Review status. The visual batch failed a blind comparison control. Its result was discarded. Automatic review stopped before goal adjudication. No visual or goal pass is claimed. Awaiting author assessment.
