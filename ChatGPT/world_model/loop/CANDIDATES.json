@@ -336,6 +336,16 @@
    "review_tokens_each": 65000,
    "from_index": 37,
    "automatic_progress": false
+  },
+  {
+   "date": "2026-12-13 18:02",
+   "candidates": 1,
+   "seconds": 900,
+   "words": "much improved, next is to work on the river itself, it reads as a regular cut, real rivers will vary in width and depth while retaining the hydrological character and be obvious against the geography",
+   "review_tokens": 65000,
+   "review_tokens_each": 65000,
+   "from_index": 38,
+   "automatic_progress": false
   }
  ],
  "candidates": [
@@ -2204,6 +2214,66 @@
     "suggest": "Test the same method on a second actual district and inspect remaining smooth segments and low banks at full scale.",
     "best": "",
     "tokens": 15000
+   },
+   "author": {
+    "verdict": "better",
+    "note": "much improved, next is to work on the river itself, it reads as a regular cut, real rivers will vary in width and depth while retaining the hydrological character and be obvious against the geography",
+    "date": "2026-12-13 18:02"
+   }
+  },
+  {
+   "id": "C-039",
+   "lane": "plain",
+   "state": "plate",
+   "opened": "2026-12-13 18:02",
+   "parent": "C-038",
+   "defect": "P14 reads as a regular cut. Width and depth need to respond to local geography.",
+   "change": "Fit bars, pools, banks and channel width to bends and valley confinement, with the same course, stage and connected discharge paths.",
+   "thread": "T-028",
+   "round": 1,
+   "fixes": 1,
+   "automatic_progress": false,
+   "goal_format": "legacy",
+   "fix_notes": [
+    "New bank crests back up runoff and raise 2423 protected samples. Retain descending tributary paths through changed shorelines."
+   ],
+   "closed": "2026-12-13 18:08",
+   "seconds": 110.290552799939,
+   "plate": "ChatGPT/world_model/evidence/p14river39/prefix_r2/out/COMPARISON.png",
+   "surface": "ChatGPT/world_model/evidence/p14river39/build_r2/out/SURFACE.npz",
+   "claims": "ChatGPT/world_model/evidence/p14river39/prefix_r2/out/CLAIMS.json",
+   "verify": {
+    "report": "ChatGPT/world_model/evidence/p14river39/verify_r2/out/VERIFY.json",
+    "report_sha256": "536a4c8889d54cb6bd3b7012df5a824e7a4ed9aa0211b457a1bf81fa1c060df8",
+    "passed": true,
+    "claims_supported": true,
+    "summary": "Both P14 stages and the graded bed descend to the marine handoff. All dry cells reach connected water. The saved mask was tested for 30 km square coverage.",
+    "tokens": 0
+   },
+   "checks": "pass",
+   "visual_binding": {
+    "key_sha256": "bf3eb5c1fb1164957c845b92a5f9d04f082e9641371d53d7dc7c9d88de41aec9",
+    "sheet_sha256": "666ac264759a5c0378f289e7b84b6f44b5ba20354c52c5bb0897fa9a710180e9",
+    "ranking_sha256": "ca88c60cc79723e273e31c9da375607f23a332e23345a8fe42a5298d1ba73b3f"
+   },
+   "visual": {
+    "verdict": "better",
+    "note": "In candidate, the darker channel narrows around several bends, and lighter water widens along one bank. In parent, the river keeps a nearly uniform width and tone through those bends.",
+    "date": "2026-12-13 18:09",
+    "tokens": 15000
+   },
+   "critic": {
+    "verdict": "better",
+    "note": "In candidate, the darker channel narrows around several bends, and lighter water widens along one bank. In parent, the river keeps a nearly uniform width and tone through those bends.",
+    "date": "2026-12-13 18:09"
+   },
+   "goal": {
+    "disposition": "pass",
+    "note": "Narrower dark reaches and wider light reaches are visible in both panel orders. Width and depth ranges widened while course, stage, crossings and drainage hold.",
+    "date": "2026-12-13 18:09",
+    "suggest": "Check whether new bars remain distinct from low banks on bare terrain where relief falls below 3 m.",
+    "best": "",
+    "tokens": 15000
    }
   }
  ],
@@ -2723,9 +2793,29 @@
    "batch": "9b6fb5fecc3da3c2ac9d5b65d8d806c8",
    "key_sha256": "f9307fd4589c3442a4d3e690f52e169365ef9bd1f9e67d695fd0fac0eb9d6175",
    "answers_sha256": "cbe7d1f2b798b9036134835014464f2a292ca07f8cb10941f1f98d521dd22ec7"
+  },
+  {
+   "result": "pass",
+   "verdict": "better",
+   "date": "2026-12-13 18:09",
+   "candidate": "C-039",
+   "role": "visual",
+   "batch": "7d3c928c675dee07e6ab2b196a3f867d",
+   "key_sha256": "d55346af6a915915bab53057e6786d7d1d7fe6a992fbc0ff838433d0d9e8e39a",
+   "answers_sha256": "d417f09d8b960900a651d9a1d50355ad1a617aa3966af580a09f6293ca947823"
+  },
+  {
+   "result": "pass",
+   "verdict": "better",
+   "date": "2026-12-13 18:09",
+   "candidate": "C-039",
+   "role": "goal",
+   "batch": "46ea811755b2fc82b814186a3e5bb6b8",
+   "key_sha256": "a49c719f6645dbf3f53d363fbcce433a079ebaef6a50049eae0e6b29f3c627d4",
+   "answers_sha256": "02bd384bd29a3d27fc1c5692ebc103f08cec5f7fe2d61de2a8d081703022f210"
   }
  ],
- "baseline": "C-038",
+ "baseline": "C-039",
  "anchor": "C-008",
  "audit_holds": [
   {

@@ -1,0 +1,39 @@
+C-039    P14 variable river sections    13 December 2026
+
+COMPARE.html displays the original 641 by 641 panels. Both water views
+colour only actual wet cells, using the same depth ramp, capped at 5 m.
+Turn water off for bare ground. The chart shows 65 complete 500 m reach
+bins in chainage order. Effective width uses wet area per unit length.
+Actual volume includes both partial ends. The legacy controller card has
+historical mountain and canyon text. This comparison concerns P14 only.
+
+The inherited runoff and sediment radius and depth laws remain unchanged
+as base fields. The new section_radius is the local lateral wetting limit
+for each packed sample. Its inputs are wall elevations on either side of
+the channel, regional confinement and lagged curvature. The banks respond
+asymmetrically. Inner shelves and deeper outer pools share the existing
+centreline. The area-weighted depth correction uses a 260 m smoothing
+length. Neither flow velocity nor sediment transport is simulated.
+Physical calibration and a second real district are still outstanding.
+
+Volume in the square fell 0.41 percent from 22.189 to 22.099 million m³.
+The deepest off-axis sample is 7.90 m. Bank samples less than 3 m above
+stage rose from 28 of 1,282 to 483 of 1,289. The new shelves account for
+low edges by design, but the bare channel can become faint in places.
+The largest low patch is 37 cells. Both floodplains have 15 nearly flat
+samples. The contact step p95 stayed at 5.36 m.
+
+The first projection raised 2,423 protected samples. The final build_r2
+reopened blocked feeders through newly exposed bars and changed no
+protected samples. The channel footprint, shape and depth may vary within
+the editable corridor. River course, descending axis bed, levels, crossing
+beds and masks, total contributing area and high ground remain fixed. All 3,003,513
+dry samples drain and all 77,818 wet samples connect. All 21 checks passed
+including interrupted replay and both tile orders. See verify_r2/out.
+
+Nine synthetic cases covered straight, bending and rotated channels at
+25, 50 and 100 m pitch. See trial_r1/out/CHANNELS.json. Nine terrain jobs
+used 110.29 owner seconds plus 1.32 for the review packet. Gate warnings
+leave 25 unlocated rows and 15 unresolved route extents untested.
+One candidate complete. No wider release or author acceptance.
+Both blind controls passed with matched water panels. Visual better, goal pass. Check low banks on bare terrain.

@@ -1,3 +1,5 @@
+**13 December 2026. P14 C-039.** Author preferred C-038. C-039 varies river width and depth with valley walls and bends. Saved stage, axis bed and crossings held. All 21 checks passed. Visual better, goal pass. Bare low banks remain a concern. See ChatGPT/world_model/evidence/p14river39/COMPARE.html.
+
 **13 December 2026. P14 C-038.** The author preferred C-037. C-038 reduced flat samples from 294 to 15 while improving bank and plain contrast. All 15 P14 checks passed. The same method gained relief and drained on 15 synthetic cases. Transfer to a second real district remains open. Visual better, goal pass. See ChatGPT/world_model/evidence/p14flow38/COMPARE.html.
 
 **13 December 2026. P14 C-037.** Fresh review cleared C-036 after the author directed repair. C-037 reduced low bank samples from 262 to 36 and flat samples from 1,391 to 294. All 15 checks passed. Visual better, goal pass for progress. Some smooth stretches remain. Awaiting author review in ChatGPT/world_model/evidence/p14bank37/COMPARE.html.

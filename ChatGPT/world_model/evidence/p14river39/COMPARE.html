@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P14 · Variable channel</title>
+<style>
+*{box-sizing:border-box}body{max-width:1360px;margin:0 auto;background:#f6f4ed;color:#173738;font:17px/1.45 'Segoe UI',sans-serif;padding:20px 24px}
+h1,h2{line-height:1.12}h1{font-size:clamp(26px,3.3vw,42px);margin:.25em 0}
+header{border-bottom:1px solid #b8c7c2}main,footer{display:grid;grid-template-columns:repeat(2,minmax(0,641px));gap:24px;justify-content:space-between}
+img{width:100%;display:block}a{color:#006868;font-weight:600}small{letter-spacing:.12em}
+button{padding:.45em .85em;border:1px solid #006868;color:#006868;background:transparent;cursor:pointer;font:inherit;border-radius:4px;margin:.2em .1em .2em 0}
+button[aria-pressed=true]{background:#006868;color:white}details{margin:1em 0;overflow:auto}summary{cursor:pointer;font-weight:600}table{width:100%;border-collapse:collapse}
+th,td{padding:.55em;text-align:right;border-bottom:1px solid #cdd5c8}th:first-child,td:first-child{text-align:left}
+h2{font-size:21px}figure{margin:0}figcaption{margin:12px 0;font-weight:600}
+nav{padding:.8em 0}main.single{grid-template-columns:minmax(0,641px);justify-content:center}
+@media(max-width:860px){main,footer{grid-template-columns:minmax(0,641px);justify-content:center;gap:.5em}body{padding:14px}}
+</style>
+<header><small>13 DEC 2026 &nbsp; / &nbsp; P14 &nbsp; / &nbsp; E002 → E023</small>
+<h1>P14 · How the river changes through the bends</h1>
+<p>32 km square · 50 m samples · North up · Northwest light · LP centre (3204, 6239.5)</p></header>
+<nav aria-label="View"><button aria-pressed="true">Side by side</button><button aria-pressed="false">C-038</button><button aria-pressed="false">C-039</button> <button id="blink" title="Hold to compare the registered windows">Hold for C-038</button> <label style="margin-left:1em"><input type="checkbox" checked id="water"> Show water</label></nav>
+<main>
+<figure><figcaption>C-038 &nbsp; / &nbsp; Inherited channel</figcaption><a href="prefix_r2/out/Prior_NW_Water.png"><img src="prefix_r2/out/Prior_NW_Water.png" alt="Previous P14 surface"></a></figure>
+<figure><figcaption>C-039 &nbsp; / &nbsp; Variable channel</figcaption><a href="prefix_r2/out/Rebuilt_NW_Water.png"><img src="prefix_r2/out/Rebuilt_NW_Water.png" alt="Rebuilt P14 valley"></a></figure>
+</main>
+<p>Hold for C-038 to compare the same spot. Clear <b>Show water</b> to inspect the bare bed. Both views use the same northwest lighting. Water follows the saved wet cells, with no outline or extra width. Darker blue indicates deeper water up to 5 m.</p>
+<h2>Downstream through the review window</h2>
+<p><span style="color:#9b572f">━ C-038</span> &nbsp; <b style="color:#006868">━ C-039</b> &nbsp; · &nbsp; Each point represents 500 m of river. Move the slider to compare reaches.</p>
+<svg id="chart" style="width:100%;display:block" viewBox="0 0 900 205" role="img" aria-label="Effective width and mean water depth in successive reaches"></svg>
+<input id="reach" type="range" min="0" style="width:87%;margin-left:12%" aria-label="Select river reach"><p id="values" aria-live="polite"></p>
+<footer><section><h2>Measured variation</h2><table><tr><th>River measures</th><th>C-038</th><th>C-039</th></tr><tr><td>Effective width</td><td>265–333 m</td><td>219–413 m</td></tr>
+<tr><td>Mean water depth</td><td>2.16–2.40 m</td><td>1.71–2.81 m</td></tr>
+<tr><td>Deepest cell, full square</td><td>3.05 m</td><td>7.90 m</td></tr>
+<tr><td>Water volume, full square</td><td>22.19 million m³</td><td>22.10 million m³</td></tr></table>
+<p>Ranges cover the middle 80% of reaches. Effective width is wet area divided by reach length. Mean depth includes shallows. Partial reaches at each end are omitted from the chart. Width changes in steps at the 50 m grid spacing.</p></section>
+<section><h2>What stayed fixed</h2><p>The centreline, its bed elevation, water levels and crossings are unchanged. Local banks and submerged shelves respond to nearby valley walls and bends. The volume comparison covers the whole square. It does not predict flow velocity.</p><p>The standard channel radius and depth remain the catchment-based starting values. The actual wet edge and bed are measured from the saved grid. Some bank steps remain visible. Low shelves make parts of the channel fainter in the bare view.</p>
+<a href="prefix_r2/out/COMPARISON.png">Bare terrain and sections</a> · <a href="verify_r2/out/VERIFY.json">Verification</a> · <a href="RESULT.txt">Methods</a> · <a href="../p14flow38/COMPARE.html">Previous comparison</a></section></footer>
+<script>
+const records={"C-038":{"wet_cells":3899,"volume_m3":22188950.0056768,"width_m":[265.0,290.0,333.0],"mean_depth_m":[2.1649298438666746,2.2759030499915336,2.403574919149562],"max_depth_m":3.0506726381637392,"reaches":[349,350,351,352,353,354,355,356,357,358,359,360,361,362,363,364,365,366,367,368,369,370,371,372,373,374,375,376,377,378,379,380,381,382,383,384,385,386,387,388,389,390,391,392,393,394,395,396,397,398,399,400,401,402,403,404,405,406,407,408,409,410,411,412,413],"widths":[310.0,290.0,325.0,315.0,350.0,330.0,290.0,310.0,290.0,270.0,290.0,270.0,290.0,265.0,310.0,315.0,270.0,285.0,275.0,305.0,335.0,310.0,250.0,285.0,275.0,285.0,255.0,270.0,285.0,290.0,335.0,365.0,295.0,290.0,270.0,310.0,350.0,330.0,250.0,270.0,270.0,265.0,275.0,250.0,270.0,305.0,335.0,325.0,275.0,270.0,265.0,315.0,345.0,290.0,290.0,240.0,305.0,295.0,325.0,305.0,280.0,205.0,265.0,310.0,305.0],"depths":[2.19746006131694,2.2539376734220857,2.1822669450158863,2.170742048199846,2.1130563853478703,2.1566943736677415,2.261560569081373,2.2110927734939585,2.2741999744433357,2.3381277730617565,2.2751933402645794,2.339300158011016,2.276289459165756,2.3815329426648657,2.2220920030719555,2.1894450191853645,2.3427555426572773,2.3176840887550902,2.3040678942719484,2.2737704122863214,2.164518542318448,2.2429892756007823,2.4339146506090645,2.3433227015562133,2.331722850415222,2.345870163482068,2.4006853813394633,2.3731446302767107,2.3516646986390426,2.317967522909678,2.1862031735582605,2.1655467961890142,2.287120529122276,2.322937759494817,2.389364322079072,2.2759030499915336,2.186209813200262,2.228659950925895,2.465994485793954,2.394077693580815,2.3981709503411177,2.4448893923437574,2.3657732705641923,2.4771278214245065,2.4055012776896283,2.323131203573704,2.2130625567398123,2.2733690691552044,2.367804537546346,2.4079824453160974,2.448678295856799,2.2603288437405924,2.2315897126045883,2.349155973322016,2.350832208023646,2.3296909814704705,2.2380485089219633,2.0988807939205314,2.122718891016865,2.2212858484504414,2.2487472586368003,2.12360169094423,2.07896848433329,2.215676108091734,2.2473415836207646],"width_sd_m":29.52042718697978,"depth_sd_m":0.09568817486188043},"C-039":{"wet_cells":4105,"volume_m3":22098516.718018908,"width_m":[219.0,305.0,413.0],"mean_depth_m":[1.705214419941495,2.199723076191064,2.8139576075186117],"max_depth_m":7.900859886850824,"reaches":[349,350,351,352,353,354,355,356,357,358,359,360,361,362,363,364,365,366,367,368,369,370,371,372,373,374,375,376,377,378,379,380,381,382,383,384,385,386,387,388,389,390,391,392,393,394,395,396,397,398,399,400,401,402,403,404,405,406,407,408,409,410,411,412,413],"widths":[285.0,225.0,270.0,375.0,425.0,305.0,255.0,180.0,265.0,305.0,320.0,290.0,240.0,240.0,420.0,465.0,370.0,345.0,255.0,375.0,415.0,280.0,275.0,360.0,275.0,260.0,350.0,325.0,285.0,340.0,320.0,375.0,325.0,235.0,285.0,350.0,435.0,360.0,235.0,210.0,225.0,395.0,400.0,380.0,415.0,405.0,410.0,430.0,315.0,210.0,210.0,255.0,410.0,250.0,305.0,310.0,330.0,215.0,250.0,225.0,215.0,155.0,225.0,295.0,330.0],"depths":[2.3619669123531106,2.8435435927104904,2.6769625606035383,1.7902290651153203,1.7822276231369816,2.325559402162732,2.558639491023507,3.661575649470519,2.49058778973453,2.10552613696647,2.0475847010889434,2.2543761373932476,2.5899681363184937,2.4491785475854226,1.694404096698415,1.4965010681228037,1.6961678138336196,2.0313164263449317,2.2257619328582074,1.9471881203665404,1.7831964177377384,2.3214149231401904,2.199723076191064,1.9228633492054554,2.236938751545307,2.4539788997515566,1.847727389812373,1.9406072123043656,2.0940818859330452,2.252626080935104,2.1356375547125,2.0656337700789775,2.196118283598525,2.7209128343483937,2.2394724365233047,2.030133338469983,1.8062270038984043,2.016120989322892,2.6825287431548386,3.0739397241411646,2.471164239084282,1.7932139502589832,1.576028706671821,1.613415647215706,1.5775372644422305,1.8097441611923084,1.7187843291033078,1.6938065264829798,2.17878932115204,2.997109385028508,3.144999177246942,2.6046379531737367,1.9513978769187585,2.6433028693991307,2.308355116751281,2.0050999435520227,2.071806238087161,2.647881388792678,2.6343322767689377,3.0637931259440885,2.8652363506388325,2.7695786297307934,2.468110050875376,2.3463638075076805,2.121937839287856],"width_sd_m":72.9490378975454,"depth_sd_m":0.4409169558418636}}, old=records["C-038"], now=records["C-039"], n=now.widths.length;
+const slider=document.getElementById('reach'), graph=document.getElementById('chart');
+slider.max=n-1;slider.value=Math.floor(n/2);
+function plot(){
+const k=Number(slider.value), x=i=>110+i*780/(n-1);
+let svg='', labels=[];
+['widths','depths'].forEach((field,index)=>{
+const top=8+index*100, unit=index?' m deep':' m wide', title=index?'Mean depth':'Width', high=Math.ceil(Math.max(...old[field],...now[field]));
+svg+='<text x="0" y="'+(top+18)+'" font-size="14" fill="#173738">'+title+'</text><text x="0" y="'+(top+39)+'" font-size="12">0 – '+high+' m</text><path stroke="#aabab5" d="M110 '+(top+84)+'h780"/>';
+[old,now].forEach((r,t)=>{
+const pts=r[field].map((v,i)=>x(i)+','+(top+84-80*v/high)).join(' ');
+svg+='<polyline points="'+pts+'" stroke="'+(t?'#006868':'#ae673e')+'" fill="none" stroke-width="2"/>';
+});
+labels.push(old[field][k].toFixed(index?2:0)+' → '+now[field][k].toFixed(index?2:0)+unit);
+});
+graph.innerHTML=svg+'<path d="M'+x(k)+' 4v190" stroke="#173738" stroke-dasharray="3 3"/>';
+document.getElementById('values').textContent='Reach '+(k+1)+' of '+n+'   ·   '+labels.join('   ·   ');
+}
+slider.oninput=plot;plot();
+document.getElementById('water').onchange=e=>document.querySelectorAll('figure a').forEach(a=>{
+const path=a.getAttribute('href').replace(/(_Water)?\.png$/,e.target.checked?'_Water.png':'.png');
+a.href=path;a.querySelector('img').src=path;
+});
+
+const buttons=Array.from(document.querySelectorAll('button[aria-pressed]')),figs=Array.from(document.querySelectorAll('figure'));
+buttons.forEach((b,i)=>b.onclick=()=>{
+buttons.forEach((btn,j)=>btn.setAttribute('aria-pressed',String(i===j)));
+figs.forEach((f,j)=>f.hidden=i!==0&&i!==j+1);
+document.querySelector('main').classList.toggle('single',i!==0);
+});
+const hold=document.getElementById('blink');
+function compare(){buttons[1].click()}
+function restore(){buttons[2].click()}
+hold.onpointerdown=e=>{hold.setPointerCapture(e.pointerId);compare()};
+hold.onpointerup=hold.onpointercancel=restore;
+hold.onkeydown=e=>{if(e.key===' '){e.preventDefault();compare()}};
+hold.onkeyup=e=>{if(e.key===' '){e.preventDefault();restore()}};
+</script></html>
