@@ -1,3 +1,5 @@
+**15 December 2026. C-056 LP-E031 regional trial failed.** Three branches reach a shared junction. Both control catchments gain one outside donor. Receiver, bed, crossing, relief and straight-run checks fail. Two repairs consumed. Keep C-050. See ChatGPT/world_model/evidence/through56/REPORT.md.
+
 **14 December 2026. C-055 LP-E031 reach test.** Exact drainage, relief and texture passed. Median grade change failed and continuous breaks regressed against C-053 and the fixed-geometry control. Two consecutive failed candidates. See ChatGPT/world_model/evidence/reach55/REPORT.md.
 
 **14 December 2026. C-054 LP-E031 paired fit.** Texture failed. Joint fitting beat its control but trailed C-053 in sustained continuity. Local feasibility tests found both recoverable and conflicting profiles. Retain prior terrain. See ChatGPT/world_model/evidence/joint54/REPORT.md.

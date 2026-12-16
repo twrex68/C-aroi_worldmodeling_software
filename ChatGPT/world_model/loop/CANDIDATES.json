@@ -506,6 +506,16 @@
    "review_tokens_each": null,
    "from_index": 54,
    "automatic_progress": false
+  },
+  {
+   "date": "2026-12-15 19:08",
+   "candidates": 1,
+   "seconds": 900,
+   "words": "proceed",
+   "review_tokens": null,
+   "review_tokens_each": null,
+   "from_index": 55,
+   "automatic_progress": false
   }
  ],
  "candidates": [
@@ -3267,6 +3277,39 @@
     "tokens": 0
    },
    "failure": "Fixed checks failed on the saved surface: ['breaks']"
+  },
+  {
+   "id": "C-056",
+   "lane": "plain",
+   "state": "failed",
+   "opened": "2026-12-15 19:08",
+   "parent": "C-051",
+   "defect": "The 64 km E031 trial omits the principal south-to-east river and stops at the frame.",
+   "change": "Build a separate regional parent with both branches, the third feeder and their off-panel junction from the extracted C2 graph, retaining the original wet reach and stages.",
+   "thread": "T-044",
+   "round": 1,
+   "fixes": 2,
+   "automatic_progress": false,
+   "goal_format": "legacy",
+   "fix_notes": [
+    "Retain the complete first downstream link inside the eight-cell collar. Use existing midpoint support when only two native stations fit.",
+    "Use verified catchments as fixed draining interiors during the flood pass. Continue the relief field across the 64 km boundary instead of adjoining coarse and detailed elevations abruptly."
+   ],
+   "progress": 99,
+   "closed": "2026-12-15 19:13",
+   "seconds": 28.7851368999982,
+   "plate": "ChatGPT/world_model/evidence/through56/verify_r2/out/normal.png",
+   "surface": "ChatGPT/world_model/evidence/through56/build_r3/out/SURFACE.npz",
+   "claims": "ChatGPT/world_model/evidence/through56/verify_r2/out/CLAIMS.json",
+   "verify": {
+    "report": "ChatGPT/world_model/evidence/through56/verify_r2/out/VERIFY.json",
+    "report_sha256": "dce141e1801209b7d782381a5b8fc81522063eea0cd7c081a729394777127f1f",
+    "passed": false,
+    "claims_supported": true,
+    "summary": "['C050_links', 'C050_beds', 'all_relief', 'southeast_relief', 'full_limit', 'connections', 'primary_divide', 'comparison_divide']",
+    "tokens": null
+   },
+   "failure": "Fixed checks failed on the saved surface: ['C050_links', 'C050_beds', 'all_relief', 'southeast_relief', 'full_limit', 'connections', 'primary_divide', 'comparison_divide']"
   }
  ],
  "review_installation_pending": false,
@@ -4103,6 +4146,11 @@
    "date": "2026-12-13 16:56",
    "after": "C-034",
    "words": "proceed with the three-scale rebuild on P14. preserve the river course, water levels, watershed connectivity and district crossings, but allow local drainage to reorganize. visual quality at full scale under normal lighting is the priority."
+  },
+  {
+   "date": "2026-12-15 19:08",
+   "after": "C-055",
+   "words": "proceed"
   }
  ],
  "required_verify_checks": {
