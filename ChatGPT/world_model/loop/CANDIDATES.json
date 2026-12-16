@@ -596,6 +596,16 @@
    "review_tokens_each": null,
    "from_index": 63,
    "automatic_progress": false
+  },
+  {
+   "date": "2026-12-15 22:22",
+   "candidates": 1,
+   "seconds": 900,
+   "words": "Approved, proceed with shared regional drainage and test terrain generation across an actual district boundary. Keep C-061 intact, preserve authored geography and drainage controls, and surface any conflicts to me.",
+   "review_tokens": null,
+   "review_tokens_each": null,
+   "from_index": 64,
+   "automatic_progress": false
   }
  ],
  "candidates": [
@@ -1336,7 +1346,31 @@
     "summary": "Both R13 sills, northern fade, southeast break and common 250 m to 1 km samples pass. Provisional marine bed only.",
     "tokens": 0
    },
-   "checks": "pass"
+   "checks": "pass",
+   "visual": {
+    "verdict": "better",
+    "note": "Beyond 1130 km the slope now rounds into a nearly level floor near 3800 m over the final 50 km.",
+    "date": "2026-12-15 22:18",
+    "tokens": 340
+   },
+   "critic": {
+    "verdict": "better",
+    "note": "Beyond 1130 km the slope now rounds into a nearly level floor near 3800 m over the final 50 km.",
+    "date": "2026-12-15 22:18"
+   },
+   "goal": {
+    "disposition": "pass",
+    "note": "The section continues downslope into a level basin near 3827 m. All nine protection and verification checks passed.",
+    "date": "2026-12-15 22:18",
+    "suggest": "",
+    "best": "",
+    "tokens": 190
+   },
+   "author": {
+    "verdict": "better",
+    "note": "Better, engineering only",
+    "date": "2026-12-15 22:19"
+   }
   },
   {
    "id": "C-019",
@@ -3599,6 +3633,24 @@
     "tokens": null
    },
    "checks": "pass"
+  },
+  {
+   "id": "C-065",
+   "lane": "join",
+   "state": "failed",
+   "opened": "2026-12-15 22:22",
+   "parent": "C-064",
+   "defect": "Shared regional drainage has not been tested across a mapped rolling plain district boundary",
+   "change": "Follow one native crossing from LP-E024 to LP-E023 with connected tributaries and independently rebuilt district slopes",
+   "thread": "T-053",
+   "round": 1,
+   "fixes": 0,
+   "automatic_progress": false,
+   "goal_format": "legacy",
+   "closed": "2026-12-15 22:26",
+   "seconds": 73.0,
+   "failure": "LP-E024 to LP-E023 protected crossing and overlap pass. Three long straight runs remain outside the central view. Six additional coarse crossings lack a nearby comparable channel.",
+   "diagnostic_plate": "ChatGPT/world_model/evidence/regional67/verify_r1/out/normal.png"
   }
  ],
  "review_installation_pending": false,
@@ -4417,9 +4469,29 @@
    "batch": "d00ce8621a6baa668e583b162be15934",
    "key_sha256": "60039de2c462540c3e639e2a177c3627ee91591393912e15072a094d64c8aec3",
    "answers_sha256": "555c753576129bebf886a254b3ee6657a7cf4b657259128200cc22c93a225313"
+  },
+  {
+   "result": "pass",
+   "verdict": "better",
+   "date": "2026-12-15 22:18",
+   "candidate": "C-018",
+   "role": "visual",
+   "batch": "72afdee3a02b32338d74fe8d0fe9da49",
+   "key_sha256": "f4be6e6f3f676f90c573ad1d95bacdec637267f38c098f80024c14c6812784ff",
+   "answers_sha256": "6631aeaee2f3b86242655aeaad492906339f7766d0db2a03590fd7f3eff2bd2e"
+  },
+  {
+   "result": "pass",
+   "verdict": "better",
+   "date": "2026-12-15 22:18",
+   "candidate": "C-018",
+   "role": "goal",
+   "batch": "6449e92e9245da978e8d3021854e51f0",
+   "key_sha256": "aae3d2fab1d3af270f2ddd767fb4ed41a79898c47b8ea7dc806aa994ead432f5",
+   "answers_sha256": "44148f43d3d6e3f45f8a94ae24bbb98cdf2c96167ec4dbe23efaffc1ad780660"
   }
  ],
- "baseline": "C-050",
+ "baseline": "C-018",
  "anchor": "C-039",
  "audit_holds": [
   {
@@ -4500,6 +4572,11 @@
    "date": "2026-12-15 22:09",
    "after": "C-063",
    "words": "Approved, restore automatic relief limiting and proceed with testing terrain generation across overlapping connected panels. Keep C-061 intact, preserve authored geography and drainage controls, and surface any conflicts to me."
+  },
+  {
+   "date": "2026-12-15 22:22",
+   "after": "C-064",
+   "words": "Approved, proceed with shared regional drainage and test terrain generation across an actual district boundary. Keep C-061 intact, preserve authored geography and drainage controls, and surface any conflicts to me."
   }
  ],
  "required_verify_checks": {
