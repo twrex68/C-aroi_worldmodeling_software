@@ -1,3 +1,5 @@
+**15 December 2026. LP-E031 routing-only check.** All 103 shared elevations, ordered routes and destinations pass on sparse profiles. No terrain rebuild. 19 distinct straight runs remain and proposed profiles fall as much as 149.59 m below C-057. See ChatGPT/world_model/evidence/routing59/REPORT.txt.
+
 **15 December 2026. LP-E031 shared elevations C-058.** First diagnostic preserves all 103 crossing levels and directions at 76 km, all original water and both catchments. Parallel cuts fail. Retain crossing evidence only. See ChatGPT/world_model/evidence/shared58/REPORT.txt and verify_r3/out/shared_elevations.csv in that round.
 
 **15 December 2026. LP-E031 basin-first diagnostic C-057.** X67 reaches X31 and the eastern confluence. Both protected catchments and original water levels are exact. Excess relief and texture fail. Outer exits remain provisional. Batch closed. See ChatGPT/world_model/evidence/basin57/REPORT.txt.
