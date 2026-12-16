@@ -3698,7 +3698,48 @@
     "summary": "[]",
     "tokens": null
    },
-   "checks": "pass"
+   "checks": "pass",
+   "visual": {
+    "verdict": "same",
+    "note": "No perceptible improvement in small hollows or how side valleys meet the channel.",
+    "date": "2026-12-16 08:07",
+    "tokens": 200
+   },
+   "critic": {
+    "verdict": "same",
+    "note": "No perceptible improvement in small hollows or how side valleys meet the channel.",
+    "date": "2026-12-16 08:07"
+   },
+   "goal": {
+    "disposition": "revise",
+    "note": "No meaningful visible improvement in floodplain shape, small valleys or continuity.",
+    "date": "2026-12-16 08:07",
+    "suggest": "Test valley construction around a shared physical drainage graph before adjusting local slopes.",
+    "best": "",
+    "tokens": 90
+   }
+  },
+  {
+   "id": "C-067",
+   "lane": "join",
+   "state": "failed",
+   "opened": "2026-12-16 08:07",
+   "parent": "C-066",
+   "defect": "First three-outlet contact requires physically graded fine terrain",
+   "change": "Physical distance on subcells with downstream stages and protected native catchments checked on saved terrain",
+   "thread": "T-055",
+   "round": 1,
+   "fixes": 2,
+   "automatic_progress": false,
+   "goal_format": "legacy",
+   "fix_notes": [
+    "All 349 misses pass one pixel beside the receiver. Route approaches around downstream neighbors before interpolation. Restore rolling relief between flow lines and vary bends along long tangents.",
+    "Clip outgoing guides at first exit and incoming guides at last entry. Reject fragmented paths before relief. Keep original shared levels, protected controls and junction rule."
+   ],
+   "closed": "2026-12-16 08:13",
+   "seconds": 161.0,
+   "failure": "Physical readback recovered all 2337 receiving links and all three outlets. 113 straight runs of at least 1 km remain, 87 starting on fixed guides. Normal light shows repeated aligned hollows and flat areas.",
+   "diagnostic_plate": "ChatGPT/world_model/evidence/fine70/verify_r3/out/normal.png"
   }
  ],
  "review_installation_pending": false,
@@ -4537,6 +4578,26 @@
    "batch": "6449e92e9245da978e8d3021854e51f0",
    "key_sha256": "aae3d2fab1d3af270f2ddd767fb4ed41a79898c47b8ea7dc806aa994ead432f5",
    "answers_sha256": "44148f43d3d6e3f45f8a94ae24bbb98cdf2c96167ec4dbe23efaffc1ad780660"
+  },
+  {
+   "result": "pass",
+   "verdict": "same",
+   "date": "2026-12-16 08:06",
+   "candidate": "C-066",
+   "role": "goal",
+   "batch": "1ac90ae719c06db1703e4beb6d471551",
+   "key_sha256": "1add38ded0182df159fdcbddca0f411c26ba2742db522df2ffd4cc2c4294fed6",
+   "answers_sha256": "976326e4d736da73cfac81c1cf2b6a253cf8a400c97457119319dbcfbc6ec857"
+  },
+  {
+   "result": "pass",
+   "verdict": "same",
+   "date": "2026-12-16 08:07",
+   "candidate": "C-066",
+   "role": "visual",
+   "batch": "b2f07a775f0b5758e35c7172218c8d58",
+   "key_sha256": "d06e8de6191f1b082d614c4b5edf8dac3d363cf96b6acdedbfaee85a2011dfc6",
+   "answers_sha256": "b50ba1e228d7d3a8afecd774ece676e306e97fed0ddb473ffbfdb9ed88760aa5"
   }
  ],
  "baseline": "C-018",
