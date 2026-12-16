@@ -1,3 +1,5 @@
+**15 December 2026. C-066 catchment checks.** A fresh 80 km LP-E024 and LP-E023 contact passes internal checks. All 25 secondary donors cross, one exterior continuation is uphill and three older donors have similar conflicts. C-061 held. See ChatGPT/world_model/evidence/basin68/REPORT.txt.
+
 **15 December 2026. C-065 regional drainage.** LP-E008 and LP-E024 retained the protected river margin. LP-E024 and LP-E023 matched all 206,241 overlap samples. Three straight runs failed and six secondary native crossings lack nearby comparable drainage. C-061 held. See ChatGPT/world_model/evidence/regional67/REPORT.txt.
 
 **15 December 2026. C-064 LP-E019 connected panels.** Automatic relief limiting held drift to 0.814 percent. All 206,241 shared samples matched in both assembly orders. Authored controls and C-061 held. Expanding the solve changed generated drainage destinations before slope shaping. See ChatGPT/world_model/evidence/overlap66/REPORT.txt.
