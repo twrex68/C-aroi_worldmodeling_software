@@ -566,6 +566,16 @@
    "review_tokens_each": null,
    "from_index": 60,
    "automatic_progress": false
+  },
+  {
+   "date": "2026-12-15 21:38",
+   "candidates": 1,
+   "seconds": 900,
+   "words": "Proceed with improving smaller valley definition on LP-E031 under normal lighting. Keep C-061 drainage and relief and preserve all 103 crossing elevations, receiving locations, authored rivers, water levels and protected catchments.",
+   "review_tokens": null,
+   "review_tokens_each": null,
+   "from_index": 61,
+   "automatic_progress": false
   }
  ],
  "candidates": [
@@ -3478,7 +3488,48 @@
     "summary": "103 exact crossings and paths. Both protected basins unchanged. Zero flagged straight runs.",
     "tokens": null
    },
-   "checks": "pass"
+   "checks": "pass",
+   "visual": {
+    "verdict": "same",
+    "note": "The thin channel, central stretch, lower left turn and adjacent relief look alike at review scale.",
+    "date": "2026-12-15 21:40",
+    "tokens": 300
+   },
+   "critic": {
+    "verdict": "same",
+    "note": "The thin channel, central stretch, lower left turn and adjacent relief look alike at review scale.",
+    "date": "2026-12-15 21:40"
+   },
+   "goal": {
+    "disposition": "revise",
+    "note": "Long straight runs dropped from three to zero. The thin tributary still follows the same apparent course through the surrounding relief at matched scale. Protections held.",
+    "date": "2026-12-15 21:40",
+    "suggest": "Shape the longest remaining reach into a bend following its local valley floor visible at the same scale.",
+    "best": "",
+    "tokens": 200
+   }
+  },
+  {
+   "id": "C-062",
+   "lane": "plain",
+   "state": "failed",
+   "opened": "2026-12-15 21:40",
+   "parent": "C-061",
+   "defect": "Smaller valleys lose definition in normal light",
+   "change": "Redistribute cross-slope relief along minor tributaries with all native flow links locked",
+   "thread": "T-050",
+   "round": 1,
+   "fixes": 2,
+   "automatic_progress": false,
+   "goal_format": "legacy",
+   "fix_notes": [
+    "Use numeric coefficients for free D8 variables supported by the local Numba compiler. First worker failed before any terrain was emitted.",
+    "Restore ambiguous slope choices to closure across neighbors and bound the strength against existing regional relief."
+   ],
+   "closed": "2026-12-15 21:44",
+   "seconds": 45.0,
+   "failure": "The saved output changed 1234 flow links and introduced 138 pits. Final repair failed to compile on mixed index types. Keep C-061.",
+   "diagnostic_plate": "ChatGPT/world_model/evidence/valley63/verify_r1/out/normal.png"
   }
  ],
  "review_installation_pending": false,
@@ -4277,6 +4328,26 @@
    "batch": "73a69d11b1c4a2d3d292ed0ad062771c",
    "key_sha256": "1de3e867c64734f8d23430fd6297f1e3c30ca1ffbdd8bad4e1950834954d70ef",
    "answers_sha256": "601195648fb7f25c3ea624280b118635bd1598b5469bd2db146af690e1b345c8"
+  },
+  {
+   "result": "pass",
+   "verdict": "same",
+   "date": "2026-12-15 21:39",
+   "candidate": "C-061",
+   "role": "visual",
+   "batch": "fe4d67dabc193266d1e00f849a60d871",
+   "key_sha256": "47836db8a1d9386327ba403baca194a381161e43692466225007d5aea8ab2b0e",
+   "answers_sha256": "a1c70dd31d20b202a13935629e93c4b79832215e0e47ac566471a25abe39e69e"
+  },
+  {
+   "result": "pass",
+   "verdict": "same",
+   "date": "2026-12-15 21:40",
+   "candidate": "C-061",
+   "role": "goal",
+   "batch": "d00ce8621a6baa668e583b162be15934",
+   "key_sha256": "60039de2c462540c3e639e2a177c3627ee91591393912e15072a094d64c8aec3",
+   "answers_sha256": "555c753576129bebf886a254b3ee6657a7cf4b657259128200cc22c93a225313"
   }
  ],
  "baseline": "C-050",
@@ -4345,6 +4416,11 @@
    "date": "2026-12-15 21:30",
    "after": "C-060",
    "words": "Approved, proceed with continuous downstream grading on LP-E031. Keep C-060 relief and preserve all 103 crossing elevations, receiving locations, authored rivers, water levels and protected catchments. Surface any conflicts to me."
+  },
+  {
+   "date": "2026-12-15 21:37",
+   "after": "C-061",
+   "words": "Proceed with improving smaller valley definition on LP-E031 under normal lighting. Keep C-061 drainage and relief and preserve all 103 crossing elevations, receiving locations, authored rivers, water levels and protected catchments."
   }
  ],
  "required_verify_checks": {

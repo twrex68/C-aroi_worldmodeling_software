@@ -1,0 +1,24 @@
+Traceback (most recent call last):
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\.claude\worktrees\obligations-registry\ChatGPT\world_model\evidence\valley63\worker.py", line 129, in <module>
+    result=shape(before,legacy,area,lock,50.)
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\.claude\worktrees\obligations-registry\ChatGPT\world_model\evidence\valley63\valley_sides.py", line 59, in shape
+    restore(z.ravel(),result.ravel(),q.ravel(),q.ravel()==np.arange(z.size),z.shape[1])
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\ChatGPT\world_model\.venv\Lib\site-packages\numba\core\dispatcher.py", line 422, in _compile_for_args
+    error_rewrite(e, 'typing')
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\ChatGPT\world_model\.venv\Lib\site-packages\numba\core\dispatcher.py", line 363, in error_rewrite
+    raise e.with_traceback(None)
+numba.core.errors.TypingError: Failed in nopython mode pipeline (step: nopython frontend)
+Invalid use of getiter with parameters (Tuple(int64, int64, int32))
+
+During: typing of intrinsic-call at C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\.claude\worktrees\obligations-registry\ChatGPT\world_model\evidence\valley63\valley_sides.py (88)
+
+File "ChatGPT\world_model\evidence\valley63\valley_sides.py", line 88:
+def restore(z, h, q, fixed, width):
+    <source elided>
+            if winner==q[i]:continue
+            for j in (i,winner,q[i]):
+            ^
+
+During: Pass nopython_type_inference

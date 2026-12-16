@@ -1,3 +1,5 @@
+**15 December 2026. LP-E031 smaller valleys C-062 failed.** Both C-061 reviews passed controls and found similar appearance to C-060. C-062 raised measured contrast slightly but changed 1,234 flow links and left 138 pits. Final repair failed to compile. Keep C-061. See ChatGPT/world_model/evidence/valley63/REPORT.txt.
+
 **15 December 2026. LP-E031 continuous grading C-061.** All 103 crossing paths and levels held. No dry pits or straight runs of 1 km remained. Local runoff from 5,707 cells entered the same branch at different locations. Diagnostic plate closed at the release limit. See ChatGPT/world_model/evidence/grade62/REPORT.txt.
 
 **15 December 2026. LP-E031 adaptive uplands and tributaries C-060.** All 103 elevations, ordered routes and exact destinations pass, along with relief, texture, protected sets and stages. Three long straight reaches remain. Diagnostic closed as failed. See ChatGPT/world_model/evidence/adapt61/REPORT.txt and verify_r3/out/normal.png in that round.
