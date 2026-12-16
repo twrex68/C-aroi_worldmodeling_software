@@ -556,6 +556,16 @@
    "review_tokens_each": null,
    "from_index": 59,
    "automatic_progress": false
+  },
+  {
+   "date": "2026-12-15 21:30",
+   "candidates": 1,
+   "seconds": 900,
+   "words": "Approved, proceed with continuous downstream grading on LP-E031. Keep C-060 relief and preserve all 103 crossing elevations, receiving locations, authored rivers, water levels and protected catchments. Surface any conflicts to me.",
+   "review_tokens": null,
+   "review_tokens_each": null,
+   "from_index": 60,
+   "automatic_progress": false
   }
  ],
  "candidates": [
@@ -3438,6 +3448,37 @@
    "seconds": 88.0,
    "failure": "Three generated reaches still run straight for 1.10 to 1.30 km. All 103 elevations, directions, exact endpoints and orders, both protected sets, water, all relief and texture checks pass. See adapt61/REPORT.txt.",
    "diagnostic_plate": "ChatGPT/world_model/evidence/adapt61/verify_r3/out/normal.png"
+  },
+  {
+   "id": "C-061",
+   "lane": "plain",
+   "state": "plate",
+   "opened": "2026-12-15 21:30",
+   "parent": "C-060",
+   "defect": "Long straight channels persist where local bend edits strand donors",
+   "change": "Grade the connected downstream channels, their incoming flanks and common receiving paths together at the C-060 relief",
+   "thread": "T-049",
+   "round": 1,
+   "fixes": 1,
+   "automatic_progress": false,
+   "goal_format": "legacy",
+   "fix_notes": [
+    "Choose bend side and width using clearance to fixed donor stencils, taper bank adjustments before those stencils, and keep downstream escape open."
+   ],
+   "closed": "2026-12-15 21:36",
+   "seconds": 39.0,
+   "plate": "ChatGPT/world_model/evidence/grade62/verify_r1/out/COMPARISON.png",
+   "surface": "ChatGPT/world_model/evidence/grade62/build_r2/out/surface.npz",
+   "claims": "ChatGPT/world_model/evidence/grade62/verify_r1/out/CLAIMS.json",
+   "verify": {
+    "report": "ChatGPT/world_model/evidence/grade62/verify_r1/out/VERIFY.json",
+    "report_sha256": "78d5c13f1a0f772fa18badd953bc1d00fe318ef5bf295a787fe54870fb96c450",
+    "passed": true,
+    "claims_supported": true,
+    "summary": "103 exact crossings and paths. Both protected basins unchanged. Zero flagged straight runs.",
+    "tokens": null
+   },
+   "checks": "pass"
   }
  ],
  "review_installation_pending": false,
@@ -4299,6 +4340,11 @@
    "date": "2026-12-15 21:21",
    "after": "C-059",
    "words": "Approved, proceed with reorganizing tributaries and adapting uplands to existing relief on LP-E031. Preserve all 103 crossing elevations, receiving locations, authored rivers, water levels and protected catchments. Surface any conflicts to me."
+  },
+  {
+   "date": "2026-12-15 21:30",
+   "after": "C-060",
+   "words": "Approved, proceed with continuous downstream grading on LP-E031. Keep C-060 relief and preserve all 103 crossing elevations, receiving locations, authored rivers, water levels and protected catchments. Surface any conflicts to me."
   }
  ],
  "required_verify_checks": {
