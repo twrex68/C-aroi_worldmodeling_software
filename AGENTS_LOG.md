@@ -1,3 +1,5 @@
+**16 December 2026. C-069 mobile beds.** Screened 19 registered lines under the new 20 km east/west and 10 km north/south limits. Generated drainage kept every required connection, stage and basin. Straight runs fell from 44 to 29 but smaller valleys lost depth and contrast. Candidate failed. See ChatGPT/world_model/evidence/migrate72/REPORT.txt.
+
 **16 December 2026. C-068 three-basin erosion.** All 2,337 paths, 1,527 district crossings and 3,836,160 outlet assignments held. Long runs fell from 113 to 44. Thirty avoid both controls and guard bands. Terrain quality remains open. See ChatGPT/world_model/evidence/erosion71/REPORT.txt.
 
 **16 December 2026. C-067 three-basin fine routing.** Both C-066 reviews rated the views unchanged. C-067 retained 2,337 physical receiver links and drained all 3,836,160 samples. Morphology failed on 113 long runs. C-061 held. See ChatGPT/world_model/evidence/fine70/REPORT.txt.

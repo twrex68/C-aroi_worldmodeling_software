@@ -636,6 +636,16 @@
    "review_tokens_each": null,
    "from_index": 67,
    "automatic_progress": false
+  },
+  {
+   "date": "2026-12-16 08:56",
+   "candidates": 1,
+   "seconds": 900,
+   "words": "Allow for th migration of channel beds. Even on authored rivers actual beds can wander by a few dozen kilometers from the markings on the map. Those are continent/world scale, and fine detail will vary. The general direction and shape should stay as authored but the actual channel bed can vary in a range of up to 20 km east/west of the authored line and up to 10km north/south. This SHOULD NOT broadly change the rivers direction and form from the continent scale view, but the local route and meander can vary. For unauthorer rivers and drainage there is more latitude. Surface conflicts and questions to me and proceed with repair and update as proposed",
+   "review_tokens": null,
+   "review_tokens_each": null,
+   "from_index": 68,
+   "automatic_progress": false
   }
  ],
  "candidates": [
@@ -3772,6 +3782,28 @@
    "seconds": 125.0,
    "failure": "All required links, receiving stages and fine outlet assignments retained. 44 straight runs remain, 30 clear of controls and guard bands. Longest 2.113 km.",
    "diagnostic_plate": "ChatGPT/world_model/evidence/erosion71/compare_r1/out/comparison.png"
+  },
+  {
+   "id": "C-069",
+   "lane": "join",
+   "state": "failed",
+   "opened": "2026-12-16 08:56",
+   "parent": "C-068",
+   "defect": "Intermediate beds freeze before erosion",
+   "change": "Move beds in response to erosion and lateral relief while preserving required controls. Check separate authored river displacement and continental shape rules.",
+   "thread": "T-057",
+   "round": 1,
+   "fixes": 2,
+   "automatic_progress": false,
+   "goal_format": "legacy",
+   "fix_notes": [
+    "30 long runs, 29 begin on the constrained network. Remove redundant raster corners, propagate outer-bank erosion into the neighboring slopes and allow mobility to respond to bank relief over multiple widths.",
+    "The broader motion proposed a path beyond the south edge. Reject out-of-window proposals before indexing, including negative coordinates, and keep the inherited course when no safe alternative exists."
+   ],
+   "closed": "2026-12-16 09:05",
+   "seconds": 124.0,
+   "failure": "29 long straight runs remain, 22 clear of controls and guards. Median minor valley depth fell from 5.32 to 4.33 m and normal light contrast weakened. All 2337 required links, 1527 crossings, stages and basin labels hold.",
+   "diagnostic_plate": "ChatGPT/world_model/evidence/migrate72/verify_r3/out/normal.png"
   }
  ],
  "review_installation_pending": false,
@@ -4718,6 +4750,11 @@
    "date": "2026-12-15 22:22",
    "after": "C-064",
    "words": "Approved, proceed with shared regional drainage and test terrain generation across an actual district boundary. Keep C-061 intact, preserve authored geography and drainage controls, and surface any conflicts to me."
+  },
+  {
+   "date": "2026-12-16 08:56",
+   "after": "C-068",
+   "words": "Allow for th migration of channel beds. Even on authored rivers actual beds can wander by a few dozen kilometers from the markings on the map. Those are continent/world scale, and fine detail will vary. The general direction and shape should stay as authored but the actual channel bed can vary in a range of up to 20 km east/west of the authored line and up to 10km north/south. This SHOULD NOT broadly change the rivers direction and form from the continent scale view, but the local route and meander can vary. For unauthorer rivers and drainage there is more latitude. Surface conflicts and questions to me and proceed with repair and update as proposed"
   }
  ],
  "required_verify_checks": {
