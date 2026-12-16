@@ -1,3 +1,5 @@
+**15 December 2026. LP-E031 crossing reconciliation.** All 89 regional links checked. X67 stops dry instead of reaching X31. Both protected reverse sets remain exact. No drainage changes. See ChatGPT/world_model/evidence/links89/REPORT.txt and pack_r1/out/LP-E031-crossings.ods.
+
 **15 December 2026. Connected terrain research review.** All three methodological reviewers support a bounded evidence-only reconciliation of LP-E031. Retain C-050 drainage and C-051 texture. No release or harness change. Start with ChatGPT/world_model/evidence/reset15/START.txt for the 43 reference pointers, search ledger, revised architecture and verification.
 
 **15 December 2026. C-056 LP-E031 regional trial failed.** Three branches reach a shared junction. Both control catchments gain one outside donor. Receiver, bed, crossing, relief and straight-run checks fail. Two repairs consumed. Keep C-050. See ChatGPT/world_model/evidence/through56/REPORT.md.
