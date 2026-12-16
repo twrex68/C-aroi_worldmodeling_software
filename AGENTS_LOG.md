@@ -1,3 +1,5 @@
+**15 December 2026. C-064 LP-E019 connected panels.** Automatic relief limiting held drift to 0.814 percent. All 206,241 shared samples matched in both assembly orders. Authored controls and C-061 held. Expanding the solve changed generated drainage destinations before slope shaping. See ChatGPT/world_model/evidence/overlap66/REPORT.txt.
+
 **15 December 2026. C-063 LP-E019 connected transfer held.** No resolved flow link changed in the slope pass. A 1.25 km western edge run and 1.59 percent regional relief change failed the full transfer. C-061 is intact. Controller stopped after two failed candidates. See ChatGPT/world_model/evidence/transfer65/REPORT.txt.
 
 **15 December 2026. Reusable slope solver validated on LP-E031 and LP-E024.** Both receiver index widths passed five synthetic tests. Three real windows held every flow link and all locked heights. Contrast gains were modest. All 17 C-061 inventory hashes matched. No new candidate. See ChatGPT/world_model/evidence/slope64/REPORT.txt.

@@ -586,6 +586,16 @@
    "review_tokens_each": null,
    "from_index": 62,
    "automatic_progress": false
+  },
+  {
+   "date": "2026-12-15 22:09",
+   "candidates": 1,
+   "seconds": 900,
+   "words": "Approved, restore automatic relief limiting and proceed with testing terrain generation across overlapping connected panels. Keep C-061 intact, preserve authored geography and drainage controls, and surface any conflicts to me.",
+   "review_tokens": null,
+   "review_tokens_each": null,
+   "from_index": 63,
+   "automatic_progress": false
   }
  ],
  "candidates": [
@@ -3558,6 +3568,37 @@
    "seconds": 45.0,
    "failure": "LP-E019 unchanged transfer held. One 1250 m straight run adjacent to west boundary predates slope solver. Full strength raises southeast median relief 1.59 percent. All resolved links preserved.",
    "diagnostic_plate": "ChatGPT/world_model/evidence/transfer65/verify_r1/out/normal.png"
+  },
+  {
+   "id": "C-064",
+   "lane": "plain",
+   "state": "plate",
+   "opened": "2026-12-15 22:09",
+   "parent": "C-063",
+   "defect": "Panel boundaries may redirect generated channels and slope shaping exceeded relief limits",
+   "change": "Solve connected drainage beyond the west edge and apply one automatic relief limit to overlapping panels",
+   "thread": "T-052",
+   "round": 1,
+   "fixes": 1,
+   "automatic_progress": false,
+   "goal_format": "legacy",
+   "fix_notes": [
+    "Preserve original heights on every retained exterior edge. The first wider solve changed 216 dry perimeter samples while all water stages held."
+   ],
+   "closed": "2026-12-15 22:15",
+   "seconds": 106.0,
+   "plate": "ChatGPT/world_model/evidence/overlap66/verify_r2/out/COMPARISON.png",
+   "surface": "ChatGPT/world_model/evidence/overlap66/build_r3/out/surface.npz",
+   "claims": "ChatGPT/world_model/evidence/overlap66/verify_r2/out/CLAIMS.json",
+   "verify": {
+    "report": "ChatGPT/world_model/evidence/overlap66/verify_r2/out/VERIFY.json",
+    "report_sha256": "643717302683dd988d11439c2c231ba8b3431dd197a2ce9cb38270cc9077a799",
+    "passed": true,
+    "claims_supported": true,
+    "summary": "[]",
+    "tokens": null
+   },
+   "checks": "pass"
   }
  ],
  "review_installation_pending": false,
@@ -4454,6 +4495,11 @@
    "date": "2026-12-15 22:01",
    "after": "C-062",
    "words": "Approved, retain the reusable slope solver and proceed with broader terrain generation. Keep C-061 intact, preserve authored geography and drainage controls, and surface any conflicts to me."
+  },
+  {
+   "date": "2026-12-15 22:09",
+   "after": "C-063",
+   "words": "Approved, restore automatic relief limiting and proceed with testing terrain generation across overlapping connected panels. Keep C-061 intact, preserve authored geography and drainage controls, and surface any conflicts to me."
   }
  ],
  "required_verify_checks": {
