@@ -1,3 +1,5 @@
+**15 December 2026. LP-E031 adaptive uplands and tributaries C-060.** All 103 elevations, ordered routes and exact destinations pass, along with relief, texture, protected sets and stages. Three long straight reaches remain. Diagnostic closed as failed. See ChatGPT/world_model/evidence/adapt61/REPORT.txt and verify_r3/out/normal.png in that round.
+
 **15 December 2026. LP-E031 valley construction C-059.** The 96 km terrain retains all 103 shared controls and 33,160 links. Both catchments and wet levels pass. Excess relief and 37 straight runs fail. See ChatGPT/world_model/evidence/valley60/REPORT.txt and verify_r2/out/normal.png in that round.
 
 **15 December 2026. LP-E031 routing-only check.** All 103 shared elevations, ordered routes and destinations pass on sparse profiles. No terrain rebuild. 19 distinct straight runs remain and proposed profiles fall as much as 149.59 m below C-057. See ChatGPT/world_model/evidence/routing59/REPORT.txt.

@@ -546,6 +546,16 @@
    "review_tokens_each": null,
    "from_index": 58,
    "automatic_progress": false
+  },
+  {
+   "date": "2026-12-15 21:21",
+   "candidates": 1,
+   "seconds": 900,
+   "words": "Approved, proceed with reorganizing tributaries and adapting uplands to existing relief on LP-E031. Preserve all 103 crossing elevations, receiving locations, authored rivers, water levels and protected catchments. Surface any conflicts to me.",
+   "review_tokens": null,
+   "review_tokens_each": null,
+   "from_index": 59,
+   "automatic_progress": false
   }
  ],
  "candidates": [
@@ -3406,6 +3416,28 @@
    "seconds": 92.0,
    "failure": "All 103 elevations, directions and destinations, all 33160 sparse links, water and both protected sets pass. Final relief is excessive and 37 straight runs remain, including 18 on fixed channels. See valley60/REPORT.txt.",
    "diagnostic_plate": "ChatGPT/world_model/evidence/valley60/verify_r2/out/normal.png"
+  },
+  {
+   "id": "C-060",
+   "lane": "plain",
+   "state": "failed",
+   "opened": "2026-12-15 21:21",
+   "parent": "C-059",
+   "defect": "Straight feeder runs and excessive relief in terrain already dissected by regional channels",
+   "change": "Reorganize intermediate tributaries and adapt the upland contribution to existing relief while retaining registered stages and receiving locations",
+   "thread": "T-048",
+   "round": 1,
+   "fixes": 2,
+   "automatic_progress": false,
+   "goal_format": "legacy",
+   "fix_notes": [
+    "Stop donor protection at the registered channel, release superseded beds, and regrade the open tributary tails before retracing exact crossings.",
+    "Apply reach-scale cross-section transport with independent neighborhood drainage checks. Reject any bend that captures a neighboring receiver or introduces a dry sink. Release tails outside protected stencils."
+   ],
+   "closed": "2026-12-15 21:28",
+   "seconds": 88.0,
+   "failure": "Three generated reaches still run straight for 1.10 to 1.30 km. All 103 elevations, directions, exact endpoints and orders, both protected sets, water, all relief and texture checks pass. See adapt61/REPORT.txt.",
+   "diagnostic_plate": "ChatGPT/world_model/evidence/adapt61/verify_r3/out/normal.png"
   }
  ],
  "review_installation_pending": false,
@@ -4262,6 +4294,11 @@
    "date": "2026-12-15 21:03",
    "after": "C-058",
    "words": "Approved, proceed with building valley floors, slopes and divides around the verified drainage on LP-E031. Keep all 103 crossing elevations and preserve authored rivers, water levels and protected catchments. Surface any conflicts to me."
+  },
+  {
+   "date": "2026-12-15 21:21",
+   "after": "C-059",
+   "words": "Approved, proceed with reorganizing tributaries and adapting uplands to existing relief on LP-E031. Preserve all 103 crossing elevations, receiving locations, authored rivers, water levels and protected catchments. Surface any conflicts to me."
   }
  ],
  "required_verify_checks": {

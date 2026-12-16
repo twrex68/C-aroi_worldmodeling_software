@@ -1,0 +1,27 @@
+C-060   •   LP-E031   •   15 December 2026
+Use build_r3 and verify_r3. The sole failed check on the saved surface is the straight-run limit. No changes to production or the approved sources. The controller's single release and two repairs are spent.
+
+What changed
+The diagnostic starts from C-059. It estimates regional 1 km relief in the saved terrain and its pre-sculpt grade, with reference variability from C-050 and C-051. The resulting gain reduces uplift where grading already accounts for much of the local relief. This is a reference-guided test on one district. Its transfer to areas lacking reference coverage is untested. The central target field fades to a 45 m context assumption outside reference support. It uses no individual terrain coordinates to tune relief.
+Intermediate tributaries can move between fixed contacts. Each proposed arc transports surrounding slopes, interpolates the fall by distance, and regrades the neighborhood within an unchanged collar. The solver checks both banks, downstream escape and neighboring receivers before accepting the local change. It then retraces the complete saved terrain. The result includes 36 reach edits relative to the relief-adjusted surface, 18 on the previous verified network. Of 33,160 prior directed links, 241 differ across 29 registered intervals. See verify_r3/out/proof.json for old and new receivers.
+
+Results
+The 96 km surface sampled at 50 m preserves all 103 crossing elevations, directions, crossing sequences and exact receiving cells. All 59 incoming and 44 outgoing crossings passed. Both protected catchments (6,887 and 38,419 cells) have unchanged heights and receivers and zero outside contributors. All 11,407 wet samples have unchanged levels and can reach the downstream continuation. All 3,678,790 dry nonterminal cells drain. All 44 outer controls and four overlapping face checks passed. The original 89 crossings of the separate 64 km domain were not requalified.
+No registered ink intersects the 96 km footprint. Both observed layers remain over 92 km clear. The seven provisional approaches retain their receiving point. The registry warnings about 45 unlocated rows and 15 unresolved corridors remain. No new authored conflict was detected.
+Median 1 km relief in metres, C-059 to C-060
+Full review    55.42 to 45.09
+Northwest      50.70 to 48.57
+Southeast      56.09 to 34.69
+All three pass the joint C-050 and C-051 gates. Southeast fine variation passes its upper limit, dropping from 0.400 to 0.229 m. At native scale the southeast looks gentler, with some smaller valleys still faint. A short sharp mark remains between the two rivers south of center. Numerical passes do not confer visual acceptance.
+
+Conflict history and remaining limit
+build_r1 rejected seven new dry pits and saved the adjusted uplands without those bends. build_r2 rejected a joint trial when 2040 and 2041 reached [394,1920]. Both now reach their original [513,1669] at unchanged crossing levels. These were rejected internal trials, recorded in events.json. All supervised jobs exited normally.
+Long straight runs fell from 37 to three across the context and from nine to three in the central view. All three are outside the protected masks and their two-cell margins. They lie along generated continuations downstream of the donor stencils, where the final tested moves introduced pits. There is no evidence the author must move a control. Do not accept failed bends. If revisited, test continuous downstream grading through the full receiving reach rather than another local adjustment.
+Normal review crop coordinates, row then column, zero-based
+1,300 m     [215,303] to [215,329]
+1,273 m     [142,226] to [160,244]
+1,100 m     [135,160] to [135,182]
+See verify_r3/out/normal.png, context.png, runs.json and shared_elevations.csv. Coordinates in the CSV refer to the 1,921-square context. The register's previous_height_m and next_height_m are measured neighbors. The results.json generic delta fields retain the historical C-057 comparison. Use comparison.json for changes to the verified route network.
+
+Reproduction
+Start from 50b13e762 with local hash-bound inputs. The 61 in adapt61 distinguishes this evidence round from valley60. Use the per-job source snapshots and supervised launcher in a fresh round. survey_r1/out/class.json lists context start, protected, pinned, guarded tail, network, confluence and rim counts in verify_r2 run order. Seven jobs consumed 87.07 s, charged 88 s, with 300,416,745 bytes in owned outputs. See jobs.csv and identities.csv for accounting and locally retained binary hashes.
