@@ -1,3 +1,5 @@
+**15 December 2026. LP-E031 basin-first diagnostic C-057.** X67 reaches X31 and the eastern confluence. Both protected catchments and original water levels are exact. Excess relief and texture fail. Outer exits remain provisional. Batch closed. See ChatGPT/world_model/evidence/basin57/REPORT.txt.
+
 **15 December 2026. LP-E031 crossing reconciliation.** All 89 regional links checked. X67 stops dry instead of reaching X31. Both protected reverse sets remain exact. No drainage changes. See ChatGPT/world_model/evidence/links89/REPORT.txt and pack_r1/out/LP-E031-crossings.ods.
 
 **15 December 2026. Connected terrain research review.** All three methodological reviewers support a bounded evidence-only reconciliation of LP-E031. Retain C-050 drainage and C-051 texture. No release or harness change. Start with ChatGPT/world_model/evidence/reset15/START.txt for the 43 reference pointers, search ledger, revised architecture and verification.
