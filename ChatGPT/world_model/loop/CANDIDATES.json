@@ -626,6 +626,16 @@
    "review_tokens_each": null,
    "from_index": 66,
    "automatic_progress": false
+  },
+  {
+   "date": "2026-12-16 08:16",
+   "candidates": 1,
+   "seconds": 900,
+   "words": "Approved, proceed with letting terrain and erosion shape tributaries across the three basins. Keep C-061 intact, preserve authored geography, protected catchments, required connections, receiving elevations and outlets, and surface conflicts.",
+   "review_tokens": null,
+   "review_tokens_each": null,
+   "from_index": 67,
+   "automatic_progress": false
   }
  ],
  "candidates": [
@@ -3740,6 +3750,28 @@
    "seconds": 161.0,
    "failure": "Physical readback recovered all 2337 receiving links and all three outlets. 113 straight runs of at least 1 km remain, 87 starting on fixed guides. Normal light shows repeated aligned hollows and flat areas.",
    "diagnostic_plate": "ChatGPT/world_model/evidence/fine70/verify_r3/out/normal.png"
+  },
+  {
+   "id": "C-068",
+   "lane": "join",
+   "state": "failed",
+   "opened": "2026-12-16 08:16",
+   "parent": "C-067",
+   "defect": "Raster guides dominate tributary shape and impose repeated straight runs",
+   "change": "Use terrain-driven path selection between controls and drainage-area dependent erosion, preserving full catchment membership and receiving heights.",
+   "thread": "T-056",
+   "round": 1,
+   "fixes": 2,
+   "automatic_progress": false,
+   "goal_format": "legacy",
+   "fix_notes": [
+    "Replace raster shortest path tangents with continuous terrain-following curves. Construct valley sides toward the new grades before erosion and preserve protected interfaces.",
+    "Use drainage-area dependent incision with downstream integration, variable resistance across the surface and distinct slope breaks at receiving channels. Compare to the previous general solution."
+   ],
+   "closed": "2026-12-16 08:24",
+   "seconds": 125.0,
+   "failure": "All required links, receiving stages and fine outlet assignments retained. 44 straight runs remain, 30 clear of controls and guard bands. Longest 2.113 km.",
+   "diagnostic_plate": "ChatGPT/world_model/evidence/erosion71/compare_r1/out/comparison.png"
   }
  ],
  "review_installation_pending": false,

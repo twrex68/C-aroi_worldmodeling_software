@@ -1,0 +1,23 @@
+C-068 | Terrain-led tributaries on three basins | 16 December 2026
+
+Engineering retention only. The full-window straightness check failed after two repairs. No terrain acceptance, whole-sheet dispatch or production change. All 17 grade62 identities matched.
+
+Inputs and controls
+The fine70 contact has three separate coastal outlets at approximately 50 m pitch. The initial network supplies controls, existing physical links, terrain and a label for every fine cell. All native samples, protected terminal labels, inlets, outlets, and the district interface remain bound. Existing river, range and detailed exclusion checks run before loading the terrain. The 14 disputed native samples retain the prior physical assignments and elevations. Original index-distance records remain separate. Unlocated registry and unresolved corridor warnings still limit coverage.
+
+Method
+Use lower regional ground and variations in erodibility to select routes between retained controls. Fit continuous paths and reject disconnections or collisions. The resulting bed sets the base for surrounding slopes. Recompute flow on the planetary transform between stream-power steps. Implicit downstream integration with drainage area and hillslope smoothing evolves the free terrain. The chosen stream-power coefficients, uplift and four iterations are diagnostic assumptions. They are not a dated history or regional calibration. Path selection precedes erosion. During erosion the selected bed is fixed and secondary runoff may reorganize. This restriction still goes beyond the required ports.
+
+Reused the existing priority flood, terrain fabric, contributing area and physical routing implementations. Research pointers are in evidence/reset15/library.json, particularly S18, S20, S22, S24 and S25. The first raster search in fluvial.py made straight runs worse at 405. continuous.py reduced that to 86 but weakened measured valleys. incision.py is the last pass. It changes 2,342 of 3,043 eligible path segments. No individual location or channel is tuned.
+
+Readback
+All 3,836,160 cells retained their basin. The three terminal counts remain 441,181, 1,704,505 and 1,690,474. All 2,337 control paths and 1,527 fine crossing links pass with exact receiving levels. Independent saved-height routing counted 2,597,393 local receiver changes. The verification joins the fine graph to its native exterior, checks strict descent and walks all required connections. The comparison worker separately checks a known three-node implicit step and repeats the control comparisons.
+
+Median 1 km relief increased from 13.78 to 24.27 m. At small tributaries, median depth relative to the two flanks 200 m away rose from 2.80 to 5.32 m. Mean opposing-side brightness difference rose from 1.65 to 2.13. Sections sample the current network for each build, not matched individual sites. Maximum gradient estimate rose from 9.94 to 12.80 degrees. Under normal light some valleys are clearer, but regular grooves and weak broad areas remain. Straight runs of at least 1 km fell from 113 to 44, with 37 interior. The longest increased from 1.996 to 2.113 km.
+
+See compare_r1/out/comparison.png, verify_r3/out/normal.png and verify_r3/out/basins.png. The overlay shows catchments and drainage, not permanent water. Network arrays and images are local with hashes in identities.csv.
+
+Conflict audit
+Of 44 remaining runs, 13 touch a control and two touch a guard band. Thirty touch neither. Fifteen are entirely inherited and 28 lie mostly on solver-fixed bed without touching a control. These categories overlap. Keep required grades and interfaces. A next architectural test should allow intermediate beds to migrate as flow accumulates. This evidence gives no reason to relax authored constraints.
+
+Eight owned jobs used 124.25 seconds and 147,140,192 output bytes. Controller recorded 125 seconds and stopped on the batch limit and two consecutive failures without a qualifying plate.
