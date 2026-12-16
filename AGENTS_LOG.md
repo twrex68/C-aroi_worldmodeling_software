@@ -1,3 +1,5 @@
+**15 December 2026. Shared outlet elevations.** All three coastal catchments retained their original receivers after bounded relief generation under each routing convention. Fourteen inherited disagreements remain frozen. Separate 50 m checks preserved the 43 sinks. C-061 intact. See ChatGPT/world_model/evidence/ports69/REPORT.txt.
+
 **15 December 2026. C-066 catchment checks.** A fresh 80 km LP-E024 and LP-E023 contact passes internal checks. All 25 secondary donors cross, one exterior continuation is uphill and three older donors have similar conflicts. C-061 held. See ChatGPT/world_model/evidence/basin68/REPORT.txt.
 
 **15 December 2026. C-065 regional drainage.** LP-E008 and LP-E024 retained the protected river margin. LP-E024 and LP-E023 matched all 206,241 overlap samples. Three straight runs failed and six secondary native crossings lack nearby comparable drainage. C-061 held. See ChatGPT/world_model/evidence/regional67/REPORT.txt.
