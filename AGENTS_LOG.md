@@ -1,3 +1,5 @@
+**15 December 2026. Connected terrain research review.** All three methodological reviewers support a bounded evidence-only reconciliation of LP-E031. Retain C-050 drainage and C-051 texture. No release or harness change. Start with ChatGPT/world_model/evidence/reset15/START.txt for the 43 reference pointers, search ledger, revised architecture and verification.
+
 **15 December 2026. C-056 LP-E031 regional trial failed.** Three branches reach a shared junction. Both control catchments gain one outside donor. Receiver, bed, crossing, relief and straight-run checks fail. Two repairs consumed. Keep C-050. See ChatGPT/world_model/evidence/through56/REPORT.md.
 
 **14 December 2026. C-055 LP-E031 reach test.** Exact drainage, relief and texture passed. Median grade change failed and continuous breaks regressed against C-053 and the fixed-geometry control. Two consecutive failed candidates. See ChatGPT/world_model/evidence/reach55/REPORT.md.
