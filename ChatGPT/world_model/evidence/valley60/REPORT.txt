@@ -1,0 +1,27 @@
+LP-E031   •   C-059   •   15 December 2026
+Use build_r3 and verify_r2. Closed as failed for relief and straightness. No change to production, baselines, authored controls or harness. The directory name valley60 distinguishes this terrain run from the earlier routing59 preflight. The controller ID is C-059.
+
+Result
+The single connected 96 km terrain at 50 m preserves every one of the 33,160 verified channel links including the downstream continuation. Independently traced all 103 shared crossing heights, directions, ordered routes and exact saved endpoints. All 11,407 original wet samples retain their levels and can reach the downstream continuation. Every nonterminal dry cell descends to wet ground or one of 44 outward controls. Four overlapping strips agree on all shared faces. This proves local continuity only. No claim about the entire sea route or the separate 89 crossings of the smaller domain.
+
+The protected sets of 6,887 and 38,419 cells have unchanged heights and receivers with zero new external donors. The seven provisional approaches from routing59 keep their saved contact. Neither registered authored river layer has observations inside this footprint. Minimum observed clearance exceeds 92 km. The registry warnings of 45 unlocated rows and 15 unresolved corridors stand. No evidence of a new authored conflict.
+
+Review
+Open verify_r2/out/normal.png at native scale, then context.png. The middle 40 km is extracted from the complete surface under the same normal light. The repeated trenches of C-058 are less prominent. Intervening hills are more continuous, though a short sharp mark remains between the rivers south of center. Broad repeating valleys remain in the southern context. The central rivers still read as nearly parallel for long distances. No visual acceptance.
+
+Diagnosis
+Initial slopes grow from the shared profiles and wet surfaces under spatially varying resistance. They meet across common divides before the dry drainage check. build_r1 stopped because its mask test incorrectly rejected 118 preexisting wet samples in the donor buffers. They agree exactly in height, with zero dry overlap and zero overlap inside the catchments. build_r2 verified drainage but left flat expanses and narrow cuts. build_r3 includes protected approaches in the initial slope growth, widens the shoulders of necessary outlet paths and applies the existing rolling-divide constructor on intervening ground. The largest initial spill correction fell from 96.55 to 61.62 m. This excludes the final sculpting changes.
+
+Median 1 km relief in metres from audit_r1/out/relief.json, in order of proposal, initial grading, final terrain and C-051 reference
+Full review      31.97     30.80     55.42     46.06
+Northwest        27.44     18.95     50.70     49.35
+Southeast        39.63     39.37     56.09     36.07
+The northwest is within 5 percent of C-051 but above the joint gate against C-050 at 47.64 m. Initial grading leaves 16.57 percent of northwest windows below 5 m of relief. The upland pass reduces this to 0.06 percent while exceeding the southeast relief target. The fine texture check passes.
+
+At 1 km² contributing area, 37 straight runs reach 1 km across the 96 km square, longest 1.344 km. Eighteen contain at least a kilometre of verified links, 19 are entirely generated. Of nine visible runs, eight are generated and one is inherited. See audit_r1/out/source_runs.json. Direct comparison with the preflight count of 19 would ignore the contributing-area filter. The prior C-058 terrain gave 424 full runs and 29 visible under the same terrain test.
+
+Next decision
+Retain the shared elevations, endpoint order and protected controls. Reduce the change in relief introduced by the final pass where the initial surface already has substantial relief. Address the free tributaries in that same construction. A zero straight-run result is impossible with every inherited link frozen. Any later revision of intermediate channel geometry needs a new routing check before terrain. Do not change authored reaches to meet a straightness test.
+
+Reproduction
+Start at e018f75ec with the hash-bound local inputs. The supervised launcher stores a source snapshot per job. build_r3/out/stages.npz contains the proposal, growth and graded surfaces. verify_r2/out/proof.json and crossings.json record saved-surface checks. audit_r1 independently remeasures stage relief and attributes straight runs. Six jobs used 91.95 s charged as 92 s and 250,311,544 output bytes. jobs.csv and identities.csv retain accounting and binary hashes. The one-candidate release and both repairs are spent.
