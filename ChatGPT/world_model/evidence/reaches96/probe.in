@@ -1,0 +1,25 @@
+rows=list(csv.DictReader((prev/'check_r1/out/terminal.csv').open()))
+pts=np.array([[int(v[k]) for v in rows] for k in ('y','x')])
+n=np.array([int(v['n']) for v in rows])
+i=native_idx(pts)
+ij=np.rint(drawing(pts)).astype(int)
+ridge=in_floor(ij)
+actual=np.load(N/'land_r3/out/terrain.npy',mmap_mode='r')
+l,j=chart(body.shape,box,True)
+stop=body.astype(int);stop[frame(body.shape)]=11
+flow,end,_=native(actual,stop,l,j)
+from scipy.spatial import cKDTree
+traces={k:cKDTree(v) for k,v in paths.items() if k in ('Northeast','West','East','sea','upstream')}
+g=[]
+for k,id in enumerate(i):
+    p=np.ravel_multi_index(tuple(ij[:,k]-box),body.shape)
+    seq=path(flow,p)[::-1]
+    pos=np.array(np.unravel_index(seq,body.shape)).T+box
+    edge=np.rint(lift(pos.T)).astype(int)-o[:,None]
+    outside=np.any((edge<0)|(edge>=np.array(s.shape)[:,None]))
+    name,distance=min(((name,tree.query(pos)[0].min()) for name,tree in traces.items()),key=lambda a:a[1])
+    g.append(dict(n=n[k],y=pts[0,k],x=pts[1,k],group=labels.flat[id],expected=exp.flat[id],floor=int(ridge[k]),
+        enters=int(in_floor(pos.T).any()),height=s.flat[id],outside=int(outside),length=len(seq),
+        near=name,dist=distance,receiver=str(pos[-1].tolist()),last=actual.flat[seq[-1]]))
+table('survey.csv',g)
+save('paths.json',{k:dict(start=v[0],last=v[-1]) for k,v in paths.items()})

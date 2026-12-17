@@ -1,0 +1,50 @@
+from itertools import combinations
+source=E/'basins101/verify_r1/out'
+names=list(read(au/'metrics.json'))[1:]
+baseline=read(source/'base_regional.json')['west_km2']
+pairs=[];flows=[];summary=[]
+for mode in ('free','shared'):
+    arrays={}
+    for name in ['regional']+names:
+        label='base_regional' if name=='regional' else mode+'_'+name
+        f=read(source/(label+'.json'))
+        a=np.load(source/(label+'.npy'),mmap_mode='r')
+        assert np.all(a.flat[p4]==1) and not np.isin(a[edit],[0,11,12]).any()
+        # The graph covers generated land and river cells. The two original
+        # inner-face observations are runoff on the rim, outside its nodes.
+        omitted=pop&(a==0)
+        assert np.array_equal(omitted,pop&face) and omitted.sum()==2==f['core_dry']
+        h,_=surface(name)
+        folder='pilot_r1' if name in ('regional','s173a20') else 'suite_r1'
+        ids=np.flatnonzero(edit).astype(np.int32)
+        q=np.arange(edit.size,dtype=np.int32)
+        with np.load(E/'basins101'/folder/'out'/(label+'.npz')) as arc:q[ids]+=arc['step']
+        grade(h.ravel(),ids,q)
+        audit_rim(label,h,a,f)
+        a=a.copy()
+        for i in np.flatnonzero(omitted):
+            assert not edit.flat[i]
+            path0=trace(h,i)
+            assert terminal(path0)==10 and rim.flat[path0[-1]] and not edit.flat[path0].any()
+            a.flat[i]=10
+        assert not (a[pop]==0).any()
+        assert np.array_equal(a[strokes],ref[strokes])
+        arrays[name]=a
+        ratio=f['west_km2']/baseline
+        Q=np.array([10.,100.,1000.])*ratio
+        for i,(d,q,head,w,s,share,_,__,threshold) in enumerate(solve([45,90],[.035,.035],0.,slopes)):
+            assert min(w,s)>0 and abs(w+s-q)<1e-7
+            flows.append(dict(mode=mode,name=name,reference=[10,100,1000][i],area=f['west_km2'],inflow=q,west=w,sea=s,west_share=share))
+        summary.append(dict(mode=mode,name=name,west_ratio=ratio,ertu_to_sea=f['changes'].get('406',0),sea_to_ertu=f['changes'].get('604',0),
+            core_changed=f['core_changed'],raw_dry=f['natural_dry'],raw_core=f['natural_core'],raw_other=f['natural_resolved_diff'],
+            p2=f['natural_p2'],rim=f['natural_rim'],P4=f['natural_p4'].get('1',0),former_Carrand=f['old_carrand'].get('1',0),former_Ertu=f['old_carrand'].get('4',0)))
+    for amp in (5,20):
+        for left,right in combinations([k for k in names if k.endswith('a'+str(amp))],2):
+            for key,m in [('core',pop),('wide',edit)]:
+                r=metrics(arrays[left],arrays[right],m)
+                t=r.pop('transfers')
+                pairs.append(dict(mode=mode,amp=amp,left=left,right=right,zone=key,ertu_sea=t.get(406,0)+t.get(604,0),**r))
+table('pairs.csv',pairs);table('flow.csv',flows);table('summary.csv',summary)
+
+
+

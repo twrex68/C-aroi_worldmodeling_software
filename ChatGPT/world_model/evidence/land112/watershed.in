@@ -1,0 +1,49 @@
+@njit
+def contributing(z,stop,area,dy,dx):
+    # Provisional catchments span all donor, receiver and adjacent land.
+    m,n=z.shape;flat=z.ravel();seen=stop.ravel().copy()
+    queue=[(0.,np.int64(0))];heappop(queue)
+    for i in np.flatnonzero(seen):heappush(queue,(flat[i],i))
+    g=flat.copy()
+    while queue:
+        h,i=heappop(queue)
+        for v in range(max(-1,-i//n if i>=n else 0),min(2,m-i//n)):
+            for u in range(max(-1,-(i%n)),min(2,n-i%n)):
+                j=i+n*v+u
+                if not seen[j]:
+                    g[j]=max(flat[j],h+.0001)
+                    seen[j]=True
+                    heappush(queue,(g[j],j))
+    q=np.full(g.size,-1,np.int64)
+    for i in np.flatnonzero(~stop.ravel()):
+        best=0.
+        for v in range(-1,2):
+            for u in range(-1,2):
+                j=i+n*v+u
+                if g[j]>=g[i]:continue
+                slope=(g[i]-g[j])/np.hypot(v*dy,u*dx)
+                if slope>best:best=slope;q[i]=j
+        assert q[i]>=0
+    transport(np.argsort(g),q,area,-1,-1,0.)
+    return area.reshape(z.shape)
+
+def interfluves(z,mobile,spacing,a,crest):
+    stop=mobile<.5
+    stop[[0,-1]]=True;stop[:,[0,-1]]=True
+    discharge=contributing(z,stop,a.copy(),spacing[0],spacing[1])
+    channels=(discharge>=10)&~stop
+    dist=nd.distance_transform_edt(~channels,sampling=spacing)
+    sides=5*np.tanh(dist/2.5)**1.3*(1+.18*crest)
+    return nd.gaussian_filter(sides,.55)*mobile
+
+def extend_adjustment(field,mask,change,weight,f):
+    # Extend the change along the outer normal over a native-cell halo.
+    outside=~mask
+    distance,ix=nd.distance_transform_edt(outside,return_indices=True)
+    tmp=np.zeros_like(field);tmp[mask]=change
+    extension=tmp[tuple(ix)]
+    blend=nd.gaussian_filter(extension,.65*f)
+    t=(distance/(2.5*f)).clip(0,1)
+    taper=1-t*t*(3-2*t)
+    amount=(extension*(1-t)+blend*t)*taper*weight
+    field[outside]+=amount[outside]

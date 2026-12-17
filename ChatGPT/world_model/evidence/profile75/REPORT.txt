@@ -1,0 +1,50 @@
+16 December 2026 | Controlled valley and erosion comparisons | LP-E024/E023
+
+Scope
+Engineering replay of one step on C-068. No candidate or production dispatch. The 3,836,160-cell exterior-connected experiment keeps the 14 inherited differences between physical and historical index-based routing separate. Signed controls, waypoint heights, receiving elevations and outlet labels are checked in memory. The same clearance and obligations declaration as flow74 applies. No authored river crosses this window. Unlocated obligations and corridors without extents still limit coverage.
+
+Design
+factor_r1 compares stationary and mobile paths, local and regional physical contributing area, and direct bank lowering off and on. File suffix digits encode movement, regional area and lowering in that order. Every moving case reuses the 2,786 simultaneous proposals from the C-068 graph, already informed by regional area. Local versus regional therefore isolates the area input to eligibility and incision, not path selection. All treatments use a transported descending bed grade, the same erodibility, uplift, incision and diffusion coefficients. Lowering uses pointwise area after rerouting. Historical C-069 used a wider mask and multiple iterations. No claim of reproducing all its losses.
+
+Readback at 56,595 C-068 stations with 1 to 10 km² support on the modeled spine, approximately 200 m on each side. The first pass uses rounded matches. The digits below give median depth in m and mean absolute opposing-side normal-light difference at approximately 125 m.
+Parent  5.402   2.148
+000     5.429   2.121
+001     5.055   2.014
+010     5.429   2.121
+011     5.055   2.014
+100     5.060   1.842
+101     4.707   1.771
+110     5.060   1.842
+111     4.707   1.771
+
+The regional/local incision comparison is structurally limited. On the initial conditioned fixed bed all 6,379 cells receiving upstream flow are locked, including 5,858 between network nodes. Zero unlocked incision factors changed. The moved cases have 6,624 affected cells, also entirely locked. Area changes bank eligibility at 388 to 391 cells before erosion. Across the tests, propagating gross incoming flow on the fine graph agrees with the regional calculation within 2.3e-13 km². This reuses the same upstream graph and does not certify exterior completeness. The experiment cannot establish a lack of sensitivity to discharge.
+
+Matched profile test
+transport_r1 separates setup, conditioning, incision with uplift, smoothing with bed restored, and final conditioning. It compares identity resampling, moving the bed alone, and carrying neighboring slopes with a smooth inverse displacement derived from the same reach station matches. All use regional support with direct bank lowering disabled. The 28,463 matched sections use fractional station positions, locally scaled normals at approximately 200 m on each side and exclusions around junctions. Stations can be correlated or repeated. The two moving tests use identical sample coordinates and identical bed geometry. Applying that moved sampling frame to the unchanged parent alone yields a median loss of 2.423 m, so a change of sampling frame alone is not a measure of erosion.
+Median paired depth change in m at placement, after conditioning and after one complete step
+Identity        0.000    0.000   +0.041
+Bed only       -0.958   -0.938   -0.831
+Bed and sides  -0.386   -0.388   -0.415
+Mean absolute individual flank error falls from 1.916 m to 1.011 m at the final step. Identity conditioning still changes one or more elevations by up to 2.30 m. Smoothing temporarily changes the fixed bed before conditioning restores it, so its raw intermediate effect must not be interpreted as permanent valley loss.
+
+Independent review and adverse results
+Fresh engineering reviewers passed both orders of their existing fine70 blind calibration packets, including identical, blur and planted controls. Their challenges led to explicit unlocked-area counts, conditional sampling on the unchanged parent, repeated physical section checks, inspection of actual receivers versus proposed geometry and deformation checks. Neither gave terrain acceptance.
+The first independent routing comparison failed and was retained. The two scanning orders disagreed on 115, 108 and 107 receivers in identity, bed-only and direct profile tests. All differences were exact positive slope ties off the locked bed. In every test four fine cells differed in which local panel exit they reached. Both readings preserved every required connection, crossing and terminal label. Keep this sensitivity distinct from the 14 older native disagreements.
+The direct profile displacement produced 1,531 nonpositive local Jacobians. Reject it even though it improved measured depth, straightness and contrast. The standing upstream checker in flow74 flags remaining detail loss, straight runs, inheritance, unresolved erosion, lack of independent saved-height readback and absence of a holdout district. No permanent height output or new candidate was authorized here.
+
+Bounded diagnostic
+bounded_r2 integrates the displacement by four compositions from one sixteenth of its amplitude. Check both triangulations at each cell. No sampled folds, minimum triangle area ratio 0.245, 13,084 center Jacobians below 0.5. Compression remains a risk. Median paired change is -0.456 m and mean absolute flank error 1.044 m. No direct bank lowering in this trial.
+Same 28,463 station comparison, contrast at 200 m using normal light. Straight runs use the historical local 400-cell definition across the full panel.
+                            depth median m    contrast   runs >=1 km   longest m
+C-068                            5.716          2.200       44           2113
+Identity                         5.730          2.182       43           2113
+Bed alone                        4.804          1.930       23           1618
+Direct slope movement (reject)   5.250          2.126       21           1548
+Bounded slope movement           5.210          2.079       21           1548
+Median of paired differences differs from difference of population medians. Contrast in the first table is measured at a different radius. Quantitative light response alone cannot establish visual success.
+
+bounded_r1 stopped when a row-major tie convention failed to reproduce C-068. bounded_r2 identified 113 historical ties with zero local exit differences on C-068. Prefer the C-068 receiver only where still tied for steepest positive descent, then use the lowest row-major index. This diagnostic reproduces C-068 and both aligned scans agree. Relative to the historical scan on the new test, two immediate receiver choices still differ and four upstream cells use a different panel exit. No change to any required port, level, crossing or ultimate basin. All reported form counts use the historical scan. Do not silently promote a different tie policy.
+
+Disposition
+Retain bounded transport for engineering comparison only. Keep direct bank lowering off in the next control. The most informative next test separates required controls from intermediate solver locks. Allow incision on the latter subject to strict passage and height constraints in a synthetic or read-only diagnostic. Test exact ties and exit preservation before considering another terrain build. Verify against a separate district before generalizing. No authored changes.
+Six supervised jobs, including two retained failed checks. 223.11 seconds and 22,887,324 output bytes. All 17 grade62 and 42 erosion71 identities matched. See jobs.csv, identities.csv, factor_r1/out, transport_r1/out, light_r2/out and bounded_r2/out.

@@ -1,0 +1,151 @@
+def grow(target,editable,seed,spacing,grade):
+    """Least feasible head to connect to a seed by a graded path above target."""
+    assert not np.any(frame(target.shape)&editable)
+    h=target.copy()
+    h[editable]=np.inf
+    prev=np.arange(h.size)
+    heap=[]
+    for i in np.flatnonzero(seed&nd.binary_dilation(editable,np.ones((3,3)))):
+        heappush(heap,(h.flat[i],int(i)))
+    edges=[(int(y*h.shape[1]+x),grade*np.hypot(y*spacing[0],x*spacing[1])) for y,x in offset]
+    order=[]
+    while heap:
+        v,i=heappop(heap)
+        if v!=h.flat[i]:continue
+        if editable.flat[i]:order.append(i)
+        for d,rise in edges:
+            k=i+d
+            if not editable.flat[k]:continue
+            new=max(target.flat[k],v+rise)
+            if new<h.flat[k]:
+                h.flat[k]=new
+                prev[k]=i
+                heappush(heap,(new,k))
+    if len(order)!=editable.sum():raise ValueError('disconnected mask')
+    area=np.full(h.size,np.prod(spacing))
+    for i in reversed(order):area[prev[i]]+=area[i]
+    return h,area.reshape(h.shape),prev,order
+
+def construct(guide,foundation,legacy,range_mask,land,river,spacing):
+    # Test a catchment-wide floor budget, then grow crest relief away from
+    # drainage passages. The survey supplies no exact generated bed heights.
+    budget=guide.copy()
+    # Keep the edge compatible with the adjoining relief. Do not project
+    # high crest increments to an isolated catchment boundary.
+    edge=nd.distance_transform_edt(land|river,sampling=spacing)
+    taper=np.clip((edge-max(spacing))/np.sqrt(1000.),0,1)
+    taper=taper*taper*(3-2*taper)
+    budget[land]+=taper[land]*np.maximum(0,foundation[land]-guide[land])
+    # Discover shared passages before imposing any positive range uplift.
+    # Bound crest loads by the head available to drain the *whole* rim.
+    # Propagate room for uplift downstream before choosing final passages.
+    reference,_,parent,order=grow(guide,land,river,spacing,.10)
+    rim=land&nd.binary_dilation(~(land|river),np.ones((3,3)))
+    cap=np.full(guide.shape,np.inf)
+    cap[rim]=reference[rim]
+    for i in reversed(order):
+        k=parent[i]
+        dy,dx=np.subtract(divmod(i,guide.shape[1]),divmod(k,guide.shape[1]))
+        head=cap.flat[i]-.10*np.hypot(dy*spacing[0],dx*spacing[1])
+        cap.flat[k]=min(cap.flat[k],max(reference.flat[k],head))
+    # Reserve local relief on the first step away from the divide.
+    p=parent[rim.ravel()]
+    cap.flat[p]=reference.flat[p]
+    for i in reversed(order):
+        k=parent[i]
+        if np.isfinite(cap.flat[i]):
+            dy,dx=np.subtract(divmod(i,guide.shape[1]),divmod(k,guide.shape[1]))
+            cap.flat[k]=min(cap.flat[k],max(reference.flat[k],cap.flat[i]-.10*np.hypot(dy*spacing[0],dx*spacing[1])))
+    budget=np.minimum(budget,cap)
+    floor,area,_,_=grow(budget,land,river,spacing,.10)
+    trunk=(land&(area>=1000))|river
+    distance=nd.distance_transform_edt(~trunk,sampling=spacing)
+    # A fraction of a catchment width serves as a trial shoulder scale.
+    scale=np.sqrt(1000.)
+    weight=-np.expm1(-(distance/scale)**2)
+    uplift=np.where(range_mask,np.maximum(legacy-budget,0),0)
+    goal=budget+taper*weight*nd.gaussian_filter(uplift,10/spacing)
+    goal[~land]=guide[~land]
+    joint,_,_,_=grow(np.minimum(goal,cap),land,river,spacing,.10)
+    return floor,joint,trunk
+
+def trial(drawing):
+    tag='drawing' if drawing else 'native'
+    pts=np.array(np.where(watershed))
+    def invert(p):return (2*np.linalg.solve(M[:,:2],(p+box[:,None])[::-1]-M[:,2,None]))[::-1]
+    if not drawing:pts=invert(pts)
+    o=np.floor(pts.min(1)).astype(int)-32
+    shape=tuple(np.ceil(pts.max(1)).astype(int)-o+33)
+    coords=np.indices(shape).reshape(2,-1)+o[:,None]
+    yx=coords if drawing else project(coords)
+    uy,ux=yx.reshape(2,*shape)
+    ni,nj=(np.rint(invert(coords)).astype(int) if drawing else coords).reshape(2,*shape)
+    scope=watershed[uy,ux]
+    river=scope&net[uy,ux]
+    land=scope&~river
+    water=body[uy,ux]
+    held_here=protected[uy,ux]
+    assert not (held_here&scope).any()
+    old=source[ni,nj].astype(float)
+    foundation=base[ni,nj].astype(float)
+    ranges=mount[ni,nj].astype(bool)
+    start=box+o if drawing else o
+    lt,jac=chart(shape,start,drawing)
+    spacing=np.array([km(np.array([0,i]),shape,start,drawing)[1] for i in (shape[1],1)])
+    guide=actual[uy,ux].astype(float)
+    if not drawing:
+        # Resample continuously on land. Resolve repeated samples inside
+        # a stroke by the smallest positive grade, preserving lake heights.
+        smooth=nd.map_coordinates(actual,((M[:,:2]@(coords[::-1]/2)+M[:,2,None])[::-1]-box[:,None]).reshape(2,*shape),order=1)
+        guide[(water==0)&~net[uy,ux]]=smooth[(water==0)&~net[uy,ux]]
+    ctl=water.astype(int)
+    ctl[frame(shape)]=11
+    pix=np.unique(np.ravel_multi_index(tuple((project(p4) if drawing else p4)-o[:,None]),shape))
+    assert scope.flat[pix].all()
+    test=np.array([[3426,3426],[4228,4223]])
+    seeds=np.ravel_multi_index(tuple((project(test) if drawing else test)-o[:,None]),shape)
+    original=guide.copy()
+    if not drawing:
+        guide,_,_,_=grow(guide,river,water==1,spacing,.01)
+        # Transfer bank height constraints to all adjacent dry subcells.
+        high=nd.maximum_filter(np.where(river,guide,-np.inf),3)
+        guide[land]=np.maximum(guide[land],high[land]+.10*min(spacing))
+        # Prevent bilinear interpolation across the bank and divide from
+        # creating false channels in the neighbouring terrain.
+        edge=nd.binary_dilation(scope,np.ones((3,3)))&~scope&(water==0)&~net[uy,ux]
+        guide[edge]=np.maximum(actual[uy[edge],ux[edge]],high[edge]+.10*min(spacing))
+    fixed=guide.copy()
+    floor,joint,trunk=construct(guide,foundation,old,ranges,land,river,spacing)
+    prior=guide.copy()
+    prior[land]=old[land]
+    np.savez_compressed(out/(tag+'.npz'),origin=start,original=original,guide=guide,prior=prior,floor=floor,joint=joint,
+        ctl=ctl,scope=scope,river=river,held=held_here,pix=pix,seeds=seeds,trunk=trunk,ranges=ranges,old=old)
+    for kind,s in [('regional',original),('legacy_land',prior),('budget',floor),('joint',joint)]:
+        if kind!='regional':assert np.array_equal(s[~scope],fixed[~scope])
+        q,dest,_=native(s,ctl,lt,jac)
+        hit=held_here.ravel().copy()
+        jump=q.copy()
+        while not np.array_equal(jump,dest):
+            hit|=hit[jump];jump=jump[jump]
+        hit|=hit[dest]
+        delivered=ctl.flat[dest]==1
+        for ix,p in enumerate(seeds):
+            seq=path(q,p)[::-1]
+            h=s.flat[seq]
+            ds=np.diff(km(seq,shape,start,drawing))
+            grade=-np.diff(h)/ds
+            assert (grade>0).all()
+            row=dict(grid=tag,kind=kind,id=int(ix),p4=len(pix),arrived=int(delivered[pix].sum()),cross=int(hit[pix].sum()),
+                scope=int(scope.sum()),failed=int(np.sum(~delivered[scope.ravel()])),ink_miss=int(np.sum(~delivered[river.ravel()])),
+                ink_delta=float(np.max(np.abs(s[river]-original[river]))),pits=int(np.sum(scope.ravel()&(q==np.arange(q.size)))),
+                source=h[0],end=h[-1],body=ctl.flat[seq[-1]],km=ds.sum(),under005=np.mean(grade<.05) if len(ds) else None,
+                maxgrade=max(grade,default=None),range90=np.percentile(s[ranges&land],90),peak=np.max(s[ranges&land]),
+                relief90=np.percentile((nd.maximum_filter(s,size=tuple(np.ceil(20/spacing).astype(int)))-nd.minimum_filter(s,size=tuple(np.ceil(20/spacing).astype(int))))[land],90),
+                max_lift=np.max(s[land]-original[land]),max_cut=np.max(original[land]-s[land]))
+            row['first_out']=int(np.sum(scope.ravel()&~scope.flat[q]&(ctl.flat[q]!=1)))
+            row['exit_ink']=int(np.sum(river.ravel()&~river.flat[q]&(ctl.flat[q]!=1)))
+            row['dryflat']=float(np.mean(grade[land.flat[seq[:-1]]]<.05)) if land.flat[seq[:-1]].any() else None
+            records.append(row)
+            table('results.csv',records)
+records=[]
+for drawing in [True,False]:trial(drawing)

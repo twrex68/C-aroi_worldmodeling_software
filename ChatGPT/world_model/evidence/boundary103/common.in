@@ -1,0 +1,82 @@
+# Domain geometry is independent of solver ownership. Retain all open exits.
+# Terminal types: water IDs, protected P2, frame, floor and named approaches.
+# An approach is only a handoff, never counted as delivery to water.
+with np.load(E/'saddle100/layers_r1/out/membership.npz') as data:ink=data['ink']
+assert not (edit&(strokes|locks|rim|face|(water>0))).any()
+for k in np.unique(water[water>0]):assert (ctrl[water==k]==k).all() or (frame(shape)[water==k]).any()
+adjacent=nd.binary_dilation(edit,hood)&~edit
+ordinary=(ctrl==0)&~strokes
+external=~edit&ordinary
+interface=np.flatnonzero(adjacent&external)
+labels=list(read(E/'audit102/review_r1/out/readback.json'))
+def verify_control(h):
+    assert np.array_equal(h[strokes],fixed) and np.array_equal(h[water>0],zstage)
+    assert counts(grp[(water==0)&nd.binary_dilation(water==4,hood)&(h<levels[4])])=={91:1,92:1}
+def panels(h,ny,nx,overlap,backwards):
+    # Recompute slopes locally on cropped arrays. Duplicate observations
+    # in the interior halo must agree exactly. Contract paths to panel exits
+    # before stitching. A dry panel edge has no special outlet status.
+    Y=np.linspace(0,shape[0],ny+1,dtype=int);X=np.linspace(0,shape[1],nx+1,dtype=int)
+    stitched=np.full(h.size,-1,np.int32)
+    seen=np.full(h.size,-1,np.int32)
+    dup=0
+    for a,b in list(np.ndindex(ny,nx))[::(-1 if backwards else 1)]:
+        y0,y1=Y[a:a+2];x0,x1=X[b:b+2]
+        roi=np.s_[max(0,y0-overlap):min(shape[0],y1+overlap),max(0,x0-overlap):min(shape[1],x1+overlap)]
+        tile=h[roi].copy();rows,cols=tile.shape
+        start=np.flatnonzero((ctrl[roi]==0)&~frame(tile.shape))
+        d=offset[:,0]*cols+offset[:,1]
+        qq,_=steppaths(tile.ravel(),start,d,tuple(t[roi].ravel() for t in lengths.values()))
+        yy,xx=np.ogrid[:rows,:cols]
+        yy=yy+roi[0].start;xx=xx+roi[1].start
+        own=(yy>=y0)&(yy<y1)&(xx>=x0)&(xx<x1)
+        nativeid=(yy*shape[1]+xx).ravel()
+        ix=nativeid[start]
+        both=seen[ix]>=0
+        assert np.array_equal(seen[ix[both]],nativeid[qq[start[both]]])
+        dup+=int(both.sum());seen[ix]=nativeid[qq[start]]
+        shell=np.flatnonzero(~own)
+        qq[shell]=shell
+        subset=np.flatnonzero(own)
+        stitched[nativeid[subset]]=nativeid[ends(qq)[subset]]
+    assert (stitched>=0).all() and dup>0
+    return ends(stitched),seen,dup
+
+def extract(q,h,label):
+    # Follow every potential exterior contact until first return, registered
+    # river, water or actual stop. Do not snap to another permitted neighbor.
+    part=np.arange(h.size,dtype=np.int32)
+    part[external.ravel()]=q[external.ravel()]
+    hit=ends(part)[interface]
+    result=ctrl.flat[hit].copy()
+    result[edit.flat[hit]]=31
+    result[strokes.flat[hit]]=32
+    dest=ends(q)
+    initial=np.flatnonzero(edit.ravel()&external.flat[q])
+    outcell=q[initial]
+    assert np.isin(outcell,interface).all()
+    code=ctrl.flat[dest]
+    prior=read(E/'audit102/review_r1/out/readback.json')[label]
+    assert {str(k):n for k,n in counts(code[ids]).items()}==prior['water']
+    assert (code[p4]==1).all() and not np.isin(code[ids],[10,12]).any()
+    # Collapse only the exterior part of a route, including any re-entry.
+    # Verify the graph uses exactly the same receivers as the open field.
+    graph=q.copy()
+    graph[interface]=hit
+    assert np.array_equal(ends(graph)[ids],dest[ids])
+    # Distinguish direct downstream contact with Ertu outlet groups.
+    start=q.copy();start[strokeids]=strokeids
+    first=ends(start)[ids]
+    river=np.where(strokes.flat[first],grp.flat[first],0)
+    # Record one representative per true exterior stop with donor counts.
+    dry=ids[code[ids]==0]
+    sink,n=np.unique(dest[dry],return_counts=True)
+    assert not edit.flat[sink].any()
+    step=dest[interface]
+    assert np.all((hit==interface)|(h.flat[interface]>h.flat[hit]))
+    np.savez_compressed(out/(label+'.npz'),contact=interface.astype(np.int32),first=hit,kind=result,
+        terminal=step,code=code[interface],height=h.flat[interface],stage=h.flat[hit],donor=initial.astype(np.int32),crossing=outcell,
+        stop=sink,starts=n)
+    return dict(contacts=counts(result),used=counts(result[np.searchsorted(interface,outcell)]),
+        osul=int((code[ids]==8).sum()),water=counts(code[ids]),core_dry=int((code[pop.ravel()]==0).sum()),stops=len(sink),dry=len(dry),
+        on_ink=int(n[ink.flat[sink]].sum()),at_guard=int(n[locks.flat[sink]].sum()),river=counts(river),returning=int(edit.flat[hit].sum()))

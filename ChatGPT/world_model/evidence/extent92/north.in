@@ -1,0 +1,96 @@
+source=v13()
+folder=RF/'heights_v13_20260920_v3'
+bounds=read(E.parent/'profiles/carrand_named_lake_beds_approval_v1.json')['accepted_lakes']
+signed=np.zeros(source.shape,bool)
+for lake in bounds:
+    if lake['lake']!='carrand':continue
+    control=lake['control'];payload=lake['payload']
+    assert digest(R/payload['path'])==payload['sha256']
+    assert digest(R/control['path'])==control['sha256']
+    yo,xo=read(R/control['path'])['origin_native_yx']
+    with np.load(R/payload['path']) as f:signed[yo+f['cell_y'].astype(int),xo+f['cell_x'].astype(int)]=True
+assert signed[3095,4145] and levels[1]==914.4
+with np.load(folder/'lp_elev_v13_aux.npz') as f:base=f['base'];plateau=f['plateau_uplift'];ch=f['chan_mask']
+with np.load(RF/'ranges_20260918_v3/lp_ranges.npz') as f:owner=f['owner'];mount=f['range_mnt'];alone=f['lone_mnt']|f['amb_mnt']
+with np.load(RF/'partition_20260920_v3/lp_partition.npz') as f:passes=f['corridor_id']
+z,t,origin,lat,J=layout('R06')
+q,r,delta=native(z,t,lat,J)
+with np.load(E/'spills91/guard_r1/out/edits.npz') as f:held=np.isin(r,f['held']).reshape(z.shape)
+assert held.sum()==9560
+# Four matched stages at exact shared controls. Measure the lowest complete way out.
+sl=np.s_[3400:5824,3600:5312]
+with np.load(E/'relief81/region_r2/out/terrain.npz') as f:prior=f['base'].astype(float)
+t[held]=-1
+refs=list(csv.DictReader((E/'spills91/guard_r1/out/inventory.csv').open()))
+refs=[row for row in refs if row['disposition']=='diagnostic only']
+samples=[]
+for tag,terrain in [('foundation',base[sl]),('without_ranges',np.where(mount[sl],base[sl],source[sl])),('v13',source[sl]),('smooth',prior),('rebuilt',z)]:
+    field=terrain.astype(float)
+    field[t!=0]=z[t!=0]
+    h=fill(field.ravel(),t.ravel(),delta)
+    for row in refs:
+        p=int(row['id'])
+        rise=h[p]-field.flat[p]
+        if tag=='rebuilt':assert abs(rise-float(row['guarded_rise']))<1e-6
+        samples.append(dict(stage=tag,id=p,y=row['y'],x=row['x'],low=field.flat[p],pass_m=h[p],rise=rise))
+table('history.csv',samples)
+sites=[]
+for row in sorted(refs,key=lambda a:-float(a['guarded_rise']))[:12]:
+    for role,y,x in [('low',int(row['y']),int(row['x'])),('original_saddle',int(row['saddle_y']),int(row['saddle_x']))]:
+        pt=y,x
+        sites.append(dict(id=row['id'],role=role,y=y,x=x,base=base[pt],plateau=plateau[pt],range_id=owner[pt],
+                          range_ink=mount[pt],lone=alone[pt],corridor=passes[pt],channel=ch[pt],v13=source[pt],rebuilt=z[y-3400,x-3600]))
+table('sites.csv',sites)
+# Use the signed bed only to confirm receiving identity, never to change the drawing.
+# Extend north of the old rim on one continuous parent, without concatenating DEMs.
+outcomes=[]
+for label,box in [('near',(2850,3650,3900,4700)),('wide',(2400,3100,4200,5150))]:
+    a,b,u,v=box;sl=np.s_[a:u,b:v];o=np.array([a,b]);shape=(u-a,v-b)
+    water,ink,stage=current(o,shape)
+    carr=water==1
+    land=water==0
+    overlap=carr&signed[sl]
+    lab,names,exempt=masks('R06',o,shape)
+    hold=exempt.copy()
+    hold[3400-a:,max(3600-b,0):]=held[:u-3400,max(0,b-3600):v-3600]
+    entry=tuple(np.array([3426,4228])-o)
+    assert lab[entry]==4670 and land[entry] and not hold[entry]
+    start=np.ravel_multi_index(entry,shape)
+    delta=offset[:,0]*shape[1]+offset[:,1]
+    region=source[sl].astype(float)
+    # Same shoreline datum on each test. The unconditioned pass is a lower bound.
+    for variant in ('raw','smooth','avoid_ink'):
+        field=region.copy()
+        if variant!='raw':field=nd.gaussian_filter(field,np.array([6/2.24,6/1.82]),mode='nearest')
+        field[carr]=914.4
+        interior=land&~hold&~frame(shape)
+        if variant=='avoid_ink':interior&=~ink
+        assert interior[entry]
+        shore=overlap&nd.binary_dilation(interior,hood)&~frame(shape)
+        legal=(interior|shore)
+        h,prev=minimax(field.ravel(),start,legal.ravel(),delta)
+        candidates=np.flatnonzero(shore.ravel()&np.isfinite(h))
+        assert candidates.size
+        best=h[candidates].min()
+        # At equal pass prefer the crossing nearest the historical receiver.
+        ends0=candidates[h[candidates]==best]
+        y,x=np.unravel_index(ends0,shape)
+        end=ends0[np.argmin((y+a-3095)**2+(x+b-4145)**2)]
+        seq=path(prev,end)
+        # A connected path must terminate on first entering water.
+        seq=seq[:np.where(carr.flat[seq])[0][0]+1]
+        assert np.all(land.flat[seq[:-1]]) and overlap.flat[seq[-1]] and not hold.flat[seq].any()
+        assert field.flat[seq].max()==best
+        reverse=fill(field.ravel(),np.where(shore,1,np.where(interior,0,-1)).ravel(),delta)
+        assert abs(reverse[start]-best)<1.e-7
+        at=seq[np.argmax(field.flat[seq])]
+        endpoint=location(seq[-1],shape,o)
+        pts=np.array(np.unravel_index(seq,shape)).T+o
+        np.savez_compressed(out/f'{label}_{variant}.npz',yx=pts,height=field.flat[seq],ink=ink.flat[seq])
+        loc=tuple(np.array([3095,4145])-o)
+        outcomes.append(dict(extent=label,variant=variant,point_body=int(water[loc]),start=float(field[entry]),
+             pass_m=float(best),rise=float(best-field[entry]),saddle=location(at,shape,o),contact=endpoint,
+             contact_z=float(field.flat[seq[-1]]),mapped=int(ink.flat[seq].sum()),cells=len(seq),
+             min_y=int(pts[:,0].min()),max_y=int(pts[:,0].max()),land_below_stage=int((field.flat[seq[:-1]]<914.4).sum()),
+             edge_distance=int(np.min(np.minimum(pts-o,np.array([u-1,v-1])-pts))),raw_highest_step=float(np.diff(field.flat[seq]).max())))
+        save('north.json',outcomes)

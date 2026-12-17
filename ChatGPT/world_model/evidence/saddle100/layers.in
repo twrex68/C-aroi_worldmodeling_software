@@ -1,0 +1,31 @@
+au=E/'relief99/audit_r1/out'
+def code(k):return np.load(au/(k+'_class.npy'))
+ref=code('regional')
+prectrl=ctrl.copy()
+prectrl[strokes]=ref[strokes]
+assert (prectrl[strokes]>0).all()
+def layer(name,target):
+    h=base.copy()
+    h[edit]=np.maximum(bank[edit],target[edit])
+    final=reference if name=='regional' else np.load(E/'relief99/vary_r1/out'/(name+'.npy'),mmap_mode='r')
+    assert np.array_equal(build(target),final)
+    np.save(out/(name+'.npy'),h[edit])
+    _,dest,_=native(h,prectrl,ll,jac)
+    c=prectrl.flat[dest].reshape(shape).astype(np.int8)
+    c[c==24]=6;c[np.isin(c,[21,22,23])]=10;c[c==26]=25
+    result=code(name)
+    lift=final-h
+    assert (lift[edit]>=0).all()
+    report={}
+    for key,mask in [('editable',edit),('Ertu',edit&(ref==4)&(result==6)),('fork',edit&(ref!=25)&(result==25)),('Carrand',population&(ref==1)&(result==0))]:
+        if not mask.any():continue
+        report[key]=dict(n=int(mask.sum()),prior=counts(c[mask]),after=counts(result[mask]),raised=int((lift[mask]>1e-6).sum()),peak=float(lift[mask].max()),bank=int((h[mask]>target[mask]).sum()),in_context=int(inside[mask].sum()))
+    return report
+np.savez_compressed(out/'membership.npz',inside=inside,ink=ink,boundary=boundary,land=land)
+rows={'regional':layer('regional',guide)}
+for seed in (173,307,461):
+    dz=field(seed)
+    for amp in (5,20):
+        name=f's{seed}a{amp}'
+        rows[name]=layer(name,guide+amp*dz)
+        save('report.json',rows)

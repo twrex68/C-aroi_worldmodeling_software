@@ -1,0 +1,25 @@
+metrics=[]
+for file in sorted(out.glob('s*.npz')):
+    with np.load(file) as f:
+        m=f['members'];area=f['area'];lock=f['locked']
+        for state,recname in [('before','initial'),('after','final')]:
+            h=f[state];r=f[recname]
+            idx=np.flatnonzero(~lock)
+            acc=area.copy()
+            assert (h[r[idx]]<h[idx]).all()
+            transport(np.argsort(h),r,acc,-1,-1,0.)
+            assert np.isclose(acc[r<0].sum(),area.sum())
+            i=idx[(acc[idx]>=10)&(acc[idx]<=100)]
+            if state=='before':assert np.array_equal(i,np.flatnonzero(f['small']))
+            dy,dx=np.divmod(m[r[i]],whole[1]);a,b=np.divmod(m[i],whole[1])
+            normal=(dx-b)*whole[1]-(dy-a)
+            banks=m[i,None]+normal[:,None]*np.array([-1,1])
+            side=np.searchsorted(m,banks)
+            assert np.array_equal(m[side],banks)
+            diff=h[side]-h[i,None]
+            minimum=diff.min(1)
+            metrics.append(dict(file=file.stem,phase=state,sections=len(i),two_higher=float(np.mean(minimum>0)),both_1m=float(np.mean(minimum>=1)),both_5m=float(np.mean(minimum>=5)),weak_bank_p90=float(np.percentile(minimum,90)),mean_pair_m=float(diff.mean())))
+table('sections.csv',metrics)
+assert len(metrics)==12
+
+

@@ -1,0 +1,236 @@
+# Preserve native heights and permit only directed, non-rising paths.
+# Classify stops, never install a routing assignment.
+D=E/'domain104'
+B=E/'boundary103'
+with np.load(D/'links_r1/out/links.npz') as f:
+    verified=np.zeros_like(net);verified.flat[f['from_id']]=f['verified']
+    groups=np.zeros(net.shape,np.int16);groups.flat[f['from_id']]=f['group']
+    n=f['from_id'];down=f['to_id'];end=f['end']
+    assert np.all(water_z.flat[n]>water_z.flat[down])
+    assert np.array_equal(body.flat[end],f['dest'])
+# Lake contact must descend to its outlet lane before delivery is credited.
+links={}
+for lake,arms in [(2,[32]),(4,[91,92]),(3,[22]),(5,[125])]:
+    for arm in arms:
+        cuts=np.flatnonzero((groups==arm)&verified&nd.binary_dilation(body==lake,hood)&(water_z<levels[lake]))
+        assert len(cuts)>0,(lake,arm)
+        sel=np.isin(n,cuts)
+        links[arm]=[lake,len(cuts),counts(body.flat[end[sel]])]
+save('outlets.json',links)
+# Native raster covers the full routed stroke window with residual tails
+# checked against the entire source network; no synthetic exterior relief.
+origin=np.array([1140,750])
+stop=np.array([7010,7000])
+size=tuple(stop-origin)
+begin=org-origin;finish=begin+shape
+crop=tuple(slice(l,r) for l,r in zip(begin,finish))
+actual=np.load(N/'land_r3/out/terrain.npy',mmap_mode='r')
+H=np.empty(size,float);T=np.zeros(size,np.int16);Z=np.zeros(size,float)
+sampled=np.zeros_like(net)
+for l in range(0,size[0],256):
+ r=min(l+256,size[0]);y,x=np.ogrid[origin[0]+l:origin[0]+r,origin[1]:stop[1]]
+ i=np.rint((M[1,0]*x+M[1,1]*y)/2+M[1,2]-760).astype(int)
+ j=np.rint((M[0,0]*x+M[0,1]*y)/2+M[0,2]-1200).astype(int)
+ assert i.min()>=0 and j.min()>=0 and i.max()<len(net) and j.max()<net.shape[1]
+ sampled[i,j]=True
+ H[l:r]=actual[i,j]
+ T[l:r]=np.where(verified[i,j],100+groups[i,j],np.where(net[i,j]|(body[i,j]==9),-1,body[i,j].astype(np.int16)))
+ Z[l:r]=water_z[i,j]
+assert not (net&~sampled).any()
+assert np.isfinite(H).all()
+# Preserve registered handoffs. Unknown special ink and locked cells cannot seed.
+inside=T[crop]
+# Match divide98 removal of the superseded floor in the regional overlap.
+wc,ic,_=current(org,shape)
+save('overlap.json',dict(legacy=counts(wc[edit&(inside!=0)]),ink=counts(grp[edit&ic]),stage9=int((wc==9).sum())))
+assert np.array_equal(np.where(wc==9,0,wc),water)
+assert np.array_equal(ic&(water==0),ink)
+inside[(wc==9)&~ic]=0
+del wc,ic,_
+inside[water>0]=water[water>0]
+inside[strokes]=30
+inside[ports>0]=ports[ports>0]
+inside[locks|rim|face]=-2
+assert not (inside[edit]!=0).any()
+assert (inside.flat[p4]==0).all()
+d=offset[:,0]*size[1]+offset[:,1]
+@njit
+def inspect(s,h,t,z,delta,width,bounds,enabled,pond):
+    # First index is stop ID. Flags include independent reachability of
+    # water, existing approaches, new river, unresolved edge/ink, protection.
+    seen=np.zeros(h.size,np.int32)
+    queue=np.empty(h.size,np.int32)
+    stats=np.zeros((len(s),9),np.int64)
+    for k in range(len(s)):
+        start=s[k];queue[0]=start;seen[start]=k+1;m=1;p=0
+        while p<m:
+            a=queue[p];p+=1;y=a//width;x=a%width
+            if y<=bounds[0] or y>=bounds[2]-1 or x<=bounds[1] or x>=bounds[3]-1:
+                stats[k,3]=1;continue
+            v=t[a]
+            if v!=0:
+                if v==-2:stats[k,5]=1
+                elif v<0 or (v>=100 and not enabled):stats[k,4]=1
+                elif v>=100:
+                    if z[a]<=h[a]:
+                        stats[k,2]=1
+                        if stats[k,6]==0:stats[k,6]=v-100;stats[k,7]=a
+                    else:stats[k,4]=1
+                elif v>=20:stats[k,1]=1
+                else:stats[k,0]=1
+                continue
+            limit=h[start] if pond else h[a]
+            for step in delta:
+                b=a+step
+                if seen[b]!=k+1 and h[b]<=limit:
+                    seen[b]=k+1;queue[m]=b;m+=1
+        stats[k,8]=m
+    return stats
+Y=np.r_[begin,finish]
+extents={'original':Y,'registered':Y,'adjoining':Y+np.array([-128,-128,128,128]),'continental':np.r_[0,0,size]}
+@njit
+def batch(s,h,t,z,delta,width,bounds,enabled):
+    # Traverse union once. Propagate reachable terminal types in reverse
+    # over that subgraph, including both ways across flats, until stable.
+    state=np.zeros(h.size,np.uint8)
+    todo=np.empty(h.size,np.int32)
+    m=0
+    for i in s:
+        if state[i]==0:
+            state[i]=128;todo[m]=i;m+=1
+    p=0
+    while p<m:
+        i=todo[p];p+=1
+        y=i//width;x=i%width;v=t[i]
+        if y<=bounds[0] or y>=bounds[2]-1 or x<=bounds[1] or x>=bounds[3]-1:
+            state[i]=8
+        elif v!=0:
+            if v==-2:state[i]=32
+            elif v<0 or (v>=100 and (not enabled or z[i]>h[i])):state[i]=16
+            elif v>=100:state[i]=4
+            elif v>=20:state[i]=2
+            else:state[i]=1
+        else:
+            for step in delta:
+                j=i+step
+                if state[j]==0 and h[j]<=h[i]:
+                    state[j]=128;todo[m]=j;m+=1
+    # Only reachable interior nodes may relay a terminal flag.
+    queue=np.empty(m,np.int32)
+    for bit in (1,2,4,8,16,32):
+        n=0;p=0
+        for j in range(m):
+            i=todo[j]
+            if state[i]==bit:queue[n]=i;n+=1
+        while p<n:
+            i=queue[p];p+=1
+            for step in delta:
+                j=i+step
+                if 0<=j<h.size and (state[j]&128) and not (state[j]&bit) and h[j]>=h[i]:
+                    state[j]|=bit;queue[n]=j;n+=1
+    r=np.zeros((len(s),6),np.uint8)
+    for i in range(len(s)):
+        for j in range(6):r[i,j]=(state[s[i]]>>j)&1
+    return r
+# Outer sheet sensitivity. Use only the sea connected to open blue on the
+# current drawing. Keep unsupported pixels unresolved, never infer lakes.
+from PIL import Image
+from collections import deque
+rgb=np.asarray(Image.open(R/auth['source']).convert('RGB'))
+red,green,blue=rgb.transpose(2,0,1)
+wet=(blue>180)&(green>145)&(red<120)
+marine=nd.binary_propagation(frame(wet.shape)&wet,structure=hood,mask=wet)
+guide=v13()
+full=(7572,8192)
+assert guide.shape==full,guide.shape
+outer=tuple(slice(a,b) for a,b in zip(origin,stop))
+inner=tuple(slice(a,b) for a,b in zip(org,org+shape))
+F=np.empty(full,float);K=np.empty(full,np.int16);L=np.zeros(full,float)
+for l in range(0,full[0],192):
+    r=min(l+192,full[0])
+    yy,xx=np.ogrid[l:r,0:full[1]]
+    i=np.rint((M[1,0]*xx+M[1,1]*yy)/2+M[1,2]).astype(int)
+    j=np.rint((M[0,0]*xx+M[0,1]*yy)/2+M[0,2]).astype(int)
+    assert i.min()>=0 and j.min()>=0 and i.max()<len(wet) and j.max()<wet.shape[1]
+    ocean=marine[i,j];z=guide[l:r]
+    supported=np.isfinite(z)&(z>0)&~wet[i,j]
+    K[l:r]=np.where(ocean,6,np.where(supported,0,-1))
+    F[l:r]=np.where(ocean,0.,np.where(supported,z,-np.inf))
+F[outer]=H;K[outer]=T;L[outer]=Z
+ds=offset[:,0]*full[1]+offset[:,1]
+# Verify descending witnesses independently on the shared interior.
+def witness(start,h,name):
+    at=int(start);seen={at:at};todo=deque([at]);found={}
+    while todo:
+        i=todo.popleft()
+        if T.flat[i]:
+            k=int(T.flat[i])
+            if (k>0 and (k<100 or Z.flat[i]<=h.flat[i])):found.setdefault(k,i)
+            continue
+        y,x=divmod(i,size[1])
+        assert 0<y<size[0]-1 and 0<x<size[1]-1
+        for j in i+d[::-1]:
+            if j not in seen and h.flat[j]<=h.flat[i]:
+                seen[j]=i;todo.append(int(j))
+    rows=[];proof={}
+    for key,j in found.items():
+        path=[j]
+        while j!=at:j=seen[j];path.append(j)
+        path=np.array(path[::-1]);pts=np.array(np.unravel_index(path,size))+origin[:,None]
+        heights=h.flat[path]
+        assert (np.abs(np.diff(pts)).max(axis=0)==1).all() and np.all(np.diff(heights)<=0)
+        native=pts-org[:,None]
+        local=np.all((native>=0)&(native<np.array(shape)[:,None]),axis=0)
+        assert (T.flat[path[:-1]]==0).all()
+        rows.extend(dict(code=int(key),step=j,y=int(y),x=int(x),m=float(v)) for j,((y,x),v) in enumerate(zip(pts.T,heights)))
+        proof[key]=dict(n=len(path),equal=int((np.diff(heights)==0).sum()),outside=int((~local).sum()),first=float(heights[0]),last=float(heights[-1]),last_yx=pts[:,-1].tolist())
+    table(name+'_paths.csv',rows)
+    return proof
+previous=D/'extent_r3/out'
+checks={};report=[];matched=[]
+audit={}
+with (D/'audit_r1/out/stops.csv').open() as inp:
+    for row in csv.DictReader(inp):
+        i=(int(row['y'])-org[0])*shape[1]+int(row['x'])-org[1]
+        audit[(row['case'],i)]=(int(row['count']),float(row['area_km2']))
+for name in ['free_s461a20','shared_s461a20']+[k for k in labels if not k.endswith('461a20')]:
+    h=replay(name);verify_control(h)
+    H[crop]=h;F[inner]=h
+    assert np.array_equal(F[outer],H)
+    with np.load(B/'spill_r1/out'/(name+'.npz')) as source:
+        s=source['stop'];weights=source['starts']
+    values=np.array([audit[name,i] for i in s])
+    assert np.array_equal(values[:,0],weights)
+    area=values[:,1]
+    ys,xs=np.array(np.unravel_index(s,shape))+org[:,None]
+    local=np.ravel_multi_index((ys-origin[0],xs-origin[1]),size)
+    idx=np.ravel_multi_index((ys,xs),full)
+    if name.endswith('461a20'):
+        top=np.argmax(weights)
+        checks[name]=witness(local[top],H,name)
+        assert 114 in checks[name]
+        save('witness.json',checks)
+    results={};prev=np.zeros(len(s),bool)
+    for k in [*extents,'sheet']:
+        if k=='sheet':
+            r=batch(idx,F.ravel(),K.ravel(),L.ravel(),ds,full[1],np.r_[0,0,full],True)
+            stable=results['continental'][:,3]==0
+            assert np.array_equal(r[stable],results['continental'][stable])
+        else:
+            r=batch(local,H.ravel(),T.ravel(),Z.ravel(),d,size[1],extents[k],k!='original')
+        results[k]=r
+        reached=(r[:,:3]>0).any(1);unknown=(r[:,3:5]>0).any(1);guard=r[:,5]>0
+        def count(m):return int(weights[m].sum())
+        assert not (prev&~reached).any()
+        report.append(dict(case=name,extent=k,total=int(weights.sum()),possible=count(reached),gain=count(reached&~prev),unreached=count(~reached),open=count(unknown),protected_contact=count(guard),supported=count(reached&~unknown&~guard),interior_stops=count(~reached&~unknown&~guard),water_and_new_river=count((r[:,0]>0)&(r[:,2]>0)),unreached_km2=float(area[~reached].sum()),exposed_km2=float(area[unknown].sum())))
+        prev=reached
+    if (previous/(name+'.npz')).exists():
+        with np.load(previous/(name+'.npz')) as ref:
+            assert np.array_equal(s,ref['stop'])
+            for k in extents:assert np.array_equal(results[k],ref[k][:,:6]),(name,k)
+            matched.append(name)
+    np.savez_compressed(out/(name+'.npz'),stop=s,weight=weights,area=area,**results)
+    table('results.csv',report)
+    save('verified.json',dict(crosschecked=matched,n=len(report),full=list(full)))
+assert len(report)==65 and len(matched)>=2
+

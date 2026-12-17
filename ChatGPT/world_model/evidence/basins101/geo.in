@@ -1,0 +1,16 @@
+y,x=np.ogrid[:shape[0],:shape[1]]
+la,lo=tr.latlon(*np.broadcast_arrays(y+org[0],x+org[1]))
+areas=tr.cell_area_km2(la)
+lengths={(dy,dx):metric.gc_km(la,lo,np.roll(la,(-dy,-dx),(0,1)),np.roll(lo,(-dy,-dx),(0,1))) for dy,dx in offset}
+def routes(surface):
+    q=np.arange(surface.size).reshape(shape)
+    idx=q.copy()
+    best=np.zeros(shape)
+    for dy,dx in offset:
+        def shift(b):return np.roll(b,(-dy,-dx),(0,1))
+        km0=lengths[dy,dx]
+        grade=(surface-shift(surface))/km0
+        mask=(grade>best)&np.isin(ctrl,[0,21,22,23,24,25,26])
+        q[mask]=shift(idx)[mask];best[mask]=grade[mask]
+    return q.ravel(),best
+

@@ -1,0 +1,10 @@
+local=nd.binary_dilation(watershed,np.ones((3,3)),iterations=2)&(body==0)
+kind=groups.flat[first].reshape(body.shape)
+dest=sinks.flat[root].reshape(body.shape)
+found=[]
+for k in np.unique(kind[local]):
+    mask=(kind==k)&(body==0) if k>0 else local&(kind==k)
+    pts=np.array(np.where(mask))
+    found.append(dict(k=int(k),n=int(mask.sum()),edge=int((mask&local).sum()),wet=np.unique(dest[mask]).tolist(),
+        lo=pts.min(1).tolist(),hi=pts.max(1).tolist(),p2=int((protected&mask).sum())))
+save('neighbors.json',found)

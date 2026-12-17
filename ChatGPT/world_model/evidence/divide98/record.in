@@ -1,0 +1,7 @@
+for name,target in [('regional',guide),('hybrid',hybrid)]:
+    sol=build(target)
+    _,info=stalled(sol)
+    save(name+'.json',info)
+    np.save(out/(name+'.npy'),sol)
+np.savez_compressed(out/'input.npz',ctrl=ctrl,edit=edit,grp=grp,strokes=strokes,keep=keep,origin=origin,population=population,
+    locks=locks,protected=protect,ports=ports,wet=stage,rim=rim,oldlost=ids(lost),east=ids(lost[~available]),p4=ids(pix),stage=base[wet],fixed=fixed[strokes],face=face,original=original)

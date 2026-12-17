@@ -1,0 +1,52 @@
+# Link sparse approach contacts through the existing directed reaches.
+# Preserve sampled heights, drawing coordinates, and separate downstream arms.
+def project(pts):
+    return np.rint(2*np.linalg.solve(M[:,:2],pts[::-1]-M[:,2,None]))[::-1].astype(int)
+def graph_for_approaches():
+    paths=read(E/'falls84/trace_r1/out/paths.json')
+    profiles=read(E/'falls84/grades_r1/out/profiles.json')
+    joins=read(E/'split85/rim_r1/out/joins.json')
+    sil=read(E/'water83/check_r2/out/sils.json')
+    h=replay('base_regional')
+    chain={};proof={};rows=[]
+    for key in ('upstream','West','sea','Northeast','East','WestFloor','EastFloor','NortheastFloor'):
+        pts=np.array(paths[key]).T
+        assert (np.abs(np.diff(pts)).max(0)==1).all()
+        cells=project(pts)
+        idx=np.ravel_multi_index(tuple(cells-org[:,None]),shape)
+        if key.endswith('Floor'):
+            # The original analytical profile includes extra samples within
+            # the terminal. Evaluate it on the drawing's geodesic chainage.
+            nativepts=(2*np.linalg.solve(M[:,:2],pts[::-1]-M[:,2,None]))[::-1]
+            lat,lon=tr.latlon(*nativepts)
+            d=np.r_[0.,np.cumsum(metric.gc_km(lat[1:],lon[1:],lat[:-1],lon[:-1]))]
+            profile=np.array(profiles[key])
+            assert abs(profile[-1,0]-d[-1])<1e-6
+            z=np.interp(d,profile[:,0],profile[:,1])
+        else:z=h.flat[idx]
+        assert (np.diff(z)<0).all() and len(z)==len(idx)
+        if not key.endswith('Floor'):
+            assert strokes.flat[idx[:-1]].all()
+        chain[key]=(idx,z,pts)
+    assert chain['upstream'][0][-1]==chain['West'][0][0]==chain['sea'][0][0]
+    assert water.flat[chain['sea'][0][-1]]==6
+    allports=np.unique(np.concatenate([chain[k][0] for k in ('upstream','West','East','Northeast','sea')]))
+    assert np.array_equal(np.setdiff1d(allports,[chain['sea'][0][-1]]),portids)
+    for key,end in zip(('West','Northeast','East'),('Sil Noxa','Sil Inferma','Sil Arctinis')):
+        floor_key=key+'Floor'
+        assert paths[key][-1]==joins[key][0] and paths[floor_key][0]==joins[key][-1] and (np.abs(np.diff(np.array(joins[key]),axis=0)).max(1)==1).all()
+        assert np.array_equal(chain[floor_key][2][:,-1]-np.array([760,1200]),sil[end][0])
+        assert chain[key][1][-1]>chain[floor_key][1][0]
+        proof[key]=dict(to=end,lip=paths[key][-1],lip_m=float(chain[key][1][-1]),receiver_m=float(chain[floor_key][1][-1]))
+    for key,(idx,z,pts) in chain.items():
+        # Store explicit vector segments, not a shortcut in the raster.
+        for i,j in enumerate(idx):
+            rows.append(dict(reach=key,station=i,source_y=int(pts[0,i]),source_x=int(pts[1,i]),
+                native=int(j),level_m=float(z[i]),next_station=i+1 if i+1<len(idx) else -1))
+    table('stations.csv',rows)
+    proof['next']={'upstream':['West','sea'],'West':['WestFloor'],'Northeast':['NortheastFloor'],'East':['EastFloor'],'sea':['marine']}
+    proof['contacts']=len(portids);proof['waterfall_crossings']=joins
+    save('connections.json',proof)
+graph_for_approaches()
+
+

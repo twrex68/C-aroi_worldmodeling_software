@@ -1,0 +1,39 @@
+# No P2 locks, prescribed outlet or special drainage class.
+S=E/'shift105'
+assert eligible[box][former].all()
+assert not (kind==12).any()
+registry=read(E.parent/'obligations/REGISTRY.json')['obligations']
+assert next(r for r in registry if r['obligation_id']=='OBL-R127-1-P2')['routing']['ledger_status']=='unconstrained'
+report={};rows=[]
+for name in cases:
+    h=req.copy()
+    h.flat[allids]=np.maximum(np.load(layers/(name+'.npy')),bank.flat[sample])
+    z,row=coupled(h,eligible,128)
+    assert row['unseeded']==0
+    verify_control(z[box][crop])
+    assert np.array_equal(z[seed],orig[seed])
+    q,root=index_paths(z)
+    r=kind.flat[root].reshape(whole)
+    assert (r.flat[at(guards)]==1).all()
+    assert np.array_equal(basin(r[box][old_stroke]),basin(ref[strokes]))
+    assert not np.isin(r[eligible],[10,12,13]).any()
+    c=r.flat[allids]
+    with np.load(J/'read_r1/out'/(name+'.npz')) as f:prev=f['code']
+    dry=prev==0
+    former_zone=r[box][former]
+    job='west_r1' if name in ('s461a20','s461a5','s173a20') else 'east_r1'
+    base=np.load(S/job/'out'/(name+'.npy'))
+    src=J/('first_r1' if job=='west_r1' else 'second_r1')/'out'
+    with np.load(src/(name+'.npz')) as f:
+        y,x=np.unravel_index(f['index'],whole)
+        y-=begin[0];x-=begin[1]
+        ok=(y>=0)&(x>=0)&(y<size[0])&(x<size[1])
+        base[y[ok],x[ok]]=f['height'][ok]
+    dz=z[box]-base
+    row.update(previously_dry=counts(c[dry]),former_margin_inclusive=counts(former_zone),former_core=counts(r[box][expand(ctrl==12)]),sample=counts(c),all=code_counts(r[eligible]),changed_cells=int(np.count_nonzero(dz)),peak_m=float(abs(dz).max()),max_former_m=float(abs(dz[former]).max()),p4=counts(r.flat[at(guards)]),region=code_counts(r[box][eligible[box]&(margin>=-124)]))
+    report[name]=row
+    rows.append(dict(case=name,old_dry=int(dry.sum()),dry=int((c==0).sum()),frame=int((c==11).sum()),switched=int(((~dry)&(basin(prev)!=basin(c))).sum()),former_area=len(former_zone),changed_median_m=float(np.median(dz[former])),max_abs_m=float(abs(dz).max()),changed_sample=int(np.count_nonzero(dz.flat[sample]))))
+    save('report.json',report);table('results.csv',rows)
+    changed=np.flatnonzero(dz)
+    np.savez_compressed(out/(name+'.npz'),index=changed.astype(np.int32),height=z[box].flat[changed],codes=c)
+    del z,h,root,q,r,base,dz

@@ -1,0 +1,116 @@
+native_controls()
+z,t,origin,lat,J=layout('R06')
+q,r,delta=native(z,t,lat,J)
+lab,labels,reserved=masks('R06',origin,z.shape)
+p2=lab==5693
+assert np.array_equal(reserved,p2)
+roots=np.unique(r[p2.ravel()])
+assert len(roots)==3 and np.all(t.flat[roots]==0)
+hold=np.isin(r,roots)
+assert hold.sum()==9560
+base=E/'spills91/native_r1/out'
+with np.load(base/'changes.npz') as f:
+    unrestricted=q.copy()
+    unrestricted[f['at']]=f['to']
+crossing=hold[ends(q)]|(hold[unrestricted]&~hold)
+parents=ends(unrestricted)
+# Verify hydrological closure at source catchment scale. Block every pass
+# touching that area even if the pass itself is outside the older footprint.
+excluded=t.copy()
+excluded.ravel()[hold]=-1
+level=fill(z.ravel(),excluded.ravel(),delta)
+free=t.ravel()==0
+pit=np.flatnonzero(free&(q==np.arange(q.size)))
+active=free[r]&~hold
+ids=np.arange(z.size).reshape(z.shape)
+pairs=[]
+for dy,dx in ((0,1),(1,0),(1,1),(1,-1)):
+    i=ids[:z.shape[0]-dy,max(0,-dx):z.shape[1]-max(0,dx)].ravel()
+    j=i+dy*z.shape[1]+dx
+    m=(r[i]!=r[j])&(active[i]|active[j])&~hold[i]&~hold[j]
+    pairs.append((i[m],j[m]))
+i,j=[np.concatenate(a) for a in zip(*pairs)]
+zz=z.ravel()
+def length(a,b):
+    y,x=np.divmod(a,z.shape[1]);u,v=np.divmod(b,z.shape[1])
+    d=J[1,0]*(y-u)+J[1,1]*(x-v)
+    l=lat.ravel()
+    return 2*metric.RADIUS_KM*np.arcsin(np.sqrt(np.sin((l[a]-l[b])/2)**2+np.cos(l[a])*np.cos(l[b])*np.sin(d/2)**2))
+dist=length(i,j)
+path=length(np.arange(q.size),q)
+links=q.copy()
+while np.any(links!=links[links]):
+    path+=path[links]
+    links=links[links]
+def key(a):return (a//z.shape[1]+origin[0])*8192+a%z.shape[1]+origin[1]
+u=key(np.minimum(i,j)).astype('uint64');v=key(np.maximum(i,j)).astype('uint64')
+tie=(u*0x9e3779b97f4a7c15)^(v*0xbf58476d1ce4e5b9)
+order=np.lexsort((v,u,tie,np.round(dist,6),np.round(path[i]+path[j]+dist,6),abs(zz[i]-zz[j]),np.maximum(zz[i],zz[j])))
+guard=q.copy()
+count=connect(guard,r,~free|hold,i,j,order)
+assert count==198
+sink=ends(guard)
+assert np.array_equal(guard[~active],q[~active])
+assert np.all(t.flat[sink[active]]>0) and np.all(hold[guard]==hold)
+assert np.array_equal(sink[hold],r[hold])
+traces={}
+prior=read(base/'R06.json')
+rows=list(csv.DictReader((base/'depressions.csv').open()))
+with np.load(base/'proposals.npz') as data:
+    for row in rows:
+        k=row['id'];p=int(k)
+        row['prior_touched_P2']=bool(hold[data[k]].any())
+        row['guarded_first_contact']=''
+        row['guarded_rise']=''
+        row['guarded_first_pass']=''
+        if hold[p]:
+            row['disposition']='keep closed P2'
+            continue
+        seq=[p]
+        while guard[seq[-1]]!=seq[-1]:seq.append(int(guard[seq[-1]]))
+        seq=np.array(seq)
+        assert np.isclose(zz[seq].max(),level[p],rtol=0,atol=1.e-8)
+        assert not hold[seq].any()
+        traces[k]=seq
+        row['guarded_first_contact']=int(t.flat[seq[-1]])
+        row['guarded_rise']=level[p]-zz[p]
+        row['guarded_first_pass']=float(zz[seq[:np.where(r[seq]!=p)[0][0]+1]].max())
+        row['disposition']='open extent' if t.flat[seq[-1]]==9 else 'diagnostic only'
+with (out/'inventory.csv').open('w',newline='') as f:
+    w=csv.DictWriter(f,fieldnames=rows[0]);w.writeheader();w.writerows(rows)
+np.savez_compressed(out/'routes.npz',**traces)
+np.savez_compressed(out/'edits.npz',at=np.flatnonzero(q!=guard),to=guard[q!=guard],held=roots)
+report=dict(closed_cells=int(hold.sum()),protected_footprint=int(p2.sum()),protected_outflows=int((hold&~hold[guard]).sum()),
+    protected_ids=roots.tolist(),dependent=sum(int(row['prior_touched_P2']) for row in rows)-len(roots),
+    changed_other_contacts=int(((parents!=sink)&~hold).sum()),edge=int((t.flat[sink[pit]]==9).sum()),guarded=count,
+    p4_contacts=np.unique(t.flat[sink[(lab==4670).ravel()]],return_counts=True)[0].tolist())
+save('protection.json',report)
+
+# Diagnostic ablation of relief81's exact dry shoreline lower bound.
+with np.load(E/'relief81/region_r2/out/terrain.npz') as f:
+    lake=f['cc']==1;stage=float(f['stage']);wet=f['wet']
+    shore=nd.binary_dilation(lake,hood)&~wet
+    controls=[int(f['path24'][0]),int(f['path25'][0])]
+    route={k:f['path'+str(k)] for k in [13,15,18,24,25]}
+bound=shore&(t==0)&(z==stage+.1)
+assert bound.any()
+with np.load(E/'shore79/basin_r3/out/regional.npz') as f:ink=(f['stop']&(t==0)).ravel()
+largest=int(rows[0]['id'])
+ablation=[]
+for margin in [.1,.05,.01,.001]:
+    test=z.copy();test[bound]=stage+margin
+    assert set(np.flatnonzero(shore&(test<stage)))==set(controls)
+    assert (test[lake]==stage).all() and np.array_equal(test.ravel()[hold],zz[hold])
+    normal=t.copy();normal[normal>=13]=0
+    receiver,_,_=native(test,normal,lat,J)
+    for k,path in route.items():
+        assert (receiver[path[:-1]]==path[1:]).all()
+        assert normal.flat[receiver[path[-1]]]==(2 if k>20 else 1)
+    qt,rt,_=native(test,t,lat,J)
+    assert np.array_equal(rt[hold],r[hold])
+    blocked=free[rt]
+    ablation.append(dict(margin=margin,shore_cells=int(bound.sum()),trapped=int(blocked.sum()),
+        pits=int((free&(qt==np.arange(qt.size))).sum()),trace_blocked=int((blocked&ink).sum()),
+        newly_trapped=int((blocked&~free[r]).sum()),largest_lake=int(((r==largest)&(t.flat[rt]==1)).sum()),
+        changed_known=int((~free[r]&(r!=rt)).sum())))
+    save('shore.json',ablation)

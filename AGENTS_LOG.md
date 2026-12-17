@@ -1,3 +1,81 @@
+**16 December 2026. Terrain progress and handoff through land112.** Two independent report reviews passed after revisions. The register covers 69 candidate records and 253 source identities across 39 subsequent rounds. Keep shared coverage and the sampling repair. Hold visual acceptance and production. See ChatGPT/world_model/evidence/status16/REPORT.md, INDEX.md, RESEARCH.md and REVIEW.md.
+
+**16 December 2026. Regional relief and complete refinement.** Full rectangles span adjoining LP catchments. Removing old test perimeter constraints and biased midpoint subdivision reduces the 4× grid signal by 91–99%. Shared edges, stages and mass pass in the final diagnostic. Valley definition regresses and straight cuts remain. Terrain unaccepted. See ChatGPT/world_model/evidence/land112/REPORT.md.
+
+**16 December 2026. LP regional relief trace.** Earlier variation misses all 1,460 weak R01 A and southern sections. Grading halves median transverse range in R01 B. Fine interfluves improve measured definition but normal lighting exposes faint relief, regular bands and incomplete mesh coverage. All 50 saved comparisons pass bounded hydrology. See ChatGPT/world_model/evidence/slope111/REPORT.md.
+
+**16 December 2026. Nested LP erosion.** All 75 bounded comparisons retained fixed stages and balanced water and sediment. Finer sampling and sediment handling matter in Ertu. R01 A and the southern sample still lack two-sided relief. Keep erosion strength unchanged and isolate pre-erosion relief construction. See ChatGPT/world_model/evidence/nest110/REPORT.md.
+
+**16 December 2026. Controlled erosion and northern lake masks.** Two relief runs preserve all terminals through 76,295 and 93,425 local routing changes. Small valleys remain inconsistent. Current masks clear disputed bed crossings. Osul needs full bed reconstruction and Saral cannot meet 300 m exactly with every overlap fixed. Diagnostic only. See ChatGPT/world_model/evidence/test109/REPORT.md.
+
+**16 December 2026. Northern transfers and flat routing.** Reverting interior elevations restores all 10,330 prior lake classes. Eight transferred starts still cross the earlier Carrand footprint on current dry ground. P2 remains released. Flat solver leaves all six live runs unchanged. Limit erosion to independent diagnostic catchments pending shoreline reconciliation. See ChatGPT/world_model/evidence/north108/REPORT.md.
+
+**16 December 2026. P2 protection withdrawn.** Use open107 for current LP drainage tests. Label 5693 is historical. No P2 closure or margin lock. All 1,199 former stops now reach Carrand or Ertu. A local generated high drops up to 283.27 m. See ChatGPT/world_model/evidence/open107/REPORT.md.
+
+**16 December 2026. Coupled drainage elevations.** All six regional rebuilds agree across three partition positions. The 33,629 prior boundary failures resolve. The remaining 1,199 stop at the frozen P2 fringe. Check northern lake-to-sea changes and safe flat traversal before erosion. See ChatGPT/world_model/evidence/join106/REPORT.md.
+
+**16 December 2026. Regional reconstruction and shifted boundaries.** Six variations at three solve widths. At 128 cells, 33,629 of 34,828 dry starts stop on the moved strip. The remaining 1,199 repeat across widths. Initial P2 ingress rejected, contributing mask preserved in every retained rebuild. Next couple receiving elevations across open contacts. Hold erosion. See ChatGPT/world_model/evidence/shift105/REPORT.md.
+
+**16 December 2026. Regional and continental coverage.** Group 14 and direct R01 paths explain the largest stop. Full LP adds no further possible connections beyond routed coverage in all 13 cases. Test shifted construction boundaries and shared elevations before saddle selection or erosion. Results are nonbinding. See ChatGPT/world_model/evidence/domain104/REPORT.md.
+
+**16 December 2026. Open boundaries and downstream coverage.** Thirteen unchanged surfaces agree on downhill routing across panel seams. Osul and re-entry included. Verified flat continuations preserve P2, P4 and rim controls. Resolve s461 frontier competition before elevation fitting and erosion. See ChatGPT/world_model/evidence/boundary103/REPORT.md.
+
+**16 December 2026. Critical regional review.** Thirteen replays isolate incompatible exterior permissions and early approach termination. Distinguish Ertu lake inflows from its downstream outlet reaches. Reconcile domain and reach connectivity before surface fitting, selective pass trials and erosion. See ChatGPT/world_model/evidence/audit102/REVIEW.md.
+
+**16 December 2026. Basin hierarchy and shared saddle trials.** Both graphs connect all editable starts. Shared spill paths stabilize western supply but worsen Ertu transfers. Reclosing the rim after grading clears four bypasses. Raw heights retain dry routes. Hold erosion. See ChatGPT/world_model/evidence/basins101/REPORT.txt.
+
+**16 December 2026. Regional spill tests.** Western fork transfers depend on cumulative grading. Ertu switches persist with minimal grade and respond to coarse sampling. Excluding unsupported exits in readback clears core dry stops but sends two former Carrand starts to Ertu. All P4 routes pass. Hold erosion. See ChatGPT/world_model/evidence/saddle100/REPORT.txt.
+
+**16 December 2026. Shared regional relief stress tests.** Three independent patterns at two amplitudes retain authored controls. Four reopen Carrand dry routes. Ertu versus direct sea dominates wider exchanges. Western fork supply varies up to +48% with unchanged branch geometry. Hold erosion. See ChatGPT/world_model/evidence/relief99/REPORT.txt.
+
+**16 December 2026. Adjoining catchments and divide stability.** Extending 31 groups reduces regional dry starts from 72,304 to 1,717 on the original editable area. Core receiving labels hold across coverage changes. Starting relief still shifts divides. Reject the P2-crossing first trial. Wider variants preserve P2. Hold erosion. See ChatGPT/world_model/evidence/divide98/REPORT.txt.
+
+**16 December 2026. Regional basin reconstruction.** Both relief variants resolve 793/793 prior stalls and retain 2,000 P4 routes to Carrand, both Ertu exits, the western fork and three waterfall approaches. Terminal classes differ for 18.1% of the sample. Exterior dry stops remain. Terrain stays nonbinding. See ChatGPT/world_model/evidence/basin97/REPORT.txt.
+
+**16 December 2026. Reach elevations and receiver extensions.** 385 reaches share 188 confluences. 744 of 793 outstanding starts join the directed graph without lifting their native stops. Hold 49 eastern starts and native terrain integration. No terrain accepted. See ChatGPT/world_model/evidence/reaches96/REPORT.txt.
+
+**16 December 2026. Native overlap and profile checks.** Two panel layouts match whole-domain heights. Guarded extend_r2 delivers P4 and 40,564 mapped samples. Hold erosion for 793 unresolved starts, bank rises and profile transfer. No terrain accepted. See ChatGPT/world_model/evidence/overlap95/REPORT.txt.
+
+**16 December 2026. Shared catchments.** Reject build_r4 P2 crossing. build_r5 preserves projected P2 and delivers P4 and all four mapped networks. Native exterior handoffs, river profile residuals and generated basin transfers remain open. No terrain accepted. See ChatGPT/world_model/evidence/shared94/REPORT.txt.
+
+**16 December 2026. Joint valley and crest tests.** P4 reaches Carrand on both grids. Broader native routing misses 4,305 starts. Lateral slopes and boundary changes hold the prototype before erosion. No terrain accepted. See ChatGPT/world_model/evidence/crest93/REPORT.txt.
+
+**16 December 2026. Regional coverage and independent lake tests.** All 46 former edge points reach water across both regional surfaces. P4 reaches Carrand, with 6.74 km to signed bed support. Older range 4 and valley treatment explain the blocked route. Five of six lakes respond to the adaptive shore test at one or both extents. Retain extent checks. No terrain accepted. See ChatGPT/world_model/evidence/extent92/REPORT.txt.
+
+**16 December 2026. Ertu and Riftlands spill tests.** Keep P2 closed. Only the guarded inventory excludes its three catchments and reroutes one dependent proposal. A separate dry-shore trial restores 164,961 cells without new traps. Riftlands spill proposals change 23 repeated Sil assignments. No terrain accepted. See ChatGPT/world_model/evidence/spills91/REPORT.txt.
+
+**16 December 2026. Shared Riftlands and Ertu network.** Readback verified 36 chart cases using persistent native links and unchanged raster heights. Keep uncertain Ertu depressions separate. Full-cell bed transfer gave cuts up to 408 m. No terrain accepted. See ChatGPT/world_model/evidence/network90/REPORT.txt.
+
+**16 December 2026. Regional rotation tests.** Quarter-turns reproduce directions and destinations. Surface choice dominates the conditioned partition in both Riftlands and R06. Alternative floor loses drainage on resampling. An extreme R06 spill burden predates the broad river fit. Keep all surfaces experimental. See ChatGPT/world_model/evidence/rotate88/REPORT.txt.
+
+**16 December 2026. Riftlands inflow sensitivity.** All 12 terrains retain the current outline, falls and explicit fork. Free beds deepen approaches but leave the paired floor unchanged. Alternative floor shifts two provisional destinations and lengthens straight runs. No terrain accepted. See ChatGPT/world_model/evidence/valley87/REPORT.txt.
+
+**16 December 2026. Regional Riftlands erosion.** Ten steps preserve the current outline, three falls and both western arms with explicit fork routing. Steepest descent alone skips the fork. Large initial lifts and more short straight runs remain open. Generated terrain stays nonbinding. See ChatGPT/world_model/evidence/erode86/REPORT.txt.
+
+**16 December 2026. Riftlands flow and approaches.** Shared-head tests support both branches at equal entrance beds. Small sill changes dry one arm at low flow. Joined 80 m trials preserve three crests and toes. Do not freeze flow shares or adopt experimental relief. See ChatGPT/world_model/evidence/split85/REPORT.txt.
+
+**16 December 2026. Current three Riftlands falls and western bifurcation confirmed.** Eight trial profiles descend. The shared stage and discharge split still need hydraulic testing. No binding heights. See ChatGPT/world_model/evidence/falls84/REPORT.txt.
+
+**16 December 2026. Northern lakes and Riftlands.** Current water supports both approved merges. The smaller floor matches the author close-up. The west contact shares a connected river group with the coastal route. Keep crest placement and branch direction open. See ChatGPT/world_model/evidence/water83/REPORT.txt.
+
+**16 December 2026. LP regional drainage.** R01 has one outlet and R06 two. All 121 assigned groups pass first receiver checks. Four fragments, three-fall reconciliation and northern water transfers remain open. Guarded texture preserves the double precision graph. Nonbinding diagnostic in ChatGPT/world_model/evidence/net82/REPORT.txt.
+
+**16 December 2026. R06 regional diagnostic.** All five paths and both lake exits pass on saved heights. The wider ink network still drains into interior lows. Paired replay isolates the v14 fabric step. See ChatGPT/world_model/evidence/relief81/REPORT.txt.
+
+**16 December 2026. R06 shared lake and spill tests.** The southeast obstruction predates the v14 increase in isolated pits. Reversed processing preserves both receiver grids. Two required outlets remain, with provisional levels only. See ChatGPT/world_model/evidence/spill80/REPORT.txt.
+
+**16 December 2026. LP regional geography and two required outlets.** Both PDN layers extracted. Three inflows and two southern outlets traced. Basin connections preserve more original flow directions but remain sensitive to equal pass ordering. See ChatGPT/world_model/evidence/shore79/REPORT.txt.
+
+**16 December 2026. R06 grid orientation and spill tests.** Fixed geographic ordering removes all quarter-turn discrepancies. Spill heights depend on coverage. R06 contacts require world map registration. Generated results remain nonbinding. See ChatGPT/world_model/evidence/axis78/REPORT.txt.
+
+**16 December 2026. R06 headwater comparison.** Author drawings and author text or spreadsheet definitions govern terrain. Generated tests remain nonbinding. Smoothing amplified parallel drainage before channel design on both surfaces. See ChatGPT/world_model/evidence/heads77/REPORT.txt.
+
+**16 December 2026. Source accumulation and channel incision.** Selective incision kept protected routes and receiving elevations with 9,262 local changes. Guarded LP-E019 preserved all local terminals but deep cuts and wider regional coverage remain open. Engineering only. See ChatGPT/world_model/evidence/source76/REPORT.txt.
+
+**16 December 2026. Erosion and valley profiles.** All imported flow in the C-068 control encounters locked bed cells. Bounded slope movement reduced the measured loss of depth, with four local exit sensitivities on exact ties. No new candidate. See ChatGPT/world_model/evidence/profile75/REPORT.txt.
+
+**16 December 2026. Regional flow and channel geometry.** Read-only ancestry audit in ChatGPT/world_model/evidence/origin73/REPORT.txt. Regional area and joint channel tests in ChatGPT/world_model/evidence/flow74/REPORT.txt. Twelve inherited spine paths changed in a graph-only replay. C-068 remains the baseline. Apply flow74/REVIEW.txt to further engineering reviews. No new candidate.
+
 **16 December 2026. C-069 mobile beds.** Screened 19 registered lines under the new 20 km east/west and 10 km north/south limits. Generated drainage kept every required connection, stage and basin. Straight runs fell from 44 to 29 but smaller valleys lost depth and contrast. Candidate failed. See ChatGPT/world_model/evidence/migrate72/REPORT.txt.
 
 **16 December 2026. C-068 three-basin erosion.** All 2,337 paths, 1,527 district crossings and 3,836,160 outlet assignments held. Long runs fell from 113 to 44. Thirty avoid both controls and guard bands. Terrain quality remains open. See ChatGPT/world_model/evidence/erosion71/REPORT.txt.

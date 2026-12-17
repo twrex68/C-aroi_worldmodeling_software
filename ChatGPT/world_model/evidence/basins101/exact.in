@@ -1,0 +1,20 @@
+y,x=np.ogrid[:shape[0],:shape[1]]
+la,lo=tr.latlon(*np.broadcast_arrays(y+org[0],x+org[1]))
+areas=tr.cell_area_km2(la)
+lengths={(dy,dx):metric.gc_km(la,lo,np.roll(la,(-dy,-dx),(0,1)),np.roll(lo,(-dy,-dx),(0,1))) for dy,dx in offset}
+@njit
+def steppaths(h,active,d,dist):
+    q=np.arange(h.size,dtype=np.int32);g=np.zeros(h.size)
+    for i in active:
+        for k in range(8):
+            j=i+d[k]
+            if h[j]>=h[i]:continue
+            v=(h[i]-h[j])/dist[k][i]
+            if v>g[i]:
+                g[i]=v;q[i]=j
+    return q,g
+lengths0=tuple(v.ravel() for v in lengths.values())
+active=np.flatnonzero(ctrl==0)
+def routes(surface):
+    q,g=steppaths(surface.ravel(),active,delta,lengths0)
+    return q,g.reshape(shape)

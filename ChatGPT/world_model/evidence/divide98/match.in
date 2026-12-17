@@ -1,0 +1,14 @@
+old=E/'basin97/trial_r6/out'
+window=np.s_[60:4400,870:3200]
+original=np.zeros(shape,bool)
+with np.load(old/'input.npz') as f:
+    original[window]=f['edit']
+    assert np.array_equal(population[window],f['population'])
+    assert np.array_equal(fixed[window][f['strokes']],f['fixed'])
+    assert strokes[window][f['strokes']].all()
+    assert np.array_equal(protect[window],f['protected'])
+    assert np.array_equal(ctrl[window],f['ctrl']) or np.array_equal(ctrl[window][1:-1,1:-1],f['ctrl'][1:-1,1:-1])
+assert land[original].all()
+edit|=original
+save('coverage.json',dict(original=int(original.sum()),new=int(edit.sum()),strokes=int(strokes.sum()),shape=shape))
+del u,v,iy,ix,inside

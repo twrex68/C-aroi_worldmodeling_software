@@ -1,0 +1,70 @@
+from scipy.sparse import csr_matrix
+from scipy.sparse.csgraph import dijkstra
+base=E/'nest110/nested_r1/out'
+reference=read(base/'inputs.json')
+@njit
+def grade_field(goal,h,locked,nb,D):
+    z=np.full(len(h),np.inf)
+    heap=[(0.,np.int64(0))];heappop(heap)
+    for i in np.flatnonzero(locked):
+        z[i]=h[i];heappush(heap,(z[i],i))
+    while heap:
+        v,i=heappop(heap)
+        if v!=z[i]:continue
+        for k in range(8):
+            j=nb[i,k]
+            if j<0 or locked[j]:continue
+            candidate=max(goal[j],v+.00004*D[i,k])
+            if candidate<z[j]:
+                z[j]=candidate;heappush(heap,(candidate,j))
+    return z
+def form(data,p,sink,info,f,seed):
+    y,x,h,a,pin=data
+    route,nb,D=geometry(data,f,sink)
+    r,_,_=route(h)
+    locked=pin.copy()
+    for i in np.argsort(h)[::-1]:
+        if locked[i] and r[i]>=0:locked[r[i]]=True
+    # Smooth oblique relief fields in physical kilometres, sampled at
+    # identical locations on both grids. No elevation or route lookup.
+    rng=np.random.default_rng(seed)
+    X=(x/f-info['outlet'][1])*np.median(D[:,4])*f/1000
+    Y=(y/f-info['outlet'][0])*np.median(D[:,6])*f/1000
+    def field(wavelength):
+        v=np.zeros_like(X)
+        for _ in range(12):
+            theta=rng.uniform(0,2*np.pi)
+            v+=np.sin((np.cos(theta)*X+np.sin(theta)*Y)*2*np.pi/(wavelength*rng.uniform(.7,1.5))+rng.uniform(0,2*np.pi))
+        return v/np.sqrt(6.)
+    broad=field(14.);fine=field(5.)
+    proto=grade_field(h+2.5*(1+np.tanh(.8*broad+.35*fine)),h,locked,nb,D)
+    rr,_,_=route(proto)
+    flow=a.copy();flow[p]+=info['water']
+    transport(np.argsort(proto),rr,flow,-1,-1,0.)
+    # Accumulated streams and required paths seed a cost distance over
+    # the irregular land support. Raise interfluves, leaving floors intact.
+    ii,jj=np.where(nb>=0)
+    resistance=1+.3*np.tanh(broad)+.15*np.tanh(fine)
+    weight=D[ii,jj]*(resistance[ii]+resistance[nb[ii,jj]])*.0005
+    graph=csr_matrix((weight,(ii,nb[ii,jj])),shape=(len(h),len(h)))
+    dist=dijkstra(graph,indices=np.flatnonzero((flow>=10)|locked),min_only=True)
+    goal=proto+5.*np.tanh(dist/2.5)**1.3
+    shaped=grade_field(goal,proto,locked,nb,D)
+    assert np.isfinite(shaped).all() and np.array_equal(shaped[pin],h[pin])
+    return proto,shaped
+for file in paths:
+    data,p,sink,info=setup(file)
+    name=file.stem
+    for k,v in info.items():assert v==reference[name][k]
+    info=reference[name]
+    for f in [2,4]:
+        data=refine(data)
+        y,x,h,a,pin=data
+        with np.load(base/f'{name}_{f}_base.npz') as b:
+            for key,value in zip(['y','x','h','a','pin'],data):assert np.array_equal(b[key],value)
+        for seed in (317,853):
+            proto,shaped=form(data,p,sink,info,f,seed)
+            for mode,z in [('uplift',proto),('ridges',shaped)]:
+                label=mode+str(seed)
+                np.save(out/f'{name}_{f}_{label}.npy',z)
+                test((y,x,z,a,pin),p,sink,info,f,label)

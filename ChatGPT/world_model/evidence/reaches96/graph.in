@@ -1,0 +1,66 @@
+# Extract the graph once from the shared guide. Only terminal stroke whiskers
+# below the sustained-branch test of overlap95 are left as lateral samples.
+from scipy.interpolate import PchipInterpolator
+with np.load(E/'shared94/build_r5/out/drawing.npz') as f:
+    H=f['joint'];O=f['origin'];C=f['ctl'];L=f['labels'];I=f['river']
+ll,j=chart(H.shape,O,True)
+p,_,_=native(H,C,ll,j)
+ids=np.flatnonzero(I)
+order=ids[np.argsort(H.flat[ids])[::-1]]
+arm=np.zeros(H.size,int)
+for a in order:arm[p[a]]=max(arm[p[a]],1+arm[a])
+core=I.ravel()&(arm>=5)
+degree=np.bincount(p[core],minlength=H.size)
+# Retain highest upstream continuation to each sustained tip.
+tips=np.flatnonzero(core&(degree==0))
+longest=np.full(H.size,-1)
+for a in order:
+    if arm[p[a]]==1+arm[a]:longest[p[a]]=a
+for a in tips:
+    while longest[a]>=0:
+        a=longest[a];core[a]=True
+degree=np.bincount(p[core],minlength=H.size)
+starts=np.flatnonzero(core&(degree!=1))
+junctions=np.flatnonzero(core&(degree>=2))
+vertex=np.full(H.size,np.nan)
+vertex[starts]=H.flat[starts]
+lines=[];stats=[]
+for a in starts:
+    chain=[a,p[a]]
+    while core[chain[-1]] and degree[chain[-1]]==1:chain.append(p[chain[-1]])
+    seq=np.array(chain)
+    d=km(seq,H.shape,O,True)
+    # Keep measured endpoint controls and sample interior relief at physical
+    # stations. No duplicate elevation variables for incident reaches.
+    b=seq[-1]
+    if not core[b]:
+        assert C.flat[b] in (1,6)
+        vertex[b]=H.flat[b]
+    knots=np.unique(np.r_[0,np.searchsorted(d,np.arange(20,d[-1],20)),len(seq)-1])
+    # Refine at real slope breaks rather than stretching a sparse fit through
+    # a cliff. The half-metre tolerance is an experimental fit check.
+    while True:
+        z=PchipInterpolator(d[knots],H.flat[seq[knots]])(d)
+        missed=np.flatnonzero(np.abs(z-H.flat[seq])>.5)
+        if not len(missed):break
+        knots=np.union1d(knots,missed)
+    z[[0,-1]]=vertex[[a,b]]
+    assert np.all(np.diff(z)<0) and np.isnan(vertex[seq[1:-1]]).all()
+    vertex[seq]=z
+    lines.append(seq)
+    stats.append(dict(id=len(lines),group=L.flat[a],src=a,dst=b,head=z[0],end=z[-1],km=d[-1],samples=len(seq)))
+assert np.isfinite(vertex[core]).all()
+table('reaches.csv',stats)
+# Keep the special controls as a separate directed graph at their exact
+# drawing coordinates. Ordinary single-receiver slopes cannot encode the fork.
+context=np.load(E/'valley87/floor_r1/out/relief_mid.npy')
+context_o=np.array([1330,3200])
+special={}
+for key in ('upstream','West','sea','East','Northeast'):
+    xy=np.array(paths[key])
+    elevations=context[tuple((xy-context_o).T)]
+    assert np.all(np.diff(elevations)<0)
+    special[key]=np.column_stack((xy,elevations))
+assert np.array_equal(special['upstream'][-1],special['West'][0]) and np.array_equal(special['West'][0],special['sea'][0])
+np.savez_compressed(out/'graph.npz',node=np.flatnonzero(core),parent=p[core],height=vertex[core],contacts=np.unique(p[core][~core[p[core]]]),junction=junctions,origin=O,shape=H.shape,**special)
+

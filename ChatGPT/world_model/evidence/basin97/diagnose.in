@@ -1,0 +1,16 @@
+d=E/'basin97/trial_r1/out'
+with np.load(d/'input.npz') as f:
+    z=np.load(d/'regional.npy')
+    org=f['origin'];ctrl=f['ctrl'];edit=f['edit'];locks=f['locks'];P=f['protected'];G=f['grp'];W=f['wet'];R=f['rim'];S=f['strokes']
+with np.load(d/'interface.npz') as f:edge=f['face']
+iy,ix=np.indices(z.shape)+org[:,None,None]
+def summary(p):
+    i,j=np.array(p)-org
+    sl=np.s_[i-2:i+3,j-2:j+3]
+    return dict(world=p,heights=z[sl].round(4).tolist(),code=np.where(locks,7,np.where(S,8,np.where(edit,1,np.where(W>0,5,0))))[sl].tolist(),loc=np.rint(drawing(np.array(p)[:,None])).ravel().tolist())
+save('samples.json',[summary(a) for a in ([3585,4065],[4181,4423])])
+a=np.array(np.where(edge&np.isin(G,[37,44])))+org[:,None]
+save('edge_points.json',dict(native=a.tolist(),source=drawing(a).round(2).tolist()))
+for label,mask in [('lake',nd.binary_dilation(W==4,hood)&S&np.isin(G,[91,92])),('p2',P)]:
+    p=np.array(np.where(mask))+org[:,None]
+    save(label+'.json',dict(n=int(mask.sum()),lo=p.min(1).tolist(),hi=p.max(1).tolist(),first=z[mask][:12].tolist()))

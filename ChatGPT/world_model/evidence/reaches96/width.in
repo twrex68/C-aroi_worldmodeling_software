@@ -1,0 +1,35 @@
+# Carry the transverse residual measured above each branch's attachment
+# instead of replacing nearby lateral stations with the nearest thalweg.
+attachment=np.arange(H.size)
+for i in order[::-1]:
+    if not core[i]:attachment[i]=attachment[p[i]]
+delta=np.zeros(H.size)
+delta[core]=vertex[core]-H.ravel()[core]
+H.flat[ids]+=delta[attachment[ids]]
+# The ordinary graph is the single-receiver comparison. The split is kept
+# separately in graph.npz, never inferred by tracing this raster.
+runs={}
+for method in ('same','triangle'):
+    raw=s.copy()
+    raw.flat[ix]=transfer(method)
+    water=raw.copy()
+    for k in np.unique(labels[river]):
+        mask=river&(labels==k)
+        water=connect_surface(water,mask,ctl==np.unique(exp[mask]).item(),sp,.04)
+    # Rebuild only adjacent unprotected dry banks after the bed solve.
+    adj=nd.binary_dilation(river,hood)&~mapped&(ctl==0)&(scope|halo)&~nd.binary_dilation(held,hood)
+    bound=nd.maximum_filter(np.where(river,water,-np.inf),3)+min(sp)*.10
+    water[adj]=np.maximum(water[adj],bound[adj])
+    q,r,_=native(water,ctl,lt,jac)
+    residual=water[river]-raw[river]
+    distance=nd.distance_transform_edt(~np.isin(np.arange(H.size).reshape(H.shape),junctions)).ravel()[ip]
+    def levels_of(a):return np.percentile(abs(a),[50,90,99,100]).tolist()
+    stats1=dict(near=levels_of(residual[distance<=3]),correction=levels_of(residual),over1=int(np.sum(residual>1)),
+        moved=levels_of(water[river]-s[river]),bank=levels_of(water[adj]-s[adj]),bank_changes=int(np.sum(water[adj]!=s[adj])),
+        missed=int(np.sum(ctl.flat[r[mapped.ravel()]]!=exp[mapped])),
+        leaves=int(np.sum(mapped.ravel()&~mapped.flat[q]&(ctl.flat[q]==0))),
+        unresolved=int(np.sum(ctl.flat[r[scope.ravel()]]==0)),p4=counts(ctl.flat[r[pix]]),
+        small=int(((water.flat[ix]-water.flat[q[ix]])<.05*min(sp)).sum()))
+    runs[method]=stats1
+    save('width.json',runs)
+    np.savez_compressed(out/(method+'.npz'),idx=np.flatnonzero(water!=s),height=water[water!=s],target=raw[river])

@@ -1,0 +1,9 @@
+data={}
+for item in read(N/'land_r3/out/controls.json'):
+    k=item['group']
+    pts=source_to_native(np.array(np.where((groups==k)&net))+box[:,None])
+    if not pts.size:continue
+    lo,hi=pts.min(1),pts.max(1)
+    if (hi<[1410,3570]).any() or (lo>[5750,5900]).any():continue
+    data[k]=[lo.tolist(),hi.tolist(),int(pts.shape[1]),item['n'],item['receiving']]
+save('bounds.json',data)

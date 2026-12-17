@@ -1,0 +1,33 @@
+base=E/'nest110/nested_r1/out'
+inputs=read(base/'inputs.json')
+with np.load(N/'prep_r1/out/input.npz') as f:
+    cl=f['cls'];raw=f['v13'].astype(float)
+near=nd.distance_transform_edt(~((cl>=4)&(body==0)),return_distances=False,return_indices=True)
+guide0=np.maximum(1.,raw[tuple(near)])
+guide1=nd.gaussian_filter(guide0,1.6)
+del near
+rows=[]
+for name,info in inputs.items():
+    with np.load(base/(name+'_1_base.npz')) as f:
+        y,x,h=f['y'],f['x'],f['h']
+    i=np.rint((M[1,0]*x+M[1,1]*y)/2+M[1,2]-760).astype(int)
+    j=np.rint((M[0,0]*x+M[0,1]*y)/2+M[0,2]-1200).astype(int)
+    ids0=np.array(info['sites']);dy,dx=offset[info['dirs']].T
+    key=y*100000+x;ix=np.argsort(key)
+    sides=key[ids0,None]+np.array([-1,1])*(dx*100000-dy)[:,None]
+    left,right=ix[np.searchsorted(key[ix],sides)].T
+    assert np.array_equal(key[left],sides[:,0])
+    local=np.ravel_multi_index((y-start[0],x-start[1]),whole)
+    ungraded=orig.flat[local].copy();lower=req.flat[local].copy()
+    k=np.searchsorted(allids,local).clip(max=len(allids)-1)
+    take=allids[k]==local
+    ungraded[take]=np.load(layers/(name.split('_')[0]+'.npy'))[k[take]]
+    lower[take]=np.maximum(ungraded[take],bank.flat[sample[k[take]]])
+    previous=None
+    for label,z in [('guide',guide0[i,j]),('smooth',guide1[i,j]),('net82',actual[i,j]),('inherited',orig.flat[local]),('requested',ungraded),('floor',lower),('graded',h)]:
+        z0=z[ids0];weak=np.minimum(z[left],z[right])-z0
+        change=z0-previous if previous is not None else z0*0
+        rows.append(dict(source=name,stage=label,n=len(z0),perturbed=int(take[ids0].sum()),both1=float(np.mean(weak>=1)),p90=float(np.percentile(weak,90)),span50=float(np.median(np.ptp(np.stack([z[left],z0,z[right]]),axis=0))),changed=int((change!=0).sum()),median_abs=float(np.median(abs(change))),max_up=float(change.max()),max_down=float(change.min())))
+        previous=z0
+    np.savez_compressed(out/(name+'.npz'),requested=ungraded,floor=lower,graded=h)
+    table('stages.csv',rows)

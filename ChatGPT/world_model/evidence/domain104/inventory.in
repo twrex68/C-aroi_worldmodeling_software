@@ -1,0 +1,27 @@
+import csv
+B=E/'boundary103'
+edge=frame(shape)
+unreg=ink&~strokes&~rim&~face
+summary={}
+with (out/'stops.csv').open('w',newline='') as file:
+ w=csv.writer(file)
+ w.writerow('case y x count area_km2 class flat contact_y contact_x competitor_y competitor_x competitor crest_m limit_m stop_m'.split())
+ for label in labels:
+    h=replay(label);verify_control(h)
+    q,_=routes(h)
+    end=ends(q)[ids]
+    weight=np.bincount(end,weights=areas.flat[ids],minlength=h.size)
+    with np.load(B/'spill_r1/out'/(label+'.npz')) as f,np.load(B/'flat_r4/out'/(label+'.npz')) as g:
+        s=f['stop'];n=f['starts'];c=f['status'];u=f['frontier'];v=f['witness'];known=g['known']
+        assert np.array_equal(g['stop'],s) and np.array_equal(np.bincount(end,minlength=h.size)[s],n)
+        def loc(p):
+            a=np.array(np.unravel_index(p.clip(min=0),shape)).T+org
+            a[p<0]=-1
+            return a
+        kind=np.select([u<0,edge.flat[u],unreg.flat[u]],['none','edge','ink'],'other')
+        rows=list(zip(*loc(s).T,n,weight[s],c,known,*loc(v).T,*loc(u).T,kind,f['crest'],f['limit'],h.flat[s]))
+        for i in np.argsort(-n):w.writerow([label,*rows[i]])
+        summary[label]={str(k):int(n[(kind==k)&(c==3)].sum()) for k in np.unique(kind)}
+        summary[label]['area']=float(weight[s].sum())
+        save('summary.json',summary)
+print(org,shape)

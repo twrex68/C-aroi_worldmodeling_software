@@ -1,0 +1,20 @@
+r=E/'basin97/trial_r3/out'
+with np.load(r/'input.npz') as f:
+    origin=f['origin'];edit=f['edit'];pop=f['population'];grp=f['grp'];locks=f['locks'];strokes=f['strokes'];wet=f['wet'];ctrl=f['ctrl']
+z=np.load(r/'regional.npy')
+loc=np.array([3589,4011])-origin
+ll,j=chart(z.shape,origin)
+q,root,_=native(z,ctrl,ll,j)
+at=np.ravel_multi_index(tuple(loc),z.shape)
+traces=[]
+for i in np.flatnonzero(pop.ravel()&(root==at)):
+    seq=path(q,i)[::-1]
+    traces.append([location(a,z.shape,origin)+[int(edit.flat[a]),int(grp.flat[a]),int(locks.flat[a]),int(strokes.flat[a]),float(z.flat[a])] for a in seq[::max(1,len(seq)//8)]])
+save('traces.json',traces)
+for g in [91,92]:
+    shore=(grp==g)&strokes&nd.binary_dilation(wet==4,hood)
+    sel=np.flatnonzero(shore)
+    save(str(g)+'.json',[location(i,z.shape,origin)+[float(z.flat[i]),float(z.flat[q[i]]),location(q[i],z.shape,origin)] for i in sel])
+pp=np.array([4181,4423])-origin
+i,j=pp
+save('inspect.json',dict(z=z[i-1:i+3,j-1:j+9].tolist(),code=wet[i-1:i+3,j-1:j+9].tolist(),group=grp[i-1:i+3,j-1:j+9].tolist(),pitch=pitch(origin,z.shape,False).tolist()))

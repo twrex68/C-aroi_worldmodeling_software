@@ -1,0 +1,41 @@
+        cells,bed,which,ambiguous=projected(graph,index,sh,tg,raw,B)
+        bindings=graph['ids'][which]
+        labels=graph['terminal'][bindings]
+        carved=raw.copy()
+        carved[cells]=bed
+        assert np.array_equal(carved[tg!=0],raw[tg!=0])
+        expected=graph['terminal'][np.ravel_multi_index(tuple(points),z.shape)]
+        row=dict(angle=angle,phase=phase,n=len(idx),attached=len(cells),ambiguous=ambiguous,
+                 max_cut=float((raw[cells]-bed).max()),p95_cut=float(np.percentile(raw[cells]-bed,95)),
+                 chains=chain_test(graph,back,c,radius,phase,sh))
+        views={}
+        for key,surface in [('raw',raw),('bed',carved),('shared',carved)]:
+            if key!='shared':
+                q,_=descend(surface,tg,delta,dy,dx,lat)
+                dest=tg.copy()
+            else:
+                # Dispatch arriving flow along the native link, not the steepest adjacent raster cell.
+                q[cells]=cells
+                dest[cells]=labels
+            sinks=ends(q)
+            answer=dest[sinks[idx]]
+            if key=='raw':
+                last=E/f'rotate88/rotate_r2/out/{name}{pitch}_{angle}_{phase}_raw.npz'
+                with np.load(last) as prior:
+                    assert np.array_equal(prior['station'],points) and np.array_equal(answer,prior['terminal'])
+            views[key]=answer
+            resolved=(expected>0)&(expected!=9)
+            row[key]=dict(trapped=int((answer==0).sum()),edge=int((answer==9).sum()),
+                native_known=int(resolved.sum()),matched=int(((answer==expected)&resolved).sum()),
+                wrong=int(((answer!=expected)&resolved&(answer!=0)&(answer!=9)).sum()),
+                native_unresolved_reassigned=int(((expected==0)&(answer>0)&(answer!=9)).sum()))
+        np.savez_compressed(out/f'{name}{pitch}_{angle}_{phase}.npz',station=points,native=expected,
+            cell=cells,bed_z=bed,link=bindings,shape=sh,back=back,radius=radius,**views)
+        results.append(row)
+        save(name+str(pitch)+'.json',results)
+
+native_controls()
+for name,pitches in [('travel',[4,2]),('relief',[4,2]),('R06',[6,3])]:
+    shared={name:make_network(name)}
+    for pitch in pitches:experiment(name,pitch)
+

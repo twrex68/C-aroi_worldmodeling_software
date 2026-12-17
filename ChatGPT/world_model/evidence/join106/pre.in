@@ -1,0 +1,8 @@
+# Exterior can descend to verified channels and water only. Leave components
+# requiring an interior path unconnected until the two sides are coupled.
+entry=nd.binary_dilation(outerland,hood)&seed
+z=head(req.ravel(),outerland.ravel(),entry.ravel(),step,rise).reshape(whole)
+assert np.all(z>=req)
+ix=np.flatnonzero((z!=req).ravel())
+np.savez_compressed(out/'outer.npz',idx=ix.astype(np.int32),value=z.flat[ix])
+save('outer.json',dict(land=int(outerland.sum()),changed=len(ix),deferred=int(np.isinf(z).sum()),anchors=int(entry.sum()),unknown=int((kind==13).sum()),extent=whole))

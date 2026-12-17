@@ -142,6 +142,15 @@ for alias, g in (('Odar Set', 'LP-ISL-010'), ('Grand Fain', 'LP-ISL-003'), ('San
 with open(os.path.join(HERE, 'REGISTRY.json'), encoding='utf-8') as registry_file:
     for row in json.load(registry_file)['obligations']:
         if row['status'] == 'CURRENT' and 'lp' in row['sheets']:
+            # The October ledger remains a locator after a routing constraint is lifted.
+            routing = row.get('routing') or {}
+            if routing.get('ledger_status') == 'unconstrained':
+                for alias in (routing['basin'], 'BASIN ' + routing['basin']):
+                    entry = names[alias]
+                    if entry['locator'] != row['locator']:
+                        raise ValueError('Routing amendment locator mismatch for ' + alias)
+                    entry.update(kind='historical basin footprint, drainage unconstrained',
+                                 source=row['obligation_id'])
             for alias in row.get('lookup_aliases', []):
                 add(alias, row['place'], 'authored regional map, conservative search footprint',
                     row['locator'], row['obligation_id'])

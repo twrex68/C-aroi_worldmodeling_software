@@ -1,0 +1,103 @@
+# A directed drainage forest and a minimum-pass hierarchy over its local sinks.
+# The union-find parent is separate from the raster receiver so path compression
+# never changes a geographic connection.
+@njit
+def root(parent,i):
+    while parent[i]!=i:
+        parent[i]=parent[parent[i]]
+        i=parent[i]
+    return i
+
+@njit
+def initial(z,free,seed,d,dy,dx,latitude):
+    q=np.arange(z.size,dtype=np.int32)
+    # Resolve equal-height terraces toward existing downhill steps by distance
+    # in hops. An isolated flat becomes a single pit at union time.
+    todo=np.empty(z.size,np.int32);end=0
+    for i in np.flatnonzero(free):
+        high=0.
+        for k in range(8):
+            j=i+d[k]
+            if not (free[j] or seed[j]) or z[j]>=z[i]:continue
+            arc=np.sqrt(np.sin(dy[k]/2)**2+np.cos(latitude[i])*np.cos(latitude[j])*np.sin(dx[k]/2)**2)
+            slope=(z[i]-z[j])/np.arcsin(arc)
+            if slope>high:
+                high=slope;q[i]=j
+        if q[i]!=i:
+            todo[end]=i;end+=1
+    front=0
+    while front<end:
+        i=todo[front];front+=1
+        for step in d:
+            j=i+step
+            if free[j] and q[j]==j and z[j]==z[i]:
+                q[j]=i;todo[end]=j;end+=1
+    return q
+
+@njit
+def join(z,q,free,seed,order,d):
+    parent=q.copy()
+    # Rows store absorbed minimum, downstream minimum/terminal, the two
+    # adjacent pass cells. A downstream minimum may itself spill later.
+    log=np.empty((len(order),4),np.int32)
+    n=0
+    for i in order:
+        for step in d:
+            j=i+step
+            if not (free[j] or seed[j]):continue
+            if z[j]>z[i] or (z[j]==z[i] and j>i):continue
+            a=root(parent,i);b=root(parent,j)
+            if a==b or (seed[a] and seed[b]):continue
+            x=i;y=j
+            if seed[a] or (not seed[b] and (z[a]<z[b] or (z[a]==z[b] and a<b))):
+                a,b=b,a;x,y=y,x
+            log[n,0]=a;log[n,1]=b;log[n,2]=x;log[n,3]=y;n+=1
+            parent[a]=b
+            # Reverse the unique path from the pass down to the old sink.
+            while x!=a:
+                nxt=q[x];q[x]=y;y=x;x=nxt
+            q[a]=y
+    return log[:n].copy()
+
+@njit
+def raise_profile(z,q,mask,grade):
+    # Apply the small numerical separation only AFTER the receiver is fixed.
+    done=~mask
+    path=np.empty(q.size,np.int32)
+    for start in np.flatnonzero(mask):
+        i=start;n=0
+        while not done[i]:
+            if n==q.size:raise ValueError('cycle')
+            path[n]=i;n+=1;i=q[i]
+        while n:
+            n-=1;j=path[n]
+            z[j]=max(z[j],z[i]+grade)
+            done[j]=True;i=j
+
+@njit
+def trunk(q,free,starts):
+    selected=np.zeros(q.size,np.bool_)
+    for i in starts:
+        while free[i] and not selected[i]:
+            selected[i]=True;i=q[i]
+    return selected
+
+def construct(h,edit,terminals,steps,jac,lat,held=None,prior=None):
+    z=h.ravel().copy()
+    free=edit.ravel().copy()
+    seed=terminals.ravel().copy()
+    if held is not None:
+        assert not (held&~free).any() and (held|seed)[prior[held]].all()
+        raise_profile(z,prior,held,1e-5)
+        free[held]=False;seed[held]=True
+    q=initial(z,free,seed,steps,*(jac@offset.T),lat.ravel())
+    nodes=np.flatnonzero(free|seed).astype(np.int32)
+    order=nodes[np.argsort(z[nodes],kind='stable')]
+    log=join(z,q,free,seed,order,steps)
+    if held is not None:q[held]=prior[held]
+    assert terminals.ravel()[ends(q)[edit.ravel()]].all()
+    spills=np.maximum(z[log[:,2]],z[log[:,3]])
+    depth=spills-z[log[:,0]]
+    assert np.all(depth>=0) and np.all(np.diff(spills)>=0)
+    raise_profile(z,q,edit.ravel(),1e-5)
+    return q,z.reshape(h.shape),log,spills,depth

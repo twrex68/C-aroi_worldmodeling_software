@@ -1,0 +1,49 @@
+# Map native centres once. Depth donors must be reachable within the same
+# named water, never via land, another pool, or an open sea.
+newmask=np.zeros(whole,np.uint8)
+for l in range(0,whole[0],256):
+    y,x=np.ogrid[l:min(l+256,whole[0]),:whole[1]]
+    y=y+start[0];x=x+start[1]
+    i=np.rint((M[1,0]*x+M[1,1]*y)/2+M[1,2]-760).astype(int)
+    j=np.rint((M[0,0]*x+M[0,1]*y)/2+M[0,2]-1200).astype(int)
+    newmask[l:l+256]=np.where(wetdraw[i,j],body[i,j],0)
+rows=[]
+for lake,k in zip(['carrand','wuran','osul','saral'],[1,7,8,3]):
+    old=native_level==k;wet0=newmask==k
+    y,x=np.where(wet0|old)
+    y0,x0=y.min()-1,x.min()-1
+    assert y0>=0 and x0>=0 and y.max()+1<whole[0] and x.max()+1<whole[1]
+    sl=np.s_[y0:y.max()+2,x0:x.max()+2]
+    wet=wet0[sl];fixed=old[sl]&wet
+    added=wet&~fixed;lost=old&~wet0
+    result=np.where(fixed,depths[sl],np.nan)
+    d=nd.distance_transform_edt(wet,sampling=spacing)
+    # Propagate overlap depth per unit shore distance in connected rings.
+    # Cap at the incoming depth, avoiding deeper inferred beds offshore.
+    known=fixed.copy();front=nd.binary_dilation(known,hood)&added
+    rings=0
+    while front.any():
+        rings+=1
+        yy,xx=np.where(front)
+        Y=yy[:,None]+offset[:,0];X=xx[:,None]+offset[:,1]
+        v=np.where(known[Y,X],result[Y,X]*np.minimum(1,d[yy,xx,None]/d[Y,X].clip(min=.000001)),0.)
+        result[front]=v.sum(1)/known[Y,X].sum(1)
+        known|=front
+        front=nd.binary_dilation(front,hood)&wet&~known
+    assert np.array_equal(result[fixed],depths[sl][fixed])
+    assert not np.isfinite(result[~wet]).any()
+    yy,xx=np.where(wet)
+    pts=np.array([yy+y0,xx+x0])
+    lat,lon=tr.latlon(*(pts+start[:,None]))
+    area=tr.cell_area_km2(lat)
+    dep=result[wet];valid=np.isfinite(dep)
+    assert np.all(dep[valid]>=0) and dep[valid].max()<=profile['lakes'][lake]['maximum_depth_m']+.001
+    stage=levels[k]
+    idx=np.ravel_multi_index(tuple(pts),whole)
+    np.savez_compressed(out/(lake+'.npz'),native_yx=pts+start[:,None],stage_m=stage,depth_m=dep,bed_m=stage-dep,retained=fixed[wet])
+    rows.append(dict(lake=lake,stage_m=stage,original=int(old.sum()),wet=len(idx),retained=int(fixed.sum()),removed=int(lost.sum()),inferred=int((added&known).sum()),unsupported=int((~valid).sum()),rings=rings,mean_m=float(np.average(dep[valid],weights=area[valid])),target_m=profile['lakes'][lake]['mean_depth_m'],max_m=float(dep[valid].max()),other_pool=int((lost&np.isin(newmask,[1,3,7,8])).sum()),marine=int((lost&(newmask==6)).sum())))
+    table('shore.csv',rows)
+for p in (E/'north108/cause_r1/out').glob('*.npz'):
+    with np.load(p) as f:bad=f['signed_crossing']
+    assert not newmask.flat[bad].any()
+save('control.json',dict(no_bed_on_transfers=True,unclassified_blue=int((wetdraw&(body==0)).sum())))

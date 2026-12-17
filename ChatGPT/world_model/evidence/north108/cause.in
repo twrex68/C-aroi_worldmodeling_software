@@ -1,0 +1,64 @@
+# Independent lower-bound check. With no change in observation heights,
+# can any of the former lake paths observe the new exterior at all?
+def on_path(q,ids,flags):
+    # Copy terminal flags from downstream, keeping exact route identity.
+    marked=np.zeros(len(ids),bool)
+    here=ids.copy()
+    while True:
+        marked|=flags.flat[here]
+        nxt=q[here]
+        if np.array_equal(nxt,here):return marked
+        here=nxt
+results=[]
+with (E/'north108/trace_r1/out/contacts.csv').open() as file:contacts=list(csv.DictReader(file))
+for name in cases:
+    old,z,path,c=reconstruct(name)
+    with np.load(path/(name+'.npz')) as f:b=f['code128']
+    change=np.isin(b,[1,7,8])&(c==6)
+    assert change.sum()==sum(int(r['starts']) for r in contacts if r['case']==name)
+    q,root=index_paths(z)
+    assert np.array_equal(kind.flat[root[allids]],c)
+    # Revert just the observation rectangle to test exterior exposure.
+    alt=z.copy();alt[box]=old
+    qa,ra=index_paths(alt)
+    held=kind.flat[ra[allids[change]]]
+    outside_only=int(np.sum(held!=b[change]))
+    del alt,ra
+    newroute=allids[change]
+    allwet=native_level>0
+    signed_dry=allwet&(kind==0)
+    new_hit=on_path(q,newroute,signed_dry)
+    old_hit=on_path(qa,newroute,signed_dry)
+    # Identify water along every transferred path from the current map.
+    # Compute potential lake controls from the signed bed payloads.
+    wet_new=on_path(q,newroute,allwet)
+    used=np.zeros(whole,bool);used.flat[newroute]=True
+    pos=newroute.copy()
+    while True:
+        nxt=q[pos]
+        if np.array_equal(nxt,pos):break
+        used.flat[nxt]=True;pos=nxt
+    bad=np.flatnonzero(used&signed_dry)
+    srcdraw=[draw(i) for i in bad]
+    dry_current=sum(not wetdraw[y,x] for y,x in srcdraw)
+    # Signed conflicts may also affect unrelated regional cells.
+    count_signed=counts(native_level.flat[bad])
+    del qa
+    h=req.copy()
+    h.flat[allids]=np.maximum(np.load(layers/(name+'.npy')),bank.flat[sample])
+    pts=[];weights=[]
+    for row in contacts:
+        if row['case']!=name:continue
+        y,x=map(int,row['first'].split())
+        pts.append((y-start[0])*whole[1]+x-start[1]);weights.append(int(row['starts']))
+    pts=np.repeat(pts,weights)
+    loc=np.array(np.unravel_index(pts,whole))-begin[:,None]
+    baseline=old[tuple(loc)]
+    before=baseline-h.flat[pts];after=z.flat[pts]-h.flat[pts]
+    assert np.all(before>=-1e-8) and np.all(after>=-1e-8)
+    lakelevel=np.array([levels[int(v)] for v in np.repeat([row['lake'] for row in contacts if row['case']==name],weights)])
+    inside=old_edit[tuple(loc)]
+    results.append(dict(case=name,n=len(pts),outside_only=outside_only,first_in_sample=int(inside.sum()),first_lower=int((before>after).sum()),old_lift_median=float(np.median(before)),new_lift_median=float(np.median(after)),max_reduction=float((before-after).max()),below_old_lake=int((z.flat[pts]<lakelevel).sum()),prior_signed_land=int(old_hit.sum()),current_signed_land=int(new_hit.sum()),new_signed_any=int(wet_new.sum()),signed_cells=len(bad),drawn_dry=dry_current,classes=str(count_signed)))
+    table('causes.csv',results)
+    np.savez_compressed(out/(name+'.npz'),signed_crossing=bad,levels=z.flat[bad],signed=native_level.flat[bad],affected=newroute[new_hit])
+    del q,root,used,z,h

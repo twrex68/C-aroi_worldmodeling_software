@@ -1,0 +1,47 @@
+previous=D/'extent_r3/out'
+checks={};report=[];matched=[]
+audit={}
+with (D/'audit_r1/out/stops.csv').open() as inp:
+    for row in csv.DictReader(inp):
+        i=(int(row['y'])-org[0])*shape[1]+int(row['x'])-org[1]
+        audit[(row['case'],i)]=(int(row['count']),float(row['area_km2']))
+for name in ['free_s461a20','shared_s461a20']+[k for k in labels if not k.endswith('461a20')]:
+    h=replay(name);verify_control(h)
+    H[crop]=h;F[inner]=h
+    assert np.array_equal(F[outer],H)
+    with np.load(B/'spill_r1/out'/(name+'.npz')) as source:
+        s=source['stop'];weights=source['starts']
+    values=np.array([audit[name,i] for i in s])
+    assert np.array_equal(values[:,0],weights)
+    area=values[:,1]
+    ys,xs=np.array(np.unravel_index(s,shape))+org[:,None]
+    local=np.ravel_multi_index((ys-origin[0],xs-origin[1]),size)
+    idx=np.ravel_multi_index((ys,xs),full)
+    if name.endswith('461a20'):
+        top=np.argmax(weights)
+        checks[name]=witness(local[top],H,name)
+        assert 114 in checks[name]
+        save('witness.json',checks)
+    results={};prev=np.zeros(len(s),bool)
+    for k in [*extents,'sheet']:
+        if k=='sheet':
+            r=batch(idx,F.ravel(),K.ravel(),L.ravel(),ds,full[1],np.r_[0,0,full],True)
+            stable=results['continental'][:,3]==0
+            assert np.array_equal(r[stable],results['continental'][stable])
+        else:
+            r=batch(local,H.ravel(),T.ravel(),Z.ravel(),d,size[1],extents[k],k!='original')
+        results[k]=r
+        reached=(r[:,:3]>0).any(1);unknown=(r[:,3:5]>0).any(1);guard=r[:,5]>0
+        def count(m):return int(weights[m].sum())
+        assert not (prev&~reached).any()
+        report.append(dict(case=name,extent=k,total=int(weights.sum()),possible=count(reached),gain=count(reached&~prev),unreached=count(~reached),open=count(unknown),protected_contact=count(guard),supported=count(reached&~unknown&~guard),interior_stops=count(~reached&~unknown&~guard),water_and_new_river=count((r[:,0]>0)&(r[:,2]>0)),unreached_km2=float(area[~reached].sum()),exposed_km2=float(area[unknown].sum())))
+        prev=reached
+    if (previous/(name+'.npz')).exists():
+        with np.load(previous/(name+'.npz')) as ref:
+            assert np.array_equal(s,ref['stop'])
+            for k in extents:assert np.array_equal(results[k],ref[k][:,:6]),(name,k)
+            matched.append(name)
+    np.savez_compressed(out/(name+'.npz'),stop=s,weight=weights,area=area,**results)
+    table('results.csv',report)
+    save('verified.json',dict(crosschecked=matched,n=len(report),full=list(full)))
+assert len(report)==65 and len(matched)>=2

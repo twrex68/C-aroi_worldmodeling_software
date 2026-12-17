@@ -1,0 +1,21 @@
+def close_rim(h):
+    # Reapply basin97 exterior-first rim rule after final grading. Keep the
+    # original face as a floor. Neither approaches nor water are editable here.
+    assert not (face&(strokes|locks|rim|edit|(water>0))).any()
+    ix=np.flatnonzero(face)
+    nb=ix[:,None]+delta
+    neighbor=np.where((face|rim).ravel()[nb],-np.inf,h.ravel()[nb]).max(1)
+    lift=np.maximum(0,neighbor+1.-h.flat[ix])
+    h.flat[ix]+=lift
+    return int((lift>0).sum()),float(lift.max())
+def audit_rim(label,h,a,f):
+    n,peak=close_rim(h)
+    q0,g=routes(h)
+    r=ctrl.flat[ends(q0)].reshape(shape)
+    info=dict(face_cells=n,peak=peak,before=f['natural_rim'],after=int((edit&(r==10)).sum()),
+        dry=int((edit&(r==0)).sum()),p2=int((edit&(r==12)).sum()),P4=counts(r.flat[p4]),core=int((pop&(r==0)).sum()),
+        mismatch=int((edit&(basin(r)!=a)&(r!=0)).sum()))
+    save(label+'.json',info)
+    assert info['after']==info['p2']==0 and (r.flat[p4]==1).all()
+    assert np.array_equal(basin(r)[strokes],ref[strokes])
+    assert np.array_equal(h[strokes],fixed) and np.array_equal(h[water>0],zstage)

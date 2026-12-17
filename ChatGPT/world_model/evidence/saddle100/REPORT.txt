@@ -1,0 +1,137 @@
+Regional divides and competing spill elevations | 16 December 2026
+Diagnostic only. Retain relief99 as a comparison. No edits to authored
+geography, upstream evidence, candidates, production code or water levels.
+No erosion, new terrain candidate or acceptance. No new author ruling needed.
+
+Decision
+Do not use one global minimum slope to resolve basin competition. Establish
+the receiving network and its spill hierarchy before fine grading. Within
+the limits of the authored controls, let relief and runoff select among
+genuinely distinct saddles. Where two paths share a controlling saddle,
+carry the shared low and downstream connections forward explicitly.
+Require continuous downstream coverage for any exterior receiver that
+can attract runoff. Keep generated divides provisional.
+
+Method and scope
+Reconstructed the seven relief99 surfaces from the divide98 guide and
+verified exact height equality. Retained the pre-grade height requests
+including the existing channel and bank constraints. The core has
+1,479,505 starts within the extended 9,230,007 editable-cell experiment.
+The independent relief99 labels use the first receiving water or approach.
+Ertu and sea differ by lake interception. The fork class represents
+supply upstream of its two branches. Single-destination routing cannot
+measure branch division. No branch widths or discharge rules changed.
+
+For each variation, spill_r1 takes the largest eight-connected patch of
+each specified switch and samples its largest grading lift across the two
+surfaces, falling back to the lowest original request when lifts vanish.
+Trace both saved routes with great-circle slopes, then find the minimum
+possible highest elevation from that same start to each competing class
+on the pre-grade and saved surfaces. Search through editable cells only.
+Stop on first river or receiving water, exclude protected margins and
+the rim, and treat unsupported exits separately. These are minimum
+connecting levels including the starting cell. Equal levels do not prove
+two equally steep downhill routes or equal flow. A tie at the starting
+height alone provides little evidence for a physical saddle. See
+spill_r1/out/spills.json for coordinates, contacts, crest witnesses and
+the first changed step. Witness step counts are not shortest distances.
+
+Western fork
+In the two large transfers, the pre-grade paths to the Riftlands and
+fork share the same controlling crest within each profile. At native
+y2708 x4983 the varied start is 731.52 m, both connections require
+841.21 m and the constructed height reaches 881.87 m. The original
+connection level was 823.79 m. At y2680 x4983 the corresponding varied
+levels are 745.71, 863.97 and 882.79 m. The original was again 823.79 m.
+These witnesses lie in patches of 16,111 and 5,413 cells respectively.
+
+causes_r1 isolates the accumulated cost of the imposed 0.04 m/km rise
+by replacing it with a positive 0.000001 m/km solely for comparison.
+That changes how paths compete over distance while retaining descent.
+Of 16,121 direct Riftlands starts that switched to the fork in s173a20,
+only 30 still switch. Of 5,437 in s307a20, 50 still switch. The total
+editable fork count in s173a20 changes from 45,285 to 29,192 versus a
+baseline of 29,156. The large supply swing is strongly grade-dependent.
+This does not establish a natural split ratio.
+
+Ertu
+Five of six varied Ertu witnesses tie in minimum connecting level. The
+exception, s307a20 at y4198 x4039, needs 272.515 m to Ertu versus
+269.023 m to sea. The other five varied witnesses share the controlling
+crest on both paths. Between 85% and 96% of Ertu-to-sea transfers persist
+under the near-zero grade when comparing each case to its matching base.
+For s461a20 the overall transfer grows from 63,862 to 123,823 starts.
+Do not generalize the fork response. In all six cases every original
+Ertu-to-sea switch still reaches sea when unsupported exits are removed
+from the descent choices on the saved heights.
+
+Carrand
+The failed starts were already dry before grading. None was raised.
+All four sampled routes leave supported terrain and finish outside
+the protected locks. Blocking unsupported choices in readback only
+leaves 1 to 30 dry starts across the wider editable domain, compared
+with tens of thousands previously. All core failures gain a downhill
+route. Across cases 21 of 23 failed start occurrences return to Carrand,
+while two in s307a20 reach Ertu. These are repeated observations across
+variations. They are generated starts, not a proposed change to the
+required P4 connection. The support test diagnoses missing continuity.
+It does not justify installing artificial walls along the support mask.
+
+Construction and resampling
+The exterior uses nearest drawing-cell heights where no higher-resolution
+guide replaces them. Of 6,202,228 exterior editable samples, 5,828,910
+share an exact height with a neighbor before grading in the base.
+Of 7,929,572 starts reaching dry stops in a strict pre-grade descent,
+5,840,340 reach an editable flat with a lower neighbor accessible across
+equal elevations. That is a local escape test, not proof of complete
+drainage. In every perturbed run the count falls to zero. Small smooth
+changes break the ties but leave real lows. The pre-grade counts here
+trace through channels until a water or approach control. The layers_r1
+screen instead stops on channel contact.
+
+sample_r1 isolated bilinear interpolation on 5,818,271 exterior samples
+matching the nearest drawing elevation with four dry non-river corners
+and no adjacent stroke, water or protected lock. Of those, 5,718,148
+share a drawing pixel with another eligible neighbor. All other heights
+before regrading were held. The median absolute change was 0.367 m,
+99th percentile 34.72 m and maximum 1,040.44 m. Reject wholesale
+interpolation. The inherited sampling contributes to instability, but
+the switch remains substantial. All comparisons below use each method's
+own unperturbed reference. Reverse switches matter as well.
+
+Case     Ertu to sea   Resampled Ertu to sea   Resampled sea to Ertu
+173/5         36,168                  27,564                    677
+173/20        46,062                  39,163                    867
+307/5         13,154                   8,826                  8,133
+307/20        21,962                  17,501                 23,204
+461/5         45,437                  19,857                  1,943
+461/20        63,862                  34,930                    781
+
+Base dry starts after grading fall from 39,314 to 8,336 across the
+editable region. Core dry counts across the six variations remain
+0, 0, 4, 11, 1 and 7. See sample_r1/out/results.json.
+
+Limits and verification
+Use relief99 for exact saved-route classification. The comparative
+screens use the project's local affine metric for broad routing and
+great-circle distances for witness traces and alternate support exits.
+The affine screen differs from saved geodesic labels at one editable
+baseline cell and none in the six variations. The alternate tests are
+diagnostic, with no production approval or full hydraulic simulation.
+All 2,000 P4 starts retain Carrand in the support, slope and sampling
+comparisons. The tests show no new P2 ingress. Authored water, river
+controls and western branches were held. Neither the two rerouted starts
+nor the experimental elevations are proposed as authored changes.
+
+Next test a basin hierarchy that carries distinct receiving stages and
+shared saddles across resolution changes. Test explicit downstream links
+across the support boundary, then grade individual reaches on that graph.
+Use the same six variations and track both directions of lake exchange,
+fork supply separately from branch allocation, P2, P4 and unresolved
+exterior paths. Keep erosion on hold until these tests are stable.
+
+All four supervised workers exited successfully. receipts.ps1 verified
+job limits, source hashes, owner closure and gate results. See jobs.csv.
+270.357135 s and 517,232,898 logical output bytes. The gates allowed
+these diagnostics with the standing 54 unlocated rows and unresolved
+physical corridor warnings. Those obligations are not fully certified.

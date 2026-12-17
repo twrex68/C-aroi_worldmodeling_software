@@ -1,0 +1,30 @@
+ix=np.flatnonzero(river)
+uv=(M[:,:2]@((np.array(np.unravel_index(ix,s.shape))+o[:,None])[::-1]/2)+M[:,2,None])[::-1]-O[:,None]
+ip=np.ravel_multi_index(tuple(np.rint(uv).astype(int)),H.shape)
+assert np.all(I.flat[ip])
+basept=np.floor(uv).astype(int)
+def transfer(mode):
+    numerator=np.zeros(len(ip));denom=numerator.copy()
+    # Pick a triangle diagonal only where a directed link exists in the guide.
+    nw=np.ravel_multi_index(tuple(basept),H.shape)
+    ne=nw+1;sw=nw+H.shape[1];se=sw+1
+    def link(a,b):
+        return ((p[a]==b)|(p[b]==a))&I.flat[a]&I.flat[b]&(L.flat[a]==L.flat[b])
+    main=link(nw,se);other=link(ne,sw)
+    split=main^other
+    for a,b in [(0,0),(0,1),(1,0),(1,1)]:
+        corner=basept+np.array([[a],[b]])
+        cp=np.ravel_multi_index(tuple(corner),H.shape)
+        same=I.flat[cp]&(L.flat[cp]==labels.flat[ix])
+        if mode=='linked':same&=(cp==ip)|(cp==p[ip])|(p[cp]==ip)
+        if mode=='nearest':same&=cp==ip
+        weight=np.prod(1-np.abs(corner-uv),axis=0)*same
+        if mode=='triangle':
+            wy,wx=1-np.abs(corner-uv)
+            diagonal=(main==(a==b))
+            w=np.where(diagonal,np.minimum(wy,wx),np.maximum(0.,wy+wx-1))
+            weight=np.where(split,w*same,weight)
+        numerator+=weight*H.flat[cp];denom+=weight
+    assert (denom>0).all()
+    return numerator/denom
+

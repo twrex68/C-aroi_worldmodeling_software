@@ -1,0 +1,17 @@
+def prepare(name):
+    old=prior.copy();old[crop]=np.load(E/'relief99/vary_r1/out'/(name+'.npy'))
+    q,_=steppaths(old.ravel(),active,ds,lengths)
+    catchment=(control.flat[ends(q)]==12).reshape(size)
+    frozen=nd.binary_dilation(catchment,hood)
+    fringe=np.flatnonzero(frozen&~catchment)
+    frozen.flat[q[fringe]]=True
+    assert int(catchment.sum())==9940 and not catchment.flat[sample].any()
+    can=eligible.copy();can[box][frozen]=False
+    h=req.copy()
+    h.flat[allids]=np.maximum(np.load(layers/(name+'.npy')),bank.flat[sample])
+    h[box][frozen]=old[frozen]
+    return h,can,catchment,frozen
+def previous(name):
+    job='west_r1' if name in ('s461a20','s461a5','s173a20') else 'east_r1'
+    return S/job/'out'
+

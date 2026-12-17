@@ -1,0 +1,39 @@
+from itertools import combinations
+run=E/'relief99/audit_r1/out'
+with np.load(E/'divide98/wide_r1/out/input.npz') as f:
+    pop=f['population'];edit=f['edit'];rivers=f['strokes'];origin=f['origin'];gr=f['grp']
+    assert pop.sum()==1479505 and edit.sum()==9230007
+names=list(read(run/'metrics.json'))
+assert len(names)==7
+codes={k:np.load(run/(k+'_class.npy')) for k in names}
+ref=codes['regional']
+summary={};rows=[]
+def patches(mask):
+    labels,n=nd.label(mask,hood)
+    counts0=np.bincount(labels.ravel())[1:]
+    if not n:return [0,0,0]
+    j=counts0.argmax()
+    return [int(n),int(counts0[j]),int(mask.sum())]
+for k,b in codes.items():
+    tofork=(b==25)&(ref!=25)
+    loss=(b!=25)&(ref==25)
+    sea=(ref==4)&(b==6)&edit
+    summary[k]=dict(gain=counts(ref[tofork&edit]),loss=counts(b[loss&edit]),gained=patches(tofork&edit),lost=patches(loss&edit),
+        ertusea=patches(sea),stroke_changes=counts(gr[rivers&(ref!=b)]),dry_from=counts(ref[pop&(b==0)]),
+        wet_to=counts(b[edit&(ref==0)]))
+save('patches.json',summary)
+for amp in [5,20]:
+    for a,b in combinations([k for k in names if k.endswith('a'+str(amp))],2):
+        for label,mask in [('wide',edit),('core',pop)]:
+            x=metrics(codes[a],codes[b],mask)
+            x['ertu_sea']=x['transfers'].get(406,0)+x['transfers'].get(604,0)
+            del x['transfers']
+            rows.append(dict(amp=amp,a=a,b=b,zone=label,**x))
+table('pairs.csv',rows)
+# Control readback for both directed branches and rejected cases.
+results=[]
+for k in names:
+    r=read(run/(k+'.json'))
+    results.append(dict(case=k,p4=r['P4']['network'],old=r['old']['network'],failures=r['failures'],
+        edited=r['edited']['network'],area=r['fork_km2'],scalar=r['raw_fork_km2']))
+save('controls_summary.json',results)

@@ -1,0 +1,64 @@
+old=E/'basins101'
+with np.load(shared/'input.npz') as f:grp=f['grp'];ports=f['ports']
+with np.load(old/'pilot_r1/out/backbone.npz') as f:links=f['link'];targets=f['receiver']
+allowed=edit|valid
+allowed.flat[links]=True
+ids=np.flatnonzero(edit).astype(np.int32)
+portids=np.flatnonzero(ports)
+strokeids=np.flatnonzero(strokes)
+core=pop&edit
+baseline=np.load(old/'verify_r1/out/base_regional.npy')
+def analyze(label):
+    mode,name=label.split('_')
+    folder='pilot_r1' if name in ('regional','s173a20') else 'suite_r1'
+    a=np.load(old/'verify_r1/out'/(label+'.npy'))
+    h,_=surface(name)
+    q=np.arange(edit.size,dtype=np.int32)
+    with np.load(old/folder/'out'/(label+'.npz')) as f:q[ids]+=f['step']
+    grade(h.ravel(),ids,q)
+    close_rim(h)
+    raw,g=routes(h)
+    assert (g[edit]>0).all()
+    dest=ends(raw)
+    r=ctrl.flat[dest].reshape(shape)
+    dry=edit&(r==0)
+    sinks=np.unique(dest[dry.ravel()])
+    assert not edit.flat[sinks].any()
+    prior=read(old/'compare_r1/out'/(label+'.json'))
+    assert dry.sum()==prior['dry'] and prior['mismatch']==np.sum(edit&(basin(r)!=a)&(r!=0))
+    info=dict(stops=len(sinks),dry=int(dry.sum()),locked=int(locks.flat[sinks].sum()),water=counts(r[edit]),open_diff=prior['mismatch'])
+    # Unchanged heights. Apply exactly the same admissible exterior contacts
+    # as the forest and take steepest descent among permitted alternatives.
+    i=ids[~allowed.flat[raw[ids]]]
+    nb=i[:,None]+delta
+    grades=(h.ravel()[i,None]-h.ravel()[nb])/np.column_stack([d[i] for d in lengths0])
+    grades[~allowed.ravel()[nb]]=-np.inf
+    assert (grades.max(1)>0).all()
+    restricted=raw.copy()
+    restricted[i]=nb[np.arange(len(i)),grades.argmax(1)]
+    restricted[links]=targets
+    m=ctrl.flat[ends(restricted)].reshape(shape)
+    info.update(disallowed=len(i),matched_dry=int((edit&(m==0)).sum()),matched_diff=int(((basin(m)!=a)&edit).sum()),matched_p4=counts(m.flat[p4]),matched_water=counts(m[edit]))
+    # Remove the early stops on approach samples. Do not infer a split ratio
+    # from a single steepest slope. Keep water, P2, frame and floor terminal.
+    naked=raw.copy()
+    for j in portids:
+        sl=(h.flat[j]-h.flat[j+delta])/np.array([d[j] for d in lengths0])
+        if sl.max()>0:naked[j]=j+delta[sl.argmax()]
+    ends0=ends(naked)
+    full=ctrl.flat[ends0].reshape(shape)
+    info['continued']=counts(full[edit])
+    info['port_endpoints']={int(k):counts(full[ports==k]) for k in np.unique(ports[ports!=0])}
+    info['port_stops']=int(np.isin(full[edit],[21,22,23,24,25,26]).sum())
+    # Trace non-river donors to the first registered river or water.
+    q[links]=targets
+    contact=ends(q)
+    changed=edit&(baseline==4)&(a==6)
+    info['ertu_to_sea']=int(changed.sum())
+    info['first_river']=counts(grp.flat[contact[changed.ravel()]])
+    info['outlet_intercepts']=int(np.sum(np.isin(grp.flat[contact[changed.ravel()]],[91,92])&strokes.flat[contact[changed.ravel()]]))
+    return info
+result={}
+for label in ['base_regional']+[mode+'_'+k for k in list(read(au/'metrics.json'))[1:] for mode in ('free','shared')]:
+    result[label]=analyze(label)
+    save('readback.json',result)

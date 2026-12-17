@@ -1,0 +1,36 @@
+with np.load(N/'graph_r2/out/graph.npz') as f:groups=f['group']
+records=read(N/'land_r3/out/controls.json')
+a=np.flatnonzero(net)
+assert not (frame(net.shape)&net).any()
+off=offset[:,0]*net.shape[1]+offset[:,1]
+nb=a[:,None]+off
+group=groups.flat[a]
+dest=np.zeros(groups.max()+1,int)
+for item in records:dest[item['group']]=item['receiving']
+target=dest[group]
+assert target.min()>0
+dz=water_z.ravel()[a,None]-water_z.flat[nb]
+possible=((net.flat[nb]&(groups.flat[nb]==group[:,None]))|(body.flat[nb]==target[:,None]))&(dz>0)
+q=np.arange(net.size,dtype=np.int32)
+sel=possible.any(1)
+q[a[sel]]=nb[sel,np.argmax(np.where(possible,dz,-1),axis=1)[sel]]
+end=ends(q)[a]
+ok=body.flat[end]==target
+assert np.all(water_z.flat[a[sel]]>water_z.flat[q[a[sel]]])
+assert not (net&(body!=0)).any()
+# Superseded strokes must never become ordinary shortcuts around the falls.
+special=[37,44,52]
+verified=np.zeros_like(net)
+verified.flat[a]=ok&~np.isin(group,special)&(target!=9)
+np.savez_compressed(out/'links.npz',from_id=a,to_id=q[a],end=end,verified=verified.flat[a],dest=target,group=group)
+rows=[]
+for item in records:
+ k=item['group'];m=group==k;t=item['receiving']
+ assert m.sum()==item['n']
+ rows.append(dict(k=k,receiving=t,total=int(m.sum()),verified=int(verified.flat[a[m]].sum()),failed=int((m&~ok).sum()),special=k in special,outlet=item['outlet'],touch=counts(body.flat[nb[m]].ravel())))
+save('groups.json',rows)
+assert all(r['receiving']==6 for r in rows if r['k'] in [91,92])
+h=replay('free_s461a20')
+s0=np.array([2070,6014])-org
+p0=np.array([2035,6125])-org
+save('check.json',dict(verified=int(verified.sum()),total=len(a),failed=int((~ok).sum()),dominant=int(grp[tuple(p0)]),stop=float(h[tuple(s0)]),contact=float(h[tuple(p0)]),special=special,exceptions=[r for r in rows if r['failed'] or r['special'] or r['outlet']]))

@@ -1,0 +1,7 @@
+with np.load(E/'shared94/build_r1/out/native.npz') as data:
+    h=data['joint'];ctl=data['ctl'];scope=data['scope'];ink=data['river'];o=data['origin'];labels=data['labels']
+l,j=chart(h.shape,o,False)
+q,r,_=native(h,ctl,l,j)
+i=np.flatnonzero(ink.ravel()&~ink.flat[q]&(ctl.flat[q]==0))
+save('leaks.json',dict(n=len(i),active=int(scope.flat[q[i]].sum()),samples=[
+    [location(p,h.shape,o),location(q[p],h.shape,o),h.flat[p],h.flat[q[p]],int(labels.flat[q[p]]),int(scope.flat[q[p]])] for p in i[::400]]))

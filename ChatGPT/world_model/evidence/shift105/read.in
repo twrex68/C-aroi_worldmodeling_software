@@ -1,0 +1,84 @@
+# Independent verification from saved elevations. Compute downstream IDs
+# on the padded surface by following local geodesic maximum descent.
+@njit
+def certify(h,kind,delta,dist):
+    n=h.size
+    root=np.full(n,-1,np.int32)
+    chain=np.empty(n,np.int32)
+    for start in range(n):
+        if root[start]>=0:continue
+        i=start;m=0
+        while root[i]<0:
+            if kind[i]!=0:
+                root[i]=i;break
+            best=i;slope=0.
+            for k in range(7,-1,-1):
+                j=i+delta[k]
+                s=(h[i]-h[j])/dist[k][i]
+                if s>0 and s>=slope:slope=s;best=j
+            if best==i:
+                root[i]=i;break
+            chain[m]=i;m+=1;i=best
+        for k in range(m):root[chain[k]]=root[i]
+    return root
+S=E/'shift105'
+matrix=[];pairs=[];verify={};fail=[];previous=None
+cases=['s173a5','s173a20','s307a5','s307a20','s461a5','s461a20']
+wi=expand(grp)
+# Newly recognized channel heights must match the graph before use.
+with np.load(D/'links_r1/out/links.npz') as data:
+    assert (water_z.flat[data['from_id']]>water_z.flat[data['to_id']]).all()
+ii,jj=np.where(new>0)
+sy=np.rint((M[1,0]*(jj+origin[1])+M[1,1]*(ii+origin[0]))/2+M[1,2]-760).astype(int)
+sx=np.rint((M[0,0]*(jj+origin[1])+M[0,1]*(ii+origin[0]))/2+M[0,2]-1200).astype(int)
+gap=prior[ii,jj]-water_z[sy,sx]
+save('links.json',dict(new=len(ii),mismatch=int((gap!=0).sum()),below=int((gap<0).sum()),max=float(abs(gap).max()),wet=counts(wet[wet>0])))
+for name in cases:
+    job='west_r1' if name in ('s461a20','s461a5','s173a20') else 'east_r1'
+    src=S/job/'out'
+    data=read(src/'summary.json')[name]
+    z=np.load(src/(name+'.npy'),mmap_mode='r')
+    verify_control(z[crop])
+    assert np.isfinite(z).all() and np.array_equal(z[seeds|protected|floor],prior[seeds|protected|floor])
+    end=certify(z.ravel(),control.ravel(),ds,lengths)
+    assert (control.flat[end[guards]]==1).all()
+    destinations=control.flat[end[sample]]
+    assert not np.isin(destinations,[10,12]).any()
+    assert np.array_equal(basin(control.flat[end[old_stroke.ravel()]]),ref[strokes]) or np.array_equal(control.flat[end[old_stroke.ravel()]],ref[strokes])
+    info={}
+    with np.load(src/(name+'.npz')) as f:
+        assert np.array_equal(end[sample],f['end128']) and np.array_equal(destinations,f['code128'])
+        for width in (-1,0,32,128):
+            k=str(width);s=data[k]
+            c=f['code'+k];e=f['end'+k]
+            dry=e[c==0]
+            assert len(dry)==s['dry'] and np.array_equal(control.flat[e],c)
+            assert not np.isin(c,[10,12]).any()
+            outside=int((margin.flat[dry]<4-width).sum()) if width>=0 else None
+            for j,n0 in zip(*np.unique(dry,return_counts=True)):
+                y,x=divmod(int(j),size[1])
+                fail.append(dict(case=name,width=width,y=y+origin[0],x=x+origin[1],starts=n0,signed_margin=margin[y,x]+width if width>=0 else '',locked=protected[y,x]))
+            matrix.append(dict(case=name,width=width,starts=len(c),dry=len(dry),dry_sites=s['dry_locations'],old_band=s['near_old'],moving_band=s['near_moved'] if width>=0 else '',outside=outside,frame=int((c==11).sum()),unknown=int((c==13).sum()),all_constructed=s['construction'],all_dry=s['constructed'].get('0',0),new_channel=s['new'],ErTu=s['destinations'].get('4',0),arm91=s['ertu_arms'].get('91',0),arm92=s['ertu_arms'].get('92',0),fork=s['fork'],basin_change_vs_0=s.get('shift',{}).get('basins',''),common_vs_0=s.get('shift',{}).get('common',''),mean_lift=s['mean_lift'],max_lift=s['peak_lift']))
+    h=np.load(E/'relief99/vary_r1/out'/(name+'.npy'),mmap_mode='r')
+    diff=z[crop][edit]-h[edit]
+    for label,b in [('before',h),('after',z[crop])]:
+        spread=nd.maximum_filter(b,3)-nd.minimum_filter(b,3)
+        info[label]=np.percentile(spread[edit],[10,50,90,99]).tolist()
+    info['changed']=int((diff!=0).sum())
+    info['max_abs']=float(abs(diff).max())
+    info['unmatched_stage']=int((gap<0)[np.isin(ii*size[1]+jj,end[sample])].sum())
+    info['P2']=int((control.flat[end]==12).sum())
+    assert info['P2']==data['128']['p2']
+    info['dry_on_reserved']=int(protected.flat[end[sample][destinations==0]].sum())
+    info['graph']=counts(destinations)
+    if previous is not None:
+        for label,other in [('s173a5',first),('previous',previous)]:
+            mask=(other!=0)&(destinations!=0)
+            moved=basin(other)!=basin(destinations)
+            pairs.append(dict(case=name,vs=label,common=int(mask.sum()),changed=int((mask&moved).sum()),fork_change=int((mask&moved&(np.isin(other,[25,26])|np.isin(destinations,[25,26]))).sum())))
+    else:first=destinations
+    previous=destinations
+    verify[name]=info;save('readback.json',verify)
+    table('summary.csv',matrix)
+table('variations.csv',pairs)
+table('stops.csv',fail)

@@ -1,0 +1,36 @@
+R06   |   Headwaters before channel geometry   |   16 December 2026
+
+Authority
+Only the author's maps and text or spreadsheet definitions establish geography. The standing ruling is in obligations/records/terrain_authority_20261216. No test surface, marked raster cell, generated waypoint, stage, threshold or catchment becomes a requirement. No terrain or channel geometry was written.
+
+Design
+The earlier three-outlet window lacks a mapped trunk. R06 has two registered inflows (ink-06-e01, ink-07-e01), Lake 4 and one outlet via E065, E024, E015 and E031. The December R06 decision supersedes ink-10-e01. Both sides use the same test partition, water proxy, window, perimeter treatment, trunk order and branch contacts.
+
+free_r1 is the primary test. Route over 2,424 by 1,712 native cells using physical D8 gradients and a spill surface, with only water and perimeter as initial terminals. Accumulate area from divides downstream. Initiate at 200 km², or from 50 km² where contributing area times squared slope in m/km reaches 5,000. These are diagnostic thresholds. Count stream cells with no upstream stream as heads. Measure these before introducing the three mapped branches. Then intersect with the continuous raster traces, enforce their order as graph links, accumulate again and check changes. No bed elevation, incision, width, bank or meander was specified. This tests free initiation and subsequent capture. It does not solve a movable bed within a corridor.
+
+On common unflagged support after capture, inherited C2 and smoothed regional z_start share 67.41% of the union of R06 contributing cells. 65.93% of shared cells reach the same first contact class (one of three branches, lake, or other direct arrival). 20.47% of inherited heads lie within five grid cells of a regional head and 67.36% in reverse. These nearest-neighbor tests allow many-to-one matches. The counts before capture use each run's own edge screen, classified by eventual R06 membership. Of 6,916 inherited and 4,389 regional heads, 6,805 and 4,268 respectively remain after graph insertion.
+
+Controls and rival explanations
+* With both parents smoothed at sigma five cells, area overlap is 68.02% and first contact agreement 86.96%. The starting field is an earlier generated uplift input and may contain previous fluvial structure. It is a proxy for regional relief.
+* Replaying the archived native routing algorithm on C2 leaves 7,519 interior terminals in the window. Its R06 overlap with the new regional run is 38.24%. This combines relief, distance metric and depression treatment. No exact saved receiver array is claimed. Closed basins require individual source checks.
+* Treating the mapped traces as terminals during spill calculation versus inserting them afterwards gives 95.75% overlap on inherited relief and 97.62% on regional relief. On paths unaffected by lifts above 1 mm both comparisons give 100%. Across parents only 51.21% overlap remains on that restricted mask.
+* control_r1 sparse pins produce 14.79% overlap across parents. Connections leap over intervening land and allow tributaries to pass through. Discard this as a physical comparison. Keep a continuous receiving corridor between authored waypoints.
+* network_r2 is an exploratory RF1 and threshold screen, with a different parent. network_r1 stopped at import and was retained. The engineering reviews flagged shared preprocessing, dense pins, parent history, possible missing tributaries and cropped boundaries. See free_r1/out/results.json, control_r1/out/pairs.json and the worker snapshots for definitions.
+
+Outstanding geography
+Both R06 basins reach the frame. Edge flags screen imports known to the crop and cannot restore missing upstream terrain. The two inflow traces end 21 and about 26 native cells from the historical lake mask. Outlet contacts also have short gaps. Abstract transfers enforce the lake and sea links. Neither physical descent nor current shoreline placement follows from this. Do not extend the ink to fit the old mask. The December drawing contains other marks in the crop. Proximity to a generated channel cannot certify their identity or confluences. No acceptance, new terrain candidate or production change.
+
+Decisive check   |   runs_r1
+Before inserting mapped branches, measure the share of screened stream cells beginning ten consecutive steps in one D8 direction. Starts overlap. These are cell counts on each eventual basin, not separate reaches or measured lengths. The last column is channel coverage of local contributing land after insertion.
+
+Input                         Free heads   Straight starts   Coverage
+C2 inherited                       6916              7.8%      12.4%
+Regional z_start                   3186             11.0%      16.4%
+C2 after equal smoothing           7116             42.9%      21.2%
+Regional after equal smoothing     4389             78.9%      50.1%
+
+The overview illustrates the first and fourth rows. Dark solid areas include adjacent channel pixels widened for display. Results come from the original arrays. Large parallel bands arise before carving. Smoothing amplifies the problem on both parents. D8 direction choice, spill handling, relief ancestry and the initiation threshold still interact. Head counts alone cannot establish realism. Independent engineering review confirmed this interpretation. Of 4,569 regional heads after graph insertion, 301 were absent from the free selection and 121 free heads were lost.
+
+Next test the unsmoothed inputs at equal physical resolution under grid rotation, comparing common interior paths and spill dependence. Keep the authored river continuously available for tributary capture and check the source shoreline before physical grading. Avoid adjusting bank or erosion parameters to fix these bands. No conclusion about all districts follows from R06.
+
+Six supervised jobs including one retained import failure. See jobs.csv and identities.csv. All 17 grade62 and 42 erosion71 inventory entries verified unchanged.

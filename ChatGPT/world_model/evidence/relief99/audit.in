@@ -1,0 +1,85 @@
+# Independent full geodesic readback. No receiver assignments from constructor.
+run=E/'divide98/wide_r1/out'
+with np.load(run/'input.npz') as f:
+    ctrl=f['ctrl'];edit=f['edit'];grp=f['grp'];strokes=f['strokes'];keep=f['keep'];org=f['origin'];pop=f['population']
+    locks=f['locks'];protected=f['protected'];ports=f['ports'];water=f['wet'];rim=f['rim']
+    unresolved=f['oldlost'];east=f['east'];p4=f['p4'];stagev=f['stage'];fixed=f['fixed']
+    face=f['face'];original=f['original']
+shape=pop.shape
+assert np.array_equal(np.flatnonzero(pop),np.ravel_multi_index(tuple(to_world(np.flatnonzero(scope))-org[:,None]),shape))
+assert np.array_equal(unresolved,np.ravel_multi_index(tuple(to_world(lost)-org[:,None]),shape))
+assert len(east)==49 and len(unresolved)==793 and len(p4)==2000
+y,x=np.ogrid[:shape[0],:shape[1]]
+la,lo=tr.latlon(*np.broadcast_arrays(y+org[0],x+org[1]))
+areas=tr.cell_area_km2(la)
+lengths={(dy,dx):metric.gc_km(la,lo,np.roll(la,(-dy,-dx),(0,1)),np.roll(lo,(-dy,-dx),(0,1))) for dy,dx in offset}
+def routes(surface):
+    q=np.arange(surface.size).reshape(shape)
+    idx=q.copy()
+    best=np.zeros(shape)
+    for dy,dx in offset:
+        def shift(b):return np.roll(b,(-dy,-dx),(0,1))
+        km0=lengths[dy,dx]
+        grade=(surface-shift(surface))/km0
+        mask=(grade>best)&np.isin(ctrl,[0,21,22,23,24,25,26])
+        q[mask]=shift(idx)[mask];best[mask]=grade[mask]
+    return q.ravel(),best
+def verify(name):
+    h=np.load((run if name=='regional' else E/'relief99/vary_r1/out')/(name+'.npy'))
+    assert np.isfinite(h).all()
+    assert np.array_equal(h[water>0],stagev) and np.array_equal(h[strokes],fixed)
+    assert np.array_equal(h[tuple(to_world(np.flatnonzero(held))-org[:,None])],s[held])
+    for k in np.unique(water[water>0]):assert np.all(h[water==k]==levels[k])
+    assert np.array_equal(h[cut][held],s[held])
+    crossing=nd.binary_dilation(water==4,hood)&(water==0)&(h<levels[4])
+    assert counts(grp[crossing])=={91:1,92:1}
+    for k in ('upstream','West','Northeast','East','sea'):
+        a=np.array(paths[k]).T
+        ids=tuple(source_to_native(a)-org[:,None])
+        assert np.all(np.diff(h[ids])<0)
+        assert np.array_equal(h[ids],context[tuple(a-bo[:,None])])
+    q,grade=routes(h)
+    raw=ctrl.flat[ends(q)]
+    p=q.copy();ids=np.flatnonzero(ports);p[ids]=ids
+    dest=ends(p)
+    code=ctrl.flat[dest]
+    failures=[];info=dict(failures=failures)
+    for label,mask in [('old',unresolved),('east',east),('P4',p4),('sample',np.flatnonzero(pop)),('edited',np.flatnonzero(edit)),('river',np.flatnonzero(strokes))]:
+        info[label]=dict(network=counts(code[mask]),surface=counts(raw[mask]))
+    if not (not np.isin(code[unresolved],[0,10,11,12]).any()): failures.append('assert not np.isin(code[unresolved],[0,10,11,12]).any()')
+    if not (np.all(code[p4]==1)): failures.append('assert np.all(code[p4]==1)')
+    if not (not (code[pop.ravel()]==12).any()): failures.append('assert not (code[pop.ravel()]==12).any()')
+    if not (not np.any((code.reshape(shape)==10)&pop&~face)): failures.append('assert not np.any((code.reshape(shape)==10)&pop&~face)')
+    if not (not np.any((code.reshape(shape)==10)&edit)): failures.append('assert not np.any((code.reshape(shape)==10)&edit)')
+    assert np.all(code[crossing.ravel()]==6)
+    assert not np.any(strokes.ravel()&(ports.ravel()==0)&~strokes.flat[p]&(water.flat[p]==0))
+    assert np.all(code[(strokes&np.isin(grp,[91,92])).ravel()]==6)
+    info['land_grade']=np.percentile(grade[pop&~strokes],[50,90,99,100]).tolist()
+    info['rim_ink']=counts(grp[face&keep])
+    info['rim_population']=int((pop&face).sum())
+    info['internal_pits']=int(np.sum(edit&(grade<=0)))
+    info['outside_pits']=len(np.unique(dest[(code==0)&edit.ravel()]))
+    info['outside_stops_in_edit']=int(edit.ravel()[np.unique(dest[(code==0)&edit.ravel()])].sum())
+    info['total']=int(strokes.sum())
+    info['breach']=int((code[edit.ravel()]==12).sum())
+    info['p2_raw']=int((raw[edit.ravel()]==12).sum())
+    for label,mask in [('prior',original),('extended',edit)]:
+        fail=dest[mask.ravel()&(code==0)]
+        info[label+'_stops']=dict(total=len(fail),unique=len(np.unique(fail)),groups=counts(grp.flat[fail]),locked=int(locks.flat[fail].sum()),
+            hot=[list(location(i,shape,org))+[int(n)] for i,n in sorted(counts(fail).items(),key=lambda p:-p[1])[:10]])
+    info['fork_km2']=float(areas[(edit|strokes)&np.isin(code.reshape(shape),[25,26])].sum())
+    info['core_dry']=int((code[pop.ravel()]==0).sum())
+    info['raw_fork_km2']=float(areas[(edit|strokes)&np.isin(raw.reshape(shape),[25,26])].sum())
+    save(name+'.json',info)
+    rows=[]
+    for i in unresolved:
+        seq=path(p,i)[::-1]
+        assert np.all(np.diff(h.flat[seq])<0)
+        rows.append(dict(native=int(i),y=location(i,shape,org)[0],x=location(i,shape,org)[1],east=int(i in east),
+            terminal=int(code[i]),terrain_alone=int(raw[i]),receiver=int(dest[i]),start_m=h.flat[i],end_m=h.flat[dest[i]],steps=len(seq)-1))
+    table(name+'.csv',rows)
+    return code.reshape(shape).astype(np.int8)
+cut=tuple(slice(t,t+n) for t,n in zip(o-org,s.shape))
+
+
+

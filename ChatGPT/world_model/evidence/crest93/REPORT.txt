@@ -1,0 +1,35 @@
+Joint valley and crest diagnostic | 16 December 2026
+
+Decision
+Keep the experiment for comparison. Do not promote the constructor or pass its output to erosion. Both P4 witnesses and the complete historical P4 footprint reach Carrand at both resolutions. The wider native catchment fails and the crest loads concentrate slope. No terrain acceptance, candidate, production changes or changes to the source maps, P2 or signed beds.
+
+Method and scope
+The test fixture selects the regional net82 drainage area whose first mapped group is 62 using physical descent. Group membership defines a sampling area, never a surveyed divide. It includes all 691 projected P4 samples. Two crops extend 32 samples beyond the mask on each side. Native land starts with bilinear interpolation of the regional guide, water and mapped line membership use nearest registration. The native run is an independent solve on the native lattice using the same guide. Neither surface is an independent reconstruction from authored data alone. Historical foundation and positive range uplift are trial priors. The inherited mountain mask has no authority to move a drawn range.
+
+The pre-erosion constructor grows upstream from river cells in increasing order of required head. A step requires at least the local target and the downstream elevation plus trial grade times physical distance. This solves a minimum feasible elevation problem with no prescribed generated path. A provisional contributing area of 1,000 km² locates passages before adding crest loads. The 0.10 m/km land grade, 0.01 m/km repeated mapped sample grade, square root of area as shoulder length, 10 km uplift filter and central grid spacings are experimental. The last run propagates available head from the divide down the preliminary tree to cap uplift, leaving the first step from the divide room to drain. The cap is pointwise and does not guarantee lateral continuity. Final flow is measured off the surface without masking alternative exits.
+
+Evidence
+probe_r1 locates the watershed. build_r1 shows raw transfer and unconstrained crest problems. build_r2 adds edge taper and nearest outer support. build_r3 adds downstream head limits and a dry-bank bound. Each run retains regional resampling, historical land with contemporary controls, budget without added crest, and joint variants. Legacy land is a contrast, not an original historical basin. Changes between runs include multiple factors. Use within-run comparisons to isolate added crest. build_r3_source.py contains the executed constructor. verify_r1_source.py recomputes steepest descent on saved arrays with shifted neighbours, great circle distances and direct receiver iteration. See verify_r1/out/readback.json. Distribution entries are p50, p90, p99 and maximum. Grade units are metres per km.
+
+                              Drawing             Native
+P4 delivered                   691/691             2000/2000
+Mapped river delivered         870/870             2751/2751
+Whole area delivered           9520/9520           26029/30334
+P4 low starting height m       1778.29             1779.35
+Carrand stage m                 914.4               914.4
+Low path km                    1082.63             1208.81
+Generated steps <0.05 m/km     0/106               0/203
+Mapped steps <0.05 m/km        1/157               212/382
+Range height p90 m             4865.57             4888.96
+Land grade p99 before/after    59.97 / 280.25      60.11 / 414.78
+
+The first P4 witness previously had 77.3 percent low-grade generated steps on the drawing. The second P4 witness also passes. The nearly flat native mapped steps result in part from repeated raster samples with minimal fall. The downstream end is native y3089 x3939 versus projected y3088.23 x3939.26. Keep the extent92 shoreline registration caveat. Native mapped height change is at most 0.028 m against nearest projected test heights. All sampled water heights and plan positions remain fixed. Neither crop contains a projected protected P2 cell. The stored 9,560-cell protection was reloaded and counted before the solve. P2 is outside the modified region. This is exclusion, not a new basin closure simulation. The gate warns of 54 unlocated obligations and unresolved corridors including P4. No new contradictory authored direction or stage found.
+
+Failure analysis
+There are zero interior sinks in the modified watershed. Unrestricted descent nevertheless leaves it. Native starts reach 41 unresolved terminals, 3,114 starts at dry sinks in surrounding support and 1,191 at the frame. The budget variant already misses 1,519. Adding crest causes 2,815 additional failures while recovering 29. The native support substitution changes 1,706 surrounding cells by up to 471.33 m relative to bilinear interpolation. The joint test raises cells by up to 2.51 km on the drawing and 2.49 km on native ground. Steep grades and overconcentrated relief are risks even on the grid that drains. These synthetic relief changes are not authorized real-world elevations. No visual or erosion verdict.
+
+Next comparison
+Use a shared continuous river profile sampled by along-channel distance. Construct upland relief over adjoining catchments together, with shared divide elevations and smooth lateral limits on uplift before assigning beds. Compare against the same budget and joint runs with a wider termination domain. Report changed recipients separately from unresolved sinks, actual P4 routes, protected controls, lateral slopes and unintended elevation changes beyond the test region. Do not hard-wire generated divide membership or use a blanket fill.
+
+Accounting
+Five supervised CPU jobs passed process and gate checks. jobs.csv and identities.csv record timings and payloads. No GPU, full-sheet attempt or review layout. The native failure is a scientific result despite clean process exits.

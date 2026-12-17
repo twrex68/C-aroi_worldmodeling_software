@@ -1,0 +1,46 @@
+R06   |   Source history, spill selection and shared lake   |   16 December 2026
+
+The current LP map governs. Keep both southern outlets and the three mapped inflows. No existing generated surface or lake level constrains the next build. The conflict identified here is between old generated elevation and authored drainage. The drawings can stand.
+
+Shared-level test
+
+lake_r1/out/profiles.npz stores source image x, y, cumulative km, sampled height and test grade for each of the five traces on both parents. Work from shore79/verify_r1/out/paths.json and the author map registration. Tie each trace to the nearest pixel of its intended water body within four source pixels. The experimental shared stage 272.337036 m is the common historical height over the overlapping lake masks. It is not an author definition. Test 75%, 100% and 125% of that level, receiving sea at 0 m. No fixed split. A monotone least squares fit imposes a 0.001 m/km numerical descent along each arm. All inflows end at that stage and both outlets start there. Independent central-stage readback checks strict descent to the intended receiver. These are one-dimensional profiles. No discharge, widths, terrain carving or mapped-site elevations are inferred.
+
+Minimum possible maximum interior height change on the sampled ink, metres
+                              South 24     Southeast 25
+Regional starting relief        24.55            478.72
+Inherited C2                   121.03            649.93
+
+These bounds use ordered pairs and endpoint constraints, independent of the least squares profile. Raising the shared stage by 25% still leaves 410.63 m on regional route 25. Even without an imposed stage the relief has an adverse upstream to downstream rise.
+
+bounds_r1/out/corridor.json checks every drawn station. Relax the course to any independent point inside its 20 km E/W and 10 km N/S allowance. Expand to include surrounding bilinear support corners. Exclude stations with missing ground or water in that box. This overstates freedom and can only weaken the obstruction test. On regional route 25 at source image (3434,2770), the entire box is at least 741.00 m, or 468.66 m above the provisional lake. The independent endpoint-free lower bound is 227.77 m of vertical adjustment from incompatible ordered stations. On inherited C2 the corresponding worst lower bounds are 580.10 and 281.84 m. Route 24 has no regional station forced above this lake level by this check. Its continuity through the full corridor remains unproven. 58 south and 10 southeast stations were excluded. No authored river was moved.
+
+Relief history
+
+history_r1/out/history.json traces eight snapshots with identical authored water and ink stops. Of 200,049 regional strict D8 terminals, 196,612 have full land support. Of those 189,108 already occur in v14 and 179,446 have the same elevation there. The v17d input shares 191,538. The terminal count includes equal-height cells which may have an exit across a flat.
+
+v13 derives coastal distance on 2 by 2 blocks and mountain approach and plateau uplift on 4 by 4 blocks (l3_heights_v13_v1.py, cearoi_native_geom_v1.py). v14 introduces fabric, ten erosion steps and elevation caps (l3_lp_repilot_v1.py). The whole LP v14 report flags 989,704 new interior pits under its own metric. These snapshots isolate a pipeline stage, not one operation within it. In pits_r1 the exact reconstructed v20 five-metre seed term plus the input matches 133,533 cells. In the supported interior of that subset there are 12,227 terminals before the term and 7,408 after. Turning off the later seed cannot resolve the earlier problem.
+
+Independent review requested grouped flats, physical pass ties and a corridor check. All are reported here. Earlier stable_r1 and the preliminary flat counts in bounds_r1 sampled shoreline substitutes after applying the water mask. Only use stable_r3 for final routing and flat counts. The corridor test excludes those samples. stable_r2 stopped on a variable name collision and is retained. No terrain imagery or acceptance claim follows from these diagnostics.
+
+Final spill and flat checks   |   stable_r3
+
+Count an equal-height connected group as closed only if none of its members is a stop or has a lower neighbor. These are topographic minima, not necessarily permanent lakes. The four snapshots reproduce the original strict terminal counts exactly.
+
+                           Terminals    Flat with exit    Closed groups
+v13                          1010876           1008908             1076
+v14                           273264             61250           211524
+Regional                      200049              8180           191609
+C2                              8965              7527             1413
+
+191,558 of the regional closed groups are single cells. The southeast high crossing was already 748.23 m at native (4726,4727) in v13. The large relief obstruction predates the rise in small pits.
+
+Keep minimum pass elevation first. For equal passes prefer smaller cross-pass height differences, shorter combined paths to local low points, then shorter crossing edges. Distances use physical km rounded to millimetres. Remaining ties use a deterministic key of the two absolute native locations. Reversing both edge order and endpoint orientation changed zero receivers on both parents. All stops were retained and contributing area conserved. These are first contacts only. The lake profiles are a separate test.
+
+Changing the final preference among physically tied passes moved the exact first contact for 48,040 of 2,400,856 interior regional starts and 321,518 of 2,405,389 C2 starts. Only 131 and 36 respectively changed mapped line or water component. Do not freeze precise junctions. 616,521 and 611,988 routes on the standard runs terminate at the crop rim. No complete catchment claim.
+
+Regional steps uphill on original supported ground increased from 235,571 to 239,857, with 351 over 100 m. C2 increased from 4,566 to 4,596. Determinism improves reproducibility only. The spill sorter is tested in the diagnostic worker and is not deployed. The seven owner receipts include one retained failure. Unlocated obligations remain outside the spatial gate.
+
+Recommendation
+
+Constrain broad regional height and the lake-to-sea corridors before introducing surface roughness. Keep both authored outlets. Test a connected lake and both valleys with the same stage and explicit receiving levels. Compare v13, the fabric-only intermediate, erosion and the final caps with grouped minima, branch destinations and upstream imports. Do not cut a 469 m trench into the historical surface or promote any of these trial stages.

@@ -1,0 +1,110 @@
+from collections import defaultdict
+home=E/'reaches96'
+run=home/'reach_r2/out'
+ext=home/'links_r1/out'
+with np.load(run/'graph.npz') as f:
+    vertices=f['node'];parents=f['parent'];junction=f['junction'];z=f['height']
+    stages=dict(zip(vertices,z))
+    controls={k:f[k] for k in ('West','sea','upstream','East','Northeast')}
+    assert np.array_equal(controls['West'][0],controls['sea'][0])
+    assert np.array_equal(controls['West'][0],controls['upstream'][-1])
+    assert all((np.diff(v[:,2])<0).all() for v in controls.values())
+rows=list(csv.DictReader((run/'reaches.csv').open()))
+incoming=defaultdict(list)
+for a in rows:
+    start=int(a['src']);b=int(a['dst'])
+    assert float(a['head'])==stages[start]
+    assert float(a['end'])==stages.get(b,float(a['end']))
+    incoming[b].append(start)
+assert all(len(incoming[i])>=2 for i in junction)
+with np.load(E/'shared94/build_r5/out/drawing.npz') as f:
+    old=f['joint']
+    assert all(stages[a]>stages.get(b,old.flat[b]) for a,b in zip(vertices,parents))
+with np.load(ext/'extensions.npz') as f:
+    ids=f['ids'];coord=f['xy'];down=f['parent'];stage=f['height'];tags=f['target']
+assert not in_floor(coord.T).any()
+def lookup(xs):
+    ix=np.argsort(ids)
+    return ix[np.searchsorted(ids[ix],xs)]
+succ=lookup(down)
+assert (ids[succ]==down).all()
+end=succ.copy()
+for _ in range(20):end=end[end]
+assert np.array_equal(end,end[succ])
+assert (tags==tags[end]).all()
+assert np.all(stage[succ!=np.arange(len(ids))]>stage[succ][succ!=np.arange(len(ids))])
+for i in np.unique(end):
+    k=tags[i]
+    if k in controls:
+        assert np.array_equal(coord[i],controls[k][-1,:2]) and stage[i]==controls[k][-1,2]
+    else:
+        assert body[tuple(coord[i]-box)]==int(k) and stage[i]==levels[int(k)]
+# Retain real drawing coordinates for waterfall arms while sampling their
+# downstream continuation at sub-native intervals. Keep node identity apart
+# from integer map addresses.
+xy=lift(coord.T)
+fraction=np.linspace(0,1,5)
+sub=xy[:,:,None]*(1-fraction)+xy[:,succ,None]*fraction
+projected=np.rint(sub).astype(int)
+assert np.max(abs(np.diff(projected,axis=2)))<=1
+relative=projected-o[:,None,None]
+valid=np.all((relative>=0)&(relative<np.array(s.shape)[:,None,None]),axis=0)
+assert not np.any(held[tuple(relative[:,valid])])
+subheight=stage[:,None]*(1-fraction)+stage[succ,None]*fraction
+assert (np.diff(subheight[ids!=down],axis=1)<0).all()
+# Identify crossings needing reconciliation with native raster receivers.
+addresses=np.ravel_multi_index(tuple(relative[:,valid]),s.shape)
+cross=np.unique(addresses[mapped.flat[addresses]])
+np.savez_compressed(out/'stations.npz',yx=sub,z=subheight,node=ids,downstream=down)
+links=list(csv.DictReader((ext/'links.csv').open()))
+start=native_idx(np.array([[int(v[k]) for v in links] for k in ('y','x')]))
+join=lookup([int(v['node']) for v in links])
+assert (np.rint(drawing(np.array(np.unravel_index(start,s.shape))+o[:,None])).T==coord[join]).all()
+# Each attachment replaces the terminal value by its graph station.
+# Propagate a minimum trial fall upstream on the existing directed links.
+y,x=np.indices(s.shape)+o[:,None,None]
+la,lo=tr.latlon(y,x)
+for method in ['same','triangle']:
+    h=s.copy()
+    with np.load(run/(method+'.npz')) as f:h.flat[f['idx']]=f['height']
+    assert not ((s!=h)&((ctl!=0)|held)).any()
+    q,dest,best=route(h)
+    hit=held.ravel().copy();jump=q
+    while not np.array_equal(jump,dest):
+        hit|=hit[jump];jump=jump[jump]
+    hit|=hit[dest]
+    assert not hit[scope.ravel()].any()
+    final=ctl.flat[dest]
+    assert np.all(final[pix]==1)
+    assert np.all(final[mapped.ravel()]==exp[mapped])
+    assert not np.any(mapped.ravel()&~mapped.flat[q]&(ctl.flat[q]==0))
+    dry=np.flatnonzero(scope.ravel()&(final==0))
+    terminals,amount=np.unique(dest[dry],return_counts=True)
+    assert np.array_equal(terminals,np.sort(start))
+    assert np.array_equal(amount,[int(links[i]['n']) for i in np.argsort(start)])
+    # For unchanged elevation joins keep the native stop and interpolate
+    # downstream from there. Never lower a surveyed water stage.
+    profile=h.ravel().copy()
+    profile[start]=np.maximum(profile[start],stage[join])
+    needed=np.isin(dest,start)
+    active=np.flatnonzero(needed&(q!=np.arange(q.size)))
+    sort=active[np.argsort(h.flat[active])]
+    dist=metric.gc_km(la.flat[sort],lo.flat[sort],la.flat[q[sort]],lo.flat[q[sort]])
+    for a,d in zip(sort,dist):
+        profile[a]=max(profile[a],profile[q[a]]+.04*d)
+    lift=profile-h.ravel()
+    assert np.all(profile[sort]>profile[q[sort]]) and np.all(profile[start]>=stage[join])
+    assert not np.any((lift>0)&(mapped|held|(ctl!=0)).ravel())
+    _,recheck,_=route(profile.reshape(h.shape))
+    _,mult=np.unique(recheck[dry],return_counts=True)
+    total=int(np.sum(np.isin(recheck[dry],start)))
+    steps=profile[start]-stage[join]
+    status=dict(four_misses=int(np.sum((final==0)&four.ravel())),unresolved=len(dry),direct=int(np.sum(scope.ravel()&(final!=0))),
+        targets={k:sum(int(row['n']) for row in links if row['target']==k) for k in set(tags)},
+        unchanged=int(sum(int(row['n']) for row in links if float(row['lift'])<=1e-7)),
+        lift_cells=int(np.sum(lift>1e-7)),max_lift=lift.max(),at_scope=int(np.sum((lift>1e-7)&scope.ravel())),max_offset=steps.max(),
+        after_raster_still_reaches_stops=total,changed_stop=int(np.sum(recheck[dry]!=dest[dry])),
+        mapped_overlap=len(cross),peak_conflict=float(np.max(abs(subheight[valid][mapped.flat[addresses]]-h.flat[addresses[mapped.flat[addresses]]]),initial=0)),
+        original_mapped=int(mapped.sum()),junctions=len(junction),nodes=len(ids),edges=int(np.sum(ids!=down)))
+    save(method+'.json',status)
+    np.savez_compressed(out/(method+'.npz'),id=np.flatnonzero(lift>0),z=profile[lift>0],start=start,join=ids[join],outlet=ids[end[join]],paths=sort,receiver=q[sort])

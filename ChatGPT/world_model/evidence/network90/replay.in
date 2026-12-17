@@ -1,0 +1,63 @@
+# Verify all projected links and test transfer without changing a single height.
+        f=np.load(source/f'{name}{pitch}_{angle}_{phase}.npz')
+        assert np.array_equal(f['station'],points) and np.array_equal(f['shape'],sh)
+        cells,links,levels=f['cell'],f['link'],f['bed_z']
+        assert np.all(np.diff(cells)>0) and np.all(tg[cells]==0)
+        assert np.all(raw[cells]>=levels)
+        assert np.all(np.isin(links,graph['ids']))
+        z0=z.ravel()
+        assert np.all(levels<=z0[links]) and np.all(levels>=z0[graph['q'][links]])
+        # Check that every stored link actually crosses its assigned footprint.
+        a=np.array(np.unravel_index(links,z.shape))
+        b=np.array(np.unravel_index(graph['q'][links],z.shape))
+        o=back@(a-c[:,None])+radius[:,None]-phase
+        r=back@(b-a)
+        center=np.array(np.unravel_index(cells,sh))
+        d=center-o
+        lower=np.zeros(len(cells));upper=np.ones(len(cells))
+        for axis in range(2):
+            vel=r[axis];active=np.abs(vel)>1e-10
+            assert (np.abs(d[axis,~active])<=.500001).all()
+            lo=(d[axis,active]-.500001)/vel[active];hi=(d[axis,active]+.500001)/vel[active]
+            lower[active]=np.maximum(lower[active],np.minimum(lo,hi))
+            upper[active]=np.minimum(upper[active],np.maximum(lo,hi))
+        assert np.all(lower<=upper)
+        q,_=descend(raw,tg,delta,dy,dx,lat)
+        assert np.array_equal(tg[ends(q)[idx]],f['raw'])
+        q[cells]=cells
+        labels=tg.copy()
+        labels[cells]=graph['terminal'][links]
+        root=ends(q)[idx]
+        untouched=labels[root]
+        assert np.array_equal(h.ravel(),raw)
+        views={k:f[k] for k in ['raw','bed','shared']}
+        views['untouched']=untouched
+        expected=f['native']
+        good=(expected>0)&(expected!=9)
+        unknown=expected==0
+        prefix=name+str(pitch)
+        if angle==0 and phase==0:base=views
+        for key,answer in views.items():
+            if angle==90:assert np.array_equal(base[key],answer)
+            if phase==0 and angle==0:zero[key]=answer
+            keep=good&(answer!=9)&(base[key]!=9)
+            rows.append(dict(region=name,pitch_km=pitch,angle=angle,shift=phase,method=key,
+                locations=len(idx),native_known=int(good.sum()),native_unresolved=int(unknown.sum()),
+                trapped=int((answer==0).sum()),trapped_known=int(((answer==0)&good).sum()),
+                matched=int(((expected==answer)&good).sum()),edge_known=int(((answer==9)&good).sum()),
+                changed_known=int((good&(answer!=expected)&(answer!=0)&(answer!=9)).sum()),
+                assigned_unknown=int((unknown&(answer>0)&(answer!=9)).sum()),
+                orientation_pairs=int(keep.sum()),orientation_changes=int((keep&(answer!=base[key])).sum())))
+        np.savez_compressed(out/f'{prefix}_{angle}_{phase}.npz',untouched=untouched)
+        with (out/'stations.csv').open('w',newline='') as file:
+            writer=csv.DictWriter(file,fieldnames=rows[0].keys())
+            writer.writeheader()
+            writer.writerows(rows)
+import csv
+rows=[]
+native_controls()
+for name,pitches in [('travel',[4,2]),('relief',[4,2]),('R06',[6,3])]:
+    shared={name:recover(name)}
+    for pitch in pitches:
+        zero={}
+        experiment(name,pitch)

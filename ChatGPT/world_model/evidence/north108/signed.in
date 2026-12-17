@@ -1,0 +1,38 @@
+from PIL import Image
+rgb=np.asarray(Image.open(R/auth['source']).convert('RGB'))
+red,green,blue=rgb.transpose(2,0,1)
+inkblue=(blue>180)&(green>145)&(red<120)
+wetdraw=inkblue[760:4050,1200:4710]
+openblue=nd.binary_propagation(frame(body.shape)&(body==6),structure=hood,mask=body==6)
+with np.load(N/'graph_r2/out/graph.npz') as f:
+    groups=f['group'];signed=f['signed'];original=f['body']
+# Check signed controls against the original native coordinates too.
+profile=read(E.parent/'profiles/lp_d109_water_and_high_plains_v1.json')
+records={r['obligation_id']:r for r in read(rec.parent/'REGISTRY.json')['obligations']}
+native_level=np.zeros(whole,np.uint8)
+for lake,k in zip(['carrand','wuran','osul','saral'],[1,7,8,3]):
+    item=profile['lakes'][lake];bed=item['bed_payload']
+    assert levels[k]==item['design_surface_m'] and digest(R/bed['path']).lower()==bed['sha256'].lower()
+    y0,x0=records[item['obligation_id']]['locator']['origin_yx']
+    with np.load(R/bed['path']) as f:
+        y=f['cell_y'].astype(int)+y0-start[0];x=f['cell_x'].astype(int)+x0-start[1]
+    assert min(y.min(),x.min())>=0 and y.max()<whole[0] and x.max()<whole[1]
+    native_level[y,x]=k
+with np.load(D/'links_r1/out/links.npz') as f:
+    wet_end=np.full(body.size,-1,np.int32)
+    wet_end[f['from_id']]=f['end']
+def receiver(i):
+    p=draw(i);k=int(groups[p]) if net[p] else 0
+    if k:
+        end=wet_end[np.ravel_multi_index(p,body.shape)]
+        assert end>=0
+        p=np.unravel_index(end,body.shape)
+    return [k,int(body[p]),int(signed[p]),int(original[p]),int(openblue[p]),int(wetdraw[p]),int(native_level.flat[i]),int(p[0]+760),int(p[1]+1200)]
+def branch(q1,q2,idx):
+    a=int(idx)
+    while True:
+        b=int(at(a))
+        if at(int(q1[a]))!=q2[b]:return a
+        if a==q1[a]:raise AssertionError('no divergence')
+        a=int(q1[a])
+

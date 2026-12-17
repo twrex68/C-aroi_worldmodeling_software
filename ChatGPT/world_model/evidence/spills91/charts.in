@@ -1,0 +1,60 @@
+        # Test spills only for lows left after the no-cut network handoff.
+        case=f'{name}{pitch}_{angle}_{phase}'
+        with np.load(E/'network90/network_r2/out'/(case+'.npz')) as f:
+            cells=f['cell'];links=f['link'];levels=f['bed_z'];expected=f['native']
+            assert np.array_equal(f['station'],points) and np.all(raw[cells]>=levels)
+        with np.load(E/f'network90/network_r2/out/{name}_network.npz') as f:
+            labels=f['basin'][np.searchsorted(f['node'],links)]
+        q,_=descend(raw,tg,delta,dy,dx,lat)
+        t2=tg.copy()
+        t2[cells]=labels;q[cells]=cells
+        r=ends(q)
+        unresolved=t2[r]==0
+        with np.load(E/'network90/audit_r1/out'/(case+'.npz')) as f:
+            assert np.array_equal(t2[r[idx]],f['untouched'])
+        assert np.all(expected>0)
+        # True minimum escape to any valid network contact at the grid surface.
+        h=fill(raw,t2,delta)
+        pits=np.flatnonzero((t2==0)&(q==np.arange(q.size)))
+        post=q.copy()
+        if len(pits):
+            i0=np.flatnonzero(unresolved)
+            left=[];right=[]
+            for d in delta:
+                j0=i0+d
+                ok=(t2[j0]>=0)&(r[i0]!=r[j0])
+                left.append(i0[ok]);right.append(j0[ok])
+            i=np.concatenate(left);j=np.concatenate(right)
+            # Geographic ties at equal pass and step, independent of raster order.
+            def geo(a):
+                y,x=np.unravel_index(a,sh)
+                pos=B@(np.stack((y,x))-radius[:,None]+phase)
+                return np.round(pos[0],6),np.round(pos[1],6)
+            sy,sx=geo(i);ey,ex=geo(j)
+            order=np.lexsort((ex,ey,sx,sy,abs(raw[i]-raw[j]),np.maximum(raw[i],raw[j])))
+            assert connect(post,r,t2!=0,i,j,order)==len(pits)
+        dst=ends(post)
+        assert (t2[dst[t2>=0]]>0).all()
+        assert np.array_equal(dst[~unresolved],r[~unresolved])
+        for p in pits:
+            f=p;peak=raw[p]
+            while post[f]!=f:
+                f=post[f];peak=max(peak,raw[f])
+            assert abs(peak-h[p])<1.e-7
+        lost=unresolved[idx]
+        answer=t2[dst[idx]]
+        if angle==0 and phase==0:baseline=answer
+        if angle==90:assert np.array_equal(baseline,answer)
+        row=dict(name=name,pitch=pitch,angle=angle,phase=phase,sample=len(idx),pits=len(pits),
+                 previously_trapped=int(lost.sum()),recovered_match=int((lost&(answer==expected)).sum()),
+                 different=int((lost&(answer!=expected)).sum()),peak=float((h[pits]-raw[pits]).max(initial=0.)),
+                 touched=int((q!=post).sum()))
+        results.append(row)
+        np.savez_compressed(out/(case+'.npz'),at=np.flatnonzero(q!=post),to=post[post!=q],pits=pits,
+                            level=h[pits],rise=h[pits]-raw[pits],station=points[:,lost],terminal=answer[lost],native=expected[lost])
+        save(name+str(pitch)+'.json',results)
+
+native_controls()
+for name in ('travel','relief'):
+    for pitch in (4,2):experiment(name,pitch)
+

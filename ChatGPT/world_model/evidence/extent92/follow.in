@@ -1,0 +1,108 @@
+home=E/'extent92'
+source=v13()
+from cearoi_native_geom_v1 import edt_km_coarse_safe
+with np.load(RF/'partition_20260920_v3/lp_partition.npz') as f:cls=f['cls']
+with np.load(RF/'heights_v13_20260920_v3/lp_elev_v13_aux.npz') as f:base=f['base'];channels=f['chan_mask']
+plain=metric.plains_height_m(edt_km_coarse_safe(cls>1,*tr.mean_step_km())).astype(np.float32)
+pts=[(3426,4223),(3426,4228),(3397,4180),(3397,4177),(3598,4210),(3714,4182)]
+report=[]
+for pt in pts:
+    report.append(dict(y=pt[0],x=pt[1],cls=int(cls[pt]),base=float(base[pt]),plain=float(plain[pt]),
+        valley=float(plain[pt]+.3*(base[pt]-plain[pt])),channel=bool(channels[pt]),actual=float(source[pt])))
+save('attribution.json',report)
+del plain,cls,base,channels
+
+with np.load(N/'graph_r2/out/graph.npz') as f:groups=f['group']
+actual=np.load(N/'land_r3/out/terrain.npy',mmap_mode='r')
+texture=np.load(N/'test_r2/out/texture.npy',mmap_mode='r')
+rows=list(csv.DictReader((E/'spills91/guard_r1/out/inventory.csv').open()))
+starts=[(x['id'],int(x['y']),int(x['x'])) for x in rows if x['disposition']=='open extent']
+starts.append(('P4_ledger',3426,4223))
+with np.load(RF/'basin_inventory2_20261004_w1_lp/lp_depression_labels.npz') as f:
+    lab=f['labels']
+    p4=np.array(np.where(lab==4670))
+lat,J=chart(body.shape,np.array([760,1200]),True)
+with np.load(E/'spills91/guard_r1/out/edits.npz') as f:heldroots=f['held']
+z,t,origin,l,j=layout('R06')
+qt,r,_=native(z,t,l,j)
+held=np.isin(r,heldroots).reshape(z.shape)
+def project(p):return np.rint(M[:,:2]@(p[::-1]/2)+M[:,2,None]).astype(int)[::-1]-np.array([[760],[1200]])
+blocked=np.zeros(body.shape,bool)
+blocked[tuple(project(np.array(np.where(held))+origin[:,None]))]=True
+ts=body.astype(int);ts[frame(body.shape)]=11
+delta=offset[:,0]*body.shape[1]+offset[:,1]
+# Restore the georeferenced first contact of every former boundary low.
+summary=[]
+for tag,surface in [('regional',actual),('texture',texture)]:
+    q,_=descend(surface.ravel(),ts.ravel(),delta,*(J@offset.T),lat.ravel())
+    dest=ends(q)
+    pix=np.unique(np.ravel_multi_index(tuple(project(p4)),body.shape))
+    catch={}
+    for k,y,x in starts:
+        p=np.ravel_multi_index(tuple(project(np.array([[y],[x]]))[:,0]),body.shape)
+        seq=path(q,p)[::-1]
+        assert np.all(np.diff(surface.flat[seq])<0)
+        xy=np.array(np.unravel_index(seq,body.shape)).T+[760,1200]
+        row=dict(tag=tag,id=k,y=y,x=x,body=int(ts.flat[seq[-1]]),source=float(surface.flat[p]),
+            receiver=float(surface.flat[seq[-1]]),steps=len(seq)-1,protected=int(blocked.flat[seq].sum()),
+            first_group=next((int(a) for a in groups.flat[seq] if a>0),0),
+            terminal_y=xy[-1,0],terminal_x=xy[-1,1])
+        summary.append(row)
+        if y==3426:
+            d=km(seq,body.shape,np.array([760,1200]),True)
+            np.savez_compressed(out/f'{tag}_{k}.npz',yx=xy,height=surface.flat[seq],distance=d)
+            catch[k]=dict(km=float(d[-1]),first=xy[0].tolist(),last=xy[-1].tolist())
+    blocked_count=blocked.ravel().copy()
+    for _ in range(24):
+        blocked_count|=blocked_count[q]
+        if np.array_equal(q,dest):break
+        q=q[q]
+    counts=np.unique(ts.flat[dest[pix]],return_counts=True)
+    catch.update(footprint={int(i):int(n) for i,n in zip(*counts)},cross_P2=int(blocked_count[pix].sum()))
+    save(tag+'.json',catch)
+    table('receivers.csv',summary)
+# Project each aperture onto the larger crop. Compare cells, not total edits.
+lake_rows=[]
+for k in ('R01','island','Saral','Wuran','Osul','Carrand'):
+    def cells(pad):
+        with np.load(home/f'lakes_r1/out/{k}_{pad}_transfer.npz') as data:
+            at=data['at'];pos=np.array(np.unravel_index(at,data['shape'])).T+data['origin']
+            assert np.all(data['prior']>data['proposal']) and not len(data['new']) and not len(data['switched'])
+            return {tuple(pt):v for pt,v in zip(pos,data['proposal'])}
+    a,b=cells(64),cells(128)
+    same=set(a)&set(b)
+    lake_rows.append(dict(lake=k,small=len(a),large=len(b),same=len(same),
+         max_height_delta=max((abs(a[i]-b[i]) for i in same),default=0.)))
+table('shore_repeat.csv',lake_rows)
+
+assert all(abs(v['valley']-v['actual'])<.001 for v in report if v['cls']==8)
+assert len(summary)==94
+assert all(row['protected']==0 and row['body'] in (1,4,6) for row in summary)
+for a,b in zip(summary[:47],summary[47:]):
+    assert a['id']==b['id'] and a['body']==b['body']
+with np.load(RF/'ranges_20260918_v3/lp_ranges.npz') as f:owners=f['owner'];mount=f['range_mnt']
+ref=read(E.parent/'profiles/carrand_named_lake_beds_approval_v1.json')['accepted_lakes'][0]
+assert ref['lake']=='carrand'
+oy,ox=read(R/ref['control']['path'])['origin_native_yx']
+signed=np.zeros(source.shape,bool)
+with np.load(R/ref['payload']['path']) as f:signed[oy+f['cell_y'].astype(int),ox+f['cell_x'].astype(int)]=True
+stats=[]
+for k in ('45140','P4_ledger'):
+    for tag in ('regional','texture'):
+        with np.load(out/f'{tag}_{k}.npz') as f:pts=f['yx'];h=f['height'];d=f['distance']
+        assert np.all(np.diff(d)>0) and np.all(np.diff(h)<0) and h[-1]==914.4
+        assert np.all(body[tuple((pts[:-1]-[760,1200]).T)]==0)
+        assert body[tuple(pts[-1]-[760,1200])]==1
+        x,y=2*np.linalg.solve(M[:,:2],pts[:,::-1].T-M[:,2,None])
+        ij=np.rint(np.vstack((y,x))).astype(int)
+        a,b=tr.latlon(*ij[:,-1]);la,lo=tr.latlon(3095,4145)
+        orig=source[tuple(ij)]
+        slopes=-np.diff(h)/np.diff(d)
+        stats.append(dict(id=k,tag=tag,steps=len(d)-1,start=float(h[0]),total_drop=float(h[0]-h[-1]),km=float(d[-1]),
+            m_km=np.percentile(slopes,[0,50,90,100]).tolist(),under_005_fraction=float(np.mean(slopes<.05)),
+            old_range4=int(((owners[tuple(ij)]==4)&mount[tuple(ij)]).sum()),max_prior=float(orig.max()),
+            largest_prior_lowering=float((orig-h).max()),max_prior_lift=float((h-orig).max()),
+            footprint=bool(signed[tuple(ij[:,-1])]),contact_native=ij[:,-1].tolist(),
+            offset_from_old_km=float(metric.gc_km(la,lo,a,b))))
+save('profiles.json',stats)
+

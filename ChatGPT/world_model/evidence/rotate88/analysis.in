@@ -1,0 +1,48 @@
+source=D/'rotate_r2/out'
+from itertools import product
+keys=['travel4','travel2','relief4','relief2','R066','R063']
+rows={key:read(source/(key+'.json')) for key in keys}
+def samples(key):
+    assert len(rows[key])==12
+    data={}
+    for r in rows[key]:
+        a,p,m=r['angle'],r['phase'],r['mode']
+        with np.load(source/f'{key}_{a}_{p}_{m}.npz') as f:
+            y,x=f['station']
+            idx=y*100000+x
+            assert np.all(np.diff(idx)>0)
+            t=f['terminal'];b=f['bearing']
+            assert len(t)==r['n'] and int(np.sum(t==0))==r['unassigned']
+            assert np.sum(t==9)==r['edge']
+            if m=='spill':assert np.all(t>0)
+            if a==90:
+                u,v=data[0,0,m]
+                assert np.array_equal(u,t) and np.allclose(v,b,equal_nan=True)
+            data[a,p,m]=t,b
+    return idx,data
+def pct(v):return round(100*float(np.mean(v)),3)
+for group in [keys[:4],keys[4:]]:
+    panel={k:samples(k) for k in group}
+    common=panel[group[0]][0]
+    for idx,data in panel.values():common=np.intersect1d(common,idx)
+    stable=np.ones(len(common),bool)
+    frames={}
+    for k,(idx,data) in panel.items():
+        take=np.searchsorted(idx,common)
+        frames[k]={s:(t[take],b[take]) for s,(t,b) in data.items()}
+        for t,b in frames[k].values():stable&=t!=9
+    assert stable.sum()>500
+    metrics={}
+    for k,sets in frames.items():
+        base=sets[0,0,'spill'][0]
+        item=dict(common=len(common),interior=int(stable.sum()))
+        for (a,p,m),(t,b) in sets.items():
+            ref,refdir=sets[0,0,m]
+            u=stable&np.isfinite(b)&np.isfinite(refdir)
+            turn=abs((b[u]-refdir[u]+180)%360-180)
+            item[f'{a}_{p}_{m}']=dict(switch=pct(t[stable]!=ref[stable]),pits=pct(t[stable]==0),turn44=pct(turn>44),
+                from_raw=pct(t[stable]!=sets[a,p,'raw'][0][stable]),settled=int((stable&(t>0)).sum()))
+        item['resolution_or_surface']={k2:pct(base[stable]!=v[0,0,'spill'][0][stable]) for k2,v in frames.items()}
+        metrics[k]=item
+    save(group[0]+'_summary.json',metrics)
+    np.savez_compressed(out/(group[0]+'_support.npz'),common=common,stable=stable)

@@ -1,0 +1,74 @@
+@njit
+def terraces(z,edit,delta):
+    ok=np.zeros(z.size,np.bool_)
+    work=np.empty(z.size,np.int64)
+    n=0
+    for i in np.flatnonzero(edit):
+        for d in delta:
+            if z[i+d]<z[i]:
+                ok[i]=True
+                work[n]=i;n+=1
+                break
+    j=0
+    while j<n:
+        i=work[j];j+=1
+        for d in delta:
+            k=i+d
+            if edit[k] and not ok[k] and z[k]==z[i]:
+                ok[k]=True
+                work[n]=k;n+=1
+    return ok
+with np.load(layers/'membership.npz') as f:inside=f['inside']
+lat,J=chart(shape,org)
+contact=edit&nd.binary_dilation(kind==99,hood)
+sites=np.flatnonzero(contact)
+def labels(z):
+    q,d,_=native(z,ctrl,lat,J)
+    return q,basin(ctrl.flat[d].reshape(shape))
+def constrain(h,q):
+    # Readback only. Compare exact geodesic slopes at support exits.
+    i=sites[kind.flat[q[sites]]==99]
+    nb=i[:,None]+delta[None,:]
+    def ll(a):return tr.latlon(*(np.array(np.unravel_index(a,shape))+org.reshape((2,)+(1,)*a.ndim)))
+    x,y=ll(i);u,v=ll(nb)
+    slope=(h.ravel()[i,None]-h.ravel()[nb])/metric.gc_km(x[:,None],y[:,None],u,v)
+    slope[~np.isin(kind.ravel()[nb],[0,1,4,6,10,25])]=-np.inf
+    assert (slope.max(1)>0).all()
+    p=q.copy();p[i]=nb[np.arange(len(i)),slope.argmax(1)]
+    dest=ends(p)
+    return basin(ctrl.flat[dest].reshape(shape)),len(i)
+def equal_stats(z,mask):
+    equal=np.zeros(shape,bool)
+    for d in offset:equal|=np.roll(z,d,(0,1))==z
+    return dict(n=int(mask.sum()),equal=int((mask&equal).sum()))
+def variants():
+    for name in read(au/'metrics.json'):
+        z,h=surface(name)
+        q,observed=labels(h)
+        guarded,n=constrain(h,q)
+        low=connect_surface(z,edit,valid,pitch(np.array([1410,3570]),(4340,2330),False),1e-6)
+        _,lc=labels(low)
+        if name=='regional':original_low=lc
+        before,bc=labels(z)
+        mask=edit&(bc==0)
+        # Allow exact flats to reach a lower neighbour where one exists.
+        # Each step connects equal-height cells or descends. No raising.
+        reachable=terraces(z.ravel(),edit.ravel(),delta)
+        # Count stalls at equal terraces that can actually spill without grading.
+        roots=ends(before)
+        esc=reachable.flat[roots].reshape(shape)
+        c=code(name)
+        fail=pop&(c==0)
+        cells=edit&(c!=observed)
+        info=dict(approx_diff=int(cells.sum()),initial_dry=int(mask.sum()),flat_escape=int((mask&esc).sum()),
+            exits=n,guarded=counts(guarded[edit]),dry_core=counts(guarded[fail]),p4=counts(guarded.flat[p4]),
+            interior=equal_stats(z,edit&inside),exterior=equal_stats(z,edit&~inside))
+        for zone,m in [('Ertu',edit&(ref==4)&(c==6)),('fork',edit&(ref==10)&(c==25)),('Carrand',fail)]:
+            info[zone]=dict(n=int(m.sum()),prior=counts(bc[m]),escapes=int((m&mask&esc).sum()),supported=counts(guarded[m]),different=int((m&cells).sum()),low=counts(lc[m]),low_base=counts(original_low[m]),still=int((m&(lc==c)&(original_low==ref)).sum()))
+        info['low_check']=dict(p4=counts(lc.flat[p4]),dry=int((pop&(lc==0)).sum()),outside=int((edit&(lc==0)).sum()),protected=int((edit&(lc==12)).sum()),fork=int((edit&(lc==25)).sum()),ertusea=int((edit&(original_low==4)&(lc==6)).sum()))
+        yield name,info
+records={}
+for k,v in variants():
+    records[k]=v;save('diagnosis.json',records)
+
+

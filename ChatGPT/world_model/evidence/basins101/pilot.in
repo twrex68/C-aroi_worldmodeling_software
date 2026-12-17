@@ -1,0 +1,3 @@
+held,prior=run_case('regional','base')
+for mode in ['free','shared']:
+    run_case('s173a20',mode,*((held,prior) if mode=='shared' else ()))

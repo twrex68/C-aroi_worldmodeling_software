@@ -1,0 +1,20 @@
+# Independent topological readback, without using the union-find tree builder.
+@njit
+def grade(z,ids,q):
+    counts=np.zeros(q.size,np.int32)
+    for i in ids:counts[q[i]]+=1
+    queue=np.empty(len(ids),np.int32)
+    n=0
+    for i in ids:
+        if not counts[i]:queue[n]=i;n+=1
+    j=0
+    while j<n:
+        i=q[queue[j]];j+=1
+        counts[i]-=1
+        if counts[i]==0 and q[i]!=i:queue[n]=i;n+=1
+    assert n==len(ids)
+    for p in range(n-1,-1,-1):
+        i=queue[p]
+        z[i]=max(z[i],z[q[i]]+1e-5)
+    return queue
+

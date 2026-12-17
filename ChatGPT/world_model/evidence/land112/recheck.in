@@ -1,0 +1,67 @@
+from PIL import Image
+build=E/'land112/joint_r1/out'
+prev=E/'slope111/form_r1/out'
+rows=[];phases=[]
+def gridscore(z,sel,axis,f):
+    # Phase locked changes in slope on identical three-point stencils.
+    t=np.abs(np.roll(z,1,axis)+np.roll(z,-1,axis)-2*z)[sel]
+    phase=np.where(sel)[axis]%f
+    v=np.minimum(t,np.percentile(t,95))
+    b=np.bincount(phase,v)/np.bincount(phase)
+    return float(b.max()-b.min())
+for name,info in reference.items():
+    for f in [2,4]:
+        for seed in (317,853):
+            stem=f'{name}_{f}_land{seed}'
+            with np.load(build/(stem+'_base.npz')) as b:
+                y,x,h,a,pin,field,o,raw,control,local,upstream,pre,substrate,required=[b[k] for k in 'y x h a pin field origin raw control local upstream pre substrate required'.split()]
+            with np.load(build/(stem+'.npz')) as b:z,r,acc=b['z'],b['r'],b['acc']
+            assert np.array_equal(field[::f,::f][control],raw[control])
+            I=y-o[0]*f;J=x-o[1]*f
+            assert np.all(np.isfinite(field)) and np.array_equal(field[I,J],pre)
+            mask=np.zeros_like(field,bool);mask[I,J]=True
+            expected=np.zeros_like(mask);expected[::f,::f]=local
+            assert np.array_equal(mask,nd.maximum_filter(expected,size=f+1))
+            assert not (mask[::f,::f]&upstream).any()
+            lat,lon=tr.latlon(y/f,x/f)
+            geo=[np.median(metric.gc_km(lat,lon,*tr.latlon((y+i)/f,(x+j)/f))) for i,j in [(1,0),(0,1)]]
+            ports=[np.flatnonzero((y==i*f)&(x==j*f)).item() for i,j in info['ports']]
+            supply=a.copy();supply[ports]+=info['water']
+            sink=np.flatnonzero(r<0).item();good=r>=0
+            assert z[sink]==info['stage'] and np.array_equal(z[pin],h[pin])
+            assert np.array_equal(z[required],raw[I[required]//f,J[required]//f])
+            assert (z[good]>z[r[good]]).all()
+            assert np.allclose(acc,supply+np.bincount(r[good],acc[good],minlength=len(z)),rtol=1e-10)
+            assert abs(acc[sink]-info['km2'])<1e-6
+            with open(build/'results.csv') as fp:
+                record,=[v for v in csv.DictReader(fp) if v['step']=='10' and v['mode']=='land'+str(seed) and v['group']=='mobile' and v['source']==name and int(v['factor'])==f]
+            assert abs((h-z)@a+np.sum(info['sediment'])-float(record['outflow']))<1e-5
+            with np.load(base/f'{name}_{f}_base.npz') as b:
+                u,v,old=b['y']-o[0]*f,b['x']-o[1]*f,b['h']
+            legacy=f'{name}_{f}_ridges{seed}'
+            with np.load(prev/(legacy+'.npz')) as b:final=b['z']
+            common=np.zeros_like(mask);common[u,v]=True;common&=mask
+            sel=nd.binary_erosion(common,hood)
+            for stage,ii,jj,values in [('midpoint',u,v,old),('legacy',u,v,final),('smooth',I,J,substrate),('profile',I,J,pre),('grade',I,J,h),('erosion',I,J,z)]:
+                view=field.copy();view[ii,jj]=values
+                score=sum(gridscore(view,sel,axis,f) for axis in (0,1))
+                phases.append(dict(name=name,f=f,seed=seed,n=int(sel.sum()),stage=stage,phase_m=score))
+                if stage in ('profile','grade','erosion'):
+                    image=shaded(view)
+                    image.save(out/(stem+'_'+stage+'.png'))
+            rgb=np.asarray(image)[I,J].astype(float)
+            nb=adjacent(y,x,offset*f)
+            ids=np.flatnonzero((acc>=10)&(acc<=100)&~pin&(nb>=0).all(1))
+            dy=y[r[ids]]-y[ids];dx=x[r[ids]]-x[ids]
+            d=(offset[None,:,:]==np.stack([-dx,dy],1)[:,None,:]).all(2).argmax(1)
+            sides=nb[ids[:,None],np.stack([d,7-d],1)]
+            both=np.zeros(len(z),bool)
+            both[ids]=(z[sides].min(1)-z[ids]>=1.)
+            length=metric.gc_km(lat,lon,lat[r],lon[r])
+            span=np.zeros(len(z))
+            for i in np.argsort(z):
+                if both[i] and both[r[i]]:span[i]=span[r[i]]+length[i]
+            contrast=np.abs(np.diff(rgb[sides],axis=1)).mean((1,2))
+            rows.append(dict(name=name,f=f,seed=seed,grid=field.size,scored=len(z),sites=len(ids),both=float(both[ids].mean()),continuous=float(np.mean(span[ids]>=2)),rgb=float(np.median(contrast)),gradelift=float((h-pre).max()),boundary=float(abs((z-h)[~nd.binary_erosion(mask,hood)[I,J]]).max())))
+            table('check.csv',rows);table('phase.csv',phases)
+

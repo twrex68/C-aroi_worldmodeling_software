@@ -1,0 +1,46 @@
+home=E/'extent92/follow_r2/out'
+ref=read(E.parent/'profiles/carrand_named_lake_beds_approval_v1.json')['accepted_lakes'][0]
+oy,ox=read(R/ref['control']['path'])['origin_native_yx']
+signed=np.zeros((7572,8192),bool)
+assert digest(R/ref['payload']['path'])==ref['payload']['sha256']
+with np.load(R/ref['payload']['path']) as f:signed[oy+f['cell_y'].astype(int),ox+f['cell_x'].astype(int)]=True
+# Check current water up to actual signed support, starting on the same wet cell.
+from collections import deque
+def traverse(wet,start,goal):
+    assert wet[start]
+    parent={start:None}
+    visit=deque([start])
+    while visit:
+        a,b=visit.popleft()
+        if goal[a,b]:
+            seq=[(a,b)]
+            while parent[seq[-1]] is not None:seq.append(parent[seq[-1]])
+            return np.array(seq[::-1])
+        for y,x in ((a-1,b),(a+1,b),(a,b-1),(a,b+1)):
+            if 0<=y<wet.shape[0] and 0<=x<wet.shape[1] and wet[y,x] and (y,x) not in parent:
+                parent[(y,x)]=(a,b)
+                visit.append((y,x))
+    return None
+records=[]
+for pt in sorted(set((int(a['terminal_y']),int(a['terminal_x'])) for a in csv.DictReader((home/'receivers.csv').open()) if a['body']=='1')):
+    x,y=2*np.linalg.solve(M[:,:2],np.array(pt[::-1])-M[:,2])
+    at=np.rint([y,x]).astype(int)
+    o=at-120
+    w,_,stage=current(o,(241,241))
+    hit=signed[o[0]:o[0]+241,o[1]:o[1]+241]
+    seq=traverse(w==1,(120,120),hit)
+    item=dict(source=pt,native=at.tolist(),body=int(w[120,120]),signed=bool(hit[120,120]))
+    if seq is not None:
+        assert np.all(w[tuple(seq.T)]==1) and np.allclose(stage[tuple(seq.T)],914.4)
+        l,d=tr.latlon(*(seq+o).T)
+        item.update(steps=len(seq)-1,end=(seq[-1]+o).tolist(),distance_km=float(metric.gc_km(l[1:],d[1:],l[:-1],d[:-1]).sum()))
+    records.append(item)
+save('wet.json',records)
+# Separately check path reachability to the historical water point on the drawing.
+old=np.rint(M[:,:2]@(np.array([4145,3095])/2)+M[:,2]).astype(int)[::-1]-[760,1200]
+cc,n=nd.label(body==1)
+assert cc[tuple(old)]>0
+for row in records:
+    pt=tuple(np.array(row['source'])-[760,1200])
+    row['same_face_connected_body_as_binder']=bool(cc[pt]==cc[tuple(old)])
+save('wet.json',records)

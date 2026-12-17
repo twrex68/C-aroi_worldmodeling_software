@@ -1,0 +1,15 @@
+report={}
+for i,label in enumerate(labels):
+    h=replay(label);verify_control(h)
+    q,g=routes(h)
+    info=extract(q,h,label)
+    layouts=[(2,3,9,False)] if i%2==0 else [(3,4,23,True)]
+    if not i:layouts.append((3,4,23,True))
+    info['overlap']=[]
+    for layout in layouts:
+        dest,local,dup=panels(h,*layout)
+        assert np.array_equal(local[active],q[active])
+        assert np.array_equal(dest,ends(q))
+        info['overlap'].append(dict(layout=layout,duplicates=dup))
+    report[label]=info
+    save('boundary.json',report)

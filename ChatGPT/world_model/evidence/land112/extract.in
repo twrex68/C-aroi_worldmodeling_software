@@ -1,0 +1,23 @@
+base=E/'nest110/nested_r1/out'
+rows=[]
+for case in ('s173a5','s461a20'):
+    old,z,path,current=reconstruct(case)
+    for name,info in read(base/'inputs.json').items():
+        if not name.startswith(case):continue
+        with np.load(E/'test109/erosion_r3/out'/(name+'.npz')) as b:
+            m=b['members'];r=b['initial'];h=b['before']
+        assert np.array_equal(z.flat[m],h)
+        group=np.zeros(len(m),bool)
+        yy,xx=info['outlet']
+        root0=(yy-start[0])*whole[1]+xx-start[1]
+        group[m==root0]=True
+        for t in np.argsort(h):
+            if r[t]>=0 and group[r[t]]:group[t]=True
+        assert group.sum()==info['cells']
+        y,x=np.unravel_index(m[group],whole)
+        lo=np.array([y.min(),x.min()])-14;hi=np.array([y.max(),x.max()])+15
+        sl=tuple(slice(i,j) for i,j in zip(lo,hi))
+        assert (lo>=0).all() and (hi<=whole).all()
+        np.savez_compressed(out/(name+'.npz'),z=z[sl],raw=orig[sl],lock=~eligible[sl]|seed[sl],origin=lo+start,donory=y+start[0],donorx=x+start[1])
+        rows.append(dict(name=name,shape=str(z[sl].shape),controls=int((~eligible[sl]).sum()),cells=int(group.sum()),low=float(h[group].min()),high=float(h[group].max())))
+        table('regions.csv',rows)

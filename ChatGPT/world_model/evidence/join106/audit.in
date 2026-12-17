@@ -1,0 +1,70 @@
+def inside_full(a,inside):
+    y,x=np.unravel_index(a,whole)
+    y-=begin[0];x-=begin[1]
+    ok=(y>=0)&(x>=0)&(y<size[0])&(x<size[1])
+    ok[ok]=inside[y[ok],x[ok]]
+    return ok
+results=[];detail={};interior=[]
+for name in cases:
+    src=J/('first_r1' if name in ('s461a20','s461a5','s173a20') else 'second_r1')/'out'
+    trial=read(src/'trials.json')[name]
+    h,can,catchment,frozen=prepare(name)
+    z=h.copy();z.flat[indices]=values
+    base=np.load(previous(name)/(name+'.npy'),mmap_mode='r')
+    z[box]=base
+    with np.load(src/(name+'.npz')) as f:z.flat[f['index']]=f['height']
+    assert hashlib.sha256(memoryview(z)).hexdigest()==trial['128']['sha']
+    verify_control(z[box][crop])
+    assert np.array_equal(z[seed],orig[seed]) and np.array_equal(z[box][frozen],base[frozen])
+    assert np.array_equal(z[box][protected|floor],prior[protected|floor])
+    # Independent readback for every fixed contact and the former perimeter.
+    legacy=prior.copy()
+    legacy[crop]=np.load(E/'relief99/vary_r1/out'/(name+'.npy'))
+    q,root=index_paths(z)
+    r=kind.flat[root].reshape(whole)
+    assert np.array_equal(r[box]==12,catchment)
+    assert np.count_nonzero(r==12)==9940
+    assert (r.flat[at(guards)]==1).all()
+    assert not np.isin(r[can],[10,12,13]).any()
+    assert np.array_equal(basin(r[box][old_stroke]),basin(ref[strokes]))
+    end=root[allids];c=r.flat[allids]
+    with np.load(previous(name)/(name+'.npz')) as refdata:
+        old=refdata['code128'];oldend=refdata['end128']
+        prior_stop=(old==0)&(margin.flat[oldend]+128>4)
+        oldsite=at(oldend[prior_stop])
+        unique,weight=np.unique(oldsite,return_counts=True)
+        before=oldend[prior_stop]
+        for j,n0 in zip(unique,weight):
+            y,x=divmod(int(j),whole[1]);l=y-begin[0];m=x-begin[1]
+            nb=j+step
+            a0=l*size[1]+m
+            nearby=a0+ds
+            drops=legacy[l,m]-legacy.flat[nearby]
+            old_down=nearby[np.argmax(drops/np.array([x[a0] for x in lengths]))]
+            interior.append(dict(case=name,historical_m=legacy[l,m],historical_drop=drops.max(),former_downstream_raised=z[box].flat[old_down]-legacy.flat[old_down],former_downstream_fixed=frozen.flat[old_down] or protected.flat[old_down],former_downstream_edited=can[box].flat[old_down],new_lower_neighbors=int((z.flat[nb]<z.flat[j]).sum()),y=y+start[0],x=x+start[1],starts=n0,locked=protected[l,m],frozen=frozen[l,m],editable=can.flat[j],old_m=base[l,m],new_m=z.flat[j],rise_to_lowest_m=z.flat[nb].min()-z.flat[j],equal=int((z.flat[nb]==z.flat[j]).sum()),code=r.flat[j],same_end=int((end[prior_stop][oldsite==j]==j).sum())))
+        valid=~np.isin(c,[0,11,13])&~np.isin(old,[0,11,13])
+        delta_z=z.flat[allids]-base.flat[sample]
+        obs=code_counts(c)
+        results.append(dict(case=name,starts=len(c),prior_dry=int((old==0).sum()),dry=obs['dry'],frame=obs['edge'],blocked=obs['blocked'],persistent=int(((c==0)&prior_stop).sum()),recovered=int(((old==0)&~np.isin(c,[0,11,13])).sum()),lost=int(((old!=0)&np.isin(c,[0,11,13])).sum()),common=int(valid.sum()),switches=int(((basin(c)!=basin(old))&valid).sum()),raised=int((delta_z>0).sum()),lowered=int((delta_z<0).sum()),max_abs=float(abs(delta_z).max()),fork=int(np.isin(c,[25,26]).sum())))
+    stopped=allids[c==0]
+    ends_dry=root[stopped]
+    lock_full=np.zeros(whole,bool);lock_full[box]=protected
+    frozen_full=np.zeros(whole,bool);frozen_full[box]=frozen
+    failtypes=dict(frozen=int(frozen_full.flat[ends_dry].sum()),locked=int(lock_full.flat[ends_dry].sum()),editable=int(can.flat[ends_dry].sum()),sites=len(np.unique(ends_dry)))
+    all_end=root[can.ravel()]
+    all_dry=all_end[kind.flat[all_end]==0]
+    outerdiag=dict(frozen=int(frozen_full.flat[all_dry].sum()),locked=int(lock_full.flat[all_dry].sum()),editable=int(can.flat[all_dry].sum()),sites=len(np.unique(all_dry)))
+    info=dict(all_stops=outerdiag,sample_stops=failtypes,routes=counts(c),all=code_counts(r[can]),exterior=code_counts(r[outerland]),widths={})
+    for w in (0,32,128):
+        inside=margin>=4-w
+        mask=can[box]&inside
+        score=r[box][mask]
+        neighbors=at(np.flatnonzero(mask&~nd.binary_erosion(inside,hood)))
+        exits=neighbors[~inside_full(q[neighbors],inside)]
+        info['widths'][w]=dict(n=int(mask.sum()),**code_counts(score),outgoing=len(exits),returning=int(inside_full(root[exits],inside).sum()),resolved=int((~np.isin(r.flat[exits],[0,11,13])).sum()))
+    detail[name]=info
+    np.savez_compressed(out/(name+'.npz'),endpoint=end,code=c)
+    save('detail.json',detail);table('interior.csv',interior);table('summary.csv',results)
+    del q,root,z,h,can,r,all_end,lock_full,frozen_full
+
+

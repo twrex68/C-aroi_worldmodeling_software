@@ -1,0 +1,55 @@
+from PIL import Image
+base=E/'nest110/nested_r1/out'
+work=E/'slope111/form_r1/out'
+rows=[]
+for name,info in read(base/'inputs.json').items():
+    for f in (2,4):
+        with np.load(base/f'{name}_{f}_base.npz') as b:
+            y,x,h,a,pin=[b[k] for k in ['y','x','h','a','pin']]
+        lat,lon=tr.latlon(y/f,x/f)
+        Y=y-y.min();X=x-x.min()
+        occupied=np.zeros((Y.max()+1,X.max()+1),bool)
+        occupied[Y,X]=True
+        support=nd.binary_erosion(occupied,hood)
+        nearest=nd.distance_transform_edt(~occupied,return_distances=False,return_indices=True)
+        nb=adjacent(y,x,offset*f)
+        ports=[np.flatnonzero((y==i*f)&(x==j*f)).item() for i,j in info['ports']]
+        supply=a.copy();supply[ports]+=info['water']
+        for mode in ('shared','uplift317','uplift853','ridges317','ridges853'):
+            stem=f'{name}_{f}_{mode}'
+            parent=base if mode=='shared' else work
+            initial=h if mode=='shared' else np.load(parent/(stem+'.npy'))
+            with np.load(parent/(stem+'.npz')) as b:
+                z,r,acc=[b[k] for k in ['z','r','acc']]
+            sink=np.flatnonzero(r<0).item();good=r>=0
+            assert z[sink]==info['stage'] and np.array_equal(z[pin],h[pin])
+            assert np.all(z[good]>z[r[good]])
+            assert np.allclose(acc,supply+np.bincount(r[good],acc[good],minlength=len(z)),rtol=1e-10)
+            assert abs(acc[sink]-info['km2'])<1e-6
+            with open(parent/'results.csv') as fp:
+                record,=[v for v in csv.DictReader(fp) if v['step']=='10' and v['mode']==mode and v['group']=='mobile' and v['source']==name and int(v['factor'])==f]
+            assert abs((initial-z)@a+np.sum(info['sediment'])-float(record['outflow']))<1e-5
+            # Same light and exposure as valley87. Nearest extension only
+            # supports the filter. Mask the one-cell gradient rim.
+            grid=np.zeros_like(occupied,float);grid[Y,X]=z
+            geo=[np.median(metric.gc_km(lat,lon,*tr.latlon((y+i)/f,(x+j)/f))) for i,j in [(1,0),(0,1)]]
+            image=shaded(grid[tuple(nearest)])
+            image.putalpha(Image.fromarray(support.astype('uint8')*255))
+            image.save(out/(stem+'.png'))
+            rgb=np.asarray(image)[Y,X,:3].astype(float)
+            valid=support[Y,X]
+            ids=np.flatnonzero((acc>=10)&(acc<=100)&~pin&valid&(nb>=0).all(1))
+            dy=y[r[ids]]-y[ids];dx=x[r[ids]]-x[ids]
+            d=(offset[None,:,:]==np.stack([-dx,dy],1)[:,None,:]).all(2).argmax(1)
+            sides=nb[ids[:,None],np.stack([d,7-d],1)]
+            keep=valid[sides].all(1)
+            ids=ids[keep];sides=sides[keep]
+            both=np.zeros(len(z),bool)
+            both[ids]=(z[sides].min(1)-z[ids]>=1.)
+            length=metric.gc_km(lat,lon,lat[r],lon[r])
+            span=np.zeros(len(z))
+            for i in np.argsort(z):
+                if both[i] and both[r[i]]:span[i]=span[r[i]]+length[i]
+            contrast=np.abs(np.diff(rgb[sides],axis=1)).mean((1,2))
+            rows.append(dict(source=name,factor=f,mode=mode,n=len(ids),both=float(both[ids].mean()),continuous2km=float(np.mean(span[ids]>=2)),median_rgb=float(np.median(contrast)),p90_rgb=float(np.percentile(contrast,90)),distinct=float(np.mean(contrast>=3))))
+            table('check.csv',rows)

@@ -1,0 +1,26 @@
+shared=E/'divide98/wide_r1/out'
+with np.load(shared/'input.npz') as f:
+    for name,arr in [('ctrl',ctrl),('edit',edit),('fixed',fixed[strokes]),('strokes',strokes),('locks',locks),('population',population)]:
+        assert np.array_equal(f[name],arr),name
+reference=np.load(shared/'regional.npy',mmap_mode='r')
+assert np.array_equal(build(guide),reference)
+# Independent random fields at common physical scales, paired amplitudes.
+def field(seed):
+    rng=np.random.default_rng(seed)
+    a=np.zeros(shape)
+    for step in (60.,240.):
+        coarse=np.ceil((np.array(shape)-1)*spacing/step).astype(int)+1
+        field=nd.zoom(rng.standard_normal(coarse),np.array(shape)/coarse,order=3,mode='reflect')
+        a+=field/np.std(field[edit])
+    return (a-np.mean(a[edit]))/np.std(a[edit])
+rows={}
+for seed in [173,307,461]:
+    dz=field(seed)
+    for amp in [5,20]:
+        name=f's{seed}a{amp}'
+        sol=build(guide+amp*dz)
+        assert np.array_equal(sol[~(edit|face)],reference[~(edit|face)])
+        change=sol[edit]-reference[edit]
+        rows[name]=dict(rms=float(np.sqrt(np.mean(change**2))),p99=float(np.percentile(abs(change),99)),peak=float(abs(change).max()),pitch=spacing.tolist())
+        np.save(out/(name+'.npy'),sol)
+        save('perturbations.json',rows)

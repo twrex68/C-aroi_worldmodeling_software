@@ -1,0 +1,81 @@
+# Outer sheet sensitivity. Use only the sea connected to open blue on the
+# current drawing. Keep unsupported pixels unresolved, never infer lakes.
+from PIL import Image
+from collections import deque
+rgb=np.asarray(Image.open(R/auth['source']).convert('RGB'))
+red,green,blue=rgb.transpose(2,0,1)
+wet=(blue>180)&(green>145)&(red<120)
+marine=nd.binary_propagation(frame(wet.shape)&wet,structure=hood,mask=wet)
+guide=v13()
+full=(7572,8192)
+assert guide.shape==full,guide.shape
+outer=tuple(slice(a,b) for a,b in zip(origin,stop))
+inner=tuple(slice(a,b) for a,b in zip(org,org+shape))
+F=np.empty(full,float);K=np.empty(full,np.int16);L=np.zeros(full,float)
+for l in range(0,full[0],192):
+    r=min(l+192,full[0])
+    yy,xx=np.ogrid[l:r,0:full[1]]
+    i=np.rint((M[1,0]*xx+M[1,1]*yy)/2+M[1,2]).astype(int)
+    j=np.rint((M[0,0]*xx+M[0,1]*yy)/2+M[0,2]).astype(int)
+    assert i.min()>=0 and j.min()>=0 and i.max()<len(wet) and j.max()<wet.shape[1]
+    ocean=marine[i,j];z=guide[l:r]
+    supported=np.isfinite(z)&(z>0)&~wet[i,j]
+    K[l:r]=np.where(ocean,6,np.where(supported,0,-1))
+    F[l:r]=np.where(ocean,0.,np.where(supported,z,-np.inf))
+F[outer]=H;K[outer]=T;L[outer]=Z
+ds=offset[:,0]*full[1]+offset[:,1]
+# Verify descending witnesses independently on the shared interior.
+def witness(start,h,name):
+    at=int(start);seen={at:at};todo=deque([at]);found={}
+    while todo:
+        i=todo.popleft()
+        if T.flat[i]:
+            k=int(T.flat[i])
+            if (k>0 and (k<100 or Z.flat[i]<=h.flat[i])):found.setdefault(k,i)
+            continue
+        y,x=divmod(i,size[1])
+        assert 0<y<size[0]-1 and 0<x<size[1]-1
+        for j in i+d[::-1]:
+            if j not in seen and h.flat[j]<=h.flat[i]:
+                seen[j]=i;todo.append(int(j))
+    rows=[];proof={}
+    for key,j in found.items():
+        path=[j]
+        while j!=at:j=seen[j];path.append(j)
+        path=np.array(path[::-1]);pts=np.array(np.unravel_index(path,size))+origin[:,None]
+        heights=h.flat[path]
+        assert (np.abs(np.diff(pts)).max(axis=0)==1).all() and np.all(np.diff(heights)<=0)
+        native=pts-org[:,None]
+        local=np.all((native>=0)&(native<np.array(shape)[:,None]),axis=0)
+        assert (T.flat[path[:-1]]==0).all()
+        rows.extend(dict(code=int(key),step=j,y=int(y),x=int(x),m=float(v)) for j,((y,x),v) in enumerate(zip(pts.T,heights)))
+        proof[key]=dict(n=len(path),equal=int((np.diff(heights)==0).sum()),outside=int((~local).sum()),first=float(heights[0]),last=float(heights[-1]),last_yx=pts[:,-1].tolist())
+    table(name+'_paths.csv',rows)
+    return proof
+previous=D/'extent_r3/out'
+checks={};report=[]
+for name in labels:
+    h=replay(name);verify_control(h)
+    H[crop]=h;F[inner]=h
+    assert np.array_equal(F[outer],H)
+    with np.load(previous/(name+'.npz')) as f:
+        s=f['stop'];weights=f['weight'];a=f['continental'];exposed=a[:,3]>0
+        ys,xs=np.array(np.unravel_index(s,shape))+org[:,None]
+        if name.endswith('461a20'):
+            top=np.argmax(weights)
+            checks[name]=witness(np.ravel_multi_index((ys[top]-origin[0],xs[top]-origin[1]),size),H,name)
+            assert 114 in checks[name]
+            save('witness.json',checks)
+        # All other paths terminate inside the unchanged overlap.
+        fullstats=a.copy()
+        idx=np.ravel_multi_index((ys[exposed],xs[exposed]),full)
+        fullstats[exposed]=inspect(idx,F.ravel(),K.ravel(),L.ravel(),ds,full[1],np.r_[0,0,full],True,False)
+        np.savez_compressed(out/(name+'.npz'),stop=s,stats=fullstats)
+        for k in [*extents,'sheet']:
+            r=fullstats if k=='sheet' else f[k]
+            reached=(r[:,:3]>0).any(1);unknown=(r[:,3:5]>0).any(1);guard=r[:,5]>0
+            def count(m):return int(weights[m].sum())
+            if k=='sheet':assert (reached[(a[:,:3]>0).any(1)]).all()
+            report.append(dict(case=name,extent=k,total=int(weights.sum()),possible=count(reached),unreached=count(~reached),open=count(unknown),protected_contact=count(guard),supported=count(reached&~unknown&~guard),interior_stops=count(~reached&~unknown&~guard),water_and_new_river=count((r[:,0]>0)&(r[:,2]>0))))
+    table('results.csv',report)
+assert len(report)==65

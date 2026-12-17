@@ -1,0 +1,40 @@
+LP author plates and connected terrain preparation • 15 December 2026
+
+Disposition
+Use LP-author.html or the three plates in plates_r2/out. The first draft is superseded. The viewer preserves the earlier drawing layers. Its selection buttons locate all 13 range footprints, 19 earlier river edges and 12 candidate areas. The 12 green pins are regional suggestions. They leave unmarked terrain open. Islands continue under their separate review cards. Save review downloads all three plates' annotations together. Export PNG saves the active map only.
+
+Conflicts for author review
+1   Northeastern lake R01. D-112 requires two coastal outlets. Both earlier outlet edges have zero sampled positions within 16 native pixels of the new extracted green ink. The source also depicts water in blue. Earlier endpoints approach blue water but the blue check does not establish a continuous shared alignment. Keep both outlet obligations. Mark SAME or BOTH and trace preferred outlet positions where required.
+2   R04. The existing dry approach protects the Riftlands. Only 8.8% lies within 16 native pixels of the filtered trace, rising to 32.0% using all colour candidates. Treat as ambiguous until source occlusions and any separate river are resolved. Preserve the rim and exempt basins. E011 retains its legacy colour in the base. The interactive description follows the author's trapped-oceanic-crust interpretation. The separate western geological rift is marked in red.
+3   R11. Check the southern junction, especially ink-11-e03. No sample of this branch is within 32 native pixels of the filtered drawing. Earlier fork requirements still apply.
+4   M10 and M13 exist in the September range raster but lack entries in the v4 family table used by the current LP block bindings. M10 overlaps E071 near Das Ira. M13 crosses E007 and E036. Both are left untyped. Treat them as discretionary unless a prior specific range ruling or new author selection establishes otherwise.
+5   The northern L remains unfinished. Green D is only a lowland proposal. The three descending sides of the elevated southeastern peninsula have yet to be confirmed.
+
+Evidence and limits
+screen_r1/out/Edges.csv compares each oriented D-112 branch with source ink using the registered dry-side R04 approach. Sample spacing is approximately one native LP pixel along each earlier polyline. Distances use the sheet grid and are neither kilometres nor a displacement allowance. Systems.csv reports sensitivity at 8, 16 and 32 pixels. Each point uses nearest ink of any branch. Proximity alone cannot establish shared identity, direction or connectivity. The 284 disconnected ink components are observations, not a count of rivers. Source registration p50 and p95 shoreline errors are 1.17 and 4.65 source pixels. The 99th percentile reaches 92.87. Preserve both sources at outliers. The blue check uses original polylines and measures distance to water colour only.
+
+District-crossings.csv finds prior and current ink in the same 19 districts at district scale, with 27 additional districts in the December trace. Basin-screen.csv keeps all 21 decisions separate. P2 remains closed, five Riftlands exemptions remain unconstrained with respect to surface outlets, and L4 has two exits. The 15 routed origins still require physical routes. No nearest point was joined automatically.
+
+Regional construction proposal
+Order constraints by named geography, common basin outlets and stages, principal valley and divide placement, then optional tributaries and hillslope flow. Evaluate composition over authored regions, keeping 90–95% marked mountain character and 75–90% elsewhere. Consider natural neighbours and geological contacts. Preserve discrete faults where required. Build the high plains' northward grade and the western canyon-to-plateau transition across districts. Retain broad regional variation and island size dependence. No numerical mix metric is adopted here.
+
+Reuse candidates
+lp_plain_catchment.py supplies complete coastal watershed checks and divide handling. Its northeast D-115 input assumptions need qualification before transfer. landscape_incision.py uses multiple downhill receivers and construction exposure. Keep the existing single-receiver checks independent. lp_mega_rivers.py supplies the earlier branch geometry and protected R04 fit. Reuse the original source trace, registry, routing ledger and C-049 through C-055 evidence. C-055 did not recover the target valley definition. No further local profile sweep is proposed.
+
+Reference display test
+Fourteen retained files matched manifest v5 checksums. For a coverage screen, retain only the reviewed Kansas core and Córdoba role 1. Select 30 km windows by maximum eligible sample coverage, independently of relief. Reduce 25 m heights by complete two-by-two means. Require valid support for the central gradient. Preserve excluded areas in the alpha channel. The display worker calls the existing 50 m paint function and checks saved alpha and red values independently. Kansas valid support 94.13%, median slope 1.26 degrees. Córdoba 78.83%, median slope 3.09 degrees. USGS 3DEP Kansas data are public domain. Spanish PNOA data are attributed to IGN/CNIG, scne.es, CC BY 4.0, cropped, masked, reduced and shaded here. Córdoba has integer-metre quantization and managed-landscape limitations. These examples test visibility. They differ in slope, and valley order has not been matched. Kansas shows a legible hierarchy with faint shallow draws. Córdoba shows stronger dissection with substantial mask gaps. No visual acceptance or performance claim follows.
+
+Next bounded comparison
+Use the existing LP-E031 64 km domain centred at native 5844,5316 and the 40 km view from wide49 as a morphology benchmark. The recorded C-048 native spacings and fragment bounding boxes put even the nearest observed December ink outside that panel. It cannot test story-river integration. For a second geographic check, examine the E015 to E031 corridor before fitting any trunk, retaining the author route until junctions are clear. Verify head-to-mouth identity and the actual district crossing before using this as a transfer case. Match Kansas and LP examples on supported slope, relief, tributary order and aspect, comparing the 25 m source with the 50 m view first. Preserve C-050 drainage, C-051 texture and C-053 comparison. Do not run a relaxed-receiver arm without the separate diagnostic ruling described in the December 14 research reset. Stop if the reference signal disappears at review scale or protected controls conflict.
+
+Sources and checks
+GitHub origin/main 506189189 and origin/codex/lp-ruling-validation 423e8904e were checked against the remote. Working branch cab0ea795 was 29 commits ahead of its remote with no changes to AGENTS.md, prompts/CEAROI_CURRENT_GATES.txt or the critical review handoff relative to either ref. Reviewed the supplied conversation, recorded author decisions, terrain register, December 14 reset, prior candidate reports, A1 reference qualification and local implementations. No other private chat archive was accessed. Five sequential CPU jobs passed the project launcher and owner checks. See jobs.csv. The gate reported 43 current unlocated rules and 15 unresolved route corridors. Read-only inventory exceptions confer no terrain release. No GPU use, terrain build, harness change or publication.
+
+Literature checked
+Schott et al. 2024, Terrain Amplification using Multi-Scale Erosion
+https://h-schott.github.io/p/mserosion/
+Grieve et al. 2016, How does grid-resolution modulate the topographic expression of geomorphic processes?
+https://esurf.copernicus.org/articles/4/627/2016/
+Tarboton 1997, A New Method for the Determination of Flow Directions and Contributing Areas in Grid Digital Elevation Models
+https://digitalcommons.usu.edu/cee_facpub/2507/
+These support testing multiple scales, resolution sensitivity and a diagnostic for grid alignment. They do not establish an LP-specific cause or a passing generation method.

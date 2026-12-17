@@ -1,0 +1,40 @@
+# Full geodesic descent using independent array shifts.
+    assert np.array_equal(s[~(scope|halo)],original[~(scope|halo)])
+    hit=held.ravel().copy()
+    jump=q
+    while not np.array_equal(jump,dest):
+        hit|=hit[jump];jump=jump[jump]
+    hit|=hit[dest]
+    raw=ctl.flat[dest].reshape(s.shape)
+    failed=np.isin(raw,[0,11])
+    extended=np.where(failed,suffix.flat[dest].reshape(s.shape),raw)
+    assert np.all(raw.flat[pix]==1) and not hit[pix].any()
+    assert np.all(raw[river]==exp[river])
+    assert not (river.ravel()&~river.flat[q]&(ctl.flat[q]==0)).any()
+    assert not (scope&(best<=0)).any()
+    divide=np.zeros_like(scope)
+    for dy,dx in offset:
+        shift=lambda a:np.roll(a,(-dy,-dx),(0,1))
+        divide|=scope&shift(scope)&(exp!=shift(exp))
+    def quant(a):return np.percentile(abs(a),[50,90,99,100]).tolist()
+    delta=np.zeros_like(s);delta[scope]=s[scope]-ref
+    report=dict(halo=int(halo.sum()),protected=int(hit[scope.ravel()].sum()),river=int(river.sum()),
+        p4=int(len(pix)),divide=int(divide.sum()),divide_error=quant(delta[divide]),
+        exact_divide=int(np.sum(divide&(abs(delta)<1e-6))),
+        profile_error=quant(s[river]-profile),grade62=quant(best[scope&(labels==62)&~river]),
+        max_halo_change=abs(s[halo]-original[halo]).max(),paths=[])
+    for mask,name in [(scope,'all'),(cmp,'original'),(scope&(labels==62),'p4area'),(scope&(labels>0),'four')]:
+        report[name]=dict(n=int(mask.sum()),raw_missing=int((mask&failed).sum()),
+            changed=int((mask&~failed&(raw!=exp)).sum()),regional_only=int((mask&failed&np.isin(extended,[1,6])).sum()),
+            no_suffix=int((mask&failed&~np.isin(extended,[1,6])).sum()),
+            water_count={int(k):int(v) for k,v in zip(*np.unique(raw[mask],return_counts=True))})
+    for seed in seeds:
+        seq=path(q,seed)[::-1]
+        ds=metric.gc_km(la.flat[seq[1:]],lo.flat[seq[1:]],la.flat[seq[:-1]],lo.flat[seq[:-1]])
+        g=-np.diff(s.flat[seq])/ds
+        assert (g>0).all() and s.flat[seq[-1]]==914.4
+        on=river.flat[seq[:-1]]
+        report['paths'].append(dict(source=s.flat[seed],km=ds.sum(),end=[float(y.flat[seq[-1]]),float(x.flat[seq[-1]])],
+            low_dry=int(np.sum((g<.05)&~on)),dry=int((~on).sum()),low_ink=int(np.sum((g<.05)&on)),ink=int(on.sum()),peak=g.max()))
+    save(tag+'.json',report)
+for tag in ['drawing','native']:check(tag)

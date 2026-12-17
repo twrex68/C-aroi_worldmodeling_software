@@ -1,0 +1,31 @@
+Riftlands | 16 December 2026 | Terrain and supply sensitivity
+
+Nonbinding regional engineering tests only. No change to author maps, production, the harness, C-061 or prior evidence. The corrected LP drawing governs the outline, contacts and western split. See erode86/REPORT.txt for registration, physical units and limitations. Gate reports still flag unlocated rules and corridors of uncertain extent. No new surveying, climate inputs or external data.
+
+Design
+
+Use the 1,260 by 1,040 regional grid before erosion, including the full sea continuation. Compare ten identical steps of erosion and sediment transport for each of four forcing patterns. trial_r1/out contains fixed and free pairs. The fixed baseline reproduces the erode86 context height and receiver arrays exactly. Free allows vertical incision at 1,547 intermediate channel samples with the same surrounding erodibility rule. The lower bank bound follows the previous step's bed. No direct bank cutting. The fork, lip bridges, toes, ends and other controls stay pinned. Deposition on the main stems stays disabled. Tributary receivers and floor routes can change. No lateral migration of the authored stems is demonstrated. The region still inherits the earlier exterior corrections of up to 492 m. No fine tile regeneration.
+
+Scale local runoff in disjoint starting contributing areas intercepted at the split, western lip below the fork, northeastern lip and eastern lip. Mid, dry and wet apply 1, 0.25 and 4 times respectively to all four. Mixed applies 4, 1, 0.25 and 2 in that order. Other runoff remains unchanged. The graph sends 44.6979 percent of upstream supply to the fall and the remainder seaward. This isolates sensitivity to supply at one experimental partition. The branch ratio is imposed, with no varying hydraulic stages or mapped inflow outside the rectangle. Effective contributing area is a proxy. Simulation steps have no geological duration.
+
+floor_r1/out uses movable beds and substitutes a broad sag and spatially correlated geological relief on the floor for the earlier least-cost distance to the four Sil windows. All exterior inputs stay identical. A cut and fill pass adjusts the proposal by up to +6.15 and -5.03 m. It changes 17,010 cells by over a metre. This comparison tests the entire starting surface including its slopes and conditioning. It cannot isolate a single cause within that surface.
+
+Results
+
+Supply       Fixed depth   Free depth   Peak bed cut    Runs >30 km    Longest km    Alternate runs / km
+Dry             292.3        307.8          24.2             15           75.1           12 / 150.1
+Mid             290.7        318.7          45.0             18           95.7           12 / 150.1
+Wet             287.2        337.8          83.6             17          104.7           11 / 140.1
+Mixed           292.3        317.2          40.4             15           83.8           12 / 115.1
+
+Depth is median vertical relief in metres from the three approach beds to paired shoulders 18 km on each side. Peak cut covers all released stems. Run lengths use the prior representative grid pitch and constant raster heading. The counts include each of the three routes, so shared downstream stretches can be counted twice. Fixed and free have identical straightness results at matched supply. At mid supply releasing beds changes 1,275 cells outside the stems by more than a metre, none on the basin floor. Normal-light brightness variation goes from 0.005628 to 0.005630. The floor still looks nearly uniform and the uplands retain artificial margins. Regional views alone cannot validate waterfall detail.
+
+All four supply patterns on the original surface route west, northeast and east to Noxa, Inferma and Arctinis. The alternate sends west and northeast to Eterna and east to Arctinis. At mid supply it leaves only 20 floor cells draining to Inferma and 595 to Noxa. The destinations are provisional witnesses per falls84. No new author decision is assumed. Reject the alternate as a default. The changed partition and long runs under the same solver justify testing basin structure and grid dependence before adjusting incision coefficients.
+
+Verification
+
+verify_r1/out/checks.json recomputes downhill receivers from all twelve saved fields and checks every drawn step. The 97,892-cell outline agrees with water83 and erode86. All three lips and toes, both arms and the sea endpoint hold. All 132 logged states preserve all required channel samples and positive branch supply. The water and sediment residual checks pass. No new raw interior pits or exterior catchment leaks under the same four enclosed wall samples convention as erode86. The fork requires explicit graph edges in every run. Steepest descent alone bypasses it. Four to six released channel steps have less than 1 cm fall across a regional grid step, versus zero in the fixed runs. They still descend, but indicate grade compression. The largest paired floor change from releasing beds at equal forcing is below 3e-13 m. The alternative floor differs by up to 37.58 m.
+
+The flow74 upstream checker flags artificial form, inheritance, boundary coverage and transfer. The alternate also loses contrast. Neither approach establishes visual acceptance. Compare initial basin slopes and drainage on rotated grids with imported catchment supply, then repeat on an independent basin. Keep the bifurcation as explicit routing data. Check grade compression near fixed controls before any finer rebuild.
+
+Three supervised CPU jobs used 72.69 seconds with 140,484,053 output bytes. See jobs.csv, identities.csv and the named source snapshots. The three original workers are trial_r1_source.py, floor_r1_source.py and verify_r1_source.py. Use fresh job directories. No trial becomes authority.

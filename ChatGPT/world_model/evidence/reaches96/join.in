@@ -1,0 +1,72 @@
+# Refit at receiving stations before mapping them back onto the height grid.
+from collections import defaultdict
+home=E/'reaches96'
+with np.load(home/'links_r1/out/extensions.npz') as f:
+    ids=f['ids'];coord=f['xy'];down=f['parent'];v=f['height'];tags=f['target'];fixed=f['fixed']
+index={a:i for i,a in enumerate(ids)}
+p=np.array([index[b] for b in down])
+rows=list(csv.DictReader((home/'links_r1/out/links.csv').open()))
+starts=native_idx(np.array([[int(v[k]) for v in rows] for k in ('y','x')]))
+join=np.array([index[int(v['node'])] for v in rows])
+count=np.array([int(v['n']) for v in rows])
+head=s.flat[starts]
+xy=lift(coord.T)
+lat,lon=tr.latlon(*xy)
+d=metric.gc_km(lat,lon,lat[p],lon[p])
+assert (p[~fixed]<np.flatnonzero(~fixed)).all()
+# Minimum admissible surface given the experiment's fixed approaches.
+minimum=v.copy()
+for a in np.flatnonzero(~fixed):minimum[a]=minimum[p[a]]+.04*d[a]
+ceiling=np.full(len(ids),np.inf)
+np.minimum.at(ceiling,join,np.maximum(head,minimum[join]))
+for a in np.flatnonzero(~fixed)[::-1]:
+    ceiling[p[a]]=min(ceiling[p[a]],ceiling[a]-.04*d[a])
+anchors=fixed.copy();anchors[join]=True
+anchors|=np.bincount(p,minlength=len(ids))>1
+z=v.copy()
+for a in np.flatnonzero(~fixed):
+    z[a]=max(z[p[a]]+.04*d[a],min(ceiling[a],z[a]))
+    if a in join:z[a]=max(z[a],ceiling[a])
+# End at shared nodes. Interior heights follow physical station distance.
+for a in np.flatnonzero(anchors&~fixed):
+    segment=[a,p[a]]
+    while not anchors[segment[-1]]:segment.append(p[segment[-1]])
+    st=np.r_[0.,np.cumsum(d[segment[:-1]])]
+    z[segment]=np.interp(st,[0,st[-1]],[z[a],z[segment[-1]]])
+assert np.all(z[ids!=down]>z[p[ids!=down]]) and np.array_equal(z[fixed],v[fixed])
+# Keep actual join positions for distinct stops. Multiple starts represented
+# by one station attach via explicit edges rather than writing over each other.
+single=np.bincount(join,minlength=len(ids))[join]==1
+take=single&~fixed[join]
+xy[:,join[take]]=np.array(np.unravel_index(starts[take],s.shape))+o[:,None]
+t=np.linspace(0,1,9)
+sub=xy[:,:,None]*(1-t)+xy[:,p,None]*t
+prof=z[:,None]*(1-t)+z[p,None]*t
+assert np.max(abs(np.diff(np.rint(sub),axis=2)))<=1
+cells=np.rint(sub).astype(int)-o[:,None,None]
+inside=np.all((cells>=0)&(cells<np.array(s.shape)[:,None,None]),axis=0)
+j=np.ravel_multi_index(tuple(cells[:,inside]),s.shape)
+assert not held.flat[j].any() and not mapped.flat[j].any()
+raster=np.full(s.size,np.inf)
+np.minimum.at(raster,j,prof[inside])
+mask=np.isfinite(raster)&(ctl.ravel()==0)
+trial=s.copy()
+with np.load(home/'reach_r2/out/same.npz') as f:trial.flat[f['idx']]=f['height']
+la,lo=tr.latlon(*(np.indices(s.shape)+o[:,None,None]))
+q,term,_=route(trial)
+lost=np.flatnonzero(scope.ravel()&(ctl.flat[term]==0))
+trial.ravel()[mask]=raster[mask]
+flow,end,_=route(trial)
+destination=ctl.flat[end]
+hit=held.ravel().copy()
+while not np.array_equal(flow,end):
+    hit|=hit[flow];flow=flow[flow]
+hit|=hit[end]
+record=dict(native_controls=int(take.sum()),join_drop=float(max(head-z[join])),lift=float(max(z[join]-head)),
+    above=int(count[z[join]-head>1e-6].sum()),drops=int(count[head-z[join]>1e-6].sum()),
+    highest_slope=float(np.max((z[~fixed]-z[p[~fixed]])/d[~fixed])),max_fit_delta=float(np.max(abs(z-v))),
+    dry_edges=int(mask.sum()),raster_change=float(abs(trial-s).max()),outside=int(np.sum(~inside.all(1))),
+    formerly_lost=counts(destination[lost]),expanded=counts(destination[scope.ravel()]),protected=int(hit[scope.ravel()].sum()),
+    mapped_wrong=int(np.sum(destination[mapped.ravel()]!=exp[mapped])),p4=counts(destination[pix]))
+save('read.json',record)
+np.savez_compressed(out/'join.npz',ids=ids,yx=xy,parent=down,height=z,starts=starts,join=join,target=tags,fixed=fixed)
