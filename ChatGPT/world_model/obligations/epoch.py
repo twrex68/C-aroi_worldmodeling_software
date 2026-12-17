@@ -135,6 +135,30 @@ def _restore_group(current, step, root):
     return raw
 
 
+def geography_transition():
+    path = HERE/'records/LP_GEOGRAPHY_TRANSITION_2026-12-16.json'
+    if file_identity(path)['sha256'] != 'f0dbf4e6935c631407544d287e4c19e0fd455c03c0eb02a1e99d3ee2bc1efcb1':
+        raise ValueError('LP geography transition changed')
+    return load_json(path)
+
+
+def geography_predecessor(raw, root=ROOT):
+    """Authenticate the mixed amendment and append without reserializing historical rows."""
+    step = geography_transition()
+    if hashlib.sha256(raw).hexdigest() != step['current_registry_sha256']:
+        raise ValueError('Unknown recovery registry epoch')
+    for name, identity in step['sources'].items():
+        if file_identity(root/name) != identity:
+            raise ValueError('LP geography source changed')
+    lines = raw.decode().splitlines(keepends=True)
+    for start, stop, original in reversed(step['reverse_lines']):
+        lines[start:stop] = original
+    prior = ''.join(lines).encode()
+    if hashlib.sha256(prior).hexdigest() != step['previous_registry_sha256']:
+        raise ValueError('LP geography predecessor changed')
+    return prior
+
+
 def recovery_predecessor(raw, steps=None, root=None):
     """Peel only the pinned recovery process additions, preserving exact bytes.
 
@@ -145,6 +169,11 @@ def recovery_predecessor(raw, steps=None, root=None):
     if steps is None:
         steps=recovery_steps()
     live=hashlib.sha256(raw).hexdigest()
+    transition = geography_transition()
+    if live == transition['current_registry_sha256']:
+        prior = geography_predecessor(raw, root)
+        recovered, history = recovery_predecessor(prior, steps, root)
+        return recovered, history + [live]
     epochs=[REFERENCE_POLICY]+[step['current_registry_sha256'] for step in steps]
     if live not in epochs:
         raise ValueError('Unknown recovery registry epoch')
@@ -235,6 +264,10 @@ def permits_fjord_checkpoint(previous,current):
         return True
     record=bridge()
     epochs=record.get('compatible_epochs',[LEGACY,record['current_registry_sha256']])
+    # The December geography amendment changes routing. Proven ancestry
+    # does not qualify a pre-amendment checkpoint against new controls.
+    if current == geography_transition()['current_registry_sha256']:
+        return False
     return previous in epochs and current in epochs and epochs.index(previous)<epochs.index(current)
 
 def require_fjord_epoch(current):
