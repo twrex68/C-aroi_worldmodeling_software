@@ -1,0 +1,105 @@
+regions=E/'land112/regions_r1/out'
+def terrain(name,data,p,sink,info,f,number):
+    y,x,h,a,pin=data
+    with np.load(regions/(name+'.npz')) as b:
+        raw=b['z'];o=b['origin'];control=b['lock']
+        dy,dx=b['donory']-o[0],b['donorx']-o[1]
+    assert np.array_equal(raw[y-o[0],x-o[1]],h)
+    local=np.zeros_like(raw,bool);local[y-o[0],x-o[1]]=True
+    upstream=np.zeros_like(local);upstream[dy,dx]=True;upstream[local]=False
+    assert upstream.sum()+len(h)==info['cells']
+    # One global physical field, no local extent, sample order or outlet phase.
+    shape=tuple((np.array(raw.shape)-1)*f+1)
+    iy,ix=np.indices(shape)
+    lat,lon=tr.latlon(iy.ravel()/f+o[0],ix.ravel()/f+o[1])
+    phi=np.radians(lat);theta=np.radians(lon)
+    point=metric.RADIUS_KM*np.stack((np.cos(phi)*np.cos(theta),np.cos(phi)*np.sin(theta),np.sin(phi)))
+    rng=np.random.default_rng(number)
+    def component(scale):
+        w=rng.normal(size=(10,3));w/=np.linalg.norm(w,axis=1)[:,None]
+        w*=2*np.pi*rng.uniform(.8,1.35,(10,1))/scale
+        v=np.zeros(point.shape[1])
+        for u,phase in zip(w,rng.uniform(0,2*np.pi,len(w))):v+=np.sin(u@point+phase)
+        return (v/np.sqrt(5.)).reshape(shape)
+    broad=component(15);fine=component(5)
+    def sample(z):
+        return nd.map_coordinates(z,[iy/f,ix/f],order=3,mode='reflect')
+    # Remove drawing-pixel terraces before subdivision. Limit bleed from
+    # nonland. Retain fixed controls exactly on their registered nodes.
+    mobile=(~control).astype(float)
+    def blur(z):return nd.gaussian_filter(z,1.15)
+    smooth=blur(raw*mobile)/blur(mobile).clip(min=1e-12)
+    smooth[control]=raw[control]
+    substrate=sample(smooth)
+    mobility=sample(mobile).clip(0,1)
+    rise=2.5*(1+np.tanh(.8*broad+.35*fine))
+    field=substrate+rise*mobility
+    field[::f,::f][control]=raw[control]
+    pitch=[np.median(metric.gc_km(lat,lon,*tr.latlon((iy.ravel()+j)/f+o[0],(ix.ravel()+k)/f+o[1]))) for j,k in [(1,0),(0,1)]]
+    field+=interfluves(field,mobility,pitch,tr.cell_area_km2(lat),np.tanh(broad))
+    field[::f,::f][control]=raw[control]
+    # Partition full cells by the native footprint, including tied edge
+    # points. Keep every original center first for fixed transect indices.
+    parent=np.full(raw.shape,-1,int);parent[y-o[0],x-o[1]]=np.arange(len(h))
+    owner=np.full(shape,-1,int)
+    for j in range(-f//2,f//2+1):
+        for k in range(-f//2,f//2+1):
+            owner[(y-o[0])*f+j,(x-o[1])*f+k]=np.arange(len(y))
+    mask=owner>=0
+    extra=np.flatnonzero(mask&((iy%f!=0)|(ix%f!=0)))
+    I=np.r_[(y-o[0])*f,iy.flat[extra]];J=np.r_[(x-o[1])*f,ix.flat[extra]]
+    assert len(I)==mask.sum()
+    Y=I+o[0]*f;X=J+o[1]*f
+    par=owner[I,J];part=tr.cell_area_km2(lat.reshape(shape)[I,J])
+    A=part*a[par]/np.bincount(par,part)[par]
+    assert np.allclose(np.bincount(par,A),a)
+    locked=np.r_[pin,np.zeros(len(extra),bool)]
+    # Only the initial escape chain from an immutable height needs
+    # certification. Fill every other level sample by the shared solve.
+    route,_,_=geometry(data,1,sink);r=route(h)[0]
+    keep=pin.copy()
+    for i in np.argsort(h)[::-1]:
+        if keep[i] and r[i]>=0:keep[r[i]]=True
+    chain=np.flatnonzero(keep&(r>=0))
+    cap=np.full(shape,np.inf)
+    for t in range(f):
+        j=r[chain]
+        U=I[chain]+(y[j]-y[chain])*t;V=J[chain]+(x[j]-x[chain])*t
+        assert mask[U,V].all()
+        np.minimum.at(cap,(U,V),h[chain]+(h[j]-h[chain])*t/f)
+    cap[I[sink],J[sink]]=h[sink]
+    frozen=np.isfinite(cap[I,J])
+    goal=field[I,J].copy()
+    anchors=cap[I,J]
+    # A smooth residual around retained paths avoids a vertical seam.
+    hit=np.isfinite(cap)
+    def filt(v):return nd.gaussian_filter(v,1.05*f)
+    residual=filt(np.where(hit,cap-field,0.))/filt(hit.astype(float)).clip(min=.035)
+    field+=residual*sample(mobile).clip(0,1)
+    field[::f,::f][control]=raw[control]
+    field[hit]=cap[hit]
+    before=field[I,J]
+    route,nb,D=geometry((Y,X,before,A,locked),f,sink)
+    z=grade_field(before,anchors,frozen,nb,D)
+    route(z)
+    boundary=mask&~nd.binary_erosion(mask,hood)
+    shared=locked|boundary[I,J]
+    change=np.zeros_like(field);change[I,J]=z-before
+    extend_adjustment(field,mask,change[mask],mobility,f)
+    field[::f,::f][control]=raw[control]
+    assert np.isfinite(field).all() and np.isfinite(z).all() and np.array_equal(z[locked],h[pin])
+    assert np.array_equal(field[::f,::f][control],raw[control])
+    return (Y,X,z,A,shared),dict(required=locked,field=field,origin=o,raw=raw,control=control,local=local,upstream=upstream,substrate=substrate[I,J],pre=before,frozen=frozen)
+for file in paths:
+    data,p,sink,info=setup(file)
+    name=file.stem
+    for k,v in info.items():assert v==reference[name][k]
+    info=reference[name]
+    for f in [2,4]:
+        for seed in (317,853):
+            result,meta=terrain(name,data,p,sink,info,f,seed)
+            y,x,h,a,pin=result
+            mode='land'+str(seed)
+            np.savez_compressed(out/f'{name}_{f}_{mode}_base.npz',y=y,x=x,h=h,a=a,pin=pin,**meta)
+            test(result,p,sink,info,f,mode)
+

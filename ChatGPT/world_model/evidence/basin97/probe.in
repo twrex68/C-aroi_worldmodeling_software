@@ -1,0 +1,17 @@
+bounds={}
+for k in (6,17,37,44,52,82,91,92):
+    mask=(groups==k)&net
+    pos=source_to_native(np.array(np.where(mask))+box[:,None])
+    bounds[k]=dict(lo=pos.min(1).tolist(),hi=pos.max(1).tolist(),n=int(mask.sum()))
+save('bounds.json',bounds)
+preview={}
+for k in ('West','sea','upstream','East','Northeast'):
+    pos=np.array(paths[k]).T
+    idx=source_to_native(pos)-o[:,None]
+    keep=((idx>=0)&(idx<np.array(s.shape)[:,None])).all(0)
+    sub=tuple(idx[:,keep])
+    z=context[tuple(pos[:,keep]-bo[:,None])]
+    preview[k]=dict(samples=len(keep),within=int(keep.sum()),mapped=int(mapped[sub].sum()),diff=float(abs(s[sub]-z).max(initial=0)),level=float(z[-1]) if z.size else None)
+save('approach.json',preview)
+jj=np.rint(drawing(to_world(np.flatnonzero(scope)))).astype(int)
+save('floor.json',dict(inside=int(in_floor(jj).sum()),corner=fo.tolist(),shape=floor.shape))

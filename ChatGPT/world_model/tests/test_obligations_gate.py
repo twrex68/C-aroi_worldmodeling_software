@@ -295,7 +295,12 @@ class GateIsInTheLauncher(unittest.TestCase):
 
     def test_each_new_control_names_workers_with_consistent_declarations(self):
         before = {REPO / Path(p).parent for p in read_json(Path(OBL) / 'ROUNDS_BEFORE_GATE.json')['launchers']}
-        for control in (PACKAGE / 'evidence').rglob('CONTROL.json'):
+        for control in (PACKAGE / 'evidence').rglob('[Cc][Oo][Nn][Tt][Rr][Oo][Ll].json'):
+            # Windows also finds lowercase scientific outputs such as test109's
+            # shore_r1/out/control.json. A job manifest still requires its declaration.
+            if control.name != 'CONTROL.json' and 'jobs' not in read_json(control, 'utf-8-sig'):
+                self.assertIn('out', control.parts)
+                continue
             if control.parent in before:
                 continue
             declaration = read_json(control.with_name('OBLIGATIONS.json'), 'utf-8-sig')
@@ -307,7 +312,36 @@ class GateIsInTheLauncher(unittest.TestCase):
                     snapshot=control.parent/(job['id']+'_source.py')
                     data=verified_worker_bytes(worker,snapshot,job['sha256'])
                     self.assertEqual(hashlib.sha256(data).hexdigest(), job['sha256'])
-                    self.assert_worker(data.decode('utf-8-sig'), declaration, control.parent, jobs)
+                    try:
+                        self.assert_worker(data.decode('utf-8-sig'), declaration, control.parent, jobs)
+                    except SyntaxError:
+                        self.assert_archived_parse_failure(control.parent, job, data, declaration)
+
+    def assert_archived_parse_failure(self, folder, job, data, declaration):
+        # Two immutable snapshots never compiled. Require the exact failed run,
+        # its contemporary gate receipt and a matching non-executable source.
+        records = {
+            ('network90','network_r1'): (
+                '055061cbf678f9b16698d502aa65db95b4ab3298da616e75f3e13ddfe47b2a66',
+                '3a20ebbd5173b23a59ad9cfeea024d13686f2c573daac44adbccb09a0931b141',
+                'ca8fa6325ca004960d42e176f8d2856dbd79e41b739a0da8444268ac46318de9'),
+            ('tracks15','cross_r1'): (
+                'e8e794fc20ca4001e0eaae2834638bec7f04baece9224df96689cfab03fbb461',
+                'b7e74b76035303b1d605d1d31700a939818761c46f28c71066ae88866b01dee0',
+                'f5f6a1a76c4e3372ff9d78426845ed7664751c53f50e9262022545201c119a83')}
+        key = (folder.name, job['id'])
+        self.assertIn(key, records)
+        self.assertEqual(folder.parent, PACKAGE/'evidence')
+        gate, result = [(folder/(job['id']+'_owner.'+name+'.json')).read_bytes()
+                        for name in ('obligations','result')]
+        self.assertEqual(tuple(hashlib.sha256(b).hexdigest() for b in (data,gate,result)), records[key])
+        with self.assertRaises(SyntaxError):
+            compile(data, job['worker'], 'exec')
+        self.assertTrue(json.loads(gate)['allowed'])
+        self.assertEqual(json.loads(gate)['declaration']['regions'], declaration['regions'])
+        receipt = json.loads(result)
+        self.assertEqual((receipt['state'],receipt['exit_code'],receipt['accounting']['active_processes']),
+                         ('WORKER_FAILURE',1,0))
 
     def assert_worker(self, source, declaration, directory=None, sibling_jobs=()):
         if not world_data_names(source):

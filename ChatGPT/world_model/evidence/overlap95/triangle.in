@@ -1,0 +1,72 @@
+with np.load(E/'shared94/build_r5/out/drawing.npz') as f:
+    H=f['joint'];I=f['river'];O=f['origin'];C=f['ctl'];L=f['labels']
+la,j=chart(H.shape,O,True)
+p,_,_=native(H,C,la,j)
+ix=np.flatnonzero(river)
+uv=(M[:,:2]@((np.array(np.unravel_index(ix,s.shape))+o[:,None])[::-1]/2)+M[:,2,None])[::-1]-O[:,None]
+ip=np.ravel_multi_index(tuple(np.rint(uv).astype(int)),H.shape)
+assert np.all(I.flat[ip])
+basept=np.floor(uv).astype(int)
+def transfer(mode):
+    numerator=np.zeros(len(ip));denom=numerator.copy()
+    # Pick a triangle diagonal only where a directed link exists in the guide.
+    nw=np.ravel_multi_index(tuple(basept),H.shape)
+    ne=nw+1;sw=nw+H.shape[1];se=sw+1
+    def link(a,b):
+        return ((p[a]==b)|(p[b]==a))&I.flat[a]&I.flat[b]&(L.flat[a]==L.flat[b])
+    main=link(nw,se);other=link(ne,sw)
+    split=main^other
+    for a,b in [(0,0),(0,1),(1,0),(1,1)]:
+        corner=basept+np.array([[a],[b]])
+        cp=np.ravel_multi_index(tuple(corner),H.shape)
+        same=I.flat[cp]&(L.flat[cp]==labels.flat[ix])
+        if mode=='linked':same&=(cp==ip)|(cp==p[ip])|(p[cp]==ip)
+        if mode=='nearest':same&=cp==ip
+        weight=np.prod(1-np.abs(corner-uv),axis=0)*same
+        if mode=='triangle':
+            wy,wx=1-np.abs(corner-uv)
+            diagonal=(main==(a==b))
+            w=np.where(diagonal,np.minimum(wy,wx),np.maximum(0.,wy+wx-1))
+            weight=np.where(split,w*same,weight)
+        numerator+=weight*H.flat[cp];denom+=weight
+    assert (denom>0).all()
+    return numerator/denom
+# A graph junction must receive at least two branches of sustained length.
+length=np.zeros(H.size,int)
+for a in np.flatnonzero(I.ravel())[np.argsort(H[I])[::-1]]:
+    length[p[a]]=max(length[p[a]],length[a]+1)
+long=np.flatnonzero(I.ravel()&(length>=5))
+junction=I&(np.bincount(p[long],minlength=H.size).reshape(H.shape)>=2)
+jd=nd.distance_transform_edt(~junction).ravel()[ip]
+outcomes={}
+for mode in ['same','triangle']:
+    data=transfer(mode)
+    if mode=='same':assert np.allclose(data,profile,rtol=0,atol=1e-6)
+    h=s.copy();h[river]=data
+    e=h.copy()
+    for k in np.unique(labels[river]):
+        mask=river&(labels==k)
+        e=connect_surface(e,mask,ctl==np.unique(exp[mask]).item(),sp,.04)
+    change=e[river]-data
+    flow,d,_=native(e,ctl,lt,jac)
+    high=np.argmax(change)
+    report=dict(njunction=int(junction.sum()),near=int((jd<=3).sum()),
+        max_near=float(change[jd<=3].max(initial=0)),over1_near=int(((jd<=3)&(change>1)).sum()),
+        over1=int((change>1).sum()),peak=change[high],p99=np.percentile(change,99),
+        worst=location(ix[high],s.shape,o),distance_cells=float(jd[high]),
+        moved=float(abs(data-profile).max()),dry_exit=int(np.sum(~river.flat[flow[ix]]&(ctl.flat[flow[ix]]==0))),
+        flat=int(((e.flat[ix]-e.flat[flow[ix]])<.05*min(sp)).sum()))
+    outcomes[mode]=report
+    if mode=='triangle':
+        outcomes[mode]['old_peak_error']=change[np.argmax(s[river]-profile)]
+        outcomes[mode]['old_peak_target']=data[np.argmax(s[river]-profile)]
+        outcomes[mode]['target_over1']=int(np.sum(abs(data-profile)>1))
+        outcomes[mode]['other_body']=int((ctl.flat[d[ix]]!=exp.flat[ix]).sum())
+    save('profiles.json',outcomes)
+    np.savez_compressed(out/(mode+'.npz'),target=data,adjusted=e[river])
+with np.load(E/'overlap95/test_r2/out/joint.npz') as f:
+    uplift=np.zeros_like(s);uplift.flat[f['idx']]=f['height']-s.flat[f['idx']]
+sel=uplift>100
+q,r,_=native(s,ctl,lt,jac)
+save('high.json',dict(worst=location(uplift.argmax(),s.shape,o),inside=int((scope&sel).sum()),support=int((halo&sel).sum()),
+    before=counts(ctl.flat[r[sel.ravel()]]),groups=counts(labels[sel]),at_p4=int(sel.flat[pix].sum())))

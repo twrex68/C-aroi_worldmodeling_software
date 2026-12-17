@@ -1,0 +1,89 @@
+# Only rebuild connected dry land in the surrounding receiving basins.
+# No terminal label is prescribed to an editable point.
+del pl,pj,pr,pz,pt,lt
+def domain():
+    ll,j=chart(body.shape,box,True)
+    ctrl=body.astype(int);ctrl[frame(body.shape)]=11
+    q,_,_=native(actual,ctrl,ll,j)
+    q[net.ravel()]=np.flatnonzero(net)
+    dest=ends(q)
+    gy=groups.ravel()[dest].reshape(body.shape)
+    valid=np.isin(gy,np.unique(grp[strokes]))|((gy==0)&np.isin(ctrl.flat[dest].reshape(body.shape),[1,4,6,9]))
+    # Reject partial external paths before selecting support. The full
+    # native comparison population is still tested without masking it.
+    bad=np.ones(body.shape,bool)
+    bad[iy,ix]=False
+    np.logical_or.at(bad,(iy,ix),boundary|locks)
+    bad|=net&~np.isin(groups,np.unique(grp[strokes]))
+    bad=bad.ravel()
+    while not np.array_equal(q,dest):
+        bad|=bad[q]
+        q=q[q]
+    bad|=bad[dest]
+    return (valid&~bad.reshape(body.shape))[iy,ix]
+support=domain()|population|nd.binary_dilation(strokes,hood)
+land=~(wet|rim|face|locks|ink|strokes|boundary)
+eligible=support&land
+cc,_=nd.label(eligible,hood)
+permitted=strokes|np.isin(stage,[1,4,6])
+touch=np.unique(cc[nd.binary_dilation(permitted,hood)])
+edit=eligible&np.isin(cc,touch)
+del cc,support,eligible
+# Do not let R06 acquire unmarked additional shoreline exits.
+bank=nd.maximum_filter(np.where(strokes|wet,fixed,-np.inf),3)+.10*min(spacing)
+base=baseline.copy()
+base[strokes]=fixed[strokes]
+# Keep the interior floor from the verified context and measure actual
+# cross-rim flow rather than installing a drainage wall.
+base[rim]=guide[rim]
+ctrl=stage.copy()
+ctrl[rim]=10;ctrl[frame0]=11;ctrl[protect]=12
+ctrl[anchors]=ports[anchors]
+ll,jac=chart(shape,origin)
+def evaluate(field,name):
+    assert np.array_equal(field[strokes],fixed[strokes])
+    assert np.array_equal(field[wet],baseline[wet])
+    assert np.array_equal(field[locks],baseline[locks])
+    q,dest,_=native(field,ctrl,ll,jac)
+    f=ctrl.flat[dest].reshape(shape)
+    data={}
+    for key,mask in [('population',population),('original',keep),('rivers',strokes),('all_edit',edit),('outlets',np.isin(grp,[91,92])&ink)]:
+        data[key]=counts(f[mask])
+    for key,idx in [('lost',lost),('eastern',lost[~available]),('p4',pix)]:data[key]=counts(f.flat[ids(idx)])
+    data['unplanned']=counts(grp.flat[np.flatnonzero(strokes.ravel()&~anchors.ravel()&~strokes.flat[q]&~wet.flat[q])])
+    data['byGroup']={int(k):counts(f[strokes&(grp==k)]) for k in np.unique(grp[strokes])}
+    data['shore']=counts(grp[(stage==0)&nd.binary_dilation(stage==4,hood)&(field<levels[4])])
+    data['stuck']=int(np.sum(edit.ravel()&(q==np.arange(q.size))))
+    data['dry_loss']=counts(grp.flat[dest[population.ravel()&(f.ravel()==0)]])
+    data['rim_from_outside']=int(np.sum((f==10)&population&~face))
+    data['fail_at']=[location(i,shape,origin) for i in np.unique(dest[population.ravel()&(f.ravel()==0)])[:20]]
+    data['approaches']=counts(f[keep])
+    data['raw_face']=counts(f[face&ink])
+    data['other_floor']=int(np.sum(edit&(f==10)))
+    data['outlet_leaks']=[location(i,shape,origin) for i in np.flatnonzero(np.isin(grp,[91,92])&strokes&(f==4))[:12]]
+    save(name+'.json',data)
+    return f
+def run(name,target):
+    request=base.copy()
+    request[edit]=np.maximum(target[edit],bank[edit])
+    solution=connect_surface(request,edit,permitted,spacing,.04)
+    adjacent=nd.maximum_filter(np.where(~(face|rim),solution,-np.inf),3)
+    solution[face]=np.maximum(guide[face],adjacent[face]+1.)
+    def stats(a):
+        return dict(p=np.percentile(abs(a),[50,90,99,100]).tolist(),over100=int((abs(a)>100).sum()))
+    save(name+'_metrics.json',dict(rise=stats((solution-request)[edit]),bank=stats((request-target)[edit]),
+        old=stats((solution-baseline)[population]),prior=stats((solution-baseline)[edit]),at49=stats((solution-baseline).flat[ids(lost[~available])])))
+    f=evaluate(solution,name)
+    np.save(out/(name+'.npy'),solution)
+    return f
+np.savez_compressed(out/'input.npz',ctrl=ctrl,edit=edit,grp=grp,strokes=strokes,keep=keep,origin=origin,population=population,
+    locks=locks,protected=protect,ports=ports,wet=stage,rim=rim,oldlost=ids(lost),east=ids(lost[~available]),p4=ids(pix),stage=base[wet],fixed=fixed[strokes])
+np.savez_compressed(out/'interface.npz',face=face,original_keep=keep)
+# Blend positive regional support where the prior cannot meet the new
+# receiver stages. Keep elevated ground away from the revised approaches.
+dist=nd.distance_transform_edt(~(rim|anchors|obsolete|np.isin(grp,[44,52])&ink),sampling=spacing)
+weight=np.cos(np.minimum(1.,dist/120.)*(np.pi/2))**2
+hybrid=baseline+weight*(guide-baseline)
+a=run('hybrid',hybrid)
+b=run('regional',guide)
+save('compare.json',dict(changed=int(np.sum(population&(a!=b))),edit=int(edit.sum()),omitted=int((population&~(edit|strokes)).sum())))

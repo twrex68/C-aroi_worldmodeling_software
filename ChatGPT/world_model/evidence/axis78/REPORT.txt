@@ -1,0 +1,33 @@
+R06   |   Orientation and depression handling   |   16 December 2026
+
+Decision
+Keep the tests nonbinding. Investigate outlet and spill selection before any bank, incision or smoothing changes. Retain a common geographic order for exact ties in future comparisons. No production routing, water or terrain edits.
+
+Authority and possible conflicts
+The author designates Review/Cearoi reference images/Current Authoritative as authoritative. See obligations/records/current_maps_20261216. The three inputs were hashed twice. The PDN header confirms two layers at 16384 by 7696. Its separate layer pixels were not decoded. The two PNGs were screened independently in the LP footprint using the existing candidate transform. The world maps take precedence over the experimental partition. Preserve the author's more detailed river drawings and R06 text decision.
+
+Both exports show a lake between Ertu City and Salidar separate from the southern sea. The old partition shows a narrow connection south of the lake near the retired route. Do not treat this feature as an additional required outlet. At 16384 width, the two projected inflow ends land approximately 41 and 53 pixels from lake-colored water. The replacement outlet ends land 14 and 30 pixels from the lake and sea. At 8192 width the same measurements are 21, 27, 7 and 14. The nearest components have the intended identities. No sampled trunk point fell on broad blue water. These are distances to a color mask on political exports, not measured errors in river position. A thin watercourse may be absent at this scale. Check registration against the geography layer before assigning shore cells or using the 20 km east-west and 10 km north-south movement allowance. No contradiction between authored instructions established. The old partition is only a controlled comparison input. See maps_r1/out and tie_r1/out/mapcheck.json.
+
+Design
+Three circular charts centered at LP native (3805,4094), (4008,3900), (5145,4950). Compare C2 and regional z_start without Gaussian smoothing. 2.25 km azimuthal equidistant sampling, bilinear land heights normalized over land, nearest test water, 348.75 km radius. Cardinal and diagonal distances on the plane. Approximate square cell areas. Each arm covers 98,379 interior observations pooled across three panels, not a unique basin census. Identical area and slope initiation rule as heads77. No imposed channels or waypoints, so the tests cannot prove R06 connectivity. Raw strict downhill, priority spill with 0.0005 m increment and 100 times smaller increment. A spill surface is temporary. Incoming flow outside the charts is unknown. Guarded inner mask excludes observed perimeter imports only.
+
+Observations                        C2           Regional
+Raw internal terminals              1,247        3,472
+Raw samples ending internally       96,137       87,253
+Spill lifts above 1 mm              8,240        9,676
+Largest lift in metres              413.30       426.84
+Spill samples ending at chart edge  89,328       91,575
+Spill samples reaching test water   9,051        6,804
+Stream cells before / after fill    10437/14513  8424/17627
+90 degree receiver changes          22           136
+22.5 degree exact stream IoU        43.2%        34.2%
+22.5 degree turns over 44 degrees   13.0%        20.2%
+
+Rotation figures use the standard spill surface. Raw quarter-turns reproduce all receivers. At 90 degrees the transformed spill elevations are identical. Row-major ordering changes exact ties. Re-evaluating in the common geographic frame removes all 158 receiver differences. The 22.5 degree experiment changes sample locations too. The pullback uses nearest cells, so it conflates grid choice, interpolation and matching. A second test on a tighter interior finds 84 to 97 percent of channel cells have a neighboring counterpart within 1.5 cells in either direction across panels (rounded). Proximity does not establish branch identity. No claim that D8 alone causes the remaining differences.
+
+At 0 degrees reducing the fill increment changes zero destination classes and retains over 99.8 percent stream overlap on both inputs. Destination classes distinguish only internal, edge and water. All northern and western interior samples reach the chart edge after filling. Testing radii 258.75 and 348.75 km over the same inner 202.5 km shows 1,220 changed lifts above 1 mm in western C2, maximum 92.79 m, with 86.8 percent channel overlap. The regional western chart shows no such change. Do not generalize a stable crop or assume every pit is a real closed basin.
+
+Independent engineering review flagged boundary dependence and the rotation sampling confound. Both checks motivated extent_r1. Repeated axis_r1 and tie_r1 metrics match by SHA-256. All four jobs passed the owner and obligations checks. Graph mass at terminals equals chart input. No new terrain, erosion, visual quality, protected catchment or full outlet verdict. Unlocated obligations remain outside automated spatial verification.
+
+Next discriminating test
+Register the geography and authored R06 contacts, then compare basin-scale spill routing with explicit confirmed lakes, closed depressions and receiving outlets against blanket fill. Check boundary imports, downstream continuity and stability on expanded support before detailed geometry. Keep induced spill heights diagnostic. See axis_r1/out/metrics.json, tie_r1/out/tie.json, extent_r1/out/scale.json, jobs.csv and identities.csv.

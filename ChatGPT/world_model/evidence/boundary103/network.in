@@ -1,0 +1,101 @@
+# Keep the open surface receivers. A depression has a separate possible
+# spill continuation; do not replace its measured receiver or set its stage.
+@njit
+def propagate(height,free,seeds,d):
+    # First popped neighbour minimizes possible crest because the entering
+    # cost is max(source level, local ground). Equal paths are witnesses only.
+    level=np.full(height.size,np.inf)
+    parent=np.zeros(height.size,np.int8)
+    heap=[(0.,np.int64(0))]
+    heappop(heap)
+    for i in seeds:
+        level[i]=height[i]
+        heappush(heap,(height[i],i))
+    while heap:
+        z,i=heappop(heap)
+        for k in range(8):
+            j=i+d[k]
+            if j<0 or j>=height.size or not free[j] or level[j]<np.inf:continue
+            level[j]=max(z,height[j])
+            parent[j]=8-k
+            heappush(heap,(level[j],j))
+    return level,parent
+
+def spill(h,free,receiving):
+    seeds=np.flatnonzero(receiving&nd.binary_dilation(free,hood))
+    return propagate(h.ravel(),free.ravel(),seeds,delta)
+
+@njit
+def tile_check(z,level,walk,seed,parent,d,width,y0,y1,x0,x1):
+    n=0
+    for y in range(y0,y1):
+        for x in range(x0,x1):
+            i=y*width+x
+            if not walk[i]:continue
+            n+=1
+            best=np.inf
+            for step in d:
+                j=i+step
+                if walk[j]:best=min(best,level[j])
+                elif seed[j]:best=min(best,z[j])
+            assert level[i]==max(z[i],best)
+            if np.isfinite(level[i]):
+                assert parent[i]!=0
+                j=i+d[parent[i]-1]
+                assert (walk[j] or seed[j]) and level[i]==max(z[i],level[j])
+    return n
+
+def certify(h,level,par,free,seed):
+    # All active cells, including each seam, satisfy the minimax recursion.
+    # Acyclicity plus seed termination proves it is a realizable bound.
+    yy,xx=shape
+    n=0
+    for y0,y1 in [(1,yy//2+16),(yy//2-16,yy-1)]:
+        for x0,x1 in [(1,xx//2+16),(xx//2-16,xx-1)]:
+            n+=tile_check(h.ravel(),level,free.ravel(),seed.ravel(),par,delta,xx,y0,y1,x0,x1)
+    assert n>free.sum()
+    q=np.arange(h.size,dtype=np.int32)
+    indices=np.flatnonzero(par)
+    q[indices]+=delta[par[indices]-1].astype(np.int32)
+    dest=ends(q)
+    assert seed.ravel()[dest[indices]].all()
+    return dest
+
+edge=frame(shape)
+handoff=(strokes|(water>0))&~(locks|rim|face|edge)
+unresolved_ink=ink&~strokes&~rim&~face
+unknown=(edge|unresolved_ink)&~(locks|rim|face|handoff)
+free=~(handoff|unknown|locks|face|rim)
+assert not (free&edge).any() and free[edit].all()
+assert np.array_equal(delta,-delta[::-1])
+tracehome=E/'boundary103/trace_r1/out'
+def analyze_spills(label):
+    h=replay(label)
+    verify_control(h)
+    with np.load(tracehome/(label+'.npz')) as f:
+        stops=f['stop'];weights=f['starts']
+    levels0,parents=spill(h,free,handoff)
+    target=certify(h,levels0,parents,free,handoff)
+    c=levels0[stops];contacts=target[stops]
+    # Also test competition from unresolved ink and the outer frame.
+    del target,levels0
+    other,unlinked=spill(h,free,unknown)
+    frontier=certify(h,other,unlinked,free,unknown)[stops]
+    limits=other[stops]
+    del other,unlinked
+    ok=free.flat[stops]&np.isfinite(c)&(c<limits)
+    tie=free.flat[stops]&np.isfinite(c)&(c==limits)
+    stage=c-h.flat[stops]
+    # 1 supported witness, 2 tied frontier, 3 frontier earlier or no path,
+    # 4 unregistered ink, 5 protected margin. No fallback to another basin.
+    status=np.full(len(stops),3,np.int8);status[tie]=2;status[ok]=1
+    status[unresolved_ink.flat[stops]]=4;status[locks.flat[stops]]=5
+    assert np.all(handoff.flat[contacts[ok]]) and (stage[ok]>=0).all()
+    info=dict(stops=counts(status),starts=counts(np.repeat(status,weights)),n=int(weights.sum()),
+        crest_rise_m=np.percentile(stage[ok],[0,50,95,100]).tolist() if ok.any() else [],
+        zero_rise=int(weights[ok&(stage==0)].sum()),higher=int(weights[ok&(stage>0)].sum()),
+        near_water=counts(np.repeat(water.flat[contacts[ok]],weights[ok])),
+        rivers=counts(np.repeat(grp.flat[contacts[ok]],weights[ok])))
+    np.savez_compressed(out/(label+'.npz'),stop=stops,starts=weights,status=status,crest=c,
+        witness=contacts,limit=limits,frontier=frontier,parent=parents.reshape(shape))
+    return info

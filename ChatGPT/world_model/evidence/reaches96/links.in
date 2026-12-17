@@ -1,0 +1,129 @@
+# Shared downstream extensions in drawing coordinates. A terminal attaches
+# at its own native coordinate. The same suffix has just one bed value.
+rows=list(csv.DictReader((E/'reaches96/probe_r1/out/survey.csv').open()))
+pts=np.array([[int(v[k]) for v in rows] for k in ('y','x')])
+roots=native_idx(pts)
+n=np.array([int(v['n']) for v in rows])
+src=np.rint(drawing(pts)).astype(int)
+actual=np.load(N/'land_r3/out/terrain.npy',mmap_mode='r')
+l,j=chart(body.shape,box,True)
+stop=body.astype(int);stop[frame(body.shape)]=11
+flow,end,_=native(actual,stop,l,j)
+ref=np.load(E/'valley87/floor_r1/out/relief_mid.npy')
+bo=np.array([1330,3200])
+special={k:np.asarray(paths[k]) for k in ('West','East','Northeast','sea','upstream')}
+pc=np.array(np.where(held))+o[:,None]
+guard=np.zeros(body.shape,bool)
+guard[tuple(np.rint(drawing(pc)).astype(int)-box[:,None])]=True
+guard=nd.binary_dilation(guard,hood)
+@njit
+def cost_to_contact(z,blocked,seed,deltas,dist):
+    cost=np.full(len(z),np.inf);down=np.full(len(z),-1,np.int64)
+    heap=[(0.,np.int64(0))];heappop(heap)
+    for i in np.flatnonzero(seed):
+        cost[i]=0.;down[i]=i;heappush(heap,(0.,i))
+    while heap:
+        v,i=heappop(heap)
+        if cost[i]!=v:continue
+        for k,d in enumerate(deltas):
+            m=i+d
+            if blocked[m]:continue
+            # Prefer short paths with little adverse relief.
+            nv=v+dist[k]+max(0.,z[i]-z[m])
+            if nv<cost[m]:
+                cost[m]=nv;down[m]=i;heappush(heap,(nv,m))
+    return down
+def flat(pt):return np.ravel_multi_index(tuple(pt-box[:,None]),body.shape)
+coords=flat(src)
+parent={};tag={};fixed={};cases=[]
+def point(a):return np.array(divmod(int(a),body.shape[1]))+box
+def chain(seq,k):
+    for i,d in zip(seq,seq[1:]):
+        if i in parent:assert parent[i]==d and tag[i]==k
+        parent[i]=d;tag[i]=k
+    tag[seq[-1]]=k
+# Explicitly replace provisional sink contacts by the corrected exterior arms.
+labels9=np.array([v['near'] if v['expected']=='9' else v['expected'] for v in rows])
+for k in ('East','Northeast','1','4','6'):
+    which=np.flatnonzero(labels9==k)
+    if k in special:
+        stem=special[k]
+        sid=flat(stem.T)
+        chain(sid,k)
+        for i,z in zip(sid,ref[tuple((stem-bo).T)]):fixed[i]=z
+        # Permit support around the union of the sources and approach.
+        pts0=np.vstack((stem,src[:,which].T))
+        lo=pts0.min(0)-80;hi=pts0.max(0)+81
+        shape=tuple(hi-lo)
+        y,x=np.indices(shape)+lo[:,None,None]
+        iy=y-box[0];ix=x-box[1]
+        other=(body[iy,ix]!=0)&(body[iy,ix]!=9)
+        ban=other|guard[iy,ix]|in_floor(np.array([y,x]).reshape(2,-1)).reshape(shape)|frame(shape)
+        for name,seq in special.items():
+            if name==k:continue
+            a=seq-lo
+            a=a[np.all((a>=0)&(a<np.array(shape)),axis=1)]
+            ban[tuple(a.T)]=True
+        anchor=np.zeros(shape,bool);anchor[tuple((stem-lo).T)]=True
+        assert not np.any(anchor&frame(shape))
+        z=actual[iy,ix].copy()
+        valid=(y>=bo[0])&(x>=bo[1])&(y<bo[0]+ref.shape[0])&(x<bo[1]+ref.shape[1])
+        z[valid]=ref[y[valid]-bo[0],x[valid]-bo[1]]
+        down=cost_to_contact(z.ravel(),ban.ravel(),anchor.ravel(),offset[:,0]*shape[1]+offset[:,1],np.linalg.norm(offset*pitch(lo,shape,True),axis=1))
+    for t in which:
+        p=coords[t]
+        if k in special:
+            a=np.ravel_multi_index(tuple(src[:,t]-lo),shape)
+            assert down[a]>=0 and not ban.flat[a]
+            seq=path(down,a)[::-1]
+            xy=np.array(np.unravel_index(seq,shape))+lo[:,None]
+            ids=flat(xy)
+        else:
+            ids=path(flow,p)[::-1]
+            assert body.flat[ids[-1]]==int(k)
+            fixed[ids[-1]]=levels[int(k)]
+        chain(ids,k)
+        cases.append((t,p,k))
+# Grade a single shared node set from the receiver upstream.
+from collections import defaultdict
+up=defaultdict(list)
+for a,b in parent.items():up[b].append(a)
+height={};dist={};length={};preferred={}
+order=[a for a in tag if a not in parent]
+for a in order:
+    if a not in parent:
+        height[a]=fixed[a];dist[a]=0.
+    else:
+        b=parent[a]
+        length[a]=km(np.array([a,b]),body.shape,box,True)[-1]
+        dist[a]=dist[b]+length[a]
+        height[a]=fixed.get(a,height[b]+.04*length[a])
+        assert height[a]>height[b]
+    preferred[a]=actual.flat[a]
+    if tag[a] in special:
+        pt=point(a)-bo
+        if np.all((pt>=0)&(pt<ref.shape)):preferred[a]=ref[tuple(pt)]
+    order.extend(up[a])
+assert len(order)==len(tag)
+# Send available head downstream, preserving all feasible native joins.
+ceil=defaultdict(lambda:np.inf)
+for t,a,k in cases:ceil[a]=min(ceil[a],max(height[a],s.flat[roots[t]]))
+for a in reversed(order):
+    if a in parent and a not in fixed:
+        b=parent[a];ceil[b]=min(ceil[b],ceil[a]-.04*length[a])
+for a in order:
+    if a not in fixed:
+        b=parent[a];height[a]=max(height[b]+.04*length[a],min(ceil[a],preferred[a]))
+    if a in parent:assert height[a]>height[parent[a]]
+keys=np.array(order)
+xy=np.array(np.unravel_index(keys,body.shape)).T+box
+bad=in_floor(xy.T)
+save('checks.json',dict(nodes=len(keys),floor=int(bad.sum()),held=int(guard.flat[keys].sum()),junctions=sum(len(v)>1 for v in up.values())))
+assert not guard.flat[keys].any()
+links=[]
+for t,a,k in sorted(cases):
+    incoming=s.flat[roots[t]]
+    links.append(dict(y=pts[0,t],x=pts[1,t],n=n[t],target=k,node=a,source=incoming,head=height[a],lift=max(0.,height[a]-incoming),km=dist[a]))
+table('links.csv',links)
+np.savez_compressed(out/'extensions.npz',ids=keys,xy=xy,parent=[parent.get(a,a) for a in order],
+    height=[height[a] for a in order],target=[tag[a] for a in order],fixed=[a in fixed for a in order],floor=bad)

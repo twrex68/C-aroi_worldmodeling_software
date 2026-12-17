@@ -1,0 +1,45 @@
+# No interpolation. Count raw inland traps and measure cost of reaching a terminal.
+native_controls()
+stats={}
+for key in ('travel','relief','R06'):
+    z,t,lines,origin=region(key)
+    for k,line in lines.items():
+        t[tuple(line.T)]=k if key!='R06' else (1 if k<20 else 2)
+    if key=='R06':
+        border=np.zeros(t.shape,bool)
+        border[[0,-1]]=True
+        border[:,[0,-1]]=True
+        t[(t==0)&border]=9
+    z[t<0]=1e8
+    c=(np.array(t.shape)-1)/2
+    ll,J=affine(origin+c,key!='R06')
+    dy,dx=J@offset.T
+    delta=offset[:,0]*z.shape[1]+offset[:,1]
+    lat=ll[0]+J[0,0]*(np.arange(t.shape[0])[:,None]-c[0])+J[0,1]*(np.arange(t.shape[1])[None,:]-c[1])
+    q,direction=descend(z.ravel(),t.ravel(),delta,dy,dx,lat.ravel())
+    sinks=q.copy()
+    for _ in range(23):
+        new=sinks[sinks]
+        if np.array_equal(new,sinks):break
+        sinks=new
+    ordinary=t.ravel()==0
+    trapped=ordinary&(t.ravel()[sinks]==0)
+    h=fill(z.ravel(),t.ravel(),delta)
+    diff=h-z.ravel()
+    worst=int(np.argmax(diff))
+    pos=np.array(np.unravel_index(worst,t.shape))
+    report=dict(ordinary=int(ordinary.sum()),pits=int((ordinary&(q==np.arange(q.size))).sum()),
+        trapped=int(trapped.sum()),negative=int((ordinary&(z.ravel()<0)).sum()),
+        lift=float(diff.max()),where=(origin+pos).tolist(),original=float(z.flat[worst]),
+        after=float(h[worst]),above100=int((diff>100).sum()),above1=int((diff>1).sum()))
+    if key=='R06':
+        with np.load(E/'relief81/region_r2/out/terrain.npz') as f:
+            report['pre_rebuild']=float(f['base'].flat[worst])
+            report['above100_negative']=int(((diff>100)&(z.ravel()<0)).sum())
+            report['above100_source_negative']=int(((diff>100)&(f['base'].ravel()<0)).sum())
+            report['negative_terminals']=int(((t>0)&(z<0)).sum())
+    else:
+        contacts=read(E/'split85/rim_r1/out/joins.json')
+        report['dest']={k:int(t.flat[sinks[np.ravel_multi_index(tuple(np.array(v[-1])-origin),t.shape)]]) for k,v in contacts.items()}
+    stats[key]=report
+    save('native.json',stats)

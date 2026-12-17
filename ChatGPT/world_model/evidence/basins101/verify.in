@@ -1,0 +1,114 @@
+# Independent topological readback, without using the union-find tree builder.
+@njit
+def grade(z,ids,q):
+    counts=np.zeros(q.size,np.int32)
+    for i in ids:counts[q[i]]+=1
+    queue=np.empty(len(ids),np.int32)
+    n=0
+    for i in ids:
+        if not counts[i]:queue[n]=i;n+=1
+    j=0
+    while j<n:
+        i=q[queue[j]];j+=1
+        counts[i]-=1
+        if counts[i]==0 and q[i]!=i:queue[n]=i;n+=1
+    assert n==len(ids)
+    for p in range(n-1,-1,-1):
+        i=queue[p]
+        z[i]=max(z[i],z[q[i]]+1e-5)
+    return queue
+pilot=E/'basins101/pilot_r1/out'
+suite=E/'basins101/suite_r1/out'
+with np.load(pilot/'backbone.npz') as f:
+    held=f['held'];links=f['link'];receiver=f['receiver']
+with np.load(shared/'input.npz') as f:
+    former=f['oldlost'];east=f['east'];ports=f['ports'];grp=f['grp']
+ids=np.flatnonzero(edit).astype(np.int32)
+portids=np.flatnonzero(ports)
+oldcontrol=np.load(shared/'regional.npy',mmap_mode='r')
+assert len(p4)==2000 and len(former)==793 and len(east)==49
+assert p2.sum()==9804 and rim.sum()==312233
+# Verify actual approach positions independently of stored receiver labels.
+for key in ('upstream','West','Northeast','East','sea'):
+    a=np.array(paths[key]).T
+    ij=tuple(source_to_native(a)-org[:,None])
+    assert (np.diff(oldcontrol[ij])<0).all() and strokes[ij][:-1].all()
+    assert np.array_equal(oldcontrol[ij],context[tuple(a-bo[:,None])])
+assert paths['West'][0]==paths['sea'][0]==paths['upstream'][-1]
+def files(label):
+    f=(pilot if label=='base_regional' or label.endswith('s173a20') else suite)/(label+'.npz')
+    return f
+def readcase(label):
+    with np.load(files(label)) as f:
+        q=np.arange(edit.size,dtype=np.int32)
+        step=f['step'];q[ids]+=step
+        assert np.isin(step,delta).all()
+        log=f['log'];level=f['level'];depth=f['depth']
+    return q,log,level,depth
+common=readcase('base_regional')[0]
+initial=surface('regional')[0]
+# Native links are accepted only after replay down to the registered receiver.
+outside=kind==99
+target=ctrl.copy();target[edit|locks|face|rim]=12;target[valid]=1
+lat,jac=chart(shape,org)
+ext,stop,_=native(initial,target,lat,jac)
+assert np.array_equal(stop[links],receiver) and valid.flat[receiver].all()
+for i in links:
+    while not valid.flat[i]:
+        j=ext[i]
+        assert outside.flat[i] and initial.flat[j]<initial.flat[i]
+        i=j
+save('interface.json',dict(backbone=len(held),links=len(links),distinct_targets=len(np.unique(receiver))))
+def measure(label,baseclass):
+    mode,name=label.split('_')
+    q,log,level,depth=readcase(label)
+    z,_=surface(name)
+    h=z.copy()
+    order=grade(h.ravel(),ids,q)
+    assert np.all(h.flat[ids]>h.flat[q[ids]])
+    assert np.array_equal(h[locks],oldcontrol[locks])
+    assert np.array_equal(h[water>0],zstage) and np.array_equal(h[strokes],fixed)
+    assert np.isin(ends(q)[ids],np.r_[np.flatnonzero(valid),links]).all()
+    # Each shared pass is one undirected edge, even when nested spills reverse it.
+    x,y=log[:,2],log[:,3]
+    assert ((q[x]==y)|(q[y]==x)).all()
+    if mode=='shared':
+        assert np.array_equal(q[held],common[held])
+        z.flat[held]=h.flat[held]
+    assert np.array_equal(level,np.maximum(z.flat[x],z.flat[y]))
+    assert np.array_equal(depth,level-z.flat[log[:,0]])
+    assert (np.diff(level)>=0).all()
+    raw,g=routes(h)
+    assert not (g[edit]<=0).any()
+    raw[portids]=portids
+    natural=ctrl.flat[ends(raw)].reshape(shape)
+    assert np.array_equal(basin(natural)[strokes],ref[strokes])
+    assert np.all(natural[strokes&np.isin(grp,[91,92])]==6)
+    crossing=nd.binary_dilation(water==4,hood)&(water==0)&(h<levels[4])
+    assert counts(grp[crossing])=={91:1,92:1}
+    # Continue from registered streams by actual downhill steps. Preserve
+    # typed approaches at the fork, since it has two outgoing branches.
+    q[links]=receiver
+    q[strokes.ravel()]=raw[strokes.ravel()]
+    reached=ctrl.flat[ends(q)].reshape(shape)
+    assert not np.isin(reached[edit],[0,10,11,12]).any()
+    c=basin(reached)
+    m=basin(natural)
+    if baseclass is None:baseclass=c
+    transition=edit&(c!=baseclass)
+    stats=dict(natural_dry=int((edit&(natural==0)).sum()),natural_core=int((pop&(natural==0)).sum()),
+        natural_p4=counts(natural.flat[p4]),natural_p2=int((edit&(natural==12)).sum()),natural_rim=int((edit&(natural==10)).sum()),
+        natural_diff=int((edit&(m!=c)).sum()),natural_resolved_diff=int((edit&(m!=c)&(m!=0)).sum()),
+        natural_former=counts(natural.flat[former]),natural_west_km2=float(areas[(edit|strokes)&(m==25)].sum()),
+        P4=counts(c.flat[p4]),former=counts(c.flat[former]),east=counts(c.flat[east]),all_edit=counts(c[edit]),
+        core_dry=int((pop&(c==0)).sum()),west_km2=float(areas[(edit|strokes)&(c==25)].sum()),
+        old_carrand=counts(c[pop&(ref==1)&(code(name)==0)]),
+        changes=counts(baseclass[transition].astype(int)*100+c[transition]),core_changed=int((pop&(baseclass!=c)).sum()),
+        links=int(np.isin(q[ids],receiver).sum()))
+    save(label+'.json',stats)
+    np.save(out/(label+'.npy'),c.astype(np.int8))
+    return c
+baseclass=measure('base_regional',None)
+for name in list(read(au/'metrics.json'))[1:]:
+    for mode in ('free','shared'):
+        measure(mode+'_'+name,baseclass)

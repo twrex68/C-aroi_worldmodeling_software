@@ -1,0 +1,26 @@
+# Read back only retained changes against the immediately preceding build.
+import csv
+S=E/'shift105';J=E/'join106';K=E/'open107/open_r1/out'
+assert not np.any(control==12)
+details=[]
+for name in cases:
+    oldjob='west_r1' if name in ('s461a20','s461a5','s173a20') else 'east_r1'
+    mid='first_r1' if oldjob=='west_r1' else 'second_r1'
+    z=np.load(S/oldjob/'out'/(name+'.npy'))
+    with np.load(J/mid/'out'/(name+'.npz')) as f:
+        y,x=np.unravel_index(f['index'],(5870,6250))
+        y-=origin[0]-1140;x-=origin[1]-750
+        ok=(y>=0)&(x>=0)&(y<size[0])&(x<size[1])
+        z[y[ok],x[ok]]=f['height'][ok]
+    with np.load(K/(name+'.npz')) as f,np.load(J/'read_r1/out'/(name+'.npz')) as old:
+        i=f['index'];v=f['height'];c=f['codes'];before=old['code']
+    assert land.flat[i].all()
+    assert np.all(~np.isin(c,[0,10,11,12,13]))
+    delta=v-z.flat[i];j=np.argmax(abs(delta));site=i[j]
+    y,x=divmod(int(site),size[1])
+    codes=counts(before[(c!=before)&(before>0)].astype(int)*100+c[(c!=before)&(before>0)])
+    distances=nd.distance_transform_edt(~former)
+    details.append(dict(case=name,y=y+origin[0],x=x+origin[1],old_m=z.flat[site],new_m=v[j],offset_cells=distances.flat[site],max_offset=distances.flat[i].max(),over100m=int((abs(delta)>100).sum()),over10m=int((abs(delta)>10).sum()),raised=int((delta>0).sum()),lowered=int((delta<0).sum()),moves=str(codes)))
+    z.flat[i]=v
+    verify_control(z[crop])
+    table('changes.csv',details)

@@ -1,0 +1,58 @@
+def solve_panels(h,edit,anchors,grade,width,overlap,reverse):
+    # Iterate boundary values until neither side can improve any receiver.
+    # Every panel uses fixed wet and channel stages and the same target.
+    assert not (edit&anchors).any() and not frame(h.shape)[edit].any()
+    result=h.copy()
+    result[edit]=np.inf
+    starts=list(range(0,len(h),width))
+    if reverse:starts.reverse()
+    delta=offset[:,0]*h.shape[1]+offset[:,1]
+    rise=grade*np.linalg.norm(offset*sp,axis=1)
+    counts=[]
+    for _ in range(len(starts)*3):
+        changed=0
+        for start in starts:
+            sl=slice(max(0,start-overlap),min(len(h),start+width+overlap))
+            domain=edit[sl].copy()
+            domain[[0,-1]]=False
+            contact=(edit[sl]&~domain&np.isfinite(result[sl]))|anchors[sl]
+            seed=nd.binary_dilation(domain,hood)&contact
+            assert not seed[:,[0,-1]].any()
+            source=h[sl].copy()
+            source[seed]=result[sl][seed]
+            part=head(source.ravel(),domain.ravel(),seed.ravel(),delta,rise).reshape(source.shape)
+            take=domain&(part<result[sl])
+            changed+=int(take.sum())
+            result[sl][take]=part[take]
+        counts.append(changed)
+        if changed==0:return result,counts
+    raise ValueError('overlap did not converge')
+
+def assess(surf):
+    q,dest,_=native(surf,ctl,lt,jac)
+    hit=held.ravel().copy()
+    jump=q
+    while not np.array_equal(jump,dest):
+        hit|=hit[jump];jump=jump[jump]
+    hit|=hit[dest]
+    d=ctl.flat[dest].reshape(s.shape)
+    out={}
+    for name,mask in [('four',four),('all',scope),('mapped',river),('p4group',scope&(labels==62))]:
+        out[name]=dict(n=int(mask.sum()),end=counts(d[mask]),changed=int(np.sum(mask&np.isin(d,[1,6])&(d!=exp))),
+            protected=int(hit[mask.ravel()].sum()))
+    out.update(p4=counts(d.flat[pix]),ink_leaves=int(np.sum(river.ravel()&~river.flat[q]&(ctl.flat[q]==0))))
+    return out
+
+def trial(surf,edit,anchors,tag):
+    assert not np.any(edit&nd.binary_dilation(held,hood))
+    ref=connect_surface(surf,edit,anchors,sp,.10)
+    r=assess(ref)
+    for width,pad,reverse in [(512,24,False),(384,48,True)]:
+        panels,iterations=solve_panels(surf,edit,anchors,.10,width,pad,reverse)
+        r[str(width)]=dict(changes=iterations,disagree=int(np.sum(ref!=panels)))
+        assert np.array_equal(panels,ref)
+    delta=ref-surf
+    r.update(lifted=int((delta>0).sum()),largest=delta.max(),over10=int((delta>10).sum()),over100=int((delta>100).sum()))
+    save(tag+'.json',r)
+    np.savez_compressed(out/(tag+'.npz'),idx=np.flatnonzero(delta),height=ref[delta!=0])
+    return ref

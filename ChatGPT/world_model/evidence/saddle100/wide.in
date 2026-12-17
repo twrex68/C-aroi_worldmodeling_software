@@ -1,0 +1,137 @@
+# Cover complete registered shore, outlets and approaches beyond the old frame.
+origin=np.array([1350,2700])
+shape=(4650,3550)
+cut=tuple(slice(t,t+n) for t,n in zip(o-origin,s.shape))
+def here(pts):return np.ravel_multi_index(tuple(pts-origin[:,None]),shape)
+def ids(a):return here(to_world(a))
+y,x=np.ogrid[:shape[0],:shape[1]]
+u=(M[1,0]*(x+origin[1])+M[1,1]*(y+origin[0]))/2+M[1,2]
+v=(M[0,0]*(x+origin[1])+M[0,1]*(y+origin[0]))/2+M[0,2]
+iy=np.rint(u-box[0]).astype(np.int32);ix=np.rint(v-box[1]).astype(np.int32)
+assert iy.min()>=0 and ix.min()>=0 and iy.max()<len(body) and ix.max()<body.shape[1]
+stage=body[iy,ix].astype(np.int16)
+obsolete=stage==9
+stage[obsolete]=0
+wet=stage>0
+grp=groups[iy,ix].astype(np.int16)
+ink=net[iy,ix]&~wet
+rim=np.zeros(shape,bool)
+iy0=iy+box[0]-fo[0];ix0=ix+box[1]-fo[1]
+area=(iy0>=0)&(ix0>=0)&(iy0<floor.shape[0])&(ix0<floor.shape[1])
+rim[area]=floor[iy0[area],ix0[area]]
+del area,iy0,ix0
+baseline=actual[iy,ix].astype(float)
+baseline[cut]=s
+baseline[wet]=actual[iy[wet],ix[wet]]
+population=np.zeros(shape,bool);population[cut]=scope
+keep=np.zeros(shape,bool);keep[cut]=mapped
+protect=np.zeros(shape,bool);protect[cut]=held
+# Native P2 plus projected catchments, with a one-cell undisturbed edge.
+pz,pt,porigin,pl,pj=layout('R06')
+_,pr,_=native(pz,pt,pl,pj)
+with np.load(E/'spills91/guard_r1/out/edits.npz') as f:ph=np.isin(pr,f['held']).reshape(pz.shape)
+assert ph.sum()==9560
+p2=here(np.array(np.where(ph))+porigin[:,None])
+protect.flat[p2]=True
+locks=nd.binary_dilation(protect,hood)
+frame0=frame(shape)
+boundary=nd.binary_dilation(frame0,hood,iterations=3)
+spacing=pitch(np.array([1410,3570]),(4340,2330),False)
+# Bind verified approaches by coordinate. The fork is a graph node and the
+# same channel cannot be split by steepest descent on a scalar surface.
+fixed=baseline.copy()
+codes={'West':21,'East':22,'Northeast':23,'sea':24,'upstream':25}
+ports=np.zeros(shape,np.int8)
+arms={}
+for name,code in codes.items():
+    a=np.array(paths[name]).T
+    loc=here(source_to_native(a))
+    z0=context[tuple(a-bo[:,None])]
+    assert np.all(np.diff(z0)<0)
+    assert np.allclose(fixed.flat[loc[ports.flat[loc]>0]],z0[ports.flat[loc]>0])
+    fixed.flat[loc]=z0
+    ports.flat[loc]=code
+    arms[name]=loc
+assert arms['West'][0]==arms['sea'][0]==arms['upstream'][-1]
+ports.flat[arms['sea'][-1]]=0
+assert stage.flat[arms['sea'][-1]]==6
+ports.flat[arms['West'][0]]=26
+anchors=ports>0
+save('before.json',dict(anchors=int(anchors.sum()),water=int((anchors&wet).sum()),floor=int((anchors&rim).sum()),keep_floor=int((keep&rim).sum()),ink_floor=counts(grp[rim&ink]),p2=counts(grp[locks&ink])))
+assert not (anchors&(locks|rim|wet)).any()
+assert not (keep&rim).any()
+connections=read(N/'land_r3/out/controls.json')
+# All mapped samples in the previous region and complete adjacent networks.
+selected=np.isin(grp,[6,17,37,44,52,82,91,92])&ink&~rim
+# Include complete untreated river groups that meet the same receiving
+# waters. Exclude partial contacts, special mouths and protected margins.
+extra=[]
+for item in connections:
+    k=item['group']
+    if item['outlet'] or item['receiving'] not in (1,4,6):continue
+    mask=(grp==k)&ink
+    if not mask.any() or (mask&(keep|selected|locks|boundary|rim)).any():continue
+    if np.count_nonzero((groups==k)&net)!=item['n']:continue
+    qy,qx=np.where((groups==k)&net)
+    pts=source_to_native(np.array([qy,qx])+box[:,None])-origin[:,None]
+    if (pts<1).any() or (pts>=np.array(shape)[:,None]-1).any():continue
+    if nd.label(mask,hood)[1]!=1:continue
+    if not (nd.binary_dilation(mask,hood)&(stage==item['receiving'])).any():continue
+    selected|=mask;extra.append(k)
+save('extra.json',extra)
+face=nd.binary_dilation(rim,hood)&~rim&~anchors
+outside=nd.binary_propagation(frame0|anchors,structure=hood,mask=~(face|rim))
+face|=~(outside|rim)
+strokes=(keep|selected|anchors)&~face
+save('edge.json',dict(samples=int(face.sum()),former_ink=counts(grp[face&ink]),original=int((face&keep).sum()),in_population=int((face&population).sum()),protected=int((face&locks).sum())))
+assert not (face&locks).any()
+assert not (strokes&(locks|boundary)).any()
+# Blend the local relief prior across its entire physical support, keeping the
+# old unmodified comparison as a separate run. No rectangular cliff at its edge.
+inside=(u>=bo[0])&(v>=bo[1])&(u<bo[0]+len(context)-1)&(v<bo[1]+context.shape[1]-1)
+guide=baseline.copy()
+def integrate_prior():
+    vv=v[inside]-bo[1];uu=u[inside]-bo[0]
+    prior=nd.map_coordinates(context,[uu,vv],order=1)
+    edge=np.minimum.reduce([uu,vv,len(context)-1-uu,context.shape[1]-1-vv])
+    w=np.clip(edge/48,0,1)
+    guide[inside]+=w*w*(3-2*w)*(prior-guide[inside])
+integrate_prior()
+# Fit native stroke width outward from the common directed graph. Keep
+# surveyed water and contact heights fixed even at edge samples.
+for k in [37,44,52,6,17,82,91,92]+extra:
+    mask=selected&(grp==k)&~anchors&~face
+    if k in (37,44,52):
+        route_to=anchors&np.isin(ports,{37:[21,24,25,26],44:[23],52:[22]}[k])
+        fixed[mask]=context[iy[mask]+box[0]-bo[0],ix[mask]+box[1]-bo[1]]
+        grade=.01
+    else:
+        info=next(r for r in connections if r['group']==k)
+        route_to=stage==info['receiving']
+        grade=.001 if info['outlet'] else .04
+    if k in (91,92):
+        # A repeated low drawing cell can touch the lake multiple times.
+        # Rank these samples by unobstructed distance to the sea on stroke.
+        contact=mask&nd.binary_dilation(stage==4,hood)
+        # A wide outlet can run parallel to the shore. Construct the
+        # submerged interior lane first, then designate one lake opening.
+        lane=mask&~contact
+        dist=connect_surface(np.where(lane,0.,fixed),lane,route_to,spacing,1.)
+        nearshore=lane&nd.binary_dilation(contact,hood)
+        level=levels[4]
+        upstream=dist[nearshore].max()
+        fixed[lane]=np.minimum(fixed[lane],level-.04-grade*np.maximum(0,upstream-dist[lane]))
+        fixed=connect_surface(fixed,lane,route_to,spacing,grade)
+        lane_height=nd.minimum_filter(np.where(lane,fixed,np.inf),3)
+        first=np.flatnonzero(contact)[np.argmin(lane_height[contact])]
+        fixed[contact]=level+.0001
+        fixed.flat[first]=level-.01
+        assert lane_height[contact].max()<level-.01
+    else:
+        fixed=connect_surface(fixed,mask,route_to,spacing,grade)
+save('controls97.json',dict(n=int(strokes.sum()),p2=int(protect.sum()),rim=int(rim.sum()),
+    inside=int((strokes&rim).sum()),wet=int((anchors&wet).sum()),old=int(keep.sum()),
+    groups=counts(grp[strokes]),old_lost=counts(grp.flat[ids(lost)])))
+
+
+

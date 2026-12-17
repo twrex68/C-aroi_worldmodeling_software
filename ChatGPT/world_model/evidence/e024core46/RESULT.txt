@@ -1,0 +1,33 @@
+C-046    LP-E024    13 December 2026
+
+Open COMPARE.html. The low-gradient view is first. Mark 0.5–1 km cuts to locate short straight paths on the original editable footprint. Use Shade areas held fixed to see the protected eastern terrain. Bare terrain and water panels use matching northwest light.
+
+Test design
+The C-045 archives are the height baseline. The C-044 archive supplies only the two original editable masks. Both are bound by SHA-256 in transfer.py. Independent readback requires the original masks and exact preservation of every height outside them. Counts below use the same sample footprint for both versions. A protected cell may have a different contributing area if an upstream branch moves.
+
+Construction
+channel_tangents.py finds runs in the downhill graph. The lower bank, incoming fall line and exit direction influence the side of each bend. The movement tapers near controls. A separate step moves aligned narrow bank features off the grid axes. The solver transfers the old longitudinal floor elevations to the moving valley, blends the adjacent shoulders and traces the new drainage. At abrupt turns it blends back toward the parent and repeats the drainage projection. Both tests use identical parameters. The routine takes no district names, hand-picked path identifiers or local landmark coordinates.
+
+The first pass reduced straight cuts but increased sharp turns. The second stopped with a fixed inlet failure. The final projection keeps the original elevation order for restoring original flow paths, with the current graph order used for fall distribution. If a protected inlet still lacks a descent, the solver restricts heights along its original route. The second job remains recorded with exit 1 and its exception. It is included in the accounting and excluded from the submitted terrain.
+
+Measurements
+The mapped graph starts at 1 km² of contributing area. Counts describe links within straight runs, not separate streams. At 50 m spacing, a cardinal run counts from 11 links and a diagonal run from 9. The short subset excludes 21 or more cardinal links and 15 or more diagonals. Turn angles compare four upstream and four downstream steps at unambiguous samples. Relief is the median 21 by 21 elevation range at least 3 km from the main river.
+
+Two ground-only diagnostics do not use a drainage threshold. Aligned hollow samples sit at least 0.25 m below both sides one or two grid positions away, for at least seven cardinal or five diagonal samples. The stricter paired test requires aligned hollows more than 0.20 m below immediate neighbours for nine cardinal or seven diagonal steps with a similar run three or more grid positions away, within 500 m. These can include natural valleys. Only the visual comparison can establish how obvious the pattern looks.
+
+Original editable samples                       Rolling             Low-gradient
+Links in straight runs over 500 m               525 → 286           357 → 186
+Links in runs of 0.5–1 km                       453 → 267           329 → 165
+Share of sampled turns above 60 degrees         1.99 → 1.65%        1.92 → 1.78%
+Median 1 km relief in uplands                   69.13 → 68.47 m     67.98 → 67.21 m
+Aligned hollow samples                          44801 → 44273       36214 → 35127
+Paired hollow samples                           150 → 52            60 → 64
+Longest path in a 200 m strip                   5.03 → 4.43 km      4.34 → 4.04 km
+Median / maximum absolute height change         1.10 / 18 m         1.00 / 18 m
+
+The low-gradient short-run improvement is substantial. Raking is unresolved. Broad hollow counts fell about 3% on the low-gradient area and paired hollow counts rose slightly. The count of rolling upland samples below 15 m relief increased from 341 to 474. The fixed eastern edge is unchanged. Fixed heights can still receive new upstream contributions.
+
+Verification
+All 64 checks passed on the build_r3 archive, including the original edit mask, outside heights, main channel, stage, bed, crossings, protected heights and panel drainage terminals. Reverse-order replay matched 52 arrays exactly. The synthetic cases use opposite bank slopes at 25, 50 and 100 m sample spacing. Keep float64 and explicit receivers. These two overlapping local panels do not verify exterior drainage, discharge or production rollout. The launcher flagged 25 unlocated entries and 15 unresolved corridor extents. See jobs.csv and identities.csv. Historical mountain and canyon card text is unrelated.
+
+The low-gradient graph now meets 42 distinct main river cells, previously 43. The rolling reach retained 20. These counts depend on local branch routing and the 1 km² threshold. Watershed destinations are unchanged. Both blind controls passed and the low-gradient visual review preferred the clearer bend west of the main stem. Goal review passed for progress. Author review pending.

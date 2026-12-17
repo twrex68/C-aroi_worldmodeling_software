@@ -1,0 +1,30 @@
+assert all(abs(v['valley']-v['actual'])<.001 for v in report if v['cls']==8)
+assert len(summary)==94
+assert all(row['protected']==0 and row['body'] in (1,4,6) for row in summary)
+for a,b in zip(summary[:47],summary[47:]):
+    assert a['id']==b['id'] and a['body']==b['body']
+with np.load(RF/'ranges_20260918_v3/lp_ranges.npz') as f:owners=f['owner'];mount=f['range_mnt']
+ref=read(E.parent/'profiles/carrand_named_lake_beds_approval_v1.json')['accepted_lakes'][0]
+assert ref['lake']=='carrand'
+oy,ox=read(R/ref['control']['path'])['origin_native_yx']
+signed=np.zeros(source.shape,bool)
+with np.load(R/ref['payload']['path']) as f:signed[oy+f['cell_y'].astype(int),ox+f['cell_x'].astype(int)]=True
+stats=[]
+for k in ('45140','P4_ledger'):
+    for tag in ('regional','texture'):
+        with np.load(out/f'{tag}_{k}.npz') as f:pts=f['yx'];h=f['height'];d=f['distance']
+        assert np.all(np.diff(d)>0) and np.all(np.diff(h)<0) and h[-1]==914.4
+        assert np.all(body[tuple((pts[:-1]-[760,1200]).T)]==0)
+        assert body[tuple(pts[-1]-[760,1200])]==1
+        x,y=2*np.linalg.solve(M[:,:2],pts[:,::-1].T-M[:,2,None])
+        ij=np.rint(np.vstack((y,x))).astype(int)
+        a,b=tr.latlon(*ij[:,-1]);la,lo=tr.latlon(3095,4145)
+        orig=source[tuple(ij)]
+        slopes=-np.diff(h)/np.diff(d)
+        stats.append(dict(id=k,tag=tag,steps=len(d)-1,start=float(h[0]),total_drop=float(h[0]-h[-1]),km=float(d[-1]),
+            m_km=np.percentile(slopes,[0,50,90,100]).tolist(),under_005_fraction=float(np.mean(slopes<.05)),
+            old_range4=int(((owners[tuple(ij)]==4)&mount[tuple(ij)]).sum()),max_prior=float(orig.max()),
+            largest_prior_lowering=float((orig-h).max()),max_prior_lift=float((h-orig).max()),
+            footprint=bool(signed[tuple(ij[:,-1])]),contact_native=ij[:,-1].tolist(),
+            offset_from_old_km=float(metric.gc_km(la,lo,a,b))))
+save('profiles.json',stats)

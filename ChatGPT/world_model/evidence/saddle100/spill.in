@@ -1,0 +1,69 @@
+@njit
+def flood(h,kinds,steps,start,A,B):
+    # Bottleneck Dijkstra. Mark on insertion since each node's intrinsic
+    # elevation is the only extra cost and popped heads never decrease.
+    seen=np.zeros(h.size,np.uint8)
+    seen[start]=1
+    parent=np.full(h.size,-1,np.int64)
+    heap=[(h[start],start)]
+    ends=np.full(100,-1,np.int64)
+    levels=np.full(100,np.inf)
+    while heap:
+        height,i=heappop(heap)
+        k=kinds[i]
+        if k!=0:
+            if ends[k]<0:
+                ends[k]=i
+                levels[k]=height
+                if ends[A]>=0 and ends[B]>=0:break
+            continue
+        for d in steps:
+            j=i+d
+            if seen[j] or kinds[j]<0:continue
+            seen[j]=1;parent[j]=i
+            heappush(heap,(max(height,h[j]),j))
+    return levels,ends,parent
+def witness(h,i,A,B):
+    levels,ends,prev=flood(h.ravel(),kind.ravel(),delta,int(i),A,B)
+    info={}
+    for target,key in [(A,'a'),(B,'b')]:
+        j=int(ends[target])
+        if j<0:
+            info[key]=None;continue
+        seq=[j]
+        while j!=i:
+            j=int(prev[j]);seq.append(j)
+        z=h.ravel()[seq]
+        assert z.max()==levels[target]
+        assert (edit.ravel()[seq[1:]]).all()
+        info[key]=dict(m=float(z.max()),barrier=float(z.max()-z[-1]),crest=pos(seq[z.argmax()]),contact=pos(seq[0]),steps=len(seq)-1)
+    return info
+def largest(m):
+    cc,n=nd.label(m,hood)
+    if n==0:return np.array([],int)
+    return np.flatnonzero(cc==1+np.argmax(np.bincount(cc.ravel())[1:]))
+def select(idx,raw,z,alt,final):
+    rise=np.maximum((z.flat[idx]-raw.flat[idx]),(final.flat[idx]-alt.flat[idx]))
+    return int(idx[rise.argmax() if rise.max()>1e-6 else raw.flat[idx].argmin()])
+base0,base1=surface('regional')
+reports=[]
+for label in list(read(au/'metrics.json'))[1:]:
+    test0,test1=surface(label)
+    dest=code(label)
+    assert np.array_equal(base1[locks],test1[locks]) and np.all(dest.flat[p4]==1)
+    for name,A,B in [('Ertu',4,6),('fork',10,25),('Carrand',1,99)]:
+        mask=edit&(ref==A)&(dest==(0 if B==99 else B))
+        if B==99:mask&=pop
+        idx=largest(mask)
+        if not idx.size:continue
+        i=select(idx,base0,base1,test0,test1)
+        a=trace(base1,i);b=trace(test1,i)
+        assert terminal(a)==A and terminal(b)==dest.flat[i]
+        detail=dict(case=label,zone=name,patch=len(idx),total=int(mask.sum()),cell=pos(i),first_change=pos(divergence(a,b)))
+        for role,h,z,q in [('shared',base0,base1,a),('varied',test0,test1,b)]:
+            seq=trace(h,i)
+            j=first(q,kind==99)
+            detail[role]=dict(pre_m=float(h.flat[i]),graded_m=float(z.flat[i]),pre_terminal=terminal(seq),pre_end=pos(seq[-1]),post_terminal=terminal(q),post_end=pos(q[-1]),
+                pre_spill=witness(h,i,A,B),post_spill=witness(z,i,A,B),external=pos(j) if j>=0 else None,
+                end_locked=bool(locks.flat[q[-1]]),raised_steps=int(np.sum(z.flat[q]>h.flat[q]+1e-6)))
+        reports.append(detail);save('spills.json',reports)

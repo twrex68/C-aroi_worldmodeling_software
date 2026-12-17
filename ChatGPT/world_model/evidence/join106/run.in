@@ -1,0 +1,43 @@
+def prepare(name):
+    old=prior.copy();old[crop]=np.load(E/'relief99/vary_r1/out'/(name+'.npy'))
+    q,_=steppaths(old.ravel(),active,ds,lengths)
+    catchment=(control.flat[ends(q)]==12).reshape(size)
+    frozen=nd.binary_dilation(catchment,hood)
+    fringe=np.flatnonzero(frozen&~catchment)
+    frozen.flat[q[fringe]]=True
+    assert int(catchment.sum())==9940 and not catchment.flat[sample].any()
+    can=eligible.copy();can[box][frozen]=False
+    h=req.copy()
+    h.flat[allids]=np.maximum(np.load(layers/(name+'.npy')),bank.flat[sample])
+    h[box][frozen]=old[frozen]
+    return h,can,catchment,frozen
+def previous(name):
+    job='west_r1' if name in ('s461a20','s461a5','s173a20') else 'east_r1'
+    return S/job/'out'
+reports={}
+for name in cases:
+    h,can,catchment,frozen=prepare(name)
+    trials={};reports[name]=trials
+    for width in [0,32,128]:
+        z,row=coupled(h,can,width)
+        verify_control(z[box][crop])
+        assert np.array_equal(z[box][frozen],h[box][frozen])
+        assert np.array_equal(z[seed],orig[seed])
+        if width==0:
+            first=z
+        else:
+            row['mismatch']=int(np.count_nonzero(first!=z))
+            assert not row['mismatch']
+        trials[width]=row
+        save('trials.json',reports)
+    # Exact changes against the prior rebuild and the exterior envelope.
+    base=h.copy();base.flat[indices]=values
+    base[box]=np.load(previous(name)/(name+'.npy'),mmap_mode='r')
+    changed=np.flatnonzero(z.ravel()!=base.ravel())
+    row['changed']=len(changed)
+    row['inside_change']=int(np.count_nonzero(z[box]!=base[box]))
+    row['sample_change']=int(np.count_nonzero(z.flat[allids]!=base.flat[allids]))
+    row['sha']=hashlib.sha256(memoryview(z)).hexdigest()
+    np.savez_compressed(out/(name+'.npz'),index=changed.astype(np.int32),height=z.flat[changed])
+    save('trials.json',reports)
+    del first,z,base,h,can

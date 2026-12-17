@@ -1,0 +1,28 @@
+stats={}
+for name in cases:
+    old,z,path,c=reconstruct(name)
+    q,root=index_paths(z)
+    assert np.array_equal(kind.flat[root[allids]],c)
+    # No P2 restriction. The floor, unsupported contacts and outer edge
+    # cannot certify a connection. Approved lips are distinct from floor cells.
+    locked=np.isin(kind,[10,11,13])
+    def distance(i,j):
+        lat,lon=tr.latlon(*np.array([xy(i),xy(j)]).T)
+        return float(metric.gc_km(lat[0],lon[0],lat[1],lon[1]))
+    current,q2,r=test(z,q,kind,locked,distance,allids)
+    assert np.array_equal(q,q2) and np.array_equal(root,r)
+    assert not current['remaining'] and (kind.flat[r[at(guards)]]==1).all()
+    del q,q2,r,root,z
+    # Regression fixture only. Preserve the old blocked region as an
+    # exclusion test. Do not copy the historical lock into current terrain.
+    with np.load(shared/'input.npz') as f:historic=expand(f['ctrl']==12)
+    hist=control.copy();hist[historic]=12
+    q,_=steppaths(old.ravel(),np.flatnonzero(hist==0),ds,lengths)
+    ban=np.isin(hist,[10,11,12,13])|former
+    challenge,q2,r=test(old,q,hist,ban,cost,sample)
+    assert (hist.flat[r[guards]]==1).all()
+    assert not np.isin(hist.flat[r[sample]],[10,12,13]).any()
+    assert np.array_equal(hist.flat[r]==12,hist.flat[ends(q)]==12)
+    stats[name]=dict(live=current,archive=challenge)
+    save('results.json',stats)
+    del q,q2,r

@@ -1,0 +1,31 @@
+LP-E031 • 15 December 2026 • diagnostic evidence
+
+Decision
+Keep the current display for the next comparison. The small valleys in Kansas remain faint in both views, but several branching networks are legible. Reducing 25 m samples to 50 m lowers median image contrast more than cross-section relief. The generated sections in C-053 already have larger median rises and higher cross-wall contrast than the matched Earth samples. Further blanket deepening or requiring paired breaks along every tributary is poorly supported.
+
+Measured at matched stations                         Kansas     Córdoba
+Pairs with C-053                                       368         854
+Median mean rise to flanks at 25 m, metres            4.75        6.24
+Same positions after 50 m aggregation                 4.73        6.29
+Corresponding model stations, 50 m                     7.14        8.57
+Median flank contrast in 8-bit RGB mean, 25 m         1.60        2.45
+Same Earth stations at 50 m                            1.47        2.33
+Corresponding model at 50 m                            2.38        3.71
+Six-station windows supported in each pair               89         238
+Both flanks break at all six, Earth 50 m             19.1%        8.0%
+Both flanks break at all six, C-053                  10.1%       10.5%
+
+Definition and limitations
+See Scale.html, compare_r1/out/comparison.json and the two matched sample files. compare_r1 supersedes match_r1. The first comparison masked water before computing model links. The final run calculates the original model links first and applies its wet and edge terminals as in reach55. Only six_stations summarizes continuity over complete windows. Disregard continuous and allpaired fields in the single-point summaries where chains can end early.
+
+The Earth sample uses the registered USGS 3DEP Kansas and IGN/CNIG PNOA Córdoba source cores, 30 km on each side, with reviewed exclusions. The render uses the same elevations for 25 m and complete 2×2 means for 50 m. The 25 m shader uses physical 25 m gradients with the existing colours and light. The formula reproduced the project renderer at 50 m exactly. The analysis measures the same physical transects at both pitches. No form was generated.
+
+The inherited reach55 sections use 0.16 to under 1 km² apparent contributing area with a 150–250 m lateral flank band. The two-sided break compares grades over 50–150 m and 150–250 m. A 23×23 supported neighbourhood excludes missing cells near sections. The central 30 km of the 64 km C-053 grid is measured after routing. One station per 500 m square in each set is retained. Nearest pairs must be within unit Euclidean distance after scaling log2(area) by 0.5, local median slope by 1 degree, 1 km elevation range by 10 m, and absolute cross-light alignment by 0.2. These exploratory tolerances were chosen for screening. The windows are not independent statistical replicates. Six successive cells cover about 250–354 m from first to last.
+
+Observed contributing area is a size proxy, not verified stream order. The raw Earth DEMs have 2,953 and 6,180 interior cells without a lower D8 receiver, including flats. Neither is filled or breached. Missing source edges can truncate observed networks. The study cannot establish end-to-end stream topology, whole-district prevalence, or visual acceptance. Aspect affects the contrast results. The two-sided continuity metric changes direction between the two landscapes. Keep existing frozen checks in place and compare the legibility of connected tributaries and divides at normal light before considering a change.
+
+Next bounded terrain comparison
+Use the original LP-E031 region for the exact-receiver arm only after protecting its actual controls. Preserve the C-050 drainage, C-051 texture and C-053 comparison. Avoid another local bank fitting series. Evaluate coherent divide placement, hillslope and valley interaction across one whole small catchment with a buffer. Keep an independent holdout. Relaxed hillslope routing requires a separate decision under the 14 December reset. The story-river corridor serves a separate geographic purpose.
+
+Sources
+USGS 3DEP. IGN/CNIG, scne.es, Spanish PNOA, CC BY 4.0. Original working grids cropped, masked, shaded and reduced to 50 m. Grieve et al. (2016), https://esurf.copernicus.org/articles/4/627/2016/ examines resolutions through 30 m. The 50 m results above are measurements here. See inputs15.csv and scope15.txt for lineage and run scope. No release or change to the scoring harness.

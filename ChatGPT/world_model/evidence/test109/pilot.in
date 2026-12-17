@@ -1,0 +1,89 @@
+from cearoi_erosion_v4 import incise_implicit
+rows=[]; checks={}
+def trial(name,code,k,m,z,q):
+    y,x=np.unravel_index(m,whole);y+=start[0];x+=start[1]
+    lat,lon=tr.latlon(y,x)
+    L=np.stack([metric.gc_km(lat,lon,*tr.latlon(y+a,x+b)) for a,b in offset],axis=1)
+    area=tr.cell_area_km2(lat)
+    nb=m[:,None]+step
+    ix=np.searchsorted(m,nb).clip(max=len(m)-1)
+    inside=m[ix]==nb
+    lock=~inside.all(1)|~eligible.flat[m]|np.isin(m,at(guards))
+    idx=np.arange(len(m));sink=np.searchsorted(m,k);donor=m!=k
+    assert lock[sink]
+    base=z.flat[m];h=base.copy();around=z.flat[nb]
+    rate=np.full(len(m),7.5)
+    gross=dep=export=0.
+    def observe():
+        u=(around[:,6]-around[:,1])/((L[:,6]+L[:,1])*1000)
+        v=(around[:,4]-around[:,3])/((L[:,4]+L[:,3])*1000)
+        light=np.clip((.65+.59*v-.48*u)/np.sqrt(1+u*u+v*v),0,1)
+        return [float(np.median((np.minimum(around[idx,left],around[idx,right])-h)[small])),
+                float(np.mean(np.abs(light[ix[idx,left]]-light[ix[idx,right]])[small])),
+                float(np.std(light[~lock]))]
+    for t in range(11):
+        around[inside]=h[ix[inside]]
+        slopes=(h[:,None]-around)/L
+        d=slopes.argmax(1)
+        assert inside[idx,d][donor].all() and (slopes[idx,d][donor]>0).all(),(name,code,t,int((~inside[idx,d][donor]).sum()),float(slopes[idx,d][donor].min()))
+        r=ix[idx,d].copy();r[sink]=-1
+        l=L[idx,d]*1000
+        order=np.argsort(h,kind='stable')
+        acc=area.copy()
+        transport(order,r,acc,-1,-1,0.)
+        assert abs(acc[sink]-area.sum())<1e-5
+        if t==0:
+            initial=r.copy()
+            assert np.array_equal(m[r[donor]],q[m[donor]])
+            transverse=offset[d][:,::-1]*[-1,1]
+            left=(transverse[:,None]==offset).all(2).argmax(1);right=7-left
+            small=(~lock)&(acc>=10)&(acc<=100)
+            assert small.any()
+            before=observe()
+        if t==10:break
+        previous=h.copy()
+        incise_implicit(order,r,h,acc,l,lock,rate,.45,1.)
+        assert np.all(h<=previous+1e-9) and (h[donor]>h[r[donor]]).all()
+        flux=(previous-h)*area
+        gross+=flux.sum()
+        stable=lock.copy();stable[r[lock&donor]]=True;stable[initial[lock&donor]]=True
+        dep+=sediment(order,r,h,flux,area,l,stable,acc,-1,-1,0.)
+        export+=flux[sink]
+        assert np.array_equal(h[lock],base[lock]) and (h[donor]>h[r[donor]]).all()
+    assert abs(gross-dep-export)<1e-5
+    after=observe()
+    np.savez_compressed(out/f'{name}_{code}.npz',members=m,locked=lock,before=base,after=h,initial=initial,final=r,small=small,area=area)
+    rows.append(dict(case=name,terminal=code,contact=textxy(k),cells=len(m),editable=int((~lock).sum()),area_km2=float(area.sum()),rerouted=int((initial!=r).sum()),lowered_p95_m=float(np.percentile((base-h)[~lock],95)),incised_m_km2=gross,deposited_m_km2=dep,export_m_km2=export,sections=int(small.sum()),depth0=before[0],depth1=after[0],contrast0=before[1],contrast1=after[1],detail0=before[2],detail1=after[2]))
+    table('trials.csv',rows)
+    z.flat[m]=h
+
+def evaluate(name):
+    old,z,path,c=reconstruct(name)
+    q,root=index_paths(z)
+    first=q.copy();s=np.flatnonzero(seed);first[s]=s
+    fr=ends(first);del first
+    counts0=np.bincount(fr[eligible.ravel()],minlength=z.size)
+    candidates=s[counts0[s]>=100]
+    codes=kind.flat[root[candidates]]
+    for code in [4,2,6]:
+        choices=candidates[codes==code]
+        for k in choices[np.argsort(-counts0[choices])]:
+            m=np.flatnonzero(fr==k)
+            y,x=np.unravel_index(m,whole)
+            if min(y.min(),x.min(),whole[0]-1-y.max(),whole[1]-1-x.max())<2:continue
+            if code==6 and y.min()+start[0]<3900:continue
+            if np.any(~eligible.flat[m[m!=k]]):continue
+            trial(name,code,k,m,z,q)
+            break
+        else:raise ValueError(('no independent catchment',code))
+    del fr,counts0
+    verify_control(z[box][crop])
+    assert np.array_equal(z[seed],orig[seed])
+    q2,r2=index_paths(z)
+    dest=kind.flat[r2[allids]]
+    checks[name]=dict(scored=len(dest),**code_counts(dest),changed_terminal=int((r2!=root).sum()),changed_edges=int((q!=q2).sum()),p4=bool((kind.flat[r2[at(guards)]]==1).all()))
+    save('checks.json',checks)
+    assert checks[name]['p4'] and np.array_equal(root,r2)
+    assert checks[name]['changed_edges']==sum(a['rerouted'] for a in rows if a['case']==name)
+for name in cases:evaluate(name)
+

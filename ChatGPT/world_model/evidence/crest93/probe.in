@@ -1,0 +1,6 @@
+pts=np.array(np.where(watershed))
+summary=dict(bounds=[pts.min(1).tolist(),pts.max(1).tolist()],size=len(pts[0]),inside=int(watershed.flat[pixels].sum()),blocked=int((watershed&protected).sum()),M=M.tolist())
+for p in [45140,4223]:
+    s=path(q,np.ravel_multi_index(tuple(project(np.array([[3426],[4228 if p==45140 else p]]))[:,0]),body.shape))[::-1]
+    summary[str(p)]=[len(s),int(net.flat[s].sum()),np.unique(groups.flat[s]).tolist(),int(watershed.flat[s].sum()),float(actual.flat[s[net.flat[s]][0]])]
+save('probe.json',summary)

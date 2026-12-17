@@ -1,0 +1,42 @@
+LP regional drainage and texture diagnostic | 16 December 2026
+
+Nonbinding engineering evidence. No production edit, terrain acceptance, full sheet attempt or candidate. The current authored LP drawing governs. R01 has one outlet per the new author ruling recorded in both obligations projections. R06 retains two. No new ruling on other lakes is implied.
+
+Scope and uncertainty
+
+The inventory covers the complete 5499 by 4375 drawing. survey_r1/out/inventory.json records 101364 candidate ink pixels from a color screen. The prior crop covered 18860. All 131 components of at least eight pixels after closing lie inside the regional source window x [1200,4710), y [760,4050). The window contains 101277 raw pixels. Gaps up to four pixels between separated marks and six pixels to water were eligible for provisional joins. These are sampling heuristics, not surveyed endpoints or authorized moves. Orange Santhoman canal linework is excluded from natural routing. Its hydraulics are untested.
+
+121 connected stroke groups, 102531 routed pixels including bridges and stroke width, have assigned contacts. Four groups of 9, 10, 11 and 8 pixels remain open (source IDs 239,244,254,269). 271 raw color hits inside the window are outside the routed and wet masks. Eight of those reach the open edge. 87 raw hits outside the window are unsolved. These counts do not identify additional rivers. Red rings on verify_r1/out/overview.png indicate the four groups. The dark blue overlay is a control mask, not a simulation of channel width.
+
+The first receiver test stops at entry to a water body or a provisional rim contact. It cannot establish that all intended tributaries and confluences have been reconstructed. In 89 groups more than one wet or terminal pixel is reached. Broad ink often spans adjacent contacts. No routed sample leaves its group for another dry group or adjacent ground. Of all dry interior samples, 229849 reach the frame. Boundary contributions from outside this rectangle are unknown.
+
+Open controls
+
+Current water shape is held. Named levels follow D109 for Saral (1280.16 m), Carrand (914.4 m), Wuran (874.776 m) and Osul (853.44 m). The earlier projected lake assignments differ from the experimental current partition at 10252 of 409332 signed samples. The drawing uses a connected blue region. We used the nearest signed lake in the northern mask and reassigned 1970 wet fringe samples initially classed marine to adjoining lake stages, without moving land. This convention requires review. Through-lake transfers, sea connection, signed beds, ports and falls remain unverified. R01, R06 and southern island stages are provisional at 266.284, 272.337 and 123.300 m.
+
+R80-3 requires three distinct river captures at WSW, W and E saddles. Only two detached rim terminations are represented (176 and 190, nominal sinks, no crest fit). Group 37 includes mark 200 and drains to sea in this interpretation. Do not assume a third capture, remove an authored continuation, or infer a new fall from this result. Match signed saddle locators to the new drawing and check whether an additional generated river can supply the remaining capture. Verify headwater relief, canal, protected catchments and high plains separately. The obligations gate warned of 51 unlocated rules and unresolved physical corridors. Gate permission does not certify them.
+
+Reconstruction and checks
+
+land_r3_source.py grades connected strokes by physical path distance, using provisional longitudinal grades and retaining the shore outlet closest along each exit. V13 is a nonbinding guide. Positive multiscale interpolation spreads control offsets across surrounding ground. A priority traversal constructs connected slopes outward with positive rise, without blanket depression filling. The D8 checker uses row-dependent physical distances at the central longitude, an approximation at this scale. Mean sampling pitch is 3.61 km. No fine channel or bank geometry is resolved.
+
+Rejected results include graph_r1 variable collision, land_r1 unbounded interpolation, 735 wrong first receivers on land_r2, and controls_r2 exponential extrapolation. land_r3 bounds the shore rise at its contact span before continuation. Rechecking saved heights in verify_r1 via independent array shifts found zero unassigned dry interior sinks, zero assigned samples reaching the wrong first body, zero leaks and zero water stage errors. R01 group 32 reaches sea. R06 groups 91 and 92 separately reach sea from one level. Saral group 22 reaches Carrand and island group 125 reaches sea. No additional dry lake exits detected. These results use the constructed body labels.
+
+Replacement texture
+
+test_r2/out/tests.json compares the v14 fabric operator at regional pitch with two independent regional band-pass perturbations. This is a mechanism comparison, not an exact replay of the historical grid. For each winning downhill slope, bound the worst loss against every competing slope including flat descent under independent attenuation of the three affected heights. Reserve 5 percent of each margin. Freeze controls, water, edges and immediate neighbors.
+
+                    Unguarded pits   Guarded pits   Changed receivers after guard   RMS input / output m
+V14 operator                218186              0                                 0       21.54 / 3.26
+Regional seed 27            112617              0                                 0        2.96 / 1.03
+Regional seed 91            112310              0                                 0        2.96 / 1.03
+
+Guarded destinations and fixed heights agree exactly. Seed 27 changes 5165643 of 6698388 eligible heights by over one centimetre. Median absolute change is only 0.082 m. The fabric variant retains isolated changes up to 164.57 m. Neither is visually qualified. The guard protects existing errors too. Use it as a late detail test only. Requiring exact generated receivers during erosion would suppress channel migration.
+
+verify_r1/out/audit.json shows naive float32 baseline storage changes 9196 choices against double. Comparing the two float32 surfaces changes 11068 choices. storage_r1 reloads float32 increments rounded toward zero over land_r3/out/terrain.npy in float64. Maximum height difference from test_r2/out/texture.npy is under one micrometre, with zero changed receivers. Use storage_r1/out/residual.npy only with this exact baseline.
+
+Next decision
+
+Prioritize the regional water partition and distinct directed reaches before further texture work. Existing guide stamps, smooth floors and an artificial rim are visible. Peak downhill grades reach 114 m/km on routed pixels and 620 m/km overall. Check longitudinal discontinuities, headwater relief, cross-frame catchment imports and full lake transitions before downstream erosion. Avoid tuning individual bends. No visual conclusion follows from pit counts.
+
+16 supervised CPU jobs. jobs.csv and identities.csv record receipts and file identities. Worker source snapshots accompany each job.

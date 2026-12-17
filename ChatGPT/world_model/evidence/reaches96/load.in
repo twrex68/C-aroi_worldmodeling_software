@@ -1,0 +1,22 @@
+prev=E/'overlap95'
+prior=prev/'extend_r2/out'
+with np.load(prior/'pre.npz') as f:
+    assert digest(prior/'pre.npz').upper()=='333BB86B8B5A71E06490B507AF974CACCE14B3EE99BBE73AA167414534E3E8F9'
+    s.flat[f['idx']]=f['height']
+    external=np.zeros_like(river)
+    external.flat[f['external']]=True
+with np.load(prior/'extended.npz') as f:
+    assert digest(prior/'extended.npz').upper()=='8E8333574402A1B55B2A427CDAC0836C3F4B9AC14089B54E0BE5A05AFCA56496'
+    s.flat[f['idx']]=f['height']
+mapped=river|external
+def drawing(pts):return (M[:,:2]@(pts[::-1]/2)+M[:,2,None])[::-1]
+def lift(pts):return (2*np.linalg.solve(M[:,:2],pts[::-1]-M[:,2,None]))[::-1]
+def native_idx(pts):
+    return np.ravel_multi_index(tuple(pts-o[:,None]),s.shape)
+paths=read(E/'falls84/trace_r1/out/paths.json')
+box=np.array([760,1200])
+with np.load(E/'water83/outline_r1/out/reference.npz') as f:
+    floor=f['floor'];fo=f['origin_yx']
+def in_floor(pts):
+    y,x=pts-fo[:,None]
+    return (y>=0)&(x>=0)&(y<len(floor))&(x<floor.shape[1])&floor[y.clip(0,len(floor)-1),x.clip(0,floor.shape[1]-1)]

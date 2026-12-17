@@ -1,0 +1,10 @@
+archive=E/'shared94/build_r5/out/native.npz'
+assert digest(archive).upper()=='6D85C14CBEF74594A3C6FB4B075E94F84ABEF9B108308A1C4B37ABBDB91753FA'
+with np.load(archive) as f:
+    s=f['joint'];scope=f['scope'];river=f['river'];held=f['held']
+    ctl=f['ctl'];pix=f['pix'];seeds=f['seeds'];o=f['origin'];labels=f['labels'];exp=f['expected'];halo=f['halo'];profile=f['profile']
+sp=pitch(o,s.shape,False)
+lt,jac=chart(s.shape,o)
+four=scope&(labels>0)
+wet=np.isin(ctl,[1,6])
+def counts(a):return {int(k):int(n) for k,n in zip(*np.unique(a,return_counts=True))}

@@ -1,0 +1,35 @@
+def pitch(o,shape,drawing):
+    c=np.array(shape)//2
+    k=np.ravel_multi_index(c,shape)
+    return np.array([km(np.array([k,k+i]),shape,o,drawing)[1] for i in (shape[1],1)])
+
+@njit
+def head(h,edit,seed,delta,rise):
+    # Multi-source minimum admissible head. Outside terrain is never a seed.
+    queue=[(0.,np.int64(0))]
+    heappop(queue)
+    out=h.copy()
+    out[edit]=np.inf
+    for i in np.flatnonzero(seed):heappush(queue,(h[i],i))
+    while queue:
+        v,i=heappop(queue)
+        if v!=out[i]:continue
+        for k,d in enumerate(delta):
+            j=i+d
+            # A shared receiving cell can lie on the first or last row.
+            if j<0 or j>=h.size or not edit[j]:continue
+            candidate=max(h[j],v+rise[k])
+            if candidate<out[j]:
+                out[j]=candidate
+                heappush(queue,(candidate,j))
+    return out
+
+def connect_surface(h,editable,seeds,spacing,grade):
+    anchors=nd.binary_dilation(editable,hood)&seeds
+    assert not (frame(h.shape)&(editable|anchors)).any()
+    result=head(h.ravel(),editable.ravel(),anchors.ravel(),offset[:,0]*h.shape[1]+offset[:,1],
+                grade*np.linalg.norm(offset*spacing,axis=1)).reshape(h.shape)
+    if not np.isfinite(result[editable]).all():raise ValueError('disconnected component')
+    return result
+
+

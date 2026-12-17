@@ -1,0 +1,38 @@
+lat,J=chart(shape,org)
+regional,_=surface('regional')
+# Certify external links only if every downhill step stays on unmodified
+# supported ground all the way to a known receiver, without reentering edit.
+outside=kind==99
+target=ctrl.copy()
+target[edit|locks|face|rim]=12
+target[valid]=1
+outside_q,stop,_=native(regional,target,lat,J)
+links=outside&nd.binary_dilation(edit,hood)&valid.ravel()[stop.reshape(shape)]
+terminals=valid|links
+assert not (frame(shape)&nd.binary_dilation(edit,hood)).any()
+save('coverage.json',dict(link_count=int(links.sum()),dest=counts(ref.ravel()[stop[links.ravel()]])))
+def run_case(name,mode,held=None,prior=None):
+    z,_=surface(name)
+    assert np.array_equal(z[outside],regional[outside])
+    q,h,log,level,depth=construct(z,edit,terminals,delta,J,lat,held,prior)
+    # Keep links to their full downstream continuation on disk.
+    q[outside.ravel()]=outside_q[outside.ravel()]
+    ids=np.flatnonzero(edit)
+    p=ends(q)
+    assert valid.ravel()[p[ids]].all()
+    assert (h.flat[ids]>h.flat[q[ids]]).all()
+    labels=ref.flat[p].reshape(shape)
+    label=mode+'_'+name
+    change=(h-z)[edit]
+    metrics=dict(levels=int(len(log)),saddles=int((depth>0).sum()),max_depth=float(depth.max(initial=0)),
+        raise99=float(np.percentile(change,99)),peak=float(change.max()),over100=int((change>100).sum()),
+        exits=int(links.flat[q[ids]].sum()),receivers=counts(labels[edit]),P4=counts(labels.ravel()[p4]))
+    # Store signed one-step offsets. The original pre-grade heights and receiver
+    # replay define each output exactly without exporting a new terrain candidate.
+    np.savez_compressed(out/(label+'.npz'),step=(q[ids]-ids).astype(np.int16),log=log,level=level,depth=depth)
+    save(label+'.json',metrics)
+    if mode=='base':
+        backbone=trunk(q,edit.ravel(),log[depth>0,0])
+        np.savez_compressed(out/'backbone.npz',held=np.flatnonzero(backbone).astype(np.int32),
+            link=np.flatnonzero(links).astype(np.int32),receiver=stop[links.ravel()].astype(np.int32))
+        return backbone,q

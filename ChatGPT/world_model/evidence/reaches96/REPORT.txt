@@ -1,0 +1,41 @@
+Reach elevations and receiver extensions | 16 December 2026
+
+Disposition
+Keep reach_r2 and final_r2 as nonbinding network diagnostics. The native terrain still stops at 131 dry locations representing 793 starts. The explicit graph attaches 744 starts at existing elevations. Hold the remaining 49 and all changes to production. No erosion, visual verdict, candidate, map edits, or change to C-061.
+
+Reach construction
+Reuse the directed representation from network90 and the overlap95 baseline, with the earlier reach55 warning that valley appearance requires separate evidence. The graph topology is inferred from shared94 drawing-scale guide drainage. It is an experimental prior. Before sampling the new native channel width, retain sustained branches with at least five upstream steps, restore their longest upstream tips, and split the graph at nodes with multiple incoming branches. One shared variable supplies each confluence to all incident reaches. Reach_r2 fits monotone cubic profiles at physical distances with initial 20 km knots and refinement where the guide differs by over 0.5 m. These are trial parameters. The graph has 385 reaches, 188 shared confluences and 5,037 channel nodes on the four original groups. Ten additional receiving groups keep their overlap95 beds. Special waterfall, fork and sea-arm controls are separate directed paths in graph.npz. The single-receiver raster cannot implement the western split. The exact split and two arms, three approaches and common Ertu stage with two outgoing paths were checked on the inherited fixtures. No new discharge calculation.
+
+Reject reach_r1. Assigning the nearest reach elevation across the whole stroke moved a sample by 665 m, produced 170 immediate dry exits and missed 6,022 destinations. In reach_r2 the lateral stations retain their height above the associated branch. Sample the width only after calculating profiles, enforce longitudinal descent and apply the bank bound to eligible neighboring land. Both tests keep all 40,564 mapped samples connected, with zero off-channel dry exits and all 2,000 P4 samples reaching Carrand. Independent geodesic array shifts in check_r2 reproduce delivery and zero projected P2 intersections for the expanded starts.
+
+Metric in metres unless noted                Bilinear       Directed triangles
+Maximum post-transfer correction                31.325           10.376
+Maximum within three grid cells of junction      1.315            0.256
+Samples above 1 m correction                        32               24
+Largest change from prior channel                0.409           35.995
+Largest new change to neighboring bank           0.243            7.153
+Small drops, overlap95 fixed threshold            3887             4376
+
+The bilinear run is the conservative comparison used in final_r2. Its small change is not evidence of a fix to the earlier profile discrepancy. The triangular run shifts the target and increases flat steps. These comparisons inherit the two steep bank adjustments from overlap95. Neither trial is an accepted channel or bank surface.
+
+Downstream coverage
+The original 131 stops were traced against the guide. For 573 starts the old two provisional zero-stage endpoints are invalid. Retain the current contacts and the corrected 97,892-sample Riftlands footprint. For the two eastern receivers select the approach near each terminal guide path and route outside the footprint toward that directed stem using physical distance and an adverse-relief penalty. The 220 other starts reuse downstream drawing paths to Carrand, Ertu and the sea. These are provisional assignments for generated runoff. No new waterfall, outlet or user-defined river is inferred. Retain the existing links from the lips through the waterfall bridges separately.
+
+Receiver               Starts   Joined without raising native stop   Held
+Carrand                      9             9                             0
+Ertu                       100           100                             0
+Sea                        111           111                             0
+Northeast approach         468           468                             0
+East approach              105            56                            49
+
+The graph has 7,756 stations, 7,748 directed edges and 114 extension junctions. Exact native addresses replace coarse centers at 129 unique stops. Two starts of paths at adjacent native stops share a registered drawing station with equal elevations. The 744 feasible transfers match at the join with zero vertical gap. Sampled edges do not enter the corrected floor before a lip, cross a different wet class, hit in-frame protected P2 samples or overlap the 40,564 mapped native controls. The 1,727 station intervals partly outside the native frame have graph checks only. Follow final_r2/out/handoffs.csv for individual starts and final_r2/out/network.npz for directed geometry and station heights. Native indices use the saved shape and origin. The eligible flag is per starting sample. The 49 speculative paths are retained for diagnosis only.
+
+The eastern trial requires up to 384.44 m of head beyond the existing generated bed. In the worst case native y3351 x5160 stands at 142.65 m and requires 527.10 m at the current experimental minimum grade of 0.04 m/km and fixed approach. The eastern lip is 469.10 m in the earlier trial, not an authored elevation. This is a conflict between generated relief and experimental connections. Do not shift the waterfall or force the older guide assignments.
+
+Readback and risks
+The initial links_r1 comparison leaves up to 1,377.33 m mismatch at native joins. check_r2 found that passing required elevations upstream on the old flow graph changes raster destinations. join_r1 tested linear segments between hard joins and direct writing of the lowest sampled bed. It changed terrain by up to 3,508 m and still failed to carry all 793 unresolved starts to wet receivers on the native grid. Reject that imprint. final_r2 protects native handoffs during downstream grading, then propagates the required minimum rise upstream. It preserves the unchanged native input for eligible joins. It still moves graph stations by up to 1,377.33 m relative to links_r1 and reaches 236.29 m/km on a generated segment. A connected graph alone is insufficient terrain evidence. Native direct delivery remains 1,478,712 of 1,479,505.
+
+Next compare alternative generated drainage assignments and upstream terrain grades at basin scale before imposing fixed paths. Carry actual receiving stages and approach constraints into terrain construction, especially around the eastern rim. Verify the grade envelope and the native spill path before erosion. Retain the fork and both lake outlets as explicit network controls.
+
+Accounting
+Nine supervised CPU jobs, 46.73 owner seconds, 2,759,189 output bytes. Seven succeeded. check_r1 lacked a collection import and check_r2 corrected it. final_r1 detected propagation changing a receiving station. final_r2 protects the join stations and verifies the remaining shortfall. jobs.csv retains exit codes and identities.csv records source snapshots and payloads. No GPU or full-sheet attempt. Unlocated obligations and unresolved corridors remain outside automatic certification.

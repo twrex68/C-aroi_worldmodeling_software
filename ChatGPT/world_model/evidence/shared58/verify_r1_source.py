@@ -1,0 +1,185 @@
+from pathlib import Path
+import argparse,os,sys,json,csv
+import numpy as np
+from world_model.obligations import declared
+ap=argparse.ArgumentParser()
+for k in ('root','work','out'):ap.add_argument('--'+k,type=Path)
+args=ap.parse_args()
+out=args.out
+out.mkdir()
+D=Path(__file__).resolve().parent
+W=D.parents[1]
+R=Path(os.environ['CEAROI_ROOT'])
+RF=R/'v3_new_world/modeling/intermediates/rf1'
+declared.require_inside('lp',[5740,5112,5929,5342],root=R)
+def read(p):return json.loads(p.read_text(encoding='utf-8-sig'))
+def save(p,obj): (out/p).write_text(json.dumps(obj,ensure_ascii=False,indent=1),encoding='utf-8')
+import traceback
+sys.excepthook=lambda a,b,c:(out/'FAILURE.txt').write_text(''.join(traceback.format_exception(a,b,c)),encoding='utf8')
+
+import hashlib
+from scipy import ndimage as nd
+from PIL import Image
+E=D.parent;T=E/'tracks15'
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def checked(p,d):
+    assert sha(p)==d,p
+    return p
+for p,d in read(D/'inputs.json').items():
+    checked(D/p,d)
+# Require clearance of the whole test support in both registered observation layers.
+A=E/'atlas14/ink_r1/out'
+M=np.array(read(A/'registration.json')['map_xy1_to_source_xy'])
+sight={}
+with np.load(A/'observations.npz') as obs:
+    for name in ('source_mask','source_unfiltered'):
+        yy,xx=np.where(obs[name])
+        p=np.linalg.solve(M[:,:2],np.array([xx,yy])-M[:,2,None])[::-1].T*2
+        margin=np.max(abs(p-[5844,5316])*np.array(read(E/'plain48/build_r3/out/NATIVE.json')['step']),axis=1)
+        sight[name]=dict(inside=int((margin<=48025).sum()),clearance_m=float(margin.min()-48025))
+save('INK.json',sight)
+assert not any(v['inside'] for v in sight.values()),'Potential authored river contact'
+from world_model.evidence.e024rake47.survey import drainage
+from world_model.evidence.e024rake47.check import route
+from world_model.production_research.channel_network import connected_surface,forest
+from world_model.evidence.e024rake47.trace_network import count
+g=dict(np.load(E/'basin57/build_r3/out/SURFACE.npz'))
+frame=read(E/'plain48/build_r3/out/NATIVE.json')
+center=np.array(frame['center'])
+step=np.array(frame['step'])
+src=read(E/'rc21/bind_r1/out/C2.json')['sources']
+def source(k):return checked(R/src[k]['path'],src[k]['sha256'])
+cy,cx=center
+box=np.s_[cy-24:cy+25,cx-24:cx+25]
+z=np.load(source('parent'),mmap_mode='r')[box].astype(float)
+assert (np.load(source('partition'))['cls'][box]>=4).all()
+N=1921;mid=960
+old=np.s_[200:-200,200:-200];cut=np.s_[320:-320,320:-320]
+wet=np.pad(g['wet'],200)
+ref=np.pad(g['ground'],200,mode='reflect')
+Y,X=np.indices(ref.shape)
+r=np.maximum(abs(Y-mid),abs(X-mid))
+mask=np.zeros_like(wet)
+masks=dict(np.load(T/'basin_r1/out/masks.npz'))
+for b in masks.values():mask[cut]|=b
+pinned=nd.maximum_filter(mask,5)
+points=(np.indices(z.shape).reshape(2,-1).T-24)*step/50+mid
+radius=np.abs(points-mid).max(1)
+rec=drainage(z)
+def edges(rad):return np.flatnonzero((radius<=rad)!=(radius[rec]<=rad))
+def xy(p):return tuple(p.T)
+def line(i):
+    j=rec[i]
+    a,b=np.rint(points[[i,j]]).astype(int)
+    t=np.linspace(0.,1.,max(abs(a-b))+1)
+    return np.rint(a+(b-a)*t[:,None]).astype(int),z.flat[i]+(z.flat[j]-z.flat[i])*t
+
+folder=D/'build_r1/out'
+data=dict(np.load(checked(folder/'surface.npz',read(folder/'hash.json'))))
+h=data['ground'];ex=data['exits'];fixed=wet|ex
+tests={}
+def test(name,condition):tests[name]=bool(condition)
+test('water',np.array_equal(wet,data['wet']) and np.array_equal(h[wet],ref[wet]))
+test('ink',all(k['inside']==0 for k in sight.values()))
+test('finite',np.isfinite(h).all())
+def links(h):
+    a,b=np.divmod(route(np.pad(h,1,constant_values=np.inf))[1:-1,1:-1],len(h)+2)
+    return (a-1)*len(h)+b-1
+rr=links(h)
+raw=rr.copy()
+rr[fixed]=np.flatnonzero(fixed)
+dry=~fixed
+test('descent',(h[dry]>h.ravel()[rr[dry]]).all())
+end=rr.ravel().copy()
+for _ in range(24):
+    t=end[end]
+    if np.array_equal(t,end):break
+    end=t
+test('all_bound',fixed.flat[end].all())
+oy,ox=np.divmod(links(g['ground']),1521)
+baseline=(oy+200)*N+ox+200
+for k,b in masks.items():
+    m=np.zeros_like(wet);m[cut]=b
+    test(k,np.array_equal(h[m],ref[m]) and np.array_equal(rr[m],baseline[m[old]]) and not (m.flat[rr]&~m).any() and wet.flat[end[m.ravel()]].all())
+# Compare four overlapping terrain tiles using raw heights and local D8 choices.
+seams=[]
+for axis in (0,1):
+    for face in (200,1720):
+        tile=np.s_[face-60:face+61,100:1821] if axis==0 else np.s_[100:1821,face-60:face+61]
+        y,x=np.divmod(links(h[tile]),h[tile].shape[1])
+        local=(y+tile[0].start)*N+x+tile[1].start
+        check=r[tile]==760
+        seams.append(int(np.count_nonzero(local[check]!=raw[tile][check])))
+        np.savez_compressed(out/('neighbor%d_%d.npz'%(axis,face)),height=h[tile],receiver=local,origin=[tile[0].start,tile[1].start])
+test('tile_links',not any(seams))
+def point(i,rad):
+    a,b=points[[i,rec[i]]]
+    for k in (0,1):
+        if a[k]==b[k]:continue
+        for v in (mid-rad,mid+rad):
+            t=(v-a[k])/(b[k]-a[k])
+            if 0<t<1 and abs((a+t*(b-a))[1-k]-mid)<=rad:
+                return a+t*(b-a),z.flat[i]+t*(z.flat[rec[i]]-z.flat[i])
+    raise AssertionError(i)
+outlets={}
+for i in edges(960):
+    if radius[i]>960:continue
+    p,a=point(i,960)
+    q=np.argwhere(ex)
+    j=np.argmin(np.linalg.norm(q-p,axis=1))
+    y,x=q[j];outlets[int(y*N+x)]=int(i)
+    test('exit'+str(i),np.linalg.norm(q[j]-p)<2 and h[y,x]==a and a>z.flat[rec[i]])
+test('unique_outer',len(outlets)==int(ex.sum())==int(sum(radius[i]<=960 for i in edges(960))))
+rows=[]
+stations=read(folder/'stations.json')
+scan={d['id']:d for d in read(D/'scan_r1/out/ports.json')}
+def trace(j):
+    path=[j]
+    while j!=rr.flat[j] and len(path)<20000:
+        j=int(rr.flat[j]);path.append(j)
+    return path
+for i in edges(760):
+    pos,a=point(i,760)
+    y,x=stations[str(i)][0]
+    j=y*N+x;inward=radius[i]>760
+    sources=[j+dy*N+dx for dy in (-1,0,1) for dx in (-1,0,1) if rr.flat[j+dy*N+dx]==j and (r.flat[j+dy*N+dx]-760)*(1 if inward else -1)>0]
+    path=trace(j)
+    direction=bool(sources and (r.flat[path[1]]-760)*(-1 if inward else 1)>0) if len(path)>1 else False
+    dest=outlets.get(path[-1],'water' if wet.flat[path[-1]] else 'pit')
+    expected=int(scan[i]['path'][-1]) if scan[i]['hit'] is None else 'water'
+    rows.append(dict(id=int(i),native=(np.array(divmod(int(i),49))+center-24).tolist(),row=int(y),col=int(x),inward=bool(inward),offset_m=float(np.linalg.norm(pos-[y,x])*50),level=float(h[y,x]),error=float(h[y,x]-a),direction=direction,steps=len(path)-1,dest=dest,expected=expected,protected_approach=bool(scan[i]['hit'] and scan[i]['hit'][0]=='protected'),end=list(divmod(int(path[-1]),N))))
+save('crossings.json',rows)
+test('heights',all(d['error']==0 for d in rows))
+test('directions',all(d['direction'] for d in rows))
+test('destinations',all(d['dest']==d['expected'] for d in rows))
+tip=tuple(g['outflow_axis'][-1]+200)
+from scipy import ndimage as nd
+starts=np.argwhere(nd.maximum_filter(wet,3)&~wet&(h<h[tip])&(np.maximum(abs(Y-tip[0]),abs(X-tip[1]))<6))
+tails=[trace(int(y*N+x)) for y,x in starts]
+outflow=read(folder/'summary.json')['extension'][-1]
+tails=[t for t in tails if outlets.get(t[-1])==outflow]
+test('continuation',len(tails)>0)
+if tails:save('continuation.json',max(tails,key=len))
+sys.path.insert(0,str(W/'loop/canyon_references'))
+from measure import paint
+sys.path.insert(0,str(E/'wide49'))
+from analysis_grid import inspect
+rgb=np.array(paint(h));rgb[wet]=[96,137,141]
+Image.fromarray(rgb).save(out/'context.png')
+Image.fromarray(rgb[560:-560,560:-560]).save(out/'normal.png')
+Image.fromarray(rgb).resize((750,750),Image.Resampling.LANCZOS).save(out/'small.png')
+stats,runs,*_=inspect(np.pad(h,1,constant_values=h.max()+1),np.pad(wet,1),np.pad(ex,1,constant_values=True),561)
+test('straight',stats['full_runs']==0)
+save('runs.json',runs)
+sys.path.insert(0,str(E/'reach55'))
+from readback import relief
+view=np.s_[560:-560,560:-560]
+metrics=relief(h[view],wet[view])
+before=read(E/'basin57/verify_r1/out/results.json')['stats']
+for k in ['all','northwest','southeast']:
+    test(k+'_relief',all(abs(metrics[k]['median_m']/before[u][k]['median_m']-1)<.05 for u in ('C050','C051')))
+test('texture',metrics['southeast']['fine_m'][0]<=1.02*before['C051']['southeast']['fine_m'][0])
+delta=h[old]-g['ground']
+np.savez_compressed(out/'delta.npz',height=delta,receiver=rr[old]-baseline)
+save('results.json',dict(seams=seams,wet=int(wet.sum()),dry=int(dry.sum()),old_exits=int(g['exits'].sum()),outer=int(ex.sum()),heights=sum(d['error']==0 for d in rows),direction=sum(d['direction'] for d in rows),destination=sum(d['dest']==d['expected'] for d in rows),change=int((delta!=0).sum()),view_changes=int((h[view]!=ref[view]).sum()),minmax=[float(delta.min()),float(delta.max())],stats=stats,metrics=metrics))
+save('VERIFY.json',dict(candidate='C-058',checks=tests,passed=all(tests.values()),failures=[k for k,v in tests.items() if not v]))

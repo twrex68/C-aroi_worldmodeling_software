@@ -1,0 +1,74 @@
+# Validate the directed handoff without assigning one height to every
+# occupied map cell. Use the earlier graph controls as bounds and move
+# only the minimum set of stations needed to meet the incoming beds.
+with np.load(home/'links_r1/out/extensions.npz') as f:ref=f['height']
+z=ref.copy()
+z[join]=np.maximum(head,minimum[join])
+for a in np.flatnonzero(~fixed)[::-1]:
+    b=p[a]
+    if not fixed[b] and b not in join:z[b]=min(z[b],z[a]-.04*d[a])
+for a in np.flatnonzero(~fixed):
+    z[a]=max(z[a],z[p[a]]+.04*d[a])
+assert (z[~fixed]>z[p[~fixed]]).all()
+assert np.array_equal(z[fixed],ref[fixed])
+assert np.all(z[join]>=head-1e-7)
+save('heads.json',dict(required=int(count[z[join]>head+1e-7].sum()),extra=int(count[z[join]>np.maximum(head,minimum[join])+1e-7].sum())))
+assert np.all(np.isfinite(z))
+terminal=p.copy()
+for _ in range(20):terminal=terminal[terminal]
+assert (p[terminal]==terminal).all()
+with np.load(home/'reach_r2/out/graph.npz') as graph:
+    for k in np.unique(terminal):
+        if tags[k] in graph:
+            assert np.allclose(xy[:,k],lift(graph[tags[k]][-1,:2,None])[:,0])
+            assert graph[tags[k]][-1,2]==z[k]
+        else:
+            assert levels[int(tags[k])]==z[k]
+# Piecewise-linear native station readback in world coordinates, including
+# the registered exact endpoints rather than nearest raster addresses.
+t=np.linspace(0,1,9)
+sub=xy[:,:,None]*(1-t)+xy[:,p,None]*t
+prof=z[:,None]*(1-t)+z[p,None]*t
+assert (np.diff(prof[ids!=down],axis=1)<0).all()
+assert np.max(abs(np.diff(sub,axis=2)))<1.
+a=np.rint(drawing(sub.reshape(2,-1))).astype(int)
+foot=in_floor(a)
+save('foot.json',dict(inside=int(foot.sum())))
+assert not foot.any()
+ixx=tuple(a-box[:,None])
+other=body[ixx].reshape(prof.shape)
+cross=(other!=0)&(other!=9)&(tags[:,None]!=other.astype(str))
+save('cross.json',dict(mask=int(cross.sum())))
+assert not cross.any()
+ind=np.rint(sub).astype(int)-o[:,None,None]
+inside=np.all((ind>=0)&(ind<np.array(s.shape)[:,None,None]),axis=0)
+j=np.ravel_multi_index(tuple(ind[:,inside]),s.shape)
+assert not np.any(held.flat[j]|mapped.flat[j])
+native=s.copy()
+with np.load(home/'reach_r2/out/same.npz') as f:native.flat[f['idx']]=f['height']
+la,lo=tr.latlon(*(np.indices(s.shape)+o[:,None,None]))
+q,term,_=route(native)
+lost=np.flatnonzero(scope.ravel()&(ctl.flat[term]==0))
+pick=np.argsort(starts)
+take=pick[np.searchsorted(starts[pick],term[lost])]
+assert np.array_equal(starts[take],term[lost])
+usable=abs(z[join[take]]-native.flat[term[lost]])<1e-7
+assert len(lost)==793
+track=[]
+for i,k,good in zip(lost,take,usable):
+    seq=path(q,i)[::-1]
+    assert np.all(np.diff(native.flat[seq])<0)
+    a=join[k];b=terminal[a]
+    track.append(dict(start=int(i),last_native=int(starts[k]),first_station=int(ids[a]),
+           terminal=int(ids[b]),receiver=tags[b],source_m=native.flat[starts[k]],join_m=z[a],
+           available=int(good),outlet_m=z[b]))
+table('handoffs.csv',track)
+r=ids!=down
+lat,lon=tr.latlon(*xy)
+distance=metric.gc_km(lat,lon,lat[p],lon[p])
+summary=dict(available=int(usable.sum()),held=int((~usable).sum()),delta=float(abs(z-ref).max()),
+    max_grade=float(np.max((z[r]-z[p[r]])/distance[r])),max_lift=float(np.max(z[join]-head)),
+    inside_frame=int(inside.all(1).sum()),outside_frame=int((~inside.all(1)).sum()),
+    targets={k:int(np.sum(usable&(tags[join[take]]==k))) for k in set(tags)},max_gap=float(np.max(abs(z[join[take[usable]]]-head[take[usable]]))))
+save('results.json',summary)
+np.savez_compressed(out/'network.npz',ids=ids,yx=xy,height=z,parent=down,receiver=tags,join=join,starts=starts,eligible=usable,origin=o,shape=s.shape,source=lost,terminal=term[lost])

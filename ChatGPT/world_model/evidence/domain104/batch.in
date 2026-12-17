@@ -1,0 +1,44 @@
+@njit
+def batch(s,h,t,z,delta,width,bounds,enabled):
+    # Traverse union once. Propagate reachable terminal types in reverse
+    # over that subgraph, including both ways across flats, until stable.
+    state=np.zeros(h.size,np.uint8)
+    todo=np.empty(h.size,np.int32)
+    m=0
+    for i in s:
+        if state[i]==0:
+            state[i]=128;todo[m]=i;m+=1
+    p=0
+    while p<m:
+        i=todo[p];p+=1
+        y=i//width;x=i%width;v=t[i]
+        if y<=bounds[0] or y>=bounds[2]-1 or x<=bounds[1] or x>=bounds[3]-1:
+            state[i]=8
+        elif v!=0:
+            if v==-2:state[i]=32
+            elif v<0 or (v>=100 and (not enabled or z[i]>h[i])):state[i]=16
+            elif v>=100:state[i]=4
+            elif v>=20:state[i]=2
+            else:state[i]=1
+        else:
+            for step in delta:
+                j=i+step
+                if state[j]==0 and h[j]<=h[i]:
+                    state[j]=128;todo[m]=j;m+=1
+    # Only reachable interior nodes may relay a terminal flag.
+    queue=np.empty(m,np.int32)
+    for bit in (1,2,4,8,16,32):
+        n=0;p=0
+        for j in range(m):
+            i=todo[j]
+            if state[i]==bit:queue[n]=i;n+=1
+        while p<n:
+            i=queue[p];p+=1
+            for step in delta:
+                j=i+step
+                if 0<=j<h.size and (state[j]&128) and not (state[j]&bit) and h[j]>=h[i]:
+                    state[j]|=bit;queue[n]=j;n+=1
+    r=np.zeros((len(s),6),np.uint8)
+    for i in range(len(s)):
+        for j in range(6):r[i,j]=(state[s[i]]>>j)&1
+    return r

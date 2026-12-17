@@ -1,0 +1,15 @@
+prior96=E/'reaches96'
+delta=prior96/'reach_r2/out/same.npz'
+assert digest(delta).upper()=='FBF482FA32562F0EE1A6405E6D22042B773138B8AC9FDDE7BF5D9F569184EB08'
+with np.load(delta) as f:s.flat[f['idx']]=f['height']
+with np.load(prior96/'final_r2/out/network.npz') as f:
+    lost=f['source'];available=f['eligible'];oldstop=f['terminal']
+assert len(lost)==793 and available.sum()==744
+with np.load(N/'graph_r2/out/graph.npz') as f:groups=f['group']
+actual=np.load(N/'land_r3/out/terrain.npy',mmap_mode='r')
+context=np.load(E/'valley87/floor_r1/out/relief_mid.npy')
+bo=np.array([1330,3200])
+def to_world(idx):
+    return np.array(np.unravel_index(idx,s.shape))+o[:,None]
+def source_to_native(pts):
+    return np.rint(lift(pts)).astype(int)

@@ -1,0 +1,88 @@
+source=v13()
+z,t,origin,lat,J=layout('R06')
+q,r,delta=native(z,t,lat,J)
+with np.load(E/'spills91/guard_r1/out/edits.npz') as f:held=np.isin(r,f['held']).reshape(z.shape)
+assert held.sum()==9560
+rows=[x for x in csv.DictReader((E/'spills91/guard_r1/out/inventory.csv').open()) if x['disposition']=='open extent']
+assert len(rows)==46
+with np.load(RF/'heights_v13_20260920_v3/lp_elev_v13_aux.npz') as f:base=f['base']
+with np.load(RF/'ranges_20260918_v3/lp_ranges.npz') as f:owner=f['owner'];mount=f['range_mnt']
+with np.load(RF/'partition_20260920_v3/lp_partition.npz') as f:passes=f['corridor_id']
+# Compare independent sources for the old and expanded grids at all affected lows.
+@njit
+def route(z,t,delta):
+    cost=np.full(len(z),np.inf);prev=np.full(len(z),-1,np.int64)
+    heap=[(0.,np.int64(0))]
+    heappop(heap)
+    for p in np.flatnonzero(t>0):
+        cost[p]=z[p];prev[p]=p;heappush(heap,(cost[p],p))
+    while heap:
+        level,i=heappop(heap)
+        for d in delta:
+            j=i+d
+            if j<0 or j>=len(z) or t[j]!=0 or prev[j]>=0:continue
+            cost[j]=max(z[j],level);prev[j]=i;heappush(heap,(cost[j],j))
+    return cost,prev
+def compare(pad,kind):
+    o=origin-pad
+    shape=tuple(np.array(z.shape)+2*pad)
+    sl=tuple(slice(x,x+d) for x,d in zip(o,shape))
+    water,ink,stage=current(o,shape)
+    blocked=np.zeros(shape,bool)
+    blocked[pad:pad+len(z),pad:pad+z.shape[1]]=held
+    # No routes through the protected P2 catchments. Ignore ambiguous rim contacts.
+    controls=water.astype('int16')
+    controls[ink&(water==0)]=10
+    controls[frame(shape)&(controls==0)]=11
+    controls[blocked|(water==9)]=-1
+    delta=offset[:,0]*shape[1]+offset[:,1]
+    if kind=='parent':
+        field=nd.gaussian_filter(source[sl].astype(float),(6/2.2455,6/1.8425),mode='nearest')
+    else:
+        chart0=np.load(N/'land_r3/out/terrain.npy',mmap_mode='r')
+        y,x=np.ogrid[o[0]:o[0]+shape[0],o[1]:o[1]+shape[1]]
+        yy=(M[1,0]*x+M[1,1]*y)/2+M[1,2]-760
+        xx=(M[0,0]*x+M[0,1]*y)/2+M[0,2]-1200
+        field=nd.map_coordinates(chart0,[yy,xx],order=1).astype(float)
+        del yy,xx
+    field[controls>0]=np.where(controls==11,field,stage)[controls>0]
+    h,prev=route(field.ravel(),controls.ravel(),delta)
+    records=[]
+    for row in rows:
+        at=np.array([int(row['y']),int(row['x'])])-o
+        p=np.ravel_multi_index(tuple(at),shape)
+        assert prev[p]>=0
+        seq=path(prev,p)[::-1]
+        assert np.all(controls.flat[seq]>=0) and np.all(controls.flat[seq[:-1]]==0)
+        assert np.isclose(field.flat[seq].max(),h[p])
+        loc=location(seq[-1],shape,o)
+        records.append(dict(id=row['id'],named=row['named'],y=row['y'],x=row['x'],cells=row['cells'],pad=pad,
+            kind=kind,terminal=controls.flat[seq[-1]],ty=loc[0],tx=loc[1],low=field.flat[p],crest=h[p],
+            rise=h[p]-field.flat[p],old_edge_y=row['receiver_y'],old_edge_x=row['receiver_x']))
+    return records
+result=[]
+for pad in (240,640):
+    for kind in ('parent','regional'):
+        result.extend(compare(pad,kind))
+        table('coverage.csv',result)
+# P4 source, controlling saddles, and bound receiver. Diagnose the source of the elevation deficit.
+sites=[]
+for y,x in [(3426,4223),(3426,4228),(3397,4180),(3397,4177),(3095,4145),(3598,4210)]:
+    pt=y,x
+    water,ink,stage=current(np.array(pt),(1,1))
+    sites.append(dict(y=y,x=x,foundation=base[pt],v13=source[pt],owner=owner[pt],range_ink=mount[pt],pass_id=passes[pt],
+                      body=int(water.item()),river=bool(ink.item()),control=stage.item()))
+table('P4_sites.csv',sites)
+# Independently check all north routes and measure continuity against the older receiving point.
+north=E/'extent92/north_r1/out'
+checks=[]
+for test in read(north/'north.json'):
+    with np.load(north/(test['extent']+'_'+test['variant']+'.npz')) as data:
+        pts=data['yx'];profile=data['height']
+        assert np.max(np.abs(np.diff(pts,axis=0)))<=1
+        assert profile.max()==test['pass_m'] and profile[-1]==914.4
+        assert np.array_equal(pts[0],[3426,4228]) and np.array_equal(pts[-1],test['contact'])
+        la,lo=tr.latlon(*pts[-1]);a,b=tr.latlon(3095,4145)
+        checks.append(dict(extent=test['extent'],variant=test['variant'],offset_km=float(metric.gc_km(la,lo,a,b)),crest=test['pass_m']))
+assert all(a['crest']==b['crest'] for a,b in zip(checks[:3],checks[3:]))
+save('north_checks.json',checks)

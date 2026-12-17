@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LP-E031 · Valley sides</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ed;color:#183830;font:16px/1.55 'Segoe UI',sans-serif}
+main{max-width:1160px;padding:25px 20px;margin:auto}h1{font:normal 34px Georgia;letter-spacing:-.6px;margin:5px 0}
+small{letter-spacing:2px;color:#8c4d2e;font-size:12px;font-weight:700}
+nav{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:16px 0}button,a{font:inherit;color:inherit}
+button{border:1px solid #b2bab2;border-radius:5px;padding:7px 12px;background:#fffef9;cursor:pointer}
+button[aria-pressed=true]{background:#1f4940;color:white;border-color:#1f4940}
+#network{margin-left:8px}section{display:grid;grid-template-columns:minmax(0,801px) minmax(225px,1fr);gap:24px}
+figure{overflow:auto;margin:0;line-height:0}img{display:block}figcaption{line-height:1.5;padding:9px 0;font-size:14px}
+aside{border-top:2px solid #24453e}dl{margin:0}dt{margin-top:13px;font-size:14px}dd{margin:0;border-bottom:1px solid #cdd2c9;padding:0 0 12px;font:normal 28px/1.4 Georgia}
+p{margin:13px 0}a{display:inline-block;margin:0 12px 8px 0;text-underline-offset:4px}
+@media(max-width:1020px){section{display:block}aside{max-width:801px}main{padding:15px}#network{margin:0}}
+</style>
+<main>
+<small>LP-E031 &nbsp; / &nbsp; PLAINS &nbsp; / &nbsp; C-052</small>
+<h1>Smaller valleys on the eastern plain</h1>
+<div>40 km square &nbsp; · &nbsp; 50 m per pixel &nbsp; · &nbsp; North up &nbsp; · &nbsp; Normal northwest light</div>
+<nav><button id="base">C-050 · Relief</button><button id="prior">C-051 · Valley sides</button><button id="restored" aria-pressed="true">C-052 · Slope breaks</button>
+<button id="network">Show drainage</button></nav>
+<section>
+<div><figure><img id="map" src="verify_r3/out/restored.png" width="801" height="801" alt="LP-E031 terrain, original review window at full scale"></figure>
+<div id="caption" aria-live="polite"></div>
+<a href="verify_r3/out/COMPARISON.png">Side by side</a><a href="verify_r3/out/context.png">Full 64 km panel</a><a href="verify_r3/out/VERIFY.json">Measurements</a><a href="../p14river39/prefix_r2/out/Rebuilt_NW_Water.png">P14 reference</a></div>
+<aside>
+<dl><dt>Southeast · median relief over 1 km</dt><dd id="height">34.60 m</dd>
+<dt>Southeast · rise beside small tributaries</dt><dd id="flat">4.48 m</dd>
+<dt>Southeast sections with a grade decrease on both sides</dt><dd id="paired"></dd><dt>Changed drainage links</dt><dd>0</dd></dl>
+<p>Compare the lower right, then follow the smaller valleys back towards the central bend. Look for continuous side slopes and how much texture remains on the ridges.</p>
+<p>Blue lines show channels draining at least 1 km². The smaller valleys measured here drain 0.16 to 1 km². The count requires both flanks above the bed on average and gentler grades at 150–250 m than at 50–150 m. The rise is measured 150–250 m to either side of their centreline.</p>
+<p>All three views use the same 64 km drainage network, river stages and lighting. Each dry cell drains to the same neighbour.</p>
+</aside></section></main>
+<script>
+const el=id=>document.getElementById(id);
+const views={
+base:['../sides51/verify_r2/out/prior','35.28','4.05','24.4%'],
+prior:['verify_r3/out/prior','36.07','4.46','17.1%'],
+restored:['verify_r3/out/restored','34.60','4.48','19.8%']
+};
+let active='restored', network=false;
+function render(){
+const [path,height,rise,paired]=views[active];
+el('map').src=path+(network?'_network':'')+'.png';
+el('caption').textContent=el(active).textContent+(network?' · Drainage overlay':'');
+el('network').textContent=network?'Hide drainage':'Show drainage';
+for(const id of Object.keys(views))el(id).setAttribute('aria-pressed',String(id===active));
+el('network').setAttribute('aria-pressed',String(network));
+el('height').textContent=height+' m';
+el('flat').textContent=rise+' m';
+el('paired').textContent=paired;
+}
+for(const id of Object.keys(views))el(id).onclick=()=>{active=id;render()};
+el('network').onclick=()=>{network=!network;render()};render();
+</script></html>

@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\.claude\worktrees\obligations-registry\ChatGPT\world_model\evidence\basin68\worker.py", line 258, in <module>
+    save('datum.json',{k:dict(minimum=float(v.min()),nonpositive=int((v<=0).sum()),dry_below_river_min=int(((v<stage.min())&~wet).sum())) for k,v in [('native_interpolated',f['native']),('before',parent),('after',h)]})
+                                                                                                                                                                             ~^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\Cëaroi Worldbuilding\ChatGPT\world_model\.venv\Lib\site-packages\numpy\lib\_npyio_impl.py", line 243, in __getitem__
+    raise KeyError(f"{key} is not a file in the archive") from None
+KeyError: 'native is not a file in the archive'

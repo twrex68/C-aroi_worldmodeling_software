@@ -1,0 +1,8 @@
+edit=(scope|halo)&~river
+# Exclude any isolated support fragment lacking a verified downstream anchor.
+allowed=wet|river
+cc,n=nd.label(edit,hood)
+touch=np.unique(cc[nd.binary_dilation(allowed,hood)])
+edit&=np.isin(cc,touch)
+save('islands.json',dict(omitted=int(np.sum((scope|halo)&~river&~edit))))
+trial(s,edit,allowed,'joint')

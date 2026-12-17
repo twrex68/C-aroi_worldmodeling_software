@@ -1,0 +1,28 @@
+@njit
+def transport(order,r,flux,s,w,f):
+    for i in order[::-1]:
+        if i==s:
+            flux[w]+=flux[i]*f
+            flux[r[i]]+=flux[i]*(1-f)
+        elif r[i]>=0:flux[r[i]]+=flux[i]
+@njit
+def sediment(order,r,z,flux,area,length,locked,acc,s,w,f):
+    mind=np.full(z.size,np.inf)
+    dep=0.
+    for i in order[::-1]:
+        j=r[i]
+        if j<0:continue
+        sl=(z[i]-z[j])/length[i]
+        if sl<.004 and not locked[i]:
+            supply=max(0.,flux[i]-3.*np.sqrt(acc[i])*sl)
+            add=max(0.,min(.32*supply/area[i],.25*(z[i]-z[j]),mind[i]-z[i]-.00001))
+            z[i]+=add;dep+=add*area[i];flux[i]-=add*area[i]
+        if i==s:
+            flux[w]+=flux[i]*f
+            flux[j]+=flux[i]*(1-f)
+            mind[w]=min(mind[w],z[i])
+        else:flux[j]+=flux[i]
+        mind[j]=min(mind[j],z[i])
+    return dep
+
+

@@ -1,0 +1,21 @@
+from scipy.sparse import csr_matrix
+from scipy.sparse.csgraph import dijkstra
+base=E/'nest110/nested_r1/out'
+reference=read(base/'inputs.json')
+@njit
+def grade_field(goal,h,locked,nb,D):
+    z=np.full(len(h),np.inf)
+    heap=[(0.,np.int64(0))];heappop(heap)
+    for i in np.flatnonzero(locked):
+        z[i]=h[i];heappush(heap,(z[i],i))
+    while heap:
+        v,i=heappop(heap)
+        if v!=z[i]:continue
+        for k in range(8):
+            j=nb[i,k]
+            if j<0 or locked[j]:continue
+            candidate=max(goal[j],v+.00004*D[i,k])
+            if candidate<z[j]:
+                z[j]=candidate;heappush(heap,(candidate,j))
+    return z
+

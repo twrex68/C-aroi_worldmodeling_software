@@ -1,0 +1,41 @@
+# Isolate the map sampling term where four dry grid cells support interpolation.
+with np.load(layers/'membership.npz') as f:inside=f['inside']
+z0,_=surface('regional')
+source=np.load(N/'land_r3/out/terrain.npy',mmap_mode='r')
+exterior=edit&~inside
+y,x=np.where(exterior&~nd.binary_dilation(strokes|locks|(water>0),hood))
+u=(M[1,0]*(x+org[1])+M[1,1]*(y+org[0]))/2+M[1,2]-760
+v=(M[0,0]*(x+org[1])+M[0,1]*(y+org[0]))/2+M[0,2]-1200
+iy=np.rint(u).astype(int);ix=np.rint(v).astype(int)
+safe=np.ones(len(y),bool)
+for i in (u.astype(int),u.astype(int)+1):
+    for j in (v.astype(int),v.astype(int)+1):
+        safe&=(body[i,j]==0)&~net[i,j]
+safe&=source[iy,ix]==z0[y,x]
+iy=iy[safe];ix=ix[safe]
+loc=(y[safe],x[safe])
+delta_z=nd.map_coordinates(source,[u[safe],v[safe]],order=1,output=np.float64)-z0[loc]
+draw=np.full(shape,-1,np.int32)
+draw[loc]=iy*source.shape[1]+ix
+equal=np.zeros(shape,bool)
+for d in offset:equal|=np.roll(draw,d,(0,1))==draw
+save('sampling.json',dict(dry=int(safe.sum()),repeat=int(equal[loc].sum()),delta=np.percentile(abs(delta_z),[50,95,99,100]).tolist()))
+del u,v,iy,ix,draw,equal,safe,x,y
+lat,J=chart(shape,org)
+pitch0=pitch(np.array([1410,3570]),(4340,2330),False)
+rows={}
+for name in read(au/'metrics.json'):
+    z,h=surface(name)
+    z[loc]+=delta_z
+    q,d,_=native(z,ctrl,lat,J)
+    dry=int((ctrl.flat[d[edit.ravel()]]==0).sum())
+    alt=connect_surface(z,edit,valid,pitch0,.04)
+    assert np.array_equal(alt[~edit],h[~edit])
+    _,d,_=native(alt,ctrl,lat,J)
+    dest=basin(ctrl.flat[d].reshape(shape))
+    if name=='regional':zz=dest
+    changed=edit&(ref==4)&(code(name)==6)
+    rows[name]=dict(before=dry,totals=counts(dest[edit]),p4=counts(dest.flat[p4]),core=counts(dest[pop]),original_ertu=int(changed.sum()),
+       same=int((changed&(zz==4)&(dest==6)).sum()),ertusea=int((edit&(zz==4)&(dest==6)).sum()),seaertu=int((edit&(zz==6)&(dest==4)).sum()),
+       bypass=int((edit&np.isin(ctrl.flat[d].reshape(shape),[10,12])).sum()))
+    save('results.json',rows)

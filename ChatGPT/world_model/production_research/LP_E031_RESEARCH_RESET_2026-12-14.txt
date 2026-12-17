@@ -1,0 +1,150 @@
+LP-E031     |     Research decision note     |     14 December 2026
+
+DECISION
+
+Retire repeated bank-profile fitting as the main generation strategy for this
+plain. Keep it for small repairs. Test a catchment-scale construction that
+forms tributaries, valley sides and intervening divides together. First check
+what the approved display can show on real rolling terrain.
+
+What changed my recommendation
+
+I previously recommended enforcing a minimum break along each reach. That is
+useful as a feasibility probe. It assumes the chosen sections are appropriate
+landforms. The project has yet to establish this on matched bare-earth terrain.
+A low-order draw may broaden, disappear or be strongly one-sided. The target
+is a legible hierarchy of valleys at normal light, with relief appropriate to
+each setting. Maximizing bilateral breaks risks making every draw a groove.
+
+C-053's pre-enforcement proposal had 1,417 sustained southeast breaks and
+changed 662,715 dry links. Its final terrain had 221. The proposal is neither
+an admissible solution nor a natural reference. Of 32 selected difficult
+stretches in C-054, seven supported the full target locally, nine failed even
+a relaxed test and sixteen were unresolved. Twenty-four supported a modest
+break. This shows both geometric conflicts and unused freedom. It does not
+estimate district prevalence. C-055 subsequently recovered none of those
+32 at the original stations. Across the window, C-053 retained 1,101
+six-station runs, fixed geometry 1,037 and adaptive geometry 960. Southeast
+contrast barely moved, from 1,011 to 1,012. No result identifies a single
+cause or proves that a different exact-receiver solver must fail.
+
+Read evidence/profiles53, evidence/joint54 and evidence/reach55 REPORT.md
+relative to world_model. See also production_research/LOWLAND.md, A1, and
+TERRAIN_HISTORY_ARCHITECTURE_2026-11-29.md. Both already point toward
+catchment-scale generation. No terrain, permissions or review rules changed.
+
+WHY THIS APPROACH
+
+Use the main drainage hierarchy as a design input [1]. Interpolate broad
+ridge and valley structure from controls [2]. Test a short, coarse-to-fine
+cycle of channel incision and hillslope transport on the intervening terrain
+[3–5]. Give these processes the same evolving surface. Do not assume that
+erosion alone will rescue a poor arrangement of divides. Long equilibration
+can produce regular spacing [3], one of the artifacts we want to avoid.
+Use existing landscape_incision.py and lp_plain_catchment.py as reuse
+candidates after inspecting their assumptions. No new engine is required
+for the comparison.
+
+Separate the geographic facts from the numeric routing representation.
+D8 assigns one of eight downhill directions. Grid bias is documented [6],
+but that does not prove it caused the particular marks on LP-E031. A
+continuous-direction estimate could help diagnose alignment. Substituting
+it for the final D8 verifier would invalidate the comparison.
+
+Use real examples first as calibration and validation. Example-conditioned
+synthesis [10] can propose shapes under ridge and river guidance. It adds
+a training and generalization problem and still needs exact control checks.
+Defer it. Also defer wholesale high-resolution simulation and a new renderer
+until a reference comparison isolates the failing scale.
+
+ONE DECISION SEQUENCE
+
+1. Reference check. Use two already reviewed rolling-plain bare-earth samples
+   from different landscapes, subject to masks, coverage and role. Start with
+   the US 3DEP and Spanish PNOA material in A1_REFERENCE_QUALIFICATION_2026-11-12.md.
+   Use equivalent supported extents, matched relief, slope and valley order.
+   Render at 50 m with exactly the LP light, palette, scale and no overlay.
+   Compare higher-resolution source detail where available over the same
+   physical extent. Use the first example for interpretation and reserve
+   the second as a check. Do not count missing coverage as flat ground.
+
+   Trace a few major valleys, smaller tributaries and unchannelled hollows.
+   Inspect where a hollow becomes a channel, divide-to-floor relief, valley
+   width, branching, asymmetry and continuity. Use curvature at more than
+   one scale plus longitudinal profiles [7–9]. Use the old counts for
+   comparison only. At 50 m the old grade intervals span two cells each.
+   A flank whose gradient is nearly perpendicular to the horizontal light
+   direction contributes little to shading. Stratify by aspect. Keep the
+   user's normal lighting as the sole visual decision view.
+
+   Stop if matched real valleys also disappear at 50 m. Determine whether
+   source sampling or shading is responsible before changing geography.
+   If real valleys read well but score poorly on paired breaks, flag the
+   metric for later review under the freeze and retain the existing gates.
+
+2. Only if real valleys read clearly, compare two arms of one small connected
+   catchment with a surrounding buffer. Hold out a second catchment for a
+   single transfer check if the first comparison succeeds. Give both arms
+   the same initial C-050 broad relief, protected channels, bank controls,
+   watershed memberships, crossings, outlets, stages, boundary and material
+   fields. Use the same process steps, resolution and lighting. Compare
+   with the saved C-053 image on the identical crop.
+
+   A. Enforce every C-050 dry receiver exactly.
+   B. Diagnostic only, requiring explicit authority. Preserve all of the
+      geographic controls above, including the approved tributary paths,
+      confluences and downstream destinations. Allow only incidental
+      hillslope directions inside their assigned subcatchments to evolve.
+      If the protected set cannot be identified unambiguously, omit B.
+      Report every changed link and reject any new sink or rerouted outlet.
+
+   Both arms must retain relief and C-051 texture quality. Verify the saved
+   heights independently. Use blind, reversed comparisons with controls,
+   and judge whether reviewers can follow more of the same tributary from
+   head to confluence without raking or stipple at native normal light.
+
+3. Prefer A if it succeeds. If only B succeeds, surface the drainage tradeoff
+   to the author. If neither succeeds, stop and reassess divide placement
+   and the inherited elevation field against the references. Do not run a
+   parameter series. No district rollout without a repeat on the holdout.
+
+READING AND TRANSFER LIMITS
+
+[1] Génevaux et al. (2013). Terrain Generation Using Procedural Models
+    Based on Hydrology. Hierarchical river graph and terrain construction.
+    https://perso.liris.cnrs.fr/apeytavi/website/publication/hal-01339224/
+
+[2] Esri. How Topo to Raster works. Drainage-aware interpolation based on
+    Hutchinson. A reconstruction precedent, not a tested LP generator.
+    https://doc.esri.com/en/arcgis-pro/latest/tool-reference/spatial-analyst/how-topo-to-raster-works.html
+
+[3] Perron et al. (2008). Controls on the spacing of first-order valleys.
+    https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2007JF000977
+
+[4] Physically-based analytical erosion for fast terrain generation (2024).
+    Hydrology and elevation depend on each other. Iteration can oscillate.
+    https://doi.org/10.1111/cgf.15033
+
+[5] Schott et al. (2024). Terrain Amplification using Multi-Scale Erosion.
+    Useful scale separation. No LP-specific guarantee of exact receivers.
+    https://h-schott.github.io/p/mserosion/
+
+[6] Tarboton (1997). Flow directions and contributing areas on grid DEMs.
+    https://digitalcommons.usu.edu/cee_facpub/2507/
+
+[7] Clubb et al. (2014). Objective extraction of channel heads from
+    high-resolution topographic data. Field comparison across four sites.
+    https://agupubs.onlinelibrary.wiley.com/doi/full/10.1002/2013WR015167
+
+[8] Grieve et al. (2016). Grid resolution and topographic expression.
+    Their tests span 1–30 m. The 50 m case needs direct measurement.
+    https://esurf.copernicus.org/articles/4/627/2016/
+
+[9] Passalacqua et al. (2010). A geometric framework for channel network
+    extraction from lidar. Diagnostic precedent for combining terrain shape
+    and flow evidence, not a prescription for carving the channel.
+    https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2009JF001254
+
+[10] Guérin et al. (2017). Interactive Example-Based Terrain Authoring with
+     Conditional Generative Adversarial Networks.
+     https://cs.purdue.edu/homes/bbenes/papers/Guerin17ToG.pdf

@@ -1,0 +1,20 @@
+old=E/'basins101'
+with np.load(shared/'input.npz') as f:grp=f['grp'];ports=f['ports']
+with np.load(old/'pilot_r1/out/backbone.npz') as f:links=f['link'];targets=f['receiver']
+allowed=edit|valid
+allowed.flat[links]=True
+ids=np.flatnonzero(edit).astype(np.int32)
+portids=np.flatnonzero(ports)
+strokeids=np.flatnonzero(strokes)
+core=pop&edit
+baseline=np.load(old/'verify_r1/out/base_regional.npy')
+def replay(label):
+    mode,name=label.split('_')
+    folder='pilot_r1' if name in ('regional','s173a20') else 'suite_r1'
+    a=np.load(old/'verify_r1/out'/(label+'.npy'))
+    h,_=surface(name)
+    q=np.arange(edit.size,dtype=np.int32)
+    with np.load(old/folder/'out'/(label+'.npz')) as f:q[ids]+=f['step']
+    grade(h.ravel(),ids,q)
+    close_rim(h)
+    return h

@@ -1,0 +1,80 @@
+# Only independent inflowing groups with complete shore contact. Other
+# stages, outlet groups and provisional falls remain fixed.
+with np.load(E/'shared94/build_r5/out/drawing.npz') as f:
+    O=f['origin'];H=f['joint'];I=f['river'];L=f['labels'];C=f['ctl']
+coord=np.indices(s.shape).reshape(2,-1)+o[:,None]
+uv=(M[:,:2]@(coord[::-1]/2)+M[:,2,None])[::-1]-np.array([[760],[1200]])
+iy,ix=np.rint(uv).astype(int).reshape(2,*s.shape)
+ink=net[iy,ix]
+del coord,uv
+assert not np.any(ink&halo)
+avoid=nd.binary_dilation(held|frame(s.shape)|np.isin(ctl,[4,9]),hood,iterations=2)
+contacts=read(N/'land_r3/out/controls.json')
+external=np.zeros_like(ink)
+h=s.copy()
+for row in contacts:
+    if row['outlet'] or row['receiving'] not in (1,6):continue
+    mask=(labels==row['group'])&ink&~river
+    if not mask.any():continue
+    # Reject partial groups, including strokes split by the frame.
+    if (mask&avoid).any() or not nd.binary_dilation(mask,hood)[ctl==row['receiving']].any():continue
+    cc,n=nd.label(mask,hood)
+    if n!=1:continue
+    h=connect_surface(h,mask,ctl==row['receiving'],sp,.04)
+    external|=mask
+# Construct both banks before asserting an external mapped route is usable.
+allowed=(wet|river|external)
+eligible=(ctl==0)&~avoid&~ink&np.isin(exp,[1,6])
+# Require an in-domain regional continuation before admitting a slope.
+# This avoids treating unrelated truncated watersheds as new headwaters.
+coarse=(iy+760-O[0],ix+1200-O[1])
+la,j=chart(H.shape,O,True)
+fq,fd,_=native(H,C,la,j)
+bad=np.ones(H.shape,bool)
+bad[coarse]=avoid|(ink&~(river|external))
+np.logical_or.at(bad,coarse,avoid|(ink&~(river|external)))
+bad|=np.isin(C,[4,9,11])
+bad=bad.ravel()
+while not np.array_equal(fq,fd):
+    bad|=bad[fq]
+    fq=fq[fq]
+bad|=bad[fd]
+supported=~bad.reshape(H.shape)[coarse]
+editable=eligible&(supported|nd.binary_dilation(allowed,hood))
+# Preserve the existing interior and admit connected dry support.
+# Require positive shore clearance and retain the downhill river receiver.
+# A steep reach does not require the next downstream bank to match the
+# elevation of the highest upstream sample in the stencil.
+def bank_floor():
+    floor=nd.maximum_filter(np.where(wet,h,-np.inf),3)+.10*min(sp)
+    ids=np.flatnonzero(river|external)
+    y,x=np.unravel_index(ids,s.shape)
+    lat,lon=tr.latlon(y+o[0],x+o[1])
+    best=np.zeros(len(ids))
+    arr=[]
+    for dy,dx in offset:
+        nbr=ids+dy*s.shape[1]+dx
+        lat2,lon2=tr.latlon(y+o[0]+dy,x+o[1]+dx)
+        dist=metric.gc_km(lat,lon,lat2,lon2)
+        best=np.maximum(best,np.where(allowed.flat[nbr],(h.flat[ids]-h.flat[nbr])/dist,0))
+        arr.append((nbr,dist))
+    assert np.all(best>0)
+    for nbr,dist in arr:
+        floor.flat[nbr]=np.maximum(floor.flat[nbr],h.flat[ids]-.95*best*dist+.10*min(sp))
+    return floor
+bank=bank_floor()
+h[editable]=np.maximum(h[editable],bank[editable])
+cc,n=nd.label(editable,hood)
+touch=np.unique(cc[nd.binary_dilation(allowed,hood)])
+edit=editable&np.isin(cc,touch)
+def checks(ref,tag):
+    q,r,_=native(ref,ctl,lt,jac)
+    wrong=external&(ctl.flat[r].reshape(s.shape)!=exp)
+    stats=dict(extra=counts(labels[external]),wrong=counts(labels[wrong]),bank_leaks=counts(labels.flat[np.flatnonzero(external.ravel()&~external.flat[q]&(ctl.flat[q]==0))]),
+        occupied=int((edit&scope).sum()),excess=counts(labels[(ref-s>100)&(halo|scope)]),
+        uplift=float(np.max(ref-s)),inner=float(np.max((ref-s)[scope])),over100=int(np.sum(ref-s>100)),
+        ink_delta=float(np.max((ref-s)[external])),bank_max=float(np.max(h-s)))
+    save(tag+'.json',stats)
+ref=trial(h,edit,allowed,'extended')
+checks(ref,'support')
+np.savez_compressed(out/'pre.npz',idx=np.flatnonzero(h!=s),height=h[h!=s],external=np.flatnonzero(external))

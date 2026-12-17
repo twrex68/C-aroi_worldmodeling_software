@@ -1,0 +1,41 @@
+R06   |   Regional relief, joint outlets and v14 mechanism   |   16 December 2026
+
+Result
+
+Both required outlets descend from one test lake on a saved two-dimensional surface. The three sampled inflows reach that lake. This is a bounded connectivity test. No release, production, terrain acceptance, or change to the authored map. The five courses and LP shoreline are taken from the current regional drawing through the shore79 registration. Other branches are not individually fitted. The Santhoman canal has no hydraulic role in this test. No other continent was changed.
+
+Why the historical pits appeared
+
+replay_r1 uses the 2424 by 1712 R06 crop of v13, v9 district loader in terrain mode, original v13 protection and treatment, historical partition, physical affine metric, original fabric operator (0.6 amplitude, 8 km wavelength), erosion v4 with the same ten steps, drain mode, and the range and lone mountain caps. The paired runs hold the crop and coefficients fixed. Grouped minima count equal-height connected groups only when they have no downhill neighbor or control. The same diagnostic shore substitutes and stop mask as spill80 are used for measurement. All historic protected values were unchanged in this replay.
+
+                          Closed groups    Single cells
+v13                             1076              833
+Fabric only                   168147           168061
+Fabric then erosion           166341           166257
+Fabric, erosion and caps      166285           166201
+Erosion without fabric          1121             1078
+No fabric, then erosion/caps    1119             1076
+
+The directional fabric breaks gentle continuous ground into isolated low cells before erosion. The erosion pass removes a small fraction. Caps have little net effect. This controlled replay tests the mechanism in a crop. The noise lattice starts at the crop origin, district coefficients have cropped edge support and no full-sheet flow is imported. The count does not reproduce the archived full-process v14 crop of 211524 exactly. The older high ground obstructing the southeastern route already existed in v13, separately from this pit source.
+
+Relief reconstruction
+
+region_r2/out/terrain.npz contains base, rebuilt and small. The baseline is a 6 km smoothed v13 land prior with current water levels and former water gaps sampled from nearest land. It is experimental. The rebuild uses the three current inflow traces and two outlets. The raster path drops loops and removes diagonal shortcuts. Inflows follow smoothed descending fits. Outlet longitudinal grades use a provisional power curve with exponent 1.25. Broad elevation adjustments propagate from the shore and routes over scales from 128 to 4 km before pinning the preliminary floors and raising immediate neighbors where necessary. These are diagnostic constraints at native scale. No detailed banks, hydraulic design or visual acceptance is implied.
+
+region_r1 tested additive changes. The broad adjustment alone produced 12869 strict terminal cells, with 13839 dry cells reaching the minimum height. The independent engineering review identified a baseline water issue. ablate_r1 repeats all stages with identical water stages and finds the largest blanket-fill lift already reaches 3936 m in the baseline at native y3563 x4146. The revised proportional method in region_r2 avoids the dry-ground clamp. Four ungraded dry cells remain below 0.1 m. The primary result is rebuilt, before spill corrections. The small variant fills only connected lift patches with maximum raise at most 1 m to probe sensitivity. The wholesale fill is rejected. Its maximum rise in region_r2 would be 3941 m.
+
+Joint readback
+
+verify_r1 recomputed all eight receiver alternatives from saved heights and physical step lengths independently of the generator's choice function. Exactly two shore cells lead below 272.337036 m, the experimental historical stage. Every step along the five traces passes and all five reach their intended receiver. Southern and southeastern paths have 546 and 2053 dry samples. The three inflows have 516, 290 and 407. Test pulses assigned at 10/90, 50/50 and 90/10 from the combined lake inflow area reach the receiving sea in both arms, conserving the supplied weight. These are routing tests using area as a proxy. No actual discharge split, sill height, runoff or steady-state lake level was inferred. The southeastern path receives edge-affected flow. The analytical chart in verify_r1/out/outlets.png uses grid-path lengths and separate vertical scales.
+
+Limits and unresolved conflicts
+
+The southeastern relief change extends beyond the centerline. Within 50 km of the highest baseline point along that route, median off-path dry height changed from 748 to 172 m. At 100 km it changed from 747 to 173 m. This broad lowering requires a morphology and district review. The smooth fitted profile is an engineering control only.
+
+Across the full crop the primary surface leaves 201 interior terminal cells trapping 927661 cells, compared with 138 trapping 681142 on the baseline. The largest captured area spills after just 0.0431 m of rise. The one-metre sensitivity version leaves 95 terminals and 446660 trapped. Lake contributing area changes from about 187000 to 1417000 square kilometres. These are incomplete, unstable estimates unsuitable for discharge or channel sizing.
+
+The wider river screen in trace_r1/out/traces.json finds 11508 of 44005 off-path raster samples from water-connected ink draining to interior lows before correction. At one metre 5245 still do, including 3882 in component 8. These counts include stroke width, not independent rivers. A 100 m threshold removes those blocked contacts but still sends 3337 to the frame and leaves 1785 raw ink samples blocked. Reject arbitrary threshold filling. No authoritative branch or shoreline was changed. The mismatch belongs to the generated surface.
+
+Next, use the complete connected ink graph with upstream area imports and explicit first receiving branches before fitting the regional surface. Check admissible routes or true closed basins individually by connectivity and spill burden. Keep the v14 texture out until a test can preserve low-gradient descent. Defer visual acceptance and generalized rollout.
+
+Seven supervised CPU diagnostics passed receipt checks. See jobs.csv and identities.csv. No full-sheet attempt, production edit or candidate opened.

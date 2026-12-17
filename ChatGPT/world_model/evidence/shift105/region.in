@@ -1,0 +1,130 @@
+# The physical sample and all height requests stay fixed as the solve boundary moves.
+D=E/'domain104'
+pad=136
+origin=org-pad
+size=tuple(np.array(shape)+2*pad)
+crop=np.s_[pad:-pad,pad:-pad]
+def expand(a):
+    return np.pad(a,pad)
+def lift_index(a):
+    return (a//shape[1]+pad)*size[1]+a%shape[1]+pad
+sample=lift_index(ids)
+guards=lift_index(p4)
+old_edit=expand(edit)
+old_stroke=expand(strokes)
+protected=expand(locks)
+wall=expand(face)
+floor=expand(rim)
+actual=np.load(N/'land_r3/out/terrain.npy',mmap_mode='r')
+with np.load(D/'links_r1/out/links.npz') as f:
+    verified=np.zeros_like(net);verified.flat[f['from_id']]=f['verified']
+    destination=np.zeros(net.shape,np.int16);destination.flat[f['from_id']]=f['dest']
+    assert np.all(water_z.flat[f['from_id']]>water_z.flat[f['to_id']])
+prior=np.empty(size,float);wet=np.empty(size,np.int16);new=np.zeros(size,np.int16)
+unknown=np.zeros(size,bool)
+for l in range(0,size[0],256):
+    r=min(l+256,size[0]);y,x=np.ogrid[l:r,:size[1]]
+    y=y+origin[0];x=x+origin[1]
+    i=np.rint((M[1,0]*x+M[1,1]*y)/2+M[1,2]-760).astype(int)
+    j=np.rint((M[0,0]*x+M[0,1]*y)/2+M[0,2]-1200).astype(int)
+    assert min(i.min(),j.min())>=0 and i.max()<len(net) and j.max()<net.shape[1]
+    prior[l:r]=actual[i,j]
+    wet[l:r]=body[i,j]
+    new[l:r]=np.where(verified[i,j],destination[i,j],0)
+    unknown[l:r]=net[i,j]&~verified[i,j]
+    take=verified[i,j]
+    assert np.array_equal(prior[l:r][take],water_z[i,j][take])
+assert np.array_equal(np.where(wet[crop]==9,0,wet[crop]),water)
+wet[crop]=water
+unknown|=wet==9
+unknown[old_stroke|floor|wall]=False
+new[old_stroke|floor|wall|protected]=0
+prior[crop]=np.load(shared/'regional.npy')
+verify_control(prior[crop])
+assert not (old_edit&((wet>0)|(new>0)|unknown|protected)).any()
+spacing=pitch(np.array([1410,3570]),(4340,2330),False)
+seeds=old_stroke|(new>0)|((wet>0)&(wet!=9))
+land=~(seeds|unknown|wall|floor|protected)
+bank=nd.maximum_filter(np.where(seeds,prior,-np.inf),3)+.10*min(spacing)
+control=wet.copy()
+control[new>0]=new[new>0]
+control[unknown]=13
+control[floor]=10
+control[crop][ctrl==12]=12
+control[crop][ports>0]=ports[ports>0]
+control[frame(size)]=11
+active=np.flatnonzero(control==0)
+ds=offset[:,0]*size[1]+offset[:,1]
+yy,xx=np.ogrid[:size[0],:size[1]]
+margin=np.minimum(np.minimum(yy,size[0]-1-yy),np.minimum(xx,size[1]-1-xx))-pad
+lat,lon=tr.latlon(*np.broadcast_arrays(yy+origin[0],xx+origin[1]))
+lengths=tuple(metric.gc_km(lat,lon,np.roll(lat,(-dy,-dx),(0,1)),np.roll(lon,(-dy,-dx),(0,1))).ravel() for dy,dx in offset)
+del lat,lon
+def rebuild(request,width):
+    mask=land&~frozen&(margin>=4-width)
+    cc,_=nd.label(mask,hood)
+    hit=np.unique(cc[nd.binary_dilation(seeds,hood)&mask])
+    mask&=np.isin(cc,hit)
+    assert (mask|frozen).flat[sample].all()
+    z=request.copy();z[frozen]=preserved
+    z[mask]=np.maximum(z[mask],bank[mask])
+    sol=connect_surface(z,mask,seeds,spacing,.04)
+    close_rim(sol[crop])
+    assert np.array_equal(sol[~(mask|wall)],z[~(mask|wall)])
+    return sol,mask
+def check(z,mask,width,name):
+    verify_control(z[crop])
+    assert np.array_equal(z[seeds|protected|floor],prior[seeds|protected|floor])
+    q,g=steppaths(z.ravel(),active,ds,lengths)
+    dest=ends(q)
+    end=dest[sample];a=control.flat[end]
+    first=q.copy();index=np.flatnonzero(old_stroke);first[index]=index
+    first=ends(first)[sample]
+    dry=a==0
+    m=margin.flat[end[dry]]
+    diff=z.flat[sample]-request.flat[sample]
+    codes=control.flat[dest[mask.ravel()]]
+    global frozen, catchment, preserved
+    current_p2=(control.flat[dest]==12).reshape(size)
+    if width==-1:
+        catchment=current_p2
+        frozen=nd.binary_dilation(catchment,hood)
+        # Retain the winning slope for every exterior neighbor so a changed
+        # competitor cannot direct it across the protected catchment.
+        fringe=np.flatnonzero(frozen&~catchment)
+        frozen.flat[q[fringe]]=True
+        preserved=z[frozen].copy()
+        assert not catchment.flat[sample].any()
+    else:
+        assert np.array_equal(catchment,current_p2),int(np.sum(catchment!=current_p2))
+        assert np.array_equal(z[frozen],preserved)
+    stats=dict(p2=int(catchment.sum()),frozen=int(frozen.sum()),width=width,construction=int(mask.sum()),dry=int(dry.sum()),dry_locations=len(np.unique(end[dry])),near_old=int((abs(m)<=4).sum()),near_moved=int((abs(m+width)<=4).sum()),destinations=counts(a),guard=counts(control.flat[dest[guards]]),constructed=counts(codes),fork=int(np.isin(a,[25,26]).sum()),ertu_arms=counts(expand(grp).flat[first][np.isin(expand(grp).flat[first],[91,92])]),raised=int((diff>0).sum()),mean_lift=float(diff.mean()),peak_lift=float(diff.max()),negative=int((diff<0).sum()),strokes=counts(control.flat[dest[index]]),new=int((new.flat[first]>0).sum()))
+    stats['violations']=int(np.isin(codes,[10,12]).sum())
+    return a,end,stats
+def compare_pair(a,b):
+    valid=(a!=0)&(b!=0)&~np.isin(a,[11,13])&~np.isin(b,[11,13])
+    return dict(common=int(valid.sum()),changed=int(((a!=b)&valid).sum()),basins=int(((basin(a)!=basin(b))&valid).sum()),recovered=int(((a==0)&valid_dest(b)).sum()),lost=int(((b==0)&valid_dest(a)).sum()))
+def valid_dest(a):return ~np.isin(a,[0,10,11,12,13])
+report={}
+for name in cases:
+    request=prior.copy()
+    request.flat[sample]=np.load(layers/(name+'.npy'))
+    trials={};report[name]=trials
+    rows={};terminal={}
+    for w in widths:
+        if w==-1:
+            z=prior.copy();z[crop]=np.load(E/'relief99/vary_r1/out'/(name+'.npy'));mask=old_edit
+        else:z,mask=rebuild(request,w)
+        a,end,s=check(z,mask,w,name)
+        if w!=-1:
+            s['comparison']=compare_pair(rows[-1],a)
+            if w>0:s['shift']=compare_pair(rows[0],a)
+        trials[w]=s;rows[w]=a;terminal[w]=end
+        save('summary.json',report)
+        assert s['violations']==0 and s['guard']=={1:2000} and not np.isin(a,[10,12]).any()
+        if w==max(widths):
+            np.save(out/(name+'.npy'),z)
+    np.savez_compressed(out/(name+'.npz'),**{'code'+str(k):v for k,v in rows.items()},**{'end'+str(k):v for k,v in terminal.items()})
+
+
+

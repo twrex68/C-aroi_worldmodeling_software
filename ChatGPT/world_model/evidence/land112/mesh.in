@@ -1,0 +1,45 @@
+def adjacent(y,x,delta):
+    key=y*100000+x
+    j=np.argsort(key)
+    target=key[:,None]+delta[:,0]*100000+delta[:,1]
+    ix=j[np.searchsorted(key[j],target).clip(max=len(y)-1)]
+    return np.where(key[ix]==target,ix,-1)
+def refine(data):
+    y,x,h,a,pin=data
+    i,d=np.where((nb:=adjacent(y,x,offset[4:]))>=0)
+    j=nb[i,d]
+    # One diagonal through each face. Keep the lower endpoint to preserve
+    # descent for the competing high corners. No imposed channel cuts.
+    my=y[i]+y[j];mx=x[i]+x[j];key=my*100000+mx
+    rank=np.lexsort((h[i]+h[j],np.minimum(h[i],h[j]),key))
+    take=rank[np.r_[True,np.diff(key[rank])!=0]]
+    i=i[take];j=j[take]
+    def build(i,j):
+        return np.r_[2*y,y[i]+y[j]],np.r_[2*x,x[i]+x[j]],np.r_[h,(h[i]+h[j])/2]
+    Y,X,H=build(i,j)
+    nb=adjacent(Y,X,offset)
+    ok=((nb>=0)&(H[nb]<H[:,None])).any(1)[len(h):]
+    # Omit unsupported level midpoints before splitting the parent areas.
+    assert np.all(h[i[~ok]]==h[j[~ok]])
+    i=i[ok];j=j[ok]
+    Y,X,H=build(i,j)
+    part=a/(1+.5*np.bincount(np.r_[i,j],minlength=len(h)))
+    A=np.r_[part,.5*(part[i]+part[j])]
+    assert abs(A.sum()-a.sum())<1e-6
+    return Y,X,H,A,np.r_[pin,pin[i]&pin[j]]
+def geometry(data,factor,sink):
+    y,x,h,a,pin=data
+    nb=adjacent(y,x,offset)
+    lat,lon=tr.latlon(y/factor,x/factor)
+    D=1000*metric.gc_km(lat[:,None],lon[:,None],lat[nb],lon[nb])
+    D[nb<0]=np.inf
+    assert D.min()>0
+    def route(z):
+        grade=(z[:,None]-z[nb])/D
+        d=grade.argmax(1);ii=np.arange(len(z));r=nb[ii,d]
+        assert np.array_equal(np.flatnonzero(grade[ii,d]<=0),[sink])
+        r[sink]=-1
+        return r,D[ii,d],d
+    return route,nb,D
+inputs={}
+paths=[src/'erosion_r3/out'/f'{n}.npz' for n in ('s173a5_4','s173a5_2','s173a5_6','s461a20_4','s461a20_2')]

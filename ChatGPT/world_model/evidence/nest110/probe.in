@@ -1,0 +1,10 @@
+for file in paths:
+    data,p,sink,info=setup(file)
+    inputs[file.stem]=info
+    info['sizes']=[]
+    for f in [1,2,4]:
+        if f>1:data=refine(data)
+        info['sizes'].append(len(data[0]))
+        save('inputs.json',inputs)
+        route,nb,D=geometry(data,f,sink)
+        route(data[2])

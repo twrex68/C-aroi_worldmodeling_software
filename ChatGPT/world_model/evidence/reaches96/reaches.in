@@ -1,0 +1,97 @@
+# Extract the graph once from the shared guide. Only terminal stroke whiskers
+# below the sustained-branch test of overlap95 are left as lateral samples.
+from scipy.interpolate import PchipInterpolator
+with np.load(E/'shared94/build_r5/out/drawing.npz') as f:
+    H=f['joint'];O=f['origin'];C=f['ctl'];L=f['labels'];I=f['river']
+ll,j=chart(H.shape,O,True)
+p,_,_=native(H,C,ll,j)
+ids=np.flatnonzero(I)
+order=ids[np.argsort(H.flat[ids])[::-1]]
+arm=np.zeros(H.size,int)
+for a in order:arm[p[a]]=max(arm[p[a]],1+arm[a])
+core=I.ravel()&(arm>=5)
+degree=np.bincount(p[core],minlength=H.size)
+# Retain highest upstream continuation to each sustained tip.
+tips=np.flatnonzero(core&(degree==0))
+longest=np.full(H.size,-1)
+for a in order:
+    if arm[p[a]]==1+arm[a]:longest[p[a]]=a
+for a in tips:
+    while longest[a]>=0:
+        a=longest[a];core[a]=True
+degree=np.bincount(p[core],minlength=H.size)
+starts=np.flatnonzero(core&(degree!=1))
+junctions=np.flatnonzero(core&(degree>=2))
+vertex=np.full(H.size,np.nan)
+vertex[starts]=H.flat[starts]
+lines=[];stats=[]
+for a in starts:
+    chain=[a,p[a]]
+    while core[chain[-1]] and degree[chain[-1]]==1:chain.append(p[chain[-1]])
+    seq=np.array(chain)
+    d=km(seq,H.shape,O,True)
+    # Keep measured endpoint controls and sample interior relief at physical
+    # stations. No duplicate elevation variables for incident reaches.
+    b=seq[-1]
+    if not core[b]:
+        assert C.flat[b] in (1,6)
+        vertex[b]=H.flat[b]
+    knots=np.unique(np.r_[0,np.searchsorted(d,np.arange(20,d[-1],20)),len(seq)-1])
+    z=PchipInterpolator(d[knots],H.flat[seq[knots]])(d)
+    z[[0,-1]]=vertex[[a,b]]
+    assert np.all(np.diff(z)<0) and np.isnan(vertex[seq[1:-1]]).all()
+    vertex[seq]=z
+    lines.append(seq)
+    stats.append(dict(id=len(lines),group=L.flat[a],src=a,dst=b,head=z[0],end=z[-1],km=d[-1],samples=len(seq)))
+assert np.isfinite(vertex[core]).all()
+table('reaches.csv',stats)
+# Keep the special controls as a separate directed graph at their exact
+# drawing coordinates. Ordinary single-receiver slopes cannot encode the fork.
+context=np.load(E/'valley87/floor_r1/out/relief_mid.npy')
+context_o=np.array([1330,3200])
+special={}
+for key in ('upstream','West','sea','East','Northeast'):
+    xy=np.array(paths[key])
+    elevations=context[tuple((xy-context_o).T)]
+    assert np.all(np.diff(elevations)<0)
+    special[key]=np.column_stack((xy,elevations))
+assert np.array_equal(special['upstream'][-1],special['West'][0]) and np.array_equal(special['West'][0],special['sea'][0])
+np.savez_compressed(out/'graph.npz',node=np.flatnonzero(core),parent=p[core],height=vertex[core],contacts=np.unique(p[core][~core[p[core]]]),junction=junctions,origin=O,shape=H.shape,**special)
+# Native raster sampling. Stamp the same physical segment chain through the
+# interior of the ink, then let the surrounding width drain toward it.
+def sample_graph():
+    total=np.zeros(s.size);weight=np.zeros(s.size)
+    for seq in lines:
+        pos=lift(np.array(np.unravel_index(seq,H.shape))+O[:,None])-o[:,None]
+        t=np.arange(0,len(seq)-1,.125)
+        t=np.r_[t,len(seq)-1]
+        cells=np.rint([np.interp(t,np.arange(len(seq)),v) for v in pos]).astype(int)
+        idx=np.ravel_multi_index(tuple(cells),s.shape)
+        z=np.interp(t,np.arange(len(seq)),vertex[seq])
+        inside=river.flat[idx]&(labels.flat[idx]==L.flat[seq[0]])
+        np.add.at(total,idx[inside],z[inside]);np.add.at(weight,idx[inside],1)
+    sampled=np.where(weight>0,total/np.maximum(weight,1),np.nan)
+    return sampled.reshape(s.shape)
+target=sample_graph()
+sampled=np.isfinite(target)
+# Lateral interpolation stays inside the same connected river.
+water=s.copy()
+for k in np.unique(labels[river]):
+    mask=river&(labels==k)
+    anchor=mask&sampled
+    yy,xx=np.where(mask)
+    sl=np.s_[yy.min():yy.max()+1,xx.min():xx.max()+1]
+    ii=nd.distance_transform_edt(~anchor[sl],sampling=sp,return_distances=False,return_indices=True)
+    values=target[sl][tuple(ii)]
+    water[sl][mask[sl]]=values[mask[sl]]
+raw=water.copy()
+for k in np.unique(labels[river]):
+    mask=river&(labels==k)
+    water=connect_surface(water,mask,ctl==np.unique(exp[mask]).item(),sp,.04)
+np.savez_compressed(out/'stroke.npz',raw=raw[river],height=water[river],sampled=sampled[river])
+def summary(a):return np.percentile(abs(a),[50,90,99,100]).tolist()
+q,r,_=native(water,ctl,lt,jac)
+def report(h):
+    return dict(n=int(h.sum()),correction=summary(water[h]-raw[h]),over1=int(((water-raw)[h]>1).sum()),moved=summary(water[h]-s[h]))
+save('reach.json',dict(reaches=len(lines),junctions=len(junctions),nodes=int(core.sum()),miss=int(np.sum(ctl.flat[r[river.ravel()]]!=exp[river])),
+    absent=int(np.sum(river.ravel()&~river.flat[q]&(ctl.flat[q]==0))),all=report(river),spine=report(sampled)))

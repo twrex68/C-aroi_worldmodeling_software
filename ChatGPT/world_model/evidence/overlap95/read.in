@@ -1,0 +1,53 @@
+home=E/'overlap95'
+folder=home/'extend_r2/out'
+h=s.copy()
+with np.load(folder/'pre.npz') as f:
+    h.flat[f['idx']]=f['height'];extra=f['external']
+with np.load(folder/'extended.npz') as f:h.flat[f['idx']]=f['height']
+assert not np.any((h!=s)&(river|(ctl!=0)|nd.binary_dilation(held,hood)))
+y,x=np.indices(h.shape)+o[:,None,None]
+la,lo=tr.latlon(y,x)
+q,r,best=route(h)
+d=ctl.flat[r].reshape(s.shape)
+hit=held.ravel().copy()
+jump=q.copy()
+while not np.array_equal(jump,r):
+    hit|=hit[jump];jump=jump[jump]
+hit|=hit[r]
+assert not hit[scope.ravel()].any()
+assert np.all(d.flat[pix]==1)
+mapped=river.copy();mapped.flat[extra]=True
+assert not np.any(mapped&(d!=exp))
+assert not np.any(mapped.ravel()&~mapped.flat[q]&(ctl.flat[q]==0))
+assert not np.any(scope&~np.isin(d,[0,1,6]))
+unresolved=(d==0)&scope
+end,weights=np.unique(r[unresolved.ravel()],return_counts=True)
+uv=np.rint(M[:,:2]@(np.stack([x.flat[end],y.flat[end]])/2)+M[:,2,None]).astype(int)[::-1]-np.array([[760],[1200]])
+report=dict(four=counts(d[four]),all=counts(d[scope]),P4=counts(d.flat[pix]),mapped=int(mapped.sum()),extra=len(extra),
+    changed=int(np.sum(scope&(exp!=d)&(d!=0))),n_sinks=len(end),terminal_groups=counts(labels.flat[end]),
+    starts_by_terminal_group=counts(np.repeat(labels.flat[end],weights)),in_river=int(net[tuple(uv)].sum()),
+    inside=int(scope.flat[end].sum()),over100=[],panels={})
+for i in np.flatnonzero(h-s>100):
+    j=q[i]
+    report['over100'].append(dict(yx=location(i,h.shape,o),prior=s.flat[i],after=h.flat[i],label=int(labels.flat[i]),
+        destination=int(d.flat[i]),receiver=h.flat[j],grade=best.flat[i],mapped_receiver=bool(mapped.flat[j])))
+for width in [512,384]:
+    cross=scope.ravel()&((y.ravel()-o[0])//width!=(y.flat[q]-o[0])//width)
+    assert np.all(h.ravel()[cross]>h.flat[q[cross]])
+    report['panels'][width]=int(cross.sum())
+save('verification.json',report)
+table('terminal.csv',[dict(y=int(y.flat[i]),x=int(x.flat[i]),n=n,group=int(labels.flat[i]),water=int(exp.flat[i]),ink=bool(mark))
+    for i,n,mark in zip(end,weights,net[tuple(uv)])])
+# Inspect the shoulder of the largest profile obstruction on the drawing.
+with np.load(E/'shared94/build_r5/out/drawing.npz') as f:H=f['joint'];O=f['origin'];I=f['river'];C=f['ctl']
+ll,jac=chart(H.shape,O,True)
+flow,_,_=native(H,C,ll,jac)
+audit=[]
+for pt in ([3657,4567],[3666,4570]):
+    u=(M[:,:2]@(np.array(pt[::-1])/2)+M[:,2])[::-1]-O
+    y0,x0=np.rint(u).astype(int)
+    subset=np.s_[y0-2:y0+3,x0-2:x0+3]
+    i=np.ravel_multi_index(tuple(np.array(pt)-o),s.shape)
+    audit.append(dict(point=pt,station=(u+O).tolist(),raw=profile[np.searchsorted(np.flatnonzero(river),i)],fitted=s.flat[i],
+        ink=np.where(I[subset],H[subset].round(2),-1).tolist()))
+save('stations.json',audit)

@@ -1,0 +1,34 @@
+native_controls()
+source=E/'rotate88/rotate_r2/out'
+summary={}
+for pitch in (6,3):
+    key='R06'+str(pitch)
+    experiment('R06',pitch)
+    def get(folder,angle,mode):
+        with np.load(folder/f'{key}_{angle}_0_{mode}.npz') as data:
+            return data['station'],data['terminal']
+    sets=[]
+    for folder in [source,out]:
+        for angle in [0,22.5]:
+            for mode in ['raw','spill']:
+                point,t=get(folder,angle,mode)
+                if sets:assert np.array_equal(point,prev)
+                prev=point
+                sets.append(t)
+    common=np.all(np.array(sets)!=9,axis=0)
+    rebuilt,old=[np.array(d)[:,common] for d in [sets[:4],sets[4:]]]
+    def report(t):
+        return dict(raw_trapped=float(np.mean(t[0]==0)),raw_rotation=float(np.mean(t[0]!=t[2])),
+                    conditioned_rotation=float(np.mean(t[1]!=t[3])))
+    summary[key]=dict(n=int(common.sum()),rebuilt=report(rebuilt),original=report(old),
+        construction=float(np.mean(rebuilt[1]!=old[1])),construction_rotated=float(np.mean(rebuilt[3]!=old[3])))
+    save('contrast.json',summary)
+z,t,lines,origin=region('R06')
+for k,line in lines.items():t[tuple(line.T)]=1 if k<20 else 2
+for edge in [t[0],t[-1],t[:,0],t[:,-1]]:edge[edge==0]=9
+delta=offset[:,0]*z.shape[1]+offset[:,1]
+h=fill(z.ravel(),t.ravel(),delta)
+diff=h-z.ravel()
+pos=np.array([3563,4146])-origin
+summary['native_control']=dict(peak=float(diff.max()),at_rebuilt_extreme=float(diff.reshape(z.shape)[tuple(pos)]),over100=int((diff>100).sum()))
+save('contrast.json',summary)

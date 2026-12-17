@@ -1,0 +1,28 @@
+source=v13()
+with np.load(RF/'heights_v13_20260920_v3/lp_elev_v13_aux.npz') as f:base=f['base']
+with np.load(RF/'ranges_20260918_v3/lp_ranges.npz') as f:mount=f['range_mnt']
+with np.load(N/'graph_r2/out/graph.npz') as f:groups=f['group']
+actual=np.load(N/'land_r3/out/terrain.npy',mmap_mode='r')
+with np.load(RF/'basin_inventory2_20261004_w1_lp/lp_depression_labels.npz') as f:
+    p4=np.array(np.where(f['labels']==4670))
+z,t,origin,l,j=layout('R06')
+_,r,_=native(z,t,l,j)
+with np.load(E/'spills91/guard_r1/out/edits.npz') as f:held=np.isin(r,f['held']).reshape(z.shape)
+assert held.sum()==9560
+def project(p):return np.rint(M[:,:2]@(p[::-1]/2)+M[:,2,None]).astype(int)[::-1]-np.array([[760],[1200]])
+protected=np.zeros(body.shape,bool)
+protected[tuple(project(np.array(np.where(held))+origin[:,None]))]=True
+box=np.array([760,1200])
+lat,J=chart(body.shape,box,True)
+sinks=body.astype(int)
+sinks[frame(body.shape)]=11
+q,root,_=native(actual,sinks,lat,J)
+pixels=np.unique(np.ravel_multi_index(tuple(project(p4)),body.shape))
+assert np.all(sinks.flat[root[pixels]]==1)
+# First river group determines the test watershed, never the proposed route.
+q0=q.copy()
+idx=np.flatnonzero(net)
+q0[idx]=idx
+first=ends(q0)
+watershed=(groups.flat[first]==62).reshape(body.shape)&(body==0)
+del first,q0,lat

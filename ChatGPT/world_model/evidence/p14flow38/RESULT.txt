@@ -1,0 +1,44 @@
+C-038    Tributary shoulders and riverbanks on P14    13 December 2026
+
+Compare C-037 and C-038 at 50 m pitch under matched northwest light in
+COMPARE.html. The controller card still has historical mountain and canyon
+labels. This test covers P14 and synthetic river plains only.
+
+Method
+Contributing area identifies small and large tributaries in the current
+terrain. Differences between their narrow and broad influence fields
+shape swales and shoulders. Existing relief reduces the correction.
+Wetted-edge distance guides the bank, leaving openings at major receivers.
+The district solver accepts a variable minimum rise where edits are allowed.
+The original constant grade remains the default for existing callers.
+If an upstream protected path is blocked, the dispatcher can restore its
+prior route and fall back to the original grade to preserve fixed heights.
+No river station, orientation, district ID or world coordinate enters
+floodplain_relief.refine. The dispatcher supplies the P14 mask and contact.
+
+Evidence
+All 15 saved checks passed. Both replay orders and the interrupted restart
+match. All 3,003,719 dry samples drain to connected water. The 24,538
+changed local receivers preserve the watershed and both crossings.
+Protected heights, channel path, water stages and bed are exact. The
+95th percentile contact step stayed at 5.36 m. The largest elevation
+change was 12.96 m. No other district was built.
+
+Flat samples stayed at 15 through final routing. Smooth samples increased
+from 293 to 622 in routing, below 1,535 on C-037. The largest smooth patch
+still spans 133 samples, previously 143. Low banks can include legitimate
+tributary openings. Threshold counts do not establish visual acceptance.
+
+Transfer
+The same physical parameters were tested on 15 synthetic cases spanning
+five river shapes and three pitches. All gained relief and had strictly
+descending dry paths after routing. Tests also check repeatability and
+unchanged wet and excluded proposal heights. These are nearly level,
+constant-stage fixtures without district routing. Magnitudes depend on
+resolution. They establish reuse across these geometries, not calibration
+to natural rivers. Catchment area is truncated at the input boundary.
+
+Five terrain jobs used 65.06 owner seconds plus 1.52 for the blind packet.
+The gate left 25 unlocated rows and 15 unresolved route extents untested.
+The one-candidate release is complete. No wider rollout or author acceptance.
+Both blind controls passed. Visual ranked C-038 better. Goal passed for progress. Test a second real district before wider use.

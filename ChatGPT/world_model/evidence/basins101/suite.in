@@ -1,0 +1,11 @@
+pilot=E/'basins101/pilot_r1/out'
+with np.load(pilot/'backbone.npz') as f:
+    held=np.zeros(edit.size,bool);held[f['held']]=True
+    assert np.array_equal(np.flatnonzero(links),f['link'])
+with np.load(pilot/'base_regional.npz') as f:
+    prior=np.arange(edit.size,dtype=np.int32)
+    prior[edit.ravel()]+=f['step']
+for label in read(au/'metrics.json'):
+    if label in ('regional','s173a20'):continue
+    run_case(label,'free')
+    run_case(label,'shared',held,prior)

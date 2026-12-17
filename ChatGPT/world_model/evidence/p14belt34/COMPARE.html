@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P14 · Floodplain sequence</title>
+<style>
+body{max-width:1320px;margin:auto;background:#f6f4ed;color:#173738;font:17px/1.5 'Segoe UI',sans-serif;padding:2vw}
+h1,h2{line-height:1.14}h1{font-size:clamp(28px,3.5vw,46px);margin:.3em 0}
+header{border-bottom:1px solid #b8c7c2}main,footer{display:grid;grid-template-columns:2fr 1fr;gap:2vw;margin-top:1.5em}
+img{width:100%;display:block}a{color:#006868;font-weight:600}
+small{letter-spacing:.12em}aside{border-left:1px solid #bdc8bf;padding:0 2vw}aside h2{margin-top:0}
+button{padding:.65em 1em;border:1px solid #006868;color:#006868;background:transparent;cursor:pointer;font:inherit;border-radius:4px;margin-bottom:.5em}
+button[aria-pressed=true]{background:#006868;color:white}label{display:block;margin:.6em 0}
+canvas{display:block;width:100%;image-rendering:pixelated}table{border-collapse:collapse;width:100%;text-align:right}
+td,th{padding:.55em .3em;border-bottom:1px solid #cdd5c8}th:first-child,td:first-child{text-align:left}
+@media(max-width:900px){main,footer{display:block}aside{border:0;padding:0;margin-top:1em}}
+</style>
+<header><small>13 DEC 2026 &nbsp; / &nbsp; P14 &nbsp; / &nbsp; C-034</small>
+<h1>How much of the floodplain survives drainage fitting?</h1>
+<p>Compare the same 16 × 8 km window at the E002 to E023 crossing. Each cell spans 50 m. North is up and light comes from the northwest.</p></header>
+<main><section>
+<div id="buttons"><button aria-pressed="true">C-032 baseline</button> <button aria-pressed="false">Before drainage</button> <button aria-pressed="false">C-034 fitted</button></div>
+<canvas width="640" height="320" aria-label="Bare ground at the selected build stage"></canvas>
+<label><input type="checkbox"> Show local height tint and 12× slope shading</label>
+<p id="desc" aria-live="polite"></p>
+<a href="prefix_r3/out/STAGES.png">See all three stages together</a> · <a href="prefix_r3/out/COMPARISON.png">Open the full window and sections</a>
+</section><aside>
+<h2>Normal-light contrast</h2>
+<p>The spread between the 5th and 95th percentiles of brightness on dry banks within 200 m of the channel, on a 0–255 scale.</p>
+<table><tr><th>Stage</th><th>Spread</th></tr><tr><td>C-032</td><td>4.33</td></tr><tr><td>Before drainage</td><td>6.00</td></tr><tr><td>C-034</td><td>6.00</td></tr></table>
+<p>Median bank rise in the first 100 m went from 1.30 m to 2.74 m. The main bend remains faint. Compare the broad low ground before and after fitting.</p>
+<a href="verify_r2/out/VERIFY.json">Independent checks</a> · <a href="RESULT.txt">Build notes</a></aside></main>
+<footer><div><h2>Reading the bank sections</h2>
+<p>The profiles run north to south across the river, 1 km west and east of the crossing. Orange is C-032. Teal is C-034. The local height tint measures metres above or below the nearest channel stage.</p>
+<a href="prefix_r3/out/COMPARISON.png"><img src="prefix_r3/out/PREVIEW.png" alt="Full plate with paired sections"></a></div>
+<aside><h2>F3 reference</h2><a href="../c00409/candidate_r2/out/F3-UNCHANGED.png"><img src="../c00409/candidate_r2/out/F3-UNCHANGED.png" alt="F3 coast"></a>
+<p>This coastal example shares the 50 m pitch. Its high relief and visible water limit comparisons with the exposed riverbed.</p></aside></footer>
+<script>
+const pic=new Image(), ctx=document.querySelector('canvas').getContext('2d'), buttons=[...document.querySelectorAll('button')], box=document.querySelector('input');
+let step=0;
+function draw(){
+buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===step)));
+if(pic.naturalWidth)ctx.drawImage(pic,box.checked?707:32,185+352*step,640,320,0,0,640,320);
+document.getElementById('desc').textContent=['The starting surface. Follow the broad low strip across the central bend.','The proposed bank, inner bar and terrace. This intermediate surface has no guarantee of drainage.','The fitted heights preserve the original drainage directions. Compare the outer bank at the central bend with the baseline.'][step];}
+buttons.forEach((b,i)=>b.onclick=()=>{step=i;draw()}); box.onchange=draw; pic.onload=draw; pic.src='prefix_r3/out/STAGES.png';
+</script></html>

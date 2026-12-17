@@ -1,0 +1,44 @@
+# Read back strict descent on the joined raster. The legacy observation edge
+# and all external ordinary cells participate like any other land cell.
+exterior=(kind==0)
+exterior[box]=edge&(kind[box]==0)
+ext=np.flatnonzero(exterior)
+ey,ex=np.unravel_index(ext,whole)
+ey+=start[0];ex+=start[1]
+ela,elo=tr.latlon(ey,ex)
+extlen=tuple(metric.gc_km(ela,elo,*tr.latlon(ey+dy,ex+dx)) for dy,dx in offset)
+del ey,ex,ela,elo
+@njit
+def joinq(local,sz,begin,width,ext,dist,d,z):
+    q=np.arange(z.size,dtype=np.int32)
+    for i in range(local.size):
+        j=local[i]
+        if i!=j:
+            ii=(i//sz+begin[0])*width+i%sz+begin[1]
+            q[ii]=(j//sz+begin[0])*width+j%sz+begin[1]
+    for k in range(len(ext)):
+        i=ext[k];best=0.
+        for t in range(8):
+            j=i+d[t];s=(z[i]-z[j])/dist[t][k]
+            if s>best:best=s;q[i]=j
+    return q
+@njit
+def certify_walk(q,z):
+    root=np.full(q.size,-1,np.int32)
+    for i in range(q.size):
+        j=i
+        while root[j]<0 and q[j]!=j:
+            assert z[j]>z[q[j]]
+            j=q[j]
+        if root[j]<0:root[j]=j
+        target=root[j]
+        j=i
+        while root[j]<0:
+            root[j]=target;j=q[j]
+    return root
+def code_counts(x):
+    return dict(dry=int((x==0).sum()),edge=int((x==11).sum()),blocked=int(np.isin(x,[10,12,13]).sum()))
+def index_paths(z):
+    local,_=steppaths(z[box].ravel(),active,ds,lengths)
+    q=joinq(local,size[1],begin,whole[1],ext,extlen,step,z.ravel())
+    return q,certify_walk(q,z.ravel())

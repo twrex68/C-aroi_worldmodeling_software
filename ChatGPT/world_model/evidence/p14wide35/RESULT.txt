@@ -1,0 +1,51 @@
+C-035 restart verification completed on 13 December 2026. The saved build_r3 surface is unchanged. resume_r2 restored all three original shards and reproduced both 30 and 80 km orders bit for bit. All 12,849 and 5,048 shared reads matched. verify_r1/out/VERIFY.json passed 14 checks and bound the claims. The follow-up used 27.514 owner seconds. The historical failed close remains in the frozen controller. No visual acceptance is implied.
+
+Original close record follows.
+
+C-035    Three-scale P14 valley    13 December 2026
+Failed at restart verification. Diagnostic images only. Retain C-034.
+See COMPARE.html or prefix_r3/out/Rebuilt_NW.png for the 32 km normal-light view.
+No blind verdict, terrain acceptance or rollout.
+
+The parent is the digest-bound C-034 build_r2. A broad corridor and inherited
+relief determine terrace positions and the margins of the low hills. Shifted
+river paths give possible abandoned swales. Bend curvature defines bars and
+cut banks. Eight passes of area-driven incision, excavation, local filling
+and hillslope transport allow dry runoff to change. These are hypotheses,
+not surveyed former channels or calibrated erosion rates. The parent river
+course, submerged ground and stage are carried unchanged by construction.
+
+The 151 and 301 grid tests and previous bank controls ran before each build.
+The first pass formed a straight ridge and altered 870 exterior heights. The
+second retained exterior heights but admitted a diagonal crossing. The third
+protected stepped wet approaches and varied the minimum spill grade. It
+retains some smooth infill, a faint line north of the crossing, and a broad
+central strip. Relief increased substantially. The largest local elevation
+change is 324.54 m, requiring visual judgment about the district character.
+The 130.17 m maximum net rise from the proposal includes drainage processing.
+
+Saved evidence for build_r3
+SURFACE.npz SHA-256 549cd1d50b1952fefc73ce11eb30d306b4d0df6a8f9717ee8ff1975b08a40b2f
+The builder reports 406,509 heights changed and 330,511 changed local dry
+directions on its positive-weight support. prefix_r3/out/EXTERIOR.json
+confirms zero exterior height changes. READBACK.json independently recovers
+11,171 axis points and the district and marine crossings. All 3,003,719 dry
+samples reach connected water, all 77,612 wet samples connect to the sea and
+neither direction has unintended dry district crossings. The 410,881-cell
+review window is connected. No new channel-width feedback was applied.
+
+Diagnostic failure
+The first three saved shards were loaded during resume_r1. The writer loop
+in dispatch.py assigns a packed writer selection to mask, overwriting the
+641 by 641 mask captured by project(). The first reassembly therefore passed
+a 3,081,331-element vector to dissect with a 641-square water array. See
+resume_r1/out/FAILURE.txt. No completed replay comparison or VERIFY.json.
+The two fixes are spent. For a new authorization, separate the writer
+selection from the grid mask and test the restart path on manufactured
+arrays. Replay the unchanged saved build and independently verify the fixed
+channel, claims, protected crossings and both tile orders before review.
+
+Ten owners including the failure used 92.18 seconds. See jobs.csv and
+identities.csv for receipts. The gate warns of 25 unlocated obligations
+and 15 unresolved route extents. Evidence applies only to the declared
+P14 window and existing route.

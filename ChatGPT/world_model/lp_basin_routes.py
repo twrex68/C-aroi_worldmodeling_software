@@ -60,8 +60,11 @@ def resolve_basin_routes(registry_rows):
         _require(type(label) is int and label > 0, f'{basin} needs a positive native label')
         _require(basin not in by_basin and label not in by_label, f'Duplicate LP basin or native label: {basin}')
         status, legs = route['ledger_status'], route['legs']
-        leg_counts = {'chain': 1, 'split_two_outlets': 2, 'endorheic': 0, 'exempt_riftlands': 0}
+        leg_counts = {'chain': 1, 'split_two_outlets': 2, 'endorheic': 0, 'unconstrained': 0, 'exempt_riftlands': 0}
         _require(isinstance(legs, list) and leg_counts.get(status) == len(legs), f'{basin} inconsistent status or legs')
+        if status == 'unconstrained':
+            _require((basin, label, route.get('historical_ledger_status')) == ('P2', 5693, 'endorheic'),
+                     'Only the withdrawn P2 closure has an unconstrained disposition')
         if legs:
             _require(route.get('corridor_status') == 'unresolved', f'{basin} lacks the schematic corridor status')
         by_basin[basin] = dict(native_label=label, source_obligation=oid, status=status, legs=deepcopy(legs),
@@ -96,6 +99,8 @@ def resolve_basin_routes(registry_rows):
                      f'{basin} receiver name and native label must identify the same basin')
             _require(by_basin[target]['status'] != 'exempt_riftlands',
                      f'{basin} cannot claim a surface terminal through exempt basin {target}')
+            _require(by_basin[target]['status'] != 'unconstrained',
+                     f'{basin} cannot claim a terminal through unconstrained basin {target}')
             for terminal in follow(target, (*upstream, basin)):
                 ends.append(dict(terminal, basin_chain=[basin, *terminal['basin_chain']]))
         if node['status'] == 'split_two_outlets':

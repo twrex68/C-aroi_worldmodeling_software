@@ -1,0 +1,40 @@
+old=E/'basin97/trial_r6/out'
+with np.load(old/'input.npz') as f:
+    for k,val in [('edit',edit),('ctrl',ctrl),('fixed',fixed[strokes]),('locks',locks),('population',population)]:
+        assert np.array_equal(f[k],val),k
+original=edit.copy()
+dist=nd.distance_transform_edt(~(rim|anchors|obsolete|np.isin(grp,[44,52])&ink),sampling=spacing)
+hybrid=baseline+np.cos(np.minimum(1.,dist/120.)*(np.pi/2))**2*(guide-baseline)
+def build(target):
+    request=base.copy()
+    request[edit]=np.maximum(target[edit],bank[edit])
+    sol=connect_surface(request,edit,permitted,spacing,.04)
+    adjacent=nd.maximum_filter(np.where(~(face|rim),sol,-np.inf),3)
+    sol[face]=np.maximum(guide[face],adjacent[face]+1.)
+    return sol
+def stalled(sol):
+    _,dest,_=native(sol,ctrl,ll,jac)
+    dest=dest.reshape(shape)
+    codes=ctrl.flat[dest]
+    stops=np.unique(dest[edit&(codes==0)])
+    basin=np.zeros(shape,bool);basin.flat[stops]=True
+    affected=basin.flat[dest]
+    add=affected&~edit&land
+    info=dict(stops=len(stops),starts=int((affected&edit).sum()),new=int(add.sum()),ink=counts(grp.flat[stops[ink.flat[stops]]]),edge=int(boundary.flat[stops].sum()),locked=int(locks.flat[stops].sum()),edit=counts(codes[edit]),prior=counts(codes[original]))
+    return add,info
+history=[]
+for it in range(5):
+    extra=np.zeros(shape,bool)
+    row={}
+    for name,target in [('regional',guide),('hybrid',hybrid)]:
+        sol=np.load(old/(name+'.npy')) if it==0 else build(target)
+        add,row[name]=stalled(sol)
+        extra|=add
+    cc,_=nd.label(extra,hood)
+    touch=np.unique(cc[nd.binary_dilation(edit|permitted,hood)])
+    extra&=np.isin(cc,touch)
+    row['added']=int(extra.sum())
+    history.append(row);save('history.json',history)
+    if not extra.any() or it==4:break
+    edit|=extra
+np.save(out/'extended.npy',edit)

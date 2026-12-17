@@ -1,0 +1,16 @@
+base=E/'nest110/nested_r1/out'
+rows=[]
+for name in read(base/'inputs.json'):
+    for f in (2,4):
+        with np.load(base/f'{name}_{f}_base.npz') as data:
+            y,x=data['y'],data['x']
+        occ=np.zeros((np.ptp(y)+1,np.ptp(x)+1),bool);occ[y-y.min(),x-x.min()]=True
+        envelope=nd.binary_fill_holes(occ)
+        support=nd.binary_erosion(occ,hood)
+        # Recount the exact equal-height midpoint omissions in this subdivision.
+        with np.load(base/f'{name}_{f//2}_base.npz') as data:
+            Y,X=data['y'],data['x']
+        nb=adjacent(Y,X,offset[4:]);i,d=np.where(nb>=0);j=nb[i,d]
+        possible=len(Y)+len(np.unique((Y[i]+Y[j])*100000+X[i]+X[j]))
+        rows.append(dict(source=name,factor=f,omitted=possible-len(y),nodes=len(y),enclosed_gaps=int((envelope&~occ).sum()),supported=int(support.sum()),supported_fraction=float(support.sum()/len(y))))
+table('support.csv',rows)

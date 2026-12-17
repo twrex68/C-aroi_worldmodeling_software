@@ -1,0 +1,43 @@
+# Only rebuild connected dry land in the surrounding receiving basins.
+# No terminal label is prescribed to an editable point.
+del pl,pj,pr,pz,pt,lt
+def domain():
+    ll,j=chart(body.shape,box,True)
+    ctrl=body.astype(int);ctrl[frame(body.shape)]=11
+    q,_,_=native(actual,ctrl,ll,j)
+    q[net.ravel()]=np.flatnonzero(net)
+    dest=ends(q)
+    gy=groups.ravel()[dest].reshape(body.shape)
+    valid=np.isin(gy,np.unique(grp[strokes]))|((gy==0)&np.isin(ctrl.flat[dest].reshape(body.shape),[1,4,6,9]))
+    # Reject partial external paths before selecting support. The full
+    # native comparison population is still tested without masking it.
+    bad=np.ones(body.shape,bool)
+    bad[iy,ix]=False
+    np.logical_or.at(bad,(iy,ix),boundary|locks)
+    bad|=net&~np.isin(groups,np.unique(grp[strokes]))
+    bad=bad.ravel()
+    while not np.array_equal(q,dest):
+        bad|=bad[q]
+        q=q[q]
+    bad|=bad[dest]
+    return (valid&~bad.reshape(body.shape))[iy,ix]
+support=domain()|population|nd.binary_dilation(strokes,hood)
+land=~(wet|rim|face|locks|ink|strokes|boundary)
+eligible=support&land
+cc,_=nd.label(eligible,hood)
+permitted=strokes|np.isin(stage,[1,4,6])
+touch=np.unique(cc[nd.binary_dilation(permitted,hood)])
+edit=eligible&np.isin(cc,touch)
+del cc,support,eligible
+# Do not let R06 acquire unmarked additional shoreline exits.
+bank=nd.maximum_filter(np.where(strokes|wet,fixed,-np.inf),3)+.10*min(spacing)
+base=baseline.copy()
+base[strokes]=fixed[strokes]
+# Keep the interior floor from the verified context and measure actual
+# cross-rim flow rather than installing a drainage wall.
+base[rim]=guide[rim]
+ctrl=stage.copy()
+ctrl[rim]=10;ctrl[frame0]=11;ctrl[protect]=12
+ctrl[anchors]=ports[anchors]
+ll,jac=chart(shape,origin)
+

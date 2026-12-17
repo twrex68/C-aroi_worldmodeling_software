@@ -1,0 +1,67 @@
+# Relax only paths admitted by the exterior contour and internal channel
+# seeds. Every label must derive from an actual receiving path.
+@njit
+def relax(h,z,indices,can,side,valid,d,rise):
+    heap=[(0.,np.int64(0))]
+    heappop(heap)
+    n=0
+    for i in indices:
+        best=z[i]
+        for k in range(8):
+            j=i+d[k]
+            if valid[j]:
+                best=min(best,max(h[i],z[j]+rise[k]))
+        if best<z[i]:
+            z[i]=best;n+=1;heappush(heap,(best,i))
+    while heap:
+        cost,i=heappop(heap)
+        if cost!=z[i]:continue
+        for k in range(8):
+            j=i+d[k]
+            if can[j] and side[i]==side[j]:
+                candidate=max(h[j],cost+rise[k])
+                if candidate<z[j]:
+                    z[j]=candidate;n+=1;heappush(heap,(candidate,j))
+    return n
+
+@njit
+def residual(h,z,can,valid,d,rise):
+    bad=0;deferred=0
+    for i in range(h.size):
+        if not can[i]:continue
+        best=np.inf
+        for k in range(8):
+            j=i+d[k]
+            if valid[j]:best=min(best,max(h[i],z[j]+rise[k]))
+        if not np.isfinite(z[i]):deferred+=1
+        if z[i]!=best:bad+=1
+    return bad,deferred
+
+with np.load(J/'outer_r1/out/outer.npz') as f:indices=f['idx'];values=f['value']
+adj=nd.binary_dilation(seed,hood)
+def coupled(h,can,width):
+    side=np.zeros(whole,bool);side[box]=margin>=4-width
+    z=h.copy();z.flat[indices]=values
+    z[box][can[box]]=np.inf
+    valid=can|seed
+    border=nd.binary_dilation(side,hood)^nd.binary_erosion(side,hood)
+    # The pre-solved exterior is a valid upper bound. Inside the fixed box
+    # start from scratch on both sides of each shifted join.
+    init=adj.copy();init[outerland]=False
+    inside=np.flatnonzero(can&side&(border|init))
+    outside=np.flatnonzero(can&~side&(border|init|(nd.binary_dilation(~outerland,hood)&outerland)))
+    ring=np.flatnonzero(can&border)
+    # Restore every inlet on the inner edge of the pre-solved exterior.
+    cut=frame(size)
+    fringe=np.zeros(whole,bool);fringe[box]=cut
+    outside=np.union1d(outside,np.flatnonzero(fringe&can))
+    def sweep(idx):
+        return int(relax(h.ravel(),z.ravel(),idx,can.ravel(),side.ravel(),valid.ravel(),step,rise))
+    history=[sweep(outside),sweep(inside)]
+    while history[-1] or len(history)==2:
+        history.append(sweep(ring))
+    bad,missing=residual(h.ravel(),z.ravel(),can.ravel(),valid.ravel(),step,rise)
+    assert not bad,(bad,missing)
+    z[~np.isfinite(z)]=h[~np.isfinite(z)]
+    close_rim(z[box][crop])
+    return z,dict(relaxations=history,unseeded=int(missing),residual=int(bad))

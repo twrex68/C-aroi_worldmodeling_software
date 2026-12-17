@@ -1,0 +1,40 @@
+q,dest,_=native(s,ctl,lt,jac)
+failure=scope&(ctl.flat[dest].reshape(s.shape)==0)
+assert failure.sum()==204681
+i=np.unique(dest[failure.ravel()])
+r,c=np.unravel_index(i,s.shape)
+coarse=np.rint(M[:,:2]@((np.stack([c,r])+o[::-1,None])/2)+M[:,2,None]).astype(int)[::-1]-np.array([[760],[1200]])
+save('exits.json',dict(shape=s.shape,origin=o.tolist(),pitch=sp.tolist(),pits=len(i),on_other_river=int(net[tuple(coarse)].sum()),on_protection=int(held.flat[i].sum()),terminals=counts(labels.flat[i]),depth=counts(ctl.flat[i])))
+# Separate depression from the additional minimum-gradient requirement.
+raw=s.copy();raw[river]=profile
+free=raw.copy();graded=raw.copy()
+for k in np.unique(labels[river]):
+    mask=river&(labels==k)
+    sink=ctl==np.unique(exp[mask]).item()
+    free=connect_surface(free,mask,sink,sp,0.)
+    graded=connect_surface(graded,mask,sink,sp,.04)
+assert np.array_equal(s,graded)
+# A mapped branch must have three separated arms persisting through an
+# annulus, not just multiple immediate donors on a thick ink stroke.
+def arms(i,w):
+    y,x=np.unravel_index(i,s.shape)
+    v=river[y-w:y+w+1,x-w:x+w+1].copy()
+    a=w//2
+    v[w-a:w+a+1,w-a:w+a+1]=False
+    cc,_=nd.label(v,hood)
+    ids=np.unique(cc[frame(v.shape)])
+    return len(set(ids[ids>0])&set(cc[w-a-1:w+a+2,w-a-1:w+a+2].ravel()))
+res=s-raw
+rows=[]
+for i in np.flatnonzero(res>1.):
+    seq=path(q,i)[::-1]
+    on=seq[river.flat[seq]]
+    peak=on[np.argmax(raw.flat[on])]
+    rows.append(dict(yx=str(location(i,s.shape,o)),group=labels.flat[i],error=res.flat[i],raw=raw.flat[i],
+       zero_rise=free.flat[i]-raw.flat[i],added=s.flat[i]-free.flat[i],donors=int(np.sum(q[river.ravel()]==i)),
+       arms6=arms(i,6),arms12=arms(i,12),crest=str(location(peak,s.shape,o)),steps=int(np.flatnonzero(seq==peak)[0])))
+table('errors.csv',sorted(rows,key=lambda v:-v['error']))
+save('audit.json',dict(n=len(rows),all=int(river.sum()),over10=int((res>10).sum()),
+    zero_over1=int(((free-raw)>1).sum()),grade_only_max=float((s-free).max()),
+    junctions=sum(v['arms6']>=3 and v['arms12']>=3 for v in rows),
+    groups=counts(labels[res>1.])))

@@ -1,0 +1,25 @@
+# Alternate floor. No accumulated distance to a sink in the prior relief.
+# Use the existing substrate at three scales and a broad sag below the rim.
+reference=out.parents[1]/'trial_r1/out'
+ordinary=basin&~(toe|sil)
+sag=nd.distance_transform_edt(basin,sampling=geo)
+field=nd.gaussian_filter(geology,5)+.75*nd.gaussian_filter(geology,16)
+field=field/field[ordinary].std()
+proposal=start_z.copy()
+proposal[ordinary]=(-251+12*np.exp(-sag/110)+13*np.tanh(field*.65)+2*np.tanh(geology))[ordinary]
+# All toe neighbors must be below the pickup, at the rim as elsewhere.
+proposal[ordinary]=np.minimum(-231.,proposal[ordinary])
+seeds=~ordinary
+upper=condition(proposal,seeds,basin)
+adjusted=balance(proposal,upper,seeds,basin)
+start_z=condition(adjusted,seeds,basin)
+assert np.array_equal(start_z[seeds],pilot[seeds])
+assert start_z[ordinary].min()>-280 and start_z[ordinary].max()<-220
+change=(start_z-proposal)[ordinary]
+save('formation.json',dict(peak_raise=float(change.max()),peak_lower=float(change.min()),above1=int((abs(change)>1).sum()),span=[float(start_z[ordinary].min()),float(start_z[ordinary].max())]))
+np.save(out/'start.npy',start_z)
+results=[]
+for label,scales in [('mid',[1.]*4),('dry',[.25]*4),('wet',[4.]*4),('mixed',[4.,1.,.25,2.])]:
+    name='relief_'+label
+    results.append(trial(name,True,scales))
+    save('results.json',results)

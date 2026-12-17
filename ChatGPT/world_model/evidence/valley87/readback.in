@@ -1,0 +1,48 @@
+sys.path.insert(0,str(E/'flow74'))
+import upstream
+test=out.parents[1]
+summary={}
+for job in ['trial_r1','floor_r1']:
+    source=test/job/'out'
+    rows=read(source/'results.json')
+    assert len(rows)==(8 if job=='trial_r1' else 4)
+    for row in rows:
+        name=row['name']
+        logs=read(source/(name+'_steps.json'))
+        assert len(logs)==11
+        for log in logs:
+            assert max(log['misses'].values())==0 and min(log['arms'])>0
+            assert abs(sum(log['arms'])-log['gates'][0])<1.e-6
+            assert abs(log['water_error'])<.001 and abs(log.get('sediment_error',0))<.0001
+        z=np.load(source/(name+'.npy'))
+        pins=locked if name.startswith('fixed') else locked&~mobile
+        assert np.array_equal(z[pins],pilot[pins]) and np.isfinite(z).all()
+        q=reroute(z)
+        assert not ((q<0)&~stop.ravel()).any()
+        bypass=split not in trace(nodes['upstream'][0],q)
+        for i,j in pair:q[i]=j
+        q[split]=ocean
+        assert not any(check(z,q).values())
+        for k,ids in nodes.items():
+            assert (q[ids[1:-1]]==ids[2:]).all()
+            assert (np.diff(z.ravel()[ids])<0).all()
+        rts=[trace(flat(paths[k+'Floor'][0]),q) for k in sites]
+        assert sum(row['floor'].values())==97892
+        stats=straight([np.array(np.unravel_index(p,shape)).T for p in rts])
+        assert all(row[k]==stats[k] for k in stats)
+        tags=name.split('_')
+        other=('fixed_' if tags[0]!='relief' else 'free_')+tags[1]
+        b=np.load(test/'trial_r1/out'/(other+'.npy'))
+        diff=np.abs(z-b)
+        fs=basin&~(sil|toe)
+        grades=np.concatenate([-np.diff(z.ravel()[ids]) for ids in nodes.values()])
+        gap=diff[fs]
+        cross=metrics(b[core])
+        cross.update(summary[other]['form'] if other in summary else stats)
+        flags=upstream.check(cross,row,matched_depth_change=row['depth_m']-cross['depth_m'],ancestry={'inherited':int(trunk.sum())},coverage=None,protected=True,holdout=False)
+        summary[name]=dict(form=stats,bypass=bypass,compared_to=other,flags=[a['topic'] for a in flags],
+            peak_floor_change=float(gap.max()),floor_changed=int((gap>1e-6).sum()),
+            off_bed_over_1km2=float(area[(diff>1)&~trunk].sum()),flat_steps=int((grades<.01).sum()),
+            floor_slope_p50=float(np.median(np.hypot(*np.gradient(z,*geo))[fs])),
+            floor_paths_km=[round(float(chain(np.array(np.unravel_index(p,shape)).T+box-origin)[-1]),1) for p in rts])
+        save('checks.json',summary)

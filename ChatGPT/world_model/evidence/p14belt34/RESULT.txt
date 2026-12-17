@@ -1,0 +1,42 @@
+P14 plain   C-034   13 December 2026
+Use COMPARE.html to switch between C-032, proposed landforms and final heights.
+The controller recorded a reviewer pass. Author acceptance remains open.
+C-032 was the source throughout. No C-033 terrain entered either build.
+
+The proposed surface combines the inherited ground with an active low bench,
+a gradual inner bar and a shoulder facing the outside of each bend. The width
+varies with curvature and inherited relief. A single sparse least-squares fit
+penalizes abrupt changes in the offsets between neighbours and constrains each
+parent drainage direction against all competitors, including zero descent.
+The saved proposals do not have drainage guarantees. The final ground does.
+
+The first run retained broad parallel bands. Its native brightness span was
+6.67 levels with uneven patches. The selected second run uses inherited
+terrace heights and stronger smoothing of the change. It trades some contrast
+for less abrupt transitions. A report path error stopped prefix_r1. The
+corrected renderer reproduced the first surface and the previous code and
+failure are retained. The second revision used the remaining fix.
+
+Selected evidence
+build_r2/out/UNCONSTRAINED.npz and SURFACE.npz hold proposed and final ground.
+prefix_r3/out/STAGES.png compares the three stages at fixed lighting and scale.
+verify_r2/out/VERIFY.json binds the claims and saved result. All 14 checks passed.
+All 3,003,719 dry receivers match C-032 and 77,612 wet samples retain bed and
+stage. Station runoff counts, district and marine faces match. Sediment is a
+recomputed slope proxy. Forward 30 and reversed 80 km tile orders reproduced
+the result bitwise, with a three-shard restart. The fit changed 45,489 dry
+heights, by at most 2.298 m. No changes outside the bounded window.
+
+On the central dry belt within 900 m of the nominal bank, 45 of 47 half-km
+station groups show a median absolute change over 25 cm after fitting, down
+from 47 before fitting. This measures spatial coverage, not visual quality.
+RMS height change fell from 2.112 m to 1.579 m. Normal-light 5th–95th percentile
+brightness span within 200 m of the bank was 4.33, 6.00 and 6.00 out of 255.
+The reviewers preferred the fitted ground, especially in the enhanced view.
+The channel remains faint. Bar and terrace definition at normal light is open.
+The F3 coast is visual context only. No whole-sheet or other district claim.
+
+Both 81 and 141 square synthetic grids and the prior bank tests passed twice.
+The 11 construction jobs used 167.17 owner seconds. See jobs.csv and identities.csv.
+The separate review packet used 0.915 seconds. Both reviewer controls passed.
+Gate limitations persist for 25 unlocated rules and 15 unresolved route extents.

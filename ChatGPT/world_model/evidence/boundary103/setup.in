@@ -1,0 +1,46 @@
+au=E/'relief99/audit_r1/out'
+layers=E/'saddle100/layers_r1/out'
+shared=E/'divide98/wide_r1/out'
+with np.load(shared/'input.npz') as f:
+    edit=f['edit'];ctrl=f['ctrl'];strokes=f['strokes'];org=f['origin'];pop=f['population']
+    locks=f['locks'];p2=f['protected'];water=f['wet'];rim=f['rim'];p4=f['p4'];fixed=f['fixed'];zstage=f['stage'];face=f['face']
+shape=edit.shape
+def code(k):return np.load(au/(k+'_class.npy'))
+def surface(k):
+    final=np.load((shared if k=='regional' else E/'relief99/vary_r1/out')/(k+'.npy'))
+    assert np.array_equal(final[strokes],fixed) and np.array_equal(final[water>0],zstage)
+    before=final.copy()
+    before[edit]=np.load(layers/(k+'.npy'))
+    return before,final
+ref=code('regional')
+valid=strokes|np.isin(water,[1,4,6])
+# Editable interior, absorbing supported terminals or unsupported exterior.
+kind=np.full(shape,99,np.int8)
+kind[edit]=0
+kind[valid]=ref[valid]
+kind[locks|face|rim]=-1
+assert (kind[valid]>0).all() and np.array_equal(kind==0,edit)
+delta=offset[:,0]*shape[1]+offset[:,1]
+def pos(i):return location(i,shape,org)
+def point(i):return ','.join(map(str,pos(i)))
+def trace(z,start):
+    h=z.ravel()
+    seq=[int(start)]
+    while ctrl.flat[seq[-1]]==0:
+        i=seq[-1];nb=i+delta
+        y,x=np.array(np.unravel_index(np.r_[i,nb],shape))+org[:,None]
+        la,lo=tr.latlon(y,x)
+        slopes=(h[i]-h[nb])/metric.gc_km(la[0],lo[0],la[1:],lo[1:])
+        if slopes.max()<=0:break
+        seq.append(int(nb[slopes.argmax()]))
+    return np.array(seq)
+def terminal(seq):
+    k=int(ctrl.flat[seq[-1]])
+    return {21:10,22:10,23:10,24:6,26:25}.get(k,k)
+def first(seq,m):
+    take=np.flatnonzero(m.ravel()[seq])
+    return int(seq[take[0]]) if take.size else -1
+def divergence(a,b):
+    n=min(len(a),len(b))
+    ids=np.flatnonzero(a[:n]!=b[:n])
+    return int(a[int(ids[0])-1 if ids.size else n-1])

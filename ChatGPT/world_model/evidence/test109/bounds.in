@@ -1,0 +1,16 @@
+rows=[]
+for lake,k in zip(['carrand','wuran','osul','saral'],[1,7,8,3]):
+    item=profile['lakes'][lake]
+    with np.load(E/'test109/shore_r1/out'/(lake+'.npz')) as f:
+        y,x=f['native_yx'];d=f['depth_m'];kept=f['retained']
+        assert f['stage_m']==levels[k] and np.array_equal(f['bed_m'],levels[k]-d)
+    lat,_=tr.latlon(y,x)
+    a=tr.cell_area_km2(lat)
+    assert np.array_equal(d[kept],depths[y[kept]-start[0],x[kept]-start[1]])
+    target=item['mean_depth_m'];cap=item['maximum_depth_m']
+    minimum_mean=np.dot(d[kept],a[kept])/a.sum()
+    fraction=a[~kept].sum()/a.sum()
+    needed=(target-minimum_mean)/fraction
+    rows.append(dict(lake=lake,target=target,lower=minimum_mean,upper=minimum_mean+fraction*cap,new_fraction=fraction,added_mean_needed=needed,maximum=cap,feasible=bool(0<=needed<=cap),added_mean_measured=np.average(d[~kept],weights=a[~kept])))
+table('bounds.csv',rows)
+

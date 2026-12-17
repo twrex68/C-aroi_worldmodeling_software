@@ -1,0 +1,111 @@
+Basin hierarchy, shared saddles and downstream links | 16 December 2026
+Nonbinding diagnostic in basins101. No erosion, authored edits, changes to
+earlier candidates or production promotion. Compare against saddle100 and
+relief99 on exactly the same 9,230,007 editable cells. Use only the sources
+and control files listed below to reproduce the tests through run_job.ps1.
+
+Implementation
+hierarchy.in and experiment.in are the constructor and regional adapter
+assembled into pilot_r1_source.py and suite_r1_source.py. Each native cell
+starts with its local steepest descent on the pre-grade request. Equal
+terraces propagate from downhill exits in simultaneous one-hop layers.
+The two endpoints of a candidate pass become available when the higher
+endpoint is flooded. A union-find forest joins undrained basins in order
+of pass height and never merges two already draining receivers. Each log
+entry identifies the absorbed low, its downstream component and the
+adjacent saddle pair. Stored level and depth retain the merge history.
+The receiver forest reverses the path from a pass to its old low as
+needed. Only after fixing direction does grading add a numerical 0.00001 m
+minimum step. This separates direction from the old accumulated 0.04 m/km
+grade cost. The step is numerical and has no hydraulic interpretation.
+Hop distance on flats and index order at equal passes can still introduce
+directional bias. No orientation invariance claim is made.
+
+At the support edge, trace noneditable ground to a registered water or
+river without crossing excluded territory or reentering editable ground.
+104 adjacent external cells qualify, reaching 66 distinct contacts. Their
+continuations are represented by endpoint links. See pilot_r1/out/backbone.npz.
+An outlet to a river continues along that river to water or a registered
+approach. The two arms at the western split remain explicit directed
+connections in the falls84 graph. A one-receiver grid alone cannot split flow.
+
+The base has 11,157 merge records including 10,124 positive depths. The
+free comparison rebuilds all connections for each variation. The shared
+comparison regrades and retains the downstream chains of those positive
+depth minima on the base (78,144 editable cells). It rebuilds all other
+joins for each variation. Reuse is a diagnostic hypothesis only. It is not
+an authored divide or a requirement to lock that geometry in future builds.
+Each run stores compact signed one-cell offsets and pass records in NPZ
+files at pilot_r1/out or suite_r1/out. Reconstruct the surface with the
+matching saddle100 request, the steps and the independent grade.in replay.
+
+Verification
+Fourteen small fixtures, including nested depressions, flats and excluded
+cells, reproduced the minimum connecting heights of an independent iterative
+relaxation. verify_r1 independently sorts saved edges topologically, replays
+heights, verifies every pass, downstream descent and the held chains, then
+retraces heights with great-circle distances. A separate height-only test
+uses the same water and registered approach contacts, but no forced land
+edges. The native graph and height-only checks must be read separately.
+
+Disposition and readback
+Retain the hierarchy for analysis. Reject automatic reuse of all positive
+depth spill paths as a general policy. Neither version is ready for erosion.
+
+Every graph connects all 9,230,007 editable starts to verified contacts.
+All 2,000 P4 starts reach Carrand. Neither version changes the authored
+outline, fixed levels, Ertu openings, three waterfall approaches or
+western branches. No P2 ingress. The two known inner-face samples in
+the core are outside the graph. verify_r1 shows these as two unassigned
+cells. compare_r1 retraces both directly to the floor for every surface.
+Of the 23 former dry core occurrences across variations, the graph takes
+21 to Carrand and two to Ertu in each mode. The latter are generated
+starts outside P4. This is not a new authored connection.
+
+The original inner face had been fitted to the old exterior heights.
+In shared s307a20, four starts reached the floor outside a waterfall.
+Reject that intermediate surface. Reapply the existing exterior-first
+rule in rim.in after the last elevation change, elevating only the
+inner-face samples as needed to stand 1 m above adjacent exterior.
+21 face cells change in this run, up to 18.31 m. All runs then show zero
+rim bypasses and no changes to water, fixed channels or P2. comparison.csv
+gives the final readback with rim_before retained. compare_r1/out/summary.csv
+contains the earlier raw figures. Use the per-case compare_r1 JSON for
+final face corrections. Replaying the heights requires the rim.in step.
+
+Mode      Western area relative to base     Maximum Ertu to sea   Dry raw starts
+Free          -5.24% to +0.11%                     130,007        71,448-201,259
+Shared        -2.07% to +0.13%                     197,811        71,450-197,083
+
+The original s173a20 increase of 48% drops to 0.11% free and 0.13% shared.
+The split85 steady rating model at the 100 m3/s reference assigns about
+44.69-44.70% west under uniform relative supply. Branch geometry and
+discharge remain uncalibrated. See compare_r1/out/flow.csv.
+
+The worst Ertu transfer occurs in s461a20. Even the free result exceeds
+the old 63,862 transfers. Direct pairs of 20 m variations change
+78,120-151,142 single-destination assignments free and 77,680-218,679
+shared. The previous relief99 comparison was 64,798-82,694 on mutually
+resolved starts only. See compare_r1/out/pairs.csv for denominators, both
+directions combined and proximity of divide cells. The new graph resolves
+more starts, so historical transfer totals are not paired effect sizes.
+
+Readback from the heights without enforced land receivers still has the
+same 0, 0, 4, 11, 1 and 7 core dry starts across the six variations.
+Among resolved editable starts, a further 393-2,969 choose a different
+class than the graph across the variations. A graph can select a valid
+downhill edge that is less steep than a competing edge. The underlying
+height field does not yet reproduce those choices. Large lifts remain,
+up to 233.50 m. No visual acceptance or morphology claim.
+
+Next compare supported elevation construction across adjoining domains
+with the graph as an independent test. Audit the Ertu outlet catchments
+and head differences at competing passes before locking any spill.
+Separate true lowland divide changes from artifacts of coarse sampling.
+Do not fix individual dry cells or assume an erosion pass will repair this.
+
+All four supervised owners passed receipts.ps1, including code hashes,
+limits and closure. See jobs.csv and identities.csv. Total 261.576364 s
+and 278,051,233 logical output bytes. Obligation gates allowed these tests
+with the standing warnings on 54 unlocated entries and unresolved corridor
+extents. No published or production changes.

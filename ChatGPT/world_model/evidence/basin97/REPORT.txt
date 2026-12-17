@@ -1,0 +1,87 @@
+Regional basin reconstruction | 16 December 2026 | basin97
+Engineering diagnostic only. Generated relief and drainage remain nonbinding.
+No authored map, prior candidate, protected catchment or water ruling was edited.
+
+Scope and control precedence
+The reaches96 comparison has 1,479,505 native starts, including 793 previously
+stalled at 131 dry stops. The 49 difficult eastern starts had no supported
+downhill connection under the inherited relief. The new frame spans native
+rows [1410,5750) and columns [3570,5900). It includes the three falls, western
+sea arm and both Ertu outlets. Inputs and source checks are in trial_r6_source.py.
+The legacy group 37 sea-only interpretation misses the authored split.
+The old generated upstream guide disagreed with the approach by up to about
+536 m. The waterfall approach heights and authored fork take precedence.
+The corrected floor occupies 97,892 drawing pixels. West, northeast and east
+lip heights remain 298.486, 472.504 and 469.104 m rounded. Ertu retains its
+provisional 272.3370361328125 m stage and Carrand holds 914.4 m.
+
+Construction
+Bind the falls84 paths to valley87 approach heights before land grading.
+Use net82 river coverage and shared94, overlap95 and reaches96 controls.
+Extend complete connected tributaries including group 71 to Carrand. This
+removed the final four stalls. Protect P2 including its projected footprint
+and exclude support paths touching the protected margin. Establish each
+Ertu outlet from the sea back toward one distinct shore opening. Allow new
+receivers on connected supported land. Use a least-rise queue at 0.04 m/km
+with bank bounds and close the rim from the graded exterior. Compare a
+regional relief guide and a hybrid taper toward inherited heights over
+120 km under identical controls. Neither prescribes the old dry stops.
+Five river-ink samples adjacent to the inner face, including two original
+comparison samples, are treated as face runoff. They remain visible in
+the counts and are excluded from the ordinary channel check. No registered
+approach anchor was removed. This raster interpretation remains provisional.
+
+Independent verification
+verify_r1_source.py reloads saved elevations, computes eight-neighbor steepest
+descent using great-circle distances, and traces with and without stopping
+at registered approaches. Both runs reproduce fixed channel samples, water
+stages, protected heights, strictly falling approach paths, two distinct
+Ertu openings to sea, and 2,000/2,000 P4 starts to Carrand. Neither sends
+edited starts into P2 or directly across the floor boundary. The western
+split needs the directed network to carry both flows. A scalar steepest
+descent receiver cannot represent simultaneous bifurcation.
+
+All 793 former stalls descend to water or a registered river approach on
+both surfaces. The terminal class counts for these 793 also agree within
+each run when continuing past approach samples on the saved heights.
+See verify_r1/out/{regional,hybrid}.csv for individual starts and .json for
+the wider counts. Codes 1 Carrand, 4 Ertu, 6 sea, 8 Osul, 10 inner face,
+21 west, 22 east, 23 northeast, 24 sea arm, 25 shared upstream, 26 split.
+Code 0 denotes an unresolved dry stop, 11 frame, 12 protected.
+
+Destination                 Regional   Hybrid
+Carrand                            9        9
+Ertu                              99      100
+Sea                              201      108
+East approach                    465        0
+Western sea arm                   16      105
+Shared upstream                    3      471
+
+Of the 49 eastern starts, 33 reach sea and 16 reach the sea arm in the
+regional run. All 49 reach the sea arm in the hybrid. No dry stops remain
+in the comparison population. Two face samples in that population drain
+directly to the floor. Across 6,119,354 editable cells there are zero
+internal pits. Regional has 72,304 starts reaching 3,172 external dry stops,
+hybrid 75,174 reaching 3,706. These external stops remain unresolved.
+
+Decision and limitations
+Prefer regional for further testing. Queue lifts above 100 m affect 13 cells
+versus 175,373 hybrid. Peak queue lifts are 212.88 and 845.82 m. This excludes
+bank work and replacement of the starting relief. Regional changes 361,757
+comparison heights by over 100 m versus the prior terrain, with median
+absolute change 15.13 m overall and 247.64 m among the difficult 49.
+267,588 comparison starts (18.1%) change terminal class between priors.
+Several classes can share a final water body. This is sensitivity of the
+routing, not a measured percentage changing basins. Next extend exterior
+receivers by connected catchment and test divide stability with independent
+relief before erosion or bank detailing. No visual or terrain acceptance.
+
+Audit
+CONTROL.json, jobs.csv and receipts.ps1 cover 16 owned runs, 216.758465 s
+and 976,239,425 logical output bytes. Three worker errors retained, two
+name collisions (region_r1, trial_r4) and duplicate deletion (build_r1).
+Earlier successful workers include rejected diagnostics with floor leaks,
+outlet reversals or extra support entering P2. trial_r5 still had 14 such
+starts and four stalls. Use trial_r6/out and verify_r1/out for results.
+Precheck and owner gates allowed execution with warnings for 54 unlocated
+obligations and unresolved corridor extents. This run cannot certify those.

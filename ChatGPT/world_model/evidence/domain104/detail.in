@@ -1,0 +1,40 @@
+# Decode reachable contacts at shared stop coordinates before grouping starts.
+# Encode existing regional stroke IDs as 300+group, new contacts as 100+group.
+fixed_contact=K[inner]
+mapped=(fixed_contact==30)
+fixed_contact[mapped]=300+grp[mapped]
+catalog={r['group']:r['receiving'] for r in read(N/'land_r3/out/controls.json')}
+def contact(code):
+    if code<100:return {21:'West',22:'East',23:'NE',24:'SeaArm',25:'Fork',26:'Fork'}.get(code,'W'+str(code))
+    k=code%100 if code>=300 and code<400 else code-(300 if code>=300 else 100)
+    if k in (37,44,52):return 'special'+str(k)
+    return 'G'+str(k)+'-W'+str(catalog.get(k,'open'))
+summary=[];pairs=[];seen={};residual=[]
+for name in labels:
+    h=replay(name);verify_control(h);F[inner]=h
+    with np.load(D/'sheet_r1/out'/(name+'.npz')) as f:
+        s=f['stop'];n=f['weight'];area=f['area'];ref=f['sheet']
+    y,x=np.array(np.unravel_index(s,shape))+org[:,None]
+    points=np.ravel_multi_index((y,x),full)
+    keys,bits=detail(points,F.ravel(),K.ravel(),L.ravel(),ds,full[1],np.r_[0,0,full],True)
+    assert np.array_equal(bits[:,keys>0].any(1),ref[:,:3].any(1))
+    assert np.array_equal(bits[:,keys==-1].any(1),ref[:,4]>0)
+    assert np.array_equal(bits[:,keys==-2].any(1),ref[:,5]>0)
+    assert np.array_equal(bits[:,keys==0].any(1),ref[:,3]>0)
+    current={};multiple=0
+    for i,j in enumerate(s):
+        choices=keys[bits[i]]
+        names=sorted({contact(k) for k in choices if k>0})
+        current[j]=(tuple(names),int(n[i]))
+        if len(names)>1:multiple+=int(n[i])
+        if not names or min(choices)<=0:
+            residual.append(dict(case=name,y=int(y[i]),x=int(x[i]),starts=int(n[i]),area_km2=float(area[i]),interior=not len(choices),unsupported=-1 in choices,locked=-2 in choices,frame=0 in choices,possible=' '.join(names)))
+    summary.append(dict(case=name,multi=multiple,no_contact=int(n[~bits.any(1)].sum()),frame=int(n[bits[:,keys==0].any(1)].sum()),unsupported=int(n[bits[:,keys==-1].any(1)].sum())))
+    np.savez_compressed(out/(name+'.npz'),stop=s,keys=keys,bits=bits)
+    mode,seed=name.split('_')
+    if mode=='free':seen[seed]=current
+    if mode=='shared':
+        other=seen[seed];both=current.keys()&other.keys()
+        pairs.append(dict(seed=seed,common=len(both),free_only=len(other)-len(both),shared_only=len(current)-len(both),changed_sets=sum(current[j][0]!=other[j][0] for j in both),changed_weights=sum(current[j][1]!=other[j][1] for j in both)))
+    save('summary.json',dict(cases=summary,pairs=pairs))
+table('residual.csv',sorted(residual,key=lambda row:-row['area_km2']))

@@ -1,0 +1,14 @@
+<!doctype html><meta charset=utf-8><title>LP • Tributary comparison</title>
+<style>body{font:16px/1.5 Segoe UI,sans-serif;color:#15384b;background:#f6f4eb;margin:20px auto;padding:0 18px;max-width:1260px}h1{font:36px Georgia;margin:0}button,select{font:inherit;border:1px solid #487578;background:white;padding:7px;margin:4px;cursor:pointer}figure{margin:0;width:600px}#views{display:flex;flex-wrap:wrap;gap:14px}figcaption{font-weight:600;padding:6px 0}.panel{width:600px;height:600px;overflow:hidden;background:#314655;position:relative}img{position:absolute;transform-origin:0 0;image-rendering:pixelated}small{color:#486251}#wide{overflow:auto}</style>
+<h1>Valley visibility at two resolutions</h1>
+<p>30 km square • North up • Normal northwest light • Dark blue-grey marks missing or excluded data.</p>
+<select id=site><option value=kansas_west>Western Kansas</option><option value=campina_cordoba>Córdoba</option></select>
+<button onclick="move(0,0,1)">Full extent</button><button onclick="move(0,0,2)">NW</button><button onclick="move(1,0,2)">NE</button><button onclick="move(0,1,2)">SW</button><button onclick="move(1,1,2)">SE</button>
+<div id=wide><div id=views><figure><figcaption>25 m source</figcaption><div class=panel><img id=a></div></figure><figure><figcaption>50 m • mean of four source cells</figcaption><div class=panel><img id=b></div></figure></div></div>
+<p>Choose a quadrant for native 25 m pixels and a matched enlargement of the 50 m view. The full extent fits both images to the same physical width. Use browser zoom 100% for pixel review.</p>
+<small>USGS 3DEP • Kansas. IGN/CNIG, scne.es • Spanish PNOA, CC BY 4.0. Both windows are cropped, masked and shaded. Each view uses its own supported gradients. Numerical comparisons use common support.</small>
+<script>
+let site=document.querySelector('#site'),a=document.querySelector('#a'),b=document.querySelector('#b')
+function move(x,y,s){for(let im of [a,b]){im.style.width=s*600+'px';im.style.left=-x*600+'px';im.style.top=-y*600+'px'}}
+site.onchange=()=>{a.src='compare_r1/out/'+site.value+'-25.png';b.src='display_r1/out/'+site.value+'.png';move(0,0,1)};site.onchange()
+</script>

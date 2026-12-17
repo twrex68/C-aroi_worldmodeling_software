@@ -13,6 +13,45 @@ One GPU job at a time, 30 minutes maximum. Present workload, data and expected
 time and wait for the author's yes each time. Surface every install separately.
 No production, acceptance, checkout consolidation or removal is released.
 
+16 December 2026. The author confirms the current west, northeast and east
+Riftlands waterfalls. The western river splits into a falls branch and a
+sea branch. Preserve both. Trial elevations remain nonbinding. See
+ChatGPT/world_model/obligations/records/lp_rift_falls_20261216.
+
+16 December 2026. Use the irregular current LP Riftlands outline. The older
+class mask covers 70% more pixels. Preserve all three drawn contacts and
+check waterfall assignments separately. See ChatGPT/world_model/evidence/water83/REPORT.txt.
+
+16 December 2026. R01 east of the Riftlands has one southeast outlet
+on the current LP drawing. The older two-outlet instruction for R01
+is superseded. R06 retains both outlets. See
+ChatGPT/world_model/obligations/records/lp_r01_20261216.
+
+16 December 2026. LP authored rivers and shorelines follow the current
+regional drawing. E040 lake 4 has BOTH southern outlets. The December 15
+single-outlet rule is superseded. Preserve the orange Santhoman canal and
+its junction. Supply plausible high ground at apparent natural sources.
+See ChatGPT/world_model/obligations/records/lp_geography_20261216.
+
+16 December 2026. Review/Cearoi reference images/Current Authoritative
+in the shared project root supplies authoritative world maps. Check these
+alongside the regional drawings and text. Surface registration conflicts.
+See ChatGPT/world_model/obligations/records/current_maps_20261216/scope.json.
+
+16 December 2026. Only author drawings and author text or spreadsheet
+definitions bind terrain. Generated ground, partitions, grades and drainage
+remain experimental. Trace each required feature to its authored source.
+See ChatGPT/world_model/obligations/records/terrain_authority_20261216/RULING.txt.
+
+16 December 2026. Standing upstream review of terrain engineering.
+For each terrain fix, suggestion or finding, the builder and independent
+engineering reviewers must check whether an earlier architectural decision
+explains it. Follow ChatGPT/world_model/evidence/flow74/REVIEW.txt and
+record the competing explanation, discriminating evidence and unresolved
+limits. Apply this before a new local adjustment and after verification.
+Keep blind visual and goal packets isolated. The independent engineering
+review carries the upstream check separately from those frozen roles.
+
 Current amendment dated 1 December 2026: read prompts/CEAROI_CURRENT_GATES.txt
 before the historical rules below. The author accepted audit checkpoint
 section 4. Larger model/token work needs justified prior approval. Default

@@ -1,0 +1,24 @@
+from PIL import Image
+rgb=np.asarray(Image.open(R/auth['source']).convert('RGB'))
+red,green,blue=rgb.transpose(2,0,1)
+inkblue=(blue>180)&(green>145)&(red<120)
+wetdraw=inkblue[760:4050,1200:4710]
+openblue=nd.binary_propagation(frame(body.shape)&(body==6),structure=hood,mask=body==6)
+with np.load(N/'graph_r2/out/graph.npz') as f:
+    groups=f['group'];signed=f['signed'];original=f['body']
+# Check signed controls against the original native coordinates too.
+profile=read(E.parent/'profiles/lp_d109_water_and_high_plains_v1.json')
+records={r['obligation_id']:r for r in read(rec.parent/'REGISTRY.json')['obligations']}
+native_level=np.zeros(whole,np.uint8); depths=np.zeros(whole,float)
+for lake,k in zip(['carrand','wuran','osul','saral'],[1,7,8,3]):
+    item=profile['lakes'][lake];bed=item['bed_payload']
+    assert levels[k]==item['design_surface_m'] and digest(R/bed['path']).lower()==bed['sha256'].lower()
+    y0,x0=records[item['obligation_id']]['locator']['origin_yx']
+    with np.load(R/bed['path']) as f:
+        y=f['cell_y'].astype(int)+y0-start[0];x=f['cell_x'].astype(int)+x0-start[1]
+    assert min(y.min(),x.min())>=0 and y.max()<whole[0] and x.max()<whole[1]
+    with np.load(R/bed["path"]) as payload:depths[y,x]=payload["depth_m"]
+    assert not native_level[y,x].any()
+    native_level[y,x]=k
+
+

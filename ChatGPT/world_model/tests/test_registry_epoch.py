@@ -84,7 +84,7 @@ class RegistryEpochTests(unittest.TestCase):
             with self.assertRaises(ValueError):epoch.require_fjord_epoch('unknown')
 
     def test_grouped_append_checks_each_row_and_mixed_line_endings(self):
-        current = json.loads((epoch.HERE / 'REGISTRY.json').read_bytes())
+        current = json.loads(epoch.geography_predecessor((epoch.HERE / 'REGISTRY.json').read_bytes()))
         group, last = epoch.recovery_steps()[-2:]
         prior = epoch._restore_group(current, last, epoch.ROOT)
         self.assertEqual(hashlib.sha256(prior).hexdigest(), group['current_registry_sha256'])
@@ -96,7 +96,7 @@ class RegistryEpochTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, 'Recovery decision changed'):
                     epoch._restore_group(changed, group, epoch.ROOT)
         damaged = dict(last, prior_suffix=last['prior_suffix'].replace('\n', '\r\n'))
-        live = json.loads((epoch.HERE / 'REGISTRY.json').read_bytes())
+        live = json.loads(epoch.geography_predecessor((epoch.HERE / 'REGISTRY.json').read_bytes()))
         with self.assertRaisesRegex(ValueError, 'Prior terrain registry bytes changed'):
             epoch._restore_group(live, damaged, epoch.ROOT)
 
@@ -117,10 +117,22 @@ class RegistryEpochTests(unittest.TestCase):
         live=hashlib.sha256(raw).hexdigest()
         self.assertEqual(epoch.bridge()['current_registry_sha256'],live)
         for prior in epochs[:-1]:
-            self.assertTrue(epoch.permits_fjord_checkpoint(prior,live))
+            self.assertFalse(epoch.permits_fjord_checkpoint(prior,live))
             self.assertFalse(epoch.permits_fjord_checkpoint(live,prior))
         changed=json.loads(raw);changed['obligations'][0]['locator']={}
         with self.assertRaises(ValueError):epoch.recovery_predecessor(json.dumps(changed).encode())
+
+    def test_mixed_amendment_preserves_historical_compatibility_only(self):
+        raw = (epoch.HERE/'REGISTRY.json').read_bytes()
+        current = json.loads(raw)['obligations']
+        prior = json.loads(epoch.geography_predecessor(raw))['obligations']
+        step = epoch.geography_transition()
+        self.assertEqual([r['obligation_id'] for r in current[len(prior):]], step['added'])
+        self.assertEqual([r['obligation_id'] for r,p in zip(current,prior) if r != p], step['amended'])
+        self.assertTrue(epoch.permits_fjord_checkpoint(epoch.REFERENCE_POLICY, step['previous_registry_sha256']))
+        self.assertTrue(epoch.permits_fjord_checkpoint(step['current_registry_sha256'], step['current_registry_sha256']))
+        with self.assertRaises(ValueError):
+            epoch.geography_predecessor(raw + b' ')
 
     def test_recovery_source_tamper_cannot_be_compatibility(self):
         raw=(epoch.HERE/'REGISTRY.json').read_bytes()

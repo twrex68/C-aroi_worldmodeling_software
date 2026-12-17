@@ -1,0 +1,35 @@
+# Native cell areas give relative runoff under spatially uniform supply.
+# Keep hydraulic assumptions unchanged across relief cases.
+def metrics(a,b,m):
+    ok=m&~np.isin(a,[0,11,12])&~np.isin(b,[0,11,12])
+    one=ok&(a!=25)&(b!=25)
+    change=(a!=b)
+    ab=boundary(a,one);bb=boundary(b,one)
+    return dict(common=int(ok.sum()),single=int(one.sum()),single_change=int((change&one).sum()),
+        fork_change=int((change&ok&~one).sum()),unresolved=int((m&~ok).sum()),
+        divide=int(ab.sum()),other=int(bb.sum()),same=int((ab&bb).sum()),
+        near=int((ab&nd.binary_dilation(bb,hood)).sum()),reverse=int((bb&nd.binary_dilation(ab,hood)).sum()),
+        transfers=counts(a[change&one].astype(int)*100+b[change&one]))
+scenarios=['regional']+list(read(E/'relief99/vary_r1/out/perturbations.json'))
+assert len(scenarios)==7
+summary={};flow=[]
+for label in scenarios:
+    code=verify(label)
+    audit=read(out/(label+'.json'))
+    if label=='regional':
+        assert np.array_equal(code,np.load(E/'divide98/verify_r1/out/regional_labels.npy'))
+        start=audit['fork_km2']
+        basecode=basin(code)
+    b=basin(code)
+    ratio=audit['fork_km2']/start
+    summary[label]=dict(ratio=ratio,core=metrics(basecode,b,pop),wide=metrics(basecode,b,edit),
+        dry=audit['core_dry'],external=audit['extended_stops']['total'],p2=audit['breach'],raw=audit['p2_raw'],pits=audit['internal_pits'])
+    np.save(out/(label+'_class.npy'),b)
+    save('metrics.json',summary)
+    Q=np.array([10.,100.,1000.])*ratio
+    for k,(d,q,head,west,sea,f,_,__,threshold) in enumerate(solve([45,90],[.035,.035],0.,slopes)):
+        assert min(west,sea)>0 and abs(west+sea-q)<1e-7
+        flow.append(dict(case=label,area_km2=audit['fork_km2'],reference_m3s=[10,100,1000][k],inflow=q,west=west,sea=sea,share=f,error=abs(q-west-sea)))
+    table('flow.csv',flow)
+save('rejected.json',[k for k,r in summary.items() if r['p2'] or r['raw'] or r['pits'] or r['dry'] or read(out/(k+'.json'))['failures']])
+

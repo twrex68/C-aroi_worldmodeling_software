@@ -1,0 +1,48 @@
+# Read-only existence test. Follow strict descent where present. Only at
+# a stop may flow step to equal ground. Never treat a protected sink as safe.
+import csv
+from collections import deque
+rows=list(csv.DictReader((J/'read_r1/out/interior.csv').open()))
+result=[];reports={}
+for name in cases:
+    src=J/('first_r1' if name in ('s461a20','s461a5','s173a20') else 'second_r1')/'out'
+    z=np.load(previous(name)/(name+'.npy'))
+    with np.load(src/(name+'.npz')) as f:
+        y,x=np.unravel_index(f['index'],whole)
+        y-=begin[0];x-=begin[1]
+        ok=(y>=0)&(x>=0)&(y<size[0])&(x<size[1])
+        z[y[ok],x[ok]]=f['height'][ok]
+    verify_control(z[crop])
+    q,_=steppaths(z.ravel(),active,ds,lengths)
+    dest=ends(q)
+    assert np.count_nonzero(control.flat[dest]==12)==9940
+    with np.load(J/'read_r1/out'/(name+'.npz')) as f,np.load(previous(name)/(name+'.npz')) as baseline:
+        c=f['code'];b=baseline['code128']
+        change=(b>0)&(c>0)&(basin(b)!=basin(c))
+        reports[name]=counts(100*b[change].astype(int)+c[change])
+    for row in rows:
+        if row['case']!=name:continue
+        a=np.ravel_multi_index((int(row['y'])-origin[0],int(row['x'])-origin[1]),size)
+        assert q[a]==a and control.flat[a]==0
+        def search(avoid):
+            seen={a};queue=deque([(a,0)]);codes=set();first=-1
+            while queue:
+                i,n=queue.popleft()
+                if avoid and protected.flat[i]:continue
+                if control.flat[i]:
+                    k=int(control.flat[i]);codes.add(k)
+                    if k not in (10,11,12,13) and first<0:first=n
+                    continue
+                if q[i]==i:
+                    nxt=[j for j in i+ds if z.flat[j]==z.flat[i]]
+                else:nxt=[q[i]]
+                for j in nxt:
+                    if j not in seen:
+                        seen.add(j);queue.append((j,n+1))
+            return first,sorted(codes),len(seen)
+        safe,codes,n=search(True)
+        wide,allcodes,m=search(False)
+        result.append(dict(case=name,y=row['y'],x=row['x'],starts=int(row['starts']),outside_margin_steps=safe,including_margin_steps=wide,seen=m,avoid_codes=str(codes),all_codes=str(allcodes)))
+    table('paths.csv',result)
+    save('switches.json',reports)
+assert sum(r['starts'] for r in result)==1199

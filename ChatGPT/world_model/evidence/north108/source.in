@@ -1,0 +1,19 @@
+K=E/'open107/open_r1/out'
+def reconstruct(name):
+    west=name in ('s461a20','s461a5','s173a20')
+    path=S/('west_r1' if west else 'east_r1')/'out'
+    job=J/('first_r1' if west else 'second_r1')/'out'
+    old=np.load(path/(name+'.npy'))
+    z=req.copy();z.flat[indices]=values
+    z[box]=old
+    with np.load(job/(name+'.npz')) as f:z.flat[f['index']]=f['height']
+    assert hashlib.sha256(memoryview(z)).hexdigest()==read(job/'trials.json')[name]['128']['sha']
+    with np.load(K/(name+'.npz')) as f:
+        z[box].flat[f['index']]=f['height']
+        current=f['codes']
+    verify_control(z[box][crop])
+    assert np.array_equal(z[seed],orig[seed])
+    return old,z,path,current
+def xy(i):return np.array(divmod(int(i),whole[1]))+start
+def draw(i):return tuple(np.rint(M@np.r_[xy(i)[::-1]/2,1]).astype(int)[::-1]-[760,1200])
+def textxy(i):return ' '.join(map(str,xy(i)))

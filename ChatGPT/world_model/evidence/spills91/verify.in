@@ -1,0 +1,75 @@
+native_controls()
+z,t,origin,lat,J=layout('R06')
+q,r,delta=native(z,t,lat,J)
+free=t.ravel()==0
+base=E/'spills91/guard_r1/out'
+rows=list(csv.DictReader((base/'inventory.csv').open()))
+with np.load(base/'edits.npz') as f:
+    proposed=q.copy()
+    proposed[f['at']]=f['to']
+    held=np.isin(r,f['held'])
+assert np.all(held[proposed]==held)
+assert np.array_equal(proposed[held],q[held])
+protected=ends(proposed)
+assert np.array_equal(protected[held],r[held])
+assert np.all(t.flat[protected[~held]]>0)
+with np.load(E/'relief81/region_r2/out/terrain.npz') as f:
+    lake=f['cc']==1;stage=float(f['stage']);wet=f['wet']
+    routes={k:f['path'+str(k)] for k in [13,15,18,24,25]}
+    shore=nd.binary_dilation(lake,hood)&~wet
+with np.load(E/'shore79/basin_r3/out/regional.npz') as f:ink=(f['stop']&(t==0)).ravel()
+# Route by physical distance between the low and the fixed lake, only
+# where there is positive head and the path remains dry. No depression filling.
+test=z.copy()
+selected=[]
+with np.load(base/'routes.npz') as f:
+    assert len(f.files)==198
+    for row in rows:
+        k=row['id'];p=int(k)
+        assert not held[p] or k not in f
+        if held[p]:continue
+        seq=f[k]
+        assert (proposed[seq[:-1]]==seq[1:]).all() and seq[0]==p
+        assert np.isclose(z.flat[seq].max()-z.flat[p],float(row['guarded_rise']))
+        assert np.all(np.abs(np.diff(np.array(np.unravel_index(seq,z.shape)),axis=1))<=1)
+        if t.flat[seq[-1]]!=1 or z.flat[p]<=stage:continue
+        mid=seq[1:-1]
+        if not len(mid) or not np.all(free[mid]) or not np.all(z.flat[mid]>stage):continue
+        if not np.all(shore.flat[mid]|(r[mid]==p)):continue
+        y,x=np.unravel_index(seq,z.shape)
+        a,b=tr.latlon(y+origin[0],x+origin[1])
+        d=np.r_[0.,np.cumsum(metric.gc_km(a[1:],b[1:],a[:-1],b[:-1]))]
+        profile=stage+(z.flat[p]-stage)*(1-d[1:-1]/d[-1])
+        if np.any(profile>=z.flat[mid]):continue
+        test.flat[mid]=np.minimum(test.flat[mid],profile)
+        selected.append(p)
+changed=test!=z
+assert np.all(test[changed]>stage) and not changed.ravel()[held].any() and not changed[t!=0].any()
+assert set(np.flatnonzero(shore&(test<stage)))=={routes[24][0],routes[25][0]}
+assert np.all(test[lake]==stage)
+normal=t.copy();normal[normal>=13]=0
+receiver,_,_=native(test,normal,lat,J)
+for k,path in routes.items():
+    assert (receiver[path[:-1]]==path[1:]).all() and normal.flat[receiver[path[-1]]]==(2 if k>20 else 1)
+qt,rt,_=native(test,t,lat,J)
+trapped=free[r];now=free[rt]
+assert np.array_equal(rt[held],r[held])
+stats=dict(selected=selected,changed=int(changed.sum()),peak_cut=float((z-test).max()),newly_trapped=int((now&~trapped).sum()),
+    remaining=int(now.sum()),trace_blocked=int((ink&now).sum()),released=int((trapped&~now).sum()),
+    changed_class=int((~trapped&(t.flat[r]!=t.flat[rt])).sum()),changed_first=int(((r!=rt)&~trapped).sum()),
+    pits=int((free&(qt==np.arange(qt.size))).sum()),recovered_lake=int((trapped&(t.flat[rt]==1)).sum()),
+    largest_lake=int(((r==int(rows[0]['id']))&(t.flat[rt]==1)).sum()))
+save('local.json',stats)
+np.savez_compressed(out/'test_only.npz',cells=np.flatnonzero(changed),trial=test[changed],original=z[changed])
+folder=E/'spills91/charts_r1/out'
+summary=[]
+for k in ['travel2','travel4','relief2','relief4']:
+    for row in read(folder/(k+'.json')):
+        case=f"{k}_{row['angle']}_{row['phase']}"
+        with np.load(folder/(case+'.npz')) as f:
+            assert np.all(f['rise']>=0)
+            assert int((f['terminal']!=f['native']).sum())==row['different']
+            assert len(f['native'])==row['previously_trapped']
+            summary.append(row)
+with (out/'grids.csv').open('w',newline='') as f:
+    w=csv.DictWriter(f,fieldnames=summary[0]);w.writeheader();w.writerows(summary)

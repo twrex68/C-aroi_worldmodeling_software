@@ -1,0 +1,17 @@
+d=E/'basin97/trial_r5/out'
+with np.load(d/'input.npz') as f:
+    org=f['origin'];ctrl=f['ctrl'];edit=f['edit'];locks=f['locks'];P=f['protected'];G=f['grp'];W=f['wet'];R=f['rim'];S=f['strokes'];pop=f['population']
+z=np.load(d/'regional.npy')
+la,j=chart(z.shape,org)
+q,r,_=native(z,ctrl,la,j)
+ll,j=chart(body.shape,box,True)
+stop=body.astype(int);stop[frame(body.shape)]=11
+flow,end,_=native(actual,stop,ll,j)
+lost0=edit.ravel()&(ctrl.flat[r]==0)
+term=np.unique(r[lost0])
+p=np.rint(drawing(np.array(np.unravel_index(term,z.shape))+org[:,None])).astype(int)-box[:,None]
+p=np.ravel_multi_index(tuple(p),body.shape)
+bad=np.unique(r[pop.ravel()&(ctrl.flat[r]==0)])
+seq=path(flow,p[np.searchsorted(term,bad)[0]])[::-1]
+tags=np.where(net.flat[seq])[0]
+save('diagnosis.json',dict(pits=len(term),water=counts(body.flat[end[p]]),previous_class=int(body.flat[seq[-1]]),old_group=int(groups.flat[seq[tags[0]]]) if len(tags) else None,shore=location(seq[-1],body.shape,box),via=source_to_native(np.array(np.unravel_index(seq[::max(1,len(seq)//5)],body.shape))+box[:,None]).tolist()))

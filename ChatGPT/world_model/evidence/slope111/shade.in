@@ -1,0 +1,9 @@
+def light(a):
+    u,v=np.gradient(a,geo[0]*1000,geo[1]*1000)
+    return np.clip((.65+.59*v-.48*u)/np.sqrt(1+u*u+v*v),0,1)
+def shaded(a):
+    b=light(a)
+    exposure=np.clip(.34+b+2.5*(b-nd.gaussian_filter(b,5)),.27,1.32)
+    out=np.stack([exposure*np.interp(a,[-300,-210,200,550,950,2600,3850],c) for c in ([94,133,173,181,174,158,231],[114,147,180,158,139,150,226],[122,141,139,121,117,146,218])],axis=2).clip(0,255).astype('u1')
+    return Image.fromarray(out)
+

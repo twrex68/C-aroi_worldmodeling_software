@@ -1,0 +1,43 @@
+Basin classification and spill routing | Ertu and Riftlands | 16 December 2026
+
+Engineering diagnostic. No terrain, graph, water level, source map or harness was promoted or replaced. All elevations are experimental. The current LP drawing and later two-outlet Ertu ruling govern. The 15 December single-outlet entry is superseded. Checks reproduce the 97,892-cell irregular floor, the descent through three waterfall bridges and both western arms, and the three Ertu inflows and two lake exits. The native lake stage of 272.337036 m is a test value. The Santhoman canal is excluded.
+
+Decision and protected drainage
+
+Use guard_r1/out/inventory.csv for the 201 native Ertu lows. Ignore the unrestricted native_r1 route edits for delivery. The October R127 and R128 routing ledger, ROUTING_SOURCES.md and the obligations crosswalk identify P2 as closed (label 5693). Its 2,239 historical footprint cells fall into three present-day test catchments totaling 9,560 cells. The unrestricted solver would send all three to inflow 15. This violates the closure ruling. Protecting their full contributing areas is conservative. It defines neither three authored lakes nor a new P2 boundary.
+
+The guarded solve preserves every receiver inside these catchments and passes no water in or out across their divides. It recalculates the other 198 paths. One other route (low y3675 x4049) relied on passing through P2. Its diagnostic rise grows from 2,298.59 to 2,974.92 m around the closure, with the same final receiving line. Such a route is not a viable terrain correction. P4 drains to the northern chart boundary at y3400 x4231 in the proposal. Its prescribed onward connection to Carrand is unverified. No new connection beyond the chart was invented.
+
+Disposition                        Lows       Contributing cells
+Closed under P2 protection             3                    9,560
+Unknown continuation at frame         46                  128,330
+Internal receiving contact           152                  789,771
+Total                                201                  927,661
+
+Internal contacts include 84 to the lake, 30 to the sea, 16 to other water and 22 to a mapped reach. Contacts are potential overflow destinations. Positive rises require a water or terrain solution before actual drainage is possible. Size and minimum pass alone cannot establish a natural closed basin. 153 catchments exceed 1,000 km² in total contributing area, which is distinct from flooded area. No catchment size rule was used to authorize excavation.
+
+Classification and evidence
+
+Compare with the earlier relief81 processed base carrying the same river, shore and water controls. 56 lows have no trapped contributing cells in that comparison, 52 have mixed history and 93 have entirely persistent trapping by footprint. These are evidence about construction, not a geological age or proof of closure. The old highest obstruction remains at y3563 x4146. The exact pass there is 3,941.02 m above the low, compared with 3,936.24 m on the earlier surface. The small difference from rotate88 is the removal of its per-step elevation increment. Diagnose this regional obstruction before any terrain repair.
+
+The shore79 trace screen reproduces 11,508 blocked samples out of 44,005 outside the five specifically fitted routes. This includes line width. It is neither a count of individual rivers nor evidence that the five required routes fail. Of those samples 1,416 lead to unresolved frame routes and 10,092 to internal spill proposals. The obligations gate continues to flag records without spatial locators and corridors of uncertain extent.
+
+Method and readback
+
+Use native great-circle slopes and connected downhill catchments, then the spill80 pass ordering and Kruskal forest. The solver chooses minimum pass height, cross-pass difference, physical path and step lengths, then stable coordinates. Reverse enumeration recovers identical proposals. Changing the final tie key changes no native pit's terminal class in the unrestricted check. An independent priority flood with zero increment verifies each peak. For 79 unrestricted paths the controlling pass is higher than the lowest local neighboring pass. 14 rise further if the chart edge is unavailable. The guard reruns the forest with P2 excluded and independently checks minimum possible peaks. It preserves existing flowing routes. Raw proposals may contain uphill edges. No fill or proposed reversal has been applied to production.
+
+Coordinates in inventory.csv are LP native row and column. ID is the flat index in the R06 crop. First_pass is the cheapest adjacent crossing, guarded_first_pass is the first crossing on the guarded route. Fields without the guarded prefix describe unrestricted sensitivity except for disposition. Guarded fields are blank for P2. Contacts 1, 2, 3 and 9 denote lake, sea, other water and unknown edge. 13, 15 and 18 are inflows. 24 and 25 are lake outlets. The proposed path arrays are keyed by ID in guard_r1/out/routes.npz.
+
+Shoreline mechanism
+
+The largest trapped catchment (152,986 cells) has 0.042597 m of obstruction at the generated relief81 stage-plus-0.1 m dry fringe. Its floor is above lake level. Varying only 594 cells on that bound to 0.05, 0.01 and 0.001 m above stage released the largest catchment in all three trials but newly trapped 7, 31 and 34 cells respectively. Reject replacing one uniform margin with another.
+
+The selective trial only grades a path to the lake when its low is above stage and all intermediate points are editable, above stage, and either on the fringe or in the same contributing area. A distance-based descending line must lower every intermediate point, without touching the low or the water. This changes 25 test cells by at most 0.094745 m and restores 14 catchments (164,961 cells) to lake drainage. No new traps or receiving-class changes on already draining cells. Six first contact locations change. Both outlets, the three inflows, stage and protected catchments pass after recalculating steepest descent. Trapped cells fall to 762,700 including P2, with 187 lows and 9,409 blocked trace samples. Never combine the old spill paths with this changed trial without recomputing them. The delta is stored only in verify_r1/out/test_only.npz.
+
+Riftlands transfer
+
+Both original floor surfaces drain to the Sil windows with zero unassigned native pits. The five historic exemptions P3, P5, P8, P10 and P13 do not intersect the corrected floor at the sampled registered coordinates. Do not infer new outlet requirements or relocate them. No spill was routed through the rim or to the sea. The test concerns the floor only.
+
+Twenty-four chart cases reproduce the network90 no-cut handoff under rotation and phase shift. Spill routing on residual lows keeps every existing draining destination unchanged and passes the independent minimum-peak check. A quarter-turn reproduces destination categories. On the travel floor 0–5 residual grid lows per case require up to 0.011 m of diagnostic rise and affect no sampled stations. On the alternate floor 72–93 lows at 4 km and 281–377 at 2 km require up to 0.360 m. Of 3,032 previously trapped station observations across repeated charts, 3,009 proposals recover the original Sil and 23 reach a different one. These are repeated observations, not unique rivers. The assignments are provisional. The mismatches rule out automatic promotion. See verify_r1/out/grids.csv and charts_r1/out for route deltas and levels.
+
+Next check the selective rule on independent shorelines, with unchanged known receiving classes and zero new traps as controls. For other lows separate upstream relief obstructions from unresolved edges before grading. Prioritize the northern continuation of P4 and large persistent barriers. The four supervised CPU workers passed including saved readback and used 23.79 seconds with 686,717 logical output bytes. See jobs.csv and identities.csv. Each worker has a retained source snapshot.

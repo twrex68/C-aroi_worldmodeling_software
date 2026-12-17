@@ -1,0 +1,17 @@
+def route(a):
+    q=np.arange(a.size).reshape(a.shape)
+    idx=q.copy()
+    best=np.zeros_like(a)
+    for dy,dx in offset:
+        def shift(b):return np.roll(b,(-dy,-dx),(0,1))
+        dist=metric.gc_km(la,lo,shift(la),shift(lo))
+        rate=(a-shift(a))/dist
+        mask=(rate>best)&(ctl==0)
+        q[mask]=shift(idx)[mask];best[mask]=rate[mask]
+    dest=q.ravel().copy()
+    for _ in range(8192):
+        k=dest[dest]
+        if np.array_equal(k,dest):break
+        dest=k
+    else:raise ValueError('loop')
+    return q.ravel(),dest,best

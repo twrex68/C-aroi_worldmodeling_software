@@ -1,0 +1,23 @@
+15 December 2026   Reusable slope solver   Engineering validation
+
+The author approved compiler repair, synthetic tests and multi-district validation with C-061 intact. This isolated round created no candidate or production terrain. All modified heights stayed in worker memory. The original C-062 failures remain in valley63. All 17 hashes in grade62/identities.csv matched after testing and tracked C-061 files were unchanged from 2ef2c5846.
+
+Repair
+valley_sides.py uses a common signed 64-bit index in the restore loop so a receiver from a 32-bit source no longer creates a mixed tuple. The entry point normalizes contiguous height storage, locks terminals and checks index bounds. D8 here means the steepest downhill step to one of eight neighbors with row-major tie breaking. Supply a verified D8 graph with self-links only for terminals. Callers independently rederive all links before using an output.
+
+Synthetic checks
+synthetic_r1_source.py uses the no-world declaration saved as synthetic_obligations.json. Five grids of 193 by 257 cover a curved valley, merging branches, a 1e-9 m longitudinal fall per step, competing diagonal slopes and a 25 m spacing case. Every case changed terrain, retained locked heights and preserved the entire graph. Both index widths gave identical heights. Each independently planted pit reverted to its original routing. Tests use synthetic heights and do not establish realistic valley form.
+
+Transfer
+The same module hash ran at full strength for all three windows, without a site-specific slope adjustment. validate_r2/out is authoritative. validate_r1 used an inconsistent relief edge exclusion. The repeat excludes ten samples inside each window for the 1 km relief stencil and verifies the LP-E031 baseline and trial against the original relief function. Contrast is sampled separately over the window, including its edges. This includes 18 additional stations in the level case compared with the first run.
+
+Window                 Stations    Contrast        Median depth m    Median 1 km relief m
+LP-E031 central 40 km     9756     3.78 to 4.10     6.40 to 7.11     45.16 to 45.33
+LP-E024 rolling 32 km     8315     6.14 to 6.63    11.80 to 12.69     63.63 to 64.03
+LP-E024 level 32 km       8388     4.57 to 4.90     9.81 to 10.44     52.57 to 52.90
+
+LP-E031 used the 96 km C-061 grid. All 103 path profiles and receiving cells, 11,407 water samples and both protected masks with halo held exactly. Historic relief and texture checks passed. Each LP-E024 C-047 window was evaluated separately on the original full 2,281,500-cell plain using the saved wet stage and permitted edit mask. The original exterior and rim terminal convention held. The masks excluded an additional 200 native cells around potential December river observations across the LP-E024 support. Existing unresolved registry extents remain outside the assurance. Every original flow link held on all three tests. No new pits. Maximum median relief drift across whole, northwest and southeast regions was 0.798 percent.
+
+For 1 to 10 square km contributing area, mean absolute difference in opposing side brightness uses the original normal renderer 75 to 175 m either side of the channel. Depth compares the center with sides 200 m away. These are correlated samples. Contrast increased by only 0.32 to 0.49 on a 255-point scale and decreased at some stations. This supports transfer of the engineering method between two plains districts. It does not establish visible naturalness, independent geological calibration or suitability for other terrain classes.
+
+Three supervised jobs used 38.17 s total. See jobs.csv and identities.csv. Repeat with the original per-job source snapshots in a fresh round under the obligations launcher. The two real-data jobs use OBLIGATIONS.json. C-061 remains the preserved baseline.

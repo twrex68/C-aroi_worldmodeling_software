@@ -1,0 +1,127 @@
+core=np.s_[80:830,100:960]
+refdir=D/'context_r1/out'
+with np.load(refdir/'terrain.npz') as data:
+    assert np.array_equal(basin,data['mask'])
+    baseline=data['height']
+    base_rec=data['receiver'].ravel()
+    assert np.array_equal(data['control'],locked)
+nodes={k:flat(paths[k]) for k in ['upstream','sea']+sites}
+lips=[int(nodes[k][-1]) for k in sites]
+gates=[split,*lips]
+initial,_=route(start_z)
+cuts=initial.copy()
+cuts[gates]=-1
+dest=ends(cuts)
+catch=[dest==i for i in gates]
+assert all(m.any() for m in catch)
+mobile=trunk&~(edge|basin|frame|stop|fixed_other)
+for ids in nodes.values():
+    mobile.flat[ids[:2]]=False
+    mobile.flat[ids[-2:]]=False
+for i,j in pair:
+    mobile.flat[[i,j]]=False
+assert mobile.any()
+speck=np.zeros(shape,bool)
+speck[tuple((np.array(read(refdir/'specks.json')['sample'])-box).T)]=True
+dist=nd.distance_transform_edt(~trunk,sampling=geo)
+nearbank=(dist>0)&(dist<=18)&~locked
+def trace(first,r):
+    seq=[first]
+    while r[seq[-1]]>=0:
+        seq.append(r[seq[-1]])
+        assert len(seq)<=r.size
+    return np.array(seq)
+def check(z,r):
+    assert z.flat[split]>z.flat[west] and r[split]==ocean
+    misses={}
+    for k,ids in nodes.items():
+        ids=ids[1:] if k=='West' else ids
+        line=trace(ids[0],r)
+        misses[k]=int((~np.isin(ids,line)).sum())
+        assert ids[-1] in line,(k,misses)
+        if k in sites:assert flat(paths[k+'Floor'][0]) in line
+    assert sea.flat[nodes['sea'][-1]]
+    return misses
+
+def trial(name,moving,factors):
+    supply=cell.copy()
+    for mask,factor in zip(catch,factors):supply[mask]*=factor
+    pins=locked&~mobile if moving else locked
+    rate=K.copy()
+    rate[~pins&mobile]=(7.5*rock)[~pins&mobile]
+    rate[nd.binary_dilation(edge,hood)]=0
+    z=start_z.copy()
+    logs=[]
+    for step in range(11):
+        rec,l=route(z)
+        assert np.array_equal(z[pins],start_z[pins])
+        assert not ((rec<0)&~stop.ravel()).any()
+        assert np.all(z.ravel()[rec>=0]>z.ravel()[rec[rec>=0]])
+        misses=check(z,rec)
+        order=np.argsort(z.ravel())
+        acc=supply.copy()
+        transport(order,rec,acc,split,west,fraction)
+        err=acc[rec<0].sum()-supply.sum()
+        assert abs(err)<.001 and acc.min()>0
+        row=dict(step=step,misses=misses,water_error=float(err),gates=acc[gates].tolist(),
+                 arms=[float(acc[split]*v) for v in (fraction,1-fraction)])
+        logs.append(row)
+        save(name+'_steps.json',logs)
+        if step==10:break
+        prior=z.copy()
+        incise_implicit(order,rec,z.ravel(),acc,l,pins.ravel(),rate.ravel(),.45,1.)
+        # Preserve downhill flow even on constrained margins. Recompute
+        # the bank limit from the evolving bed after the first step.
+        bound=lower
+        if moving:
+            bank=nd.maximum_filter(np.where(trunk,prior,-1e6),3)
+            bound=np.where(basin,-279.9,np.maximum(.001,bank+.15))
+            bound[mobile]=.001
+        np.maximum(z,bound,out=z,where=~pins)
+        uphold(order,rec,z.ravel(),prior.ravel())
+        np.minimum(z,prior,out=z)
+        eroded=(prior-z).ravel()*cell
+        flux=eroded.copy()
+        dep=sediment(order,rec,z.ravel(),flux,cell,l,deplock.ravel(),acc,split,west,fraction)
+        loss=eroded.sum()-dep-flux[rec<0].sum()
+        assert flux.min()>=0 and abs(loss)<1e-4
+        row.update(cut=float(eroded.sum()),deposition=float(dep),sediment_error=float(loss))
+    raw=reroute(z)
+    q=raw.copy()
+    for i,j in pair:q[i]=j
+    q[split]=ocean
+    assert np.array_equal(q,rec)
+    cross=(~basin.ravel())&(q>=0)&basin.ravel()[q]
+    c=q.copy()
+    c[cross]=-1
+    leak=int(((~basin&~edge&~speck).ravel()&(cross&~trunk.ravel())[ends(c)]).sum())
+    assert leak==0
+    sinks={np.ravel_multi_index(v,shape):k for k,v in windows.items()}
+    routes=[trace(flat(paths[k+'Floor'][0]),q) for k in sites]
+    floor_counts=np.unique(ends(q)[basin.ravel()],return_counts=True)
+    counts={sinks[i]:int(n) for i,n in zip(*floor_counts)}
+    assert sum(counts.values())==97892
+    stats=metrics(z[core])
+    stats.update(straight([np.array(np.unravel_index(p,shape)).T for p in routes]))
+    stats.update(name=name,forcing=factors,targets=[sinks[p[-1]] for p in routes],floor=counts,
+                 leakage=leak,overrides=int((raw!=q).sum()),changed=int((rec!=initial).sum()),
+                 incised=int((z[mobile]<start_z[mobile]).sum()),max_bed_cut=float((start_z-z)[mobile].max()),
+                 med_bed_cut=float(np.median((start_z-z)[mobile])),bank=float(np.mean((start_z-z)[nearbank])),
+                 floor_cut=float(np.mean((start_z-z)[basin])),mouth_supply=logs[-1]['gates'])
+    if name=='fixed_mid':
+        assert np.array_equal(z,baseline) and np.array_equal(rec,base_rec)
+    if moving:
+        fixed_z=np.load(out/('fixed_'+name.split('_')[1]+'.npy'))
+        diff=np.abs(z-fixed_z)
+        stats.update(off_bed_1m=int(((diff>1)&~trunk).sum()),floor_1m=int((diff[basin]>1).sum()))
+    np.save(out/(name+'.npy'),z)
+    shaded(z[core]).save(out/(name+'.png'))
+    return stats
+
+results=[]
+save('setup.json',dict(mobile=int(mobile.sum()),masks=[int(c.sum()) for c in catch],fraction=fraction))
+for label,scales in [('mid',[1.]*4),('dry',[.25]*4),('wet',[4.]*4),('mixed',[4.,1.,.25,2.])]:
+    for moving in [False,True]:
+        name=('free_' if moving else 'fixed_')+label
+        results.append(trial(name,moving,scales))
+        save('results.json',results)

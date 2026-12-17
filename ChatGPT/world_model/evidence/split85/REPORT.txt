@@ -1,0 +1,50 @@
+LP western discharge and rim terrain | 16 December 2026
+
+Experimental engineering only. Current LP drawing and text control the west split and three contacts. Keep C-061 and existing candidate heights unchanged. The historical elevations, section geometry, erosion assumptions and these generated fields are nonbinding.
+
+Discharge screen
+
+flow_r1/out/run.csv contains 1400 steady tests, 50 inflows from 1 to 5000 cubic metres per second, four geometry/roughness/slope families and seven relative sill heights. These are stress cases, with no observed LP flow series implied. The representative sections have west and sea bottom widths of 45 and 90 m, two horizontal to one vertical banks, Manning n 0.035 and trial mean grades 0.00021259 and 0.00008136 from falls84. The code solves for one energy head relative to the sea branch bed, with each normal depth plus velocity head and each bed offset included. An inlet is dry below its threshold. Total branch discharge agrees with supply within 2.8e-10 cubic metres per second. This is a steady entrance comparison. It omits backwater, junction losses, floodplain exchange, erosion, deposition and changes in bed control. The energy comparison follows the junction principle described at https://www.hec.usace.army.mil/confluence/cwmsdocs/rasum/6.1/simulation-options-148603512.html . No HEC-RAS simulation was run.
+
+Both branches flow for all tested supplies with equal inlet beds. In the representative case the west fraction varies from 44.6 to 47.9 percent. Across the four level-entry families it ranges from 13.3 to 78.4 percent. Raising the falls inlet 0.5 m cuts off that branch up to 7.29 cubic metres per second. Raising the sea inlet 0.5 m cuts it off up to 5.86. A permanent division cannot be certified from regional heights. Carry both outlets and solve the division as conditions change. The independent engineering reviewer found no calibrated split, roughness or inlet widths. The common bed control is 328.685 m. Channel widths are subgrid here.
+
+Regional construction
+
+grade_r2/out/terrain.npz uses the 97892-sample water83 floor, full approaches, 473 regional sea-branch points, and graded channel witnesses to the Sil windows. The remaining coastal course stays in falls84. Grid origin is LP drawing y1410 x3300. The three permitted boundary cells are in grade_r2/out/audit.json. All eight sampled profiles match. This construction enforces an experimental minimum of 550 m on other outer edge cells. The lowest such cell is above all three lips. This is a prescribed divide test, not hydraulic overtopping proof. Separating basin-side drainage and exterior runoff during grading avoids treating every steep inner wall as a fourth waterfall. The trial rim and valley adjustments are substantial. Balancing cuts and raises reduced cells lifted over 10 m from 126062 to 72658, with maximum fill 308 m and maximum edge adjustment 332 m. Artificially regular floor lines, inherited test-profile geometry and poorly developed mountain relief are visible on the regional locator. No visual acceptance is recommended.
+
+Three approaches
+
+patch_r3/out contains 801 by 801 samples per site at 80 m nominal spacing, using the local row metric. The inset profiles round staircase bends while pinning lip and toe positions. Each bridge spans the drawing gap between 4.8 and 5.7 km. The ledges are a synthetic multistep assumption. The drops are total relief to the receiving floor, not single vertical faces. The same descent template is visible at all three sites. This work does not determine safe passage through the notches. The interior routes remain engineering witnesses.
+
+verify_r3/out/readback.json independently follows steepest downhill steps on the saved elevation arrays. All three traces visit both anchors and reach the intended exit without leaving the control path. No interior pits. Maximum component offsets against the approach traces are under 1.7 km. The first patch pass put heights in raster order and was rejected. The next produced visible nearest-sample artifacts. Retain the third only as a test. The first verification used exact floating equality at the toe. The second froze boundary inlets. The third uses registered stations and checks valid neighbors at open edges.
+
+Joining the patches
+
+The first separate tiles deviated from regional interpolation at some channel edges by up to 38.93 m. join_r1 extended boundary corrections by 12 km leaving 52 lows in the transition. join_r2 closed those but left 49 lows on former boundaries. join_r3 follows the outlet to a lower regional boundary sample, freezes the tested beds and outer boundary, and regrades the combined field. The final three 1101-square tiles match the sampled parent exactly at the outside and have no interior pits. The largest additional adjustment in this last pass was 13.71 m. Height continuity alone does not ensure slope continuity. Some former edge steps reach 26.57 m per 80 m. Treat these as experimental terrain requiring further work on integrating the heights and erosion. The finer approaches have simple, sometimes angular gullies and smooth reaches. The blue lines in the regional locator show diagnostic paths, including grid-aligned witnesses inside the floor.
+
+Final fields in join_r3/out. Final render and route audit in verify_r4/out. Job receipts and identities are in jobs.csv and identities.csv. No full-sheet attempt, production change, acceptance, external publication or GPU use. Unlocated obligations and unresolved corridors are outside gate coverage.
+
+Joined readback verify_r4. All three traces pass both crest and toe and exit the combined field. The open boundary permits a different last sample from the proposed extension. Independent exit_r1 results follow. Off-channel counts include the boundary.
+{
+ "West": {
+  "offset_m": 80.0,
+  "delta_m": -0.2422121003183122,
+  "off_channel": 1,
+  "first_off_step": 1045,
+  "final_step": 1045
+ },
+ "Northeast": {
+  "offset_m": 80.0,
+  "delta_m": -0.05437501458038696,
+  "off_channel": 1,
+  "first_off_step": 1019,
+  "final_step": 1019
+ },
+ "East": {
+  "offset_m": 80.0,
+  "delta_m": -0.41937404496894715,
+  "off_channel": 1,
+  "first_off_step": 1119,
+  "final_step": 1119
+ }
+}

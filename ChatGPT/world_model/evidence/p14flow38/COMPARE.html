@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P14 · Tributary relief</title>
+<style>
+*{box-sizing:border-box}body{max-width:1360px;margin:0 auto;background:#f6f4ed;color:#173738;font:17px/1.45 'Segoe UI',sans-serif;padding:20px 24px}
+h1,h2{line-height:1.12}h1{font-size:clamp(26px,3.3vw,42px);margin:.25em 0}
+header{border-bottom:1px solid #b8c7c2}main,footer{display:grid;grid-template-columns:repeat(2,minmax(0,641px));gap:24px;justify-content:space-between}
+img{width:100%;display:block}a{color:#006868;font-weight:600}small{letter-spacing:.12em}
+button{padding:.45em .85em;border:1px solid #006868;color:#006868;background:transparent;cursor:pointer;font:inherit;border-radius:4px;margin:.2em .1em .2em 0}
+button[aria-pressed=true]{background:#006868;color:white}details{margin:1em 0;overflow:auto}summary{cursor:pointer;font-weight:600}table{width:100%;border-collapse:collapse}
+th,td{padding:.55em;text-align:right;border-bottom:1px solid #cdd5c8}th:first-child,td:first-child{text-align:left}
+h2{font-size:21px}figure{margin:0}figcaption{margin:12px 0;font-weight:600}
+nav{padding:.8em 0}main.single{grid-template-columns:minmax(0,641px);justify-content:center}
+@media(max-width:860px){main,footer{grid-template-columns:minmax(0,641px);justify-content:center;gap:.5em}body{padding:14px}}
+</style>
+<header><small>13 DEC 2026 &nbsp; / &nbsp; P14 &nbsp; / &nbsp; E002 → E023</small>
+<h1>Tributaries and riverbanks on P14</h1>
+<p>32 km square · 50 m samples · North up · Northwest light · LP centre (3204, 6239.5)</p></header>
+<nav aria-label="View"><button aria-pressed="true">Side by side</button><button aria-pressed="false">C-037</button><button aria-pressed="false">Before district routing</button><button aria-pressed="false">C-038</button> <button id="blink" title="Hold to compare the registered windows">Hold for C-037</button></nav>
+<main>
+<figure><figcaption>C-037 &nbsp; / &nbsp; Previous floodplain</figcaption><a href="prefix_r1/out/Prior_NW.png"><img src="prefix_r1/out/Prior_NW.png" alt="Previous P14 surface"></a></figure>
+<figure hidden><figcaption>Proposed relief &nbsp; / &nbsp; Before district routing</figcaption><a href="prefix_r1/out/Proposed_NW.png"><img src="prefix_r1/out/Proposed_NW.png" alt="Local proposal"></a></figure>
+<figure><figcaption>C-038 &nbsp; / &nbsp; Tributary relief</figcaption><a href="prefix_r1/out/Rebuilt_NW.png"><img src="prefix_r1/out/Rebuilt_NW.png" alt="Rebuilt P14 valley"></a></figure>
+</main>
+<p>Hold the comparison button to see C-037 and release it to see C-038 in place. Click a panel for the original 641 × 641 image. The same lighting and elevation colours apply throughout. No water overlay or vertical exaggeration.</p>
+<footer><section><h2>What changed at full scale?</h2>
+<table><tr><th>Dry ground</th><th>C-037</th><th>C-038</th></tr><tr><td>Low banks / 1,282</td><td>36</td><td>28</td></tr>
+<tr><td>Largest low bank patch</td><td>9</td><td>6</td></tr>
+<tr><td>Flat samples / 59,744</td><td>294</td><td>15</td></tr>
+<tr><td>Largest flat patch</td><td>49</td><td>10</td></tr>
+<tr><td>Smooth samples</td><td>1,535</td><td>622</td></tr>
+<tr><td>Median local relief</td><td>7.26 m</td><td>11.04 m</td></tr>
+<tr><td>Bank brightness spread</td><td>14.83</td><td>16.50</td></tr>
+<tr><td>Plain brightness spread</td><td>11.67</td><td>13.67</td></tr></table>
+<p>Low banks rise less than 3 m above stage next to water. Flat and smooth samples have less than 0.25 m and 1 m of relief respectively in a 5 × 5 neighbourhood, 200 m to 2.4 km from water. Counts cover the full square. Brightness spread covers the central test area, from the 5th to 95th percentile on a 0–255 scale.</p></section>
+<section><h2>Following the river</h2><p>Trace the bank along the bends, then look farther out for smooth patches between tributaries. The riverbed and water levels are fixed. Local flow paths can change within the watershed.</p><p>Look north of the two central bends for branching relief, then compare the eastern bank. Small smooth areas remain beside the channel. The district join has the same measured step heights as C-037.</p>
+<p><a href="prefix_r1/out/COMPARISON.png">Paired sections and central detail</a> · <a href="verify_r1/out/VERIFY.json">Verification</a> · <a href="RESULT.txt">Methods</a> · <a href="../p14bank37/COMPARE.html">Previous comparison</a></p></section></footer>
+<details open><summary>Does the same method work on other rivers?</summary>
+<p>All 15 synthetic cases gained relief and drained after grading. The table shows median relief in metres over 200 m, measured on nearly level test plains. Only P14 has been tested with real district boundaries. <a href="trial_r1/out/TRANSFER.json">Case results</a></p>
+<table><tr><th>Sample spacing</th><th>Before</th><th>Straight</th><th>Vertical</th><th>Diagonal</th><th>Bends</th><th>Confluence</th></tr><tr><td>25 m</td><td>0.06</td><td>1.74</td><td>2.15</td><td>2.32</td><td>2.38</td><td>2.34</td></tr>
+<tr><td>50 m</td><td>0.06</td><td>1.60</td><td>1.84</td><td>1.98</td><td>1.99</td><td>2.03</td></tr>
+<tr><td>100 m</td><td>0.06</td><td>1.30</td><td>1.62</td><td>2.09</td><td>1.74</td><td>1.59</td></tr></table></details>
+<details><summary>F3 coastal reference at the same sample pitch</summary><p>Different relief and water coverage limit comparison with this river plain.</p><img style="max-width:520px" src="../c00409/candidate_r2/out/F3-UNCHANGED.png" alt="F3 coast"></details>
+<script>
+const buttons=Array.from(document.querySelectorAll('button[aria-pressed]')),figs=Array.from(document.querySelectorAll('figure'));
+buttons.forEach((b,i)=>b.onclick=()=>{
+buttons.forEach((btn,j)=>btn.setAttribute('aria-pressed',String(i===j)));
+figs.forEach((f,j)=>f.hidden=i===0?j===1:i!==j+1);
+document.querySelector('main').classList.toggle('single',i!==0);
+});
+const hold=document.getElementById('blink');
+function compare(){buttons[1].click()}
+function restore(){buttons[3].click()}
+hold.onpointerdown=e=>{hold.setPointerCapture(e.pointerId);compare()};
+hold.onpointerup=hold.onpointercancel=restore;
+hold.onkeydown=e=>{if(e.key===' '){e.preventDefault();compare()}};
+hold.onkeyup=e=>{if(e.key===' '){e.preventDefault();restore()}};
+</script></html>

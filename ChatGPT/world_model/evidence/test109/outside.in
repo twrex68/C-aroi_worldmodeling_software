@@ -1,0 +1,38 @@
+# The full terrain footprint of domain104. Open edges may receive flow in
+# readback, but cannot supply a fictitious base level to the constructor.
+S=E/'shift105';J=E/'join106'
+start=np.array([1140,750]);whole=(5870,6250)
+begin=origin-start
+box=tuple(slice(a,a+b) for a,b in zip(begin,size))
+def at(a):return (a//size[1]+begin[0])*whole[1]+a%size[1]+begin[1]
+allids=at(sample)
+step=offset[:,0]*whole[1]+offset[:,1]
+rise=.04*np.linalg.norm(offset*spacing,axis=1)
+orig=np.empty(whole,float);kind=np.empty(whole,np.int16)
+for y0 in range(0,whole[0],256):
+    y1=min(y0+256,whole[0])
+    y,x=np.ogrid[y0:y1,:whole[1]];y=y+start[0];x=x+start[1]
+    i=np.rint((M[1,0]*x+M[1,1]*y)/2+M[1,2]-760).astype(int)
+    j=np.rint((M[0,0]*x+M[0,1]*y)/2+M[0,2]-1200).astype(int)
+    assert i.min()>=0 and j.min()>=0 and i.max()<len(net) and j.max()<net.shape[1]
+    orig[y0:y1]=actual[i,j]
+    kind[y0:y1]=np.where(verified[i,j],destination[i,j],np.where((body[i,j]==9)|net[i,j],13,body[i,j]))
+assert np.isfinite(orig).all()
+orig[box]=prior
+kind[box]=control
+# The former observation frame is now internal. Restore its actual labels.
+edge=frame(size)
+kind[box][edge]=np.where(unknown,13,np.maximum(new,wet))[edge]
+outer=frame(whole)
+kind[outer]=11
+seed=(kind>0)&(kind<10)
+seed[box]=seeds
+eligible=(kind==0)&~outer
+eligible[box]=land
+assert not (eligible&seed).any()
+req=np.maximum(orig,nd.maximum_filter(np.where(seed,orig,-np.inf),3)+.10*min(spacing))
+req[~eligible]=orig[~eligible]
+outerland=eligible.copy()
+outerland[box]=False
+def extremes(a):
+    return [float(a.min()),float(a.max())] if a.size else []

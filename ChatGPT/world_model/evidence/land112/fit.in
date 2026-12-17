@@ -1,0 +1,13 @@
+@njit
+def fit_residual(v,fixed,active,iterations):
+    # Relax curvature around the full set of constraints. Work on the
+    # residual only, so free terrain keeps its independent fine structure.
+    w=v.shape[1];u=v.ravel();anchor=fixed.ravel()
+    for it in range(iterations):
+        for j in active:
+            if anchor[j]:continue
+            cross=u[j+1]+u[j-1]+u[j+w]+u[j-w]
+            diag=u[j+1+w]+u[j+1-w]+u[j-1+w]+u[j-1-w]
+            far=u[j+2]+u[j-2]+u[j+2*w]+u[j-2*w]
+            u[j]=(8*cross-2*diag-far+.8*cross)/23.2
+    return v

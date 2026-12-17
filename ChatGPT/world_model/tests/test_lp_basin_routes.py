@@ -48,10 +48,20 @@ class LPBasinRoutes(unittest.TestCase):
         self.assertEqual(graph['P11']['terminals'][0]['partition_lake_id'], 2)
         self.assertEqual(graph['P4']['terminals'][0]['named_water_body'], 'carrand')
         self.assertEqual(graph['P7']['terminals'][0]['bind_method'], 'ray_to_sea_as_bay_proxy')
-        self.assertEqual(graph['P2']['terminals'], [{'kind':'closed', 'basin_chain':['P2']}])
+        self.assertEqual(graph['P2']['terminals'], [])
+        self.assertEqual(graph['P2']['status'], 'unconstrained')
         for basin in exempt:
             self.assertEqual(graph[basin]['terminals'], [])
             self.assertEqual(graph[basin]['status'], 'exempt_riftlands')
+
+    def test_closed_history_and_unconstrained_receiver(self):
+        self.routes['L2']['legs'] = [{'receiver_basin':'P2','receiver_label':5693}]
+        with self.assertRaisesRegex(ContractError, 'unconstrained basin'):
+            resolve_basin_routes(self.rows)
+        self.routes['P2']['ledger_status'] = 'endorheic'
+        graph = resolve_basin_routes(self.rows)
+        self.assertEqual(graph['P2']['terminals'], [{'kind':'closed', 'basin_chain':['P2']}])
+        self.assertEqual(graph['L2']['terminals'][0]['kind'], 'closed')
 
     def test_missing_unreferenced_source_basin_is_detected(self):
         rows = [r for r in self.rows if r.get('routing', {}).get('basin') != 'L5']

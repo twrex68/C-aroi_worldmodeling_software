@@ -1,0 +1,32 @@
+# Independent tiny minimax oracle, including a flat, nested saddles and
+# disconnected protected territory. Recompute spill levels by relaxation.
+def tests():
+    rng=np.random.default_rng(124)
+    checks=[]
+    for r in range(14):
+        h=rng.integers(2,12,(17,23)).astype(float)
+        if r==0:h[:]=4
+        if r==1:h[6:11,5:16]=1;h[7:10,6:15]=0;h[7:10,10]=3
+        allowed=np.zeros_like(h,bool);allowed[2:-2,2:-2]=True
+        allowed[6:9,13]=False
+        terminal=np.zeros_like(allowed);terminal[4,1]=terminal[-4,-2]=True
+        h[4,1]=0;h[-4,-2]=1
+        steps=offset[:,0]*23+offset[:,1]
+        q,z,log,heights,dep=construct(h,allowed,terminal,steps,np.eye(2)*.001,np.zeros(h.shape))
+        expected=np.where(terminal,h,np.inf)
+        for _ in range(h.size):
+            nxt=np.where(allowed,np.maximum(h,nd.minimum_filter(expected,3)),expected)
+            if np.array_equal(nxt,expected):break
+            expected=nxt
+        # Recover exact minimax levels by following graph without epsilon.
+        x=h.ravel().copy()
+        for _ in range(h.size):
+            y=np.maximum(x,x[q])
+            if np.array_equal(y,x):break
+            x=y
+        assert np.array_equal(expected[allowed],x[allowed.ravel()])
+        assert np.array_equal(z[~allowed],h[~allowed])
+        assert np.all(z[allowed]>z.flat[q[allowed.ravel()]])
+        checks.append(len(log))
+    save('fixtures.json',checks)
+tests()

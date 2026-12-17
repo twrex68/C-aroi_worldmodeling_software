@@ -1,0 +1,18 @@
+# Trace from the same population before and after reconstruction.
+    report={}
+    for name,h in [('before',original),('after',s)]:
+        flow,term,_=route(h)
+        hit=held.ravel().copy();jump=flow
+        while not np.array_equal(jump,term):
+            hit|=hit[jump];jump=jump[jump]
+        hit|=hit[term]
+        ids=np.flatnonzero(hit&scope.ravel())
+        rows=[]
+        for i in ids[:4]:
+            seq=path(flow,i)[::-1]
+            k=np.flatnonzero(held.flat[seq])[0]
+            rows.append(dict(start=location(i,s.shape,o),group=int(labels.flat[i]),cmp=bool(cmp.flat[i]),ink=bool(river.flat[i]),
+                contact=location(seq[k],s.shape,o),n=int(k),max_delta=float(np.max(abs(s.flat[seq]-original.flat[seq])))))
+        report[name]=dict(n=len(ids),contacts=rows,bodies={int(k):int(v) for k,v in zip(*np.unique(ctl.flat[term[scope.ravel()]],return_counts=True))})
+    save(tag+'.json',report)
+check('drawing')

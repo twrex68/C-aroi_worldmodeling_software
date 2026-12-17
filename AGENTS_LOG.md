@@ -1,3 +1,173 @@
+**16 December 2026. Terrain progress and handoff through land112.** Two independent report reviews passed after revisions. The register covers 69 candidate records and 253 source identities across 39 subsequent rounds. Keep shared coverage and the sampling repair. Hold visual acceptance and production. See ChatGPT/world_model/evidence/status16/REPORT.md, INDEX.md, RESEARCH.md and REVIEW.md.
+
+**16 December 2026. Regional relief and complete refinement.** Full rectangles span adjoining LP catchments. Removing old test perimeter constraints and biased midpoint subdivision reduces the 4× grid signal by 91–99%. Shared edges, stages and mass pass in the final diagnostic. Valley definition regresses and straight cuts remain. Terrain unaccepted. See ChatGPT/world_model/evidence/land112/REPORT.md.
+
+**16 December 2026. LP regional relief trace.** Earlier variation misses all 1,460 weak R01 A and southern sections. Grading halves median transverse range in R01 B. Fine interfluves improve measured definition but normal lighting exposes faint relief, regular bands and incomplete mesh coverage. All 50 saved comparisons pass bounded hydrology. See ChatGPT/world_model/evidence/slope111/REPORT.md.
+
+**16 December 2026. Nested LP erosion.** All 75 bounded comparisons retained fixed stages and balanced water and sediment. Finer sampling and sediment handling matter in Ertu. R01 A and the southern sample still lack two-sided relief. Keep erosion strength unchanged and isolate pre-erosion relief construction. See ChatGPT/world_model/evidence/nest110/REPORT.md.
+
+**16 December 2026. Controlled erosion and northern lake masks.** Two relief runs preserve all terminals through 76,295 and 93,425 local routing changes. Small valleys remain inconsistent. Current masks clear disputed bed crossings. Osul needs full bed reconstruction and Saral cannot meet 300 m exactly with every overlap fixed. Diagnostic only. See ChatGPT/world_model/evidence/test109/REPORT.md.
+
+**16 December 2026. Northern transfers and flat routing.** Reverting interior elevations restores all 10,330 prior lake classes. Eight transferred starts still cross the earlier Carrand footprint on current dry ground. P2 remains released. Flat solver leaves all six live runs unchanged. Limit erosion to independent diagnostic catchments pending shoreline reconciliation. See ChatGPT/world_model/evidence/north108/REPORT.md.
+
+**16 December 2026. P2 protection withdrawn.** Use open107 for current LP drainage tests. Label 5693 is historical. No P2 closure or margin lock. All 1,199 former stops now reach Carrand or Ertu. A local generated high drops up to 283.27 m. See ChatGPT/world_model/evidence/open107/REPORT.md.
+
+**16 December 2026. Coupled drainage elevations.** All six regional rebuilds agree across three partition positions. The 33,629 prior boundary failures resolve. The remaining 1,199 stop at the frozen P2 fringe. Check northern lake-to-sea changes and safe flat traversal before erosion. See ChatGPT/world_model/evidence/join106/REPORT.md.
+
+**16 December 2026. Regional reconstruction and shifted boundaries.** Six variations at three solve widths. At 128 cells, 33,629 of 34,828 dry starts stop on the moved strip. The remaining 1,199 repeat across widths. Initial P2 ingress rejected, contributing mask preserved in every retained rebuild. Next couple receiving elevations across open contacts. Hold erosion. See ChatGPT/world_model/evidence/shift105/REPORT.md.
+
+**16 December 2026. Regional and continental coverage.** Group 14 and direct R01 paths explain the largest stop. Full LP adds no further possible connections beyond routed coverage in all 13 cases. Test shifted construction boundaries and shared elevations before saddle selection or erosion. Results are nonbinding. See ChatGPT/world_model/evidence/domain104/REPORT.md.
+
+**16 December 2026. Open boundaries and downstream coverage.** Thirteen unchanged surfaces agree on downhill routing across panel seams. Osul and re-entry included. Verified flat continuations preserve P2, P4 and rim controls. Resolve s461 frontier competition before elevation fitting and erosion. See ChatGPT/world_model/evidence/boundary103/REPORT.md.
+
+**16 December 2026. Critical regional review.** Thirteen replays isolate incompatible exterior permissions and early approach termination. Distinguish Ertu lake inflows from its downstream outlet reaches. Reconcile domain and reach connectivity before surface fitting, selective pass trials and erosion. See ChatGPT/world_model/evidence/audit102/REVIEW.md.
+
+**16 December 2026. Basin hierarchy and shared saddle trials.** Both graphs connect all editable starts. Shared spill paths stabilize western supply but worsen Ertu transfers. Reclosing the rim after grading clears four bypasses. Raw heights retain dry routes. Hold erosion. See ChatGPT/world_model/evidence/basins101/REPORT.txt.
+
+**16 December 2026. Regional spill tests.** Western fork transfers depend on cumulative grading. Ertu switches persist with minimal grade and respond to coarse sampling. Excluding unsupported exits in readback clears core dry stops but sends two former Carrand starts to Ertu. All P4 routes pass. Hold erosion. See ChatGPT/world_model/evidence/saddle100/REPORT.txt.
+
+**16 December 2026. Shared regional relief stress tests.** Three independent patterns at two amplitudes retain authored controls. Four reopen Carrand dry routes. Ertu versus direct sea dominates wider exchanges. Western fork supply varies up to +48% with unchanged branch geometry. Hold erosion. See ChatGPT/world_model/evidence/relief99/REPORT.txt.
+
+**16 December 2026. Adjoining catchments and divide stability.** Extending 31 groups reduces regional dry starts from 72,304 to 1,717 on the original editable area. Core receiving labels hold across coverage changes. Starting relief still shifts divides. Reject the P2-crossing first trial. Wider variants preserve P2. Hold erosion. See ChatGPT/world_model/evidence/divide98/REPORT.txt.
+
+**16 December 2026. Regional basin reconstruction.** Both relief variants resolve 793/793 prior stalls and retain 2,000 P4 routes to Carrand, both Ertu exits, the western fork and three waterfall approaches. Terminal classes differ for 18.1% of the sample. Exterior dry stops remain. Terrain stays nonbinding. See ChatGPT/world_model/evidence/basin97/REPORT.txt.
+
+**16 December 2026. Reach elevations and receiver extensions.** 385 reaches share 188 confluences. 744 of 793 outstanding starts join the directed graph without lifting their native stops. Hold 49 eastern starts and native terrain integration. No terrain accepted. See ChatGPT/world_model/evidence/reaches96/REPORT.txt.
+
+**16 December 2026. Native overlap and profile checks.** Two panel layouts match whole-domain heights. Guarded extend_r2 delivers P4 and 40,564 mapped samples. Hold erosion for 793 unresolved starts, bank rises and profile transfer. No terrain accepted. See ChatGPT/world_model/evidence/overlap95/REPORT.txt.
+
+**16 December 2026. Shared catchments.** Reject build_r4 P2 crossing. build_r5 preserves projected P2 and delivers P4 and all four mapped networks. Native exterior handoffs, river profile residuals and generated basin transfers remain open. No terrain accepted. See ChatGPT/world_model/evidence/shared94/REPORT.txt.
+
+**16 December 2026. Joint valley and crest tests.** P4 reaches Carrand on both grids. Broader native routing misses 4,305 starts. Lateral slopes and boundary changes hold the prototype before erosion. No terrain accepted. See ChatGPT/world_model/evidence/crest93/REPORT.txt.
+
+**16 December 2026. Regional coverage and independent lake tests.** All 46 former edge points reach water across both regional surfaces. P4 reaches Carrand, with 6.74 km to signed bed support. Older range 4 and valley treatment explain the blocked route. Five of six lakes respond to the adaptive shore test at one or both extents. Retain extent checks. No terrain accepted. See ChatGPT/world_model/evidence/extent92/REPORT.txt.
+
+**16 December 2026. Ertu and Riftlands spill tests.** Keep P2 closed. Only the guarded inventory excludes its three catchments and reroutes one dependent proposal. A separate dry-shore trial restores 164,961 cells without new traps. Riftlands spill proposals change 23 repeated Sil assignments. No terrain accepted. See ChatGPT/world_model/evidence/spills91/REPORT.txt.
+
+**16 December 2026. Shared Riftlands and Ertu network.** Readback verified 36 chart cases using persistent native links and unchanged raster heights. Keep uncertain Ertu depressions separate. Full-cell bed transfer gave cuts up to 408 m. No terrain accepted. See ChatGPT/world_model/evidence/network90/REPORT.txt.
+
+**16 December 2026. Regional rotation tests.** Quarter-turns reproduce directions and destinations. Surface choice dominates the conditioned partition in both Riftlands and R06. Alternative floor loses drainage on resampling. An extreme R06 spill burden predates the broad river fit. Keep all surfaces experimental. See ChatGPT/world_model/evidence/rotate88/REPORT.txt.
+
+**16 December 2026. Riftlands inflow sensitivity.** All 12 terrains retain the current outline, falls and explicit fork. Free beds deepen approaches but leave the paired floor unchanged. Alternative floor shifts two provisional destinations and lengthens straight runs. No terrain accepted. See ChatGPT/world_model/evidence/valley87/REPORT.txt.
+
+**16 December 2026. Regional Riftlands erosion.** Ten steps preserve the current outline, three falls and both western arms with explicit fork routing. Steepest descent alone skips the fork. Large initial lifts and more short straight runs remain open. Generated terrain stays nonbinding. See ChatGPT/world_model/evidence/erode86/REPORT.txt.
+
+**16 December 2026. Riftlands flow and approaches.** Shared-head tests support both branches at equal entrance beds. Small sill changes dry one arm at low flow. Joined 80 m trials preserve three crests and toes. Do not freeze flow shares or adopt experimental relief. See ChatGPT/world_model/evidence/split85/REPORT.txt.
+
+**16 December 2026. Current three Riftlands falls and western bifurcation confirmed.** Eight trial profiles descend. The shared stage and discharge split still need hydraulic testing. No binding heights. See ChatGPT/world_model/evidence/falls84/REPORT.txt.
+
+**16 December 2026. Northern lakes and Riftlands.** Current water supports both approved merges. The smaller floor matches the author close-up. The west contact shares a connected river group with the coastal route. Keep crest placement and branch direction open. See ChatGPT/world_model/evidence/water83/REPORT.txt.
+
+**16 December 2026. LP regional drainage.** R01 has one outlet and R06 two. All 121 assigned groups pass first receiver checks. Four fragments, three-fall reconciliation and northern water transfers remain open. Guarded texture preserves the double precision graph. Nonbinding diagnostic in ChatGPT/world_model/evidence/net82/REPORT.txt.
+
+**16 December 2026. R06 regional diagnostic.** All five paths and both lake exits pass on saved heights. The wider ink network still drains into interior lows. Paired replay isolates the v14 fabric step. See ChatGPT/world_model/evidence/relief81/REPORT.txt.
+
+**16 December 2026. R06 shared lake and spill tests.** The southeast obstruction predates the v14 increase in isolated pits. Reversed processing preserves both receiver grids. Two required outlets remain, with provisional levels only. See ChatGPT/world_model/evidence/spill80/REPORT.txt.
+
+**16 December 2026. LP regional geography and two required outlets.** Both PDN layers extracted. Three inflows and two southern outlets traced. Basin connections preserve more original flow directions but remain sensitive to equal pass ordering. See ChatGPT/world_model/evidence/shore79/REPORT.txt.
+
+**16 December 2026. R06 grid orientation and spill tests.** Fixed geographic ordering removes all quarter-turn discrepancies. Spill heights depend on coverage. R06 contacts require world map registration. Generated results remain nonbinding. See ChatGPT/world_model/evidence/axis78/REPORT.txt.
+
+**16 December 2026. R06 headwater comparison.** Author drawings and author text or spreadsheet definitions govern terrain. Generated tests remain nonbinding. Smoothing amplified parallel drainage before channel design on both surfaces. See ChatGPT/world_model/evidence/heads77/REPORT.txt.
+
+**16 December 2026. Source accumulation and channel incision.** Selective incision kept protected routes and receiving elevations with 9,262 local changes. Guarded LP-E019 preserved all local terminals but deep cuts and wider regional coverage remain open. Engineering only. See ChatGPT/world_model/evidence/source76/REPORT.txt.
+
+**16 December 2026. Erosion and valley profiles.** All imported flow in the C-068 control encounters locked bed cells. Bounded slope movement reduced the measured loss of depth, with four local exit sensitivities on exact ties. No new candidate. See ChatGPT/world_model/evidence/profile75/REPORT.txt.
+
+**16 December 2026. Regional flow and channel geometry.** Read-only ancestry audit in ChatGPT/world_model/evidence/origin73/REPORT.txt. Regional area and joint channel tests in ChatGPT/world_model/evidence/flow74/REPORT.txt. Twelve inherited spine paths changed in a graph-only replay. C-068 remains the baseline. Apply flow74/REVIEW.txt to further engineering reviews. No new candidate.
+
+**16 December 2026. C-069 mobile beds.** Screened 19 registered lines under the new 20 km east/west and 10 km north/south limits. Generated drainage kept every required connection, stage and basin. Straight runs fell from 44 to 29 but smaller valleys lost depth and contrast. Candidate failed. See ChatGPT/world_model/evidence/migrate72/REPORT.txt.
+
+**16 December 2026. C-068 three-basin erosion.** All 2,337 paths, 1,527 district crossings and 3,836,160 outlet assignments held. Long runs fell from 113 to 44. Thirty avoid both controls and guard bands. Terrain quality remains open. See ChatGPT/world_model/evidence/erosion71/REPORT.txt.
+
+**16 December 2026. C-067 three-basin fine routing.** Both C-066 reviews rated the views unchanged. C-067 retained 2,337 physical receiver links and drained all 3,836,160 samples. Morphology failed on 113 long runs. C-061 held. See ChatGPT/world_model/evidence/fine70/REPORT.txt.
+
+**15 December 2026. Shared outlet elevations.** All three coastal catchments retained their original receivers after bounded relief generation under each routing convention. Fourteen inherited disagreements remain frozen. Separate 50 m checks preserved the 43 sinks. C-061 intact. See ChatGPT/world_model/evidence/ports69/REPORT.txt.
+
+**15 December 2026. C-066 catchment checks.** A fresh 80 km LP-E024 and LP-E023 contact passes internal checks. All 25 secondary donors cross, one exterior continuation is uphill and three older donors have similar conflicts. C-061 held. See ChatGPT/world_model/evidence/basin68/REPORT.txt.
+
+**15 December 2026. C-065 regional drainage.** LP-E008 and LP-E024 retained the protected river margin. LP-E024 and LP-E023 matched all 206,241 overlap samples. Three straight runs failed and six secondary native crossings lack nearby comparable drainage. C-061 held. See ChatGPT/world_model/evidence/regional67/REPORT.txt.
+
+**15 December 2026. C-064 LP-E019 connected panels.** Automatic relief limiting held drift to 0.814 percent. All 206,241 shared samples matched in both assembly orders. Authored controls and C-061 held. Expanding the solve changed generated drainage destinations before slope shaping. See ChatGPT/world_model/evidence/overlap66/REPORT.txt.
+
+**15 December 2026. C-063 LP-E019 connected transfer held.** No resolved flow link changed in the slope pass. A 1.25 km western edge run and 1.59 percent regional relief change failed the full transfer. C-061 is intact. Controller stopped after two failed candidates. See ChatGPT/world_model/evidence/transfer65/REPORT.txt.
+
+**15 December 2026. Reusable slope solver validated on LP-E031 and LP-E024.** Both receiver index widths passed five synthetic tests. Three real windows held every flow link and all locked heights. Contrast gains were modest. All 17 C-061 inventory hashes matched. No new candidate. See ChatGPT/world_model/evidence/slope64/REPORT.txt.
+
+**15 December 2026. LP-E031 smaller valleys C-062 failed.** Both C-061 reviews passed controls and found similar appearance to C-060. C-062 raised measured contrast slightly but changed 1,234 flow links and left 138 pits. Final repair failed to compile. Keep C-061. See ChatGPT/world_model/evidence/valley63/REPORT.txt.
+
+**15 December 2026. LP-E031 continuous grading C-061.** All 103 crossing paths and levels held. No dry pits or straight runs of 1 km remained. Local runoff from 5,707 cells entered the same branch at different locations. Diagnostic plate closed at the release limit. See ChatGPT/world_model/evidence/grade62/REPORT.txt.
+
+**15 December 2026. LP-E031 adaptive uplands and tributaries C-060.** All 103 elevations, ordered routes and exact destinations pass, along with relief, texture, protected sets and stages. Three long straight reaches remain. Diagnostic closed as failed. See ChatGPT/world_model/evidence/adapt61/REPORT.txt and verify_r3/out/normal.png in that round.
+
+**15 December 2026. LP-E031 valley construction C-059.** The 96 km terrain retains all 103 shared controls and 33,160 links. Both catchments and wet levels pass. Excess relief and 37 straight runs fail. See ChatGPT/world_model/evidence/valley60/REPORT.txt and verify_r2/out/normal.png in that round.
+
+**15 December 2026. LP-E031 routing-only check.** All 103 shared elevations, ordered routes and destinations pass on sparse profiles. No terrain rebuild. 19 distinct straight runs remain and proposed profiles fall as much as 149.59 m below C-057. See ChatGPT/world_model/evidence/routing59/REPORT.txt.
+
+**15 December 2026. LP-E031 shared elevations C-058.** First diagnostic preserves all 103 crossing levels and directions at 76 km, all original water and both catchments. Parallel cuts fail. Retain crossing evidence only. See ChatGPT/world_model/evidence/shared58/REPORT.txt and verify_r3/out/shared_elevations.csv in that round.
+
+**15 December 2026. LP-E031 basin-first diagnostic C-057.** X67 reaches X31 and the eastern confluence. Both protected catchments and original water levels are exact. Excess relief and texture fail. Outer exits remain provisional. Batch closed. See ChatGPT/world_model/evidence/basin57/REPORT.txt.
+
+**15 December 2026. LP-E031 crossing reconciliation.** All 89 regional links checked. X67 stops dry instead of reaching X31. Both protected reverse sets remain exact. No drainage changes. See ChatGPT/world_model/evidence/links89/REPORT.txt and pack_r1/out/LP-E031-crossings.ods.
+
+**15 December 2026. Connected terrain research review.** All three methodological reviewers support a bounded evidence-only reconciliation of LP-E031. Retain C-050 drainage and C-051 texture. No release or harness change. Start with ChatGPT/world_model/evidence/reset15/START.txt for the 43 reference pointers, search ledger, revised architecture and verification.
+
+**15 December 2026. C-056 LP-E031 regional trial failed.** Three branches reach a shared junction. Both control catchments gain one outside donor. Receiver, bed, crossing, relief and straight-run checks fail. Two repairs consumed. Keep C-050. See ChatGPT/world_model/evidence/through56/REPORT.md.
+
+**14 December 2026. C-055 LP-E031 reach test.** Exact drainage, relief and texture passed. Median grade change failed and continuous breaks regressed against C-053 and the fixed-geometry control. Two consecutive failed candidates. See ChatGPT/world_model/evidence/reach55/REPORT.md.
+
+**14 December 2026. C-054 LP-E031 paired fit.** Texture failed. Joint fitting beat its control but trailed C-053 in sustained continuity. Local feasibility tests found both recoverable and conflicting profiles. Retain prior terrain. See ChatGPT/world_model/evidence/joint54/REPORT.md.
+
+**14 December 2026. C-053 LP-E031 continuous profiles.** C-052 administratively closed on author approval with no verdict preserved. C-053 retains all receivers and recovers measured shoulder breaks. Both visual orders tied. Revise, retaining C-051. Compare at ChatGPT/world_model/evidence/profiles53/COMPARE.html.
+
+**14 December 2026. C-052 LP-E031 slope breaks.** Exact drainage retained, partial geometric recovery. Controlled visual tie, goal no verdict. Keep C-051 pending author review at ChatGPT/world_model/evidence/breaks52/COMPARE.html.
+
+**14 December 2026. C-051 LP-E031 valley sides.** Drainage preserved. Southeast grain fell 30%, but some short slope breaks softened. Blind reviews split. Retain C-050 pending author review at ChatGPT/world_model/evidence/sides51/COMPARE.html.
+
+**14 December 2026. C-050 LP-E031 relief.** Southeastern median 1 km relief increased from 23.73 to 35.28 m with every dry receiver, mapped bed and water stage unchanged. All 25 checks and exact replay passed. Both reviewers saw modest progress, with fine stippling remaining. Await author review in ChatGPT/world_model/evidence/relief50/COMPARE.html.
+
+**14 December 2026. C-049 LP-E031 expanded drainage.** A 64 km build retains the C-048 40 km view and river controls. The first wide build failed 72 runs, variable grade left one, pre-incision bending cleared the full graph. Ten tests and 14 readback checks passed. Exact replay. Both reviewers preferred the branching. Southeast median 1 km relief fell from 50.55 m to 23.73 m. Await author review in ChatGPT/world_model/evidence/wide49/COMPARE.html.
+
+**14 December 2026. C-048 LP-E031 transfer failed.** The checked carver rejected 25 straight runs. Both corrections left 38. Of those, one reaches the river and 37 leave the panel. Normal-light terrain remains weak around the tributaries. Experimental changes were archived and removed from active code. See ChatGPT/world_model/evidence/plain48/REPORT.md.
+
+**14 December 2026. Tributary source and prevention.** 199 of 338 long runs align with source descent throughout. Preserve lateral exits before grading and move editable beds with their banks once before final rejection. Twelve synthetic valley cases, a boundary collector and a masked watershed passed. Real transfer remains open. See ChatGPT/world_model/evidence/lpflowform/REPORT.md.
+
+**14 December 2026. Straight tributary guard.** The C-047 upper-right reach contains 6.8 km of fixed northward flow. Both saved networks fail the provisional 1 km check. Generator and archive tests passed. No terrain changed. See ChatGPT/world_model/evidence/lpstraightguard/REPORT.md.
+
+**14 December 2026. C-047 LP-E024 parallel grooves.** Original low-gradient paired samples 64 to 0, oblique totals 1353 to 1101, sharp turns 1.78 to 0.89 percent. All 64 checks and reverse replay passed. Blind visual control failed and was discarded. Automatic review stopped before the goal verdict. Await author review in ChatGPT/world_model/evidence/e024rake47/COMPARE.html.
+
+**13 December 2026. C-046 LP-E024 original footprint.** Short links in the original low-gradient area fell from 329 to 165. Paired hollow samples rose from 60 to 64. The second build failed a fixed inlet, the final build passed 64 checks and exact reverse replay. The eastern heights are unchanged. Blind low-gradient comparison better, goal pass. Await author review in ChatGPT/world_model/evidence/e024core46/COMPARE.html.
+
+**13 December 2026. C-045 LP-E024 short cuts.** The signed D-112 trace plus its registration margin and one native cell supersede the diagnostic rectangle exclusions here. Full low-gradient straight links fell from 1324 to 756, original edit area 345 to 357. Sharp turns slightly higher on the rolling reach. Blind low-gradient comparison better, goal pass. All 64 checks and reverse replay passed. Await author review in ChatGPT/world_model/evidence/e024rills45/COMPARE.html.
+
+**13 December 2026. C-044 LP-E024 low-gradient reaches.** The eastern feeder curves between junctions. Longest editable alignments fell to 5.01 and 3.46 km. Relief within 0.6%, 62 checks and reverse replay passed. Blind rolling network better, goal pass. Shorter straight cuts increased on the low-gradient reach and the protected eastern strip remains. Await author review in ChatGPT/world_model/evidence/e024grade44/COMPARE.html.
+
+**13 December 2026. C-043 LP-E024 tributary bends.** The 62 checks and reverse replay passed. Sharp turn shares fell to 1.89% and 2.26% with median upland relief within 2%. Blind rolling network review better, goal pass. The eastern line and short straight stretches remain. Await author review in ChatGPT/world_model/evidence/e024bends43/COMPARE.html.
+
+**13 December 2026. C-042 LP-E024 rolling uplands.** Both reaches passed 58 combined checks and exact replay. Fewer parallel grooves, stronger relief, more turns above 60 degrees. Blind rolling comparison better, goal pass for progress. Await author review in ChatGPT/world_model/evidence/e024hills42/COMPARE.html.
+
+**13 December 2026. C-041 LP-E024 transfer.** Both reaches passed 52 combined checks and bit-exact repeat. The solver also restored the blocked C-040 course. Keep float64 and the explicit receiver graph. Blind visual better on rolling reach, goal pass. Some secondary paths remain angular. Await author review in ChatGPT/world_model/evidence/e024flow41/COMPARE.html.
+
+**13 December 2026. C-040 transfer incomplete.** LP-E024 rolling and low-gradient grid trials passed 34 local checks but retained angular paths and added flat patches. The P14 meander envelope left the catchment. Limiting displacement exposed a blocked feeder. Both fixes used. C-039 remains the accepted P14 reference. No attempt 27. See ChatGPT/world_model/evidence/e024test40/COMPARE.html and RESULT.txt.
+
+**13 December 2026. P14 C-039 accepted visually for rivers through plains.** The author upgraded the earlier better verdict. Use C-039 as the visual reference for this setting only. The controller has a single anchor. The prior reference C-008 remains in its original scope. No production rollout or other terrain class was approved. See ChatGPT/world_model/evidence/p14river39/COMPARE.html.
+
+**13 December 2026. P14 C-039.** Author preferred C-038. C-039 varies river width and depth with valley walls and bends. Saved stage, axis bed and crossings held. All 21 checks passed. Visual better, goal pass. Bare low banks remain a concern. See ChatGPT/world_model/evidence/p14river39/COMPARE.html.
+
+**13 December 2026. P14 C-038.** The author preferred C-037. C-038 reduced flat samples from 294 to 15 while improving bank and plain contrast. All 15 P14 checks passed. The same method gained relief and drained on 15 synthetic cases. Transfer to a second real district remains open. Visual better, goal pass. See ChatGPT/world_model/evidence/p14flow38/COMPARE.html.
+
+**13 December 2026. P14 C-037.** Fresh review cleared C-036 after the author directed repair. C-037 reduced low bank samples from 262 to 36 and flat samples from 1,391 to 294. All 15 checks passed. Visual better, goal pass for progress. Some smooth stretches remain. Awaiting author review in ChatGPT/world_model/evidence/p14bank37/COMPARE.html.
+
+**13 December 2026. P14 C-035 recovery and C-036.** The original C-035 archive passed restart and all fixed checks. C-036 preserved the protected uplands, river and crossings. The 95th percentile of contact steps fell from 18.62 to 5.36 m. Visual verdict better. Goal batch discarded on a failed control, automatic review stopped. See ChatGPT/world_model/evidence/p14plain36/COMPARE.html and RESULT.txt.
+
+**13 December 2026. P14 C-035 diagnostic.** Three-scale rebuild on C-034. Saved readback found zero unserved dry samples and zero unintended district crossings. Restart failed when the writer selection replaced the terrain mask. Both fixes spent. No plate approval. See ChatGPT/world_model/evidence/p14wide35/COMPARE.html and RESULT.txt.
+
+**13 December 2026. P14 plain C-034.** Continuous bank and terrace construction on C-032 before joint drainage fitting. All dry directions and the wet channel held. Normal-light bank brightness span rose from 4.33 to 6.00 of 255. Both reviewers preferred the new surface, mainly in the enhanced view. Review passed, author decision pending. See ChatGPT/world_model/evidence/p14belt34/COMPARE.html and RESULT.txt.
+
+**13 December 2026. P14 plain C-033.** Both blind comparisons favoured C-032. Preserving all dry receivers and wet samples succeeded. The new surface has diagonal marks and unchanged normal-light bank contrast. Keep C-032. See ChatGPT/world_model/evidence/p14relief33/COMPARE.html and RESULT.txt.
+
+**13 December 2026. P14 plain C-032.** Build_r2 preserves the C-016 bed, water and crossings. All dry cells drain and both tile orders match. The bank rise within 100 m increased from 0.607 to 1.302 m. Native readability remains poor. No rollout or acceptance. See ChatGPT/world_model/evidence/p14plain32/COMPARE.html and RESULT.txt.
+
 **13 December 2026. Stamp 106 C-031.** Exact C-020 control replay, three uplift trials. Selected build_r1 for inspection only. All C-028 floor samples held. Long banks flagged at 30 m numbered 40/340 versus 41 on C-028 and 32 on C-030. Persistent scoops, no rollout decision. The reusable monitor records prevalence and definition. See ChatGPT/world_model/evidence/uplift31/COMPARE.html and RESULT.txt.
 
 **13 December 2026. Stamp 106 C-030.** One diagnostic build. Early grading propagates deep channel bends into walls. Matched long-bank flags fell from 41 to 32 of 340 at 30 m prominence but rose at 20 m. C-028 floors exact. C-026 roughness within 0.1%. Eight checks passed. Central scoops persist. See ChatGPT/world_model/evidence/reach30/RESULT.txt, trace_r3/out/HISTORY.png and build_r1/out/FLANKS.png.

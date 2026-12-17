@@ -1,0 +1,36 @@
+R06 and Santhoman   |   16 December 2026
+
+Authority and source checks
+
+Use the regional geography drawing in Current Authoritative for LP rivers and shores. Its SHA-256 matches the existing December drawing. The two southern outlets supersede the previous single-exit ruling. The new records in obligations/records/lp_geography_20261216 cover both outlets, local relief at apparent sources, additional tributaries and the Santhoman canal. Historical runs and derived coordinates have no authority. No author file changed.
+
+extract_r1/out/layer0.png is the world geography and layer1.png the transparent political layer. Both 16384 by 7696 arrays were decoded from 1924 independently checked gzip chunks each and compared with PNG readback. align_r1/out/lp.png and world.png show the same test footprint under the inherited coordinate transforms. The two masks differ at 135,180 of 4,149,888 samples. The displacement includes registration uncertainty and world simplification. It is not evidence for altering the LP shores. The experimental partition contributes 8,462 formerly wet cells on authored dry land and 14,423 in the opposite direction. Nearest supported test heights supply the former for diagnosis only.
+
+Lake and canal
+
+The LP drawing gives three inflows and two independent lake-to-sea traces. See verify_r1/out/paths.json for source image xy paths. Coordinates are diagnostic and do not fix channel beds. Component 24 runs 304 steps to sea and 25 runs 1,153. The lake contacts are two and one source pixels away, respectively, and both sea contacts one. All three inflow traces end within three pixels of water. A strict color screen broke thin lines. Expanded antialias coverage and one closing pass restore continuity using zero to two inferred pixels per path. These tests establish drawn connections, without imposing a discharge split, exact grades or shoreline elevations. Preserve the overall courses with the existing 20 km E/W and 10 km N/S allowances.
+
+The orange canal reaches (2911,3019), next to river ink (2911,3018) in zero-based LP image coordinates. Use order_r2/out/orange.json. The narrower verify_r1 orange filter lost the end of the line. The canal continues outside the test window. Keep it distinct from natural drainage. No canal flow direction or operating level was inferred.
+
+Apparent sources need physically plausible high ground even without symbols. The three sampled upstream ends on regional test relief have median elevations 1427, 1492 and 1777 m versus 324, 323 and 313 m near the respective trace midpoints. These are 31-cell neighborhood screens and farthest connected ink points. Occluded sources, incomplete tributaries and unstamped headwaters elsewhere still require checks. No mountains were added or heights adopted.
+
+Basin test
+
+Use basin_r3 as the comparison, with identical source water, marked receiving lines, open perimeter, physical distances and test elevations per pair. Raw steepest-descent catchments are joined in ascending pass-height order with a spanning forest. Only connecting paths are reversed. Blanket fill uses the existing priority flood and 0.0005 m increment. Both force internal depressions to drain. Repeating without intermediate ink stops preserved the reduction in changed receivers. All eight saved networks passed independent adjacency, termination and unit-mass accumulation checks at 4,149,888 cells each. Cell mass is not discharge.
+
+                                    Regional         Inherited
+Pit joins                            200049              8965
+Changed directions, fill             640144             54045
+Changed directions, basin            284565             12616
+Raw supported uphill steps, fill     289487             21062
+Raw supported uphill steps, basin    235571              4566
+Of these above 100 m, basin             352                41
+Basin routes to perimeter            616500            611940
+
+Independent engineering review flagged the high pit load, edge exits, raster tie order, compulsory drainage and first-contact measurement. A repeat reversing equal spill order changed exact first contact at 280,320 of 2,400,546 regional interior samples and 317,597 of 2,405,413 inherited samples. Only 17,066 and 1,242 changed broad class or river component. Thus apparently stable regional counts conceal junction instability. The comparison ends at first contact. The two lake branches were traced separately and the lake split is not simulated. Older single-exit diagnostic scripts should not be reused as controls.
+
+Recommendation
+
+Retain the basin graph for comparison only. Resolve the origin of the excess pits and test stable physical pass selection across larger support before any channel grading. Represent the lake as one water body with two outgoing reaches. Check both receiving profiles and any explicitly closed basins before treating spill heights as physical. No release or new terrain candidate.
+
+Eight supervised jobs, including retained failures basin_r1 (diagonal slice) and order_r1 (color variable reused), passed receipt accounting after corrected reruns. See jobs.csv and identities.csv. The gate still reports unlocated obligations. Source and network evidence is local.

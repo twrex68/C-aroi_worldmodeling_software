@@ -1,0 +1,44 @@
+Overlapping native drainage and profile transfer | 16 December 2026
+
+Decision
+Retain extend_r2 as a nonbinding engineering comparison. Shared downstream elevations agree across panel layouts. The expanded drainage remains incomplete, and a pair of bank rises plus generated transfers between Carrand and sea require review before erosion. No production, source geography, accepted bed, candidate or water level changed.
+
+Scope and method
+The hash-checked shared94 build_r5 native grid covers 2486 by 1831 cells. It contains 1,479,505 expanded starts, including 832,413 in the four original river groups. Sampling is approximately 2.25 by 1.71 km at the center. P4 is a historical test footprint, not a fixed basin boundary. Starting assignments come from the earlier guide. Net82 and shared94 supply the drawn group membership, positions and stages. The automatic gate still lists 54 unlocated rules and unresolved physical corridors. Separate upstream fixture checks do not constitute a new Riftlands or Ertu solve.
+
+In solve.in each overlapping panel takes common terrain minima, fixed stage and channel seeds and any downstream heights already reachable in the adjoining panels. It propagates minimum feasible head upstream using the inherited trial land grade of 0.10 m/km and central grid spacing. Repeat until no value improves. A 512-row core with 24 rows of overlap on each side scanned forward and a 384-row core with 48 on each side scanned backward. Both converged in three sweeps including the unchanged sweep. Each matched the complete single-domain height array exactly. Independent geodesic array shifts on the saved result confirm positive descent at 1,759 and 2,368 panel crossings from expanded starts for the two core widths. This tests scheduling and overlap. It does not independently calibrate the slope model.
+
+Comparison                    Unresolved expanded     Four groups     Largest routing lift
+shared94                                  204681            3258                   baseline
+test_r2                                     23684            1509                   734.12 m
+extend_r1                                     713             521                  2111.81 m
+extend_r2                                     793             521                    35.17 m
+extend_r3                                     793             521                    35.12 m
+
+All test_r2 lifts over 100 m occur on exterior support. The unrestricted extension admits slopes for which the real receiver is outside coverage, raising terrain to an unrelated pass. Reject extend_r1. The guarded comparison admits land with a downstream continuation in the regional field avoiding missing or protected territory, plus adjacent banks. It adds ten in-frame Carrand inflows with connected strokes and wet contact, keeping outlet groups and provisional falls out of the added network. Extra river heights change at most 0.121 m from sampled values. The solver reuses shared94 head propagation with bounds checks. No new bank morphology is assumed.
+
+Independent readback of extend_r2
+Use check_r1/out/verification.json and terminal.csv. Add extend_r2/out/pre.npz then extended.npz by flat index over shared94 build_r5. An independent full-grid geodesic D8 trace gives 329,026 Carrand arrivals and 1,149,686 marine arrivals. Exactly 793 starts end at 131 exterior dry sinks. None end inside the expanded population. The four original groups have 521 unresolved starts. All 2,000 P4 starts reach Carrand. All 40,564 mapped samples including 12,328 additional samples reach the expected water and stay on a mapped channel until water. No expanded path touches projected P2 or reaches Ertu or provisional Riftlands contacts. The expanded guide has 5,115 resolved starts changing receiving water versus 2,561 in shared94. These are generated slopes, not authored channel deviations. Unresolved sets differ and the counts are not matched transitions.
+
+Of the outstanding starts, 543 stop in ungrouped support, 36 in group 6, four in 17, 100 in 52, 35 in 82 and 75 in 92. These group labels describe terminal surroundings. Only three of the 131 stops actually lie on a mapped stroke. Group 52 is linked to an older provisional Riftlands receiver and groups 82 and 92 to Ertu. Do not force these connections into the sea or Carrand, or infer a new waterfall.
+
+The 35.17 m maximum measures routing after setting bank floors. Total changes reach 177.03 m at native y2706 x4710 and 101.24 m at y2707 x4704 along the group 39 and 37 contact. The steepest of these two drains to a mapped sample at 249.92 m/km. A grade-aware bank floor in extend_r3 still requires 176.92 and 101.14 m. Reject it as a remedy. Those changes and 64,715 routing lifts above 10 m are material relief risks. No visual verdict.
+
+Profile diagnosis
+audit_r1 and profile_r1 decompose 28,236 shared94 channel samples. Of 32 corrections above one metre, 30 occur in group 77 and two in 37. Removing the 0.04 m/km minimum leaves 31 above one metre. At the largest error, native y3666 x4570, the original 758.717 m target must climb 30.447 m to clear the downstream obstruction. Grade accounts for another 0.878 m. The controlling station y3657 x4567 interpolates 789.164 m across a diagonal with nearby 757.82, 758.03 and 846.33 m values. See check_r1/out/stations.json. These are provisional raster samples of a broad stroke.
+
+Two junction screens were used. None of the 32 large errors have three persistent arms at both tested radii. A separate graph test identifies 188 candidate junction cells with at least two incoming branches extending five or more regional steps. Of 7,106 native samples within three regional cells of those locations, two exceed one metre and the largest correction is 1.315 m. The worst overall correction lies 7.28 regional cells from a flagged junction. Raster branch counts are a proxy for confluences.
+
+Transfer trial           Peak correction    Near junction max    Small step count
+Within-group bilinear          31.325 m             1.315 m                3893
+Nearest                         0.365 m             0.325 m                6370
+Linked neighbors only          31.325 m             0.231 m                3557
+Directed triangle              10.376 m             0.196 m                4402
+
+Small step counts use a fixed drop threshold of 0.05 times the smaller central pitch. They are not the physical path grade statistic in shared94. Each method changes the input target, so smaller corrections alone are insufficient. triangle_r1 splits a square only when exactly one diagonal has a directed drainage link. It reduces the original peak to 4.229 m without moving that headwater target. It moves 253 other targets by over 1 m, up to 35.995 m. Nearest moves some by 164.54 m. These transfer tests were isolated from the overlap runs. Do not promote any variant.
+
+Next comparison
+Represent longitudinal stations and confluence elevations on connected reaches before rasterizing channel width. Compare both bank heights and downstream grades at the cross-basin contact. Extend unresolved receivers using their actual named water controls before any new erosion step.
+
+Accounting
+Nine supervised jobs, eight successful. test_r1 ended with Windows access violation 3221225477 when outer anchors could index beyond panel rows. The retained failure has no accepted result. Bounds checks in head.in and side checks in solve.in precede the successful test_r2 and subsequent tests. jobs.csv records all exit codes. identities.csv includes saved source snapshots and payload hashes. 57.91 combined owner seconds and 11,940,224 output bytes. No GPU or candidate layout.

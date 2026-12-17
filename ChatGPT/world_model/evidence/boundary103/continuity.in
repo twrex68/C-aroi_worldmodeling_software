@@ -1,0 +1,140 @@
+# Link sparse approach contacts through the existing directed reaches.
+# Preserve sampled heights, drawing coordinates, and separate downstream arms.
+def project(pts):
+    return np.rint(2*np.linalg.solve(M[:,:2],pts[::-1]-M[:,2,None]))[::-1].astype(int)
+def graph_for_approaches():
+    paths=read(E/'falls84/trace_r1/out/paths.json')
+    profiles=read(E/'falls84/grades_r1/out/profiles.json')
+    joins=read(E/'split85/rim_r1/out/joins.json')
+    sil=read(E/'water83/check_r2/out/sils.json')
+    h=replay('base_regional')
+    chain={};proof={};rows=[]
+    for key in ('upstream','West','sea','Northeast','East','WestFloor','EastFloor','NortheastFloor'):
+        pts=np.array(paths[key]).T
+        assert (np.abs(np.diff(pts)).max(0)==1).all()
+        cells=project(pts)
+        idx=np.ravel_multi_index(tuple(cells-org[:,None]),shape)
+        if key.endswith('Floor'):
+            # The original analytical profile includes extra samples within
+            # the terminal. Evaluate it on the drawing's geodesic chainage.
+            nativepts=(2*np.linalg.solve(M[:,:2],pts[::-1]-M[:,2,None]))[::-1]
+            lat,lon=tr.latlon(*nativepts)
+            d=np.r_[0.,np.cumsum(metric.gc_km(lat[1:],lon[1:],lat[:-1],lon[:-1]))]
+            profile=np.array(profiles[key])
+            assert abs(profile[-1,0]-d[-1])<1e-6
+            z=np.interp(d,profile[:,0],profile[:,1])
+        else:z=h.flat[idx]
+        assert (np.diff(z)<0).all() and len(z)==len(idx)
+        if not key.endswith('Floor'):
+            assert strokes.flat[idx[:-1]].all()
+        chain[key]=(idx,z,pts)
+    assert chain['upstream'][0][-1]==chain['West'][0][0]==chain['sea'][0][0]
+    assert water.flat[chain['sea'][0][-1]]==6
+    allports=np.unique(np.concatenate([chain[k][0] for k in ('upstream','West','East','Northeast','sea')]))
+    assert np.array_equal(np.setdiff1d(allports,[chain['sea'][0][-1]]),portids)
+    for key,end in zip(('West','Northeast','East'),('Sil Noxa','Sil Inferma','Sil Arctinis')):
+        floor_key=key+'Floor'
+        assert paths[key][-1]==joins[key][0] and paths[floor_key][0]==joins[key][-1] and (np.abs(np.diff(np.array(joins[key]),axis=0)).max(1)==1).all()
+        assert np.array_equal(chain[floor_key][2][:,-1]-np.array([760,1200]),sil[end][0])
+        assert chain[key][1][-1]>chain[floor_key][1][0]
+        proof[key]=dict(to=end,lip=paths[key][-1],lip_m=float(chain[key][1][-1]),receiver_m=float(chain[floor_key][1][-1]))
+    for key,(idx,z,pts) in chain.items():
+        # Store explicit vector segments, not a shortcut in the raster.
+        for i,j in enumerate(idx):
+            rows.append(dict(reach=key,station=i,source_y=int(pts[0,i]),source_x=int(pts[1,i]),
+                native=int(j),level_m=float(z[i]),next_station=i+1 if i+1<len(idx) else -1))
+    table('stations.csv',rows)
+    proof['next']={'upstream':['West','sea'],'West':['WestFloor'],'Northeast':['NortheastFloor'],'East':['EastFloor'],'sea':['marine']}
+    proof['contacts']=len(portids);proof['waterfall_crossings']=joins
+    save('connections.json',proof)
+graph_for_approaches()
+
+@njit
+def connect_flats(z,q,walk,d):
+    # Multi-source breadth-first distance to a descending edge over equal
+    # heights. Preserve all existing strict receivers. Do not enter unknown ink.
+    frontier=np.empty(q.size,np.int32)
+    n=0
+    for i in np.flatnonzero(walk):
+        if q[i]!=i:
+            for step in d:
+                j=i+step
+                if walk[j] and q[j]==j and z[j]==z[i]:
+                    frontier[n]=i;n+=1;break
+    front=0
+    while front<n:
+        i=frontier[front];front+=1
+        for step in d:
+            j=i+step
+            if walk[j] and q[j]==j and z[j]==z[i]:
+                q[j]=i
+                frontier[n]=j;n+=1
+
+@njit
+def from_targets(h,q,domain,seeds,d):
+    # Reverse reachability, crossing each cell once. Existing downhill edges
+    # cannot be changed. Only a stopped cell may use an equal neighbor.
+    seen=seeds.copy()
+    todo=np.empty(q.size,np.int32)
+    n=0
+    for j in np.flatnonzero(seeds):
+        todo[n]=j;n+=1
+    i=0
+    while i<n:
+        j=todo[i];i+=1
+        for step in d:
+            k=j+step
+            if seen[k] or not domain[k]:continue
+            if q[k]==j or (q[k]==k and h[k]==h[j]):
+                q[k]=j
+                seen[k]=True
+                todo[n]=k;n+=1
+    return n
+
+def extend(label):
+    h=replay(label)
+    verify_control(h)
+    q,_=routes(h)
+    with np.load(E/'boundary103/spill_r1/out'/(label+'.npz')) as f:
+        sink=f['stop'];status=f['status'];weights=f['starts']
+    before=ends(q)
+    assert (q[sink]==sink).all()
+    unknown=(ink&~strokes&~rim&~face)|frame(shape)|locks|face|rim
+    usable=(ctrl==0)&~unknown&~strokes
+    oldstep=q.copy()
+    connect_flats(h.ravel(),q,usable.ravel(),delta)
+    rejected=counts(ctrl.flat[ends(q)[ids]])
+    # Compare against the unrestricted flat trial, then restart from the
+    # original field. Certify each continuation before using it as a source.
+    q=oldstep.copy()
+    blocked=np.flatnonzero(unknown)
+    seeds=nd.binary_dilation((ctrl==0)&~unknown,hood)&~unknown&(ctrl>0)&~frame(shape)
+    it=from_targets(h.ravel(),q,((ctrl==0)&~unknown).ravel(),seeds.ravel(),delta)
+    changed=np.flatnonzero(oldstep!=q)
+    assert not edit.flat[changed].any()
+    assert np.array_equal(h.flat[changed],h.flat[q[changed]])
+    after=ends(q)
+    assert (ctrl.flat[after[p4]]==1).all()
+    r=ctrl.flat[after[ids]]
+    assert not np.isin(r,[10,12]).any()
+    # Retain edge exposure even on a path that ultimately reaches water.
+    masked=q.copy()
+    blocked=np.flatnonzero(unknown)
+    masked[blocked]=blocked
+    checked=ends(masked)[sink]
+    connected=(ctrl.flat[checked]>0)&~unknown.flat[checked]
+    good=connected&(status==1)
+    result=dict(rejected_p2=rejected.get(12,0),rejected_rim=rejected.get(10,0),reached=it,strict=int(weights.sum()),flat_dry=int((r==0).sum()),full=counts(r),
+        known=int(weights[connected].sum()),uncontested=int(weights[good].sum()),tied=int(weights[connected&(status==2)].sum()),
+        early_unknown=int(weights[unknown.flat[checked]].sum()),ended=counts(np.repeat(ctrl.flat[checked[connected]],weights[connected])))
+    assert np.array_equal(before[ids[ctrl.flat[before[ids]]!=0]],after[ids[ctrl.flat[before[ids]]!=0]])
+    np.savez_compressed(out/(label+'.npz'),point=changed.astype(np.int32),receiver=q[changed],stop=sink,endpoint=checked,known=connected,uncontested=good)
+    return result
+reports={}
+for label in labels:
+    reports[label]=extend(label)
+    save('flat.json',reports)
+
+
+
+

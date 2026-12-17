@@ -1,0 +1,84 @@
+16 December 2026 | Adjoining catchments and divide stability | divide98
+
+Decision
+Keep the wider regional run for diagnostics. The old test core is stable
+when coverage increases. Its divides remain sensitive to starting relief.
+Hold erosion and detailed terrain. No generated elevations or divides
+are binding. Authored geography and prior candidate data are unchanged.
+
+Test design
+extend_r1 tried adding whole upstream areas feeding dry stops in the
+existing frame. Reject this trial. Eleven generated routes entered P2
+including seven in the old editable area. Successive extensions exposed
+additional dry stops. No protected heights or authored files were edited.
+bounds_r1 identified eight incomplete river groups at dry stops.
+wide_r1 reconstructed both basin97 priors on native rows [1350,6000),
+columns [2700,6250). Added 31 complete tributary groups including all
+eight, with support selected by complete paths to receiving controls.
+Kept the original 6,119,354 editable samples, their prior channel controls
+and the same construction spacing to isolate the change in extent.
+The expanded test has 9,230,007 editable cells and 166,276 channel samples.
+
+verify_r1 independently computed downhill paths from saved heights using
+great-circle distances. It compared the previous and new frames for
+each starting surface, then the regional and hybrid surfaces within each
+frame. The hybrid reverts toward inherited relief away from the controls.
+These are two related priors, not independent terrain realizations.
+
+Unresolved starts                  Regional      Hybrid
+Original editable area before        72,304      75,174
+Same area after                       1,717       2,910
+Entire expanded editable area        39,314      42,584
+
+There are zero internal pits. The remaining 497 and 704 distinct dry
+stops for the original area are on unmarked land outside the editable
+domain. Two starts in each run stop in the protected margin. Keep that
+margin locked. On the expanded area the independent counts exceed the
+constructor approximation by one start per run. Use the independent
+counts. Many new failures cluster near the outer edges. See prior_stops
+and extended_stops in verify_r1/out/{regional,hybrid}.json.
+
+Divide measurements
+On the original 1,479,505-cell core, expanding the frame changes zero
+receiving classes and zero divide cells for either prior. On the larger
+original editable area, among starts resolved in both frames, 61 regional
+and 217 hybrid change grouped destination. Another 67,024 hybrid changes
+are between approaches within the same grouped destination.
+
+Changing starting relief still changes 267,588 core approach or water
+labels. Merge the sea arm with sea, three falls with the Riftlands floor,
+and the split with its shared upstream reach. Keep Ertu, Carrand and
+Osul distinct as first receiving waters. This leaves 166,509 changes.
+Of those, 144,852 involve the shared western split, which can supply two
+destinations. The remaining 21,657 change distinct receiving areas,
+including 20,982 from sea to Carrand. Do not interpret every label change
+as a change of ultimate ocean outlet.
+
+Count both sides of each four-neighbor grouped divide on mutually resolved
+land. In the core 1,137 divide cells coincide out of 4,431 regional and
+3,758 hybrid. Only 1,585 regional divide cells lie within one grid cell
+of a hybrid divide. Across the expanded area 13,931 divide cells coincide
+out of 21,402 and 21,533. Results measure positions, not flow volumes.
+See verify_r1/out/comparisons.json. Switch keys are 100 times the first
+class plus the second. Classes 1 Carrand, 4 Ertu, 6 sea, 8 Osul, 10 floor,
+25 shared split. Zero marks unresolved stops.
+
+Controls and next test
+Both expanded runs retain the verified descending approaches at all three
+falls, western split and both arms, fixed stages, two Ertu exits to sea,
+all 2,000 P4 routes to Carrand and all 793 previous recoveries. Zero
+edited routes enter P2 or bypass the falls into the floor. The five
+provisional face ink samples from basin97 remain identified separately.
+A directed graph is still needed to represent bifurcating flow.
+No new authored conflict was found in the wider runs.
+
+Next test a shared regional relief model under independent perturbations
+with fixed receiving controls. Compare contributing areas and partition
+of flow at the split separately from single-destination divides, especially
+Carrand versus sea. Check spill paths across the remaining support edges.
+Avoid freezing a generated divide or hand-fitting individual dry stops.
+
+Four supervised jobs passed receipt checks, 166.159127 s, 309,027,953
+logical output bytes. See CONTROL.json, jobs.csv and per-job source copies.
+The gates allowed these diagnostics with warnings for 54 unlocated rows
+and unresolved route extents. No attempted production build or layout.

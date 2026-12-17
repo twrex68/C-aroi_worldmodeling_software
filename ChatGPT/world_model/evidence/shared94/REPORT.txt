@@ -1,0 +1,38 @@
+Shared catchments and profiles | 16 December 2026
+
+Engineering result
+Keep build_r5 for diagnostic comparison. The four mapped networks and P4 pass the receiving checks. The transferred profile and divides need further work. Native exterior routing is incomplete. No terrain acceptance, erosion, layout, production edit, map change or push.
+
+Domain and method
+The net82 guide supplies first mapped contacts for P4 and adjacent drainage. Groups 62 and 64 feed Carrand. Groups 37 and 77 reach the sea on this guide. The four population counts exclude direct coastal drainage. The original population adds direct drainage near group 62. The expanded population adds direct drainage associated with any of the four groups, using complete upstream sets of the neighboring wet cells. None of those generated watershed boundaries are author rulings. Final grids also include fixed surrounding terrain and a native support strip. Labels in verify_r2/out correspond to four, original and all respectively.
+
+The constructor works across those boundaries. Preliminary contributing area identifies valleys, and smoothed positive relief from the earlier foundation and ranges is scaled to local terrain relief. The 1,000 km² threshold, square root shoulder length, quarter relief amplitude, 0.10 m/km land grade and 0.04 m/km native river grade are diagnostic choices. The full regional height surface is solved once and interpolated at native coordinates. The river reference is a continuous weighted interpolation of net82 height stations within each mapped group, with no mixing across groups. It uses stroke samples rather than surveyed channel centerlines. The native minimum head solver can raise individual samples above this target to keep physical descent. Adjacent dry banks are constrained on both sides. Water heights and river membership are held. No output path is assigned by the checker.
+
+Protection and rejected contrasts
+probe_r1 identifies contacts. build_r1 exposed 2,817 exits from native mapped cells to dry cells beyond the solve. trace_r1 found all of them outside. build_r2 expanded direct drainage and replaced edge extrapolation with shared interpolation. build_r3 added support on both banks. build_r4 transferred solved regional heights. audit_r1 verified the latter introduced a path from drawing y2153 x3087 to protected P2 at y2155 x3039 after 48 steps, absent on the guide. This run also sends 820 expanded regional starts to Ertu and 405 to the provisional Riftlands contact mask. Reject these runs.
+
+build_r5 preserves the existing descent paths of the entire outer regional interface to their first river or water, freeing the interior divides. The support strip operates at native resolution. The change is general across the external boundary. It inherits provisional routes at that boundary and is unsuitable as a permanent authored constraint. The independent verify_r2 checker shifts arrays, computes great circle slopes and follows actual steepest descent. No expanded path enters projected P2, Ertu or the Riftlands contacts on either saved grid. No P2 heights changed. The old net82 contact mask does not certify the modern Riftlands. The waterfall, fork and Ertu outlet fixtures were checked separately. The automatic gate flags 54 unlocated rules and unresolved physical corridors including P4. These tests do not validate unlocated controls.
+
+Readback                                Drawing        Native
+Mapped samples reaching designated body  8840/8840      28236/28236
+P4 reaching Carrand                      691/691        2000/2000
+Four networks with surrounding slopes    260986         832413
+Four reaching water directly             260986         829155
+Four changing guide water body           704            868
+Four unresolved on that grid             0              3258
+Expanded population                      463694         1479505
+Expanded reaching water directly          463694         1274824
+Expanded changing guide water body        1128           2561
+Expanded unresolved on that grid          0              204681
+
+Changed destination counts include direct arrivals only and concern generated land. The primary P4 witness reaches 914.4 m after 1090.46 and 1087.47 km respectively. Low-grade steps below 0.05 m/km on the native mapped portion fall from 212/382 in crest93 to 4/291. No such steps on the 185 generated approach edges. The shoreline registration caveat in extent92 remains. Native P4-area land grade p99 drops from 414.78 to 74.36 m/km. This is a changed relief construction and not visual acceptance.
+
+At the prior Carrand to sea divide 2,827 of 2,908 native samples match the interpolated regional height within one micrometre. The largest departure is 5.714 m. This measures elevation consistency at guide contacts, not identical watershed boundaries. The drawing divide error field instead measures the regional solve against its own pre-solve target. Native mapped height absolute deviations from the continuous target have p90 0.021 m, p99 0.174 m and max 31.325 m. The native support strip differs by up to 479.19 m from nearest regional samples, including interpolation effects. Exact shared profiles have not been demonstrated.
+
+No interior pits were found in the rebuilt area. Native unresolved flows stop on exterior dry samples. Of 3,258 unresolved starts in the four groups, 2,176 have a possible regional continuation avoiding the altered area and projected P2. The remaining 1,082 have no verified continuation. Across the expanded area the analogous figures are 100,072 and 104,609. Neither category counts as native delivery. For the original P4 group 29,458 of 30,334 reach Carrand, 669 reach sea and 207 stop outside with possible regional continuations. The 669 are outside the P4 footprint.
+
+Next test
+Use explicit downstream handoffs between overlapping native catchments, checking the shared receiving body and elevation before transfer. Audit the largest river residuals against the common longitudinal profile at junctions. Keep erosion held. Avoid using the generated basin membership as a required partition.
+
+Reproduction
+Use build_r5_source.py and verify_r2_source.py with run_job.ps1 in a fresh declared round and the existing supervised job limits. The checker reads saved build_r5 arrays. jobs.csv and identities.csv record ten supervised CPU runs and payload identities. 96.36 combined owner seconds, 287255153 output bytes. All processes exited cleanly.

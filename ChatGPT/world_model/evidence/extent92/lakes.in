@@ -1,0 +1,97 @@
+# Independent LP lake masks from the current drawing. Never change authored samples.
+actual=np.load(N/'land_r3/out/terrain.npy',mmap_mode='r')
+with np.load(N/'prep_r1/out/input.npz') as f:prior=f['v13'];cls=f['cls']
+def solve(z,t,lat,J,o,k):
+    q,r,delta=native(z,t,lat,J)
+    free=(t.ravel()==0)
+    lost=free[r]
+    pits=np.flatnonzero(free&(q==np.arange(q.size)))
+    if not len(pits):return q,r,pits,{}
+    ids=np.flatnonzero(lost)
+    left=[];right=[]
+    for d in delta:
+        j=ids+d
+        ok=r[ids]!=r[j]
+        left.append(ids[ok]);right.append(j[ok])
+    i=np.concatenate(left);j=np.concatenate(right)
+    zz=z.ravel()
+    def length(a,b):
+        y,x=np.divmod(a,z.shape[1]);u,v=np.divmod(b,z.shape[1])
+        d=J[1,0]*(y-u)+J[1,1]*(x-v)
+        l=lat.ravel()
+        return 2*metric.RADIUS_KM*np.arcsin(np.sqrt(np.sin((l[a]-l[b])/2)**2+np.cos(l[a])*np.cos(l[b])*np.sin(d/2)**2))
+    dist=length(i,j);total=length(np.arange(q.size),q)
+    h=q.copy()
+    while np.any(h!=h[h]):total+=total[h];h=h[h]
+    a,b=np.minimum(i,j),np.maximum(i,j)
+    key=lambda x:(x//z.shape[1]+o[0])*8192+(x%z.shape[1])+o[1]
+    tie=(key(a).astype('uint64')*0x9e3779b97f4a7c15)^(key(b).astype('uint64')*0xbf58476d1ce4e5b9)
+    order=np.lexsort((b,a,tie,np.round(dist,6),np.round(total[i]+total[j]+dist,6),abs(zz[i]-zz[j]),np.maximum(zz[i],zz[j])))
+    g=q.copy()
+    assert connect(g,r,~free,i,j,order)==len(pits)
+    sink=ends(g)
+    assert not free[sink].any()
+    profiles={p:path(g,p)[::-1] for p in pits[t.flat[sink[pits]]==k]}
+    return q,r,pits,profiles
+
+def trial(name,k,pad,mode):
+    px=np.array(np.where(body==k))
+    o=np.maximum(0,px.min(axis=1)-pad)
+    end=np.minimum(body.shape,px.max(axis=1)+pad+1)
+    sl=tuple(slice(a,b) for a,b in zip(o,end))
+    w=body[sl]; wet=w>0; lake=w==k
+    net0=net[sl];fixed=water_z[sl];stage=levels[k]
+    origin=o+[760,1200]
+    lat,J=chart(w.shape,origin,True)
+    pitch=metric.RADIUS_KM*np.linalg.norm(np.diag([1.,np.cos(lat.mean())])@J,axis=0)
+    shore=nd.binary_dilation(lake,hood)&~wet
+    t=w.astype(int);t[net0&~wet]=10;t[frame(t.shape)&(t==0)]=11
+    if mode=='existing':
+        z=actual[sl].astype(float)
+    else:
+        # Repeat relief81 shoreline and log-space regional fit using current graph elevations.
+        valid=(cls[sl]>=4)&~wet
+        near=nd.distance_transform_edt(~valid,return_distances=False,return_indices=True)
+        def smooth(a,scale):return nd.gaussian_filter(a,scale/pitch,mode='nearest')
+        z=np.log(smooth(np.maximum(.1,prior[sl][tuple(near)].astype(float)),6))
+        anchors=net0|(wet&~nd.binary_erosion(wet,hood))
+        target=np.log(np.maximum(1.,fixed))
+        weight=anchors.astype(float)
+        for scale in [128,64,32,16,8,4]:
+            z+=smooth(weight*(target-z),scale)/(smooth(weight,scale)+.025*pitch.mean()/scale)
+        z=np.exp(z)
+        z[wet|net0]=fixed[wet|net0]
+        cap=shore&~net0
+        z[cap]=np.maximum(z[cap],stage+.1)
+    assert np.allclose(z[lake],stage)
+    q,r,pits,profiles=solve(z,t,lat,J,o,k)
+    free=t.ravel()==0
+    test=z.copy();selected=[]
+    for p,seq in profiles.items():
+        if z.flat[p]<=stage:continue
+        mid=seq[1:-1]
+        if not len(mid) or not np.all(free[mid]) or not np.all(z.flat[mid]>stage):continue
+        if not np.all(shore.flat[mid]|(r[mid]==p)):continue
+        d=km(seq,z.shape,origin,True)
+        profile=stage+(z.flat[p]-stage)*(1-d[1:-1]/d[-1])
+        if np.any(profile>=z.flat[mid]):continue
+        test.flat[mid]=np.minimum(test.flat[mid],profile);selected.append(int(p))
+    changed=test!=z
+    assert np.array_equal(test[t!=0],z[t!=0]) and np.all(test[changed]>stage)
+    assert np.array_equal(shore&(z<stage),shore&(test<stage))
+    qt,rt,_=native(test,t,lat,J)
+    new=free[rt]&~free[r];released=free[r]&~free[rt]
+    switch=~free[r]&(t.flat[r]!=t.flat[rt])
+    accepted=not (new.any() or switch.any())
+    patches=dict(origin=origin,shape=z.shape,at=np.flatnonzero(changed),prior=z[changed],proposal=test[changed],roots=selected,
+                 new=np.flatnonzero(new),switched=np.flatnonzero(switch))
+    np.savez_compressed(out/f'{name}_{pad}_{mode}.npz',**patches)
+    return dict(name=name,pad=pad,mode=mode,stage=stage,shore=int(shore.sum()),capped=int((shore&(z==stage+.1)).sum()),
+        outlets=int((shore&(z<stage)).sum()),pits=len(pits),toward=len(profiles),tested=len(selected),
+        edits=int(changed.sum()),max_lower=float((z-test).max()),released=int(released.sum()),new=int(new.sum()),
+        different=int(switch.sum()),changed_first=int((~free[r]&(r!=rt)).sum()),passed=accepted)
+results=[]
+for k,name in [(2,'R01'),(5,'island'),(3,'Saral'),(7,'Wuran'),(8,'Osul'),(1,'Carrand')]:
+    for pad,mode in [(64,'existing'),(64,'transfer'),(128,'transfer')]:
+        results.append(trial(name,k,pad,mode))
+        table('lake_trials.csv',results)

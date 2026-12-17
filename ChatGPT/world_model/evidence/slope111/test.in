@@ -1,0 +1,47 @@
+rows=[]
+def test(data,p,sink,info,f,mode):
+    y,x,h,a,pin=data
+    route,nb,D=geometry(data,f,sink)
+    z=h.copy();runoff=a.copy();runoff[p]+=info['water']
+    rate=np.full(len(z),7.5)
+    total=deposited=received=exported=0.
+    banks=adjacent(y,x,offset*f)
+    ii=np.arange(len(z))
+    def section(ids,direction):
+        cross=offset[direction][:,::-1]*[-1,1]
+        left=(cross[:,None]==offset).all(2).argmax(1)
+        sides=banks[ids[:,None],np.stack([left,7-left],1)]
+        diff=z[sides]-z[ids,None]
+        assert sides.min()>=0
+        u=(z[nb[:,6]]-z[nb[:,1]])/(D[:,6]+D[:,1])
+        v=(z[nb[:,4]]-z[nb[:,3]])/(D[:,4]+D[:,3])
+        light=np.clip((.65+.59*v-.48*u)/np.sqrt(1+u*u+v*v),0,1)
+        good=(nb[sides]>=0).all((1,2))
+        return dict(n=len(ids),both1=float(np.mean(diff.min(1)>=1)),positive=float(np.mean(diff.min(1)>0)),paired=float(diff.mean()),contrast=float(abs(np.diff(light[sides[good]],axis=1)).mean()))
+    for t in range(11):
+        r,L,d=route(z);order=np.argsort(z)
+        acc=runoff.copy();transport(order,r,acc,-1,-1,0.)
+        assert abs(acc[sink]-info['km2'])<1e-6
+        if t in (0,10):
+            ids=np.flatnonzero((acc>=10)&(acc<=100)&(~pin)&(banks>=0).all(1))
+            if t==0:
+                initial=r.copy()
+                if f==1:info['sites']=ids.tolist();info['dirs']=d[ids].tolist()
+            for group,sites,dirs in [('fixed',np.array(info['sites']),np.array(info['dirs'])),('mobile',ids,d[ids])]:
+                rows.append(dict(source=info['source'],factor=f,mode=mode,step=t,group=group,**section(sites,dirs),reroutes=int((r!=initial).sum()),gross=total,inflow=received,deposited=deposited,outflow=exported,median_spacing_m=float(np.median(D[:,4]))))
+        if t==10:break
+        before=z.copy()
+        incise_implicit(order,r,z,acc,L,pin,rate,.45,1.)
+        flux=(before-z)*a;total+=flux.sum()
+        if mode!='local':
+            flux[p]+=info['sediment'][t];received+=sum(info['sediment'][t])
+        stable=pin.copy()
+        stable[r[pin&(r>=0)]]=True;stable[initial[pin&(initial>=0)]]=True
+        if mode=='bypass':transport(order,r,flux,-1,-1,0.)
+        else:deposited+=sediment(order,r,z,flux,a,L,stable,acc,-1,-1,0.)
+        exported+=flux[sink]
+        assert abs(total+received-deposited-exported)<1e-5
+        assert np.array_equal(z[pin],h[pin]) and (z[r>=0]>z[r[r>=0]]).all()
+    table('results.csv',rows)
+    np.savez_compressed(out/f"{info['source']}_{f}_{mode}.npz",z=z,r=r,acc=acc)
+
