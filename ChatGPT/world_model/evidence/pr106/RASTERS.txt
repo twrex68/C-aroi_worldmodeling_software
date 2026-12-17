@@ -1,0 +1,126 @@
+test_acceptance_needs_reason_and_authority (check_on_lp_rasters.GateTests.test_acceptance_needs_reason_and_authority) ... ERROR
+test_cannot_claim_both (check_on_lp_rasters.GateTests.test_cannot_claim_both) ... ERROR
+test_cli_refusal_exit_code_and_report (check_on_lp_rasters.GateTests.test_cli_refusal_exit_code_and_report) ... FAIL
+test_eastern_contact_reports_both_unbound_controls (check_on_lp_rasters.GateTests.test_eastern_contact_reports_both_unbound_controls) ... ERROR
+test_empty_declaration_is_refused (check_on_lp_rasters.GateTests.test_empty_declaration_is_refused) ... ERROR
+test_empty_ocean_region_passes (check_on_lp_rasters.GateTests.test_empty_ocean_region_passes) ... ERROR
+test_join_pilot_window_is_refused_on_front_direction (check_on_lp_rasters.GateTests.test_join_pilot_window_is_refused_on_front_direction) ... ERROR
+test_lake_lowland_is_refused_and_names_the_lake_rulings (check_on_lp_rasters.GateTests.test_lake_lowland_is_refused_and_names_the_lake_rulings) ... ERROR
+test_lookup_resolves_every_kind_of_name (check_on_lp_rasters.GateTests.test_lookup_resolves_every_kind_of_name) ... ok
+test_no_declaration_is_refused (check_on_lp_rasters.GateTests.test_no_declaration_is_refused) ... ok
+test_no_world_region_needs_a_reason (check_on_lp_rasters.GateTests.test_no_world_region_needs_a_reason) ... ERROR
+test_other_sheet_does_not_pass_silently (check_on_lp_rasters.GateTests.test_other_sheet_does_not_pass_silently) ... ERROR
+test_three_accepted_valleys_resolve_to_their_basins (check_on_lp_rasters.GateTests.test_three_accepted_valleys_resolve_to_their_basins) ... ok
+
+======================================================================
+ERROR: test_acceptance_needs_reason_and_authority (check_on_lp_rasters.GateTests.test_acceptance_needs_reason_and_authority)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\C�aroi Worldbuilding\.claude\worktrees\obligations-registry\ChatGPT\world_model\obligations\check_on_lp_rasters.py", line 59, in test_acceptance_needs_reason_and_authority
+    self.assertFalse(evaluate(ROOT, d)[0])
+                     ~~~~~~~~^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\C�aroi Worldbuilding\.claude\worktrees\obligations-registry\ChatGPT\world_model\obligations\obligations_gate.py", line 130, in evaluate
+    from world_model.harness import tile_repair_release as repair
+ModuleNotFoundError: No module named 'world_model'
+
+======================================================================
+ERROR: test_cannot_claim_both (check_on_lp_rasters.GateTests.test_cannot_claim_both)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\C�aroi Worldbuilding\.claude\worktrees\obligations-registry\ChatGPT\world_model\obligations\check_on_lp_rasters.py", line 42, in test_cannot_claim_both
+    self.assertFalse(evaluate(ROOT, d)[0])
+                     ~~~~~~~~^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\C�aroi Worldbuilding\.claude\worktrees\obligations-registry\ChatGPT\world_model\obligations\obligations_gate.py", line 130, in evaluate
+    from world_model.harness import tile_repair_release as repair
+ModuleNotFoundError: No module named 'world_model'
+
+======================================================================
+ERROR: test_eastern_contact_reports_both_unbound_controls (check_on_lp_rasters.GateTests.test_eastern_contact_reports_both_unbound_controls)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\C�aroi Worldbuilding\.claude\worktrees\obligations-registry\ChatGPT\world_model\obligations\check_on_lp_rasters.py", line 62, in test_eastern_contact_reports_both_unbound_controls
+    ok, rec = evaluate(ROOT, dict(regions=[dict(sheet='lp', bbox=[4048, 3734, 4113, 3764])]))
+              ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\C�aroi Worldbuilding\.claude\worktrees\obligations-registry\ChatGPT\world_model\obligations\obligations_gate.py", line 130, in evaluate
+    from world_model.harness import tile_repair_release as repair
+ModuleNotFoundError: No module named 'world_model'
+
+======================================================================
+ERROR: test_empty_declaration_is_refused (check_on_lp_rasters.GateTests.test_empty_declaration_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\C�aroi Worldbuilding\.claude\worktrees\obligations-registry\ChatGPT\world_model\obligations\check_on_lp_rasters.py", line 33, in test_empty_declaration_is_refused
+    self.assertFalse(evaluate(ROOT, {})[0])
+                     ~~~~~~~~^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\C�aroi Worldbuilding\.claude\worktrees\obligations-registry\ChatGPT\world_model\obligations\obligations_gate.py", line 130, in evaluate
+    from world_model.harness import tile_repair_release as repair
+ModuleNotFoundError: No module named 'world_model'
+
+======================================================================
+ERROR: test_empty_ocean_region_passes (check_on_lp_rasters.GateTests.test_empty_ocean_region_passes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\C�aroi Worldbuilding\.claude\worktrees\obligations-registry\ChatGPT\world_model\obligations\check_on_lp_rasters.py", line 76, in test_empty_ocean_region_passes
+    ok, rec = evaluate(ROOT, dict(regions=[dict(sheet='lp', bbox=[7000, 100, 7010, 110])]))
+              ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\C�aroi Worldbuilding\.claude\worktrees\obligations-registry\ChatGPT\world_model\obligations\obligations_gate.py", line 130, in evaluate
+    from world_model.harness import tile_repair_release as repair
+ModuleNotFoundError: No module named 'world_model'
+
+======================================================================
+ERROR: test_join_pilot_window_is_refused_on_front_direction (check_on_lp_rasters.GateTests.test_join_pilot_window_is_refused_on_front_direction)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\C�aroi Worldbuilding\.claude\worktrees\obligations-registry\ChatGPT\world_model\obligations\check_on_lp_rasters.py", line 52, in test_join_pilot_window_is_refused_on_front_direction
+    ok, rec = evaluate(ROOT, dict(regions=[dict(sheet='lp', bbox=[4048, 3734, 4113, 3764])]))
+              ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\C�aroi Worldbuilding\.claude\worktrees\obligations-registry\ChatGPT\world_model\obligations\obligations_gate.py", line 130, in evaluate
+    from world_model.harness import tile_repair_release as repair
+ModuleNotFoundError: No module named 'world_model'
+
+======================================================================
+ERROR: test_lake_lowland_is_refused_and_names_the_lake_rulings (check_on_lp_rasters.GateTests.test_lake_lowland_is_refused_and_names_the_lake_rulings)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\C�aroi Worldbuilding\.claude\worktrees\obligations-registry\ChatGPT\world_model\obligations\check_on_lp_rasters.py", line 45, in test_lake_lowland_is_refused_and_names_the_lake_rulings
+    ok, rec = evaluate(ROOT, dict(regions=[LAKE_LOWLAND]))
+              ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\C�aroi Worldbuilding\.claude\worktrees\obligations-registry\ChatGPT\world_model\obligations\obligations_gate.py", line 130, in evaluate
+    from world_model.harness import tile_repair_release as repair
+ModuleNotFoundError: No module named 'world_model'
+
+======================================================================
+ERROR: test_no_world_region_needs_a_reason (check_on_lp_rasters.GateTests.test_no_world_region_needs_a_reason)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\C�aroi Worldbuilding\.claude\worktrees\obligations-registry\ChatGPT\world_model\obligations\check_on_lp_rasters.py", line 36, in test_no_world_region_needs_a_reason
+    self.assertFalse(evaluate(ROOT, dict(no_world_region=True))[0])
+                     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\C�aroi Worldbuilding\.claude\worktrees\obligations-registry\ChatGPT\world_model\obligations\obligations_gate.py", line 130, in evaluate
+    from world_model.harness import tile_repair_release as repair
+ModuleNotFoundError: No module named 'world_model'
+
+======================================================================
+ERROR: test_other_sheet_does_not_pass_silently (check_on_lp_rasters.GateTests.test_other_sheet_does_not_pass_silently)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\C�aroi Worldbuilding\.claude\worktrees\obligations-registry\ChatGPT\world_model\obligations\check_on_lp_rasters.py", line 70, in test_other_sheet_does_not_pass_silently
+    ok, rec = evaluate(ROOT, dict(regions=[dict(sheet='kethara', bbox=[0, 0, 10, 10])]))
+              ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\C�aroi Worldbuilding\.claude\worktrees\obligations-registry\ChatGPT\world_model\obligations\obligations_gate.py", line 130, in evaluate
+    from world_model.harness import tile_repair_release as repair
+ModuleNotFoundError: No module named 'world_model'
+
+======================================================================
+FAIL: test_cli_refusal_exit_code_and_report (check_on_lp_rasters.GateTests.test_cli_refusal_exit_code_and_report)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Zakalwe\Documents\Claude\Projects\C�aroi Worldbuilding\.claude\worktrees\obligations-registry\ChatGPT\world_model\obligations\check_on_lp_rasters.py", line 100, in test_cli_refusal_exit_code_and_report
+    self.assertEqual(subprocess.call(cmd, stderr=subprocess.DEVNULL), REFUSED)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 3
+
+----------------------------------------------------------------------
+Ran 13 tests in 9.956s
+
+FAILED (failures=1, errors=9)
